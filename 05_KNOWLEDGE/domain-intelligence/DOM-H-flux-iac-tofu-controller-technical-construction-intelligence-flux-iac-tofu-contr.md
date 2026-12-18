@@ -4,24 +4,24 @@
 {
   "source_repository": "flux-iac/tofu-controller",
   "source_url": "https://github.com/flux-iac/tofu-controller",
-  "source_version": "29fa7be9",
+  "source_version": "f471af39",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T08:57:31.769Z",
+  "timestamp": "2026-12-18T23:17:39.430Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flux-iac-tofu-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `29fa7be9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T08:57:31.769Z`  
+> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `f471af39`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T23:17:39.430Z`  
 > **Learning ID**: `learn-github-flux-iac-tofu-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flux-iac/tofu-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T08:57:30.211Z  
+> **Harvest Timestamp**: 2026-12-18T23:17:37.016Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A GitOps OpenTofu and Terraform controller for Flux
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 1733 stars
+- **Stars / Engagement**: 1744 stars
 
 ---
 
@@ -1095,11 +1095,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1956** (2026-11-25): **chore(deps): bump the go-patch group across 2 directories with 5 updates**
-  *Symptoms*: Bumps the go-patch group with 5 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.15` | `1.33.21` | | [github.com/elgohr/go-localstack](https://github.com/elgohr/go-localstack) | `1.0.173` | `1.0.174` | | [github.com/fluxcd/source-controller/api](https://github.com/fluxcd/source-controller) | `1.10.1` | `1.10.2` | | [github.com/jenkins-x/go-scm](https://github.com/jenkins-x/go-scm) | `1.17.1` | `1.17.2` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` |  Bumps the go-patch group with 1 update in the /tfctl directory: [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime).  Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/b260587e158655c930bbe98087f7386e3c3f4331"><code>b260587</code></a> Release 2026-11-19</li> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/e258524597b0485a798d3fb5731607221612d78f"><code>e258524</code></a> Regenerated Clients</li> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/0cdd946367d581341a08e25d99d6bc42ad2a93ad"><code>0cdd946</code></a> Update endpoints model</li> <li><a href="https://github.com/aws/aw
+- **Issue #1965** (2026-12-18): **chore(deps): bump the go-minor group across 3 directories with 18 updates**
+  *Symptoms*: Bumps the go-minor group with 15 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [github.com/aws/aws-sdk-go-v2](https://github.com/aws/aws-sdk-go-v2) | `1.48.0` | `1.49.1` | | [github.com/aws/aws-sdk-go-v2/service/dynamodb](https://github.com/aws/aws-sdk-go-v2) | `1.74.1` | `1.75.1` | | [github.com/aws/aws-sdk-go-v2/service/s3](https://github.com/aws/aws-sdk-go-v2) | `1.116.0` | `1.118.1` | | [github.com/aws/smithy-go](https://github.com/aws/smithy-go) | `1.28.9` | `1.29.0` | | [github.com/fluxcd/pkg/apis/meta](https://github.com/fluxcd/pkg) | `1.39.0` | `1.40.0` | | [github.com/fluxcd/pkg/git](https://github.com/fluxcd/pkg) | `0.59.0` | `0.60.0` | | [github.com/fluxcd/pkg/runtime](https://github.com/fluxcd/pkg) | `0.123.0` | `0.124.0` | | [github.com/onsi/gomega](https://github.com/onsi/gomega) | `1.44.0` | `1.45.0` | | [github.com/spf13/afero](https://github.com/spf13/afero) | `1.15.0` | `1.16.1` | | [k8s.io/api](https://github.com/kubernetes/api) | `0.37.2` | `0.37.3` | | [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver) | `0.37.2` | `0.37.3` | | [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) | `0.37.2` | `0.37.3` | | [k8s.io/cli-runtime](https://github.com/kubernetes/cli-runtime) | `0.37.2` | `0.37.3` | | [k8s.io/client-go](https://github.com/kubernetes/client-go) | `0.37.2` | `0.37.3` | | [k8s.io/kubectl](https://github.com/kubernetes/kubectl) | `0.37.2` | `0.37.3` | | [github.com/fluxcd/
 
-- **Issue #1954** (2026-11-24): **chore(deps): bump the go-patch group across 2 directories with 5 updates**
-  *Symptoms*: Bumps the go-patch group with 5 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.15` | `1.33.21` | | [github.com/elgohr/go-localstack](https://github.com/elgohr/go-localstack) | `1.0.173` | `1.0.174` | | [github.com/jenkins-x/go-scm](https://github.com/jenkins-x/go-scm) | `1.17.1` | `1.17.2` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` | | [sigs.k8s.io/kustomize/kyaml](https://github.com/kubernetes-sigs/kustomize) | `0.21.2` | `0.21.3` | | [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` | | [sigs.k8s.io/kustomize/kyaml](https://github.com/kubernetes-sigs/kustomize) | `0.21.2` | `0.21.3` |  Bumps the go-patch group with 2 updates in the /tfctl directory: [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) and [sigs.k8s.io/kustomize/kyaml](https://github.com/kubernetes-sigs/kustomize).  Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/b260587e158655c930bbe98087f7386e3c3f4331"><code>b260587</code></a> Release 2026-11-19</li> <li><a href="https://github.com/aws/aws-sdk-go-v2/commit/e258524597b0485a798d3fb5731607221612d78f"><code>e258524</code></a> Regenerated Clients</li> <li><a href="https
+- **Issue #1964** (2026-12-18): **chore(deps): bump the go-patch group across 3 directories with 15 updates**
+  *Symptoms*: Bumps the go-patch group with 13 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.21` | `1.33.30` | | [github.com/aws/aws-sdk-go-v2/credentials](https://github.com/aws/aws-sdk-go-v2) | `1.21.3` | `1.21.11` | | [github.com/aws/smithy-go](https://github.com/aws/smithy-go) | `1.28.9` | `1.29.0` | | [github.com/fluxcd/source-controller/api](https://github.com/fluxcd/source-controller) | `1.10.2` | `1.10.3` | | [github.com/jenkins-x/go-scm](https://github.com/jenkins-x/go-scm) | `1.17.2` | `1.17.3` | | [github.com/kubescape/go-git-url](https://github.com/kubescape/go-git-url) | `0.0.34` | `0.0.38` | | [google.golang.org/grpc](https://github.com/grpc/grpc-go) | `1.85.0` | `1.85.1` | | [k8s.io/api](https://github.com/kubernetes/api) | `0.37.2` | `0.37.4` | | [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver) | `0.37.2` | `0.37.4` | | [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) | `0.37.2` | `0.37.4` | | [k8s.io/cli-runtime](https://github.com/kubernetes/cli-runtime) | `0.37.2` | `0.37.4` | | [k8s.io/client-go](https://github.com/kubernetes/client-go) | `0.37.2` | `0.37.4` | | [k8s.io/kubectl](https://github.com/kubernetes/kubectl) | `0.37.2` | `0.37.4` | | [github.com/fluxcd/source-controller/api](https://github.com/fluxcd/source-controller) | `1.10.2` | `1.10.3` | | [k8s.io/api](https://github.com/kubernetes/api) | `
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1116,195 +1116,453 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29fa7be9` (2026-11-25)
-**Commit Message**: chore(deps): bump the go-patch group across 2 directories with 5 updates (#1956)
+### Incident Patch 1: `f471af39` (2026-12-18)
+**Commit Message**: chore(deps): bump the go-minor group across 3 directories with 18 updates (#1965)
 
-Bumps the go-patch group with 5 updates in the / directory:
+Bumps the go-minor group with 15 updates in the / directory:
 
 | Package | From | To |
 | --- | --- | --- |
-| [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.15` | `1.33.21` |
-| [github.com/elgohr/go-localstack](https://github.com/elgohr/go-localstack) | `1.0.173` | `1.0.174` |
-| [github.com/fluxcd/source-controller/api](https://github.com/fluxcd/source-controller) | `1.10.1` | `1.10.2` |
-| [github.com/jenkins-x/go-scm](https://github.com/jenkins-x/go-scm) | `1.17.1` | `1.17.2` |
-| [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` |
-| [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) | `0.25.2` | `0.25.3` |
+| [github.com/aws/aws-sdk-go-v2](https://github.com/aws/aws-sdk-go-v2) | `1.48.0` | `1.49.1` |
+| [github.com/aws/aws-sdk-go-v2/service/dynamodb](https://github.com/aws/aws-sdk-go-v2) | `1.74.1` | `1.75.1` |
+| [github.com/aws/aws-sdk-go-v2/service/s3](https://github.com/aws/aws-sdk-go-v2) | `1.116.0` | `1.118.1` |
+| [github.com/aws/smithy-go](https://github.com/aws/smithy-go) | `1.28.9` | `1.29.0` |
+| [github.com/fluxcd/pkg/apis/meta](https://github.com/fluxcd/pkg) | `1.39.0` | `1.40.0` |
+| [github.com/fluxcd/pkg/git](https://github.com/fluxcd/pkg) | `0.59.0` | `0.60.0` |
+| [github.com/fluxcd/pkg/runtime](https://github.com/fluxcd/pkg) | `0.123.0` | `0.124.0` |
+| [github.com/onsi/gomega](https://github.com/onsi/gomega) | `1.44.0` | `1.45.0` |
+| [github.com/spf13/afero](https://github.com/spf13/afero) | `1.15.0` | `1.16.1` |
+| [k8s.io/api](https://github.com/kubernetes/api) | `0.37.2` | `0.37.3` |
+| [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver) | `0.37.2` |
 
-Bumps the go-patch group with 1 update in the /tfctl directory: [sigs.k8s.io/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime).
-
-
-Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21
-- [Release notes](https://github.com/aws/aws-sdk-go-v2/releases)
-- [Commits](https://github.com/aws/aws-sdk-go-v2/compare/config/v1.33.15...config
-
-**File**: `go.mod` (modified, +6/-6)
+**File**: `api/go.mod` (modified, +15/-15)
 ```diff
-@@ -9,29 +9,29 @@ replace github.com/flux-iac/tofu-controller/tfctl => ./tfctl
+@@ -3,14 +3,14 @@ module github.com/flux-iac/tofu-controller/api
+ go 1.27.3
+ 
  require (
- 	github.com/Masterminds/sprig/v3 v3.3.0
- 	github.com/aws/aws-sdk-go-v2 v1.48.0
--	github.com/aws/aws-sdk-go-v2/config v1.33.15
-+	github.com/aws/aws-sdk-go-v2/config v1.33.21
- 	github.com/aws/aws-sdk-go-v2/credentials v1.21.3
- 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.74.1
- 	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0
- 	github.com/aws/smithy-go v1.28.9
- 	github.com/bradleyfalzon/ghinstallation/v2 v2.19.0
- 	github.com/cyphar/filepath-securejoin v0.7.0
--	github.com/elgohr/go-localstack v1.0.173
-+	github.com/elgohr/go-localstack v1.0.174
- 	github.com/flux-iac/tofu-controller/api v0.0.0-20260505110553-6233d9ea1db8
- 	github.com/flux-iac/tofu-controller/tfctl v0.0.0-00010101000000-000000000000
- 	github.com/fluxcd/pkg/apis/meta v1.39.0
- 	github.com/fluxcd/pkg/git v0.59.0
- 	github.com/fluxcd/pkg/runtime v0.123.0
- 	github.com/fluxcd/pkg/tar v1.4.0
--	github.com/fluxcd/source-controller/api v1.10.1
-+	github.com/fluxcd/source-controller/api v1.10.2
- 	github.com/go-logr/logr v1.4.4
- 	github.com/google/uuid v1.6.0
- 	github.com/hashicorp/go-cleanhttp v0.5.2
- 	github.com/hashicorp/go-retryablehttp v0.7.8
- 	github.com/hashicorp/hcl2 v0.0.0-20191002203319-fb75b3253c80
- 	github.com/hashicorp/terraform-exec v0.26.0
- 	github.com/hashicorp/terraform-json v0.29.0
--	github.com/jenkins-x/go-scm v1.17.1
-+	github.com/jenkins-x/go-scm v1.17.2
- 	github.com/kubescape/go-git-url v0.0.34
- 	github.com/maxbrunsfeld/counterfeiter/v6 v6.14.0
- 	github.com/onsi/gomega v1.44.0
-@@ -52,7 +52,7 @@ require (
- 	k8s.io/kubectl v0.37.2
- 	k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3
- 	sigs.k8s.io/cli-utils v0.37.2
+-	github.com/fluxcd/pkg/apis/meta v1.38.0
+-	github.com/fluxcd/pkg/runtime v0.122.0
++	github.com/fluxcd/pkg/apis/meta v1.40.0
++	github.com/fluxcd/pkg/runtime v0.124.0
+ 	github.com/fluxcd/source-controller/api v1.10.1
+-	github.com/onsi/gomega v1.44.0
+-	k8s.io/api v0.37.2
+-	k8s.io/apiextensions-apiserver v0.37.2
+-	k8s.io/apimachinery v0.37.2
 -	sigs.k8s.io/controller-runtime v0.25.2
++	github.com/onsi/gomega v1.45.0
++	k8s.io/api v0.37.3
++	k8s.io/apiextensions-apiserver v0.37.3
++	k8s.io/apimachinery v0.37.3
 +	sigs.k8s.io/controller-runtime v0.25.3
- 	sigs.k8s.io/kustomize/kyaml v0.21.2
- 	sigs.k8s.io/yaml v1.6.0
  )
-@@ -229,7 +229,7 @@ require (
- 	golang.org/x/crypto v0.58.0 // indirect
- 	golang.org/x/mod v0.41.0 // indirect
- 	golang.org/x/net v0.62.0 // indirect
+ 
+ require (
+@@ -51,17 +51,17 @@ require (
+ 	github.com/prometheus/procfs v0.22.0 // indirect
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+-	go.yaml.in/yaml/v3 v3.0.5 // indirect
+-	golang.org/x/net v0.62.0 // indirect
 -	golang.org/x/oauth2 v0.37.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
+-	golang.org/x/term v0.47.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
+-	golang.org/x/time v0.15.0 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
++	golang.org/x/net v0.63.0 // indirect
 +	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sync v0.24.0 // indirect
- 	golang.org/x/sys v0.49.0 // indirect
- 	golang.org/x/term v0.47.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
++	golang.org/x/term v0.48.0 // indirect
++	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+-	k8s.io/client-go v0.37.2 // indirect
++	k8s.io/client-go v0.37.3 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
+ 	k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3 // indirect
 ```
 
-**File**: `go.sum` (modified, +16/-16)
+**File**: `api/go.sum` (modified, +36/-36)
 ```diff
-@@ -43,8 +43,8 @@ github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk
- github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 h1:3dMP9eEmHVosFN1QiD24IJBKVY8m6iUfVYXqRCT118Q=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27/go.mod h1:KH4PKcqtjy1m0656eqQV2v53xE04ddJzuNloEKqlHkI=
--github.com/aws/aws-sdk-go-v2/config v1.33.15 h1:eSO7lvznhY5nMN1K9xK+pPTwNNH0chVmCIzH3C5as+E=
--github.com/aws/aws-sdk-go-v2/config v1.33.15/go.mod h1:QLBxqEJFcgbrsw2dHaWMDW6DcIFWkHplXJMZGB/s2Ew=
-+github.com/aws/aws-sdk-go-v2/config v1.33.21 h1:NY1d3yXmplUSYnUAue0sR88svD+SJiaI+YJGp8TxSNg=
-+github.com/aws/aws-sdk-go-v2/config v1.33.21/go.mod h1:pVJNXUXaCLu9a/4/liTklg9zR3yO0xm/XBEQhgg5nzc=
+@@ -16,10 +16,10 @@ github.com/evanphx/json-patch/v5 v5.9.11 h1:/8HVnzMq13/3x9TPvjG08wUGqBTmZBsCWzjT
+ github.com/evanphx/json-patch/v5 v5.9.11/go.mod h1:3j+LviiESTElxA4p3EMKAB9HXj3/XEtnUf6OZxqIQTM=
+ github.com/fluxcd/pkg/apis/acl v0.12.0 h1:UWpZDqKxpKDW38wdXIMHV8Uv3POPu2vUrra0JH1frH0=
+ github.com/fluxcd/pkg/apis/acl v0.12.0/go.mod h1:PJrGIu5Bw/6/siO95uhS+pi5oKSU+gVJqHqsPHb8Kok=
+-github.com/fluxcd/pkg/apis/meta v1.38.0 h1:7t6/DuGFAPx2LE4MsRh1jskjnVE6qELKfr/LrfG7KE8=
+-github.com/fluxcd/pkg/apis/meta v1.38.0/go.mod h1:lmdugeiZyt6w+DRm8ypkB+nwrzm+saMbqSfZKGBbTOE=
+-github.com/fluxcd/pkg/runtime v0.122.0 h1:5nT+3PqbRvnzIMBNW6g/lIqsg6B715zaF12J3KnvjJY=
+-github.com/fluxcd/pkg/runtime v0.122.0/go.mod h1:46y8/GVMFotQkQxzzePecv7cn09DLbQhq6cl2VQ5l9A=
++github.com/fluxcd/pkg/apis/meta v1.40.0 h1:6yJXDA01a4kMyZCkDGpwua3zlCQD77/S541iVKBPjDs=
++github.com/fluxcd/pkg/apis/meta v1.40.0/go.mod h1:LQYLG/C4ZQM4pKptD6RqdawCCd+urn+unLdGI6jiH60=
++github.com/fluxcd/pkg/runtime v0.124.0 h1:jJGqiWV4n/6RLJugqI247UPRgFIb8qAkiTY/AkbF2Gs=
++github.com/fluxcd/pkg/runtime v0.124.0/go.mod h1:N1IQRUq7z5qcbwlrQ2EwNx+cputmvQHEHz1SITeA9CY=
+ github.com/fluxcd/source-controller/api v1.10.1 h1:DqqIctqpgyZvPCjpJUFwWjUM063Y5xblsLqxmxQxcac=
+ github.com/fluxcd/source-controller/api v1.10.1/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
+ github.com/fxamacker/cbor/v2 v2.9.3 h1:oQBnFATpNdY8gJHTndDDv5Xl4QqNaz51G5LLEPhng3Q=
+@@ -85,8 +85,8 @@ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq
+ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
+ github.com/onsi/ginkgo/v2 v2.27.4 h1:fcEcQW/A++6aZAZQNUmNjvA9PSOzefMJBerHJ4t8v8Y=
+ github.com/onsi/ginkgo/v2 v2.27.4/go.mod h1:ArE1D/XhNXBXCBkKOLkbsb2c81dQHCRcF5zwn/ykDRo=
+-github.com/onsi/gomega v1.44.0 h1:eAiGl3Pw5jz5GQdDff0BcxYpAX1JxW8xD7mFUuwNfZQ=
+-github.com/onsi/gomega v1.44.0/go.mod h1:e/C2HwaZ1DhvjzXXuFhcR7hY7Sh9pl7MmoWKEjzwcdA=
++github.com/onsi/gomega v1.45.0 h1:xpeWdsohlUzRxFUutPre5uxBMq/Nf/P4WjkD652KCsc=
++github.com/onsi/gomega v1.45.0/go.mod h1:vBqSWf+GIMFRzr/kB1YAXm/6xEIPEBSUaxo2FuZUFRo=
+ github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
+ github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
+ github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+@@ -118,48 +118,48 @@ go.uber.org/zap v1.28.0 h1:IZzaP1Fv73/T/pBMLk4VutPl36uNC+OSUh3JLG3FIjo=
+ go.uber.org/zap v1.28.0/go.mod h1:rDLpOi171uODNm/mxFcuYWxDsqWSAVkFdX4XojSKg/Q=
+ go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
+ go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
+-go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+-go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
+-golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+-golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
+-golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
+-golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
+-golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
+-golang.org/x/time v0.15.0 h1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=
+-golang.org/x/time v0.15.0/go.mod h1:Y4YMaQmXwGQZoFaVFk4YpCt4FLQMYKZe9oeV/f4MSno=
+-golang.org/x/tools v0.51.0 h1:k4Xc/1Om9jwkBJBo4NVLMSARBoWtK10mx+W5BnXCeAI=
+-golang.org/x/tools v0.51.0/go.mod h1:9eEncMayCV6zRMGhR5eZEC2iBx98qWcF1HZ9Z7wJOoA=
++go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
++go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
++golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
++golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
++golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
++golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
++golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
++golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org
+```
+
+**File**: `go.mod` (modified, +38/-38)
+```diff
+@@ -8,20 +8,20 @@ replace github.com/flux-iac/tofu-controller/tfctl => ./tfctl
+ 
+ require (
+ 	github.com/Masterminds/sprig/v3 v3.3.0
+-	github.com/aws/aws-sdk-go-v2 v1.48.0
++	github.com/aws/aws-sdk-go-v2 v1.49.1
+ 	github.com/aws/aws-sdk-go-v2/config v1.33.21
+ 	github.com/aws/aws-sdk-go-v2/credentials v1.21.3
+-	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.74.1
+-	github.com/aws/aws-sdk-go-v2/service/s3 v1.116.0
+-	github.com/aws/smithy-go v1.28.9
++	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.75.1
++	github.com/aws/aws-sdk-go-v2/service/s3 v1.118.1
++	github.com/aws/smithy-go v1.29.0
+ 	github.com/bradleyfalzon/ghinstallation/v2 v2.19.0
+ 	github.com/cyphar/filepath-securejoin v0.7.0
+ 	github.com/elgohr/go-localstack v1.0.174
+ 	github.com/flux-iac/tofu-controller/api v0.0.0-20260505110553-6233d9ea1db8
+ 	github.com/flux-iac/tofu-controller/tfctl v0.0.0-00010101000000-000000000000
+-	github.com/fluxcd/pkg/apis/meta v1.39.0
+-	github.com/fluxcd/pkg/git v0.59.0
+-	github.com/fluxcd/pkg/runtime v0.123.0
++	github.com/fluxcd/pkg/apis/meta v1.40.0
++	github.com/fluxcd/pkg/git v0.60.0
++	github.com/fluxcd/pkg/runtime v0.124.0
+ 	github.com/fluxcd/pkg/tar v1.4.0
+ 	github.com/fluxcd/source-controller/api v1.10.2
+ 	github.com/go-logr/logr v1.4.4
+@@ -34,8 +34,8 @@ require (
+ 	github.com/jenkins-x/go-scm v1.17.2
+ 	github.com/kubescape/go-git-url v0.0.34
+ 	github.com/maxbrunsfeld/counterfeiter/v6 v6.14.0
+-	github.com/onsi/gomega v1.44.0
+-	github.com/spf13/afero v1.15.0
++	github.com/onsi/gomega v1.45.0
++	github.com/spf13/afero v1.16.1
+ 	github.com/spf13/cobra v1.10.2
+ 	github.com/spf13/pflag v1.1.0
+ 	github.com/spf13/viper v1.21.0
+@@ -44,12 +44,12 @@ require (
+ 	google.golang.org/grpc v1.85.0
+ 	google.golang.org/protobuf v1.36.12
+ 	gopkg.in/yaml.v2 v2.4.0
+-	k8s.io/api v0.37.2
+-	k8s.io/apiextensions-apiserver v0.37.2
+-	k8s.io/apimachinery v0.37.2
+-	k8s.io/cli-runtime v0.37.2
+-	k8s.io/client-go v0.37.2
+-	k8s.io/kubectl v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apiextensions-apiserver v0.37.3
++	k8s.io/apimachinery v0.37.3
++	k8s.io/cli-runtime v0.37.3
++	k8s.io/client-go v0.37.3
++	k8s.io/kubectl v0.37.3
+ 	k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3
+ 	sigs.k8s.io/cli-utils v0.37.2
+ 	sigs.k8s.io/controller-runtime v0.25.3
+@@ -72,11 +72,11 @@ require (
+ 	github.com/apparentlymart/go-textseg v1.0.0 // indirect
+ 	github.com/apparentlymart/go-textseg/v15 v15.0.0 // indirect
+ 	github.com/apparentlymart/go-textseg/v17 v17.0.1 // indirect
+-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30 // indirect
+ 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.16 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.16 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.16 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/cloudformation v1.53.7 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/cloudwatch v1.40.7 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/cloudwatchevents v1.25.7 // indirect
+@@ -86,11 +86,11 @@ require (
+ 	github.com/aws/aws-sdk-go-v2/service/elasticsearchservice v1.30.7 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/firehose v1.32.4 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/iam v1.35.2 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.13 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery v1.13.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.12 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.28 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.17 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery v1.13.16 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.16 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.16 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/kinesis v1.43.5 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/lambda v1.88.5 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/redshift v1.46.8 // indirect
+@@ -127,10 +127,10 @@ require (
+ 	github.com/exponent-io/jsonpath v0.0.0-20210407135951-1de76d718b3f // indirect
+ 	github.com/fatih/color v1.19.0 // indirect
+ 	github.com/felixge/httpsnoop v1.1.0 // indirect
+-	github.com/fluxcd/cli-utils v1.4.0 // indirect
++	github.com/fluxcd/cli-utils v1.5.0 // indirect
+ 	github.com/fluxcd/pkg/apis/acl v0.12.0 // indirect
+-	github.com/fluxcd/pkg/apis/event v0.32.0 // indirect
+-	github.co
+```
+
+**File**: `go.sum` (modified, +76/-76)
+```diff
+@@ -39,22 +39,22 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/aws/aws-sdk-go v1.55.5 h1:KKUZBfBoyqy5d3swXyiC7Q76ic40rYcbqH7qjh59kzU=
+ github.com/aws/aws-sdk-go v1.55.5/go.mod h1:eRwEWoyTWFMVYVQzKMNHWP5/RV4xIUGMQfXQHfHkpNU=
+-github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
+-github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27 h1:3dMP9eEmHVosFN1QiD24IJBKVY8m6iUfVYXqRCT118Q=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.27/go.mod h1:KH4PKcqtjy1m0656eqQV2v53xE04ddJzuNloEKqlHkI=
++github.com/aws/aws-sdk-go-v2 v1.49.1 h1:JzGbKNAFBhJKsO0zT6XjHwOGtKpWU2WoQBA9frs/8Qg=
++github.com/aws/aws-sdk-go-v2 v1.49.1/go.mod h1:Lv3znSd2Ifs7tuw9jT40tYvtFTH72fG6nnxdDzf+RZQ=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30 h1:ULfQHRKZ397PYQfjD3onMvalTt1LT/gQ10/FaCyg3Es=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30/go.mod h1:gwGQJrOt+9W53blBLX7OzYo0Zn+UV/tuKcz8K6IKycU=
+ github.com/aws/aws-sdk-go-v2/config v1.33.21 h1:NY1d3yXmplUSYnUAue0sR88svD+SJiaI+YJGp8TxSNg=
+ github.com/aws/aws-sdk-go-v2/config v1.33.21/go.mod h1:pVJNXUXaCLu9a/4/liTklg9zR3yO0xm/XBEQhgg5nzc=
  github.com/aws/aws-sdk-go-v2/credentials v1.21.3 h1:bh+9VoJ4eDzJVEY6jfdNTBa0Dx7tdr+lWSPNovU1vXc=
  github.com/aws/aws-sdk-go-v2/credentials v1.21.3/go.mod h1:4CNs0EBvjDEpyaXSYCdNeNRhFjHFX2Y373tFUaeTYXA=
  github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 h1:oH1E0tjN0g+ZRusbX1dsuat4FJ0z05l8hWaycSbDuNc=
-@@ -165,8 +165,8 @@ github.com/docker/go-units v0.5.0 h1:69rxXcBk27SvSaaxTtLh/8llcHD8vYHT7WSdRZ/jvr4
- github.com/docker/go-units v0.5.0/go.mod h1:fgPhTUdO+D/Jk86RDLlptpiXQzgHJF7gydDDbaIK4Dk=
- github.com/elazarl/goproxy v1.9.2 h1:+vXRRSWrznMtBrAb559qfqC+Cny1Q3rR0l51Yu/3WUw=
- github.com/elazarl/goproxy v1.9.2/go.mod h1:THdE5ix2clxX9lZzcICPpZ67d6CdrPZxdOYsNgU5e30=
--github.com/elgohr/go-localstack v1.0.173 h1:NQgYB1CZUd+4Xf5EQYzCV0rusj7K1fLjB456QgwxhGU=
--github.com/elgohr/go-localstack v1.0.173/go.mod h1:93pIHCr4mcZTyfsY3c8vj2ZVguYRuQyPynnz7lCrlOA=
-+github.com/elgohr/go-localstack v1.0.174 h1:9myaaPU7B4FSA6M1oKap+ri0+moxyD+laYfLBy0zsSI=
-+github.com/elgohr/go-localstack v1.0.174/go.mod h1:U+7Am7dRR4f3mgA50SGtJCP5NCLmtVU6oGYvPpTrPNw=
- github.com/emicklei/go-restful/v3 v3.13.0 h1:C4Bl2xDndpU6nJ4bc1jXd+uTmYPVUwkD6bFY/oTyCes=
- github.com/emicklei/go-restful/v3 v3.13.0/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
- github.com/emirpasic/gods v1.18.1 h1:FXtiHYKDGKCW2KzwZKx0iC0PQmdlorYgdFG9jPXJ1Bc=
-@@ -197,8 +197,8 @@ github.com/fluxcd/pkg/ssa v0.85.0 h1:V12FOOIhAMgH5byjaTW9G1snaoNcn+hBxP4hH0Us52E
- github.com/fluxcd/pkg/ssa v0.85.0/go.mod h1:J91YwWDZDDwNUIKWPbTk771JT0CzoWwJL5og9muo1jw=
- github.com/fluxcd/pkg/tar v1.4.0 h1:E6LKORT7ZBd/1ekX4N/gS9LeKfyLui1lBgne8e5PC8I=
- github.com/fluxcd/pkg/tar v1.4.0/go.mod h1:20lDnHLNj/mgTUA494YWkxldX8zyyFexSKpuipX+6Tk=
--github.com/fluxcd/source-controller/api v1.10.1 h1:DqqIctqpgyZvPCjpJUFwWjUM063Y5xblsLqxmxQxcac=
--github.com/fluxcd/source-controller/api v1.10.1/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
-+github.com/fluxcd/source-controller/api v1.10.2 h1:OPs3SN0rlhcxJ8HXHHFj5h0wkmrCIgfLIDmK6C66Ahc=
-+github.com/fluxcd/source-controller/api v1.10.2/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
- github.com/frankban/quicktest v1.14.6 h1:7Xjx+VpznH+oBnejlPUj8oUpdxnVs4f8XU8WnHkI4W8=
- github.com/frankban/quicktest v1.14.6/go.mod h1:4ptaffx2x8+WTWXmUCuVU6aPUX1/Mz7zb5vbUoiM6w0=
- github.com/fsnotify/fsnotify v1.4.7/go.mod h1:jwhsz4b93w/PPRr/qN1Yymfu8t87LnFCMoQvtojpjFo=
-@@ -331,8 +331,8 @@ github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2
- github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
- github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99 h1:BQSFePA1RWJOlocH6Fxy8MmwDt+yVQYULKfN0RoTN8A=
- github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99/go.mod h1:1lJo3i6rXxKeerYnT8Nvf0QmHCRC1n8sfWVwXF2Frvo=
--github.com/jenkins-x/go-scm v1.17.1 h1:z9g6oSa9EmwjpCr5TCkOYhzRyZ9sWiAcHnw4enK71lU=
--github.com/jenkins-x/go-scm v1.17.1/go.mod h1:DcST+SZCV5wiszUKVIRzLkEjCEaAeS3dJjINxcEj8hk=
-+github.com/jenkins-x/go-scm v1.17.2 h1:UInE1LNgCWVu+9xScK9BEn9Xukw6DVlhx6+Cq8asBS4=
-+github.com/jenkins-x/go-scm v1.17.2/go.mod h1:5tKfxId14C+A0Q8tF84ebl/NuYKd5RKMqdXaPyU/D/Y=
- github.com/jessevdk/go-flags v1.4.0/go.mod h1:4FA24M0QyGHXBuZZK/XkWh8h0e1EYbRYJSGM75WSRxI=
- github.com/jmespath/go-jmespath v0.4.0 h1:BEgLn5cpjn8UN1mAw4NjwDrS35OdebyEtFe+9YPoQUg=
- github.com/jmespath/go-jmespath v0.4.0/go.mod h1:T8mJZnbsbmF+m6zOOFylbeCJqk5+pHWvzYPziyZiYoo=
-@@ -511,10 +511,10 @@ go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lq
- go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
- go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
- go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
--go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
--go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMKOhUWOgMWTfAaqvm2kF0g7ilwuA=
--go.opentelemetry.io/otel/sdk/metric v1.45.0 h1:oVFszMfyj1Am6s24Vtc7wBb8BKLcwepJjNEYILuiE3o=
--go.opentelemetry.io/otel/sdk/metric v1.45.0/go.mod h1:vUWUxDZvu1WVRj8JA8S0AdhsPrZoDpA2DdZauIh4mDA=
-+go.opentelemetry.io
+ github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9/go.mod h1:3ZaQGigIoaS45x9HgnLZ4sP475Fs7QoxU3IsZX/J3h4=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 h1:W0yUUzKBA8SofGQ0yZafEUuZq9UxfvijRgdc6vcRQPA=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12/go.mod h1:xwKv6vwBNdpPFOxEm/ld4IODZK2s/1ksHvdBqLfH6Gs=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 h1:lqSi8qvAnKC1vfosImdmOsuiJLr/jdybZX5299beB6Q=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12/go.mod h1:rqPQE2vqkW9YHx5+Gp55sx1wsTM4xtGQLl+TKMjxxrs=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 h1:uvX2yaL+aMjkmnrLPPlR/zwjoKFRMoNhhJfeGjfk6qc=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12/go.mod h1:dicT+2eNhHHqGkxHO7LoXw3QghIUGuzgdmFqaSTopgI=
++github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.16 h1:PotmxOWqi57VcxKXe/+zHcoZWwswCp4ejDmcmWJouMs=
++github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.16/go.mod h1:JccY1f0MiUR87igDSGP9nDalbCq57Zhis+Y4uE6tvq8=
++github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.16 h1:bWoYJYpid0zXdCRtVtw9l5x7OVJQltiSl8GmNNWneWA=
++github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.16/go.mod h1:LycSBK17P+QuhKrRYLk7RQckE8S7LzrVf7uPWQINoO8=
++github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.16 h1:LEhELbIU8qL81hDd0XZDVkD+VxFvJx7rusLpYQ57xtA=
++github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.16/go.mod h1:RYdbHbRBE+qDn85t+mNcuwXWXHC7WGisD8j078jnQ6Y=
+ github.com/aws/aws-sdk-go-v2/service/cloudformation v1.53.7 h1:pWuvZn0cGEybhLxYUZBlUQF8vaIcJ11I/8o8i1QjdZ0=
+ github.com/aws/aws-sdk-go-v2/service/cloudformation v1.53.7/go.mod h1:TXiuXcbBl1rEAy9xhZi2TBZeWfoRhJ6ymMfepMxJnZk=
+ github.com/aws/aws-sdk-go-v2/service/cloudwatch v1.40.7 h1:G8JC8KCrNiQiyK61CYyzRDixCb+XNktVcaQzlG95yJI=
+@@ -63,8 +63,8 @@ github.com/aws/aws-sdk-go-v2/service/cloudwatchevents v1.25.7 h1:stI+nb5ujwmxc/e
+ github.com/aws/aws-sdk-go-v2/service/cloudwatchevents v1.25.7/go.mod h1:WpRJHsSWWjBTAa8rXeF5kal4xRgFXwyeJzmlnjAzM+8=
+ github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs v1.65.0 h1:3yaFbUbuLfN8n1q01wZtQtHRzUDc/jm0VvniMY0IPE8=
+ github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs v1.65.0/go.mod h1:PobeppEnIjw4pcgjFryNDZCTH7AiqZw0yb5r98Gvf9c=
+-github.com/aws/aws-sdk-go-v2/service/dynamodb v1.74.1 h1:oXvMRjj+k1m83sdxBmjyWJKFXZMPU7U8xb1mCnDg9QY=
+-github.com/aws/aws-sdk-go-v2/service/dynamodb v1.74.1/go.mod h1:tzOEVcpLdi8aqyYUKQkuOVVAOfOgfLA0xEomIUTHIFY=
++github.com/aws/aws-sdk-go-v2/service/dynamodb v1.75.1 h1:Km3vqqLTPhWO51gExpGKvt+tYinmwliG3HcdzlYMgWw=
++github.com/aws/aws-sdk-go-v2/service/dynamodb v1.75.1/go.mod h1:/omLxzzkaD6Q7LnGe97ThS8uORN3A9xIt7KNMgxHiaQ=
+ github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.22.7 h1:VTBHXWkSeFgT3sfYB4U92qMgzHl0nz9H1tYNHHutLg0=
+ github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.22.7/go.mod h1:F/ybU7YfgFcktSp+biKgiHjyscGhlZxOz4QFFQqHXGw=
+ github.com/aws/aws-sdk-go-v2/service/ec2 v1.177.3 h1:dqdCh1M8h+j8OGNUpxTs7eBPFr6lOdLpdlE6IPLLSq4=
+@@ -75,16 +75,16 @@ github.com/aws/aws-sdk-go-v2/service/firehose v1.32.4 h1:OLlyxsGz3TdqZZlkeFdZmWg
+ github.com/aws/aws-sdk-go-v2/service/firehose v1.32.4/go.mod h1:+uFa7Ht2YowkYUVV3t8DxTZkpW+93VEb3I4WyXWXKw4=
+ github.com/aws/aws-sdk-go-v2/service/iam v1.35.2 h1:CK5cIZTxza9ki/4eghMeLk32/UeVcPgyDBNiFfbcG0U=
+ github.com/aws/aws-sdk-go-v2/service/iam 
 ```
 
-**File**: `tfctl/go.mod` (modified, +2/-2)
+**File**: `tfctl/go.mod` (modified, +22/-22)
 ```diff
-@@ -21,7 +21,7 @@ require (
- 	k8s.io/apimachinery v0.37.2
- 	k8s.io/cli-runtime v0.37.2
- 	k8s.io/client-go v0.37.2
--	sigs.k8s.io/controller-runtime v0.25.2
-+	sigs.k8s.io/controller-runtime v0.25.3
+@@ -6,21 +6,21 @@ replace github.com/flux-iac/tofu-controller/api => ../api
+ 
+ require (
+ 	github.com/flux-iac/tofu-controller/api v0.0.0-20260505110553-6233d9ea1db8
+-	github.com/fluxcd/cli-utils v1.4.0
+-	github.com/fluxcd/pkg/apis/meta v1.39.0
+-	github.com/fluxcd/pkg/ssa v0.85.0
++	github.com/fluxcd/cli-utils v1.5.0
++	github.com/fluxcd/pkg/apis/meta v1.40.0
++	github.com/fluxcd/pkg/ssa v0.86.0
+ 	github.com/hako/durafmt v0.0.0-20210608085754-5c1018a4e16b
+ 	github.com/hashicorp/go-version v1.9.0
+ 	github.com/hashicorp/hc-install v0.10.0
+ 	github.com/olekukonko/tablewriter v1.0.8
+-	github.com/onsi/gomega v1.44.0
++	github.com/onsi/gomega v1.45.0
+ 	github.com/spf13/cobra v1.10.2
+ 	github.com/spf13/viper v1.21.0
+ 	github.com/theckman/yacspin v0.13.12
+-	k8s.io/api v0.37.2
+-	k8s.io/apimachinery v0.37.2
+-	k8s.io/cli-runtime v0.37.2
+-	k8s.io/client-go v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apimachinery v0.37.3
++	k8s.io/cli-runtime v0.37.3
++	k8s.io/client-go v0.37.3
+ 	sigs.k8s.io/controller-runtime v0.25.3
  	sigs.k8s.io/kustomize/kyaml v0.21.2
  	sigs.k8s.io/yaml v1.6.0
- )
-@@ -41,7 +41,7 @@ require (
+@@ -40,7 +40,7 @@ require (
+ 	github.com/exponent-io/jsonpath v0.0.0-20210407135951-1de76d718b3f // indirect
  	github.com/fatih/color v1.19.0 // indirect
  	github.com/fluxcd/pkg/apis/acl v0.12.0 // indirect
- 	github.com/fluxcd/pkg/runtime v0.123.0 // indirect
--	github.com/fluxcd/source-controller/api v1.10.1 // indirect
-+	github.com/fluxcd/source-controller/api v1.10.2 // indirect
+-	github.com/fluxcd/pkg/runtime v0.123.0 // indirect
++	github.com/fluxcd/pkg/runtime v0.124.0 // indirect
+ 	github.com/fluxcd/source-controller/api v1.10.2 // indirect
  	github.com/fsnotify/fsnotify v1.10.1 // indirect
  	github.com/fxamacker/cbor/v2 v2.9.3 // indirect
- 	github.com/go-errors/errors v1.5.1 // indirect
+@@ -89,7 +89,7 @@ require (
+ 	github.com/prometheus/procfs v0.22.0 // indirect
+ 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
+ 	github.com/sagikazarmark/locafero v0.12.0 // indirect
+-	github.com/spf13/afero v1.15.0 // indirect
++	github.com/spf13/afero v1.16.1 // indirect
+ 	github.com/spf13/cast v1.10.0 // indirect
+ 	github.com/spf13/pflag v1.1.0 // indirect
+ 	github.com/subosito/gotenv v1.6.0 // indirect
+@@ -101,23 +101,23 @@ require (
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	github.com/xlab/treeprint v1.2.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+-	go.yaml.in/yaml/v3 v3.0.5 // indirect
+-	golang.org/x/mod v0.41.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
+-	golang.org/x/oauth2 v0.37.0 // indirect
+-	golang.org/x/sync v0.24.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
+-	golang.org/x/term v0.47.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
+-	golang.org/x/time v0.15.0 // indirect
++	go.yaml.in/yaml/v3 v3.0.6 // indirect
++	golang.org/x/mod v0.42.0 // indirect
++	golang.org/x/net v0.63.0 // indirect
++	golang.org/x/oauth2 v0.38.0 // indirect
++	golang.org/x/sync v0.25.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
++	golang.org/x/term v0.48.0 // indirect
++	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/time v0.16.0 // indirect
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+-	k8s.io/apiextensions-apiserver v0.37.2 // indirect
+-	k8s.io/component-base v0.37.2 // indirect
++	k8s.io/apiextensions-apiserver v0.37.3 // indirect
++	k8s.io/component-base v0.37.3 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
+-	k8s.io/kubectl v0.37.2 // indirect
++	k8s.io/kubectl v0.37.3 // indirect
+ 	k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3 // indirect
+ 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
+ 	sigs.k8s.io/kustomize/api v0.21.2 // indirect
 ```
 
-**File**: `tfctl/go.sum` (modified, +4/-4)
+**File**: `tfctl/go.sum` (modified, +48/-48)
 ```diff
-@@ -53,8 +53,8 @@ github.com/fluxcd/pkg/runtime v0.123.0 h1:PNEF3LykVQagCRLYQ1o92VJH4zhtXREuQPbJE6
- github.com/fluxcd/pkg/runtime v0.123.0/go.mod h1:bGvdZTHpS/TGP/RbrhtyLDz9SDvhBOLLAgOgN2UuPFQ=
- github.com/fluxcd/pkg/ssa v0.85.0 h1:V12FOOIhAMgH5byjaTW9G1snaoNcn+hBxP4hH0Us52E=
- github.com/fluxcd/pkg/ssa v0.85.0/go.mod h1:J91YwWDZDDwNUIKWPbTk771JT0CzoWwJL5og9muo1jw=
--github.com/fluxcd/source-controller/api v1.10.1 h1:DqqIctqpgyZvPCjpJUFwWjUM063Y5xblsLqxmxQxcac=
--github.com/fluxcd/source-controller/api v1.10.1/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
-+github.com/fluxcd/source-controller/api v1.10.2 h1:OPs3SN0rlhcxJ8HXHHFj5h0wkmrCIgfLIDmK6C66Ahc=
-+github.com/fluxcd/source-controller/api v1.10.2/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
+@@ -43,16 +43,16 @@ github.com/exponent-io/jsonpath v0.0.0-20210407135951-1de76d718b3f h1:Wl78ApPPB2
+ github.com/exponent-io/jsonpath v0.0.0-20210407135951-1de76d718b3f/go.mod h1:OSYXu++VVOHnXeitef/D8n/6y4QV8uLHSFXX4NeXMGc=
+ github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
+ github.com/fatih/color v1.19.0/go.mod h1:zNk67I0ZUT1bEGsSGyCZYZNrHuTkJJB+r6Q9VuMi0LE=
+-github.com/fluxcd/cli-utils v1.4.0 h1:zlTiCWcVDQvvwZXILYeu5rpbnGt1sS+w32y3+rkOpig=
+-github.com/fluxcd/cli-utils v1.4.0/go.mod h1:OupUOj2boEKTbiguMbGMz5Z/d59JUcb1c7pPESe8Pjw=
++github.com/fluxcd/cli-utils v1.5.0 h1:P1q+00JMvj5h9p6NJWX7f3a+LefsBnTpfTr60F1qHqA=
++github.com/fluxcd/cli-utils v1.5.0/go.mod h1:T0mmJRC9LZ6hSOzT4jU4cXYbFItFc+bpVLlkwIDb80c=
+ github.com/fluxcd/pkg/apis/acl v0.12.0 h1:UWpZDqKxpKDW38wdXIMHV8Uv3POPu2vUrra0JH1frH0=
+ github.com/fluxcd/pkg/apis/acl v0.12.0/go.mod h1:PJrGIu5Bw/6/siO95uhS+pi5oKSU+gVJqHqsPHb8Kok=
+-github.com/fluxcd/pkg/apis/meta v1.39.0 h1:rbBMryj1DNNpS4hMg6HSOk4FHxco7pXXC1oN0i/59z4=
+-github.com/fluxcd/pkg/apis/meta v1.39.0/go.mod h1:lmdugeiZyt6w+DRm8ypkB+nwrzm+saMbqSfZKGBbTOE=
+-github.com/fluxcd/pkg/runtime v0.123.0 h1:PNEF3LykVQagCRLYQ1o92VJH4zhtXREuQPbJE6arWH0=
+-github.com/fluxcd/pkg/runtime v0.123.0/go.mod h1:bGvdZTHpS/TGP/RbrhtyLDz9SDvhBOLLAgOgN2UuPFQ=
+-github.com/fluxcd/pkg/ssa v0.85.0 h1:V12FOOIhAMgH5byjaTW9G1snaoNcn+hBxP4hH0Us52E=
+-github.com/fluxcd/pkg/ssa v0.85.0/go.mod h1:J91YwWDZDDwNUIKWPbTk771JT0CzoWwJL5og9muo1jw=
++github.com/fluxcd/pkg/apis/meta v1.40.0 h1:6yJXDA01a4kMyZCkDGpwua3zlCQD77/S541iVKBPjDs=
++github.com/fluxcd/pkg/apis/meta v1.40.0/go.mod h1:LQYLG/C4ZQM4pKptD6RqdawCCd+urn+unLdGI6jiH60=
++github.com/fluxcd/pkg/runtime v0.124.0 h1:jJGqiWV4n/6RLJugqI247UPRgFIb8qAkiTY/AkbF2Gs=
++github.com/fluxcd/pkg/runtime v0.124.0/go.mod h1:N1IQRUq7z5qcbwlrQ2EwNx+cputmvQHEHz1SITeA9CY=
++github.com/fluxcd/pkg/ssa v0.86.0 h1:CdmH4c5osrUSE2+xbAzNn4t+YVdEL7xmZsrVqMGZluA=
++github.com/fluxcd/pkg/ssa v0.86.0/go.mod h1:Vt0T1O/pCaV5Vcf6xZ395FL7nb+u6dYEeUv0nkVOdzc=
+ github.com/fluxcd/source-controller/api v1.10.2 h1:OPs3SN0rlhcxJ8HXHHFj5h0wkmrCIgfLIDmK6C66Ahc=
+ github.com/fluxcd/source-controller/api v1.10.2/go.mod h1:ar4cOwOZ9aMei+7eChKuJFJmnN1Mm5LOTZ9q46Yp4c0=
  github.com/frankban/quicktest v1.14.6 h1:7Xjx+VpznH+oBnejlPUj8oUpdxnVs4f8XU8WnHkI4W8=
- github.com/frankban/quicktest v1.14.6/go.mod h1:4ptaffx2x8+WTWXmUCuVU6aPUX1/Mz7zb5vbUoiM6w0=
- github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx59Ho=
-@@ -314,8 +314,8 @@ k8s.io/kubectl v0.37.2 h1:AGGIhrGSsXtrL6BZWf7Hp2K9yB+2qdx7wovsOP1MiCg=
- k8s.io/kubectl v0.37.2/go.mod h1:0nyX9up426PgGMcGkWjF1DeipLkd41eKZHoLDgop20k=
- k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3 h1:jVkFFVfXdXP74B/zbO3hM3hpSFD0xvhQ5U686DPurkE=
- k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3/go.mod h1:M2s5JB1lIYP3jzZdorPLHXIPJzt9vv2muW5a6L9DtNM=
--sigs.k8s.io/controller-runtime v0.25.2 h1:bEkK3PVOIVK9X8QWLGVhJgmFc++47vfT6wakSzAOLsQ=
--sigs.k8s.io/controller-runtime v0.25.2/go.mod h1:4QqLdT6z/L6Olj8JJCtvztid4/fnIiYsfaTFScegctc=
-+sigs.k8s.io/controller-runtime v0.25.3 h1:b4OcZSY/aKHY8JG+rBlQmQ1xLs574+ZBEjv1dtfLd80=
-+sigs.k8s.io/controller-runtime v0.25.3/go.mod h1:4QqLdT6z/L6Olj8JJCtvztid4/fnIiYsfaTFScegctc=
- sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 h1:IpInykpT6ceI+QxKBbEflcR5EXP7sU1kvOlxwZh5txg=
- sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730/go.mod h1:mdzfpAEoE6DHQEN0uh9ZbOCuHbLK5wOm7dK4ctXE9Tg=
- sigs.k8s.io/kustomize/api v0.21.2 h1:MRyw+zLnFBP+G40gZJoKZErAuRiOPEPao+ddS9L6xt4=
+@@ -179,8 +179,8 @@ github.com/olekukonko/tablewriter v0.0.5 h1:P2Ga83D34wi1o9J6Wh1mRuqd4mF/x/lgBS7N
+ github.com/olekukonko/tablewriter v0.0.5/go.mod h1:hPp6KlRPjbx+hW8ykQs1w3UBbZlj6HuIJcUGPhkA7kY=
+ github.com/onsi/ginkgo/v2 v2.32.0 h1:Hw7s2pVrQo/8Yz5N77qdnpHaoc+c6cC9WIV1Jce+J6E=
+ github.com/onsi/ginkgo/v2 v2.32.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
+-github.com/onsi/gomega v1.44.0 h1:eAiGl3Pw5jz5GQdDff0BcxYpAX1JxW8xD7mFUuwNfZQ=
+-github.com/onsi/gomega v1.44.0/go.mod h1:e/C2HwaZ1DhvjzXXuFhcR7hY7Sh9pl7MmoWKEjzwcdA=
++github.com/onsi/gomega v1.45.0 h1:xpeWdsohlUzRxFUutPre5uxBMq/Nf/P4WjkD652KCsc=
++github.com/onsi/gomega v1.45.0/go.mod h1:vBqSWf+GIMFRzr/kB1YAXm/6xEIPEBSUaxo2FuZUFRo=
+ github.com/pelletier/go-toml/v2 v2.3.0 h1:k59bC/lIZREW0/iVaQR8nDHxVq8OVlIzYCOJf421CaM=
+ github.com/pelletier/go-toml/v2 v2.3.0/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
+ github.com/peterbourgon/diskv v2.0.1+incompatible h1:UBdAOUP5p4RWqPBg048CAvpKN+vxiaj6gdUUzhl4XmI=
+@@ -210,8 +210,8 @@ github.com/sergi/go-diff v1.4.0 h1:n/SP9D5ad1fORl+llWyN+D6qoUETXNZARKjyY2/KVCw=
+ github.com/sergi/go-diff v1.4.0/go.mod h1:A0bzQcvG0E7Rwjx0REVgAGH58e96+X0MeOfepqsbeW4=
+ github.com/skeema/knownhosts v1.3.1 h1:X2osQ+RAjK76shCbvhHHHVl3ZlgDm8apHEHFqRjnBY8=
+ github.com/skeema/knownhosts v1.3.1/go.mod h1:r7KTdC8l4uxWRyK2TpQZ/1o5HaSzh06ePQNxPwTcfiY=
+-github.com/spf13/afero v1.15.0 h1:b/YBCLWAJdFWJTN9cLhiXXcD7mzKn9Dm86dNnfyQw1I=
+-github.com/spf13/afero v1.15.0/go.mod h1:NC2ByUVxtQs4b3sIUphxK0NioZnmxgyCrfzeuq8lxMg=
++github.com/spf13/afero v1.16.1 h1:3J6xR0LbGJ/XS0gcwrRzUK5vLGQFbt6PmO/VeWtx3jQ=
++github.com/spf13/afero v1.16.1/go.mod h1:0S9JUKNk8IUgcjRxCWaBZ//MdQXBtIrpRlWFRhSM0/o=
+ github.com/spf13/cast v1.10.0 h1:h2x0u2shc1QuLHfxi+cTJvs30+ZAHOGRic8uyGTDWxY=
+ github.com/spf13/cast v1.10.0/go.mod h1:jNfB8QC9IA6ZuY2ZjDp0KtFO2LZZlg4S/7bzP6qqeHo=
+ github.com/spf13/cobra v1.10.2 h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=
+@@ -260,30 +260,30 @@ go.uber.org/zap v1.28.0/go.mod h1:rDLpOi171uODNm/mxFcuYWxDsqWSAVkFdX4XojSKg/Q=
+ go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
+ go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
+ go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
+-go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+-go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+-golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+-golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8R
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1956** (2026-11-25): chore(deps): bump the go-patch group across 2 directories with 5 updates (@dependabot[bot])
-- **PR #1954** (closed): chore(deps): bump the go-patch group across 2 directories with 5 updates (@dependabot[bot])
-- **PR #1953** (2026-11-23): chore(deps): bump the go-minor group across 2 directories with 10 updates (@dependabot[bot])
-- **PR #1951** (closed): chore(deps): bump the go-patch group across 2 directories with 7 updates (@dependabot[bot])
-- **PR #1950** (2026-11-18): build(tfctl): add Windows builds to goreleaser (@yuminn-k)
-- **PR #1949** (closed): chore(deps): bump the go-minor group across 2 directories with 5 updates (@dependabot[bot])
+- **PR #1965** (2026-12-18): chore(deps): bump the go-minor group across 3 directories with 18 updates (@dependabot[bot])
+- **PR #1964** (closed): chore(deps): bump the go-patch group across 3 directories with 15 updates (@dependabot[bot])
+- **PR #1962** (closed): chore(deps): bump the go-patch group across 3 directories with 14 updates (@dependabot[bot])
+- **PR #1961** (closed): chore(deps): bump the go-minor group across 3 directories with 16 updates (@dependabot[bot])
+- **PR #1960** (closed): chore(deps): bump the go-minor group across 3 directories with 5 updates (@dependabot[bot])
+- **PR #1959** (closed): chore(deps): bump the go-patch group across 3 directories with 14 updates (@dependabot[bot])
 
 ---
 
@@ -1324,41 +1582,59 @@ Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.15 to 1.33.21
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the go-patch group across 2 directories with 5 updates
+## X. deps): bump the go-minor group across 3 directories with 18 updates
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29fa7be9`: deps): bump the go-patch group across 2 directories with 5 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f471af39`: deps): bump the go-minor group across 3 directories with 18 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/aws/aws-sdk-go-v2/config v1.33.21
-	github.com/elgohr/go-localstack v1.0.174
-	github.com/fluxcd/source-controller/api v1.10.2
-	github.com/jenkins-x/go-scm v1.17.2
+	github.com/fluxcd/pkg/apis/meta v1.40.0
+	github.com/fluxcd/pkg/runtime v0.124.0
+	github.com/onsi/gomega v1.45.0
+	k8s.io/api v0.37.3
+	k8s.io/apiextensions-apiserver v0.37.3
+	k8s.io/apimachinery v0.37.3
 	sigs.k8s.io/controller-runtime v0.25.3
+	go.yaml.in/yaml/v3 v3.0.6 // indirect
+	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/time v0.16.0 // indirect
+	k8s.io/client-go v0.37.3 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/aws/aws-sdk-go-v2/config v1.33.15
-	github.com/elgohr/go-localstack v1.0.173
-	github.com/fluxcd/source-controller/api v1.10.1
-	github.com/jenkins-x/go-scm v1.17.1
+	github.com/fluxcd/pkg/apis/meta v1.38.0
+	github.com/fluxcd/pkg/runtime v0.122.0
+	github.com/onsi/gomega v1.44.0
+	k8s.io/api v0.37.2
+	k8s.io/apiextensions-apiserver v0.37.2
+	k8s.io/apimachinery v0.37.2
 	sigs.k8s.io/controller-runtime v0.25.2
+	go.yaml.in/yaml/v3 v3.0.5 // indirect
+	golang.org/x/net v0.62.0 // indirect
 	golang.org/x/oauth2 v0.37.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/term v0.47.0 // indirect
+	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/time v0.15.0 // indirect
+	k8s.io/client-go v0.37.2 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29fa7be9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f471af39` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

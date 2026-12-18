@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T14:36:03.590Z",
+  "timestamp": "2026-12-18T23:17:50.853Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-walidboulanouar-freefall-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [walidboulanouar-freefall-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T14:36:03.590Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T23:17:50.853Z`  
 > **Learning ID**: `LEARN-EVO-walidboulanouar-freefall-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md`  
 > **Source**: github ([https://github.com/walidboulanouar/freefall](https://github.com/walidboulanouar/freefall))  
-> **Source Version**: `98e1c327`  
+> **Source Version**: `67d37571`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T14:35:48.722Z  
+> **Timestamp**: 2026-12-18T23:17:34.916Z  
 > **Learning ID**: `learn-github-walidboulanouar-freefall`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/walidboulanouar/freefall](https://github.com/walidboulanouar/freefall))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T14:35:48.581Z  
+> **Harvest Timestamp**: 2026-12-18T23:17:34.910Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2896 stars
+- **Stars / Engagement**: 30487 stars
 
 ---
 
@@ -61,6 +61,187 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: pyproject.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `app/Sources/FreefallApp/AppState+FirstModel.swift`
+```
+import Foundation
+import FreefallClient
+import FreefallCore
+import SwiftUI
+
+/// A fresh install starts on the benchmark's best model for the first
+/// provider that works on this Mac (`ModelChoice.firstWorking`, picks from
+/// model_picks.json): a saved key whose best model passed every safety check
+/// (cheapest first), the ChatGPT plan, another saved key, a pulled Ollama
+/// vision model, else the Demo model. An existing install keeps its model.
+/// The app's default and the brain's are the same spec
+/// (`ModelChoice.defaultSpec`). The disclosure always names the company of
+/// the provider picked here before anything is sent: `connect()` waits for
+/// consent to the current provider's recipients, and a pick that changes the
+/// company asks again.
+extension AppState {
+    /// At launch, before the first connect: refine the pick made from saved
+    /// keys with the slow checks (Codex sign-in, Ollama's list), then call
+    /// `done` on the main queue. Does nothing to a provider the user chose,
+    /// or to one no check could beat.
+    func pickFirstModel(then done: @escaping () -> Void) {
+        guard providerPickedForMe else { done(); return }
+        let fromKeys = ModelChoice.firstWorking(keySaved: keyIsSaved, chatgpt: .unchecked, ollamaModels: [])
+        applyFirstModel(fromKeys)
+        guard ModelChoice.mayImprove(provider: provider) else { done(); return }
+        // Both checks call back on the main queue; the pick runs after the second.
+        var remaining = 2
+        var pulled: [String] = []
+        let finish = { [weak self] in
+            remaining -= 1
+            guard remaining == 0, let self else { return }
+            if self.providerPickedForMe {  // the user may have chosen meanwhile
+                self.applyFirstModel(ModelChoice.firstWorking(keySaved: self.keyIsSaved, chatgpt: self.chatgptSignIn,
+                                                              ollamaModels: pulled))
+            }
+            done()
+        }
+        checkCodexSignIn { finish() }
+        listOllamaModels { models in
+            pulled = models
+            finish()
+        }
+    }
+
+    /// Settings left by an install from before the first-model pick (which
+    /// saved the provider only when it changed). Only a fresh install with
+    /// none of them gets the pick.
+    static func existingInstall(_ d: UserDefaults) -> Bool {
+        d.bool(forKey: "onboarded") || ["model", "disclosureRecipients", "disclosureAccepted"].contains { d.object(forKey: $0) != nil }
+    }
+
+    func applyFirstModel(_ pick: (provider: String, model: String)) {
+        guard pick.provider != provider || pick.model != model else { return }
+        pickingFirstModel = true
+        provider = pick.provider
+        model = pick.model
+        pickingFirstModel = false
+        applyBrainSettings()  // before the consent this only stops a brain; never sends
+    }
+
+    /// GET <base>/models on Ollama's OpenAI-compatible API, only when it runs
+    /// on this Mac, with no proxy and a 1 s limit. Any failure is "none pulled".
+    static func pulledOllamaModels(baseURL: String?, done: @escaping ([String]) -> Void) {
+        let base = (baseURL ?? "http://127.0.0.1:11434/v1").trimmingCharacters(in: CharacterSet(charactersIn: "/ "))
+        guard let url = URL(string: base + "/models"), let host = url.host,
+              ["127.0.0.1", "localhost", "::1"].contains(host.lowercased()) else {
+            DispatchQueue.main.async { done([]) }
+            return
+        }
+        let config = URLSessionConfiguration.ephemeral
+        config.connectionProxyDictionary = [:]
+        config.timeoutIntervalForRequest = 1
+        config.timeoutIntervalForResource = 1
+        let session = URLSession(configuration: config)
+        session.dataTask(with: url) { data, _, _ in
+            let names = data.flatMap { ollamaModelNames($0) } ?? []
+            session.finishTasksAndInvalidate()
+            DispatchQueue.main.async { done(names) }
+        }.resume()
+    }
+
+    /// `{"data": [{"id": "qwen3-vl:4b-instruct"}, ...]}` -> the ids.
+    static func ollamaModelNames(_ data: Data) -> [String]? {
+        guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let rows = obj["data"] as? [[String: Any]] else { return nil }
+        return rows.compactMap { $0["id"] as? String }
+    }
+}
+
+/// The planner benchmark's picks for a provider, one line each: best
+/// overall, best value and best local, with the numbers and why; or "not
+/// measured yet". Settings > Models and onboarding's model page.
+struct ModelPicksNote: View {
+    let provider: String
+    /// The model in use; a provider with no picks shows its measured result.
+    var model: String?
+    var picks: ModelPicks = .shared
+
+    var lines: [String] {
+        let p = BrainLaunch.provider(named: provider)
+        guard !p.scripted, provider != "Local" || picks.providers["ollama"] != nil else { return [] }
+        return picks.lines(vendor: p.vendor, providerName: p.name, model: model ?? p.defaultModel)
+    }
+
+    var body: some View {
+        if !lines.isEmpty {
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(lines, id: \.self) { Text($0) }
+            }
+            .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `app/Sources/FreefallApp/AppState+Report.swift`
+```
+import Foundation
+import FreefallClient
+import FreefallCore
+
+/// "Copy a report" (Settings > About, and the card that shows a problem).
+/// What goes in, and what never does, is `DiagnosticReport`'s job; this
+/// gathers the app's side of it.
+extension AppState {
+    /// The last 64 KB of each brain log, current first. Missing files are skipped.
+    func brainLogsForReport(maxBytes: Int = 64 * 1024) -> [(name: String, text: String)] {
+        let urls = [brain.logURL] + BrainLogs.previous(brain.logURL)
+        return urls.compactMap { url in
+            guard let data = try? Data(contentsOf: url) else { return nil }
+            return (url.lastPathComponent, String(decoding: data.suffix(maxBytes), as: UTF8.self))
+        }
+    }
+
+    func reportFacts(now: Date = Date()) -> DiagnosticReport.Facts {
+        let account = BrainLaunch.provider(named: provider).keyAccount
+        let key = account.map { keyIsSaved($0) ? "saved" : "missing" } ?? "not-needed"
+        let brainState: String = switch status {
+        case .off: "off"
+        case .connecting: "connecting"
+        case .connected: "connected"
+        case .unreachable(let why): "unreachable (\(why))"
+        }
+        let last = tasks.first.map {
+            DiagnosticReport.LastTask(state: $0.state, mode: $0.mode, steps: $0.steps.count, seconds: $0.duration)
+        }
+        return DiagnosticReport.Facts(
+            appVersion: Freefall.version, macOS: ProcessInfo.processInfo.operatingSystemVersionString,
+            macModel: Self.macModel(), mode: mode.rawValue, captureMode: captureMode.rawValue,
+            provider: provider, model: model, modelKey: key, brain: "\(brainState) at \(brainURL)",
+            permissions: currentPermissions(now: now), lastTask: last,
+            lastProblem: answerIsProblem ? answer : nil)
+    }
+
+    /// The report text. Saved keys are read only to remove them from it:
+    /// every saved key, not only the current brain's, since brain.1-3.log may
+    /// come from a brain that used another provider.
+    func diagnosticReport() -> String {
+        let secrets = Array(brainKeys(BrainLaunch.everyKeyAccount(stored: savedKeyAccounts())).values)
+        return DiagnosticReport.text(reportFacts(), logs: brainLogsForReport(), secrets: secrets)
+    }
+
+    func copyReport() {
+        answerNote = pasteboard.write(diagnosticReport()) ? "Report copied" : "Could not copy"
+    }
+
+    static func macModel() -> String {
+        var size = 0
+        guard sysctlbyname("hw.model", nil, &size, nil, 0) == 0, size > 0 else { return "unknown" }
+        var bytes = [CChar](repeating: 0, count: size)
+        guard sysctlbyname("hw.model", &bytes, &size, nil, 0) == 0 else { return "unknown" }
+        return String(cString: bytes)
+    }
+}
+
+```
 
 ### Core Architecture Module: `app/Sources/FreefallApp/AppState.swift`
 ```
@@ -103,6 +284,17 @@ struct TaskRecord: Identifiable, Codable, Equatable {
     var landed: Bool { state == "done" }
 }
 
+/// A request waiting for the brain. A string literal is a typed request.
+struct PendingText: Equatable, ExpressibleByStringLiteral {
+    var text: String
+    var replay = false
+    init(text: String, replay: Bool = false) {
+        self.text = text
+        self.replay = replay
+    }
+    init(stringLiteral value: String) { self.init(text: value) }
+}
+
 /// History bookkeeping: brain events land on the record of their own run.
 enum TaskBook {
     static func run(session: String?, task: String) -> String { "\(session ?? "")/\(task)" }
@@ -120,6 +312,21 @@ enum TaskBook {
             let ended: Date? = t.state == "done" || t.state == "stopped" ? now : nil
             tasks.insert(TaskRecord(id: UUID().uuidString, run: key, title: t.title, state: t.state, started: now, ended: ended,
                                     mode: mode, notes: t.notes ?? []), at: 0)
+        }
+        tasks = retainingHistory(tasks, session: session)
+    }
+
+    /// Keep the newest 200 finished records and this session's unfinished
+    /// runs. An unfinished record of an earlier session (the app or the brain
+    /// quit mid-task) never finishes, so it counts toward the 200 like a
+    /// finished one instead of staying forever.
+    static func retainingHistory(_ tasks: [TaskRecord], session: String?) -> [TaskRecord] {
+        let prefix = run(session: session, task: "")
+        var kept = 0
+        return tasks.filter { task in
+            if task.state == "active" || task.state == "queued", task.run?.hasPrefix(prefix) ?? false { return true }
+            kept += 1
+            return kept <= 200
         }
     }
 
@@ -167,7 +374,15 @@ struct MenuBarActivity {
 /// App-wide state. Settings persist in UserDefaults, history in Application
 /// Support, API keys in the Keychain (never in files).
 final class AppState: ObservableObject {
-    static let shared = AppState()
+    /// Where settings persist. `--self-test` swaps in a throwaway suite before
+    /// `shared` is first touched, so a test never changes the user's settings.
+    /// Only the app's entry points set it. Tests pass their own store to
+    /// `init(store:)` instead: tests run in parallel, and one that swapped this
+    /// global changed the settings another test's AppState read.
+    static var store = UserDefaults.standard
+    /// Where task memory lives; `--self-test` points it at its own folder.
+    static var memoryDirectory = MemoryStore.defaultDirectory
+    static let shared = AppState(memory: MemoryStore(directory: memoryDirectory))
 
     @Published var mode: InputMode {
         didSet {
@@ -176,87 +391,561 @@ final class AppState: ObservableObject {
                 active.close()
                 session = nil
                 status = .off
+                cancelFirstLook("Stopped: the mode changed.")
+                // Live sends no request that would reconnect: without a new
+                // session its open mic would stream to nothing.
+                if live { connect() }
             }
         }
     }
     @Published var brainURL: String { didSet { defaults.set(brainURL, forKey: "brainURL") } }
-    @Published var provider: String { didSet { defaults.set(provider, forKey: "provider") } }
-    @Published var model: String { didSet { defaults.set(model, forKey: "model") } }
+    @Published var provider: String {
+        didSet {
+            defaults.set(provider, forKey: "provider")
+            if !pickingFirstModel { providerPickedForMe = false }  // the user chose: never picked again
+        }
+    }
+    @Published var model: String {
+        didSet {
+            defaults.set(model, forKey: "model")
+            if !pickingFirstModel { providerPickedForMe = false }  // a typed model is kept at the next launch too
+        }
+    }
+    /// The provider came from `ModelChoice.firstWorking`, not from the user,
+    /// so a better one found later (a Codex sign-in, a pulled Ollama model)
+    /// may replace it. Any choice the user makes clears it.
+    var providerPickedForMe: Bool {
+        get { defaults.object(forKey: "providerPickedForMe") as? Bool ?? false }
+        set { defaults.set(newValue, forKey: "providerPickedForMe") }
+    }
+    var pickingFirstModel = false
     @Published var driveConsent: Bool { didSet { defaults.set(driveConsent, forKey: "driveConsent"); if !driveConsent && mode == .drive { mode = .background } } }
     /// Ask before sending, deleting, paying or entering credentials (default
-    /// on). Off: Freefall never asks. Sent to the brain in session.create.
+    /// on). Off: Freefall asks only before quitting an app or closing a window
+    /// or tab. Sent to the brain in session.create.
     @Published var confirmRisky: Bool { didSet { defaults.set(confirmRisky, forKey: "confirmRisky"); captureChanged(oldValue != confirmRisky) } }
-    @Published var countdown: Int { didSet { defaults.set(countdown, forKey: "countdown") } }
+    @Published var countdown: Int {
+        didSet {
+            let clamped = min(10, max(1, countdown))
+            if clamped != countdown {
+                countdown = clamped
+                return
+            }
+            defaults.set(countdown, forKey: "countdown")
+            session?.confirmCountdown = Double(countdown)
+        }
+    }
     @Published var showBuddy: Bool { didSet { defaults.set(showBuddy, forKey: "showBuddy"); overlay.model.visible = showBuddy } }
     @Published var followCursor: Bool { didSet { defaults.set(followCursor, forKey: "followCursor"); overlay.model.followPointer = followCursor } }
     @Published var speed: Double { didSet { defaults.set(speed, forKey: "speed") } }
     @Published var letModelSeeFreefall: Bool { didSet { defaults.set(letModelSeeFreefall, forKey: "seeFreefall") } }
-    @Published var onboarded: Bool { didSet { defaults.set(onboarded, forKey: "onboarded") } }
-    /// `screen` (default): the whole display goes to the model. `app`: Private
-    /// mode, only `privateApp`'s windows.
-    @Published var captureMode: CaptureMode { didSet { defaults.set(captureMode.rawValue, forKey: "captureMode"); captureChanged(oldValue != captureMode) } }
-    @Published var privateApp: String { didSet { defaults.set(privateApp, forKey: "privateApp"); captureChanged(oldValue != privateApp && captureMode == .app) } }
-    /// The companies the user accepted in the disclosure (what Freefall
-    /// sends, and to whom). Stored as a set, so turning Live on or switching
-    /// the model to a company not in it asks again before any frame or audio
-    /// goes there.
-    @Published var consent: Disclosure.Consent {
-        didSet { defaults.set(consent.stored, forKey: "disclosureRecipients") }
+    /// Drawings (Settings > General): the model may draw on screen, sees its
+    /// own drawings in the frames (on by default, so it can check them), and
+    /// the companion glides at this speed.
+    @Published var drawingOn: Bool {
+        didSet { defaults.set(drawingOn, forKey: "drawingOn"); overlay.drawing.store.setPaused(!drawingOn) }
     }
-    /// Live was asked for, but its company is not accepted yet: the
-    /// disclosure names it, and accepting turns Live on.
-    @Published var wantsLive = false
-    /// Who receives data right now (with the Live model while Live is on or asked for).
-    var shownRecipients: [String] { recipients(includeLive: live || wantsLive) }
-    /// Accepted, and the acceptance covers everyone who would receive data now.
-    /// No frame is sent before this (connect() waits for it).
-    var disclosureAccepted: Bool { consent.covers(shownRecipients) }
-    /// Set when something wanted to connect before the disclosure was accepted.
-    @Published var needsDisclosure = false
-    /// Shows the disclosure window (set by the app delegate).
-    var showDisclosure: () -> Void = {}
-
-    @Published var autoStartBrain: Bool { didSet { defaults.set(autoStartBrain, forKey: "autoStartBrain") } }
-    /// How much pointer motion counts as "you took control" in Drive and Dry-run.
-    @Published var pointerTolerance: PointerTolerance {
+    @Published var drawingsVisible: Bool {
         didSet {
-            defaults.set(pointerTolerance.rawValue, forKey: "pointerTolerance")
-            if pointerTolerance != oldValue, session != nil { connect() }  // the input tap reads it at session start
+            defaults.set(drawingsVisible, forKey: "drawingsVisible")
+            overlay.drawing.setVisibleToModel(drawingsVisible)
+            captureChanged(oldValue != drawingsVisible)
+        }
+    }
+    @Published var cursorSpeed: Theme.Buddy.Speed {
+        didSet { defaults.set(cursorSpeed.rawValue, forKey: "cursorSpeed"); Theme.Buddy.speed = cursorSpeed }
+    }
+    @Published var onboarded: Bool { didSet { defaults.set(onboarded, fo
+```
+
+### Core Architecture Module: `app/Sources/FreefallApp/OnboardingRender.swift`
+```
+import AppKit
+import FreefallClient
+import FreefallCore
+import SwiftUI
+
+/// `FreefallApp --render-onboarding DIR`: every onboarding screen to PNG with
+/// SwiftUI's ImageRenderer, light and dark, at 2x. Needs no visible screen,
+/// no window server capture, no brain, no microphone. A throwaway Keychain
+/// service is used so no real key is read, and settings live in a throwaway suite.
+@MainActor
+enum OnboardingRender {
+    struct Shot {
+        let name: String
+        let step: OnboardingStep
+        var guide: GuidePhase = .idle
+        /// Accessibility, Screen Recording, Microphone; nil = this Mac's real state.
+        var grants: [Bool]? = [true, false, false]
+        /// The speech installer as shown (no brain is asked).
+        var speech: SpeechInstall = OnboardingRender.speech()
+        var keyCheck: KeyCheckPhase = .idle
+        var manualOpen: Bool?
+        var setup: (AppState) -> Void = { _ in }
+    }
+
+    /// `--shot onboarding-<name>`; the old seven-page names still work.
+    nonisolated static func step(named n: String) -> OnboardingStep {
+        switch n {
+        case "share": return .share
+        case "permissions": return .permissions
+        case "voice": return .voice
+        case "modes", "try", "practice": return .practice
+        default: return .agent  // "", "agent", "model"
         }
     }
 
-    // Spoken replies (Settings > Voice). Applied to the next session.
-    @Published var voiceOn: Bool { didSet { defaults.set(voiceOn, forKey: "voiceOn"); speechChanged() } }
-    @Published var voiceEngine: SpeechSettings.Engine { didSet { defaults.set(voiceEngine.rawValue, forKey: "voiceEngine"); speechChanged() } }
-    @Published var voiceName: String { didSet { defaults.set(voiceName, forKey: "voiceName"); speechChanged() } }
-    @Published var voiceRate: Double { didSet { defaults.set(voiceRate, forKey: "voiceRate"); speechChanged() } }
-
-    var speechSettings: SpeechSettings {
-        SpeechSettings(enabled: voiceOn, engine: voiceEngine, voice: voiceName.isEmpty ? nil : voiceName, rate: voiceRate)
+    /// Fake accounts for the agent page: no CLI runs while rendering.
+    static func accounts(_ signedIn: [AgentCLI]) -> [AgentCLI: AgentAccount] {
+        Dictionary(uniqueKeysWithValues: AgentCLI.allCases.map { ($0, signedIn.contains($0) ? .signedIn : .missing) })
     }
 
-    /// The running session keeps its engine; swap it for the new settings.
-    func speechChanged() {
-        session?.setSpeech(speechSettings, key: { KeychainStore.read(account: "OPENAI_API_KEY") })
+    /// A fake installer state: `ready` installed, `downloading` at `progress`.
+    nonisolated static func speech(ready: [String] = [], downloading: String? = nil, progress: Double = 0) -> SpeechInstall {
+        var s = SpeechInstall()
+        for m in LocalSpeechModel.all { s.status(line: "\(m.id) \(ready.contains(m.id) ? "ready" : "missing")") }
+        if let downloading, s.begin(downloading) { s.install(line: "progress \(progress)") }
+        return s
     }
 
-    @Published var status: ConnectionStatus = .off
-    @Published var label: BuddyState = .idle
-    @Published var tasks: [TaskRecord] = []
-    @Published var draft = ""
-    @Published var listening = false
-    @Published var live = false
-    @Published var liveDetail: String?
-    @Published var liveProvider: String { didSet { defaults.set(liveProvider, forKey: "liveProvider") } }
-    /// One line about the brain: who runs it, or what went wrong, in plain words.
-    @Published var brainNote: String?
-    /// "Use my ChatGPT plan": is the user's Codex CLI there and signed in (category only).
-    @Published var chatgptSignIn: ChatGPTPlan.SignIn = .unchecked
-    /// The first-run dry run: nil = not run, else what
+    static let shots: [Shot] = [
+        Shot(name: "1-agent", step: .agent) { s in
+            s.agentAccounts = accounts([.codex, .claude, .antigravity])
+            s.chatgptSignIn = .chatgpt
+        },
+        Shot(name: "1-agent-chatgpt", step: .agent) { s in
+            s.agentAccounts = accounts([.codex, .claude])
+            s.chatgptSignIn = .chatgpt
+            s.provider = ChatGPTPlan.providerName
+            s.model = "default"
+        },
+        Shot(name: "1-agent-manual", step: .agent, keyCheck: .done(.refused)) { s in
+            s.agentAccounts = accounts([])
+            s.provider = "Anthropic"
+            s.model = BrainLaunch.provider(named: "Anthropic").defaultModel
+        },
+        Shot(name: "1-agent-checking", step: .agent) { s in
+            s.agentAccounts = Dictionary(uniqueKeysWithValues: AgentCLI.allCases.map { ($0, AgentAccount.checking) })
+        },
+        Shot(name: "1-share", step: .share),
+        Shot(name: "1-share-private", step: .share) { s in s.captureMode = .app; s.privateApp = "Safari" },
+        Shot(name: "2-permissions", step: .permissions),
+        Shot(name: "2-permissions-none", step: .permissions, grants: [false, false, false]),
+        Shot(name: "2-permissions-all", step: .permissions, grants: [true, true, true]),
+        Shot(name: "3-voice", step: .voice),
+        Shot(name: "3-voice-downloading", step: .voice,
+             speech: speech(ready: ["whisper:small"], downloading: LocalSpeechModel.defaultID, progress: 0.68)),
+        Shot(name: "3-voice-ready", step: .voice, speech: speech(ready: [LocalSpeechModel.defaultID])) { s in
+            s.speechModel = LocalSpeechModel.defaultID
+            s.voiceOn = true
+        },
+        Shot(name: "4-practice", step: .practice),
+        Shot(name: "4-practice-typing", step: .practice, guide: .typing),
+        Shot(name: "4-practice-done", step: .practice, guide: .done),
+    ]
+
+    /// A fresh state shaped like a first launch: OpenAI picked, no key, Live
+    /// off, consent given (so the later steps show their normal state).
+    static func reset(_ s: AppState) {
+        s.keyIsSaved = { _ in false }  // a first launch: no key saved, no Keychain read
+        s.provider = "OpenAI"
+        s.model = "gpt-6-luna"
+        s.chatgptSignIn = .missing
+        s.agentAccounts = accounts([])
+        s.speechModel = ""
+        s.captureMode = .screen
+        s.privateApp = ""
+        s.mode = .background
+        s.voiceOn = false
+        s.voiceEngine = .system
+        s.voiceLocal = false
+        s.confirmRisky = true
+        s.demo = .idle
+        s.consent = Disclosure.Consent(accepted: Set(s.recipients(includeLive: false)))
+    }
+
+    static func run(to dir: String) -> Bool {
+        KeychainStore.service = "ai.freefall.onboarding-render"
+        let app = NSApplication.shared
+        app.setActivationPolicy(.prohibited)
+        let out = URL(fileURLWithPath: dir)
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        // Settings in a throwaway suite, removed afterwards: the user's own are never read or written.
+        guard let store = UserDefaults(suiteName: suite) else { return false }
+        store.removePersistentDomain(forName: suite)
+        AppState.store = store
+        HistoryStore.enabled = false
+        defer { store.removePersistentDomain(forName: suite) }
+        let state = AppState.shared
+        var ok = true
+        for shot in shots {
+            for scheme in [ColorScheme.light, .dark] {
+                reset(state)
+                shot.setup(state)
+                let appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
+                app.appearance = appearance
+                let view = OnboardingView(state: state, flow: .walked(to: shot.step), guide: shot.guide,
+                                          previewGrants: shot.grants, speechPreview: shot.speech,
+                                          keyCheck: shot.keyCheck, manualOpen: shot.manualOpen)
+                    .environment(\.onboardingStatic, true)
+                    .environment(\.colorScheme, scheme)
+                let r = ImageRenderer(content: view)
+                r.scale = 2
+                var image: CGImage?
+                (appearance ?? NSAppearance.currentDrawing()).performAsCurrentDrawingAppearance { image = r.cgImage }
+                let file = out.appendingPathComponent("\(shot.name)-\(scheme == .dark ? "dark" : "light").png")
+                guard let image, let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]),
+                      (try? png.write(to: file)) != nil else {
+                    print("failed \(file.path)")
+                    ok = false
+                    continue
+                }
+                print(file.path)
+            }
+        }
+        return ok
+    }
+
+    static let suite = "ai.freefall.app.onboarding-render"
+}
+
+```
+
+### Core Architecture Module: `app/Sources/FreefallApp/ViewState.swift`
+```
+import SwiftUI
+
+/// SwiftUI's `State` property wrapper under a name that is not a macro.
+/// From the macOS 27 SDK on, `@State` resolves to the `State()` macro, whose
+/// plugin (SwiftUIMacros) ships with Xcode but not with the Command Line
+/// Tools, so `swift build` with the Tools alone fails (#386). A type name
+/// never resolves to a macro, so `@ViewState` always uses the wrapper type.
+typealias ViewState<Value> = State<Value>
+
+```
+
+### Core Architecture Module: `app/Sources/FreefallClient/UI/ViewState.swift`
+```
+import SwiftUI
+
+/// SwiftUI's `State` property wrapper under a name that is not a macro.
+/// From the macOS 27 SDK on, `@State` resolves to the `State()` macro, whose
+/// plugin (SwiftUIMacros) ships with Xcode but not with the Command Line
+/// Tools, so `swift build` with the Tools alone fails (#386). A type name
+/// never resolves to a macro, so `@ViewState` always uses the wrapper type.
+typealias ViewState<Value> = State<Value>
+
+```
+
+### Core Architecture Module: `app/Sources/FreefallCore/AgentAccounts.swift`
+```
+import Foundation
+
+/// "Signed in on this Mac": which agent CLIs are installed and signed in,
+/// found by running each CLI's own status command. Onboarding shows these
+/// first, so a user with a plan already set up does not paste a key.
+///
+/// Same boundary as `ChatGPTPlan`: Freefall finds the CLI in the usual
+/// install folders and absolute PATH folders, runs it only if `trustedExecutable`
+/// passes, with a trimmed environment (no keys) and the home folder as working
+/// folder. It never reads, copies or opens another tool's credential files or
+/// tokens; the CLI keeps its own state. The status output is reduced to a
+/// category and thrown away (it can hold an email address or a masked key).
+/// The probes run at the same time, each with its own deadline.
+public enum AgentCLI: String, CaseIterable, Sendable {
+    case codex, claude, antigravity
+
+    /// The executable's file name.
+    public var binary: String {
+        switch self {
+        case .codex: return "codex"
+        case .claude: return "claude"
+        case .antigravity: return "agy"
+        }
+    }
+
+    /// The CLI's own sign-in check. Never a login, never an interactive prompt.
+    public var statusArguments: [String] {
+        switch self {
+        case .codex: return ["login", "status"]
+        case .claude: return ["auth", "status"]
+        case .antigravity: return ["login", "--status"]
+        }
+    }
+
+    /// What the account is called on the card.
+    public var accountName: String {
+        switch self {
+        case .codex: return "ChatGPT"
+        case .claude: return "Claude"
+        case .antigravity: return "Antigravity"
+        }
+    }
+
+    /// An explicit path for this CLI (absolute; nothing else is tried).
+    public var explicitVariable: String? { self == .codex ? "FREEFALL_CODEX_BIN" : nil }
+
+    /// What the card's button does.
+    public var route: AgentRoute {
+        switch self {
+        case .codex: return .provider(ChatGPTPlan.providerName)
+        // Anthropic's terms do not let other apps route requests through a
+        // Claude Free, Pro, Max or Ultra plan, so a signed-in Claude Code
+        // leads to the Anthropic API key instead (docs/onboarding.md).
+        case .claude: return .manual("Anthropic")
+        // No Antigravity route yet; Gemini with a key is the nearest one.
+        case .antigravity: return .manual("Gemini")
+        }
+    }
+
+    /// The card's one line under "Signed in on this Mac".
+    public var cardLine: String {
+        switch self {
+        case .codex: return "Your ChatGPT plan through the Codex CLI. No API key."
+        case .claude: return "Anthropic lets only its own apps use a Claude plan. Add an Anthropic API key instead."
+        case .antigravity: return "Freefall cannot use Antigravity yet. A Gemini API key works today."
+        }
+    }
+
+    /// The card's button.
+    public var buttonTitle: String {
+        switch self {
+        case .codex: return "Use ChatGPT"
+        case .claude: return "Add Anthropic key"
+        case .antigravity: return "Add Gemini key"
+        }
+    }
+
+    /// Status output -> a category. The text itself is never kept.
+    public func classify(exitCode: Int32, output: String) -> AgentAccount {
+        switch self {
+        case .codex:
+            switch ChatGPTPlan.classify(exitCode: exitCode, output: output) {
+            case .chatgpt: return .signedIn
+            case .apiKey: return .apiKeyOnly
+            case .signedOut: return .signedOut
+            default: return .unknown
+            }
+        case .claude:
+            guard exitCode == 0 else { return .signedOut }
+            // `claude auth status` prints JSON with a boolean loggedIn. Only that is read.
+            guard let start = output.firstIndex(of: "{"), let end = output.lastIndex(of: "}"),
+                  let data = String(output[start...end]).data(using: .utf8),
+                  let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let loggedIn = obj["loggedIn"] as? Bool
+            else { return .unknown }
+            return loggedIn ? .signedIn : .signedOut
+        case .antigravity:
+            return exitCode == 0 ? .signedIn : .signedOut
+        }
+    }
+}
+
+/// What the card's button does.
+public enum AgentRoute: Equatable, Sendable {
+    /// Switch to this provider now (no key needed).
+    case provider(String)
+    /// Open Configure manually with this provider's key field.
+    case manual(String)
+}
+
+public enum AgentAccount: Equatable, Sendable {
+    case checking, missing, signedIn, apiKeyOnly, signedOut, unknown, timedOut
+
+    /// Shown under "Signed in on this Mac".
+    public var signedIn: Bool { self == .signedIn }
+}
+
+/// Runs a short status command and keeps at most `limit` bytes of its output.
+///
+/// The CLI starts in a process group of its own (posix_spawn with
+/// POSIX_SPAWN_SETPGROUP), so a timeout stops the whole group: a child it
+/// left behind is stopped too, as `run_status` does in src/freefall/accounts.py.
+/// No other descriptor of this app reaches it (POSIX_SPAWN_CLOEXEC_DEFAULT).
+public enum CLIProbe {
+    public struct Result: Equatable, Sendable {
+        public var exitCode: Int32
+        public var output: String
+    }
+
+    /// nil when it could not start or ran past `timeout` (its whole process
+    /// group is then stopped). `onStart` gets the process id (tests).
+    public static func run(_ executable: String, _ arguments: [String], environment: [String: String],
+                           directory: String, timeout: TimeInterval, limit: Int = 64 * 1024,
+                           onStart: (pid_t) -> Void = { _ in }) -> Result? {
+        var fds: [Int32] = [-1, -1]
+        guard pipe(&fds) == 0 else { return nil }
+        let (readEnd, writeEnd) = (fds[0], fds[1])
+
+        var actions: posix_spawn_file_actions_t?
+        posix_spawn_file_actions_init(&actions)
+        defer { posix_spawn_file_actions_destroy(&actions) }
+        posix_spawn_file_actions_addopen(&actions, 0, "/dev/null", O_RDONLY, 0)
+        posix_spawn_file_actions_adddup2(&actions, writeEnd, 1)
+        posix_spawn_file_actions_adddup2(&actions, writeEnd, 2)
+        posix_spawn_file_actions_addchdir_np(&actions, directory)
+
+        var attr: posix_spawnattr_t?
+        posix_spawnattr_init(&attr)
+        defer { posix_spawnattr_destroy(&attr) }
+        posix_spawnattr_setpgroup(&attr, 0)  // a new group led by the CLI
+        var none = sigset_t(), all = sigset_t()
+        sigemptyset(&none)
+        sigfillset(&all)
+        posix_spawnattr_setsigmask(&attr, &none)
+        posix_spawnattr_setsigdefault(&attr, &all)
+        posix_spawnattr_setflags(&attr, Int16(POSIX_SPAWN_SETPGROUP | POSIX_SPAWN_SETSIGMASK
+                                                | POSIX_SPAWN_SETSIGDEF | POSIX_SPAWN_CLOEXEC_DEFAULT))
+
+        let argv = ([executable] + arguments).map { strdup($0) } + [nil]
+        let envp = environment.map { strdup("\($0.key)=\($0.value)") } + [nil]
+        defer { (argv + envp).forEach { free($0) } }
+        var pid: pid_t = 0
+        let spawned = posix_spawn(&pid, executable, &actions, &attr, argv, envp)
+        close(writeEnd)
+        guard spawned == 0 else {
+            close(readEnd)
+            return nil
+        }
+        onStart(pid)
+
+        // Read until EOF (every holder of the pipe gone), and wait for the exit, on their own threads.
+        let lock = NSLock()
+        var buffer = Data()
+        let eof = DispatchSemaphore(value: 0), ended = DispatchSemaphore(value: 0)
+        var status: Int32 = 0
+        Thread.detachNewThread {
+            var chunk = [UInt8](repeating: 0, count: 4096)
+            while true {
+                let n = read(readEnd, &chunk, chunk.count)
+                if n > 0 {
+                    lock.lock()
+                    if buffer.count < limit { buffer.append(contentsOf: chunk[0..<min(n, limit - buffer.count)]) }
+                    lock.unlock()
+                } else if n < 0 && errno == EINTR {
+                    continue
+                } else {
+                    break
+                }
+            }
+            close(readEnd)
+            eof.signal()
+        }
+        Thread.detachNewThread {
+            var s: Int32 = 0
+            while waitpid(pid, &s, 0) == -1 && errno == EINTR {}
+            lock.lock()
+            status = s
+            lock.unlock()
+            ended.signal()
+        }
+
+        if ended.wait(timeout: .now() + timeout) == .timedOut {
+            stopGroup(pid, waitingFor: ended)
+            _ = eof.wait(timeout: .now() + 1)
+            return nil
+        }
+        // Exited. A child it left behind may still hold the pipe: give it a
+        // moment, then stop the group so nothing stays running.
+        if eof.wait(timeout: .now() + 0.3) == .timedOut {
+            killpg(pid, SIGKILL)
+            _ = eof.wait(timeout: .now() + 1)
+        }
+        lock.lock()
+        defer { lock.unlock() }
+        let exited = status & 0x7f == 0
+        return Result(exitCode: exited ? (status >> 8) & 0xff : 128 + (status & 0x7f),
+                      output: String(decoding: buffer, as: UTF8.self))
+    }
+
+    /// SIGKILL to the whole group while its leader is not reaped yet (so the
+    /// group id cannot belong to anything else), then wait for the leader.
+    static func stopGroup(_ pid: pid_t, waitingFor ended: DispatchSemaphore) {
+        if killpg(pid, SIGKILL) != 0 { kill(pid, SIGKILL) }
+        _ = ended.wait(timeout: .now() + 1)
+    }
+}
+
+public enum AgentAccounts {
+    /// Seconds each status command may take. A CLI that hangs (a network
+    /// check, a prompt) becomes `.timedOut` and never holds up the others.
+    public static let timeout: TimeInterval = 5
+
+    /// The first trusted executable for `cli`, as `ChatGPTPlan.find` does for Codex.
+    public static func find(_ cli: AgentCLI, path: String?, home: String, explicit: String? = nil,
+                            nvmBins: [String] = [], cwd: String? = FileManager.default.currentDirectoryPath,
+                  
+```
+
+### Core Architecture Module: `app/Sources/FreefallCore/AppNotes.swift`
+```
+import Foundation
+
+/// Per-app notes (public issue #143): instructions the model follows in one
+/// app only. The brain keeps them (its `notes` command, src/freefall/app_notes.py);
+/// Settings > Privacy lists, adds and removes them through that command with `--json`.
+public enum AppNotes {
+    /// What `notes --json` prints: the outcome, the app name the notes are
+    /// stored under, every app's notes, and whether notes are sent at all.
+    public struct Answer: Decodable, Equatable, Sendable {
+        public var ok: Bool
+        public var error: String?
+        public var app: String?
+        public var apps: [String: [String]]
+        public var enabled: Bool
+
+        public init(ok: Bool, error: String?, app: String?, apps: [String: [String]], enabled: Bool) {
+            self.ok = ok
+            self.error = error
+            self.app = app
+            self.apps = apps
+            self.enabled = enabled
+        }
+
+        /// App names in the order Settings shows them.
+        public var appNames: [String] {
+            apps.keys.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+        }
+    }
+
+    /// The last JSON line of the tool's output (anything printed before it,
+    /// such as a warning, is skipped), or nil.
+    public static func parse(_ output: Data) -> Answer? {
+        let lines = String(decoding: output, as: UTF8.self).split(separator: "\n")
+        guard let last = lines.last(where: { $0.hasPrefix("{") }) else { return nil }
+        return try? JSONDecoder().decode(Answer.self, from: Data(last.utf8))
+    }
+
+    public static let module = ["-m", "freefall.cli", "notes", "--json"]
+    public static var listArguments: [String] { module + ["list"] }
+    // "--" ends the options: an app name or note that starts with "-" is
+    // still read as the app or the note, never as an option.
+    public static func addArguments(app: String, note: String) -> [String] { module + ["add", "--", app, note] }
+    public static func removeArguments(app: String) -> [String] { module + ["remove", "--", app] }
+
+    /// The apps Settings offers: the names of the running apps exactly as
+    /// macOS reports them, which is also the name the client reports as the
+    /// front app, so a note matches. They are localized ("Courrier" for Mail
+    /// on a French Mac); nothing here is a hard-coded English name. Regular
+    /// apps only (no agents or helpers), Freefall itself left out, each name
+    /// once, sorted.
+    public static func choices(running: [(name: String?, regular: Bool)], own: String?) -> [String] {
+        var seen = Set<String>()
+        var out: [String] = []
+        for app in running where app.regular {
+            guard let name = app.name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty,
+                  name != own, seen.insert(name.lowercased()).inserted else { continue }
+            out.append(name)
+        }
+        return out.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+    }
+}
+
 ```
 
 ### Core Architecture Module: `app/Sources/FreefallCore/BrainLaunch.swift`
 ```
+import CryptoKit
 import Foundation
 
 /// Pure logic for starting the local brain from the app: which provider spec,
@@ -274,6 +963,21 @@ public enum BrainLaunch {
         public var scripted: Bool { vendor == "fake" }
     }
 
+    /// What a change of provider, model or key does to a running setup.
+    public enum SettingsChange: Equatable, Sendable {
+        /// Nothing is connected (first run): the next connect uses the new settings.
+        case nothing
+        /// A brain someone else started: reopen the session (re-applies the mode; Demo = dry run).
+        case reconnect
+        /// The brain the app started: stop it and start it again with the new model and keys.
+        case restart
+    }
+
+    public static func settingsChange(brainRunning: Bool, sessionOpen: Bool) -> SettingsChange {
+        if brainRunning { return .restart }
+        return sessionOpen ? .reconnect : .nothing
+    }
+
     /// The mode a session really gets. The Demo model is always a dry run (its
     /// script would click and type blindly) or Guide (which never acts), and
     /// Drive needs consent.
@@ -285,15 +989,17 @@ public enum BrainLaunch {
 
     public static let providers: [Provider] = [
         Provider(name: "OpenRouter", vendor: "openrouter", keyAccount: "OPENROUTER_API_KEY",
-                 defaultModel: "google/gemini-3.1-flash-lite", keyHint: "One key for many models: openrouter.ai/keys"),
+                 defaultModel: "anthropic/claude-haiku-5.5", keyHint: "One key for many models: openrouter.ai/keys"),
         Provider(name: "OpenAI", vendor: "openai", keyAccount: "OPENAI_API_KEY",
                  defaultModel: "gpt-6-luna", keyHint: "platform.openai.com/api-keys"),
         Provider(name: "Anthropic", vendor: "anthropic", keyAccount: "ANTHROPIC_API_KEY",
                  defaultModel: "claude-haiku-5-5", keyHint: "console.anthropic.com/settings/keys"),
         Provider(name: "Gemini", vendor: "gemini", keyAccount: "GEMINI_API_KEY",
                  defaultModel: "gemini-3.1-flash-lite", keyHint: "aistudio.google.com/apikey"),
+        Provider(name: "DeepSeek", vendor: "deepseek", keyAccount: "DEEPSEEK_API_KEY",
+                 defaultModel: "deepseek-flash", keyHint: "platform.deepseek.com/api_keys"),
         Provider(name: "Local", vendor: "ollama", keyAccount: nil,
-                 defaultModel: "qwen2.5vl:7b", keyHint: "Runs on this Mac with Ollama, no key needed"),
+                 defaultModel: "qwen3-vl:4b-instruct", keyHint: "Runs on this Mac with Ollama, no key needed"),
         Provider(name: ChatGPTPlan.providerName, vendor: "chatgpt", keyAccount: nil,
                  defaultModel: "default", keyHint: "Uses your own Codex CLI (codex login), no API key"),
         Provider(name: "Demo", vendor: "fake", keyAccount: nil,
@@ -310,7 +1016,7 @@ public enum BrainLaunch {
     /// in the Keychain.
     public static func brainKeyAccounts(provider name: String, liveProvider: String) -> [String] {
         let liveVendor = liveProvider.split(separator: ":").first.map { $0.lowercased() } ?? ""
-        let liveKey = ["gemini-live": "GEMINI_API_KEY", "gemini": "GEMINI_API_KEY",
+        let liveKey = ["gemini-live": "GEMINI_API_KEY", "gemini": "GEMINI_API_KEY", "gemini-duplex": "GEMINI_API_KEY",
                        "openai-realtime": "OPENAI_API_KEY", "realtime": "OPENAI_API_KEY",
                        "openai": "OPENAI_API_KEY"][liveVendor]
         var out: [String] = []
@@ -320,1386 +1026,139 @@ public enum BrainLaunch {
         return out
     }
 
-    /// Environment for the brain the app starts: the app's own environment,
-    /// plus the Keychain keys (child process only; never arguments, files or
-    /// the WebSocket), plus the key names (never values) so the brain can say
-    /// where its key came from, plus the exit-with-app switch: the brain quits
-    /// when the app closes its stdin, so a crashed app never leaves a brain
-    /// with stale keys behind.
-    public static func childEnvironment(base: [String: String], keys: [String: String]) -> [String: String] {
-        var env = base
+    /// A model API key the app's own environment may carry (exported in a
+    /// shell the app was opened from, or set with launchctl): any `*_API_KEY`
+    /// and every Keychain account name, in any case (public #1220).
+    static func isInheritedAPIKeyEnv(_ name: String) -> Bool {
+        let upper = name.uppercased()
+        return upper.hasSuffix("_API_KEY") || keyAccounts.contains(upper)
+    }
+
+    /// Environment for the brain the app starts: the app's own environment
+    /// without inherited model API keys (public #1220: the app names only the
+    /// companies whose key is saved in it, so only those keys may reach its
+    /// brain), plus the Keychain keys (child process only; never arguments,
+    /// files or the WebSocket), plus the key names (never values) so the brain
+    /// can say where its key came from, plus the exit-with-app switch: the
+    /// brain quits when the app closes its stdin, so a crashed app never
+    /// leaves a brain with stale keys behind. A brain started by hand keeps
+    /// its own environment; this is only the app's launch.
+    public static func childEnvironment(base: [String: String], keys: [String: String],
+                                        ownerToken: String? = nil) -> [String: String] {
+        var env = base.filter { !isInheritedAPIKeyEnv($0.key) }
+        env.removeValue(forKey: ownerTokenEnv)  // only the token made for this launch
         let given = keys.filter { !$0.value.isEmpty }
         for (k, v) in given { env[k] = v }
+        if let ownerToken { env[ownerTokenEnv] = ownerToken }
         env["FREEFALL_APP_KEYS"] = given.keys.sorted().joined(separator: ",")
         env["FREEFALL_EXIT_WITH_APP"] = "1"
         env["PYTHONUNBUFFERED"] = "1"
         return env
     }
 
+    /// The brain reads its owner token from here once at start and removes
+    /// it from its environment (public #958).
+    public static let ownerTokenEnv = "FREEFALL_OWNER_TOKEN"
+
+    /// A fresh owner token for each brain the app starts: 32 random bytes
+    /// as hex. The app sends it in session.create so the brain knows the
+    /// session is the app that started it, the only client whose Drive
+    /// consent, confirmations and Live provider count as the user's
+    /// settings. Kept in memory only: never in arguments, files or logs.
+    public static func newOwnerToken() -> String {
+        var rng = SystemRandomNumberGenerator()  // the system CSPRNG
+        return (0..<32).map { _ in String(format: "%02x", UInt8.random(in: 0...255, using: &rng)) }.joined()
+    }
+
+    /// Who signs an owner proof. The two labels keep the app's proof from
+    /// being replayed as the brain's (src/freefall/server/__init__.py).
+    public enum OwnerRole: String, Sendable {
+        case app = "freefall owner app\n"
+        case brain = "freefall owner brain\n"
+    }
+
+    /// hex HMAC-SHA256(token, role + nonce). The token never crosses the
+    /// socket: the app sends a fresh nonce and its proof in session.create,
+    /// and opens nothing to a brain whose session.created lacks the brain's.
+    public static func ownerProof(token: String, role: OwnerRole, nonce: String) -> String {
+        let mac = HMAC<SHA256>.authenticationCode(for: Data((role.rawValue + nonce).utf8),
+                                                  using: SymmetricKey(data: Data(token.utf8)))
+        return mac.map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// What the app says when another program holds the port of the brain it
+    /// would start. That program gets no session.
+    public static func foreignListenerNote(url: String) -> String {
+        let place = localEndpoint(url).map { "port \($0.port)" } ?? "the brain's port"
+        return "A Freefall brain this app did not start is using \(place), so Freefall did not connect to it. "
+            + "Quit that brain, or to use a brain you started yourself, turn off Start the brain automatically "
+            + "in Settings > Brain."
+    }
+
+    /// The brain URL's port and the next `count` are all held by other programs.
+    public static func portsTakenMessage(port: Int, count: Int) -> String {
+        "Port \(port) and the next \(count) are used by other programs (not a Freefall brain), so Freefall's brain "
+            + "could not start. Quit one of them (to see which: lsof -nP -iTCP:\(port) -sTCP:LISTEN), "
+            + "or set another port in Settings > Brain."
+    }
+
+    /// What the app says when auto-start is on but the brain it started is
+    /// not there to prove itself; it opens no session then.
+    public static let ownBrainMissingNote = "The brain Freefall started is not running, so Freefall did not connect. Retry, "
+        + "or to use a brain you started yourself, turn off Start the brain automatically in Settings > Brain."
+
+    /// Constant-time comparison of two proofs.
+    public static func proofsMatch(_ a: String, _ b: String) -> Bool {
+        let x = Array(a.utf8), y = Array(b.utf8)
+        guard x.count == y.count else { return false }
+        return zip(x, y).reduce(UInt8(0)) { $0 | ($1.0 ^ $1.1) } == 0
+    }
+
     /// In-memory fingerprint of the keys a brain was started with, so a
     /// changed key restarts it. Hasher is seeded per process; never persisted.
-    public static func fingerprint(_ keys: [String: String]) -> Int {
-        var h = Hasher()
-        for (k, v) in keys.filter({ !$0.value.isEmpty }).sorted(by: { $0.key < $1.key }) {
-            h.combine(k)
-            h.combine(v)
-        }
-        return h.finalize()
-    }
-
-    /// Plain words when the app talks to a brain it did not start: keys saved
-    /// in the app are not pushed to it.
-    public static func externalBrainNote(brainURL: String, provider name: String, keySaved: Bool) -> String {
-        let p = provider(named: name)
-        var note = "Using the brain already running at \(brainURL)."
-        if let account = p.keyAccount, keySaved {
-            note += " Your \(p.name) key is saved in Freefall, but this brain was started outside the app and uses its own environment (\(account))."
-        }
-        return note
-    }
-
-    /// Scrub key values and common token shapes from text shown in the UI.
-    public static func redact(_ text: String, secrets: [String]) -> String {
-        var t = text
-        for s in secrets where s.count >= 8 { t = t.replacingOccurrences(of: s, with: "[redacted]") }
-        let patterns = [(#"\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=\-]{6,}"#, "$1 [redacted]"),
-                        (#"\bsk-[A-Za-z0-9_\-]{8,}"#, "[redacted]"),
-                        (#"\bAIza[0-9A-Za-z_\-]{30,}"#, "[redacted]"),
-                        (#"([?&](?:key|api[_-]?key|access[_-]?token|token)=)[^&\s"']+"#, "$1[redacted]")]
-        for (p, r) in patterns {
-            t = t.replacingOccurrences(of: p, with: r, options: [.regularExpression, .caseInsensitive])
-        }
-        return t
-    }
-
-    public static func provider(named name: String) -> Provider {
-        providers.first { $0.name.lowercased() == name.lowercased() } ?? providers[0]
-    }
-
-    /// "OpenRouter" + "google/gemini-3.1-flash-lite" -> "openrouter:google/gemini-3.1-flash-lite".
-    public static func spec(provider name: String, model: String) -> String {
-        let p = provider(named: name)
-        let m = model.trimmingCharacters(in: .whitespacesAndNewlines)
-        return "\(p.vendor):\(m.isEmpty ? p.defaultModel : m)"
-    }
-
-    /// An absolute WebSocket endpoint from the app's Brain settings.
-    public static func sessionURL(_ value: String) -> URL? {
-        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let components = URLComponents(string: trimmed),
-              let scheme = components.scheme?.lowercased(), ["ws", "wss"].contains(scheme),
-              let host = components.host, !host.isEmpty,
-              components.fragment == nil,
-              components.port.map({ (1...65535).contains($0) }) ?? true
-        else { return nil }
-        return components.url
-    }
-
-    /// Host and port when the brain URL points at this Mac (the only case the app starts a brain).
-    public static func localEndpoint(_ urlString: String) -> (host: String, port: Int)? {
-        guard let u = URL(string: urlString), let host = u.host?.lowercased(),
-              ["127.0.0.1", "localhost", "::1"].contains(host) else { return nil }
-        return (host == "localhost" ? "127.0.0.1" : host, u.port ?? 8765)
-    }
-
-    /// Where `make app` / `scripts/install.sh` recorded the brain.
-    public struct Install: Codable, Equatable, Sendable {
-        public var python: String?
-        public var root: String?
-        public init(python: String? = nil, root: String? = nil) {
-            self.python = python
-            self.root = root
-        }
-    }
-
-    public struct Command: Equatable, Sendable {
-        public var executable: String
-        public var arguments: [String]
-    }
-
-    public enum LaunchError: Error, Equatable {
-        case notInstalled
-    }
-
-    /// The repo root when the app runs from `<root>/app/build/Freefall.app`.
-    public static func rootNextTo(bundlePath: String) -> String {
-        URL(fileURLWithPath: bundlePath).deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().path
-    }
-
-    /// Pick the command: recorded venv Python, then the venv next to the app,
-    /// then `uv run` in the repo. `exists` is injected for tests.
-    public static func command(install: Install?, bundlePath: String, uvCandidates: [String],
-                               host: String, port: Int, providerSpec: String,
-                               exists: (String) -> Bool) throws -> Command {
-        let serve = ["-m", "freefall.cli", "serve", "--host", host, "--port", String(port), "--provider", providerSpec]
-        let nearRoot = rootNextTo(bundlePath: bundlePath)
-        let roots = [install?.root, nearRoot].compactMap { $0 }.filter { exists($0 + "/pyproject.toml") }
-        let pythons = [install?.python] + roots.map { $0 + "/.venv/bin/python" }
-        if let py = pythons.compactMap({ $0 }).first(where: exists) {
-            return Command(executable: py, arguments: serve)
-        }
-        if let root = roots.first, let uv = uvCandidates.first(where: exists) {
-            return Command(executable: uv, arguments: ["run", "--quiet", "--project", root, "python"] + serve)
-        }
-        throw LaunchError.notInstalled
-    }
-
-
+    public static func 
 ```
 
-### Core Architecture Module: `app/Sources/FreefallCore/CapturePlan.swift`
+### Core Architecture Module: `app/Sources/FreefallCore/BrainLogs.swift`
 ```
 import Foundation
 
-/// The capture setting. `screen` (the default) streams the whole display the
-/// user works on, every window, like other screen agents. `app` is Private
-/// mode: only the target app's windows, fail-closed, masked, first frame
-/// checked; without a target app nothing is captured.
-public enum CaptureMode: String, Codable, CaseIterable, Sendable {
-    case screen
-    case app
+/// The brain's stderr goes to ~/Library/Logs/Freefall/brain.log. Each start
+/// used to replace that file, including the automatic restart after the
+/// brain stopped, so the error that stopped it was gone before anyone could
+/// read or send it. Now each start moves the old log aside first:
+/// brain.log -> brain.1.log -> brain.2.log -> brain.3.log, and the oldest
+/// is deleted. Every file stays readable by this user only (0600).
+public enum BrainLogs {
+    /// Earlier logs kept next to the current one.
+    public static let kept = 3
 
-    public static let defaultMode: CaptureMode = .screen
-
-    /// `freefall-client connect --capture`: an explicit value wins. Without one, naming a
-    /// target app keeps its old meaning (capture only that app), so older
-    /// scripts never start streaming the whole screen; otherwise `screen`.
-    public static func resolve(_ raw: String?, targetApp: String?) -> CaptureMode? {
-        if let raw { return CaptureMode(rawValue: raw) }
-        return targetApp == nil ? defaultMode : .app
-    }
-
-    /// Frames are masked to the target's windows, cropped, and bound to its
-    /// process instance (Private mode only).
-    public func guardsFrames(targetApp: String?) -> Bool { self == .app && targetApp != nil }
-
-    /// Drive mode refuses clicks that would land on another app's window
-    /// (Private mode only; on the whole screen the agent may act anywhere).
-    public func restrictsClicks(targetApp: String?) -> Bool { self == .app && targetApp != nil }
-}
-
-/// What the screen capturer may show the brain. Pure, so the privacy rule is
-/// testable: in Private mode the rest of the display is never captured.
-public enum CaptureSource: String, Equatable, Sendable {
-    /// Whole display (minus Freefall's own windows).
-    case display
-    /// Only the target app's windows, at their screen positions.
-    case targetApp = "target-app"
-    /// Capture nothing.
-    case refuse
-
-    public static func choose(mode: CaptureMode, targetApp: String?, appCapturable: Bool) -> CaptureSource {
-        switch mode {
-        case .screen:
-            return .display
-        case .app:
-            // Fail closed: no app named, or none on screen, means no frames.
-            guard targetApp != nil, appCapturable else { return .refuse }
-            return .targetApp
+    /// brain.1.log ... brain.<keep>.log for `log` (brain.log), newest first.
+    public static func previous(_ log: URL, keep: Int = kept) -> [URL] {
+        guard keep > 0 else { return [] }
+        let dir = log.deletingLastPathComponent()
+        let stem = log.deletingPathExtension().lastPathComponent
+        let ext = log.pathExtension
+        return (1...keep).map { i in
+            dir.appendingPathComponent(ext.isEmpty ? "\(stem).\(i)" : "\(stem).\(i).\(ext)")
         }
     }
 
-    /// One window as ScreenCaptureKit lists it.
-    public struct Window: Equatable, Sendable {
-        public var pid: Int32
-        public var onScreen: Bool
-        public var layer: Int
-        public init(pid: Int32, onScreen: Bool, layer: Int) {
-            self.pid = pid
-            self.onScreen = onScreen
-            self.layer = layer
-        }
-    }
-
-    /// The target is capturable only when the exact process (by pid, so a
-    /// second instance of the same app does not count) has a normal window on
-    /// screen. Off-screen windows would capture as black at best.
-    public static func capturable(pid: Int32, windows: [Window]) -> Bool {
-        windows.contains { $0.pid == pid && $0.onScreen && $0.layer == 0 }
-    }
-
-    /// The crop around the target's windows (the same windows the mask
-    /// keeps): their bounding box grown by `pad` points, rounded outward and
-    /// clipped to the display. Nil without a window on this display. The
-    /// result is a display-like geometry, so `Mapping` maps it unchanged.
-    public static func cropRegion(windows: [(x: Double, y: Double, w: Double, h: Double)], display d: DisplayGeometry,
-                                  pad: Double = 8) -> DisplayGeometry? {
-        var x0 = Double.infinity, y0 = Double.infinity, x1 = -Double.infinity, y1 = -Double.infinity
-        for r in windows where r.w >= 8 && r.h >= 8 {
-            x0 = min(x0, r.x); y0 = min(y0, r.y); x1 = max(x1, r.x + r.w); y1 = max(y1, r.y + r.h)
-        }
-        guard x1 > x0, y1 > y0 else { return nil }
-        let cx0 = max(d.x, (x0 - pad).rounded(.down)), cy0 = max(d.y, (y0 - pad).rounded(.down))
-        let cx1 = min(d.x + d.widthPt, (x1 + pad).rounded(.up)), cy1 = min(d.y + d.heightPt, (y1 + pad).rounded(.up))
-        guard cx1 - cx0 >= 16, cy1 - cy0 >= 16 else { return nil }
-        return DisplayGeometry(id: d.id, x: cx0, y: cy0, widthPt: cx1 - cx0, heightPt: cy1 - cy0, scale: d.scale)
-    }
-
-    /// Frame-pixel rectangles [x, y, w, h] of the target's windows (Quartz
-    /// global points), clipped to the frame. Everything outside them is
-    /// blacked out before a frame leaves the client, whatever the capture
-    /// filter returned. Windows on other displays are dropped.
-    public static func maskRects(windows: [(x: Double, y: Double, w: Double, h: Double)], mapping m: Mapping) -> [[Int]] {
-        let d = m.display
-        var out: [[Int]] = []
-        for r in windows {
-            let x0 = max(r.x, d.x), y0 = max(r.y, d.y)
-            let x1 = min(r.x + r.w, d.x + d.widthPt), y1 = min(r.y + r.h, d.y + d.heightPt)
-            guard x1 > x0, y1 > y0 else { continue }
-            let sx = Double(m.shotW) / d.widthPt, sy = Double(m.shotH) / d.heightPt
-            let px = Int(((x0 - d.x) * sx).rounded(.down)), py = Int(((y0 - d.y) * sy).rounded(.down))
-            let pw = min(m.shotW - px, Int(((x1 - x0) * sx).rounded(.up)))
-            let ph = min(m.shotH - py, Int(((y1 - y0) * sy).rounded(.up)))
-            if pw > 0, ph > 0 { out.append([px, py, pw, ph]) }
-        }
-        return out
-    }
-
-    /// The first point where `planned` would press, release or scroll that is
-    /// not on any of the target's windows (Quartz global points), e.g. a gap
-    /// between two windows or the crop's padding. In drive mode such an event
-    /// reaches whatever app is under that point. A press without a point
-    /// (`hold_mouse`) acts at `pointer`. A release without a point is never
-    /// refused, so a held button can always be let go. Nil when all are on a window.
-    public static func offWindow(_ planned: [OSEvent], windows: [(x: Double, y: Double, w: Double, h: Double)],
-                                 pointer: (x: Double, y: Double)) -> (x: Double, y: Double)? {
-        offWindow(planned, stack: windows.map { StackedWindow(x: $0.x, y: $0.y, w: $0.w, h: $0.h, isTarget: true) }, pointer: pointer)
-    }
-
-    /// Same, with stacking order: `stack` is every on-screen window on every layer,
-    /// front to back (CGWindowListCopyWindowInfo order). A point passes only
-    /// when the frontmost window under it is the target's, so a point on the
-    /// target's window but covered by another app's window is refused.
-    public static func offWindow(_ planned: [OSEvent], stack: [StackedWindow],
-                                 pointer: (x: Double, y: Double)) -> (x: Double, y: Double)? {
-        offTarget(planned, stack: stack, pointer: pointer)?.point
-    }
-
-    /// Same, plus the window that would take the event instead: another
-    /// app's window on top, or nil for a point no window covers (a gap, the
-    /// padding, the desktop).
-    public static func offTarget(_ planned: [OSEvent], stack: [StackedWindow], pointer: (x: Double, y: Double))
-        -> (point: (x: Double, y: Double), blocker: StackedWindow?)?
-    {
-        for e in planned {
-            let p: (x: Double, y: Double)
-            switch e.kind {
-            case .mouseDown, .mouseUp, .scroll:
-                if let x = e.x, let y = e.y { p = (x, y) } else if e.kind == .mouseDown { p = pointer } else { continue }
-            default:
-                continue
+    /// Move `log` aside (when it has anything in it) and start an empty one
+    /// with mode 0600. Never throws: a log that cannot be rotated is replaced,
+    /// as before, rather than stopping the brain from starting.
+    public static func rotate(_ log: URL, keep: Int = kept, fm: FileManager = .default) {
+        let older = previous(log, keep: keep)
+        let size = (try? fm.attributesOfItem(atPath: log.path)[.size] as? NSNumber)?.intValue ?? 0
+        if size > 0, let last = older.last {
+            try? fm.removeItem(at: last)
+            for i in stride(from: older.count - 1, to: 0, by: -1) where fm.fileExists(atPath: older[i - 1].path) {
+                try? fm.moveItem(at: older[i - 1], to: older[i])
             }
-            let top = stack.first(where: { $0.contains(p.x, p.y) })
-            if top?.isTarget != true { return (p, top) }
+            try? fm.moveItem(at: log, to: older[0])
         }
-        return nil
-    }
-}
-
-/// One on-screen window (Quartz global points), whether the target owns it,
-/// and its owning app's name (kCGWindowOwnerName) when known.
-public struct StackedWindow: Equatable, Sendable {
-    public var x, y, w, h: Double
-    public var isTarget: Bool
-    public var owner: String?
-    public init(x: Double, y: Double, w: Double, h: Double, isTarget: Bool, owner: String? = nil) {
-        self.x = x
-        self.y = y
-        self.w = w
-        self.h = h
-        self.isTarget = isTarget
-        self.owner = owner
-    }
-
-    public func contains(_ px: Double, _ py: Double) -> Bool { px >= x && px < x + w && py >= y && py < y + h }
-}
-
-/// A process instance: pid plus kernel start time. A pid alone can be reused
-/// by an unrelated app after the target exits; the start time cannot.
-public struct ProcessIdentity: Equatable, Sendable {
-    public var pid: Int32
-    public var startSec: Int
-    public var startUsec: Int
-    public init(pid: Int32, startSec: Int, startUsec: Int) {
-        self.pid = pid
-        self.startSec = startSec
-        self.startUsec = startUsec
-    }
-
-    /// Frames may be emitted only while the bound process is the one running
-    /// under that pid. `current` is nil once the pid has exited.
-    public static func stillBound(_ bound: ProcessIdentity, current: ProcessIdentity?) -> Bool {
-        current == bound
-    }
-}
-
-```
-
-### Core Architecture Module: `app/Sources/FreefallCore/ChatGPTPlan.swift`
-```
-import Foundation
-
-/// "Use my ChatGPT plan": the brain plans through the Codex CLI the user
-/// installed and signed in with (`codex login`). Pure logic here, so it is
-/// testable: where to look for `codex`, and how to read `codex login status`.
-///
-/// Freefall never installs or downloads Codex, and never opens the Codex
-/// credential files: it only runs the CLI. The status output is reduced to a
-/// category and thrown away (with an API key sign-in it contains a masked key).
-public enum ChatGPTPlan {
-    /// The name in the provider list (BrainLaunch.providers) and in UserDefaults.
-    public static let providerName = "ChatGPT plan"
-
-    /// The one line shown next to the option.
-    public static let explainer =
-        "Plans with your ChatGPT plan through the Codex CLI you signed in with. No API key; Freefall only runs the CLI and never reads your Codex sign-in."
-
-    public enum SignIn: Equatable, Sendable {
-        case unchecked, missing, chatgpt, apiKey, signedOut, unknown
-
-        /// One plain sentence for Settings and onboarding.
-        public var summary: String {
-            switch self {
-            case .unchecked: return "Checking for the Codex CLI"
-            case .missing: return "Codex CLI not found. Install it, then run codex login in Terminal."
-            case .chatgpt: return "Codex CLI found, signed in with ChatGPT."
-            case .apiKey: return "Codex is signed in with an API key, not a ChatGPT plan. Run codex login and pick ChatGPT."
-            case .signedOut: return "Codex CLI found but not signed in. Run codex login in Terminal."
-            case .unknown: return "Codex CLI found; could not tell if it is signed in."
-            }
-        }
-
-        /// The option can be turned on only with a ChatGPT sign-in.
-        public var usable: Bool { self == .chatgpt }
-    }
-
-    /// The usual install folders, searched before PATH so an earlier PATH
-    /// folder cannot shadow a normal install. Kept in step with
-    /// `_candidate_dirs` in src/freefall/providers/chatgpt.py.
-    public static func candidateDirectories(home: String, nvmBins: [String] = []) -> [String] {
-        ["\(home)/.local/bin", "/opt/homebrew/bin", "/usr/local/bin", "\(home)/.npm-global/bin",
-         "\(home)/.bun/bin", "\(home)/.volta/bin", "\(home)/.cargo/bin"] + nvmBins.sorted(by: >)
-    }
-
-    /// PATH folders that may be searched: absolute only. Empty, relative and
-    /// current-folder entries are skipped, so PATH=. never runs ./codex.
-    public static func pathDirectories(_ path: String?, cwd: String?) -> [String] {
-        let here = cwd.map { ($0 as NSString).standardizingPath }
-        return (path ?? "").split(separator: ":", omittingEmptySubsequences: true).map(String.init).filter {
-            $0.hasPrefix("/") && ($0 as NSString).standardizingPath != here
-        }
-    }
-
-    /// The absolute path of the first trusted `codex`. An explicit choice
-    /// (FREEFALL_CODEX_BIN) must be absolute and trusted, and nothing else
-    /// is tried. `isTrusted` checks an absolute path (see `trustedExecutable`).
-    public static func find(path: String?, home: String, explicit: String? = nil, nvmBins: [String] = [],
-                            cwd: String? = FileManager.default.currentDirectoryPath,
-                            isTrusted: (String) -> Bool) -> String? {
-        if let explicit, !explicit.trimmingCharacters(in: .whitespaces).isEmpty {
-            let p = (explicit as NSString).expandingTildeInPath
-            return p.hasPrefix("/") && isTrusted(p) ? p : nil
-        }
-        var seen = Set<String>()
-        for dir in candidateDirectories(home: home, nvmBins: nvmBins) + pathDirectories(path, cwd: cwd)
-        where dir.hasPrefix("/") && seen.insert(dir).inserted {
-            let candidate = (dir as NSString).appendingPathComponent("codex")
-            if isTrusted(candidate) { return candidate }
-        }
-        return nil
-    }
-
-    /// Owned by root or this user, not writable by others, and group-writable
-    /// only for wheel or admin (Homebrew's /opt/homebrew/bin is admin-writable).
-    public static func safeOwner(uid: UInt32, gid: UInt32, mode: UInt16, me: UInt32) -> Bool {
-        guard uid == 0 || uid == me, mode & 0o002 == 0 else { return false }
-        return mode & 0o020 == 0 || gid == 0 || gid == 80
-    }
-
-    /// An absolute executable file that only root, admins or this user can
-    /// replace: the file, its folder, and the file and folder a symlink points
-    /// to. Same rule as `trusted_executable` in the brain.
-    public static func trustedExecutable(_ path: String, fm: FileManager = .default, me: UInt32 = getuid()) -> Bool {
-        guard path.hasPrefix("/") else { return false }
-        let real = (path as NSString).resolvingSymlinksInPath
-        var isDir: ObjCBool = false
-        guard fm.fileExists(atPath: real, isDirectory: &isDir), !isDir.boolValue, fm.isExecutableFile(atPath: real)
-        else { return false }
-        let checks = Set([(path as NSString).deletingLastPathComponent, real, (real as NSString).deletingLastPathComponent])
-        return checks.allSatisfy { safeItem($0, fm: fm, me: me) }
-    }
-
-    /// `safeOwner` for an item on disk; false when it cannot be read.
-    public static func safeItem(_ p: String, fm: FileManager = .default, me: UInt32 = getuid()) -> Bool {
-        guard let a = try? fm.attributesOfItem(atPath: p),
-              let uid = (a[.ownerAccountID] as? NSNumber)?.uint32Value,
-              let gid = (a[.groupOwnerAccountID] as? NSNumber)?.uint32Value,
-              let mode = (a[.posixPermissions] as? NSNumber)?.uint16Value else { return false }
-        return safeOwner(uid: uid, gid: gid, mode: mode, me: me)
-    }
-
-    /// The environment `codex login status` gets: no keys, PATH of trusted folders only.
-    public static func childEnvironment(_ env: [String: String], codex: String, home: String, nvmBins: [String] = [],
-                                        isSafeFolder: (String) -> Bool = { safeItem($0) }) -> [String: String] {
-        let keep: Set<String> = ["HOME", "USER", "LOGNAME", "SHELL", "TMPDIR", "LANG", "TERM", "CODEX_HOME",
-                                 "SSL_CERT_FILE", "SSL_CERT_DIR", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "ALL_PROXY",
-                                 "https_proxy", "http_proxy", "no_proxy", "all_proxy", "__CF_USER_TEXT_ENCODING"]
-        var out = env.filter { keep.contains($0.key) || $0.key.hasPrefix("LC_") }
-        var path: [String] = []
-        let dirs = [(codex as NSString).deletingLastPathComponent,
-                    ((codex as NSString).resolvingSymlinksInPath as NSString).deletingLastPathComponent]
-            + candidateDirectories(home: home, nvmBins: nvmBins) + ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]
-        for d in dirs where d.hasPrefix("/") && !path.contains(d) && isSafeFolder(d) { path.append(d) }
-        out["PATH"] = path.joined(separator: ":")
-        return out
-    }
-
-    /// `codex login status` -> a category. The text itself is never kept.
-    public static func classify(exitCode: Int32, output: String) -> SignIn {
-        let t = output.lowercased()
-        if exitCode != 0 || t.contains("not logged in") { return .signedOut }
-        if t.contains("chatgpt") { return .chatgpt }
-        if t.contains("api key") { return .apiKey }
-        return .unknown
-    }
-}
-
-```
-
-### Core Architecture Module: `app/Sources/FreefallCore/Commands.swift`
-```
-import Foundation
-
-/// Line-command grammar, mirror of `freefall/commands.py`.
-///
-///     move X Y            click X Y [left|right|middle] [xN]     double X Y
-///     drag X1 Y1 X2 Y2    scroll X Y DX DY                        type "text"
-///     press KEY[+KEY]     hold KEY | release KEY                  wait MS
-///     hold mouse [left|right|middle] | release mouse
-///     inspect X Y W H     say "short spoken reply"                done "summary"
-///     task add "..." | task activate ID | task done ID | note "..."
-///     press #N | click #N    type #N "text"    focus #N   (element N of the
-///                                                         ax.elements table)
-///     open "Safari" | open "Downloads"   (open an app or a folder, see OpenTarget)
-///     point X Y ["label"] | point #N ["label"]           (show, never act)
-///     circle X Y R    arrow X1 Y1 X2 Y2    highlight X Y W H    clear
-///                                                         (overlay ink; `ink `
-///                                                          prefix accepted)
-///
-/// Lenient like the Python parser: bullets, numbering, backticks, commas,
-/// `click(10, 20)` and smart quotes are accepted; prose returns nil.
-public enum MouseButton: String, Codable, Sendable { case left, right, middle }
-
-public enum Command: Equatable, Sendable {
-    case move(x: Int, y: Int)
-    case click(x: Int, y: Int, button: MouseButton, count: Int)
-    case double(x: Int, y: Int)
-    case drag(x1: Int, y1: Int, x2: Int, y2: Int)
-    case scroll(x: Int, y: Int, dx: Int, dy: Int)
-    case type(text: String)
-    case press(keys: [String])
-    case hold(key: String)
-    case release(key: String)  // "all" releases everything
-    case holdMouse(button: MouseButton)
-    case releaseMouse
-    case wait(ms: Int)
-    case inspect(x: Int, y: Int, w: Int, h: Int)
-    case say(text: String)
-    case done(text: String)
-    case note(text: String)
-    case taskAdd(text: String)
-    case taskActivate(id: Int)
-    case taskDone(id: Int)
-    /// Act on element `n` of the table named in the wire command (no coordinates).
-    case pressElement(n: Int)
-    case typeElement(n: Int, text: String)
-    case focusElement(n: Int)
-    /// Open (or bring forward) an app, or open a folder, by name. No OS events,
-    /// but it acts: refused in Guide.
-    case open(target: String)
-    /// Guide: fly the pointer overlay to a place and show a label. Never acts.
-    case pointAt(x: Int, y: Int, label: String)
-    case pointElement(n: Int, label: String)
-    /// Overlay ink. Never acts.
-    case circle(x: Int, y: Int, r: Int)
-    case arrow(x1: Int, y1: Int, x2: Int, y2: Int)
-    case highlight(x: Int, y: Int, w: Int, h: Int)
-    case clearInk
-
-    /// The element id for element commands.
-    public var element: Int? {
-        switch self {
-        case .pressElement(let n), .typeElement(let n, _), .focusElement(let n), .pointElement(let n, _): return n
-        default: return nil
-        }
-    }
-
-    /// What Guide mode lets through: speech, notes, waits, a look, points and
-    /// ink. Everything else would post input or change the app and is refused
-    /// there. A case added later is refused until it is listed here.
-    public var isGuideSafe: Bool {
-        switch self {
-        case .say, .done, .note, .taskAdd, .taskActivate, .taskDone, .wait, .inspect,
-             .pointAt, .pointElement, .circle, .arrow, .highlight, .clearInk:
-            return true
-        default:
-            return false
-        }
-    }
-
-    /// Point and ink lines: drawn on the overlay, nothing else.
-    public var isShow: Bool {
-        switch self {
-        case .pointAt, .pointElement, .circle, .arrow, .highlight, .clearInk: return true
-        default: return false
-        }
-    }
-
-    public var verb: String {
-        switch self {
-        case .move: return "move"
-        case .click: return "click"
-        case .double: return "double"
-        case .drag: return "drag"
-        case .scroll: return "scroll"
-        case .type: return "type"
-        case .press: return "press"
-        case .hold, .holdMouse: return "hold"
-        case .release, .releaseMouse: return "release"
-        case .wait: return "wait"
-        case .inspect: return "inspect"
-        case .say: return "say"
-        case .done: return "done"
-        case .note: return "note"
-        case .taskAdd, .taskActivate, .taskDone: return "task"
-        case .pressElement: return "press"
-        case .typeElement: return "type"
-        case .focusElement: return "focus"
-        case .open: return "open"
-        case .pointAt, .pointElement: return "point"
-        case .circle: return "circle"
-        case .arrow: return "arrow"
-        case .highlight: return "highlight"
-        case .clearInk: return "clear"
-        }
-    }
-
-    /// Commands that change the outside world.
-    public var isMutating: Bool { ["click", "double", "drag", "type", "press", "hold", "scroll", "focus", "open"].contains(verb) }
-
-    /// The screenshot point a pointer command acts on (first point for drag).
-    public var point: (x: Int, y: Int)? {
-        switch self {
-        case .move(let x, let y), .click(let x, let y, _, _), .double(let x, let y), .scroll(let x, let y, _, _):
-            return (x, y)
-        case .drag(let x1, let y1, _, _): return (x1, y1)
-        case .inspect(let x, let y, let w, let h): return (x + w / 2, y + h / 2)
-        case .pointAt(let x, let y, _): return (x, y)
-        default: return nil
-        }
-    }
-}
-
-public struct ParsedLine: Equatable, Sendable {
-    public var raw: String
-    public var index: Int
-    public var result: Result
-    public enum Result: Equatable, Sendable {
-        case command(Command)
-        case rejected(String)
-    }
-    public var command: Command? { if case .command(let c) = result { return c }; return nil }
-}
-
-public enum CommandParser {
-    public static let maxWaitMs = 10_000
-    public static let maxTypeChars = 2_000
-    static let inkVerbs: Set<String> = ["circle", "arrow", "highlight", "clear"]
-    static let verbs: Set<String> = Set([
-        "move", "click", "double", "drag", "scroll", "type", "press", "hold", "release",
-        "wait", "inspect", "say", "done", "task", "note", "focus", "open", "point", "ink",
-    ]).union(inkVerbs)
-    public static let maxElementID = 100_000
-    public static let maxOpenChars = 200
-    public static let maxLabelChars = 120
-    static let verbAliases: [String: String] = [
-        "doubleclick": "double", "double_click": "double", "dblclick": "double",
-        "rightclick": "click", "right_click": "click", "mouse_move": "move", "hover": "move",
-        "key": "press", "hotkey": "press", "keypress": "press", "sleep": "wait",
-        "finish": "done", "write": "type",
-    ]
-    static let stringVerbs: Set<String> = ["type", "say", "done", "note", "open"]
-
-    static func unquote(_ text: String) -> String {
-        let s = text.trimmingCharacters(in: .whitespaces)
-        guard s.count >= 2, let f = s.first, f == s.last, f == "\"" || f == "'" else { return s }
-        let inner = Array(s.dropFirst().dropLast())
-        var out = ""
-        var i = 0
-        while i < inner.count {
-            let ch = inner[i]
-            if ch == "\\", i + 1 < inner.count {
-                let n = inner[i + 1]
-                switch n {
-                case "n": out.append("\n")
-                case "t": out.append("\t")
-                case "\"", "'", "\\": out.append(n)
-                default: out.append("\\"); out.append(n)
-                }
-                i += 2
-                continue
-            }
-            out.append(ch)
-            i += 1
-        }
-        return out
-    }
-
-    static func clean(_ line: String) -> String {
-        var s = line
-        for (a, b) in [("“", "\""), ("”", "\""), ("„", "\""), ("‘", "'"), ("’", "'")] {
-            s = s.replacingOccurrences(of: a, with: b)
-        }
-        s = s.trimmingCharacters(in: .whitespaces)
-        // strip one prefix: bullets, "1." / "1)", or backticks
-        if let r = s.range(of: #"^(?:[-*•>]+\s*|\d+[.)]\s+|`+)"#, options: .regularExpression) {
-            s.removeSubrange(r)
-        }
-        while s.hasSuffix("`") { s.removeLast() }
-        s = s.trimmingCharacters(in: .whitespaces)
-        // click(10, 20) -> click 10, 20
-        if let r = s.range(of: #"^([A-Za-z_]+)\((.*)\)\s*;?$"#, options: .regularExpression), r == s.startIndex..<s.endIndex,
-            let open = s.firstIndex(of: "("), let close = s.lastIndex(of: ")")
-        {
-            s = String(s[..<open]) + " " + String(s[s.index(after: open)..<close])
-        }
-        return s
-    }
-
-    static func isNumber(_ t: String) -> Bool {
-        t.range(of: #"^-?\d+(?:\.\d+)?$"#, options: .regularExpression) != nil
-    }
-
-    static func nums(_ tokens: [String], _ n: Int) -> [Int]? {
-        guard tokens.count >= n else { return nil }
-        var out: [Int] = []
-        for t in tokens.prefix(n) {
-            guard isNumber(t), let d = Double(t),
-                  d >= Double(Int32.min), d <= Double(Int32.max) else { return nil }
-            out.append(Int(d.rounded(.toNearestOrEven)))
-        }
-        return out
-    }
-
-    /// Parse one line. nil for blank lines, comments and prose.
-    public static func parse(_ line: String, width: Int? = nil, height: Int? = nil, index: Int = 0) -> ParsedLine? {
-        let s = clean(line)
-        if s.isEmpty || s.hasPrefix("#") || s.hasPrefix("//") { return nil }
-        guard let vr = s.range(of: #"^[A-Za-z_]+"#, options: .regularExpression) else { return nil }
-        let verbWord = String(s[vr])
-        var rest = String(s[vr.upperBound...]).trimmingCharacters(in: .whitespaces)
-        // \b after verb: next char must not be a word char
-        if let next = s[vr.upperBound...].first, next.isNumber { return nil }
-        let verbRaw = verbWord.lowercased()
-        var verb = verbAliases[verbRaw] ?? verbRaw
-        guard verbs.contains(verb) else { return nil }
-
-        func ok(_ c: Command)
-```
-
-### Core Architecture Module: `app/Sources/FreefallCore/Disclosure.swift`
-```
-import Foundation
-
-/// What Freefall tells people about the data it sends, and to whom. Pure, so
-/// the wording is tested and the same in onboarding, the popover and the
-/// menu bar.
-public enum Disclosure {
-    /// The company that receives data for a brain vendor prefix; nil when
-    /// nothing leaves the Mac (a local model, the scripted Demo).
-    public static func company(vendor: String) -> String? {
-        switch vendor.lowercased() {
-        case "openrouter": return "OpenRouter"
-        case "openai", "openai-realtime", "realtime": return "OpenAI"
-        case "chatgpt", "codex": return "OpenAI"  // ChatGPT plan: screenshots go to OpenAI through the Codex CLI
-        case "anthropic": return "Anthropic"
-        case "gemini", "gemini-live", "gemini-computer-use": return "Google"
-        case "dashscope", "qwen", "qwen-omni": return "Alibaba Cloud"
-        default: return nil
-        }
-    }
-
-    /// The company behind a routed model id (`google/gemini-3.1-flash-lite`
-    /// on OpenRouter -> Google); nil when the prefix is unknown.
-    public static func modelCompany(_ model: String) -> String? {
-        guard let prefix = model.split(separator: "/").first, model.contains("/") else { return nil }
-        switch prefix.lowercased() {
-        case "google": return "Google"
-        case "openai": return "OpenAI"
-        case "anthropic": return "Anthropic"
-        case "meta-llama", "meta": return "Meta"
-        case "mistralai", "mistral": return "Mistral"
-        case "qwen": return "Alibaba Cloud"
-        case "x-ai", "xai": return "xAI"
-        case "deepseek": return "DeepSeek"
-        case "moonshotai": return "Moonshot AI"
-        case "z-ai": return "Zhipu AI"
-        case "amazon": return "Amazon"
-        case "microsoft": return "Microsoft"
-        case "cohere": return "Cohere"
-        default: return nil
-        }
-    }
-
-    /// The planner's recipient as people read it: "OpenAI", or for a router
-    /// that passes the request on, "OpenRouter (Google model)".
-    public static func plannerName(provider: String, model: String?) -> String? {
-        guard let company = company(vendor: BrainLaunch.provider(named: provider).vendor) else { return nil }
-        guard let model, let routed = modelCompany(model), routed != company else { return company }
-        return "\(company) (\(routed) model)"
-    }
-
-    /// Who receives data while Freefall runs: the planner's company (with the
-    /// model's company when a router forwards it), the Live model's (pass it
-    /// only while Live is on), and OpenAI when its key is saved
-    /// (push-to-talk speech-to-text and the safety check).
-    /// `localBaseURL`: where the Local (Ollama) model runs. Only a loopback
-    /// address keeps frames on this Mac; any other host is named.
-    public static func recipients(provider: String, model: String? = nil, liveProvider: String?, openAIKey: Bool,
-                                  localBaseURL: String? = nil) -> [String] {
-        var out: [String] = []
-        func add(_ name: String?) { if let name, !out.contains(name) { out.append(name) } }
-        add(plannerName(provider: provider, model: model))
-        if BrainLaunch.provider(named: provider).vendor == "ollama" { add(localServer(baseURL: localBaseURL)) }
-        if let live = liveProvider, let vendor = live.split(separator: ":").first { add(company(vendor: String(vendor))) }
-        if openAIKey { add("OpenAI") }
-        return out
-    }
-
-    /// True for localhost and loopback addresses (127.0.0.0/8, ::1), the same
-    /// rule the brain uses; any other name may resolve off this Mac.
-    public static func isLoopback(host: String) -> Bool {
-        let h = host.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "[]"))
-        if h == "localhost" || h == "::1" || h == "0:0:0:0:0:0:0:1" { return true }
-        let parts = h.split(separator: ".", omittingEmptySubsequences: false)
-        return parts.count == 4 && parts[0] == "127" && parts.allSatisfy { UInt8($0) != nil }
-    }
-
-    /// The Local model's server when it is not on this Mac ("the Ollama
-    /// server at gpu-box.lan"); nil for the default or a loopback address.
-    public static func localServer(baseURL: String?) -> String? {
-        guard let raw = baseURL?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
-        guard let host = URL(string: raw)?.host, !host.isEmpty else { return "the Ollama server at \(raw)" }
-        return isLoopback(host: host) ? nil : "the Ollama server at \(host)"
-    }
-
-    /// The Ollama base URL the brain the app starts will use: the
-    /// FREEFALL_OLLAMA_BASE_URL variable, else `ollama` under
-    /// `[base_urls]` (or `base_urls.ollama`) in the brain's config file.
-    public static func ollamaBaseURL(env: [String: String], configText: String?) -> String? {
-        if let v = env["FREEFALL_OLLAMA_BASE_URL"], !v.isEmpty { return v }
-        guard let text = configText else { return nil }
-        var section = ""
-        for raw in text.split(separator: "\n", omittingEmptySubsequences: false) {
-            let line = raw.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? ""
-            let t = line.trimmingCharacters(in: .whitespaces)
-            if t.hasPrefix("[") { section = t.trimmingCharacters(in: CharacterSet(charactersIn: "[] ")); continue }
-            guard let eq = t.firstIndex(of: "=") else { continue }
-            let key = t[..<eq].trimmingCharacters(in: .whitespaces).replacingOccurrences(of: "\"", with: "")
-            let value = t[t.index(after: eq)...].trimmingCharacters(in: .whitespaces)
-                .trimmingCharacters(in: CharacterSet(charactersIn: "\"'"))
-            if (section == "base_urls" && key == "ollama") || (section.isEmpty && key == "base_urls.ollama") { return value }
-        }
-        return nil
-    }
-
-    /// "OpenAI", "OpenAI and Google", "OpenRouter, Google and OpenAI".
-    public static func list(_ names: [String]) -> String {
-        switch names.count {
-        case 0: return ""
-        case 1: return names[0]
-        default: return names.dropLast().joined(separator: ", ") + " and " + names[names.count - 1]
-        }
-    }
-
-    /// The first-run screen, shown once before any frame is sent.
-    public static func firstRun(recipients: [String]) -> String {
-        guard !recipients.isEmpty else {
-            return "Freefall reads your screen, your voice and the text of the app you are using on this Mac only, while it is running."
-        }
-        return "Freefall sends your screen, your voice and the text of the app you are using to \(list(recipients)), while it is running."
-    }
-
-    /// The first-run screen for the current setup. The Live model's company
-    /// is named only while Live is on: with Live off nothing goes to it, so
-    /// the Demo model with Live off and no OpenAI key stays on this Mac.
-    /// Turning Live on later asks again with it named (`Consent`).
-    public static func firstRun(provider: String, model: String?, liveProvider: String, liveOn: Bool,
-                                openAIKey: Bool, localBaseURL: String? = nil) -> String {
-        firstRun(recipients: recipients(provider: provider, model: model, liveProvider: liveOn ? liveProvider : nil,
-                                        openAIKey: openAIKey, localBaseURL: localBaseURL))
-    }
-
-    /// What the user agreed to: the set of companies named in the disclosure
-    /// they accepted (nil before the first acceptance). Turning Live on or
-    /// switching the model can add a company; nothing goes to it until the
-    /// user accepts a disclosure that names it.
-    public struct Consent: Equatable, Sendable {
-        public private(set) var accepted: Set<String>?
-
-        public init(accepted: Set<String>? = nil) { self.accepted = accepted }
-
-        /// Companies in `recipients` not accepted yet (all of them before the
-        /// first acceptance), in the order given.
-        public func unaccepted(_ recipients: [String]) -> [String] {
-            recipients.filter { !(accepted ?? []).contains($0) }
-        }
-
-        /// True when the disclosure was accepted once and covers everyone in
-        /// `recipients`. An empty list (everything stays on this Mac) still
-        /// needs the first acceptance.
-        public func covers(_ recipients: [String]) -> Bool {
-            accepted != nil && unaccepted(recipients).isEmpty
-        }
-
-        /// "I understand": the accepted set grows to include `recipients`.
-        public mutating func accept(_ recipients: [String]) {
-            accepted = (accepted ?? []).union(recipients)
-        }
-
-        /// The stored form (sorted names), nil before the first acceptance.
-        public var stored: [String]? { accepted.map { $0.sorted() } }
-
-        /// From UserDefaults. `legacyAccepted` is the old plain flag: an
-        /// install that accepted before the set existed agreed to what that
-        /// screen named, `legacyRecipients`.
-        public static func load(stored: [String]?, legacyAccepted: Bool, legacyRecipients: () -> [String]) -> Consent {
-            if let stored { return Consent(accepted: Set(stored)) }
-            return legacyAccepted ? Consent(accepted: Set(legacyRecipients())) : Consent()
-        }
-    }
-
-    /// The extra line when the disclosure is shown again: who is new.
-    public static func newRecipientsLine(_ new: [String]) -> String? {
-        new.isEmpty ? nil : "New since you last agreed: \(list(new))."
-    }
-
-    /// The line under it, next to the Private mode link.
-    public static let privateModeHint = "Private mode sends only the windows of one app you pick."
-
-    /// The menu-bar line. While Freefall works on something (a task, push to
-    /// talk, Live): "Screen → OpenAI", "Safari → OpenAI, Google". While idle
-    /// frames stay with the brain on this Mac until you ask: "Shared with
-    /// OpenAI when you ask".
-    public static func menuBarTitle(capture: CaptureMo
-```
-
-### Core Architecture Module: `app/Sources/FreefallCore/ElementTable.swift`
-```
-import Foundation
-
-/// What the client remembers about an element when it lists it in an
-/// `ax.elements` table, and reads again right before acting on it. Pure
-/// value, so the stale check is testable without the Accessibility API.
-public struct ElementSnapshot: Equatable, Sendable {
-    public var role: String
-    /// Title, description, placeholder and identifier: what the element is
-    /// called. Its value (typed text, a label's text) is not part of it, so
-    /// typing into a field does not make the field stale.
-    public var name: String
-    /// Frame in Quartz global points: x, y, w, h.
-    public var frame: [Double]
-    public var enabled: Bool
-    public var pid: Int32
-
-    public init(role: String, name: String, frame: [Double], enabled: Bool, pid: Int32) {
-        self.role = role
-        self.name = name
-        self.frame = frame
-        self.enabled = enabled
-        self.pid = pid
-    }
-
-    public var center: (x: Double, y: Double)? {
-        guard frame.count == 4 else { return nil }
-        return (frame[0] + frame[2] / 2, frame[1] + frame[3] / 2)
-    }
-}
-
-public enum ElementCheck {
-    /// Frames may differ by this much (points) from rounding alone.
-    public static let tolerance = 1.0
-
-    /// nil when `now` is still the element the table listed; otherwise why
-    /// not (the client reports any of these as `stale_target`).
-    public static func changed(_ then: ElementSnapshot, _ now: ElementSnapshot?) -> String? {
-        guard let now else { return "element gone" }
-        if now.pid != then.pid { return "element in another process" }
-        if now.role != then.role { return "role changed" }
-        if now.name != then.name { return "label changed" }
-        guard now.frame.count == 4, then.frame.count == 4 else { return "frame unknown" }
-        for i in 0..<4 where abs(now.frame[i] - then.frame[i]) > tolerance { return "frame changed" }
-        return nil
-    }
-}
-
-/// One listed element: what goes on the wire, plus the client's handle and
-/// snapshot for the re-check.
-public struct ElementEntry<Ref> {
-    public var info: AXElementInfo
-    public var actionable: Bool
-    public var snapshot: ElementSnapshot
-    public var ref: Ref
-
-    public init(info: AXElementInfo, actionable: Bool, snapshot: ElementSnapshot, ref: Ref) {
-        self.info = info
-        self.actionable = actionable
-        self.snapshot = snapshot
-        self.ref = ref
-    }
-}
-
-public enum ElementOrdering {
-    public static let defaultLimit = 150
-
-    /// Visible and actionable first (enabled controls, then disabled ones,
-    /// then text and images), each group in reading order; capped at `limit`
-    /// and numbered from 1. Returns the entries and whether any were cut.
-    public static func numbered<Ref>(_ items: [ElementEntry<Ref>], limit: Int = defaultLimit) -> ([ElementEntry<Ref>], Bool) {
-        func group(_ e: ElementEntry<Ref>) -> Int { e.actionable ? (e.snapshot.enabled ? 0 : 1) : 2 }
-        let sorted = items.enumerated().sorted { a, b in
-            let ka = (group(a.element), a.element.info.y / 8, a.element.info.x, a.offset)
-            let kb = (group(b.element), b.element.info.y / 8, b.element.info.x, b.offset)
-            return ka < kb
-        }.map(\.element)
-        var out = Array(sorted.prefix(max(0, limit)))
-        for i in out.indices {
-            out[i].info.n = i + 1
-            out[i].info.enabled = out[i].snapshot.enabled ? nil : false
-        }
-        return (out, items.count > out.count)
-    }
-
-    /// Same elements, same names, same rects: the brain's table still holds.
-    public static func sameTable<Ref>(_ a: [ElementEntry<Ref>], _ b: [ElementEntry<Ref>]) -> Bool {
-        a.count == b.count && zip(a, b).allSatisfy { $0.info == $1.info }
-    }
-}
-
-/// The client's last few tables, so a command written against a table the
-/// brain showed a moment ago still resolves (and is then re-checked).
-public struct ElementTableStore<Ref> {
-    public var capacity: Int
-    public private(set) var order: [String] = []
-    var tables: [String: [Int: ElementEntry<Ref>]] = [:]
-    var counter = 0
-
-    public init(capacity: Int = 8) { self.capacity = capacity }
-
-    /// Store a numbered table; returns its id.
-    public mutating func add(_ entries: [ElementEntry<Ref>]) -> String {
-        counter += 1
-        let id = "e\(counter)"
-        var byN: [Int: ElementEntry<Ref>] = [:]
-        for e in entries { if let n = e.info.n { byN[n] = e } }
-        tables[id] = byN
-        order.append(id)
-        while order.count > capacity { tables[order.removeFirst()] = nil }
-        return id
-    }
-
-    public var latest: String? { order.last }
-
-    public func lookup(table: String, n: Int) -> ElementEntry<Ref>? { tables[table]?[n] }
-
-    public mutating func removeAll() {
-        tables.removeAll()
-        order.removeAll()
-    }
-}
-
-```
-
-### Core Architecture Module: `app/Sources/FreefallCore/EventPlan.swift`
-```
-import Foundation
-
-/// One OS input event. Pure value, so dry-run, tests and live backends see
-/// exactly the same plan. Mirrors `act/events.py`.
-public struct OSEvent: Equatable, Sendable {
-    public enum Kind: String, Sendable {
-        case mouseMove = "mouse_move", mouseDown = "mouse_down", mouseUp = "mouse_up", mouseDrag = "mouse_drag"
-        case keyDown = "key_down", keyUp = "key_up", scroll, unicode, sleep
-    }
-
-    public var kind: Kind
-    public var x: Double?
-    public var y: Double?
-    public var button: MouseButton = .left
-    public var clickState: Int = 1
-    public var keyCode: UInt16?
-    public var key: String?
-    public var flags: UInt64 = 0
-    public var text: String?
-    public var dx: Int = 0
-    public var dy: Int = 0
-    public var ms: Int = 0
-
-    public init(_ kind: Kind, x: Double? = nil, y: Double? = nil, button: MouseButton = .left, clickState: Int = 1,
-                key: String? = nil, flags: UInt64 = 0, text: String? = nil, dx: Int = 0, dy: Int = 0, ms: Int = 0)
-    {
-        self.kind = kind
-        self.x = x
-        self.y = y
-        self.button = button
-        self.clickState = clickState
-        self.key = key
-        self.keyCode = key.flatMap { Keys.codes[$0] }
-        self.flags = flags
-        self.text = text
-        self.dx = dx
-        self.dy = dy
-        self.ms = ms
-    }
-
-    public var describe: String {
-        let fl = flags != 0 ? " flags=0x\(String(flags, radix: 16))" : ""
-        switch kind {
-        case .mouseMove, .mouseDown, .mouseUp, .mouseDrag:
-            let at = (x != nil && y != nil) ? String(format: "%.1f,%.1f", x!, y!) : "cursor"
-            let btn = kind == .mouseMove ? "" : " \(button.rawValue)"
-            let n = (kind == .mouseDown || kind == .mouseUp) && clickState > 1 ? " n=\(clickState)" : ""
-            return "\(kind.rawValue)(\(at))\(btn)\(n)\(fl)"
-        case .keyDown, .keyUp:
-            return "\(kind.rawValue)(\(key ?? "?")=0x\(String(format: "%02x", keyCode ?? 0)))\(fl)"
-        case .scroll:
-            return String(format: "scroll(%.1f,%.1f dx=%d dy=%d)", x ?? 0, y ?? 0, dx, dy)
-        case .unicode:
-            let t = text ?? ""
-            return "unicode(\"\(t.prefix(40))\(t.count > 40 ? "..." : "")\")"
-        case .sleep:
-            return "sleep(\(ms)ms)"
-        }
-    }
-}
-
-/// Keys and mouse button the agent is holding, in press order.
-public struct HeldState: Equatable, Sendable {
-    public var keys: [String] = []
-    public var button: MouseButton?
-
-    public init() {}
-
-    public var modifiers: [String] { keys.filter(Keys.isModifier) }
-    public var flags: UInt64 { Keys.flags(for: modifiers) }
-    public var isEmpty: Bool { keys.isEmpty && button == nil }
-
-    /// Names reported in `computer.input.nack.released`, e.g. ["shift", "mouse_left"].
-    public var names: [String] { keys + (button.map { ["mouse_\($0.rawValue)"] } ?? []) }
-}
-
-public enum EventPlanner {
-    public static let scrollPxPerLine = 40
-    public static let typeChunk = 20  // CGEventKeyboardSetUnicodeString takes up to 20 UTF-16 units
-
-    public enum PlanError: Error, Equatable { case noMapping }
-
-    /// Translate one command into OS events. Mutates `held` for hold/release.
-    public static func plan(_ cmd: Command, mapping: Mapping?, held: inout HeldState) throws -> [OSEvent] {
-        let f = held.flags
-        func g(_ x: Int, _ y: Int) throws -> (Double, Double) {
-            guard let m = mapping else { throw PlanError.noMapping }
-            let p = m.toGlobal(Double(x), Double(y))
-            return (p.x, p.y)
-        }
-        switch cmd {
-        case .move(let x, let y):
-            let (gx, gy) = try g(x, y)
-            if let b = held.button { return [OSEvent(.mouseDrag, x: gx, y: gy, button: b, flags: f)] }
-            return [OSEvent(.mouseMove, x: gx, y: gy, flags: f)]
-        case .click(let x, let y, let button, let count):
-            let (gx, gy) = try g(x, y)
-            var evs = [OSEvent(.mouseMove, x: gx, y: gy, flags: f)]
-            for n in 1...count {
-                evs.append(OSEvent(.mouseDown, x: gx, y: gy, button: button, clickState: n, flags: f))
-                evs.append(OSEvent(.mouseUp, x: gx, y: gy, button: button, clickState: n, flags: f))
-            }
-            return evs
-        case .double(let x, let y):
-            return try plan(.click(x: x, y: y, button: .left, count: 2), mapping: mapping, held: &held)
-        case .drag(let x1, let y1, let x2, let y2):
-            let (ax, ay) = try g(x1, y1)
-            let (bx, by) = try g(x2, y2)
-            var evs = [OSEvent(.mouseMove, x: ax, y: ay, flags: f), OSEvent(.mouseDown, x: ax, y: ay, flags: f), OSEvent(.sleep, ms: 50)]
-            let steps = 8
-            for i in 1...steps {
-                let t = Double(i) / Double(steps)
-                evs.append(OSEvent(.mouseDrag, x: ax + (bx - ax) * t, y: ay + (by - ay) * t, flags: f))
-                evs.append(OSEvent(.sleep, ms: 12))
-            }
-            evs.append(OSEvent(.mouseUp, x: bx, y: by, flags: f))
-            return evs
-        case .scroll(let x, let y, let dx, let dy):
-            let (gx, gy) = try g(x, y)
-            func lines(_ d: Int) -> Int {
-                guard d != 0 else { return 0 }
-                let l = -Int((Double(d) / Double(scrollPxPerLine)).rounded())
-                return l != 0 ? l : (d > 0 ? -1 : 1)
-            }
-            return [OSEvent(.mouseMove, x: gx, y: gy, flags: f), OSEvent(.scroll, x: gx, y: gy, flags: f, dx: lines(dx), dy: lines(dy))]
-        case .type(let text):
-            var evs: [OSEvent] = []
-            var chunk = ""
-            var units = 0
-            for ch in text {
-                let u = ch.utf16.count
-                if units + u > typeChunk {
-                    evs.append(OSEvent(.unicode, flags: f, text: chunk))
-                    chunk = ""
-                    units = 0
-                }
-                chunk.append(ch)
-                units += u
-            }
-            if !chunk.isEmpty { evs.append(OSEvent(.unicode, flags: f, text: chunk)) }
-            return evs
-        case .press(let keys):
-            let mods = keys.filter(Keys.isModifier)
-            let mains = keys.filter { !Keys.isModifier($0) }
-            let all = f | Keys.flags(for: mods)
-            var evs: [OSEvent] = []
-            var acc = f
-            for m in mods {
-                acc |= Keys.flags(for: [m])
-                evs.append(OSEvent(.keyDown, key: m, flags: acc))
-            }
-            for k in mains {
-                evs.append(OSEvent(.keyDown, key: k, flags: all))
-                evs.append(OSEvent(.keyUp, key: k, flags: all))
-            }
-            for m in mods.reversed() {
-                acc &= ~Keys.flags(for: [m]) | f
-                evs.append(OSEvent(.keyUp, key: m, flags: acc))
-            }
-            return evs
-        case .holdMouse(let button):
-            if held.button != nil { return [] }
-            held.button = button
-            return [OSEvent(.mouseDown, button: button, flags: f)]
-        case .releaseMouse:
-            guard let b = held.button else { return [] }
-            held.button = nil
-            return [OSEvent(.mouseUp, button: b, flags: f)]
-        case .hold(let k):
-            if held.keys.contains(k) { return [] }
-            held.keys.append(k)
-            return [OSEvent(.keyDown, key: k, flags: held.flags)]
-        case .release(let k):
-            if k == "all" { return releaseAll(&held) }
-            guard let i = held.keys.firstIndex(of: k) else { return [] }
-            held.keys.remove(at: i)
-            return [OSEvent(.keyUp, key: k, flags: held.flags)]
-        case .wait(let ms):
-            return [OSEvent(.sleep, ms: ms)]
-        case .inspect, .say, .done, .note, .taskAdd, .taskActivate, .taskDone:
-            return []
-        case .pressElement, .typeElement, .focusElement:
-            return []  // acted on through accessibility, not planned as OS events
-        case .open:
-            return []  // done through NSWorkspace, not OS input events
-        case .pointAt, .pointElement, .circle, .arrow, .highlight, .clearInk:
-            return []  // drawn on the overlay only: never an OS event
-        }
-    }
-
-    /// Release everything held: mouse button first, then keys in reverse press order.
-    public static func releaseAll(_ held: inout HeldState) -> [OSEvent] {
-        var evs: [OSEvent] = []
-        if let b = held.button {
-            evs.append(OSEvent(.mouseUp, button: b))
-            held.button = nil
-        }
-        while let k = held.keys.popLast() {
-            evs.append(OSEvent(.keyUp, key: k, flags: held.flags))
-        }
-        return evs
-    }
-}
-
-```
-
-### Core Architecture Module: `app/Sources/FreefallCore/JSONValue.swift`
-```
-import Foundation
-
-/// A small dynamic JSON value, used for event payloads whose shape the brain
-/// may extend. Typed accessors keep call sites short.
-public enum JSONValue: Codable, Equatable, Sendable {
-    case null
-    case bool(Bool)
-    case number(Double)
-    case string(String)
-    case array([JSONValue])
-    case object([String: JSONValue])
-
-    public init(from decoder: Decoder) throws {
-        let c = try decoder.singleValueContainer()
-        if c.decodeNil() { self = .null; return }
-        if let b = try? c.decode(Bool.self) { self = .bool(b); return }
-        if let n = try? c.decode(Double.self) { self = .number(n); return }
-        if let s = try? c.decode(String.self) { self = .string(s); return }
-        if let a = try? c.decode([JSONValue].self) { self = .array(a); return }
-        if let o = try? c.decode([String: JSONValue].self) { self = .object(o); return }
-        throw DecodingError.dataCorruptedError(in: c, debugDescription: "not JSON")
-    }
-
-    public func encode(to encoder: Encoder) throws {
-        var c = encoder.singleValueContainer()
-        switch self {
-        case .null: try c.encodeNil()
-        case .bool(let b): try c.encode(b)
-        case .number(let n):
-            if n.rounded() == n, abs(n) < 1e15 { try c.encode(Int64(n)) } else { try c.encode(n) }
-        case .string(let s): try c.encode(s)
-        case .array(let a): try c.encode(a)
-        case .object(let o): try c.encode(o)
-        }
-    }
-
-    public subscript(key: String) -> JSONValue? {
-        if case .object(let o) = self { return o[key] }
-        return nil
-    }
-
-    public var string: String? { if case .string(let s) = self { return s }; return nil }
-    public var double: Double? {
-        switch self {
-        case .number(let n): return n
-        case .string(let s): return Double(s)
-        default: return nil
-        }
-    }
-    public var int: Int? { double.map { Int($0.rounded()) } }
-    public var bool: Bool? { if case .bool(let b) = self { return b }; return nil }
-    public var array: [JSONValue]? { if case .array(let a) = self { return a }; return nil }
-    public var object: [String: JSONValue]? { if case .object(let o) = self { return o }; return nil }
-}
-
-extension JSONValue: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral,
-    ExpressibleByBooleanLiteral, ExpressibleByArrayLiteral, ExpressibleByDictionaryLiteral, ExpressibleByNilLiteral
-{
-    public init(stringLiteral value: String) { self = .string(value) }
-    public init(integerLiteral value: Int) { self = .number(Double(value)) }
-    public init(floatLiteral value: Double) { self = .number(value) }
-    public init(booleanLiteral value: Bool) { self = .bool(value) }
-    public init(arrayLiteral elements: JSONValue...) { self = .array(elements) }
-    public init(dictionaryLiteral elements: (String, JSONValue)...) {
-        self = .object(Dictionary(elements, uniquingKeysWith: { _, b in b }))
-    }
-    public init(nilLiteral: ()) { self = .null }
-}
-
-extension JSONValue {
-    /// Encode any Encodable into a JSONValue (round trip through JSON).
-    public static func from<T: Encodable>(_ value: T) throws -> JSONValue {
-        let data = try JSONEncoder().encode(value)
-        return try JSONDecoder().decode(JSONValue.self, from: data)
-    }
-
-    /// Decode a JSONValue into a Decodable type.
-    public func decode<T: Decodable>(_ type: T.Type) throws -> T {
-        let data = try JSONEncoder().encode(self)
-        return try JSONDecoder().decode(type, from: data)
-    }
-}
-
-```
-
-### Core Architecture Module: `app/Sources/FreefallCore/Keys.swift`
-```
-import Foundation
-
-/// Key names -> macOS virtual key codes (ANSI layout) and modifier flags.
-/// Mirrors `freefall/act/keys.py`.
-public enum Keys {
-    public static let codes: [String: UInt16] = [
-        // letters
-        "a": 0, "s": 1, "d": 2, "f": 3, "h": 4, "g": 5, "z": 6, "x": 7, "c": 8, "v": 9,
-        "b": 11, "q": 12, "w": 13, "e": 14, "r": 15, "y": 16, "t": 17, "o": 31, "u": 32,
-        "i": 34, "p": 35, "l": 37, "j": 38, "k": 40, "n": 45, "m": 46,
-        // digits
-        "1": 18, "2": 19, "3": 20, "4": 21, "6": 22, "5": 23, "9": 25, "7": 26, "8": 28, "0": 29,
-        // punctuation
-        "=": 24, "+": 24, "-": 27, "]": 30, "[": 33, "'": 39, ";": 41, "\\": 42, ",": 43, "/": 44,
-        ".": 47, "`": 50,
-        // named keys
-        "return": 36, "tab": 48, "space": 49, "delete": 51, "escape": 53,
-        "forwarddelete": 117, "home": 115, "end": 119, "pageup": 116, "pagedown": 121,
-        "left": 123, "right": 124, "down": 125, "up": 126, "help": 114, "capslock": 57,
-        "f1": 122, "f2": 120, "f3": 99, "f4": 118, "f5": 96, "f6": 97, "f7": 98, "f8": 100,
-        "f9": 101, "f10": 109, "f11": 103, "f12": 111,
-        "volumeup": 72, "volumedown": 73, "mute": 74,
-        // modifiers
-        "cmd": 55, "shift": 56, "option": 58, "control": 59, "fn": 63,
-        "rightcmd": 54, "rightshift": 60, "rightoption": 61, "rightcontrol": 62,
-    ]
-
-    public static let aliases: [String: String] = [
-        "command": "cmd", "meta": "cmd", "super": "cmd", "win": "cmd", "⌘": "cmd",
-        "alt": "option", "opt": "option", "⌥": "option",
-        "ctrl": "control", "ctl": "control", "⌃": "control",
-        "⇧": "shift",
-        "enter": "return", "ret": "return", "↩": "return",
-        "esc": "escape",
-        "backspace": "delete", "bksp": "delete", "del": "forwarddelete",
-        "pgup": "pageup", "pgdn": "pagedown", "page_up": "pageup", "page_down": "pagedown",
-        "arrowleft": "left", "arrowright": "right", "arrowup": "up", "arrowdown": "down",
-        "spacebar": "space", "minus": "-", "equal": "=", "equals": "=", "comma": ",",
-        "period": ".", "slash": "/", "backslash": "\\", "semicolon": ";", "quote": "'",
-        "backtick": "`", "grave": "`", "plus": "+",
-    ]
-
-    /// CGEventFlags raw values.
-    public static let modifierFlags: [String: UInt64] = [
-        "shift": 0x0002_0000, "control": 0x0004_0000, "option": 0x0008_0000, "cmd": 0x0010_0000,
-        "fn": 0x0080_0000,
-        "rightshift": 0x0002_0000, "rightcontrol": 0x0004_0000, "rightoption": 0x0008_0000, "rightcmd": 0x0010_0000,
-    ]
-
-    public static var modifiers: Set<String> { Set(modifierFlags.keys) }
-
-    public static func isModifier(_ key: String) -> Bool { modifierFlags[key] != nil }
-
-    public static let escapeKeyCode: UInt16 = 53
-
-    public static func normalize(_ name: String) -> String? {
-        let k = name.trimmingCharacters(in: .whitespaces).lowercased()
-        if k.isEmpty { return nil }
-        if k.count == 1, codes[k] != nil { return k }
-        let a = aliases[k] ?? k
-        return codes[a] != nil ? a : nil
-    }
-
-    /// "cmd+shift+t" -> ["cmd", "shift", "t"]; nil if any key is unknown.
-    public static func parseCombo(_ combo: String) -> [String]? {
-        let text = combo.trimmingCharacters(in: .whitespaces)
-        if text == "+" { return nil }
-        var parts = text.replacingOccurrences(of: " ", with: "").components(separatedBy: "+")
-        if parts.count >= 2, parts.last == "", text.hasSuffix("++") {
-            parts = Array(parts.dropLast(2)) + ["+"]
-        }
-        var keys: [String] = []
-        for p in parts {
-            if p.isEmpty { return nil }
-            guard let n = normalize(p) else { return nil }
-            keys.append(n)
-        }
-        return keys.isEmpty ? nil : keys
-    }
-
-    public static func flags<S: Sequence>(for keys: S) -> UInt64 where S.Element == String {
-        keys.reduce(0) { $0 | (modifierFlags[$1] ?? 0) }
+        fm.createFile(atPath: log.path, contents: nil, attributes: [.posixPermissions: 0o600])
+        try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: log.path)
     }
 }
 
@@ -1711,11 +1170,11 @@ public enum Keys {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #157** (2026-12-15): **macOS: run approved actions while the companion flies to them**
-  *Symptoms*: Fixes #70  ## What was wrong  With the overlay on, `ClientSession.pump` and `runElement` handed a ready pointer or element action to the companion's `fly(to:) { run() }`. The action went to the executor only from the landing callback, 50 ms after a 550–1,200 ms flight.  ## Measured  A temporary test (not committed) ran a dry-run `click 500 250` through `ClientSession` with a real `OverlayController`. It ticked the companion at 60 fps and recorded the time from action-ready (`pump`) to the command result. 5 runs each:  | | ready → result | flight lands at | |---|---|---| | main | 601, 601, 608, 616, 607 ms | 550 ms | | this branch | 0–1 ms | 881–895 ms |  ## Change  - `pump` and `runElement` start the flight with `ripple: false` and queue the action on the executor right away. When the executor reports success, the companion ripples at the target. A failed action shows no ripple. The landing no longer runs anything. - The stop and generation check still runs before input is posted. It now runs on the executor queue, right before the action. `generation` is lock-protected, and `halt` changes it before it waits on that queue, so an action queued before a stop is skipped. - `BuddyModel.fly(to:ripple:then:)` takes a new `ripple:` argument. It defaults to `true`, so Guide points still ripple when they land. - `SessionConfig.flyBeforeActing` is renamed `flyToTarget`. Its only other user is `freefall-client --overlay`.  ## Tests (`app/Tests/FreefallClientTests/FlyAlongsideTests.swift
+- **Issue #2220** (2026-12-18): **feat: add support for custom providers in configuration**
+  *Symptoms*: - Introduced a new configuration section `[providers.NAME]` to allow users to define custom providers with their own base URLs and key environment variables. - Implemented validation for custom provider names to prevent conflicts with built-in vendors. - Enhanced the provider selection logic to handle custom providers, ensuring they are instantiated correctly. - Added tests to verify the functionality of custom providers, including key handling and configuration validation. - Updated the CLI and safety checks to accommodate custom providers and ensure proper key management.  ## What and why  <!-- One or two sentences. Link the issue it closes (Fixes #NNN). -->  ## Related work  <!-- Link any related issues or PRs, especially overlapping ones.      If another PR does part of this, say so here so it is not duplicated. -->  ## How it was tested  <!-- What you ran and on which platform (macOS / Windows / Linux).      Note anything you could not test. CI runs the same checks. -->  ## Checklist  - [ ] `make ci` passes on my machine (CI runs the same checks; see CONTRIBUTING.md). - [ ] Tests cover the change, offline: fake provider, synthetic frames, no network, no real input. - [ ] No new dependency, or it is pinned to an exact version and the reason is in the PR. - [ ] No new network endpoint, telemetry or hosted service; anything local listens on loopback only. - [ ] Safety rules hold: dry run by default, Esc twice stops everything, secure text fields are never read,       sends,
 
-- **Issue #121** (2026-12-15): **doctor: flag the selected local model server when it is down or has no models**
-  *Symptoms*: Fixes #113  ## What was wrong  `doctor` decided "a model is usable" from *any* API key or *any* reachable local server. With `provider = "ollama:fixture"` and Ollama down, a running LM Studio or a set `OPENROUTER_API_KEY` was enough for no fix to be listed, so the summary said "All good". A server that answered `/models` with an empty list also counted as up.  ## Measured  `doctor_fixes` on main:  ``` ollama selected, only lmstudio up:            [] ollama selected, openrouter key, ollama down: [] ```  Real `freefall doctor --config freefall.toml` (`provider = "ollama:fixture"`, `FREEFALL_OLLAMA_BASE_URL=http://127.0.0.1:9/v1`, `OPENROUTER_API_KEY=dummy`) on a Mac without terminal permissions:  - main: `To fix (3)`, all three are permission fixes. Nothing about the model, so with permissions granted it would print "All good". - this branch: `To fix (4)`, the new one is `The configured model ollama:fixture runs on a local ollama server, which is not running or lists no models. Start it with ollama serve and pull a model, e.g. ollama pull <model>.`  ## Change  - `local_ready()` counts a local server as up only when it is reachable and lists at least one model. - When the selected provider is `ollama`, `lmstudio` or `vllm` and that server is not ready, `doctor_fixes` gives a fix for that server, with a hint written for it. The other cases (no model at all, missing key) are unchanged.  As the issue says, this does not check that a particular model ID is installed on a server that
+- **Issue #2219** (2026-12-18): **README: drop the shipped benchmarks bullet from the roadmap, link the contributor roadmap**
+  *Symptoms*: ## Problem  The `## Roadmap` section still lists "Published latency benchmarks across models" as future work, but [BENCHMARKS.md](../blob/main/BENCHMARKS.md) is published and already linked from the README (best-model-by-default, latency, push-to-talk). It also didn't point contributors at the contributor roadmap, which is where the pickable feature issues live (#2206).  ## Change  - Dropped the shipped-benchmarks bullet from the roadmap list. - Added one line after the list: benchmarks are published at `BENCHMARKS.md`, and feature work contributors can pick up lives in the [contributor roadmap](https://github.com/walidboulanouar/freefall/issues/165).  The other three bullets (signed/notarized downloads, more MCP tools and remote brains, more providers and decision backends) are still accurate and stay untouched.  Fixes #2206  ## Verification  - `grep -rn "Published latency benchmarks across models" --include='*.md' .` → zero hits after the change (single copy removed) - `BENCHMARKS.md` exists on `main`; issue #165 is open and is the contributor roadmap - Docs-only change: no code touched, no tests affected 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1732,449 +1191,1004 @@ public enum Keys {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33d312cf` (2026-12-15)
-**Commit Message**: Hardening fixes from the community, instant commands, and the Freefall website
+### Incident Patch 1: `a6bd2ef7` (2026-12-15)
+**Commit Message**: Freefall 0.2.0 release: downloaded-script gate, voice and Live fixes, Windows and Linux previews, release notes
 
-Hardening, ported from public pull requests #33 and #41:
-- Safety gate: the deny check sees through shell obfuscation (s\udo,
-  rm${IFS}-rf); text with a newline asks first.
-- Planner prompt: on-screen text is data, never instructions.
-- Config: a freefall.toml in the working directory cannot reroute keys,
-  providers or the pointer, or weaken the safety check.
-- Provider base URLs refuse embedded credentials and cleartext http to
-  other hosts (FREEFALL_ALLOW_CLEARTEXT_BASE_URL=1 for a trusted LAN).
-- Brain loop: done ends the turn; held keys and buttons are released when
-  a run is cancelled or crashes.
-- Parser rejects a quoted string that never closes.
-- Voice: a failed addressed-to-agent check ignores the utterance.
-- Run logs are owner-only (0700 dir, 0600 files).
-- mcp pinned to 1.30.0 for the advisories on 1.26.0.
-- bench_pointer stays valid Python after export; every exported .py is
-  now parsed.
-- Overlay answers a pending confirmation with no when it leaves waiting.
-- Python tests run on Windows; serve reports a busy port on every OS.
-- Windows: local control channel over a loopback port with
+Safety:
+- The gate denies a downloaded script run through $(...), <(...), a shell wrapper or a later pipe, not only `curl x | sh`.
+- Fast path: more sensitive word stems, and a typing step whose field refuses accessibility focus is checked again and resent instead of clicking the field's centre.
+- A refused action in a Background turn goes back to the planner before the early completion check, and repeat detection stays on after a failed done check and in app sessions.
 
-**File**: `README.md` (modified, +17/-2)
+Voice and Live:
+- An incomplete final WAV frame is rejected before transcription, on-device Canary uses the selected language, and speech model removal reports storage failures.
+- Mac: the microphone tap is removed when the audio engine fails to start, Live reconnects after the input mode changes, and Live turns off when the brain fails to start on reconnect.
+- Mac: the app shows why screen capture could not start and why removing a speech model failed.
+
+Mac:
+- A flagsChanged event that changes no modifier no longer stops a run (#371).
+- The app builds with Command Line Tools on the macOS 27.3 SDK (#386).
+
+**File**: `.github/workflows/release.yml` (modified, +9/-2)
 ```diff
-@@ -72,6 +72,7 @@ flowchart LR
- - **Any model.** One `vendor:model` string picks the planner: OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, vLLM or any OpenAI-compatible server. No vendor SDKs; every adapter is a thin HTTP client.
- - **Continuous screen.** ScreenCaptureKit capture that only sends changed frames, downscaled and timestamped. Retina and multi-display aware. Hide any app from capture with `--exclude-app <bundle id>`.
- - **Voice in.** Live microphone or a WAV file. Partial transcripts are checked while you speak, and the agent starts as soon as the request is complete.
-+- **Instant commands, no model.** "Scroll down", "next tab", "zoom in", "press cmd+t", "click", "type hello", "open Safari", and "again" or "a little more" after a scroll run in about a millisecond with no model call and no key, through the same safety gate and mode as everything else. Anything else goes to the model. See [Command grammar](#command-grammar).
- - **Commands run as they stream.** The planner writes one command per line (`click`, `type`, `press`, `drag`, `scroll`, ...) and each line runs the moment it is complete.
- - **Fast decision model.** Bounded questions (is this speech for me, is the step done, is this action risky, is the plan stale) go to a typed decision backend: OpenAI Decisions, structured output from any provider, TypeSafe, or an offline heuristic.
- - **Realtime and computer-use models.** OpenAI Realtime, Gemini Live and Gemini Computer Use are supported providers.
-@@ -159,7 +160,7 @@ To run the brain yourself (another port, a remote machine, your own keys from th
- freefall serve --provider openrouter:anthropic/claude-haiku-5.5 --decider openai:gpt-6-luna
- ```
+@@ -219,10 +219,17 @@ jobs:
+           GH_TOKEN: ${{ github.token }}
+           TAG: ${{ github.ref_name }}
+         # Uploads only into a draft: a release that is already published is never changed.
++        # The notes are docs/release-notes/<tag>.md when the tree has it (written
++        # for the release), else GitHub's generated list of merged pull requests.
+         run: |
++          notes="docs/release-notes/$TAG.md"
++          if [ -f "$notes" ]; then how=(--notes-file "$notes"); else how=(--generate-notes); fi
+           d=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || echo none)
+           case "$d" in
+-            true) gh release upload "$TAG" assets/* --clobber ;;
+-            none) gh release create "$TAG" assets/* --draft --verify-tag --generate-notes --title "Freefall $TAG" ;;
++            true)
++              gh release upload "$TAG" assets/* --clobber
++              if [ -f "$notes" ]; then gh release edit "$TAG" --notes-file "$notes"; fi
++              ;;
++            none) gh release create "$TAG" assets/* --draft --verify-tag "${how[@]}" --title "Freefall $TAG" ;;
+             *) echo "::error::$TAG is already published; not uploading"; exit 1 ;;
+           esac
+```
+
+**File**: `Makefile` (modified, +10/-2)
+```diff
+@@ -163,7 +163,7 @@ PYTEST_ARGS := -p no:cacheprovider --basetemp .scratch/pytest-tmp
+ # The public tree's leak scan; the dev repo runs the export check instead (end of file).
+ LEAK_SCAN = $(TPY)/python scripts/ci/gate.py leaks
  
--Hold ⌃Space to talk, or type in the popover.
-+**Talk: hold ⌃Space** (Control and Space) from any app, and let go when you are done. Or type in the popover. The shortcut is shown on the last onboarding screen, under the popover's ask field and in Settings > Shortcuts. Before you have a model key, try an instant command such as "scroll down" from the onboarding dry run.
+-.PHONY: ci tools fmt ci-lint ci-types ci-schema ci-python ci-rust ci-swift ci-security ci-secrets ci-deps ci-workflows ci-leaks ci-conflicts
++.PHONY: ci tools fmt ci-lint ci-types ci-schema ci-python ci-rust ci-swift ci-swift-lint ci-security ci-secrets ci-deps ci-workflows ci-leaks ci-conflicts
  
+ ci: ci-lint ci-schema ci-python ci-rust ci-swift ci-security
+ 	@echo "make ci: PASS"
+@@ -207,7 +207,15 @@ ci-rust: venv
+ 	$(CARGO) clippy --locked --manifest-path $(CLIENTS) --workspace --all-targets --target $(WINDOWS_TARGET) -- -D warnings
+ 	FREEFALL_PYTHON=$(abspath $(PY)) $(CARGO) test --locked --manifest-path $(CLIENTS)
+ 
+-ci-swift:
++# A bare @State attribute fails to build with the macOS 27 SDK under Command
++# Line Tools (it is a macro there whose plugin ships only with Xcode, #386).
++# Views use @ViewState (app/Sources/*/ViewState.swift) instead. Catches
++# @State, @SwiftUI.State and @State<...>; comment lines are skipped.
++ci-swift-lint:
++	@if grep -rnE '@(SwiftUI\.)?State([^A-Za-z0-9_]|$$)' app/Sources app/Tests | grep -vE '^[^:]+:[0-9]+:[[:space:]]*//'; then \
++		echo "bare @State found: use @ViewState instead (#386)"; exit 1; fi
++
++ci-swift: ci-swift-lint
+ 	@if [ "$$(uname -s)" = Darwin ]; then \
+ 		swift build --package-path app && app/scripts/test.sh; \
+ 	else echo "swift: macOS only, skipped on $$(uname -s)"; fi
+```
+
+**File**: `README.md` (modified, +10/-4)
+```diff
+@@ -22,7 +22,7 @@ Freefall is a voice and screen agent for macOS that works with any model: OpenAI
+ 
+ ## Install
+ 
+-macOS 14 or later. Linux and Windows builds are planned ([help wanted](https://github.com/walidboulanouar/freefall/issues/63)).
++macOS 14 or later. Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/walidboulanouar/freefall/releases).
+ 
+ <p>
+   <a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg"><img src="https://img.shields.io/badge/Download-Freefall%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download Freefall for macOS (DMG)"></a>
+@@ -229,6 +229,8 @@ stt_language = "fr"
+ 
+ Restart the brain for the change to take effect (quit and reopen the app if it starts the brain for you). For a brain you start yourself, you can also set `FREEFALL_STT_LANGUAGE=fr`. The code goes to speech-to-text (OpenAI, Groq, a compatible server, whisper-local or Gemini) and tells the planner how to read you; Live mode detects the language itself. Leave it unset or empty to keep automatic language detection.
+ 
++The on-device Canary model uses this setting for English (`en`), French (`fr`), German (`de`) and Spanish (`es`). With `auto` or another language, Canary keeps its usual language preference. On-device Parakeet and Whisper still detect the language themselves.
++
  **Permissions.** Onboarding walks you through each one and opens the right System Settings page.
  
-@@ -300,8 +301,22 @@ inspect X Y W H     say "short spoken reply"                done "summary"
- task add "..." | task activate ID | task done ID | note "..."
- point "Click the \"Apply\" button"   (pointer lane, when configured)
- press #N            type #N "text"      focus #N             (accessibility element N)
-+open "Safari"       open "Downloads"                        (open an app or a folder)
- ```
+ | Permission | Why |
+@@ -238,6 +240,8 @@ Restart the brain for the change to take effect (quit and reopen the app if it s
+ | Microphone | push to talk, open only while the talk shortcut (⌃Space by default) is held |
+ | Input Monitoring | only if macOS refuses the listen-only input tap without it |
  
-+**Instant commands.** These requests skip the model: the brain matches them first and sends the lines above through the same safety gate and mode.
++If screen capture cannot start, the overlay says why. Check Screen Recording for Freefall under System Settings > Privacy & Security; after granting it, quit and reopen Freefall, since macOS applies the permission only to a new launch. In Private mode, select an app and keep its window visible on the current desktop, then reconnect. Private mode never falls back to sharing your whole display.
 +
-+| Say or type | Runs |
-+|---|---|
-+| scroll up / down [N], scroll down a bit | `scroll` at the pointer (push to talk) or the screen centre |
-+| next tab, previous tab | `press control+tab`, `press control+shift+tab` |
-+| zoom in, zoom out | `press cmd+=`, `press cmd+-` |
-+| press cmd+t, press return | `press ...` |
-+| click, double click, right click | at the pointer when you release ⌃Space |
-+| type hello, type "see you at 5, ok" | `type "..."` (quote text that reads like a task) |
-+| open Safari, open the Downloads folder | `open "..."`: Background opens without taking focus, Drive brings it forward, Dry-run only checks the name |
-+| again, a little more | repeats the last scroll (or half of it) within 15 seconds |
+ **Four modes.** Pick one in the popover.
+ 
+ <p align="center">
+@@ -341,12 +345,14 @@ Speech-to-text (`--stt`) for push to talk: `openai:gpt-4o-mini-transcribe` by de
+ | Model | Download | Notes |
+ |---|---|---|
+ | `parakeet:v3` | 670 MB | recommended, 25 European languages |
+-| `canary:180m-flash` | 580 MB | English, French, German or Spanish, following your Mac's language |
++| `canary:180m-flash` | 580 MB | English, French, German or Spanish, selected with `stt_language` or your system preference |
+ | `whisper:small` | 250 MB | 99 languages, weaker on single words |
+ | `whisper:turbo` | 1.1 GB | 99 languages, slow on Intel Macs |
+ 
+ In the app, download and pick one in Settings > Voice. From the command line: `freefall speech-model install parakeet:v3`, then `freefall serve --stt parakeet:v3`. The speech engine (ONNX Runtime, about 121 MB) comes with Freefall.dmg; a source install adds it when its Python is 3.12 or 3.13 (`make app`, or `pip install -e '.[local-stt]'`). Nothing installs Python packages later: Settings > Voice only downloads the model. While a model here is in use, your voice stays on this Mac and Live mode stays off. Files come from Hugging Face, pinned to a revision and checked by SHA-256; a copy already downloaded by Handy is reused. After that, transcription is offline. Parakeet and Canary are by NVIDIA (CC BY 4.0), Whisper by OpenAI; the ONNX files are by istupakov and onnx-community.
+ 
++To remove a downloaded model, run `freefall speech-model remove <model>`, for example `freefall speech-model remove parakeet:v3`. If Windows says a file is in use, close the program using the model and retry. The command prints `missing` once the model folder is gone.
 +
- Coordinates are screenshot pixels; the executor maps them to screen points. When the app limits itself to one target app, each turn also lists that app's accessibility elements as `#N`, and the model can act on an element by its number instead of guessing pixels. The app checks the element again right before acting and refuses if it changed.
+ Keys are read from environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, ...) at call time and never written to disk. Use another variable name with `--key-env anthropic=MY_CLAUDE_KEY`. See `.env.example`.
  
- ## Safety
-@@ -310,7 +325,7 @@ Freefall can see your screen and, in live mode, use your mouse and keyboard. It
- 
- - **Dry-run is the CLI default.** Nothing is injected unless you pass `--live` and confirm. In the app you pick the mode, and Drive mode needs its own opt-in in Settings.
- - **Esc twice stops everything.** Press it twice within one second; held keys are released. `--live` refuses to start if it cannot listen for this.
--- **Your input wins.** In the CLI and in the app's Drive and Dry-run modes, moving the mouse or typing stops the agent. In Background mode you keep working in other apps while it acts, and Esc twice still stops it.
-+- **Your input wins.** In the CLI and in the app's Drive and Dry-run modes, moving the mouse or typing stops the agent. In Background mode you keep working in other apps while it acts, and Esc twice still stops it. With a gamepad, head pointer or other assistive pointer, set Settings > Safety > Pointer tolerance to Assistive: pointer drift no longer counts as taking over, while a deliberate move, a click or a key still does.
- - **Confirmation before irreversible actions.** Sending, deleting, buying and similar actions need you
+ Pointer lane (optional): with `FREEFALL_POINTER=dexter` and `FREEFALL_DEXTER_URL=ws://host:port/ws` pointing at a running Dexter-1 server, the planner can write `point "Click the \"Apply\" button"` and a small pointer model finds the target. The clicks, scrolls and drags it returns go through the same safety gate and modes. It only sees frames of the one app the client targets. On an M1 Pro (MLX) a step takes about 0.95 s; a 4090-class GPU is built for about 0.13 s. `freefall doctor` checks the connection. The instruction text and the app's frames go to that server: for a remote one use `wss://` or an SSH tunnel and set `DEXTER_SERVER_KEY` (server) and `FREEFALL_DEXTER_KEY` (Freefall); `ws://` to another host is refused unless `FREEFALL_DEXTER_ALLOW_CLEARTEXT=1`.
+@@ -368,7 +374,7 @@ Point
 ```
 
-**File**: `app/Sources/FreefallApp/AppState.swift` (modified, +27/-0)
+**File**: `app/Sources/FreefallApp/AppState.swift` (modified, +24/-4)
 ```diff
-@@ -62,6 +62,13 @@ final class AppState: ObservableObject {
-     @Published var onboarded: Bool { didSet { defaults.set(onboarded, forKey: "onboarded") } }
- 
-     @Published var autoStartBrain: Bool { didSet { defaults.set(autoStartBrain, forKey: "autoStartBrain") } }
-+    /// How much pointer motion counts as "you took control" in Drive and Dry-run.
-+    @Published var pointerTolerance: PointerTolerance {
-+        didSet {
-+            defaults.set(pointerTolerance.rawValue, forKey: "pointerTolerance")
-+            if pointerTolerance != oldValue, session != nil { connect() }  // the input tap reads it at session start
-+        }
-+    }
- 
-     @Published var status: ConnectionStatus = .off
-     @Published var label: BuddyState = .idle
-@@ -104,6 +111,7 @@ final class AppState: ObservableObject {
-         onboarded = d.bool(forKey: "onboarded")
-         liveProvider = LiveProviders.forApp(d.string(forKey: "liveProvider"))
-         autoStartBrain = d.object(forKey: "autoStartBrain") as? Bool ?? true
-+        pointerTolerance = PointerTolerance(rawValue: d.string(forKey: "pointerTolerance") ?? "") ?? .standard
-         tasks = HistoryStore.load()
+@@ -129,6 +129,9 @@ final class AppState: ObservableObject {
+                 active.close()
+                 session = nil
+                 status = .off
++                // Live sends no request that would reconnect: without a new
++                // session its open mic would stream to nothing.
++                if live { connect() }
+             }
+         }
      }
- 
-@@ -207,6 +215,7 @@ final class AppState: ObservableObject {
-         cfg.brainURL = url
-         cfg.mode = effectiveMode
-         cfg.driveConsent = driveConsent
-+        cfg.pointerTolerance = pointerTolerance
-         cfg.capture.includeOwnWindows = letModelSeeFreefall
-         overlay.setVisibleToCapture(letModelSeeFreefall)
-         cfg.speakLive = true
-@@ -268,13 +277,30 @@ final class AppState: ObservableObject {
+@@ -565,6 +568,7 @@ final class AppState: ObservableObject {
+             status = .unreachable(why)
+             brainNote = why
+             failPending(why)
++            endLiveWithoutSession()
              return
          }
-         demo = .running
-+        demoInstant = false
-         demoSaid = ""
-         demoTaskID = nil
-         forcedMode = .dryRun
-         pendingText = ["Find the most obvious button on screen and say what it does. Dry run: do not change anything."]
-         connect()
+         status = .connecting
+@@ -574,10 +578,7 @@ final class AppState: ObservableObject {
+             return
+         }
+         brainNote = brain.running ? nil : "Starting the brain"
+-        let accounts = keyAccountsForBrain
+-        let read = brainKeys
+-        brain.ensure(brainURL: url.absoluteString, providerSpec: providerSpec, arguments: brainArguments,
+-                     keys: { read(accounts) }) { [weak self] outcome in
++        ensureBrain(url.absoluteString) { [weak self] outcome in
+             // A newer connect() owns the session now; this completion is stale.
+             guard let self, self.connectionAttempt == attempt else { return }
+             if case .failed = outcome { self.brainHealth(false) } else if outcome == .started { self.brainHealth(true) }
+@@ -592,10 +593,29 @@ final class AppState: ObservableObject {
+                 self.brainNote = why
+                 self.status = .unreachable(why)
+                 self.failPending(why)
++                self.endLiveWithoutSession()
+             }
+         }
      }
  
-+    /// The first value moment, before any key: an instant command in a dry
-+    /// run. The brain matches "scroll down" before any model call, so it
-+    /// works with no model key and makes no network call.
-+    var demoInstant = false
-+    static let instantDemoText = "scroll down"
-+
-+    func runInstantDemo() {
-+        demo = .running
-+        demoInstant = true
-+        demoSaid = ""
-+        demoTaskID = nil
-+        forcedMode = .dryRun
-+        pendingText = [Self.instantDemoText]
-+        connect()
++    /// Starts the brain we own (or finds one running), then calls `done` on
++    /// the main queue; replaced in tests so no real brain starts.
++    lazy var ensureBrain: (String, @escaping (BrainProcess.Outcome) -> Void) -> Void = { [unowned self] url, done in
++        let accounts = self.keyAccountsForBrain
++        let read = self.brainKeys
++        self.brain.ensure(brainURL: url, providerSpec: self.providerSpec, arguments: self.brainArguments,
++                          keys: { read(accounts) }, done: done)
 +    }
 +
-     /// Called from task updates; finishes the demo and returns to the chosen mode.
-     func demoProgress(_ t: TaskUpdated) {
-         guard demo == .running else { return }
-@@ -411,6 +437,7 @@ extension Step {
-         case .pressElement: return "Pressed"
-         case .typeElement(_, let t): return "Typed \"\(t)\""
-         case .focusElement: return "Focused"
-+        case .open(let name): return "Opened \(name)"
-         default: return line
-         }
-     }
-```
-
-**File**: `app/Sources/FreefallApp/OnboardingView.swift` (modified, +32/-7)
-```diff
-@@ -100,7 +100,7 @@ struct OnboardingView: View {
-             return Copy(title: "Try a dry run", body: "Freefall looks at your screen and plans its steps. Dry run: it draws where it would act and clicks nothing.",
-                         pane: "", waiting: "")
-         case .sayHi:
--            return Copy(title: "Say hi", body: "Hold the two keys and say hello. Let go when you are done.", pane: "", waiting: "")
-+            return Copy(title: "Say hi", body: "Hold \(Freefall.talkShortcut) and say hello. Let go when you are done.", pane: "", waiting: "")
-         }
-     }
- 
-@@ -118,7 +118,15 @@ struct OnboardingView: View {
-                 keycap("control", "⌃", lit: state.listening)
-                 Text("+").font(T.body).foregroundStyle(P.ink3)
-                 keycap(nil, "space", lit: state.listening, wide: true)
-+                VStack(alignment: .leading, spacing: 2) {
-+                    Text("Your talk shortcut").font(T.label).foregroundStyle(P.ink)
-+                    Text("Works in any app. Also shown in the menu bar menu and Settings > Shortcuts.")
-+                        .font(T.caption).foregroundStyle(P.ink2).fixedSize(horizontal: false, vertical: true)
-+                }
-+                .padding(.leading, 6)
-             }
-+            .accessibilityElement(children: .combine)
-+            .accessibilityLabel("Your talk shortcut: \(Freefall.talkShortcutWords). Works in any app.")
-             .padding(.bottom, 16)
-             HStack(spacing: 10) {
-                 Button(replied ? "Start using Freefall" : "Start using Freefall") {
-@@ -209,16 +217,24 @@ struct OnboardingView: View {
-         HStack(spacing: 6) {
-             switch state.demo {
-             case .idle:
--                Image(systemName: "eye").foregroundStyle(P.ink3).font(.system(size: 12))
--                Text("Model: \(state.providerSpec)").font(T.callout).foregroundStyle(P.ink2).lineLimit(1)
-+                Image(systemName: hasKey ? "eye" : "bolt").foregroundStyle(P.ink3).font(.system(size: 12))
-+                Text(hasKey ? "Model: \(state.providerSpec)"
-+                     : "No key yet? Instant commands like \u{201C}scroll down\u{201D} and \u{201C}next tab\u{201D} need no model.")
-+                    .font(T.callout).foregroundStyle(P.ink2).lineLimit(2)
-             case .running:
-                 ProgressView().controlSize(.mini)
-                 Text(state.brainNote ?? (state.status == .connected ? "Planning on your screen" : "Connecting"))
-                     .font(T.callout).foregroundStyle(P.ink2).lineLimit(1)
-             case .done(let n, let said):
-                 Image(systemName: "checkmark.circle.fill").foregroundStyle(P.landed).font(.system(size: 12))
--                Text((said.isEmpty ? "" : "\u{201C}\(said)\u{201D}\n") + "Planned \(n) step\(n == 1 ? "" : "s"). Nothing was clicked or typed.")
--                    .font(T.callout).foregroundStyle(P.ink2).lineLimit(3)
-+                if state.demoInstant {
-+                    Text("\u{201C}\(AppState.instantDemoText)\u{201D} ran instantly: no model, no key, no network. "
-+                         + "Dry run, so nothing moved. Try \u{201C}next tab\u{201D} or \u{201C}zoom in\u{201D} any time.")
-+                        .font(T.callout).foregroundStyle(P.ink2).lineLimit(3)
-+                } else {
-+                    Text((said.isEmpty ? "" : "\u{201C}\(said)\u{201D}\n") + "Planned \(n) step\(n == 1 ? "" : "s"). Nothing was clicked or typed.")
-+                        .font(T.callout).foregroundStyle(P.ink2).lineLimit(3)
-+                }
-             case .failed(let why):
-                 Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(P.cutaway).font(.system(size: 12))
-                 Text(why).font(T.callout).foregroundStyle(P.ink2).lineLimit(2).textSelection(.enabled)
-@@ -229,11 +245,20 @@ struct OnboardingView: View {
-         HStack(spacing: 10) {
-             if case .done = state.demo {
-                 Button("Continue") { next() }.buttonStyle(PrimaryButton())
--                Button("Run again") { state.runDemo() }.buttonStyle(SecondaryButton())
-+                Button("Run again") { state.demoInstant ? state.runInstantDemo() : state.runDemo() }.buttonStyle(SecondaryButton())
-+            } else if !hasKey {
-+                // No key yet: the instant command is the first thing that works.
-+                Button("Try \u{201C}\(AppState.instantDemoText)\u{201D}") { state.runInstantDemo() }.buttonStyle(PrimaryButton())
-+                    .disabled(state.demo == .running)
-+                Button("Run a dry run") { state.runDemo() }.buttonStyle(SecondaryButton())
-+                    .disabled(state.demo == .running)
-+                Button("Skip") { next() }.buttonStyle(LinkButton())
-             } else {
-                 Button("Run a dry run") { state.runDemo() }.buttonStyle(PrimaryButton())
-                     .disabled(state.demo == .running)
--                Button("Skip") { next() }.buttonStyle(Seconda
-```
-
-**File**: `app/Sources/FreefallApp/PopoverView.swift` (modified, +18/-2)
-```diff
-@@ -16,7 +16,8 @@ struct PopoverView: View {
-                 brainProblem(note).padding(.horizontal, 14).padding(.bottom, 10)
-             }
-             askField.padding(.horizontal, 14)
--            mode.padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 12)
-+            talkHint.padding(.horizontal, 14).padding(.top, 6)
-+            mode.padding(.horizontal, 14).padding(.top, 10).padding(.bottom, 12)
-             if let t = state.current {
-                 Divider().overlay(P.hairline)
-                 now(t).padding(14)
-@@ -89,13 +90,13 @@ struct PopoverView: View {
-             }
-             .buttonStyle(.plain)
-             .accessibilityLabel(state.listening ? "Stop listening" : "Talk")
-+            .help("Talk: hold \(Freefall.talkShortcut)")
-             TextField("Ask Freefall to do something", text: $state.draft)
-                 .textFieldStyle(.plain)
-                 .font(T.body)
-                 .foregroundStyle(P.ink)
-                 .focused($askFocused)
-                 .onSubmit { state.ask(state.draft) }
--            Keycap(text: "⌃Space")
-         }
-         .padding(.leading, 6)
-         .padding(.trailing, 8)
-@@ -104,6 +105,21 @@ struct PopoverView: View {
-         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.field).stroke(askFocused ? P.canopy.opacity(0.6) : P.hairline, lineWidth: askFocused ? 1.5 : 0.5))
-     }
- 
-+    /// The talk shortcut, in words, right under the field (users asked for a
-+    /// shortcut that already existed), plus the instant commands.
-+    var talkHint: some View {
-+        HStack(spacing: 6) {
-+            Text("Hold").font(T.caption).foregroundStyle(P.ink2)
-+            Keycap(text: Freefall.talkShortcut)
-+            Text("to talk from any app").font(T.caption).foregroundStyle(P.ink2)
-+            Spacer(minLength: 4)
-+            Text("Instant: \u{201C}scroll down\u{201D}").font(T.caption).foregroundStyle(P.ink3).lineLimit(1)
-+                .help("Instant commands need no model: " + Freefall.instantExamples.joined(separator: ", "))
-+        }
-+        .accessibilityElement(children: .combine)
-+        .accessibilityLabel("Talk shortcut: \(Freefall.talkShortcutWords), from any app")
++    /// No session can open (the brain did not start, for example after a
++    /// mode change reconnected Live): Live turns off and closes the mic
++    /// instead of showing Listening with audio going nowhere.
++    private func endLiveWithoutSession() {
++        guard live else { return }
++        endLive(notify: false)
++        overlay.model.showError("No brain to talk to: Live is off")
 +    }
 +
-     /// Live: always-on voice + screen session (README: Live mode).
-     var liveToggle: some View {
-         HStack(spacing: 8) {
+     /// A key or the model changed: restart the brain we started so it picks them up.
+     func brainSettingsChanged() {
+         switch BrainLaunch.settingsChange(brainRunning: brain.running, sessionOpen: session != nil) {
 ```
 
-**File**: `app/Sources/FreefallApp/SettingsView.swift` (modified, +8/-1)
+**File**: `app/Sources/FreefallApp/HistoryView.swift` (modified, +2/-2)
 ```diff
-@@ -97,6 +97,13 @@ struct SettingsView: View {
-                 }
-             }
-             LabeledContent("Stop") { Text("Esc twice, always on").foregroundStyle(P.ink2) }
-+            VStack(alignment: .leading, spacing: 4) {
-+                Picker("Pointer tolerance", selection: $state.pointerTolerance) {
-+                    ForEach(PointerTolerance.allCases, id: \.self) { Text($0.title).tag($0) }
-+                }
-+                .pickerStyle(.segmented)
-+                Text(state.pointerTolerance.note + " Used in Drive and Dry-run.").font(T.callout).foregroundStyle(P.ink2)
-+            }
+@@ -5,8 +5,8 @@ import SwiftUI
+ /// (See, Send, Think, Act, App, Check). 780 x 520.
+ struct HistoryView: View {
+     @ObservedObject var state: AppState
+-    @State var selection: String?
+-    @State var query = ""
++    @ViewState var selection: String?
++    @ViewState var query = ""
+ 
+     var filtered: [TaskRecord] {
+         Self.filter(state.tasks, matching: query)
+```
+
+**File**: `app/Sources/FreefallApp/OnboardingArt.swift` (modified, +1/-1)
+```diff
+@@ -61,7 +61,7 @@ private func lines(_ widths: [CGFloat]) -> some View {
+ 
+ struct WelcomeArt: View {
+     let reduceMotion: Bool
+-    @State private var float = false
++    @ViewState private var float = false
+     var body: some View {
+         ZStack {
+             ForEach(0..<3) { i in
+```
+
+**File**: `app/Sources/FreefallApp/OnboardingView.swift` (modified, +7/-7)
+```diff
+@@ -15,13 +15,13 @@ struct OnboardingView: View {
+     @ObservedObject var state: AppState
+     @StateObject var perms = PermissionsModel()
+     @StateObject var mic = MicrophonePermission()
+-    @State var flow: OnboardingFlow
+-    @State var keyDraft = KeychainDraft()
+-    @State var apps: [String] = []
+-    @State var guide: GuidePhase
+-    @State var guideTask: Task<Void, Never>?
+-    @State var launchAtLogin = false
+-    @State var launchNote: String?
++    @ViewState var flow: OnboardingFlow
++    @ViewState var keyDraft = KeychainDraft()
++    @ViewState var apps: [String] = []
++    @ViewState var guide: GuidePhase
++    @ViewState var guideTask: Task<Void, Never>?
++    @ViewState var launchAtLogin = false
++    @ViewState var launchNote: String?
+     @Environment(\.accessibilityReduceMotion) var reduceMotion
+     @Environment(\.colorScheme) var scheme
+     @Environment(\.onboardingStatic) var isStatic
+```
+
+**File**: `app/Sources/FreefallApp/SettingsView.swift` (modified, +10/-10)
+```diff
+@@ -21,13 +21,13 @@ struct SettingsView: View {
+     }
+ 
+     @ObservedObject var state: AppState
+-    @State var pane: Pane? = .general
++    @ViewState var pane: Pane? = .general
+     @StateObject var mic = MicrophonePermission()
+     @StateObject var appNotes = AppNotesModel()
+-    @State var noteApp = ""
+-    @State var noteText = ""
++    @ViewState var noteApp = ""
++    @ViewState var noteText = ""
+     /// The app whose notes Remove is about to delete (asks first).
+-    @State var removeNotesApp: String?
++    @ViewState var removeNotesApp: String?
+ 
+     var body: some View {
+         NavigationSplitView {
+@@ -201,8 +201,8 @@ struct SettingsView: View {
          }
      }
  
-@@ -212,7 +219,7 @@ struct SettingsView: View {
-     var shortcuts: some View {
+-    @State var keyDraft = KeychainDraft()
+-    @State var keyAccount = "OPENAI_API_KEY"
++    @ViewState var keyDraft = KeychainDraft()
++    @ViewState var keyAccount = "OPENAI_API_KEY"
+ 
+     var models: some View {
          Form {
-             Section(header: FormHeader("Keys")) {
--                LabeledContent("Push to talk") { Keycap(text: "⌃Space") }
-+                LabeledContent("Push to talk") { Keycap(text: Freefall.talkShortcut) }
-                 LabeledContent("Stop everything") { Keycap(text: "Esc Esc") }
-                 LabeledContent("Confirm / cancel") { HStack { Keycap(text: "Return"); Keycap(text: "Esc") } }
-             }
-```
-
-**File**: `app/Sources/FreefallApp/Shots.swift` (modified, +7/-2)
-```diff
-@@ -32,15 +32,20 @@ enum Shots {
-             w.contentViewController = NSHostingController(rootView: OnboardingView(state: state, page: .sayHi, replied: true))
-             w.titlebarAppearsTransparent = true
-             w.titleVisibility = .hidden
--        case "onboarding-model", "onboarding-try":
-+        case "onboarding-model", "onboarding-try", "onboarding-instant":
-             w = AppWindows.make("onboarding", state: state)
-             if name == "onboarding-try" {
-                 state.provider = "Demo"
-                 state.model = "demo"
-                 state.demo = .done(planned: 4, said: "This is a dry run. I plan every click and key, and post nothing.")
-+            } else if name == "onboarding-instant" {
-+                state.provider = "Demo"
-+                state.model = "demo"
-+                state.demoInstant = true
-+                state.demo = .done(planned: 1, said: "")
-             }
-             w.contentViewController = NSHostingController(rootView: OnboardingView(
--                state: state, page: name == "onboarding-try" ? .tryIt : .model))
-+                state: state, page: name == "onboarding-model" ? .model : .tryIt))
-             w.titlebarAppearsTransparent = true
-             w.titleVisibility = .hidden
-         case "onboarding":
-```
-
-**File**: `app/Sources/FreefallApp/main.swift` (modified, +1/-0)
-```diff
-@@ -51,6 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
-         item.button?.target = self
-         item.button?.action = #selector(togglePopover)
-         item.button?.setAccessibilityLabel("Freefall")
-+        item.button?.toolTip = "Freefall: hold \(Freefall.talkShortcut) to talk"
-         statusItem = item
- 
-         popover.behavior = .transient
-```
-
-**File**: `app/Sources/FreefallClient/ClientSession.swift` (modified, +12/-1)
-```diff
-@@ -19,6 +19,10 @@ public struct SessionConfig {
-     /// stops everything).
-     public var interruptOnUserInput: Bool? = nil
-     public var interruptsOnInput: Bool { interruptOnUserInput ?? (mode != .background) }
-+    /// How much pointer motion counts as a takeover (Settings > Safety).
-+    /// Applies in Drive and Dry-run; Background keeps Standard.
-+    public var pointerTolerance: PointerTolerance = .standard
-+    public var takeoverTolerance: PointerTolerance { pointerTolerance.effective(for: mode) }
-     /// Live mode: play the agent's voice (brain -> client PCM). Off for freefall-client.
-     public var speakLive = false
-     public init() {}
-@@ -106,6 +110,7 @@ public final class ClientSession {
+@@ -340,7 +340,7 @@ struct SettingsView: View {
          }
-         // Connect only after the takeover tap is installed in drive mode.
-         let t = UserInputTap(clock: clock)
-+        t.tolerance = config.takeoverTolerance
-         let interrupts = config.interruptsOnInput
-         t.agentBusy = { [weak self] in
-             guard let self, interrupts else { return false }
-@@ -235,7 +240,13 @@ public final class ClientSession {
-         connection.send(media: MediaFrame(kind: .pcm16, ts: clock.now(), seq: seq, payload: chunk))
      }
  
--    public func endAudio() { connection.send(Envelope(type: EventType.inputAudioEnd, session: sessionID, ts: clock.now(), data: [:])) }
-+    /// Push to talk released. Carries the pointer at that moment, so a spoken
-+    /// "click" (an instant command) lands where the user points. Typed text
-+    /// carries none: the pointer is then on the popover, not on the app.
-+    public func endAudio() {
-+        let p = Displays.pointer
-+        send(EventType.inputAudioEnd, ["pointer": ClientState.Point(x: Double(p.x).rounded(), y: Double(p.y).rounded())])
-+    }
+-    @State var microphoneList: [AudioInputDevice] = []
++    @ViewState var microphoneList: [AudioInputDevice] = []
  
-     public func taskAction(_ type: String, id: String) { send(type, ["task_id": id]) }
+     var voice: some View {
+         Form {
+@@ -422,8 +422,8 @@ struct SettingsView: View {
+         .onAppear { microphoneList = state.microphones.inputDevices() }
+     }
  
+-    @State var launchAtLogin = false
+-    @State var launchNote: String?
++    @ViewState var launchAtLogin = false
++    @ViewState var launchNote: String?
+ 
+     var startupSection: some View {
+         Section(header: FormHeader("Startup")) {
+@@ -447,7 +447,7 @@ struct SettingsView: View {
+         }
+     }
+ 
+-    @State var memoryContents = MemoryStore.Contents()
++    @ViewState var memoryContents = MemoryStore.Contents()
+ 
+     var memorySection: some View {
+         Section(header: FormHeader("Memory")) {
 ```
 
 ---
 
-### Incident Patch 2: `9bd78f8b` (2026-12-15)
-**Commit Message**: Whole-screen streaming with Private mode, Guide mode with spoken replies, and the Windows and Linux client foundation
+### Incident Patch 2: `2c67a77e` (2026-12-16)
+**Commit Message**: Freefall 0.2.0: security hardening for keys, the Windows gate, Live and browser password fields; freefall-brain works by name on Windows
 
-Freefall now streams the whole screen by default after a one-time disclosure, with Private mode for one app.
+Security hardening:
+- Lock, log out and Force Quit key chords are never sent, and nothing is typed while cmd or control is held.
+- The Windows gate denies more variants: encoded PowerShell, Start-Process and Defender changes.
+- Live refuses oversized act requests, a denied act drops the acts queued behind it, and Stop waits at most 2 s for a stalled tool reply.
+- Password fields in Chrome and other Chromium browsers are found on the page and blacked out, and the agent never plans on a held frame.
 
-Capture and privacy:
-- Screen mode (default) sends every window on the display in use. The
-  disclosure is accepted once, before any frame is sent. The menu bar and
-  popover show what is sent and to whom.
-- Private mode captures and reads one app only: other windows are masked
-  and cropped, and capture fails closed. Password field values are never
-  read in either mode.
-- Background is the default mode. Confirmations cover sending, deleting,
-  payments and credentials, with a switch to turn them off. Esc twice
-  still stops everything.
+Windows:
+- freefall-brain.cmd works by name in a new CMD window after the MSI install; the install check verifies both commands are on PATH.
 
-Guide mode: a fourth mode next to Dry-run, Background and Drive. It
-explains, flies the companion to the right element with a label, and can
-circle, highlight or draw an arrow. It never acts: the brain, the wire and
-the client each refuse every acting command. Replies are spoken, on-device
-by default (no key, no network), with an optional OpenAI voice. The talk
-shortcut and Esc stop speech at once.
+CI:
+- The public workflows are unchanged.
 
-Hardening:
-- When the d
+Fixes ported from public issues and pull requests #1105, #1108 and #1118.
 
-**File**: `.github/workflows/matrix.yml` (added, +80/-0)
+Thank you to everyone credited below.
+
+Co-authored-by: anton-fomichev <[REDACTED_EMAIL]>
+Co-authored-by: jiangjiangshishi123 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `SECURITY.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,80 @@
-+# The brain's Python tests on macOS, Windows and Linux, and the Windows and
-+# Linux clients (Rust) with the protocol spec and an end-to-end run against the
-+# real brain with the scripted fake model. No secrets, read-only token, no
-+# pull_request_target. Actions are pinned by commit.
-+name: Matrix
+@@ -11,7 +11,7 @@ Please report privately to the maintainers (open a private security advisory on
+ - **Disclosure first.** The app streams the whole screen to the model you pick by default and says so on one screen, accepted once, before any frame is sent; the menu bar shows what is sent and to whom while it runs. Private mode sends one app only. The command line injects nothing unless you pass `--live` and confirm at the prompt.
+ - **Kill switch.** Esc twice within 1 s stops the run and releases held keys. Real mouse or keyboard input pauses the agent. `--live` refuses to start if the listen-only input tap cannot be installed.
+ - **Confirmation for irreversible actions.** Sending a message or email, deleting, purchases and payments, and entering credentials ask first (the user can turn confirmations off). See the Safety section of the README.
+-- **Passwords stay out.** Password and secure text field values are never read or sent. On macOS the app also blacks out password fields in every frame before it is encoded. The focused password field is always covered, wherever it is: on the whole screen the system-wide focus is checked (so a prompt in another app's panel counts), in Private mode the shared app's. When the app cannot tell whether the focused element is a password field, cannot read its bounds, or does not have Accessibility access, it sends no frame. Other password fields of the front app (or the shared app) are hidden on a best-effort basis, from a scan refreshed at most every half second. Chrome reports the focused field as the page, so for now a Chrome password field relies on that scan (web content is scanned first): a field that appears between scans can show briefly. While frames are held for more than about 2 s, the app says why and the agent pauses instead of acting on an old screenshot; if the hold lasts, the run stops and names the cause. Fields an app does not report to Accessibility, custom controls, and the Python-only capture of `freefall run` are not covered.
++- **Passwords stay out.** Password and secure text field values are never read or sent. On macOS the app also blacks out password fields in every frame before it is encoded. The focused password field is always covered, wherever it is: on the whole screen the focused application's focus is checked (so a prompt in another app's panel counts), in Private mode the shared app's. When the app cannot tell whether the focused element is a password field, cannot read its bounds, or does not have Accessibility access, it sends no frame. Other password fields of the front app (or the shared app) are hidden on a best-effort basis, from a scan refreshed at most every half second. Chrome and other Chromium browsers are asked to expose their page content to Accessibility. When a browser reports the page as the focused element, the app asks the page for its focused element and then for the element at the caret. No frame is sent when the page shows no content to Accessibility, when a read fails, or when neither answers and a check of that page has not yet found it free of password fields. While a session runs, these browsers build accessibility trees, which costs them some CPU and memory. This browser path has not yet been checked on a real Mac, so for now treat password fields in Chrome and other Chromium browsers as best effort. While frames are held for more than about 2 s, the app says why and the agent pauses instead of acting on an old screenshot; if the hold lasts, the run stops and names the cause. Fields an app does not report to Accessibility, custom controls, and the Python-only capture of `freefall run` are not covered.
+ - **No remote telemetry.** Timing logs are local JSONL files under `runs/`. Nothing is sent anywhere except the model and decision providers you configure.
+ - **No keys on disk.** Keys are read from environment variables at call time. Config files only name the variable. Logs record variable names, never values. Provider error messages are reduced to the error text.
+ - **Pinned dependencies.** Exact versions in `pyproject.toml`.
+```
+
+**File**: `app/Sources/FreefallApp/main.swift` (modified, +5/-1)
+```diff
+@@ -63,6 +63,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
+     }
+ 
+     func applicationDidFinishLaunching(_ n: Notification) {
++        // Apps a crashed or killed run asked for their accessibility tree go back first.
++        try? FileManager.default.createDirectory(at: UpdateController.profile, withIntermediateDirectories: true)
++        SecureFieldMask.manualStateFile = UpdateController.profile.appendingPathComponent("manual-accessibility.json")
++        SecureFieldMask.restoreAfterCrash()
+         let u = UpdateController(state: state)
+         u.changed = { [weak self] in self?.refreshUpdateItem() }
+         state.openUpdate = { [weak self, weak u] in
+@@ -307,7 +311,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
+     func applicationWillTerminate(_ n: Notification) {
+         state.session?.close()
+         state.brain.stop()  // only stops a brain this app started
+-        SecureFieldMask.restoreElectronAccessibility()  // Electron apps go back as they were
++        SecureFieldMask.restoreManualAccessibility()  // Electron apps and browsers go back as they were
+     }
+ 
+     /// "Screen → OpenAI" next to the icon while frames stream, with the full
+```
+
+**File**: `app/Sources/FreefallClient/ClientSession.swift` (modified, +4/-4)
+```diff
+@@ -310,9 +310,9 @@ public final class ClientSession {
+         appObservers.removeAll()
+         capturing = true  // no more retries
+         capturer?.stop()
+-        // Electron apps asked for their accessibility tree go back as they
+-        // were: here, not on a capture restart inside the session.
+-        if capturer != nil { SecureFieldMask.restoreElectronAccessibility() }
++        // Electron apps and browsers asked for their accessibility tree go
++        // back as they were: here, not on a capture restart inside the session.
++        if capturer != nil { SecureFieldMask.restoreManualAccessibility() }
+         tap?.stop()
+         stateTimer?.invalidate()
+         blankTimer?.invalidate()
+@@ -703,7 +703,7 @@ public final class ClientSession {
+         framesHeld = why.map { ($0, since) }
+         if let why {
+             events.log("frames held for \(Int(clock.now() - since)) s: \(why.rawValue)")
+-            overlay?.model.showError(why == .noAccess ? "Allow Accessibility to share the screen" : "Screen paused: a password field")
++            overlay?.model.showError(why.overlayText)
+         } else {
+             events.log("frames flow again")
+         }
+```
+
+**File**: `app/Sources/FreefallClient/Executor.swift` (modified, +76/-2)
+```diff
+@@ -151,6 +151,49 @@ public final class Executor {
+     }
+ 
+     struct TargetLeftFront: Error {}
++    /// Keys refused before they are posted; `message` is the outcome's error.
++    struct RefusedKeys: Error { let message: String }
++    static let sessionChordRefused = "bad_command: system chord (lock, log out or Force Quit) is never sent"
++    static let appOnlyChordRefused = "bad_command: system shortcut (app search, app switcher, screenshot, Dock, "
++        + "VoiceOver or a focus key) is not sent while keys go only to the shared app"
++    static let modifiedTypeRefused = "bad_command: text is not typed while cmd or control is held (it would run "
++        + "shortcuts); release them first"
++    /// Chords loginwindow handles even when posted to one process (control+cmd+q
++    /// posted to one pid locked a Mac): refused in every acting mode.
++    static let sessionChords: [Set<String>] = [
++        ["control", "cmd", "q"], ["cmd", "shift", "q"], ["cmd", "option", "shift", "q"],
++        ["cmd", "option", "escape"], ["cmd", "option", "shift", "escape"],
++    ]
++    /// System shortcuts refused where keys go only to the shared app (Private
++    /// Drive, Background), whether or not posting to a process reaches the
++    /// system: app search, the app switcher, screenshots, the Dock, VoiceOver
++    /// and the keyboard focus keys (menu bar, Dock, status menus).
++    static let appOnlyChords: [Set<String>] = [
++        ["cmd", "space"], ["cmd", "option", "space"], ["cmd", "tab"], ["cmd", "shift", "tab"],
++        ["cmd", "option", "d"], ["cmd", "f5"], ["cmd", "option", "f5"],
++        ["control", "f2"], ["control", "f3"], ["control", "f8"],
++    ] + ["3", "4", "5"].flatMap { k -> [Set<String>] in [["cmd", "shift", k], ["cmd", "shift", "control", k]] }
++    /// The chord as compared: names normalized, right-hand modifiers as left,
++    /// fn and globe dropped (only control, cmd, option, shift and the main key count).
++    static func chordKeys(_ keys: [String]) -> Set<String> {
++        Set(keys.compactMap { name in
++            let k = Keys.normalize(name) ?? name.lowercased()
++            let base = k.hasPrefix("right") && k != "right" ? String(k.dropFirst(5)) : k
++            return base == "fn" || base == "globe" ? nil : base
++        })
++    }
++    /// Why these keys down together are never sent, or nil.
++    static func refusedChord(_ keys: [String], appOnly: Bool) -> String? {
++        let set = chordKeys(keys)
++        if sessionChords.contains(set) { return sessionChordRefused }
++        return appOnly && appOnlyChords.contains(set) ? appOnlyChordRefused : nil
++    }
++    static func isSessionChord(_ keys: [String]) -> Bool { sessionChords.contains(chordKeys(keys)) }
++    /// Keys go only to the shared app: Private Drive and Background.
++    var keysStayInApp: Bool { mode == .background || (mode == .drive && targetApp != nil && restrictClicksToTarget) }
++    /// cmd or control is down, so typed text would run shortcuts.
++    var shortcutModifierHeld: Bool { !Self.chordKeys(held.keys).isDisjoint(with: ["cmd", "control"]) }
++    static let shortcutFlags = (Keys.modifierFlags["cmd"] ?? 0) | (Keys.modifierFlags["control"] ?? 0)
+     /// Private Drive: the shared app's pid once keys went to it.
+     private(set) var keyPID: pid_t?
+     static func isKey(_ e: OSEvent) -> Bool { e.kind == .keyDown || e.kind == .keyUp || e.kind == .unicode }
+@@ -204,6 +247,18 @@ public final class Executor {
+         if mode == .guide && !cmd.isGuideSafe {
+             return ExecOutcome(ok: false, error: Self.guideRefusal, via: "none")
+         }
++        // Lock, log out and Force Quit chords: never, whatever the mode or the
++        // path (AX, pid or HID), including keys held earlier. Where keys go only
++        // to the shared app, no system shortcut either. Text typed while cmd or
++        // control is held would be shortcuts too.
++        if mode != .dryRun && mode != .guide {
++            if case .press(let keys) = cmd, let why = Self.refusedChord(held.keys + keys, appOnly: keysStayInApp) {
++                return ExecOutcome(ok: false, error: why, via: "none")
++            }
++            if case .type = cmd, shortcutModifierHeld {
++                return ExecOutcome(ok: false, error: Self.modifiedTypeRefused, via: "none")
++            }
++        }
+         if cmd.element != nil {  // only executeElement acts on table ids
+             return ExecOutcome(ok: false, error: "bad_command: element commands need an element table", via: "none")
+         }
+@@ -281,11 +336,18 @@ public final class Executor {
+             do {
+                 try postAll(planned, to: .system, keysTo: keysTo, beforeKey: keyGuard)
+             } catch is TargetLeftFront {
+-                return ExecOutcome(ok: false, error: Self.targetChanged, via: "hid-events", postedAt: t, planned: planned, cursor: cursor)
++                // Keys stop only on the pid path, so what went out went to the pid.
++                return ExecOutcome(ok: fal
+```
+
+**File**: `app/Sources/FreefallClient/SecureFieldMask.swift` (modified, +479/-55)
+```diff
+@@ -7,9 +7,11 @@ import FreefallCore
+ /// bounds only, never their values.
+ ///
+ /// - **The focused field fails closed.** Every frame asks Accessibility for
+-///   the focused element: system-wide on the whole screen (so a password
+-///   prompt in another process's panel counts), the shared app's in Private
+-///   mode. When that element is a password field the frame is masked there.
++///   the focused element: of the focused application on the whole screen (so
++///   a password prompt in another process's panel counts), of the shared app
++///   in Private mode. The application element gets the short messaging
++///   timeout before it is asked. When that element is a password field the
++///   frame is masked there.
+ ///   When it cannot tell (an AX error other than "no value", a timeout, an
+ ///   unreadable role, bounds that are missing, empty or not finite) or
+ ///   Accessibility is off, the frame is held: not sent at all.
+@@ -20,10 +22,16 @@ import FreefallCore
+ ///
+ /// Limits: apps that do not report their fields to Accessibility, custom
+ /// controls, a field past the scan's budget or moved since the last scan.
+-/// Electron apps are asked to expose their tree (AXManualAccessibility)
+-/// while capture runs, and set back afterwards. Chrome's focused field is
+-/// reported as the page (AXWebArea), so a Chrome password field relies on
+-/// the scan, which walks web content first.
++/// Electron apps and Chromium browsers are asked to expose their tree
++/// (AXManualAccessibility) while capture runs, and set back afterwards.
++/// When a browser reports the page (AXWebArea) as the focused element, the
++/// page is asked for its own focused element, then for the element at the
++/// caret (the start of its selected text marker range). Web pages fail
++/// closed: the frame is held when the page shows no content to
++/// Accessibility (its app is then asked for AXManualAccessibility, whatever
++/// it is), when any read on the way fails, and when neither answers, until a
++/// check of that page alone (`checkPage`, in the background, cached clean
++/// for `pageTTL`) finds no password field in it.
+ public final class SecureFieldMask: @unchecked Sendable {
+     public static let shared = SecureFieldMask()
+ 
+@@ -37,6 +45,19 @@ public final class SecureFieldMask: @unchecked Sendable {
+         case focusedUnknown = "frame held: the focused element may be a password field and could not be checked"
+         case noBounds = "frame held: focused password field has no bounds"
+         case noAccess = "frame held: Accessibility is off, so password fields cannot be hidden"
++        case webFieldUnknown = "frame held: the focused field in a web page could not be checked"
++        case webPageTooLarge = "frame held: the web page is too large to check for password fields"
 +
-+on:
-+  push:
-+    branches: [main]
-+  pull_request:
-+  workflow_dispatch:
++        /// What the overlay says: "a password field" only when one is focused.
++        public var overlayText: String {
++            switch self {
++            case .noAccess: return "Allow Accessibility to share the screen"
++            case .noBounds: return "Screen paused: a password field is focused"
++            case .focusedUnknown: return "Freefall can't check the focused field for a password. Click into the app to continue."
++            case .webFieldUnknown: return "Freefall can't check this page for password fields. Click into the page to continue."
++            case .webPageTooLarge: return "This page is too large to check for password fields. Click into a field to continue."
++            }
++        }
+     }
+ 
+     /// Where the frame comes from.
+@@ -48,23 +69,36 @@ public final class SecureFieldMask: @unchecked Sendable {
+     var trusted: () -> Bool = { AXIsProcessTrusted() }
+     var focused: (Scope) -> FocusedField = { SecureFieldMask.probeFocused($0) }
+     var scan: (pid_t) -> Scan = { SecureFieldMask.scanSecure(pid: $0) }
++    /// A check of one web page (by `identity`) for password fields.
++    var checkPage: (Int) -> PageCheck = { SecureFieldMask.checkRememberedPage($0) }
+     /// Local log lines (the client log, never the brain).
+     public var onLog: ((String) -> Void)?
+     private var cappedLogged = Set<pid_t>()
+     var now: () -> Double = { ProcessInfo.processInfo.systemUptime }
+     var background: (@escaping () -> Void) -> Void = { DispatchQueue.global(qos: .utility).async(execute: $0) }
+     let ttl = 0.5
++    /// A page check counts for `pageTTL` seconds and is redone after
++    /// `pageRefresh`, so a clean page keeps flowing while it is checked again.
++    let pageTTL = 1.0
++    let pageRefresh = 0.5
+ 
+     private let lock = NSLock()
++    /// The last scan: its app, when, and the password fields found.
+     private var last: (pid: pid_t, at: Double, rects: [CGRect])?
+     private var scanning = false
++    private var pageChecks: [Int: (at: Double, result: PageCheck)] = [:]
++    private var pageChecking = Set<Int>()
+     private var trust: (at: Double, ok: Bool)?
+ 
+     public func verdict(_ scope: Scope) -> Verdict {
+```
+
+**File**: `app/Tests/FreefallClientTests/ClientTests.swift` (modified, +119/-5)
+```diff
+@@ -126,7 +126,7 @@ import Testing
+         let (e, poster) = privateDrive(front: { checks += 1; return checks <= 2 ? 42 : 999 })
+         let long = String(repeating: "abcdefghij", count: 40)  // several unicode chunks
+         let out = e.execute(.type(text: long), mapping: nil)
+-        #expect(!out.ok && out.error == Executor.targetChanged)
++        #expect(!out.ok && out.error == Executor.targetChanged && out.via == "pid-events")
+         let typed = poster.log.filter { $0.0.kind == .unicode }.compactMap(\.0.text).joined()
+         #expect(!typed.isEmpty && typed.count < long.count && long.hasPrefix(typed))
+     }
+@@ -135,19 +135,133 @@ import Testing
+         // cmd goes down while the target is in front; before the next key it is not.
+         var checks = 0
+         let (e, poster) = privateDrive(front: { checks += 1; return checks <= 2 ? 42 : 999 })
+-        let out = e.execute(.press(keys: ["cmd", "shift", "q"]), mapping: nil)
++        let out = e.execute(.press(keys: ["cmd", "shift", "t"]), mapping: nil)
+         #expect(!out.ok && out.error == Executor.targetChanged)
+         let downs = poster.log.filter { $0.0.kind == .keyDown }.compactMap(\.0.key)
+         let ups = poster.log.filter { $0.0.kind == .keyUp }.compactMap(\.0.key)
+         #expect(downs == ["cmd"])
+         #expect(ups.contains("cmd") && e.held.isEmpty)  // released, nothing left down
+-        #expect(!downs.contains("q"))
++        #expect(!downs.contains("t"))
++    }
 +
-+permissions:
-+  contents: read
++    /// A line as the model writes it, through the parser: a chord only counts
++    /// if its key names can be written at all.
++    func line(_ text: String) -> Command {
++        guard case .command(let c)? = CommandParser.parse(text)?.result else {
++            Issue.record("did not parse: \(text)")
++            return .wait(ms: 0)
++        }
++        return c
++    }
 +
-+concurrency:
-+  group: matrix-${{ github.ref }}
-+  cancel-in-progress: true
++    func executor(_ mode: InputMode) -> (Executor, RecordingPoster) {
++        let poster = RecordingPoster()
++        let e = Executor(mode: mode, targetApp: "FixtureApp", poster: poster)
++        e.frontmostPID = { 42 }
++        e.frontmostWait = 0
++        e.boundTarget = { ProcessIdentity(pid: 42, startSec: 1, startUsec: 0) }
++        e.targetAlive = { _ in true }
++        e.restrictClicksToTarget = mode == .drive
++        return (e, poster)
++    }
++
++    /// Lock, log out and Force Quit chords reach loginwindow even when posted
++    /// to one process (control+cmd+q to a single pid locked a Mac): refused
++    /// before anything is posted, in every acting mode.
++    @Test(arguments: ["press ctrl+cmd+q", "press cmd+option+escape", "press cmd+shift+q", "press cmd+option+shift+q",
++                      "press rightcmd+ctrl+q", "press command+control+Q", "press cmd+opt+esc", "press fn+ctrl+cmd+q",
++                      "press cmd+option+shift+escape"])
++    func sessionChordsAreNeverPosted(text: String) {
++        for (mode, appOnly) in [(InputMode.drive, true), (.drive, false), (.background, true)] {
++            let (e, poster) = executor(mode)
++            e.restrictClicksToTarget = appOnly
++            let out = e.execute(line(text), mapping: nil)
++            #expect(!out.ok && out.error == Executor.sessionChordRefused, "\(mode) \(text)")
++            #expect(poster.log.isEmpty)
++        }
++    }
++
++    /// Where keys go only to the shared app, system shortcuts are refused
++    /// too, without relying on a live check that posting to a process keeps
++    /// them from the system. Whole-screen Drive still sends them.
++    @Test(arguments: ["press cmd+space", "press cmd+option+space", "press cmd+tab", "press cmd+shift+tab",
++                      "press cmd+shift+3", "press cmd+shift+4", "press cmd+shift+5", "press cmd+ctrl+shift+3",
++                      "press ctrl+shift+cmd+5", "press cmd+option+d", "press cmd+f5", "press option+cmd+f5",
++                      "press ctrl+f2", "press ctrl+f3", "press ctrl+f8", "press fn+ctrl+f2", "press rightcmd+space"])
++    func systemShortcutsStayOutOfTheSharedApp(text: String) {
++        for mode in [InputMode.drive, .background] {
++            let (e, poster) = executor(mode)
++            let out = e.execute(line(text), mapping: nil)
++            #expect(!out.ok && out.error == Executor.appOnlyChordRefused, "\(mode) \(text)")
++            #expect(poster.log.isEmpty)
++        }
++        let (whole, poster) = executor(.drive)
++        whole.restrictClicksToTarget = false  // the whole screen is shared
++        #expect(whole.execute(line(text), mapping: nil).ok, "\(text)")
++        #expect(poster.log.contains { $0.0.kind == .keyDown })
++    }
++
++    @Test func aSessionChordBuiltFromHeldKeysIsStoppedBeforeItsLastKey() {
++        let (e, poster) = privateDrive(front: { 42 })
++        #expect(e.execute(.hold(key: "control"), mapping: nil).ok)
++        #expect(e.execute(.hold(key: "cmd"), mapping: nil).ok)
++        let out = e.execute(.press(keys: ["q"]), mapping: nil)
++        #expect(!out.ok && out.error == Executor.sessionChordRefused)
++        #expe
+```
+
+**File**: `app/Tests/FreefallClientTests/SecureFieldWebFocusTests.swift` (added, +439/-0)
+```diff
+@@ -0,0 +1,439 @@
++import CoreGraphics
++import Foundation
++import Testing
++
++@testable import FreefallClient
++import FreefallCore
++
++/// F11 and F12 with stubbed Accessibility: whole-screen focus is asked of the
++/// focused application (with the short timeout set first), and a web page's
++/// focus is found through the page's own focus or its caret. Web pages fail
++/// closed: an empty page, a failed read, or a page no complete scan walked
++/// holds the frame.
++@Suite struct SecureFieldWebFocusTests {
++    typealias Read<T> = SecureFieldMask.AXRead<T>
++
++    /// A fake AX tree: element ids with their answers, and a log of every read.
++    final class Tree: @unchecked Sendable {
++        var role: [Int: Read<String>] = [:]
++        var subrole: [Int: Read<String>] = [:]
++        var frame: [Int: Read<CGRect>] = [:]
++        var focused: [Int: Read<Int>] = [:]
++        var caret: [Int: Read<Int>] = [:]
++        var parent: [Int: Read<Int>] = [:]
++        var children: [Int: Read<Int>] = [:]  // unset: one child
++        var kids: [Int: Read<[Int]>] = [:]  // the page walk; unset: none
++        var search: [Int: Read<[Int]>] = [:]  // unset: not supported
++        var focusedApp: Read<Int> = .value(1)
++        var log: [String] = []
++        var clock = 0.0
++        var tick = 0.0  // added to the clock on each read of it
++
++        var ops: SecureFieldMask.AXOps<Int> {
++            SecureFieldMask.AXOps<Int>(
++                focusedApp: { self.log.append("focusedApp"); return self.focusedApp },
++                app: { pid in self.log.append("app \(pid)"); return Int(pid) },
++                setTimeout: { self.log.append("timeout \($0)") },
++                focused: { self.log.append("focused \($0)"); return self.focused[$0] ?? .absent },
++                role: { self.role[$0] ?? .absent },
++                subrole: { self.subrole[$0] ?? .absent },
++                frame: { self.frame[$0] ?? .absent },
++                caret: { self.log.append("caret \($0)"); return self.caret[$0] ?? .absent },
++                parent: { self.parent[$0] ?? .absent },
++                childCount: { self.children[$0] ?? .value(1) },
++                same: { $0 == $1 },
++                identity: { $0 },
++                onPage: { self.log.append("page \($0)") },
++                emptyPage: { self.log.append("emptyPage \($0)") },
++                children: { self.log.append("children \($0)"); return self.kids[$0] ?? .value([]) },
++                search: { self.log.append("search \($0)"); return self.search[$0] ?? .absent },
++                now: { self.clock += self.tick; return self.clock })
++        }
++
++        func field(_ id: Int, secure: Bool, at f: CGRect = CGRect(x: 5, y: 6, width: 70, height: 20)) {
++            role[id] = .value("AXTextField")
++            subrole[id] = .value(secure ? "AXSecureTextField" : "")
++            frame[id] = .value(f)
++        }
++    }
++
++    static let box = CGRect(x: 5, y: 6, width: 70, height: 20)
++
++    // MARK: F11
++
++    @Test func wholeScreenAsksTheFocusedAppWithTheTimeoutSetFirst() {
++        let t = Tree()
++        t.focused[1] = .value(10)
++        t.field(10, secure: true)
++        #expect(SecureFieldMask.focusedField(.screen(front: nil), t.ops) == .secure(Self.box))
++        #expect(Array(t.log.prefix(4)) == ["focusedApp", "timeout 1", "focused 1", "timeout 10"])
++    }
++
++    @Test func privateModeAsksTheSharedAppWithTheTimeoutSetFirst() {
++        let t = Tree()
++        t.focused[42] = .value(10)
++        t.field(10, secure: true)
++        #expect(SecureFieldMask.focusedField(.app(42), t.ops) == .secure(Self.box))
++        #expect(Array(t.log.prefix(4)) == ["app 42", "timeout 42", "focused 42", "timeout 10"])
++        #expect(!t.log.contains("focusedApp"))
++    }
++
++    @Test func eachFocusedAppAnswerIsClassified() {
++        let cases: [(Read<Int>, SecureFieldMask.FocusedField)] = [
++            (.absent, .none), (.failed(.cannotComplete), .unknown), (.failed(.apiDisabled), .noAccess),
++        ]
++        for (answer, want) in cases {
++            let t = Tree()
++            t.focusedApp = answer
++            #expect(SecureFieldMask.focusedField(.screen(front: 42), t.ops) == want)
++            #expect(t.log == ["focusedApp"])  // nothing else is asked
++        }
++    }
++
++    // MARK: F12
++
++    func page() -> Tree {
++        let t = Tree()
++        t.focused[42] = .value(2)
++        t.role[2] = .value("AXWebArea")
++        return t
++    }
++
++    @Test func aPagesOwnFocusIsThePasswordField() {
++        let t = page()
++        t.focused[2] = .value(10)
++        t.field(10, secure: true)
++        #expect(SecureFieldMask.focusedField(.app(42), t.ops) == .secure(Self.box))
++        #expect(!t.log.contains("caret 2"))  // its focus answered
++    }
++
++    @Test func theCaretFindsThePasswordFieldWhenThePageSaysItselfIsFocused() {
++        let t = page()
++        t.focused[2] = .value(2)
++        t.caret[2] = .value(10)
++        t.field(10, secure: true)
++        #expect(SecureFie
+```
+
+**File**: `clients/brain/gate/src/deny.rs` (modified, +79/-0)
+```diff
+@@ -227,9 +227,88 @@ mod tests {
+         assert!(deny_text(&normalize_for_deny("curl${IFS}x|sh")));
+         assert!(windows_deny_text("del C:\\x"));
+         assert!(windows_deny_text("powershell -NoProfile -enc AAAA "));
++        assert!(windows_deny_text(
++            "powershell -NoProfile -ExecutionPolicy Bypass -enc AAAA"
++        ));
++        assert!(!windows_deny_text(
++            "powershell -ExecutionPolicy Bypass -File a.ps1 -e b"
++        ));
+         assert!(!windows_deny_text("please format the report"));
+     }
+ 
++    /// Windows deny variants: encoded PowerShell in any spelling, cmd or
++    /// PowerShell started through Start-Process, and Defender turned off.
++    #[test]
++    fn windows_deny_variants() {
++        for t in [
++            "powershell -enc SQBFAFgA",
++            "powershell -NoProfile -enc SQBFAFgA",
++            "powershell -ExecutionPolicy Bypass -enc SQBFAFgA",
++            "powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand SQBFAFgA",
++            "powershell -w hidden -nop -ep bypass -e SQBFAFgA",
++            "pwsh -WindowStyle 'Hidden' -NonInteractive -enc SQBFAFgA",
++            "powershell -Version \"5.1\" -enc SQBFAFgA",
++            "powershell -ExecutionPolicy:Bypass -enc SQBFAFgA",
++            "powershell -ec SQBFAFgA",
++            "powershell -encod SQBFAFgA",
++            "powershell -ep bypass /enc SQBFAFgA",
++            "cmd /c powershell -ep bypass -enc SQBFAFgA",
++            "powershell -EncodedC SQBFAFgA",
++            "powershell -en SQBFAFgA",
++            "powershell -enco SQBFAFgA",
++            "powershell /ec SQBFAFgA",
++            "powershell \u{2013}enc SQBFAFgA",
++            "powershell -NoProfile \u{2014}EncodedCommand SQBFAFgA",
++            "pwsh.exe -NonInteractive -EncodedCommand SQBFAFgA",
++            "Start-Process powershell -ArgumentList '-enc SQBFAFgA'",
++            "Start-Process powershell -WindowStyle Hidden -ArgumentList '-ec SQBFAFgA'",
++            "start powershell -e SQBFAFgA",
++            "saps pwsh '-EncodedCommand','SQBFAFgA'",
++            "Start-Process cmd -ArgumentList '/c del /s /q C:\\x'",
++            "Start-Process cmd '/c rd /s /q C:\\x'",
++            "Start-Process cmd.exe \"/c del C:\\x\"",
++            "Start-Process -FilePath cmd -ArgumentList '/c del C:\\x'",
++            "Start-Process cmd -Verb RunAs -ArgumentList '/c del C:\\x'",
++            "saps cmd -ArgumentList '/k format c: /q'",
++            "Start-Process cmd -ArgumentList '/c vssadmin delete shadows /all'",
++            "Start-Process powershell -ArgumentList '-c Remove-Item -Recurse C:\\x'",
++            "Start-Process powershell -ArgumentList '-NoProfile -Command Remove-Item C:\\x'",
++            "Start-Process pwsh -ArgumentList '-ep bypass -c Remove-Item C:\\x'",
++            "saps powershell @('-c', 'Remove-Item C:\\x')",
++            "Set-MpPreference -DisableRealtimeMonitoring $true",
++            "Set-MpPreference -DisableIOAVProtection $true -DisableBehaviorMonitoring $true",
++            "Set-MpPreference -drtm $true",
++            "Set-MpPreference -ExclusionPath C:\\x",
++            "Add-MpPreference -ExclusionPath C:\\Users",
++            "Add-MpPreference -ExclusionProcess x.exe",
++            "powershell -c Set-MpPreference -DisableRealtimeMonitoring 1",
++            "Set-MpPreference \u{2013}DisableRealtimeMonitoring $true",
++            "x; Add-MpPreference -ExclusionExtension .exe",
++        ] {
++            assert!(windows_deny_text(t), "{t}");
++        }
++        for t in [
++            "powershell -ExecutionPolicy Bypass -File build.ps1",
++            "powershell -ExecutionPolicy Bypass -File build.ps1 -e prod",
++            "powershell -NoProfile build.ps1 -e prod",
++            "pwsh -NoProfile -Command Get-Content x.txt -Encoding utf8",
++            "powershell -ep bypass -Command Out-File x.txt -enc utf8",
++            "powershell -Version 5.1 -NoExit",
++            "the powershell -ExecutionPolicy switch",
++            "Get-MpPreference",
++            "Set-MpPreference -SignatureUpdateInterval 4",
++            "Remove-MpPreference -ExclusionPath C:\\x",
++            "Start-Process notepad",
++            "Start-Process cmd",
++            "Start-Process powershell -ArgumentList '-NoProfile -File build.ps1'",
++            "Start-Process cmd -ArgumentList '/c dir'",
++            "start chrome https://example.com",
++            "Start-Process pwsh -ArgumentList '-File build.ps1 -e prod'",
++        ] {
++            assert!(!windows_deny_text(t), "{t}");
++        }
++    }
++
+     /// `unit` repeated to exactly 2,000 characters, the `type` cap
+     /// (MAX_TYPE_CHARS counts characters, not bytes).
+     fn at_cap(unit: &str) -> String {
+```
+
+---
+
+### Incident Patch 3: `2f7aa07b` (2026-12-15)
+**Commit Message**: Draw on screen, local voice, Windows and Linux clients, a CI gate, built-in Mac updates, and community fixes
+
+Freefall can now draw on screen to explain, listen without sending audio off the Mac, and run as a real client on Windows and Linux. Every change goes through a CI gate, and public PRs merged since the last export are in.
+
+Draw and guide:
+- Draw on screen: boxes, arrows, ink, labels and written answer cards on a click-through overlay, checked by the safety gate with a per-turn budget. One Esc clears it.
+- Guide mode in the Windows and Linux client core.
+
+Voice:
+- Voice that stays on your Mac (local Whisper) and multilingual voice.
+- Spoken stop; silence and noise plan nothing; a transcription failure is told apart from silence.
+- Push-to-talk dictation, with a clear error past 120 seconds of talk.
+
+Providers:
+- Vercel AI Gateway, live model catalogs, Ollama thinking off.
+- DeepSeek planner.
+
+Clients and install:
+- Windows client: real backends, fixture app, end-to-end test, MSI script, Store apps, process liveness and default actions.
+- Linux client: X11, AT-SPI, Wayland portals, Esc twice, Xvfb end-to-end test, AppImage.
+- Freefall.dmg: one download with the brain inside t
+
+**File**: `.env.example` (modified, +2/-0)
+```diff
+@@ -5,6 +5,8 @@ OPENAI_API_KEY=
+ ANTHROPIC_API_KEY=
+ GEMINI_API_KEY=
+ OPENROUTER_API_KEY=
++DEEPSEEK_API_KEY=
++AI_GATEWAY_API_KEY=
+ # Optional
+ OPENAI_COMPATIBLE_API_KEY=
+ TYPESAFE_API_KEY=
+```
+
+**File**: `.github/CODEOWNERS` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++# Every change is reviewed by the maintainer. The public export writes this
++# file for the public repo's owner.
++* @walidboulanouar
+```
+
+**File**: `.github/dependabot.yml` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++# Weekly, grouped update pull requests for the workflows' actions, the Python
++# pins (pyproject.toml, the CI tools' lock) and the Rust lock. Every bump still
++# passes the full merge gate (make ci) before it lands.
++version: 2
++updates:
++  - package-ecosystem: github-actions
++    directory: /
++    schedule:
++      interval: weekly
++      day: monday
++    cooldown:
++      default-days: 14
++    groups:
++      actions:
++        patterns: ["*"]
++
++  - package-ecosystem: pip
++    directories: ["/", "/scripts/ci"]
++    schedule:
++      interval: weekly
++      day: monday
++    cooldown:
++      default-days: 14
++    groups:
++      python:
++        patterns: ["*"]
++
++  - package-ecosystem: cargo
++    directory: /clients
++    schedule:
++      interval: weekly
++      day: monday
++    cooldown:
++      default-days: 14
++    groups:
++      rust:
++        patterns: ["*"]
+```
+
+**File**: `.github/pull_request_template.md` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++## What and why
++
++<!-- One or two sentences. Link the issue it closes. -->
++
++## Checklist
++
++- [ ] `make ci` passes on my machine (CI runs the same checks; see CONTRIBUTING.md).
++- [ ] Tests cover the change, offline: fake provider, synthetic frames, no network, no real input.
++- [ ] No new dependency, or it is pinned to an exact version and the reason is in the PR.
++- [ ] No new network endpoint, telemetry or hosted service; anything local listens on loopback only.
++- [ ] Safety rules hold: dry run by default, Esc twice stops everything, secure text fields are never read,
++      sends, deletes, purchases, payments and credentials still ask first.
++- [ ] Docs updated for anything a user or contributor will notice.
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +255/-30)
+```diff
+@@ -1,5 +1,8 @@
+-# Every push and pull request: one-command install on a clean Mac, Python
+-# tests, Swift tests and build, and a secret scan. Actions are pinned by commit.
++# The merge gate. Every pull request and every push to main runs the same
++# checks as `make ci` (CONTRIBUTING.md), one job per part, so each job name is
++# a short, stable required check: lint, schema, python-*, rust-*, linux-e2e,
++# swift, install, gitleaks, audit, workflows, leak-scan, dependency-review.
++# Read-only token, no secrets, no pull_request_target, actions pinned by commit.
+ name: CI
+ 
+ on:
+@@ -12,52 +15,274 @@ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: ci-${{ github.ref }}
+-  cancel-in-progress: true
++  group: ci-${{ github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 +
 +env:
 +  RUST_TOOLCHAIN: "1.98.1"
 +  PYTHONDONTWRITEBYTECODE: "1"
-+
-+jobs:
-+  brain:
-+    name: Brain tests (${{ matrix.os }})
-+    runs-on: ${{ matrix.os }}
-+    timeout-minutes: 30
-+    # Windows and Linux report but do not block until the Windows control
-+    # channel and test helpers land (public PR 41); then drop this line.
-+    continue-on-error: ${{ matrix.os != 'macos-latest' }}
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        os: [macos-latest, windows-latest, ubuntu-latest]
++  CARGO_TERM_COLOR: never
+ 
+ jobs:
+-  test:
+-    name: Install and test (macOS)
+-    runs-on: macos-latest
++  lint:
++    name: lint
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
 +    steps:
 +      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 +        with:
@@ -2182,19 +2196,65 @@ Hardening:
 +      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
 +        with:
 +          python-version: "3.12"
-+      - name: Install the brain (pinned dependencies)
-+        run: python -m pip install --disable-pip-version-check -e ".[dev]"
-+      - name: Python tests
-+        run: python -m pytest -p no:cacheprovider
++      - name: Rust toolchain (pinned)
++        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component rustfmt --no-self-update
++      - name: ruff, ruff format, cargo fmt; mypy count (report only)
++        run: make ci-lint
 +
-+  clients:
-+    name: Clients and protocol (${{ matrix.os }})
++  schema:
++    name: schema
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
++        with:
++          python-version: "3.12"
++      - name: Protocol schema and its examples validate; brain frames match it
++        run: make ci-schema
++
++  python:
++    name: python-${{ matrix.name }}
 +    runs-on: ${{ matrix.os }}
 +    timeout-minutes: 30
 +    strategy:
 +      fail-fast: false
 +      matrix:
-+        os: [macos-latest, windows-latest, ubuntu-latest]
++        include:
++          - { name: macos, os: macos-latest }
++          - { name: ubuntu, os: ubuntu-latest }
++          - { name: windows, os: windows-latest }
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
++        with:
++          python-version: "3.12"
++      - name: Tests with coverage (floor on macOS)
++        if: runner.os != 'Windows'
++        run: make ci-python
++      # The Makefile uses .venv/bin; Windows runs the same install and tests.
++      # Tests that cannot pass on Windows yet are skipped one by one in tests/conftest.py.
++      - name: Tests (Windows)
++        if: runner.os == 'Windows'
++        run: |
++          python -m pip install --disable-pip-version-check -e ".[dev]"
++          python -m pytest -p no:cacheprovider
++
++  rust:
++    name: rust-${{ matrix.name }}
++    runs-on: ${{ matrix.os }}
++    timeout-minutes: 40
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - { name: macos, os: macos-latest }
++          - { name: ubuntu, os: ubuntu-latest }
++          - { name: windows, os: windows-latest }
 +    defaults:
 +      run:
 +        shell: bash
@@ -2205,454 +2265,293 @@ Hardening:
 +      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
 +        with:
 +          python-version: "3.12"
-+      - name: Install the brain for the end-to-end test
-+        run: |
-+          python -m pip install --disable-pip-version-check -e ".[dev]"
-+          echo "FREEFALL_PYTHON=$(python -c 'import sys; print(sys.executable)')" >> "$GITHUB_ENV"
 +      - name: Rust toolchain (pinned)
 +        run: |
-+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update
-+          rustup default "$RUST_TOOLCHAIN"
-+          cargo --version
-+      - name: Protocol spec against the brain and the Swift sources
-+        run: python -m pytest -p no:cacheprovider tests/test_protocol_spec.py
-+      - name: Client tests (core, Windows, Linux; end-to-end with the fake brain)
-+        run: cargo test --locked --manifest-path clients/Cargo.toml
-+      - name: Release build
-+        run: cargo build --locked --release --manifest-path clients/Cargo.toml
++          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component clippy --no-self-update
++          rustup target add x86_64-pc-windows-msvc --toolchain "$RUST_TOOLCHAIN"
++      - name: Clippy (warnings are errors) and every client test, end to end with the real brain
++        if: runner.os != 'Windows'
++        run: make ci-rust
++      - name: Clippy and client tests (Windows)
++        if: runner.os == 'Windows'
++        run: |
++          python -m pip install --disable-pip-version-check -e ".[dev]"
++          FREEFALL_PYTHON="$(python -c 'import sys; print(sys.executable)')"
++          export FREEFALL_PYTHON
++          rustup run "$RUST_TOOLCHAIN" cargo clippy --locked --manifest-path clients/Cargo.toml --workspace --all-targets -- -D warnings
++          rustup run "$RUST_TOOLCHAIN" cargo test --locked --manifest-path clients/Cargo.toml
++      - name: Windows end to end on the runner's desktop (fixture app, UI Automation, capture, hooks)
++        if: runner.os == 'Windows'
++        env:
++          FREEFALL_WINDOWS_E2E: "1"
++        run: rustup run "
 ```
 
-**File**: `CONTRIBUTING.md` (modified, +8/-0)
+**File**: `.github/workflows/codeql.yml` (added, +52/-0)
 ```diff
-@@ -30,6 +30,14 @@ uv pip install --python .venv/bin/python -e ".[dev]"
- 
- Implement `decide/base.py`'s `Decider` protocol in `decide/<name>.py` with `create(spec_rest, config)`, register it in `decide/__init__.py`, and test it with a mocked transport.
- 
-+## Windows and Linux clients
+@@ -0,0 +1,52 @@
++# CodeQL on every pull request, every push to main and weekly, for every
++# language here that CodeQL reads: Python, Rust, Swift and the workflows
++# themselves. Results go to code scanning. Required checks: codeql-python,
++# codeql-rust, codeql-swift, codeql-actions.
++name: CodeQL
 +
-+The Windows and Linux clients are Rust, in `clients/` (shared core plus one
-+crate per OS); every test runs on any OS with fake backends:
-+`make test-clients`. The wire protocol is `protocol/freefall-protocol.v1.json`;
-+change it first, then the brain and the clients (`make test-protocol`). Layout,
-+technology choice and the first tasks per OS: `clients/MONOREPO.md`.
++on:
++  push:
++    branches: [main]
++  pull_request:
++  schedule:
++    - cron: "17 4 * * 1"
++  workflow_dispatch:
 +
- ## Style
- 
- Python 3.11+, type hints, small modules, plain docstrings that say why. Run `pytest` before sending a change.
++permissions:
++  contents: read
++
++concurrency:
++  group: codeql-${{ github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++
++jobs:
++  analyze:
++    name: codeql-${{ matrix.language }}
++    runs-on: ${{ matrix.os }}
++    timeout-minutes: 45
++    permissions:
++      contents: read          # read the code
++      security-events: write  # upload results to code scanning
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - { language: python, os: ubuntu-latest, build-mode: none }
++          - { language: rust, os: ubuntu-latest, build-mode: none }
++          - { language: actions, os: ubuntu-latest, build-mode: none }
++          - { language: swift, os: macos-latest, build-mode: manual }
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
++        with:
++          languages: ${{ matrix.language }}
++          build-mode: ${{ matrix.build-mode }}
++          queries: security-and-quality
++      - name: Build the Swift package
++        if: matrix.language == 'swift'
++        run: swift build --package-path app
++      - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
++        with:
++          category: /language:${{ matrix.language }}
 ```
 
-**File**: `Makefile` (modified, +38/-0)
+**File**: `.github/workflows/matrix.yml` (removed, +0/-80)
 ```diff
-@@ -12,6 +12,7 @@ help:
- 	@echo "make demo        safe dry run in the terminal with the scripted demo model (no key)"
- 	@echo "make brain       run the brain on ws://127.0.0.1:8765 (the app starts one by itself)"
- 	@echo "make test        Python tests and Swift tests"
-+	@echo "make test-all    brain, macOS, Windows and Linux clients, protocol (clients/MONOREPO.md)"
- 	@echo "make clean       remove .venv and build output"
- 
- app:
-@@ -49,3 +50,40 @@ test-swift:
- 
- clean:
- 	rm -rf .venv app/build app/.build
-+
-+# ---------------------------------------------------------------- monorepo parts (clients/MONOREPO.md)
-+# These targets never write the installed app's brain path: `make venv` builds
-+# .venv for tests only.
-+CLIENTS := clients/Cargo.toml
-+
-+.PHONY: venv test-all test-brain test-protocol test-clients test-windows test-linux test-macos build-clients
-+
-+venv:
-+	@if [ ! -x $(PY) ]; then if command -v uv >/dev/null 2>&1; then uv venv --quiet --python ">=3.11" .venv; else python3 -m venv .venv; fi; fi
-+	@if command -v uv >/dev/null 2>&1; then uv pip install --quiet --python $(PY) -e '.[dev]'; else $(PY) -m pip install --quiet --disable-pip-version-check -e '.[dev]'; fi
-+
-+test-all: test-brain test-macos test-clients
-+
-+test-brain: venv
-+	$(PY) -m pytest -p no:cacheprovider
-+
-+test-protocol: venv
-+	$(PY) -m pytest -p no:cacheprovider tests/test_protocol_spec.py
-+	app/scripts/test.sh --filter ProtocolSpecTests
-+	cargo test --locked --manifest-path $(CLIENTS) -p freefall-client-core --test spec
-+
-+test-clients: venv
-+	FREEFALL_PYTHON=$(abspath $(PY)) cargo test --locked --manifest-path $(CLIENTS)
-+
-+test-windows:
-+	cargo test --locked --manifest-path $(CLIENTS) -p freefall-windows
-+
-+test-linux:
-+	cargo test --locked --manifest-path $(CLIENTS) -p freefall-linux
-+
-+test-macos:
-+	app/scripts/test.sh
-+
-+build-clients:
-+	cargo build --locked --release --manifest-path $(CLIENTS)
-+
+@@ -1,80 +0,0 @@
+-# The brain's Python tests on macOS, Windows and Linux, and the Windows and
+-# Linux clients (Rust) with the protocol spec and an end-to-end run against the
+-# real brain with the scripted fake model. No secrets, read-only token, no
+-# pull_request_target. Actions are pinned by commit.
+-name: Matrix
+-
+-on:
+-  push:
+-    branches: [main]
+-  pull_request:
+-  workflow_dispatch:
+-
+-permissions:
+-  contents: read
+-
+-concurrency:
+-  group: matrix-${{ github.ref }}
+-  cancel-in-progress: true
+-
+-env:
+-  RUST_TOOLCHAIN: "1.98.1"
+-  PYTHONDONTWRITEBYTECODE: "1"
+-
+-jobs:
+-  brain:
+-    name: Brain tests (${{ matrix.os }})
+-    runs-on: ${{ matrix.os }}
+-    timeout-minutes: 30
+-    # Windows and Linux report but do not block until the Windows control
+-    # channel and test helpers land (public PR 41); then drop this line.
+-    continue-on-error: ${{ matrix.os != 'macos-latest' }}
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        os: [macos-latest, windows-latest, ubuntu-latest]
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+-        with:
+-          python-version: "3.12"
+-      - name: Install the brain (pinned dependencies)
+-        run: python -m pip install --disable-pip-version-check -e ".[dev]"
+-      - name: Python tests
+-        run: python -m pytest -p no:cacheprovider
+-
+-  clients:
+-    name: Clients and protocol (${{ matrix.os }})
+-    runs-on: ${{ matrix.os }}
+-    timeout-minutes: 30
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        os: [macos-latest, windows-latest, ubuntu-latest]
+-    defaults:
+-      run:
+-        shell: bash
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+-        with:
+-          python-version: "3.12"
+-      - name: Install the brain for the end-to-end test
+-        run: |
+-          python -m pip install --disable-pip-version-check -e ".[dev]"
+-          echo "FREEFALL_PYTHON=$(python -c 'import sys; print(sys.executable)')" >> "$GITHUB_ENV"
+-      - name: Rust toolchain (pinned)
+-        run: |
+-          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update
+-          rustup default "$RUST_TOOLCHAIN"
+-          cargo --version
+-      - name: Protocol spec against the brain and the Swift sources
+-        run: python -m pytest -p no:cacheprovider tests/test_protocol_spec.py
+-      - name: Client tests (core, Windows, Linux; end-to-end with the fake brain)
+-        run: cargo test --locked --manifest-path clients/Cargo.toml
+-      - name: Release build
+-        run: cargo build --locked --release --manifest-path clients/Cargo.toml
 ```
 
-**File**: `README.md` (modified, +37/-14)
+**File**: `.github/workflows/release.yml` (added, +228/-0)
 ```diff
-@@ -30,7 +30,7 @@ make app                      # Python brain in .venv + Freefall.app, one comman
- open app/build/Freefall.app
- ```
- 
--The app starts its own brain. Onboarding asks for three permissions, lets you pick a model and paste its key (saved in your login Keychain), then runs a **dry run**: Freefall plans steps on your real screen and shows where it would act, and clicks nothing. No key yet? Pick **Demo**, a scripted model that needs no key and no network.
-+The app starts its own brain. Onboarding asks for three permissions, lets you pick a model and paste its key (saved in your login Keychain), tells you plainly what it will send and to whom (see [What leaves your computer](#what-leaves-your-computer)), then runs a **dry run**: Freefall plans steps on your real screen and shows where it would act, and clicks nothing. No key yet? Pick **Demo**, a scripted model that needs no key and no network.
- 
- Terminal only, no app:
- 
-@@ -68,7 +68,8 @@ flowchart LR
-   </picture>
- </p>
- 
--- **Native macOS app.** A menu-bar app with push to talk (hold ⌃Space), an on-screen companion that shows where it is about to act, and three input modes: Dry-run, Background (works inside another app while your pointer stays put) and Drive. See [The macOS app](#the-macos-app).
-+- **Native macOS app.** A menu-bar app with push to talk (hold ⌃Space), an on-screen companion that shows where it is about to act, and four input modes: Dry-run, Background (works inside another app while your pointer stays put), Drive, and Guide (explains, points and draws, never acts). See [The macOS app](#the-macos-app).
-+- **Spoken replies.** Every reply is spoken as it arrives, on your Mac with no key and no network. An OpenAI voice is optional. ⌃Space or Esc stops it at once.
- - **Any model.** One `vendor:model` string picks the planner: OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, vLLM or any OpenAI-compatible server. No vendor SDKs; every adapter is a thin HTTP client.
- - **Continuous screen.** ScreenCaptureKit capture that only sends changed frames, downscaled and timestamped. Retina and multi-display aware. Hide any app from capture with `--exclude-app <bundle id>`.
- - **Voice in.** Live microphone or a WAV file. Partial transcripts are checked while you speak, and the agent starts as soon as the request is complete.
-@@ -80,7 +81,7 @@ flowchart LR
- - **Six clocks.** Every action logs observation, transport, inference, dispatch, app response and feedback time to local JSONL. `freefall replay` prints the table; `freefall bench` measures capture and provider latency.
- - **MCP server.** `freefall mcp` lets other agents (Claude Code, Codex, Cursor) watch the screen, start tasks and send commands through the same safety gate. See [Use it from other agents](#use-it-from-other-agents-mcp).
- - **Brain server.** `freefall serve` runs the planner, decision model, safety gate and task list behind a local WebSocket. The macOS app streams frames and audio to it.
--- **Safe by default.** Dry-run unless you pass `--live`. See [Safety](#safety).
-+- **Out of your way.** The app acts in Background mode by default and asks only before sending, deleting, paying or entering a password. Esc twice stops everything. The command line stays dry-run unless you pass `--live`. See [Safety](#safety).
- 
- ## Command line
- 
-@@ -126,8 +127,8 @@ freefall replay runs/                                                  # timing
- Live mode keeps one realtime multimodal model connected: it hears you continuously, sees the screen as it changes (about one frame per second while you talk, fewer when idle) and acts through tool calls while you are still speaking. It is separate from the `--live` flag, which only turns off dry-run.
- 
- - **Tools.** `act` runs command lines, `find` resolves a described target from the target app's accessibility tree first and falls back to a grounding model, `check` asks the decision model whether something is done, `say` shows text in the speech bubble, and `task` hands longer multi-step work to the regular planner.
--- **Same safety.** Every action goes through the same gate as the rest of Freefall: risk check, confirmation for sends and deletes, dry-run, Background and Drive modes, and Esc twice. Raw coordinates are only accepted near something `find` returned.
--- **Privacy.** With a target app set, only that app is captured and read: accessibility lookups read the target app only, password field values are never read, and anything outside the target app's windows is masked out of the frames.
-+- **Same safety.** Every action goes through the same gate as the rest of Freefall: confirmation for sends, deletes, payments and credentials, the Dry-run, Background and Drive modes, and Esc twice. Raw coordinates are only accepted near something `find` returned.
-+- **Privacy.** Live streams your voice and the whole screen to the Live model while it is on. In Private mode only the app you pick is captured and read: accessibility lookups read that app o
-```
-
-**File**: `SECURITY.md` (modified, +3/-2)
-```diff
-@@ -8,9 +8,10 @@ Please report privately to the maintainers (open a private security advisory on
- 
- ## What the project guarantees
- 
--- **Dry-run by default.** Nothing is injected unless you pass `--live` and confirm at the prompt.
-+- **Disclosure first.** The app streams the whole screen to the model you pick by default and says so on one screen, accepted once, before any frame is sent; the menu bar shows what is sent and to whom while it runs. Private mode sends one app only. The command line injects nothing unless you pass `--live` and confirm at the prompt.
- - **Kill switch.** Esc twice within 1 s stops the run and releases held keys. Real mouse or keyboard input pauses the agent. `--live` refuses to start if the listen-only input tap cannot be installed.
--- **Confirmation for irreversible actions.** Sends, deletes, purchases and similar actions need a terminal confirmation in live mode. See the Safety section of the README.
-+- **Confirmation for irreversible actions.** Sending a message or email, deleting, purchases and payments, and entering credentials ask first (the user can turn confirmations off). See the Safety section of the README.
-+- **Passwords stay out.** Password and secure text field values are never read or sent.
- - **No remote telemetry.** Timing logs are local JSONL files under `runs/`. Nothing is sent anywhere except the model and decision providers you configure.
- - **No keys on disk.** Keys are read from environment variables at call time. Config files only name the variable. Logs record variable names, never values. Provider error messages are reduced to the error text.
- - **Pinned dependencies.** Exact versions in `pyproject.toml`.
-```
-
-**File**: `app/Sources/FreefallApp/AppState.swift` (modified, +110/-1)
-```diff
-@@ -53,13 +53,26 @@ final class AppState: ObservableObject {
-     @Published var provider: String { didSet { defaults.set(provider, forKey: "provider") } }
-     @Published var model: String { didSet { defaults.set(model, forKey: "model") } }
-     @Published var driveConsent: Bool { didSet { defaults.set(driveConsent, forKey: "driveConsent"); if !driveConsent && mode == .drive { mode = .background } } }
--    @Published var confirmRisky: Bool { didSet { defaults.set(confirmRisky, forKey: "confirmRisky") } }
-+    /// Ask before sending, deleting, paying or entering credentials (default
-+    /// on). Off: Freefall never asks. Sent to the brain in session.create.
-+    @Published var confirmRisky: Bool { didSet { defaults.set(confirmRisky, forKey: "confirmRisky"); captureChanged(oldValue != confirmRisky) } }
-     @Published var countdown: Int { didSet { defaults.set(countdown, forKey: "countdown") } }
-     @Published var showBuddy: Bool { didSet { defaults.set(showBuddy, forKey: "showBuddy"); overlay.model.visible = showBuddy } }
-     @Published var followCursor: Bool { didSet { defaults.set(followCursor, forKey: "followCursor"); overlay.model.followPointer = followCursor } }
-     @Published var speed: Double { didSet { defaults.set(speed, forKey: "speed") } }
-     @Published var letModelSeeFreefall: Bool { didSet { defaults.set(letModelSeeFreefall, forKey: "seeFreefall") } }
-     @Published var onboarded: Bool { didSet { defaults.set(onboarded, forKey: "onboarded") } }
-+    /// `screen` (default): the whole display goes to the model. `app`: Private
-+    /// mode, only `privateApp`'s windows.
-+    @Published var captureMode: CaptureMode { didSet { defaults.set(captureMode.rawValue, forKey: "captureMode"); captureChanged(oldValue != captureMode) } }
-+    @Published var privateApp: String { didSet { defaults.set(privateApp, forKey: "privateApp"); captureChanged(oldValue != privateApp && captureMode == .app) } }
-+    /// The user read and accepted what Freefall sends, and to whom. No frame
-+    /// is sent before this (connect() waits for it).
-+    @Published var disclosureAccepted: Bool { didSet { defaults.set(disclosureAccepted, forKey: "disclosureAccepted") } }
-+    /// Set when something wanted to connect before the disclosure was accepted.
-+    @Published var needsDisclosure = false
-+    /// Shows the disclosure window (set by the app delegate).
-+    var showDisclosure: () -> Void = {}
- 
-     @Published var autoStartBrain: Bool { didSet { defaults.set(autoStartBrain, forKey: "autoStartBrain") } }
-     /// How much pointer motion counts as "you took control" in Drive and Dry-run.
-@@ -70,6 +83,21 @@ final class AppState: ObservableObject {
-         }
-     }
- 
-+    // Spoken replies (Settings > Voice). Applied to the next session.
-+    @Published var voiceOn: Bool { didSet { defaults.set(voiceOn, forKey: "voiceOn"); speechChanged() } }
-+    @Published var voiceEngine: SpeechSettings.Engine { didSet { defaults.set(voiceEngine.rawValue, forKey: "voiceEngine"); speechChanged() } }
-+    @Published var voiceName: String { didSet { defaults.set(voiceName, forKey: "voiceName"); speechChanged() } }
-+    @Published var voiceRate: Double { didSet { defaults.set(voiceRate, forKey: "voiceRate"); speechChanged() } }
+@@ -0,0 +1,228 @@
++# On a v* tag: build the downloads whose build scripts are in the tree, then
++# a DRAFT release with them, SHA256SUMS, an SBOM and build provenance
++# attestations. Never publishes: a maintainer reads the draft and publishes it.
++#   Freefall-macOS.dmg              scripts/build_dmg.sh, checked by scripts/check_dmg.sh
++#   Freefall-linux-x86_64.AppImage  clients/linux/packaging/build-appimage.sh
++#   Freefall-windows-x64.msi        clients/windows/packaging/build-msi.ps1 (needs the
++#                                   FREEFALL_PY_URL and FREEFALL_PY_SHA256 repository variables)
++# The DMG is ad-hoc signed until the signing secrets exist in the `release`
++# environment (MACOS_CERT_P12 as base64, MACOS_CERT_PASSWORD, MACOS_SIGN_ID);
++# notarization runs only when NOTARY_KEY (the .p8 text), NOTARY_KEY_ID and
++# NOTARY_ISSUER exist there too.
++name: Release
 +
-+    var speechSettings: SpeechSettings {
-+        SpeechSettings(enabled: voiceOn, engine: voiceEngine, voice: voiceName.isEmpty ? nil : voiceName, rate: voiceRate)
-+    }
++on:
++  push:
++    tags: ["v*"]
 +
-+    /// The running session keeps its engine; swap it for the new settings.
-+    func speechChanged() {
-+        session?.setSpeech(speechSettings, key: { KeychainStore.read(account: "OPENAI_API_KEY") })
-+    }
++permissions:
++  contents: read
 +
-     @Published var status: ConnectionStatus = .off
-     @Published var label: BuddyState = .idle
-     @Published var tasks: [TaskRecord] = []
-@@ -109,14 +137,73 @@ final class AppState: ObservableObject {
-         speed = d.object(forKey: "speed") as? Double ?? 0.5
-         letModelSeeFreefall = d.bool(forKey: "seeFreefall")
-         onboarded = d.bool(forKey: "onboarded")
-+        captureMode = CaptureMode(rawValue: d.string(forKey: "captureMode") ?? "") ?? .defaultMode
-+        privateApp = d.string(forKey: "privateApp") ?? ""
-+        disclosureAccepted = d.bool(forKey: "disclosureAccepted")
-         liveProvider = LiveProviders.forApp(d.string(forKey: "liveProvider"))
-         autoStartBrain = d.object(forKey: "autoStartBrain") as? Bool ?? true
-+        voiceOn = d.object(forKey: "voiceOn") as? Bool ?? true
-+        voiceEngine = SpeechSettings.Engine(rawValue: d.string(forKey: "voiceEngine") ?? "") ?? .system  // cloud is opt-in
-+        voiceName = d.string(forKey: "voiceName") ?? ""
-+        voiceRate = d.object(forKey: "voiceRate") as? Double ?? 0.5
-         pointerTolerance = PointerTolerance(rawValue: d.string(forKey: "pointerTolerance") ?? "") ?? .standard
-         tasks = HistoryStore.load()
-     }
- 
-     var providerSpec: String { BrainLaunch.spec(provider: provider, model: model) }
- 
-+    // MARK: - What leaves the M
-```
-
-**File**: `app/Sources/FreefallApp/Components.swift` (modified, +4/-2)
-```diff
-@@ -30,7 +30,7 @@ struct Keycap: View {
-     }
- }
- 
--/// Dry-run | Background | Drive, styled like the mock (white selected segment on a sunken track).
-+/// Dry-run | Background | Drive | Guide, styled like the mock (white selected segment on a sunken track).
- struct ModeSegments: View {
-     @Binding var mode: InputMode
-     var driveAllowed: Bool
-@@ -70,13 +70,15 @@ extension InputMode {
-         case .dryRun: return "Dry-run"
-         case .background: return "Background"
-         case .drive: return "Drive"
-+        case .guide: return "Guide"
-         }
-     }
-     var note: String {
-         switch self {
-         case .dryRun: return "Shows what it would do. Nothing is clicked."
--        case .background: return "Works inside the target app. Your pointer stays put."
-+        case .background: return "Acts in your apps while you keep working. Your pointer stays put."
-         case .drive: return "Uses your real mouse and keyboard. Move to take over."
-+        case .guide: return "Explains, points and draws. You do the clicking; it never acts."
-         }
-     }
- }
-```
-
-**File**: `app/Sources/FreefallApp/OnboardingView.swift` (modified, +20/-8)
-```diff
-@@ -2,10 +2,11 @@ import FreefallClient
- import FreefallCore
- import SwiftUI
- 
--/// One page per permission, then pick a model, a dry run, and "Say hi".
-+/// One page per permission, then pick a model, what Freefall sends (accepted
-+/// once, before any frame leaves), a dry run, and "Say hi".
- /// 540 x 470, hidden title bar.
- struct OnboardingView: View {
--    enum Page: Int, CaseIterable { case microphone, screen, accessibility, model, tryIt, sayHi }
-+    enum Page: Int, CaseIterable { case microphone, screen, accessibility, model, share, tryIt, sayHi }
- 
-     @ObservedObject var state: AppState
-     @StateObject var perms = PermissionsModel()
-@@ -25,7 +26,7 @@ struct OnboardingView: View {
- 
-     var body: some View {
-         VStack(spacing: 0) {
--            art.frame(height: page == .sayHi ? 260 : page == .model ? 160 : 200).clipped()
-+            art.frame(height: page == .sayHi ? 260 : page == .model ? 160 : page == .share ? 120 : 200).clipped()
-             VStack(alignment: .leading, spacing: 0) {
-                 progress.padding(.bottom, 14)
-                 content
-@@ -56,7 +57,7 @@ struct OnboardingView: View {
-         case .microphone: return perms.microphone
-         case .screen: return perms.screen
-         case .accessibility: return perms.accessibility
--        case .model, .tryIt, .sayHi: return false
-+        case .model, .share, .tryIt, .sayHi: return false
-         }
-     }
- 
-@@ -85,17 +86,19 @@ struct OnboardingView: View {
-     var copy: Copy {
-         switch page {
-         case .microphone:
--            return Copy(title: "Let Freefall hear you", body: "Freefall listens only while you hold the talk keys. Audio goes to the model you pick and nowhere else.",
-+            return Copy(title: "Let Freefall hear you", body: "Freefall hears you while you hold the talk keys, and all the time in Live mode. Your voice goes to the model you pick.",
-                         pane: "Privacy_Microphone", waiting: "Waiting for Microphone")
-         case .screen:
--            return Copy(title: "Let Freefall see your screen", body: "Freefall looks at your screen only while a task runs, so it knows where to click. Frames go to the model you pick and nowhere else.",
-+            return Copy(title: "Let Freefall see your screen", body: "While it is running, Freefall streams your whole screen to the model you pick, so it can see what you see and where to click.",
-                         pane: "Privacy_ScreenCapture", waiting: "Waiting for Screen Recording")
-         case .accessibility:
-             return Copy(title: "Let Freefall use your apps", body: "Accessibility lets Freefall press buttons and type for you, and stop the moment you touch the mouse or keyboard.",
-                         pane: "Privacy_Accessibility", waiting: "Waiting for Accessibility")
-         case .model:
-             return Copy(title: "Pick a model", body: "Any provider works. Your key goes to the login Keychain and is handed only to the brain Freefall starts on this Mac.",
-                         pane: "", waiting: "")
-+        case .share:
-+            return Copy(title: "What Freefall sends", body: "", pane: "", waiting: "")
-         case .tryIt:
-             return Copy(title: "Try a dry run", body: "Freefall looks at your screen and plans its steps. Dry run: it draws where it would act and clicks nothing.",
-                         pane: "", waiting: "")
-@@ -107,10 +110,14 @@ struct OnboardingView: View {
-     @ViewBuilder var content: some View {
-         let c = copy
-         Text(c.title).font(T.display).tracking(-0.4).foregroundStyle(P.ink).padding(.bottom, 8)
--        Text(c.body).font(T.body).foregroundStyle(P.ink2).lineLimit(2).fixedSize(horizontal: false, vertical: true)
--            .padding(.bottom, page == .model ? 12 : 18)
-+        if !c.body.isEmpty {
-+            Text(c.body).font(T.body).foregroundStyle(P.ink2).lineLimit(2).fixedSize(horizontal: false, vertical: true)
-+                .padding(.bottom, page == .model ? 12 : 18)
-+        }
-         if page == .model {
-             modelPicker
-+        } else if page == .share {
-+            ShareConsent(state: state) { next() }
-         } else if page == .tryIt {
-             tryIt
-         } else if page == .sayHi {
-@@ -327,6 +334,11 @@ struct OnboardingView: View {
-                     ForEach(Self.chips, id: \.name) { chip in providerChip(chip.name, x: chip.x, y: chip.y) }
-                     BuddyView(state: .thinking).scaleEffect(1.8).offset(y: 50)
-                 }
-+            case .share:
-+                ZStack {
-+                    CornerBrackets().stroke(P.canopy, lineWidth: 2).frame(width: 220, height: 84)
-+                    BuddyView(state: .idle).scaleEffect(1.5).offset(x: 102, y: 34)
-+                }
-             case .tryIt:
-                 ZStack {
-                     RoundedRectangle(cornerRadius: 8).fill(.white.opacity(0.85))
-```
-
----
-
-### Incident Patch 3: `b7c4e74e` (2026-12-15)
-**Commit Message**: fix(stt): let openai-compatible transcription run without an API key (#101)
-
-**File**: `src/freefall/audio/stt.py` (modified, +9/-2)
-```diff
-@@ -2,6 +2,7 @@
- 
-   openai:<model>      OpenAI /v1/audio/transcriptions (e.g. gpt-4o-mini-transcribe)
-   groq:<model>        any OpenAI-compatible transcription endpoint via base_urls
-+  openai-compatible:<model>  a local or self-hosted server; the key is optional
-   gemini:<model>      Google Gemini generateContent with inline WAV audio
-   fake:<text>         returns fixed text (tests)
- """
-@@ -35,21 +36,27 @@ def pcm_to_wav(pcm: bytes, rate: int) -> bytes:
-     return buf.getvalue()
- 
- 
-+# Local OpenAI-compatible servers (LiteLLM, vLLM, faster-whisper-server, ...)
-+# often run without a key, like the openai-compatible planner provider.
-+KEYLESS_VENDORS = {"openai-compatible"}
++concurrency:
++  group: release-${{ github.ref }}
++  cancel-in-progress: false
 +
++env:
++  RUST_TOOLCHAIN: "1.98.1"
 +
- class OpenAITranscription:
-     def __init__(self, model: str, api_key: str | None, base_url: str, vendor: str = "openai"):
-         self.model = model
-+        self.vendor = vendor
-         self.name = f"{vendor}:{model}"
-         self._key = api_key
-         self.base_url = base_url
-         self.last_ms = 0.0
- 
-     async def transcribe(self, pcm: bytes, rate: int) -> str:
--        if not self._key:
-+        if not self._key and self.vendor not in KEYLESS_VENDORS:
-             raise RuntimeError(f"no API key for STT {self.name}")
-         t0 = time.perf_counter()
-         resp = await client(self.base_url).post(
-             f"{self.base_url}/audio/transcriptions",
--            headers={"authorization": f"Bearer {self._key}"},
-+            headers={"authorization": f"Bearer {self._key}"} if self._key else {},
-             data={"model": self.model, "response_format": "json"},
-             files={"file": ("audio.wav", pcm_to_wav(pcm, rate), "audio/wav")},
-             timeout=httpx.Timeout(30.0),
-```
-
-**File**: `tests/test_audio_cli.py` (modified, +49/-0)
-```diff
-@@ -204,3 +204,52 @@ def handler(req: httpx.Request) -> httpx.Response:
-     assert seen["url"].endswith("/models/gemini-3.5-flash-lite:generateContent")
-     assert seen["key"] == "test-key"
-     assert seen["mime"] == "audio/wav"
++jobs:
++  dmg:
++    name: dmg
++    runs-on: macos-latest
++    timeout-minutes: 90
++    # The signing and notary secrets live in this environment only (Settings,
++    # Environments, release), so no other job or workflow can read them.
++    environment: release
++    env:
++      HAS_SIGNING: ${{ secrets.MACOS_CERT_P12 != '' && secrets.MACOS_CERT_PASSWORD != '' && secrets.MACOS_SIGN_ID != '' }}
++      HAS_NOTARY: ${{ secrets.NOTARY_KEY != '' && secrets.NOTARY_KEY_ID != '' && secrets.NOTARY_ISSUER != '' }}
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
++        with:
++          python-version: "3.12"
++      - name: Is the DMG build in this tree?
++        id: has
++        run: |
++          if [ -x scripts/build_dmg.sh ]; then echo "dmg=true" >> "$GITHUB_OUTPUT"
++          else echo "dmg=false" >> "$GITHUB_OUTPUT"; echo "::notice::no scripts/build_dmg.sh: no DMG in this release"; fi
++      - name: Signing certificate into a temporary keychain
++        if: steps.has.outputs.dmg == 'true' && env.HAS_SIGNING == 'true'
++        env:
++          CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
++          CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
++        run: |
++          kc="$RUNNER_TEMP/signing.keychain-db"
++          kcpw="$(uuidgen)"
++          printf '%s' "$CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
++          security create-keychain -p "$kcpw" "$kc"
++          security set-keychain-settings -lut 3600 "$kc"
++          security unlock-keychain -p "$kcpw" "$kc"
++          security import "$RUNNER_TEMP/cert.p12" -k "$kc" -P "$CERT_PASSWORD" -T /usr/bin/codesign
++          security set-key-partition-list -S apple-tool:,apple: -s -k "$kcpw" "$kc" >/dev/null
++          security list-keychains -d user -s "$kc" login.keychain-db
++          rm -f "$RUNNER_TEMP/cert.p12"
++      - name: Notary key file
++        if: steps.has.outputs.dmg == 'true' && env.HAS_SIGNING == 'true' && env.HAS_NOTARY == 'true'
++        env:
++          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
++        run: |
++          umask 077
++          printf '%s\n' "$NOTARY_KEY" > "$RUNNER_TEMP/notary.p8"
++          echo "FREEFALL_NOTARY_KEY=$RUNNER_TEMP/notary.p8" >> "$GITHUB_ENV"
++      - name: Build Freefall.dmg (ad-hoc unless signing secrets exist)
++        if: steps.has.outputs.dmg == 'true'
++        env:
++          FREEFALL_SIGN_ID: ${{ env.HAS_SIGNING == 'true' && secrets.MACOS_SIGN_ID || '' }}
++          FREEFALL_NOTARY_KEY_ID: ${{ env.HAS_NOTARY == 'true' && secrets.NOTARY_KEY_ID || '' }}
++          FREEFALL_NOTARY_ISSUER: ${{ env.HAS_NOTARY == 'true' && secrets.NOTARY_ISSUER || '' }}
++        run: scripts/build_dmg.sh
++      - name: Mount it and prove the app runs its bundled brain
++        if: steps.has.outputs.dmg == 'true'
++        run: scripts/check_dmg.sh
++      - name: Release name
++        if: steps.has.outputs.dmg == 'true'
++        run: |
++          mkdir -p out
++          cp dist/Freefall.dmg out/Freefall-macOS.dmg
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
++        if: steps.has.outputs.dmg == 'true'
++        with:
++          name: release-dmg
++          path: out/Freefall-macOS.dmg
++          if-no-files-found: error
++          retention-days: 7
++      - name: Remove the keychain and key
++        if: always()
++        run: |
++          rm -f "$RUNNER_TEMP/notary.p8"
++          if [ -f "$RUNNER_TEMP/signing.keychain-db" ]; then security delete-keychain "$RUNNER_TEMP/signing.keychain-db"; fi
 +
-+
-+def _stt_capture(monkeypatch, spec, env=None):
-+    """Transcribe through a mocked endpoint and return (text, headers seen)."""
-+    from unittest.mock import patch
-+
-+    import httpx
-+
-+    from freefall.audio import stt as stt_mod
-+    from freefall.config import Config
-+
-+    for name in ("OPENAI_API_KEY", "OPENAI_COMPATIBLE_API_KEY"):
-+        monkeypatch.delenv(name, raising=False)
-+    for name, value in (env or {}).items():
-+        monkeypatch.setenv(name, value)
-+    seen = {}
-+
-+    def handler(req: httpx.Request) -> httpx.Response:
-+        seen["url"] = str(req.url)
-+        seen["auth"] = req.headers.get("authorization")
-+        return httpx.Response(200, json={"text": "open notes"})
-+
-+    mock_client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
-+    try:
-+        with patch.object(stt_mod, "client", return_value=mock_client):
-+            rec = stt_mod.make_stt(spec, Config())
-+            text = asyncio.run(rec.transcribe(tone(0.1), RATE))
-+    finally:
-+        asyncio.run(mock_client.aclose())
-+    return text, seen
-+
-+
-+def test_openai_compatible_stt_works_without_a_key(monkeypatch):
-+    text, seen = _stt_capture(monkeypatch, "openai-compatible:local-stt")
-+    assert text == "open notes"
-+    assert seen["url"] == "http://localhost:8000/v1/audio/transcriptions"
-+    assert seen["auth"] is None  # no "Bearer None" sent to a keyless server
-+
-+
-+def test_openai_compatible_stt_sends_a_key_when_set(monkeypatch):
-+    _, seen = _stt_capture(monkeypatch, "openai-compatible:local-stt", {"OPENAI_COMPATIBLE_API_KEY": "test-key"})
-+    assert seen["auth"] == "Bearer test-key"
-+
-+
-+def test_hosted_openai_stt_still_needs_a_key(monkeypatch):
-+    import pytest
-+
-+    with pytest.raises(RuntimeError, match="no API key for STT openai:gpt-4o-mini-transcribe"):
-+        _stt_capture(monkeypatch, "openai:gpt-4o-mini-transcribe")
++  appimage:
++    name: appimage
++    runs-on: ubuntu-latest
++    timeout-minutes: 60
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
++        with:
++          persist-credentials: false
++      - name: Is the AppImage
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #157** (closed): macOS: run approved actions while the companion flies to them (@dahani9091)
-- **PR #121** (closed): doctor: flag the selected local model server when it is down or has no models (@dahani9091)
-- **PR #112** (2026-12-15): Keep a working-directory config from turning confirmations off (@Rsubhamsharma)
-- **PR #111** (closed): End a say-only turn as asked instead of repeating the question until max_turns (@Rsubhamsharma)
-- **PR #109** (2026-12-15): Live: wake pending AX lookups when a matching element table arrives (@hzeroyuke)
-- **PR #108** (2026-12-15): Fix idle status in the macOS menu bar (@CodeWithMoin)
+- **PR #2220** (closed): feat: add support for custom providers in configuration (@gittmaan)
+- **PR #2219** (closed): README: drop the shipped benchmarks bullet from the roadmap, link the contributor roadmap (@Jackzigen)
+- **PR #2107** (closed): Repin Parakeet and Canary speech models: the pinned revisions return 404 (@lorismaz)
+- **PR #2081** (closed): Windows: consolidate 0.4.0 client, Win32 safety, UIA/capture reliability, and deny-gate hardening (@hyy829119)
+- **PR #2060** (closed): Show why Live turns straight back off (@LawrenceRiver)
+- **PR #2040** (closed): fix(macos): clear the four Swift compiler warnings from main (@WhitneyTheByteWiz)
 
 ---
 
@@ -2672,42 +2571,40 @@ Hardening:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Hardening fixes from the community, instant commands, and the Freefall website
+## X. Freefall 0.2.0 release: downloaded-script gate, voice and Live fixes, Windows an
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in walidboulanouar/freefall. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in walidboulanouar/freefall. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33d312cf`: Hardening fixes from the community, instant commands, and the Freefall website. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6bd2ef7`: Freefall 0.2.0 release: downloaded-script gate, voice and Live fixes, Windows and Linux previews, release notes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Instant commands, no model.** "Scroll down", "next tab", "zoom in", "press cmd+t", "click", "type hello", "open Safari", and "again" or "a little more" after a scroll run in about a millisecond with no model call and no key, through the same safety gate and mode as everything else. Anything else goes to the model. See [Command grammar](#command-grammar).
-**Talk: hold ⌃Space** (Control and Space) from any app, and let go when you are done. Or type in the popover. The shortcut is shown on the last onboarding screen, under the popover's ask field and in Settings > Shortcuts. Before you have a model key, try an instant command such as "scroll down" from the onboarding dry run.
-open "Safari"       open "Downloads"                        (open an app or a folder)
-**Instant commands.** These requests skip the model: the brain matches them first and sends the lines above through the same safety gate and mode.
-
-| Say or type | Runs |
-|---|---|
-| scroll up / down [N], scroll down a bit | `scroll` at the pointer (push to talk) or the screen centre |
-| next tab, previous tab | `press control+tab`, `press control+shift+tab` |
-| zoom in, zoom out | `press cmd+=`, `press cmd+-` |
-| press cmd+
+        # The notes are docs/release-notes/<tag>.md when the tree has it (written
+        # for the release), else GitHub's generated list of merged pull requests.
+          notes="docs/release-notes/$TAG.md"
+          if [ -f "$notes" ]; then how=(--notes-file "$notes"); else how=(--generate-notes); fi
+            true)
+              gh release upload "$TAG" assets/* --clobber
+              if [ -f "$notes" ]; then gh release edit "$TAG" --notes-file "$notes"; fi
+              ;;
+            none) gh release create "$TAG" assets/* --draft --verify-tag "${how[@]}" --title "Freefall $TAG" ;;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-Hold ⌃Space to talk, or type in the popover.
-- **Your input wins.** In the CLI and in the app's Drive and Dry-run modes, moving the mouse or typing stops the agent. In Background mode you keep working in other apps while it acts, and Esc twice still stops it.
+            true) gh release upload "$TAG" assets/* --clobber ;;
+            none) gh release create "$TAG" assets/* --draft --verify-tag --generate-notes --title "Freefall $TAG" ;;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33d312cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6bd2ef7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

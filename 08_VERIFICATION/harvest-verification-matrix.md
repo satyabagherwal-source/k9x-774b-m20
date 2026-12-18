@@ -20150,3 +20150,7 @@
 | `CYCLE-20261218-GN55` | `2026-12-18T23:03:14.729Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`e412d332...`) |
 | `CYCLE-20261218-GURW` | `2026-12-18T23:03:24.620Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14853` | Yes (`88d0efb9...`) |
 | `CYCLE-20261218-GZFY` | `2026-12-18T23:03:30.670Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`9034e4bf...`) |
+| `CYCLE-20261218-YY1U` | `2026-12-18T23:17:28.674Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | Yes (`08e1d2ce...`) |
+| `CYCLE-20261218-Z4AM` | `2026-12-18T23:17:36.766Z` | `walidboulanouar/freefall` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14854` | Yes (`7656867a...`) |
+| `CYCLE-20261218-Z5ZN` | `2026-12-18T23:17:38.963Z` | `flux-iac/tofu-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14855` | Yes (`20f2eac3...`) |
+| `CYCLE-20261218-ZA25` | `2026-12-18T23:17:44.237Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14856` | Yes (`f64b7727...`) |

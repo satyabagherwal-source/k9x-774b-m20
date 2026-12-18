@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T23:03:44.012Z",
+  "last_updated": "2026-12-18T23:17:54.716Z",
   "total_records": 4407,
   "domains": {
     "A": {
@@ -30771,8 +30771,8 @@
       "title": "Technical Construction Intelligence: flux-iac/tofu-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flux-iac-tofu-controller-technical-construction-intelligence-flux-iac-tofu-contr.md",
       "repository": "flux-iac/tofu-controller",
-      "content_hash": "7832aeaea98d855eced5e4b718ba5f87942b85477a4e538b2c5a41e7f4aa85f7",
-      "created_at": "2026-11-26T08:57:31.987Z"
+      "content_hash": "260d03b196860c26f336dfe8f483c920ba69623a8111b06a41a61c527d818405",
+      "created_at": "2026-12-18T23:17:39.785Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensor",
@@ -30798,8 +30798,8 @@
       "title": "Technical Construction Intelligence: flux-iac-tofu-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flux-iac-tofu-controller-learnings-technical-construction-intelligence-flux-iac-.md",
       "repository": "flux-iac-tofu-controller-learnings",
-      "content_hash": "40e521634747de9c4e7cbaf6c47c880c5ff613d848f1dc253ab1f7595147126f",
-      "created_at": "2026-11-23T19:51:28.466Z"
+      "content_hash": "7236b8ae785c424ae3c2d58bd5e461efefafdbcdd4b9f702e6e4942e3115c0a8",
+      "created_at": "2026-12-18T23:17:54.716Z"
     },
     "domain_intelligence-architecture-intelligence-emberstack-kubernetes-reflector-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-emberstack-kubernetes-reflector-core-invariants",
@@ -31891,8 +31891,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-research-knowledge-intelligence-prism-ml-t.md",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-      "content_hash": "362e7e5b38c30a8006ae4009d19ac490478a097d0072ac4156a0974377749107",
-      "created_at": "2026-12-13T10:48:33.256Z"
+      "content_hash": "d226ea8f0dc6fc88992b57d860933d02363b2ed2a91f6fa7e9261d19a6f55656",
+      "created_at": "2026-12-18T23:17:29.116Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-",
@@ -31900,8 +31900,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
-      "content_hash": "bf438c9c259a19225d392a46f225221ca9d4b2227f503a78508155f3f0c6ab22",
-      "created_at": "2026-12-13T10:48:47.643Z"
+      "content_hash": "adfeae877a690b7d98e9329cf71302671a4e2d0876c654318ca2859638194789",
+      "created_at": "2026-12-18T23:17:49.027Z"
     },
     "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants",
@@ -32330,8 +32330,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "30a65452e343f3707112c24c64ecfff6dac7393160d2dfc90aebc6e98111cdd4",
-      "created_at": "2026-12-15T03:36:32.930Z"
+      "content_hash": "cae1b236c377c6433b62bcbd94beeafb6441a3b565b3b3422f91c2a2df72bdaa",
+      "created_at": "2026-12-18T23:17:45.083Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -73609,8 +73609,8 @@
       "title": "Architecture Intelligence: walidboulanouar/freefall Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-walidboulanouar-freefall-architecture-intelligence-walidboulanouar-freefall-core.md",
       "repository": "walidboulanouar/freefall",
-      "content_hash": "ee5d4b8c03188798eac6c004f1654bb6fb67213cdc1214174deb16b1d7a9a469",
-      "created_at": "2026-12-15T14:35:51.136Z"
+      "content_hash": "829d31ab6682fc6a6c5d2938b4c84b7e2d2f86126442e8297003ce86cba15cd3",
+      "created_at": "2026-12-18T23:17:37.717Z"
     },
     "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants",
@@ -73618,8 +73618,8 @@
       "title": "Architecture Intelligence: walidboulanouar-freefall-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-walidboulanouar-freefall-learnings-architecture-intelligence-walidboulanouar-fre.md",
       "repository": "walidboulanouar-freefall-learnings",
-      "content_hash": "75babf858d09ed3b159bc4fd188ec788e042225442fd423cde745de0fd80e040",
-      "created_at": "2026-12-15T14:36:04.088Z"
+      "content_hash": "0757285a45048a9731f19f71932d5a8a7190896ea39a38011bf91276a352bb1a",
+      "created_at": "2026-12-18T23:17:51.463Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-",

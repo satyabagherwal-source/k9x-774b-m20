@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T23:03:44.397Z",
+  "last_updated": "2026-12-18T23:17:55.034Z",
   "total_verified_learnings": 9358,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37983,
+  "total_items": 37990,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225618,8 +225618,8 @@
       "slug": "flux-iac-tofu-controller",
       "platform": "github",
       "source_url": "https://github.com/flux-iac/tofu-controller",
-      "source_version": "2cd1f3fa",
-      "content_hash": "a9d5271ce231961344e9f1f19d96193d7332c6ec54deba113088f5f8614289e1",
+      "source_version": "f471af39",
+      "content_hash": "20f2eac3bc3ad97227d6d4700360f9d21c077707740a29dcca0386f032438d2c",
       "dossier_path": "07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
       "promoted_rules": [
@@ -225652,6 +225652,11 @@
           "number": 11250,
           "title": "bump the gh-minor group with 4 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14855,
+          "title": "bump the go-minor group across 3 directories with 18 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225659,7 +225664,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T16:07:11.326Z",
+      "verified_at": "2026-12-18T23:17:38.512Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225713,10 +225718,10 @@
       "relative_path": "08_VERIFICATION/flux-iac-tofu-controller-verification-protocol-empirical-defect-shield-for-flux-.md",
       "title": "Verification Protocol: Empirical Defect Shield for flux-iac/tofu-controller",
       "repository": "flux-iac/tofu-controller",
-      "source_version": "2cd1f3fa",
-      "content_hash": "5efe0b288d8eb4cdf47fc3f1ba9913cdcf6cb90985f10cdad4678becc4f4dbb9",
+      "source_version": "f471af39",
+      "content_hash": "af7aca1b7a988cd003fe40deadf84e72fbd0bf3d253e8dd8d8f6fecf7fdc27a6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T16:07:12.281Z"
+      "persisted_at": "2026-12-18T23:17:40.129Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-schnell-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-schnell-learnings-co",
@@ -225762,9 +225767,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flux-iac-tofu-controller-learnings",
       "repository": "flux-iac-tofu-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "14946fd79fce1e17c40d7d39106e2d1202658640bf709a82173ce2a7e25f1893",
+      "content_hash": "9caceb25cb5c6385fb9b92385692ed61325a797f21783d42b77d0b3d639c3681",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T16:07:22.192Z"
+      "persisted_at": "2026-12-18T23:17:55.034Z"
     },
     "learn-huggingface-scantist-glm-5-3-slim-gguf": {
       "learning_id": "learn-huggingface-scantist-glm-5-3-slim-gguf",
@@ -299445,10 +299450,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flux-iac-tofu-controller-technical-construction-intelligence-flux-iac-tofu-contr.md",
       "title": "Technical Construction Intelligence: flux-iac/tofu-controller Core Invariants",
       "repository": "flux-iac/tofu-controller",
-      "source_version": "29fa7be9",
-      "content_hash": "7832aeaea98d855eced5e4b718ba5f87942b85477a4e538b2c5a41e7f4aa85f7",
+      "source_version": "f471af39",
+      "content_hash": "260d03b196860c26f336dfe8f483c920ba69623a8111b06a41a61c527d818405",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T08:57:31.987Z"
+      "persisted_at": "2026-12-18T23:17:39.785Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensor",
@@ -299494,9 +299499,9 @@
       "title": "Technical Construction Intelligence: flux-iac-tofu-controller-learnings Core Invariants",
       "repository": "flux-iac-tofu-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "40e521634747de9c4e7cbaf6c47c880c5ff613d848f1dc253ab1f7595147126f",
+      "content_hash": "7236b8ae785c424ae3c2d58bd5e461efefafdbcdd4b9f702e6e4942e3115c0a8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-23T19:51:28.466Z"
+      "persisted_at": "2026-12-18T23:17:54.716Z"
     },
     "rule-9029": {
       "learning_id": "rule-9029",
@@ -304142,7 +304147,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "fe0e08698f82c1628fc40c871c95cdc36db70221af8f15cd5f5b466f450e0965",
+      "content_hash": "08e1d2ce9e324bc7ec4d6b809ab6042080c49f00278ffbcbc168cd59bf78ff01",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -304167,7 +304172,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T10:48:32.441Z",
+      "verified_at": "2026-12-18T23:17:28.200Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304184,9 +304189,9 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "809419e91d22e6e2661a5b8b57d81505d25955b064f37a208161b3d5ba5ce290",
+      "content_hash": "d226ea8f0dc6fc88992b57d860933d02363b2ed2a91f6fa7e9261d19a6f55656",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T16:11:44.715Z"
+      "persisted_at": "2026-12-18T23:17:29.116Z"
     },
     "rule-9104": {
       "learning_id": "rule-9104",
@@ -304234,9 +304239,9 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf438c9c259a19225d392a46f225221ca9d4b2227f503a78508155f3f0c6ab22",
+      "content_hash": "adfeae877a690b7d98e9329cf71302671a4e2d0876c654318ca2859638194789",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T10:48:47.643Z"
+      "persisted_at": "2026-12-18T23:17:49.027Z"
     },
     "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona",
@@ -307125,8 +307130,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "49c24ae3",
-      "content_hash": "479d3c4992381c5f4e94c41188efdcbe1b54e2612197d16466fd82950eb59dc7",
+      "source_version": "0696b642",
+      "content_hash": "f64b7727bfb56a4359e427da33656238b28bcfddeeb131d908f7133c2ccc004d",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -307219,6 +307224,11 @@
           "number": 14367,
           "title": "Generation-Locked Asynchronous Race Isolation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14856,
+          "title": "mention qedix as security researcher",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -307226,7 +307236,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T08:50:18.312Z",
+      "verified_at": "2026-12-18T23:17:43.814Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307268,10 +307278,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "repository": "sqlpage/SQLPage",
-      "source_version": "fe3ef336",
-      "content_hash": "30a65452e343f3707112c24c64ecfff6dac7393160d2dfc90aebc6e98111cdd4",
+      "source_version": "0696b642",
+      "content_hash": "cae1b236c377c6433b62bcbd94beeafb6441a3b565b3b3422f91c2a2df72bdaa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T03:36:32.930Z"
+      "persisted_at": "2026-12-18T23:17:45.083Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage",
@@ -307280,10 +307290,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "49c24ae3",
-      "content_hash": "1eb98ac9b7090c5e9a843de2cfe9afba3a386aa8e0fd71b8368978617bd00076",
+      "source_version": "0696b642",
+      "content_hash": "79511c7e89febe000ba0c737d195f7f622ff6c53105f88ad0cbfc57bf2ba81be",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:50:20.871Z"
+      "persisted_at": "2026-12-18T23:17:45.471Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -507241,14 +507251,19 @@
       "slug": "walidboulanouar-freefall",
       "platform": "github",
       "source_url": "https://github.com/walidboulanouar/freefall",
-      "source_version": "98e1c327",
-      "content_hash": "9bc43ded585da0cd449290ca8086167b2f3768dd15aea0f57ca27e8f0662ab74",
+      "source_version": "67d37571",
+      "content_hash": "7656867a403370ed5084c98ef78bd5e25cd7856dae932fc41b4ec92624ef6c89",
       "dossier_path": "07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
       "promoted_rules": [
         {
           "number": 14177,
           "title": "Hardening fixes from the community, instant commands, and the Freefall website",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14854,
+          "title": "Freefall 0.2.0 release: downloaded-script gate, voice and Live fixes, Windows an",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -507257,7 +507272,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T14:35:50.093Z",
+      "verified_at": "2026-12-18T23:17:36.310Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -507299,10 +507314,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-walidboulanouar-freefall-architecture-intelligence-walidboulanouar-freefall-core.md",
       "title": "Architecture Intelligence: walidboulanouar/freefall Core Invariants",
       "repository": "walidboulanouar/freefall",
-      "source_version": "98e1c327",
-      "content_hash": "ee5d4b8c03188798eac6c004f1654bb6fb67213cdc1214174deb16b1d7a9a469",
+      "source_version": "67d37571",
+      "content_hash": "829d31ab6682fc6a6c5d2938b4c84b7e2d2f86126442e8297003ce86cba15cd3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T14:35:51.136Z"
+      "persisted_at": "2026-12-18T23:17:37.717Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-walidboulanouar-freefall": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-walidboulanouar-freefall",
@@ -507362,9 +507377,9 @@
       "title": "Architecture Intelligence: walidboulanouar-freefall-learnings Core Invariants",
       "repository": "walidboulanouar-freefall-learnings",
       "source_version": "HEAD",
-      "content_hash": "75babf858d09ed3b159bc4fd188ec788e042225442fd423cde745de0fd80e040",
+      "content_hash": "0757285a45048a9731f19f71932d5a8a7190896ea39a38011bf91276a352bb1a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T14:36:04.088Z"
+      "persisted_at": "2026-12-18T23:17:51.463Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-walidboulanouar-freefall-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-walidboulanouar-freefall-learn",
@@ -507374,9 +507389,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for walidboulanouar-freefall-learnings",
       "repository": "walidboulanouar-freefall-learnings",
       "source_version": "HEAD",
-      "content_hash": "a1df4bafc90205de4a96f8f5783c6ce6120d176d4cd1029eb2b6919a0a3e7da6",
+      "content_hash": "05f6a9a4eaa70ead4ee8492b096cea66c2f6c6cf177ec5886b1268f8d2456f14",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T14:36:04.417Z"
+      "persisted_at": "2026-12-18T23:17:51.782Z"
     },
     "rule-14179": {
       "learning_id": "rule-14179",
@@ -532786,6 +532801,96 @@
       "content_hash": "80decb4d945b733f1e3d2f1ea3d78ad2832669b42e674d366e509495d64dc917",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T23:03:43.573Z"
+    },
+    "rule-14854": {
+      "learning_id": "rule-14854",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14854,
+      "title": "Freefall 0.2.0 release: downloaded-script gate, voice and Live fixes, Windows an",
+      "source_url": "https://github.com/walidboulanouar/freefall",
+      "source_version": "67d37571",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T23:17:36.310Z"
+    },
+    "candidate_directive-freefall-0-2-0-release-downloaded-script-gate-voice-and-live-fixes-windows-an": {
+      "item_id": "candidate_directive-freefall-0-2-0-release-downloaded-script-gate-voice-and-live-fixes-windows-an",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZFAY-freefall-0-2-0-release-downloaded-script-gate-voice-and-live-fixes-windows-an.md",
+      "title": "Freefall 0.2.0 release: downloaded-script gate, voice and Live fixes, Windows an",
+      "repository": "walidboulanouar-freefall-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fba4fe3e3a3013b33a1d007004d91e4e0aceed56d583dbb65605e7845fa71db9",
+      "domain_letter": "E",
+      "persisted_at": "2026-12-18T23:17:51.035Z"
+    },
+    "rule-14855": {
+      "learning_id": "rule-14855",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14855,
+      "title": "bump the go-minor group across 3 directories with 18 updates",
+      "source_url": "https://github.com/flux-iac/tofu-controller",
+      "source_version": "f471af39",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T23:17:38.512Z"
+    },
+    "candidate_directive-bump-the-go-minor-group-across-3-directories-with-18-updates": {
+      "item_id": "candidate_directive-bump-the-go-minor-group-across-3-directories-with-18-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z6CL-bump-the-go-minor-group-across-3-directories-with-18-updates.md",
+      "title": "bump the go-minor group across 3 directories with 18 updates",
+      "repository": "flux-iac/tofu-controller",
+      "source_version": "f471af39",
+      "content_hash": "82c96449ce8bfb03315256cb7064ef2e9a924bbd6a39f0b6ccd2f5dbf7715783",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T23:17:39.431Z"
+    },
+    "rule-14856": {
+      "learning_id": "rule-14856",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14856,
+      "title": "mention qedix as security researcher",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "0696b642",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T23:17:43.814Z"
+    },
+    "candidate_directive-mention-qedix-as-security-researcher": {
+      "item_id": "candidate_directive-mention-qedix-as-security-researcher",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZAEA-mention-qedix-as-security-researcher.md",
+      "title": "mention qedix as security researcher",
+      "repository": "sqlpage/SQLPage",
+      "source_version": "0696b642",
+      "content_hash": "c931b880567b32e5e6aa7131d7dffc42a74fefb0677484005efbf99f044a784d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T23:17:44.675Z"
+    },
+    "candidate_directive-deps-bump-the-go-minor-group-across-3-directories-with-18-updates": {
+      "item_id": "candidate_directive-deps-bump-the-go-minor-group-across-3-directories-with-18-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZHU0-deps-bump-the-go-minor-group-across-3-directories-with-18-updates.md",
+      "title": "deps): bump the go-minor group across 3 directories with 18 updates",
+      "repository": "flux-iac-tofu-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad3ed136df134494701c23fd03f1bf95ef5d7301321834aab58e92bae026d014",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T23:17:54.313Z"
     }
   },
   "ai-builder-brain": {

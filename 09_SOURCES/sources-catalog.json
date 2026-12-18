@@ -355,8 +355,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "fe0e08698f82c1628fc40c871c95cdc36db70221af8f15cd5f5b466f450e0965",
-    "lastHarvestedAt": "2026-12-13T10:48:32.878Z",
+    "contentHash": "08e1d2ce9e324bc7ec4d6b809ab6042080c49f00278ffbcbc168cd59bf78ff01",
+    "lastHarvestedAt": "2026-12-18T23:17:28.679Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf"
   },
   "hf-viggle-qwen-image-2.1-viggle-turbo": {
@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "49c24ae3",
+    "sourceVersion": "0696b642",
     "license": "MIT",
-    "contentHash": "479d3c4992381c5f4e94c41188efdcbe1b54e2612197d16466fd82950eb59dc7",
-    "lastHarvestedAt": "2026-12-16T08:50:18.794Z",
+    "contentHash": "f64b7727bfb56a4359e427da33656238b28bcfddeeb131d908f7133c2ccc004d",
+    "lastHarvestedAt": "2026-12-18T23:17:44.243Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {
@@ -7043,10 +7043,10 @@
     "repository": "flux-iac/tofu-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/flux-iac/tofu-controller",
-    "sourceVersion": "2cd1f3fa",
+    "sourceVersion": "f471af39",
     "license": "Apache-2.0",
-    "contentHash": "a9d5271ce231961344e9f1f19d96193d7332c6ec54deba113088f5f8614289e1",
-    "lastHarvestedAt": "2026-11-29T16:07:11.591Z",
+    "contentHash": "20f2eac3bc3ad97227d6d4700360f9d21c077707740a29dcca0386f032438d2c",
+    "lastHarvestedAt": "2026-12-18T23:17:38.968Z",
     "learningId": "learn-github-flux-iac-tofu-controller"
   },
   "clockworklabs-spacetimedb": {
@@ -14893,10 +14893,10 @@
     "repository": "walidboulanouar/freefall",
     "platform": "github",
     "sourceUrl": "https://github.com/walidboulanouar/freefall",
-    "sourceVersion": "98e1c327",
+    "sourceVersion": "67d37571",
     "license": "MIT",
-    "contentHash": "9bc43ded585da0cd449290ca8086167b2f3768dd15aea0f57ca27e8f0662ab74",
-    "lastHarvestedAt": "2026-12-15T14:35:50.459Z",
+    "contentHash": "7656867a403370ed5084c98ef78bd5e25cd7856dae932fc41b4ec92624ef6c89",
+    "lastHarvestedAt": "2026-12-18T23:17:36.771Z",
     "learningId": "learn-github-walidboulanouar-freefall"
   },
   "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf": {

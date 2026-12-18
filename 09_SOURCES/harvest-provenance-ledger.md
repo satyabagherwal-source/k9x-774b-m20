@@ -20183,3 +20183,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-18T23:03:14.735Z |
 | `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `d543d21a` | Multi-dimensional audit evidence | 2026-12-18T23:03:24.626Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `d968e51e` | Multi-dimensional audit evidence | 2026-12-18T23:03:30.676Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-18T23:17:28.679Z |
+| `learn-github-walidboulanouar-freefall` | `https://github.com/walidboulanouar/freefall` | `67d37571` | Multi-dimensional audit evidence | 2026-12-18T23:17:36.771Z |
+| `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `f471af39` | Multi-dimensional audit evidence | 2026-12-18T23:17:38.968Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `0696b642` | Multi-dimensional audit evidence | 2026-12-18T23:17:44.243Z |

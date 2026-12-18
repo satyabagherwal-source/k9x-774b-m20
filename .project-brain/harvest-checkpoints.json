@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T23:03:30.858Z",
+  "last_updated": "2026-12-18T23:17:44.253Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -425,14 +425,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "fe0e08698f82c1628fc40c871c95cdc36db70221af8f15cd5f5b466f450e0965",
-      "verified_at": "2026-12-13T10:48:32.887Z",
+      "content_hash": "08e1d2ce9e324bc7ec4d6b809ab6042080c49f00278ffbcbc168cd59bf78ff01",
+      "verified_at": "2026-12-18T23:17:28.698Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T10:48:32.887Z"
+      "last_updated": "2026-12-18T23:17:28.698Z"
     },
     "Viggle/Qwen-Image-2.1-viggle-turbo": {
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "479d3c4992381c5f4e94c41188efdcbe1b54e2612197d16466fd82950eb59dc7",
-      "verified_at": "2026-12-16T08:50:18.919Z",
+      "content_hash": "f64b7727bfb56a4359e427da33656238b28bcfddeeb131d908f7133c2ccc004d",
+      "verified_at": "2026-12-18T23:17:44.252Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T08:50:18.919Z"
+      "last_updated": "2026-12-18T23:17:44.252Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",
@@ -10611,14 +10611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flux-iac-tofu-controller",
-      "content_hash": "a9d5271ce231961344e9f1f19d96193d7332c6ec54deba113088f5f8614289e1",
-      "verified_at": "2026-11-29T16:07:11.599Z",
+      "content_hash": "20f2eac3bc3ad97227d6d4700360f9d21c077707740a29dcca0386f032438d2c",
+      "verified_at": "2026-12-18T23:17:38.979Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T16:07:11.599Z"
+      "last_updated": "2026-12-18T23:17:38.979Z"
     },
     "clockworklabs/SpacetimeDB": {
       "repository": "clockworklabs/SpacetimeDB",
@@ -22551,14 +22551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-walidboulanouar-freefall",
-      "content_hash": "9bc43ded585da0cd449290ca8086167b2f3768dd15aea0f57ca27e8f0662ab74",
-      "verified_at": "2026-12-15T14:35:50.470Z",
+      "content_hash": "7656867a403370ed5084c98ef78bd5e25cd7856dae932fc41b4ec92624ef6c89",
+      "verified_at": "2026-12-18T23:17:36.785Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T14:35:50.470Z"
+      "last_updated": "2026-12-18T23:17:36.785Z"
     },
     "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF": {
       "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",

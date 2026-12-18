@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T23:03:35.042Z",
-    "lastVerified": "2026-12-18T23:03:35.042Z",
+    "lastChecked": "2026-12-18T23:17:48.297Z",
+    "lastVerified": "2026-12-18T23:17:48.297Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T22:17:24.401Z",
-    "lastVerified": "2026-12-18T22:17:24.401Z",
+    "lastChecked": "2026-12-18T23:17:39.613Z",
+    "lastVerified": "2026-12-18T23:17:39.613Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -883,9 +883,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-18T16:01:15.668Z",
+    "lastChecked": "2026-12-18T23:17:34.422Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-18T16:01:15.668Z"
+    "lastVerified": "2026-12-18T23:17:34.422Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -1091,11 +1091,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "flux-iac-tofu-controller": {
-    "name": "tofu-controller",
+    "name": "flux-iac/tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-17T19:30:04.326Z",
-    "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-17T19:30:04.326Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-18T23:17:37.016Z",
+    "lastVerified": "2026-12-18T23:17:37.016Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-flux-iac-tofu-controller",
+    "contentHash": "20f2eac3bc3ad97227d6d4700360f9d21c077707740a29dcca0386f032438d2c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -1558,12 +1568,12 @@
     "officialUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T10:48:31.890Z",
-    "lastVerified": "2026-12-13T10:48:31.890Z",
+    "lastChecked": "2026-12-18T23:17:27.553Z",
+    "lastVerified": "2026-12-18T23:17:27.553Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-    "contentHash": "fe0e08698f82c1628fc40c871c95cdc36db70221af8f15cd5f5b466f450e0965",
+    "contentHash": "08e1d2ce9e324bc7ec4d6b809ab6042080c49f00278ffbcbc168cd59bf78ff01",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5350,22 +5360,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sqlpage-sqlpage": {
-    "name": "SQLPage",
+    "name": "sqlpage/SQLPage",
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T16:44:53.008Z",
-    "lastVerified": "2026-12-17T16:44:53.008Z",
+    "lastChecked": "2026-12-18T23:17:42.396Z",
+    "lastVerified": "2026-12-18T23:17:42.396Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "479d3c4992381c5f4e94c41188efdcbe1b54e2612197d16466fd82950eb59dc7",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 2,
+    "contentHash": "f64b7727bfb56a4359e427da33656238b28bcfddeeb131d908f7133c2ccc004d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "49c24ae3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -6499,9 +6508,9 @@
   "ynqa-jnv": {
     "name": "jnv",
     "officialUrl": "https://github.com/ynqa/jnv",
-    "lastChecked": "2026-12-17T06:31:14.925Z",
+    "lastChecked": "2026-12-18T23:17:24.424Z",
     "revisionIdentifier": "9871ba34",
-    "lastVerified": "2026-12-17T06:31:14.925Z"
+    "lastVerified": "2026-12-18T23:17:24.424Z"
   },
   "hf-google-vit-base-patch16-224": {
     "name": "google/vit-base-patch16-224",
@@ -10890,14 +10899,14 @@
     "officialUrl": "https://github.com/walidboulanouar/freefall",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T14:35:48.581Z",
-    "lastVerified": "2026-12-15T14:35:48.581Z",
+    "lastChecked": "2026-12-18T23:17:34.910Z",
+    "lastVerified": "2026-12-18T23:17:34.910Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-walidboulanouar-freefall",
-    "contentHash": "9bc43ded585da0cd449290ca8086167b2f3768dd15aea0f57ca27e8f0662ab74",
+    "contentHash": "7656867a403370ed5084c98ef78bd5e25cd7856dae932fc41b4ec92624ef6c89",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T23:03:42.993Z",
+  "updated_at": "2026-12-18T23:17:53.806Z",
   "stats": {
-    "total_discovered": 20216,
-    "approved_pending_harvest": 19230,
+    "total_discovered": 20225,
+    "approved_pending_harvest": 19239,
     "harvested_count": 0,
     "rejected_count": 986,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19201,
+      "COMMUNITY_AND_EXPERT": 19210,
       "OFFICIAL_DOCUMENTATION": 586,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -437880,6 +437880,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
         "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-C746D0BE03FE": {
+      "id": "SRC-C746D0BE03FE",
+      "url": "https://github.com/walidboulanouar/freefall/issues/165",
+      "title": "https://github.com/walidboulanouar/freefall/issues/165",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:17:49.683Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-96E96AAB3CFC": {
+      "id": "SRC-96E96AAB3CFC",
+      "url": "https://github.com/walidboulanouar/freefall/issues/63",
+      "title": "https://github.com/walidboulanouar/freefall/issues/63",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:17:49.866Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-55A7F1134D46": {
+      "id": "SRC-55A7F1134D46",
+      "url": "https://github.com/walidboulanouar/freefall/releases",
+      "title": "https://github.com/walidboulanouar/freefall/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:17:50.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-7EB47EE39FC9": {
+      "id": "SRC-7EB47EE39FC9",
+      "url": "https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg",
+      "title": "https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:17:50.236Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-EC92D5A4757D": {
+      "id": "SRC-EC92D5A4757D",
+      "url": "https://img.shields.io/badge/Download-Freefall%20for%20macOS-black?style=for-the-badge&logo=apple",
+      "title": "https://img.shields.io/badge/Download-Freefall%20for%20macOS-black?style=for-the-badge&logo=apple",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:17:50.413Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/walidboulanouar-freefall-learnings.md",
+        "fileName": "walidboulanouar-freefall-learnings.md"
+      }
+    },
+    "SRC-3D2A02661046": {
+      "id": "SRC-3D2A02661046",
+      "url": "https://github.com/spf13/afero",
+      "title": "https://github.com/spf13/afero",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:17:52.695Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
+      }
+    },
+    "SRC-38EB2F764744": {
+      "id": "SRC-38EB2F764744",
+      "url": "https://github.com/kubernetes/kubectl",
+      "title": "https://github.com/kubernetes/kubectl",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:17:53.267Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
+      }
+    },
+    "SRC-7A05AC411259": {
+      "id": "SRC-7A05AC411259",
+      "url": "https://github.com/kubescape/go-git-url",
+      "title": "https://github.com/kubescape/go-git-url",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:17:53.616Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
+      }
+    },
+    "SRC-37DAFF6358D9": {
+      "id": "SRC-37DAFF6358D9",
+      "url": "https://github.com/grpc/grpc-go",
+      "title": "https://github.com/grpc/grpc-go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:17:53.806Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
+        "fileName": "flux-iac-tofu-controller-learnings.md"
       }
     }
   }

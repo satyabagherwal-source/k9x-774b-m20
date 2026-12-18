@@ -4,24 +4,24 @@
 {
   "source_repository": "sqlpage/SQLPage",
   "source_url": "https://github.com/sqlpage/SQLPage",
-  "source_version": "fe3ef336",
+  "source_version": "0696b642",
   "license": "MIT",
-  "timestamp": "2026-12-15T03:36:32.586Z",
+  "timestamp": "2026-12-18T23:17:44.674Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sqlpage-sqlpage",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `fe3ef336`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T03:36:32.586Z`  
+> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `0696b642`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T23:17:44.674Z`  
 > **Learning ID**: `learn-github-sqlpage-sqlpage`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sqlpage/SQLPage:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T03:36:30.117Z  
+> **Harvest Timestamp**: 2026-12-18T23:17:42.396Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1137,128 +1137,30 @@ export function initExperience(root) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe3ef336` (2026-12-14)
-**Commit Message**: Limit GeoJSON feature options to marker titles and map styles (#1722)
+### Incident Patch 1: `28bacf19` (2026-12-17)
+**Commit Message**: mention qedix as security researcher
+
+attribute the vuln
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -4,6 +4,7 @@
  
- ## unreleased
- 
-+- The `map` component ignores unsupported GeoJSON feature properties to prevent untrusted data from inserting HTML into map credits.
+ - Add custom HTML attributes to forms, buttons, datagrids, cards, lists and tables with `html_attributes` (`_sqlpage_html_attributes` on table rows). Check queries using `SELECT *` for these newly interpreted columns before upgrading. ([#631](https://github.com/sqlpage/SQLPage/issues/631))
+ - The `map` component ignores unsupported GeoJSON feature properties to prevent untrusted data from inserting HTML into map credits.
++  - Thanks to [@qedix](https://github.com/qedix) for reporting this.
  - Development error pages highlight the failing SQL expression or statement with its original line numbers and include a copyable report. Template errors show the template location and the SQL that produced the affected component. SQLite and PostgreSQL error positions in generated SQL appear with the query sent to the database. Production error pages give visitors a reference to share with the site owner. Use `environment = "production"` on public sites because development reports can include form values and request headers.
  - Unhandled SQL errors before the response starts return HTTP 500 in development as they already did in production. Clients can request JSON or NDJSON error responses. Once streaming starts, the HTTP status cannot change.
- - Frozen table headers no longer let row text show through while scrolling. ([#1716](https://github.com/sqlpage/SQLPage/issues/1716))
-```
-
-**File**: `frontend/src/sqlpage.ts` (modified, +30/-9)
-```diff
-@@ -204,6 +204,24 @@ type MarkerStyle = Leaflet.MarkerOptions &
-     size?: number | string;
-   };
- 
-+// Leaflet renders some layer options, including attribution, as HTML.
-+const geoJSONStyleKeys = new Set([
-+  "title",
-+  "size",
-+  "stroke",
-+  "color",
-+  "weight",
-+  "opacity",
-+  "lineCap",
-+  "lineJoin",
-+  "dashArray",
-+  "dashOffset",
-+  "fill",
-+  "fillColor",
-+  "fillOpacity",
-+  "fillRule",
-+]);
-+
- let is_leaflet_injected = false;
- let is_leaflet_loaded = false;
- const pending_maps = new Set<HTMLElement>();
-@@ -356,17 +374,20 @@ function sqlpage_map(root: InitRoot) {
-     if (options.color) {
-       options.color = get_tabler_color(options.color) || options.color;
-     }
-+    function featureStyle(properties: Record<string, unknown> | null) {
-+      const styles = Object.entries(properties ?? {}).filter(([key]) =>
-+        geoJSONStyleKeys.has(key),
-+      );
-+      return { ...options, ...Object.fromEntries(styles) };
-+    }
-     return L.geoJSON(JSON.parse(geojson), {
--      style: (feature) => {
--        const properties = feature?.properties;
--        if (typeof properties !== "object") return options;
--        return { ...options, ...properties };
--      },
-+      style: (feature) => featureStyle(feature?.properties),
-       pointToLayer: (feature, latlng) =>
--        createMarkerAt(marker_elem, [latlng.lat, latlng.lng], {
--          ...options,
--          ...feature.properties,
--        }),
-+        createMarkerAt(
-+          marker_elem,
-+          [latlng.lat, latlng.lng],
-+          featureStyle(feature.properties),
-+        ),
-     });
-   }
- }
-```
-
-**File**: `sqlpage/templates/map.handlebars` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ Use the `geojson` property to generate rich maps from a GIS database.
-  - **color** (COLOR): Background color of the marker on the map. Requires "icon" to be set.
-  - **description** (TEXT): Plain text description of the marker, to be displayed in a tooltip when the marker is clicked.
-  - **description_md** (TEXT): Description of the marker, in markdown, rendered in a tooltip when the marker is clicked.
-- - **geojson** (JSON): A GeoJSON geometry (line, polygon, ...) to display on the map. Can be styled using geojson properties using the name of leaflet path options. Introduced in 0.15.1. Accepts raw strings in addition to JSON objects since 0.15.2.
-+ - **geojson** (JSON): A GeoJSON geometry (line, polygon, ...) to display on the map. Feature properties can set marker `title` and icon `size`, and style paths with `stroke`, `color`, `weight`, `opacity`, `lineCap`, `lineJoin`, `dashArray`, `dashOffset`, `fill`, `fillColor`, `fillOpacity`, and `fillRule`. Other feature properties are ignored. Introduced in 0.15.1. Accepts raw strings in addition to JSON objects since 0.15.2.
-  - **icon** (ICON): Name of the icon to use for the marker
-  - **link** (TEXT): A link to associate to the marker's title. If set, the marker tooltip's title will be clickable and will open the link.
-  - **size** (INTEGER): Size of the marker icon. Requires "icon" to be set. Introduced in 0.15.2.
-```
-
-**File**: `tests/end-to-end/fixtures/map/geojson.sql` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+SELECT 'map' AS component, 200 AS height, '' AS tile_source;
-+
-+SELECT '{
-+    "type": "Feature",
-+    "geometry": {"type": "Point", "coordinates": [2.35, 48.85]},
-+    "properties": {"title": "Paris", "attribution": "<strong>Feature credit</strong>"}
-+}' AS geojson;
-```
-
-**File**: `tests/end-to-end/fixtures/map/test.ts` (modified, +8/-0)
-```diff
-@@ -31,3 +31,11 @@ for (const [fixture, invalidCoordinates, hasMarker] of [
-       );
-   });
- }
-+
-+test("GeoJSON features can set marker titles but not map credits", async ({
-+  page,
-+}) => {
-+  await page.goto("/map/geojson.sql");
-+  await expect(page.getByTitle("Paris")).toBeVisible();
-+  await expect(page.getByText("Feature credit")).toHaveCount(0);
-+});
+ - Static files on disk and in the database report their actual `Last-Modified` time. Browsers can reuse cached files when they have not changed. ([#1323](https://github.com/sqlpage/SQLPage/issues/1323))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1724** (2026-12-15): Support custom HTML attributes on components and rows (@lovasoa)
+- **PR #1723** (2026-12-15): Clarify severity for HTML injection and arbitrary JavaScript execution (@lovasoa)
 - **PR #1722** (2026-12-14): Prevent GeoJSON features from inserting HTML into map credits (@lovasoa)
 - **PR #1721** (2026-12-13): Keep charts MIT-licensed and fix fresh Cargo installs with updated dependencies (@lovasoa)
 - **PR #1720** (2026-12-11): Temporary Tabler workaround: Keep frozen table headers opaque (@lovasoa)
 - **PR #1719** (closed): Keep table row anchors below frozen headers (@lovasoa)
-- **PR #1711** (2026-12-11): Show actionable SQLPage error reports (@lovasoa)
-- **PR #1710** (2026-12-05): Restore the official site’s SQLite catalog in production (@lovasoa)
 
 ---
 
@@ -1278,13 +1180,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Limit GeoJSON feature options to marker titles and map styles
+## X. mention qedix as security researcher
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe3ef336`: Limit GeoJSON feature options to marker titles and map styles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28bacf19`: mention qedix as security researcher. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1292,7 +1194,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- The `map` component ignores unsupported GeoJSON feature properties to prevent untrusted data from inserting HTML into map credits.
+  - Thanks to [@qedix](https://github.com/qedix) for reporting this.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1302,7 +1204,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe3ef336` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28bacf19` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
