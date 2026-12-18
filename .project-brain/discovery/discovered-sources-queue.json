@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T11:09:34.151Z",
+  "updated_at": "2026-12-18T11:29:02.484Z",
   "stats": {
-    "total_discovered": 20028,
+    "total_discovered": 20030,
     "approved_pending_harvest": 19051,
     "harvested_count": 0,
-    "rejected_count": 977,
+    "rejected_count": 979,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19017,
+      "COMMUNITY_AND_EXPERT": 19019,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -433807,6 +433807,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-E3731C4A6270": {
+      "id": "SRC-E3731C4A6270",
+      "url": "http://127.0.0.1:9201`",
+      "title": "http://127.0.0.1:9201`",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T11:29:02.272Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
+        "fileName": "ontos-ai-knowhere-learnings.md"
+      }
+    },
+    "SRC-662942F5DDAB": {
+      "id": "SRC-662942F5DDAB",
+      "url": "http://127.0.0.1:5005/api/v2/jobs",
+      "title": "http://127.0.0.1:5005/api/v2/jobs",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T11:29:02.484Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
+        "fileName": "ontos-ai-knowhere-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T11:09:01.352Z",
+  "last_updated": "2026-12-18T11:28:56.540Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "329fbe57adc4657278b98e4ea356fe23a8ba4dfcb06c3b2e8c41ab54222c0d68",
-      "verified_at": "2026-12-17T04:45:32.641Z",
+      "content_hash": "15552d9b8471479c0c3fb887c58dfc7b55511a66004204566246cae8f19c7b6f",
+      "verified_at": "2026-12-18T11:28:56.539Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:45:32.641Z"
+      "last_updated": "2026-12-18T11:28:56.539Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -21606,14 +21606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
-      "content_hash": "536fe8214c103514eb705099c6ece8be04efa8a585fbe20ab3a1af6af7634546",
-      "verified_at": "2026-12-06T11:45:42.375Z",
+      "content_hash": "3713dae43f6d749e2e4f5578c4ded43a74e277b7565bf341dd3ac557627b55ac",
+      "verified_at": "2026-12-18T11:28:39.167Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T11:45:42.375Z"
+      "last_updated": "2026-12-18T11:28:39.167Z"
     },
     "rlaope/oh-my-hermes": {
       "repository": "rlaope/oh-my-hermes",

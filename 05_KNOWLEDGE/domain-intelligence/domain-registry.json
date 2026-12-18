@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T11:09:37.117Z",
+  "last_updated": "2026-12-18T11:29:05.596Z",
   "total_records": 4380,
   "domains": {
     "A": {
@@ -13894,8 +13894,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "010a90e929036bc963d94d98d7917b8f2126bf930772e9157127c551a40a9748",
-      "created_at": "2026-12-17T04:45:33.268Z"
+      "content_hash": "5cd167d26f3bb36e67cfe0d9e96344d3d2e15c80c2b7b27a01b8901e826af9e5",
+      "created_at": "2026-12-18T11:28:57.446Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -13960,8 +13960,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "d04d426a4a31500b08412181c53cc8684c8fcce59b8684bcf8a8c80bfeee71b5",
-      "created_at": "2026-12-17T04:45:37.999Z"
+      "content_hash": "5ff8aac45c3354370c412937b00f59f843ba60bc0e7ccf750cfe2ce5bff9dc6f",
+      "created_at": "2026-12-18T11:29:03.529Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -33476,8 +33476,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b5ce83ad1afa37223562acf0df45ccbd9b9284a3d012571c73490f5275e9278c",
-      "created_at": "2026-12-18T09:10:41.109Z"
+      "content_hash": "e16e3e8c95bb26abe3d53455ebd6fb0b63e517007aed3dcee161ed29be9dec9a",
+      "created_at": "2026-12-18T11:29:05.596Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -61861,8 +61861,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-research-knowledge-intelligence-ista-d.md",
       "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "content_hash": "029081d86c50d55dee00a7a07af5985ae97d17ef54486b145e1438163f9f0772",
-      "created_at": "2026-12-06T11:45:42.705Z"
+      "content_hash": "72b3b0211846a81f924008f844b90c618a012266a380db94289b09394887ca3e",
+      "created_at": "2026-12-18T11:28:39.671Z"
     },
     "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants",
@@ -61921,8 +61921,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings-research-knowledge-intellige.md",
       "repository": "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings",
-      "content_hash": "aa21d031aa7e8cd10a28d379b9e75e7048ce22be51a0d9418b86d1a72bdd0633",
-      "created_at": "2026-12-06T11:46:32.949Z"
+      "content_hash": "f9370092ad22b5e66cd21618219db592bc4535809f83f41eac036fc4e09cb20c",
+      "created_at": "2026-12-18T11:29:01.650Z"
     },
     "domain_intelligence-technical-construction-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tencent-hy-memory-30b-a3b-core-invariants",

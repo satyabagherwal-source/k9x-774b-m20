@@ -20058,3 +20058,5 @@ Every entry in this ledger must capture:
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `970ce8f3` | Multi-dimensional audit evidence | 2026-12-18T11:04:52.881Z |
 | `learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b` | `https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-18T11:09:01.343Z |
 | `learn-dom-d-0815d318` | `project://hf-sliderforthewin-looped-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md` | 2026-12-18T11:09:32.099Z |
+| `learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-18T11:28:39.146Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `2b2f52a1` | Multi-dimensional audit evidence | 2026-12-18T11:28:56.528Z |

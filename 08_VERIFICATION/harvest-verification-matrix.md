@@ -20025,3 +20025,5 @@
 | `CYCLE-20261218-STJH` | `2026-12-18T11:04:52.877Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14788` | Yes (`2cd52cec...`) |
 | `CYCLE-20261218-Y596` | `2026-12-18T11:09:01.338Z` | `sliderforthewin/Looped-Qwen4-35B-A3B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14789, Rule 14790` | Yes (`45c33f3a...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T11:09:32.099Z` | `hf-sliderforthewin-looped-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0815D318` [Domain D] | Yes (`be0404b4...`) |
+| `CYCLE-20261218-NE1W` | `2026-12-18T11:28:39.140Z` | `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | Yes (`3713dae4...`) |
+| `CYCLE-20261218-NRGQ` | `2026-12-18T11:28:56.522Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14791` | Yes (`15552d9b...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "4df765bc",
+  "source_version": "2b2f52a1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T04:45:32.977Z",
+  "timestamp": "2026-12-18T11:28:57.029Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `4df765bc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T04:45:32.977Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `2b2f52a1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T11:28:57.029Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Ontos-AI/knowhere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T04:45:30.972Z  
+> **Harvest Timestamp**: 2026-12-18T11:28:54.442Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4303 stars
+- **Stars / Engagement**: 4309 stars
 
 ---
 
@@ -995,11 +995,11 @@ class ApiTelemetryMiddleware:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #638** (2026-12-17): **[Bug] corpus.outline returns no sections after progressive document parsing completes**
+  *Symptoms*: ## Affected area  Worker, document parsing, retrieval and REST API  ## Summary  After progressive whole-document enrichment succeeds, `corpus.outline` can keep reporting “still being structured” for the active revision. The response is HTTP 200 with no tool error, zero rows, zero references and no continuation. A caller can read the text and still never see the directory.  Expected behavior is to expose the published sections once finalization succeeds. A document that genuinely has only a text baseline should keep its current in-progress response.  ## Reproduction steps  1. In an isolated namespace using progressive ingestion and additive publication, upload a Markdown document with several distinct top-level headings and body text under each. A small document that fits on one page is sufficient. 2. Once the baseline is readable, use `corpus.grep` and `corpus.read` to read a matching chunk. Wait for whole-document enrichment to finish. Check that the active revision has published sections and that progressive finalization and enhancement both report `complete`. 3. Call `POST /api/v2/retrieval/tools/invoke` with the following body, substituting the document ID. Repeat without `limit`.  ```json {   "tool": "corpus.outline",   "arguments": {     "scope": [{ "document_id": "<document-id>" }],     "limit": 50   } } ```  4. Observe the empty response and `payload.details.enrichment_status = "text"`. In paginated mode, `payload.details.nextCursor` is null.  ## Evidence  Reproduced 
+
 - **Issue #618** (2026-12-10): **[Bug]: PDF ingestion aborts when TOC extraction rejects the confirmed start page**
   *Symptoms*: ### Affected area  Worker, document parsing  ### What happened  A PDF processed with the Page Memory track failed during document profiling before indexing began. The TOC confirmation pass accepted page 2 as the start. The extraction pass scanned pages 2–6, classified page 2 as non-TOC, and returned 23 TOC entries from page 3. The boundary check stopped at page 2 and discarded all 23 entries. The job surfaced as an `UNKNOWN` parse failure.  ```text RuntimeError: VLM TOC extractor returned no entries for confirmed TOC pages ```  ### What I expected  When the two passes disagree on the start page, the worker should recover a verified TOC start or continue with the existing no-TOC behavior so the PDF can finish parsing and become searchable.  ### Reproduction steps  Use a PDF profiling fixture with stubbed VLM responses to reproduce the sequence observed in the worker logs.  1. Return page 2 as the confirmed TOC start. 2. For the extraction batch over pages 2–6, mark page 3 as TOC with entries and mark pages 2, 4, 5, and 6 as non-TOC. 3. Run Page Memory profiling. The boundary check keeps zero TOC entries, and the document-processing job fails before indexing.  ### Additional context  Observed on a hosted production retry on December 9, 2026. Related issue #321 records a JSON decoding error with the same final exception.
-
-- **Issue #501** (2026-11-06): **[Bug]: V2 full ingestion omits page images for short scanned PDFs**
-  *Symptoms*: ## Affected area  REST API, Worker, Document parsing  ## Summary  A one-page, image-only PDF without a table of contents completed a V2 full ingestion job with status `done`. Knowhere classified it as scanned, then used the whole-document path. The result contained one `page` chunk with an empty body, zero page images, and no page asset references. A downstream agent received no content from which to read the scanned fields.  Scanned PDFs should use page-based processing regardless of page count and expose readable page images with page references. A short, text-based PDF without a table of contents can continue to use the whole-document path.  ## Reproduction steps  1. Create a one-page PDF containing only a raster image with legible synthetic text. Use a PDF without a table of contents or a selectable text layer. 2. Submit it through `POST /v2/jobs` with `ingestion_mode: "full"` and complete the file upload. 3. Wait for `done`, then inspect the result archive and published document chunks. Check whether the page chunk contains a page image reference and whether the referenced image is readable.  ## Acceptance criteria  - A one-page scanned PDF produces a readable image for page 1, with its reference available in the published chunks and its image included in the result archive. - Scanned PDFs use page-based processing on both sides of the five-page threshold. - A short, text-based PDF without a table of contents still returns its original text through the whole-document pat
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1016,838 +1016,872 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4df765bc` (2026-12-17)
-**Commit Message**: Merge pull request #641 from Ontos-AI/fix/wangbinqi/docx-zip-directories
+### Incident Patch 1: `5c1285a9` (2026-12-17)
+**Commit Message**: Infer forced null-page parent starts and run probes concurrently
 
-Fix progressive DOCX rendering for malformed ZIP directory entries
+A null-page parent whose TOC first child has a page, with no body page
+before that child able to hold the parent's own start, now takes the
+child's page instead of a title probe. The remaining probes run in one
+gevent pool sized by the shared title-locate concurrency, waiting only
+when a running probe's scope reaches the walk cursor.
 
-**File**: `apps/worker/app/services/document_parser/formats/docx/baseline.py` (modified, +38/-5)
+On a 55-page standard drawing set the structure step drops from 117.6 s
+to 28.4 s with identical section page ranges.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/worker/app/services/document_agent/manifest.py` (modified, +22/-1)
 ```diff
-@@ -2,13 +2,16 @@
+@@ -2,7 +2,7 @@
  
  from __future__ import annotations
  
-+import io
- import json
- import os
- import shutil
- import tempfile
-+import zipfile
- from pathlib import Path
+-from dataclasses import asdict, dataclass, field
++from dataclasses import asdict, dataclass, field, replace
+ from datetime import datetime, timezone
+ from typing import Any, Literal, Protocol
  
- import pandas as pd
-+from loguru import logger
- from pandas import Index
- 
- from app.services.document_agent.pdf_text import (
-@@ -41,13 +44,12 @@ def parse_docx_baseline(
-     """
-     os.makedirs(output_dir, exist_ok=True)
-     with open(docx_path, "rb") as handle:
--        package_bytes = accept_tracked_changes(handle.read())
-+        package_bytes: bytes = accept_tracked_changes(handle.read())
-     with tempfile.TemporaryDirectory(prefix="docx-baseline-") as source_dir:
--        source_path = os.path.join(source_dir, os.path.basename(docx_path))
--        with open(source_path, "wb") as handle:
--            handle.write(package_bytes)
-+        source_path: Path = Path(source_dir) / Path(docx_path).name
-+        _write_render_source(source_path, package_bytes)
-         rendered_pdf_path, _rendered_name = _convert_with_libreoffice(
--            source_path=source_path,
-+            source_path=str(source_path),
-             outdir=output_dir,
-             convert_to_arg="pdf:writer_pdf_Export",
-             expected_output_ext="pdf",
-@@ -61,6 +63,37 @@ def parse_docx_baseline(
-     return _build_page_rows(filename=filename, page_texts=page_texts)
- 
- 
-+def _write_render_source(path: Path, package_bytes: bytes) -> None:
-+    """Omit empty ZIP directory markers that LibreOffice rejects on import."""
-+    buffer: io.BytesIO = io.BytesIO(package_bytes)
-+    if not zipfile.is_zipfile(buffer):
-+        path.write_bytes(package_bytes)
-+        return
-+
-+    with zipfile.ZipFile(buffer) as source:
-+        # Some writers use backslashes only in the redundant directory entries.
-+        # Keep file names intact because OOXML relationships refer to them.
-+        omitted: set[zipfile.ZipInfo] = {
-+            item
-+            for item in source.infolist()
-+            if item.is_dir() and item.file_size == 0 and "\\" in item.filename
-+        }
-+        if not omitted:
-+            path.write_bytes(package_bytes)
-+            return
-+
-+        logger.info(
-+            "Skipping {} malformed DOCX directories for LibreOffice", len(omitted)
-+        )
-+        with zipfile.ZipFile(path, "w") as target:
-+            target.comment = source.comment
-+            for item in source.infolist():
-+                if item in omitted:
-+                    continue
-+                with source.open(item) as reader, target.open(item, "w") as writer:
-+                    shutil.copyfileobj(reader, writer)
+@@ -214,3 +214,24 @@ class ToolContext:
+     trace: Any
+     output_dir: str | None = None
+     settings: dict[str, Any] = field(default_factory=dict)
 +
 +
- def write_page_text_cache(output_dir: str, page_texts: dict[int, str]) -> str:
-     cache_path = os.path.join(output_dir, PAGE_TEXT_CACHE_REL)
-     payload = {
++# Title-locate jobs run at once in one pool: pending TOC calibrations, or
++# independent null-page probes within one TOC.
++TITLE_LOCATE_CONCURRENCY = 10
++
++
++def fork_tool_context(ctx: ToolContext) -> ToolContext:
++    """Shallow-fork ``ctx`` for one concurrent title-locate job.
++
++    Shares ``page_full_text_cache`` and other blackboard fields by reference;
++    isolates ``page_text_search_view`` so concurrent strip/grep cannot race.
++    """
++    return ToolContext(
++        pdf_path=ctx.pdf_path,
++        job_id=ctx.job_id,
++        blackboard=replace(ctx.blackboard, page_text_search_view=None),
++        trace=ctx.trace,
++        output_dir=ctx.output_dir,
++        settings=ctx.settings,
++    )
 ```
 
-**File**: `apps/worker/tests/contract/test_chunk_progressive_contract.py` (modified, +39/-0)
+**File**: `apps/worker/app/services/document_agent/structure/anchoring_primitives.py` (modified, +1/-0)
 ```diff
-@@ -172,10 +172,17 @@ def test_parse_docx_baseline_emits_page_rows_and_writes_resume_artifacts(
-     rendered_pdf = tmp_path / "rendered.pdf"
-     rendered_pdf.write_bytes(b"%PDF-1.4")
-     _write_docx_with_tracked_deletion(tmp_path / "source.docx")
-+    with zipfile.ZipFile(tmp_path / "source.docx", "a") as package:
-+        package.writestr(r"word\theme/", b"")
-+        package.writestr("word/media/", b"")
-+        package.writestr("word/media/asset.bin", b"asset")
-     rendered_bodies: list[str] = []
+@@ -937,6 +937,7 @@ def apply_null_page_locates_and_prune(
  
-     def fake_convert(**kwargs: object) -> tuple[str, str]:
-         with zipfile.ZipFile(str(kwargs["source_path"])) as package:
-+            assert r"word\theme/" not in package.namelist()
-+            assert "word/media/" in package.namelist()
-+            assert package.read("word/media/asset.bin") == b"asset"
-             rendered_bodies.append(package.read("word/document.xml").decode())
-         return str(rendered_pdf), rendered_pdf.name
- 
-@@ -206,6 +213,38 @@ def fake_convert(**kwargs: object) -> tuple[str, str]:
-     assert "Rendered page one body" in term_text
- 
- 
-+def test_docx_baseline_renders_mixed_separator_directories(tmp_path: Path) -> None:
-+    from docx import Document
-+    from docx.document import Document as WordDocument
-+
-+    from app.services.document_parser.conversion.legacy_converter import (
-+        resolve_libreoffice_binary,
-+    )
-+    from app.services.document_parser.formats.docx.baseline import parse_docx_baseline
-+    from shared.core.exceptions.domain_exceptions import LibreOfficeServiceException
-+
-+    try:
-+        resolve_libreoffice_binary()
-+    except LibreOfficeServiceException:
-+        pytest.skip("LibreOffice is not installed")
-+
-+    source: Path = tmp_path / "report.docx"
-+    document: WordDocument = Document()
-+    document.add_paragraph("Baseline content")
-+    document.save(str(source))
-+    with zipfile.ZipFile(source, "a") as package:
-+        package.writestr(r"word\theme/", b"")
-+        package.writestr(r"word\_rels/", b"")
-+    original: bytes = source.read_bytes()
-+
-+    pages: pd.DataFrame = parse_docx_baseline(
-+        str(source), str(tmp_path / "output"), filename=source.name
-+    )
-+
-+    assert list(pages["content"]) == ["Baseline content"]
-+    assert source.read_bytes() == original
-+
-+
- def test_chunk_parse_execution_routes_progressive_to_baseline(
-     tmp_path: Path,
-     monkeypatch: pytest.MonkeyPatch,
+     overrides, null_page_report = locate_null_page_overrides(
+         nodes=working,
++        toc_nodes=toc_nodes,
+         match_overrides=overrides,
+         body_pages=body_pages,
+         ctx=ctx,
 ```
 
----
-
-### Incident Patch 2: `b04f1117` (2026-12-17)
-**Commit Message**: fix(worker): skip malformed empty DOCX directories before rendering
-
-LibreOffice rejects backslashes in ZIP entry names, even when only redundant directory markers contain them. Omit these empty directories from the temporary progressive rendering copy and keep all actual package parts and the upload intact.
-
-**File**: `apps/worker/app/services/document_parser/formats/docx/baseline.py` (modified, +38/-5)
+**File**: `apps/worker/app/services/document_agent/structure/null_page_react.py` (modified, +164/-29)
 ```diff
-@@ -2,13 +2,16 @@
+@@ -1,7 +1,8 @@
+ """Find the physical page where a TOC title starts.
  
- from __future__ import annotations
+-``locate_title_start`` is shared by the null-page probe (every TOC node with
+-``printed_page=None``, parent-first) and calibration. Each search round
++``locate_title_start`` is shared by the null-page probe (TOC nodes with
++``printed_page=None``, parents before children; a parent whose start is
++forced by its first child is inferred instead) and calibration. Each search round
+ collects candidate pages in ``[left, right]``: text hits on body pages and
+ page-image vector neighbours. The VLM then checks one page per round, the
+ lowest candidate not yet rejected, beside its neighbouring pages; code decides
+@@ -20,12 +21,15 @@
+ from loguru import logger
  
-+import io
- import json
- import os
- import shutil
- import tempfile
-+import zipfile
- from pathlib import Path
- 
- import pandas as pd
-+from loguru import logger
- from pandas import Index
- 
- from app.services.document_agent.pdf_text import (
-@@ -41,13 +44,12 @@ def parse_docx_baseline(
-     """
-     os.makedirs(output_dir, exist_ok=True)
-     with open(docx_path, "rb") as handle:
--        package_bytes = accept_tracked_changes(handle.read())
-+        package_bytes: bytes = accept_tracked_changes(handle.read())
-     with tempfile.TemporaryDirectory(prefix="docx-baseline-") as source_dir:
--        source_path = os.path.join(source_dir, os.path.basename(docx_path))
--        with open(source_path, "wb") as handle:
--            handle.write(package_bytes)
-+        source_path: Path = Path(source_dir) / Path(docx_path).name
-+        _write_render_source(source_path, package_bytes)
-         rendered_pdf_path, _rendered_name = _convert_with_libreoffice(
--            source_path=source_path,
-+            source_path=str(source_path),
-             outdir=output_dir,
-             convert_to_arg="pdf:writer_pdf_Export",
-             expected_output_ext="pdf",
-@@ -61,6 +63,37 @@ def parse_docx_baseline(
-     return _build_page_rows(filename=filename, page_texts=page_texts)
- 
- 
-+def _write_render_source(path: Path, package_bytes: bytes) -> None:
-+    """Omit empty ZIP directory markers that LibreOffice rejects on import."""
-+    buffer: io.BytesIO = io.BytesIO(package_bytes)
-+    if not zipfile.is_zipfile(buffer):
-+        path.write_bytes(package_bytes)
-+        return
-+
-+    with zipfile.ZipFile(buffer) as source:
-+        # Some writers use backslashes only in the redundant directory entries.
-+        # Keep file names intact because OOXML relationships refer to them.
-+        omitted: set[zipfile.ZipInfo] = {
-+            item
-+            for item in source.infolist()
-+            if item.is_dir() and item.file_size == 0 and "\\" in item.filename
-+        }
-+        if not omitted:
-+            path.write_bytes(package_bytes)
-+            return
-+
-+        logger.info(
-+            "Skipping {} malformed DOCX directories for LibreOffice", len(omitted)
-+        )
-+        with zipfile.ZipFile(path, "w") as target:
-+            target.comment = source.comment
-+            for item in source.infolist():
-+                if item in omitted:
-+                    continue
-+                with source.open(item) as reader, target.open(item, "w") as writer:
-+                    shutil.copyfileobj(reader, writer)
-+
-+
- def write_page_text_cache(output_dir: str, page_texts: dict[int, str]) -> str:
-     cache_path = os.path.join(output_dir, PAGE_TEXT_CACHE_REL)
-     payload = {
-```
-
-**File**: `apps/worker/tests/contract/test_chunk_progressive_contract.py` (modified, +39/-0)
-```diff
-@@ -172,10 +172,17 @@ def test_parse_docx_baseline_emits_page_rows_and_writes_resume_artifacts(
-     rendered_pdf = tmp_path / "rendered.pdf"
-     rendered_pdf.write_bytes(b"%PDF-1.4")
-     _write_docx_with_tracked_deletion(tmp_path / "source.docx")
-+    with zipfile.ZipFile(tmp_path / "source.docx", "a") as package:
-+        package.writestr(r"word\theme/", b"")
-+        package.writestr("word/media/", b"")
-+        package.writestr("word/media/asset.bin", b"asset")
-     rendered_bodies: list[str] = []
- 
-     def fake_convert(**kwargs: object) -> tuple[str, str]:
-         with zipfile.ZipFile(str(kwargs["source_path"])) as package:
-+            assert r"word\theme/" not in package.namelist()
-+            assert "word/media/" in package.namelist()
-+            assert package.read("word/media/asset.bin") == b"asset"
-             rendered_bodies.append(package.read("word/document.xml").decode())
-         return str(rendered_pdf), rendered_pdf.name
- 
-@@ -206,6 +213,38 @@ def fake_convert(**kwargs: object) -> tuple[str, str]:
-     assert "Rendered page one body" in term_text
- 
- 
-+def test_docx_baseline_renders_mixed_separator_directories(tmp_path: Path) -> None:
-+    from docx import Document
-+    from docx.document import Document as WordDocument
-+
-+    from app.services.document_parser.conversion.legacy_converter import (
-+        resolve_libreoffice_binary,
-+    )
-+    from app.services.document_parser.formats.docx.baseline import parse_docx_baseline
-+    from shared.core.exceptions.domain_exceptions import LibreOfficeServiceException
-+
-+    try:
-+        resolve_libreoffice_binary()
-+    except LibreOfficeServiceException:
-+        pytest.skip("LibreOffice is not installed")
-+
-+    source: Path = tmp_path / "report.docx"
-+    document: WordDocument = Document()
-+    document.add_paragraph("Baseline content")
-+    document.save(str(source))
-+    with zipfile.ZipFile(source, "a") as package:
-+        package.writestr(r"word\theme/", b"")
-+        package.writestr(r"word\_rels/", b"")
-+    original: bytes = source.read_bytes()
-+
-+    pages: pd.DataFrame = parse_docx_baseline(
-+        str(source), str(tmp_path / "output"), filename=source.name
-+    )
-+
-+    assert list(pages["content"]) == ["Baseline content"]
-+    assert source.read_bytes() == original
-+
-+
- def test_chunk_parse_execution_routes_progressive_to_baseline(
-     tmp_path: Path,
-     monkeypatch: pytest.MonkeyPatch,
-```
-
----
-
-### Incident Patch 3: `b0e7acae` (2026-12-16)
-**Commit Message**: Merge pull request #632 from Ontos-AI/fix/wuchengke/scanned-toc-page-vectors
-
-Embed scanned pages before the TOC search that runs before publication
-
-**File**: `apps/worker/app/services/document_agent/coordinator.py` (modified, +24/-0)
-```diff
-@@ -13,6 +13,8 @@
-     probe_page_features,
- )
  from app.services.document_agent.manifest import (
-+    VISUAL_PAGE_QUERY_BUILDER_SETTING,
-+    VISUAL_PAGE_QUERY_SETTING,
-     DocumentProfile,
-     PageAnatomyMap,
-     TocResult,
-@@ -103,9 +105,31 @@ def _run_coarse(self) -> DocumentProfile:
-         if self.ctx.settings.get("stop_after_asset_probe"):
-             # Debug Stage-0: bootstrap → coarse VLM → text scan → asset probe.
-             return profile
-+        self._ensure_visual_page_query()
-         self._ensure_toc_profile()
-         return profile
++    TITLE_LOCATE_CONCURRENCY,
+     VISUAL_PAGE_QUERY_SETTING,
+     ToolContext,
++    fork_tool_context,
+ )
+ from app.services.document_agent.structure.hierarchy_locator import (
+     TitleMatch,
+     TitleNode,
++    _is_rehome_match,
+     first_leaf_start_under,
+ )
+ from app.services.document_agent.structure.section_page_verify import (
+@@ -662,37 +666,145 @@ def _apply_grep_result(
+         ctx.blackboard.page_text_search_view = None
  
-+    def _ensure_visual_page_query(self) -> None:
-+        """Embed page images before TOC search for documents that need vectors.
+ 
++def _toc_first_child_titles(
++    toc_nodes: list[TitleNode],
++    parent_titles: tuple[str, ...] = (),
++) -> dict[tuple[str, ...], str]:
++    """Map each TOC parent path to the path segment of its first child."""
++    out: dict[tuple[str, ...], str] = {}
++    for node in toc_nodes:
++        path_titles = (*parent_titles, node.path_segment)
++        if node.children:
++            out[path_titles] = node.children[0].path_segment
++            out.update(_toc_first_child_titles(node.children, path_titles))
++    return out
 +
-+        Documents without a native text layer are searchable only through
-+        page vectors, so their baseline already waits for them. Documents with
-+        one never wait for page vectors; theirs are built in the background.
-+        """
-+        if VISUAL_PAGE_QUERY_SETTING in self.ctx.settings:
-+            return
-+        build = self.ctx.settings.get(VISUAL_PAGE_QUERY_BUILDER_SETTING)
-+        if build is None or self._has_native_text():
-+            return
-+        with stage_timer(
-+            "document_profile.page_vectors",
-+            job_id=self.ctx.job_id,
-+            page_count=self.blackboard.page_count,
-+        ):
-+            query = build(int(self.blackboard.page_count or 0))
-+        if query is not None:
-+            self.ctx.settings[VISUAL_PAGE_QUERY_SETTING] = query
 +
-     def _persist_ready_anatomy(self) -> None:
-         persist_result = persist_anatomy_map(self.ctx, {})
-         self.trace.record_step(
++def _first_child_start(
++    node: TitleNode,
++    path_titles: tuple[str, ...],
++    overrides: dict[tuple[str, ...], TitleMatch],
++    toc_first_children: dict[tuple[str, ...], str],
++) -> int | None:
++    """Page of ``node``'s first TOC child, when that child has one.
++
++    The child must still be the first child the TOC gives (a pruned first
++    child leaves the real start unknown). A null-page parent child gets the
++    page this same rule gives it; rehome matches do not count.
++    """
++    if not node.children:
++        return None
++    child = node.children[0]
++    if toc_first_children.get(path_titles) != child.path_segment:
++        return None
++    child_path = (*path_titles, child.path_segment)
++    match = overrides.get(child_path)
++    if match is not None:
++        return None if _is_rehome_match(match) else int(match.page)
++    if child.printed_page is None:
++        return _first_child_start(child, child_path, overrides, toc_first_children)
++    return None
++
++
++def _parent_start_is_forced(
++    *,
++    left: int,
++    left_is_located: bool,
++    first_child_page: int,
++    body_pages: list[int],
++) -> bool:
++    """True when no body page before the first child can hold the parent start.
++
++    A located ``left`` is the previous node's start; a parent sharing that page
++    is accepted noise, so it is not a candidate.
++    """
++    if left > first_child_page:
++        return False
++    return not any(
++        left <= page < first_child_page and not (left_is_located and page == left)
++        for page in body_pages
++    )
++
++
++@dataclass
++class _RunningProbe:
++    entry: dict[str, Any]
++    path_titles: tuple[str, ...]
++    right: int
++    greenlet: Any
++
++
+ def locate_null_page_overrides(
+     *,
+     nodes: list[TitleNode],
++    toc_nodes: list[TitleNode],
+     match_overrides: dict[tuple[str, ...], TitleMatch],
+     body_pages: list[int],
+     ctx: ToolContext | None,
+     structural_parent_paths: set[tuple[str, ...]] | None = None,
+ ) -> tuple[dict[tuple[str, ...], TitleMatch], list[dict[str, Any]]]:
+-    """Locate all null-page nodes in parent-first DFS order.
++    """Locate all null-page nodes, walking parents before children.
+ 
+     Left bound is the max confirmed page among all preorder predecessors
+     (fallback: body start). Right bound is the earliest of the node's first
+     located descendant, the next located sibling/subtree start, and the
+     inherited scope right. No fixed page-window cap on either side.
++
++    A null-page parent takes its first TOC child's page without a probe when
++    no body page before that child can hold its own start
++    (``_parent_start_is_forced``).
++
++    Probes run concurrently in a pool of ``TITLE_LOCATE_CONCURRENCY``. A
++    running probe can only raise the cursor up to its own right bound, so a
++    node is decided only after every running probe whose right bound reaches
++    the cursor has finished; results equal the sequential walk.
+     """
+     if not nodes or not body_pages:
+         return dict(match_overrides), []
+ 
++    from gevent.pool import Pool as GeventPool
++
+     out = dict(match_overrides)
+     parent_paths = structural_parent_paths or set()
++    toc_first_children = _toc_first_child_titles(toc_nodes)
 ```
 
-**File**: `apps/worker/app/services/document_agent/manifest.py` (modified, +16/-3)
+**File**: `apps/worker/app/services/document_agent/structure/toc_anchoring.py` (modified, +7/-20)
 ```diff
-@@ -175,10 +175,17 @@ class ToolResult:
-     debug: dict[str, Any] | None = None
- 
- # ``ToolContext.settings`` key of the page-image vector search for this document.
--# Set on the progressive structure stage; the query returns no pages when the
--# document has no page-image vectors, and tools skip the visual channel when
--# the key is absent.
-+# Set on the progressive structure stage, or from the builder below when the
-+# TOC runs before publication; the query returns no pages when the document
-+# has no page-image vectors, and tools skip the visual channel when the key is
-+# absent.
- VISUAL_PAGE_QUERY_SETTING = "visual_page_query"
-+# ``ToolContext.settings`` key of a builder that embeds this document's page
-+# images right before TOC profiling and returns their search. Set when the
-+# TOC runs before the document is published, so no stored vectors exist yet;
-+# used only for scanned or text-less documents, whose baseline waits for
-+# page vectors anyway.
-+VISUAL_PAGE_QUERY_BUILDER_SETTING = "visual_page_query_builder"
- 
- 
- class VisualPageQuery(Protocol):
-@@ -193,6 +200,12 @@ def __call__(
-         ...
- 
- 
-+class VisualPageQueryBuilder(Protocol):
-+    def __call__(self, page_count: int) -> VisualPageQuery | None:
-+        """Embed the page images; return their search, or None without vectors."""
-+        ...
-+
-+
- @dataclass
- class ToolContext:
-     pdf_path: str
-```
-
-**File**: `apps/worker/app/services/document_parser/profiling/doc_profiler.py` (modified, +20/-2)
-```diff
-@@ -8,6 +8,10 @@
+@@ -8,7 +8,11 @@
  
  from loguru import logger
- from app.services.document_agent.coordinator import ProfileCoordinator
+ 
+-from app.services.document_agent.manifest import ToolContext
 +from app.services.document_agent.manifest import (
-+    VISUAL_PAGE_QUERY_BUILDER_SETTING,
-+    VisualPageQueryBuilder,
++    TITLE_LOCATE_CONCURRENCY,
++    ToolContext,
++    fork_tool_context,
 +)
- from app.services.document_agent.pdf_text import page_body_content_map, page_content_map
- from app.services.document_agent.visual import purge_debug_visual_dirs, visual_debug_enabled
- from app.services.document_parser.profiling.profile_model import (
-@@ -29,6 +33,7 @@ def profile_document(
-     output_dir: str | None = None,
-     stop_after: Literal["native_baseline"] | None = None,
-     presentation_source: bool = False,
-+    visual_page_query_builder: VisualPageQueryBuilder | None = None,
- ) -> ParserDocumentProfile:
-     """
-     Profile a page-memory PDF: coarse classification, then TOC or slide structure.
-@@ -43,6 +48,9 @@ def profile_document(
-             text scan; scanned or empty-text profiles still probe assets.
-         presentation_source: The PDF was converted from a presentation
-             file, so its pages are slides whatever the page images look like.
-+        visual_page_query_builder: Embeds the page images right before TOC
-+            profiling, so TOC search and title locating can use page vectors
-+            before the document is published.
+ from app.services.document_agent.pdf_text import page_content_map
+ from app.services.document_agent.structure.anchoring_primitives import (
+     SkeletonAnchor,
+@@ -31,23 +35,6 @@
+ from app.services.document_agent.structure.toc_nesting import PendingTocNesting, nest_pending_tocs
  
-     Returns:
-         ParserDocumentProfile
-@@ -59,10 +67,14 @@ def profile_document(
-                 db=db,
-                 stop_after=stop_after,
-                 presentation_source=presentation_source,
-+                visual_page_query_builder=visual_page_query_builder,
-             )
-     finally:
--        if not visual_debug_enabled():
--            purge_debug_visual_dirs(output_dir)
-+        if not visual_debug_enabled() and output_dir:
-+            # Only the profile's own debug visuals: page-memory page images
-+            # under ``output_dir`` outlive the profile and are purged by the
-+            # page-memory run.
-+            purge_debug_visual_dirs(os.path.join(output_dir, "_doc_agent"))
+ _LOG_PREFIX = "[profile.toc_anchoring]"
+-PENDING_TOC_CALIBRATION_CONCURRENCY = 10
+-
+-
+-def fork_ctx_for_pending(ctx: ToolContext) -> ToolContext:
+-    """Shallow-fork ctx for one pending TOC job.
+-
+-    Shares ``page_full_text_cache`` and other blackboard fields by reference;
+-    isolates ``page_text_search_view`` so concurrent strip/grep cannot race.
+-    """
+-    return ToolContext(
+-        pdf_path=ctx.pdf_path,
+-        job_id=ctx.job_id,
+-        blackboard=replace(ctx.blackboard, page_text_search_view=None),
+-        trace=ctx.trace,
+-        output_dir=ctx.output_dir,
+-        settings=ctx.settings,
+-    )
  
  
- def _profile_pdf_with_db(
-@@ -74,6 +86,7 @@ def _profile_pdf_with_db(
-     db: Any | None,
-     stop_after: Literal["native_baseline"] | None,
-     presentation_source: bool,
-+    visual_page_query_builder: VisualPageQueryBuilder | None,
- ) -> ParserDocumentProfile:
-     profile_job_id = job_id or filename
-     agent_output_dir = os.path.join(output_dir, "_doc_agent") if output_dir else None
-@@ -87,6 +100,11 @@ def _profile_pdf_with_db(
-             "stop_after_asset_probe": stop_after is not None,
-             "stop_after_native_baseline": stop_after is not None,
-             "presentation_source": presentation_source,
-+            **(
-+                {VISUAL_PAGE_QUERY_BUILDER_SETTING: visual_page_query_builder}
-+                if visual_page_query_builder is not None
-+                else {}
-+            ),
-         },
-     )
-     agent_profile = coordinator.run_coarse()
-```
-
-**File**: `apps/worker/app/services/page_memory/memory_service.py` (modified, +72/-8)
-```diff
-@@ -11,6 +11,7 @@
+ def run_toc_anchoring(ctx: ToolContext) -> None:
+@@ -871,7 +858,7 @@ def _calibrate_pending_tocs(
  
- import pandas as pd
+     from gevent.pool import Pool as GeventPool
  
-+from app.services.document_agent.manifest import VisualPageQuery
- from app.services.document_agent.pdf_text import PageTextBands, coerce_page_text_cache
- from app.services.document_agent.visual import (
-     purge_debug_visual_dirs,
-@@ -21,6 +22,7 @@
- from app.services.document_parser.support.parser_rows import PARSER_DF_COLUMNS
- from app.services.document_parser.support.stage_profiler import stage_timer
- from app.services.page_memory.normalizer import normalize_to_pdf
-+from app.services.page_memory.page_vector_query import in_memory_visual_page_query
- from app.services.page_memory.presentation_media import (
-     PresentationMedia,
-     attach_presentation_media,
-@@ -91,6 +93,49 @@ class _ProgressivePages:
-     embeddings_by_page: dict[int, list[float]] | None
- 
- 
-+@dataclass
-+class _PageVectorsBeforeToc:
-+    """Renders and embeds every page when TOC profiling asks, and keeps both.
-+
-+    Images go where the progressive baseline renders them, so the baseline
-+    reuses these images and vectors instead of rendering and embedding again.
-+    """
-+
-+    pdf_path: str
-+    filename: str
-+    output_dir: str
-+    image_path_by_page: dict[int, str] = field(default_factory=dict)
-+    embeddings_by_page: dict[int, list[float]] = field(default_factory=dict)
-+    embedded: bool = False
-+
-+    def __call__(self, page_count: int) -> VisualPageQuery | None:
-+        from app.services.page_memory.page_renderer import render_document_pages
-+
-+        pages = list(range(1, max(page_count, 0) + 1))
-+        if not pages:
-+            return None
-+        with stage_timer("page_memory.m0_render", filename=self.filename, page_count=len(pages)):
-+            rendered = render_document_pages(
-+                pdf_path=self.pdf_path,
-+                page_count=page_count,
-+                output_dir=self.output_dir,
-+                scope_id="m0",
-+                pages=pages,
-+            )
-+        self.image_path_by_page = {
-+            item.page_index: item.image_path for item in rendered if item.image_path
-+        }
-+        self.embeddings_by_page = embed_rendered_pages(
-+            image_path_by_page=self.image_path_by_page,
-+            pages=pages,
-+            filename=self.filename,
-+        )
-+        self.embedded = True
-+        if not self.embeddings_by_page:
-+            return None
-+        return in_memory_visual_page_query(self.embeddings_by_page)
-+
-+
- def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
-     """Run the page-memory track via leaf section nodes (C1-C7 pipeline)."""
-     full_output_dir = _resolve_output_dir(request)
-@@ -114,9 +159,22 @@ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
-             is_progressive and request.uses_private_corpus
-             and settings.KNOWHERE_LEXICAL_BACKEND == "opensearch"
-         )
--        visual_m0_enabled = is_progressive and bool(
-+        visual_retrieval_enabled = bool(
-             getattr(settings, "VISUAL_RETRIEVAL_ENABLED", True)
-         )
-+        visual_m0_enabled = is_progressive and visual_retrieval_enabled
-+        toc_before_publication = not is_progressive or publish_coarse
-+        # TOC search and title locating query page vectors. When the TOC runs
-+        # here, before publication, the pages are embedded just before it.
-+        page_vectors: _PageVectorsBeforeToc | None = (
-+            _PageVectorsBeforeToc(
-+                pdf_path=pdf_path,
-+                filename=request.filename,
-+                output_dir=full_output_dir,
-+            )
-+            if toc_before_publication and visual_retrieval_enabled
-+            else None
-+        )
-         with stage_timer("page_memory.profile", filename=pdf_filename):
-             profile = profile_document(
-                 pdf_path,
-@@ -127,6 +185,7 @@ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
-                     "native_baseline" if is_progressive and not publish_coarse else None
-                 ),
-                 presentation_source=_is_presentation(request),
-+                visual_page_query_builder=page_vectors,
-             )
-         trace_recorder = getattr(profile, "trace_recorder", None)
-         page_count = max(int(profile.page_count or 0), 0)
-@@ -143,6 +202,7 @@ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
+-    pool_size = min(PENDING_TOC_CALIBRATION_CONCURRENCY, len(indices))
++    pool_size = min(TITLE_LOCATE_CONCURRENCY, len(indices))
+     logger.info(
+         "{} pending TOC calibration: count={} concurrency={}",
+         _LOG_PREFIX,
+@@ -888,7 +875,7 @@ def _calibrate_pending_tocs(
+                 pending=pending,
                  page_count=page_count,
-                 profile=profile,
-                 include_page_assets=visual_m0_enabled,
-+                page_vectors=page_vectors,
-             )
-             if publish_coarse:
-                 phase_a = build_phase_a(
-@@ -289,19 +349,23 @@ def _prepare_progressive_pages(
-     page_count: int,
-     profile: ParserDocumentProfile,
-     include_page_assets: bool,
-+    page_vectors: _PageVectorsBeforeToc | None = None,
- ) -> _ProgressivePages:
-     from app.services.document_agent.tools.ocr_pages import ocr_rendered_pages
-     from app.services.page_memory.page_renderer import render_document_pages
+             ),
+-            ctx=fork_ctx_for_pending(ctx),
++            ctx=fork_tool_context(ctx),
+             page_texts=page_texts,
+             body_pages=body_pages,
+         )
+```
+
+**File**: `apps/worker/tests/contract/test_profile_skeleton_anchor_wiring_contract.py` (modified, +5/-5)
+```diff
+@@ -314,16 +314,16 @@ def test_profile_unnumbered_toc_is_never_pending_or_calibrated() -> None:
+     assert ctx.blackboard.toc_hierarchies == hierarchies
  
-     page
+ 
+-def test_fork_ctx_for_pending_isolates_search_view() -> None:
+-    """H7b: each pending job gets its own page_text_search_view."""
+-    from app.services.document_agent.structure.toc_anchoring import fork_ctx_for_pending
++def test_fork_tool_context_isolates_search_view() -> None:
++    """H7b: each concurrent title-locate job gets its own page_text_search_view."""
++    from app.services.document_agent.manifest import fork_tool_context
+ 
+     ctx = _ctx(page_count=10)
+     ctx.blackboard.page_full_text_cache = {1: "shared"}
+     ctx.blackboard.page_text_search_view = {1: "parent-stale"}
+ 
+-    job_a = fork_ctx_for_pending(ctx)
+-    job_b = fork_ctx_for_pending(ctx)
++    job_a = fork_tool_context(ctx)
++    job_b = fork_tool_context(ctx)
+ 
+     assert job_a.blackboard.page_text_search_view is None
+     assert job_b.blackboard.page_text_search_view is None
 ```
 
-**File**: `apps/worker/app/services/page_memory/page_vector_query.py` (added, +60/-0)
+**File**: `apps/worker/tests/contract/test_structure_anchoring_contract.py` (modified, +321/-5)
 ```diff
-@@ -0,0 +1,60 @@
-+"""Page-image vector search over vectors embedded in the current job.
-+
-+TOC profiling can run before a document is published, when its page vectors
-+exist only in memory. This search mirrors ``query_visual_candidate_pages``,
-+which reads the published vectors: the union of each keyword's nearest pages
-+by cosine distance, optionally within a page range.
-+"""
-+
-+from __future__ import annotations
-+
-+from collections.abc import Mapping, Sequence
-+
-+import numpy as np
-+
-+from app.services.document_agent.manifest import VisualPageQuery
-+from shared.services.ai.embedding import embed_query
-+from shared.services.retrieval.page_embedding_index import (
-+    TOC_VISUAL_QUERY_USAGE_TASK,
-+    VISUAL_CANDIDATES_PER_KEYWORD,
-+)
-+
-+
-+def in_memory_visual_page_query(
-+    embeddings_by_page: Mapping[int, Sequence[float]],
-+) -> VisualPageQuery:
-+    """Search ``embeddings_by_page`` the way TOC tools search published vectors."""
-+    pages: list[int] = sorted(embeddings_by_page)
-+    matrix = np.asarray([embeddings_by_page[page] for page in pages], dtype=np.float32)
-+    norms = np.linalg.norm(matrix, axis=1)
-+
-+    def query(
-+        queries: list[str],
-+        *,
-+        start_page: int | None = None,
-+        end_page: int | None = None,
-+    ) -> set[int]:
-+        in_range = [
-+            index
-+            for index, page in enumerate(pages)
-+            if (start_page is None or page >= start_page)
-+            and (end_page is None or page <= end_page)
-+        ]
-+        if not queries or not in_range:
-+            return set()
-+        found: set[int] = set()
-+        for text in queries:
-+            vector = np.asarray(
-+                embed_query(text, usage_task=TOC_VISUAL_QUERY_USAGE_TASK),
-+                dtype=np.float32,
-+            )
-+            similarity = (matrix[in_range] @ vector) / (
-+                norms[in_range] * np.linalg.norm(vector)
-+            )
-+            nearest = np.argsort(-similarity, kind="stable")[
-+                :VISUAL_CANDIDATES_PER_KEYWORD
-+            ]
-+            found.update(pages[in_range[int(index)]] for index in nearest)
-+        return found
-+
-+    return query
-```
-
-**File**: `apps/worker/tests/contract/test_page_body_text_preview_contract.py` (modified, +1/-0)
-```diff
-@@ -49,6 +49,7 @@ def run_anatomy(self):
-     profile = doc_profiler._profile_pdf_with_db(
-         file_path="unused.pdf", filename="unused.pdf", job_id=None,
-         output_dir=None, db=None, stop_after=None, presentation_source=False,
-+        visual_page_query_builder=None,
+@@ -96,6 +96,7 @@ def test_all_null_page_nodes_unresolved_without_ctx_in_parent_first_order() -> N
      )
-     assert profile.page_full_text_cache[1] == bands.content
-     assert profile.page_body_text_cache == {1: "GLOSSARY OF TERMS\nActual body text", 2: "", 3: ""}
+     overrides, report = locate_null_page_overrides(
+         nodes=[parent],
++        toc_nodes=[parent],
+         match_overrides={},
+         body_pages=[1, 2, 3],
+         ctx=None,
+@@ -160,6 +161,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]], int,
+     with patch.object(npr, "locate_title_start", side_effect=probe):
+         overrides, report = locate_null_page_overrides(
+             nodes=nodes,
++            toc_nodes=nodes,
+             match_overrides={},
+             body_pages=[1, 2, 3, 4, 5],
+             ctx=ctx,
+@@ -214,6 +216,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]], int,
+     with patch.object(npr, "locate_title_start", side_effect=probe):
+         overrides, report = locate_null_page_overrides(
+             nodes=nodes,
++            toc_nodes=nodes,
+             match_overrides={},
+             body_pages=list(range(1, 21)),
+             ctx=ctx,
+@@ -256,6 +259,7 @@ def fail_probe(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]],
+     with patch.object(npr, "locate_title_start", side_effect=fail_probe):
+         overrides, report = locate_null_page_overrides(
+             nodes=[parent],
++            toc_nodes=[parent],
+             match_overrides={},
+             body_pages=[1, 2, 3, 4, 5],
+             ctx=ctx,
+@@ -288,6 +292,7 @@ def track(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]], int,
+     with patch.object(npr, "locate_title_start", side_effect=track):
+         overrides, report = locate_null_page_overrides(
+             nodes=[shell, leaf],
++            toc_nodes=[shell, leaf],
+             match_overrides={},
+             body_pages=[1, 2, 3, 4, 5],
+             ctx=ctx,
+@@ -647,6 +652,7 @@ def fake_react(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]],
+     with patch.object(npr, "locate_title_start", side_effect=fake_react):
+         overrides, report = locate_null_page_overrides(
+             nodes=[leaf],
++            toc_nodes=[leaf],
+             match_overrides={},
+             body_pages=list(range(1, 21)),
+             ctx=ctx,
+@@ -671,6 +677,7 @@ def test_null_page_parent_without_descendant_anchor_uses_inherited_scope() -> No
+     )
+     overrides, report = locate_null_page_overrides(
+         nodes=[parent],
++        toc_nodes=[parent],
+         match_overrides={},
+         body_pages=[1, 2, 3],
+         ctx=None,
+@@ -718,6 +725,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
+     with patch.object(npr, "locate_title_start", side_effect=probe):
+         overrides, report = locate_null_page_overrides(
+             nodes=[parent],
++            toc_nodes=[parent],
+             match_overrides=leaf_match,
+             body_pages=[4, 5, 6],
+             ctx=_ctx(),
+@@ -770,6 +778,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
+     with patch.object(npr, "locate_title_start", side_effect=probe):
+         overrides, report = locate_null_page_overrides(
+             nodes=[parent],
++            toc_nodes=[parent],
+             match_overrides=leaf_match,
+             body_pages=body_pages,
+             ctx=_ctx(),
+@@ -808,6 +817,7 @@ def probe(**kwargs: Any) -> tuple[None, list[dict[str, Any]], int, str]:
+     with patch.object(npr, "locate_title_start", side_effect=probe):
+         _overrides, report = locate_null_page_overrides(
+             nodes=[prior, parent],
++            toc_nodes=[prior, parent],
+             match_overrides={
+                 ("E11 Utilities",): TitleMatch(
+                     page=250,
+@@ -876,6 +886,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
+     with patch.object(npr, "locate_title_start", side_effect=probe):
+         overrides, report = locate_null_page_overrides(
+             nodes=[left, right],
++            toc_nodes=[left, right],
+             match_overrides=overrides_in,
+             body_pages=list(range(1, 61)),
+             ctx=_ctx(),
+@@ -934,18 +945,24 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
+     with patch.object(npr, "locate_title_start", side_effect=probe):
+         overrides, report = locate_null_page_overrides(
+             nodes=[parent],
++            toc_nodes=[parent],
+             match_overrides=overrides_in,
+             body_pages=list(range(280, 330)),
+             ctx=_ctx(),
+         )
+ 
+-    assert scopes == [
+-        ("3 Advertising", 280, 304),
+-        ("3.1 Street Furniture with Advertising", 304, 304),
+-    ]
++    # The confirmed parent page 304 is the child's located left bound and its
++    # first child's page, so the child start is forced: inferred, not probed.
++    assert scopes == [("3 Advertising", 280, 304)]
+     assert overrides[("3 Advertising",)].page == 304
+-    assert overrides[("3 Advertising", "3.1 Street Furniture with Ad
 ```
 
-**File**: `apps/worker/tests/contract/test_toc_page_vectors_before_publication_contract.py` (added, +203/-0)
+**File**: `docs/design/null-page-parent-inference-plan.md` (added, +84/-0)
 ```diff
-@@ -0,0 +1,203 @@
-+"""Page vectors reach TOC profiling that runs before publication."""
+@@ -0,0 +1,84 @@
++# Null-page parents: infer from the first child, probe independent nodes concurrently
 +
-+from __future__ import annotations
++## 1. Problem
 +
-+import os
-+from io import BytesIO
-+from pathlib import Path
-+from types import SimpleNamespace
++Production job `job_eddea9571e07` (55-page drawing atlas, 24S913) and the same
++file run locally spent about 78 s of the coarse structure step in the null-page
++probe (`null_page_react.locate_null_page_overrides`). Offset calibration had
++already anchored all 28 leaves in about 6 s.
 +
-+os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://test:test@localhost/test")
-+os.environ.setdefault("TMP_PATH", "/tmp/knowhere-test")
-+os.environ.setdefault("S3_BUCKET_NAME", "test-uploads")
-+os.environ.setdefault("S3_ACCESS_KEY_ID", "test")
-+os.environ.setdefault("S3_SECRET_ACCESS_KEY", "test")
-+os.environ.setdefault("S3_TEMP_PATH", "/tmp")
++Six TOC nodes had no printed page. Five were group headings (给水, 热水, 排水,
++雨水, 水处理) whose own title never appears as a page heading. For four of
++them the search scope was two pages: the previous located page and the first
++child's page, with no page in between. The answer was forced (the first child's
++page), yet each one ran 3–4 planner rounds and 2 page checks before giving up;
++the final range resolver then inferred the first child's page anyway
++(`hierarchy_locator._infer_start_from_descendant_overrides`).
 +
-+import pymupdf
-+import pytest
-+from PIL import Image
++## 2. Agreed design
++
++- The null-page walk stays top-down (preorder). Calibration is unchanged.
++- **Rule A** — a null-page parent skips the probe and takes its first child's
++  page when all of these hold:
++  1. Its first child in the pruned working tree is its first child in the TOC
++     tree (a pruned first child means the real first child is unknown).
++  2. That first child has a page: its own non-rehome override, or, when the
++     child is itself a null-page parent, the page the same rule gives it. This
++     is a pure computation, so it works top-down; it only ever looks at one
++     parent/first-child pair at a time.
++  3. No body page can hold the parent's own start: no body page `p` with
++     `left <= p < first_child_page`. When `left` is a located page (the
++     previous node's start), `left` itself is not a candidate: sharing that
++     page is accepted noise of 1–2 pages.
++  4. `left <= first_child_page`. Otherwise the existing bad-window path runs.
++- **Rule B** (same offset on both sides ⇒ infer) is not done: it can merge a
++  multi-page unlisted parent intro into the previous section.
++- **Concurrency** — probes whose bounds cannot depend on a still-running probe
++  run concurrently. A probe's left bound is the running cursor; an earlier
++  probe can only move it up to that probe's right bound. So before a null-page
++  node is decided, if any running probe's right bound exceeds the cursor known
++  from finished work, wait for running probes first. Otherwise decide and,
++  when a probe is needed, start it in the pool. Results are identical to the
++  sequential walk.
++
++## 3. Changes
++
++| File | Change |
++| --- | --- |
++| `document_agent/manifest.py` | Receive `fork_ctx_for_pending` (renamed `fork_tool_context`) and the existing concurrency `10` (renamed `TITLE_LOCATE_CONCURRENCY`) from `toc_anchoring.py`, so `null_page_react` can use both without an import cycle. No new number. |
++| `structure/toc_anchoring.py` | Import both from `manifest`; drop the local copies. |
++| `structure/null_page_react.py` | Rule A; `toc_nodes` parameter; scheduler over a gevent pool; report rows get `result="inferred_first_child"`; docstrings. |
++| `structure/anchoring_primitives.py` | `apply_null_page_locates_and_prune` passes its `toc_nodes` through. |
++| Tests | Update the ordering/scope contracts that change; add rule A, pruned-first-child, chain, concurrency and error-propagation tests. |
++
++The inferred match uses the existing source `inferred_descendant` (no code
++branches on match source except the rehome flag). It is written to the
++overrides like a probe hit, so it narrows later left bounds the same way.
++
++## 4. Upstream and downstream
++
++- Callers: `anchor_hierarchy_from_regimes` (primary and pending TOCs) and
++  `anchor_hierarchy_from_offset` (offset, PDF outline, slide routes) both reach
++  the walk only through `apply_null_page_locates_and_prune`.
++- `bulk_count` is frozen before the walk: inferred matches stay out, like
++  probe hits.
++- After the walk: `prune_unanchored_toc_leaves`, `_filter_overrides_to_tree`,
++  `insert_unconfirmed_sections`, then `resolve_hierarchy_page_ranges`. A parent
++  override equal to its first child's page yields no `parent_self_only` span,
++  which is the same range the resolver's fallback produced before.
++- `skeleton_extractor` buckets the report by `kind`; an inferred row has a
++  page, so it counts as located. Row order is unchanged (walk order).
++- Shared state: each probe gets a forked context, so `page_text_search_view`
++  (set by grep and by strip actions) is never shared. Page rendering for page
++  checks stays bounded by the PyMuPDF subprocess pool.
++- Nesting: pending TOC calibrations already run in a pool of the same size and
++  each runs this walk, so the worst case is the product. Rendering is still
++  bounded per process by the subprocess pool, which every page check passes
++  through.
++
++## 5. Verification
++
++- Worker unit and contract tests; `make check`.
++- Rerun the 55-page atlas to coarse locally: expect 给水/热水/雨水/水处理
++  inferred witho
+```
+
+---
+
+### Incident Patch 2: `9c8ec80f` (2026-12-18)
+**Commit Message**: Make the local debug stack start like production
+
+debug-live start/check now prepare the environment before starting the
+API and worker:
+
+- apply the literal KNOWHERE_* settings of the ECS task definition
+  templates (60 s indexing timeout, on-demand PG lexical copy), which
+  staging and production run with;
+- read KNOWHERE_LEXICAL_BACKEND from the database control row with
+  deployment_backend, as the release workflow does;
+- refuse CELERY_BROKER_URL / CELERY_RESULT_BACKEND, which Celery reads
+  over CELERY_REDIS_URL, so the broker is Redis as in production;
+- start a stopped Docker container behind Postgres, Redis, S3 or
+  OpenSearch and wait until it accepts connections.
+
+Redis and LocalStack restart with Docker. LocalStack's PERSISTENCE and
+DATA_DIR are dropped: the community image keeps S3 objects only while
+the container runs. The .env examples set the AWS checksum mode
+LocalStack 3.8 needs for multipart uploads, and debug-live.sh is
+executable as the README says.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/api/.env.example` (modified, +3/-0)
+```diff
+@@ -71,6 +71,9 @@ S3_TEMP_PATH=/tmp
+ S3_REGION=us-west-1
+ S3_USE_SSL=false
+ S3_ADDRESSING_STYLE=path
++# LocalStack 3.8 rejects the CRC32 checksums newer botocore sends by default.
++AWS_REQUEST_CHECKSUM_CALCULATION=when_required
++AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
+ S3_WEBHOOK_AUTH_TOKEN=replace-with-a-shared-secret
+ 
+ # Required for specific features: OSS settings
+```
+
+**File**: `apps/worker/.env.example` (modified, +3/-0)
+```diff
+@@ -56,6 +56,9 @@ S3_TEMP_PATH=/tmp
+ S3_REGION=us-west-1
+ S3_USE_SSL=false
+ S3_ADDRESSING_STYLE=path
++# LocalStack 3.8 rejects the CRC32 checksums newer botocore sends by default.
++AWS_REQUEST_CHECKSUM_CALCULATION=when_required
++AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
+ S3_WEBHOOK_AUTH_TOKEN=replace-with-a-shared-secret
+ 
+ # Required for specific features: OSS settings
+```
+
+**File**: `deploy/local-dev/README.md` (modified, +40/-0)
+```diff
+@@ -17,6 +17,43 @@ cd deploy/local-dev
+ ./start-dev.sh
+ ```
+ 
++## Run the API and Worker
++
++Start them with the debug-live helper, never with a hand-exported partial env:
++
++```bash
++./deploy/local-dev/debug-live.sh start
++./deploy/local-dev/debug-live.sh check
++./deploy/local-dev/debug-live.sh stop
++```
++
++Before starting, `start` and `check` make the local run behave like staging and
++production:
++
++- The literal `KNOWHERE_*` settings of `deploy/ecs/task-definition-*.staging.json`
++  (the templates also rendered for production) override `.env`, for example the
++  60 s indexing timeout and the on-demand PostgreSQL lexical copy.
++- `KNOWHERE_LEXICAL_BACKEND` is the backend the database's control row serves,
++  read with `shared.services.retrieval.lexical.deployment_backend`, as the
++  release workflow does.
++- Celery uses `CELERY_REDIS_URL` for the broker and results, as in production.
++  `CELERY_BROKER_URL` or `CELERY_RESULT_BACKEND` in `.env` is refused.
++- Postgres, Redis, S3 and, for the OpenSearch backend, `KNOWHERE_OPENSEARCH_URL`
++  must accept connections. A stopped Docker container publishing that port is
++  started first.
++
++When the control row serves OpenSearch, run the production version locally once:
++
++```bash
++docker run -d --name knowhere_os_test --restart unless-stopped \
++  -p 127.0.0.1:9201:9200 \
++  -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true \
++  -e DISABLE_INSTALL_DEMO_CONFIG=true -e OPENSEARCH_JAVA_OPTS="-Xms1g -Xmx1g" \
++  opensearchproject/opensearch:3.9.0
++```
++
++and set `KNOWHERE_OPENSEARCH_URL=http://127.0.0.1:9201` in `.env`.
++
+ ## Verify the Local API
+ 
+ After you start the API process locally, confirm the service is reachable:
+@@ -55,3 +92,6 @@ cd deploy/local-dev
+ - The Compose file is `deploy/local-dev/docker-compose.dev.yml`.
+ - `stop-dev.sh` automatically uses `docker-compose` when available and falls back to `docker compose` otherwise.
+ - Local development infrastructure belongs here; remote deployment assets do not.
++- Community LocalStack keeps S3 objects only while its container runs. After a
++  restart the buckets are recreated empty, so files of earlier local jobs are
++  gone; submit a new job to test.
+```
+
+**File**: `deploy/local-dev/debug_live.py` (modified, +148/-8)
+```diff
+@@ -6,6 +6,19 @@
+ skips VLM and leaves fat leaves unsplit. This script is the local entry
+ that must be used instead of hand-started processes.
+ 
++Before starting, it makes the local run behave like staging and production:
++- the literal ``KNOWHERE_*`` settings of the ECS task definition templates
++  (``deploy/ecs/task-definition-*.staging.json``, also rendered for
++  production) override the .env values;
++- ``KNOWHERE_LEXICAL_BACKEND`` is the backend the database's control row
++  serves, read the way the release workflow reads it;
++- Celery uses ``CELERY_REDIS_URL`` for the broker and results as in
++  production, so ``CELERY_BROKER_URL`` or ``CELERY_RESULT_BACKEND`` in .env is
++  refused;
++- every local service the settings point at (Postgres, Redis, S3, OpenSearch)
++  must accept connections; a stopped Docker container publishing that port is
++  started first.
++
+ Usage (from repo root):
+   ./deploy/local-dev/debug-live.sh check
+   ./deploy/local-dev/debug-live.sh start
+@@ -36,6 +49,14 @@
+ PID_PATH = Path("/tmp/knowhere-debug-live.json")
+ REQUIRED_ENV = ("IMAGE_MODEL", "DATABASE_URL")
+ CREDIT_TOP_UP = 50_000_000
++TASK_DEFINITIONS = (
++    ROOT / "deploy" / "ecs" / "task-definition-api.staging.json",
++    ROOT / "deploy" / "ecs" / "task-definition-worker.staging.json",
++)
++PRODUCTION_SETTING_PREFIX = "KNOWHERE_"
++LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
++SERVICE_START_TIMEOUT_SECONDS = 90
++CELERY_ENV_OVERRIDES = ("CELERY_BROKER_URL", "CELERY_RESULT_BACKEND")
+ 
+ 
+ def _load_env_file(path: Path, env: dict[str, str]) -> None:
+@@ -85,10 +106,131 @@ def check_env(env: Mapping[str, str]) -> None:
+         raise SystemExit("refusing to start: " + ", ".join(missing) + " empty after loading .env")
+ 
+ 
+-def _port_open(port: int) -> bool:
+-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+-        sock.settimeout(0.3)
+-        return sock.connect_ex(("127.0.0.1", port)) == 0
++def _port_open(port: int, host: str = "127.0.0.1") -> bool:
++    try:
++        with socket.create_connection((host, port), timeout=0.3):
++            return True
++    except OSError:
++        return False
 +
 +
-+def _write_pdf(path: Path, *, native_text: bool, page_count: int = 3) -> None:
-+    image_bytes: BytesIO = BytesIO()
-+    Image.new("RGB", (32, 32), "gray").save(image_bytes, format="PNG")
-+    with pymupdf.open() as document:
-+        for page_number in range(1, page_count + 1):
-+            page = document.new_page(width=600, height=800)
-+            if native_text:
-+                page.insert_text((40, 100), f"Native body text of page {page_number}.")
-+            else:
-+                page.insert_image(pymupdf.Rect(0, 0, 600, 800), stream=image_bytes.getvalue())
-+        document.save(path)
++def production_settings() -> dict[str, str]:
++    """Literal ``KNOWHERE_*`` settings the ECS templates give every service."""
++    settings: dict[str, str] = {}
++    for path in TASK_DEFINITIONS:
++        definition = json.loads(path.read_text())
++        for container in definition["containerDefinitions"]:
++            for item in container.get("environment", []):
++                name, value = str(item["name"]), str(item["value"])
++                if not name.startswith(PRODUCTION_SETTING_PREFIX) or "${" in value:
++                    continue
++                if settings.setdefault(name, value) != value:
++                    raise SystemExit(f"{name} differs between the ECS task definitions")
++    return settings
 +
 +
-+def _profile_pdf(
-+    tmp_path: Path,
-+    monkeypatch: pytest.MonkeyPatch,
-+    *,
-+    embeddings_by_page: dict[int, list[float]],
-+    scanned: bool = True,
-+) -> tuple[object, dict[str, object]]:
-+    from app.services.document_agent import coordinator as coordinator_module
-+    from app.services.document_agent.coordinator import ProfileCoordinator
-+    from app.services.document_agent.manifest import (
-+        VISUAL_PAGE_QUERY_SETTING,
-+        DocumentProfile,
-+        TocResult,
-+        ToolResult,
++def _served_lexical_backend(env: Mapping[str, str]) -> str:
++    """The backend the control row serves, as the release workflow reads it."""
++    proc = subprocess.run(
++        [sys.executable, "-m", "shared.services.retrieval.lexical.deployment_backend"],
++        cwd=WORKER_ROOT,
++        env=dict(env),
++        capture_output=True,
++        text=True,
++        check=False,
 +    )
-+    from app.services.document_parser.profiling.doc_profiler import profile_document
-+    from app.services.page_memory import memory_service, page_vector_query
++    prefix = "KNOWHERE_LEXICAL_BACKEND="
++    for line in proc.stdout.splitlines():
++        if line.startswith(prefix):
++            return line[len(prefix):].strip()
++    raise SystemExit(
++        "could not read the lexical backend control row: "
++        + (proc.stderr.strip().splitlines() or ["no output"])[-1]
++    )
 +
-+    source: Path = tmp_path / "document.pdf"
-+    _write_pdf(source, native_text=not scanned)
-+    classification = DocumentProfile(
-+        is_scanned=scanned,
-+        category=["04000000"],
-+        category_label="Scanned contract book",
-+        routing_category="generic",
-+        language="en",
++
++def apply_production_settings(env: dict[str, str]) -> None:
++    # Celery reads these from the environment over the app's own config.
++    overrides = [key for key in CELERY_ENV_OVERRIDES if str(env.get(key) or "").strip()]
++    if overrides:
++        raise SystemExit(
++            f"{', '.join(overrides)} set in .env; production uses CELERY_REDIS_URL "
++            "for the broker and results. Remove them."
++        )
++    for name, value in production_settings().items():
++        env[name] = value
++        print(f"production setting {name}={value}")
++    backend = _served_lexical_backend(env)
++    env["KNOWHERE_LEXICAL_BACKEND"] = backend
++    print(f"lexical backend from the control row: {backend}")
++
++
++def _base_services(env: Mapping[str, str]) -> list[tuple[str, str, int]]:
++    """``(name, host, port)`` of Postgres, Redis and S3 as the settings name them."""
++    services: list[tuple[str, str, int]] = []
++    database = urlparse(str(env["DATABASE_URL"]))
++    services.append(("postgres", database.hostname or "", database.port or 5432))
++    services.append(
++        ("redis", str(env.get("REDIS_HOST") or ""), int(env.get("REDIS_PORT") or 6379))
 +    )
-+    monkeypatch.setattr(
-+        coordinator_module.CoarseProfiler,
-+        "classify",
-+        lambda _profiler: (classification, ToolResult(status="ok", payload={})),
++    s3 = urlparse(str(env.get("S3_ENDPOINT_URL") or ""))
++    if s3.hostname:
++        services.append(("s3", s3.hostname, s3.port or (443 if s3.scheme == "https" else 80)))
++    return services
++
++
++def _opensearch_services(env:
+```
+
+**File**: `deploy/local-dev/docker-compose.dev.yml` (modified, +4/-2)
+```diff
+@@ -3,6 +3,7 @@ services:
+   redis:
+     image: redis:7-alpine
+     container_name: knowhere_redis
++    restart: unless-stopped
+     ports:
+       - "6379:6379"
+     command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru --stop-writes-on-bgsave-error no
+@@ -42,6 +43,7 @@ services:
+   localstack:
+     image: localstack/localstack:3.8
+     container_name: knowhere_localstack
++    restart: unless-stopped
+     ports:
+       - "4566:4566"
+     extra_hosts:
+@@ -50,8 +52,8 @@ services:
+       # Core LocalStack configuration
+       SERVICES: s3,sns,sqs,lambda,iam,sts
+       DEBUG: 1
+-      PERSISTENCE: 1
+-      DATA_DIR: /var/lib/localstack/data
++      # Community LocalStack keeps S3 objects only while the container runs;
++      # the init script recreates the buckets after a restart.
+       # S3 behavior
+       S3_SKIP_SIGNATURE_VALIDATION: 1
+       S3_SKIP_SSL_VERIFICATION: 1
+```
+
+---
+
+### Incident Patch 3: `213d23f7` (2026-12-18)
+**Commit Message**: Submit a local test file with one debug-live command
+
+debug-live.sh submit <file> creates a job on the local API, uploads the
+file and confirms it, using KNOWHERE_LOCAL_TEST_API_KEY from .env.
+Local parse tests no longer depend on a helper script and key file kept
+outside the repository.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `deploy/local-dev/README.md` (modified, +10/-0)
+```diff
+@@ -42,6 +42,16 @@ production:
+   must accept connections. A stopped Docker container publishing that port is
+   started first.
+ 
++To parse a file, set `KNOWHERE_LOCAL_TEST_API_KEY` in `apps/api/.env` to an API
++key of the local database, then:
++
++```bash
++./deploy/local-dev/debug-live.sh submit "/path/to/file.pdf"
++./deploy/local-dev/debug-live.sh submit "/path/to/file.pdf" --mode full --namespace my-test
++```
++
++It prints the job id; follow the run in `/tmp/knowhere-debug-live-worker.log`.
++
+ When the control row serves OpenSearch, run the production version locally once:
+ 
+ ```bash
+```
+
+**File**: `deploy/local-dev/debug_live.py` (modified, +48/-0)
+```diff
+@@ -57,6 +57,8 @@
+ LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+ SERVICE_START_TIMEOUT_SECONDS = 90
+ CELERY_ENV_OVERRIDES = ("CELERY_BROKER_URL", "CELERY_RESULT_BACKEND")
++LOCAL_JOBS_URL = "http://127.0.0.1:5005/api/v2/jobs"
++LOCAL_TEST_API_KEY_ENV = "KNOWHERE_LOCAL_TEST_API_KEY"
+ 
+ 
+ def _load_env_file(path: Path, env: dict[str, str]) -> None:
+@@ -423,6 +425,47 @@ def cmd_health(_args: argparse.Namespace) -> None:
+         raise SystemExit(f"api down: {exc}") from exc
+ 
+ 
++def _post_job_api(url: str, api_key: str, payload: Mapping[str, object] | None) -> dict:
++    request = urllib.request.Request(
++        url,
++        data=json.dumps(payload or {}).encode(),
++        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
++        method="POST",
 +    )
-+    monkeypatch.setattr(
-+        memory_service,
-+        "embed_rendered_pages",
-+        lambda *, image_path_by_page, pages, filename: {
-+            page: vector
-+            for page, vector in embeddings_by_page.items()
-+            if page in image_path_by_page
++    with urllib.request.urlopen(request, timeout=60) as response:
++        return json.loads(response.read())
++
++
++def cmd_submit(args: argparse.Namespace) -> None:
++    """Create a job on the local API, upload the file and confirm it."""
++    env = load_debug_env(database_url=args.database_url)
++    api_key = str(env.get(LOCAL_TEST_API_KEY_ENV) or "").strip()
++    if not api_key:
++        raise SystemExit(f"set {LOCAL_TEST_API_KEY_ENV} in apps/api/.env to a key of the local database")
++    path = Path(args.file).expanduser()
++    job = _post_job_api(
++        LOCAL_JOBS_URL,
++        api_key,
++        {
++            "source_type": "file",
++            "file_name": path.name,
++            "namespace": args.namespace,
++            "ingestion_mode": args.mode,
 +        },
 +    )
-+    monkeypatch.setattr(page_vector_query, "embed_query", lambda text, **_: [1.0, 0.0])
-+
-+    seen: dict[str, object] = {}
-+
-+    def toc_pipeline(coordinator: ProfileCoordinator) -> None:
-+        query = coordinator.ctx.settings.get(VISUAL_PAGE_QUERY_SETTING)
-+        seen["toc_pages"] = query(["contents"]) if query is not None else None
-+        coordinator.blackboard.toc_result = TocResult(method="none")
-+
-+    monkeypatch.setattr(ProfileCoordinator, "_run_toc_extraction_pipeline", toc_pipeline)
-+    output_dir: Path = tmp_path / "out"
-+    output_dir.mkdir()
-+    builder = memory_service._PageVectorsBeforeToc(
-+        pdf_path=str(source),
-+        filename="document.pdf",
-+        output_dir=str(output_dir),
++    upload = urllib.request.Request(
++        job["upload_url"],
++        data=path.read_bytes(),
++        headers=dict(job.get("upload_headers") or {}),
++        method="PUT",
 +    )
-+    profile_document(
-+        str(source),
-+        output_dir=str(output_dir),
-+        visual_page_query_builder=builder,
-+    )
-+    return builder, seen
++    with urllib.request.urlopen(upload, timeout=300) as response:
++        if response.status not in (200, 204):
++            raise SystemExit(f"upload failed: http {response.status}")
++    _post_job_api(f"{LOCAL_JOBS_URL}/{job['job_id']}/confirm-upload", api_key, None)
++    print(f"job_id={job['job_id']} file={path.name} mode={args.mode} namespace={args.namespace}")
 +
 +
-+def test_scanned_toc_searches_page_vectors_embedded_before_it(
-+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    builder, seen = _profile_pdf(
-+        tmp_path,
-+        monkeypatch,
-+        embeddings_by_page={1: [0.0, 1.0], 2: [1.0, 0.0], 3: [0.7, 0.7]},
-+    )
-+
-+    assert seen["toc_pages"] == {1, 2, 3}
-+    assert builder.embedded is True
-+    assert set(builder.embeddings_by_page) == {1, 2, 3}
-+    # The profile purges only its own debug visuals; the baseline reuses these.
-+    assert set(builder.image_path_by_page) == {1, 2, 3}
-+    assert all(Path(path).is_file() for path in builder.image_path_by_page.values())
-+
-+
-+def test_toc_without_page_vectors_skips_the_visual_channel(
-+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    builder, seen = _profile_pdf(tmp_path, monkeypatch, embeddings_by_page={})
-+
-+    assert seen["toc_pages"] is None
-+    assert builder.embedded is True
-+    assert builder.embeddings_by_page == {}
-+
-+
-+def test_native_toc_keeps_text_first_without_embedding_before_publication(
-+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+) -> None:
-+    builder, seen = _profile_pdf(
-+        tmp_path,
-+        monkeypatch,
-+        embeddings_by_page={1: [1.0, 0.0]},
-+        scanned=False,
-+    )
-+
-+    assert seen["toc_pages"] is None
-+    assert builder.embedded is False
-+    assert builder.image_p
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/page_embedding_index.py` (modified, +8/-2)
-```diff
-@@ -395,14 +395,20 @@ def upsert_document_page_embeddings(
-     return repaired
+ def build_parser() -> argparse.ArgumentParser:
+     parser = argparse.ArgumentParser(description="Start the local live debug stack with full .env")
+     parser.add_argument(
+@@ -440,6 +483,10 @@ def build_parser() -> argparse.ArgumentParser:
+     requeue = sub.add_parser("requeue-scope", help="Reset one scope to queued and enqueue Fine")
+     requeue.add_argument("--document-id", required=True)
+     requeue.add_argument("--scope-id", required=True)
++    submit = sub.add_parser("submit", help="Upload a file to the local API as a new job")
++    submit.add_argument("file")
++    submit.add_argument("--mode", choices=("progressive", "full"), default="progressive")
++    submit.add_argument("--namespace", default="local-test")
+     return parser
  
  
-+# Nearest pages kept per keyword when TOC profiling searches page images.
-+VISUAL_CANDIDATES_PER_KEYWORD = 3
-+# Usage label of the query embeddings behind that search.
-+TOC_VISUAL_QUERY_USAGE_TASK = "page_memory.toc_visual_query"
-+
-+
- def query_visual_candidate_pages(
-     db: Session,
-     *,
-     namespace: str,
-     document_id: str,
-     job_result_id: str,
-     queries: list[str],
--    per_keyword_top_k: int = 3,
-+    per_keyword_top_k: int = VISUAL_CANDIDATES_PER_KEYWORD,
-     start_page: int | None = None,
-     end_page: int | None = None,
- ) -> set[int]:
-@@ -419,7 +425,7 @@ def query_visual_candidate_pages(
-     embedding_cls = CorpusStorage.resolve_namespace(namespace).DocumentPageEmbedding
-     pages: set[int] = set()
-     for query in queries:
--        vector = embed_query(query, usage_task="page_memory.toc_visual_query")
-+        vector = embed_query(query, usage_task=TOC_VISUAL_QUERY_USAGE_TASK)
-         statement = (
-             select(embedding_cls.page_num)
-             .where(embedding_cls.document_id == document_id)
+@@ -453,6 +500,7 @@ def main() -> int:
+         "health": cmd_health,
+         "ensure-credits": cmd_ensure_credits,
+         "requeue-scope": cmd_requeue_scope,
++        "submit": cmd_submit,
+     }
+     commands[args.command](args)
+     return 0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #641** (2026-12-17): Fix progressive DOCX rendering for malformed ZIP directory entries (@suguanYang)
-- **PR #640** (2026-12-17): Merge main into staging: progressive levels and faster text scan (@EricNGOntos)
-- **PR #639** (2026-12-17): Publish progressive levels and read the text scan without image bytes (@EricNGOntos)
-- **PR #637** (2026-12-16): Add opt-in cursor pagination to corpus.outline (@suguanYang)
-- **PR #634** (2026-12-16): Speed up corpus.outline by deriving visible sections from chunks (@suguanYang)
-- **PR #633** (2026-12-16): chore: promote main to staging (scanned-PDF TOC page vectors) (@EricNGOntos)
+- **PR #663** (2026-12-18): Merge main into staging: daily backup check, one name per deployment setting (@suguanYang)
+- **PR #662** (2026-12-18): Keep entities as the only parsed term field and drop keywords (@EricNGOntos)
+- **PR #661** (2026-12-18): List each document that mentions a grep term once (@EricNGOntos)
+- **PR #660** (2026-12-18): Log an error when OpenSearch has no good daily backup, and use one name per deployment setting (@suguanYang)
+- **PR #659** (2026-12-18): Submit a local test file with one debug-live command (@EricNGOntos)
+- **PR #658** (2026-12-18): Merge main into staging: title locate rounds, PDF outline trust, local stack parity (@EricNGOntos)
 
 ---
 
@@ -1867,64 +1901,52 @@ Embed scanned pages before the TOC search that runs before publication
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in baseline.py
+## X. Infer forced null-page parent starts and run probes concurrently
 
 **RULE**:
-When implementing operations in `apps/worker/app/services/document_parser/formats/docx/baseline.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/worker/app/services/document_agent/manifest.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4df765bc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c1285a9`: Infer forced null-page parent starts and run probes concurrently. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_parser/formats/docx/baseline.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_agent/manifest.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-import io
-import zipfile
-from loguru import logger
-        package_bytes: bytes = accept_tracked_changes(handle.read())
-        source_path: Path = Path(source_dir) / Path(docx_path).name
-        _write_render_source(source_path, package_bytes)
-            source_path=str(source_path),
-def _write_render_source(path: Path, package_bytes: bytes) -> None:
-    """Omit empty ZIP directory markers that LibreOffice rejects on import."""
-    buffer: io.BytesIO = io.BytesIO(package_bytes)
-    if not zipfile.is_zipfile(buffer):
-        path.write_bytes(package_bytes)
-        return
+from dataclasses import asdict, dataclass, field, replace
 
-    with zipfile.ZipFile(buffer) as source:
-        # Some writers use backslashes only in the redundant directory entries.
-        # Keep file names intact because OOXML relationships refer to them.
-        omitted: set[zipfile.ZipInfo] = {
-            item
-            for item in source.infolist()
-            if item.is_dir() and item.file_size == 0 and "\\" in item.filename
-        }
-        if not omitted:
-            path.write_bytes(package_bytes)
-            return
 
-        logger.info(
-            "Skipping {} malformed DOCX directories for LibreOffice", len(omitted)
-        )
-        with zipfile.ZipFile
+# Title-locate jobs run at once in one pool: pending TOC calibrations, or
+# independent null-page probes within one TOC.
+TITLE_LOCATE_CONCURRENCY = 10
+
+
+def fork_tool_context(ctx: ToolContext) -> ToolContext:
+    """Shallow-fork ``ctx`` for one concurrent title-locate job.
+
+    Shares ``page_full_text_cache`` and other blackboard fields by reference;
+    isolates ``page_text_search_view`` so concurrent strip/grep cannot race.
+    """
+    return ToolContext(
+        pdf_path=ctx.pdf_path,
+        job_id=ctx.job_id,
+        blackboard=replace(ctx.blackboard, page_text_search_view=None),
+        trace=ctx.trace,
+        output_dir=ctx.output_dir,
+        settings=ctx.settings,
+    )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        package_bytes = accept_tracked_changes(handle.read())
-        source_path = os.path.join(source_dir, os.path.basename(docx_path))
-        with open(source_path, "wb") as handle:
-            handle.write(package_bytes)
-            source_path=source_path,
+from dataclasses import asdict, dataclass, field
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4df765bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c1285a9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

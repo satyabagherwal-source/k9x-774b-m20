@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "4df765bc",
+    "sourceVersion": "2b2f52a1",
     "license": "Apache-2.0",
-    "contentHash": "329fbe57adc4657278b98e4ea356fe23a8ba4dfcb06c3b2e8c41ab54222c0d68",
-    "lastHarvestedAt": "2026-12-17T04:45:32.632Z",
+    "contentHash": "15552d9b8471479c0c3fb887c58dfc7b55511a66004204566246cae8f19c7b6f",
+    "lastHarvestedAt": "2026-12-18T11:28:56.528Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -14275,8 +14275,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "536fe8214c103514eb705099c6ece8be04efa8a585fbe20ab3a1af6af7634546",
-    "lastHarvestedAt": "2026-12-06T11:45:42.365Z",
+    "contentHash": "3713dae43f6d749e2e4f5578c4ded43a74e277b7565bf341dd3ac557627b55ac",
+    "lastHarvestedAt": "2026-12-18T11:28:39.146Z",
     "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf"
   },
   "rlaope-oh-my-hermes": {

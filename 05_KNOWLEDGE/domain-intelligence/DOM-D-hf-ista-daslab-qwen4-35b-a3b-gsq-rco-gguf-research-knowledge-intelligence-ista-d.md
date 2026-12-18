@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
   "source_version": "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T11:45:42.704Z",
+  "timestamp": "2026-12-18T11:28:39.670Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) (Revision: `hf-ista-da`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T11:45:42.704Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T11:28:39.670Z`  
 > **Learning ID**: `learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf`
 
 
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T11:45:41.395Z  
+> **Harvest Timestamp**: 2026-12-18T11:28:37.965Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`
-- **Description**: text-generation
+- **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 131 likes
+- **Stars / Engagement**: 5775642 downloads | 2484 likes
 
 ---
 

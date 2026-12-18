@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T11:09:01.349Z",
-  "total_cycles_completed": 18830,
-  "total_learnings_persisted": 18830,
-  "total_rules_promoted": 16002,
+  "last_updated": "2026-12-18T11:28:56.535Z",
+  "total_cycles_completed": 18832,
+  "total_learnings_persisted": 18832,
+  "total_rules_promoted": 16003,
   "history": [
-    {
-      "timestamp": "2026-12-17T18:57:37.556Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T19:13:46.414Z",
-      "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T19:13:48.597Z",
       "repository": "yyjeqhc/webcodex",
@@ -1403,6 +1389,20 @@
       "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
       "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T11:28:39.154Z",
+      "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T11:28:56.535Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

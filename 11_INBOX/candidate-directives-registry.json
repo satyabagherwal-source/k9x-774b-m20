@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T11:09:36.696Z",
+  "last_updated": "2026-12-18T11:29:05.184Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-PYA3",
+      "id": "CD-NY5C",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PYA3-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-NY5C-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -164073,6 +164073,35 @@
       "source_repo": "crate-crate",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-90C27F-generated-column-referencing-a-sub-colum.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-NWIW",
+      "directive_title": "Infer forced null-page parent starts and run probes concurrently",
+      "source_repo": "ontos-ai-knowhere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NWIW-infer-forced-null-page-parent-starts-and-run-probes-concurrently.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-BE2EA1",
+      "directive_title": "Infer forced null-page parent starts and run probes concurrently",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ontos-ai-knowhere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BE2EA1-infer-forced-null-page-parent-starts-and.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-9BF3CB",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9BF3CB-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-18"
     }
   ]

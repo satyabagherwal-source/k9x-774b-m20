@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-5J2Z",
-    "timestamp": "2026-12-16T17:43:20.027Z",
-    "repository": "Diffuspace/Clover-35B-A3B-Preview",
-    "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-    "contentHash": "ed516045a23ae8de679d0e38adcbf6eeb5035d2c681e244cfdee132b9fa1d60c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-5JRN",
-    "timestamp": "2026-12-16T17:43:20.915Z",
-    "repository": "future-agi/omega",
-    "learningId": "learn-github-future-agi-omega",
-    "contentHash": "c6ac9d6f2508e7637662f4006b8412d213c328eb5fdf99b6d0929cc4b056d022",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-5PES",
     "timestamp": "2026-12-16T17:43:28.228Z",
     "repository": "streetwriters/notesnook",
@@ -7492,6 +7462,36 @@
     "contentHash": "45c33f3ae3e4ab53514f84245e18504bc35674d6ccc5ffcd692b377071f6b808",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-NE1W",
+    "timestamp": "2026-12-18T11:28:39.140Z",
+    "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
+    "contentHash": "3713dae43f6d749e2e4f5578c4ded43a74e277b7565bf341dd3ac557627b55ac",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-NRGQ",
+    "timestamp": "2026-12-18T11:28:56.522Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "15552d9b8471479c0c3fb887c58dfc7b55511a66004204566246cae8f19c7b6f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
