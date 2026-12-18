@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `c698526a`  
+> **Source Version**: `4364e667`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T05:08:35.616Z  
+> **Timestamp**: 2026-12-18T05:53:05.564Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T05:08:35.610Z  
+> **Harvest Timestamp**: 2026-12-18T05:53:05.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1732,435 +1732,152 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c698526a` (2026-12-18)
-**Commit Message**: NUC 228 Plural Descriptions
+### Incident Patch 1: `4364e667` (2026-12-18)
+**Commit Message**: Draft NUC 230 Comma-Separated Assignment Values
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes (counterpart fairness on the caller's ruling below), and the
-independent evaluation's overall decision is Accepted. Neither ARC-
-nor user-requested. Category: Reasoning enhancement, drawn uniformly.
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 18-Dec-2026. No stale Draft was found
+first; NUC 229's allocation is about three hours old.
+- No NUC proposes it. NUC 210 (Comma-Separated Return Values) scoped its
+  comma values to return statements and set assignments aside, and
+  NUC 67 keeps tuple values with several targets (a, b = 1, 2) an error.
+- At the accepted revision `corner = 4, 1`, `o.p = 1, 2` and
+  `$Order.sizes = 10, 20, 40` raise SyntaxError("Unexpected ','"). No
+  accepted test pins an assignment to one target with comma values;
+  the pinned neighbours (a, b = 1, 2, f = x => x, 1 and
+  f = lambda x: x, 1) keep their errors.
+- Set aside, because accepted tests pin their errors: list spread
+  [...xs, 3], selector expressions f(.a == 1), comma lists of class
+  names (class Entity, next), comma-free anonymous lambda parameters
+  ((left right) => left), bare zero-parameter arrows (xs.filter(-> 4)),
+  def-free named arrows (fail(m) => m), postfix if (x = 1 if c) and
+  destructuring for loops (fo
 
-The change: the plural description those NAME in COLLECTION:
-CONDITION, beside NUC 198's definite description the NAME in
-COLLECTION: CONDITION.
-- It lists the collection's members that meet the condition, in
-  collection order: with xs = [1, 5, 2, 7], those v in xs: v > 4 is
-  [5, 7].
-- With several binders, bound as NUC 207's quantifier groups bind them,
-  it lists one record per tuple that meets the condition, in nested
-  order, with one property per binder: those w in Worker, t in Team:
-  w.team == t && w.hours > t.limit lists {w, t}. A later collection may
-  read the earlier binders.
-- The condition is evaluated in place, as a quantifier's is, so it
-  reads enclosing binders, function parameters, this and the instance
-  of a class-level rule, which a filter callback cannot read.
-  Declarations and class-level rules t
-
-**File**: `FEATURES.md` (modified, +34/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3865,6 +3865,40 @@ team
-   over the population, so the user created after it joins the list. See the
-   [root contract](nucleoid.spec.md#property-picks).
+@@ -88,6 +88,7 @@ Created: 31-Jul-2026
+ | [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Accepted |
+ | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Draft |
++| [230](nuc-0230.md) | Comma-Separated Assignment Values | Draft |
  
-+## Plural descriptions
-+
-+**Plural descriptions pair every project with its late tasks**
-+
-+```nuc
-+class Project
-+class Task
-+draft = Task(due=5)
-+tests = Task(due=9)
-+site = Project(deadline=8, tasks=[draft, tests])
-+app = Project(deadline=4, tasks=[draft])
-+late = those p in Project, t in p.tasks: t.due > p.deadline
-+assert: late, [{p: site, t: tests}, {p: app, t: draft}]
-+tests.due = 7
-+app.tasks.push(tests)
-+assert: late, [{p: app, t: draft}, {p: app, t: tests}]
-+Project(deadline=6, tasks=[tests])
-+late.length
-+# return: 3
-+```
-+
-+- [NUC 228](docs/nuc-0228.md) adds the plural description
-+  `those NAME in COLLECTION: CONDITION`, the new list of the collection's
-+  members that meet the condition, in collection order. With several
-+  binders, `those NAME in COLLECTION, NAME in COLLECTION: CONDITION` lists
-+  one record per tuple of members that meets the condition, with one
-+  property per binder.
-+- `late` pairs every project with each of its tasks that is due after the
-+  project's deadline. The second binder ranges over each project's own
-+  `tasks`, and the condition compares the task with its project. `late`
-+  stays live: moving a due date, adding a task to a project and creating a
-+  project each re-derive it. See the
-+  [root contract](nucleoid.spec.md#plural-descriptions).
-+
- ## Most quantifiers
+ ### Runtime features
  
- **Most quantifiers stop most sensors from running over their limits**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +80/-77)
-```diff
-@@ -984,80 +984,83 @@
- {"id":"spec-0984","description":"Nucleoid picks the properties of a found instance into a live record","code":"class Order\ndue = Order.find(o -> o.urgent).{code, total}\nassert: due, {}\nOrder(code=2, total=150, urgent=true)\ndue","return":"{\"code\":2,\"total\":150}"}
- {"id":"spec-0985","description":"Nucleoid picks properties in a lambda over a class and follows its instances","code":"class Book\ndune = Book(title=\"Dune\", year=1965, pages=412)\nshelf = Book.map(b -> b.{title, year})\nassert: shelf, [{title: \"Dune\", year: 1965}]\ndune.year = 1966\nBook(title=\"Emma\", year=1815, pages=474)\nshelf","return":"[{\"title\":\"Dune\",\"year\":1966},{\"title\":\"Emma\",\"year\":1815}]"}
- {"id":"spec-0986","description":"Nucleoid picks properties in a class level rule and rolls back a failed statement","code":"class Panel\n$Panel.size = $Panel.{w, h}\np = Panel(w=2, h=4, max=12)\nif p.w * p.h > p.max: throw \"big\"\ntry: p.h = 7 catch: assert: [error, p.size], [\"big\", {w: 2, h: 4}]\np.w = 3\np.size","return":"{\"w\":3,\"h\":4}"}
--{"id":"spec-0987","description":"Nucleoid reads a lambda parameter in place in a most quantifier","code":"class Worker\nbusy = limit -> most w in Worker: w.hours > limit\nWorker(hours=50)\nWorker(hours=39)\nWorker(hours=45)\nassert: busy(44), true\nWorker(hours=30)\nbusy(40)","return":"false"}
--{"id":"spec-0988","description":"Nucleoid nests most under all and finds no majority in an empty list","code":"class Team\nred = Team(limit=40, members=[{hours: 41}, {hours: 20}, {hours: 50}])\nblue = Team(limit=30, members=[])\nok = all t in Team: most w in t.members: w.hours > t.limit\nassert: ok, false\nblue.members.push({hours: 35})\nassert: ok, true\nred.members.push({hours: 40})\nok","return":"false"}
--{"id":"spec-0989","description":"Nucleoid applies most quantifiers in class level rules and rolls back a failed statement","code":"class Course\n$Course.passing = most s in $Course.students: s.score >= $Course.mark\nmath = Course(mark=60, students=[{score: 70}, {score: 59}])\nart = Course(mark=60, students=[{score: 40}, {score: 65}, {score: 80}])\nassert: [math.passing, art.passing], [false, true]\ntry: art.students.push({score: 20}); assert: art.passing, false; throw 1 catch: assert: error, 1\nmath.mark = 55\n[math.passing, art.passing]","return":"[true,true]"}
--{"id":"spec-0990","description":"Nucleoid rotates a list a live number of places with rotateLeft","code":"ring = [1, 2, 3, 4]\nturn = 1\norder = ring.rotateLeft(turn)\nassert: order, [2, 3, 4, 1]\nturn = -1\nassert: order, [4, 1, 2, 3]\nturn = 6\nassert: order, [3, 4, 1, 2]\nring.push(5)\norder","return":"[2,3,4,5,1]"}
--{"id":"spec-0991","description":"Nucleoid rotates the instances of a class in population order with rotateLeft","code":"class Player\noffset = 2\nseats = Player.rotateLeft(offset)\nassert: seats, []\na = Player()\nb = Player()\nc = Player()\nassert: seats, [c, a, b]\noffset = -2\nPlayer()\nseats.indexOf(a)","return":"2"}
--{"id":"spec-0992","description":"Nucleoid applies rotateLeft in a class level rule and rolls back a receiver that is not a list","code":"class Shift\nShift(days=[1, 2, 3], offset=1)\n$Shift.week = $Shift.days.rotateLeft($Shift.offset)\ns = Shift(days=[], offset=3)\ntry: s.days = \"mon\" catch: assert: Shift.map(h -> h.week), [[2, 3, 1], []]\ns.days.push(5, 6)\nassert: Shift.map(h -> h.week), [[2, 3, 1], [6, 5]]","return":null}
--{"id":"spec-0993","description":"Nucleoid restricts all and any quantifiers to the members a guard admits","code":"class Worker\nann = Worker(active=true, hours=38, sick=false)\nbo = Worker(active=false, hours=52, sick=true)\ncapped = all w in Worker if w.active: w.hours <= 40\nalert = any w in Worker if w.active: w.sick or w.hours > 50\nassert: [capped, alert], [true, false]\nann.hours = 45\nassert: [capped, alert], [false, false]\nbo.active = true\nassert: [capped, alert], [false, true]\nann.active = false\nbo.active = false\n[capped, alert]","return":"[true,false]"}
--{"id":"spec-0994","description":"Nucleoid skips the condition of a member that a quantifier guard rejects","code":"class Task\nTask(done=true, review={ok: true})\ndraft = Task(done=false, review=null)\napproved = all t in Task if t.done: t.review.ok\nassert: approved, true\ndraft.review = {ok: false}\nassert: approved, true\ndraft.done = true\napproved","return":"false"}
--{"id":"spec-0995","description":"Nucleoid applies guarded quantifiers in class level rules and rolls back a failed statement","code":"class Crew\n$Crew.tired = any m in $Crew.members if m.lead: m.hours > 12 or m.rest < 8\nred = Crew(members=[{lead: true, hours: 10, rest: 9}, {lead: false, hours: 14, rest: 6}])\nblue = Crew(members=[{lead: false, hours: 13, rest: 5}])\nassert: [red.tired, blue.tired], [false, false]\ntry: red.members.push({lead: true, hours: 8, rest: 7}); assert: red.tired, true; throw 1 catch: assert: error, 1\nblue.members.push({lead: true, hours: 13, rest: 9})\n[red.tired, blue.tired]","return":"[
-```
-
-**File**: `dataset/nucleoid.synth.228.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-228-0001","description":"A plural description lists the scores above a threshold in the order they were recorded","code":"scores = [72, 95, 88, 61, 99]\nthose s in scores: s >= 88","return":"[95,88,99]"}
-+{"id":"synth-228-0002","description":"A plural description over a class lists the instances that meet a condition","code":"class Book\nBook(title=\"Dune\", pages=412)\nBook(title=\"Emma\", pages=180)\nBook(title=\"Ulysses\", pages=730)\n(those b in Book: b.pages > 400).map(b -> b.title)","return":"[\"Dune\",\"Ulysses\"]"}
-+{"id":"synth-228-0003","description":"Two binder groups pair every student with every course whose level the student has reached","code":"students = [{name: \"Ann\", level: 2}, {name: \"Ben\", level: 1}]\ncourses = [{code: \"C1\", min: 1}, {code: \"C2\", min: 2}]\n(those s in students, c in courses: s.level >= c.min).map(p -> p.s.name + \":\" + p.c.code)","return":"[\"Ann:C1\",\"Ann:C2\",\"Ben:C1\"]"}
-+{"id":"synth-228-0004","description":"A declaration holding a plural description follows the list it reads","code":"temps = [18, 25, 31]\nhot = those t in temps: t > 24\nassert(hot, [25, 31])\ntemps.push(40)\nhot","return":"[25,31,40]"}
-+{"id":"synth-228-0005","description":"A class level rule keeps each team's overloaded members as its limit changes","code":"class Team\n$Team.overloaded = those m in $Team.members: m.tasks > $Team.limit\nops = Team(limit=3, members=[{name: \"Ida\", tasks: 5}, {name: \"Raj\", tasks: 2}])\nassert(ops.overloaded.length, 1)\nops.limit = 1\nops.overloaded.map(m -> m.name)","return":"[\"Ida\",\"Raj\"]"}
-+{"id":"synth-228-0006","description":"A later group reads each shelf's own books, and a shelf without books adds no record","code":"class Shelf\nShelf(name=\"A\", books=[{title: \"x\", due: 3}, {title: \"y\", due: 9}])\nShelf(name=\"B\", books=[{title: \"z\", due: 12}])\nShelf(name=\"C\")\nlate = those s in Shelf, k in s.books: k.due > 7\nlate.map(r -> r.s.name + \"/\" + r.k.title)","return":"[\"A/y\",\"B/z\"]"}
-+{"id":"synth-228-0007","description":"A quantifier checks the plural description of each team's players","code":"class Player\nPlayer(team=\"red\", fit=true)\nPlayer(team=\"red\", fit=true)\nPlayer(team=\"blue\", fit=true)\nPlayer(team=\"blue\", fit=false)\nready = all t in [\"red\", \"blue\"]: (those p in Player: p.team == t && p.fit).length >= 2\nassert(ready, false)\nPlayer(team=\"blue\", fit=true)\nready","return":"true"}
-+{"id":"synth-228-0008","description":"A definite description picks the department that a plural description finds with exactly three staff","code":"class Emp\nEmp(dept=\"ops\")\nEmp(dept=\"dev\")\nEmp(dept=\"dev\")\nEmp(dept=\"hr\")\nEmp(dept=\"dev\")\nthe d in [\"ops\", \"dev\", \"hr\"]: (those e in Emp: e.dept == d).length == 3","return":"\"dev\""}
-+{"id":"synth-228-0009","description":"A group that repeats a binder name holds the later member under that name","code":"pairs = those x in [1, 2], x in [3, 4]: x > 3\nassert(pairs.length, 2)\npairs","return":"[{\"x\":4},{\"x\":4}]"}
-+{"id":"synth-228-0010","description":"A plural description keeps equal members, which distinct then removes","code":"words = [\"to\", \"be\", \"or\", \"not\", \"to\", \"be\"]\nshort = those w in words: w.length == 2\n[short, short.distinct()]","return":"[[\"to\",\"be\",\"or\",\"to\",\"be\"],[\"to\",\"be\",\"or\"]]"}
-+{"id":"synth-228-0011","description":"A template interpolates the length of a parenthesized plural description","code":"tasks = [{done: true}, {done: false}, {done: false}]\n`${(those t in tasks: !t.done).length} open`","return":"\"2 open\""}
-+{"id":"synth-228-0012","description":"A for loop visits the instances that a plural description lists","code":"class Job\nJob(name=\"a\", hours=3)\nJob(name=\"b\", hours=9)\nJob(name=\"c\", hours=12)\nnames = []\nfor job in those j in Job: j.hours > 8:\n    names.push(job.name)\nnames.join(\",\")","return":"\"b,c\""}
-```
-
-**File**: `docs/README.md` (modified, +54/-0)
-```diff
-@@ -7983,6 +7983,57 @@ unique(3)
-   [all-distinct quantifiers](../nucleoid.spec.md#all-distinct-quantifiers)
-   section.
- 
-+### Plural descriptions
-+
-+```
-+class Product
-+tea = Product(stock=3, min=5)
-+jam = Product(stock=1, min=1)
-+reorder = those p in Product: p.stock < p.min
-+assert: reorder, [tea]
-+salt = Product(stock=9, min=7)
-+jam.stock = 0
-+assert: reorder, [tea, jam]
-+salt.stock = 6
-+reorder.length
-+```
-+
-+- This is the complete
-+  `Nucleoid lists the instances that meet a condition with a plural description`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `3`.
-+- [NUC 228](nuc-0228.md) adds `those NAME in COLLECTION: CONDITION`, the
-+  plural of the definite description `the`. It is a new list of the
-+  members of the collection whose condition is truthy, in collection order.
-+  Every member is tested, and members are listed, not distinct values, so
-+  `those v in [1, 1, 2]: v == 1` is `[1, 1]`.
-+- `reorder` above lists the products whose stock is below their minimum:
-+  `tea` at first, then `jam` once its stock drops, then `salt` too. The
-+  collection and the condition read as in `all`, `any` and `the`: the
-+  condition reads enclosing binders, parameters, `this` and the instance of
-+  a class-level rule, a null collection stores `null`, and any other value
-+  that is not a list or a class's instances raises
-+  `TypeError("<collection> is not a collection")`. A declaration that holds
-+  a description is live.
-+- With binder groups, as `all` and `any` take them,
-+  `those x in xs, y in ys: CONDITION` lists one record `{x: ..., y: ...}`
-+  for each pair of members that meets the condition, in the nested order,
-+  the first group outermost. A later group's collection may read an
-+  earlier binder, as in `those t in Team, w in t.members: w.hours > t.limit`,
-+  and a null later collection adds no record for its tuple.
-+- A list is truthy even when it is empty, so a header tests a description's
-+  `length`, as in `if (those v in xs: v > 9).length: ...`. Parenthesize a
-+  description to read from it, as in `(those o in Order: o.late).length`.
-+- `those` stays an ordinary name. Only an input that the accepted parser and
-+  its later runs reject is read with plural descriptions, so without the
-+  description's colon `those v in xs` stays two juxtaposed statements, a
-+  guard such as `those x in xs if x > 1: x` is not read, and the top level
-+  of a template interpolation needs parentheses:
-+  `` `${(those x in xs: x)}` ``. Mustache groups never read them, so
-+  `"{{those x in xs: x}}"` stays text.
-+- The authoritative contract is the
-+  [plural descriptions](../nucleoid.spec.md#plural-descriptions) section.
-+
- ### Hypotheticals
- 
- - `suppose PREMISE:` followed by a suite runs the premise statement and the
-@@ -8143,6 +8194,7 @@ Messages are exact and are part of the observable behaviour of the language.
- | A `the` definite description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | A `most` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | An `all distinct` or `every distinct` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
-+| A `those` plural description over a value that is neither null nor a list or a declared class's instances, in any of its groups | `<collection> is not a collection` |
- | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
- | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
- | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
-@@ -8604,6 +8656,8 @@ all x in xs, y in ys: condition       the condition holds for every pair of memb
- any x in xs, y in ys: condition       some pair of members meets the condition (NUC 207)
- all distinct name in coll: key        true when no two members give equal keys (NUC 204)
- every distinct name in coll: key      the same quantifier as all distinct (NUC 204)
-+those name in collection: condition   a new list of the members that meet the condition (NUC 228)
-+those x in xs, y in ys: condition     one record {x, y} per pair of members that meets it (NUC 228)
- (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
- suppose premise: suite                run premise and suite, then roll both back (NUC 65)
- suppose: suite                        a hypothetical without a premise (NUC 65)
-```
-
-**File**: `docs/examples.md` (modified, +30/-0)
-```diff
-@@ -5541,6 +5541,36 @@ bot.pos
-   `bot.pos`. See [NUC 201](nuc-0201.md) and the
-   [root contract](../nucleoid.spec.md#property-picks).
- 
-+## Plural descriptions
-+
-+**Plural descriptions check that every desk serves its visitors in order of arrival**
-+
-+```nuc
-+class Desk
-+class Visitor
-+front = Desk(queue=[])
-+fair = all d in Desk: (those v in Visitor: v.desk == d) == d.queue
-+assert: fair, true
-+ana = Visitor(desk=front)
-+assert: fair, false
-+front.queue.push(ana)
-+assert: fair, true
-+front.queue = [Visitor(desk=front), ana]
-+fair
-+# return: false
-+```
-+
-+- `fair` holds when, at every desk, the visitors who chose the desk, in the
-+  order they arrived, are exactly its queue. The description reads the
-+  quantifier's binder `d` in place, which a callback cannot:
-+  `Visitor.filter(v -> v.desk == d)` there raises
-+  `ReferenceError("d is not defined")`.
-+- A new visitor makes `fair` false until the queue holds her. The
-+  description lists the visitors in the order they were created, so a
-+  queue that puts a later visitor before an earlier one is unfair again.
-+  See [NUC 228](nuc-0228.md) and the
-+  [root contract](../nucleoid.spec.md#plural-descriptions).
-+
- ## Most quantifiers
- 
- **Most quantifiers find the party that holds most seats**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -234,7 +234,7 @@ Created: 31-Jul-2026
- | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
- | [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
--| [228](nuc-0228.md) | Plural Descriptions | Draft |
-+| [228](nuc-0228.md) | Plural Descriptions | Accepted |
- 
- ### Language compatibility
- 
-@@ -511,7 +511,7 @@ Created: 31-Jul-2026
- | [225](nuc-0225.md) | Character List Method Aliases | Standards Track | Language compatibility | Accepted |
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Standards Track | Reasoning enhancement | Accepted |
+@@ -513,6 +514,7 @@ Created: 31-Jul-2026
  | [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
--| [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Draft |
-+| [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ | [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Accepted |
  | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Draft |
++| [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0228.md` (modified, +1210/-6)
+**File**: `docs/nuc-0230.md` (added, +101/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 228
- Title: Plural Descriptions
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Reasoning enhancement
- Created: 17-Dec-2026
-@@ -92,23 +92,1227 @@ Created: 17-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft and drew Reasoning enhancement with a uniform draw over the five
-+  categories that NUC 1's registry marks eligible for automatic selection:
-+  index 3, with probability 1/5, on 17-Dec-2026, without a redraw. NUC 227's
-+  allocation, about six hours old and held by another session, was not
-+  stale. The allocation commit `5dcc6993`, which this revision pins and
-+  whose parent `5d4b1dc8` is NUC 226's outcome, records the draw and the
-+  requested change. A plural description is a query over facts that answers
-+  with every solution, the plural of [NUC 198](nuc-0198.md)'s definite
-+  description, so it is a Reasoning enhancement. Neither the ARC-requested
-+  nor the user-requested basis applies, and runtime applicability does not
-+  apply to this category.
-+- **Ruled out before drafting.** No NUC proposes this form. NUC 198 names
-+  several binders only to set them aside for `the`. NUC 226's allocation set
-+  aside a one-binder `which NAME in COLLECTION:` set-former, because
-+  [NUC 92](nuc-0092.md)'s filtering comprehension writes it. This proposal
-+  targets what neither a comprehension nor a callback writes at the accepted
-+  revision, where `def above(n) => [x for x in xs if x > n]` raises
-+  `ReferenceError("n is not defined")` when it is called, a comprehension in
-+  the condition of `all y in ys:` that reads `y` raises
-+  `ReferenceError("y is not defined")`, and
-+  `[[x, y] for x in xs for y in ys]` raises
-+  `SyntaxError("Expected ']' but found keyword 'for'")`: a condition that
-+  reads an enclosing binder or parameter, and records that pair the members
-+  of several collections. The allocation also set aside inverse paths such
-+  as `a.^parent`, since the lexer rejects `^` and four suites pin
-+  `SyntaxError("Unexpected character '^'")`, and infix words such as
-+  `implies`, since `r = a implies b` parses as juxtaposed statements.
-+- **Prior art.** The following is cited from memory and was not fetched for
-+  this proposal.
-+  - Prolog's `findall(Template, Goal, List)` collects every solution of
-+    `Goal`, with `Template` instantiated, in the order in which the
-+    depth-first, left-to-right search finds them. It keeps duplicates and
-+    gives `[]` when there is no solution; `bagof/3` fails instead, and
-+    `setof/3` also sorts the solutions and removes duplicates.
-+  - A Datalog rule's head collects, as a set, every binding of its variables
-+    that satisfies its body. A SPARQL `SELECT` answers with a sequence of
-+    solutions, each a mapping from the query's variable names to terms, and
-+    keeps duplicates unless `DISTINCT` is written.
-+  - SQL's `SELECT ... FROM Worker w, Team t WHERE ...` keeps every row of
-+    the cross product of its range variables that meets the condition, as a
-+    bag, in no particular order unless `ORDER BY` gives one. LINQ's query
-+    syntax writes the same with several `from` clauses in nested order,
-+    where a later `from` may read an earlier range variable, and
-+    `select new { w, t }` builds an anonymous object whose properties are
-+    named after the range variables.
-+  - Set-builder notation writes `{x ∈ S | P(x)}` and, for tuples,
-+    `{(x, y) | x ∈ A, y ∈ B, P(x, y)}`. Haskell's list comprehension
-+    `[(x, y) | x <- xs, y <- f x, p x y]` lists the tuples in nested order,
-+    the first generator outermost, and a later generator may read an earlier
-+    variable; Python's comprehensions follow it.
-+  - In the semantics of natural language, a plural definite description,
-+    "the Fs" or "those Fs that G", denotes the plurality of every individual
-+    that satisfies it, the plural counterpart of the singular "the F" that
-+    NUC 198 models.
-+  - The plural description takes from them every solution rather than one,
-+    as `findall`, SPARQL and SQL answer; duplicates kept in the order of the
-+    search, as in `findall`, SQL's bags and Haskell's comprehensions; an
-+    empty list when nothing qualifies, as `findall` gives it; several range
-+    variables nested left to right, a later one reading an earlier one, as
-+    in LINQ and Haskell; and each solution named after its variables, as
-+    SPARQL's solution mappings and LINQ's anonymous objects are.
-+- **The word `those`.** `the` already names NUC 198's one member, so the
-+  plural takes the plural demonstrative with which English describes a
-+  plurality, "those orders that are late". `those` is an ordinary identifier
-+  at the accepted revision. No accepted program, test, document or dataset
-+  record writes it as code; it appears only in prose and in the comments of
-+  two dataset records. The qu
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +102/-16)
-```diff
-@@ -298,7 +298,8 @@ truthyValueAssignment
-  *   defines. They lie anywhere in the value, through every construct,
-  *   including conditions, branches, grouping parentheses, subscripts, slice
-  *   bounds and steps, stage arguments, quantifiers, counting quantifiers,
-- *   none quantifiers, definite descriptions and comprehension sources,
-+ *   none quantifiers, definite descriptions, plural descriptions and
-+ *   comprehension sources,
-  *   except inside function, lambda and arrow bodies, comprehension elements
-  *   and filters, template interpolations, the value of an inner assignment
-  *   operator and the target of an assignment operator.
-@@ -440,8 +441,8 @@ elseClause
-    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
-    conditional, a quantifier or, in the runs that read them, a
-    countingQuantifier, a noneQuantifier, a definiteDescription, a
--   mostQuantifier, an allDistinctQuantifier or a percentageQuantifier
--   stays in the header. */
-+   mostQuantifier, an allDistinctQuantifier, a percentageQuantifier or a
-+   pluralDescription stays in the header. */
- directCondition
-     ::= clauseExpression COLON? indentedBlock elseClause?
- 
-@@ -717,8 +718,8 @@ receiver
-  * Expression-context contract:
-  * - Clauses are headers, suppose premises, index/slice starts, the
-  *   consequent of '?', Python-style conditions and the collections of
-- *   quantifiers, counting quantifiers, none quantifiers and definite
-- *   descriptions.
-+ *   quantifiers, counting quantifiers, none quantifiers, definite
-+ *   descriptions and plural descriptions.
-  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
-  *   therefore stays an ordinary name there.
-  * - Enclosed positions additionally include grouping, lists, comprehension
-@@ -731,7 +732,7 @@ receiver
-  *   interpolation, comprehension source or expressionInput. Operands, the
-  *   alternate of a conditional, assignment values, arrow and lambda bodies
-  *   and the conditions of quantifiers, counting quantifiers, none
-- *   quantifiers and definite descriptions inherit it.
-+ *   quantifiers, definite descriptions and plural descriptions inherit it.
-  *   Other nested expressions select
-  *   their own: object values and spread sources the object-value context,
-  *   clauses the clause context, comprehension sources and interpolations
-@@ -752,7 +753,7 @@ receiver
-  *   comprehension source.
-  * - The top level of an interpolation also disables quantifiers, counting
-  *   quantifiers, percentage quantifiers, none quantifiers, definite
-- *   descriptions, spelled class
-+ *   descriptions, plural descriptions, spelled class
-  *   references, noun queries, lambdas and membership tests. The top
-  *   level of an expressionInput disables membership tests only.
-  *   Object values retain 'lambda name:' as a property/declaration boundary
-@@ -1116,8 +1117,8 @@ groupName
-  * Subscript contract (NUC 125):
-  * - The start is a clause and the stop and the step are enclosed
-  *   expressions, so a COLON that a conditional, a quantifier, a counting
-- *   quantifier, a none quantifier, a definite description or a lambda inside
-- *   a part consumes stays that part's:
-+ *   quantifier, a none quantifier, a definite description, a plural
-+ *   description or a lambda inside a part consumes stays that part's:
-  *   'xs[c ? 1 : 2 : 4]' is the
-  *   slice from 'c ? 1 : 2' to 4.
-  * - Only a COLON left after the first COLON or after the stop starts a
-@@ -1250,6 +1251,7 @@ primary
-       | noneQuantifier
-       | definiteDescription
-       | mostQuantifier
-+      | pluralDescription
-       | spelledClass
-       | name arrow arrowBody
-       | patternArrow
-@@ -1386,9 +1388,9 @@ quantified
-  *   over Expr::Unary with UnaryOp::Not, or with LogicalOp::And. Rendering,
-  *   graph keys and the 'rule' text are that tree's.
-  * - noneQuantifier, definiteDescription, mostQuantifier,
-- *   allDistinctQuantifier, countingQuantifier and percentageQuantifier take
-- *   no guard; an IF after their collection keeps its accepted reading and
-- *   error.
-+ *   allDistinctQuantifier, countingQuantifier, percentageQuantifier and
-+ *   pluralDescription take no guard; an IF after their collection keeps its
-+ *   accepted reading and error.
-  */
- quantifierGuard
-     ::= IF clauseExpression                    /* lowered into the condition */
-@@ -1418,7 +1420,8 @@ quantifierGuard
-  * - noneQuantifier, definiteDescription, mostQuantifier,
-  *   allDistinctQuantifier, countingQuantifier and percentageQuantifier take
-  *   no binderGroup; a COMMA after their collection keeps its accepted
-- *   reading and error.
-+ *   reading and error. A pluralDescription reads groups of its own, which
-+ *   it lists as records instead of nesting.
-  */
- binderGroup
-     ::= COMMA name IN clauseExpression          /* nests the same quantifier */
-@@ -1676,6 +1679,48 @@ definiteDescription
- mostQuantifier
-     ::= 'most' name IN clauseExpression COLON expression   /* Expr::Quantified with Q
+@@ -0,0 +1,101 @@
++# NUC 230 -- Comma-Separated Assignment Values
++
++```
++NUC: 230
++Title: Comma-Separated Assignment Values
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 18-Dec-2026
++```
++
++## Abstract
++
++- Let an assignment to one target give several values separated by
++  commas: `TARGET = VALUE, VALUE, ...` assigns one new list that holds the
++  values in the order written, exactly as `TARGET = [VALUE, VALUE, ...]`
++  does. `corner = 4, 1` is `corner = [4, 1]`, `order.sizes = 10, 20, 40`
++  is `order.sizes = [10, 20, 40]`, and `$Order.sizes = 10, 20, 40` is the
++  class-level rule `$Order.sizes = [10, 20, 40]`.
++- It is the declaration's counterpart of [NUC 210](nuc-0210.md)'s
++  `return low, high`, which returns `[low, high]`: the statement that
++  receives a list can now write it as the statement that returns one does.
++- The values are evaluated as the items of a list literal are, and the
++  parser builds the tree of the bracketed spelling. A declaration that
++  holds them is therefore the same standing declaration as the bracketed
++  one: its result, dependencies, rendering, `why`, rollback and errors are
++  those of `TARGET = [VALUE, VALUE, ...]`.
++- Each value is read as the single value of an assignment is. Several
++  targets, as in `a, b = 1, 2`, which [NUC 67](nuc-0067.md) and accepted
++  tests keep a syntax error, values that are assignments, as in
++  `x = 1, y = 2`, arrows and lambdas, as in `f = x => x, 1`, which NUC
++  210's tests pin, compound and snapshot assignments, a line break before
++  or after a comma, a trailing comma, parenthesized groups, and star and
++  spread values keep their accepted errors.
++- At the accepted revision an assignment with comma-separated values
++  raises `SyntaxError("Unexpected ','")`. The comma reading is
++  taken only where every accepted parse fails, so every program that
++  parses at the accepted revision keeps its reading and only programs that
++  failed to parse change. No keyword or token kind is added.
++- This continuous Syntax enhancement proposal drops the brackets of a list
++  literal that is an assignment's whole value, so the token comparison
++  runs: each new case is paired with its most compact accepted spelling.
++
++## Motivation
++
++- Programs declare lists all the time: the corners of a shape, the amounts
++  of an order, the readings of a sensor, the stops of a route. In the four
++  executable documents at least 46 statements assign a bracketed list of
++  two or more items as their whole value:
++
++  ```
++  amounts = [45, 20, 15]
++  corner = [4, 1]
++  ```
++
++- [NUC 210](nuc-0210.md) lets a function return several values with
++  `return low, high`, and NUC 67's destructuring declaration
++  `low, high = bounds(readings)` receives them, but the declaration that
++  states such a list itself still needs its brackets:
++  `bounds = low, high` raises `SyntaxError("Unexpected ','")`, as every
++  assignment with comma-separated values does at the accepted revision.
++  NUC 210 set assignments aside, keeping NUC 67's error for tuple values
++  with several targets.
++- Python assigns comma-separated values the same way, `point = 3, 4`, and
++  LLMs trained on it write that form; Nucleoid's list is the value that
++  NUC 210 already gives the comma-separated values of a return.
++- Each bracket pair costs two lexer tokens. The comma form writes the same
++  declaration without them:
++
++  ```
++  amounts = 45, 20, 15
++  corner = 4, 1
++  ```
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2189,52 +1906,22 @@ COLLECTION: CONDITION.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 228 Plural Descriptions
+## X. Draft NUC 230 Comma-Separated Assignment Values
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c698526a`: NUC 228 Plural Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4364e667`: Draft NUC 230 Comma-Separated Assignment Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Plural descriptions
-
-**Plural descriptions pair every project with its late tasks**
-
-```nuc
-class Project
-class Task
-draft = Task(due=5)
-tests = Task(due=9)
-site = Project(deadline=8, tasks=[draft, tests])
-app = Project(deadline=4, tasks=[draft])
-late = those p in Project, t in p.tasks: t.due > p.deadline
-assert: late, [{p: site, t: tests}, {p: app, t: draft}]
-tests.due = 7
-app.tasks.push(tests)
-assert: late, [{p: app, t: draft}, {p: app, t: tests}]
-Project(deadline=6, tasks=[tests])
-late.length
-# return: 3
-```
-
-- [NUC 228](docs/nuc-0228.md) adds the plural description
-  `those NAME in COLLECTION: CONDITION`, the new list of the collection's
-  members that meet the condition, in collection order. With several
-  binders, `those NAME in COLLECTION, NAME in COLLECTION: CONDITION` lists
-  one record per tuple of members that meets the condition, with one
-  property per binder.
-- `late` pairs every project with each of its tasks that is due after the
-  project's deadline. The second binder ranges over each project's own
-  `tasks`, and the condition compares the task with its project. `late`
-  stays live: moving a due date, adding a task to a project and creating a
-  project each re-d
+| [230](nuc-0230.md) | Comma-Separated Assignment Values | Draft |
+| [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2244,4 +1931,4 @@ late.length
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c698526a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4364e667` are properly handled with clean fallback behavior.

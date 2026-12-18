@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source**: github ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
-> **Source Version**: `a891b5b0`  
+> **Source Version**: `b71a1d6e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T02:49:25.839Z  
+> **Timestamp**: 2026-12-18T05:52:57.423Z  
 > **Learning ID**: `learn-github-agent-field-agentfield`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T02:49:25.830Z  
+> **Harvest Timestamp**: 2026-12-18T05:52:57.419Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Build, run and scale AI agents like API and microservices
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2715 stars
+- **Stars / Engagement**: 2717 stars
 
 ---
 
@@ -1418,1666 +1418,713 @@ func (ds *DefaultDevService) GetDevStatus(path string) (*domain.DevStatus, error
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b831e371` (2026-12-17)
-**Commit Message**: Handler tests pass under -race; Hub.Close waits for link handlers before storage closes (#1319)
+### Incident Patch 1: `b0e5dd61` (2026-12-17)
+**Commit Message**: Receipt issuer follow-ups: one index build across replicas, a resumable sweep, legacy duplicates skipped, pending receipts say so (#1327)
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `control-plane/internal/handlers/approval_link_test.go` (modified, +76/-19)
+**File**: `control-plane/internal/handlers/approval_hold_round2_test.go` (modified, +15/-0)
 ```diff
-@@ -36,13 +36,18 @@ func withApprovalCallbackBackoff(t *testing.T, b []time.Duration) {
- 	t.Cleanup(func() { approvalCallbackBackoff = old })
- }
+@@ -490,6 +490,12 @@ func TestH3_AbandonedReleasingClaim_ReclaimedAndNeverFailedBySweep(t *testing.T)
+ 	require.Equal(t, types.ExecutionStatusWaiting, cur.Status, "SweepExpired must not fail approved agent's abandoned releasing call")
  
-+type roundTripperFunc func(*http.Request) (*http.Response, error)
-+
-+func (f roundTripperFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
-+
- type linkRig struct {
--	t     *testing.T
--	store *storage.LocalStorage
--	hub   *nodelink.Hub
--	pipe  *nodelink.Pipe
--	srv   *httptest.Server
--	ws    string
-+	t         *testing.T
-+	store     *storage.LocalStorage
-+	hub       *nodelink.Hub
-+	pipe      *nodelink.Pipe
-+	srv       *httptest.Server
-+	ws        string
-+	delivered chan int
- }
+ 	// Recover must reclaim the expired releasing claim and run the call exactly once.
++	// Subscribe first: the global completion worker publishes the terminal event
++	// (through the package-level logger) after the status write, so waiting for
++	// the event joins that worker before this test returns and a later test
++	// swaps the logger.
++	eventsCh := events.GlobalExecutionEventBus.Subscribe("h3-abandoned-releasing")
++	defer events.GlobalExecutionEventBus.Unsubscribe("h3-abandoned-releasing")
+ 	mgr.Recover(ctx)
+ 	defer mgr.Stop()
  
- func newLinkRig(t *testing.T) *linkRig {
-@@ -56,7 +61,27 @@ func newLinkRig(t *testing.T) *linkRig {
- 		t.Skip("sqlite3 compiled without FTS5")
- 	}
+@@ -498,6 +504,15 @@ func TestH3_AbandonedReleasingClaim_ReclaimedAndNeverFailedBySweep(t *testing.T)
+ 		return c != nil && c.Status == types.ExecutionStatusSucceeded
+ 	}, 5*time.Second, 20*time.Millisecond)
+ 	require.Equal(t, int32(1), agentHits.Load(), "reclaimed call must run exactly once")
++	timeout := time.After(5 * time.Second)
++	for done := false; !done; {
++		select {
++		case ev := <-eventsCh:
++			done = ev.ExecutionID == resp.ExecutionID && ev.Status == string(types.ExecutionStatusSucceeded)
++		case <-timeout:
++			t.Fatalf("terminal event for %s was not published", resp.ExecutionID)
++		}
++	}
+ 
+ 	holdRow, err := store.GetPendingApprovalCall(ctx, resp.ExecutionID)
  	require.NoError(t, err)
--	r := &linkRig{t: t, store: ls}
-+	r := &linkRig{t: t, store: ls, delivered: make(chan int, 16)}
-+	oldCallbackClient := approvalCallbackClient
-+	approvalCallbackClient = func(callbackURL string) *http.Client {
-+		base := oldCallbackClient(callbackURL)
-+		baseTransport := base.Transport
-+		if baseTransport == nil {
-+			baseTransport = http.DefaultTransport
-+		}
-+		wrapped := *base
-+		wrapped.Transport = roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-+			resp, err := baseTransport.RoundTrip(req)
-+			if err == nil && resp != nil && resp.StatusCode < 400 {
-+				select {
-+				case r.delivered <- resp.StatusCode:
-+				default:
-+				}
-+			}
-+			return resp, err
-+		})
-+		return &wrapped
-+	}
- 	r.hub = &nodelink.Hub{Agents: ls, Sweep: 10 * time.Millisecond,
- 		Router: http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })}
- 	r.pipe = &nodelink.Pipe{Store: ls, Hub: r.hub, Retention: func() time.Duration { return time.Hour }}
-@@ -75,6 +100,7 @@ func newLinkRig(t *testing.T) *linkRig {
- 	}
- 	r.pipe.Start()
- 	t.Cleanup(func() {
-+		approvalCallbackClient = oldCallbackClient
- 		r.pipe.Stop()
- 		r.hub.Close()
- 		r.srv.Close()
-@@ -84,6 +110,16 @@ func newLinkRig(t *testing.T) *linkRig {
- 	return r
- }
- 
-+func (r *linkRig) waitCallbackDelivered() {
-+	r.t.Helper()
-+	select {
-+	case code := <-r.delivered:
-+		require.Less(r.t, code, 400)
-+	case <-time.After(5 * time.Second):
-+		r.t.Fatal("timed out waiting for approval callback ack to reach control plane")
-+	}
-+}
-+
- // running makes exec a running root execution of run, owned by owner.
- func (r *linkRig) running(run, exec, owner string) {
- 	ctx := context.Background()
-@@ -120,12 +156,14 @@ func (r *linkRig) do(method, path, owner string, body any) (int, map[string]any)
- }
- 
- type linkPeer struct {
--	t      *testing.T
--	conn   *websocket.Conn
--	wmu    sync.Mutex
--	frames chan nodelink.Frame
--	seq    atomic.Int64
--	serve  func(nodelink.DeliverBody) *nodelink.Ack
-+	t       *testing.T
-+	conn    *websocket.Conn
-+	wmu     sync.Mutex
-+	frames  chan nodelink.Frame
-+	done    chan struct{}
-+	closing atomic.Bool
-+	seq     atomic.Int64
-+	serve   func(nodelink.DeliverBody) *nodelink.Ack
- }
- 
- func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack, instances ...string) *linkPeer {
-@@ -136,8 +174,12 @@ func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.Delive
- 	}
- 	conn, _, err := websocket.DefaultDialer.Dial(r.ws+node+"/link", headers)
- 	require.NoError(r.t, err)
--	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), serve: serve}
--	r.t.Cleanup(func() { _ = conn.Close() })
-+	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), done: make(chan struct{}), serve: serve}
-+	r.t.Cleanup(func() {
-+		p.closing.Store(true)
-+		_ = conn.Close()
-+		<-p.done
-+	})
- 	go p.read()
- 	p.next(nodelink.TWelcome, nil)
- 	instance := node
-@@ -150,6 +192,7 @@ func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.Delive
- }
- 
- func (p *linkPeer) read() {
-+	defer close(p.done)
- 	defer close(p.frames)
- 	for {
- 		_, raw, err := p.conn.ReadMessage()
-@@ -164,20 +207,31 @@ func (p *linkPeer) read() {
- 			var d nodelink.DeliverBody
- 			_ = json.Unmarshal(f.Body, &d)
- 			if ack := p.serve(d); ack != nil {
--				p.send(nodelink.Frame{T: nodelink.TAck, ID: f.ID, Exec: f.Exec}, ack)
-+				if err := p.write(nodelink.Frame{T: nodelink.TAck, ID: f.ID, Exec: f.Exec}, ack); err != nil {
-+					if !p.closing.Load() {
-+						p.t.Errorf("send ack frame: %v", err)
-+					}
-+					return
-+				}
+```
+
+**File**: `control-plane/internal/handlers/did_handlers.go` (modified, +30/-17)
+```diff
+@@ -431,21 +431,21 @@ func (h *DIDHandlers) CreateExecutionVC(c *gin.Context) {
+ 			// response matching the SDK shape without persisting the body.
+ 			if !types.IsTerminalExecutionStatus(execRec.Status) {
+ 				if _, aware := h.vcService.(interface{ IsExecutionVCEnabled() bool }); !aware {
+-					c.JSON(http.StatusOK, gin.H{
+-						"vc_id":        "",
+-						"execution_id": execRec.ExecutionID,
+-						"workflow_id":  execRec.RunID,
+-						"session_id":   sessionID,
+-						"issuer_did":   "",
+-						"target_did":   "",
+-						"caller_did":   recordedCaller,
+-						"vc_document":  json.RawMessage(`{}`),
+-						"signature":    "",
+-						"input_hash":   "",
+-						"output_hash":  "",
+-						"status":       types.NormalizeExecutionStatus(execRec.Status),
+-						"created_at":   time.Now().UTC().Format(time.RFC3339),
+-					})
++					c.JSON(http.StatusOK, executionVCResponse(&types.ExecutionVC{
++						VCID:        "",
++						ExecutionID: execRec.ExecutionID,
++						WorkflowID:  execRec.RunID,
++						SessionID:   sessionID,
++						IssuerDID:   "",
++						TargetDID:   "",
++						CallerDID:   recordedCaller,
++						VCDocument:  json.RawMessage(`{}`),
++						Signature:   "",
++						Status:      types.NormalizeExecutionStatus(execRec.Status),
++						CreatedAt:   time.Now().UTC(),
++						Pending:     true,
++						IssuedBy:    "control_plane",
++					}))
+ 					return
+ 				}
  			}
- 			continue
- 		}
- 		p.frames <- f
+@@ -505,7 +505,15 @@ func (h *DIDHandlers) CreateExecutionVC(c *gin.Context) {
  	}
- }
  
--func (p *linkPeer) send(f nodelink.Frame, body any) {
-+func (p *linkPeer) write(f nodelink.Frame, body any) error {
- 	raw, err := nodelink.Encode(f, body)
--	require.NoError(p.t, err)
-+	if err != nil {
-+		return err
+ 	// Return the VC data
+-	c.JSON(http.StatusOK, gin.H{
++	c.JSON(http.StatusOK, executionVCResponse(executionVC))
++}
++
++// executionVCResponse is the SDK-facing shape of POST /api/v1/execution/vc.
++// A run that has not ended carries "pending": true and "issued_by":
++// "control_plane" on top of the existing keys; a receipt that was signed and
++// persisted carries neither marker.
++func executionVCResponse(executionVC *types.ExecutionVC) gin.H {
++	resp := gin.H{
+ 		"vc_id":        executionVC.VCID,
+ 		"execution_id": executionVC.ExecutionID,
+ 		"workflow_id":  executionVC.WorkflowID,
+@@ -519,7 +527,12 @@ func (h *DIDHandlers) CreateExecutionVC(c *gin.Context) {
+ 		"output_hash":  executionVC.OutputHash,
+ 		"status":       executionVC.Status,
+ 		"created_at":   executionVC.CreatedAt.Format(time.RFC3339),
+-	})
 +	}
- 	p.wmu.Lock()
- 	defer p.wmu.Unlock()
--	require.NoError(p.t, p.conn.WriteMessage(websocket.TextMessage, raw))
-+	return p.conn.WriteMessage(websocket.TextMessage, raw)
-+}
-+
-+func (p *linkPeer) send(f nodelink.Frame, body any) {
-+	require.NoError(p.t, p.write(f, body))
- }
- 
- // next is the 
-```
-
-**File**: `control-plane/internal/handlers/coverage_additional_test.go` (modified, +18/-4)
-```diff
-@@ -203,6 +203,24 @@ func (s *nodeRESTStorageStub) UpdateAgentHeartbeat(ctx context.Context, id, vers
- 	return nil
- }
- 
-+func (s *nodeRESTStorageStub) heartbeatCount() int {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	return len(s.heartbeats)
-+}
-+
-+func (s *nodeRESTStorageStub) lastHeartbeatSnapshot() (string, string) {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	return s.lastHeartbeatID, s.lastVersion
-+}
-+
-+func (s *nodeRESTStorageStub) healthUpdateSnapshot() []types.HealthStatus {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	return append([]types.HealthStatus(nil), s.healthUpdates...)
-+}
-+
- func (s *nodeRESTStorageStub) UpdateAgentHealth(ctx context.Context, id string, status types.HealthStatus) error {
- 	s.mu.Lock()
- 	defer s.mu.Unlock()
-@@ -300,7 +318,6 @@ func newExecution(executionID, runID, agentID, reasonerID, status string, starte
- 
- func TestRespondErrorHelpers(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	tests := []struct {
- 		name       string
-@@ -385,7 +402,6 @@ func TestConcurrencyLimiterInitializationAndPreconditions(t *testing.T) {
- 
- func TestGetEventHistoryHandler_SuccessAndFailure(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	since := time.Now().UTC().Add(-time.Hour).Truncate(time.Second)
- 	successStub := &eventHistoryStub{
-@@ -426,7 +442,6 @@ func TestGetEventHistoryHandler_SuccessAndFailure(t *testing.T) {
- 
- func TestCleanupWorkflowHandler_MapsErrorsAndSupportsBodyOverride(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	tests := []struct {
- 		name         string
-@@ -704,7 +719,6 @@ func TestNodeRESTHandlers_SuccessPaths(t *testing.T) {
- 
- func TestVerifyAuditBundleAndDIDRoutes(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	t.Run("empty and oversized audit bodies", func(t *testing.T) {
- 		router := gin.New()
-```
-
-**File**: `control-plane/internal/handlers/coverage_handlers_90_additional_test.go` (modified, +6/-4)
-```diff
-@@ -734,8 +734,9 @@ func TestDiscoveryAndNodeHandlers_AdditionalCoverage(t *testing.T) {
- 		router.ServeHTTP(rec, req)
- 
- 		require.Equal(t, http.StatusOK, rec.Code)
--		require.Eventually(t, func() bool { return len(versionStore.heartbeats) == 1 }, 5*time.Second, 50*time.Millisecond)
--		assert.Equal(t, "v2", versionStore.lastVersion)
-+		require.Eventually(t, func() bool { return versionStore.heartbeatCount() == 1 }, 5*time.Second, 50*time.Millisecond)
-+		_, gotVersion := versionStore.lastHeartbeatSnapshot()
-+		assert.Equal(t, "v2", gotVersion)
- 		require.NotNil(t, versionStore.updatedLifecycle)
- 		assert.Equal(t, types.AgentStatusReady, *versionStore.updatedLifecycle)
- 
-@@ -747,7 +748,8 @@ func TestDiscoveryAndNodeHandlers_AdditionalCoverage(t *testing.T) {
- 		}
- 
- 		processHeartbeatAsync(errStore, nil, "node-error", "v1", &CachedNodeData{LastDBUpdate: time.Now().UTC()})
--		// Assert that the async goroutine does not record a heartbeat on error.
--		require.Never(t, func() bool { return len(errStore.heartbeats) > 0 }, 200*time.Millisecond, 10*time.Millisecond)
-+		// Wait for the async goroutine to finish and assert it did not record a heartbeat on error.
-+		heartbeatAsyncWG.Wait()
-+		require.Zero(t, errStore.heartbeatCount())
- 	})
- }
-```
-
-**File**: `control-plane/internal/handlers/coverage_handlers_92_target_test.go` (modified, +0/-7)
-```diff
-@@ -371,7 +371,6 @@ func TestLookupWorkflowIssuerDID(t *testing.T) {
- 
- func TestIsLightweightRequestQueryVariants(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	tests := []struct {
- 		target string
-@@ -435,7 +434,6 @@ func TestDiscoveryLoggingIncludesOptionalRequestID(t *testing.T) {
- 
- func TestNodeRESTHandlersAdditionalBranches(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	t.Run("status lease respects pending approval", func(t *testing.T) {
- 		store := &nodeRESTStorageStub{
-@@ -531,7 +529,6 @@ func TestNodeRESTHandlersAdditionalBranches(t *testing.T) {
- 
- func TestCancelExecutionHandlerAdditionalErrorPaths(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	t.Run("invalid json returns bad request", func(t *testing.T) {
- 		router := gin.New()
-@@ -595,7 +592,6 @@ func TestCancelExecutionHandlerAdditionalErrorPaths(t *testing.T) {
- 
- func TestCleanupWorkflowHandlerAdditionalBranches(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	t.Run("missing workflow id is rejected", func(t *testing.T) {
- 		store := &cleanupStorageStub{}
-@@ -632,7 +628,6 @@ func TestCleanupWorkflowHandlerAdditionalBranches(t *testing.T) {
- 
- func TestWorkflowExecutionEventHandlerAdditionalBranches(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	t.Run("invalid payload returns 400", func(t *testing.T) {
- 		router := gin.New()
-@@ -734,7 +729,6 @@ func TestWorkflowExecutionEventHandlerAdditionalBranches(t *testing.T) {
- 
- func TestWorkflowDAGAdditionalBranches(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	t.Run("dag error and not found", func(t *testing.T) {
- 		errStore := &workflowDAGStorageStub{queryErr: errors.New("query failed")}
-@@ -848,7 +842,6 @@ func TestCheckLLMEndpointHealthAdditionalBranches(t *testing.T) {
- 
- func TestNodeHandlerAdditionalErrorBranches(t *testing.T) {
- 	t.Parallel()
--	gin.SetMode(gin.TestMode)
- 
- 	t.Run("list nodes surfaces storage error", func(t *testing.T) {
- 		store := &nodeRESTStorageStub{listAgentsErr: errors.New("list failed")}
-```
-
-**File**: `control-plane/internal/handlers/coverage_low_branches_test.go` (modified, +31/-9)
-```diff
-@@ -46,7 +46,17 @@ func (s *hierarchyErrorStore) GetWorkflowExecution(ctx context.Context, executio
- 	return s.testExecutionStorage.GetWorkflowExecution(ctx, executionID)
- }
- 
-+func cloneAgentNode(agent *types.AgentNode) *types.AgentNode {
-+	if agent == nil {
-+		return nil
++	if executionVC.Pending {
++		resp["pending"] = true
++		resp["issued_by"] = executionVC.IssuedBy
 +	}
-+	cp := *agent
-+	return &cp
-+}
-+
- func (s *statusManagerStorageStub) UpdateAgentHealth(ctx context.Context, id string, status types.HealthStatus) error {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
- 	s.healthUpdates = append(s.healthUpdates, status)
- 	if s.agent != nil && s.agent.ID == id {
- 		s.agent.HealthStatus = status
-@@ -59,7 +69,14 @@ func (s *statusManagerStorageStub) UpdateAgentHealth(ctx context.Context, id str
- 	return nil
++	return resp
  }
  
-+func (s *statusManagerStorageStub) healthUpdateSnapshot() []types.HealthStatus {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	return append([]types.HealthStatus(nil), s.healthUpdates...)
-+}
-+
- func (s *statusManagerStorageStub) UpdateAgentHeartbeat(ctx context.Context, id, version string, ts time.Time) error {
-+	s.mu.Lock()
- 	if s.agent != nil && s.agent.ID == id {
- 		s.agent.LastHeartbeat = ts
- 	}
-@@ -68,16 +85,19 @@ func (s *statusManagerStorageStub) UpdateAgentHeartbeat(ctx context.Context, id,
- 			agent.LastHeartbeat = ts
- 		}
- 	}
-+	s.mu.Unlock()
- 	return s.nodeRESTStorageStub.UpdateAgentHeartbeat(ctx, id, version, ts)
- }
- 
- func (s *statusManagerStorageStub) GetAgent(ctx context.Context, id string) (*types.AgentNode, error) {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
- 	if s.nodeRESTStorageStub.agent != nil && s.nodeRESTStorageStub.agent.ID == id {
--		return s.nodeRESTStorageStub.agent, nil
-+		return cloneAgentNode(s.nodeRESTStorageStub.agent), nil
- 	}
- 	for _, agent := range s.nodeRESTStorageStub.listAgents {
- 		if agent != nil && agent.ID == id {
--			return agent, nil
-+			return cloneAgentNode(agent), nil
- 		}
- 	}
- 	return nil, nil
-@@ -684,9 +704,10 @@ func TestHeartbeatHandler_AdditionalCoverage(t *testing.T) {
- 		router.ServeHTTP(rec, req)
- 
- 		require.Equal(t, http.StatusOK, rec.Code)
--		require.Eventually(t, func() bool { return len(store.heartbeats) == 1 }, 5*time.Second, 50*time.Millisecond)
--		assert.Equal(t, "node-1", store.lastHeartbeatID)
--		assert.Equal(t, "v1", store.lastVersion)
-+		require.Eventually(t, func() bool { return store.heartbeatCount() == 1 }, 5*time.Second, 50*time.Millisecond)
-+		lastID, lastVersion := store.lastHeartbeatSnapshot()
-+		assert.Equal(t, "node-1", lastID)
-+		assert.Equal(t, "v1", lastVersion)
- 		require.NotNil(t, store.updatedLifecycle)
- 		assert.Equal(t, types.AgentStatusReady, *store.updatedLifecycle)
- 	})
-@@ -721,7 +742,7 @@ func TestHeartbeatHandler_AdditionalCoverage(t *testing.T) {
- 		router.ServeHTTP(rec, req)
- 
- 		require.Equal(t, http.StatusOK, rec.Code)
--		assert.NotEmpty(t, store.healthUpdates)
-+		assert.NotEmpty(t, store.healthUpdateSnapshot())
- 	})
- 
- 	t.Run("returns not found when node cannot be loaded for db update", func(t *testing.T) {
-@@ -749,8 +770,9 @@ func TestProcessHeartbeatAsync_UsesVersionFallback(t *testing.T) {
- 
- 	processHeartbeatAsync(store, nil, "node-async", "", &CachedNodeData{LastDBUpdate: time.Now().UTC()})
- 
--	require.Eventually(t, func() bool { return len(store.heartbeats) == 1 }, 5*time.Second, 50*time.Millisecond)
--	assert.Equal(t, "node-async", store.lastHeartbeatID)
-+	require.Eventually(t, func() bool { return store.heartbeatCount() == 1 }, 5*time.Second, 50*time.Millisecond)
-+	lastID, _ := store.lastHeartbeatSnapshot()
-+	assert.Equal(t, "node-async", lastID)
- }
- 
- func TestNodeStatusHandlers_WithStatusManager(t *testing.T) {
-@@ -801,7 +823,7 @@ func TestNodeStatusHandlers_WithStatusManager(t *testing.T) {
- 		router.ServeHTTP(rec, req)
- 
- 		require.Equal(t, http.StatusOK, rec.Code)
--		assert.NotEmpty(t, store.healthUpdates)
-+		assert.NotEmpty(t, store.healthUpdateSnapshot())
- 	})
- 
- 	t.Run("bulk node status succeeds", func(t *testing.T) {
+ // ExportVCs handles VC export requests for external verification.
 ```
 
-**File**: `control-plane/internal/handlers/coverage_raise_88_test.go` (modified, +3/-2)
+**File**: `control-plane/internal/handlers/execution_receipt_PendingReceipt_response_test.go` (added, +168/-0)
 ```diff
-@@ -692,8 +692,9 @@ func TestNodeHelpers_AdditionalCoverage(t *testing.T) {
- 		}
- 		processHeartbeatAsync(store, nil, "node-1", "v1", &CachedNodeData{LastDBUpdate: time.Now().UTC()})
- 
--		// Assert that the async goroutine does not record a heartbeat when version lookup fails.
--		require.Never(t, func() bool { return len(store.heartbeats) > 0 }, 200*time.Millisecond, 10*time.Millisecond)
-+		// Wait for the async goroutine to finish and assert it did not record a heartbeat when version lookup fails.
-+		heartbeatAsyncWG.Wait()
-+		require.Zero(t, store.heartbeatCount())
- 	})
- 
- 	t.Run("status handlers exercise error branches", func(t *testing.T) {
-```
-
-**File**: `control-plane/internal/handlers/execute.go` (modified, +1/-0)
-```diff
-@@ -166,6 +166,7 @@ type asyncExecutionJob struct {
- }
- 
- type asyncWorkerPool struct {
-+	workerCount   int
- 	queue         chan asyncExecutionJob
- 	reservations  chan struct{}
- 	workerCtx     context.Context
-```
-
-**File**: `control-plane/internal/handlers/execute_async_test.go` (modified, +6/-0)
-```diff
-@@ -29,6 +29,11 @@ func useAsyncPoolForTest(t *testing.T, pool *asyncWorkerPool) {
- 	asyncPoolOnce = sync.Once{}
- 	asyncPoolOnce.Do(func() {})
- 	t.Cleanup(func() {
-+		if pool != nil && pool.workerCount > 0 {
-+			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-+			defer cancel()
-+			pool.Stop(ctx)
-+		}
- 		asyncPool = oldPool
- 		asyncPoolOnce = sync.Once{}
- 		if oldPool != nil {
-@@ -1133,6 +1138,7 @@ func TestAsyncWorkerPoolStopDoesNotStartQueuedJobsAfterReturn(t *testing.T) {
- 
- func TestExecuteAsyncHandler_WithWebhook(t *testing.T) {
- 	gin.SetMode(gin.TestMode)
-+	withTestAsyncPool(t)
- 
- 	var requestCount int32
- 	agentServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-```
-
----
-
-### Incident Patch 2: `57825313` (2026-12-16)
-**Commit Message**: fix(sdk/python): send the instance id header and re-register once after a heartbeat 409 (#1309)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/node-instances.md` (modified, +7/-5)
-```diff
-@@ -53,13 +53,15 @@ multi-control-plane link routing are outside this implementation.
- 
- The registration orphan-reap switch (`AGENTFIELD_AGENT_ORPHAN_REAP_ENABLED`, YAML
- `agentfield.node_health.agent_orphan_reap_enabled`) still applies to nodes that
--do not join an instance pool: SDKs that send `instance_id` in the body only
--(Python, TypeScript). For them, re-registering with a new `instance_id` fails the
-+omit the instance header, including older Python SDKs that send `instance_id`
-+in the body only. For them, re-registering with a new `instance_id` fails the
- old process's in-flight executions after `AGENTFIELD_AGENT_DRAIN_GRACE` (YAML
- `agentfield.node_health.agent_drain_grace`), which also controls the logical-node
--offline/restart admission wait. Pooled instances (they send `X-Agent-Instance-ID`
--equal to `instance_id`, as the Go SDK does) never use either: registering a
--sibling does not start a reap, and confirmed instance loss is always terminalized
-+offline/restart admission wait.
-+
-+The Go and Python SDKs opt into pooling by sending `X-Agent-Instance-ID` equal
-+to the body’s `instance_id` on registration, heartbeat, status and shutdown.
-+Registering a sibling does not start a reap, and confirmed instance loss is always terminalized
- through the instance lease and link. A new boot also supersedes an old boot that
- is not alive (lease expired or link gone), so a hard-killed process never locks out
- its replacement; the version and capability contract is enforced only between boots
-```
-
-**File**: `sdk/python/agentfield/agent.py` (modified, +37/-10)
-```diff
-@@ -30,7 +30,7 @@
- )
- from agentfield.agent_ai import AgentAI
- from agentfield.agent_cli import AgentCLI
--from agentfield.agent_field_handler import AgentFieldHandler
-+from agentfield.agent_field_handler import AgentFieldHandler, report_instance_offline
- from agentfield.agent_registry import clear_current_agent, set_current_agent
- from agentfield.agent_server import AgentServer
- from agentfield.agent_workflow import AgentWorkflow
-@@ -840,20 +840,38 @@ def __init__(
- 
-         super().__init__(**kwargs)
- 
-+        base_lifespan = self.router.lifespan_context
-+
-+        @asynccontextmanager
-+        async def _agent_lifespan(app: FastAPI):
-+            async with base_lifespan(app) as state:
-+                try:
-+                    yield state
-+                finally:
-+                    if not getattr(self, "_server_lifespan_active", False):
-+                        was_reported = getattr(self, "_offline_reported", False)
-+                        await report_instance_offline(self)
-+                        if not was_reported and getattr(
-+                            self, "_offline_reported", False
-+                        ):
-+                            client = getattr(self, "client", None)
-+                            if client is not None and hasattr(client, "aclose"):
-+                                try:
-+                                    await client.aclose()
-+                                except Exception:
-+                                    pass
-+
-+        self.router.lifespan_context = _agent_lifespan
-+
-         self.node_id = node_id
-         self.agentfield_server = agentfield_server
-         self.version = version
-         self.description = description
-         self.agent_tags = tags or []
-         self.author = author
- 
--        # Per-process identifier sent in registration and heartbeats. The control
--        # plane uses a change in this value across re-registrations to detect a
--        # mid-flight redeploy and fail every in-flight execution that was
--        # awaiting a result inside the previous OS process. A fresh UUID per
--        # __init__ is exactly what we want — every Python process gets a unique
--        # one, and a re-import in the same process keeps the same one (since the
--        # same Agent instance is being used).
-+        # Keep this identity across reconnects. Setting it to "" before
-+        # serving opts out of instance pooling for legacy control planes.
-         import uuid as _uuid
-         self.agent_instance_id = _uuid.uuid4().hex
- 
-@@ -3006,6 +3024,10 @@ async def _post_execution_status(
-             return
- 
-         safe_payload = jsonable_encoder(payload)
-+        headers = {"Content-Type": "application/json"}
-+        if self.agent_instance_id:
-+            safe_payload["instance_id"] = self.agent_instance_id
-+            headers["X-Agent-Instance-ID"] = self.agent_instance_id
-         shutting_down = getattr(self, "_shutdown_cancelling", False)
-         attempts = 1 if shutting_down else max_retries
-         # Match the Go SDK: 30s per attempt, five attempts, backoff of
-@@ -3019,7 +3041,7 @@ async def _post_execution_status(
-                     "POST",
-                     callback_url,
-                     json=safe_payload,
--                    headers={"Content-Type": "application/json"},
-+                    headers=headers,
-                     timeout=request_timeout,
-                 )
-                 if 200 <= response.status_code < 300:
-@@ -5022,6 +5044,9 @@ async def _cleanup_async_resources(self) -> None:
-             if self.dev_mode:
-                 log_error(f"Error while shutdown notification dispatcher: {e}")
- 
-+        if getattr(self, "_shutdown_requested", False):
-+            await report_instance_offline(self)
-+
-         if getattr(self, "client", None) is not None:
-             try:
-                 await self.client.aclose()
-@@ -5552,7 +5577,9 @@ async def stop(self) -> None:
-                 and hasattr(self, "client")
-                 and self.client
-             ):
--                success = await self.client.notify_graceful_shutdown(self.node_id)
-+                success = await self.client.notify_graceful_shutdown(
-+                    self.node_id, instance_id=self.agent_instance_id
-+                )
-                 if self.dev_mode:
-                     from agentfield.logger import log_info
- 
-```
-
-**File**: `sdk/python/agentfield/agent_field_handler.py` (modified, +133/-20)
-```diff
-@@ -1,11 +1,15 @@
- import asyncio
- import os
-+import random
- import signal
- import threading
- from datetime import datetime
-+from time import monotonic
-+from typing import Optional
- 
- import requests
- from agentfield.types import AgentStatus, HeartbeatData
-+from agentfield.connection_manager import register_current_agent
- from agentfield.logger import (
-     log_heartbeat,
-     log_debug,
-@@ -17,6 +21,37 @@
- )
- 
- 
-+async def report_instance_offline(agent) -> None:
-+    """Retire this boot after draining, without trying to register it again."""
-+    instance_id = getattr(agent, "agent_instance_id", "")
-+    if not instance_id or not getattr(agent, "agentfield_connected", False):
-+        return
-+    if getattr(agent, "_offline_reported", False):
-+        return
-+    agent._offline_reported = True
-+    # A late ready heartbeat must not race the terminal update.
-+    handler = getattr(agent, "agentfield_handler", None)
-+    pending = getattr(handler, "_heartbeat_inflight", None)
-+    if isinstance(pending, asyncio.Task) and not pending.done():
-+        pending.cancel()
-+        await asyncio.gather(pending, return_exceptions=True)
-+    data = HeartbeatData(
-+        status=AgentStatus.OFFLINE,
-+        timestamp=datetime.now().isoformat(),
-+        version=agent.version,
-+        instance_id=instance_id,
-+    )
-+    try:
-+        sent = await asyncio.wait_for(
-+            agent.client.send_enhanced_heartbeat(agent.node_id, data, on_conflict=None),
-+            timeout=5.0,
-+        )
-+        if not sent:
-+            log_warn("Could not report the instance offline during shutdown")
-+    except Exception as exc:
-+        log_warn(f"Failed to report instance offline: {type(exc).__name__}")
-+
-+
- class AgentFieldHandler:
-     """
-     AgentField Server Communication handler for Agent class.
-@@ -37,6 +72,10 @@ def __init__(self, agent_instance):
-             agent_instance: The Agent instance this handler belongs to
-         """
-         self.agent = agent_instance
-+        self._heartbeat_inflight: Optional[asyncio.Task[bool]] = None
-+        self._reregister_not_before = 0.0
-+        self._retry_delay = 2.0
-+        self.registration_stopped = False
- 
-     async def register_with_agentfield_server(self, port: int):
-         """Register this agent node with AgentField server"""
-@@ -154,6 +193,7 @@ async def register_with_agentfield_server(self, port: int):
-                         f"Registered node '{self.agent.node_id}' with AgentField server"
-                     )
-                 self.agent.agentfield_connected = True
-+                self.agent._current_status = AgentStatus.READY
- 
-                 # Attempt DID registration after successful AgentField registration
-                 if self.agent.did_manager:
-@@ -162,7 +202,14 @@ async def register_with_agentfield_server(self, port: int):
-                         log_warn(
-                             "DID registration failed, continuing without DID functionality"
-                         )
-+
-+                # Pooled registrations join with Ready=false on the control plane;
-+                # send an initial ready heartbeat now so immediate calls succeed.
-+                if getattr(self.agent, "agent_instance_id", ""):
-+                    await self.send_enhanced_heartbeat()
-             else:
-+                if payload:
-+                    self.stop_on_terminal_conflict(payload.get("error", ""))
-                 log_error("Registration failed")
-                 self.agent.agentfield_connected = False
- 
-@@ -230,6 +277,13 @@ def send_heartbeat(self):
-             return  # Skip heartbeat if not connected to AgentField
- 
-         try:
-+            if getattr(self.agent, "agent_instance_id", ""):
-+                if self.registration_stopped or self.agent._shutdown_requested:
-+                    return
-+                self.agent.client.send_enhanced_heartbeat_sync(
-+                    self.agent.node_id, self._heartbeat_data()
-+                )
-+                return
-             headers = {"Content-Type": "application/json"}
-             if self.agent.api_key:
-                 headers["X-API-Key"] = self.agent.api_key
-@@ -284,37 +338,94 @@ def stop_heartbeat(self):
-             self.agent._heartbeat_stop_event.set()
-             self.agent._heartbeat_thread.join(timeout=5)
- 
--    async def send_enhanced_heartbeat(self) -> bool:
--        """
--        Send enhanced heartbeat with current status information.
-+    def _heartbeat_data(self) -> HeartbeatData:
-+        return HeartbeatData(
-+            status=self.agent._current_status,
-+            timestamp=datetime.now().isoformat(),
-+            version=getattr(self.agent, "version", "") or "",
-+            instance_id=getattr(self.agent, "agent_instance_id", "") or "",
-+        )
- 
--        Returns:
--            True if heartbeat was successful, False otherwise
--        """
--        if not self.agent.agentfield_connected:
-+    @property
-+    def recovery_pending(self) -> bool:
-+        return self._re
-```
-
-**File**: `sdk/python/agentfield/agent_server.py` (modified, +40/-32)
-```diff
-@@ -8,6 +8,7 @@
- from typing import Optional
- 
- import uvicorn
-+from agentfield.agent_field_handler import report_instance_offline
- from agentfield.agent_utils import AgentUtils
- from agentfield.async_config import _env_flag_default_off
- from agentfield.logger import log_debug, log_error, log_info, log_success, log_warn
-@@ -227,6 +228,7 @@ async def shutdown_agent(request: Request):
-                     try:
-                         success = self.agent.client.notify_graceful_shutdown_sync(
-                             self.agent.node_id,
-+                            instance_id=getattr(self.agent, "agent_instance_id", ""),
-                             reason="http",
-                             timeout_seconds=timeout_seconds,
-                         )
-@@ -497,6 +499,7 @@ async def _graceful_shutdown(self, timeout_seconds: int = 30):
-             if self.agent.dev_mode:
-                 log_success("Graceful shutdown completed")
- 
-+            await report_instance_offline(self.agent)
-             # Exit the process
-             os._exit(0)
- 
-@@ -553,6 +556,7 @@ def _begin_signal_shutdown(self, signum: int) -> None:
-             self._shutdown_notification_task = loop.create_task(
-                 self.agent.client.notify_graceful_shutdown(
-                     self.agent.node_id,
-+                    instance_id=getattr(self.agent, "agent_instance_id", ""),
-                     reason="signal",
-                     timeout_seconds=self._shutdown_timeout,
-                 )
-@@ -885,28 +889,32 @@ def serve(
- 
-         @asynccontextmanager
-         async def internal_lifespan(app: FastAPI):
--            # Add startup event handler for resilient lifecycle
--            await startup_resilient_lifecycle()
--            loop = asyncio.get_running_loop()
--            installed_signals = []
--            if hasattr(loop, "add_signal_handler"):
--                for shutdown_signal in (signal.SIGTERM, signal.SIGINT):
--                    try:
--                        loop.add_signal_handler(
--                            shutdown_signal,
--                            self._begin_signal_shutdown,
--                            shutdown_signal,
--                        )
--                        installed_signals.append(shutdown_signal)
--                    except (NotImplementedError, RuntimeError):
--                        pass
-+            self.agent._server_lifespan_active = True
-             try:
--                yield
-+                # Add startup event handler for resilient lifecycle
-+                await startup_resilient_lifecycle()
-+                loop = asyncio.get_running_loop()
-+                installed_signals = []
-+                if hasattr(loop, "add_signal_handler"):
-+                    for shutdown_signal in (signal.SIGTERM, signal.SIGINT):
-+                        try:
-+                            loop.add_signal_handler(
-+                                shutdown_signal,
-+                                self._begin_signal_shutdown,
-+                                shutdown_signal,
-+                            )
-+                            installed_signals.append(shutdown_signal)
-+                        except (NotImplementedError, RuntimeError):
-+                            pass
-+                try:
-+                    yield
-+                finally:
-+                    # Add shutdown event handler for cleanup
-+                    await shutdown_cleanup()
-+                    for shutdown_signal in installed_signals:
-+                        loop.remove_signal_handler(shutdown_signal)
-             finally:
--                # Add shutdown event handler for cleanup
--                await shutdown_cleanup()
--                for shutdown_signal in installed_signals:
--                    loop.remove_signal_handler(shutdown_signal)
-+                self.agent._server_lifespan_active = False
- 
-         existing_lifespan = self.agent.router.lifespan_context
- 
-@@ -943,17 +951,7 @@ def on_connected():
-                     log_info(
-                         "Connected to AgentField server - full functionality available"
-                     )
--                # Kick a heartbeat immediately so the control plane renews the lease
--                try:
--                    self._track_task(
--                        asyncio.create_task(
--                            self.agent.agentfield_handler.send_enhanced_heartbeat()
--                        )
--                    )
--                except RuntimeError:
--                    # Event loop not running; the heartbeat worker will recover shortly
--                    pass
--                # Start enhanced heartbeat when connected
-+                # The loop sends its first heartbeat before sleeping.
-                 if (
-                     not hasattr(self.agent, "_heartbeat_task")
-                     or self.agent._heartbeat_task.done()
-@@ -994,6 +992,14 @@ def on_disconnected():
-                         log_error(f"Memory event client connection failed: {e
-```
-
-**File**: `sdk/python/agentfield/client.py` (modified, +32/-25)
-```diff
-@@ -7,7 +7,7 @@
- import time
- import weakref
- from dataclasses import dataclass
--from typing import Any, Dict, List, Optional, Tuple, TYPE_CHECKING, Union
-+from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple, TYPE_CHECKING, Union
- 
- import requests
- 
-@@ -265,6 +265,12 @@ def _get_auth_headers(self) -> Dict[str, str]:
-             return {}
-         return {"X-API-Key": self.api_key}
- 
-+    def _lifecycle_headers(self, instance_id: Optional[str]) -> Dict[str, str]:
-+        headers = {"Content-Type": "application/json", **self._get_auth_headers()}
-+        if instance_id:
-+            headers["X-Agent-Instance-ID"] = instance_id
-+        return headers
-+
-     def set_did_credentials(self, did: str, private_key_jwk: str) -> bool:
-         """
-         Set DID authentication credentials for agent-to-agent calls.
-@@ -727,7 +733,7 @@ def register_node(self, node_data: Dict[str, Any]) -> Dict[str, Any]:
-             response = requests.post(
-                 f"{self.api_base}/nodes/register",
-                 json=node_data,
--                headers=self._get_auth_headers(),
-+                headers=self._lifecycle_headers(node_data.get("instance_id")),
-             )
-             response.raise_for_status()
-             return response.json()
-@@ -796,10 +802,7 @@ async def register_agent(
-                 "reasoners": reasoners,
-                 "skills": skills,
-                 "proposed_tags": agent_tags,
--                # instance_id distinguishes this OS process from any prior one.
--                # Empty string is the back-compat sentinel; the control plane
--                # treats empty as "no orphan-reap on this re-registration".
--                "instance_id": instance_id or "",
-+                **({"instance_id": instance_id} if instance_id else {}),
-                 "communication_config": {
-                     "protocols": ["http"],
-                     "websocket_endpoint": "",
-@@ -837,7 +840,7 @@ async def register_agent(
-                 "POST",
-                 f"{self.api_base}/nodes/register",
-                 json=registration_data,
--                headers=self._get_auth_headers(),
-+                headers=self._lifecycle_headers(instance_id),
-                 timeout=30.0,
-             )
-             payload: Optional[Dict[str, Any]] = None
-@@ -1304,28 +1307,33 @@ def _next_poll_interval(self, current: float) -> float:
-         return max(0.05, min(current * jitter, self.async_config.max_poll_interval))
- 
-     async def send_enhanced_heartbeat(
--        self, node_id: str, heartbeat_data: HeartbeatData
-+        self,
-+        node_id: str,
-+        heartbeat_data: HeartbeatData,
-+        *,
-+        on_conflict: Optional[Callable[[str], Awaitable[bool]]] = None,
-     ) -> bool:
-         """
-         Send enhanced heartbeat with status information to AgentField server.
- 
-         Args:
-             node_id: The agent node ID
-             heartbeat_data: Enhanced heartbeat data with status info
-+            on_conflict: Handle a pooled heartbeat conflict and return the recovery result.
- 
-         Returns:
-             True if heartbeat was successful, False otherwise
-         """
-         try:
--            headers = {"Content-Type": "application/json"}
--            headers.update(self._get_auth_headers())
-             response = await self._async_request(
-                 "POST",
-                 f"{self.api_base}/nodes/{node_id}/heartbeat",
-                 json=heartbeat_data.to_dict(),
--                headers=headers,
-+                headers=self._lifecycle_headers(heartbeat_data.instance_id),
-                 timeout=5.0,
-             )
-+            if on_conflict and heartbeat_data.instance_id and response.status_code == 409:
-+                return await on_conflict(response.json().get("error", ""))
-             response.raise_for_status()
-             return True
-         except Exception:
-@@ -1345,12 +1353,10 @@ def send_enhanced_heartbeat_sync(
-             True if heartbeat was successful, False otherwise
-         """
-         try:
--            headers = {"Content-Type": "application/json"}
--            headers.update(self._get_auth_headers())
-             response = requests.post(
-                 f"{self.api_base}/nodes/{node_id}/heartbeat",
-                 json=heartbeat_data.to_dict(),
--                headers=headers,
-+                headers=self._lifecycle_headers(heartbeat_data.instance_id),
-                 timeout=5.0,
-             )
-             response.raise_for_status()
-@@ -1362,6 +1368,7 @@ async def notify_graceful_shutdown(
-         self,
-         node_id: str,
-         *,
-+        instance_id: Optional[str] = None,
-         reason: Optional[str] = None,
-         timeout_seconds: Optional[float] = None,
-     ) -> bool:
-@@ -1375,9 +1382,9 @@ async def notify_graceful_shutdown(
-             True if notification was successful, False otherwise
-         """
-         try:
--            headers = {"Content-Type": "application/json"}
--            
-```
-
-**File**: `sdk/python/agentfield/connection_manager.py` (modified, +40/-20)
-```diff
-@@ -9,11 +9,35 @@
- import asyncio
- import time
- from enum import Enum
--from typing import Optional, Callable, Any, Dict
-+from typing import Optional, Callable
- from dataclasses import dataclass
- from agentfield.logger import log_debug, log_info, log_warn, log_error
- 
- 
-+async def register_current_agent(agent):
-+    """Register the current boot without restarting connection monitoring."""
-+    handler = agent.agentfield_handler
-+    if handler.registration_stopped is True:
-+        return False, None
-+    success, payload = await agent.client.register_agent_with_status(
-+        node_id=agent.node_id,
-+        reasoners=agent.reasoners,
-+        skills=agent.skills,
-+        base_url=agent.base_url,
-+        status=agent._current_status,
-+        discovery=agent._build_callback_discovery_payload(),
-+        suppress_errors=True,  # Suppress verbose error logging for connection attempts
-+        vc_metadata=agent._build_vc_metadata(),
-+        version=agent.version,
-+        agent_metadata=agent._build_agent_metadata(),
-+        tags=agent.agent_tags,
-+        instance_id=getattr(agent, "agent_instance_id", "") or "",
-+    )
-+    if not success and payload:
-+        handler.stop_on_terminal_conflict(payload.get("error", ""))
-+    return success, payload
-+
-+
- class ConnectionState(Enum):
-     """Connection states for AgentField server connectivity"""
- 
-@@ -127,26 +151,8 @@ async def _attempt_connection(self) -> bool:
-             httpx_logger.setLevel(logging.ERROR)
-             httpcore_logger.setLevel(logging.ERROR)
- 
--            discovery_payload = self.agent._build_callback_discovery_payload()
--
--            success = False
--            payload: Optional[Dict[str, Any]] = None
--
-             try:
--                success, payload = await self.agent.client.register_agent_with_status(
--                    node_id=self.agent.node_id,
--                    reasoners=self.agent.reasoners,
--                    skills=self.agent.skills,
--                    base_url=self.agent.base_url,
--                    status=self.agent._current_status,
--                    discovery=discovery_payload,
--                    suppress_errors=True,  # Suppress verbose error logging for connection attempts
--                    vc_metadata=self.agent._build_vc_metadata(),
--                    version=self.agent.version,
--                    agent_metadata=self.agent._build_agent_metadata(),
--                    tags=self.agent.agent_tags,
--                    instance_id=getattr(self.agent, "agent_instance_id", "") or "",
--                )
-+                success, payload = await register_current_agent(self.agent)
-             finally:
-                 # Restore original logging levels
-                 httpx_logger.setLevel(original_httpx_level)
-@@ -193,6 +199,17 @@ async def _health_check_loop(self):
-                 success = await self.agent.agentfield_handler.send_enhanced_heartbeat()
- 
-                 if not success:
-+                    # A draining agent skips ready heartbeats but remains
-+                    # connected until it can send the terminal update.
-+                    if getattr(self.agent, "_shutdown_requested", False) is True:
-+                        break
-+                    handler = self.agent.agentfield_handler
-+                    if handler.registration_stopped is True:
-+                        self._on_connection_failure()
-+                        break
-+                    if handler.recovery_pending is True:
-+                        # The heartbeat loop owns the registration cooldown.
-+                        continue
-                     log_warn("Health check failed - connection lost")
-                     self._on_connection_failure()
-                     # Start reconnection attempts
-@@ -215,6 +232,9 @@ async def _reconnection_loop(self):
-         self.state = ConnectionState.RECONNECTING
- 
-         while not self._shutdown_requested and self.state != ConnectionState.CONNECTED:
-+            if self.agent.agentfield_handler.registration_stopped is True:
-+                self.state = ConnectionState.DEGRADED
-+                break
-             try:
-                 log_debug(
-                     f"Attempting reconnection in {self.config.retry_interval} seconds..."
-```
-
-**File**: `sdk/python/agentfield/types.py` (modified, +2/-4)
-```diff
-@@ -26,17 +26,15 @@ class HeartbeatData:
-     status: AgentStatus
-     timestamp: str
-     version: str = ""
--    # Per-process identifier. Sent on every heartbeat so the control plane
--    # can detect a redeploy even if the post-restart re-registration step
--    # was missed (e.g. dropped while the new process was still booting).
-+    # The registered boot whose lease this heartbeat renews. Empty for legacy nodes.
-     instance_id: str = ""
- 
-     def to_dict(self) -> Dict[str, Any]:
-         return {
-             "status": self.status.value,
-             "timestamp": self.timestamp,
-             "version": self.version,
--            "instance_id": self.instance_id,
-+            **({"instance_id": self.instance_id} if self.instance_id else {}),
-         }
- 
- 
-```
-
-**File**: `sdk/python/tests/helpers.py` (modified, +3/-3)
-```diff
-@@ -81,16 +81,16 @@ async def register_agent_with_status(
-         )
- 
-     async def send_enhanced_heartbeat(
--        self, node_id: str, heartbeat: HeartbeatData
-+        self, node_id: str, heartbeat: HeartbeatData, *, on_conflict=None
-     ) -> bool:
-         self.heartbeat_calls.append({"node_id": node_id, "heartbeat": heartbeat})
-         return True
- 
--    async def notify_graceful_shutdown(self, node_id: str) -> bool:
-+    async def notify_graceful_shutdown(self, node_id: str, *, instance_id=None) -> bool:
-         self.shutdown_calls.append(node_id)
-         return True
- 
--    def notify_graceful_shutdown_sync(self, node_id: str) -> bool:
-+    def notify_graceful_shutdown_sync(self, node_id: str, *, instance_id=None) -> bool:
-         self.shutdown_calls.append(node_id)
-         return True
- 
-```
-
----
-
-### Incident Patch 3: `c47354dc` (2026-12-16)
-**Commit Message**: fix(control-plane): accept heartbeats from agents that send their instance id only in the body (#1308)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `control-plane/internal/handlers/approval_link_test.go` (modified, +5/-1)
-```diff
-@@ -130,7 +130,11 @@ type linkPeer struct {
- 
- func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack, instances ...string) *linkPeer {
- 	r.t.Helper()
--	conn, _, err := websocket.DefaultDialer.Dial(r.ws+node+"/link", nil)
-+	headers := http.Header{}
-+	if len(instances) > 0 {
-+		headers.Set("X-Agent-Instance-ID", instances[0])
-+	}
-+	conn, _, err := websocket.DefaultDialer.Dial(r.ws+node+"/link", headers)
- 	require.NoError(r.t, err)
- 	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), serve: serve}
- 	r.t.Cleanup(func() { _ = conn.Close() })
-```
-
-**File**: `control-plane/internal/handlers/execute.go` (modified, +19/-11)
-```diff
-@@ -14,6 +14,7 @@ import (
- 	"github.com/Agent-Field/agentfield/control-plane/internal/config"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/events"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/services"
- 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
- 
-@@ -120,7 +121,6 @@ type BatchStatusRequest struct {
- type BatchStatusResponse map[string]ExecutionStatusResponse
- 
- type executionStatusUpdateRequest struct {
--	InstanceID   string                 `json:"instance_id,omitempty"`
- 	Status       string                 `json:"status" binding:"required"`
- 	StatusReason *string                `json:"status_reason,omitempty"`
- 	Result       map[string]interface{} `json:"result,omitempty"`
-@@ -672,21 +672,29 @@ func (c *executionController) handleStatusUpdate(ctx *gin.Context) {
- 		}
- 	}
- 
--	if req.InstanceID == "" {
--		req.InstanceID = ctx.GetHeader("X-Agent-Instance-ID")
--	}
--	if req.InstanceID != "" {
-+	// Check the stored assignment even if the caller supplies no identity.
-+	// Do this outside the storage update lock: the pool may itself use storage.
-+	if !nodelink.IsInstanceExpiry(reqCtx) {
- 		e, err := c.store.GetExecutionRecord(reqCtx, executionID)
--		if err == nil && e != nil {
--			if ownErr := agenturl.CheckInstance(e.AgentNodeID, req.InstanceID); ownErr != nil {
--				ctx.JSON(http.StatusConflict, gin.H{"error": ownErr.Error()})
--				return
--			}
-+		if err != nil {
-+			ctx.JSON(http.StatusServiceUnavailable, gin.H{"error": "could not verify execution owner"})
-+			return
- 		}
--		if err == nil && e != nil && e.InstanceID != "" && e.InstanceID != req.InstanceID {
-+		if e == nil {
-+			ctx.JSON(http.StatusNotFound, gin.H{"error": "execution not found"})
-+			return
-+		}
-+		id := instanceHeader(ctx, e.AgentNodeID)
-+		if e.InstanceID != "" && id != e.InstanceID && (id != "" || agenturl.HasInstances(e.AgentNodeID)) {
- 			ctx.JSON(http.StatusConflict, gin.H{"error": "execution belongs to another node instance"})
- 			return
- 		}
-+		if id != "" {
-+			if err := agenturl.CheckInstance(e.AgentNodeID, id); err != nil {
-+				ctx.JSON(http.StatusConflict, gin.H{"error": err.Error()})
-+				return
-+			}
-+		}
- 	}
- 	resultURI := c.savePayload(reqCtx, resultBytes)
- 	isTerminal := types.IsTerminalExecutionStatus(normalizedStatus)
-```
-
-**File**: `control-plane/internal/handlers/node_instance_fencing_test.go` (added, +164/-0)
-```diff
-@@ -0,0 +1,164 @@
+@@ -0,0 +1,168 @@
 +package handlers
 +
 +import (
++	"bytes"
 +	"context"
-+	"errors"
++	"encoding/json"
 +	"net/http"
 +	"net/http/httptest"
-+	"strings"
 +	"testing"
 +	"time"
 +
-+	"github.com/Agent-Field/agentfield/control-plane/internal/agenturl"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/services"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
 +	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
 +	"github.com/gin-gonic/gin"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+func TestPooledNodeRejectsUnscopedLifecycle(t *testing.T) {
-+	_, hub, do := instanceRESTRig(t)
-+	for _, boot := range []string{"a", "b"} {
-+		require.Equal(t, 201, do("POST", "/nodes/register", registerBody(t, boot, "build"), "X-Agent-Instance-ID", boot).Code)
-+		require.Equal(t, 200, do("POST", "/nodes/worker/heartbeat", `{"status":"ready","version":"1"}`, "X-Agent-Instance-ID", boot).Code)
-+	}
-+	for _, tc := range []struct{ route, method, body string }{
-+		{"heartbeat", "POST", `{"status":"offline","version":"1"}`},
-+		{"status", "PATCH", `{"phase":"offline","version":"1","inflight":["one"]}`},
-+		{"shutdown", "POST", `{"instance_id":"a","version":"1"}`},
-+	} {
-+		t.Run(tc.route, func(t *testing.T) {
-+			for _, id := range []string{"", "worker"} {
-+				w := do(tc.method, "/nodes/worker/"+tc.route, tc.body, "X-Agent-Instance-ID", id, "X-AgentField-Source", "nodelink")
-+				require.Equal(t, http.StatusConflict, w.Code, w.Body.String())
-+				require.Contains(t, w.Body.String(), "X-Agent-Instance-ID")
-+			}
-+		})
-+	}
-+	agent, err := hub.Agents.GetAgent(t.Context(), "worker")
++// pendingResponseExistingKeys are the keys the SDK endpoint has always
++// returned for a run that has not ended; the pending markers are additive.
++var pendingResponseExistingKeys = []string{
++	"vc_id", "execution_id", "workflow_id", "session_id", "issuer_did",
++	"target_did", "caller_did", "vc_document", "signature", "input_hash",
++	"output_hash", "status", "created_at",
++}
++
++func postExecutionVC(t *testing.T, h *DIDHandlers, execID, callerDID string, ts time.Time) map[string]any {
++	t.Helper()
++	router := gin.New()
++	router.POST("/api/v1/execution/vc", h.CreateExecutionVC)
++
++	body, err := json.Marshal(map[string]any{
++		"execution_context": map[string]any{
++			"execution_id": execID,
++			"workflow_id":  "wf-pending",
++			"session_id":   "sess-pending",
++			"caller_did":   callerDID,
++			"timestamp":    ts.Format(time.RFC3339),
++		},
++		"input_data":  "eyJpbiI6MX0=",
++		"output_data": "eyJvdXQiOjJ9",
++		"status":      "running",
++		"duration_ms": 0,
++	})
 +	require.NoError(t, err)
-+	require.Equal(t, types.AgentStatusReady, agent.LifecycleStatus)
++
++	req := httptest.NewRequest(http.MethodPost, "/api/v1/execution/vc", bytes.NewReader(body))
++	req.Header.Set("Content-Type", "application/json")
++	rec := httptest.NewRecorder()
++	router.ServeHTTP(rec, req)
++	require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
++
++	var resp map[string]any
++	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &resp))
++	return resp
 +}
 +
-+type heldLeaseStore struct {
-+	storage.StorageProvider
-+	offlineHolder
-+	touches int
++func requirePendingResponse(t *testing.T, resp map[string]any, execID string) {
++	t.Helper()
++	require.Equal(t, true, resp["pending"], "a run that has not ended must be marked pending")
++	require.Equal(t, "control_plane", resp["issued_by"], "the receipt is issued by the control plane")
++	for _, key := range pendingResponseExistingKeys {
++		require.Contains(t, resp, key, "existing response key %q must be kept", key)
++	}
++	require.Equal(t, "", resp["vc_id"], "nothing is signed or persisted while the run is pending")
++	require.Equal(t, execID, resp["execution_id"])
 +}
 +
-+func (s *heldLeaseStore) UpdateExecutionRecord(context.Context, string, func(*types.Execution) (*types.Execution, error)) (*types.Execution, error) {
-+	s.touches++
++// TestExecutionReceipt_PendingReceipt_FromPlaceholder verifies the response the
++// real VCService builds from the control plane's record for a non-terminal run.
++func TestExecutionReceipt_PendingReceipt_FromPlaceholder(t *testing.T) {
++	gin.SetMode(gin.TestMode)
++	ls, didSvc, vcSvc, _ := setupHandlerReceiptEnv(t)
++	ctx := context.Background()
++
++	reg, err := didSvc.RegisterAgent(&types.DIDRegistrationRequest{
++		AgentNodeID: "node-pending",
++		Reasoners:   []types.ReasonerDefinition{{ID: "work"}},
++	})
++	require.NoError(t, err)
++	require.NoError(t, ls.RegisterAgent(ctx, &types.AgentNode{
++		ID:        "node-pending",
++		BaseURL:   "http://127.0.0.1:9202",
++		Reasoners: []types.ReasonerDefinition{{ID: "work"}},
++	}))
++
++	now := time.Now().UTC()
++	execID := "exec-pending-response"
++	require.NoError(t, ls.CreateExecutionRecord(ctx, &types.Execution{
++		ExecutionID:  execID,
++		RunID:        "wf-pending",
++		AgentNodeID:  "node-pending",
++		ReasonerID:   "work",
++		NodeID:       "node-pending",
++		CallerDID:    reg.IdentityPackage.AgentDID.DID,
++		Status:       types.ExecutionStatusRunning,
++		InputPayload: json.RawMessage(`{"in":1}`),
++		StartedAt:    now,
++	}))
++
++	h := NewDIDHandlers(didSvc, vcSvc)
++	h.SetExecutionStore(ls)
++
++	resp := postExecutionVC(t, h, execID, reg.IdentityPackage.AgentDID.DID, now)
++	requirePendingResponse(t, resp, execID)
++	require.Equal(t, reg.IdentityPackage.AgentDID.DID, resp["caller_did"])
++
++	// Nothing may be persisted for a pending run.
++	vcs, err := ls.ListExecutionVCs(ctx, types.VCFilters{ExecutionID: &execID})
++	require.NoError(t, err)
++	require.Empty(t, vcs)
++}
++
++// thinVCService is a VCService without the control-plane record enforcement
++// (no IsExecutionVCEnabled), so the handler answers from its own placeholder.
++type thinVCService struct{}
++
++func (thinVCService) VerifyVC(json.RawMessage) (*types.VCVerificationResponse, error) {
++	return nil, nil
++}
++func (thinVCService) GetWorkflowVCChain(string) (*types.WorkflowVCChainResponse, error) {
++	return nil, nil
++}
++func (thinVCService) CreateWorkflowVC(string, string, []string) (*types.WorkflowVC, error) {
++	return nil, nil
++}
++func (thinVCService) GenerateExecutionVC(*types.ExecutionContext, []byte, []byte, string, *string, int) (*types.ExecutionVC, error) {
++	return nil, nil
++}
++func (thinVCService) QueryExecutionVCs(*types.VCFilters) ([]types.ExecutionVC, error) {
++	return nil, nil
++}
++func (thinVCService) ListWorkflowVCs() ([]*types.WorkflowVC, error) {
++	return nil, nil
++}
++func (thinVCService) GetExecutionVCByExecutionID(string) (*types.ExecutionVC, error) {
++	return nil, nil
++}
++func (thinVCService) ListAgentTagVCs() ([]*types.AgentTagVCRecord, error) {
 +	return nil, nil
 +}
 +
-+func TestPooledLeaseCannotTouchOtherBootsWithoutHeader(t *testing.T) {
-+	_, hub, do := instanceRESTRig(t)
-+	require.Equal(t, 201, do("POST", "/nodes/register", registerBody(t, "a", "build"), "X-Agent-Instance-ID", "a").Code)
-+	held := &instanceHeldStore{}
-+	s := &heldLeaseStore{StorageProvider: hub.Agents.(storage.StorageProvider), offlineHolder: held}
-+	g := gin.New()
-+	g.PATCH("/nodes/:node_id/status", NodeStatusLeaseHandler(s, nil, nil, nil, time.Hour))
-+	w := httptest.NewRecorder()
-+	g.ServeHTTP(w, httptest.NewRequest("PATCH", "/nodes/worker/status", strings.NewReader(`{"phase":"ready","inflight":["one"]}`)))
-+	require.Empty(t, held.kept)
-+	require.Empty(t, held.lost)
-+	require.Zero(t, s.touches)
-+	require.Equal(t, 409, w.Code)
-+}
-+
-+func TestPooledStatusRequiresOwnerAndAllowsInternalExpiry(t *testing.T) {
-+	store, ctx := setupTestStorage(t)
-+	g := gin.New()
-+	hub := &nodelink.Hub{Agents: store, Router: g, Sweep: 10 * time.Millisecond}
-+	agenturl.SetLinkCarrier(hub)
-+	t.Cleanup(func() { agenturl.SetLinkCarrier(nil); hub.Close() })
-+	manager := services.NewStatusManager(store, services.StatusManagerConfig{}, nil, nil)
-+	g.PATCH("/api/v1/nodes/:node_id/status", NodeStatusLeaseHandler(store, manager, nil, nil, time.Hour))
-+	g.POST("/api/v1/executions/:execution_id/status", UpdateExecutionStatusHandler(store, services.NopPayloadStore{}, nil, time.Second))
-+	node := &types.AgentNode{ID: "worker", Version: "1", InstanceID: "a", LifecycleStatus: types.AgentStatusReady, HealthStatus: types.HealthStatusActive}
-+	require.NoError(t, store.RegisterAgent(ctx, node))
-+	require.NoError(t, hub.RegisterInstance(ctx, node))
-+	_, err := hub.RenewInstance(ctx, "worker", "a", "ready", time.Hour)
-+	require.NoError(t, err)
-+	for _, tc := range []struct{ id, header, body string }{
-+		{"anonymous", "", `{"status":"failed","status_reason":"node_instance_lost"}`},
-+		{"body-only", "", `{"status":"succeeded","instance_id":"a"}`},
-+		{"node-id", "worker", `{"status":"succeeded"}`},
-+		{"wrong-owner", "b", `{"status":"succeeded"}`},
-+	} {
-+		e := &types.Execution{ExecutionID: tc.id, AgentNodeID: "worker", Status: types.ExecutionStatusRunning}
-+		e.InstanceID, _, err = hub.AssignExecution(ctx, e)
-+		require.NoError(t, err)
-+		require.NoError(t, store.CreateExecutionRecord(ctx, e))
-+		t.Run(tc.id, func(t *testing.T) {
-+			w := httptest.NewRecorder()
-+			req := httptest.NewRequest("POST", "/api/v1/executions/"+tc.id+"/status", strings.NewReader(tc.body))
-+			req.Header.Set("X-AgentField-Source", "nodelink")
-+			req.Header.Set("X-Agent-Instance-ID", tc.header)
-+			g.ServeHTTP(w, req)
-+			require.Equal(t, 409, w.Code, w.Body.String())
-+			saved, err := store.GetExecutionRecord(ctx, tc.id)
-+			require.NoError(t, err)
-+			require.Equal(t, types.ExecutionStatusRunning, saved.Status)
-+		})
-+	}
-+	_, err = hub.RenewInstance(ctx, "worker", "a", "ready", time.Millisecond)
-+	require.NoError(t, err)
-+	require.Eventually(t, func() bool {
-+		e, err := store.GetExec
++// TestExecutionReceipt_PendingReceipt_Th
 ```
 
-**File**: `control-plane/internal/handlers/node_instances_rest_test.go` (modified, +70/-4)
+**File**: `control-plane/internal/server/execution_receipt_test.go` (modified, +6/-3)
 ```diff
-@@ -1,6 +1,7 @@
- package handlers
+@@ -538,14 +538,17 @@ func TestExecutionReceipt_IssuingFailure_CompletesWarnsAndRetries(t *testing.T)
+ 	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &resp))
+ 	require.NotEmpty(t, resp.ExecutionID)
  
- import (
+-	// Wait for the first issuing failure Warn log.
++	// Wait for the first issuing failure. Attempts before the last one log
++	// at Debug (only giving up logs a Warn), so a failure the retry will
++	// overcome must leave no Warn behind.
+ 	deadline := time.Now().Add(2 * time.Second)
+-	for !strings.Contains(logBuf.String(), `"level":"warn"`) {
++	for !strings.Contains(logBuf.String(), `"gave_up":false`) {
+ 		if time.Now().After(deadline) {
+-			t.Fatalf("expected Warn log on receipt signing failure; logs=%s", logBuf.String())
++			t.Fatalf("expected a failure log on receipt signing failure; logs=%s", logBuf.String())
+ 		}
+ 		time.Sleep(15 * time.Millisecond)
+ 	}
++	require.NotContains(t, logBuf.String(), `"level":"warn"`, "a retryable issuing failure must log at Debug, not Warn")
+ 
+ 	// Restore the signing registry so the bounded retry succeeds and issues the receipt.
+ 	require.NoError(t, srv.didRegistry.StoreRegistry(origReg))
+```
+
+**File**: `control-plane/internal/services/execution_receipt_issuer.go` (modified, +172/-20)
+```diff
+@@ -21,8 +21,28 @@ const (
+ 	defaultReceiptIssuerSweepInterval  = 5 * time.Minute
+ 	defaultReceiptIssuerSweepLookback  = 7 * 24 * time.Hour
+ 	defaultReceiptIssuerSweepBatchSize = 500
++	// defaultReceiptIssuerStopJoinTimeout bounds the final wait for workers to
++	// exit after StopTimeout has already cancelled their context.
++	defaultReceiptIssuerStopJoinTimeout = 2 * time.Second
++	// maxReceiptSweepGivenUpIDs bounds the in-memory negative cache of
++	// execution ids that used up their attempts; the oldest are dropped first.
++	maxReceiptSweepGivenUpIDs = 10000
++	// receiptSweepGivenUpTTL is how long the sweep skips an execution id that
++	// used up its attempts. It is short on purpose: attempts can be used up by
++	// a passing outage (DID or database down for a few minutes), and those
++	// receipts must still be issued without waiting for a restart. A
++	// permanently unissuable id costs one round of attempts per TTL.
++	receiptSweepGivenUpTTL = time.Hour
+ )
+ 
++// receiptGivenUp is one negative-cache entry: an execution id the issuer
++// stopped retrying, and when it did, so later sweeps skip it until
++// receiptSweepGivenUpTTL has passed since then.
++type receiptGivenUp struct {
++	executionID string
++	givenUpAt   time.Time
++}
++
+ // executionTerminalHookRegistrar is implemented by storage backends that emit
+ // callbacks whenever an execution record commits a transition to terminal status.
+ type executionTerminalHookRegistrar interface {
+@@ -35,18 +55,26 @@ type executionReceiptSweepStore interface {
+ 	ListTerminalExecutionsWithoutReceipts(ctx context.Context, since time.Time, limit int) ([]string, error)
+ }
+ 
++// executionReceiptSweepPager is implemented by storage backends whose sweep
++// query can resume after a keyset cursor, so the issuer can page past
++// executions it has given up on instead of re-reading the newest rows.
++type executionReceiptSweepPager interface {
++	ListTerminalExecutionsWithoutReceiptsPage(ctx context.Context, since time.Time, limit int, cursor *storage.ReceiptSweepCursor) ([]string, *storage.ReceiptSweepCursor, error)
++}
++
+ // ExecutionReceiptIssuerConfig tunes the asynchronous execution receipt issuer.
+ type ExecutionReceiptIssuerConfig struct {
+-	Workers        int
+-	MaxAttempts    int
+-	RetryBaseDelay time.Duration
+-	RetryMaxDelay  time.Duration
+-	MaxQueueSize   int
+-	StopTimeout    time.Duration
+-	SweepInterval  time.Duration
+-	SweepLookback  time.Duration
+-	SweepBatchSize int
+-	DisableSweep   bool
++	Workers         int
++	MaxAttempts     int
++	RetryBaseDelay  time.Duration
++	RetryMaxDelay   time.Duration
++	MaxQueueSize    int
++	StopTimeout     time.Duration
++	StopJoinTimeout time.Duration
++	SweepInterval   time.Duration
++	SweepLookback   time.Duration
++	SweepBatchSize  int
++	DisableSweep    bool
+ 	// IssueFn overrides VCService.IssueExecutionReceipt when non-nil (for tests).
+ 	IssueFn func(ctx context.Context, executionID string) (*types.ExecutionVC, error)
+ }
+@@ -69,6 +97,7 @@ type ExecutionReceiptIssuer struct {
+ 	retryMaxDelay  time.Duration
+ 	maxQueueSize   int
+ 	stopTimeout    time.Duration
++	stopJoinWait   time.Duration
+ 	sweepInterval  time.Duration
+ 	sweepLookback  time.Duration
+ 	sweepBatchSize int
+@@ -82,6 +111,14 @@ type ExecutionReceiptIssuer struct {
+ 	queue       []receiptTask
+ 	pending     map[string]struct{}
+ 	retryTimers map[string]*time.Timer
++	// givenUp is the bounded negative cache of execution ids that used up
++	// their attempts (oldest first); givenUpAt indexes it by id. Sweeps skip
++	// these ids until receiptSweepGivenUpTTL has passed since they were given up.
++	givenUp   []receiptGivenUp
++	givenUpAt map[string]time.Time
++	// sweepCursor is the keyset position of the last row the previous sweep
++	// page returned; nil means the next sweep starts from the newest row.
++	sweepCursor *storage.ReceiptSweepCursor
+ 	wakeCh      chan struct{}
+ 	drainCh     chan struct{}
+ 	unregister  func()
+@@ -119,6 +156,10 @@ func NewExecutionReceiptIssuer(vcService *VCService, store storage.StorageProvid
+ 	if stopTimeout <= 0 {
+ 		stopTimeout = defaultReceiptIssuerStopTimeout
+ 	}
++	stopJoinWait := cfg.StopJoinTimeout
++	if stopJoinWait <= 0 {
++		stopJoinWait = defaultReceiptIssuerStopJoinTimeout
++	}
+ 	sweepInterval := cfg.SweepInterval
+ 	if sweepInterval <= 0 {
+ 		sweepInterval = defaultReceiptIssuerSweepInterval
+@@ -145,13 +186,15 @@ func NewExecutionReceiptIssuer(vcService *VCService, store storage.StorageProvid
+ 		retryMaxDelay:  retryMax,
+ 		maxQueueSize:   maxQueue,
+ 		stopTimeout:    stopTimeout,
++		stopJoinWait:   stopJoinWait,
+ 		sweepInterval:  sweepInterval,
+ 		sweepLookback:  sweepLookback,
+ 		sweepBatchSize: sweepBatchSize,
+ 		disableSweep:   cfg.DisableSweep,
+ 		issueFn:        issueFn,
+ 		pending:        make(map[string]struct{}),
+ 		retryTimers:    make(map[string]*time.Timer),
++		givenUpAt:      make(map[string]time.Time),
+ 		wakeCh:         make(chan struct{}, 1),
+ 	}
+ }
+@@ -260,8 +303,10 @@ func (i *ExecutionReceiptIssuer) enqueue(executionID string) bool {
+```
+
+**File**: `control-plane/internal/services/execution_receipt_service_test.go` (modified, +4/-1)
+```diff
+@@ -306,8 +306,11 @@ func TestExecutionReceipt_Issuer_RetryWarnAndLifecycle(t *testing.T) {
+ 		}
+ 
+ 		require.GreaterOrEqual(t, attempts.Load(), int32(2))
+-		require.Contains(t, logBuf.String(), `"level":"warn"`)
++		// Attempts before the last log at Debug (only giving up logs a Warn),
++		// so a transient error that the retry overcomes leaves no Warn behind.
++		require.Contains(t, logBuf.String(), `"level":"debug"`)
+ 		require.Contains(t, logBuf.String(), "simulated signing error")
++		require.NotContains(t, logBuf.String(), `"level":"warn"`)
+ 
+ 		issuer.Stop()
+ 		issuer.Stop() // idempotent Stop
+```
+
+**File**: `control-plane/internal/services/execution_receipt_sweep_test.go` (added, +267/-0)
+```diff
+@@ -0,0 +1,267 @@
++package services
++
++import (
 +	"context"
- 	"encoding/json"
- 	"net/http"
- 	"net/http/httptest"
-@@ -10,6 +11,7 @@ import (
- 
- 	"github.com/Agent-Field/agentfield/control-plane/internal/agenturl"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/services"
- 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
- 	"github.com/gin-gonic/gin"
- 	"github.com/stretchr/testify/require"
-@@ -23,6 +25,9 @@ func instanceRESTRig(t *testing.T) (*gin.Engine, *nodelink.Hub, func(method, pat
- 	agenturl.SetLinkCarrier(hub)
- 	t.Cleanup(func() { agenturl.SetLinkCarrier(nil); hub.Close() })
- 	g := gin.New()
-+	manager := services.NewStatusManager(store, services.StatusManagerConfig{}, nil, nil)
-+	g.POST("/nodes/:node_id/heartbeat", HeartbeatHandler(store, nil, nil, manager, nil))
-+	g.POST("/execute/:target", ExecuteHandler(store, services.NewFilePayloadStore(t.TempDir()), nil, time.Second, ""))
- 	g.POST("/nodes/register", RegisterNodeHandler(store, nil, nil, nil, nil, nil))
- 	g.POST("/nodes/:node_id/shutdown", NodeShutdownHandler(store, nil, nil))
- 	g.PATCH("/nodes/:node_id/status", NodeStatusLeaseHandler(store, nil, nil, nil, time.Hour))
-@@ -41,7 +46,12 @@ func instanceRESTRig(t *testing.T) (*gin.Engine, *nodelink.Hub, func(method, pat
- 
- func registerBody(t *testing.T, instance, reasoner string) string {
- 	t.Helper()
--	raw, err := json.Marshal(types.AgentNode{ID: "worker", Version: "1", BaseURL: "http://127.0.0.1:18190", InstanceID: instance, Reasoners: []types.ReasonerDefinition{{ID: reasoner}}})
-+	return registerBodyAt(t, instance, reasoner, "http://127.0.0.1:18190")
-+}
++	"errors"
++	"fmt"
++	"strings"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
 +
-+func registerBodyAt(t *testing.T, instance, reasoner, endpoint string) string {
-+	t.Helper()
-+	raw, err := json.Marshal(types.AgentNode{ID: "worker", Version: "1", BaseURL: endpoint, InstanceID: instance, Reasoners: []types.ReasonerDefinition{{ID: reasoner}}})
- 	require.NoError(t, err)
- 	return string(raw)
- }
-@@ -59,7 +69,7 @@ func TestRegisterJoinsPoolOnlyWithInstanceHeaderAndRefusesAContractSplit(t *test
- 	require.Equal(t, http.StatusConflict, w.Code, w.Body.String())
- 	require.Contains(t, w.Body.String(), "same version and capabilities")
- 
--	// The body alone (Python SDKs) stays on the single-slot path: no pool entry.
-+	// The body alone (older Python SDKs) stays on the single-slot path: no pool entry.
- 	_, hub2, do2 := instanceRESTRig(t)
- 	w = do2(http.MethodPost, "/nodes/register", registerBody(t, "boot-1", "build"))
- 	require.Equal(t, 201, w.Code, w.Body.String())
-@@ -76,14 +86,14 @@ func TestLeaseRenewsAnInstanceAndReportsTheAggregate(t *testing.T) {
- 	require.NoError(t, hub.CheckInstance("worker", "boot-1"))
- 
- 	// A zero health score makes this boot degraded, so no instance is ready.
--	w = do(http.MethodPatch, "/nodes/worker/status", `{"version":"1","phase":"ready","health_score":0,"instance_id":"boot-1"}`)
-+	w = do(http.MethodPatch, "/nodes/worker/status", `{"version":"1","phase":"ready","health_score":0,"instance_id":"boot-1"}`, "X-Agent-Instance-ID", "boot-1")
- 	require.Equal(t, 200, w.Code, w.Body.String())
- 	var resp map[string]any
- 	require.NoError(t, json.Unmarshal(w.Body.Bytes(), &resp))
- 	require.Contains(t, resp, "lease_seconds")
- 
- 	// A boot the pool does not know cannot renew.
--	w = do(http.MethodPatch, "/nodes/worker/status", `{"version":"1","phase":"ready","instance_id":"ghost"}`)
-+	w = do(http.MethodPatch, "/nodes/worker/status", `{"version":"1","phase":"ready","instance_id":"ghost"}`, "X-Agent-Instance-ID", "ghost")
- 	require.Equal(t, http.StatusConflict, w.Code)
- 	require.Contains(t, w.Body.String(), "not registered")
- }
-@@ -100,3 +110,59 @@ func TestShutdownOfAnUnknownInstanceIsAConflictAndOfAKnownOneDrainsIt(t *testing
- 	require.Contains(t, w.Body.String(), "instance draining")
- 	require.True(t, hub.HasInstances("worker"))
- }
++	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
++	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	"github.com/rs/zerolog"
++	"github.com/stretchr/testify/require"
++)
 +
-+func TestBodyOnlyInstanceLifecycle(t *testing.T) {
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		w.Header().Set("Content-Type", "application/json")
-+		_, _ = w.Write([]byte(`{"answer":42}`))
++// TestReceiptSweepStarvation covers the review's L2 probe: the newest 500
++// terminal executions belong to an agent whose receipts can never be issued
++// (a quarantined identity makes EnsureAgentDID fail on every attempt), while
++// older executions of a healthy agent sit behind them. Before the cursor and
++// the negative cache every sweep re-enqueued the same newest 500 ids, the
++// healthy ones never got a receipt, and each attempt logged a Warn.
++func TestReceiptSweepStarvation(t *testing.T) {
++	vcService, _, provider, ctx := setupVCTestEnvironment(t)
++
++	const (
++		failingCount  = 600
++		healthyCount  = 5
++		sweepBatch    = 100
++		maxAttempts   = 3
++		sweepInterval = 40 * time.Millisecond
++	)
++	quarantinedAgent := "node-sweep-quarantined"
++	healthyAgent := "node-sweep-healthy"
++	require.NoError(t, provider.RegisterAgent(ctx, &types.AgentNode{
++		ID:        healthyAgent,
++		BaseURL:   "http://127.0.0.1:9413",
++		Reasoners: []types.ReasonerDefinition{{ID: "work"}},
 +	}))
-+	defer server.Close()
-+	_, hub, do := instanceRESTRig(t)
-+	body := registerBodyAt(t, "old-boot", "build", server.URL)
-+	w := do(http.MethodPost, "/nodes/register", body)
-+	require.Equal(t, http.StatusCreated, w.Code, w.Body.String())
-+	require.False(t, hub.HasInstances("worker"))
-+	t.Run("heartbeat and execute", func(t *testing.T) {
-+		w := do(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"old-boot","version":"1","status":"ready"}`)
-+		require.Equal(t, http.StatusOK, w.Code, w.Body.String())
-+		agent, err := hub.Agents.GetAgent(context.Background(), "worker")
-+		require.NoError(t, err)
-+		require.Equal(t, types.AgentStatusReady, agent.LifecycleStatus)
-+		require.Equal(t, types.HealthStatusActive, agent.HealthStatus)
-+		w = do(http.MethodPost, "/execute/worker.build", `{"input":{}}`)
-+		require.Equal(t, http.StatusOK, w.Code, w.Body.String())
-+		r
-```
-
-**File**: `control-plane/internal/handlers/node_instances_test.go` (modified, +23/-7)
-```diff
-@@ -77,27 +77,29 @@ func TestInstanceHandlersPersistPlacementRouteApprovalsAndDrainOneBoot(t *testin
- 	g.POST("/nodes/:node_id/heartbeat", HeartbeatHandler(store, nil, nil, nil, nil))
- 	g.PATCH("/nodes/:node_id/status", NodeStatusLeaseHandler(store, nil, nil, nil, time.Hour))
- 	g.POST("/api/v1/executions/:execution_id/status", UpdateExecutionStatusHandler(store, services.NopPayloadStore{}, nil, time.Second))
--	request := func(method, path, body string) *httptest.ResponseRecorder {
-+	request := func(method, path, body, instance string) *httptest.ResponseRecorder {
- 		w := httptest.NewRecorder()
- 		r := httptest.NewRequest(method, path, strings.NewReader(body))
- 		r.Header.Set("Content-Type", "application/json")
-+		r.Header.Set("X-Agent-Instance-ID", instance)
- 		g.ServeHTTP(w, r)
- 		return w
- 	}
--	w := request(http.MethodPost, "/nodes/worker/shutdown", `{"instance_id":"boot-1","version":"1"}`)
-+	w := request(http.MethodPost, "/nodes/worker/shutdown", `{"instance_id":"boot-1","version":"1"}`, "boot-1")
- 	require.Equal(t, 202, w.Code, w.Body.String())
- 	stillOnline, err := store.GetAgent(ctx, "worker")
- 	require.NoError(t, err)
- 	require.Equal(t, types.AgentStatusReady, stillOnline.LifecycleStatus)
--	w = request(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"boot-1","version":"1","phase":"draining"}`)
-+	w = request(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"boot-1","version":"1","phase":"draining"}`, "boot-1")
- 	require.Equal(t, 200, w.Code, w.Body.String())
--	w = request(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"unknown","version":"1","phase":"ready"}`)
-+	w = request(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"unknown","version":"1","phase":"ready"}`, "unknown")
- 	require.Equal(t, 409, w.Code)
- 	require.Equal(t, "boot-2", prepare(nil).exec.InstanceID)
- 	require.Equal(t, "boot-1", prepare(&a.exec.ExecutionID).exec.InstanceID, "draining build may create another child")
--	w = request(http.MethodPost, "/api/v1/executions/"+b.exec.ExecutionID+"/status", `{"instance_id":"boot-1","status":"succeeded"}`)
-+	// A body-only callback must not bypass an existing pooled assignment.
-+	w = request(http.MethodPost, "/api/v1/executions/"+b.exec.ExecutionID+"/status", `{"instance_id":"boot-1","status":"succeeded"}`, "")
- 	require.Equal(t, 409, w.Code)
--	w = request(http.MethodPost, "/api/v1/executions/"+b.exec.ExecutionID+"/status", `{"instance_id":"boot-2","status":"succeeded"}`)
-+	w = request(http.MethodPost, "/api/v1/executions/"+b.exec.ExecutionID+"/status", `{"instance_id":"boot-2","status":"succeeded"}`, "boot-2")
- 	require.Equal(t, 200, w.Code, w.Body.String())
- 	// Persisted leases/affinity work on a fresh hub, independently of node row InstanceID.
- 	hub.Close()
-@@ -237,7 +239,11 @@ func TestTwoInstanceBuildCallbacksReconnectCancelAndDrain(t *testing.T) {
- 	g.POST("/nodes/:node_id/shutdown", NodeShutdownHandler(r.store, nil, nil))
- 	request := func(path, body string) int {
- 		w := httptest.NewRecorder()
--		g.ServeHTTP(w, httptest.NewRequest(http.MethodPost, path, strings.NewReader(body)))
-+		req := httptest.NewRequest(http.MethodPost, path, strings.NewReader(body))
-+		if strings.HasSuffix(path, "/shutdown") {
-+			req.Header.Set("X-Agent-Instance-ID", "boot-1")
++
++	// Newest: failing executions. Oldest: healthy ones the sweep must still reach.
++	now := time.Now().UTC()
++	for n := 0; n < failingCount; n++ {
++		at := now.Add(-time.Duration(n) * time.Millisecond)
++		require.NoError(t, provider.CreateExecutionRecord(ctx, &types.Execution{
++			ExecutionID: fmt.Sprintf("exec-fail-%04d", n),
++			RunID:       "wf-sweep-starve",
++			AgentNodeID: quarantinedAgent,
++			ReasonerID:  "work",
++			NodeID:      quarantinedAgent,
++			Status:      types.ExecutionStatusSucceeded,
++			StartedAt:   at,
++			CompletedAt: &at,
++		}))
++	}
++	for n := 0; n < healthyCount; n++ {
++		at := now.Add(-time.Hour - time.Duration(n)*time.Millisecond)
++		require.NoError(t, provider.CreateExecutionRecord(ctx, &types.Execution{
++			ExecutionID: fmt.Sprintf("exec-healthy-%d", n),
++			RunID:       "wf-sweep-starve",
++			AgentNodeID: healthyAgent,
++			ReasonerID:  "work",
++			NodeID:      healthyAgent,
++			Status:      types.ExecutionStatusSucceeded,
++			StartedAt:   at,
++			CompletedAt: &at,
++		}))
++	}
++
++	logBuf := &syncSafeBuffer{}
++	prevLogger := logger.Logger
++	logger.Logger = zerolog.New(logBuf)
++	defer func() { logger.Logger = prevLogger }()
++
++	// The quarantined agent fails every time, as EnsureAgentDID does for a
++	// quarantined identity; the healthy agent issues through the real service.
++	var failingAttempts atomic.Int64
++	var (
++		mu                 sync.Mutex
++		attemptsPerID      = map[string]int{}
++		firstHealthyIssued = make(chan struct{})
++	)
++	var healthyOnce sync.Once
++	issueFn := func(issueCtx context.Context, execID string) (*types.ExecutionVC, error) {
++		mu.Lock()
++		attemptsPerID[execID]++
++		mu.Unlock()
++		if strings.HasPrefix(execID, "exec-fail-") {
++			failingAttempts.Add(1)
++			return nil, errors.New("ensure agent DID: refusing to issue keys for quarantined identity")
 +		}
-+		g.ServeHTTP(w, req)
- 		return w.Code
- 	}
- 	require.Equal(t, 200, request("/executions/"+a.exec.ExecutionID+"/cancel", `{}`))
-@@ -274,3 +280,13 @@ func TestInstanceLossCannotBeUndoneByAConcurrentApproval(t *testing.T) {
- 	require.Equal(t, types.ExecutionStatusFailed, e.Status)
- 	require.Equal(t, reason, *e.StatusReason)
- }
-+
-+func TestLegacyExecutionStatusWithBodyOnlyInstance(t *testing.T) {
-+	store, ctx := setupTestStorage(t)
-+	require.NoError(t, store.CreateExecutionRecord(ctx, &types.Execution{ExecutionID: "legacy", AgentNodeID: "worker", InstanceID: "old", Status: types.ExecutionStatusRunning}))
-+	g := gin.New()
-+	g.POST("/executions/:execution_id/status", UpdateExecutionStatusHandler(store, services.NopPayloadStore{}, nil, time.Second))
-+	w := httptest.NewRecorder()
-+	g.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/executions/legacy/status", strings.NewReader(`{"instance_id":"replacement","status":"succeeded"}`)))
-+	require.Equal(t, http.StatusOK, w.Code, w.Body.String())
-+}
-```
-
-**File**: `control-plane/internal/handlers/nodes_heartbeat.go` (modified, +10/-8)
-```diff
-@@ -8,6 +8,7 @@ import (
- 
- 	"github.com/Agent-Field/agentfield/control-plane/internal/agenturl"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/services"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
- 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
-@@ -118,7 +119,6 @@ func HeartbeatHandler(storageProvider storage.StorageProvider, uiService *servic
- 
- 		// Try to parse enhanced heartbeat data (optional)
- 		var enhancedHeartbeat struct {
--			InstanceID  string   `json:"instance_id,omitempty"`
- 			Phase       string   `json:"phase,omitempty"`
- 			Inflight    []string `json:"inflight"`
- 			Version     string   `json:"version,omitempty"`
-@@ -137,20 +137,22 @@ func HeartbeatHandler(storageProvider storage.StorageProvider, uiService *servic
- 			}
- 		}
- 
--		if enhancedHeartbeat.InstanceID == "" {
--			enhancedHeartbeat.InstanceID = c.GetHeader("X-Agent-Instance-ID")
-+		// Older SDKs also send instance_id in the body. Only the header opts into pooling.
-+		instanceID, ok := lifecycleInstance(c, nodeID)
-+		if !ok {
-+			return
- 		}
--		if enhancedHeartbeat.InstanceID != "" && enhancedHeartbeat.InstanceID != nodeID {
-+		if instanceID != "" {
- 			phase := enhancedHeartbeat.Phase
- 			if phase == "" {
- 				phase = enhancedHeartbeat.Status
- 			}
- 			if phase == "running" {
- 				phase = "ready"
- 			}
--			aggregate, err := agenturl.RenewInstance(ctx, nodeID, enhancedHeartbeat.InstanceID, phase, DefaultLeaseTTL)
-+			aggregate, err := agenturl.RenewInstance(ctx, nodeID, instanceID, phase, DefaultLeaseTTL)
- 			if err != nil {
--				c.JSON(http.StatusConflict, gin.H{"error": err.Error()})
-+				c.JSON(nodelink.CodeOf(err), gin.H{"error": err.Error()})
- 				return
- 			}
- 			enhancedHeartbeat.Status = aggregate
-@@ -159,8 +161,8 @@ func HeartbeatHandler(storageProvider storage.StorageProvider, uiService *servic
- 				enhancedHeartbeat.HealthScore = &score
- 			}
- 			if enhancedHeartbeat.Inflight != nil {
--				ResolveOfflineHolds(ctx, storageProvider, nodeID, enhancedHeartbeat.Inflight, enhancedHeartbeat.InstanceID)
--				TouchInflightExecutions(ctx, storageProvider, nodeID, enhancedHeartbeat.Inflight, enhancedHeartbeat.InstanceID)
-+				ResolveOfflineHolds(ctx, storageProvider, nodeID, enhancedHeartbeat.Inflight, instanceID)
-+				TouchInflightExecutions(ctx, storageProvider, nodeID, enhancedHeartbeat.Inflight, instanceID)
- 			}
- 		}
- 		// Check if database update is needed using caching
-```
-
-**File**: `control-plane/internal/handlers/nodes_register.go` (modified, +1/-1)
-```diff
-@@ -444,7 +444,7 @@ func RegisterNodeHandler(storageProvider storage.StorageProvider, uiService *ser
- 
- 		// Check if node with the same ID and version already exists
- 		// Only a process that names itself in X-Agent-Instance-ID joins the node's
--		// instance pool. SDKs that put instance_id in the body alone (Python) keep the
-+		// instance pool. SDKs that put instance_id in the body alone (older Python clients) keep the
- 		// single-slot behaviour: no pool, restart orphan cleanup below.
- 		pooledInstance := newNode.InstanceID != "" && c.GetHeader("X-Agent-Instance-ID") == newNode.InstanceID
- 		unlockRegistration := func() {}
-```
-
-**File**: `control-plane/internal/handlers/nodes_rest.go` (modified, +34/-16)
-```diff
-@@ -8,6 +8,7 @@ import (
- 
- 	"github.com/Agent-Field/agentfield/control-plane/internal/agenturl"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/services"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
- 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
-@@ -18,6 +19,23 @@ import (
- // DefaultLeaseTTL is the lease duration returned to agents when explicit configuration is not yet available.
- const DefaultLeaseTTL = 5 * time.Minute
- 
-+func instanceHeader(c *gin.Context, nodeID string) string {
-+	id := c.GetHeader("X-Agent-Instance-ID")
-+	if id == nodeID {
-+		return ""
++		vc, err := vcService.IssueExecutionReceipt(issueCtx, execID)
++		if err == nil {
++			healthyOnce.Do(func() { close(firstHealthyIssued) })
++		}
++		return vc, err
 +	}
-+	return id
-+}
 +
-+func lifecycleInstance(c *gin.Context, nodeID string) (string, bool) {
-+	id := instanceHeader(c, nodeID)
-+	if id == "" && agenturl.HasInstances(nodeID) && !nodelink.IsInstanceExpiry(c.Request.Context()) {
-+		c.JSON(http.StatusConflict, gin.H{"error": "X-Agent-Instance-ID header is required for pooled node"})
-+		return "", false
++	issuer := NewExecutionReceiptIssuer(vcService, provider, ExecutionReceiptIssuerConfig{
++		Workers:        2,
++		MaxAttempts:    maxAttempts,
++		RetryBaseDelay: 2 * time.Millisecond,
++		RetryMaxDelay:  5 * time.Millisecond,
++		SweepInterval:  sweepInterval,
++		SweepBatchSize: sweepBatch,
++		StopTimeout:    time.Second,
++		IssueFn:        issueFn,
++	})
++	issuer.Start(ctx)
++	defer issuer.Stop()
++
++	// The five healthy executions must receive receipts within a few sweeps.
++	deadline := time.Now().Add(6 * time.Second)
++	for {
++		allPresent := true
++		for n := 0; n < healthyCount; n++ {
++			id := fmt.Sprintf("exec-healthy-%d", n)
++			vcs, err := provider.ListExecutionVCs(ctx, types.VCFilters{ExecutionID: &id})
++			require.NoError(t, err)
++			if len(vcs) == 0 {
++				allPresent = false
++				break
++			}
++		}
++		if allPresent {
++			break
++		}
++		if time.Now().After(deadline) {
++			t.Fatalf("healthy executions starved: receipts missing after %s", time.Since(deadline.Add(-6*time.Second)))
++		}
++		time.Sleep(20 * time.Millisecond)
 +	}
-+	return id, true
++	// Let the sweep wrap several times. Before the negative cache every wrap
++	// re-enqueued the newest failing ids (the cursor comes back to the top),
++	// so attempts kept growing with each sweep.
++	attemptsAtSuccess := failingAttempts.Load()
++	time.Sleep(1500 * time.Millisecond)
++	issuer.Stop()
++
++	// Every failing id is attempted at most maxAttempts times in total, so
++	// the count stays flat once the cursor wraps and nothing is re-attempted
++	// after it was given up.
++	total := failingAttempts.Load()
++	require.Equal(t, attemptsAtSuccess, total, "failing executions were re-attempted by later sweeps after exha
+```
+
+**File**: `control-plane/internal/services/legacy_duplicate_receipt_lookup_test.go` (added, +151/-0)
+```diff
+@@ -0,0 +1,151 @@
++package services
++
++import (
++	"context"
++	"database/sql"
++	"path/filepath"
++	"testing"
++	"time"
++
++	"github.com/Agent-Field/agentfield/control-plane/internal/config"
++	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
++	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++
++	"github.com/stretchr/testify/require"
++)
++
++// TestLegacyDuplicateReceiptLookupReturnsIndexedRow covers .review/LOWS.md L4:
++// the existing-receipt lookup behind GenerateExecutionVC's existing-receipt
++// fast path and IssueExecutionReceipt must return the row that holds the
++// unique index slot (legacy_duplicate = FALSE), never a legacy_duplicate = TRUE
++// row, even when the legacy duplicate is the newer row.
++func TestLegacyDuplicateReceiptLookupReturnsIndexedRow(t *testing.T) {
++	stateDir := t.TempDir()
++	dbPath := filepath.Join(stateDir, "agentfield.db")
++	provider := openLegacyDuplicateLookupStorage(t, stateDir)
++	t.Cleanup(func() { _ = provider.Close(context.Background()) })
++
++	ctx := context.Background()
++	didService := openLegacyDuplicateLookupDIDService(t, provider, stateDir)
++	vcService := NewVCService(didService.config, didService, provider)
++
++	nodeID := "legacy-dup-node"
++	register(t, didService, nodeID, []string{"reason"}, nil)
++
++	execID := "exec-legacy-dup-1"
++	completedAt := time.Now().UTC()
++	require.NoError(t, provider.CreateExecutionRecord(ctx, &types.Execution{
++		ExecutionID:   execID,
++		AgentNodeID:   nodeID,
++		ReasonerID:    "reason",
++		Status:        types.ExecutionStatusSucceeded,
++		InputPayload:  []byte(`{"a":1}`),
++		ResultPayload: []byte(`{"b":2}`),
++		CompletedAt:   &completedAt,
++	}))
++
++	// Normal receipt: issued by the control plane, holds the unique index slot.
++	normal, err := vcService.IssueExecutionReceipt(ctx, execID)
++	require.NoError(t, err)
++	require.NotNil(t, normal)
++	require.NotEmpty(t, normal.VCID)
++
++	// A later legacy duplicate for the same execution. The partial unique index
++	// (execution_id, kind) WHERE legacy_duplicate = FALSE lets it exist, and
++	// its later created_at makes it the first row under ORDER BY created_at DESC.
++	insertLegacyDuplicateReceiptRow(t, dbPath, normal, completedAt.Add(time.Hour))
++
++	// Direct lookup.
++	got, err := vcService.vcStorage.GetExecutionReceiptByExecutionID(execID)
++	require.NoError(t, err)
++	require.NotNil(t, got, "expected the normal receipt to be found")
++	require.Equal(t, normal.VCID, got.VCID, "lookup must return the indexed row, not the legacy duplicate")
++
++	// IssueExecutionReceipt must reuse the indexed row rather than re-issue.
++	again, err := vcService.IssueExecutionReceipt(ctx, execID)
++	require.NoError(t, err)
++	require.NotNil(t, again)
++	require.Equal(t, normal.VCID, again.VCID, "IssueExecutionReceipt must return the indexed row, not the legacy duplicate")
++
++	// GenerateExecutionVC's existing-receipt fast path must surface the same row.
++	regenerated, err := vcService.GenerateExecutionVC(&types.ExecutionContext{
++		ExecutionID:  execID,
++		WorkflowID:   normal.WorkflowID,
++		SessionID:    normal.SessionID,
++		AgentNodeDID: nodeID,
++	}, []byte(`{"a":1}`), []byte(`{"b":2}`), types.ExecutionStatusSucceeded, nil, 45)
++	require.NoError(t, err)
++	require.NotNil(t, regenerated)
++	require.Equal(t, normal.VCID, regenerated.VCID, "GenerateExecutionVC fast path must return the indexed row, not the legacy duplicate")
++
++	// The duplicate is still listed by the unfiltered list: only the receipt
++	// lookup skips it.
++	vcs, err := vcService.QueryExecutionVCs(&types.VCFilters{ExecutionID: &execID})
++	require.NoError(t, err)
++	require.Len(t, vcs, 2, "ListExecutionVCs must still list every row")
 +}
 +
- // NodeStatusLeaseHandler processes lease-based status updates from agents.
- func NodeStatusLeaseHandler(storageProvider storage.StorageProvider, statusManager *services.StatusManager, healthMonitor *services.HealthMonitor, presenceManager *services.PresenceManager, leaseTTL time.Duration) gin.HandlerFunc {
- 	if leaseTTL <= 0 {
-@@ -34,7 +52,6 @@ func NodeStatusLeaseHandler(storageProvider storage.StorageProvider, statusManag
- 
- 		var payload struct {
- 			Phase       string `json:"phase"`
--			InstanceID  string `json:"instance_id"`
- 			Version     string `json:"version"`
- 			HealthScore *int   `json:"health_score"`
- 			// Conditions are accepted for future use but currently ignored by the control plane.
-@@ -63,17 +80,18 @@ func NodeStatusLeaseHandler(storageProvider storage.StorageProvider, statusManag
- 			return
- 		}
- 
--		if payload.InstanceID == "" {
--			payload.InstanceID = c.GetHeader("X-Agent-Instance-ID")
-+		instanceID, ok := lifecycleInstance(c, nodeID)
-+		if !ok {
-+			return
- 		}
--		if payload.InstanceID != "" && payload.InstanceID != nodeID {
-+		if instanceID != "" {
- 			phase := payload.Phase
- 			if payload.HealthScore != nil && *payload.HealthScore == 0 {
- 				phase = "degraded"
- 			}
--			aggregate, renewErr := agenturl.RenewInstance(ctx, nodeID, payload.InstanceID, phase, leaseTTL)
-+			aggregate, renewErr := agenturl.RenewInstance(ctx, nodeID, instanceID, phase, leaseTTL)
- 			if renewErr != nil {
--				c.JSON(http.StatusConflict, gin.H{"error": renewErr.Error()})
-+				c.JSON(nodelink.CodeOf(renewErr), gin.H{"error": renewErr.Error()})
- 				return
- 			}
- 			payload.Phase = aggregate
-@@ -158,11 +176,11 @@ func NodeStatusLeaseHandler(storageProvider storage.StorageProvider, statusManag
- 
- 		// Settle what was held while the node was away before touching: a
- 		// held execution it lists carries on, one it does not was lost.
--		released, lost := 0, 0
--		if payload.Inflight != nil {
--			released, lost = ResolveOfflineHolds(ctx, storageProvider, nodeID, payload.Inflight, payload.InstanceID)
-+		released, lost, touched := 0, 0, 0
-+		if payload.Inflight != nil && !nodelink.IsInstanceExpiry(ctx) {
-+			released, lost = ResolveOfflineHolds(ctx, storageProvider, nodeID, payload.Inflight, instanceID)
-+			touched = TouchInflightExecutions(ctx, storageProvider, nodeID, payload.Inflight, instanceID)
- 		}
--		touched := TouchInflightExecutions(ctx, storageProvider, nodeID, payload.Inflight, payload.InstanceID)
- 
- 		c.JSON(http.StatusOK, gin.H{
- 			"lease_seconds":      int(leaseTTL.Seconds()),
-@@ -306,7 +324,6 @@ func NodeShutdownHandler(storageProvider storage.StorageProvider, statusManager
- 
- 		var payload struct {
- 			Reason          string `json:"reason"`
--			InstanceID      string `json:"instance_id"`
- 			Version         string `json:"version"`
- 			ExpectedRestart string `json:"expected_restart"`
- 		}
-@@ -324,12 +341,13 @@ func NodeShutdownHandler(storageProvider storage.StorageProvider, statusManager
- 			return
- 		}
- 
--		if payload.InstanceID == "" {
--			payload.InstanceID = c.GetHeader("X-Agent-Instance-ID")
-+		instanceID, ok := lifecycleInstance(c, nodeID)
-+		if !ok {
-+			return
- 		}
--		if payload.InstanceID != "" && payload.InstanceID != nodeID {
--			if _, err := agenturl.RenewInstance(ctx, nodeID, payload.InstanceID, "draining", DefaultLeaseTTL); err != nil {
--				c.JSON(http.StatusConflict, gin.H{"error": err.Error()})
-+		if instanceID != "" {
-+			if _, err := agenturl.RenewInstance(ctx, nodeID, instanceID, "draining", DefaultLeaseTTL); err != nil {
-+				c.JSON(nodelink.CodeOf(err), gin.H{"error": err.Error()})
- 				return
- 			}
- 			c.JSON(http.StatusAccepted, gin.H{"message": "instance draining"})
++func openLegacyDuplicateLookupStorage(t *testing.T, dir string) storage.StorageProvider {
++	t.Helper()
++	cfg := storage.StorageConfig{
++		Mode: "local",
++		Local: storage.LocalStorageConfig{
++			DatabasePath: filepath.Join(dir, "agentfield.db"),
++			KVStorePath:  filepath.Join(dir, "agentfield.bolt"),
++		},
++	}
++	provider := storage.NewLocalStorage(storage.LocalStorageConfig{})
++	if err := provider.Initialize(context.Background(), cfg); err != nil {
++		t.Fatalf("initialize storage: %v", err)
++	}
++	return provider
++}
++
++func openLegacyDuplicateLookupDIDService(t *testing.T, provider storage.StorageProvider, stateDir string) *DIDService {
++	t.Helper()
++	registry := NewDIDRegistryWithStorage(provider)
++	if err := registry.Initialize(); err != nil {
++		t.Fatalf("initialize registry: %v", err)
++	}
++	keyDir := filepath.Join(stateDir, "keys")
++	ks, err := NewKeystoreService(&config.KeystoreConfig{Path: keyDir, Type: "local"})
++	if err != nil {
++		t.Fatalf("initialize keystore: %v", err)
++	}
++	cfg := &config.DIDConfig{
++		Enabled:  true,
++		Keystore: config.KeystoreConfig{Path: keyDir, Type: "local"},
++		VCRequirements: config.VCRequirements{
++			RequireVCForExecution: true,
++			PersistExecutionVC:    true,
++			HashSensitiveData:     true,
++		},
++	}
++	service := NewDIDService(cfg, ks, registry)
++	if err := servi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1322** (2026-12-17): TypeScript SDK: a held call's error says where to poll, and a rejected agent stops (@AbirAbbas)
-- **PR #1321** (2026-12-17): Re-registration keeps only the approved tags an agent still requests; a client can never set its own approvals (@AbirAbbas)
-- **PR #1320** (2026-12-17): Go SDK: a caller waiting on a held child marks itself waiting, errors carry the wait reason, a rejected agent stops (@AbirAbbas)
-- **PR #1319** (2026-12-17): Handler tests pass under -race; Hub.Close waits for link handlers before storage closes (@AbirAbbas)
-- **PR #1318** (2026-12-17): Python SDK: a held or refused call fails once with its reason instead of being retried (@AbirAbbas)
-- **PR #1317** (2026-12-17): GetAgent returns the most recently registered version when an agent has no unversioned row (@AbirAbbas)
+- **PR #1338** (2026-12-17): docs: older exports with mixed signers and the server-side check (@AbirAbbas)
+- **PR #1337** (2026-12-17): factory rules: test and prove a documentation-only change by checking its claims (@AbirAbbas)
+- **PR #1334** (2026-12-17): examples/go_agent_nodes: go test ./... passes on main again (@AbirAbbas)
+- **PR #1333** (2026-12-17): The control plane signs every run receipt, and verification reports whether the signer is trusted (@AbirAbbas)
+- **PR #1331** (2026-12-17): Factory rules: the testability check is the manager's to pass (@AbirAbbas)
+- **PR #1330** (2026-12-17): Webhook events keep their time below the second (@AbirAbbas)
 
 ---
 
@@ -3097,84 +2144,42 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Handler tests pass under -race; Hub.Close waits for link handlers before storage
+## X. Receipt issuer follow-ups: one index build across replicas, a resumable sweep, l
 
 **RULE**:
-When implementing operations in `control-plane/internal/handlers/approval_link_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `control-plane/internal/handlers/approval_hold_round2_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b831e371`: Handler tests pass under -race; Hub.Close waits for link handlers before storage closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0e5dd61`: Receipt issuer follow-ups: one index build across replicas, a resumable sweep, legacy duplicates skipped, pending receipts say so. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `control-plane/internal/handlers/approval_link_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `control-plane/internal/handlers/approval_hold_round2_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-type roundTripperFunc func(*http.Request) (*http.Response, error)
-
-func (f roundTripperFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
-
-	t         *testing.T
-	store     *storage.LocalStorage
-	hub       *nodelink.Hub
-	pipe      *nodelink.Pipe
-	srv       *httptest.Server
-	ws        string
-	delivered chan int
-	r := &linkRig{t: t, store: ls, delivered: make(chan int, 16)}
-	oldCallbackClient := approvalCallbackClient
-	approvalCallbackClient = func(callbackURL string) *http.Client {
-		base := oldCallbackClient(callbackURL)
-		baseTransport := base.Transport
-		if baseTransport == nil {
-			baseTransport = http.DefaultTransport
+	// Subscribe first: the global completion worker publishes the terminal event
+	// (through the package-level logger) after the status write, so waiting for
+	// the event joins that worker before this test returns and a later test
+	// swaps the logger.
+	eventsCh := events.GlobalExecutionEventBus.Subscribe("h3-abandoned-releasing")
+	defer events.GlobalExecutionEventBus.Unsubscribe("h3-abandoned-releasing")
+	timeout := time.After(5 * time.Second)
+	for done := false; !done; {
+		select {
+		case ev := <-eventsCh:
+			done = ev.ExecutionID == resp.ExecutionID && ev.Status == string(types.ExecutionStatusSucceeded)
+		case <-timeout:
+			t.Fatalf("terminal event for %s was not published", resp.ExecutionID)
 		}
-		wrapped := *base
-		wrapped.Transport = roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-			resp, err := baseTransport.RoundTrip(req)
-			if err == nil && resp != nil && resp.StatusCode < 400 {
-				select {
-				case r.delivered <- resp.StatusCode:
-				default:
-				}
-			}
-			return resp, err
-		})
-		return &wrapped
 	}
-		approvalCallbackClient = oldCallbackClient
-func (r *linkRig) waitCallbackDelivered() {
-	r.t.Helper()
-	select {
-	case code := <-r.delivered:
-		require.Less(r.t, code, 400)
-	case <-time.After(5 * time.Second):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	t     *testing.T
-	store *storage.LocalStorage
-	hub   *nodelink.Hub
-	pipe  *nodelink.Pipe
-	srv   *httptest.Server
-	ws    string
-	r := &linkRig{t: t, store: ls}
-	t      *testing.T
-	conn   *websocket.Conn
-	wmu    sync.Mutex
-	frames chan nodelink.Frame
-	seq    atomic.Int64
-	serve  func(nodelink.DeliverBody) *nodelink.Ack
-	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), serve: serve}
-	r.t.Cleanup(func() { _ = conn.Close() })
-				p.send(nodelink.Frame{T: nodelink.TAck, ID: f.ID, Exec: f.Exec}, ack)
-func (p *linkPeer) send(f nodelink.Frame, body any) {
-	require.NoError(p.t, err)
-	require.NoError(p.t, p.conn.WriteMessage(websocket.TextMessage, raw))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b831e371` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0e5dd61` are properly handled with clean fallback behavior.

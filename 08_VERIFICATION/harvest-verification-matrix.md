@@ -19961,3 +19961,6 @@
 | `CYCLE-20261218-9EL0` | `2026-12-18T05:41:51.252Z` | `oracomputing/Inkling-2-Mini-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | Yes (`5aae5612...`) |
 | `CYCLE-20261218-9GT7` | `2026-12-18T05:41:54.139Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14736` | Yes (`fbc51f80...`) |
 | `CYCLE-20261218-9KRM` | `2026-12-18T05:41:59.266Z` | `bernaferrari/FigmaToCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14737` | Yes (`ec025263...`) |
+| `CYCLE-20261218-NIK7` | `2026-12-18T05:52:49.591Z` | `alesha-pro/Looped-Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md` | Yes (`4d3ab689...`) |
+| `CYCLE-20261218-NPQV` | `2026-12-18T05:52:58.903Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14738` | Yes (`fef07ad5...`) |
+| `CYCLE-20261218-NW1B` | `2026-12-18T05:53:07.055Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14739` | Yes (`71aa7a2e...`) |

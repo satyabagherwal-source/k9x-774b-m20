@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T05:42:07.631Z",
+  "last_updated": "2026-12-18T05:53:14.898Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -17426,8 +17426,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "280baac4a5c2eab0202a5ca0eabdaba5e13fe760a0f68c127ec4d3953153efd1",
-      "created_at": "2026-12-18T05:08:37.336Z"
+      "content_hash": "fedd37d2ec724dd0627edc9c2943a5afdb4ae02a9503fa41d8d18a9e3eb1f11a",
+      "created_at": "2026-12-18T05:53:07.663Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17876,8 +17876,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "bad3bfee2e47739dc0d39e43b53082d37a5317573a9d4edad52290aa5567aa49",
-      "created_at": "2026-12-18T00:13:06.533Z"
+      "content_hash": "76d1e5976a1c7690579139b68e04ea9ef549facff751312d894272fa805e1721",
+      "created_at": "2026-12-18T05:53:14.898Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -34127,8 +34127,8 @@
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "repository": "Agent-Field/agentfield",
-      "content_hash": "bd32d1c38d032637dcec0762eaf624c064b49d0e53e285f72f4aa286a777f7f9",
-      "created_at": "2026-12-11T23:58:38.804Z"
+      "content_hash": "6743aa48eb91e365730ffa7e27b6c6a3c612e00d64675a02e97f9a920723c2ee",
+      "created_at": "2026-12-18T05:52:59.615Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-learnings-core-invariants",
@@ -34136,8 +34136,8 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-learnings-architecture-intelligence-agent-field-agentfiel.md",
       "repository": "agent-field-agentfield-learnings",
-      "content_hash": "9db5d3920ae68cabad361e5bafa19c7df52cf93420ad3ab99f4716e361f2e242",
-      "created_at": "2026-12-11T23:58:44.440Z"
+      "content_hash": "d7fe53235a5aba59b69f4017087b6c6cade8f01de15f5db578f45cd722b6c34d",
+      "created_at": "2026-12-18T05:53:13.033Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
@@ -55353,8 +55353,8 @@
       "title": "Research & Knowledge Intelligence: alesha-pro/Looped-Qwen3.8-Flash-Next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-research-knowledge-intelligence-alesha-p.md",
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
-      "content_hash": "447e7eb2eea2e86a460517d7af00841789a42d94b1e6d1faec4ea7853a613ae8",
-      "created_at": "2026-12-06T12:41:14.937Z"
+      "content_hash": "f2daa48bfd55a7d628deb06c0abc77caf8a93b49332b2f58c2bb96176029def3",
+      "created_at": "2026-12-18T05:52:49.923Z"
     },
     "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants",
@@ -55413,8 +55413,8 @@
       "title": "Research & Knowledge Intelligence: hf-alesha-pro-looped-qwen3.8-flash-next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-alesha-pro-looped-qwen3.8-flash-next-learnings",
-      "content_hash": "ee06b56237e2ccd4794a5ac77e78be59ba3a05a79a925d0324560b9ad324d413",
-      "created_at": "2026-12-06T12:41:28.660Z"
+      "content_hash": "d1922180931b97441c64a1a6f1a64bfac074edad0cde8ab882fc28c0d39d71b2",
+      "created_at": "2026-12-18T05:53:11.422Z"
     },
     "DOM-D-6AE40BA9": {
       "record_id": "DOM-D-6AE40BA9",

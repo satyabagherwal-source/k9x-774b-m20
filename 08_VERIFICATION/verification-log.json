@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-PCUV",
-    "timestamp": "2026-12-16T12:50:49.303Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "36b6c801f078b54fd8966661a7a81b3571078b18331fbc8d6111a515104a9274",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-Q4JC",
-    "timestamp": "2026-12-16T13:19:24.792Z",
-    "repository": "XHToken/Spark-X2.6-4B-GGUF",
-    "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-    "contentHash": "7c04a526c7343ffdaabf43014fc7c046565fba5e70bfd52b142c9cb56cdb8971",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-Q81Y",
-    "timestamp": "2026-12-16T13:19:29.350Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "d5051107d85879181536fe882d8ba3dad00e9497c134715312b0f125f613aac8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-QAUC",
     "timestamp": "2026-12-16T13:19:32.964Z",
     "repository": "dkhamsing/open-source-ios-apps",
@@ -7490,6 +7445,51 @@
     "repository": "bernaferrari/FigmaToCode",
     "learningId": "learn-github-bernaferrari-figmatocode",
     "contentHash": "ec025263c6b99ac136b0a5fbe4ce8b97bdaa4cf18c2e0d7cca5d4f72f5b810ef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-NIK7",
+    "timestamp": "2026-12-18T05:52:49.591Z",
+    "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
+    "contentHash": "4d3ab689f17e53c12ba344c47b55defade234d50400e525131f6d07e2736edbe",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-NPQV",
+    "timestamp": "2026-12-18T05:52:58.903Z",
+    "repository": "Agent-Field/agentfield",
+    "learningId": "learn-github-agent-field-agentfield",
+    "contentHash": "fef07ad52d4a61acc72b331f0d5ef9ca5379a28e4f148cd12c99017ab3bbf931",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-NW1B",
+    "timestamp": "2026-12-18T05:53:07.055Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "71aa7a2ec406ec6a9ef2ec094286f7f164070b009efc75f6310658b350d1cc9a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T05:42:04.303Z",
+  "updated_at": "2026-12-18T05:53:12.236Z",
   "stats": {
-    "total_discovered": 19944,
+    "total_discovered": 19946,
     "approved_pending_harvest": 18974,
     "harvested_count": 0,
-    "rejected_count": 970,
+    "rejected_count": 972,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18933,
+      "COMMUNITY_AND_EXPERT": 18935,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -432008,6 +432008,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
         "fileName": "orange-opensource-hurl-learnings.md"
+      }
+    },
+    "SRC-E68AC81234B1": {
+      "id": "SRC-E68AC81234B1",
+      "url": "http://127.0.0.1:9202/",
+      "title": "http://127.0.0.1:9202/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T05:53:12.087Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
+        "fileName": "agent-field-agentfield-learnings.md"
+      }
+    },
+    "SRC-9FE267216CC8": {
+      "id": "SRC-9FE267216CC8",
+      "url": "http://127.0.0.1:9413/",
+      "title": "http://127.0.0.1:9413/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T05:53:12.236Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
+        "fileName": "agent-field-agentfield-learnings.md"
       }
     }
   }

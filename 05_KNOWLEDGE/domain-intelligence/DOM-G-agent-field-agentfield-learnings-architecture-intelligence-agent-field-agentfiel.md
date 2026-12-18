@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T23:58:43.851Z",
+  "timestamp": "2026-12-18T05:53:12.562Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-field-agentfield-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-field-agentfield-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T23:58:43.851Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T05:53:12.562Z`  
 > **Learning ID**: `LEARN-EVO-agent-field-agentfield-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from agent-field-agentfield-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source**: github ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
-> **Source Version**: `8039fda6`  
+> **Source Version**: `b71a1d6e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T23:58:36.824Z  
+> **Timestamp**: 2026-12-18T05:52:57.423Z  
 > **Learning ID**: `learn-github-agent-field-agentfield`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T23:58:36.817Z  
+> **Harvest Timestamp**: 2026-12-18T05:52:57.419Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Build, run and scale AI agents like API and microservices
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2703 stars
+- **Stars / Engagement**: 2717 stars
 
 ---
 
@@ -1446,948 +1446,713 @@ func (ds *DefaultDevService) GetDevStatus(path string) (*domain.DevStatus, error
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8b978c4` (2026-12-11)
-**Commit Message**: fix(sdk/go): harness children respect the container's process budget (#1298)
+### Incident Patch 1: `b0e5dd61` (2026-12-17)
+**Commit Message**: Receipt issuer follow-ups: one index build across replicas, a resumable sweep, legacy duplicates skipped, pending receipts say so (#1327)
 
-* fix(sdk/go): harness children respect the container's process budget
-
-SWE-AF runs every agent call as a harness child. On a container with a
-process/thread ceiling (Railway: 1,000; Kubernetes: the pod PID limit) a
-burst failed hard with pthread_create errors. Children now default to
-GOMAXPROCS=2 unless the parent or caller sets it
-(AGENTFIELD_HARNESS_CHILD_GOMAXPROCS, 0/off disables), in the one child
-environment merge every provider uses. Before starting a child, the
-harness waits FIFO, within the call's timeout, while cgroup pids usage is
-at or above a watermark (AGENTFIELD_HARNESS_PID_WATERMARK, default 70,
-0 disables); a call that times out waiting says it waited for process
-headroom and shows the numbers. harness.ProcessBudget() exposes them.
-Unknown budgets (no cgroup limit, macOS, Windows) keep today's behavior.
-
-Co-Authored-By: Codex <[REDACTED_EMAIL]>
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* Harness GOMAXPROCS default only under a small PID budget; zero limits are unknown; no endless wait
-
-Review of #1298:
-- GOMAXPROCS=2 was set on every child everywhere. It reaches everything a ch
-
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +30/-0)
+**File**: `control-plane/internal/handlers/approval_hold_round2_test.go` (modified, +15/-0)
 ```diff
-@@ -373,6 +373,36 @@ On SIGTERM or a graceful `POST /shutdown`, the node immediately stops heartbeats
+@@ -490,6 +490,12 @@ func TestH3_AbandonedReleasingClaim_ReclaimedAndNeverFailedBySweep(t *testing.T)
+ 	require.Equal(t, types.ExecutionStatusWaiting, cur.Status, "SweepExpired must not fail approved agent's abandoned releasing call")
  
- For Kubernetes, set `terminationGracePeriodSeconds` to a value greater than the shutdown budget. This leaves time for the terminal callback and normal process teardown after the reasoner drain. `app.serve()` owns the production uvicorn-aware signal lifecycle.
+ 	// Recover must reclaim the expired releasing claim and run the call exactly once.
++	// Subscribe first: the global completion worker publishes the terminal event
++	// (through the package-level logger) after the status write, so waiting for
++	// the event joins that worker before this test returns and a later test
++	// swaps the logger.
++	eventsCh := events.GlobalExecutionEventBus.Subscribe("h3-abandoned-releasing")
++	defer events.GlobalExecutionEventBus.Unsubscribe("h3-abandoned-releasing")
+ 	mgr.Recover(ctx)
+ 	defer mgr.Stop()
  
-+### Harness process budget (Go SDK)
-+
-+These settings apply to every Go SDK harness provider, including legacy Aforge,
-+and to doctor version probes. They are SDK environment settings with no
-+control-plane YAML mapping; other SDKs are unchanged.
-+
-+- `AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` (optional): Child-only `GOMAXPROCS`,
-+  used only when neither the parent environment nor the caller's environment map
-+  explicitly sets `GOMAXPROCS`. A positive integer applies everywhere. Unset (or
-+  invalid), children get `2` only inside a cgroup whose PID/thread limit is
-+  known and at most 4,096; elsewhere nothing is set, because `GOMAXPROCS` also
-+  caps a child's own `go build` / `go test` parallelism. `0` or `off`
-+  (case-insensitive) disables it. Per-call environment values override the
-+  parent setting.
-+  An explicit empty/unset `GOMAXPROCS` is respected.
-+- `AGENTFIELD_HARNESS_PID_WATERMARK` (optional, default `70`): Integer percentage
-+  `1`–`100`, read from the node's environment, not the child overlay. `0`
-+  disables admission; invalid values use `70`. On Linux, at or above this
-+  percentage of the own cgroup's PID/thread limit, child launches wait in FIFO
-+  order within the SDK process, polling every 100 ms. The call timeout includes
-+  this wait; a call with no timeout waits at most 10 minutes. Unlimited,
-+  unreadable or zero-limit cgroups and other platforms skip admission.
-+
-+The existing provider concurrency caps remain in force. Admission does not
-+reserve future threads or coordinate separate SDK processes. One log per wait
-+reports usage, budget and queued calls; a deadline reports `timed out waiting
-+for process headroom` with the budget numbers, without a fresh harness retry.
-+`harness.ProcessBudget()` exposes `Known`, `Budget`, `InUse`, and the local
-+`Waiting` count. See the [Go SDK documentation](../sdk/go/README.md#harness-process-budget).
-+
- ### OpenCode harness runs (all SDKs)
- 
- Python, Go, and TypeScript OpenCode harness runs use the generated per-run agent configuration by default.
-```
-
-**File**: `docs/harness-providers.md` (modified, +16/-0)
-```diff
-@@ -91,6 +91,22 @@ adapter and its original protocol, select `provider="aforge"` and set
- binary option). `af aforge ensure` still installs the original pinned AForge
- binary; it is a separate command, installation and marker.
- 
-+## Go SDK process headroom
-+
-+Inside a cgroup with a known PID/thread limit of 4,096 or less, every Go harness
-+child defaults to `GOMAXPROCS=2` unless explicitly configured by the parent or
-+caller; elsewhere nothing is set, since it would also cap a child's own
-+`go build` / `go test`. `AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` sets a value that
-+applies everywhere; `0` / `off` disables it. On Linux, admission waits at or above 70% of
-+the own cgroup's PID/thread budget, within the call timeout, in FIFO order per
-+SDK process. `AGENTFIELD_HARNESS_PID_WATERMARK` configures the integer percentage
-+in the node environment (`0` disables). Unknown/unlimited budgets skip admission.
-+Provider concurrency semaphores remain in force. The SDK logs each wait once
-+and exports `harness.ProcessBudget()` for operators. See the
-+[Go SDK contract](../sdk/go/README.md#harness-process-budget) for precedence,
-+timeout wording and the limits of this headroom check. Python and TypeScript
-+behavior is unchanged.
-+
- ## Choosing a different provider
- 
- Provider selection follows one precedence chain:
-```
-
-**File**: `sdk/go/README.md` (modified, +36/-0)
-```diff
-@@ -181,6 +181,42 @@ sub2, err := a.Memory().OnChange(ctx, "user_*.preferences", func(ev agent.Memory
- 
- See the [environment-variable reference](../../docs/ENVIRONMENT_VARIABLES.md) for details.
- 
-+## Harness process budget
-+
-+Inside a cgroup with a known PID/thread limit of 4,096 or less (Railway's 1,000,
-+a Kubernetes pod PID limit), every Go SDK harness provider gives children
-+`GOMAXPROCS=2` when neither the parent nor the caller explicitly sets
-+`GOMAXPROCS`. Elsewhere (no limit, a larger one, macOS, Windows) nothing is set:
-+`GOMAXPROCS` reaches everything a child launches, and `go build` / `go test`
-+take their `-p` and `-parallel` from it. Set
-+`AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` to a positive integer to apply that value
-+everywhere, or `0` / `off` to disable the default. A per-call environment
-+override takes precedence. Explicit empty/unset `GOMAXPROCS` values are also
-+respected.
-+
-+On Linux, the launcher reads `pids.max` and `pids.current` in its own cgroup
-+(v2, falling back to the v1 pids controller). At or above 70% usage, calls wait
-+in a FIFO queue within this SDK process, rechecking usage every 100 ms. Set
-+`AGENTFIELD_HARNESS_PID_WATERMARK` in the **node's environment** to an integer
-+percentage from `1` to `100`, or `0` to disable admission. Invalid values use
-+`70`. This setting is not taken from the child's per-call environment.
-+The call's timeout and context include the admission wait. Each waiting call
-+logs once with the budget, usage, waiting count and watermark; expiration
-+reports `timed out waiting for process headroom (process budget=... in_use=...
-+watermark=...%)` and is not retried by the harness runner.
-+
-+Unlimited (`max`) or unreadable budgets, macOS and Windows keep immediate
-+launch behavior. Existing `AFORGE_MAX_CONCURRENT` / `CODEAF_MAX_CONCURRENT`
-+semaphores still apply. This is a headroom check, not a reservation: other
-+processes and children growing more threads after launch can consume the
-+remaining capacity. Independent SDK processes do not share a FIFO queue.
-+
-+Operators can call `harness.ProcessBudget()` to read `Known`, `Budget`, `InUse`
-+and `Waiting` without starting a sampler or exposing an endpoint. `Waiting`
-+counts this SDK process's admission queue; cgroup usage includes threads and
-+all processes in that cgroup. Unknown budgets report zero budget and usage.
-+These SDK settings are environment variables, not control-plane YAML keys.
-+
- ## Testing
- 
- ```bash
-```
-
-**File**: `sdk/go/harness/cli.go` (modified, +25/-38)
-```diff
-@@ -131,30 +131,13 @@ func runCLIWithEnvironment(ctx context.Context, cmd []string, env map[string]str
- 
- 	c := exec.CommandContext(ctx, cmd[0], cmd[1:]...)
- 
--	// Legacy runners use empty values to unset variables; CodeAF keeps them.
--	merged := make(map[string]string)
--	for _, entry := range os.Environ() {
--		key, value, found := strings.Cut(entry, "=")
--		if !found {
--			continue
--		}
--		merged[key] = value
--	}
--	parentDepth, err := strconv.Atoi(merged["AGENTFIELD_HARNESS_DEPTH"])
-+	merged := mergedChildEnv(env, codeaf)
-+	parentDepth, err := strconv.Atoi(os.Getenv("AGENTFIELD_HARNESS_DEPTH"))
- 	if err != nil || parentDepth < 0 {
- 		parentDepth = 0
- 	}
--	merged["AGENTFIELD_HARNESS_DEPTH"] = strconv.Itoa(parentDepth + 1)
--	if codeaf {
--		delete(merged, "CODEAF_MODELS")
--		delete(merged, "AFORGE_MODELS")
--	}
--	for k, v := range env {
--		if v == "" && !codeaf {
--			delete(merged, k)
--		} else {
--			merged[k] = v
--		}
-+	if _, explicit := env["AGENTFIELD_HARNESS_DEPTH"]; !explicit {
-+		merged["AGENTFIELD_HARNESS_DEPTH"] = strconv.Itoa(parentDepth + 1)
- 	}
- 
- 	applyOpenRouterAttributionEnv(merged)
-@@ -165,11 +148,7 @@ func runCLIWithEnvironment(ctx context.Context, cmd []string, env map[string]str
- 		}
- 	}
- 
--	var mergedEnv []string
--	for k, v := range merged {
--		mergedEnv = append(mergedEnv, k+"="+v)
--	}
--	c.Env = mergedEnv
-+	c.Env = processEnvList(merged)
- 
- 	if cwd != "" {
- 		c.Dir = cwd
-@@ -195,19 +174,27 @@ func runCLIWithEnvironment(ctx context.Context, cmd []string, env map[string]str
- 		return nil
- 	}
- 
--	stdoutPipe, err := c.StdoutPipe()
--	if err != nil {
--		return nil, err
--	}
--	stderrPipe, err := c.StderrPipe()
--	if err != nil {
--		return nil, err
--	}
--
--	if err := c.Start(); err != nil {
--		if isExecNotFound(err) {
--			return nil, err
-+	// Admission runs before pipes are opened, and within the call timeout.
-+	var stdoutPipe, stderrPipe io.ReadCloser
-+	start := func() error {
-+		var err error
-+		stdoutPipe, err = c.StdoutPipe()
-+		if err != nil {
-+			return err
- 		}
-+		stderrPipe, err = c.StderrPipe()
-+		if err != nil {
-+			stdoutPipe.Close()
-+			return err
+@@ -498,6 +504,15 @@ func TestH3_AbandonedReleasingClaim_ReclaimedAndNeverFailedBySweep(t *testing.T)
+ 		return c != nil && c.Status == types.ExecutionStatusSucceeded
+ 	}, 5*time.Second, 20*time.Millisecond)
+ 	require.Equal(t, int32(1), agentHits.Load(), "reclaimed call must run exactly once")
++	timeout := time.After(5 * time.Second)
++	for done := false; !done; {
++		select {
++		case ev := <-eventsCh:
++			done = ev.ExecutionID == resp.ExecutionID && ev.Status == string(types.ExecutionStatusSucceeded)
++		case <-timeout:
++			t.Fatalf("terminal event for %s was not published", resp.ExecutionID)
 +		}
-+		if err := c.Start(); err != nil {
-+			stdoutPipe.Close()
-+			stderrPipe.Close()
-+			return err
-+		}
-+		return nil
 +	}
-+	if err := childProcessAdmission.start(ctx, resolvePIDWatermark(), start); err != nil {
- 		return nil, err
- 	}
  
+ 	holdRow, err := store.GetPendingApprovalCall(ctx, resp.ExecutionID)
+ 	require.NoError(t, err)
 ```
 
-**File**: `sdk/go/harness/codeaf.go` (modified, +17/-0)
+**File**: `control-plane/internal/handlers/did_handlers.go` (modified, +30/-17)
 ```diff
-@@ -311,6 +311,14 @@ func (p *CodeAFProvider) Execute(ctx context.Context, prompt string, options Opt
- 			legacy.runCLI = p.runCLI
- 		}
- 		raw, err := legacy.Execute(runCtx, prompt, options)
-+		var budgetErr *processBudgetWaitError
-+		if errors.As(err, &budgetErr) {
-+			return nil, err
-+		}
-+		if raw != nil && strings.Contains(raw.ErrorMessage, processBudgetWaitMessage) {
-+			raw.Provider = ProviderAforge
-+			return raw, err
-+		}
- 		if ctx.Err() != nil {
- 			return nil, ctx.Err()
- 		}
-@@ -416,6 +424,15 @@ func (p *CodeAFProvider) Execute(ctx context.Context, prompt string, options Opt
- 		cli, err = runCLI(runCtx, cmd, env, "", int(math.Ceil(time.Until(deadline).Seconds())), 0, input)
+@@ -431,21 +431,21 @@ func (h *DIDHandlers) CreateExecutionVC(c *gin.Context) {
+ 			// response matching the SDK shape without persisting the body.
+ 			if !types.IsTerminalExecutionStatus(execRec.Status) {
+ 				if _, aware := h.vcService.(interface{ IsExecutionVCEnabled() bool }); !aware {
+-					c.JSON(http.StatusOK, gin.H{
+-						"vc_id":        "",
+-						"execution_id": execRec.ExecutionID,
+-						"workflow_id":  execRec.RunID,
+-						"session_id":   sessionID,
+-						"issuer_did":   "",
+-						"target_did":   "",
+-						"caller_did":   recordedCaller,
+-						"vc_document":  json.RawMessage(`{}`),
+-						"signature":    "",
+-						"input_hash":   "",
+-						"output_hash":  "",
+-						"status":       types.NormalizeExecutionStatus(execRec.Status),
+-						"created_at":   time.Now().UTC().Format(time.RFC3339),
+-					})
++					c.JSON(http.StatusOK, executionVCResponse(&types.ExecutionVC{
++						VCID:        "",
++						ExecutionID: execRec.ExecutionID,
++						WorkflowID:  execRec.RunID,
++						SessionID:   sessionID,
++						IssuerDID:   "",
++						TargetDID:   "",
++						CallerDID:   recordedCaller,
++						VCDocument:  json.RawMessage(`{}`),
++						Signature:   "",
++						Status:      types.NormalizeExecutionStatus(execRec.Status),
++						CreatedAt:   time.Now().UTC(),
++						Pending:     true,
++						IssuedBy:    "control_plane",
++					}))
+ 					return
+ 				}
+ 			}
+@@ -505,7 +505,15 @@ func (h *DIDHandlers) CreateExecutionVC(c *gin.Context) {
  	}
- 	elapsed := int(time.Since(started).Milliseconds())
-+	// Keep admission's budget details when the outer deadline expired in queue.
-+	var budgetErr *processBudgetWaitError
-+	if errors.As(err, &budgetErr) {
-+		if errors.Is(err, context.DeadlineExceeded) {
-+			return &RawResult{Provider: ProviderCodeAF, IsError: true, FailureType: FailureTimeout,
-+				ErrorMessage: err.Error(), Metrics: Metrics{DurationMS: elapsed, DurationAPIMS: elapsed, Model: model}}, nil
-+		}
-+		return nil, err
+ 
+ 	// Return the VC data
+-	c.JSON(http.StatusOK, gin.H{
++	c.JSON(http.StatusOK, executionVCResponse(executionVC))
++}
++
++// executionVCResponse is the SDK-facing shape of POST /api/v1/execution/vc.
++// A run that has not ended carries "pending": true and "issued_by":
++// "control_plane" on top of the existing keys; a receipt that was signed and
++// persisted carries neither marker.
++func executionVCResponse(executionVC *types.ExecutionVC) gin.H {
++	resp := gin.H{
+ 		"vc_id":        executionVC.VCID,
+ 		"execution_id": executionVC.ExecutionID,
+ 		"workflow_id":  executionVC.WorkflowID,
+@@ -519,7 +527,12 @@ func (h *DIDHandlers) CreateExecutionVC(c *gin.Context) {
+ 		"output_hash":  executionVC.OutputHash,
+ 		"status":       executionVC.Status,
+ 		"created_at":   executionVC.CreatedAt.Format(time.RFC3339),
+-	})
 +	}
- 	if errors.Is(runCtx.Err(), context.DeadlineExceeded) {
- 		return &RawResult{Provider: ProviderCodeAF, IsError: true, FailureType: FailureTimeout,
- 			ErrorMessage: fmt.Sprintf("CodeAF timed out after %ds", outerTimeout),
-```
-
-**File**: `sdk/go/harness/doctor.go` (modified, +16/-8)
-```diff
-@@ -220,22 +220,30 @@ func execVersionProbe(ctx context.Context, command []string) (string, error) {
- 	probeCtx, cancel := context.WithTimeout(ctx, versionProbeTimeout)
- 	defer cancel()
- 
--	cmd := exec.CommandContext(probeCtx, command[0], command[1:]...)
--	output, err := cmd.Output()
--	text := strings.TrimSpace(string(output))
--	if text == "" {
--		if exitErr, ok := err.(*exec.ExitError); ok {
--			text = strings.TrimSpace(string(exitErr.Stderr))
-+	result, err := runCLIWithStdinIdle(probeCtx, command, nil, "", 0, 0, nil)
-+	if err != nil {
-+		// Preserve the named process-budget failure instead of replacing it
-+		// with the generic probe deadline message.
-+		if strings.Contains(err.Error(), processBudgetWaitMessage) {
-+			return "", fmt.Errorf("version probe failed: %w", err)
-+		}
-+		if probeCtx.Err() == context.DeadlineExceeded {
-+			return "", fmt.Errorf("version probe timed out after %s", versionProbeTimeout)
- 		}
-+		return "", fmt.Errorf("version probe failed: %w", err)
- 	}
--	if err != nil {
-+	text := strings.TrimSpace(result.Stdout)
-+	if result.ReturnCode != 0 {
-+		if text == "" {
-+			text = strings.TrimSpace(result.Stderr)
-+		}
- 		if probeCtx.Err() == context.DeadlineExceeded {
- 			return "", fmt.Errorf("version probe timed out after %s", versionProbeTimeout)
- 		}
- 		if text != "" {
- 			return "", fmt.Errorf("version probe failed: %s", firstLine(text))
- 		}
--		return "", fmt.Errorf("version probe failed: %w", err)
-+		return "", fmt.Errorf("version probe failed: exit status %d", result.ReturnCode)
- 	}
- 	if text == "" {
- 		return "unknown", nil
-```
-
-**File**: `sdk/go/harness/opencode.go` (modified, +1/-15)
-```diff
-@@ -769,19 +769,5 @@ func extractOpenCodeError(stderr string) string {
++	if executionVC.Pending {
++		resp["pending"] = true
++		resp["issued_by"] = executionVC.IssuedBy
++	}
++	return resp
  }
  
- func mergedProcessEnv(overrides map[string]string) map[string]string {
--	merged := make(map[string]string)
--	for _, entry := range os.Environ() {
--		key, value, found := strings.Cut(entry, "=")
--		if found {
--			merged[key] = value
--		}
--	}
--	for k, v := range overrides {
--		if v == "" {
--			delete(merged, k)
--		} else {
--			merged[k] = v
--		}
--	}
--	return merged
-+	return mergedChildEnv(overrides, false)
- }
+ // ExportVCs handles VC export requests for external verification.
 ```
 
-**File**: `sdk/go/harness/process_budget.go` (added, +176/-0)
+**File**: `control-plane/internal/handlers/execution_receipt_PendingReceipt_response_test.go` (added, +168/-0)
 ```diff
-@@ -0,0 +1,176 @@
-+package harness
+@@ -0,0 +1,168 @@
++package handlers
 +
 +import (
++	"bytes"
 +	"context"
-+	"fmt"
-+	"log"
-+	"os"
-+	"strconv"
-+	"strings"
-+	"sync"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"testing"
 +	"time"
++
++	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/require"
 +)
 +
-+// ProcessBudgetStatus is a point-in-time cgroup PID/thread budget and the number
-+// of calls queued for admission in this SDK process. Budget and InUse are zero
-+// when Known is false. It does not estimate future child thread growth.
-+type ProcessBudgetStatus struct {
-+	Known   bool
-+	Budget  int64
-+	InUse   int64
-+	Waiting int
++// pendingResponseExistingKeys are the keys the SDK endpoint has always
++// returned for a run that has not ended; the pending markers are additive.
++var pendingResponseExistingKeys = []string{
++	"vc_id", "execution_id", "workflow_id", "session_id", "issuer_did",
++	"target_did", "caller_did", "vc_document", "signature", "input_hash",
++	"output_hash", "status", "created_at",
 +}
 +
-+// ProcessBudget returns the current process budget even when admission is
-+// disabled. Non-Linux systems and unreadable/unlimited cgroups report unknown.
-+// No background sampler or HTTP endpoint is started.
-+func ProcessBudget() ProcessBudgetStatus {
-+	return childProcessAdmission.status()
-+}
++func postExecutionVC(t *testing.T, h *DIDHandlers, execID, callerDID string, ts time.Time) map[string]any {
++	t.Helper()
++	router := gin.New()
++	router.POST("/api/v1/execution/vc", h.CreateExecutionVC)
 +
-+const processBudgetWaitMessage = "waiting for process headroom"
-+
-+// maxProcessBudgetWait bounds the headroom wait of a call that has no deadline.
-+var maxProcessBudgetWait = 10 * time.Minute
-+
-+type processBudgetWaitError struct {
-+	status    ProcessBudgetStatus
-+	watermark int
-+	cause     error
-+}
-+
-+func (e *processBudgetWaitError) Error() string {
-+	action := "canceled"
-+	if e.cause == context.DeadlineExceeded {
-+		action = "timed out"
-+	}
-+	return fmt.Sprintf("harness %s %s (process budget=%d in_use=%d watermark=%d%%): %v",
-+		action, processBudgetWaitMessage, e.status.Budget, e.status.InUse, e.watermark, e.cause)
-+}
-+
-+func (e *processBudgetWaitError) Unwrap() error { return e.cause }
-+
-+func resolvePIDWatermark() int {
-+	value, err := strconv.Atoi(strings.TrimSpace(os.Getenv("AGENTFIELD_HARNESS_PID_WATERMARK")))
-+	if err != nil || value < 0 || value > 100 {
-+		return 70
-+	}
-+	return value
-+}
-+
-+// A waiter holds its place until start returns, so FIFO applies to actual
-+// launches, including a newly arriving call when the budget has just dropped.
-+// Only the head polls; other waiters can still cancel immediately.
-+type processAdmission struct {
-+	mu    sync.Mutex
-+	queue []chan struct{}
-+	read  func() ProcessBudgetStatus
-+	poll  func(context.Context) error
-+	logf  func(string, ...any)
-+}
-+
-+func newProcessAdmission(read func() ProcessBudgetStatus) *processAdmission {
-+	return &processAdmission{
-+		read: read,
-+		poll: func(ctx context.Context) error {
-+			timer := time.NewTimer(100 * time.Millisecond)
-+			defer timer.Stop()
-+			select {
-+			case <-ctx.Done():
-+				return ctx.Err()
-+			case <-timer.C:
-+				return nil
-+			}
++	body, err := json.Marshal(map[string]any{
++		"execution_context": map[string]any{
++			"execution_id": execID,
++			"workflow_id":  "wf-pending",
++			"session_id":   "sess-pending",
++			"caller_did":   callerDID,
++			"timestamp":    ts.Format(time.RFC3339),
 +		},
-+		logf: log.Printf,
-+	}
++		"input_data":  "eyJpbiI6MX0=",
++		"output_data": "eyJvdXQiOjJ9",
++		"status":      "running",
++		"duration_ms": 0,
++	})
++	require.NoError(t, err)
++
++	req := httptest.NewRequest(http.MethodPost, "/api/v1/execution/vc", bytes.NewReader(body))
++	req.Header.Set("Content-Type", "application/json")
++	rec := httptest.NewRecorder()
++	router.ServeHTTP(rec, req)
++	require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
++
++	var resp map[string]any
++	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &resp))
++	return resp
 +}
 +
-+var childProcessAdmission = newProcessAdmission(readProcessBudget)
-+
-+func (a *processAdmission) status() ProcessBudgetStatus {
-+	s := a.read()
-+	a.mu.Lock()
-+	s.Waiting = len(a.queue)
-+	a.mu.Unlock()
-+	return s
++func requirePendingResponse(t *testing.T, resp map[string]any, execID string) {
++	t.Helper()
++	require.Equal(t, true, resp["pending"], "a run that has not ended must be marked pending")
++	require.Equal(t, "control_plane", resp["issued_by"], "the receipt is issued by the control plane")
++	for _, key := range pendingResponseExistingKeys {
++		require.Contains(t, resp, key, "existing response key %q must be kept", key)
++	}
++	require.Equal(t, "", resp["vc_id"], "nothing is signed or persisted while the run is pending")
++	require.Equal(t, execID, resp["execution_id"])
 +}
 +
-+func (a *processAdmission) remove(turn chan struct{}) {
-+	a.mu.Lock()
-+	defer a.mu.Unlock()
-+	for i, item := range a.queue {
-+		if item == turn {
-+			copy(a.queue[i:], a.queue[i+1:])
-+			a.queue[len(a.queue)-1] = nil
-+			a.queue = a.queue[:len(a.queue)-1]
-+			if i == 0 && len(a.queue) > 0 {
-+				close(a.queue[0])
-+			}
-+			return
-+		}
-+	}
++// TestExecutionReceipt_PendingReceipt_FromPlaceholder verifies the response the
++// real VCService builds from the control plane's record for a non-terminal run.
++func TestExecutionReceipt_PendingReceipt_FromPlaceholder(t *testing.T) {
++	gin.SetMode(gin.TestMode)
++	ls, didSvc, vcSvc, _ := setupHandlerReceiptEnv(t)
++	ctx := context.Background()
++
++	reg, err := didSvc.RegisterAgent(&types.DIDRegistrationRequest{
++		AgentNodeID: "node-pending",
++		Reasoners:   []types.ReasonerDefinition{{ID: "work"}},
++	})
++	require.NoError(t, err)
++	require.NoError(t, ls.RegisterAgent(ctx, &types.AgentNode{
++		ID:        "node-pending",
++		BaseURL:   "http://127.0.0.1:9202",
++		Reasoners: []types.ReasonerDefinition{{ID: "work"}},
++	}))
++
++	now := time.Now().UTC()
++	execID := "exec-pending-response"
++	require.NoError(t, ls.CreateExecutionRecord(ctx, &types.Execution{
++		ExecutionID:  execID,
++		RunID:        "wf-pending",
++		AgentNodeID:  "node-pending",
++		ReasonerID:   "work",
++		NodeID:       "node-pending",
++		CallerDID:    reg.IdentityPackage.AgentDID.DID,
++		Status:       types.ExecutionStatusRunning,
++		InputPayload: json.RawMessage(`{"in":1}`),
++		StartedAt:    now,
++	}))
++
++	h := NewDIDHandlers(didSvc, vcSvc)
++	h.SetExecutionStore(ls)
++
++	resp := postExecutionVC(t, h, execID, reg.IdentityPackage.AgentDID.DID, now)
++	requirePendingResponse(t, resp, execID)
++	require.Equal(t, reg.IdentityPackage.AgentDID.DID, resp["caller_did"])
++
++	// Nothing may be persisted for a pending run.
++	vcs, err := ls.ListExecutionVCs(ctx, types.VCFilters{ExecutionID: &execID})
++	require.NoError(t, err)
++	require.Empty(t, vcs)
 +}
 +
-+func (a *processAdmission) start(ctx context.Context, watermark int, start func() error) error {
-+	if watermark == 0 || !a.read().Known {
-+		return start()
-+	}
-+	// A call with no deadline still never waits for headroom forever: children
-+	// that hold PIDs (a stuck or idle one) may never let usage drop.
-+	if _, ok := ctx.Deadline(); !ok {
-+		var cancel context.CancelFunc
-+		ctx, cancel = context.WithTimeout(ctx, maxProcessBudgetWait)
-+		defer cancel()
-+	}
-+	turn := make(chan struct{})
-+	a.mu.Lock()
-+	queued := len(a.queue) > 0
-+	a.queue = append(a.queue, turn)
-+	if !queued {
-+		close(turn)
-+	}
-+	a.mu.Unlock()
-+	defer a.remove(turn)
++// thinVCService is a VCService without the control-plane record enforcement
++// (no IsExecutionVCEnabled), so the handler answers from its own placeholder.
++type thinVCService struct{}
 +
-+	last := a.status()
-+	logged := false
-+	logWait := func() {
-+		if !logged {
-+			a.logf("harness %s: process_budget=%d in_use=%d waiting=%d watermark=%d%% known=%t",
-+				processBudgetWaitMessage, last.Budget, last.InUse, last.Waiting, watermark, last.Known)
-+			logged = true
-+		}
-+	}
-+	if queued {
-+		logWait()
-+	}
-+	waitError := func() error {
-+		return &processBudgetWaitError{status: last, watermark: watermark, cause: ctx.Err()}
-+	}
-+	select {
-+	case <-ctx.Done():
-+		return waitError()
-+	case <-turn:
-+	}
-+	for {
-+		if ctx.Err() != nil {
-+			return waitError()
-+		}
-+		last = a.status()
-+		if ctx.Err() != nil {
-+			return waitError()
-+		}
-+		if !last.Known || float64(last.InUse) < float64(last.Budget)*float64(watermark)/100 {
-+			err := start()
-+			if err != nil && logged && ctx.Err() != nil {
-+				return waitError()
-+			}
-+			return err
-+		}
-+		logWait()
-+		if err := a.poll(ctx); err != nil {
-+			return &processBudgetWaitError{status: last, watermark: watermark, cause: err}
-+		}
-+	}
++func (thinVCService) VerifyVC(json.RawMessage) (*types.VCVerificationResponse, error) {
++	return nil, nil
 +}
++func (thinVCService) GetWorkflowVCChain(string) (*types.WorkflowVCChainResponse, error) {
++	return nil, nil
++}
++func (thinVCService) CreateWorkflowVC(string, string, []string) (*types.WorkflowVC, error) {
++	return nil, nil
++}
++func (thinVCService) GenerateExecutionVC(*types.ExecutionContext, []byte, []byte, string, *string, int) (*types.ExecutionVC, error) {
++	return nil, nil
++}
++func (thinVCService) QueryExecutionVCs(*types.VCFilters) ([]types.ExecutionVC, error) {
++	return nil, nil
++}
++func (thinVCService) ListWorkflowVCs() ([]*types.WorkflowVC, error) {
++	return nil, nil
++}
++func (thinVCService) GetExecutionVCByExecutionID(string) (*types.ExecutionVC, error) {
++	return nil, nil
++}
++func (thinVCService) ListAgentTagVCs() ([]*types.AgentTagVCRecord, error) {
++	return nil, nil
++}
++
++// TestExecutionReceipt_PendingReceipt_Th
 ```
 
----
-
-### Incident Patch 2: `4c408608` (2026-12-11)
-**Commit Message**: Several instances of one node share its work, and each build stays on its instance (#1297)
-
-* feat: several instances of one node share its work, and each build stays on its instance
-
-Until now the control plane kept one link per node id: a second swe-planner
-replaced the first instead of sharing work (nodelink/hub.go "one link per node; a
-newer link replaces an older one"). An organization therefore had exactly one
-container for SWE-AF, and that container's process limit capped the whole org at
-about 50 builds at once (about 100 with GOMAXPROCS=2) in the 2026-12-10 stress test.
-
-- SDK: one boot id per process, kept across reconnects, sent as the instance id
-  in registration, link hello, heartbeats, status and shutdown.
-- Control plane: instance records under the logical node; one link per instance;
-  a new root execution goes to the healthy, ready, non-draining instance with the
-  fewest in-flight executions (ties round-robin), reserved atomically and stamped
-  on the execution before delivery; every descendant follows its build's instance;
-  re-delivery, cancel, steer and approval callbacks reach the assigned instance;
-  load counts fall on terminal transitions.
-- Siblings are s
-
-**File**: `control-plane/internal/agenturl/link.go` (modified, +64/-0)
+**File**: `control-plane/internal/server/execution_receipt_test.go` (modified, +6/-3)
 ```diff
-@@ -1,9 +1,12 @@
- package agenturl
+@@ -538,14 +538,17 @@ func TestExecutionReceipt_IssuingFailure_CompletesWarnsAndRetries(t *testing.T)
+ 	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &resp))
+ 	require.NotEmpty(t, resp.ExecutionID)
  
- import (
-+	"context"
-+	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
- 	"net/http"
- 	"strings"
- 	"sync/atomic"
-+	"time"
+-	// Wait for the first issuing failure Warn log.
++	// Wait for the first issuing failure. Attempts before the last one log
++	// at Debug (only giving up logs a Warn), so a failure the retry will
++	// overcome must leave no Warn behind.
+ 	deadline := time.Now().Add(2 * time.Second)
+-	for !strings.Contains(logBuf.String(), `"level":"warn"`) {
++	for !strings.Contains(logBuf.String(), `"gave_up":false`) {
+ 		if time.Now().After(deadline) {
+-			t.Fatalf("expected Warn log on receipt signing failure; logs=%s", logBuf.String())
++			t.Fatalf("expected a failure log on receipt signing failure; logs=%s", logBuf.String())
+ 		}
+ 		time.Sleep(15 * time.Millisecond)
+ 	}
++	require.NotContains(t, logBuf.String(), `"level":"warn"`, "a retryable issuing failure must log at Debug, not Warn")
+ 
+ 	// Restore the signing registry so the bounded retry succeeds and issues the receipt.
+ 	require.NoError(t, srv.didRegistry.StoreRegistry(origReg))
+```
+
+**File**: `control-plane/internal/services/execution_receipt_issuer.go` (modified, +172/-20)
+```diff
+@@ -21,8 +21,28 @@ const (
+ 	defaultReceiptIssuerSweepInterval  = 5 * time.Minute
+ 	defaultReceiptIssuerSweepLookback  = 7 * 24 * time.Hour
+ 	defaultReceiptIssuerSweepBatchSize = 500
++	// defaultReceiptIssuerStopJoinTimeout bounds the final wait for workers to
++	// exit after StopTimeout has already cancelled their context.
++	defaultReceiptIssuerStopJoinTimeout = 2 * time.Second
++	// maxReceiptSweepGivenUpIDs bounds the in-memory negative cache of
++	// execution ids that used up their attempts; the oldest are dropped first.
++	maxReceiptSweepGivenUpIDs = 10000
++	// receiptSweepGivenUpTTL is how long the sweep skips an execution id that
++	// used up its attempts. It is short on purpose: attempts can be used up by
++	// a passing outage (DID or database down for a few minutes), and those
++	// receipts must still be issued without waiting for a restart. A
++	// permanently unissuable id costs one round of attempts per TTL.
++	receiptSweepGivenUpTTL = time.Hour
  )
  
- // ── A NODE WITH NO ADDRESS, REACHED DOWN ITS LINK ───────────────────────────
-@@ -78,3 +81,64 @@ func (l linkAware) RoundTrip(req *http.Request) (*http.Response, error) {
- 	}
- 	return l.base.RoundTrip(req)
++// receiptGivenUp is one negative-cache entry: an execution id the issuer
++// stopped retrying, and when it did, so later sweeps skip it until
++// receiptSweepGivenUpTTL has passed since then.
++type receiptGivenUp struct {
++	executionID string
++	givenUpAt   time.Time
++}
++
+ // executionTerminalHookRegistrar is implemented by storage backends that emit
+ // callbacks whenever an execution record commits a transition to terminal status.
+ type executionTerminalHookRegistrar interface {
+@@ -35,18 +55,26 @@ type executionReceiptSweepStore interface {
+ 	ListTerminalExecutionsWithoutReceipts(ctx context.Context, since time.Time, limit int) ([]string, error)
  }
-+
-+// InstanceCarrier owns execution placement below public node.reasoner targets.
-+type InstanceCarrier interface {
-+	RegisterInstance(context.Context, *types.AgentNode) error
-+	RenewInstance(context.Context, string, string, string, time.Duration) (string, error)
-+	AssignExecution(context.Context, *types.Execution) (string, string, error)
-+	ReleaseAssignment(context.Context, string, string)
+ 
++// executionReceiptSweepPager is implemented by storage backends whose sweep
++// query can resume after a keyset cursor, so the issuer can page past
++// executions it has given up on instead of re-reading the newest rows.
++type executionReceiptSweepPager interface {
++	ListTerminalExecutionsWithoutReceiptsPage(ctx context.Context, since time.Time, limit int, cursor *storage.ReceiptSweepCursor) ([]string, *storage.ReceiptSweepCursor, error)
 +}
 +
-+func instances() InstanceCarrier {
-+	box, _ := carrier.Load().(carrierBox)
-+	c, _ := box.c.(InstanceCarrier)
-+	return c
-+}
-+func RegisterInstance(ctx context.Context, a *types.AgentNode) error {
-+	if c := instances(); c != nil {
-+		return c.RegisterInstance(ctx, a)
+ // ExecutionReceiptIssuerConfig tunes the asynchronous execution receipt issuer.
+ type ExecutionReceiptIssuerConfig struct {
+-	Workers        int
+-	MaxAttempts    int
+-	RetryBaseDelay time.Duration
+-	RetryMaxDelay  time.Duration
+-	MaxQueueSize   int
+-	StopTimeout    time.Duration
+-	SweepInterval  time.Duration
+-	SweepLookback  time.Duration
+-	SweepBatchSize int
+-	DisableSweep   bool
++	Workers         int
++	MaxAttempts     int
++	RetryBaseDelay  time.Duration
++	RetryMaxDelay   time.Duration
++	MaxQueueSize    int
++	StopTimeout     time.Duration
++	StopJoinTimeout time.Duration
++	SweepInterval   time.Duration
++	SweepLookback   time.Duration
++	SweepBatchSize  int
++	DisableSweep    bool
+ 	// IssueFn overrides VCService.IssueExecutionReceipt when non-nil (for tests).
+ 	IssueFn func(ctx context.Context, executionID string) (*types.ExecutionVC, error)
+ }
+@@ -69,6 +97,7 @@ type ExecutionReceiptIssuer struct {
+ 	retryMaxDelay  time.Duration
+ 	maxQueueSize   int
+ 	stopTimeout    time.Duration
++	stopJoinWait   time.Duration
+ 	sweepInterval  time.Duration
+ 	sweepLookback  time.Duration
+ 	sweepBatchSize int
+@@ -82,6 +111,14 @@ type ExecutionReceiptIssuer struct {
+ 	queue       []receiptTask
+ 	pending     map[string]struct{}
+ 	retryTimers map[string]*time.Timer
++	// givenUp is the bounded negative cache of execution ids that used up
++	// their attempts (oldest first); givenUpAt indexes it by id. Sweeps skip
++	// these ids until receiptSweepGivenUpTTL has passed since they were given up.
++	givenUp   []receiptGivenUp
++	givenUpAt map[string]time.Time
++	// sweepCursor is the keyset position of the last row the previous sweep
++	// page returned; nil means the next sweep starts from the newest row.
++	sweepCursor *storage.ReceiptSweepCursor
+ 	wakeCh      chan struct{}
+ 	drainCh     chan struct{}
+ 	unregister  func()
+@@ -119,6 +156,10 @@ func NewExecutionReceiptIssuer(vcService *VCService, store storage.StorageProvid
+ 	if stopTimeout <= 0 {
+ 		stopTimeout = defaultReceiptIssuerStopTimeout
+ 	}
++	stopJoinWait := cfg.StopJoinTimeout
++	if stopJoinWait <= 0 {
++		stopJoinWait = defaultReceiptIssuerStopJoinTimeout
 +	}
-+	return nil
-+}
-+func RenewInstance(ctx context.Context, node, id, phase string, ttl time.Duration) (string, error) {
-+	if c := instances(); c != nil {
-+		return c.RenewInstance(ctx, node, id, phase, ttl)
-+	}
-+	return phase, nil
-+}
-+func AssignExecution(ctx context.Context, e *types.Execution) (string, string, error) {
-+	if c := instances(); c != nil {
-+		return c.AssignExecution(ctx, e)
-+	}
-+	return e.InstanceID, "", nil
-+}
-+func ReleaseAssignment(ctx context.Context, node, exec string) {
-+	if c := instances(); c != nil {
-+		c.ReleaseAssignment(ctx, node, exec)
-+	}
-+}
-+
-+func CheckInstance(node, id string) error {
-+	box, _ := carrier.Load().(carrierBox)
-+	if c, ok := box.c.(interface{ CheckInstance(string, string) error }); ok {
-+		return c.CheckInstance(node, id)
-+	}
-+	return nil
-+}
-+
-+func InstanceEndpoint(node, id string) string {
-+	box, _ := carrier.Load().(carrierBox)
-+	if c, ok := box.c.(interface{ InstanceEndpoint(string, string) string }); ok {
-+		return c.InstanceEndpoint(node, id)
-+	}
-+	return ""
-+}
-+
-+func HasInstances(node string) bool {
-+	box, _ := carrier.Load().(carrierBox)
-+	if c, ok := box.c.(interface{ HasInstances(string) bool }); ok {
-+		return c.HasInstances(node)
-+	}
-+	return false
-+}
+ 	sweepInterval := cfg.SweepInterval
+ 	if sweepInterval <= 0 {
+ 		sweepInterval = defaultReceiptIssuerSweepInterval
+@@ -145,13 +186,15 @@ func NewExecutionReceiptIssuer(vcService *VCService, store storage.StorageProvid
+ 		retryMaxDelay:  retryMax,
+ 		maxQueueSize:   maxQueue,
+ 		stopTimeout:    stopTimeout,
++		stopJoinWait:   stopJoinWait,
+ 		sweepInterval:  sweepInterval,
+ 		sweepLookback:  sweepLookback,
+ 		sweepBatchSize: sweepBatchSize,
+ 		disableSweep:   cfg.DisableSweep,
+ 		issueFn:        issueFn,
+ 		pending:        make(map[string]struct{}),
+ 		retryTimers:    make(map[string]*time.Timer),
++		givenUpAt:      make(map[string]time.Time),
+ 		wakeCh:         make(chan struct{}, 1),
+ 	}
+ }
+@@ -260,8 +303,10 @@ func (i *ExecutionReceiptIssuer) enqueue(executionID string) bool {
 ```
 
-**File**: `control-plane/internal/agenturl/link_instances_test.go` (added, +171/-0)
+**File**: `control-plane/internal/services/execution_receipt_service_test.go` (modified, +4/-1)
 ```diff
-@@ -0,0 +1,171 @@
-+package agenturl
+@@ -306,8 +306,11 @@ func TestExecutionReceipt_Issuer_RetryWarnAndLifecycle(t *testing.T) {
+ 		}
+ 
+ 		require.GreaterOrEqual(t, attempts.Load(), int32(2))
+-		require.Contains(t, logBuf.String(), `"level":"warn"`)
++		// Attempts before the last log at Debug (only giving up logs a Warn),
++		// so a transient error that the retry overcomes leaves no Warn behind.
++		require.Contains(t, logBuf.String(), `"level":"debug"`)
+ 		require.Contains(t, logBuf.String(), "simulated signing error")
++		require.NotContains(t, logBuf.String(), `"level":"warn"`)
+ 
+ 		issuer.Stop()
+ 		issuer.Stop() // idempotent Stop
+```
+
+**File**: `control-plane/internal/services/execution_receipt_sweep_test.go` (added, +267/-0)
+```diff
+@@ -0,0 +1,267 @@
++package services
 +
 +import (
 +	"context"
 +	"errors"
-+	"net/http"
++	"fmt"
++	"strings"
++	"sync"
++	"sync/atomic"
 +	"testing"
 +	"time"
 +
++	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
 +	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	"github.com/rs/zerolog"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+// plainCarrier carries requests only: it knows nothing of instances or liveness.
-+type plainCarrier struct{ nodes []string }
++// TestReceiptSweepStarvation covers the review's L2 probe: the newest 500
++// terminal executions belong to an agent whose receipts can never be issued
++// (a quarantined identity makes EnsureAgentDID fail on every attempt), while
++// older executions of a healthy agent sit behind them. Before the cursor and
++// the negative cache every sweep re-enqueued the same newest 500 ids, the
++// healthy ones never got a receipt, and each attempt logged a Warn.
++func TestReceiptSweepStarvation(t *testing.T) {
++	vcService, _, provider, ctx := setupVCTestEnvironment(t)
 +
-+func (p *plainCarrier) RoundTripLink(node string, req *http.Request) (*http.Response, error) {
-+	p.nodes = append(p.nodes, node)
-+	return &http.Response{StatusCode: 204, Header: http.Header{}, Request: req}, nil
-+}
++	const (
++		failingCount  = 600
++		healthyCount  = 5
++		sweepBatch    = 100
++		maxAttempts   = 3
++		sweepInterval = 40 * time.Millisecond
++	)
++	quarantinedAgent := "node-sweep-quarantined"
++	healthyAgent := "node-sweep-healthy"
++	require.NoError(t, provider.RegisterAgent(ctx, &types.AgentNode{
++		ID:        healthyAgent,
++		BaseURL:   "http://127.0.0.1:9413",
++		Reasoners: []types.ReasonerDefinition{{ID: "work"}},
++	}))
 +
-+// instanceTestCarrier also places executions and reports instance facts.
-+type instanceTestCarrier struct {
-+	plainCarrier
-+	registered []string
-+	renewed    []string
-+	released   []string
-+	err        error
-+}
-+
-+func (c *instanceTestCarrier) RegisterInstance(_ context.Context, a *types.AgentNode) error {
-+	c.registered = append(c.registered, a.InstanceID)
-+	return c.err
-+}
-+func (c *instanceTestCarrier) RenewInstance(_ context.Context, node, id, phase string, _ time.Duration) (string, error) {
-+	c.renewed = append(c.renewed, node+"/"+id+"/"+phase)
-+	return "agg-" + phase, c.err
-+}
-+func (c *instanceTestCarrier) AssignExecution(_ context.Context, e *types.Execution) (string, string, error) {
-+	return "boot-9", "ep", c.err
-+}
-+func (c *instanceTestCarrier) ReleaseAssignment(_ context.Context, node, exec string) {
-+	c.released = append(c.released, node+"/"+exec)
-+}
-+func (c *instanceTestCarrier) CheckInstance(node, id string) error {
-+	if id == "bad" {
-+		return errors.New("instance lost")
++	// Newest: failing executions. Oldest: healthy ones the sweep must still reach.
++	now := time.Now().UTC()
++	for n := 0; n < failingCount; n++ {
++		at := now.Add(-time.Duration(n) * time.Millisecond)
++		require.NoError(t, provider.CreateExecutionRecord(ctx, &types.Execution{
++			ExecutionID: fmt.Sprintf("exec-fail-%04d", n),
++			RunID:       "wf-sweep-starve",
++			AgentNodeID: quarantinedAgent,
++			ReasonerID:  "work",
++			NodeID:      quarantinedAgent,
++			Status:      types.ExecutionStatusSucceeded,
++			StartedAt:   at,
++			CompletedAt: &at,
++		}))
 +	}
-+	return nil
-+}
-+func (c *instanceTestCarrier) InstanceEndpoint(node, id string) string {
-+	return "http://" + id + "." + node + ".test"
-+}
-+func (c *instanceTestCarrier) HasInstances(node string) bool { return node == "pooled" }
-+func (c *instanceTestCarrier) Live(node string) bool         { return node == "live" }
++	for n := 0; n < healthyCount; n++ {
++		at := now.Add(-time.Hour - time.Duration(n)*time.Millisecond)
++		require.NoError(t, provider.CreateExecutionRecord(ctx, &types.Execution{
++			ExecutionID: fmt.Sprintf("exec-healthy-%d", n),
++			RunID:       "wf-sweep-starve",
++			AgentNodeID: healthyAgent,
++			ReasonerID:  "work",
++			NodeID:      healthyAgent,
++			Status:      types.ExecutionStatusSucceeded,
++			StartedAt:   at,
++			CompletedAt: &at,
++		}))
++	}
 +
-+func TestInstanceHelpersAreNoOpsWithoutACarrier(t *testing.T) {
-+	SetLinkCarrier(nil)
-+	ctx := context.Background()
-+	require.False(t, LinkLive("live"))
-+	require.NoError(t, RegisterInstance(ctx, &types.AgentNode{ID: "n", InstanceID: "b"}))
-+	phase, err := RenewInstance(ctx, "n", "b", "ready", time.Second)
-+	require.NoError(t, err)
-+	require.Equal(t, "ready", phase, "no carrier: the phase passes through")
-+	id, ep, err := AssignExecution(ctx, &types.Execution{InstanceID: "kept"})
-+	require.NoError(t, err)
-+	require.Equal(t, "kept", id)
-+	require.Empty(t, ep)
-+	ReleaseAssignment(ctx, "n", "e") // must not panic
-+	require.NoError(t, CheckInstance("n", "bad"))
-+	require.Empty(t, InstanceEndpoint("n", "b"))
-+	require.False(t, HasInstances("pooled"))
-+}
++	logBuf := &syncSafeBuffer{}
++	prevLogger := logger.Logger
++	logger.Logger = zerolog.New(logBuf)
++	defer func() { logger.Logger = prevLogger }()
 +
-+func TestInstanceHelpersWithACarrierThatKnowsNoInstances(t *testing.T) {
-+	c := &plainCarrier{}
-+	SetLinkCarrier(c)
-+	defer SetLinkCarrier(nil)
-+	ctx := context.Background()
-+	require.True(t, carrierInstalled())
-+	require.False(t, LinkLive("live"), "a carrier that cannot say is never live")
-+	require.NoError(t, RegisterInstance(ctx, &types.AgentNode{ID: "n"}))
-+	phase, err := RenewInstance(ctx, "n", "b", "draining", time.Second)
-+	require.NoError(t, err)
-+	require.Equal(t, "draining", phase)
-+	id, _, err := AssignExecution(ctx, &types.Execution{InstanceID: "kept"})
-+	require.NoError(t, err)
-+	require.Equal(t, "kept", id)
-+	require.NoError(t, CheckInstance("n", "bad"))
-+	require.Empty(t, InstanceEndpoint("n", "b"))
-+	require.False(t, HasInstances("pooled"))
-+}
++	// The quarantined agent fails every time, as EnsureAgentDID does for a
++	// quarantined identity; the healthy agent issues through the real service.
++	var failingAttempts atomic.Int64
++	var (
++		mu                 sync.Mutex
++		attemptsPerID      = map[string]int{}
++		firstHealthyIssued = make(chan struct{})
++	)
++	var healthyOnce sync.Once
++	issueFn := func(issueCtx context.Context, execID string) (*types.ExecutionVC, error) {
++		mu.Lock()
++		attemptsPerID[execID]++
++		mu.Unlock()
++		if strings.HasPrefix(execID, "exec-fail-") {
++			failingAttempts.Add(1)
++			return nil, errors.New("ensure agent DID: refusing to issue keys for quarantined identity")
++		}
++		vc, err := vcService.IssueExecutionReceipt(issueCtx, execID)
++		if err == nil {
++			healthyOnce.Do(func() { close(firstHealthyIssued) })
++		}
++		return vc, err
++	}
 +
-+func TestInstanceHelpersDelegateToTheCarrierAndSurfaceItsErrors(t *testing.T) {
-+	c := &instanceTestCarrier{}
-+	SetLinkCarrier(c)
-+	defer SetLinkCarrier(nil)
-+	ctx := context.Background()
++	issuer := NewExecutionReceiptIssuer(vcService, provider, ExecutionReceiptIssuerConfig{
++		Workers:        2,
++		MaxAttempts:    maxAttempts,
++		RetryBaseDelay: 2 * time.Millisecond,
++		RetryMaxDelay:  5 * time.Millisecond,
++		SweepInterval:  sweepInterval,
++		SweepBatchSize: sweepBatch,
++		StopTimeout:    time.Second,
++		IssueFn:        issueFn,
++	})
++	issuer.Start(ctx)
++	defer issuer.Stop()
 +
-+	require.True(t, LinkLive("live"))
-+	require.False(t, LinkLive("other"))
-+	require.NoError(t, RegisterInstance(ctx, &types.AgentNode{ID: "n", InstanceID: "b1"}))
-+	require.Equal(t, []string{"b1"}, c.registered)
-+	phase, err := RenewInstance(ctx, "n", "b1", "ready", time.Second)
-+	require.NoError(t, err)
-+	require.Equal(t, "agg-ready", phase)
-+	require.Equal(t, []string{"n/b1/ready"}, c.renewed)
-+	id, _, err := AssignExecution(ctx, &types.Execution{})
-+	require.NoError(t, err)
-+	require.Equal(t, "boot-9", id)
-+	ReleaseAssignment(ctx, "n", "e1")
-+	require.Equal(t, []string{"n/e1"}, c.released)
-+	require.NoError(t, CheckInstance("n", "good"))
-+	require.EqualError(t, CheckInstance("n", "bad"), "instance lost")
-+	require.Equal(t, "http://b1.n.test", InstanceEndpoint("n", "b1"))
-+	require.True(t, HasInstances("pooled"))
-+	require.False(t, HasInstances("solo"))
++	// The five healthy executions must receive receipts within a few sweeps.
++	deadline := time.Now().Add(6 * time.Second)
++	for {
++		allPresent := true
++		for n := 0; n < healthyCount; n++ {
++			id := fmt.Sprintf("exec-healthy-%d", n)
++			vcs, err := provider.ListExecutionVCs(ctx, types.VCFilters{ExecutionID: &id})
++			require.NoError(t, err)
++			if len(vcs) == 0 {
++				allPresent = false
++				break
++			}
++		}
++		if allPresent {
++			break
++		}
++		if time.Now().After(deadline) {
++			t.Fatalf("healthy executions starved: receipts missing after %s", time.Since(deadline.Add(-6*time.Second)))
++		}
++		time.Sleep(20 * time.Millisecond)
++	}
++	// Let the sweep wrap several times. Before the negative cache every wrap
++	// re-enqueued the newest failing ids (the cursor comes back to the top),
++	// so attempts kept growing with each sweep.
++	attemptsAtSuccess := failingAttempts.Load()
++	time.Sleep(1500 * time.Millisecond)
++	issuer.Stop()
 +
-+	c.err = errors.New("pool closed")
-+	require.EqualError(t, RegisterInstance(ctx, &types.AgentNode{}), "pool closed")
-+	_, err = RenewInstance(ctx, "n", "b1", "ready", time.Second)
-+	require.EqualError(t, err, "pool closed")
-+	_, _, err = AssignExecution(ctx, &types.Execution{})
-+	require.EqualError(t, err, "pool closed")
-+}
-+
-+func TestLinkAwareRoutesLinkHostsToTheCarrierAndFallsBackOtherwise(t *testing.T) {
-+	var base int
-+	rt := linkAware{base: roundTripFn(func(*http.Request) (*http.Response, error) {
-+		
++	// Every failing id is attempted at most maxAttempts times in total, so
++	// the count stays flat once the cursor wraps and nothing is re-attempted
++	// after it was given up.
++	total := failingAttempts.Load()
++	require.Equal(t, attemptsAtSuccess, total, "failing executions were re-attempted by later sweeps after exha
 ```
 
-**File**: `control-plane/internal/config/config.go` (modified, +11/-9)
+**File**: `control-plane/internal/services/legacy_duplicate_receipt_lookup_test.go` (added, +151/-0)
 ```diff
-@@ -226,16 +226,18 @@ type NodeHealthConfig struct {
- 	// for a few seconds but the control plane has not noticed yet.
- 	// 0 = default 15s. Set to a negative duration to disable the wait.
- 	AgentRestartGrace time.Duration `yaml:"agent_restart_grace" mapstructure:"agent_restart_grace"`
--	// AgentDrainGrace delays instance-scoped orphan cleanup after a replacement
--	// registers, allowing the departing process to finish accepted work.
--	// 0 = default 60s. Set to a negative duration to disable deferred cleanup.
-+	// AgentDrainGrace bounds the legacy logical-node offline/restart admission
-+	// wait, and the delay before orphan reap runs, for nodes that do not join an
-+	// instance pool (SDKs that send instance_id only in the body, such as
-+	// Python and TypeScript). It does not defer loss of a pooled instance (one
-+	// that sends X-Agent-Instance-ID equal to its instance_id, as the Go SDK
-+	// does).
- 	AgentDrainGrace time.Duration `yaml:"agent_drain_grace" mapstructure:"agent_drain_grace"`
--	// AgentOrphanReapEnabled controls whether a replacement registration marks
--	// the departing instance's in-flight executions orphaned. Default true.
--	// Set false for deployments running replicas>1 behind one node id, where a
--	// sibling replica registering is indistinguishable from a replacement. A
--	// pointer preserves the distinction between omitted (default true) and an
--	// explicit false across YAML, Viper, database overlays, and programmatic use.
-+	// AgentOrphanReapEnabled gates the restart orphan reap for nodes that do not
-+	// join an instance pool (Python and TypeScript SDKs): a re-registration with
-+	// a new instance_id fails the old process's in-flight executions after
-+	// AgentDrainGrace. Pooled instances (Go SDK) never use it: registration does
-+	// not infer their loss, and their leases and links own cleanup.
- 	AgentOrphanReapEnabled *bool `yaml:"agent_orphan_reap_enabled" mapstructure:"agent_orphan_reap_enabled"`
- 	// ResumeInterruptedRuns enables bounded workflow-scope handoff for run roots
- 	// interrupted by agent or control-plane shutdown. Default false.
-```
-
-**File**: `control-plane/internal/handlers/approval_callback_legacy_test.go` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+package handlers
+@@ -0,0 +1,151 @@
++package services
 +
 +import (
 +	"context"
-+	"net/http"
-+	"net/http/httptest"
++	"database/sql"
++	"path/filepath"
 +	"testing"
++	"time"
 +
-+	"github.com/Agent-Field/agentfield/control-plane/internal/services"
++	"github.com/Agent-Field/agentfield/control-plane/internal/config"
++	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
 +	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++
 +	"github.com/stretchr/testify/require"
 +)
 +
-+func TestApprovalCallbackWithoutInstanceRoutingUsesOriginalURL(t *testing.T) {
-+	store := newTestExecutionStorage(&types.AgentNode{ID: "worker"})
-+	require.NoError(t, store.CreateExecutionRecord(context.Background(), &types.Execution{
-+		ExecutionID: "legacy-exec", AgentNodeID: "worker",
++// TestLegacyDuplicateReceiptLookupReturnsIndexedRow covers .review/LOWS.md L4:
++// the existing-receipt lookup behind GenerateExecutionVC's existing-receipt
++// fast path and IssueExecutionReceipt must return the row that holds the
++// unique index slot (legacy_duplicate = FALSE), never a legacy_duplicate = TRUE
++// row, even when the legacy duplicate is the newer row.
++func TestLegacyDuplicateReceiptLookupReturnsIndexedRow(t *testing.T) {
++	stateDir := t.TempDir()
++	dbPath := filepath.Join(stateDir, "agentfield.db")
++	provider := openLegacyDuplicateLookupStorage(t, stateDir)
++	t.Cleanup(func() { _ = provider.Close(context.Background()) })
++
++	ctx := context.Background()
++	didService := openLegacyDuplicateLookupDIDService(t, provider, stateDir)
++	vcService := NewVCService(didService.config, didService, provider)
++
++	nodeID := "legacy-dup-node"
++	register(t, didService, nodeID, []string{"reason"}, nil)
++
++	execID := "exec-legacy-dup-1"
++	completedAt := time.Now().UTC()
++	require.NoError(t, provider.CreateExecutionRecord(ctx, &types.Execution{
++		ExecutionID:   execID,
++		AgentNodeID:   nodeID,
++		ReasonerID:    "reason",
++		Status:        types.ExecutionStatusSucceeded,
++		InputPayload:  []byte(`{"a":1}`),
++		ResultPayload: []byte(`{"b":2}`),
++		CompletedAt:   &completedAt,
 +	}))
-+	services.SetWebhookAllowedHosts([]string{"127.0.0.1"})
-+	t.Cleanup(func() { services.SetWebhookAllowedHosts(nil) })
 +
-+	for _, tc := range []struct {
-+		name string
-+		ctrl *webhookApprovalController
-+		exec string
-+	}{
-+		{"no store", &webhookApprovalController{}, "legacy-exec"},
-+		{"no execution record", &webhookApprovalController{store: store}, "missing-exec"},
-+		{"no instance assignment", &webhookApprovalController{store: store}, "legacy-exec"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			headers := make(chan http.Header, 1)
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				headers <- r.Header.Clone()
-+				w.WriteHeader(http.StatusOK)
-+			}))
-+			defer server.Close()
-+			retry, message := tc.ctrl.attemptApprovalCallback(approvalCallback{
-+				url: server.URL + "/webhooks/approval", executionID: tc.exec,
-+			}, []byte(`{"decision":"approved"}`))
-+			require.False(t, retry)
-+			require.Empty(t, message)
-+			got := <-headers
-+			require.Equal(t, tc.exec, got.Get("X-Execution-ID"))
-+			require.Empty(t, got.Get("X-Agent-Instance-ID"))
-+		})
-+	}
++	// Normal receipt: issued by the control plane, holds the unique index slot.
++	normal, err := vcService.IssueExecutionReceipt(ctx, execID)
++	require.NoError(t, err)
++	require.NotNil(t, normal)
++	require.NotEmpty(t, normal.VCID)
++
++	// A later legacy duplicate for the same execution. The partial unique index
++	// (execution_id, kind) WHERE legacy_duplicate = FALSE lets it exist, and
++	// its later created_at makes it the first row under ORDER BY created_at DESC.
++	insertLegacyDuplicateReceiptRow(t, dbPath, normal, completedAt.Add(time.Hour))
++
++	// Direct lookup.
++	got, err := vcService.vcStorage.GetExecutionReceiptByExecutionID(execID)
++	require.NoError(t, err)
++	require.NotNil(t, got, "expected the normal receipt to be found")
++	require.Equal(t, normal.VCID, got.VCID, "lookup must return the indexed row, not the legacy duplicate")
++
++	// IssueExecutionReceipt must reuse the indexed row rather than re-issue.
++	again, err := vcService.IssueExecutionReceipt(ctx, execID)
++	require.NoError(t, err)
++	require.NotNil(t, again)
++	require.Equal(t, normal.VCID, again.VCID, "IssueExecutionReceipt must return the indexed row, not the legacy duplicate")
++
++	// GenerateExecutionVC's existing-receipt fast path must surface the same row.
++	regenerated, err := vcService.GenerateExecutionVC(&types.ExecutionContext{
++		ExecutionID:  execID,
++		WorkflowID:   normal.WorkflowID,
++		SessionID:    normal.SessionID,
++		AgentNodeDID: nodeID,
++	}, []byte(`{"a":1}`), []byte(`{"b":2}`), types.ExecutionStatusSucceeded, nil, 45)
++	require.NoError(t, err)
++	require.NotNil(t, regenerated)
++	require.Equal(t, normal.VCID, regenerated.VCID, "GenerateExecutionVC fast path must return the indexed row, not the legacy duplicate")
++
++	// The duplicate is still listed by the unfiltered list: only the receipt
++	// lookup skips it.
++	vcs, err := vcService.QueryExecutionVCs(&types.VCFilters{ExecutionID: &execID})
++	require.NoError(t, err)
++	require.Len(t, vcs, 2, "ListExecutionVCs must still list every row")
 +}
-```
-
-**File**: `control-plane/internal/handlers/approval_link_test.go` (modified, +6/-2)
-```diff
-@@ -128,15 +128,19 @@ type linkPeer struct {
- 	serve  func(nodelink.DeliverBody) *nodelink.Ack
- }
- 
--func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack) *linkPeer {
-+func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack, instances ...string) *linkPeer {
- 	r.t.Helper()
- 	conn, _, err := websocket.DefaultDialer.Dial(r.ws+node+"/link", nil)
- 	require.NoError(r.t, err)
- 	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), serve: serve}
- 	r.t.Cleanup(func() { _ = conn.Close() })
- 	go p.read()
- 	p.next(nodelink.TWelcome, nil)
--	p.send(nodelink.Frame{T: nodelink.THello, Seq: p.seq.Add(1)}, nodelink.Hello{InstanceID: node, Accepts: accepts})
-+	instance := node
-+	if len(instances) > 0 {
-+		instance = instances[0]
-+	}
-+	p.send(nodelink.Frame{T: nodelink.THello, Seq: p.seq.Add(1)}, nodelink.Hello{InstanceID: instance, Accepts: accepts})
- 	p.next(nodelink.TOK, nil)
- 	return p
- }
-```
-
-**File**: `control-plane/internal/handlers/coverage_handlers_92_target_test.go` (modified, +3/-0)
-```diff
-@@ -13,6 +13,7 @@ import (
- 	"time"
- 
- 	"github.com/Agent-Field/agentfield/control-plane/internal/config"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/events"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/services"
- 	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
- 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
-@@ -78,6 +79,8 @@ type cancelHandlerErrorStorage struct {
- 	storedWorkflowEvent *types.WorkflowExecutionEvent
- }
- 
-+func (s *cancelHandlerErrorStorage) GetExecutionEventBus() *events.ExecutionEventBus { return nil }
 +
- func (s *cancelHandlerErrorStorage) GetExecutionRecord(_ context.Context, _ string) (*types.Execution, error) {
- 	if s.getExecErr != nil {
- 		return nil, s.getExecErr
-```
-
-**File**: `control-plane/internal/handlers/execute.go` (modified, +17/-0)
-```diff
-@@ -120,6 +120,7 @@ type BatchStatusRequest struct {
- type BatchStatusResponse map[string]ExecutionStatusResponse
- 
- type executionStatusUpdateRequest struct {
-+	InstanceID   string                 `json:"instance_id,omitempty"`
- 	Status       string                 `json:"status" binding:"required"`
- 	StatusReason *string                `json:"status_reason,omitempty"`
- 	Result       map[string]interface{} `json:"result,omitempty"`
-@@ -671,6 +672,22 @@ func (c *executionController) handleStatusUpdate(ctx *gin.Context) {
- 		}
- 	}
- 
-+	if req.InstanceID == "" {
-+		req.InstanceID = ctx.GetHeader("X-Agent-Instance-ID")
++func openLegacyDuplicateLookupStorage(t *testing.T, dir string) storage.StorageProvider {
++	t.Helper()
++	cfg := storage.StorageConfig{
++		Mode: "local",
++		Local: storage.LocalStorageConfig{
++			DatabasePath: filepath.Join(dir, "agentfield.db"),
++			KVStorePath:  filepath.Join(dir, "agentfield.bolt"),
++		},
 +	}
-+	if req.InstanceID != "" {
-+		e, err := c.store.GetExecutionRecord(reqCtx, executionID)
-+		if err == nil && e != nil {
-+			if ownErr := agenturl.CheckInstance(e.AgentNodeID, req.InstanceID); ownErr != nil {
-+				ctx.JSON(http.StatusConflict, gin.H{"error": ownErr.Error()})
-+				return
-+			}
-+		}
-+		if err == nil && e != nil && e.InstanceID != "" && e.InstanceID != req.InstanceID {
-+			ctx.JSON(http.StatusConflict, gin.H{"error": "execution belongs to another node instance"})
-+			return
-+		}
++	provider := storage.NewLocalStorage(storage.LocalStorageConfig{})
++	if err := provider.Initialize(context.Background(), cfg); err != nil {
++		t.Fatalf("initialize storage: %v", err)
 +	}
- 	resultURI := c.savePayload(reqCtx, resultBytes)
- 	isTerminal := types.IsTerminalExecutionStatus(normalizedStatus)
- 	var elapsed time.Duration
-```
-
-**File**: `control-plane/internal/handlers/execute_agent_restart.go` (modified, +1/-0)
-```diff
-@@ -263,6 +263,7 @@ func (c *executionController) newAgentRequest(ctx context.Context, plan *prepare
- 	req.Header.Set("Content-Type", "application/json")
- 	req.Header.Set("X-Run-ID", plan.exec.RunID)
- 	req.Header.Set("X-Execution-ID", plan.exec.ExecutionID)
-+	req.Header.Set("X-Agent-Instance-ID", plan.exec.InstanceID)
- 	req.Header.Set("X-Workflow-ID", plan.exec.RunID)
- 	if lookupRunWatched(ctx, c.store, &c.watchedRuns, plan.exec.RunID) {
- 		req.Header.Set(RunWatchedHeader, "1")
++	return provider
++}
++
++func openLegacyDuplicateLookupDIDService(t *testing.T, provider storage.StorageProvider, stateDir string) *DIDService {
++	t.Helper()
++	registry := NewDIDRegistryWithStorage(provider)
++	if err := registry.Initialize(); err != nil {
++		t.Fatalf("initialize registry: %v", err)
++	}
++	keyDir := filepath.Join(stateDir, "keys")
++	ks, err := NewKeystoreService(&config.KeystoreConfig{Path: keyDir, Type: "local"})
++	if err != nil {
++		t.Fatalf("initialize keystore: %v", err)
++	}
++	cfg := &config.DIDConfig{
++		Enabled:  true,
++		Keystore: config.KeystoreConfig{Path: keyDir, Type: "local"},
++		VCRequirements: config.VCRequirements{
++			RequireVCForExecution: true,
++			PersistExecutionVC:    true,
++			HashSensitiveData:     true,
++		},
++	}
++	service := NewDIDService(cfg, ks, registry)
++	if err := servi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1298** (2026-12-11): fix(sdk/go): harness children respect the container's process budget (@AbirAbbas)
-- **PR #1297** (2026-12-11): Several instances of one node share its work, and each build stays on its instance (@AbirAbbas)
-- **PR #1277** (2026-12-07): fix(sdk-ts): treat signal-killed codex and gemini runs as errors (@pcbeingused33)
-- **PR #1276** (2026-12-07): chore(deps): bump the npm_and_yarn group across 4 directories with 3 updates (@dependabot[bot])
-- **PR #1273** (closed): fix(python): exclude the FastAPI releases that 500 on every request (@OpenLucasKaka)
-- **PR #1270** (closed): feat(examples): add optional SpecStream search backend to deep_research (@Specstreamai)
+- **PR #1338** (2026-12-17): docs: older exports with mixed signers and the server-side check (@AbirAbbas)
+- **PR #1337** (2026-12-17): factory rules: test and prove a documentation-only change by checking its claims (@AbirAbbas)
+- **PR #1334** (2026-12-17): examples/go_agent_nodes: go test ./... passes on main again (@AbirAbbas)
+- **PR #1333** (2026-12-17): The control plane signs every run receipt, and verification reports whether the signer is trusted (@AbirAbbas)
+- **PR #1331** (2026-12-17): Factory rules: the testability check is the manager's to pass (@AbirAbbas)
+- **PR #1330** (2026-12-17): Webhook events keep their time below the second (@AbirAbbas)
 
 ---
 
@@ -2407,40 +2172,35 @@ about 50 builds at once (about 100 with GOMAXPROCS=2) in the 2026-12-10 stress t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sdk/go): harness children respect the container's process budget
+## X. Receipt issuer follow-ups: one index build across replicas, a resumable sweep, l
 
 **RULE**:
-When implementing operations in `docs/ENVIRONMENT_VARIABLES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `control-plane/internal/handlers/approval_hold_round2_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8b978c4`: sdk/go): harness children respect the container's process budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0e5dd61`: Receipt issuer follow-ups: one index build across replicas, a resumable sweep, legacy duplicates skipped, pending receipts say so. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/ENVIRONMENT_VARIABLES.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `control-plane/internal/handlers/approval_hold_round2_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-### Harness process budget (Go SDK)
-
-These settings apply to every Go SDK harness provider, including legacy Aforge,
-and to doctor version probes. They are SDK environment settings with no
-control-plane YAML mapping; other SDKs are unchanged.
-
-- `AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` (optional): Child-only `GOMAXPROCS`,
-  used only when neither the parent environment nor the caller's environment map
-  explicitly sets `GOMAXPROCS`. A positive integer applies everywhere. Unset (or
-  invalid), children get `2` only inside a cgroup whose PID/thread limit is
-  known and at most 4,096; elsewhere nothing is set, because `GOMAXPROCS` also
-  caps a child's own `go build` / `go test` parallelism. `0` or `off`
-  (case-insensitive) disables it. Per-call environment values override the
-  parent setting.
-  An explicit empty/unset `GOMAXPROCS` is respected.
-- `AGENTFIELD_HARNESS_PID_WATERMARK` (optional, default `70`): Integer percentage
-  `1`–`100`, read from the node's environment, not the child overlay. `0`
-  disables admission; invalid values use `70`. On Linux, at or above this
-  percentage of the own cgroup's PID/thread limit, child launches wait in FIFO
-  order within the SDK process, polli
+	// Subscribe first: the global completion worker publishes the terminal event
+	// (through the package-level logger) after the status write, so waiting for
+	// the event joins that worker before this test returns and a later test
+	// swaps the logger.
+	eventsCh := events.GlobalExecutionEventBus.Subscribe("h3-abandoned-releasing")
+	defer events.GlobalExecutionEventBus.Unsubscribe("h3-abandoned-releasing")
+	timeout := time.After(5 * time.Second)
+	for done := false; !done; {
+		select {
+		case ev := <-eventsCh:
+			done = ev.ExecutionID == resp.ExecutionID && ev.Status == string(types.ExecutionStatusSucceeded)
+		case <-timeout:
+			t.Fatalf("terminal event for %s was not published", resp.ExecutionID)
+		}
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2450,7 +2210,7 @@ control-plane YAML mapping; other SDKs are unchanged.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8b978c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0e5dd61` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

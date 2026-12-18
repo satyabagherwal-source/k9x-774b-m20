@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "c698526a",
+    "sourceVersion": "4364e667",
     "license": "Apache-2.0",
-    "contentHash": "e17677d619f56f631ec0910e8c2c95f5e19f7f949c004be8e6f5ab406ee102a9",
-    "lastHarvestedAt": "2026-12-18T05:08:36.534Z",
+    "contentHash": "71aa7a2ec406ec6a9ef2ec094286f7f164070b009efc75f6310658b350d1cc9a",
+    "lastHarvestedAt": "2026-12-18T05:53:07.060Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4313,10 +4313,10 @@
     "repository": "Agent-Field/agentfield",
     "platform": "github",
     "sourceUrl": "https://github.com/Agent-Field/agentfield",
-    "sourceVersion": "a891b5b0",
+    "sourceVersion": "b71a1d6e",
     "license": "Apache-2.0",
-    "contentHash": "f7544f9e9e4ba9ea38e4188b662fd16802f2cc3bd0fbe6deeb6c7bc79eadd735",
-    "lastHarvestedAt": "2026-12-17T02:49:28.192Z",
+    "contentHash": "fef07ad52d4a61acc72b331f0d5ef9ca5379a28e4f148cd12c99017ab3bbf931",
+    "lastHarvestedAt": "2026-12-18T05:52:58.907Z",
     "learningId": "learn-github-agent-field-agentfield"
   },
   "typedb-typedb": {
@@ -13925,8 +13925,8 @@
     "sourceUrl": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
     "sourceVersion": "hf-alesha-pro-looped-qwen3.8-flash-next",
     "license": "Open-Source",
-    "contentHash": "83d09067f52f0814a512edc846fc2a53d2c409e91d5a29fe667d6a68649be3a9",
-    "lastHarvestedAt": "2026-12-06T12:41:14.585Z",
+    "contentHash": "4d3ab689f17e53c12ba344c47b55defade234d50400e525131f6d07e2736edbe",
+    "lastHarvestedAt": "2026-12-18T05:52:49.595Z",
     "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next"
   },
   "hf-caveman-so-caveling-2-mini": {

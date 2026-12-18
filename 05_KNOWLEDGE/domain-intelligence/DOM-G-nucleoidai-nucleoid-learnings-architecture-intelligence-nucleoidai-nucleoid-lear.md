@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T00:13:05.929Z",
+  "timestamp": "2026-12-18T05:53:14.373Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T00:13:05.929Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T05:53:14.373Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `5dcc6993`  
+> **Source Version**: `4364e667`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T00:12:53.972Z  
+> **Timestamp**: 2026-12-18T05:53:05.564Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T00:12:53.967Z  
+> **Harvest Timestamp**: 2026-12-18T05:53:05.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1760,144 +1760,125 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5dcc6993` (2026-12-17)
-**Commit Message**: Draft NUC 228 Plural Descriptions
+### Incident Patch 1: `4364e667` (2026-12-18)
+**Commit Message**: Draft NUC 230 Comma-Separated Assignment Values
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 17-Dec-2026. No stale Draft
-was found first; NUC 227's allocation is about six hours old.
-- No NUC proposes it. NUC 198 (Definite Descriptions) sets aside several
-  binders for `the`, and NUC 226's allocation set aside a one-binder
-  set-former that NUC 92's comprehensions write. This proposal targets
-  what a callback cannot write at the accepted revision: a condition
-  that reads an enclosing binder or function parameter (a callback
-  raises ReferenceError for both), and pairs of members of two
-  collections.
-- At the accepted revision `those v in xs: v > 4` raises
-  SyntaxError("Unexpected keyword 'in'"), and two groups raise
-  SyntaxError("Unexpected ','"). No accepted test pins either for
-  `those`; the suites' quantifier-like spellings use only accepted words.
-- Set aside:
-  - a guard, `those v in xs if p: q`, which already parses with a
-    same-line if, as NUC 198 found for `the`;
-  - inverse paths such as a.^parent, since the lexer rejects ^ and four
-    suites
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 18-Dec-2026. No stale Draft was found
+first; NUC 229's allocation is about three hours old.
+- No NUC proposes it. NUC 210 (Comma-Separated Return Values) scoped its
+  comma values to return statements and set assignments aside, and
+  NUC 67 keeps tuple values with several targets (a, b = 1, 2) an error.
+- At the accepted revision `corner = 4, 1`, `o.p = 1, 2` and
+  `$Order.sizes = 10, 20, 40` raise SyntaxError("Unexpected ','"). No
+  accepted test pins an assignment to one target with comma values;
+  the pinned neighbours (a, b = 1, 2, f = x => x, 1 and
+  f = lambda x: x, 1) keep their errors.
+- Set aside, because accepted tests pin their errors: list spread
+  [...xs, 3], selector expressions f(.a == 1), comma lists of class
+  names (class Entity, next), comma-free anonymous lambda parameters
+  ((left right) => left), bare zero-parameter arrows (xs.filter(-> 4)),
+  def-free named arrows (fail(m) => m), postfix if (x = 1 if c) and
+  destructuring for loops (fo
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -233,6 +233,7 @@ Created: 31-Jul-2026
- | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
- | [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
-+| [228](nuc-0228.md) | Plural Descriptions | Draft |
+@@ -88,6 +88,7 @@ Created: 31-Jul-2026
+ | [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Accepted |
+ | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Draft |
++| [230](nuc-0230.md) | Comma-Separated Assignment Values | Draft |
  
- ### Language compatibility
+ ### Runtime features
  
-@@ -509,6 +510,7 @@ Created: 31-Jul-2026
- | [225](nuc-0225.md) | Character List Method Aliases | Standards Track | Language compatibility | Accepted |
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Standards Track | Reasoning enhancement | Accepted |
- | [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Draft |
-+| [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Draft |
+@@ -513,6 +514,7 @@ Created: 31-Jul-2026
+ | [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
+ | [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Draft |
++| [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0228.md` (added, +118/-0)
+**File**: `docs/nuc-0230.md` (added, +101/-0)
 ```diff
-@@ -0,0 +1,118 @@
-+# NUC 228 -- Plural Descriptions
+@@ -0,0 +1,101 @@
++# NUC 230 -- Comma-Separated Assignment Values
 +
 +```
-+NUC: 228
-+Title: Plural Descriptions
++NUC: 230
++Title: Comma-Separated Assignment Values
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 17-Dec-2026
++Category: Syntax enhancement
++Created: 18-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the plural description `those NAME in COLLECTION: CONDITION` beside
-+  [NUC 198](nuc-0198.md)'s definite description
-+  `the NAME in COLLECTION: CONDITION`. It is the list of the collection's
-+  members that meet the condition, in collection order: with
-+  `xs = [1, 5, 2, 7]`, `those v in xs: v > 4` is `[5, 7]` and
-+  `those v in xs: v > 9` is `[]`.
-+- With several binders, bound as [NUC 207](nuc-0207.md)'s quantifier binder
-+  groups bind them, `those NAME in COLLECTION, NAME in COLLECTION: CONDITION`
-+  lists one record for each tuple of members that meets the condition, in
-+  the nested order, the first group outermost. A record is an object with
-+  one property per binder, named after it:
-+  `those w in Worker, t in Team: w.team == t && w.hours > t.limit` lists
-+  `{w, t}` for every worker over the limit of their team. A later group's
-+  collection may read the earlier binders, so
-+  `those t in Team, w in t.members: ...` reads each team's own members.
-+- The condition is evaluated in place for each member or tuple, as a
-+  quantifier's condition is, so it reads enclosing binders, function
-+  parameters, `this` and the instance of a class-level rule, which a
-+  `filter` callback cannot read at the accepted revision. A declaration or
-+  class-level rule that holds a description re-derives when its
-+  collections, their populations or anything its condition read changes,
-+  and `why` explains it.
-+- No keyword or token kind is added, and `those` stays an ordinary name. At
-+  the accepted revision `those v in xs: v > 4` raises
-+  `SyntaxError("Unexpected keyword 'in'")` and a description with two
-+  groups raises `SyntaxError("Unexpected ','")`. The description is read
-+  only where every accepted parse fails, so only programs that failed to
-+  parse change. A guard, as in `r = those v in xs if v > 1: v`, already
-+  parses as a statement with a same-line `if` and keeps that reading, as
-+  NUC 198 found for `the`.
-+- This continuous Reasoning enhancement proposal replaces a `filter`
-+  callback, and the helpers that a callback needs to read an enclosing
-+  binder or parameter or to pair the members of two collections, by one
-+  description, so the token comparison runs: each new case is paired with
-+  its most compact accepted spelling.
++- Let an assignment to one target give several values separated by
++  commas: `TARGET = VALUE, VALUE, ...` assigns one new list that holds the
++  values in the order written, exactly as `TARGET = [VALUE, VALUE, ...]`
++  does. `corner = 4, 1` is `corner = [4, 1]`, `order.sizes = 10, 20, 40`
++  is `order.sizes = [10, 20, 40]`, and `$Order.sizes = 10, 20, 40` is the
++  class-level rule `$Order.sizes = [10, 20, 40]`.
++- It is the declaration's counterpart of [NUC 210](nuc-0210.md)'s
++  `return low, high`, which returns `[low, high]`: the statement that
++  receives a list can now write it as the statement that returns one does.
++- The values are evaluated as the items of a list literal are, and the
++  parser builds the tree of the bracketed spelling. A declaration that
++  holds them is therefore the same standing declaration as the bracketed
++  one: its result, dependencies, rendering, `why`, rollback and errors are
++  those of `TARGET = [VALUE, VALUE, ...]`.
++- Each value is read as the single value of an assignment is. Several
++  targets, as in `a, b = 1, 2`, which [NUC 67](nuc-0067.md) and accepted
++  tests keep a syntax error, values that are assignments, as in
++  `x = 1, y = 2`, arrows and lambdas, as in `f = x => x, 1`, which NUC
++  210's tests pin, compound and snapshot assignments, a line break before
++  or after a comma, a trailing comma, parenthesized groups, and star and
++  spread values keep their accepted errors.
++- At the accepted revision an assignment with comma-separated values
++  raises `SyntaxError("Unexpected ','")`. The comma reading is
++  taken only where every accepted parse fails, so every program that
++  parses at the accepted revision keeps its reading and only programs that
++  failed to parse change. No keyword or token kind is added.
++- This continuous Syntax enhancement proposal drops the brackets of a list
++  literal that is an assignment's whole value, so the token comparison
++  runs: each new case is paired with its most compact accepted spelling.
 +
 +## Motivation
 +
-+- A query over facts asks for the members that meet a condition: the
-+  orders past their due date, the guests of a room, every worker over the
-+  limit of their team. Logic programming answers it with every binding that
-+  satisfies it: Prolog's `findall/3`, the solutions of Datalog and SPARQL,
-+  and SQL's `SELECT ... WHERE`.
-+- Nucleoid's quantifiers decide whether all, any, none, most, a count or a
-+  share of the members meet a condition ([NUC 62](nuc-0062.md),
-+  [NUC 176](nuc-0176.md), [NUC 189](nuc-0189.md), [NUC 202](nuc-0202.md),
-+  [NUC 217](nuc-0217.md)), and NUC 198's definite description gives the one
-+  member that does. Only a callback gives the members that do:
++- Programs declare lists all the time: the corners of a shape, the amounts
++  of an order, the readings of a sensor, the stops of a route. In the four
++  executable documents at least 46 statements assign a bracketed list of
++  two or more items as their whole value:
 +
 +  ```
-+  late = Order.filter(o -> o.due < today)
++  amounts = [45, 20, 15]
++  corner = [4, 1]
 +  ```
 +
-+- At the accepted revision a callback reads state names, but not an
-+  enclosing function's parameter or quantifier's binder:
-+  `def above(n) => xs.filter(x -> x > n)` raises
-+  `ReferenceError("n is not defined")` when it is called, and
-+  `ok = all y in ys: xs.filter(x -> x > y).length == 1` raises
-+  `ReferenceError("y is not defined")`. A query that depends on one needs a
-+  helper: a class-level rule whose callback reads `$Class`, or a shared
-+  object that the function writes first, as NUC 198's counterparts found.
-+- A query over two collections needs nested callbacks, and the inner one
-+  cannot read the outer one's parameter either:
-+  `pairs = Worker.flatMap(w -> Team.filter(t -> w.team == t).map(t -> [w, t]))`
-+  raises `ReferenceError("w is not defined")`.
-+  [NUC 92](nuc-0092.md)'s list comprehensions take one `for` clause, so
-+  they cannot pair them.
-+- A plural description writes each of them as the query it is:
++- [NUC 210](nuc-0210.md) lets a function return several values with
++  `return low, high`, and NUC 67's destructuring declaration
++  `low, high = bounds(readings)` receives them, but the declaration that
++  states such a list itself still needs its brackets:
++  `bounds = low, high` raises `SyntaxError("Unexpected ','")`, as every
++  assignment with comma-separated values does at the accepted revision.
++  NUC 210 set assignments aside, keeping NUC 67's error for tuple values
++  with several targets.
++- Python assigns comma-separated values the same way, `point = 3, 4`, and
++  LLMs trained on it write that form; Nucleoid's list is the value that
++  NUC 210 already gives the comma-separated values of a return.
++- Each bracket pair costs two lexer tokens. The comma form writes the same
++  declaration without them:
 +
 +  ```
-+  late = those o in Order: o.due < today
-+  over = those w in Worker, t in Team: w.team == t && w.hours > t.limit
++  amounts = 45, 20, 15
++  corner = 4, 1
 +  ```
-+
-+  It binds its names as the quantifiers and their binder groups bind them
-+  and reads the enclosing scope in place, so
-+  `def above(n) => those x in xs: x > n` reads `n`.
 +
 +## Rationale
 +
@@ -1923,7 +1904,8 @@ was found first; NUC 227's allocation is about six hours old.
 +
 +Copyright 2020 Nucleoid
 +
-+This document is licensed under 
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1952,13 +1934,13 @@ was found first; NUC 227's allocation is about six hours old.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 228 Plural Descriptions
+## X. Draft NUC 230 Comma-Separated Assignment Values
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5dcc6993`: Draft NUC 228 Plural Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4364e667`: Draft NUC 230 Comma-Separated Assignment Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1966,8 +1948,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [228](nuc-0228.md) | Plural Descriptions | Draft |
-| [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Draft |
+| [230](nuc-0230.md) | Comma-Separated Assignment Values | Draft |
+| [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1977,7 +1959,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5dcc6993` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4364e667` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

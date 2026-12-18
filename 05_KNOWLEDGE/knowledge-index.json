@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T05:42:07.880Z",
+  "last_updated": "2026-12-18T05:53:15.154Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37634,
+  "total_items": 37638,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237627,8 +237627,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "6c4d0280",
-      "content_hash": "3e1a68381e4266ee3d8a65261e24eb38e81742739ac0dd836d955bc3671537cb",
+      "source_version": "4364e667",
+      "content_hash": "71aa7a2ec406ec6a9ef2ec094286f7f164070b009efc75f6310658b350d1cc9a",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238286,6 +238286,11 @@
           "number": 14705,
           "title": "Draft NUC 229 Semicolon-Separated Argument Rows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14739,
+          "title": "Draft NUC 230 Comma-Separated Assignment Values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238293,7 +238298,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:20:09.544Z",
+      "verified_at": "2026-12-18T05:53:06.679Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238335,10 +238340,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c698526a",
-      "content_hash": "280baac4a5c2eab0202a5ca0eabdaba5e13fe760a0f68c127ec4d3953153efd1",
+      "source_version": "4364e667",
+      "content_hash": "fedd37d2ec724dd0627edc9c2943a5afdb4ae02a9503fa41d8d18a9e3eb1f11a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:08:37.336Z"
+      "persisted_at": "2026-12-18T05:53:07.663Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238347,10 +238352,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c698526a",
-      "content_hash": "4d038944140b73fe08a7a434915327012e02661d666a096a0f06054ee5035659",
+      "source_version": "4364e667",
+      "content_hash": "049d41516e5bc48ef0877d8a47bc4c839c35cc11108fb62b8da08c58f3c80525",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:08:37.636Z"
+      "persisted_at": "2026-12-18T05:53:08.064Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -239893,9 +239898,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "bad3bfee2e47739dc0d39e43b53082d37a5317573a9d4edad52290aa5567aa49",
+      "content_hash": "76d1e5976a1c7690579139b68e04ea9ef549facff751312d894272fa805e1721",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T00:13:06.533Z"
+      "persisted_at": "2026-12-18T05:53:14.898Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -239905,9 +239910,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "d48837e3975ee8462110f951907a08cf36095867ce565b954e28ba3d58994a3a",
+      "content_hash": "754ef797cb0b01ec1b653a0a74de4900a11f0147f7a060e2f7fef7362dac4451",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:13:06.938Z"
+      "persisted_at": "2026-12-18T05:53:15.154Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242654,8 +242659,8 @@
       "slug": "agent-field-agentfield",
       "platform": "github",
       "source_url": "https://github.com/Agent-Field/agentfield",
-      "source_version": "a891b5b0",
-      "content_hash": "f7544f9e9e4ba9ea38e4188b662fd16802f2cc3bd0fbe6deeb6c7bc79eadd735",
+      "source_version": "b71a1d6e",
+      "content_hash": "fef07ad52d4a61acc72b331f0d5ef9ca5379a28e4f148cd12c99017ab3bbf931",
       "dossier_path": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "promoted_rules": [
@@ -242728,6 +242733,11 @@
           "number": 14520,
           "title": "Handler tests pass under -race; Hub.Close waits for link handlers before storage",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14738,
+          "title": "Receipt issuer follow-ups: one index build across replicas, a resumable sweep, l",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242735,7 +242745,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T02:49:27.696Z",
+      "verified_at": "2026-12-18T05:52:58.600Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242789,10 +242799,10 @@
       "relative_path": "08_VERIFICATION/agent-field-agentfield-verification-protocol-empirical-defect-shield-for-agent-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for Agent-Field/agentfield",
       "repository": "Agent-Field/agentfield",
-      "source_version": "a891b5b0",
-      "content_hash": "6a81a9380bc7b951c290b278f4e4f67100381a8d7a352134c0c70fc66a89e5c0",
+      "source_version": "b71a1d6e",
+      "content_hash": "6a8365bf936a427f99698087cd19b2a841ee07dea8f87b6543aa6909cc1be58e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:49:29.616Z"
+      "persisted_at": "2026-12-18T05:52:59.952Z"
     },
     "learn-github-trinodb-trino": {
       "learning_id": "learn-github-trinodb-trino",
@@ -243107,9 +243117,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-field-agentfield-learnings",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "abc830614f91c8d8de313fd2542974736b2904607562c70ba82806148f2837da",
+      "content_hash": "cf9dd9e19dc5ba7e6e64bb81a0b88f366e175bc2e6b66afe912e61eef55e312e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:58:44.792Z"
+      "persisted_at": "2026-12-18T05:53:13.280Z"
     },
     "learn-huggingface-mudler-locate-anything-cpp-gguf": {
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
@@ -313371,10 +313381,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-field-agentfield-architecture-intelligence-agent-field-agentfield-core-inv.md",
       "title": "Architecture Intelligence: Agent-Field/agentfield Core Invariants",
       "repository": "Agent-Field/agentfield",
-      "source_version": "8039fda6",
-      "content_hash": "bd32d1c38d032637dcec0762eaf624c064b49d0e53e285f72f4aa286a777f7f9",
+      "source_version": "b71a1d6e",
+      "content_hash": "6743aa48eb91e365730ffa7e27b6c6a3c612e00d64675a02e97f9a920723c2ee",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:58:38.804Z"
+      "persisted_at": "2026-12-18T05:52:59.615Z"
     },
     "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation": {
       "item_id": "candidate_directive-sdk-go-accept-sse-data-fields-without-a-space-in-audio-generation",
@@ -313396,9 +313406,9 @@
       "title": "Architecture Intelligence: agent-field-agentfield-learnings Core Invariants",
       "repository": "agent-field-agentfield-learnings",
       "source_version": "HEAD",
-      "content_hash": "9db5d3920ae68cabad361e5bafa19c7df52cf93420ad3ab99f4716e361f2e242",
+      "content_hash": "d7fe53235a5aba59b69f4017087b6c6cade8f01de15f5db578f45cd722b6c34d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T23:58:44.440Z"
+      "persisted_at": "2026-12-18T05:53:13.033Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-openai-whisper-large-v3-core-invariants",
@@ -415191,7 +415201,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
       "source_version": "hf-alesha-pro-looped-qwen3.8-flash-next",
-      "content_hash": "83d09067f52f0814a512edc846fc2a53d2c409e91d5a29fe667d6a68649be3a9",
+      "content_hash": "4d3ab689f17e53c12ba344c47b55defade234d50400e525131f6d07e2736edbe",
       "dossier_path": "07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md",
       "promoted_rules": [],
@@ -415200,7 +415210,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T12:41:14.163Z",
+      "verified_at": "2026-12-18T05:52:49.189Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -415217,9 +415227,9 @@
       "title": "Research & Knowledge Intelligence: alesha-pro/Looped-Qwen3.8-Flash-Next Core Invariants",
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
       "source_version": "hf-alesha-pro-looped-qwen3.8-flash-next",
-      "content_hash": "447e7eb2eea2e86a460517d7af00841789a42d94b1e6d1faec4ea7853a613ae8",
+      "content_hash": "f2daa48bfd55a7d628deb06c0abc77caf8a93b49332b2f58c2bb96176029def3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T12:41:14.937Z"
+      "persisted_at": "2026-12-18T05:52:49.923Z"
     },
     "learn-github-github-copilotforxcode": {
       "learning_id": "learn-github-github-copilotforxcode",
@@ -415331,9 +415341,9 @@
       "title": "Research & Knowledge Intelligence: hf-alesha-pro-looped-qwen3.8-flash-next-learnings Core Invariants",
       "repository": "hf-alesha-pro-looped-qwen3.8-flash-next-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee06b56237e2ccd4794a5ac77e78be59ba3a05a79a925d0324560b9ad324d413",
+      "content_hash": "d1922180931b97441c64a1a6f1a64bfac074edad0cde8ab882fc28c0d39d71b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T12:41:28.660Z"
+      "persisted_at": "2026-12-18T05:53:11.422Z"
     },
     "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants",
@@ -527656,6 +527666,58 @@
       "content_hash": "e5f656b8e9256ed888d10c29ad1cb9df50fb80cbd2ad2a4059164b18691bb791",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T05:42:07.279Z"
+    },
+    "rule-14738": {
+      "learning_id": "rule-14738",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14738,
+      "title": "Receipt issuer follow-ups: one index build across replicas, a resumable sweep, l",
+      "source_url": "https://github.com/Agent-Field/agentfield",
+      "source_version": "b71a1d6e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T05:52:58.600Z"
+    },
+    "candidate_directive-receipt-issuer-follow-ups-one-index-build-across-replicas-a-resumable-sweep-l": {
+      "item_id": "candidate_directive-receipt-issuer-follow-ups-one-index-build-across-replicas-a-resumable-sweep-l",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O0E9-receipt-issuer-follow-ups-one-index-build-across-replicas-a-resumable-sweep-l.md",
+      "title": "Receipt issuer follow-ups: one index build across replicas, a resumable sweep, l",
+      "repository": "agent-field-agentfield-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3bba0b259d2e8901dade8f3c9ea0bc287c709bdba4439c16f557f47dc403dbe7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T05:53:12.705Z"
+    },
+    "rule-14739": {
+      "learning_id": "rule-14739",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14739,
+      "title": "Draft NUC 230 Comma-Separated Assignment Values",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "4364e667",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T05:53:06.679Z"
+    },
+    "candidate_directive-draft-nuc-230-comma-separated-assignment-values": {
+      "item_id": "candidate_directive-draft-nuc-230-comma-separated-assignment-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O1SC-draft-nuc-230-comma-separated-assignment-values.md",
+      "title": "Draft NUC 230 Comma-Separated Assignment Values",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3fe12352360ea30b2e0af76b3bdb90b7e7a531f96d77b28dde80daf3bd9ad545",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T05:53:14.509Z"
     }
   },
   "ai-builder-brain": {

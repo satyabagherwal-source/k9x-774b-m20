@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T05:41:59.276Z",
-  "total_cycles_completed": 18777,
-  "total_learnings_persisted": 18777,
-  "total_rules_promoted": 15948,
+  "last_updated": "2026-12-18T05:53:07.065Z",
+  "total_cycles_completed": 18780,
+  "total_learnings_persisted": 18780,
+  "total_rules_promoted": 15950,
   "history": [
-    {
-      "timestamp": "2026-12-17T15:27:11.167Z",
-      "repository": "inworld/voice-isolator",
-      "learningId": "learn-huggingface-inworld-voice-isolator",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T15:27:14.705Z",
-      "repository": "astral-sh/ruff",
-      "learningId": "learn-github-astral-sh-ruff",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T15:27:22.205Z",
-      "repository": "k3s-io/k3s",
-      "learningId": "learn-github-k3s-io-k3s",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T15:42:03.716Z",
       "repository": "Reson8/Rumble-2-Flash",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T05:41:59.276Z",
       "repository": "bernaferrari/FigmaToCode",
       "learningId": "learn-github-bernaferrari-figmatocode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:52:49.602Z",
+      "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:52:58.912Z",
+      "repository": "Agent-Field/agentfield",
+      "learningId": "learn-github-agent-field-agentfield",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:53:07.065Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

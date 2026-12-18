@@ -19994,3 +19994,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf` | `https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2026-12-18T05:41:51.256Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `f0633d82` | Multi-dimensional audit evidence | 2026-12-18T05:41:54.144Z |
 | `learn-github-bernaferrari-figmatocode` | `https://github.com/bernaferrari/FigmaToCode` | `d279a714` | Multi-dimensional audit evidence | 2026-12-18T05:41:59.270Z |
+| `learn-huggingface-alesha-pro-looped-qwen3-8-flash-next` | `https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next` | `hf-alesha-` | Multi-dimensional audit evidence | 2026-12-18T05:52:49.595Z |
+| `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `b71a1d6e` | Multi-dimensional audit evidence | 2026-12-18T05:52:58.907Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4364e667` | Multi-dimensional audit evidence | 2026-12-18T05:53:07.060Z |
