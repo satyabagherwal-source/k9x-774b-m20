@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T07:48:33.302Z",
+  "last_updated": "2026-12-18T08:02:16.273Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "d422ac15dd24fab99203514acec825f171dd9c81f49bbe4b581e47e665b44ea9",
-      "verified_at": "2026-12-18T05:08:31.371Z",
+      "content_hash": "d651e29b425d596d02b88c6183c284541d9a6c09fbe7bbcccaa9a0b683fb3c41",
+      "verified_at": "2026-12-18T08:02:16.272Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T05:08:31.371Z"
+      "last_updated": "2026-12-18T08:02:16.272Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -21366,14 +21366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-medgemma-2-e4b-it",
-      "content_hash": "3369907e33efad7ee3694561b512f8fc9d75dc1ee9e3e8a06657190db539c364",
-      "verified_at": "2026-12-09T09:34:36.907Z",
+      "content_hash": "baf020c79ed072442189639f160518ed68cd70728b9c1644dc772783ef3c0797",
+      "verified_at": "2026-12-18T08:02:13.486Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T09:34:36.907Z"
+      "last_updated": "2026-12-18T08:02:13.486Z"
     },
     "orcarouter/Qwen4-35B-A3B-abliterated-GGUF": {
       "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",

@@ -20022,3 +20022,6 @@ Every entry in this ledger must capture:
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `625dc73f` | Multi-dimensional audit evidence | 2026-12-18T07:34:25.565Z |
 | `learn-huggingface-qwen-qwen4-35b-a3b-fp8` | `https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-18T07:48:18.877Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `ebf7a0a8` | Multi-dimensional audit evidence | 2026-12-18T07:48:33.289Z |
+| `learn-huggingface-google-medgemma-2-e4b-it` | `https://huggingface.co/google/medgemma-2-E4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-18T08:02:13.385Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `741e511b` | Multi-dimensional audit evidence | 2026-12-18T08:02:16.263Z |
+| `learn-dom-k-8fe7c3f3` | `project://hf-google-medgemma-2-e4b-it` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md` | 2026-12-18T08:02:50.000Z |

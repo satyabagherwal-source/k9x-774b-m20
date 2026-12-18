@@ -19989,3 +19989,6 @@
 | `CYCLE-20261218-A68L` | `2026-12-18T07:34:25.557Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14747` | Yes (`9d1b984b...`) |
 | `CYCLE-20261218-S187` | `2026-12-18T07:48:18.871Z` | `Qwen/Qwen4-35B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md` | Yes (`e3de369d...`) |
 | `CYCLE-20261218-SCCJ` | `2026-12-18T07:48:33.283Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14748` | Yes (`1e67e0a7...`) |
+| `CYCLE-20261218-9X50` | `2026-12-18T08:02:13.380Z` | `google/medgemma-2-E4B-it` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14749, Rule 14750` | Yes (`baf020c7...`) |
+| `CYCLE-20261218-9ZCY` | `2026-12-18T08:02:16.258Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14751, Rule 14752, Rule 14753` | Yes (`d651e29b...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T08:02:50.000Z` | `hf-google-medgemma-2-e4b-it` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-8FE7C3F3` [Domain K] | Yes (`0838d5a7...`) |

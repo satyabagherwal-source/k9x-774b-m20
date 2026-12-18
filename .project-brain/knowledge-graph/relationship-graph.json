@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T06:55:01.339Z",
+  "updated_at": "2026-12-18T08:02:49.994Z",
   "statistics": {
-    "total_nodes": 1067,
+    "total_nodes": 1068,
     "total_edges": 380,
     "domain_distribution": {
       "D": 524,
       "M": 1,
       "H": 282,
       "J": 33,
-      "K": 91,
+      "K": 92,
       "L": 29,
       "G": 1,
       "F": 67,
@@ -23782,6 +23782,28 @@
       ],
       "created_at": "2026-12-18T06:55:01.338Z",
       "updated_at": "2026-12-18T06:55:01.338Z"
+    },
+    "DOM-K-8FE7C3F3": {
+      "id": "DOM-K-8FE7C3F3",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Numerical Underflow in Unit-Offset RMSNorm (BUG-MEDG-02)",
+      "summary": "Architecture parameterization divergence: Gemma models store weights centered around zero for gradient stability, relying on an explicit $+1 -> Never assume normalization weight equivalence across model families without inspecting parameter distribution statistics.",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-google-medgemma-2-e4b-it/hf-google-medgemma-2-e4b-it-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T08:02:21.041Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-medgemma-2-e4b-it)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-18T08:02:49.994Z",
+      "updated_at": "2026-12-18T08:02:49.994Z"
     }
   },
   "edges": [
