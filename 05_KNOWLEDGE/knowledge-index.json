@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T06:43:48.404Z",
+  "last_updated": "2026-12-18T06:55:02.738Z",
   "total_verified_learnings": 9351,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -260189,8 +260189,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "4d63d9a6",
-      "content_hash": "3069f9eb3f29dcfe9f14b930f3ac35362705f59554e790e80cb0ddc978c1f9f6",
+      "source_version": "d10b8ca1",
+      "content_hash": "a6a4ec429105d08324af686c012fe9628fde2c376e05280959430c3d8bb9444c",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -260280,7 +260280,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T17:40:44.879Z",
+      "verified_at": "2026-12-18T06:54:01.407Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260395,9 +260395,9 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "e02ca274c16047670311f1daf9a8c719792a8156123ce411606cb403522c89a3",
+      "content_hash": "9936597d20729c0fe27265e215dd17631f01f006b30105248243b3e276787a12",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T15:21:03.490Z"
+      "persisted_at": "2026-12-18T06:55:02.738Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings",
@@ -294669,10 +294669,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "2912f3f0",
-      "content_hash": "28822672e4db8bb82c23266c2b4de31a8ba4a9c11d94068d634e1a5bee695283",
+      "source_version": "d10b8ca1",
+      "content_hash": "18ed4c34cd2ad670f0acfd68490a98fd17bbaa123bd274139e805efc217532ad",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T15:20:51.999Z"
+      "persisted_at": "2026-12-18T06:54:02.065Z"
     },
     "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes": {
       "item_id": "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes",
@@ -307719,8 +307719,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "289dbac9",
-      "content_hash": "365b33a59cdf409b14dcd27b99f4486beafe771ff14ebbd87fb3ac7ca7679906",
+      "source_version": "d3dfa6c2",
+      "content_hash": "d25c7e8502f7e09ee7fce152a96419ea82d012c7e155d26c012f6306f20b5f90",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -307785,7 +307785,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:30:42.936Z",
+      "verified_at": "2026-12-18T06:53:50.822Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307801,10 +307801,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "a1b03e41",
-      "content_hash": "5f6f4d56fbbddc5d594beaa5d7cc3457cc82eebe389bb3e527cbb71947c92535",
+      "source_version": "d3dfa6c2",
+      "content_hash": "670dd2d2d86b9a4ee0e3a5f1f7866dcf6d21347db4a356bace8824c463a768c0",
       "domain_letter": "F",
-      "persisted_at": "2026-12-13T15:49:34.511Z"
+      "persisted_at": "2026-12-18T06:53:51.484Z"
     },
     "rule-9158": {
       "learning_id": "rule-9158",
@@ -307840,9 +307840,9 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "6035fee045a0305bd4c0f1efcf2e9986f7338b28b166d423eb684ef0d92239d2",
+      "content_hash": "d79f32f486a878e9d66e1719b110b64e102d45023b5513b7c4db91589207d8d2",
       "domain_letter": "F",
-      "persisted_at": "2026-12-13T15:50:26.333Z"
+      "persisted_at": "2026-12-18T06:54:29.534Z"
     },
     "rule-9159": {
       "learning_id": "rule-9159",
@@ -427615,7 +427615,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
       "source_version": "hf-recursivesi-flint-v1.1",
-      "content_hash": "5eb051d4210f03b864c7ac8bd7f7c50f388320d9f189e67341c4e8de1f5cd4ab",
+      "content_hash": "7e5b77b081721c703cc8495fccdafe1a01bdb68d4fce1d62777b39ce2e024760",
       "dossier_path": "07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md",
       "promoted_rules": [],
@@ -427624,7 +427624,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T10:20:53.830Z",
+      "verified_at": "2026-12-18T06:53:49.101Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -427641,9 +427641,9 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint-v1.1 Core Invariants",
       "repository": "RecursiveSI/flint-v1.1",
       "source_version": "hf-recursivesi-flint-v1.1",
-      "content_hash": "5cba655d6608c0ed12f33858689e031e1c2838902e7e62134ee35bd36e2949e8",
+      "content_hash": "60c5b38a1e824ec34d6e5adebbc6380e2059903b65728f496d3f91c0cc094dda",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T10:20:54.493Z"
+      "persisted_at": "2026-12-18T06:53:49.861Z"
     },
     "rule-12103": {
       "learning_id": "rule-12103",
@@ -427731,9 +427731,9 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-v1.1-learnings Core Invariants",
       "repository": "hf-recursivesi-flint-v1.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe25a6fbdf354c692954186751cb388678d127449bab5b2afd77f6f3359186f7",
+      "content_hash": "af1d072ca5a923d362defe19275c94b7fac979fc9ae4dedf3e72907502fefc60",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T10:21:43.965Z"
+      "persisted_at": "2026-12-18T06:54:31.517Z"
     },
     "candidate_directive-docs-fill-the-remaining-migration-guide-gaps-add-a-jest-section": {
       "item_id": "candidate_directive-docs-fill-the-remaining-migration-guide-gaps-add-a-jest-section",

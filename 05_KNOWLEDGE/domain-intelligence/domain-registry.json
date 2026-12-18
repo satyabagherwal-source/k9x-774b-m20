@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T06:43:48.150Z",
-  "total_records": 4350,
+  "last_updated": "2026-12-18T06:55:02.738Z",
+  "total_records": 4352,
   "domains": {
     "A": {
       "total": 47,
@@ -124,7 +124,7 @@
       ]
     },
     "D": {
-      "total": 1420,
+      "total": 1422,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1545,7 +1545,9 @@
         "DOM-D-8B027418",
         "domain_intelligence-research-knowledge-intelligence-apple-flito-core-invariants",
         "DOM-D-20337977",
-        "domain_intelligence-research-knowledge-intelligence-hf-apple-flito-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-apple-flito-learnings-core-invariants",
+        "DOM-D-EDC48575",
+        "DOM-D-FB4CEDC1"
       ]
     },
     "E": {
@@ -22677,8 +22679,8 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-learnings-content-information-intelligence-gravitl-netmaker-lea.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "e02ca274c16047670311f1daf9a8c719792a8156123ce411606cb403522c89a3",
-      "created_at": "2026-12-15T15:21:03.490Z"
+      "content_hash": "9936597d20729c0fe27265e215dd17631f01f006b30105248243b3e276787a12",
+      "created_at": "2026-12-18T06:55:02.738Z"
     },
     "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants",
@@ -29805,8 +29807,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "28822672e4db8bb82c23266c2b4de31a8ba4a9c11d94068d634e1a5bee695283",
-      "created_at": "2026-12-15T15:20:51.999Z"
+      "content_hash": "18ed4c34cd2ad670f0acfd68490a98fd17bbaa123bd274139e805efc217532ad",
+      "created_at": "2026-12-18T06:54:02.065Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",
@@ -32534,8 +32536,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "5f6f4d56fbbddc5d594beaa5d7cc3457cc82eebe389bb3e527cbb71947c92535",
-      "created_at": "2026-12-13T15:49:34.511Z"
+      "content_hash": "670dd2d2d86b9a4ee0e3a5f1f7866dcf6d21347db4a356bace8824c463a768c0",
+      "created_at": "2026-12-18T06:53:51.484Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -32585,8 +32587,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "6035fee045a0305bd4c0f1efcf2e9986f7338b28b166d423eb684ef0d92239d2",
-      "created_at": "2026-12-13T15:50:26.333Z"
+      "content_hash": "d79f32f486a878e9d66e1719b110b64e102d45023b5513b7c4db91589207d8d2",
+      "created_at": "2026-12-18T06:54:29.534Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -57250,8 +57252,8 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint-v1.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-v1-1-research-knowledge-intelligence-recursivesi-flint-v1-1.md",
       "repository": "RecursiveSI/flint-v1.1",
-      "content_hash": "5cba655d6608c0ed12f33858689e031e1c2838902e7e62134ee35bd36e2949e8",
-      "created_at": "2026-12-08T10:20:54.493Z"
+      "content_hash": "60c5b38a1e824ec34d6e5adebbc6380e2059903b65728f496d3f91c0cc094dda",
+      "created_at": "2026-12-18T06:53:49.861Z"
     },
     "DOM-D-D2F9D25A": {
       "record_id": "DOM-D-D2F9D25A",
@@ -57301,8 +57303,8 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-v1.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-v1-1-learnings-research-knowledge-intelligence-hf-recursive.md",
       "repository": "hf-recursivesi-flint-v1.1-learnings",
-      "content_hash": "fe25a6fbdf354c692954186751cb388678d127449bab5b2afd77f6f3359186f7",
-      "created_at": "2026-12-08T10:21:43.965Z"
+      "content_hash": "af1d072ca5a923d362defe19275c94b7fac979fc9ae4dedf3e72907502fefc60",
+      "created_at": "2026-12-18T06:54:31.517Z"
     },
     "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants",
@@ -77760,6 +77762,90 @@
       "repository": "hf-apple-flito-learnings",
       "content_hash": "4d9ec08c2eb76195cdfc82dd6e7d0a71aedb832baffceff7e69819ffb047e289",
       "created_at": "2026-12-18T06:20:54.299Z"
+    },
+    "DOM-D-EDC48575": {
+      "record_id": "DOM-D-EDC48575",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): o2sh/onefetch",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  \n> **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  \n> **Source Version**: `d3dfa6c2`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Ti",
+      "content_hash": "f97aa4cb549353a97f3155f19c4191c9450d9aa6e4a6d91af705b5b034e95ca4",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  \n> **Source**: github ([https://github.com/o2sh/onefetc -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  \n> **Source**: github ([https://github.com/o2sh/onefetc",
+      "provenance": {
+        "source_uri": "project://o2sh-onefetch/o2sh-onefetch-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T06:54:04.993Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (o2sh-onefetch)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of o2sh-onefetch"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T06:54:28.825Z"
+    },
+    "DOM-D-FB4CEDC1": {
+      "record_id": "DOM-D-FB4CEDC1",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): gravitl/netmaker",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  \n> **Source Version**: `d10b8ca1`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-syn",
+      "content_hash": "ddfde0f9eb6bcfd5e7bb771834c876c3d9d5115ce7ddf5a032a7336454c5ff1a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n",
+      "provenance": {
+        "source_uri": "project://gravitl-netmaker/gravitl-netmaker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T06:54:31.776Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (gravitl-netmaker)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of gravitl-netmaker"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T06:55:01.301Z"
     }
   }
 }

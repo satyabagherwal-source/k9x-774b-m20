@@ -19975,3 +19975,8 @@
 | `CYCLE-20261218-GKY0` | `2026-12-18T06:43:25.320Z` | `OpenUncensored/Ergo-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md` | Yes (`45823e09...`) |
 | `CYCLE-20261218-GTCZ` | `2026-12-18T06:43:36.227Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14743` | Yes (`93476151...`) |
 | `CYCLE-20261218-GWIX` | `2026-12-18T06:43:40.329Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14744` | Yes (`e7a9a98b...`) |
+| `CYCLE-20261218-TYKK` | `2026-12-18T06:53:49.508Z` | `RecursiveSI/flint-v1.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md` | Yes (`7e5b77b0...`) |
+| `CYCLE-20261218-TZTO` | `2026-12-18T06:53:51.132Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | Yes (`d25c7e85...`) |
+| `CYCLE-20261218-U7ZT` | `2026-12-18T06:54:01.721Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | Yes (`a6a4ec42...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T06:54:28.883Z` | `o2sh-onefetch` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EDC48575` [Domain D] | Yes (`f97aa4cb...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T06:55:01.358Z` | `gravitl-netmaker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FB4CEDC1` [Domain D] | Yes (`ddfde0f9...`) |

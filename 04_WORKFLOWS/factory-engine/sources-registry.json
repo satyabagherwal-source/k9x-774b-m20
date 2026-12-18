@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T06:05:25.191Z",
-    "lastVerified": "2026-12-18T06:05:25.191Z",
+    "lastChecked": "2026-12-18T06:54:00.924Z",
+    "lastVerified": "2026-12-18T06:54:00.924Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T06:43:44.084Z",
-    "lastVerified": "2026-12-18T06:43:44.084Z",
+    "lastChecked": "2026-12-18T06:54:04.846Z",
+    "lastVerified": "2026-12-18T06:54:04.846Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -105,22 +105,21 @@
     "lastVerified": "2026-12-17T16:44:48.094Z"
   },
   "gravitl-netmaker": {
-    "name": "netmaker",
+    "name": "gravitl/netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T00:24:53.351Z",
-    "lastVerified": "2026-12-18T00:24:53.351Z",
+    "lastChecked": "2026-12-18T06:54:01.007Z",
+    "lastVerified": "2026-12-18T06:54:01.007Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "3069f9eb3f29dcfe9f14b930f3ac35362705f59554e790e80cb0ddc978c1f9f6",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "a6a4ec429105d08324af686c012fe9628fde2c376e05280959430c3d8bb9444c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4d63d9a6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -1514,9 +1513,9 @@
   "valeriansaliou-sonic": {
     "name": "sonic",
     "officialUrl": "https://github.com/valeriansaliou/sonic",
-    "lastChecked": "2026-12-17T01:22:23.975Z",
+    "lastChecked": "2026-12-18T06:53:58.397Z",
     "revisionIdentifier": "45c3cffb",
-    "lastVerified": "2026-12-17T01:22:23.975Z"
+    "lastVerified": "2026-12-18T06:53:58.397Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -3031,14 +3030,14 @@
     "officialUrl": "https://github.com/o2sh/onefetch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T17:30:41.224Z",
-    "lastVerified": "2026-12-16T17:30:41.224Z",
+    "lastChecked": "2026-12-18T06:53:50.366Z",
+    "lastVerified": "2026-12-18T06:53:50.366Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "365b33a59cdf409b14dcd27b99f4486beafe771ff14ebbd87fb3ac7ca7679906",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "d25c7e8502f7e09ee7fce152a96419ea82d012c7e155d26c012f6306f20b5f90",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4467,9 +4466,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-17T03:56:45.960Z",
+    "lastChecked": "2026-12-18T06:53:53.589Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-17T03:56:45.960Z"
+    "lastVerified": "2026-12-18T06:53:53.589Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -9703,9 +9702,9 @@
   "swiftwebui-swiftwebui": {
     "name": "SwiftWebUI",
     "officialUrl": "https://github.com/SwiftWebUI/SwiftWebUI",
-    "lastChecked": "2026-12-14T23:57:36.284Z",
+    "lastChecked": "2026-12-18T06:53:51.171Z",
     "revisionIdentifier": "b0b6be06",
-    "lastVerified": "2026-12-14T23:57:36.284Z"
+    "lastVerified": "2026-12-18T06:53:51.171Z"
   },
   "janreges-siteone-crawler": {
     "name": "siteone-crawler",
@@ -16000,6 +15999,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
     "contentHash": "45823e098c78f9656a26991764aa7bd8e2d48b95d26237b2001cc0eb1ec98a6c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-recursivesi-flint-v1.1": {
+    "name": "RecursiveSI/flint-v1.1",
+    "officialUrl": "https://huggingface.co/RecursiveSI/flint-v1.1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T06:53:48.588Z",
+    "lastVerified": "2026-12-18T06:53:48.588Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-recursivesi-flint-v1-1",
+    "contentHash": "7e5b77b081721c703cc8495fccdafe1a01bdb68d4fce1d62777b39ce2e024760",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

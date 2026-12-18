@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-XB6C",
-    "timestamp": "2026-12-16T14:20:59.220Z",
-    "repository": "baidu/Unlimited-OCR-2",
-    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
-    "contentHash": "f479232f1971272bf0fa2a89644bd0443f92eb05f176b2cb658d2729477d0772",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-XHPI",
-    "timestamp": "2026-12-16T14:21:07.686Z",
-    "repository": "mattermost/mattermost",
-    "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "6d1b4058d6136838b01a486a01e0f7f21671b524d1e0043e1b21bbeee7c18464",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-XJCG",
-    "timestamp": "2026-12-16T14:21:09.808Z",
-    "repository": "kubernetes-sigs/aws-load-balancer-controller",
-    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-    "contentHash": "c2d06ebe8593feb016ca37bf74141997c5e42c721084ea994401e1e58556678e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-SWQS",
     "timestamp": "2026-12-16T14:45:33.508Z",
     "repository": "ccore/Qwen3.5-4B-3D-Coder",
@@ -7492,6 +7447,51 @@
     "contentHash": "e7a9a98b2299be4d6c9999123698c51198e23ec9e088621c5c1d05c02937c31b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TYKK",
+    "timestamp": "2026-12-18T06:53:49.508Z",
+    "repository": "RecursiveSI/flint-v1.1",
+    "learningId": "learn-huggingface-recursivesi-flint-v1-1",
+    "contentHash": "7e5b77b081721c703cc8495fccdafe1a01bdb68d4fce1d62777b39ce2e024760",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TZTO",
+    "timestamp": "2026-12-18T06:53:51.132Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "d25c7e8502f7e09ee7fce152a96419ea82d012c7e155d26c012f6306f20b5f90",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-U7ZT",
+    "timestamp": "2026-12-18T06:54:01.721Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "a6a4ec429105d08324af686c012fe9628fde2c376e05280959430c3d8bb9444c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

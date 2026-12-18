@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T10:21:43.807Z",
+  "timestamp": "2026-12-18T06:54:31.383Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-recursivesi-flint-v1.1-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-recursivesi-flint-v1.1-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T10:21:43.807Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T06:54:31.383Z`  
 > **Learning ID**: `LEARN-EVO-hf-recursivesi-flint-v1.1-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-recursive`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T10:20:53.418Z  
+> **Timestamp**: 2026-12-18T06:53:48.747Z  
 > **Learning ID**: `learn-huggingface-recursivesi-flint-v1-1`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/RecursiveSI/flint-v1.1](https://huggingface.co/RecursiveSI/flint-v1.1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T10:20:52.817Z  
+> **Harvest Timestamp**: 2026-12-18T06:53:48.588Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3290 downloads | 284 likes
+- **Stars / Engagement**: 8126 downloads | 449 likes
 
 ---
 

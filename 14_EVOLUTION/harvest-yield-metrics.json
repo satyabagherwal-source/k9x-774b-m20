@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T06:43:40.338Z",
-  "total_cycles_completed": 18790,
-  "total_learnings_persisted": 18790,
+  "last_updated": "2026-12-18T06:54:01.730Z",
+  "total_cycles_completed": 18793,
+  "total_learnings_persisted": 18793,
   "total_rules_promoted": 15955,
   "history": [
-    {
-      "timestamp": "2026-12-17T16:31:56.431Z",
-      "repository": "sfu-db/connector-x",
-      "learningId": "learn-github-sfu-db-connector-x",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T16:44:41.716Z",
-      "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
-      "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T16:44:44.370Z",
-      "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
-      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T16:58:21.865Z",
       "repository": "tencent/Hy4",
@@ -1403,6 +1382,27 @@
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:53:49.517Z",
+      "repository": "RecursiveSI/flint-v1.1",
+      "learningId": "learn-huggingface-recursivesi-flint-v1-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:53:51.141Z",
+      "repository": "o2sh/onefetch",
+      "learningId": "learn-github-o2sh-onefetch",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:54:01.730Z",
+      "repository": "gravitl/netmaker",
+      "learningId": "learn-github-gravitl-netmaker",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

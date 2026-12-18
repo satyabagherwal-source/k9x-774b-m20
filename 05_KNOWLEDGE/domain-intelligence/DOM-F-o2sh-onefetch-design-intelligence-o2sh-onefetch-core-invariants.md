@@ -4,24 +4,24 @@
 {
   "source_repository": "o2sh/onefetch",
   "source_url": "https://github.com/o2sh/onefetch",
-  "source_version": "a1b03e41",
+  "source_version": "d3dfa6c2",
   "license": "MIT",
-  "timestamp": "2026-12-13T15:49:34.510Z",
+  "timestamp": "2026-12-18T06:53:51.483Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-o2sh-onefetch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `a1b03e41`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T15:49:34.510Z`  
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `d3dfa6c2`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T06:53:51.483Z`  
 > **Learning ID**: `learn-github-o2sh-onefetch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from o2sh/onefetch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T15:49:33.347Z  
+> **Harvest Timestamp**: 2026-12-18T06:53:50.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12105 stars
+- **Stars / Engagement**: 12108 stars
 
 ---
 
@@ -1127,12 +1127,10 @@ use crate::render::style::Line;
 
 impl FieldView for Dependencies {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
-        match &self.manifest_type {
-            Some(manifest_type) if self.number_of_dependencies > 0 => {
-                let dependencies = options.number(&self.number_of_dependencies);
-                vec![Line::from(format!("{dependencies} ({manifest_type})"))]
-            }
-            _ => Vec::new(),
+        if self.number_of_dependencies > 0 {
+            vec![Line::from(options.number(&self.number_of_dependencies))]
+        } else {
+            Vec::new()
         }
     }
 
@@ -1159,7 +1157,7 @@ mod test {
 
         assert_eq!(
             dependencies.value(&RenderOptions::default()),
-            vec![Line::from("21 (Cargo)")]
+            vec![Line::from("21")]
         );
     }
 }
@@ -1193,28 +1191,283 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a1b03e41` (2026-12-13)
-**Commit Message**: remove trailing line swift ascii art
+### Incident Patch 1: `847113b0` (2026-12-17)
+**Commit Message**: fix(manifest): use the manifest only when the repo has exactly one (#1979)
 
-**File**: `languages.yaml` (modified, +0/-1)
+**File**: `src/data/manifest.rs` (modified, +0/-10)
 ```diff
-@@ -2853,7 +2853,6 @@ Swift:
-     {8}        :::::::::::::::::::::::::::::::
-     {8}          ::::::::::::::::::::::   :::::
-     {9}             .::::::::::::::.         ::
--    {9}
-   colors:
-     ansi:
-       - red
+@@ -44,16 +44,6 @@ pub fn get_manifests<P: AsRef<Path>>(path: P) -> Result<Vec<Manifest>> {
+     Ok(manifests)
+ }
+ 
+-pub(crate) fn get_manifest(repo_path: &Path) -> Result<Option<Manifest>> {
+-    let manifests = get_manifests(repo_path)?;
+-
+-    if manifests.is_empty() {
+-        Ok(None)
+-    } else {
+-        Ok(manifests.first().cloned())
+-    }
+-}
+-
+ fn parse_cargo_manifest(path: &Path) -> Result<Manifest> {
+     let m = cargo_toml::Manifest::from_path(path)
+         .with_context(|| format!("Failed to parse Cargo.toml at '{}'", path.display()))?;
+```
+
+**File**: `src/data/mod.rs` (modified, +12/-7)
+```diff
+@@ -2,7 +2,7 @@ use self::builder::InfoBuilder;
+ use self::git::{
+     get_latest_tag, get_repo_url, get_work_dir, traverse_commit_graph, uses_reftables,
+ };
+-use self::manifest::get_manifest;
++use self::manifest::get_manifests;
+ use self::title::Title;
+ use crate::language::{Language, LanguageType};
+ use anyhow::{Context, Result, bail};
+@@ -82,7 +82,12 @@ pub fn build_info(options: &InfoOptions) -> Result<Info> {
+         options.no_merges,
+     )
+     .context("Failed to traverse Git commit history")?;
+-    let manifest = get_manifest(&repo_path)?;
++    let manifests = get_manifests(&repo_path)?;
++    // With several manifests it is unclear which one describes the repository, so none is used.
++    let manifest = match manifests.as_slice() {
++        [manifest] => Some(manifest),
++        _ => None,
++    };
+     let repo_url = get_repo_url(&repo, options.hide_token, options.http_url)
+         .context("Failed to determine repository URL")?;
+     let loc_by_language = loc_by_language_sorted_handle
+@@ -94,15 +99,15 @@ pub fn build_info(options: &InfoOptions) -> Result<Info> {
+ 
+     Ok(InfoBuilder::new(options)
+         .title(&repo)
+-        .project(&repo, &repo_url, manifest.as_ref())?
+-        .description(manifest.as_ref())
++        .project(&repo, &repo_url, manifest)?
++        .description(manifest)
+         .head(&repo)?
+         .pending(&repo)?
+-        .version(latest_tag.as_ref(), manifest.as_ref())
++        .version(latest_tag.as_ref(), manifest)
+         .unreleased(&repo, latest_tag.as_ref())?
+         .created(&git_metrics)
+         .languages(loc_by_language.as_ref(), options.number_of_languages)
+-        .dependencies(manifest.as_ref())
++        .dependencies(manifest)
+         .authors(&git_metrics, options.number_of_authors, options.email)
+         .last_change(&git_metrics)
+         .activity(&git_metrics, options.activity_months)
+@@ -112,6 +117,6 @@ pub fn build_info(options: &InfoOptions) -> Result<Info> {
+         .churn(&repo, &git_metrics.churn_commit_ids, options.churn_files)?
+         .lines_of_code(loc_by_language.as_ref())
+         .size(&repo)
+-        .licenses(&repo_path, manifest.as_ref())?
++        .licenses(&repo_path, manifest)?
+         .build(main_language))
+ }
+```
+
+**File**: `tests/fixtures/make_repos_with_manifests.sh` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++set -eu -o pipefail
++
++cargo_manifest='[package]
++name = "rust-part"
++version = "1.0.0"
++description = "the rust part"
++'
++
++make_repo() {
++  mkdir "$1"
++  cd "$1"
++
++  git init -q
++
++  # BOTH NAME AND EMAIL ARE NEEDED FOR RECOGNITION
++  git config --local --add "committer.name" "onefetch-committer-name"
++  git config --local --add "committer.email" "onefetch-committer-email@onefetch.com"
++
++  git remote add origin https://github.com/user/repo.git
++
++  git checkout -b main
++}
++
++make_repo single_manifest
++echo "$cargo_manifest" > Cargo.toml
++git add Cargo.toml
++git commit -q -m c1
++cd ..
++
++make_repo multiple_manifests
++echo "$cargo_manifest" > Cargo.toml
++echo '{ "name": "web-part", "version": "2.0.0", "description": "the web part" }' > package.json
++git add Cargo.toml package.json
++git commit -q -m c1
+```
+
+**File**: `tests/repo.rs` (modified, +34/-0)
+```diff
+@@ -252,6 +252,40 @@ fn test_repo_with_co_authors(
+     Ok(())
+ }
+ 
++#[rstest]
++#[case::single_manifest("single_manifest", Some(("1.0.0", "the rust part")))]
++#[case::multiple_manifests("multiple_manifests", None)]
++fn test_manifest_is_only_used_when_there_is_exactly_one(
++    #[case] name: &str,
++    #[case] expected: Option<(&str, &str)>,
++) -> Result<()> {
++    let repo = named_repo("make_repos_with_manifests.sh", name)?;
++    let cli = Cli {
++        input: repo.path().to_path_buf(),
++        ..Default::default()
++    };
++    let (info_options, _) = options::new(cli, Config::default())?;
++    let info = serde_json::to_value(build_info(&info_options)?)?;
++    let field = |name: &str| {
++        info["infoFields"]
++            .as_array()
++            .and_then(|fields| fields.iter().find_map(|field| field.get(name)))
++            .cloned()
++            .unwrap_or_default()
++    };
++
++    let (version, description) = expected.unzip();
++    assert_eq!(
++        field("VersionInfo")["version"].as_str(),
++        Some(version.unwrap_or(""))
++    );
++    assert_eq!(
++        field("DescriptionInfo")["description"].as_str(),
++        description
++    );
++    Ok(())
++}
++
+ #[test]
+ fn test_repo_without_code() -> Result<()> {
+     let repo = named_repo("make_repo_without_code.sh", "repo_without_code")?;
+```
+
+---
+
+### Incident Patch 2: `fb3d1138` (2026-12-17)
+**Commit Message**: fix(licenses): prefer detected licenses over the manifest (#1980)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/data/fields/licenses.rs` (modified, +23/-25)
+```diff
+@@ -28,30 +28,28 @@ impl Detector {
+     }
+ 
+     fn detect(&self, dir: &Path, manifest: Option<&Manifest>) -> Result<Vec<String>> {
+-        let license_from_manifest = manifest.and_then(|m| m.license.clone()).unwrap_or_default();
+-        if license_from_manifest.is_empty() {
+-            let mut licenses = fs::read_dir(dir)?
+-                .filter_map(std::result::Result::ok)
+-                .map(|entry| entry.path())
+-                .filter(|entry| {
+-                    entry.is_file()
+-                        && entry
+-                            .file_name()
+-                            .map(OsStr::to_string_lossy)
+-                            .is_some_and(is_license_file)
+-                })
+-                .filter_map(|entry| {
+-                    let contents = fs::read_to_string(entry).unwrap_or_default();
+-                    self.analyze(&contents)
+-                })
+-                .collect::<Vec<_>>();
+-
+-            licenses.sort();
+-            licenses.dedup();
+-            Ok(licenses)
+-        } else {
+-            Ok(vec![license_from_manifest])
++        let mut licenses = fs::read_dir(dir)?
++            .filter_map(std::result::Result::ok)
++            .map(|entry| entry.path())
++            .filter(|entry| {
++                entry.is_file()
++                    && entry
++                        .file_name()
++                        .map(OsStr::to_string_lossy)
++                        .is_some_and(is_license_file)
++            })
++            .filter_map(|entry| {
++                let contents = fs::read_to_string(entry).unwrap_or_default();
++                self.analyze(&contents)
++            })
++            .collect::<Vec<_>>();
++
++        licenses.sort();
++        licenses.dedup();
++        if licenses.is_empty() {
++            licenses.extend(manifest.and_then(|m| m.license.clone()));
+         }
++        Ok(licenses)
+     }
+ 
+     fn analyze(&self, text: &str) -> Option<String> {
+@@ -140,7 +138,7 @@ mod test {
+     }
+ 
+     #[test]
+-    fn should_read_from_manifest_first() -> Result<()> {
++    fn should_prefer_detected_license_over_manifest() -> Result<()> {
+         let licenses = Licenses::new(
+             Path::new("."),
+             Some(&Manifest {
+@@ -152,7 +150,7 @@ mod test {
+                 license: Some("LICENSE".into()),
+             }),
+         )?;
+-        assert_eq!(licenses.licenses, vec!["LICENSE"]);
++        assert_eq!(licenses.licenses, vec!["MIT"]);
+         Ok(())
+     }
+ }
+```
+
+---
+
+### Incident Patch 3: `6261e60e` (2026-12-16)
+**Commit Message**: docs(architecture): fold the sanitize note into the render paragraph
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `ARCHITECTURE.md` (modified, +2/-6)
+```diff
+@@ -81,12 +81,8 @@ the info lines on the right.
+ which gives its key and its value lines. A line is made of text segments that
+ each name a `Style` (key, value, title...). Only `colors.rs` turns a `Style`
+ into a color, from the language and the color options, and only `printer.rs`
+-writes the result to the terminal.
+-
+-> [!IMPORTANT]
+-> Text from the repository (author names, file names, the description...) can
+-> contain control characters. `printer.rs` runs `sanitize` on everything it
+-> prints; never write to the terminal from anywhere else.
++writes the result to the terminal. It sanitizes everything it prints, since
++text from the repository can contain control characters.
+ 
+ ## Tests
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1965** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
-- **PR #1964** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
-- **PR #1963** (2026-12-12): chore(deps): Update dependency @sveltejs/adapter-auto to v10 (@renovate[bot])
-- **PR #1962** (2026-12-12): chore(deps): Update site (@renovate[bot])
-- **PR #1961** (2026-12-11): fix(ascii): parse multi-digit color indicators (@passionworkeer)
-- **PR #1959** (2026-12-10): fix(ascii): trim leading blank rows like trailing ones (@passionworkeer)
+- **PR #1981** (2026-12-17): feat(fields): add a manifest field and drop the type from dependencies (@o2sh)
+- **PR #1980** (2026-12-17): fix(licenses): prefer detected licenses over the manifest (@o2sh)
+- **PR #1979** (2026-12-17): fix(manifest): use the manifest only when the repo has exactly one (@Andrew-Velox)
+- **PR #1975** (2026-12-16): fix(render): do not load --image for text output or --no-art (@passionworkeer)
+- **PR #1971** (2026-12-17): feat(cli): add --list-fields (@o2sh)
+- **PR #1970** (2026-12-14): fix(license): match license file names case-insensitively (@v3rysp3d)
 
 ---
 

@@ -20008,3 +20008,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openuncensored-ergo-uncensored` | `https://huggingface.co/OpenUncensored/Ergo-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-18T06:43:25.324Z |
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `6b880052` | Multi-dimensional audit evidence | 2026-12-18T06:43:36.231Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `66b089cb` | Multi-dimensional audit evidence | 2026-12-18T06:43:40.333Z |
+| `learn-huggingface-recursivesi-flint-v1-1` | `https://huggingface.co/RecursiveSI/flint-v1.1` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-18T06:53:49.512Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `d3dfa6c2` | Multi-dimensional audit evidence | 2026-12-18T06:53:51.136Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `d10b8ca1` | Multi-dimensional audit evidence | 2026-12-18T06:54:01.725Z |
+| `learn-dom-d-edc48575` | `project://o2sh-onefetch` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | 2026-12-18T06:54:28.883Z |
+| `learn-dom-d-fb4cedc1` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-18T06:55:01.358Z |

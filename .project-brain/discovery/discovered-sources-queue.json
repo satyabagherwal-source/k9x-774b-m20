@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T06:43:45.906Z",
+  "updated_at": "2026-12-18T06:55:02.245Z",
   "stats": {
-    "total_discovered": 19952,
-    "approved_pending_harvest": 18980,
+    "total_discovered": 19957,
+    "approved_pending_harvest": 18985,
     "harvested_count": 0,
     "rejected_count": 972,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18941,
+      "COMMUNITY_AND_EXPERT": 18946,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -432170,6 +432170,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
         "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-498B23D495C0": {
+      "id": "SRC-498B23D495C0",
+      "url": "https://www.netmaker.io/cybersecurity-incident-disclosure-policy",
+      "title": "https://www.netmaker.io/cybersecurity-incident-disclosure-policy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T06:55:01.564Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
+      }
+    },
+    "SRC-6FF7494066B9": {
+      "id": "SRC-6FF7494066B9",
+      "url": "https://github.com/googleapis/google-api-go-client",
+      "title": "https://github.com/googleapis/google-api-go-client",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T06:55:01.750Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
+      }
+    },
+    "SRC-CDC646F61D12": {
+      "id": "SRC-CDC646F61D12",
+      "url": "https://github.com/googleapis/google-api-go-client/releases",
+      "title": "https://github.com/googleapis/google-api-go-client/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T06:55:01.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
+      }
+    },
+    "SRC-063162428CCA": {
+      "id": "SRC-063162428CCA",
+      "url": "https://github.com/googleapis/google-api-go-client/blob/main/CHANGES.md",
+      "title": "https://github.com/googleapis/google-api-go-client/blob/main/CHANGES.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T06:55:02.082Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
+      }
+    },
+    "SRC-DF55F22C815A": {
+      "id": "SRC-DF55F22C815A",
+      "url": "https://github.com/googleapis/google-api-go-client/compare/v0.278.0...v0.317.0",
+      "title": "https://github.com/googleapis/google-api-go-client/compare/v0.278.0...v0.317.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T06:55:02.245Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
       }
     }
   }
