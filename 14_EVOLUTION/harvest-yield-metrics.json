@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T23:30:23.278Z",
-  "total_cycles_completed": 18953,
-  "total_learnings_persisted": 18953,
+  "last_updated": "2026-12-18T23:43:58.631Z",
+  "total_cycles_completed": 18956,
+  "total_learnings_persisted": 18956,
   "total_rules_promoted": 16079,
   "history": [
-    {
-      "timestamp": "2026-12-18T04:03:59.256Z",
-      "repository": "run-llama/llama_index",
-      "learningId": "learn-github-run-llama-llama_index",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T04:14:13.643Z",
-      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-      "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T04:14:27.570Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T04:14:29.682Z",
       "repository": "projectdiscovery/nuclei",
@@ -1403,6 +1382,27 @@
       "repository": "etcd-io/etcd",
       "learningId": "learn-github-etcd-io-etcd",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:43:41.419Z",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:43:53.875Z",
+      "repository": "rustls/rustls",
+      "learningId": "learn-github-rustls-rustls",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:43:58.631Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

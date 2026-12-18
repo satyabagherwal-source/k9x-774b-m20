@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-2GQL",
-    "timestamp": "2026-12-17T03:28:48.957Z",
-    "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-    "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-    "contentHash": "e3a2de8b127f4f6282feda2b811ecf12a1cb5aba34f06fa04e24a351c513ae84",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-2I5B",
-    "timestamp": "2026-12-17T03:28:50.783Z",
-    "repository": "nezhahq/nezha",
-    "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "08541cfa0decad7e8a05c277d338e5a27c0876c7f1cba850ad00a4a52a4a051b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-2MNE",
-    "timestamp": "2026-12-17T03:28:56.618Z",
-    "repository": "ZSeven-W/openpencil",
-    "learningId": "learn-github-zseven-w-openpencil",
-    "contentHash": "097245f3a54e4ca3148e46cda120d4472f70cba2486188a2bd65ee5485c7be20",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-2SCN",
     "timestamp": "2026-12-17T03:29:04.007Z",
     "repository": "databendlabs/databend",
@@ -7492,6 +7447,51 @@
     "contentHash": "cc2a5a6954b48656f4195484f62cdf2f165c909c841bc89c86a411293bcd0192",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-WNKU",
+    "timestamp": "2026-12-18T23:43:41.406Z",
+    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+    "contentHash": "eb164eb3e179cc653cf7b248ebba827b805034ced698b734ebefc9b7d9aa26f0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-WX6P",
+    "timestamp": "2026-12-18T23:43:53.857Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "8b238cae5bac5272a3fa6c221a1134e193bc50834b5e0e3017ab4064110a4634",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-X0S9",
+    "timestamp": "2026-12-18T23:43:58.521Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "cdac4abf893f9a70b85d1bd0cf839a6ea2d021e95a5d1c1bc56da19c045f2df8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

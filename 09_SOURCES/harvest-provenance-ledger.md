@@ -20190,3 +20190,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-18T23:30:08.490Z |
 | `learn-github-hmlongco-factory` | `https://github.com/hmlongco/Factory` | `aea67902` | Multi-dimensional audit evidence | 2026-12-18T23:30:15.907Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `2288f747` | Multi-dimensional audit evidence | 2026-12-18T23:30:23.271Z |
+| `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-18T23:43:41.412Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `8745f772` | Multi-dimensional audit evidence | 2026-12-18T23:43:53.862Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a8d70b61` | Multi-dimensional audit evidence | 2026-12-18T23:43:58.527Z |
+| `learn-dom-d-bd4f54ce` | `project://rustls-rustls` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md` | 2026-12-18T23:44:35.048Z |

@@ -385,8 +385,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
     "sourceVersion": "hf-xingchen-agi-xing4.0-29b-a4b",
     "license": "Open-Source",
-    "contentHash": "b668ceb210081a3f457da199b474311d484ecdc27c1ba8d000417a3710e2498c",
-    "lastHarvestedAt": "2026-12-13T11:23:51.593Z",
+    "contentHash": "eb164eb3e179cc653cf7b248ebba827b805034ced698b734ebefc9b7d9aa26f0",
+    "lastHarvestedAt": "2026-12-18T23:43:41.412Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b"
   },
   "hf-supersoniclabs-julia-1": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a1512cbb",
+    "sourceVersion": "a8d70b61",
     "license": "Apache-2.0",
-    "contentHash": "10696592d5d367a1f0353784c6557d77b9a09383f3eb06ccf024431a3ea23491",
-    "lastHarvestedAt": "2026-12-18T18:52:31.026Z",
+    "contentHash": "cdac4abf893f9a70b85d1bd0cf839a6ea2d021e95a5d1c1bc56da19c045f2df8",
+    "lastHarvestedAt": "2026-12-18T23:43:58.527Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "91993666",
+    "sourceVersion": "8745f772",
     "license": "NOASSERTION",
-    "contentHash": "61a5a678ac1e672c9c093abab965c4d8a8b808cad7aedcf122011c3de11dcf34",
-    "lastHarvestedAt": "2026-12-18T16:32:01.729Z",
+    "contentHash": "8b238cae5bac5272a3fa6c221a1134e193bc50834b5e0e3017ab4064110a4634",
+    "lastHarvestedAt": "2026-12-18T23:43:53.862Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {

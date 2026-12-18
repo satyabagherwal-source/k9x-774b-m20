@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T23:30:34.690Z",
+  "last_updated": "2026-12-18T23:44:40.342Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T22:44:33.123Z",
@@ -163,9 +163,9 @@
       "staged_for_review": 1
     },
     "rustls-rustls-learnings.md": {
-      "processed_at": "2026-12-18T16:32:14.224Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-18T23:44:35.048Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "nguyenphutrong-quotio-learnings.md": {
       "processed_at": "2026-12-12T17:20:35.660Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-18T18:54:48.934Z",
+      "processed_at": "2026-12-18T23:44:37.810Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1883,8 +1883,8 @@
       "staged_for_review": 0
     },
     "hf-xingchen-agi-xing4.0-29b-a4b-learnings.md": {
-      "processed_at": "2026-12-13T11:24:24.308Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-18T23:44:02.921Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "software-mansion-react-native-screens-learnings.md": {
@@ -5058,7 +5058,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11976,
-  "total_canonical_promoted": 1071,
-  "total_staged_for_review": 8850
+  "total_dossiers_evaluated": 11979,
+  "total_canonical_promoted": 1072,
+  "total_staged_for_review": 8851
 }
