@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T15:15:44.497Z",
+  "last_updated": "2026-12-18T15:32:08.559Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4791,14 +4791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuron-core-neuron-ai",
-      "content_hash": "e6418374c5ed944a8ed22510b700ac803435f2419ef5b67904d10dce93e10859",
-      "verified_at": "2026-12-17T07:20:47.051Z",
+      "content_hash": "6c3bed49d40acd1b62d5a07e1823b382b2f45251085cb1b8e00b43d19da82941",
+      "verified_at": "2026-12-18T15:32:08.558Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T07:20:47.051Z"
+      "last_updated": "2026-12-18T15:32:08.558Z"
     },
     "GeekyAnts/NativeBase": {
       "repository": "GeekyAnts/NativeBase",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "6d574e375a51e2d0009753f503de7f748cf4fd9830bb4e3453010eae251d5c0d",
-      "verified_at": "2026-12-16T23:43:36.007Z",
+      "content_hash": "ccd149ed95dce7c3b1a1363f1430d3147460487a9697967305d0d7b58f52b03d",
+      "verified_at": "2026-12-18T15:31:55.512Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:43:36.007Z"
+      "last_updated": "2026-12-18T15:31:55.512Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",
@@ -13206,14 +13206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juullabs-kable",
-      "content_hash": "f2487f38b6c8b4772c8e0d4d8fcc42faafd6ca3c603d03cc85bc47dd1ba39864",
-      "verified_at": "2026-12-13T06:35:40.108Z",
+      "content_hash": "527bf011034fee18251f36ef65f2e3714ddf4fda99b26772842c65725dbfc4ce",
+      "verified_at": "2026-12-18T15:32:00.197Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T06:35:40.108Z"
+      "last_updated": "2026-12-18T15:32:00.197Z"
     },
     "tmolavi/siteprobe": {
       "repository": "tmolavi/siteprobe",
@@ -21996,14 +21996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-syzygyresearch-majorana-1",
-      "content_hash": "bc79f73bf643ad0b9cc20325f6a3cebe937fadb652c7c4b5e45a115d06586872",
-      "verified_at": "2026-12-09T13:05:12.945Z",
+      "content_hash": "2f3e921cd051228047f8c64d7e5333a3f9a4902bc1f53030d533a32ca0eee750",
+      "verified_at": "2026-12-18T15:31:52.293Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:05:12.945Z"
+      "last_updated": "2026-12-18T15:31:52.293Z"
     },
     "bilalgursen/liquid-glass": {
       "repository": "bilalgursen/liquid-glass",

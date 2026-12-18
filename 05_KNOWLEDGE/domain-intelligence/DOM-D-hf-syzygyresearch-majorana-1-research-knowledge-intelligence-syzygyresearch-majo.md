@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/SyzygyResearch/Majorana-1",
   "source_version": "hf-syzygyresearch-majorana-1",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T13:05:13.245Z",
+  "timestamp": "2026-12-18T15:31:52.612Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-syzygyresearch-majorana-1",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [SyzygyResearch/Majorana-1](https://huggingface.co/SyzygyResearch/Majorana-1) (Revision: `hf-syzygyr`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T13:05:13.245Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T15:31:52.612Z`  
 > **Learning ID**: `learn-huggingface-syzygyresearch-majorana-1`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/SyzygyResearch/Majorana-1](https://huggingface.co/SyzygyResearch/Majorana-1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:05:12.051Z  
+> **Harvest Timestamp**: 2026-12-18T15:31:51.290Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 901 downloads | 173 likes
+- **Stars / Engagement**: 3211 downloads | 426 likes
 
 ---
 

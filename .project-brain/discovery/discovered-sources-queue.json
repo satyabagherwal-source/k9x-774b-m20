@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T15:15:56.582Z",
+  "updated_at": "2026-12-18T15:32:13.004Z",
   "stats": {
-    "total_discovered": 20082,
-    "approved_pending_harvest": 19103,
+    "total_discovered": 20085,
+    "approved_pending_harvest": 19106,
     "harvested_count": 0,
     "rejected_count": 979,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19070,
+      "COMMUNITY_AND_EXPERT": 19073,
       "OFFICIAL_DOCUMENTATION": 585,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -434981,6 +434981,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md",
         "fileName": "transact-rs-sqlx-learnings.md"
+      }
+    },
+    "SRC-2038E5B00237": {
+      "id": "SRC-2038E5B00237",
+      "url": "https://github.com/grpc/grpc-rust/issues/2756",
+      "title": "https://github.com/grpc/grpc-rust/issues/2756",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T15:32:12.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-073AF2E198E9": {
+      "id": "SRC-073AF2E198E9",
+      "url": "https://github.com/grpc/grpc-rust/issues/2764",
+      "title": "https://github.com/grpc/grpc-rust/issues/2764",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T15:32:12.843Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-A6291407D27E": {
+      "id": "SRC-A6291407D27E",
+      "url": "https://github.com/grpc/proposal/blob/master/A85-lrs-custom-metrics-changes.md",
+      "title": "https://github.com/grpc/proposal/blob/master/A85-lrs-custom-metrics-changes.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T15:32:13.004Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
       }
     }
   }

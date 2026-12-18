@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source**: github ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
-> **Source Version**: `8047e758`  
+> **Source Version**: `0d6a0201`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T07:20:45.356Z  
+> **Timestamp**: 2026-12-18T15:32:06.986Z  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T07:20:45.351Z  
+> **Harvest Timestamp**: 2026-12-18T15:32:06.981Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2207 stars
+- **Stars / Engagement**: 2208 stars
 
 ---
 
@@ -603,366 +603,1024 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19fcb244` (2026-12-16)
-**Commit Message**: fix(Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern
+### Incident Patch 1: `0d6a0201` (2026-12-17)
+**Commit Message**: fix parallel tool node run tool twice
+fix agent ignoring rejection when approval policy change on the fly
+fix workflow recover
+fix shared node between concurrent branches
 
-DashScope thinking models send both reasoning_content and content in every
-SSE delta, with the inactive field as an empty string. The previous fix
-delegated content to parent first, which placed the text block ahead of the
-reasoning block in the final message and still let empty content strings
-through as TextChunks.
-
-Rework processContentDelta to follow the ZAI provider pattern:
-  1. Handle reasoning_content first, only when non-empty, with index -1 so
-     the reasoning block stays ahead of the text block.
-  2. Process content directly (not via parent) and skip empty strings —
-     otherwise every reasoning token yields an empty TextChunk, and tool-call
-     turns accumulate an empty text block that DashScope echoes back on the
-     next request as {"type":"text","text":""}.
-  3. Drop the reasoning_content metadata accumulation (DashScope uses the
-     OpenAI mapper which does not round-trip it; Deepseek keeps it for that
-     reason but DashScope does not need it).
-  4. Remove the processToolCallDelta override entirely — reasoning arrives
-     in its own deltas before tool-call deltas, and adding the ove
-
-**File**: `src/Providers/Alibaba/DashScopeOpenAI.php` (modified, +19/-44)
+**File**: `skills/neuron-agent/SKILL.md` (modified, +3/-1)
 ```diff
-@@ -7,7 +7,9 @@
- use Generator;
- use NeuronAI\Chat\Messages\AssistantMessage;
- use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
-+use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
- use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
-+use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
- use NeuronAI\HttpClient\HttpClientInterface;
- use NeuronAI\Providers\OpenAI\OpenAI;
+@@ -685,7 +685,9 @@ OOM-killed container) leaves the thread `running`; once the lease deadline
+ passes, the next `chat()` supersedes the dead run instead of refusing. Raise it
+ above your slowest provider or tool call with `setLeaseTimeout()` or by
+ overriding `leaseTimeout()`; `null` disables it, in which case a killed
+-process strands the thread until `run(ExecutionRequest::resume())` takes it over. A suspended run holds
++process strands the thread until `run(ExecutionRequest::resume())` takes it over or
++`abandon()` frees it. Do either only once that process is gone: while it still works,
++its turn runs twice or is thrown away. A suspended run holds
+ no lease. Default tool approval has no deadline; custom wait deadlines still
+ need an inputless continuation to be evaluated.
  
-@@ -39,56 +41,29 @@ protected function enrichMessage(AssistantMessage $message, ?array $response = n
-     }
- 
-     /**
--     * Process DashScope-specific delta content for tool calls (reasoning_content).
--     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
-+     * DashScope thinking models stream reasoning and answer side by side in every delta,
-+     * with the inactive field carried as an empty string. Reasoning goes first so that
-+     * the reasoning block stays ahead of the answer's text block in the final message.
-+     * Content deltas with an empty string are skipped — they otherwise yield empty
-+     * TextChunks and accumulate empty text blocks that DashScope would echo back on
-+     * the next request as {"type":"text","text":""}.
-      *
--     * @return Generator
--     */
--    protected function processToolCallDelta(array $choice): Generator
--    {
--        yield from parent::processToolCallDelta($choice);
--
--        if (isset($choice['delta']['reasoning_content'])) {
--            $reasoningContent = $choice['delta']['reasoning_content'];
--
--            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
--            $this->streamState->updateContentBlock(
--                -1,
--                new ReasoningContent($reasoningContent)
--            );
--
--            if ($reasoningContent !== '') {
--                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
--            }
--        }
--    }
--
--    /**
--     * Process DashScope-specific delta content for assistant messages (reasoning_content).
--     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
--     *
--     * @return Generator
-+     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
-      */
-     protected function processContentDelta(array $choice): Generator
-     {
--        // Process the formal answer (content) first — this is the parent behaviour.
--        // DashScope always sends both content and reasoning_content in every delta,
--        // with one of them being an empty string. We must let the parent run
--        // regardless of reasoning_content presence so that TextChunk is yielded.
--        yield from parent::processContentDelta($choice);
--
--        if (isset($choice['delta']['reasoning_content'])) {
--            $reasoningContent = $choice['delta']['reasoning_content'];
-+        $reasoning = $choice['delta']['reasoning_content'] ?? '';
- 
--            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
--            $this->streamState->updateContentBlock(
--                -1,
--                new ReasoningContent($reasoningContent)
--            );
-+        if ($reasoning !== '') {
-+            // Index -1 keeps reasoning ahead of the answer's text block
-+            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
-+            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
-+        }
- 
--            if ($reasoningContent !== '') {
--                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
--            }
-+        $content = $choice['delta']['content'] ?? null;
-+        if ($content !== null && $content !== '') {
-+            $this->streamState->updateContentBlock($choice['index'] ?? 0, new TextContent($content));
-+            yield new TextChunk($this->streamState->messageId(), $content);
-         }
-     }
- }
 ```
 
-**File**: `tests/Providers/Alibaba/AlibabaReasoningStreamTest.php` (modified, +106/-11)
+**File**: `skills/neuron-tool-approval/SKILL.md` (modified, +4/-3)
 ```diff
-@@ -4,11 +4,17 @@
+@@ -262,9 +262,10 @@ Why this works as one endpoint:
  
- namespace NeuronAI\Tests\Providers\Alibaba;
+ Treat `message` and `decisions` as mutually exclusive in the request body (400 if both). Serialize with `->jsonSerialize()` explicitly — framework serializers (e.g. Symfony's) would otherwise reflect over the object and produce a different shape than documented.
  
-+use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
-+use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
-+use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
- use NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk;
- use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
-+use NeuronAI\Chat\Messages\Stream\Chunks\ToolArgumentChunk;
-+use NeuronAI\Chat\Messages\ToolCallMessage;
- use NeuronAI\Chat\Messages\UserMessage;
- use NeuronAI\Providers\Alibaba\DashScopeOpenAI;
- use NeuronAI\Tests\Support\ReasoningStreamAssertions;
-+use NeuronAI\Tests\Tools\Stub\ToolStub;
- use PHPUnit\Framework\Attributes\DataProvider;
- use PHPUnit\Framework\TestCase;
+-A pending decision has no clock of its own: a suspended run holds no lease, so
+-the approval can arrive minutes or days later unless the request carries an
+-`expiresAt`. To end the turn instead of deciding, see [Canceling a Turn](#canceling-a-turn).
++A pending decision has no clock of its own: a suspended run holds no lease and
++`ToolNode` sets no deadline on the approval, so it can arrive minutes or days later.
++To end a turn that waited too long, cancel it with `cancelToolCalls()` (see
++[Canceling a Turn](#canceling-a-turn)).
+ `abandon()` refuses while an approval is pending, because the next turn would
+ answer the pre-suspend tool call with an interruption error instead of the user's
+ decision; `resetConversation()` wipes the history and frees the thread instead.
+```
+
+**File**: `skills/neuron-workflow/SKILL.md` (modified, +36/-21)
+```diff
+@@ -130,12 +130,12 @@ Import `NeuronAI\Workflow\Executor\ExecutionRequest`. Execution is explicit:
+ | Call | Meaning |
+ |---|---|
+ | `run(ExecutionRequest::start($event, runId: $id))` | Fresh input with an optional caller-reserved generation. |
+-| `run()` | Start or recover a failed run and return state. |
+-| `run(ExecutionRequest::resume())` | Recover, process a due deadline, or retrieve a retained outcome. |
++| `run()` | Start, or recover a failed run that the same start event began, and return state. |
++| `run(ExecutionRequest::resume())` | Recover, process a due deadline, or retrieve a retained outcome. On a run marked running with no lease, only once its process is gone. |
+ | `run(ExecutionRequest::resume($answer, expectedRunId: $id, expectedExecutionAttempt: $attempt))` | Deliver a fenced answer. |
+ | `run(ExecutionRequest::signal($name, $payload))` | Require the current interruption's event name to match. |
+ | `events($request)` | Always a lazy generator, including when a channel is configured. |
+-| `abandon($runId, $attempt)` | Fenced cleanup, subject to lease/completion protections. |
++| `abandon($runId, $attempt)` | Fenced cleanup, subject to lease/completion protections. On a run marked running with no lease, only once its process is gone. |
  
-@@ -22,10 +28,9 @@ class AlibabaReasoningStreamTest extends TestCase
-     use ReasoningStreamAssertions;
+ `run()` always consumes execution; iteration over `events()` also delivers to any
+ configured channel. Requests are independent values and are never staged on the
+@@ -272,10 +272,15 @@ Each completed node becomes a durable **step** persisted via `PersistenceInterfa
  
-     /**
--     * DashScope sends both reasoning_content and content in every delta: the
--     * empty one carries an empty string. Both must be streamed — reasoning as
--     * ReasoningChunk, the formal answer as TextChunk — and accumulated into
--     * the final message without one shadowing the other.
-+     * DashScope sends both reasoning_content and content in every delta, with the
-+     * inactive field as an empty string. Both channels must be streamed correctly
-+     * and accumulate into the final message without shadowing one another.
-      *
-      * @param string[] $fragments
-      * @param string[] $expected
-@@ -41,27 +46,117 @@ public function test_reasoning_and_content_are_both_streamed(array $fragments, a
-         $provider = new DashScopeOpenAI('test', 'model', httpClient: $this->streamClient($this->sse($events)));
-         [$chunks, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), $expected);
+ After a caught failure, reconstruct the workflow with the same persistence and
+ workflow ID and call `run()` or `events()`. A persisted failed execution is recovered
+-automatically, reusing completed steps and memoized operations.
++automatically, reusing completed steps and memoized operations, when the start event is
++the one that began it (the same serialized bytes). With another start event the call throws
++`RunInFlightException` and the failed run stays until `run(ExecutionRequest::resume())`
++finishes it or `abandon()` drops it.
  
--        $text = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk && $chunk->content !== ''));
--        $this->assertSame(['Answer'], array_map(fn (TextChunk $chunk): string => $chunk->content, $text));
-+        // No empty TextChunks anywhere — reasoning deltas carry content: "" which we skip
-+        $emptyText = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk && $chunk->content === ''));
-+        $this->assertSame([], $emptyText);
-+
-+        // Exactly one non-empty TextChunk for the final answer
-+        $textChunks = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk));
-+        $this->assertSame(['Answer'], array_map(fn (TextChunk $chunk): string => $chunk->content, $textChunks));
+ Use `run(ExecutionRequest::resume())` for explicit inputless continuation, including due timers,
+ recovery of a process that died without recording failure, and retained outcomes.
++Without a lease the engine cannot tell a dead process from a live one: take a `running`
++run over only once its process is gone, or its work runs twice.
+ Use `run(ExecutionRequest::resume($payload, expectedRunId: $runId, expectedExecutionAttempt: $attempt))` for fenced delivery.
+ All staging methods are inert. A retried reserved start or fenced resume is refused while its run is still persisted, never executed twice; a reserved start with `recoverFailed: true` recovers its own failed or abandoned run instead. A clean completion deletes the run by default, so a reserved start redelivered after it runs again unless the workflow uses `retainCompletionUntilAcknowledged()`.
+ Configure context-aware resource factories on the definition before invoking the terminal.
+@@ -292,7 +297,7 @@ try {
+     $state = $workflow->run($request);
+ } catch (WorkflowRefusedException $refused) {
+     match ($refused->reason) {
+-        RefusalReason::RunInFlight => ...,  // a start met a run that is not dead
++        RefusalReason::RunInFlight => ...,  // a start met a run that is not dead, or a failed run another start event began
+         RefusalReason::NoRun => ...,        // nothing to continue
+         RefusalReason::StaleRun => ...,     // the expected run is not the current one
+         RefusalReason::StaleAttempt => ..., // the expected, or owned, attempt is no longer current
+@@ -343,7 +348,12 @@ change grants or edit connection settings without their approval.
  
-         $this->assertSame('Answer', $message->getContent());
--        $this->assertSame(implode('', $fragments), $message->getReasoning()?->content);
--        $this->assertCount(2, $message->getContentBlocks());
-+
-+        // Empty reasoning fragments are skipped; a fully-empty sequence leaves
-+        // no reasoning block on the final message. `?:` would treat '0' as empty,
-+        // so we compare against '' explicitly.
-+        $nonEmptyReasoning = implode('', array_filter($fragments, fn (string $f): bool => $f !== ''));
-+        $expectedReasoning = $nonEmptyReasoning !== '' ? $nonEmptyReasoning : null;
-+        $this->assertSame($expectedReasoning, $message->getReasoning()?->content);
-+
-+        // When there is reasoning, we also have the text block — otherwise just text.
-+        $this->assertCount($expectedReasoning !== null ? 2 : 1, $message->getContentBlocks());
-+
-         foreach ($chunks as $chunk) {
-             $this->assertSame($message->getId(), $chunk->messageId);
-         }
+ Inside a transaction your application opened on the same connection, the SQL
+ backends join it: each operation runs in a savepoint and commits or rolls back
+-with your transaction, so tests wrapped in a transaction work unchanged.
++with your transaction, so tests wrapped in a transaction work unchanged. Outside
++tests, a rollback erases the run too, with the start marks of tools that already
++ran, so a request sent again runs them again; until the commit other processes
++cannot see the run, and workers wait on its row locks. Recommend to the developer,
++as their decision, a connection of its own for the run store (with SQLite, a
++database file of its own) and dispatching work after the commit.
+ 
+ Redis stores each workflow partition in one hash and uses Lua scripts for atomic
+ conditional writes and deletion. Pass a connected `\Redis` client outside a
+@@ -383,8 +393,9 @@ $workflow->setLeaseTimeout(300);
+ Every step commit renews a deadline inside the control record at no extra
+ write. A run whose deadline has passed is treated as dead: the next `run()`
+ supersedes it and `run(ExecutionRequest::resume())` may take it over. Without a lease only `run(ExecutionRequest::resume())`
+-can take over a `running` record. Pick a value above the longest
+```
+
+**File**: `src/Agent/AGENTS.md` (modified, +3/-3)
+```diff
+@@ -163,9 +163,9 @@ Conversation memory uses RAG's `SemanticMemoryRetrieval`, which builds source/th
+ 
+ ## Tool approval
+ 
+-`ToolNode` gates execution: on every call it asks each tool `requiresApproval()` (declaration and attach-time overrides, see `src/Tools/AGENTS.md`), resolves the call against the segment's tool registry (a `ToolException` for anything else), clones the match, binds the inputs, executes under a durable memo, and settles the result on the `ToolCall`. Escaped exceptions are bugs and propagate unless `toolErrorHandler()` converts them.
++`ToolNode` gates execution: on every call it asks each tool `requiresApproval()` (declaration and attach-time overrides, see `src/Tools/AGENTS.md`), records the calls it holds for approval so a resumed batch answers the gate the approver saw, resolves the call against the segment's tool registry (a `ToolException` for anything else), clones the match, binds the inputs, executes under a durable memo, and settles the result on the `ToolCall`. Escaped exceptions are bugs and propagate unless `toolErrorHandler()` converts them.
+ 
+-A tool call runs at most once, whatever recovers the run. Neither a killed process nor a thrown exception proves the effect did not land: a server can complete a request its client timed out on. So `ToolNode` records that a call started before running it (`ParallelToolNode` records one start for the batch it forks), at the cost of one more write per call. A replay that finds the start without a result settles the call with `interruptedResult()`, the error result that also closes an open turn, and the model decides what to do. Calling the tool again is a new call, which passes the approval gate again. A throw still fails the run when it happens, unless `toolErrorHandler()` settles it, and a handler's result is recorded like any other.
++A tool call runs at most once, whatever recovers the run. Neither a killed process nor a thrown exception proves the effect did not land: a server can complete a request its client timed out on. So `ToolNode` records that a call started before running it (`ParallelToolNode` records each call's start, under the same name, before it forks), at the cost of one more write per call, and a turn recovers the same way whether or not the recovering process can fork. A replay that finds the start without a result settles the call with `interruptedResult()`, the error result that also closes an open turn, and the model decides what to do. Calling the tool again is a new call, which passes the approval gate again. A throw still fails the run when it happens, unless `toolErrorHandler()` settles it, and a handler's result is recorded like any other.
+ 
+ ```php
+ protected function tools(): array
+@@ -239,7 +239,7 @@ Each entry has exactly one `result` (a JSON-compatible value) or `error` (a stri
+ 
+ The dispatched batch remains valid even if its definitions are absent from the resumed agent. Re-supply dynamically offered tools only when they should remain available for **future** model calls. Client schemas and results are untrusted inputs to the model context; applications must authorize the thread and the capabilities they expose.
+ 
+-The default wait has no deadline. A customized `AwaitToolResultsNode::buildRequest()` can supply a `ToolResultsRequest` deadline (memoize its initial value so partial resumes do not extend it). Workflow's normal expiry continuation settles only the outstanding calls as error results; scheduling that continuation remains the application's responsibility. `abandon()` refuses while the run waits for these results; submit error outcomes so the model answers, end the turn with `cancelToolCalls()`, or explicitly reset the conversation.
++The wait has no deadline. `abandon()` refuses while the run waits for these results; submit error outcomes so the model answers, end the turn with `cancelToolCalls()`, or explicitly reset the conversation.
+ 
+ Use `submitToolResults($results)` for native result maps, including results sent by a custom frontend. Raw AG-UI and Vercel envelopes use their protocol translators through `submitInputs()`; do not pass a messages/parts envelope to the native methods. Use the durable suspension request as the dispatch boundary; a live stream chunk alone does not prove suspension has committed.
+ 
+```
+
+**File**: `src/Agent/Agent.php` (modified, +25/-0)
+```diff
+@@ -402,6 +402,31 @@ protected function startEvent(): AgentStartEvent
+         return new AgentStartEvent();
      }
  
--    public function test_absent_reasoning_delegates_to_parent_text(): void
 +    /**
-+     * The reasoning block (index -1) must come before the text block (index 0)
-+     * in the accumulated blocks array so the final AssistantMessage renders
-+     * thinking ahead of the answer.
++     * A recovering start without messages brings no input of its own, so on a
++     * failed turn it continues that turn, whatever message began it: the bare
++     * run() and events() recovery. The continuation is fenced on the run read
++     * here, so a run that changes in between is refused, never replaced.
++     *
++     * @return Generator<int, object, mixed, AgentState>
++     * @throws WorkflowException
++     * @throws Throwable
 +     */
-+    public function test_reasoning_block_precedes_text_block(): void
++    protected function execute(string $workflowId, ?ExecutionRequest $request): Generator
 +    {
-+        $events = [
-+            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => 'think', 'content' => '']]]],
-+            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => '', 'content' => 'Answer'], 'finish_reason' => 'stop']], 'usage' => ['prompt_tokens' => 3, 'completion_tokens' => 4]],
-+        ];
-+        $provider = new DashScopeOpenAI('test', 'model', httpClient: $this->streamClient($this->sse($events)));
-+        [, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), ['think']);
++        $request ??= ExecutionRequest::start(recoverFailed: true);
 +
-+        $blocks = $message->getContentBlocks();
-+        $this->assertInstanceOf(ReasoningContent::class, $blocks[0]);
-+        $this->assertInstanceOf(TextContent::class, $blocks[1]);
++        if ($request->starting && $request->recoverFailed && $request->runId === null) {
++            $event = $request->event() ?? $this->getStartEvent();
++            $run = $event instanceof AgentStartEvent && $event->messages === [] ? $this->getEngine()->inspect($workflowId) : null;
++            if ($run?->status === WorkflowStatus::Failed) {
++                $request = ExecutionRequest::resume(null, $run->runId, $run->executionAttempt);
++            }
++        }
++
++        return yield from parent::execute($workflowId, $request);
 +    }
 +
+     /**
+      * A new turn starts a new run — to continue a suspended run use
+      * {@see run()}. Runs eagerly to completion; the returned state
+```
+
+**File**: `src/Agent/ClosesOpenTurn.php` (modified, +26/-0)
+```diff
+@@ -11,6 +11,7 @@
+ use NeuronAI\Chat\Messages\ToolResultMessage;
+ use NeuronAI\Chat\Messages\UserMessage;
+ use NeuronAI\Tools\ToolCall;
++use NeuronAI\UniqueIdGenerator;
+ 
+ use function array_filter;
+ use function array_map;
+@@ -31,6 +32,10 @@ trait ClosesOpenTurn
+     use ReportsInterruptedCall;
+ 
+     /**
++     * On an answered thread every message starts a new turn, one the history
++     * already holds too: sent again, it is stored again under a new ID, since
++     * the history skips a message whose ID it holds.
++     *
+      * @param Message[] $inbound
+      * @return Message[]
+      */
+@@ -39,6 +44,15 @@ protected function closeOpenTurn(ChatHistory $history, array $inbound): array
+         $messages = $history->getMessages();
+         $held = array_map(static fn (Message $message): string => $message->getId(), $messages);
+ 
++        if ($this->lastAnswer($history) instanceof AssistantMessage) {
++            return array_map(
++                static fn (Message $message): Message => in_array($message->getId(), $held, true)
++                    ? (clone $message)->setId(UniqueIdGenerator::generateId('msg_'))
++                    : $message,
++                $inbound,
++            );
++        }
++
+         // A message the history already holds, such as a retried question, is not part of the new turn.
+         $inbound = array_values(array_filter(
+             $inbound,
+@@ -63,6 +77,18 @@ protected function closeOpenTurn(ChatHistory $history, array $inbound): array
+         return [...$closing, ...$inbound];
+     }
+ 
 +    /**
-+     * A tool-call turn never has a reasoning block attached, even when the
-+     * deltas carry reasoning_content: "" alongside the tool_calls array.
-+     * Tool-call
++     * Null while a turn is open: the tail is then a question, a tool call or
++     * tool results.
++     */
++    protected function lastAnswer(ChatHistory $history): ?AssistantMessage
++    {
++        $messages = $history->getMessages();
++        $tail = end($messages);
++
++        return $tail instanceof AssistantMessage && !$tail instanceof ToolCallMessage ? $tail : null;
++    }
++
+     /**
+      * The stored call does not say whether it ran: an approved call keeps the
+      * pending state it was written with. So each call is copied without its
+```
+
+**File**: `src/Agent/Interrupt/ApprovalRequest.php` (modified, +2/-1)
+```diff
+@@ -38,7 +38,8 @@ class ApprovalRequest extends WaitForEventRequest
+     /**
+      * @param string                 $message   Human-readable reason for the interruption
+      * @param Action[]               $actions   Actions requiring approval
+-     * @param DateTimeImmutable|null $expiresAt Optional auto-resolve deadline (e.g. auto-reject)
++     * @param DateTimeImmutable|null $expiresAt Optional deadline: the node that raised the request
++     *                                          decides what its passing does. ToolNode sets none.
+      * @throws WorkflowException When two actions share an id — the decision payload is keyed
+      *                           by action id, so a duplicate action would be forever
+      *                           undecidable (a silent deadlock).
+```
+
+**File**: `src/Agent/Nodes/AgentStartNode.php` (modified, +16/-1)
+```diff
+@@ -10,7 +10,10 @@
+ use NeuronAI\Agent\InferenceRequest;
+ use NeuronAI\Agent\Events\AgentStartEvent;
+ use NeuronAI\Agent\Events\AIInferenceEvent;
++use NeuronAI\Chat\Messages\AssistantMessage;
+ use NeuronAI\Chat\Messages\Message;
++use NeuronAI\Providers\ProviderResponse;
++use NeuronAI\Workflow\Events\StopEvent;
+ use NeuronAI\Workflow\Node;
+ 
+ /**
+@@ -23,7 +26,12 @@ class AgentStartNode extends Node
+ {
+     use ClosesOpenTurn;
+ 
+-    public function __invoke(AgentStartEvent $event, AgentState $state, AgentResources $resources): AIInferenceEvent
++    /**
++     * A run that brings no message to an answered thread has no turn to start,
++     * and the history would refuse a second answer to the last one. It ends
++     * here with the thread's last answer, before any model call or output node.
++     */
++    public function __invoke(AgentStartEvent $event, AgentState $state, AgentResources $resources): AIInferenceEvent|StopEvent
+     {
+         $state->resetToolRuns();
+ 
+@@ -36,6 +44,13 @@ public function __invoke(AgentStartEvent $event, AgentState $state, AgentResourc
+             context: $resources->context,
+         );
+ 
++        $answer = $this->lastAnswer($resources->history);
++        if ($state->request->messages === [] && $answer instanceof AssistantMessage) {
++            $state->setResponse(new ProviderResponse($answer));
++
++            return new StopEvent();
++        }
++
+         return AIInferenceEvent::fromRequest($state->request);
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `72f6a142` (2026-12-16)
-**Commit Message**: Merge pull request #719 from jszsl001/4.x(fix)
+### Incident Patch 2: `0e22b932` (2026-12-17)
+**Commit Message**: fix missing reasoning content in openai responses
 
-fix(Alibaba): stream TextChunk alongside ReasoningChunk in DashScopeO…
-
-**File**: `src/Providers/Alibaba/DashScopeOpenAI.php` (modified, +24/-11)
+**File**: `src/Providers/OpenAI/Responses/HandleStream.php` (modified, +24/-4)
 ```diff
-@@ -7,7 +7,9 @@
- use Generator;
- use NeuronAI\Chat\Messages\AssistantMessage;
- use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
-+use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
- use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
-+use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
- use NeuronAI\HttpClient\HttpClientInterface;
- use NeuronAI\Providers\OpenAI\OpenAI;
- 
-@@ -38,19 +40,30 @@ protected function enrichMessage(AssistantMessage $message, ?array $response = n
-         return $message;
+@@ -99,13 +99,15 @@ public function stream(Message ...$messages): Generator
+                      * Reasoning
+                      */
+                 case 'response.reasoning_summary_part.added':
+-                    $content = $event['part']['text'] ?? '';
+-                    $this->streamState->addContentBlock($event['item_id'], new ReasoningContent($content));
+-                    if ($content !== '') {
+-                        yield new ReasoningChunk($this->streamState->messageId(), $content);
++                    yield from $this->startReasoningPart($event['item_id'], $event['summary_index'] ?? 0, $event['part']['text'] ?? '');
++                    break;
++                case 'response.content_part.added':
++                    if (($event['part']['type'] ?? null) === 'reasoning_text') {
++                        yield from $this->startReasoningPart($event['item_id'], $event['content_index'] ?? 0, $event['part']['text'] ?? '');
+                     }
+                     break;
+                 case 'response.reasoning_summary_text.delta':
++                case 'response.reasoning_text.delta':
+                     $content = $event['delta'] ?? '';
+                     $this->streamState->updateContentBlock($event['item_id'], $content);
+                     if ($content !== '') {
+@@ -173,6 +175,24 @@ public function stream(Message ...$messages): Generator
+         return $this->earlyEndResponse($stream, $this->streamState->getContentBlocks(), $this->streamState->messageId(), $this->streamState->getUsage());
      }
  
 +    /**
-+     * DashScope thinking models stream reasoning and answer side by side in every delta,
-+     * with the inactive field carried as an empty string. Reasoning goes first so that
-+     * the reasoning block stays ahead of the answer's text block in the final message.
-+     * Content deltas with an empty string are skipped — they otherwise yield empty
-+     * TextChunks and accumulate empty text blocks that DashScope would echo back on
-+     * the next request as {"type":"text","text":""}.
-+     *
-+     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
++     * The parts of one reasoning item build a single block. The separator
++     * between them is streamed too, so the chunks spell the stored reasoning.
 +     */
-     protected function processContentDelta(array $choice): Generator
-     {
--        $reasoningContent = $choice['delta']['reasoning_content'] ?? null;
--        if ($reasoningContent !== null) {
--            $this->streamState->updateContentBlock(
--                -1,
--                new ReasoningContent($reasoningContent)
--            );
--            if ($reasoningContent !== '') {
--                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
--            }
--        } else {
--            yield from parent::processContentDelta($choice);
-+        $reasoning = $choice['delta']['reasoning_content'] ?? '';
-+
-+        if ($reasoning !== '') {
-+            // Index -1 keeps reasoning ahead of the answer's text block
-+            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
-+            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
++    protected function startReasoningPart(string $itemId, int $partIndex, string $text): Generator
++    {
++        if ($partIndex === 0) {
++            $this->streamState->addContentBlock($itemId, new ReasoningContent($text, $itemId));
++        } else {
++            $text = self::REASONING_PART_SEPARATOR . $text;
++            $this->streamState->updateContentBlock($itemId, $text);
 +        }
 +
-+        $content = $choice['delta']['content'] ?? null;
-+        if ($content !== null && $content !== '') {
-+            $this->streamState->updateContentBlock($choice['index'] ?? 0, new TextContent($content));
-+            yield new TextChunk($this->streamState->messageId(), $content);
-         }
-     }
- }
++        if ($text !== '') {
++            yield new ReasoningChunk($this->streamState->messageId(), $text);
++        }
++    }
++
+     /**
+      * @throws ProviderException
+      */
 ```
 
-**File**: `tests/Providers/Alibaba/AlibabaReasoningStreamTest.php` (modified, +122/-11)
+**File**: `src/Providers/OpenAI/Responses/OpenAIResponses.php` (modified, +13/-2)
 ```diff
-@@ -4,48 +4,159 @@
+@@ -25,10 +25,12 @@
+ use NeuronAI\Tools\ToolCall;
  
- namespace NeuronAI\Tests\Providers\Alibaba;
- 
-+use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
-+use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
-+use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
-+use NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk;
-+use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
-+use NeuronAI\Chat\Messages\Stream\Chunks\ToolArgumentChunk;
-+use NeuronAI\Chat\Messages\ToolCallMessage;
- use NeuronAI\Chat\Messages\UserMessage;
- use NeuronAI\Providers\Alibaba\DashScopeOpenAI;
- use NeuronAI\Tests\Support\ReasoningStreamAssertions;
-+use NeuronAI\Tests\Tools\Stub\ToolStub;
- use PHPUnit\Framework\Attributes\DataProvider;
- use PHPUnit\Framework\TestCase;
- 
--use function count;
-+use function array_filter;
-+use function array_map;
-+use function array_values;
- use function implode;
- 
- class AlibabaReasoningStreamTest extends TestCase
- {
-     use ReasoningStreamAssertions;
+ use function in_array;
++use function array_column;
+ use function array_map;
+ use function array_merge;
+ use function array_unshift;
+ use function array_values;
++use function implode;
+ use function is_array;
+ use function is_string;
+ use function uniqid;
+@@ -41,6 +43,12 @@ class OpenAIResponses implements AIProviderInterface
+     use HandleStream;
+     use HandleStructured;
  
 +    /**
-+     * DashScope sends both reasoning_content and content in every delta, with the
-+     * inactive field as an empty string. Both channels must be streamed correctly
-+     * and accumulate into the final message without shadowing one another.
-+     *
-+     * @param string[] $fragments
-+     * @param string[] $expected
++     * One reasoning item can have several parts: they join in a single
++     * reasoning block, a blank line apart.
 +     */
-     #[DataProvider('reasoning_sequences')]
--    public function test_reasoning_preserves_blocks_and_branch_precedence(array $fragments, array $expected): void
-+    public function test_reasoning_and_content_are_both_streamed(array $fragments, array $expected): void
-     {
-         $events = [];
-         foreach ($fragments as $fragment) {
--            $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => $fragment, 'content' => 'Ignored']]]];
-+            $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => $fragment, 'content' => '']]]];
++    protected const REASONING_PART_SEPARATOR = "\n\n";
++
+     /**
+      * The main URL of the provider API.
+      */
+@@ -192,8 +200,11 @@ protected function createAssistantMessage(array $response): AssistantMessage
+                 $blocks[] = $this->createImageContent($block['result'], $block['output_format'] ?? null);
+             }
+ 
+-            if ($block['type'] === 'reasoning' && !empty($block['summary'])) {
+-                $blocks[] = new ReasoningContent($block['summary'][0]['text'], $block['id']);
++            if ($block['type'] === 'reasoning') {
++                $parts = ($block['content'] ?? []) ?: ($block['summary'] ?? []);
++                if ($parts !== []) {
++                    $blocks[] = new ReasoningContent(implode(self::REASONING_PART_SEPARATOR, array_column($parts, 'text')), $block['id']);
++                }
+             }
          }
--        $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => [], 'finish_reason' => 'stop']]];
-+        $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => '', 'content' => 'Answer'], 'finish_reason' => 'stop']], 'usage' => ['prompt_tokens' => 3, 'completion_tokens' => 4]];
-         $provider = new DashScopeOpenAI('test', 'model', httpClient: $this->streamClient($this->sse($events)));
-         [$chunks, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), $expected);
--        $this->assertCount(count($expected), $chunks);
--        $this->assertCount(1, $message->getContentBlocks());
--        $this->assertSame(implode('', $fragments), $message->getReasoning()?->content);
--        $this->assertNull($message->getContent());
+ 
+```
+
+**File**: `tests/Providers/OpenAI/Responses/OpenAIResponsesChatTest.php` (modified, +33/-0)
+```diff
+@@ -86,6 +86,39 @@ public function test_reasoning_summary_and_text_output_become_ordered_blocks():
+         $this->assertSame('completed', $message->stopReason());
+     }
+ 
++    public function test_raw_reasoning_text_becomes_the_reasoning_block_over_its_summary(): void
++    {
++        $response = json_encode(['status' => 'completed', 'output' => [
++            ['type' => 'reasoning', 'id' => 'rs_1', 'summary' => [], 'content' => [['type' => 'reasoning_text', 'text' => 'Raw thinking']]],
++            ['type' => 'reasoning', 'id' => 'rs_2', 'summary' => [['type' => 'summary_text', 'text' => 'Summary']], 'content' => [['type' => 'reasoning_text', 'text' => 'Full thinking']]],
++            ['type' => 'message', 'content' => [['type' => 'output_text', 'text' => 'Answer']]],
++        ]], JSON_THROW_ON_ERROR);
 +
-+        // No empty TextChunks anywhere — reasoning deltas carry content: "" which we skip
-+        $emptyText = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk && $chunk->content === ''));
-+        $this->assertSame([], $emptyText);
++        $message = $this->provider($response)->chat(new UserMessage('Hi'))->message();
 +
-+        // Exactly one non-empty TextChunk for the final answer
-+        $textChunks = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk));
-+        $this->assertSame(['Answer'], array_map(fn (TextChunk $chunk): string => $chunk->content, $textChunks));
-+
++        $blocks = $message->getContentBlocks();
++        $this->assertCount(3, $blocks);
++        $this->assertInstanceOf(ReasoningContent::class, $blocks[0]);
++        $this->assertSame(['Raw thinking', 'rs_1'], [$blocks[0]->content, $blocks[0]->id]);
++        $this->assertInstanceOf(ReasoningContent::class, $blocks[1]);
++        $this->assertSame(['Full thinking', 'rs_2'], [$blocks[1]->content, $blocks[1]->id]);
 +        $this->assertSame('Answer', $message->getContent());
++    }
 +
-+        // Empty reasoning fragments are skipped; a fully-empty sequence leaves
-+        // no reasoning block on the final message. `?:` would treat '0' as empty,
-+        // so we compare against '' explicitly.
-+        $nonEmptyReasoning = implode('', array_filter($fragments, fn (string $f): bool => $f !== ''));
-+        $expectedReasoning = $nonEmptyReasoning !== '' ? $nonEmptyReasoning : null;
-+        $this->assertSame($expectedReasoning, $message->getReasoning()?->content);
++    public function test_summary_parts_of_one_reasoning_item_join_in_one_block(): void
++    {
++        $response = json_encode(['status' => 'completed', 'output' => [
++            ['type' => 'reasoning', 'id' => 'rs_1', 'summary' => [['type' => 'summary_text', 'text' => '**Planning**'], ['type' => 'summary_text', 'text' => '**Checking**']]],
++            ['type' => 'message', 'content' => [['type' => 'output_text', 'text' => 'Answer']]],
++        ]], JSON_THROW_ON_ERROR);
 +
-+        // When there is reasoning, we also have the text block — otherwise just text.
-+        $this->assertCount($expectedReasoning !== null ? 2 : 1, $message->getContentBlocks());
++        $message = $this->provider($response)->chat(new UserMessage('Hi'))->message();
 +
-         foreach ($chunks as $chunk) {
-             $this->assertSame($message->getId(), $chunk->messageId);
++        $this->assertCount(2, $message->getContentBlocks());
++        $this->assertSame("**Planning**\n\n**Checking**", $message->getReasoning()?->content);
++        $this->assertSame('rs_1', $message->getReasoning()->id);
++    }
++
+     public function test_function_calls_become_a_tool_call_message_keyed_by_call_id(): void
+     {
+         $response = json_encode(['status' => 'completed', 'output' => [
+```
+
+**File**: `tests/Providers/OpenAI/Responses/OpenAIResponsesReasoningStreamTest.php` (modified, +63/-0)
+```diff
+@@ -54,6 +54,69 @@ public function test_reasoning_deltas_preserve_each_completion_path(array $fragm
+         $this->assertSame(4, $message->getUsage()->outputTokens);
+     }
+ 
++    #[DataProvider('reasoning_completions')]
++    public function test_raw_reasoning_text_streams_as_reasoning_on_each_completion_path(array $fragments, array $expected, string $completion): void
++    {
++        $text = implode('', $fragments);
++        $item = ['type' => 'reasoning', 'id' => 'rs-test', 'summary' => [], 'content' => [['type' => 'reasoning_text', 'text' => $text]]];
++        $events = [
++            ['type' => 'response.output_item.added', 'item' => [...$item, 'content' => []]],
++            ['type' => 'response.content_part.added', 'item_id' => 'rs-test', 'content_index' => 0, 'part' => ['type' => 'reasoning_text', 'text' => '']],
++        ];
++        foreach ($fragments as $fragment) {
++            $events[] = ['type' => 'response.reasoning_text.delta', 'item_id' => 'rs-test', 'content_index' => 0, 'delta' => $fragment];
++        }
++        $events[] = ['type' => 'response.reasoning_text.done', 'item_id' => 'rs-test', 'content_index' => 0, 'text' => $text];
++        $events[] = ['type' => 'response.content_part.done', 'item_id' => 'rs-test', 'content_index' => 0, 'part' => ['type' => 'reasoning_text', 'text' => $text]];
++        $events[] = ['type' => 'response.output_item.done', 'item' => $item];
++        if ($completion === 'tools') {
++            $events[] = ['type' => 'response.output_item.added', 'item' => ['type' => 'function_call', 'id' => 'fc-test', 'call_id' => 'call-test', 'name' => 'lookup', 'arguments' => '']];
++            $events[] = ['type' => 'response.function_call_arguments.done', 'item_id' => 'fc-test', 'arguments' => '{"query":"test"}'];
++        }
++        $events[] = ['type' => 'response.completed', 'response' => ['output' => [$item]]];
++        $provider = new OpenAIResponses('test', 'model', httpClient: $this->streamClient($this->sse($events)));
++        $provider->setTools([new ToolStub('lookup')]);
++
++        [, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), $expected);
++
++        $this->assertCount(1, $message->getContentBlocks());
++        $this->assertSame($text, $message->getReasoning()?->content);
++        $this->assertSame('rs-test', $message->getReasoning()->id);
++        if ($completion === 'tools') {
++            $this->assertInstanceOf(ToolCallMessage::class, $message);
++        }
++    }
++
++    #[DataProvider('completions')]
++    public function test_summary_parts_of_one_item_join_in_one_reasoning_block(string $completion): void
++    {
++        $item = ['type' => 'reasoning', 'id' => 'rs-test', 'summary' => [['type' => 'summary_text', 'text' => '**Planning**'], ['type' => 'summary_text', 'text' => '**Checking**']]];
++        $events = [
++            ['type' => 'response.reasoning_summary_part.added', 'item_id' => 'rs-test', 'summary_index' => 0, 'part' => ['type' => 'summary_text', 'text' => '']],
++            ['type' => 'response.reasoning_summary_text.delta', 'item_id' => 'rs-test', 'summary_index' => 0, 'delta' => '**Planning**'],
++            ['type' => 'response.reasoning_summary_part.added', 'item_id' => 'rs-test', 'summary_index' => 1, 'part' => ['type' => 'summary_text', 'text' => '']],
++            ['type' => 'response.reasoning_summary_text.delta', 'item_id' => 'rs-test', 'summary_index' => 1, 'delta' => '**Checking**'],
++        ];
++        if ($completion === 'tools') {
++            $events[] = ['type' => 'response.output_item.added', 'item' => ['type' => 'function_call', 'id' => 'fc-test', 'call_id' => 'call-test', 'name' => 'lookup', 'arguments' => '']];
++            $events[] = ['type' => 'response.function_call_arguments.done', 'item_id' => 'fc-test', 'arguments' => '{"query":"test"}'];
++        }
++        $events[] = ['type' => 'response.completed', 'response' => ['output' => [$item]]];
++        $provider = new OpenAIResponses('test', 'model', httpClient: $this->streamClient($this->sse($events)));
++        $provider->setTools([new ToolStub('lookup')]);
++
++        [, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), ['**Planning**', "\n\n", '**Checking**']);
++
++        $this->assertCount(1, $message->getContentBlocks());
++        $this->assertSame("**Planning**\n\n**Checking**", $message->getReasoning()?->content);
++        $this->assertSame('rs-test', $message->getReasoning()->id);
++    }
++
++    public static function completions(): array
++    {
++        return ['assistant' => ['assistant'], 'tools' => ['tools']];
++    }
++
+     public static function reasoning_completions(): array
+     {
+         $cases = [];
+```
+
+---
+
+### Incident Patch 3: `b6b4078d` (2026-12-17)
+**Commit Message**: fix serialize concurrent branch commits
+
+**File**: `src/Workflow/Executor/Segment.php` (modified, +3/-38)
+```diff
+@@ -6,7 +6,6 @@
+ 
+ use Closure;
+ use Generator;
+-use NeuronAI\Exceptions\PersistenceException;
+ use NeuronAI\Exceptions\WorkflowException;
+ use NeuronAI\Exceptions\WorkflowRefusedException;
+ use NeuronAI\Observability\ObservabilityEvent;
+@@ -46,7 +45,6 @@
+ use function getmypid;
+ use function hash;
+ use function iterator_to_array;
+-use function time;
+ 
+ /**
+  * One admitted execution of a run. From admission until it settles, it owns
+@@ -291,7 +289,7 @@ protected function markControlFailed(): void
+         }
+ 
+         try {
+-            $this->store->replaceControl($this->store->control()->failed());
++            $this->store->markFailed();
+         } catch (Throwable) {
+             // A newer owner won the control record. Preserve the original failure.
+         }
+@@ -416,38 +414,18 @@ protected function runNodeStep(
+             throw $error;
+         }
+ 
+-        $control = $this->store->control();
+-        if ($resuming) {
+-            $control = $this->settleInterrupt($control);
+-        }
+         if ($terminal instanceof InterruptEvent) {
+-            $request = $terminal->request->withId($control->nextInterruptId);
+-            $terminal = InterruptEvent::fromRequest($request, $terminal->wait);
+-            $control = $control->addInterrupt(new ActiveInterrupt($request, stepId: $stepId));
+             $this->pauseRequested = true;
+-            $marker = new StepResult(stepId: $stepId, event: $terminal, state: $state);
+-            $this->store->commitStep($marker, $control);
+-            return $marker;
+         }
+ 
+-        $result = new StepResult(stepId: $stepId, event: $terminal, state: $state);
+-
+         // The step that ends the run is settled at once, and settling is the
+         // durable write that follows it: a record of its own would be written
+         // only to be deleted or superseded by the outcome.
+         if ($terminal instanceof StopEvent && $branchId === null) {
+-            return $result;
++            return new StepResult(stepId: $stepId, event: $terminal, state: $state);
+         }
+ 
+-        if ($this->store->leaseTimeout !== null) {
+-            // The commit carries the lease renewal for the node that runs
+-            // next, in full and at no write of its own.
+-            $control = $control->heartbeat(time() + $this->store->leaseTimeout);
+-        }
+-
+-        $this->store->commitStep($result, $control);
+-
+-        return $result;
++        return $this->store->commitStep($stepId, $terminal, $state, settlesInterrupt: $resuming);
+     }
+ 
+     /**
+@@ -513,19 +491,6 @@ protected function runMiddlewarePhase(
          }
      }
  
--    public function test_absent_reasoning_delegates_to_parent_text(): void
+-    /**
+-     * @throws PersistenceException
+-     * @throws WorkflowException
+-     */
+-    protected function settleInterrupt(WorkflowControl $control): WorkflowControl
+-    {
+-        $nextStepId = $control->pendingSteps[0] ?? null;
+-        $next = $nextStepId === null ? null : $this->store->loadDeferredStep($nextStepId)->getEvent();
+-        return $control->removeInterrupt($next instanceof InterruptEvent
+-            ? new ActiveInterrupt($next->request, stepId: $nextStepId)
+-            : null);
+-    }
+-
+     protected function stepId(NodeInterface $node, ?string $branchId, ?string $branchPath, int $index): string
+     {
+         if ($branchId === null) {
+```
+
+**File**: `src/Workflow/Executor/WorkflowRunStore.php` (modified, +144/-21)
+```diff
+@@ -8,20 +8,29 @@
+ use NeuronAI\Exceptions\PersistenceException;
+ use NeuronAI\Exceptions\WorkflowException;
+ use NeuronAI\Exceptions\WorkflowRefusedException;
++use NeuronAI\Workflow\Events\Event;
++use NeuronAI\Workflow\Events\InterruptEvent;
+ use NeuronAI\Workflow\Persistence\PersistenceInterface;
+ use NeuronAI\Workflow\Persistence\Serializer;
+ use NeuronAI\Workflow\RefusalReason;
+ use NeuronAI\Workflow\WorkflowState;
++use Revolt\EventLoop;
++use Revolt\EventLoop\Suspension;
+ use Throwable;
+ 
+ use function array_key_exists;
++use function array_search;
++use function array_shift;
++use function array_splice;
+ use function time;
+ 
+ /**
+  * Persistence protocol for one Workflow run partition.
+  *
+  * The engine and the segment own lifecycle decisions; this store owns reserved
+  * records, serialization, and the raw control snapshot used to fence every mutation.
++ * Concurrent branches share the store, so a write that derives control derives it
++ * here, from the control current when the write runs.
+  */
+ final class WorkflowRunStore
+ {
+@@ -59,11 +68,20 @@ final class WorkflowRunStore
+      */
+     protected bool $freshRun = false;
+ 
 +    /**
-+     * The reasoning block (index -1) must come before the text block (index 0)
-+     * in the accumulated blocks array so the final AssistantMessage renders
-+     * thinking ahead of the answer.
++     * True while a write derives and commits control. A concurrent Fiber
++     * waits in line instead of deriving from the control that write replaces.
 +     */
-+    public function test_reasoning_block_precedes_text_block(): void
++    protected bool $writing = false;
++
++    /** @var list<Suspension<null>> */
++    protected array $waitingWriters = [];
++
+     public function __construct(
+         protected PersistenceInterface $persistence,
+         protected Serializer $serializer,
+         public readonly string $workflowId,
+-        public readonly ?int $leaseTimeout = null,
++        protected readonly ?int $leaseTimeout = null,
+     ) {
+     }
+ 
+@@ -147,12 +165,49 @@ public function replaceControl(WorkflowControl $control): void
+     }
+ 
+     /**
++     * Commits a node's step with the control it implies: an interruption is
++     * numbered and queued, any other step renews the lease for the node that
++     * runs next. A step answering an interruption first promotes the next one.
++     *
++     * @throws PersistenceException
+      * @throws WorkflowRefusedException
+      * @throws WorkflowException
+      */
+-    public function commitStep(StepResult $step, ?WorkflowControl $control = null): void
++    public function commitStep(string $stepId, Event $event, WorkflowState $state, bool $settlesInterrupt = false): StepResult
 +    {
-+        $events = [
-+            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => 'think', 'content' => '']]]],
-+            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => '', 'content' => 'Answer'], 'finish_reason' => 'stop']], 'usage' => ['prompt_tokens' => 3, 'completion_tokens' => 4]],
-+        ];
-+        $provider = new DashScopeO
++        $this->acquireWrite();
++        try {
++            $control = $settlesInterrupt ? $this->settleInterrupt($this->control()) : $this->control();
++            if ($event instanceof InterruptEvent) {
++                $request = $event->request->withId($control->nextInterruptId);
++                $event = InterruptEvent::fromRequest($request, $event->wait);
++                $control = $control->addInterrupt(new ActiveInterrupt($request, stepId: $stepId));
++            } elseif ($this->leaseTimeout !== null) {
++                // The commit carries the lease renewal for the node that runs
++                // next, in full and at no write of its own.
++                $control = $control->heartbeat(time() + $this->leaseTimeout);
++            }
++
++            $step = new StepResult($stepId, $event, $state);
++            $this->commit([$this->recordKey($stepId) => $step], $control);
++
++            return $step;
++        } finally {
++            $this->releaseWrite();
++        }
++    }
++
++    /**
++     * @throws WorkflowException
++     */
++    public function markFailed(): void
+     {
+-        $this->commit([$this->recordKey($step->getStepId()) => $step], $control);
++        $this->acquireWrite();
++        try {
++            $this->replaceControl($this->control()->failed());
++        } finally {
++            $this->releaseWrite();
++        }
+     }
+ 
+     /** The suspended run's state, committed together with its suspension.
+@@ -203,19 +258,6 @@ public function loadStep(string $stepId): ?StepResult
+         return $this->loadRecord($stepId, StepResult::class, 'step');
+     }
+ 
+-    /**
+-     * The step of an interruption control still queues: its record must
+-     * exist, so a missing one is lost data, not a step yet to run.
+-     *
+-     * @throws PersistenceException
+-     */
+-    public function loadDeferredStep(string $stepId): StepResult
+-    {
+-        return $this->loadStep($stepId) ?? throw new PersistenceException(
+-            "Missing deferred step record '{$this->recordKey($stepId)}' for workflow ID '{$this->workflowId}'."
+-        );
+-    }
+-
+     /**
+      * @throws PersistenceException
+      */
+@@ -250,22 +292,37 @@ public function memo(string $stepId, string $name, Closure $operation): mixed
+         }
+ 
+         $value = $operation();
+-        $this->commit([$key => $value], $this->renewedLease());
++        $this->acquireWrite();
++        try {
++            $this->commit([$key => $value], $this->renewedLease());
++        } finally {
++            $this->releaseWrite();
++        }
+ 
+         return $v
+```
+
+**File**: `tests/Workflow/Executor/ParallelInterruptTest.php` (modified, +133/-0)
+```diff
+@@ -4,6 +4,7 @@
+ 
+ namespace NeuronAI\Tests\Workflow\Executor;
+ 
++use Generator;
+ use NeuronAI\Agent\Interrupt\ApprovalRequest;
+ use NeuronAI\Tests\Support\ExecutorTestHelpers;
+ use NeuronAI\Tests\Workflow\Executor\Stub\ContinuationNode;
+@@ -19,17 +20,22 @@
+ use NeuronAI\Tests\Workflow\Executor\Stub\SummaryProcessNode;
+ use NeuronAI\Tests\Workflow\Executor\Stub\ThreeBranchImageFirstForkNode;
+ use NeuronAI\Tests\Workflow\Executor\Stub\ThreeBranchMergeNode;
++use NeuronAI\Tests\Workflow\Persistence\Stub\SuspendingPersistence;
+ use NeuronAI\Workflow\Events\StartEvent;
+ use NeuronAI\Workflow\Events\StopEvent;
+ use NeuronAI\Workflow\Executor\AsyncBranchRunner;
+ use NeuronAI\Workflow\Node;
+ use NeuronAI\Workflow\Persistence\InMemoryPersistence;
+ use NeuronAI\Workflow\Workflow;
+ use NeuronAI\Workflow\WorkflowState;
++use NeuronAI\Workflow\WorkflowStatus;
+ use PHPUnit\Framework\Attributes\DataProvider;
++use PHPUnit\Framework\Attributes\RequiresPhp;
+ use PHPUnit\Framework\TestCase;
+ use stdClass;
+ 
++use function Amp\delay;
++
+ class ParallelInterruptTest extends TestCase
+ {
+     use ExecutorTestHelpers;
+@@ -131,6 +137,133 @@ public function __invoke(Stub\TextProcessEvent $event, WorkflowState $state): St
+         $this->assertSame(2, $state->getInterruptRequest()->getId());
+     }
+ 
++    /**
++     * Both branches change control in the same moment, and each commit
++     * suspends inside the backend: the second commit must start from the
++     * control the first one wrote, not from the one both branches read.
++     */
++    public function test_concurrent_branch_interrupts_commit_through_a_suspending_backend(): void
++    {
++        $counter = new stdClass();
++        $counter->runs = 0;
++
++        $fork = new class () extends Node {
++            public function __invoke(StartEvent $event, WorkflowState $state): Stub\DocumentParallelEvent
++            {
++                return new Stub\DocumentParallelEvent([
++                    'text' => new Stub\TextProcessEvent(),
++                    'image' => new Stub\ImageProcessEvent(),
++                ]);
++            }
++        };
++
++        // Both branches are inside their node before either commits.
++        $text = new class ($counter) extends Node {
++            public function __construct(protected stdClass $counter)
++            {
++            }
++
++            public function __invoke(Stub\TextProcessEvent $event, WorkflowState $state): StopEvent
++            {
++                $this->counter->runs++;
++                delay(0.01);
++                $this->interrupt(new ApprovalRequest('approve text'));
++
++                return new StopEvent('text');
++            }
++        };
++        $image = new class ($counter) extends Node {
++            public function __construct(protected stdClass $counter)
++            {
++            }
++
++            public function __invoke(Stub\ImageProcessEvent $event, WorkflowState $state): StopEvent
++            {
++                $this->counter->runs++;
++                delay(0.01);
++                $this->interrupt(new ApprovalRequest('approve image'));
++
++                return new StopEvent('image');
++            }
++        };
++
++        $workflow = Workflow::make(workflowId: 'concurrent-interrupts')
++            ->setPersistence(new SuspendingPersistence())
++            ->setBranchRunner(new AsyncBranchRunner())
++            ->addNodes([$fork, $text, $image, new MergeNode()]);
++
++        $first = $workflow->run();
++        $this->assertSame(2, $counter->runs);
++        $this->assertSame(1, $first->getInterruptRequest()->getId());
++
++        $second = $workflow->run(\NeuronAI\Workflow\Executor\ExecutionRequest::resume([]));
++        $this->assertSame(3, $counter->runs);
++        $this->assertSame(2, $second->getInterruptRequest()->getId());
++        $this->assertNotSame($first->getInterruptRequest()->getMessage(), $second->getInterruptRequest()->getMessage());
++
++        $completed = $workflow->run(\NeuronAI\Workflow\Executor\ExecutionRequest::resume([]));
++        $this->assertFalse($completed->isInterrupted());
++        $this->assertSame(4, $counter->runs);
++        $this->assertTrue($completed->get('merge_node_executed'));
++    }
++
++    /**
++     * The consumer leaves while a branch commits its interruption through a
++     * suspending backend: the failure the discarded segment commits must
++     * start from the control that commit wrote.
++     *
++     * Waiting for that commit switches Fibers while the discarded generator
++     * is destroyed, which PHP allows only from 8.4.
++     */
++    #[RequiresPhp('>= 8.4')]
++    public function test_a_discarded_segment_keeps_an_interruption_a_branch_commits_meanwhile(): void
++    {
++        $fork = new class () extends Node {
++            public function __invoke(StartEvent $event, WorkflowState $state): Stub\DocumentParallelEvent
++            {
++                return new Stub\DocumentParallelEvent([
++                    'text' => new Stub\TextProcessEvent(),
++                    'image' =>
+```
+
+**File**: `tests/Workflow/Executor/WorkflowRunStoreTest.php` (modified, +192/-23)
+```diff
+@@ -4,28 +4,39 @@
+ 
+ namespace NeuronAI\Tests\Workflow\Executor;
+ 
++use Amp\Future;
+ use NeuronAI\Exceptions\PersistenceException;
+ use NeuronAI\Exceptions\WorkflowException;
++use NeuronAI\Exceptions\WorkflowRefusedException;
+ use NeuronAI\Tests\Workflow\Persistence\Stub\CountingPersistence;
+ use NeuronAI\Tests\Workflow\Persistence\Stub\RecordingPersistence;
++use NeuronAI\Tests\Workflow\Persistence\Stub\SuspendingPersistence;
++use NeuronAI\Workflow\Events\InterruptEvent;
+ use NeuronAI\Workflow\Events\StartEvent;
++use NeuronAI\Workflow\Events\StopEvent;
++use NeuronAI\Workflow\Executor\ActiveInterrupt;
+ use NeuronAI\Workflow\Executor\Ignition;
+ use NeuronAI\Workflow\Executor\StepResult;
+ use NeuronAI\Workflow\Executor\WorkflowControl;
+ use NeuronAI\Workflow\Executor\WorkflowRunStore;
++use NeuronAI\Workflow\Interrupt\WaitForEventRequest;
+ use NeuronAI\Workflow\Persistence\InMemoryPersistence;
+ use NeuronAI\Workflow\Persistence\PhpSerializer;
++use NeuronAI\Workflow\RefusalReason;
+ use NeuronAI\Workflow\WorkflowState;
+ use NeuronAI\Workflow\WorkflowStatus;
+ use PHPUnit\Framework\Attributes\DataProvider;
+ use PHPUnit\Framework\TestCase;
++use Revolt\EventLoop;
++use Revolt\EventLoop\Suspension;
+ use RuntimeException;
+ 
++use function Amp\async;
+ use function time;
+ 
+ class WorkflowRunStoreTest extends TestCase
+ {
+-    protected function leasedStore(RecordingPersistence $persistence, int $leaseExpiresAt): WorkflowRunStore
++    protected function leasedStore(InMemoryPersistence $persistence, int $leaseExpiresAt): WorkflowRunStore
+     {
+         $store = new WorkflowRunStore($persistence, new PhpSerializer(), 'workflow-1', leaseTimeout: 300);
+         $store->initialize(
+@@ -36,6 +47,38 @@ protected function leasedStore(RecordingPersistence $persistence, int $leaseExpi
+         return $store;
+     }
+ 
++    protected function runningStore(InMemoryPersistence $persistence): WorkflowRunStore
++    {
++        $store = new WorkflowRunStore($persistence, new PhpSerializer(), 'workflow-1');
++        $store->initialize(
++            new WorkflowControl('run-1', WorkflowStatus::Running),
++            new Ignition('run-1', new StartEvent()),
++        );
++
++        return $store;
++    }
++
++    protected function reloadedControl(InMemoryPersistence $persistence): ?WorkflowControl
++    {
++        return (new WorkflowRunStore($persistence, new PhpSerializer(), 'workflow-1'))->loadControl();
++    }
++
++    protected function waitFor(string $eventName): InterruptEvent
++    {
++        return new InterruptEvent(new WaitForEventRequest($eventName));
++    }
++
++    /**
++     * Lets every Fiber started so far run up to its first suspension, before
++     * any timer fires.
++     */
++    protected function letStartedFibersRun(): void
++    {
++        $main = EventLoop::getSuspension();
++        EventLoop::queue($main->resume(...));
++        $main->suspend();
++    }
++
+     public function test_initializes_and_loads_one_run_partition(): void
+     {
+         $persistence = new InMemoryPersistence();
+@@ -68,21 +111,22 @@ public function test_rejects_a_second_initialization(): void
+         $this->assertFalse($second->hasControl());
+     }
+ 
+-    public function test_replaces_control_and_writes_records_atomically(): void
++    public function test_an_interrupting_step_is_numbered_and_queued_in_the_write_of_its_record(): void
+     {
+-        $persistence = new InMemoryPersistence();
+-        $serializer = new PhpSerializer();
+-        $store = new WorkflowRunStore($persistence, $serializer, 'workflow-1');
++        $persistence = new RecordingPersistence();
++        $store = new WorkflowRunStore($persistence, new PhpSerializer(), 'workflow-1');
+         $store->initialize(
+-            new WorkflowControl('run-1', WorkflowStatus::Running),
++            new WorkflowControl('run-1', WorkflowStatus::Running, nextInterruptId: 4),
+             new Ignition('run-1', new StartEvent()),
+         );
++        $persistence->writes = [];
+ 
+-        $suspended = new WorkflowControl('run-1', WorkflowStatus::Suspended);
+-        $step = new StepResult('step-1');
+-        $store->commitStep($step, $suspended);
++        $step = $store->commitStep('step-1', $this->waitFor('order.paid'), new WorkflowState());
+ 
+-        $this->assertSame($suspended, $store->control());
++        $this->assertSame([['run-1/step-1', '__control']], $persistence->writes);
++        $this->assertSame(4, $step->getInterruptId());
++        $this->assertSame('step-1', $store->control()->interrupt?->stepId);
++        $this->assertSame(5, $store->control()->nextInterruptId);
+         $this->assertEquals($step, $store->loadStep('step-1'));
+     }
+ 
+@@ -105,14 +149,20 @@ public function test_a_missing_deferred_step_record_is_refused_by_name(): void
+     {
+         $store = new WorkflowRunStore(new InMemoryPersistence(), new PhpSerializer(), 'workflow-1');
+         $store->initialize(
+-            new WorkflowControl('run-1', WorkflowStatus::Running),
++            new WorkflowControl(
++                
+```
+
+**File**: `tests/Workflow/Persistence/Stub/SuspendingPersistence.php` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++<?php
++
++declare(strict_types=1);
++
++namespace NeuronAI\Tests\Workflow\Persistence\Stub;
++
++use NeuronAI\Workflow\Persistence\InMemoryPersistence;
++
++use function Amp\delay;
++
++/**
++ * In-memory backend whose conditional writes suspend the calling Fiber
++ * before they compare, as a backend doing network I/O does.
++ */
++class SuspendingPersistence extends InMemoryPersistence
++{
++    public function writeIfUnchanged(
++        string $partition,
++        string $conditionKey,
++        string $expectedValue,
++        array $records,
++    ): bool {
++        delay(0.001);
++
++        return parent::writeIfUnchanged($partition, $conditionKey, $expectedValue, $records);
++    }
++
++    public function deleteIfUnchanged(string $partition, string $conditionKey, string $expectedValue): bool
++    {
++        delay(0.001);
++
++        return parent::deleteIfUnchanged($partition, $conditionKey, $expectedValue);
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -971,7 +1629,7 @@ fix(Alibaba): stream TextChunk alongside ReasoningChunk in DashScopeO…
 - **PR #720** (2026-12-15): Unused import (@Denitz)
 - **PR #719** (2026-12-16): fix(Alibaba): stream TextChunk alongside ReasoningChunk in DashScopeO… (@jszsl001)
 - **PR #718** (closed): docs: add Floo as a remote MCP server example (@pdonohoe02)
-- **PR #716** (2026-12-01): Bump the npm group with 10 updates (@dependabot[bot])
+- **PR #717** (closed): Serialize concurrent branch commits through the shared run store (@aln-1)
 
 ---
 
@@ -991,74 +1649,30 @@ fix(Alibaba): stream TextChunk alongside ReasoningChunk in DashScopeO…
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern
+## X. parallel tool node run tool twice
 
 **RULE**:
-When implementing operations in `src/Providers/Alibaba/DashScopeOpenAI.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skills/neuron-agent/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19fcb244`: Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d6a0201`: parallel tool node run tool twice. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Providers/Alibaba/DashScopeOpenAI.php`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/neuron-agent/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
-use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
-     * DashScope thinking models stream reasoning and answer side by side in every delta,
-     * with the inactive field carried as an empty string. Reasoning goes first so that
-     * the reasoning block stays ahead of the answer's text block in the final message.
-     * Content deltas with an empty string are skipped — they otherwise yield empty
-     * TextChunks and accumulate empty text blocks that DashScope would echo back on
-     * the next request as {"type":"text","text":""}.
-     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
-        $reasoning = $choice['delta']['reasoning_content'] ?? '';
-        if ($reasoning !== '') {
-            // Index -1 keeps reasoning ahead of the answer's text block
-            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
-            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
-        }
-        $content = $choice['delta']['content'] ?? null;
-        if ($content !== null && $content !== '') {
-            $this->streamState->updateContentBlock($choice['index'
+process strands the thread until `run(ExecutionRequest::resume())` takes it over or
+`abandon()` frees it. Do either only once that process is gone: while it still works,
+its turn runs twice or is thrown away. A suspended run holds
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-     * Process DashScope-specific delta content for tool calls (reasoning_content).
-     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
-     * @return Generator
-     */
-    protected function processToolCallDelta(array $choice): Generator
-    {
-        yield from parent::processToolCallDelta($choice);
-
-        if (isset($choice['delta']['reasoning_content'])) {
-            $reasoningContent = $choice['delta']['reasoning_content'];
-
-            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
-            $this->streamState->updateContentBlock(
-                -1,
-                new ReasoningContent($reasoningContent)
-            );
-
-            if ($reasoningContent !== '') {
-                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
-            }
-        }
-    }
-
-    /**
-     * Process DashScope-specific delta content for assistant messages (reasoning_content).
-     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
-     *
-     * @return Generator
-        // Process the formal answer (content) first — this is the parent behaviour.
-        // DashScope always sends bo
+process strands the thread until `run(ExecutionRequest::resume())` takes it over. A suspended run holds
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19fcb244` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d6a0201` are properly handled with clean fallback behavior.

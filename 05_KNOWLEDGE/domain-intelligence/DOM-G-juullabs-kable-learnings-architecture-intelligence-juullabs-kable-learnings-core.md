@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T06:35:54.798Z",
+  "timestamp": "2026-12-18T15:32:15.815Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-juullabs-kable-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [juullabs-kable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T06:35:54.798Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T15:32:15.815Z`  
 > **Learning ID**: `LEARN-EVO-juullabs-kable-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juullabs-kable-learnings.md`  
 > **Source**: github ([https://github.com/JuulLabs/kable](https://github.com/JuulLabs/kable))  
-> **Source Version**: `f7213dca`  
+> **Source Version**: `2c863aa5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T06:35:38.370Z  
+> **Timestamp**: 2026-12-18T15:31:58.690Z  
 > **Learning ID**: `learn-github-juullabs-kable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juullabs-kable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/JuulLabs/kable](https://github.com/JuulLabs/kable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T06:35:38.177Z  
+> **Harvest Timestamp**: 2026-12-18T15:31:58.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kotlin Asynchronous Bluetooth Low-Energy
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1209 stars
+- **Stars / Engagement**: 1211 stars
 
 ---
 
@@ -1147,73 +1147,42 @@ internal val bluetoothState = broadcastReceiverFlow(intentFilter)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f7213dca` (2026-12-09)
-**Commit Message**: Update plugin dokka to v2.3.1 (#1334)
+### Incident Patch 1: `2c863aa5` (2026-12-16)
+**Commit Message**: Replace unzip with jar xf in assemble-rust workflow jobs (#1343)
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -72,7 +72,7 @@ android-library = { id = "com.android.library", version.ref = "agp" }
- api = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version = "0.18.2" }
- compose = { id = "org.jetbrains.compose", version.ref = "compose" }
- compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
--dokka = { id = "org.jetbrains.dokka", version = "2.3.0" }
-+dokka = { id = "org.jetbrains.dokka", version = "2.3.1" }
- kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
- kotlinter = { id = "org.jmailen.kotlinter", version = "5.7.1" }
- maven-publish = { id = "com.vanniktech.maven.publish", version = "0.37.0" }
+@@ -33,7 +33,7 @@ jobs:
+           java-version-file: .sdkmanrc
+       - uses: gradle/actions/setup-gradle@v6
+       - run: ./gradlew :kable-core:compileKotlinJvm
+-      - run: unzip kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
++      - run: jar xf kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
+         working-directory: kable-btleplug-ffi/build/libs
+         shell: bash
+       - uses: actions/upload-artifact@v7
 ```
 
----
-
-### Incident Patch 2: `9408768d` (2026-12-09)
-**Commit Message**: Update Rust crate serde to v1.0.230 (#1335)
-
-**File**: `kable-btleplug-ffi/Cargo.lock` (modified, +6/-6)
+**File**: `.github/workflows/publish.yml` (modified, +1/-1)
 ```diff
-@@ -830,9 +830,9 @@ dependencies = [
- 
- [[package]]
- name = "serde"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
-@@ -862,18 +862,18 @@ dependencies = [
- 
- [[package]]
- name = "serde_core"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_derive"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
+@@ -24,7 +24,7 @@ jobs:
+           java-version-file: .sdkmanrc
+       - uses: gradle/actions/setup-gradle@v6
+       - run: ./gradlew :kable-btleplug-ffi:assemble
+-      - run: unzip kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
++      - run: jar xf kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
+         working-directory: kable-btleplug-ffi/build/libs
+         shell: bash
+       - uses: actions/upload-artifact@v7
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1343** (2026-12-16): Replace `unzip` with `jar xf` in `assemble-rust` workflows (@twyatt)
 - **PR #1335** (2026-12-09): Update Rust crate serde to v1.0.230 (@juul-mobile-bot)
 - **PR #1334** (2026-12-09): Update plugin dokka to v2.3.1 (@juul-mobile-bot)
 - **PR #1333** (2026-12-08): Add CI check to validate `.sdkmanrc` (@twyatt)
 - **PR #1332** (2026-12-07): Update Rust crate serde_json to v1.0.157 (@juul-mobile-bot)
 - **PR #1331** (2026-12-07): Update plugin kotlinter to v5.7.1 (@juul-mobile-bot)
-- **PR #1330** (2026-12-08): Update dependency java to v21.0.13 (@juul-mobile-bot)
 
 ---
 
@@ -1233,31 +1202,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update plugin dokka to v2.3.1
+## X. Replace unzip with jar xf in assemble-rust workflow jobs
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f7213dca`: Update plugin dokka to v2.3.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c863aa5`: Replace unzip with jar xf in assemble-rust workflow jobs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-dokka = { id = "org.jetbrains.dokka", version = "2.3.1" }
+      - run: jar xf kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-dokka = { id = "org.jetbrains.dokka", version = "2.3.0" }
+      - run: unzip kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f7213dca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c863aa5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -20086,3 +20086,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jesdga-qwen4-35b-a3b-basalt` | `https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2026-12-18T14:57:01.013Z |
 | `learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf` | `https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF` | `hf-sergiog` | Multi-dimensional audit evidence | 2026-12-18T15:15:41.953Z |
 | `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `9cd6ec4b` | Multi-dimensional audit evidence | 2026-12-18T15:15:44.484Z |
+| `learn-huggingface-syzygyresearch-majorana-1` | `https://huggingface.co/SyzygyResearch/Majorana-1` | `hf-syzygyr` | Multi-dimensional audit evidence | 2026-12-18T15:31:52.276Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `6f21906c` | Multi-dimensional audit evidence | 2026-12-18T15:31:55.504Z |
+| `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `2c863aa5` | Multi-dimensional audit evidence | 2026-12-18T15:32:00.189Z |
+| `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `0d6a0201` | Multi-dimensional audit evidence | 2026-12-18T15:32:08.549Z |

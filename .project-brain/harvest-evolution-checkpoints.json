@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T15:16:01.489Z",
+  "last_updated": "2026-12-18T15:32:16.807Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T15:15:59.470Z",
@@ -898,7 +898,7 @@
       "staged_for_review": 1
     },
     "grpc-grpc-rust-learnings.md": {
-      "processed_at": "2026-12-16T23:43:52.977Z",
+      "processed_at": "2026-12-18T15:32:12.529Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1293,7 +1293,7 @@
       "staged_for_review": 0
     },
     "juullabs-kable-learnings.md": {
-      "processed_at": "2026-12-13T06:35:53.564Z",
+      "processed_at": "2026-12-18T15:32:14.961Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4648,8 +4648,8 @@
       "staged_for_review": 0
     },
     "hf-syzygyresearch-majorana-1-learnings.md": {
-      "processed_at": "2026-12-09T13:06:04.608Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-18T15:32:14.271Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "bilalgursen-liquid-glass-learnings.md": {
@@ -5053,7 +5053,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11880,
+  "total_dossiers_evaluated": 11883,
   "total_canonical_promoted": 1065,
-  "total_staged_for_review": 8789
+  "total_staged_for_review": 8791
 }

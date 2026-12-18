@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T15:16:00.271Z",
+  "last_updated": "2026-12-18T15:32:15.992Z",
   "directives": [
     {
       "id": "CD-001",
@@ -164418,6 +164418,59 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2AA3D9-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-C8YR",
+      "directive_title": "add the xDS resolver",
+      "source_repo": "grpc/grpc-rust",
+      "source_commit": "6f21906c",
+      "staged_file": "11_INBOX/candidate-directives/CD-C8YR-add-the-xds-resolver.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-COHJ",
+      "directive_title": "Replace unzip with jar xf in assemble-rust workflow jobs",
+      "source_repo": "juullabs-kable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-COHJ-replace-unzip-with-jar-xf-in-assemble-rust-workflow-jobs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-CJ0I",
+      "directive_title": "parallel tool node run tool twice",
+      "source_repo": "neuron-core/neuron-ai",
+      "source_commit": "0d6a0201",
+      "staged_file": "11_INBOX/candidate-directives/CD-CJ0I-parallel-tool-node-run-tool-twice.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-CMIH",
+      "directive_title": "grpc-xds: add the xDS resolver",
+      "source_repo": "grpc-grpc-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CMIH-grpc-xds-add-the-xds-resolver.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-7E5D4A",
+      "directive_title": "Replace unzip with jar xf in assemble-rust workflow jobs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "juullabs-kable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7E5D4A-replace-unzip-with-jar-xf-in-assemble-ru.md",
       "staged_date": "2026-12-18"
     }
   ]

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T15:15:44.492Z",
-  "total_cycles_completed": 18855,
-  "total_learnings_persisted": 18855,
-  "total_rules_promoted": 16016,
+  "last_updated": "2026-12-18T15:32:08.555Z",
+  "total_cycles_completed": 18859,
+  "total_learnings_persisted": 18859,
+  "total_rules_promoted": 16019,
   "history": [
-    {
-      "timestamp": "2026-12-17T20:53:04.051Z",
-      "repository": "strata-engine/Inkling-2-Mini-Strata",
-      "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T20:53:07.613Z",
-      "repository": "apache/maka",
-      "learningId": "learn-github-apache-maka",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T20:53:12.463Z",
-      "repository": "thaw-app/Thaw",
-      "learningId": "learn-github-thaw-app-thaw",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T20:53:14.757Z",
-      "repository": "nats-io/nats-server",
-      "learningId": "learn-github-nats-io-nats-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T20:53:16.702Z",
       "repository": "sigstore/cosign",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-18T15:15:44.492Z",
       "repository": "transact-rs/sqlx",
       "learningId": "learn-github-transact-rs-sqlx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:31:52.283Z",
+      "repository": "SyzygyResearch/Majorana-1",
+      "learningId": "learn-huggingface-syzygyresearch-majorana-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:31:55.509Z",
+      "repository": "grpc/grpc-rust",
+      "learningId": "learn-github-grpc-grpc-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:32:00.195Z",
+      "repository": "JuulLabs/kable",
+      "learningId": "learn-github-juullabs-kable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:32:08.555Z",
+      "repository": "neuron-core/neuron-ai",
+      "learningId": "learn-github-neuron-core-neuron-ai",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

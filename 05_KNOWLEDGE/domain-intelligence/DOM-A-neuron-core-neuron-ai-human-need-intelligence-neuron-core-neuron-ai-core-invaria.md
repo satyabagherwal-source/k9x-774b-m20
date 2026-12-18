@@ -4,24 +4,24 @@
 {
   "source_repository": "neuron-core/neuron-ai",
   "source_url": "https://github.com/neuron-core/neuron-ai",
-  "source_version": "3aa96632",
+  "source_version": "0d6a0201",
   "license": "MIT",
-  "timestamp": "2026-12-16T02:06:07.562Z",
+  "timestamp": "2026-12-18T15:32:08.898Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuron-core-neuron-ai",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai) (Revision: `3aa96632`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T02:06:07.562Z`  
+> **Provenance**: Harvested from [neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai) (Revision: `0d6a0201`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T15:32:08.898Z`  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from neuron-core/neuron-ai:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:06:05.452Z  
+> **Harvest Timestamp**: 2026-12-18T15:32:06.981Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2205 stars
+- **Stars / Engagement**: 2208 stars
 
 ---
 
@@ -617,503 +617,1033 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e15047a7` (2026-12-15)
-**Commit Message**: fix sql toolkits write protection
+### Incident Patch 1: `0d6a0201` (2026-12-17)
+**Commit Message**: fix parallel tool node run tool twice
+fix agent ignoring rejection when approval policy change on the fly
+fix workflow recover
+fix shared node between concurrent branches
 
-**File**: `README.md` (modified, +2/-0)
+**File**: `skills/neuron-agent/SKILL.md` (modified, +3/-1)
 ```diff
-@@ -243,6 +243,8 @@ class DataAnalystAgent extends Agent
+@@ -685,7 +685,9 @@ OOM-killed container) leaves the thread `running`; once the lease deadline
+ passes, the next `chat()` supersedes the dead run instead of refusing. Raise it
+ above your slowest provider or tool call with `setLeaseTimeout()` or by
+ overriding `leaseTimeout()`; `null` disables it, in which case a killed
+-process strands the thread until `run(ExecutionRequest::resume())` takes it over. A suspended run holds
++process strands the thread until `run(ExecutionRequest::resume())` takes it over or
++`abandon()` frees it. Do either only once that process is gone: while it still works,
++its turn runs twice or is thrown away. A suspended run holds
+ no lease. Default tool approval has no deadline; custom wait deadlines still
+ need an inputless continuation to be evaluated.
  
- The select tool runs each query in a read-only transaction, so the database refuses any write. It can still read everything the connection's user can read. For production, consider giving the toolkit its own connection, with a user that can only `SELECT` the tables the agent needs and a statement timeout.
+```
+
+**File**: `skills/neuron-tool-approval/SKILL.md` (modified, +4/-3)
+```diff
+@@ -262,9 +262,10 @@ Why this works as one endpoint:
  
-+To let the agent change data, keep `MySQLWriteTool` in the toolkit. It runs one `INSERT`, `UPDATE` or `DELETE` per call with the privileges of the connection's user, so an `UPDATE` or `DELETE` can reach every row that user can write. Give it a user that can only write the tables the agent needs, and consider asking a human to approve each write: `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`.
-+
- Ask the agent something about your database:
+ Treat `message` and `decisions` as mutually exclusive in the request body (400 if both). Serialize with `->jsonSerialize()` explicitly — framework serializers (e.g. Symfony's) would otherwise reflect over the object and produce a different shape than documented.
+ 
+-A pending decision has no clock of its own: a suspended run holds no lease, so
+-the approval can arrive minutes or days later unless the request carries an
+-`expiresAt`. To end the turn instead of deciding, see [Canceling a Turn](#canceling-a-turn).
++A pending decision has no clock of its own: a suspended run holds no lease and
++`ToolNode` sets no deadline on the approval, so it can arrive minutes or days later.
++To end a turn that waited too long, cancel it with `cancelToolCalls()` (see
++[Canceling a Turn](#canceling-a-turn)).
+ `abandon()` refuses while an approval is pending, because the next turn would
+ answer the pre-suspend tool call with an interruption error instead of the user's
+ decision; `resetConversation()` wipes the history and frees the thread instead.
+```
+
+**File**: `skills/neuron-workflow/SKILL.md` (modified, +36/-21)
+```diff
+@@ -130,12 +130,12 @@ Import `NeuronAI\Workflow\Executor\ExecutionRequest`. Execution is explicit:
+ | Call | Meaning |
+ |---|---|
+ | `run(ExecutionRequest::start($event, runId: $id))` | Fresh input with an optional caller-reserved generation. |
+-| `run()` | Start or recover a failed run and return state. |
+-| `run(ExecutionRequest::resume())` | Recover, process a due deadline, or retrieve a retained outcome. |
++| `run()` | Start, or recover a failed run that the same start event began, and return state. |
++| `run(ExecutionRequest::resume())` | Recover, process a due deadline, or retrieve a retained outcome. On a run marked running with no lease, only once its process is gone. |
+ | `run(ExecutionRequest::resume($answer, expectedRunId: $id, expectedExecutionAttempt: $attempt))` | Deliver a fenced answer. |
+ | `run(ExecutionRequest::signal($name, $payload))` | Require the current interruption's event name to match. |
+ | `events($request)` | Always a lazy generator, including when a channel is configured. |
+-| `abandon($runId, $attempt)` | Fenced cleanup, subject to lease/completion protections. |
++| `abandon($runId, $attempt)` | Fenced cleanup, subject to lease/completion protections. On a run marked running with no lease, only once its process is gone. |
+ 
+ `run()` always consumes execution; iteration over `events()` also delivers to any
+ configured channel. Requests are independent values and are never staged on the
+@@ -272,10 +272,15 @@ Each completed node becomes a durable **step** persisted via `PersistenceInterfa
+ 
+ After a caught failure, reconstruct the workflow with the same persistence and
+ workflow ID and call `run()` or `events()`. A persisted failed execution is recovered
+-automatically, reusing completed steps and memoized operations.
++automatically, reusing completed steps and memoized operations, when the start event is
++the one that began it (the same serialized bytes). With another start event the call throws
++`RunInFlightException` and the failed run stays until `run(ExecutionRequest::resume())`
++finishes it or `abandon()` drops it.
+ 
+ Use `run(ExecutionRequest::resume())` for explicit inputless continuation, including due timers,
+ recovery of a process that died without recording failure, and retained outcomes.
++Without a lease the engine cannot tell a dead process from a live one: take a `running`
++run over only once its process is gone, or its work runs twice.
+ Use `run(ExecutionRequest::resume($payload, expectedRunId: $runId, expectedExecutionAttempt: $attempt))` for fenced delivery.
+ All staging methods are inert. A retried reserved start or fenced resume is refused while its run is still persisted, never executed twice; a reserved start with `recoverFailed: true` recovers its own failed or abandoned run instead. A clean completion deletes the run by default, so a reserved start redelivered after it runs again unless the workflow uses `retainCompletionUntilAcknowledged()`.
+ Configure context-aware resource factories on the definition before invoking the terminal.
+@@ -292,7 +297,7 @@ try {
+     $state = $workflow->run($request);
+ } catch (WorkflowRefusedException $refused) {
+     match ($refused->reason) {
+-        RefusalReason::RunInFlight => ...,  // a start met a run that is not dead
++        RefusalReason::RunInFlight => ...,  // a start met a run that is not dead, or a failed run another start event began
+         RefusalReason::NoRun => ...,        // nothing to continue
+         RefusalReason::StaleRun => ...,     // the expected run is not the current one
+         RefusalReason::StaleAttempt => ..., // the expected, or owned, attempt is no longer current
+@@ -343,7 +348,12 @@ change grants or edit connection settings without their approval.
+ 
+ Inside a transaction your application opened on the same connection, the SQL
+ backends join it: each operation runs in a savepoint and commits or rolls back
+-with your transaction, so tests wrapped in a transaction work unchanged.
++with your transaction, so tests wrapped in a transaction work unchanged. Outside
++tests, a rollback erases the run too, with the start marks of tools that already
++ran, so a request sent again runs them again; until the commit other processes
++cannot see the run, and workers wait on its row locks. Recommend to the developer,
++as their decision, a connection of its own for the run store (with SQLite, a
++database file of its own) and dispatching work after the commit.
+ 
+ Redis stores each workflow partition in one hash and uses Lua scripts for atomic
+ conditional writes and deletion. Pass a connected `\Redis` client outside a
+@@ -383,8 +393,9 @@ $workflow->setLeaseTimeout(300);
+ Every step commit renews a deadline inside the control record at no extra
+ write. A run whose deadline has passed is treated as dead: the next `run()`
+ supersedes it and `run(ExecutionRequest::resume())` may take it over. Without a lease only `run(ExecutionRequest::resume())`
+-can take over a `running` record. Pick a value above the longest
+```
+
+**File**: `src/Agent/AGENTS.md` (modified, +3/-3)
+```diff
+@@ -163,9 +163,9 @@ Conversation memory uses RAG's `SemanticMemoryRetrieval`, which builds source/th
+ 
+ ## Tool approval
+ 
+-`ToolNode` gates execution: on every call it asks each tool `requiresApproval()` (declaration and attach-time overrides, see `src/Tools/AGENTS.md`), resolves the call against the segment's tool registry (a `ToolException` for anything else), clones the match, binds the inputs, executes under a durable memo, and settles the result on the `ToolCall`. Escaped exceptions are bugs and propagate unless `toolErrorHandler()` converts them.
++`ToolNode` gates execution: on every call it asks each tool `requiresApproval()` (declaration and attach-time overrides, see `src/Tools/AGENTS.md`), records the calls it holds for approval so a resumed batch answers the gate the approver saw, resolves the call against the segment's tool registry (a `ToolException` for anything else), clones the match, binds the inputs, executes under a durable memo, and settles the result on the `ToolCall`. Escaped exceptions are bugs and propagate unless `toolErrorHandler()` converts them.
+ 
+-A tool call runs at most once, whatever recovers the run. Neither a killed process nor a thrown exception proves the effect did not land: a server can complete a request its client timed out on. So `ToolNode` records that a call started before running it (`ParallelToolNode` records one start for the batch it forks), at the cost of one more write per call. A replay that finds the start without a result settles the call with `interruptedResult()`, the error result that also closes an open turn, and the model decides what to do. Calling the tool again is a new call, which passes the approval gate again. A throw still fails the run when it happens, unless `toolErrorHandler()` settles it, and a handler's result is recorded like any other.
++A tool call runs at most once, whatever recovers the run. Neither a killed process nor a thrown exception proves the effect did not land: a server can complete a request its client timed out on. So `ToolNode` records that a call started before running it (`ParallelToolNode` records each call's start, under the same name, before it forks), at the cost of one more write per call, and a turn recovers the same way whether or not the recovering process can fork. A replay that finds the start without a result settles the call with `interruptedResult()`, the error result that also closes an open turn, and the model decides what to do. Calling the tool again is a new call, which passes the approval gate again. A throw still fails the run when it happens, unless `toolErrorHandler()` settles it, and a handler's result is recorded like any other.
  
  ```php
+ protected function tools(): array
+@@ -239,7 +239,7 @@ Each entry has exactly one `result` (a JSON-compatible value) or `error` (a stri
+ 
+ The dispatched batch remains valid even if its definitions are absent from the resumed agent. Re-supply dynamically offered tools only when they should remain available for **future** model calls. Client schemas and results are untrusted inputs to the model context; applications must authorize the thread and the capabilities they expose.
+ 
+-The default wait has no deadline. A customized `AwaitToolResultsNode::buildRequest()` can supply a `ToolResultsRequest` deadline (memoize its initial value so partial resumes do not extend it). Workflow's normal expiry continuation settles only the outstanding calls as error results; scheduling that continuation remains the application's responsibility. `abandon()` refuses while the run waits for these results; submit error outcomes so the model answers, end the turn with `cancelToolCalls()`, or explicitly reset the conversation.
++The wait has no deadline. `abandon()` refuses while the run waits for these results; submit error outcomes so the model answers, end the turn with `cancelToolCalls()`, or explicitly reset the conversation.
+ 
+ Use `submitToolResults($results)` for native result maps, including results sent by a custom frontend. Raw AG-UI and Vercel envelopes use their protocol translators through `submitInputs()`; do not pass a messages/parts envelope to the native methods. Use the durable suspension request as the dispatch boundary; a live stream chunk alone does not prove suspension has committed.
+ 
 ```
 
-**File**: `skills/neuron-tool/SKILL.md` (modified, +2/-0)
+**File**: `src/Agent/Agent.php` (modified, +25/-0)
 ```diff
-@@ -793,6 +793,8 @@ public function __invoke(
- 
- An agent that should only read keeps the schema and select tools: `MySQLToolkit::make($pdo)->only([MySQLSchemaTool::class, MySQLSelectTool::class])`, and the same with the `PGSQL` classes. The select tool runs each query alone in a read-only transaction that it rolls back, so the database refuses any write. It refuses a query that doesn't start with `SELECT`, `WITH`, `SHOW`, `DESCRIBE` or `EXPLAIN` (on PostgreSQL `SELECT`, `WITH`, `EXPLAIN` or `SHOW`) or that has a `;` before its end, and on MySQL one that contains `OUTFILE`, `DUMPFILE` or `LOAD_FILE`. It throws when the connection is already inside a transaction. It can still read everything the connection's user can read, and call functions that don't write, such as sleeps, file reads for privileged users or ending the user's other sessions. A dedicated connection with a user that can only `SELECT` the tables the agent needs, and a statement timeout, closes those gaps: recommend it to the developer as their decision, and never create database users, change grants or edit connection settings without their approval.
- 
-+The write tool runs one `INSERT`, `UPDATE` or `DELETE` per call. It refuses any other statement, a query that starts with a comment, and a `;` before the end. It runs with the privileges of the connection's user: an `UPDATE` or `DELETE` reaches every row that user can write, and only the user's missing privileges keep out DDL, grants and file access. Recommend to the developer a dedicated connection whose user doesn't own the tables and can only write the ones the agent needs, and a human approval before every write: `MySQLToolkit::make($pdo)->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`. Both are their decision: never create database users or change grants without their approval. An agent that must run other statements needs a subclass that widens `$allowedStatements`, also the developer's decision.
-+
- ## CLI Generation
- 
- Generate tool boilerplate:
-```
-
-**File**: `src/Tools/AGENTS.md` (modified, +6/-0)
-```diff
-@@ -106,3 +106,9 @@ The text rules cover only what a read-only transaction lets through. Each must r
- Don't add comment stripping, keyword blacklists or function lists: each earlier one was bypassed wherever the check and the database parsed the query differently.
- 
- What the transaction doesn't stop depends on the connection's user: reading any table it can read, file reads and other privileged functions, sleeps, ending other sessions of the same user, session-level locks. The schema tools' `$tables` allow-list limits what the model sees, not what it can read. A dedicated connection with a least-privilege user and a statement timeout closes those gaps. That is the developer's decision: recommend it, and never create database users, change grants or edit connection settings on their behalf.
-+
-+## SQL write tools
-+
-+`MySQLWriteTool` and `PGSQLWriteTool` run one `INSERT`, `UPDATE` or `DELETE` per call, on the connection as given, in no transaction of their own. They refuse with the select tools' rules and under the same constraint (refuse, never interpret SQL): the first word of the raw query must be in `$allowedStatements` and a leading comment is refused; a `;` may only be the last character. On MySQL that last rule is what stops a second statement, because PDO runs stacked statements there.
-+
-+The rules keep the tool to its description; they are not the boundary. An `UPDATE` or `DELETE` reaches every row the connection's user can write, and a statement can call any function that user may execute (`pg_read_file()`, `LOAD_FILE()`). A dedicated connection whose user doesn't own the tables and holds only the grants the agent needs keeps DDL, grants and file access out; `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())` puts a human before every write. Both are the developer's decision: recommend them, never apply them. A developer who wants the agent to run other statements widens `$allowedStatements` in a subclass.
-```
-
-**File**: `src/Tools/Toolkits/MySQL/MySQLWriteTool.php` (modified, +38/-1)
-```diff
-@@ -16,20 +16,31 @@
- use PDOException;
- use ReflectionException;
- 
-+use function implode;
-+use function in_array;
- use function json_encode;
-+use function preg_match;
- use function str_starts_with;
-+use function strtoupper;
- 
- use const JSON_INVALID_UTF8_SUBSTITUTE;
- use const JSON_THROW_ON_ERROR;
- 
- /**
-+ * The text rules keep the tool to the statements its description names. They are
-+ * not the security boundary: an UPDATE or DELETE still reaches every row the
-+ * connection's user can write, and any function that user may call. The user's
-+ * privileges are what limit the damage.
-+ *
-  * @method static static make(PDO $pdo)
-  */
- class MySQLWriteTool extends Tool
- {
-+    protected array $allowedStatements = ['INSERT', 'UPDATE', 'DELETE'];
-+
-     protected string $name = 'mysql_write_query';
- 
--    protected ?string $description = 'Use this tool to perform write operations against the MySQL database (e.g. INSERT, UPDATE, DELETE).';
-+    protected ?string $description = 'Use this tool to perform write operations against the MySQL database: one INSERT, UPDATE or DELETE statement per call.';
- 
-     public function __construct(protected PDO $pdo)
-     {
-@@ -69,6 +80,11 @@ protected function properties(): array
-      */
-     public function __invoke(string $query, ?array $parameters = []): string|ToolOutput
-     {
-+        $refusal = $this->refusal($query);
-+        if ($refusal !== null) {
-+            return ToolOutput::error($refusal);
-+        }
-+
-         try {
-             $statement = $this->pdo->prepare($query);
- 
-@@ -103,4 +119,25 @@ public function __invoke(string $query, ?array $parameters = []): string|ToolOut
- 
-         return $output;
+@@ -402,6 +402,31 @@ protected function startEvent(): AgentStartEvent
+         return new AgentStartEvent();
      }
-+
-+    protected function refusal(string $query): ?string
+ 
++    /**
++     * A recovering start without messages brings no input of its own, so on a
++     * failed turn it continues that turn, whatever message began it: the bare
++     * run() and events() recovery. The continuation is fenced on the run read
++     * here, so a run that changes in between is refused, never replaced.
++     *
++     * @return Generator<int, object, mixed, AgentState>
++     * @throws WorkflowException
++     * @throws Throwable
++     */
++    protected function execute(string $workflowId, ?ExecutionRequest $request): Generator
 +    {
-+        if (!in_array($this->getFirstKeyword($query), $this->allowedStatements, true)) {
-+            return 'Start the query with one of these keywords, with nothing before it: ' . implode(', ', $this->allowedStatements) . '.';
++        $request ??= ExecutionRequest::start(recoverFailed: true);
++
++        if ($request->starting && $request->recoverFailed && $request->runId === null) {
++            $event = $request->event() ?? $this->getStartEvent();
++            $run = $event instanceof AgentStartEvent && $event->messages === [] ? $this->getEngine()->inspect($workflowId) : null;
++            if ($run?->status === WorkflowStatus::Failed) {
++                $request = ExecutionRequest::resume(null, $run->runId, $run->executionAttempt);
++            }
 +        }
 +
-+        if (preg_match('/;(?!\s*\z)/', $query) === 1) {
-+            return "Send one statement per call. Pass values that contain ';' as parameters.";
-+        }
-+
-+        return null;
++        return yield from parent::execute($workflowId, $request);
 +    }
 +
-+    protected function getFirstKeyword(string $query): string
-+    {
-+        if (preg_match('/^\s*(\w+)/', $query, $matches)) {
-+            return strtoupper($matches[1]);
-+        }
-+        return '';
-+    }
- }
-```
-
-**File**: `src/Tools/Toolkits/PGSQL/PGSQLWriteTool.php` (modified, +40/-2)
-```diff
-@@ -10,24 +10,36 @@
- use NeuronAI\Tools\ObjectProperty;
- use NeuronAI\Tools\PropertyType;
- use NeuronAI\Tools\Tool;
-+use NeuronAI\Tools\ToolOutput;
- use NeuronAI\Tools\ToolProperty;
- use PDO;
- use ReflectionException;
- 
-+use function implode;
-+use function in_array;
- use function json_encode;
-+use function preg_match;
- use function str_starts_with;
-+use function strtoupper;
- 
- use const JSON_INVALID_UTF8_SUBSTITUTE;
- use const JSON_THROW_ON_ERROR;
- 
- /**
-+ * The text rules keep the tool to the statements its description names. They are
-+ * not the security boundary: an UPDATE or DELETE still reaches every row the
-+ * connection's user can write, and any function that user may call. The user's
-+ * privileges are what limit the damage.
-+ *
-  * @method static static make(PDO $pdo)
-  */
- class PGSQLWriteTool extends Tool
- {
-+    protected array $allowedStatements = ['INSERT', 'UPDATE', 'DELETE'];
-+
-     protected string $name = 'pgsql_write_query';
- 
--    protected ?string $description = 'Use this tool to perform write operations against the PostgreSQL database (e.g. INSERT, UPDATE, DELETE).';
-+    protected ?string $description = 'Use this tool to perform write operations against the PostgreSQL database: one INSERT, UPDATE or DELETE statement per call.';
- 
-     public function __construct(protected PDO $pdo)
-     {
-@@ -65,8 +77,13 @@ protected function properties(): array
      /**
-      * @param array<array{name: string, value: string}>|null $parameters
+      * A new turn starts a new run — to continue a suspended run use
+      * {@see run()}. Runs eagerly to completion; the returned state
+```
+
+**File**: `src/Agent/ClosesOpenTurn.php` (modified, +26/-0)
+```diff
+@@ -11,6 +11,7 @@
+ use NeuronAI\Chat\Messages\ToolResultMessage;
+ use NeuronAI\Chat\Messages\UserMessage;
+ use NeuronAI\Tools\ToolCall;
++use NeuronAI\UniqueIdGenerator;
+ 
+ use function array_filter;
+ use function array_map;
+@@ -31,6 +32,10 @@ trait ClosesOpenTurn
+     use ReportsInterruptedCall;
+ 
+     /**
++     * On an answered thread every message starts a new turn, one the history
++     * already holds too: sent again, it is stored again under a new ID, since
++     * the history skips a message whose ID it holds.
++     *
+      * @param Message[] $inbound
+      * @return Message[]
       */
--    public function __invoke(string $query, ?array $parameters = []): string
-+    public function __invoke(string $query, ?array $parameters = []): string|ToolOutput
-     {
-+        $refusal = $this->refusal($query);
-+        if ($refusal !== null) {
-+            return ToolOutput::error($refusal);
+@@ -39,6 +44,15 @@ protected function closeOpenTurn(ChatHistory $history, array $inbound): array
+         $messages = $history->getMessages();
+         $held = array_map(static fn (Message $message): string => $message->getId(), $messages);
+ 
++        if ($this->lastAnswer($history) instanceof AssistantMessage) {
++            return array_map(
++                static fn (Message $message): Message => in_array($message->getId(), $held, true)
++                    ? (clone $message)->setId(UniqueIdGenerator::generateId('msg_'))
++                    : $message,
++                $inbound,
++            );
 +        }
 +
-         $statement = $this->pdo->prepare($query);
- 
-         // Bind parameters if provided
-@@ -92,4 +109,25 @@ public function __invoke(string $query, ?array $parameters = []): string
- 
-         return $output;
+         // A message the history already holds, such as a retried question, is not part of the new turn.
+         $inbound = array_values(array_filter(
+             $inbound,
+@@ -63,6 +77,18 @@ protected function closeOpenTurn(ChatHistory $history, array $inbound): array
+         return [...$closing, ...$inbound];
      }
-+
-+    protected function refusal(string $query): ?string
+ 
++    /**
++     * Null while a turn is open: the tail is then a question, a tool call or
++     * tool results.
++     */
++    protected function lastAnswer(ChatHistory $history): ?AssistantMessage
 +    {
-+        if (!in_array($this->getFirstKeyword($query), $this->allowedStatements, true)) {
-+            return 'Start the query with one of these keywords, with nothing before it: ' . implode(', ', $this->allowedStatements) . '.';
-+        }
++        $messages = $history->getMessages();
++        $tail = end($messages);
 +
-+        if (preg_match('/;(?!\s*\z)/', $query) === 1) {
-+            return "Send one statement per call. Pass values that contain ';' as parameters.";
-+        }
-+
-+        return null;
++        return $tail instanceof AssistantMessage && !$tail instanceof ToolCallMessage ? $tail : null;
 +    }
 +
-+    protected function getFirstKeyword(string $query): string
-+    {
-+        if (preg_match('/^\s*(\w+)/', $query, $matches)) {
-+            return strtoupper($matches[1]);
-+        }
-+        return '';
-+    }
- }
+     /**
+      * The stored call does not say whether it ran: an approved call keeps the
+      * pending state it was written with. So each call is copied without its
 ```
 
-**File**: `tests/Tools/Toolkits/MySQL/MySQLWriteToolTest.php` (modified, +89/-2)
+**File**: `src/Agent/Interrupt/ApprovalRequest.php` (modified, +2/-1)
 ```diff
-@@ -17,6 +17,10 @@ class MySQLWriteToolTest extends TestCase
+@@ -38,7 +38,8 @@ class ApprovalRequest extends WaitForEventRequest
+     /**
+      * @param string                 $message   Human-readable reason for the interruption
+      * @param Action[]               $actions   Actions requiring approval
+-     * @param DateTimeImmutable|null $expiresAt Optional auto-resolve deadline (e.g. auto-reject)
++     * @param DateTimeImmutable|null $expiresAt Optional deadline: the node that raised the request
++     *                                          decides what its passing does. ToolNode sets none.
+      * @throws WorkflowException When two actions share an id — the decision payload is keyed
+      *                           by action id, so a duplicate action would be forever
+      *                           undecidable (a silent deadlock).
+```
+
+**File**: `src/Agent/Nodes/AgentStartNode.php` (modified, +16/-1)
+```diff
+@@ -10,7 +10,10 @@
+ use NeuronAI\Agent\InferenceRequest;
+ use NeuronAI\Agent\Events\AgentStartEvent;
+ use NeuronAI\Agent\Events\AIInferenceEvent;
++use NeuronAI\Chat\Messages\AssistantMessage;
+ use NeuronAI\Chat\Messages\Message;
++use NeuronAI\Providers\ProviderResponse;
++use NeuronAI\Workflow\Events\StopEvent;
+ use NeuronAI\Workflow\Node;
+ 
+ /**
+@@ -23,7 +26,12 @@ class AgentStartNode extends Node
  {
-     use PhpWarningsAsExceptions;
+     use ClosesOpenTurn;
  
-+    protected const STATEMENT_TYPE = 'Start the query with one of these keywords, with nothing before it: INSERT, UPDATE, DELETE.';
-+
-+    protected const ONE_STATEMENT = "Send one statement per call. Pass values that contain ';' as parameters.";
-+
-     protected PDO $pdo;
+-    public function __invoke(AgentStartEvent $event, AgentState $state, AgentResources $resources): AIInferenceEvent
++    /**
++     * A run that brings no message to an answered thread has no turn to start,
++     * and the history would refuse a second answer to the last one. It ends
++     * here with the thread's last answer, before any model call or output node.
++     */
++    public function __invoke(AgentStartEvent $event, AgentState $state, AgentResources $resources): AIInferenceEvent|StopEvent
+     {
+         $state->resetToolRuns();
  
-     protected ?MySQLSandbox $sandbox = null;
-@@ -44,6 +48,81 @@ public function test_insert_reports_affected_rows_and_generated_id(): void
+@@ -36,6 +44,13 @@ public function __invoke(AgentStartEvent $event, AgentState $state, AgentResourc
+             context: $resources->context,
+         );
+ 
++        $answer = $this->lastAnswer($resources->history);
++        if ($state->request->messages === [] && $answer instanceof AssistantMessage) {
++            $state->setResponse(new ProviderResponse($answer));
++
++            return new StopEvent();
++        }
++
+         return AIInferenceEvent::fromRequest($state->request);
      }
  
- 
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function writeSpellingProvider(): iterable
-+    {
-+        yield 'lowercase' => ['delete from users where id = 1'];
-+        yield 'leading whitespace and newlines' => ["\n\t  UPDATE users SET name = 'x' WHERE id = 1"];
-+        yield 'trailing semicolon' => ["INSERT INTO users (name) VALUES ('x');"];
-+        yield 'comment after the keyword' => ["INSERT /* agent */ INTO users (name) VALUES ('x')"];
-+        yield 'keyword glued to a quoted identifier' => ['DELETE FROM"users"'];
-+    }
-+
-+    #[DataProvider('writeSpellingProvider')]
-+    public function test_write_statements_run_in_any_spelling(string $query): void
-+    {
-+        $result = (new MySQLWriteTool($this->pdo))($query);
-+
-+        $this->assertIsString($result);
-+        $this->assertStringStartsWith('Query executed successfully.', $result);
-+    }
-+
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function otherStatementTypeProvider(): iterable
-+    {
-+        yield 'drop' => ['DROP TABLE users'];
-+        yield 'truncate' => ['TRUNCATE users'];
-+        yield 'alter' => ['ALTER TABLE users ADD c int'];
-+        yield 'rename' => ['RENAME TABLE users TO old_users'];
-+        yield 'create table' => ['CREATE TABLE t (id int)'];
-+        yield 'grant' => ['GRANT ALL ON *.* TO current_user'];
-+        yield 'create user' => ["CREATE USER 'evil'@'%'"];
-+        yield 'load data' => ["LOAD DATA INFILE '/etc/passwd' INTO TABLE users"];
-+        yield 'select into outfile' => ["SELECT * FROM users INTO OUTFILE '/tmp/users.csv'"];
-+        yield 'replace' => ["REPLACE INTO users (id, name) VALUES (1, 'x')"];
-+        yield 'call' => ['CALL cleanup()'];
-+        yield 'set global' => ['SET GLOBAL local_infile = 1'];
-+        yield 'lock' => ['LOCK TABLES users WRITE'];
-+        yield 'common table expression' => ['WITH ids AS (SELECT 1) DELETE FROM users'];
-+        yield 'lowercase drop' => ['drop table users'];
-+        yield 'drop after whitespace' => ["\n\t DROP TABLE users"];
-+        yield 'drop hidden after a block comment' => ['/* INSERT */ DROP TABLE users'];
-+        yield 'drop hidden after a line comment' => ["-- INSERT\nDROP TABLE users"];
-+        yield 'drop hidden in an executable comment' => ['/*! DROP TABLE users */'];
-+        yield 'leading comment before a write' => ["/* agent */ INSERT INTO users (name) VALUES ('x')"];
-+        yield 'empty' => [''];
-+        yield 'comment only' => ['/* INSERT */'];
-+    }
-+
-+    #[DataProvider('otherStatementTypeProvider')]
-+    public function test_other_statement_types_never_reach_the_database(string $query): void
-+    {
-+        $this->assertError(self::STATEMENT_TYPE, (new MySQLWriteTool($this->untouchedConnection()))($query));
-+    }
-+
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function secondStatementProvider(): iterable
-+    {
-+        yield 'drop after a write' => ["INSERT INTO users (name) VALUES ('x'); DROP TABLE users"];
-+        yield 'drop after a commented semicolon' => ['DELETE FROM users WHERE id = 1 /* ; */; DROP TABLE users'];
-+        yield 'drop in an executable comment after a write' => ['DELETE FROM users WHERE id = 1 /*!; DROP TABLE users */'];
-+        yield 'chained writes' => ['DELETE FROM users; DELETE FROM orders'];
-+        yield 'two trailing semicolons' => ['DELETE FROM users;;'];
-+        yield 'semicolon inside a string' => ["INSERT INTO users (name) VALUES ('a;b')"];
-+    }
-+
-+    #[DataProvider('secondStatementProvider')]
-+    public function test_a_second_statement_never_reaches_the_database(string $query): void
-+    {
-+        $this->assertError(self::ONE_STATEMENT, (new MySQLWriteTool($this->untouchedConnection()))($query));
-+    }
-+
-     public function test_statement_matching_no_rows_reports_zero(): void
-     {
-         $this->assertSame(
-@@ -77,7 +156,7 @@ public function test_parameter_values_are_bound_as_data_not_sql(): void
-      */
-     public static function databaseErrorProvider(): iterable
-     {
--        yield 'refused when prepared' => ["INSRT INTO users (name) VALUES ('Grace')", 'SQLSTATE[HY000]: General error: 1 near "INSRT": syntax error'];
-+        yield 'refused when prepared' => ["INSERT INTO missing (name) VALUES ('Grace')", 'SQLSTATE[HY000]: General error: 1 no such table: missing'];
-         yield 'refused when executed' => ["INSERT INTO users (name) VALUES ('
-```
-
-**File**: `tests/Tools/Toolkits/PGSQL/PGSQLWriteToolTest.php` (modified, +94/-0)
-```diff
-@@ -6,14 +6,20 @@
- 
- use NeuronAI\Tests\Support\PhpWarningsAsExceptions;
- use NeuronAI\Tests\Tools\Toolkits\PGSQL\Stub\PostgresSandbox;
-+use NeuronAI\Tools\ToolOutput;
- use NeuronAI\Tools\Toolkits\PGSQL\PGSQLWriteTool;
- use PDO;
-+use PHPUnit\Framework\Attributes\DataProvider;
- use PHPUnit\Framework\TestCase;
- 
- class PGSQLWriteToolTest extends TestCase
- {
-     use PhpWarningsAsExceptions;
- 
-+    protected const STATEMENT_TYPE = 'Start the query with one of these keywords, with nothing before it: INSERT, UPDATE, DELETE.';
-+
-+    protected const ONE_STATEMENT = "Send one statement per call. Pass values that contain ';' as parameters.";
-+
-     protected ?PostgresSandbox $postgres = null;
- 
-     protected function tearDown(): void
-@@ -35,6 +41,79 @@ public function test_update_reports_affected_rows(): void
-         $this->assertSame(['ADA', 'GRACE', 'Linus'], $this->names($pdo));
-     }
- 
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function writeSpellingProvider(): iterable
-+    {
-+        yield 'lowercase' => ['delete from users where id = 1'];
-+        yield 'leading whitespace and newlines' => ["\n\t  UPDATE users SET name = 'x' WHERE id = 1"];
-+        yield 'trailing semicolon' => ["INSERT INTO users (name) VALUES ('x');"];
-+        yield 'comment after the keyword' => ["INSERT /* agent */ INTO users (name) VALUES ('x')"];
-+        yield 'keyword glued to a quoted identifier' => ['DELETE FROM"users"'];
-+    }
-+
-+    #[DataProvider('writeSpellingProvider')]
-+    public function test_write_statements_run_in_any_spelling(string $query): void
-+    {
-+        $result = (new PGSQLWriteTool($this->sqlite()))($query);
-+
-+        $this->assertIsString($result);
-+        $this->assertStringStartsWith('Query executed successfully.', $result);
-+    }
-+
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function otherStatementTypeProvider(): iterable
-+    {
-+        yield 'drop' => ['DROP TABLE users'];
-+        yield 'truncate' => ['TRUNCATE users'];
-+        yield 'alter' => ['ALTER TABLE users ADD c int'];
-+        yield 'create table' => ['CREATE TABLE t (id int)'];
-+        yield 'grant' => ['GRANT ALL ON users TO public'];
-+        yield 'create role' => ['CREATE ROLE evil SUPERUSER'];
-+        yield 'create extension' => ['CREATE EXTENSION dblink'];
-+        yield 'copy to file' => ["COPY users TO '/tmp/users.csv'"];
-+        yield 'copy to program' => ["COPY (SELECT 1) TO PROGRAM 'id'"];
-+        yield 'anonymous code block' => ['DO $$ BEGIN DROP TABLE users; END $$'];
-+        yield 'call' => ['CALL cleanup()'];
-+        yield 'set role' => ['SET ROLE postgres'];
-+        yield 'select calling a function' => ['SELECT pg_terminate_backend(1)'];
-+        yield 'common table expression' => ['WITH d AS (DELETE FROM users RETURNING *) SELECT * FROM d'];
-+        yield 'lowercase drop' => ['drop table users'];
-+        yield 'drop after whitespace' => ["\n\t DROP TABLE users"];
-+        yield 'drop hidden after a block comment' => ['/* INSERT */ DROP TABLE users'];
-+        yield 'drop hidden after a line comment' => ["-- INSERT\nDROP TABLE users"];
-+        yield 'leading comment before a write' => ["/* agent */ INSERT INTO users (name) VALUES ('x')"];
-+        yield 'empty' => [''];
-+        yield 'comment only' => ['/* INSERT */'];
-+    }
-+
-+    #[DataProvider('otherStatementTypeProvider')]
-+    public function test_other_statement_types_never_reach_the_database(string $query): void
-+    {
-+        $this->assertRefusal(self::STATEMENT_TYPE, (new PGSQLWriteTool($this->untouchedConnection()))($query));
-+    }
-+
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function secondStatementProvider(): iterable
-+    {
-+        yield 'drop after a write' => ["INSERT INTO users (name) VALUES ('x'); DROP TABLE users"];
-+        yield 'drop after a commented semicolon' => ['DELETE FROM users WHERE id = 1 /* ; */; DROP TABLE users'];
-+        yield 'chained writes' => ['DELETE FROM users; DELETE FROM orders'];
-+        yield 'two trailing semicolons' => ['DELETE FROM users;;'];
-+        yield 'semicolon inside a dollar-quoted string' => ['INSERT INTO users (name) VALUES ($$a;b$$)'];
-+    }
-+
-+    #[DataProvider('secondStatementProvider')]
-+    public function test_a_second_statement_never_reaches_the_database(string $query): void
-+    {
-+        $this->assertRefusal(self::ONE_STATEMENT, (new PGSQLWriteTool($this->untouchedConnection()))($query));
-+    }
-+
-     public function test_null_parameters_bind_nothing(): void
-     {
-         $tool = new PGSQLWriteTool($this->sqlite());
-@@ -111,6 +190,21 @@ public function test_tool_schema(): void
-         $this->assertSame(['query'], $tool->getRequiredProperties());
-     }
- 
-+    protected function assertRefusal(string $message, mixed $result): void
-+    {
-+        $this->assertInstanceOf(ToolOutput::class, $result);
-+        $this->assertTrue($result->isError());
-+        $thi
-```
-
-**File**: `upgrade/9-sql-toolkits.md` (modified, +78/-20)
-```diff
-@@ -1,4 +1,4 @@
--# Upgrade: SQL toolkits: read-only select tools, write-tool results, schema-tool hooks
-+# Upgrade: SQL toolkits: read-only select tools, write-tool rules and results, schema-tool hooks
- 
- ## Summary
- 
-@@ -7,7 +7,8 @@ This guide applies to applications that use `MySQLToolkit`, `PGSQLToolkit` or th
- 
- The select tools no longer inspect SQL with regular expressions. Each query runs alone in a
- `START TRANSACTION READ ONLY` that is always rolled back, so the database enforces read-only access; only a few text
--rules remain (Case 3). The write tools report errors and generated keys differently, and the schema tools lost `getConstraints()`.
-+rules remain (Case 3). The write tools run only one `INSERT`, `UPDATE` or `DELETE` per call (Case 7) and report errors and
-+generated keys differently, and the schema tools lost `getConstraints()`.
- 
- Unchanged: tool names, the constructors (`PDO $pdo`, plus `?array $tables = null` on the schema tools, so subclass
- constructors keep calling `parent::__construct()` with the same arguments), and successful select results (an array
-@@ -29,8 +30,12 @@ The toolkits store no data, so nothing stored with 3.x needs migrating.
- | A select tool on a SQLite PDO ran the query | `PDOException` on every call (SQLite has no `START TRANSACTION READ ONLY`) |
- | MySQL select, protected: `$forbiddenStatements`, `validateReadOnly()`, `sanitizeQuery()`, `containsKeyword()` | Removed. New protected members: `refusal(string $query): ?string`, `beginReadOnlyTransaction()`, `fetchRows(string $query, array $parameters): array`, `$fileAccessKeywords` (kept: `$allowedStatements`, `getFirstKeyword()`) |
- | PostgreSQL select, protected: `$forbiddenPatterns`, `$allowedPatterns`, `validateReadOnlyQuery()`, `removeComments()`, `performAdditionalSecurityChecks()`, `splitStatements()`, `validateSingleStatement()` | Removed. New protected members: `$allowedStatements`, `getFirstKeyword()`, `refusal(string $query): ?string`, `beginReadOnlyTransaction()`, `fetchRows(string $query, array $parameters): array`, const `READ_ONLY_VIOLATION` |
-+| `MySQLWriteTool` / `PGSQLWriteTool` ran any statement: `CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `GRANT`, `COPY`, `LOAD DATA`, `REPLACE`, `MERGE`, `CALL`, `SET`, `WITH`, `SELECT` | `ToolOutput::error()` for anything but `INSERT`, `UPDATE` or `DELETE` (protected `$allowedStatements`) |
-+| Write tools: a leading comment or several statements per call accepted (MySQL ran every statement of `INSERT …; DROP TABLE …`) | Refused, as in the select tools: nothing but whitespace before the first keyword, a `;` only at the very end |
-+| Write tools, protected: no statement rules | New: `$allowedStatements`, `refusal(string $query): ?string`, `getFirstKeyword()` |
- | `MySQLWriteTool::__invoke(): string`; `PDOException` thrown, or the string `"Error executing query: …"` | `__invoke(): string\|ToolOutput`; both are `ToolOutput::error()` |
- | `MySQLWriteTool` success: `"… row(s) affected. Last insert ID: N"` (only for queries starting with `INSERT`) | `"… row(s) affected. First generated ID: N."` whenever the statement generated an AUTO_INCREMENT value |
-+| `PGSQLWriteTool::__invoke(): string` | `__invoke(): string\|ToolOutput`: a refused query is `ToolOutput::error()`; database errors still throw `PDOException` |
- | `PGSQLWriteTool` success: `"… row(s) affected. Last insert ID: N"` | No ID: the query needs `RETURNING`, whose rows are appended as `" Returned rows: [JSON]"` (both write tools append it when the statement returns rows) |
- | `MySQLSchemaTool` / `PGSQLSchemaTool`: protected `getConstraints()`; `formatForLLM()` received `$structure['constraints']` | Removed; `$structure` has only `tables`, `relationships`, `indexes` |
- 
-@@ -54,15 +59,18 @@ grep -rniE 'sqlite' --include='phpunit.xml*' --include='.env*' --include='*.php'
- # 7. MySQL identifiers or prompt text containing file-access keywords
- grep -rniE 'outfile|dumpfile|load_file' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
- # 8. Queries in prompts or fixtures that start with a comment
--grep -rniE '/\*.*\*/ *(select|with|show|explain|describe)\b' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
-+grep -rniE '/\*.*\*/ *(select|with|show|explain|describe|insert|update|delete)\b' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
-+# 9. Statements other than INSERT, UPDATE or DELETE that an agent may send to a write tool
-+grep -rniE '\b(create|alter|drop|truncate|rename)\s+(table|index|view|schema)\b|\bgrant\s|\breplace\s+into\b|\bmerge\s+into\b|\bload\s+data\b|\bcall\s+\w+\(' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
- ```
- 
- Follow the hits:
- 
- - Search 1: open every `extends` of a select, write or schema tool (Cases 2, 5 and 6), every call site that invokes a
-   tool or reads its result (Cases 1 and 5), and every place a toolkit is built: note which PDO it receives
-   (`DB::connection()->getPdo()`, a container service) for Case 4.
---
 ```
 
 ---
 
-### Incident Patch 2: `8d9e4c47` (2026-12-15)
-**Commit Message**: fix comments
+### Incident Patch 2: `0e22b932` (2026-12-17)
+**Commit Message**: fix missing reasoning content in openai responses
 
-**File**: `src/Providers/Anthropic/HandleChat.php` (modified, +0/-6)
+**File**: `src/Providers/OpenAI/Responses/HandleStream.php` (modified, +24/-4)
 ```diff
-@@ -26,12 +26,6 @@ public function chat(Message ...$messages): ProviderResponse
-     {
-         $json = $this->requestBody($messages);
+@@ -99,13 +99,15 @@ public function stream(Message ...$messages): Generator
+                      * Reasoning
+                      */
+                 case 'response.reasoning_summary_part.added':
+-                    $content = $event['part']['text'] ?? '';
+-                    $this->streamState->addContentBlock($event['item_id'], new ReasoningContent($content));
+-                    if ($content !== '') {
+-                        yield new ReasoningChunk($this->streamState->messageId(), $content);
++                    yield from $this->startReasoningPart($event['item_id'], $event['summary_index'] ?? 0, $event['part']['text'] ?? '');
++                    break;
++                case 'response.content_part.added':
++                    if (($event['part']['type'] ?? null) === 'reasoning_text') {
++                        yield from $this->startReasoningPart($event['item_id'], $event['content_index'] ?? 0, $event['part']['text'] ?? '');
+                     }
+                     break;
+                 case 'response.reasoning_summary_text.delta':
++                case 'response.reasoning_text.delta':
+                     $content = $event['delta'] ?? '';
+                     $this->streamState->updateContentBlock($event['item_id'], $content);
+                     if ($content !== '') {
+@@ -173,6 +175,24 @@ public function stream(Message ...$messages): Generator
+         return $this->earlyEndResponse($stream, $this->streamState->getContentBlocks(), $this->streamState->messageId(), $this->streamState->getUsage());
+     }
  
--        // Add cache_control to last tool
--        /*if (!empty($this->tools)) {
--            $last = count($json['tools']) - 1;
--            $json['tools'][$last]['cache_control'] = ['type' => 'ephemeral'];
--        }*/
++    /**
++     * The parts of one reasoning item build a single block. The separator
++     * between them is streamed too, so the chunks spell the stored reasoning.
++     */
++    protected function startReasoningPart(string $itemId, int $partIndex, string $text): Generator
++    {
++        if ($partIndex === 0) {
++            $this->streamState->addContentBlock($itemId, new ReasoningContent($text, $itemId));
++        } else {
++            $text = self::REASONING_PART_SEPARATOR . $text;
++            $this->streamState->updateContentBlock($itemId, $text);
++        }
++
++        if ($text !== '') {
++            yield new ReasoningChunk($this->streamState->messageId(), $text);
++        }
++    }
++
+     /**
+      * @throws ProviderException
+      */
+```
+
+**File**: `src/Providers/OpenAI/Responses/OpenAIResponses.php` (modified, +13/-2)
+```diff
+@@ -25,10 +25,12 @@
+ use NeuronAI\Tools\ToolCall;
+ 
+ use function in_array;
++use function array_column;
+ use function array_map;
+ use function array_merge;
+ use function array_unshift;
+ use function array_values;
++use function implode;
+ use function is_array;
+ use function is_string;
+ use function uniqid;
+@@ -41,6 +43,12 @@ class OpenAIResponses implements AIProviderInterface
+     use HandleStream;
+     use HandleStructured;
+ 
++    /**
++     * One reasoning item can have several parts: they join in a single
++     * reasoning block, a blank line apart.
++     */
++    protected const REASONING_PART_SEPARATOR = "\n\n";
++
+     /**
+      * The main URL of the provider API.
+      */
+@@ -192,8 +200,11 @@ protected function createAssistantMessage(array $response): AssistantMessage
+                 $blocks[] = $this->createImageContent($block['result'], $block['output_format'] ?? null);
+             }
+ 
+-            if ($block['type'] === 'reasoning' && !empty($block['summary'])) {
+-                $blocks[] = new ReasoningContent($block['summary'][0]['text'], $block['id']);
++            if ($block['type'] === 'reasoning') {
++                $parts = ($block['content'] ?? []) ?: ($block['summary'] ?? []);
++                if ($parts !== []) {
++                    $blocks[] = new ReasoningContent(implode(self::REASONING_PART_SEPARATOR, array_column($parts, 'text')), $block['id']);
++                }
+             }
+         }
+ 
+```
+
+**File**: `tests/Providers/OpenAI/Responses/OpenAIResponsesChatTest.php` (modified, +33/-0)
+```diff
+@@ -86,6 +86,39 @@ public function test_reasoning_summary_and_text_output_become_ordered_blocks():
+         $this->assertSame('completed', $message->stopReason());
+     }
+ 
++    public function test_raw_reasoning_text_becomes_the_reasoning_block_over_its_summary(): void
++    {
++        $response = json_encode(['status' => 'completed', 'output' => [
++            ['type' => 'reasoning', 'id' => 'rs_1', 'summary' => [], 'content' => [['type' => 'reasoning_text', 'text' => 'Raw thinking']]],
++            ['type' => 'reasoning', 'id' => 'rs_2', 'summary' => [['type' => 'summary_text', 'text' => 'Summary']], 'content' => [['type' => 'reasoning_text', 'text' => 'Full thinking']]],
++            ['type' => 'message', 'content' => [['type' => 'output_text', 'text' => 'Answer']]],
++        ]], JSON_THROW_ON_ERROR);
++
++        $message = $this->provider($response)->chat(new UserMessage('Hi'))->message();
++
++        $blocks = $message->getContentBlocks();
++        $this->assertCount(3, $blocks);
++        $this->assertInstanceOf(ReasoningContent::class, $blocks[0]);
++        $this->assertSame(['Raw thinking', 'rs_1'], [$blocks[0]->content, $blocks[0]->id]);
++        $this->assertInstanceOf(ReasoningContent::class, $blocks[1]);
++        $this->assertSame(['Full thinking', 'rs_2'], [$blocks[1]->content, $blocks[1]->id]);
++        $this->assertSame('Answer', $message->getContent());
++    }
++
++    public function test_summary_parts_of_one_reasoning_item_join_in_one_block(): void
++    {
++        $response = json_encode(['status' => 'completed', 'output' => [
++            ['type' => 'reasoning', 'id' => 'rs_1', 'summary' => [['type' => 'summary_text', 'text' => '**Planning**'], ['type' => 'summary_text', 'text' => '**Checking**']]],
++            ['type' => 'message', 'content' => [['type' => 'output_text', 'text' => 'Answer']]],
++        ]], JSON_THROW_ON_ERROR);
++
++        $message = $this->provider($response)->chat(new UserMessage('Hi'))->message();
++
++        $this->assertCount(2, $message->getContentBlocks());
++        $this->assertSame("**Planning**\n\n**Checking**", $message->getReasoning()?->content);
++        $this->assertSame('rs_1', $message->getReasoning()->id);
++    }
++
+     public function test_function_calls_become_a_tool_call_message_keyed_by_call_id(): void
+     {
+         $response = json_encode(['status' => 'completed', 'output' => [
+```
+
+**File**: `tests/Providers/OpenAI/Responses/OpenAIResponsesReasoningStreamTest.php` (modified, +63/-0)
+```diff
+@@ -54,6 +54,69 @@ public function test_reasoning_deltas_preserve_each_completion_path(array $fragm
+         $this->assertSame(4, $message->getUsage()->outputTokens);
+     }
+ 
++    #[DataProvider('reasoning_completions')]
++    public function test_raw_reasoning_text_streams_as_reasoning_on_each_completion_path(array $fragments, array $expected, string $completion): void
++    {
++        $text = implode('', $fragments);
++        $item = ['type' => 'reasoning', 'id' => 'rs-test', 'summary' => [], 'content' => [['type' => 'reasoning_text', 'text' => $text]]];
++        $events = [
++            ['type' => 'response.output_item.added', 'item' => [...$item, 'content' => []]],
++            ['type' => 'response.content_part.added', 'item_id' => 'rs-test', 'content_index' => 0, 'part' => ['type' => 'reasoning_text', 'text' => '']],
++        ];
++        foreach ($fragments as $fragment) {
++            $events[] = ['type' => 'response.reasoning_text.delta', 'item_id' => 'rs-test', 'content_index' => 0, 'delta' => $fragment];
++        }
++        $events[] = ['type' => 'response.reasoning_text.done', 'item_id' => 'rs-test', 'content_index' => 0, 'text' => $text];
++        $events[] = ['type' => 'response.content_part.done', 'item_id' => 'rs-test', 'content_index' => 0, 'part' => ['type' => 'reasoning_text', 'text' => $text]];
++        $events[] = ['type' => 'response.output_item.done', 'item' => $item];
++        if ($completion === 'tools') {
++            $events[] = ['type' => 'response.output_item.added', 'item' => ['type' => 'function_call', 'id' => 'fc-test', 'call_id' => 'call-test', 'name' => 'lookup', 'arguments' => '']];
++            $events[] = ['type' => 'response.function_call_arguments.done', 'item_id' => 'fc-test', 'arguments' => '{"query":"test"}'];
++        }
++        $events[] = ['type' => 'response.completed', 'response' => ['output' => [$item]]];
++        $provider = new OpenAIResponses('test', 'model', httpClient: $this->streamClient($this->sse($events)));
++        $provider->setTools([new ToolStub('lookup')]);
++
++        [, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), $expected);
++
++        $this->assertCount(1, $message->getContentBlocks());
++        $this->assertSame($text, $message->getReasoning()?->content);
++        $this->assertSame('rs-test', $message->getReasoning()->id);
++        if ($completion === 'tools') {
++            $this->assertInstanceOf(ToolCallMessage::class, $message);
++        }
++    }
++
++    #[DataProvider('completions')]
++    public function test_summary_parts_of_one_item_join_in_one_reasoning_block(string $completion): void
++    {
++        $item = ['type' => 'reasoning', 'id' => 'rs-test', 'summary' => [['type' => 'summary_text', 'text' => '**Planning**'], ['type' => 'summary_text', 'text' => '**Checking**']]];
++        $events = [
++            ['type' => 'response.reasoning_summary_part.added', 'item_id' => 'rs-test', 'summary_index' => 0, 'part' => ['type' => 'summary_text', 'text' => '']],
++            ['type' => 'response.reasoning_summary_text.delta', 'item_id' => 'rs-test', 'summary_index' => 0, 'delta' => '**Planning**'],
++            ['type' => 'response.reasoning_summary_part.added', 'item_id' => 'rs-test', 'summary_index' => 1, 'part' => ['type' => 'summary_text', 'text' => '']],
++            ['type' => 'response.reasoning_summary_text.delta', 'item_id' => 'rs-test', 'summary_index' => 1, 'delta' => '**Checking**'],
++        ];
++        if ($completion === 'tools') {
++            $events[] = ['type' => 'response.output_item.added', 'item' => ['type' => 'function_call', 'id' => 'fc-test', 'call_id' => 'call-test', 'name' => 'lookup', 'arguments' => '']];
++            $events[] = ['type' => 'response.function_call_arguments.done', 'item_id' => 'fc-test', 'arguments' => '{"query":"test"}'];
++        }
++        $events[] = ['type' => 'response.completed', 'response' => ['output' => [$item]]];
++        $provider = new OpenAIResponses('test', 'model', httpClient: $this->streamClient($this->sse($events)));
++        $provider->setTools([new ToolStub('lookup')]);
++
++        [, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), ['**Planning**', "\n\n", '**Checking**']);
++
++        $this->assertCount(1, $message->getContentBlocks());
++        $this->assertSame("**Planning**\n\n**Checking**", $message->getReasoning()?->content);
++        $this->assertSame('rs-test', $message->getReasoning()->id);
++    }
++
++    public static function completions(): array
++    {
++        return ['assistant' => ['assistant'], 'tools' => ['tools']];
++    }
++
+     public static function reasoning_completions(): array
+     {
+         $cases = [];
+```
+
+---
+
+### Incident Patch 3: `b6b4078d` (2026-12-17)
+**Commit Message**: fix serialize concurrent branch commits
+
+**File**: `src/Workflow/Executor/Segment.php` (modified, +3/-38)
+```diff
+@@ -6,7 +6,6 @@
+ 
+ use Closure;
+ use Generator;
+-use NeuronAI\Exceptions\PersistenceException;
+ use NeuronAI\Exceptions\WorkflowException;
+ use NeuronAI\Exceptions\WorkflowRefusedException;
+ use NeuronAI\Observability\ObservabilityEvent;
+@@ -46,7 +45,6 @@
+ use function getmypid;
+ use function hash;
+ use function iterator_to_array;
+-use function time;
+ 
+ /**
+  * One admitted execution of a run. From admission until it settles, it owns
+@@ -291,7 +289,7 @@ protected function markControlFailed(): void
+         }
+ 
+         try {
+-            $this->store->replaceControl($this->store->control()->failed());
++            $this->store->markFailed();
+         } catch (Throwable) {
+             // A newer owner won the control record. Preserve the original failure.
+         }
+@@ -416,38 +414,18 @@ protected function runNodeStep(
+             throw $error;
+         }
+ 
+-        $control = $this->store->control();
+-        if ($resuming) {
+-            $control = $this->settleInterrupt($control);
+-        }
+         if ($terminal instanceof InterruptEvent) {
+-            $request = $terminal->request->withId($control->nextInterruptId);
+-            $terminal = InterruptEvent::fromRequest($request, $terminal->wait);
+-            $control = $control->addInterrupt(new ActiveInterrupt($request, stepId: $stepId));
+             $this->pauseRequested = true;
+-            $marker = new StepResult(stepId: $stepId, event: $terminal, state: $state);
+-            $this->store->commitStep($marker, $control);
+-            return $marker;
+         }
+ 
+-        $result = new StepResult(stepId: $stepId, event: $terminal, state: $state);
 -
-         $response = $this->httpClient->request(
-             HttpRequest::post(
-                 uri: $this->requestUri(false),
+         // The step that ends the run is settled at once, and settling is the
+         // durable write that follows it: a record of its own would be written
+         // only to be deleted or superseded by the outcome.
+         if ($terminal instanceof StopEvent && $branchId === null) {
+-            return $result;
++            return new StepResult(stepId: $stepId, event: $terminal, state: $state);
+         }
+ 
+-        if ($this->store->leaseTimeout !== null) {
+-            // The commit carries the lease renewal for the node that runs
+-            // next, in full and at no write of its own.
+-            $control = $control->heartbeat(time() + $this->store->leaseTimeout);
+-        }
+-
+-        $this->store->commitStep($result, $control);
+-
+-        return $result;
++        return $this->store->commitStep($stepId, $terminal, $state, settlesInterrupt: $resuming);
+     }
+ 
+     /**
+@@ -513,19 +491,6 @@ protected function runMiddlewarePhase(
+         }
+     }
+ 
+-    /**
+-     * @throws PersistenceException
+-     * @throws WorkflowException
+-     */
+-    protected function settleInterrupt(WorkflowControl $control): WorkflowControl
+-    {
+-        $nextStepId = $control->pendingSteps[0] ?? null;
+-        $next = $nextStepId === null ? null : $this->store->loadDeferredStep($nextStepId)->getEvent();
+-        return $control->removeInterrupt($next instanceof InterruptEvent
+-            ? new ActiveInterrupt($next->request, stepId: $nextStepId)
+-            : null);
+-    }
+-
+     protected function stepId(NodeInterface $node, ?string $branchId, ?string $branchPath, int $index): string
+     {
+         if ($branchId === null) {
+```
+
+**File**: `src/Workflow/Executor/WorkflowRunStore.php` (modified, +144/-21)
+```diff
+@@ -8,20 +8,29 @@
+ use NeuronAI\Exceptions\PersistenceException;
+ use NeuronAI\Exceptions\WorkflowException;
+ use NeuronAI\Exceptions\WorkflowRefusedException;
++use NeuronAI\Workflow\Events\Event;
++use NeuronAI\Workflow\Events\InterruptEvent;
+ use NeuronAI\Workflow\Persistence\PersistenceInterface;
+ use NeuronAI\Workflow\Persistence\Serializer;
+ use NeuronAI\Workflow\RefusalReason;
+ use NeuronAI\Workflow\WorkflowState;
++use Revolt\EventLoop;
++use Revolt\EventLoop\Suspension;
+ use Throwable;
+ 
+ use function array_key_exists;
++use function array_search;
++use function array_shift;
++use function array_splice;
+ use function time;
+ 
+ /**
+  * Persistence protocol for one Workflow run partition.
+  *
+  * The engine and the segment own lifecycle decisions; this store owns reserved
+  * records, serialization, and the raw control snapshot used to fence every mutation.
++ * Concurrent branches share the store, so a write that derives control derives it
++ * here, from the control current when the write runs.
+  */
+ final class WorkflowRunStore
+ {
+@@ -59,11 +68,20 @@ final class WorkflowRunStore
+      */
+     protected bool $freshRun = false;
+ 
++    /**
++     * True while a write derives and commits control. A concurrent Fiber
++     * waits in line instead of deriving from the control that write replaces.
++     */
++    protected bool $writing = false;
++
++    /** @var list<Suspension<null>> */
++    protected array $waitingWriters = [];
++
+     public function __construct(
+         protected PersistenceInterface $persistence,
+         protected Serializer $serializer,
+         public readonly string $workflowId,
+-        public readonly ?int $leaseTimeout = null,
++        protected readonly ?int $leaseTimeout = null,
+     ) {
+     }
+ 
+@@ -147,12 +165,49 @@ public function replaceControl(WorkflowControl $control): void
+     }
+ 
+     /**
++     * Commits a node's step with the control it implies: an interruption is
++     * numbered and queued, any other step renews the lease for the node that
++     * runs next. A step answering an interruption first promotes the next one.
++     *
++     * @throws PersistenceException
+      * @throws WorkflowRefusedException
+      * @throws WorkflowException
+      */
+-    public function commitStep(StepResult $step, ?WorkflowControl $control = null): void
++    public function commitStep(string $stepId, Event $event, WorkflowState $state, bool $settlesInterrupt = false): StepResult
++    {
++        $this->acquireWrite();
++        try {
++            $control = $settlesInterrupt ? $this->settleInterrupt($this->control()) : $this->control();
++            if ($event instanceof InterruptEvent) {
++                $request = $event->request->withId($control->nextInterruptId);
++                $event = InterruptEvent::fromRequest($request, $event->wait);
++                $control = $control->addInterrupt(new ActiveInterrupt($request, stepId: $stepId));
++            } elseif ($this->leaseTimeout !== null) {
++                // The commit carries the lease renewal for the node that runs
++                // next, in full and at no write of its own.
++                $control = $control->heartbeat(time() + $this->leaseTimeout);
++            }
++
++            $step = new StepResult($stepId, $event, $state);
++            $this->commit([$this->recordKey($stepId) => $step], $control);
++
++            return $step;
++        } finally {
++            $this->releaseWrite();
++        }
++    }
++
++    /**
++     * @throws WorkflowException
++     */
++    public function markFailed(): void
+     {
+-        $this->commit([$this->recordKey($step->getStepId()) => $step], $control);
++        $this->acquireWrite();
++        try {
++            $this->replaceControl($this->control()->failed());
++        } finally {
++            $this->releaseWrite();
++        }
+     }
+ 
+     /** The suspended run's state, committed together with its suspension.
+@@ -203,19 +258,6 @@ public function loadStep(string $stepId): ?StepResult
+         return $this->loadRecord($stepId, StepResult::class, 'step');
+     }
+ 
+-    /**
+-     * The step of an interruption control still queues: its record must
+-     * exist, so a missing one is lost data, not a step yet to run.
+-     *
+-     * @throws PersistenceException
+-     */
+-    public function loadDeferredStep(string $stepId): StepResult
+-    {
+-        return $this->loadStep($stepId) ?? throw new PersistenceException(
+-            "Missing deferred step record '{$this->recordKey($stepId)}' for workflow ID '{$this->workflowId}'."
+-        );
+-    }
+-
+     /**
+      * @throws PersistenceException
+      */
+@@ -250,22 +292,37 @@ public function memo(string $stepId, string $name, Closure $operation): mixed
+         }
+ 
+         $value = $operation();
+-        $this->commit([$key => $value], $this->renewedLease());
++        $this->acquireWrite();
++        try {
++            $this->commit([$key => $value], $this->renewedLease());
++        } finally {
++            $this->releaseWrite();
++        }
+ 
+         return $v
+```
+
+**File**: `tests/Workflow/Executor/ParallelInterruptTest.php` (modified, +133/-0)
+```diff
+@@ -4,6 +4,7 @@
+ 
+ namespace NeuronAI\Tests\Workflow\Executor;
+ 
++use Generator;
+ use NeuronAI\Agent\Interrupt\ApprovalRequest;
+ use NeuronAI\Tests\Support\ExecutorTestHelpers;
+ use NeuronAI\Tests\Workflow\Executor\Stub\ContinuationNode;
+@@ -19,17 +20,22 @@
+ use NeuronAI\Tests\Workflow\Executor\Stub\SummaryProcessNode;
+ use NeuronAI\Tests\Workflow\Executor\Stub\ThreeBranchImageFirstForkNode;
+ use NeuronAI\Tests\Workflow\Executor\Stub\ThreeBranchMergeNode;
++use NeuronAI\Tests\Workflow\Persistence\Stub\SuspendingPersistence;
+ use NeuronAI\Workflow\Events\StartEvent;
+ use NeuronAI\Workflow\Events\StopEvent;
+ use NeuronAI\Workflow\Executor\AsyncBranchRunner;
+ use NeuronAI\Workflow\Node;
+ use NeuronAI\Workflow\Persistence\InMemoryPersistence;
+ use NeuronAI\Workflow\Workflow;
+ use NeuronAI\Workflow\WorkflowState;
++use NeuronAI\Workflow\WorkflowStatus;
+ use PHPUnit\Framework\Attributes\DataProvider;
++use PHPUnit\Framework\Attributes\RequiresPhp;
+ use PHPUnit\Framework\TestCase;
+ use stdClass;
+ 
++use function Amp\delay;
++
+ class ParallelInterruptTest extends TestCase
+ {
+     use ExecutorTestHelpers;
+@@ -131,6 +137,133 @@ public function __invoke(Stub\TextProcessEvent $event, WorkflowState $state): St
+         $this->assertSame(2, $state->getInterruptRequest()->getId());
+     }
+ 
++    /**
++     * Both branches change control in the same moment, and each commit
++     * suspends inside the backend: the second commit must start from the
++     * control the first one wrote, not from the one both branches read.
++     */
++    public function test_concurrent_branch_interrupts_commit_through_a_suspending_backend(): void
++    {
++        $counter = new stdClass();
++        $counter->runs = 0;
++
++        $fork = new class () extends Node {
++            public function __invoke(StartEvent $event, WorkflowState $state): Stub\DocumentParallelEvent
++            {
++                return new Stub\DocumentParallelEvent([
++                    'text' => new Stub\TextProcessEvent(),
++                    'image' => new Stub\ImageProcessEvent(),
++                ]);
++            }
++        };
++
++        // Both branches are inside their node before either commits.
++        $text = new class ($counter) extends Node {
++            public function __construct(protected stdClass $counter)
++            {
++            }
++
++            public function __invoke(Stub\TextProcessEvent $event, WorkflowState $state): StopEvent
++            {
++                $this->counter->runs++;
++                delay(0.01);
++                $this->interrupt(new ApprovalRequest('approve text'));
++
++                return new StopEvent('text');
++            }
++        };
++        $image = new class ($counter) extends Node {
++            public function __construct(protected stdClass $counter)
++            {
++            }
++
++            public function __invoke(Stub\ImageProcessEvent $event, WorkflowState $state): StopEvent
++            {
++                $this->counter->runs++;
++                delay(0.01);
++                $this->interrupt(new ApprovalRequest('approve image'));
++
++                return new StopEvent('image');
++            }
++        };
++
++        $workflow = Workflow::make(workflowId: 'concurrent-interrupts')
++            ->setPersistence(new SuspendingPersistence())
++            ->setBranchRunner(new AsyncBranchRunner())
++            ->addNodes([$fork, $text, $image, new MergeNode()]);
++
++        $first = $workflow->run();
++        $this->assertSame(2, $counter->runs);
++        $this->assertSame(1, $first->getInterruptRequest()->getId());
++
++        $second = $workflow->run(\NeuronAI\Workflow\Executor\ExecutionRequest::resume([]));
++        $this->assertSame(3, $counter->runs);
++        $this->assertSame(2, $second->getInterruptRequest()->getId());
++        $this->assertNotSame($first->getInterruptRequest()->getMessage(), $second->getInterruptRequest()->getMessage());
++
++        $completed = $workflow->run(\NeuronAI\Workflow\Executor\ExecutionRequest::resume([]));
++        $this->assertFalse($completed->isInterrupted());
++        $this->assertSame(4, $counter->runs);
++        $this->assertTrue($completed->get('merge_node_executed'));
++    }
++
++    /**
++     * The consumer leaves while a branch commits its interruption through a
++     * suspending backend: the failure the discarded segment commits must
++     * start from the control that commit wrote.
++     *
++     * Waiting for that commit switches Fibers while the discarded generator
++     * is destroyed, which PHP allows only from 8.4.
++     */
++    #[RequiresPhp('>= 8.4')]
++    public function test_a_discarded_segment_keeps_an_interruption_a_branch_commits_meanwhile(): void
++    {
++        $fork = new class () extends Node {
++            public function __invoke(StartEvent $event, WorkflowState $state): Stub\DocumentParallelEvent
++            {
++                return new Stub\DocumentParallelEvent([
++                    'text' => new Stub\TextProcessEvent(),
++                    'image' =>
+```
+
+**File**: `tests/Workflow/Executor/WorkflowRunStoreTest.php` (modified, +192/-23)
+```diff
+@@ -4,28 +4,39 @@
+ 
+ namespace NeuronAI\Tests\Workflow\Executor;
+ 
++use Amp\Future;
+ use NeuronAI\Exceptions\PersistenceException;
+ use NeuronAI\Exceptions\WorkflowException;
++use NeuronAI\Exceptions\WorkflowRefusedException;
+ use NeuronAI\Tests\Workflow\Persistence\Stub\CountingPersistence;
+ use NeuronAI\Tests\Workflow\Persistence\Stub\RecordingPersistence;
++use NeuronAI\Tests\Workflow\Persistence\Stub\SuspendingPersistence;
++use NeuronAI\Workflow\Events\InterruptEvent;
+ use NeuronAI\Workflow\Events\StartEvent;
++use NeuronAI\Workflow\Events\StopEvent;
++use NeuronAI\Workflow\Executor\ActiveInterrupt;
+ use NeuronAI\Workflow\Executor\Ignition;
+ use NeuronAI\Workflow\Executor\StepResult;
+ use NeuronAI\Workflow\Executor\WorkflowControl;
+ use NeuronAI\Workflow\Executor\WorkflowRunStore;
++use NeuronAI\Workflow\Interrupt\WaitForEventRequest;
+ use NeuronAI\Workflow\Persistence\InMemoryPersistence;
+ use NeuronAI\Workflow\Persistence\PhpSerializer;
++use NeuronAI\Workflow\RefusalReason;
+ use NeuronAI\Workflow\WorkflowState;
+ use NeuronAI\Workflow\WorkflowStatus;
+ use PHPUnit\Framework\Attributes\DataProvider;
+ use PHPUnit\Framework\TestCase;
++use Revolt\EventLoop;
++use Revolt\EventLoop\Suspension;
+ use RuntimeException;
+ 
++use function Amp\async;
+ use function time;
+ 
+ class WorkflowRunStoreTest extends TestCase
+ {
+-    protected function leasedStore(RecordingPersistence $persistence, int $leaseExpiresAt): WorkflowRunStore
++    protected function leasedStore(InMemoryPersistence $persistence, int $leaseExpiresAt): WorkflowRunStore
+     {
+         $store = new WorkflowRunStore($persistence, new PhpSerializer(), 'workflow-1', leaseTimeout: 300);
+         $store->initialize(
+@@ -36,6 +47,38 @@ protected function leasedStore(RecordingPersistence $persistence, int $leaseExpi
+         return $store;
+     }
+ 
++    protected function runningStore(InMemoryPersistence $persistence): WorkflowRunStore
++    {
++        $store = new WorkflowRunStore($persistence, new PhpSerializer(), 'workflow-1');
++        $store->initialize(
++            new WorkflowControl('run-1', WorkflowStatus::Running),
++            new Ignition('run-1', new StartEvent()),
++        );
++
++        return $store;
++    }
++
++    protected function reloadedControl(InMemoryPersistence $persistence): ?WorkflowControl
++    {
++        return (new WorkflowRunStore($persistence, new PhpSerializer(), 'workflow-1'))->loadControl();
++    }
++
++    protected function waitFor(string $eventName): InterruptEvent
++    {
++        return new InterruptEvent(new WaitForEventRequest($eventName));
++    }
++
++    /**
++     * Lets every Fiber started so far run up to its first suspension, before
++     * any timer fires.
++     */
++    protected function letStartedFibersRun(): void
++    {
++        $main = EventLoop::getSuspension();
++        EventLoop::queue($main->resume(...));
++        $main->suspend();
++    }
++
+     public function test_initializes_and_loads_one_run_partition(): void
+     {
+         $persistence = new InMemoryPersistence();
+@@ -68,21 +111,22 @@ public function test_rejects_a_second_initialization(): void
+         $this->assertFalse($second->hasControl());
+     }
+ 
+-    public function test_replaces_control_and_writes_records_atomically(): void
++    public function test_an_interrupting_step_is_numbered_and_queued_in_the_write_of_its_record(): void
+     {
+-        $persistence = new InMemoryPersistence();
+-        $serializer = new PhpSerializer();
+-        $store = new WorkflowRunStore($persistence, $serializer, 'workflow-1');
++        $persistence = new RecordingPersistence();
++        $store = new WorkflowRunStore($persistence, new PhpSerializer(), 'workflow-1');
+         $store->initialize(
+-            new WorkflowControl('run-1', WorkflowStatus::Running),
++            new WorkflowControl('run-1', WorkflowStatus::Running, nextInterruptId: 4),
+             new Ignition('run-1', new StartEvent()),
+         );
++        $persistence->writes = [];
+ 
+-        $suspended = new WorkflowControl('run-1', WorkflowStatus::Suspended);
+-        $step = new StepResult('step-1');
+-        $store->commitStep($step, $suspended);
++        $step = $store->commitStep('step-1', $this->waitFor('order.paid'), new WorkflowState());
+ 
+-        $this->assertSame($suspended, $store->control());
++        $this->assertSame([['run-1/step-1', '__control']], $persistence->writes);
++        $this->assertSame(4, $step->getInterruptId());
++        $this->assertSame('step-1', $store->control()->interrupt?->stepId);
++        $this->assertSame(5, $store->control()->nextInterruptId);
+         $this->assertEquals($step, $store->loadStep('step-1'));
+     }
+ 
+@@ -105,14 +149,20 @@ public function test_a_missing_deferred_step_record_is_refused_by_name(): void
+     {
+         $store = new WorkflowRunStore(new InMemoryPersistence(), new PhpSerializer(), 'workflow-1');
+         $store->initialize(
+-            new WorkflowControl('run-1', WorkflowStatus::Running),
++            new WorkflowControl(
++                
+```
+
+**File**: `tests/Workflow/Persistence/Stub/SuspendingPersistence.php` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++<?php
++
++declare(strict_types=1);
++
++namespace NeuronAI\Tests\Workflow\Persistence\Stub;
++
++use NeuronAI\Workflow\Persistence\InMemoryPersistence;
++
++use function Amp\delay;
++
++/**
++ * In-memory backend whose conditional writes suspend the calling Fiber
++ * before they compare, as a backend doing network I/O does.
++ */
++class SuspendingPersistence extends InMemoryPersistence
++{
++    public function writeIfUnchanged(
++        string $partition,
++        string $conditionKey,
++        string $expectedValue,
++        array $records,
++    ): bool {
++        delay(0.001);
++
++        return parent::writeIfUnchanged($partition, $conditionKey, $expectedValue, $records);
++    }
++
++    public function deleteIfUnchanged(string $partition, string $conditionKey, string $expectedValue): bool
++    {
++        delay(0.001);
++
++        return parent::deleteIfUnchanged($partition, $conditionKey, $expectedValue);
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #722** (2026-12-15): Avoid copying remaining words when splitting long sentences (@evgeniyprosvirynGit)
 - **PR #721** (2026-12-15): Match class name (@Denitz)
 - **PR #720** (2026-12-15): Unused import (@Denitz)
+- **PR #719** (2026-12-16): fix(Alibaba): stream TextChunk alongside ReasoningChunk in DashScopeO… (@jszsl001)
 - **PR #718** (closed): docs: add Floo as a remote MCP server example (@pdonohoe02)
-- **PR #716** (2026-12-01): Bump the npm group with 10 updates (@dependabot[bot])
-- **PR #712** (2026-11-23): Send the Vertex OAuth token request through the provider's HTTP client (@aln-1)
+- **PR #717** (closed): Serialize concurrent branch commits through the shared run store (@aln-1)
 
 ---
 
@@ -1133,32 +1663,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sql toolkits write protection
+## X. parallel tool node run tool twice
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skills/neuron-agent/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e15047a7`: sql toolkits write protection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d6a0201`: parallel tool node run tool twice. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/neuron-agent/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-To let the agent change data, keep `MySQLWriteTool` in the toolkit. It runs one `INSERT`, `UPDATE` or `DELETE` per call with the privileges of the connection's user, so an `UPDATE` or `DELETE` can reach every row that user can write. Give it a user that can only write the tables the agent needs, and consider asking a human to approve each write: `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`.
-
+process strands the thread until `run(ExecutionRequest::resume())` takes it over or
+`abandon()` frees it. Do either only once that process is gone: while it still works,
+its turn runs twice or is thrown away. A suspended run holds
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+process strands the thread until `run(ExecutionRequest::resume())` takes it over. A suspended run holds
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e15047a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d6a0201` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

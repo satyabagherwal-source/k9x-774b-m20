@@ -20053,3 +20053,7 @@
 | `CYCLE-20261218-3CJZ` | `2026-12-18T14:57:01.007Z` | `jesdga/Qwen4-35B-A3B-Basalt` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md` | Yes (`8776f423...`) |
 | `CYCLE-20261218-RDH6` | `2026-12-18T15:15:41.946Z` | `sergiogmn/Qwen4-35B-A3B-Cyber-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md` | Yes (`49d841aa...`) |
 | `CYCLE-20261218-RFFI` | `2026-12-18T15:15:44.478Z` | `transact-rs/sqlx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14803` | Yes (`5ab4ef85...`) |
+| `CYCLE-20261218-C66O` | `2026-12-18T15:31:52.272Z` | `SyzygyResearch/Majorana-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md` | Yes (`2f3e921c...`) |
+| `CYCLE-20261218-C8OB` | `2026-12-18T15:31:55.499Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14804` | Yes (`ccd149ed...`) |
+| `CYCLE-20261218-CCAH` | `2026-12-18T15:32:00.185Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14805` | Yes (`527bf011...`) |
+| `CYCLE-20261218-CIQP` | `2026-12-18T15:32:08.545Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14806` | Yes (`6c3bed49...`) |

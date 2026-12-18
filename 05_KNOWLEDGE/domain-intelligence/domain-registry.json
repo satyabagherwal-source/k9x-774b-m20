@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T15:16:00.756Z",
+  "last_updated": "2026-12-18T15:32:16.317Z",
   "total_records": 4389,
   "domains": {
     "A": {
@@ -12139,8 +12139,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "876effc3d3cf2fb3e5bec1737a748480e2d828974597162f940dee6eb00cc1e1",
-      "created_at": "2026-12-16T23:43:36.777Z"
+      "content_hash": "53fd366878ca0332a709d3620e85d1db6acc2825679c410a4f6c4e19b4b49d0e",
+      "created_at": "2026-12-18T15:31:56.167Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -12175,8 +12175,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "ad00809021c7ca09b475bfdcf3752ecc39b1bfab84e35b708f12e703c67ed787",
-      "created_at": "2026-12-16T23:43:55.921Z"
+      "content_hash": "6cf1539317e160ca2a63040b8b0de240f52be127aae9118e92079e5f82ab6c5b",
+      "created_at": "2026-12-18T15:32:13.708Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -25788,8 +25788,8 @@
       "title": "Architecture Intelligence: JuulLabs/kable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-architecture-intelligence-juullabs-kable-core-invariants.md",
       "repository": "JuulLabs/kable",
-      "content_hash": "2245753a07e5e9091792c0fa70e66102ace9c78bc36c1e2dddb8d9f71947a95e",
-      "created_at": "2026-12-13T06:35:40.856Z"
+      "content_hash": "4ff4964fab28d214d8806ce2200a795426810c63e9c6ddb51c0f07eb44a1b196",
+      "created_at": "2026-12-18T15:32:00.917Z"
     },
     "DOM-F-4F38FEA1": {
       "record_id": "DOM-F-4F38FEA1",
@@ -25848,8 +25848,8 @@
       "title": "Architecture Intelligence: juullabs-kable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-learnings-architecture-intelligence-juullabs-kable-learnings-core.md",
       "repository": "juullabs-kable-learnings",
-      "content_hash": "25150a491752397ad7a282e2628c3ae50c4064fdd5ed7d5d5605e4f421a4c53a",
-      "created_at": "2026-12-13T06:35:55.359Z"
+      "content_hash": "54b02235f2b8b17bcae0acf7ba6988949058ab285b23d46c6cf5db14588e5f0a",
+      "created_at": "2026-12-18T15:32:16.317Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants",
@@ -65615,8 +65615,8 @@
       "title": "Research & Knowledge Intelligence: SyzygyResearch/Majorana-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-syzygyresearch-majorana-1-research-knowledge-intelligence-syzygyresearch-majo.md",
       "repository": "SyzygyResearch/Majorana-1",
-      "content_hash": "3bb38847b981783bcb4d0909fb95eef3437ca538ae4bffd48321d9d2a818adb9",
-      "created_at": "2026-12-09T13:05:13.246Z"
+      "content_hash": "bd06a86f8e5dd0dab521dba82b498648c60c6f5e05f7bbf26225d822b4a6ac76",
+      "created_at": "2026-12-18T15:31:52.613Z"
     },
     "DOM-D-70744FA0": {
       "record_id": "DOM-D-70744FA0",
@@ -65666,8 +65666,8 @@
       "title": "Research & Knowledge Intelligence: hf-syzygyresearch-majorana-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-syzygyresearch-majorana-1-learnings-research-knowledge-intelligence-hf-syzygy.md",
       "repository": "hf-syzygyresearch-majorana-1-learnings",
-      "content_hash": "812aedde6820a9fe12d76e4263c73a6de2b4bf30b2fbfe31e2d4fd410abcd9f5",
-      "created_at": "2026-12-09T13:06:05.104Z"
+      "content_hash": "a2ec4cec86a1becc9f7bdb8b27662aecf36d8320afc553320e917fd995f0949e",
+      "created_at": "2026-12-18T15:32:14.630Z"
     },
     "DOM-L-3229544D": {
       "record_id": "DOM-L-3229544D",
@@ -74293,8 +74293,8 @@
       "title": "Human & Need Intelligence: neuron-core/neuron-ai Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-neuron-core-neuron-ai-human-need-intelligence-neuron-core-neuron-ai-core-invaria.md",
       "repository": "neuron-core/neuron-ai",
-      "content_hash": "8dfd6faef8c68d04a394103e9e2faea964170bed160506bf9929e458f1f15c43",
-      "created_at": "2026-12-16T02:06:07.875Z"
+      "content_hash": "926699d929e5aa375210e71d44fac808cb110d1b16e676ab1d0ca9d522893cc5",
+      "created_at": "2026-12-18T15:32:09.252Z"
     },
     "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants",

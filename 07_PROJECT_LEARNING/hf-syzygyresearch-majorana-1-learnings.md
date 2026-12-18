@@ -3,7 +3,7 @@
 > **Source Version**: `hf-syzygyres`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T13:05:12.173Z  
+> **Timestamp**: 2026-12-18T15:31:51.431Z  
 > **Learning ID**: `learn-huggingface-syzygyresearch-majorana-1`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/SyzygyResearch/Majorana-1](https://huggingface.co/SyzygyResearch/Majorana-1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:05:12.051Z  
+> **Harvest Timestamp**: 2026-12-18T15:31:51.290Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 901 downloads | 173 likes
+- **Stars / Engagement**: 3211 downloads | 426 likes
 
 ---
 

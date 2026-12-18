@@ -3113,10 +3113,10 @@
     "repository": "neuron-core/neuron-ai",
     "platform": "github",
     "sourceUrl": "https://github.com/neuron-core/neuron-ai",
-    "sourceVersion": "8047e758",
+    "sourceVersion": "0d6a0201",
     "license": "MIT",
-    "contentHash": "e6418374c5ed944a8ed22510b700ac803435f2419ef5b67904d10dce93e10859",
-    "lastHarvestedAt": "2026-12-17T07:20:47.042Z",
+    "contentHash": "6c3bed49d40acd1b62d5a07e1823b382b2f45251085cb1b8e00b43d19da82941",
+    "lastHarvestedAt": "2026-12-18T15:32:08.549Z",
     "learningId": "learn-github-neuron-core-neuron-ai"
   },
   "geekyants-nativebase": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "a4ca215b",
+    "sourceVersion": "6f21906c",
     "license": "MIT",
-    "contentHash": "6d574e375a51e2d0009753f503de7f748cf4fd9830bb4e3453010eae251d5c0d",
-    "lastHarvestedAt": "2026-12-16T23:43:35.996Z",
+    "contentHash": "ccd149ed95dce7c3b1a1363f1430d3147460487a9697967305d0d7b58f52b03d",
+    "lastHarvestedAt": "2026-12-18T15:31:55.504Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
@@ -8773,10 +8773,10 @@
     "repository": "JuulLabs/kable",
     "platform": "github",
     "sourceUrl": "https://github.com/JuulLabs/kable",
-    "sourceVersion": "f7213dca",
+    "sourceVersion": "2c863aa5",
     "license": "Apache-2.0",
-    "contentHash": "f2487f38b6c8b4772c8e0d4d8fcc42faafd6ca3c603d03cc85bc47dd1ba39864",
-    "lastHarvestedAt": "2026-12-13T06:35:40.098Z",
+    "contentHash": "527bf011034fee18251f36ef65f2e3714ddf4fda99b26772842c65725dbfc4ce",
+    "lastHarvestedAt": "2026-12-18T15:32:00.189Z",
     "learningId": "learn-github-juullabs-kable"
   },
   "tmolavi-siteprobe": {
@@ -14535,8 +14535,8 @@
     "sourceUrl": "https://huggingface.co/SyzygyResearch/Majorana-1",
     "sourceVersion": "hf-syzygyresearch-majorana-1",
     "license": "Open-Source",
-    "contentHash": "bc79f73bf643ad0b9cc20325f6a3cebe937fadb652c7c4b5e45a115d06586872",
-    "lastHarvestedAt": "2026-12-09T13:05:12.935Z",
+    "contentHash": "2f3e921cd051228047f8c64d7e5333a3f9a4902bc1f53030d533a32ca0eee750",
+    "lastHarvestedAt": "2026-12-18T15:31:52.276Z",
     "learningId": "learn-huggingface-syzygyresearch-majorana-1"
   },
   "bilalgursen-liquid-glass": {
