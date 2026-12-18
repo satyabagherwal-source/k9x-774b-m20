@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T01:20:10.020Z",
+  "last_updated": "2026-12-18T01:35:06.513Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "d453d1c40b6c3f98b28b8a3cd280f624b5743039582dd9fac0b055e74948274f",
-      "verified_at": "2026-12-17T18:42:53.090Z",
+      "content_hash": "7a95fe49b43df1effd36e2361deb59e8ad853c929ebe70d68abe91b3b03b3ace",
+      "verified_at": "2026-12-18T01:35:06.512Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:42:53.090Z"
+      "last_updated": "2026-12-18T01:35:06.512Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "8ba5be45930b0ea1386edc24c7472e3965f71169d015b69d20b06c055f83c810",
-      "verified_at": "2026-12-16T22:28:38.897Z",
+      "content_hash": "e0317ffc6df98c4c8d15036a6c160cd682ca5f95c015111924759dfce86ad7ed",
+      "verified_at": "2026-12-18T01:35:00.712Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:28:38.897Z"
+      "last_updated": "2026-12-18T01:35:00.712Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -20601,14 +20601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
-      "content_hash": "4ba1c494cd5b62bb3e5d6d57006e2df9d10a64d23e4b5c9f7e84ff1ff408dc6c",
-      "verified_at": "2026-12-09T19:10:36.538Z",
+      "content_hash": "7e8b972aec8e655ec6a31da1af1bb40590f4510aa7f4bdb8faa73abe6d875081",
+      "verified_at": "2026-12-18T01:34:48.202Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:10:36.538Z"
+      "last_updated": "2026-12-18T01:34:48.202Z"
     },
     "ai-sage/GigaChat4-37B-A4B": {
       "repository": "ai-sage/GigaChat4-37B-A4B",

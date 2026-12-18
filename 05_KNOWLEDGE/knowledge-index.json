@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T01:20:20.066Z",
+  "last_updated": "2026-12-18T01:35:16.819Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37553,
+  "total_items": 37558,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222061,8 +222061,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "257f20c8",
-      "content_hash": "d453d1c40b6c3f98b28b8a3cd280f624b5743039582dd9fac0b055e74948274f",
+      "source_version": "fcfc47f2",
+      "content_hash": "7a95fe49b43df1effd36e2361deb59e8ad853c929ebe70d68abe91b3b03b3ace",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222215,6 +222215,11 @@
           "number": 14648,
           "title": "Make gateway setup cleanup and tarball fixtures portable on Windows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14707,
+          "title": "Empirical Invariant Guard in ArtifactPanel.tsx",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222222,7 +222227,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T18:42:52.539Z",
+      "verified_at": "2026-12-18T01:35:06.009Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222264,22 +222269,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "257f20c8",
-      "content_hash": "f3d7bc17a0d4b2fe73561293ba0e81683a3fc78a4ab33f75ec95067f57ed41b4",
+      "source_version": "fcfc47f2",
+      "content_hash": "144c3d0a0378182ce81f3689ac45147a3f422def39d2ffd50ee6f4743ad406e3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T18:42:53.878Z"
+      "persisted_at": "2026-12-18T01:35:07.357Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
-      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "257f20c8",
-      "content_hash": "18b81e32e1eaecd47a1738d876f93ea00c8b69979cde7087c8e524f8dbc99f71",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55f56f80bf2599a0a5bc0d07aaa697cb820f44d32f6fabc5ff733b880f7ed407",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:42:54.277Z"
+      "persisted_at": "2026-12-18T01:35:16.819Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -222325,9 +222330,9 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "239ec80eb3af7535df75f879e2b5f3e259205d4dfceb94fa0da1d619e63484c0",
+      "content_hash": "4c5bcb1356f136d4bb322e93ef676f5ed97a02b578089d2d7506d9536d579c0c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T00:39:22.347Z"
+      "persisted_at": "2026-12-18T01:35:16.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning",
@@ -235160,8 +235165,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "d0af2a7d",
-      "content_hash": "8ba5be45930b0ea1386edc24c7472e3965f71169d015b69d20b06c055f83c810",
+      "source_version": "85367f45",
+      "content_hash": "e0317ffc6df98c4c8d15036a6c160cd682ca5f95c015111924759dfce86ad7ed",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -235289,6 +235294,11 @@
           "number": 14488,
           "title": "add bilingual SMTP configuration guide",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14706,
+          "title": "preserve RAG retrieval settings and source health",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235296,7 +235306,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T22:28:38.555Z",
+      "verified_at": "2026-12-18T01:35:00.147Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235336,10 +235346,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "d0af2a7d",
-      "content_hash": "e9f219d0a272b0a504316c1ca3e7e9e0d418585bb36e374fa7e36b1507086f69",
+      "source_version": "85367f45",
+      "content_hash": "bb70abedf23dd5c6b11cf39953dee30db95d93b7b2da73fd3e2f87adf14c777c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T22:28:40.118Z"
+      "persisted_at": "2026-12-18T01:35:02.437Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -235385,9 +235395,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "006e7de902d42800d263e0124c0d07ae69b1759db5fb257525eac8035ff88672",
+      "content_hash": "309bb4f33eb1d1aacbda3115f5354fbaf7ca9a3649b2673af36dffe58a4e668a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T22:28:53.396Z"
+      "persisted_at": "2026-12-18T01:35:14.671Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -311958,10 +311968,10 @@
       "relative_path": "03_SKILLS/beclab-olares-skill-operational-integration-playbook-for-beclab-olares.md",
       "title": "Skill: Operational & Integration Playbook for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "8c82c544",
-      "content_hash": "f260784dc26ed3fbfff27188b2a2442278319fb2e2f2382778f258366ab8bfff",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-19T19:12:05.919Z"
+      "source_version": "85367f45",
+      "content_hash": "6d336b3b240efeb311b307358a39b4655f8ae956f773929eb8368ab84154eb6e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-18T01:35:02.127Z"
     },
     "domain_intelligence-technical-construction-intelligence-xerj-org-xerj-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-xerj-org-xerj-core-invariants",
@@ -312007,9 +312017,9 @@
       "title": "Skill: Operational & Integration Playbook for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "41be9e5b2cace24be4e54b25635289e3e8c7f1a2e20c7ffe9d2781641a9908d6",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-19T19:12:13.985Z"
+      "content_hash": "176eb391ee7c6ce735fe9b952ae07a25cf776ea5a17c65ac582bfdb08f5e62da",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-18T01:35:14.360Z"
     },
     "rule-9252": {
       "learning_id": "rule-9252",
@@ -384914,7 +384924,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
       "source_version": "hf-openuncensored-inkling-2-mini-uncensored",
-      "content_hash": "4ba1c494cd5b62bb3e5d6d57006e2df9d10a64d23e4b5c9f7e84ff1ff408dc6c",
+      "content_hash": "7e8b972aec8e655ec6a31da1af1bb40590f4510aa7f4bdb8faa73abe6d875081",
       "dossier_path": "07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md",
       "promoted_rules": [],
@@ -384923,7 +384933,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:10:36.154Z",
+      "verified_at": "2026-12-18T01:34:47.637Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -384940,9 +384950,9 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Inkling-2-Mini-Uncensored Core Invariants",
       "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
       "source_version": "hf-openuncensored-inkling-2-mini-uncensored",
-      "content_hash": "47951ef4c074909c7f1ad64784defc831d63c99b66983baf3c7524703f683635",
+      "content_hash": "592db17697aee55c4833868850ffde44c5db21fd7c15bdaf54a74143bb815b07",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T19:10:36.849Z"
+      "persisted_at": "2026-12-18T01:34:48.633Z"
     },
     "candidate_directive-update-security-md-to-let-reporters-to-create-ghsas-instead": {
       "item_id": "candidate_directive-update-security-md-to-let-reporters-to-create-ghsas-instead",
@@ -384990,9 +385000,9 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-inkling-2-mini-uncensored-learnings Core Invariants",
       "repository": "hf-openuncensored-inkling-2-mini-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "958b6b1f49fa040c4d9e921b49715bdd9c20d8ac69d807538a30b0dc0977ed7b",
+      "content_hash": "0ad5a96cadd2bfa49d280d38b5ad705799b41d2948c5e3c6a7cea8d1c572193a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T19:10:54.631Z"
+      "persisted_at": "2026-12-18T01:35:11.401Z"
     },
     "candidate_directive-deps-bump-polars-readstat-rs-to-0-27-1-rebased-fork": {
       "item_id": "candidate_directive-deps-bump-polars-readstat-rs-to-0-27-1-rebased-fork",
@@ -471372,10 +471382,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-beclab-olares-content-information-intelligence-beclab-olares-core-invariants.md",
       "title": "Content & Information Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "14f17c1f",
-      "content_hash": "925d3fe3f35907bcc47b8270b69b87e83e8488b601dbd7fe9c042211503e7907",
+      "source_version": "85367f45",
+      "content_hash": "ee0a26f5868eeec6fcaa08460f225fdb86ddc4af225c78d471bc9ccd476801a1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T19:43:17.986Z"
+      "persisted_at": "2026-12-18T01:35:01.649Z"
     },
     "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants",
@@ -471385,9 +471395,9 @@
       "title": "Content & Information Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8ef3f05a0cfbad381961b7cd78f51dc4757c1538fbcf6eb3afce2cad80a7b98",
+      "content_hash": "0ccf0554f46a2701213f21cad0943a55687eb401bf4c2336ce7beabb4089208d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T19:43:23.140Z"
+      "persisted_at": "2026-12-18T01:35:14.004Z"
     },
     "rule-13251": {
       "learning_id": "rule-13251",
@@ -526469,6 +526479,70 @@
       "content_hash": "e3087452c323a39278ca080ce2a3ef7b5188c0ebc6062dcd1e52efbf5ad79063",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T01:20:19.172Z"
+    },
+    "rule-14706": {
+      "learning_id": "rule-14706",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14706,
+      "title": "preserve RAG retrieval settings and source health",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "85367f45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T01:35:00.147Z"
+    },
+    "candidate_directive-preserve-rag-retrieval-settings-and-source-health": {
+      "item_id": "candidate_directive-preserve-rag-retrieval-settings-and-source-health",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FZ1R-preserve-rag-retrieval-settings-and-source-health.md",
+      "title": "preserve RAG retrieval settings and source health",
+      "repository": "beclab/Olares",
+      "source_version": "85367f45",
+      "content_hash": "050b17968a2e4dd78203435ce08316d17184f98839b07f1613c045b97f36e692",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-18T01:35:01.168Z"
+    },
+    "rule-14707": {
+      "learning_id": "rule-14707",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14707,
+      "title": "Empirical Invariant Guard in ArtifactPanel.tsx",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "fcfc47f2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T01:35:06.009Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-artifactpanel-tsx": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-artifactpanel-tsx",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GAI7-empirical-invariant-guard-in-artifactpanel-tsx.md",
+      "title": "Empirical Invariant Guard in ArtifactPanel.tsx",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce76d192d09d99c0525e010ab744a3b563de6c2dd302a266ce023a4cace5b77a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-18T01:35:16.024Z"
+    },
+    "candidate_directive-search3-preserve-rag-retrieval-settings-and-source-health": {
+      "item_id": "candidate_directive-search3-preserve-rag-retrieval-settings-and-source-health",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G8LD-search3-preserve-rag-retrieval-settings-and-source-health.md",
+      "title": "search3): preserve RAG retrieval settings and source health",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "019a3fe867d1c10bf04b5d152f56f624fab913a5577e191cf45365ac1985be6c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-18T01:35:13.537Z"
     }
   },
   "ai-builder-brain": {

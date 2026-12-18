@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T01:20:19.567Z",
+  "last_updated": "2026-12-18T01:35:16.476Z",
   "total_records": 4341,
   "domains": {
     "A": {
@@ -13636,8 +13636,8 @@
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "f3d7bc17a0d4b2fe73561293ba0e81683a3fc78a4ab33f75ec95067f57ed41b4",
-      "created_at": "2026-12-17T18:42:53.878Z"
+      "content_hash": "144c3d0a0378182ce81f3689ac45147a3f422def39d2ffd50ee6f4743ad406e3",
+      "created_at": "2026-12-18T01:35:07.357Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -13654,8 +13654,8 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-learnings-technical-construction-intelligence-bit.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "239ec80eb3af7535df75f879e2b5f3e259205d4dfceb94fa0da1d619e63484c0",
-      "created_at": "2026-12-17T00:39:22.347Z"
+      "content_hash": "4c5bcb1356f136d4bb322e93ef676f5ed97a02b578089d2d7506d9536d579c0c",
+      "created_at": "2026-12-18T01:35:16.476Z"
     },
     "DOM-D-62BFCC58": {
       "record_id": "DOM-D-62BFCC58",
@@ -49712,8 +49712,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Inkling-2-Mini-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-inkling-2-mini-uncensored-research-knowledge-intelligence-open.md",
       "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
-      "content_hash": "47951ef4c074909c7f1ad64784defc831d63c99b66983baf3c7524703f683635",
-      "created_at": "2026-12-09T19:10:36.849Z"
+      "content_hash": "592db17697aee55c4833868850ffde44c5db21fd7c15bdaf54a74143bb815b07",
+      "created_at": "2026-12-18T01:34:48.633Z"
     },
     "DOM-D-3686F390": {
       "record_id": "DOM-D-3686F390",
@@ -49763,8 +49763,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-inkling-2-mini-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-inkling-2-mini-uncensored-learnings-research-knowledge-intelli.md",
       "repository": "hf-openuncensored-inkling-2-mini-uncensored-learnings",
-      "content_hash": "958b6b1f49fa040c4d9e921b49715bdd9c20d8ac69d807538a30b0dc0977ed7b",
-      "created_at": "2026-12-09T19:10:54.631Z"
+      "content_hash": "0ad5a96cadd2bfa49d280d38b5ad705799b41d2948c5e3c6a7cea8d1c572193a",
+      "created_at": "2026-12-18T01:35:11.401Z"
     },
     "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-core-invariants",
@@ -66279,8 +66279,8 @@
       "title": "Content & Information Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-beclab-olares-content-information-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "925d3fe3f35907bcc47b8270b69b87e83e8488b601dbd7fe9c042211503e7907",
-      "created_at": "2026-12-15T19:43:17.986Z"
+      "content_hash": "ee0a26f5868eeec6fcaa08460f225fdb86ddc4af225c78d471bc9ccd476801a1",
+      "created_at": "2026-12-18T01:35:01.649Z"
     },
     "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants",
@@ -66288,8 +66288,8 @@
       "title": "Content & Information Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-beclab-olares-learnings-content-information-intelligence-beclab-olares-learnings.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "b8ef3f05a0cfbad381961b7cd78f51dc4757c1538fbcf6eb3afce2cad80a7b98",
-      "created_at": "2026-12-15T19:43:23.140Z"
+      "content_hash": "0ccf0554f46a2701213f21cad0943a55687eb401bf4c2336ce7beabb4089208d",
+      "created_at": "2026-12-18T01:35:14.004Z"
     },
     "DOM-D-EBF770A4": {
       "record_id": "DOM-D-EBF770A4",

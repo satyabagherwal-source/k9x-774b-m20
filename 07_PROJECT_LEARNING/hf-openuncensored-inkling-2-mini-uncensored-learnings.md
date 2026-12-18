@@ -3,7 +3,7 @@
 > **Source Version**: `hf-openuncen`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T19:10:35.735Z  
+> **Timestamp**: 2026-12-18T01:34:47.041Z  
 > **Learning ID**: `learn-huggingface-openuncensored-inkling-2-mini-uncensored`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored](https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T19:10:35.573Z  
+> **Harvest Timestamp**: 2026-12-18T01:34:46.907Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 9265 downloads | 227 likes
+- **Stars / Engagement**: 10565 downloads | 241 likes
 
 ---
 

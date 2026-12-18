@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T00:24:58.360Z",
-    "lastVerified": "2026-12-18T00:24:58.360Z",
+    "lastChecked": "2026-12-18T01:35:04.317Z",
+    "lastVerified": "2026-12-18T01:35:04.317Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "d453d1c40b6c3f98b28b8a3cd280f624b5743039582dd9fac0b055e74948274f",
+    "contentHash": "7a95fe49b43df1effd36e2361deb59e8ad853c929ebe70d68abe91b3b03b3ace",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "257f20c8"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T01:20:14.087Z",
-    "lastVerified": "2026-12-18T01:20:14.087Z",
+    "lastChecked": "2026-12-18T01:35:10.594Z",
+    "lastVerified": "2026-12-18T01:35:10.594Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1083,9 +1082,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-17T18:42:39.344Z",
+    "lastChecked": "2026-12-18T01:34:54.218Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-17T18:42:39.344Z"
+    "lastVerified": "2026-12-18T01:34:54.219Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1283,9 +1282,9 @@
   "ajeetdsouza-zoxide": {
     "name": "zoxide",
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
-    "lastChecked": "2026-12-16T09:09:30.234Z",
+    "lastChecked": "2026-12-18T01:34:44.153Z",
     "revisionIdentifier": "155acd3c",
-    "lastVerified": "2026-12-16T09:09:30.234Z"
+    "lastVerified": "2026-12-18T01:34:44.153Z"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
     "name": "Contrastive-LM/CLM-v0.1-8B",
@@ -3005,14 +3004,14 @@
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T22:28:37.391Z",
-    "lastVerified": "2026-12-16T22:28:37.391Z",
+    "lastChecked": "2026-12-18T01:34:58.377Z",
+    "lastVerified": "2026-12-18T01:34:58.377Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
-    "contentHash": "8ba5be45930b0ea1386edc24c7472e3965f71169d015b69d20b06c055f83c810",
+    "contentHash": "e0317ffc6df98c4c8d15036a6c160cd682ca5f95c015111924759dfce86ad7ed",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7596,9 +7595,9 @@
   "vcaesar-riot": {
     "name": "riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-16T19:59:38.174Z",
+    "lastChecked": "2026-12-18T01:34:56.617Z",
     "revisionIdentifier": "72d4da36",
-    "lastVerified": "2026-12-16T19:59:38.174Z"
+    "lastVerified": "2026-12-18T01:34:56.617Z"
   },
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
@@ -9262,12 +9261,12 @@
     "lastVerified": "2026-12-14T18:33:54.944Z"
   },
   "jacklandrin-onlyswitch": {
-    "name": "jacklandrin/OnlySwitch",
+    "name": "OnlySwitch",
     "officialUrl": "https://github.com/jacklandrin/OnlySwitch",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-14T18:34:03.694Z",
-    "lastVerified": "2026-12-14T18:34:03.694Z",
+    "lastChecked": "2026-12-18T01:34:49.441Z",
+    "lastVerified": "2026-12-18T01:34:49.441Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-jacklandrin-onlyswitch",
@@ -9276,7 +9275,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "35ca0f0f"
   },
   "maatify-seo": {
     "name": "seo",
@@ -15539,6 +15539,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
     "contentHash": "ebb7ed5558c33d4ced0e8c3a7f6e0f130e2fb3e43ad191d71bd379462797128e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openuncensored-inkling-2-mini-uncensored": {
+    "name": "OpenUncensored/Inkling-2-Mini-Uncensored",
+    "officialUrl": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T01:34:46.907Z",
+    "lastVerified": "2026-12-18T01:34:46.907Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
+    "contentHash": "7e8b972aec8e655ec6a31da1af1bb40590f4510aa7f4bdb8faa73abe6d875081",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

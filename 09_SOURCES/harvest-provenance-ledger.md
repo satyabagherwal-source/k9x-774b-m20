@@ -19934,3 +19934,6 @@ Every entry in this ledger must capture:
 | `learn-github-openkruise-kruise` | `https://github.com/openkruise/kruise` | `dc3c0c1f` | Multi-dimensional audit evidence | 2026-12-18T01:20:03.259Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `6de30cf3` | Multi-dimensional audit evidence | 2026-12-18T01:20:06.681Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6c4d0280` | Multi-dimensional audit evidence | 2026-12-18T01:20:10.008Z |
+| `learn-huggingface-openuncensored-inkling-2-mini-uncensored` | `https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-18T01:34:48.182Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `85367f45` | Multi-dimensional audit evidence | 2026-12-18T01:35:00.700Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `fcfc47f2` | Multi-dimensional audit evidence | 2026-12-18T01:35:06.501Z |

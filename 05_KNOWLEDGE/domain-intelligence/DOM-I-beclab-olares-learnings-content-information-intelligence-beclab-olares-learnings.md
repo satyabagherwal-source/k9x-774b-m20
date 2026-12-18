@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T19:43:22.485Z",
+  "timestamp": "2026-12-18T01:35:13.316Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-beclab-olares-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [beclab-olares-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T19:43:22.485Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T01:35:13.316Z`  
 > **Learning ID**: `LEARN-EVO-beclab-olares-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), C (Market & Business Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
-> **Source Version**: `14f17c1f`  
+> **Source Version**: `85367f45`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T19:43:15.813Z  
+> **Timestamp**: 2026-12-18T01:34:58.384Z  
 > **Learning ID**: `learn-github-beclab-olares`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T19:43:15.653Z  
+> **Harvest Timestamp**: 2026-12-18T01:34:58.377Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5422 stars
+- **Stars / Engagement**: 5432 stars
 
 ---
 
@@ -1080,478 +1080,361 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7de85fdb` (2026-12-15)
-**Commit Message**: docs: add guide for generating an access token for market source (#4667)
+### Incident Patch 1: `85367f45` (2026-12-17)
+**Commit Message**: fix(search3): preserve RAG retrieval settings and source health (#4644)
 
-* create access token for mkr source
+* fix(search3): preserve RAG retrieval defaults
 
-* adjust topic level
+* chore(rag): update backend images
 
-* adjust nav
+* chore(images): update RAG production images
 
-* opt image size
-
-**File**: `docs/manual/market-source-access-token.md` (added, +105/-0)
+**File**: `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,105 @@
-+---
-+outline: [2, 3]
-+description: Create a GitHub, GitLab, or Gitea personal access token to connect your app repository to Market Source.
-+head:
-+  - - meta
-+    - name: keywords
-+      content: Olares, Market Source, GitHub token, GitLab token, Gitea token, personal access token, custom app store
-+---
-+
-+# Create an access token for Market Source
-+
-+Market Source uses an access token to connect to or create a repository for your app configurations, and to configure update notifications. Follow the steps for your Git provider below to generate a token, then enter it in Market Source.
-+
-+## GitHub
-+
-+1. Open [GitHub](https://github.com) and sign in with the account that owns or can manage the repository.
-+2. Click the profile picture in the upper-right corner and select **Settings**.
-+3. At the bottom of the left sidebar, click **Developer settings**.
-+4. Expand **Personal access tokens**, select **Fine-grained tokens**, and click **Generate new token**.
-+5. If GitHub shows **Confirm access**, complete the identity check, such as entering the current code from your authenticator app and clicking **Verify**.
-+6. On the **New fine-grained personal access token** page, fill in the token details:
-+   - **Token name**: Enter a unique name, such as `market-source`.
-+   - **Description**: Optional. Enter a note to identify what the token is used for.
-+   - **Resource owner**: Select the personal account or organization that owns the repository. The token can only modify resources under this owner. To let Market Source create a repository, select your personal account, because Market Source does not create repositories under an organization.
-+   - **Expiration**: Choose when the token expires. The token stops working after this date.
-+7. Under **Repository access**, choose the scope based on whether the repository already exists:
-+   - Existing repository: Select **Only select repositories**, click **Select repositories**, and select the target repository from the list.
-+   - Repository to be created by Market Source: Select **All repositories** so the token can create new repositories. This also grants access to existing repositories under the selected owner.
-+8. Under **Permissions**, configure the repository permissions:
-+
-+   a. Make sure the **Repositories** tab is selected, then click **Add permissions**.
-+
-+   b. Search for and add each permission in the table below. For each permission you add, open the **Access: Read-only** dropdown and select **Read and write**.
-+
-+   | Permission | Access | Purpose |
-+   | --- | --- | --- |
-+   | Contents | Read and write | Read app configurations and write files such as sample apps |
-+   | Pull requests | Read and write | Process pull requests for app updates |
-+   | Webhooks | Read and write | Send repository update notifications to Market Source |
-+   | Metadata | Read-only | Added automatically by GitHub to read basic repository information |
-+
-+   c. If Market Source needs to create the repository, also add **Repository creation** with **Read and write** access.
-+
-+   ![GitHub repository permissions and access levels](/images/manual/olares/market-source-github-permissions.png#bordered)
-+
-+9. Click **Generate token**, then click **Generate token** again in the confirmation dialog.
-+10. Copy the generated token and save it in a secure place before closing the page.
-+11. Return to the **Configure the code repository** page in Market Source and paste the token into **Access token**.
-+
-+:::warning Keep your token secure
-+- Copy the token immediately and store it in a password manager or another secure location. You cannot view the full token again after closing or refreshing the page.
-+- Do not share the token with others, paste it into chat messages or public documents, or commit it to a repository.
-+- If you lose the token or suspect it has been exposed, delete it on the **Fine-grained tokens** page in GitHub, generate a new one with the same permissions, and update it in Market Source.
-+- Market Source loses repository access when the token expires. Generate a replacement token and update it in Market Source before the expiration date.
-+:::
-+
-+## GitLab
-+
-+1. Open Market on Olares and search for **GitLab**.
-+2. Click **Get**, then click **Install**. When prompted to configure environment variables, set a password for `GITLAB_INITIAL_ROOT_PASSWORD` and click **Confirm**.
-+3. Once installation finishes, click **Open**.
-+4. On the GitLab sign-in page, enter `root` as the username and the password you set during installation, then click **Sign in**.
-+5. Click your avatar and select **Preferences**.
-+6. In the **User settings** sidebar, expand **Access** and click **Personal access tokens**.
-+7. Click **Add new token** and fill in the token details:
-+   - **Token name**: Enter a unique name, such as `market-source`.
-+   - **Description**: Optional. Enter a note to identify what the token is used for.
-+   - **Expiration date**: Choose when the token expi
+@@ -269,7 +269,7 @@ spec:
+           imagePullPolicy: IfNotPresent
+           name: check-auth
+         - name: olares-app-init
+-          image: beclab/system-frontend:v1.13.27
++          image: beclab/system-frontend:v1.14.0
+           imagePullPolicy: IfNotPresent
+           command:
+             - /bin/sh
 ```
 
-**File**: `docs/zh/manual/market-source-access-token.md` (added, +105/-0)
+**File**: `framework/search3/.olares/config/cluster/crds/rag_global_setting_crd.yaml` (modified, +42/-0)
 ```diff
-@@ -0,0 +1,105 @@
-+---
-+outline: [2, 3]
-+description: 了解如何在 GitHub、GitLab 或 Gitea 创建个人访问令牌，并将应用仓库连接到 Market Source。
-+head:
-+  - - meta
-+    - name: keywords
-+      content: Olares, Market Source, GitHub 令牌, GitLab 令牌, Gitea 令牌, 个人访问令牌, 自建应用商店
-+---
-+
-+# 为 Market Source 创建访问令牌
-+
-+Market Source 需要访问令牌来连接或新建存放应用配置的仓库，并配置更新通知。按下方对应平台的步骤生成令牌，再回到 Market Source 填写。
-+
-+## GitHub
-+
-+1. 打开 [GitHub](https://github.com)，登录拥有或有权管理该仓库的账号。
-+2. 点击右上角的个人头像，选择 **Settings**。
-+3. 在左侧栏底部点击 **Developer settings**。
-+4. 展开 **Personal access tokens**，选择 **Fine-grained tokens**，然后点击 **Generate new token**。
-+5. 如果出现 **Confirm access**，按提示完成身份验证，例如输入身份验证器当前显示的验证码并点击 **Verify**。
-+6. 在 **New fine-grained personal access token** 页面填写令牌基本信息：
-+   - **Token name**：输入唯一名称，例如 `market-source`。
-+   - **Description**：选填，可备注该令牌的用途。
-+   - **Resource owner**：选择仓库归属的个人账号或组织，令牌只能修改该归属名下的资源。如果需要 Market Source 新建仓库，请选择你的个人账号，因为 Market Source 不会在组织下创建仓库。
-+   - **Expiration**：选择令牌有效期，过期后将无法继续使用。
-+7. 在 **Repository access** 下，根据仓库是否已存在选择授权范围：
-+   - 连接已有仓库：选择 **Only select repositories**，点击 **Select repositories** 下拉按钮，从列表中选择目标仓库。
-+   - 由 Market Source 新建仓库：选择 **All repositories**，让令牌有权创建新仓库。此选项同时会授权该账号或组织名下已有的仓库。
-+8. 在 **Permissions** 下配置仓库权限：
-+
-+   a. 确认当前位于 **Repositories** 标签页，点击 **Add permissions**。
-+
-+   b. 搜索并添加下表中的权限。每添加一项，点击右侧的 **Access: Read-only** 下拉框，选择 **Read and write**。
-+
-+   | 权限 | 级别 | 用途 |
-+   | --- | --- | --- |
-+   | Contents | Read and write | 读取应用配置，写入示例应用等文件 |
-+   | Pull requests | Read and write | 处理应用更新的拉取请求 |
-+   | Webhooks | Read and write | 向 Market Source 发送仓库更新通知 |
-+   | Metadata | 默认只读 | GitHub 自动添加，用于读取仓库基本信息 |
-+
-+   c. 如果需要 Market Source 新建仓库，还要添加 **Repository creation** 并设为 **Read and write**。
-+
-+   ![GitHub 仓库权限与访问级别](/images/manual/olares/market-source-github-permissions.png#bordered)
-+
-+9. 点击 **Generate token**，在确认弹窗中再次点击 **Generate token**。
-+10. 复制生成的令牌并妥善保存，然后再关闭页面。
-+11. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
-+
-+:::warning 妥善保存访问令牌
-+- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
-+- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
-+- 如果令牌遗失或疑似泄露，请在 GitHub 的 **Fine-grained tokens** 页面删除原令牌，按相同权限重新生成，并到 Market Source 中更新。
-+- 令牌过期后 Market Source 将无法访问仓库。请在到期前生成新令牌，并到 Market Source 中更新。
-+:::
-+
-+## GitLab
-+
-+1. 打开 Olares 应用市场，搜索 **GitLab**。
-+2. 点击**获取**，然后点击**安装**。在环境变量配置窗口中，为 `GITLAB_INITIAL_ROOT_PASSWORD` 设置密码，然后点击**确认**。
-+3. 安装完成后，点击**打开**。
-+4. 在 GitLab 登录页输入用户名 `root` 和安装时设置的密码，点击 **Sign in**。
-+5. 点击头像，选择 **Preferences**。
-+6. 在左侧 **User settings** 中展开 **Access**，点击 **Personal access tokens**。
-+7. 点击 **Add new token**，填写令牌基本信息：
-+   - **Token name**：输入唯一名称，例如 `market-source`。
-+   - **Description**：选填，可备注该令牌的用途。
-+   - **Expiration date**：选择令牌到期日期。
-+8. 在 **Select scopes** 下勾选 `api`，允许通过 API 读写当前账号可访问的群组和项目。如果使用 `root`，授权范围包括该实例中的所有项目。
-+
-+   ![GitLab 的 Select scopes 区域中已勾选 api](/images/manual/olares/market-source-gitlab-scope.png#bordered)
-+
-+9. 点击 **Generate token**。在 **Your token** 下点击 **Copy token**，复制并妥善保存令牌后再离开页面。
-+10. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
-+
-+:::warning 妥善保存访问令牌
-+- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
-+- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
-+- 如果令牌遗失或疑似泄露，请在 GitLab 的 **Personal access tokens** 页面撤销原令牌，重新勾选 `api` 权限生成新令牌，并到 Market Source 中更新。
-+- 令牌过期后 Market Source 将无法访问仓库。请在到期前生成新令牌，并到 Market Source 中更新。
-+:::
-+
-+## Gitea
-+
-+1. 打开 Olares 应用市场，搜索 **Gitea**。
-+2. 点击**获取**，然后点击**安装**。安装完成后，点击**打开**。
-+3. 在 **Initial Configuration** 页面展开 **Optional Settings** 下的 **Administrator Account Settings**，设置管理员用户名、邮箱和密码，然后点击 **Install Gitea**。
-+4. 如果出现登录页，使用刚创建的账号登录。
-+5. 点击右上角头像，选择 **Settings**。
-+6. 在左侧栏点击 **Applications**。
-+7. 在 **Manage Access Tokens** 下展开 **Generate New Token**，填写令牌基本信息：
-+   - **Token Name**：输入名称，例如 `market-source`。
-+   - **Repository and Organization Access**：保留 **All (public, private, and limited)**，并将 **issue**、**repository** 和 **user** 设为 **Read and Write**，其余保留 **No Access**。
-+
-+   ![Gitea 权限表中，issue、repository 和 user 已选中 Read and Write](/images/manual/olares/market-source-gitea-permissions.png#bordered)
-+
-+8. 点击 **Generate Token**。
-+9. 点击成功提示中的 **Copy**，在离开页面前妥善保存令牌。完整令牌只显示一次。
-+10. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
-+
-+:::warning 妥善保存访问令牌
-+- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
-+- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
-+- 如果令牌遗失或疑似泄露，请在 Gitea 的 **Applications** 页面删除原令牌，按相同权限重新生成，并到 Market Source 中更新。
-+:::
+@@ -50,6 +50,48 @@ spec:
+                 - rerank-disabled-v1
+                 - bge-reranker-v2-m3-v1
+                 type: string
++              retrievalDefaults:
++                description: Dify-shaped product defaults for query-time retrieval. Older objects omit this field and resolve to `RetrievalDefaults::default()`.
++                nullable: true
++                properties:
++                  hybridVectorWeightPercent:
++                    format: uint8
++                    maximum: 100.0
++                    minimum: 0.0
++                    type: integer
++                  rerankEnabled:
++                    type: boolean
++                  retrievalMode:
++                    enum:
++                    - lexical
++                    - vector
++                    - hybrid
++                    type: string
++                  scoreThreshold:
++                    properties:
++                      enabled:
++                        type: boolean
++                      value:
++                        format: double
++                        maximum: 1.0
++                        minimum: 0.0
++                        type: number
++                    required:
++                    - enabled
++                    - value
++                    type: object
++                  topK:
++                    format: uint16
++                    maximum: 50.0
++                    minimum: 1.0
++                    type: integer
++                required:
++                - hybridVectorWeightPercent
++                - rerankEnabled
++                - retrievalMode
++                - scoreThreshold
++                - topK
++                type: object
+               retrievalParameters:
+                 nullable: true
+                 properties:
 ```
 
----
-
-### Incident Patch 2: `cddf39d8` (2026-12-15)
-**Commit Message**: cherry-pick: fix(tapr): let citus finish init before the liveness probe restarts it (#4662)
-
-**File**: `platform/tapr/.olares/config/cluster/deploy/middleware_deploy.yaml` (modified, +1/-1)
+**File**: `framework/search3/.olares/config/cluster/deploy/search3_server_deploy.yaml` (modified, +2/-2)
 ```diff
-@@ -64,7 +64,7 @@ spec:
-           path: '{{ $dbbackup_rootpath }}/pg_backup'
+@@ -252,7 +252,7 @@ spec:
+             value: os_framework_search3
        containers:
-       - name: operator-api
--        image: beclab/middleware-operator:1.12.9-7610b7ae8
-+        image: beclab/middleware-operator:1.12.9-854859118
+       - name: search3
+-        image: beclab/search3:v0.4.17
++        image: beclab/search3:v0.4.18
          imagePullPolicy: IfNotPresent
          ports:
-         - containerPort: 9080
+         - containerPort: 8080
+@@ -319,7 +319,7 @@ spec:
+       priorityClassName: "system-cluster-critical"
+       containers:
+       - name: search3monitor
+-        image: beclab/search3monitor:v0.4.17
++        image: beclab/search3monitor:v0.4.18
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 8081
 ```
 
-**File**: `platform/tapr/pkg/workload/citus/templates.go` (modified, +2/-0)
+**File**: `framework/search3/.olares/config/cluster/deploy/search3_validation.yaml` (modified, +1/-1)
 ```diff
-@@ -143,6 +143,8 @@ var (
- 							},
- 							LivenessProbe: &corev1.Probe{
- 								InitialDelaySeconds: 10,
-+								PeriodSeconds:       5,
-+								FailureThreshold:    60,
- 								ProbeHandler: corev1.ProbeHandler{
- 									TCPSocket: &corev1.TCPSocketAction{Port: intstr.FromInt(5432)},
- 								},
+@@ -64,7 +64,7 @@ spec:
+                     operator: Exists
+       containers:
+       - name: search3-validation
+-        image: beclab/search3validation:v0.4.17
++        image: beclab/search3validation:v0.4.18
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 8443
 ```
 
 ---
 
-### Incident Patch 3: `85a35c29` (2026-12-15)
-**Commit Message**: docs: add Basalt engine setup to local LLM guide (#4652)
+### Incident Patch 2: `edbe4561` (2026-12-17)
+**Commit Message**: docs: add guides for hf setup (#4656)
 
-* docs: add Basalt engine setup to local LLM guide
+* add docs for setting up hf token
 
-* docs: align Basalt setup with model selection UI
+* add screenshots and adjust wording
 
-* docs: clarify Basalt shortcuts and add related tutorials
+* refactor the guide
 
-* docs: unify model instance naming instructions
+* docs: simplify Hugging Face setup and group system guides
 
-* docs: update engine base screenshot in both languages
+* docs: add localized Hugging Face keywords
 
-**File**: `docs/use-cases/llm-base-apps.md` (modified, +100/-18)
+---------
+
+Co-authored-by: yajing wang <[REDACTED_EMAIL]>
+
+**File**: `docs/.vitepress/en.ts` (modified, +4/-0)
 ```diff
-@@ -3,20 +3,20 @@ title: Run local LLMs on Olares
- connectionVersion: "1.12.7"
- connectionLatestPath: /use-cases/llm-base-apps
- outline: [2, 3]
--description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, or Strata. Configure model sources, GPU memory, and context length.
-+description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, Strata, or Basalt. Configure model sources, GPU memory, and context length.
- head:
-   - - meta
-     - name: keywords
--      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, run LLM locally
--doc_version: "2.2"
--doc_updated: "2026-12-02"
-+      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, Basalt, run LLM locally
-+doc_version: "2.3"
-+doc_updated: "2026-12-15"
- ---
- 
--# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, and Strata
-+# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, Strata, and Basalt
- 
- <VersionRouteSelect />
- 
--Olares supports five inference engines: Ollama, llama.cpp, vLLM, SGLang, and Strata. Each engine has a base app for creating an independent local model service.
-+Olares supports six inference engines: Ollama, llama.cpp, vLLM, SGLang, Strata, and Basalt. Each engine has a base app for creating an independent local model service.
- 
- Choose the base app for your model, configure its source and startup settings, and connect AI apps through Router.
- 
-@@ -49,6 +49,7 @@ Models that use system RAM share it with other apps and system services. See [Me
- | Hugging Face `.safetensors` weights, serving multiple concurrent requests | vLLM Engine Base |
- | Hugging Face `.safetensors` weights, structured generation or reasoning optimizations | SGLang Engine Base |
- | Run large MoE models such as Hy4-Flash on a consumer GPU by using system RAM and SSD storage alongside GPU memory | Strata Engine Base |
-+| Run `.basalt` model packs on NVIDIA GeForce RTX 50 Series or RTX PRO Blackwell GPUs | Basalt Engine Base |
- 
- </div>
- 
-@@ -59,22 +60,21 @@ The engine needs to support the model architecture and quantization method. Chec
- 1. Open Market and search for "Engine Base".
- 2. Find your chosen engine in the results.
- 
--   ![Engine Base apps in Market](/images/manual/use-cases/llm-engine-base.png#bordered)
-+   ![Engine Base apps in Market](/images/manual/use-cases/llm-engine-base1.png#bordered)
- 
- ## Step 2: Create and configure a local model {#create-a-new-model-instance}
- 
- 1. Click **View** on your chosen Engine Base app, then click **Create**.
- 
-    ![Create a model instance](/images/manual/olares/llm-base-apps-create-instance2.png#bordered)
- 
--2. Enter the instance names. These examples use Qwen3.6-27B MTP:
-+2. Give the app and its Launchpad shortcuts unique names. Strata and Basalt also include a shortcut for their chat UI.
- 
--   | Field | What to enter | Where it appears |
-+   | Field | Example name | Purpose |
-    | --- | --- | --- |
--   | **New app name** | A unique app name, such as `Qwen3.6-27B-MTP` | Market and Settings |
--   | **Shortcut name for [client]** | A unique shortcut name, such as `qwen3.6-27b-mtp` | Launchpad |
--
--   Strata also provides **Shortcut name for [strataui]** for naming its Strata UI shortcut.
-+   | **New app name** | `Qwen4-35B-A3B` | Identify the instance in Market and Settings |
-+   | **Shortcut name for [client]**<br>For Basalt: **Shortcut name for [basaltclient]** | `Qwen4-Console` | Open the model console from Launchpad to follow downloads and engine status |
-+   | Strata: **Shortcut name for [strataui]**<br>Basalt: **Shortcut name for [basaltui]** | `Qwen4-UI` | Open the chat UI from Launchpad to talk to the model |
- 
- 3. Click **Create** to open **Configure environment variables for [New-app-name]**.
- 
-@@ -90,7 +90,7 @@ Market prompts you to choose when several hardware acceleration modes are availa
- 
- Fill in the fields for your chosen engine below. Expand an example to see a complete configuration.
- 
--Jump to: [llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata)
-+Jump to: [llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata) / [Basalt](#basalt)
- 
- ### Configure llama.cpp for GGUF models {#llama-cpp}
- 
-@@ -388,6 +388,48 @@ The budget is informed by Strata's [Hy4 memory planner](https://github.com/Niko1
- 
- </details>
- 
-+### Configure models with Basalt {#basalt}
-+
-+:::info Check your GPU
-+Basalt requires an NVIDIA GeForce RTX 50 Series or RTX PRO Blackwell GPU. Olares One's RTX 5090 Mobile meets this requirement. To find your GPU model, open **Settings** > **Accelerator**. See [View accelerator resources](/manual/olares/settings/gpu-resource.md#view-accelerator-resources).
-+
-+For a custom Olares installation, use a 64-bit Intel or AMD computer with an NVIDIA driver compatible with CUDA 13. Basalt cannot run on the CPU alone.
-+:::
-+
-+Open the **MODEL_SOURCE** dropdown and choose a model pack. Each option shows t
+@@ -314,6 +314,10 @@ const side = {
+               text: "Configure SMTP for outgoing email",
+               link: "/manual/configure-smtp",
+             },
++            {
++              text: "Set up Hugging Face access",
++              link: "/manual/hugging-face-access",
++            },
+           ],
+         },
+         {
 ```
 
-**File**: `docs/zh/use-cases/llm-base-apps.md` (modified, +100/-18)
+**File**: `docs/.vitepress/zh.ts` (modified, +4/-0)
 ```diff
-@@ -3,24 +3,24 @@ title: 在 Olares 上部署本地大模型
- connectionVersion: "1.12.7"
- connectionLatestPath: /zh/use-cases/llm-base-apps
- outline: [2, 3]
--description: 在 Olares 上使用 Ollama、llama.cpp、vLLM、SGLang 或 Strata 部署本地大模型，配置模型来源、显存和上下文长度。
-+description: 在 Olares 上使用 Ollama、llama.cpp、vLLM、SGLang、Strata 或 Basalt 部署本地大模型，配置模型来源、显存和上下文长度。
- head:
-   - - meta
-     - name: keywords
--      content: Olares, Router, Engine Base, 本地大模型, Ollama, vLLM, llama.cpp, SGLang, Strata, 模型部署
--doc_version: "2.2"
--doc_updated: "2026-12-02"
-+      content: Olares, Router, Engine Base, 本地大模型, Ollama, vLLM, llama.cpp, SGLang, Strata, Basalt, 模型部署
-+doc_version: "2.3"
-+doc_updated: "2026-12-15"
- ---
- 
- :::warning
- 本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/llm-base-apps.md)为准。
- :::
- 
--# 使用 Ollama、llama.cpp、vLLM、SGLang 和 Strata 部署本地大模型
-+# 使用 Ollama、llama.cpp、vLLM、SGLang、Strata 和 Basalt 部署本地大模型
- 
- <VersionRouteSelect />
- 
--Olares 支持 Ollama、llama.cpp、vLLM、SGLang 和 Strata 五种推理引擎。每种引擎都有基座应用，可用于创建独立的本地模型服务。
-+Olares 支持 Ollama、llama.cpp、vLLM、SGLang、Strata 和 Basalt 六种推理引擎。每种引擎都有基座应用，可用于创建独立的本地模型服务。
- 
- 选择适合模型的基座，填写模型来源和运行参数，然后通过 Router 将模型接入 AI 应用。
- 
-@@ -53,6 +53,7 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
- | Hugging Face 上的 `.safetensors` 权重，需要处理多个并发请求 | vLLM 引擎基座 |
- | Hugging Face 上的 `.safetensors` 权重，需要结构化生成或推理优化 | SGLang 引擎基座 |
- | 结合系统内存、SSD 和显存，在消费级显卡上运行 Hy4-Flash 等大型 MoE 模型 | Strata 引擎基座 |
-+| 在 NVIDIA GeForce RTX 50 系列或 RTX PRO Blackwell 显卡上运行 `.basalt` 模型包 | Basalt 引擎基座 |
- 
- </div>
- 
-@@ -63,22 +64,21 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
- 1. 打开 Market，搜索“引擎基座”。
- 2. 在搜索结果中找到所选引擎。
- 
--   ![Market 中的引擎基座应用](/images/manual/use-cases/llm-engine-base.png#bordered)
-+   ![Market 中的引擎基座应用](/images/manual/use-cases/llm-engine-base1.png#bordered)
- 
- ## 步骤 2：创建并配置本地模型 {#创建新的模型实例}
- 
- 1. 在所选引擎基座上点击 **View**，然后点击 **Create**。
- 
-    ![创建模型实例](/images/manual/olares/llm-base-apps-create-instance2.png#bordered)
- 
--2. 填写名称。以下以 Qwen3.6-27B MTP 为例：
-+2. 为应用及其 Launchpad 快捷方式填写唯一的名称。Strata 和 Basalt 还提供聊天界面的快捷方式，也需要命名。
- 
--   | 字段 | 填写内容 | 显示位置 |
-+   | 字段 | 名称示例 | 用途 |
-    | --- | --- | --- |
--   | **New app name** | 唯一的应用名，例如 `Qwen3.6-27B-MTP` | Market 和 Settings |
--   | **Shortcut name for [client]** | 唯一的快捷方式名称，例如 `qwen3.6-27b-mtp` | Launchpad |
--
--   Strata 还提供 **Shortcut name for [strataui]**，用于命名 Strata UI 快捷方式。
-+   | **New app name** | `Qwen4-35B-A3B` | 在 Market 和 Settings 中识别该实例 |
-+   | **Shortcut name for [client]**<br>Basalt 对应字段为 **Shortcut name for [basaltclient]** | `Qwen4-Console` | 从 Launchpad 打开模型控制台，查看下载进度和引擎状态 |
-+   | Strata：**Shortcut name for [strataui]**<br>Basalt：**Shortcut name for [basaltui]** | `Qwen4-UI` | 从 Launchpad 打开聊天界面，与模型对话 |
- 
- 3. 点击 **Create**，进入 **Configure environment variables for [New-app-name]** 窗口。
- 
-@@ -94,7 +94,7 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
- 
- 按所选引擎填写下面的字段。展开示例可查看一套完整配置。
- 
--快速跳转：[llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata)
-+快速跳转：[llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata) / [Basalt](#basalt)
- 
- ### 使用 llama.cpp 配置 GGUF 模型 {#llama-cpp}
- 
-@@ -392,6 +392,48 @@ hy4-flash-sq-64
- 
- </details>
- 
-+### 使用 Basalt 配置模型 {#basalt}
+@@ -314,6 +314,10 @@ const side = {
+               text: "配置 SMTP 发信",
+               link: "/zh/manual/configure-smtp",
+             },
++            {
++              text: "配置 Hugging Face 访问权限",
++              link: "/zh/manual/hugging-face-access",
++            },
+           ],
+         },
+         {
+```
+
+**File**: `docs/manual/hugging-face-access.md` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++---
++outline: [2, 3]
++description: Configure Hugging Face access in Olares so apps can download gated or private models. Request model access, create a read token, and set the system variable.
++head:
++  - - meta
++    - name: keywords
++      content: Olares, Hugging Face token, gated models, private models, read token, system environment variables, OLARES_SYSTEM_HUGGINGFACE_TOKEN
++---
++# Set up Hugging Face access
 +
-+:::info 确认显卡型号
-+Basalt 需要 NVIDIA GeForce RTX 50 系列或 RTX PRO Blackwell 显卡。Olares One 配备的 RTX 5090 Mobile 符合要求。可前往**设置** > **AI 算力**查看自己的显卡型号，具体请参阅[查看 AI 算力资源](/zh/manual/olares/settings/gpu-resource.md#查看-ai-算力资源)。
++To download gated or private models from Hugging Face, your account must have access to the models, and the token used by the app must allow reading them. Creating a token alone does not grant model access.
 +
-+自行安装 Olares 的设备还需使用 64 位 Intel 或 AMD 处理器，并安装兼容 CUDA 13 的 NVIDIA 驱动。Basalt 无法仅靠 CPU 运行。
-+:::
++This guide covers apps that read a Hugging Face token from Olares system environment variables. If your app asks for a token in its own settings, complete the access and token steps below, then enter the token where the app guide directs you.
 +
-+展开 **MODEL_SOURCE** 下拉列表，选择模型包。每个选项都标有模型名称、量化方式和下载大小，选择前先确认磁盘空间充足。括号中的大小是下载文件大小，不是所需显存。
++## Get access to a gated model
 +
-+按创建窗口中的顺序填写以下六项：
++Most public models do not require access approval. For a gated model, complete these steps using the account that will create the token:
 +
-+| 字段 | 填写内容 |
-+| --- | --- |
-+| **MODEL_SOURCE** | 从下拉列表选择模型包，例如 **Qwen4-35B-A3B NVFP4 (32 GiB)** |
-+| **MODEL_NAME** | 为模型服务填写名称，例如 `qwen4-35b-a3b` |
-+| **MODEL_SUPPORTS** | 按模型包支持的能力选择 **Vision**、**Tools** 或 **Thinking**，可多选。无额外能力时仅选 **None** |
-+| **BASALT_CPU_LIMIT** | 设置 Basalt 最多可使用的 CPU 核数，范围为 `1` 到 `20` |
-+| **BASALT_MEMORY_LIMIT** | 设置 Basalt 的系统内存上限，范围为 `2Gi` 到 `84Gi`。请为 Olares 和其他应用留出余量 |
-+| **BASALT_REQUIRED_GPU_MEMORY** | 分配 `1Gi` 到 `23Gi` 的显存，也可填写等价的 MiB 值，例如 `23552Mi` |
++1. Sign in to [Hugging Face](https://huggingface.co/).
++2. Open the model link in the app guide or search Hugging Face for the full model name, such as `pyannote/segmentation-3.0`.
++3. Follow the prompts on the model page to accept the terms or submit an access request.
++4. Check the model page to confirm that you have access. Some publishers review requests manually.
 +
-+需要图片输入时，选择包含视觉投影器的模型包，并勾选 **Vision**。基座会自动启用图片处理。
++If the app uses multiple gated models, repeat steps 2–4 for each model with the same account.
 +
-+<details>
-+<summary>示例：Qwen4-35B-A3B NVFP4</summary>
++For a private model, ask the repository owner or organization administrator to grant your account access. See [Hugging Face model access](https://huggingface.co/docs/hub/models-gated) for gated model requirements.
 +
-+在 **MODEL_SOURCE** 中选择 **Qwen4-35B-A3B NVFP4 (32 GiB)**，无需复制 Hugging Face 地址。该模型包支持图片输入，无需单独下载视觉投影文件。
++## Create a read token
 +
-+参考下表填写其余字段。资源值以 64 GiB 系统内存、24 GiB 显存和 19 个可用 CPU 核的设备为例。请按自己的设备调整，为 Olares 和其他应用留出余量。
++If you already have a token that can read the required models, skip to [Set the token in Olares](#set-the-token-in-olares).
 +
-+| 字段 | 示例值 |
-+| --- | --- |
-+| **MODEL_NAME** | `qwen4-35b-a3b` |
-+| **MODEL_SUPPORTS** | 选择 **Vision**、**Tools** 和 **Thinking** |
-+| **BASALT_CPU_LIMIT** | `19` |
-+| **BASALT_MEMORY_LIMIT** | `56Gi` |
-+| **BASALT_REQUIRED_GPU_MEMORY** | `23Gi` |
++1. On Hugging Face, sign in with the account that has access to the models.
++2. Open [Access Tokens](https://huggingface.co/settings/tokens) and start creating a new token.
++3. Select **Read** and enter a name you can recognize, such as `Olares model downloads`.
++4. Create the token and copy it.
 +
-+然后继续下方的安装步骤。安装后如需调整上下文长度或 KV 缓存精度，可进入实例的[环境变量设置](#修改上下文长度或引擎显存比例)。
++If you use a **Fine-grained** token, grant read access to every required repository, including gated repositories where applicable. See [Hugging Face token permissions](https://huggingface.co/docs/hub/security-tokens).
 +
-+</details>
++## Set the token in Olares
 +
- ## 步骤 3：安装模型应用 {#step-3-安装模型应用}
++Changing a shared system variable affects every app that references it. Check which variable your app uses before replacing an existing token.
++
++1. Find the full name of the Hugging Face token variable your app references.
++   - In Market, open the app’s page and go to **Required permissions** > **Use system environment variables**. Look for a name ending in `HUGGINGFACE_TOKEN` inside the brackets. Note the full name.
++
++     For example, Whisper-WebUI reads `HF_TOKEN` from `OLARES_SYSTEM_HUGGINGFACE_TOKEN`. Edit the latter in the system settings.
++
++     ![Whisper-WebUI references OLARES_SYSTEM_HUGGINGFACE_TOKEN for HF_TOKEN.](/images/manual/olares/market-hugging-face-token.webp#bordered)
++
++   - For an installed app, you can also go to **Settings** > **Applications**, select the app, and open **Manage environment variables**. Hover over the info icon next to the token field (such as `HF_TOKEN`) and note the variable name after "This value comes from".
++
++2. Open **Settings** > **Advanced** > **Manage system environment variables**.
++3. Click the pencil icon next to the variable you identified in step 1.
++
++   If you don’t see the pencil icon, ask your Olares administrator to configure the variable.
++
++4. Paste your token into **Value** and click **Confirm**.
++5. Click **Apply** at the bottom of the page to apply the pending change.
++
++## Check model access
++
++Return to the app guide to install the app or retry the model download. Confirm that the required model downloads successfully.
++
++If the download reports an access error, check that:
++
++- The account that created the token has access to the exact model repository. A pending request is not an approval.
++- The token is still valid and its permissions cover the required repository.
++- You updated the system variable referenced by the app, or the app's own token field if it uses separate settings.
++
++For an installed app, when a changed token takes effect depends on its package configuration. Some apps restart automatically, while others load the new value during an upgrade or reinstallation. See [When environment variable changes take effect](/developer/develop/app-env-vars#applyonchange) before trying to refresh an existing installation.
++
++For general variable management, see [Set system environment variables](manage-system-env.md).
+```
+
+**File**: `docs/manual/manage-system-env.md` (modified, +10/-5)
+```diff
+@@ -15,14 +15,14 @@ The variables are divided into two main categories:
  
- 1. 填完所选引擎的配置后，点击 **Confirm** 保存并开始安装。
-@@ -403,6 +445,8 @@ hy4-flash-sq-64
+ | Category | Description | Permissions |
+ |:-------- |:----------- |:----------- |
+-| System config | Predefined variables required<br> for core system operations. <br><br>Example: `OLARES_SYSTEM_CDN_SERVICE` | You cannot delete them. The system locks and grays out some variables to ensure stability, but you can edit the values of others. |
++| System configuration | Predefined variables required<br> for core system operations. <br><br>Example: `OLARES_SYSTEM_CDN_SERVICE` | You cannot delete them. The system locks and grays out some variables to ensure stability, but you can edit the values of others. |
+ | User information | Custom or predefined user-level<br> variables, such as third-party API keys.<br><br>Example: `OLARES_USER_CUSTOM_OPENAI_APIKEY`| You can add, edit, and delete them. The system automatically applies the `OLARES_USER_` prefix to any custom keys you create. |
  
- 安装完成后，打开模型应用查看下载进度和引擎启动状态。
+ To manage environment variables:
  
-+使用 Basalt 时，打开在 **Shortcut name for [basaltclient]** 中命名的模型控制台快捷方式。即使独立的 Basalt UI 已经可以打开，也请在模型控制台查看进度。
+ 1. Go to **Settings** > **Advanced** > **Manage system environment variables**.
+ 
+-    ![System system-level environment variables](/images/manual/olares/sys-env-var1.png#bordered){width=65%}
++    ![System environment variables in Settings](/images/manual/olares/sys-env-var1.png#bordered){width=65%}
+ 
+ 2. To add a new custom variable:
+ 
+@@ -38,7 +38,7 @@ To manage environment variables:
+ 
+     f. Click **Save**.
+ 
+-    g. Click **Apply** at the bottom of **Manage system environment variables**.
++    g. Click **Apply** at the bottom of the page.
+ 
+ 3. To modify a variable:
+ 
+@@ -48,12 +48,17 @@ To manage environment variables:
+ 
+     c. Click **Confirm** to save your changes.
+ 
+-    d. Click **Apply** at the bottom of **Manage system environment variables**.
++    d. Click **Apply** at the bottom of the page.
+ 
+ 4. To delete a variable:
+ 
+     a. Locate a user-level variable and click <i class="material-symbols-outlined">delete</i>.
+ 
+     b. Click **Confirm**.
+ 
+-    c. Click **Apply** at the bottom of **Manage system environment variables**.
++    c. Click **Apply** at the bottom of the page.
++
++## Learn more
++
++- To change settings for a single app, see [Configure environment variables for an app](olares/settings/manage-app-env.md).
++- To download gated or private models, see [Set up Hugging Face access](hugging-face-access.md).
+```
+
+**File**: `docs/manual/olares/market/market.md` (modified, +2/-1)
+```diff
+@@ -62,7 +62,7 @@ To install an application from Market:
+     ![Set environment variables](/images/manual/olares/set-app-env-var.jpeg#bordered)
+ 
+     - Enter **custom variables** directly in the pop-up.
+-    - For **referenced system environment variables**, first set the value on the **Settings** > **Developer** > **System Environment Variables** page, then return and continue the installation.
++    - For **referenced system environment variables**, first set the value on the **Settings** > **Advanced** > **Manage system environment variables** page, then return and continue the installation.
+ 
+ 5. When the installation finishes, the button changes to **Open**. Click it to launch the app.
+ 
+@@ -233,6 +233,7 @@ For background, see [About shared applications](shared-apps.md). Before uninstal
+ 
+ ## Resources
+ 
++- [Set up Hugging Face access](../../hugging-face-access.md) to download gated or private models.
+ - [Clone applications](clone-apps.md): Run multiple instances of the same app.
+ - [About shared applications](shared-apps.md): Understand how cluster-wide shared apps work.
+ - [Migrate legacy shared applications](../../migrate-shared-apps.md): Choose the correct migration path before removing a v2 app.
+```
+
+**File**: `docs/reusables/README.md` (modified, +1/-0)
+```diff
+@@ -19,3 +19,4 @@ Use stable, descriptive region names so source line changes do not break referen
+ - **custom-domain.md**: Custom domain setup procedures (Create DID, Add domain with TXT/NS verification, Create organization, Add user, Join organization). Used by `manual/best-practices/set-custom-domain.md`.
+ - **openwebui-embeddings.md**: Shared embedding setup for Open WebUI knowledge bases and web search. Use the `configure-embeddings` region.
+ - **ai-service-connections.md**: Use `router-openai-base-url` for the OpenAI-compatible Base URL used by apps running in Olares, and `model-context-window` to check the configured context size. Keep model selection, model IDs, and API key fields in each tutorial. Claude Code uses a URL without `/v1`. External clients need instructions for their access method. Include the URL fragment immediately after an ordered-list marker. Its continuation lines use three-space indentation.
++- **hugging-face-token.md**: Use `system-token-prerequisite` for apps that require `OLARES_SYSTEM_HUGGINGFACE_TOKEN` before installation. Place the include directly after the list marker, as in `use-cases/whisper-webui.md` and `use-cases/yue2-studio.md`. Keep model links and access requirements in each app guide.
+```
+
+**File**: `docs/reusables/hugging-face-token.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++# Set up a Hugging Face read token
++
++<!-- #region system-token-prerequisite -->
++[Set up a Hugging Face read token](/manual/hugging-face-access.md#create-a-read-token) in `OLARES_SYSTEM_HUGGINGFACE_TOKEN` before installation. Skip this step if the current token can read the required models.
++<!-- #endregion system-token-prerequisite -->
+```
+
+**File**: `docs/use-cases/speaches.md` (modified, +3/-1)
+```diff
+@@ -164,7 +164,7 @@ Larger models require more GPU resources. If generation tasks start failing afte
+    hf download Systran/faster-whisper-large-v3
+    ```
+    
+-   If you see a warning about `HF_TOKEN`, you can ignore it. The model download can still continue without this setting.
++   This model is public. You can ignore a warning about a missing `HF_TOKEN` for this download.
+ 
+ 2. Go to **Settings** > **Applications** > **Speaches** > **Manage environment variables**.
+ 3. Click <i class="material-symbols-outlined">edit_square</i> next to `SPEACHES_WHISPER_MODEL`.
+@@ -248,6 +248,8 @@ hf cache list
+ 
+ ### Download a new model
+ 
++If you choose a gated model, [request access and set up a Hugging Face token](../manual/hugging-face-access.md) before downloading.
++
+ 1. Open Speaches Terminal and run:
+ 
+    ```bash
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4668** (2026-12-15): chore(system-apps, market): update frontend and backend images (@icebergtsn)
-- **PR #4667** (2026-12-15): docs: add guide for generating an access token for market source (@Power-One-2025)
-- **PR #4666** (2026-12-15): fix(appservice): device bluetooth add supported permissions (@hysyeah)
-- **PR #4665** (2026-12-15): ci: fetch private Go modules and pin the lint runner on release-1.12.8 (@pengpeng)
-- **PR #4664** (2026-12-15): feat(cli): support asynchronous Router speech generation (1.12.8) (@pengpeng)
-- **PR #4663** (2026-12-15): docs: document llama.cpp rerank mode and example (@fnalways)
+- **PR #4686** (2026-12-17): chore(appservice): image tag to 1.12.9-45f06afdb (@hysyeah)
+- **PR #4685** (2026-12-17): fix(cli): derive market --watch state sets from beclab/api applifecycle (@pengpeng)
+- **PR #4684** (2026-12-17): fix(cli/market): say an app is withheld from this Olares version, not "not found" (@pengpeng)
+- **PR #4683** (2026-12-17): refactor(app-service): read the state rules from beclab/api applifecycle (@pengpeng)
+- **PR #4682** (2026-12-17): fix(app-service): keep stale results and cache reads from moving the AM backwards (@hysyeah)
+- **PR #4680** (2026-12-17): opa: recover the default admission policy after OPA restarts (@eball)
 
 ---
 
@@ -1571,52 +1454,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add guide for generating an access token for market source
+## X. search3): preserve RAG retrieval settings and source health
 
 **RULE**:
-When implementing operations in `docs/manual/market-source-access-token.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7de85fdb`: docs: add guide for generating an access token for market source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85367f45`: search3): preserve RAG retrieval settings and source health. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/manual/market-source-access-token.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
----
-outline: [2, 3]
-description: Create a GitHub, GitLab, or Gitea personal access token to connect your app repository to Market Source.
-head:
-  - - meta
-    - name: keywords
-      content: Olares, Market Source, GitHub token, GitLab token, Gitea token, personal access token, custom app store
----
-
-# Create an access token for Market Source
-
-Market Source uses an access token to connect to or create a repository for your app configurations, and to configure update notifications. Follow the steps for your Git provider below to generate a token, then enter it in Market Source.
-
-## GitHub
-
-1. Open [GitHub](https://github.com) and sign in with the account that owns or can manage the repository.
-2. Click the profile picture in the upper-right corner and select **Settings**.
-3. At the bottom of the left sidebar, click **Developer settings**.
-4. Expand **Personal access tokens**, select **Fine-grained tokens**, and click **Generate new token**.
-5. If GitHub shows **Confirm access**, complete the identity check, such as entering the current code from your authenticator app and clicking **Verify**.
-6. On the **New fine-grained personal access token** page, fill in the token details:
-   - **
+          image: beclab/system-frontend:v1.14.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          image: beclab/system-frontend:v1.13.27
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7de85fdb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85367f45` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

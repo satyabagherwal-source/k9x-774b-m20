@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T01:20:10.015Z",
-  "total_cycles_completed": 18719,
-  "total_learnings_persisted": 18719,
-  "total_rules_promoted": 15913,
+  "last_updated": "2026-12-18T01:35:06.508Z",
+  "total_cycles_completed": 18722,
+  "total_learnings_persisted": 18722,
+  "total_rules_promoted": 15915,
   "history": [
-    {
-      "timestamp": "2026-12-17T08:47:03.489Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T08:51:22.357Z",
-      "repository": "crate-ci/typos",
-      "learningId": "learn-github-crate-ci-typos",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T09:15:33.408Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T09:15:34.571Z",
       "repository": "Sandflow/dust-research-v1-9b",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T01:20:10.015Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:34:48.190Z",
+      "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
+      "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:35:00.708Z",
+      "repository": "beclab/Olares",
+      "learningId": "learn-github-beclab-olares",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:35:06.508Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

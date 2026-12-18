@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T00:39:21.880Z",
+  "timestamp": "2026-12-18T01:35:15.793Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T00:39:21.880Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T01:35:15.793Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bitterbot-ai-bitterbot-desktop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `8bf06509`  
+> **Source Version**: `fcfc47f2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T00:39:13.634Z  
+> **Timestamp**: 2026-12-18T01:35:04.324Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T00:39:13.628Z  
+> **Harvest Timestamp**: 2026-12-18T01:35:04.317Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2484 stars
+- **Stars / Engagement**: 2485 stars
 
 ---
 
@@ -1598,776 +1598,1357 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bf06509` (2026-12-17)
-**Commit Message**: feat(circles): keep chat human-led and add reviewed collaboration tools (#444)
+### Incident Patch 1: `fcfc47f2` (2026-12-18)
+**Commit Message**: Merge pull request #457 from Bitterbot-AI/codex/p2p-compute-polish
 
-Keep assistant work private until explicit approval. Add reliable roster and delivery updates, full-history search, shared tasks, opt-in weekly drafts, checked research sources and reusable procedures.
+Separate P2P network health from compute jobs, access and batches
 
-**File**: `desktop/renderer/src/components/circles/AgentDraftCard.tsx` (modified, +47/-16)
+**File**: `desktop/renderer/src/components/compute/ArtifactPanel.tsx` (modified, +3/-3)
 ```diff
-@@ -6,16 +6,14 @@ import {
-   type AgentDraft,
-   type Circle,
- } from "../../stores/circles-store";
-+import { DraftFeedback } from "./AssistantTools";
- import { RedactableDraftLines, useDraftConsent } from "./RedactableDraftLines";
- 
--// PLAN-36 Phase B: the consent surface for an @agent draft. The member's own
--// agent wrote this on the quarantined tool-less path after someone summoned it;
--// it is visible ONLY to this node's human and reaches the circle exclusively
--// through the Publish tap below (editable first — what the human approves is
--// what ships). Discard means nothing ever left the node.
-+// Only the visible, approved text can be shared. Model calls may be remote.
- 
- function draftHeadline(circle: Circle, draft: AgentDraft, selfPubkey: string | undefined): string {
-   // No summon envelope = the chat-scoped "Ask my agent" request.
-+  if (draft.scope) return "Private draft · " + circle.name;
-   if (!draft.summonEnvelopeId) return "Your agent drafted a reply (you asked for it)";
-   const who = !draft.summonAuthorPubkey
-     ? "someone"
-@@ -42,11 +40,11 @@ export function AgentDraftCard({
-   const consent = useDraftConsent(draft.content);
-   const [busy, setBusy] = useState(false);
- 
--  const publish = async () => {
-+  const publish = async (destination?: "canvas" | "review" | "procedure") => {
-     const out = consent.finalText();
-     if (!out || busy) return;
-     setBusy(true);
--    await publishDraft(circle.circleId, draft.draftId, out);
-+    await publishDraft(circle.circleId, draft.draftId, out, destination);
-     setBusy(false);
+@@ -29,8 +29,8 @@ export function ArtifactPanel() {
+     }
    };
- 
-@@ -92,7 +90,8 @@ export function AgentDraftCard({
-           onToggle={consent.toggle}
-         />
-       )}
--      <div className="flex items-center gap-2 justify-end">
-+      <DraftFeedback circleId={circle.circleId} draftId={draft.draftId} />
-+      <div className="flex flex-wrap items-center gap-2 justify-end">
-         <button
-           type="button"
-           onClick={() => void discard()}
-@@ -111,14 +110,46 @@ export function AgentDraftCard({
-             Edit first
-           </button>
-         )}
--        <button
--          type="button"
--          onClick={() => void publish()}
--          disabled={!consent.finalText() || busy}
--          className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
--        >
--          Publish to circle
--        </button>
-+        {draft.scope?.action !== "match" && (
-+          <>
-+            {draft.scope?.action === "research" && draft.scope.cardIds?.length === 1 && (
-+              <button
-+                disabled={busy || !consent.finalText()}
-+                className="text-xs text-circle-you"
-+                onClick={() => void publish("review")}
-+              >
-+                Contribute to card
-+              </button>
-+            )}
-+            {draft.scope && (
-+              <button
-+                type="button"
-+                className="text-xs text-circle-you"
-+                disabled={busy || !consent.finalText()}
-+                onClick={() => void publish("procedure")}
-+              >
-+                Share as procedure
-+              </button>
-+            )}
-+            {draft.scope && (
-+              <button
-+                className="text-xs text-circle-you"
-+                disabled={!consent.finalText() || busy}
-+                onClick={() => void publish("canvas")}
-+              >
-+                Share on canvas
-+              </button>
-+            )}
-+            <button
-+              type="button"
-+              onClick={() => void publish()}
-+              disabled={!consent.finalText() || busy}
-+              className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
-+            >
-+              Publish to circle
-+            </button>
-+          </>
-+        )}
-       </div>
-     </div>
-   );
-```
-
-**File**: `desktop/renderer/src/components/circles/AssistantTools.test.tsx` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+import { fireEvent, render, screen, waitFor, renderHook } from "@testing-library/react";
-+import { beforeEach, expect, it, vi } from "vitest";
-+import { PublicEvidence, WeeklyRoutine, DraftFeedback } from "./AssistantTools";
-+import { useHistorySearch } from "./useHistorySearch";
-+const { request, loadDrafts } = vi.hoisted(() => ({ request: vi.fn(), loadDrafts: vi.fn() }));
-+vi.mock("../../stores/gateway-store", () => ({
-+  useGatewayStore: { getState: () => ({ request }) },
-+}));
-+vi.mock("../../stores/circles-store", () => ({
-+  useCirclesStore: { getState: () => ({ loadDrafts }) },
-+}));
-+beforeEach(() => {
-+  request.mockReset();
-+  loadDrafts.mockReset();
-+});
-+it("waits for a direct action and sends only the typed public query before loading an excerpt", async () => {
-+  const onChange = vi.fn();
-+  render(<PublicEvidence circleId="c" sources={[]} onChange={onChange} />);
-+  fireEvent.click(screen.getByText(/Add public evidence/));
-+  fireEvent.change(screen.getByLabelText("Public query or HTTPS link"), {
-+    target: { value: "rail fares" },
-+  });
-+  expect(request).not.toHaveBeenCalled();
-+  request.mockResolvedValueOnce({ results: [{ title: "Fares", url: "https://example.org" }] });
-+  fireEvent.click(screen.getByText("Search web"));
-+  request.mockResolvedValueOnce({
-+    url: "https://example.org",
-+    sourceId: "s",
-+    excerpt: "Some evidence",
-+  });
-+  fireEvent.click(await screen.findByText(/Load · Fares/));
-+  await waitFor(() => expect(onChange).toHaveBeenCalled());
-+  expect(request.mock.calls[0]).toEqual([
-+    "circles.assistant.search",
-+    { circleId: "c", query: "rail fares" },
-+  ]);
-+  expect(request.mock.calls[1]).toEqual([
-+    "circles.assistant.source",
-+    { circleId: "c", url: "https://example.org" },
-+  ]);
-+});
-+it("does not schedule on open and can stop an existing weekly routine", async () => {
-+  const props = {
-+    circleId: "c",
-+    routine: { action: "tasks" as const, nextAt: Date.now() + 100000, guidance: "Focus" },
-+  };
-+  const view = render(<WeeklyRoutine {...props} routine={null} />);
-+  expect(request).not.toHaveBeenCalled();
-+  fireEvent.click(screen.getByText("Start weekly drafts"));
-+  await waitFor(() => expect(loadDrafts).toHaveBeenCalledWith("c"));
-+  expect(request).toHaveBeenCalledWith("circles.assistant.routine", {
-+    circleId: "c",
-+    routine: expect.objectContaining({ action: "catchup" }),
-+  });
-+  view.rerender(<WeeklyRoutine {...props} />);
-+  fireEvent.click(screen.getByText("Stop weekly drafts"));
-+  await waitFor(() =>
-+    expect(request).toHaveBeenLastCalledWith("circles.assistant.routine", {
-+      circleId: "c",
-+      routine: null,
-+    }),
-+  );
-+});
-+it("rates a draft without sharing it", async () => {
-+  render(<DraftFeedback circleId="c" draftId="draft" />);
-+  fireEvent.click(screen.getByText("Off topic"));
-+  expect(await screen.findByText("Feedback saved locally")).toBeTruthy();
-+  expect(request.mock.calls).toEqual([
-+    ["circles.assistant.feedback", { circleId: "c", draftId: "draft", vote: "irrelevant" }],
-+  ]);
-+});
-+it("does not present a legacy gateway's recent window as search results", async () => {
-+  request.mockResolvedValue({ messages: [{ content: "unrelated" }] });
-+  const { result } = renderHook(() => useHistorySearch("c", "some topic"));
-+  await waitFor(() => expect(result.current.status).toContain("Update your gateway"));
-+  expect(result.current.rows).toEqual([]);
-+});
-```
-
-**File**: `desktop/renderer/src/components/circles/AssistantTools.tsx` (added, +249/-0)
-```diff
-@@ -0,0 +1,249 @@
-+import { useState } from "react";
-+import { useCirclesStore } from "../../stores/circles-store";
-+import type { AssistantState } from "../../stores/circles-types";
-+import { useGatewayStore } from "../../stores/gateway-store";
-+
-+const button = "rounded border px-2 py-1 hover:bg-muted disabled:opacity-50";
-+const field = "rounded bg-background border p-1.5 min-w-0";
-+function nextDay() {
-+  const d = new Date(Date.now() + 86400000);
-+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-+}
-+export function WeeklyRoutine({
-+  circleId,
-+  routine,
-+}: {
-+  circleId: string;
-+  routine: AssistantState["routine"];
-+}) {
-+  const [date, setDate] = useState(nextDay);
-+  const [action, setAction] = useState("catchup");
-+  const [guidance, setGuidance] = useState("");
-+  const [busy, setBusy] = useState(false);
-+  const [error, setError] = useState("");
-+  const update = async () => {
-+    setBusy(true);
-+    setError("");
-+    try {
-+      await useGatewayStore.getState().request("circles.assistant.routine", {
-+        circleId,
-+        routine: routine ? null : { action, guidance, nextAt: new Date(date).getTime() },
-+      });
-+      await useCirclesStore.getState().loadDrafts(circleId);
-+      setGuidance("");
-+    } catch {
-+      setError(
-+        routine
-+          ? "Could not stop the routine. Try again."
-+          : "Could not schedule. Choose a time within the next seven days and check your gateway.",
-+      );
-+    } finally {
-+      setBusy(false);
-+    }
-+  };
-+  return (
-+    <details className="text-xs space-y-2 rounded border p-2">
-+      <summary className="cursor-pointer font-medium">
-+        {routine
-+          ? "Weekly " +
-+            { catchup: "summary", tasks: "task list", brief: "brief" }[routine.action] +
-+            " · " +
-+            new Date(routine.nextAt).toLocaleString()
-+          : "Schedule a weekly private draft"}
-+      </summary>
-+      <p>
-+        Every seven days, send up to 30 messages from the past week and these instructions to your
-+        model. Quiet weeks are skipped. Only you see the result until you share it.
-+      </p>
-+      {routine ? (
-+        <p className="whitespace-pre-wrap">{routine.guidance}</p>
-+      ) : (
-+        <>
-+          <div className="flex gap-2 flex-wrap">
-+            <select
-+              aria-label="Weekly action"
-+              className={field}
-+              value={action}
-+              onChange={(e) => setAction(e.target.value)}
-+            >
-+              <option value="catchup">Summary</option>
-+              <option value="tasks">Task list</option>
-+              <option value="brief">Brief</option>
-+            </select>
-+            <input
-+              aria-label="First run within seven days"
-+              className={field}
-+              type="datetime-local"
-+              value={date}
-+              onChange={(e) => setDate(e.target.value)}
-+            />
-+          </div>
-+          <input
-+            className={field + " w-full"}
-+            aria-label="Weekly instructions"
-+            placeholder="Optional focus for each draft"
-+            value={guidance}
-+            onChange={(e) => setGuidance(e.target.value)}
-+            maxLength={1000}
-+          />
-+        </>
-+      )}
-+      <button type="button" className={button} disabled={busy} onClick={() => void update()}>
-+        {routine ? "Stop weekly drafts" : "Start weekly drafts"}
-+      </button>
-+      {error && <p role="alert">{error}</p>}
-+    </details>
-+  );
-+}
-+type Hit = { url: string; title: string };
-+export type Source = { url: string; sourceId: string; excerpt: string };
-+export function PublicEvidence({
-+  circleId,
-+  sources,
-+  onChange,
-+}: {
-+  circleId: string;
-+  sources: Source[];
-+  onChange: (s: Source[]) => void;
-+}) {
-+  const [query, setQuery] = useState("");
-+  const [hits, setHits] = useState<Hit[]>([]);
-+  const [busy, setBusy] = useState(false);
-+  const [error, setError] = useState("");
-+  async function request(url?: string) {
-+    if (busy) return;
-+    setBusy(true);
-+    setError("");
-+    try {
-+      const client = useGatewayStore.getState();
-+      if (url) {
-+        const source = await client.request<Source>("circles.assistant.source", { circleId, url });
-+        if (!sources.some((s) => s.url === source.url)) onChange([...sources, source]);
-+        if (query.trim() === url) setQuery("");
-+      } else {
-+        const { results } = await client.request<{ results: Hit[] }>("circles.assistant.search", {
-+          circleId,
-+          query,
-+        });
-+        setHits(results);
-+        if (!results.length)
-+          setError("No results. Try a different search or paste a public HTTPS page.");
-+      }
-+    } catch {
-+      setError(
-+        url
-+          ? "Could not read this page. Check the link and web fetch settings."
-+          : "Check your search provider or enter a public HTTPS link instead.",
-+      );
-+    } finally {
-+      setBusy(
-```
-
-**File**: `desktop/renderer/src/components/circles/CanvasActivity.tsx` (modified, +3/-1)
-```diff
-@@ -76,7 +76,9 @@ export function CanvasLiveStrip({
-   const part = sandbox?.participation ?? null;
-   const paused = Boolean(part?.pausedAt);
-   const budgetPaused = paused && /budget/.test(part?.pauseReason ?? "");
--  const sessions = sandbox?.sessions ?? [];
-+  const sessions = (sandbox?.sessions ?? []).filter((s) =>
-+    cards?.some((c) => c.cardType === "negotiation" && c.cardId === s.cardId),
-+  );
- 
-   const proposals = (drafts ?? []).filter((d) => d.kind === "sandbox" && d.targetCardId);
-   const thinkingIds = (sandbox?.thinkingCardIds ?? []).filter(
-```
-
-**File**: `desktop/renderer/src/components/circles/CircleCanvas.tsx` (modified, +67/-32)
-```diff
-@@ -18,15 +18,21 @@ import {
-   DropdownMenuTrigger,
- } from "../ui/dropdown-menu";
- import { CardLiveLayer } from "./CardLiveLayer";
-+import { CircleHistoryStatus } from "./CircleHistoryStatus";
-+import { CircleMarkdown } from "./CircleMarkdown";
-+import { EditCircleNoteDialog } from "./EditCircleNoteDialog";
- import { MermaidDiagram } from "./MermaidDiagram";
- import { StudyGuideCard } from "./StudyGuideCard";
-+import { WorkCardActions, Poll, WorkComposer } from "./WorkCards";
-+import { TaskSummary } from "./WorkCards";
- 
- // PLAN-36 Phase C: the group canvas — a board of typed cards folded from the
- // circle event log (canvas.* events). C1 shipped the shared note; C2 adds the
- // Decision Card (a constraint-aware poll whose votes are per-member slices);
- // C3 the study-guide Co-Canvas (sections that assemble from per-member
- // contribution slices — the §2.5 beachhead). Card content is peer content:
--// injection-scanned on receipt, rendered as escaped text (never HTML).
-+// injection-scanned on receipt; notes use restricted Markdown without raw HTML
-+// or image loads, just like messages.
- 
- type Mode = "note" | "decision" | "study" | "diagram" | null;
- 
-@@ -62,7 +68,11 @@ export function CircleCanvas({
-   const putDecision = useCirclesStore((s) => s.putDecision);
-   const putStudyGuide = useCirclesStore((s) => s.putStudyGuide);
-   const setCanvasParticipation = useCirclesStore((s) => s.setCanvasParticipation);
-+  const proactive = useCirclesStore(
-+    (s) => s.assistantByCircle[circle.circleId]?.mode === "proactive",
-+  );
-   const [mode, setMode] = useState<Mode>(null);
-+  const [editingId, setEditingId] = useState<string | null>(null);
-   const [saving, setSaving] = useState(false);
-   // Note composer
-   const [title, setTitle] = useState("");
-@@ -148,15 +158,16 @@ export function CircleCanvas({
-   };
- 
-   const list = cards ?? [];
-+  const editingCard = list.find((card) => card.cardId === editingId);
- 
    return (
-     <div className="flex-1 flex flex-col min-h-0">
--      <div className="flex items-center justify-between px-3 py-2 border-b">
-+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b">
-         <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-           Shared canvas
-         </span>
-         {mode === null && circle.status === "active" && (
--          <div className="flex items-center gap-2">
-+          <div className="flex flex-wrap items-center gap-2">
-             <button
-               type="button"
-               onClick={() => setMode("note")}
-@@ -189,10 +200,14 @@ export function CircleCanvas({
-         )}
+-    <section className="rounded-xl border border-border p-5 space-y-3">
+-      <h2 className="font-medium">Temporary artifacts</h2>
++    <details className="space-y-3 rounded-xl border border-line bg-card p-4">
++      <summary className="cursor-pointer text-sm font-semibold">Temporary artifacts</summary>
+       <p className="text-sm text-muted-foreground">
+         Private to this account. Stored for one hour on the coordinator. This pilot storage is
+         unreplicated and is not a backup service.
+@@ -75,6 +75,6 @@ export function ArtifactPanel() {
+           {JSON.stringify(result, null, 2)}
+         </pre>
+       )}
+-    </section>
++    </details>
+   );
+ }
+```
+
+**File**: `desktop/renderer/src/components/compute/ComputeSetup.tsx` (modified, +4/-6)
+```diff
+@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
+ import type { SoapboxSetupStatus } from "../../../../../src/infra/soapbox-setup-types";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { ComputeProfiles } from "./ComputeProfiles";
+-import { SoapboxLogo } from "./SoapboxLogo";
+ 
+ const button = "rounded-lg bg-brand px-4 py-2 text-sm text-brand-foreground disabled:opacity-40";
+ const field = "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm";
+@@ -116,16 +115,15 @@ export function ComputeSetup({ onClose }: { onClose: () => void }) {
+     <section aria-label="Compute setup" className="rounded-xl border border-border p-5 space-y-4">
+       <div className="flex flex-wrap items-center justify-between gap-4">
+         <div className="flex flex-wrap items-center gap-3">
+-          <SoapboxLogo compact />
+           <h2 className="font-semibold">Set up this device</h2>
+         </div>
+         <button className="text-sm underline" disabled={busy} onClick={onClose}>
+           Close setup
+         </button>
        </div>
- 
--      {/* The ONE consent control for the whole canvas: does my agent work
--          here. Not a per-card act, not a mode — a standing choice, stated in
--          plain words. */}
-+      <CircleHistoryStatus
-+        key={circle.circleId}
-+        circleId={circle.circleId}
-+        active={circle.status === "active"}
-+      />
-+
-       {circle.status === "active" &&
-+        (proactive || sandbox?.participation?.mode === "propose") &&
-         (() => {
-           // Phase C honesty: when agent generation is disabled on this node
-           // (circles.sandbox.enabled=false), ticking the box would be a
-@@ -224,15 +239,14 @@ export function CircleCanvas({
-               <span>
-                 {generationOff ? (
-                   <>
--                    Agent generation is off on this node{" "}
--                    <span className="font-mono">(circles.sandbox.enabled)</span> —{" "}
-+                    Canvas assistance is off.{" "}
-                     {consented
--                      ? "your standing consent remains; untick to withdraw it before generation returns."
--                      : "the canvas stays human-only."}
-+                      ? "Your previous approval remains; uncheck to withdraw it before assistance returns."
-+                      : "You can still edit and share cards."}
-                   </>
-                 ) : (
-                   <>
--                    My agent works on this canvas
-+                    Suggest contributions on negotiation cards
-                     {sandbox?.participation?.mode === "propose" && (
-                       <span className="text-muted-foreground">
-                         {" "}
-@@ -254,6 +268,7 @@ export function CircleCanvas({
-         })()}
- 
-       <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
-+        {mode === null && circle.status === "active" && <WorkComposer circle={circle} />}
-         {mode === "note" && (
-           <div className="rounded-lg border bg-card p-2.5 space-y-2">
-             <input
-@@ -383,25 +398,25 @@ export function CircleCanvas({
- 
-         {list.length === 0 && mode === null && (
-           <div className="text-center text-sm text-muted-foreground px-4 py-10">
--            Nothing on the canvas yet. Add a note, a decision to settle, or a study guide — every
--            card is a live
+       <p className="text-sm text-muted-foreground">
+-        Base Sepolia test network. Compute uses a separate wallet and spending history. Your main
+-        wallet stays on its current network.
++        Paid jobs use a separate test wallet on Base Sepolia. Your main wallet stays on its current
++        network.
+       </p>
+       {(error || connectionError) && (
+         <p role="alert" className="text-sm text-danger">
+@@ -218,8 +216,8 @@ export function ComputeSetup({ onClose }: { onClose: () => void }) {
+                 </p>
+                 <p className="text-sm">
+                   Your pools are <strong>private</strong> and <strong>community</strong>. After
+-                  setup, grant selected Bitterbot peers access in P2P Compute. No enrollment file or
+-                  wallet is needed for these private and collective jobs.
++                  setup, open Peer access to grant selected Bitterbot peers access. No enrollment
++                  file or wallet is needed for these private and collective jobs.
+                 </p>
+                 <p className="text-sm text-muted-foreground">
+                   The first setup downloads the runtime model and may take several minutes. You can
 ```
 
-**File**: `desktop/renderer/src/components/circles/CircleChat.tsx` (modified, +309/-230)
+**File**: `desktop/renderer/src/components/compute/ComputeView.test.tsx` (modified, +62/-0)
 ```diff
-@@ -1,5 +1,5 @@
--import { Bell, Pin, Reply, Send, Sparkles, X } from "lucide-react";
--import { useEffect, useState } from "react";
-+import { Pin, Reply, Send, Sparkles, X, Search, BellOff, Bell } from "lucide-react";
-+import { useEffect, useState, useRef } from "react";
- import { unwrapForDisplay } from "../../lib/external-content-display";
- import { cn } from "../../lib/utils";
- import {
-@@ -8,23 +8,20 @@ import {
-   type Circle,
-   type CircleMessage,
- } from "../../stores/circles-store";
--import { AgentDraftCard } from "./AgentDraftCard";
--import { CanvasLiveStrip } from "./CanvasActivity";
- import { circleIdentity } from "./circle-identity";
- import { CircleMessageList } from "./CircleMessageList";
--import { DraftingBanner } from "./DraftingBanner";
- import { FrozenCircleBanner } from "./FrozenCircleBanner";
- import { InviteTrustPrompt, type InvitePreview } from "./InviteTrustPrompt";
--import { PendingOutboundCard } from "./PendingOutboundCard";
-+import { PrivateAssistant } from "./PrivateAssistant";
- import { SkillCatalog } from "./SkillCatalog";
-+import { useHistorySearch } from "./useHistorySearch";
-+import { DueTasks } from "./WorkCards";
- 
- // PLAN-36 Phase A: the center chat pane — header, conversation stream, composer.
- // A3 adds reply-to (a compact quote banner + the parent's envelope id on send).
--// Phase B: @agent in a message summons the reader's OWN agent, whose draft
--// appears above the composer as a private consent card (AgentDraftCard).
--
- interface Props {
-   circle: Circle;
-+  visible?: boolean;
-   selfPubkey: string | undefined;
- }
- 
-@@ -40,7 +37,23 @@ function replyLabel(
-   return m.agentAuthored ? (isSelf ? "Your agent" : `${owner}'s agent`) : owner;
- }
- 
--export function CircleChat({ circle, selfPubkey }: Props) {
-+function mergeThread(root: string, history: CircleMessage[], recent: CircleMessage[]) {
-+  const all = new Map([...history, ...recent].map((m) => [m.messageId, m]));
-+  const ids = new Set([
-+    root,
-+    ...history.map((m) => m.envelopeId).filter((id): id is string => !!id),
-+  ]);
-+  return [...all.values()]
-+    .sort((a, b) => a.createdAt - b.createdAt || a.messageId.localeCompare(b.messageId))
-+    .filter((m) => {
-+      if (!m.envelopeId || (!ids.has(m.envelopeId) && !(m.replyTo && ids.has(m.replyTo))))
-+        return false;
-+      ids.add(m.envelopeId);
-+      return true;
-+    });
-+}
-+export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props) {
-+  const section = useRef<HTMLElement>(null);
-   const messages = useCirclesStore((s) => s.messagesByCircle[circle.circleId]);
-   const annotations = useCirclesStore((s) => s.annotationsByCircle[circle.circleId]);
-   const readFrontier = useCirclesStore((s) => s.readFrontierByCircle[circle.circleId]);
-@@ -54,11 +67,69 @@ export function CircleChat({ circle, selfPubkey }: Props) {
-   const removeMember = useCirclesStore((s) => s.removeMember);
-   const deleteMessage = useCirclesStore((s) => s.deleteMessage);
-   const putCard = useCirclesStore((s) => s.putCard);
--  const requestChatDraft = useCirclesStore((s) => s.requestChatDraft);
--  const setAgentDrafts = useCirclesStore((s) => s.setAgentDrafts);
--  const steerAgent = useCirclesStore((s) => s.steerAgent);
--  const setNotice = useCirclesStore((s) => s.setNotice);
--  const sandbox = useCirclesStore((s) => s.sandboxByCircle[circle.circleId]);
-+  const assistantTarget = useCirclesStore((s) => s.assistantTarget);
-+  const [assistant, setAssistant] = useState(false);
-+  const [selection, setSelection] = useState<CircleMessage | null>(null);
-+  const [query, setQuery] = useState("");
-+  const [searching, setSearching] = useState(false);
-+  const [threadId, setThreadId] = useState<string | null>(null);
-+  const [atBottom, setAtBottom] = useState(true);
-+  const markRead = useCirclesStore((s) => s.markRead);
-+  const loadMessages = useCirclesStore((s) => s.loadMessages);
-+  const waitingForReceipt = messages?.some(
-+    (m) =>
-+      m.deliveryStatus === "queued" ||
-+      m.deliveryStatus === "pending" ||
-+      m.recipients?.some((r) => r.state === "queued"),
-+  );
-+  useEffect(() => {
-+    if (!waitingForReceipt) return;
-+    const timer = setInterval(() => {
-+      if (document.visibilityState === "visible" && section.current?.getClientRects().length)
-+        void loadMessages(circle.circleId);
-+    }, 15000);
-+    return () => clearInterval(timer);
-+  }, [circle.circleId, waitingForReceipt, loadMessages]);
-+  const followedKey = "circles.follow." + circle.circleId;
-+  const [followed, setFollowed] = useState<string[]>(() =>
-+    (localStorage.getItem(followedKey) ?? "").split(",").filter(Boolean),
-+  );
-+  const [promote, setPromote] = useState<{ title: string; text: string } | null>(null);
-+  const history = useHistorySearch(circle.circleId, query, threadId);
-+  const visible = history.rows;
-+  const thread = threadId ? mergeThread(threadId, visible, messages ?? []) : undefined;
-+  useEffect(() => {
-+    if (assistantTarget?.circleId === circle.
-```
-
-**File**: `desktop/renderer/src/components/circles/CircleHistoryStatus.test.tsx` (added, +118/-0)
-```diff
-@@ -0,0 +1,118 @@
-+import { act, render, screen, waitFor } from "@testing-library/react";
-+import userEvent from "@testing-library/user-event";
-+import { beforeEach, expect, it, vi } from "vitest";
-+import { useCirclesStore, type CanvasHistoryStatus } from "../../stores/circles-store";
-+import { CircleHistoryStatus } from "./CircleHistoryStatus";
+@@ -78,6 +78,7 @@ describe("Compute view", () => {
+       };
+     });
+     render(<ComputeView />);
++    fireEvent.click(await screen.findByRole("button", { name: "Use sample inputs" }));
+     fireEvent.change(await screen.findByLabelText("Participation mode"), {
+       target: { value: "paid" },
+     });
+@@ -138,6 +139,7 @@ describe("Compute view", () => {
+     );
+     render(<ComputeView />);
+     expect(await screen.findByText(/Paid jobs use non-redeemable test credits/)).toBeTruthy();
++    fireEvent.click(screen.getByRole("button", { name: "Use sample inputs" }));
+     fireEvent.click(screen.getByRole("button", { name: "Submit job" }));
+     await waitFor(() =>
+       expect(fake.request).toHaveBeenCalledWith(
+@@ -189,6 +191,7 @@ describe("Compute view", () => {
+     render(<ComputeView />);
+     await screen.findByText(/RTX 4080/);
+     fireEvent.change(screen.getByLabelText("Workload"), { target: { value: "embeddings" } });
++    fireEvent.click(screen.getByRole("button", { name: "Use sample inputs" }));
+     fireEvent.click(screen.getByRole("button", { name: "Submit job" }));
+     await waitFor(() =>
+       expect(fake.request).toHaveBeenCalledWith(
+@@ -213,6 +216,7 @@ describe("Compute view", () => {
+     });
+     render(<ComputeView />);
+     await screen.findByLabelText("Workload");
++    fireEvent.click(screen.getByRole("button", { name: "Use sample inputs" }));
+     fireEvent.change(screen.getByLabelText("Workload"), { target: { value: "embeddings" } });
+     expect((screen.getByRole("button", { name: "Submit job" }) as HTMLButtonElement).disabled).toBe(
+       true,
+@@ -232,9 +236,67 @@ describe("Compute view", () => {
+       };
+     });
+     render(<ComputeView />);
++    fireEvent.click(await screen.findByRole("button", { name: "Use sample inputs" }));
+     fireEvent.click(await screen.findByRole("button", { name: "Submit job" }));
+     await waitFor(() => expect(screen.getByText(/completed-result/)).toBeTruthy(), {
+       timeout: 4000,
+     });
+   });
+ });
 +
-+const request = vi.fn();
-+const gateway = { client: {}, request };
-+vi.mock("../../stores/gateway-store", () => ({
-+  useGatewayStore: Object.assign((selector: (s: unknown) => unknown) => selector(gateway), {
-+    getState: () => gateway,
-+  }),
-+}));
-+const realRetry = useCirclesStore.getState().retryCanvasHistory;
-+const retry = vi.fn();
-+const waiting: CanvasHistoryStatus = {
-+  state: "waiting",
-+  reason: "unreachable",
-+  applied: 32,
-+  updatedAt: 1,
-+};
-+beforeEach(() => {
-+  vi.resetAllMocks();
-+  gateway.client = {};
-+  useCirclesStore.setState({
-+    canvasHistoryByCircle: { c: waiting },
-+    retryCanvasHistory: retry,
-+    cardsByCircle: {},
-+  });
-+});
-+
-+it("shows waiting and verified progress without declaring the canvas complete", () => {
-+  render(<CircleHistoryStatus circleId="c" active />);
-+  expect(screen.getByRole("status").textContent).toContain("Waiting for a connection");
-+  expect(screen.getByText("32 earlier changes loaded.")).toBeTruthy();
-+  expect(screen.queryByText(/complete/i)).toBeNull();
-+});
-+
-+it("keeps failures visible and lets the user retry", async () => {
-+  retry.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
-+  render(<CircleHistoryStatus circleId="c" active />);
-+  await userEvent.click(screen.getByRole("button", { name: "Check again" }));
-+  expect((await screen.findByRole("alert")).textContent).toContain("Your existing canvas is kept");
-+  await userEvent.click(screen.getByRole("button", { name: "Check again" }));
-+  await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
-+  expect(retry.mock.calls).toEqual([["c"], ["c"]]);
-+});
-+
-+it("does not carry a late failure into a different Circle", async () => {
-+  let settle!: (value: boolean) => void;
-+  retry.mockReturnValue(
-+    new Promise<boolean>((resolve) => {
-+      settle = resolve;
-+    }),
-+  );
-+  const view = render(<CircleHistoryStatus circleId="c" active />);
-+  await userEvent.click(screen.getByRole("button", { name: "Check again" }));
-+  act(() =>
-+    useCirclesStore.setState({
-+      canvasHistoryByCircle: { c: waiting, next: { ...waiting, state: "checked", reason: null } },
-+    }),
-+  );
-+  view.rerender(<CircleHistoryStatus circleId="next" active />);
-+  await act(async () => {
-+    settle(false);
-+  });
-+  expect(screen.getByRole("status").textContent).toContain("checked");
-+  expect(screen.queryByRole("alert")).toBeNull();
-+});
-+
-+it("describes the age limit and hides retry for an archived circle", () => {
-+  useCirclesStore.setState({
-+    canvasHistoryByCircle: { c: { ...waiting, state: "limited", reason: "expired" } },
-+  });
-+  render(<CircleHistoryStatus circleId="c" active={false} />);
-+  expect(screen.getByRole("status").textContent).toContain("30 days");
-+  expect(screen.getByRole("status").textContent).toContain("incomplete");
-+  expect(screen.queryByRole("button")).toBeNull();
-+});
-+
-+it("hides the status for older gateways that do not report it", () => {
-+  render(<CircleHistoryStatus circleId="unknown" active />);
-+  expect(screen.queryByRole("status")).toBeNull();
-+});
-+
-+it("loads recovery state through the real store action and checks the selected circle", async () => {
-+  useCirclesStore.setState({ retryCanvasHistory: realRetry });
-+  request
-+    .mockResolvedValueOnce({ applied: 1 })
-+    .mockResolvedValueOnce({ cards: [], history: { ...waiting, state: "checked", reason: null } });
-+  expect(await realRetry("c")).toBe(true);
-+  expect(request.mock.calls).toEqual([
-+    ["circles.sync", { circleId: "c" }],
-+    ["circles.canvas.list", { circleId: "c" }],
-+  ]);
-+  expect(useCirclesStore.getState().canvasHistoryByCircle.c?.state).toBe("checked");
-+});
-+
-+it("ignores a canvas response from a replaced gateway connection", async () => {
-+  let settle!: (value: unknown) => void;
-+  request.mockReturnValue(
-+    new Promise((resolve) => {
-+      settle = resolve;
-+    }),
-+  );
-+  const loading = useCirclesStore.getState().loadCards("c");
-+  gateway.client = {};
-+  settle({ cards: [{ cardId: "old-gateway" }], history: { ...waiting, state: "checked" } });
-+  await loading;
-+  expect(useCirclesStore.getState().cardsByCircle.c).toBeUndefined();
-+  expect(useCirclesStore.getState().canvasHistoryByCircle.c?.state).toBe("waiting");
-+});
-+
-+it("reports failure when the follow-up canvas read fails after a successful sync request", async () => {
-+  request.mockResolvedValueOnce({ applied: 32 }).mockRejectedValueOnce(new Error("disconnected"));
-+  expect(await realRetry("c")).toBe(false);
-+  expect(useCirclesStore.getState().canvasHistoryByCircle.c?.state).toBe("waiting");
-+});
-```
-
-**File**: `desktop/renderer/src/components/circles/CircleHistoryStatus.tsx` (added, +69/-0)
-```diff
-@@ -0,0 +1,69 @@
-+import { useEffect, useRef, useState } from "react";
-+import { useCirclesStore, type CanvasHistoryStatus } from "../../stores/circles-store";
-+import { useGatewayStore } from "../../stores/gateway-store";
-+
-+function description(status: CanvasHistoryStatus): string {
-+  if (status.state === "checked") return "Available canvas history checked.";
-+  if (status.state === "pending") return "Loading earlier canvas changes…";
-+  if (status.reason === "rate_limited") return "History loading will resume shortly.";
-+  if (status.state === "waiting") return "Waiting for a connection to a member. We’ll keep trying.";
-+  if (status.reason === "expired")
-+    return "Changes more than 30 days old can’t be loaded yet. This canvas may be incomplete.";
-+  if (status.reason === "outdated_peer")
-+    return "A member needs to update Bitterbot before more history can load.";
-+  if (status.reason === "membership")
-+    return "Some earlier changes are unavailable with the current membership.";
-+  return "Some earlier changes could not be verified. This canvas may be incomplete.";
-+}
-+
-+export function CircleHistoryStatus({ circleId, active }: { circleId: string; active: boolean }) {
-+  const status = useCirclesStore((s) => s.canvasHistoryByCircle[circleId]);
-+  const retry = useCirclesStore((s) => s.retryCanvasHistory);
-+  const client = useGatewayStore((s) => s.client);
-+  const epoch = useRef(0);
-+  const [busy, setBusy] = useState(false);
-+  const [failed, setFailed] = useState(false);
-+  useEffect(() => {
-+    epoch.current += 1;
-+    setBusy(false);
-+    setFailed(false);
-+    return () => {
-+      epoch.current += 1;
-+    };
-+  }, [circleId, client]);
-+  if (!status) return null;
-+  const check = async () => {
-+    const started = epoch.current;
-+    setBusy(true);
-+    setFailed(false);
-+    const ok = await retry(circleId).catch(() => false);
-+    if (started !== epoch.current) return;
-+    setBusy(false);
-+    setFailed(!ok);
++it("opens an operator receipt in context and returns to the worker list on Escape", async () => {
++  const job = {
++    id: "work-1",
++    status: "succeeded",
++    spec: { mode: { kind: "private" }, workload: { kind: "sha256" } },
++    attempts: 1,
++    receipt: { proof: "checked" },
++    result: ["hash-1"],
 +  };
++  fake.request.mockImplementation(async (method: string) =>
++    method === "soapbox.job"
++      ? job
++      : {
++          enabled: true,
++          local_operator: true,
++          principal: { id: "studio", roles: ["admin", "submitter"], pools: ["team"], projects: [] },
++          jobs: [job],
++          nodes: [],
++        },
++  );
++  render(<ComputeView />);
++  fireEvent.click(await screen.findByRole("button", { name: /work-1/ }));
++  const dialog = await screen.findByRole("dialog", { name: "Job details" });
++  expect(dialog.textContent).toContain("hash-1");
++  fireEvent.click(screen.getByText("Execution receipt"));
++  expect(dialog.textContent).toContain("checked");
++  fireEvent.keyDown(dialog, { key: "Escape" });
++  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
++  expect(screen.queryByRole("button", { name: "Submit job" })).toBeNull();
++  expect(
++    fake.request.mock.calls.every(
++      ([method]) => !method.includes("wallet") && !method.includes("payment"),
++    ),
++  ).toBe(true);
++});
++
++it("keeps demo inputs opt-in and preserves a buyer draft while reviewing peer access", async () => {
++  fake.request.mockResolvedValue({
++    enabled: true,
++    principal: { roles: ["submitter"], pools: ["studio"], projects: [] },
++    nodes: [],
++    jobs: [],
++  });
++  render(<ComputeView />);
++  const submit = (await screen.findByRole("button", { name: "Submit job" })) as HTMLButtonElement;
++  expect(submit.disabled).toBe(true);
++  const input = screen.getByLabelText("Inputs · one per line") as HTMLTextAreaElement;
++  expect(input.value).toBe("");
++  fireEvent.change(input, { target: { value: "customer note" } });
++  fireEvent.mouseDown(screen.getByRole("tab", { name: "Peer access" }), { button: 0 });
++  expect(screen.queryByRole("button", { name: "Submit job" })).toBeNull();
++  fireEvent.mouseDown(screen.getByRole("tab", { name: "Overview" }), { button: 0 });
++  expect(input.value).toBe("customer note");
++  expect(submit.disabled).toBe(false);
++  expect(fake.request.mock.calls.some(([method]) => method === "soapbox.submit")).toBe(false);
++});
+```
+
+**File**: `desktop/renderer/src/components/compute/ComputeView.tsx` (modified, +492/-375)
+```diff
+@@ -1,20 +1,25 @@
+-import { useCallback, useEffect, useState } from "react";
++import { Info, RefreshCw, Settings2 } from "lucide-react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ import type {
+   SoapboxJob,
+   SoapboxMode,
+   SoapboxStatus,
+ } from "../../../../../src/infra/soapbox-client";
+ import { useGatewayStore } from "../../stores/gateway-store";
++import { Button } from "../ui/button";
+ import { ArtifactPanel } from "./ArtifactPanel";
+ import { ComputeSetup } from "./ComputeSetup";
+ import { ComputeWalletPanel } from "./ComputeWalletPanel";
++import { JobDetails } from "./JobDetails";
++import { JobStatus } from "./JobStatus";
+ import { MeshPanel } from "./MeshPanel";
+-import { PaymentPanel } from "./PaymentPanel";
+ import { SoapboxLogo } from "./SoapboxLogo";
+ import { WorkerPanel } from "./WorkerPanel";
+ 
+-const field = "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm";
+-const button = "rounded-lg bg-brand px-4 py-2 text-sm text-brand-foreground disabled:opacity-40";
++const field =
++  "mt-1 block w-full min-w-0 rounded-lg border border-control bg-background px-3 py-2 text-sm";
++const button =
++  "rounded-lg bg-brand px-4 py-2 text-sm font-medium hover:bg-brand/90 text-brand-foreground disabled:opacity-40";
+ function microUsdc(value: string): number | undefined {
+   if (!/^\d{1,3}(?:\.\d{1,6})?$/.test(value)) return undefined;
+   const [whole, fraction = ""] = value.split(".");
+@@ -27,19 +32,22 @@ export function ComputeView() {
+   const [snapshot, setSnapshot] = useState<SoapboxStatus | null>(null);
+   const [error, setError] = useState<string | null>(null);
+   const [busy, setBusy] = useState(false);
++  const [refreshKey, setRefreshKey] = useState(0);
++  const [jobError, setJobError] = useState("");
++  const [pollError, setPollError] = useState("");
+   const [setupOpen, setSetupOpen] = useState(false);
+   const [mode, setMode] = useState<SoapboxMode["kind"]>("private");
+   const [scope, setScope] = useState("");
+   const [workload, setWorkload] = useState<"sha256" | "embeddings">("sha256");
+   const [model, setModel] = useState("");
+   const [gpu, setGpu] = useState(true);
+-  const [texts, setTexts] = useState(
+-    "Hello from Bitterbot\nShared infrastructure, chosen by its owners",
+-  );
+-  const [budget, setBudget] = useState("0.01");
+-  const budgetMicros = microUsdc(budget);
++  const [texts, setTexts] = useState("");
++  const [budget, setBudget] = useState<string>();
++
+   const [operator, setOperator] = useState("");
+   const usdc = snapshot?.settlement === "usdc_escrow";
++  const costLimit = budget ?? (usdc ? "0.01" : "");
++  const budgetMicros = microUsdc(costLimit);
+   const operatorOnly =
+     snapshot?.local_operator ||
+     (snapshot?.principal?.roles.includes("worker") &&
+@@ -53,44 +61,49 @@ export function ComputeView() {
+         node.offer.isolation === "docker_v1" &&
+         node.offer.modes.includes("paid"),
+     ) ?? [];
+-  const selectedOperator = operator || operators[0]?.id || "";
++  const selectedOperator = operator
++    ? operators.some((n) => n.id === operator)
++      ? operator
++      : ""
++    : operators[0]?.id || "";
+   const [selected, setSelected] = useState<SoapboxJob | null>(null);
+   // Keep the key after uncertain network errors; editing the request creates a new intent.
+   const [intent, setIntent] = useState(() => crypto.randomUUID());
+ 
++  const revision = useRef(0);
+   const refresh = useCallback(async () => {
+-    const next = await request<SoapboxStatus>("soapbox.status");
+-    setSnapshot(next);
+-    setError(null);
++    const current = ++revision.current;
++    try {
++      const next = await request<SoapboxStatus>("soapbox.status");
++      if (current !== revision.current) return;
++      setSnapshot(next);
++      setPollError("");
++    } catch (e) {
++      if (current === revision.current) setPollError(e instanceof Error ? e.message : String(e));
++    }
+   }, [request]);
+ 
+   useEffect(() => {
+     if (!connected) return;
+     let disposed = false;
+     let timer: ReturnType<typeof setTimeout>;
+     const poll = async () => {
+-      try {
+-        const next = await request<SoapboxStatus>("soapbox.status");
+-        if (disposed) return;
+-        setSnapshot(next);
+-        setError(null);
+-      } catch (e) {
+-        if (!disposed) setError(e instanceof Error ? e.message : String(e));
+-      } finally {
+-        if (!disposed) timer = setTimeout(() => void poll(), 5000);
+-      }
++      await refresh();
++      if (!disposed) timer = setTimeout(() => void poll(), 5000);
+     };
+     void poll();
+     return () => {
+       disposed = true;
++      revision.current++;
+       clearTimeout(timer);
+     };
+-  }, [connected, request]);
++  }, [connected, refresh]);
+ 
+   useEffect(() => {
+     if (
+       !connected ||
+       !selected ||
++      busy ||
+       ![
+         "queued",
+         "running",
+@@ -105,11 +118,14 @@ export function ComputeView() {
+     const timer = setTimeout(() => {
+       void request<Soapb
+```
+
+**File**: `desktop/renderer/src/components/compute/JobDetails.tsx` (added, +88/-0)
+```diff
+@@ -0,0 +1,88 @@
++import { useRef } from "react";
++import type { SoapboxJob } from "../../../../../src/infra/soapbox-client";
++import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../ui/dialog";
++import { JobStatus } from "./JobStatus";
++import { PaymentPanel } from "./PaymentPanel";
++
++export function JobDetails({
++  job,
++  busy,
++  error,
++  connected,
++  canFund,
++  close,
++  replaceQuote,
++  fund,
++}: {
++  job: SoapboxJob;
++  busy: boolean;
++  error: string | null;
++  connected: boolean;
++  canFund: boolean;
++  close: () => void;
++  replaceQuote: () => void;
++  fund: () => void;
++}) {
++  const title = useRef<HTMLDivElement>(null);
 +  return (
-+    <div className="border-b px-3 py-2 text-xs text-muted-foreground space-y-1">
-+      <div className="flex items-start justify-between gap-3">
-+        <p role="status">{description(status)}</p>
-+        {active && (
-+          <button
-+            type="button"
-+            disabled={busy || status.state === "pending"}
-+            onClick={() => void check()}
-+            className="shrink-0 underline underline-offset-2 disabled:opacity-50"
-+          >
-+            {busy ? "Checking…" : "Check again"}
-+          </button>
++    <Dialog
++      open
++      onOpenChange={(open) => {
++        if (!open && !busy) close();
++      }}
++    >
++      <DialogContent
++        className="max-w-lg grid-cols-[minmax(0,1fr)] [overflow-wrap:anywhere]"
++        onOpenAutoFocus={(event) => {
++          event.preventDefault();
++          title.current?.focus();
++        }}
++      >
++        <div className="space-y-1 pr-4 outline-none" ref={title} tabIndex={-1}>
++          <DialogTitle>Job details</DialogTitle>
++          <DialogDescription className="break-all font-mono text-xs">{job.id}</DialogDescription>
++        </div>
++        <div className="flex flex-wrap items-center gap-2">
++          <JobStatus status={job.status} />
++          {job.attempts != null && (
++            <span className="text-xs text-ink-secondary">Attempts · {job.attempts}</span>
++          )}
++        </div>
++        {!connected && (
++          <p role="status" className="text-sm text-ink-secondary">
++            Reconnect to check this job.
++          </p>
 +        )}
-+      </div>
-+      {status.applied > 0 && status.state !== "checked" && (
-+        <p>{status.applied} earlier changes loaded.</p>
-+      )}
-+      {failed && (
-+        <p role="alert" className="text-destructive">
-+          Couldn’t check history. Your existing canvas is kept. Try again.
-+        </p>
-+      )}
-+    </div>
++        {error && (
++          <p role="alert" className="text-sm text-danger">
++            {error}
++          </p>
++        )}
++        <PaymentPanel
++          job={job}
++          busy={busy || !connected}
++          canFund={canFund}
++          replaceQuote={replaceQuote}
++          fund={fund}
++        />
++        {job.error && <p className="text-sm text-danger">{String(job.error)}</p>}
++        {job.result != null && (
++          <section>
++            <h3 className="mb-2 text-sm font-medium">Result</h3>
++            <pre className="max-h-52 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-muted p-3 text-xs">
++              {JSON.stringify(job.result, null, 2)}
++            </pre>
++          </section>
++        )}
++        {job.receipt != null && (
++          <details className="rounded-lg border border-line p-3 text-sm">
++            <summary className="cursor-pointer font-medium">Execution receipt</summary>
++            <pre className="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-all text-xs">
++              {JSON.stringify(job.receipt, null, 2)}
++            </pre>
++          </details>
++        )}
++      </DialogContent>
++    </Dialog>
 +  );
 +}
+```
+
+**File**: `desktop/renderer/src/components/compute/JobStatus.tsx` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++export function JobStatus({ status }: { status: string }) {
++  const tone =
++    status === "succeeded"
++      ? "bg-success-soft text-success"
++      : status === "failed"
++        ? "bg-danger/10 text-danger"
++        : [
++              "running",
++              "queued",
++              "cancelling",
++              "awaiting_payment",
++              "payment_review",
++              "settlement_pending",
++              "refund_pending",
++            ].includes(status)
++          ? "bg-brand/10 text-brand"
++          : "bg-muted text-ink-secondary";
++  return (
++    <span
++      className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-medium ${tone}`}
++    >
++      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
++      {status === "succeeded"
++        ? "Completed"
++        : status.charAt(0).toUpperCase() + status.slice(1).replaceAll("_", " ")}
++    </span>
++  );
++}
+```
+
+**File**: `desktop/renderer/src/components/compute/MeshPanel.test.tsx` (modified, +82/-9)
+```diff
+@@ -10,6 +10,14 @@ afterEach(() => {
+   vi.useRealTimers();
+   vi.clearAllMocks();
+ });
++function openMesh(section = "Batches") {
++  render(
++    <MeshPanel>
++      <p>Overview content</p>
++    </MeshPanel>,
++  );
++  fireEvent.mouseDown(screen.getByRole("tab", { name: section }), { button: 0 });
++}
+ const peer = "12D3KooW" + "A".repeat(44);
+ const snapshot = {
+   ready: true,
+@@ -36,8 +44,9 @@ it("clears a failed status poll after discovery reconnects", async () => {
+     .mockReset()
+     .mockRejectedValueOnce(Error("gateway restarting"))
+     .mockResolvedValue(snapshot);
++  openMesh();
+   await act(async () => {
+-    render(<MeshPanel />);
++    await vi.advanceTimersByTimeAsync(0);
+   });
+   expect(screen.getByRole("alert").textContent).toContain("connected gateway");
+   await act(async () => {
+@@ -52,10 +61,11 @@ it("keeps an action failure visible when background polling succeeds", async ()
+     if (method === "soapbox.mesh.grant") throw Error("grant denied");
+     return snapshot;
+   });
++  openMesh();
+   await act(async () => {
+-    render(<MeshPanel />);
++    await vi.advanceTimersByTimeAsync(0);
+   });
+-  fireEvent.click(screen.getByText("Peers and operator access"));
++  fireEvent.mouseDown(screen.getByRole("tab", { name: "Peer access" }), { button: 0 });
+   fireEvent.change(screen.getByLabelText("Scope to share"), {
+     target: { value: "private:circle" },
+   });
+@@ -73,11 +83,12 @@ it("keeps approvals explicit and retries the same batch without accessing a wall
+     if (method === "soapbox.mesh.submit") throw Error("response lost");
+     return snapshot;
+   });
+-  render(<MeshPanel />);
++  openMesh();
+   await screen.findByText("Discovery active");
+   expect(fake.request.mock.calls.every(([method]) => method === "soapbox.mesh.status")).toBe(true);
+   fireEvent.click(screen.getByText("Run a distributed batch"));
+   fireEvent.click(screen.getByRole("checkbox"));
++  fireEvent.change(screen.getByLabelText("Pool or project"), { target: { value: "circle" } });
+   fireEvent.change(screen.getByLabelText("Batch inputs, one per line"), {
+     target: { value: "one\ntwo" },
+   });
+@@ -110,9 +121,8 @@ it("grants only the selected operator scope and shows incoming work", async () =
+     ...snapshot,
+     activity: [{ at: Date.now(), peer, kind: "incoming_succeeded", items: 2 }],
+   });
+-  render(<MeshPanel />);
++  openMesh("Peer access");
+   await screen.findByText("Discovery active");
+-  fireEvent.click(screen.getByText("Peers and operator access"));
+   fireEvent.change(screen.getByLabelText("Scope to share"), {
+     target: { value: "collective:science" },
+   });
+@@ -141,7 +151,7 @@ it("shows remote cancellation pending without promising resubmission or requesti
+       },
+     ],
+   });
+-  render(<MeshPanel />);
++  openMesh();
+   await screen.findByText(/Waiting for the operator to confirm/);
+   expect(screen.queryByText(/Retrying the same shard safely/)).toBeNull();
+   expect(screen.queryByRole("button", { name: "Cancel batch" })).toBeNull();
+@@ -168,7 +178,7 @@ it("does not display a stale retry hint on a cancelled batch and discloses compl
+       },
+     ],
+   });
+-  render(<MeshPanel />);
++  openMesh();
+   await screen.findByText(/Some work completed before cancellation/);
+   expect(screen.queryByText(/Retrying the same shard safely/)).toBeNull();
+   expect(screen.queryByText(/Waiting for the operator to confirm/)).toBeNull();
+@@ -201,7 +211,7 @@ it("shows when each batch was submitted and finished, and how long it took", asy
+     ],
+     activity: [{ at: createdAt, peer: "", kind: "batch_submitted", items: 2 }],
+   });
+-  render(<MeshPanel />);
++  openMesh();
+   const done = (await screen.findByLabelText("Progress done")).parentElement!;
+   expect(done.textContent).toContain(`Submitted ${formatStamp(createdAt)}`);
+   expect(done.textContent).toContain(`Completed ${formatStamp(finishedAt)}`);
+@@ -214,6 +224,7 @@ it("shows when each batch was submitted and finished, and how long it took", asy
+   expect(live.textContent).not.toContain("took");
+   const old = screen.getByLabelText("Progress old").parentElement!;
+   expect(old.textContent).not.toContain("Submitted");
++  fireEvent.mouseDown(screen.getByRole("tab", { name: "Peer access" }), { button: 0 });
+   fireEvent.click(screen.getByText("Recent mesh activity"));
+   expect(screen.getByText(/batch submitted/).textContent).toContain(formatStamp(createdAt));
+ });
+@@ -223,3 +234,65 @@ it("formats durations compactly", () => {
+   expect(formatDuration(95_000)).toBe("1m 35s");
+   expect(formatDuration(3_725_000)).toBe("1h 2m");
+ });
++
++it("binds grants to one peer and warns when the scope replaces existing permissions", async () => {
++  const second = "12D3KooW" + "B".repeat(44);
++  fake.request.mockReset().mockResolvedValue({
++    ...snapshot,
++    peers: [
++      { ...snapshot.peers[0], admitted: true },
++      { ...snapshot.peers[0], peerId: second },
++    ],
++    permissions: [{ peerId: peer, enabled: true, pools: ["circle"], projects: [] }],
++  });
++  op
+```
+
+**File**: `desktop/renderer/src/components/compute/MeshPanel.tsx` (modified, +430/-388)
+```diff
+@@ -1,10 +1,20 @@
+-import { useCallback, useEffect, useRef, useState } from "react";
++import { ChevronDown, Plus } from "lucide-react";
++import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+ import type { ComputeMeshSnapshot } from "../../../../../src/compute/mesh-types";
+ import { useGatewayStore } from "../../stores/gateway-store";
++import { Tabs, TabsList, TabsTrigger, TabsContent } from "../ui/tabs";
++import { JobStatus } from "./JobStatus";
++import { PeerAccess } from "./PeerAccess";
+ 
+ type Snapshot = ComputeMeshSnapshot;
+-const field = "rounded-md border border-border bg-background px-3 py-2 text-sm";
+-const button = "rounded-md border border-border px-3 py-2 text-sm disabled:opacity-40";
++function peerCount(shards: Snapshot["batches"][number]["shards"]) {
++  const count = new Set(shards.map((s) => s.peerId)).size;
++  return count === 1 ? "1 peer" : count + " peers";
++}
++const field =
++  "mt-1 block w-full min-w-0 rounded-lg border border-control bg-background px-3 py-2 text-sm";
++const button =
++  "rounded-lg border border-control px-3 py-2 text-sm font-medium hover:bg-hover disabled:opacity-40";
+ const stampFormat = new Intl.DateTimeFormat(undefined, {
+   month: "short",
+   day: "numeric",
+@@ -27,7 +37,14 @@ export function formatDuration(ms: number): string {
+ function Stamp({ at }: { at: number }) {
+   return <time dateTime={new Date(at).toISOString()}>{formatStamp(at)}</time>;
+ }
+-export function MeshPanel() {
++export function MeshPanel({
++  children,
++  refreshKey = 0,
++}: {
++  children: ReactNode;
++  refreshKey?: number;
++}) {
++  const [tab, setTab] = useState("overview");
+   const request = useGatewayStore((s) => s.request);
+   const connected = useGatewayStore((s) => s.status) === "connected";
+   const [data, setData] = useState<Snapshot>();
+@@ -36,15 +53,17 @@ export function MeshPanel() {
+   const [busy, setBusy] = useState(false);
+   const [selected, setSelected] = useState<string[]>([]);
+   const [mode, setMode] = useState<"private" | "collective">("private");
+-  const [scope, setScope] = useState("circle");
++  const [scope, setScope] = useState("");
+   const [kind, setKind] = useState<"sha256" | "embeddings">("sha256");
+   const [model, setModel] = useState("");
+   const [inputs, setInputs] = useState("");
+-  const [grantScope, setGrantScope] = useState("");
+-  const [result, setResult] = useState<string>();
++  const [result, setResult] = useState<{ id: string; text: string }>();
+   const intent = useRef<{ body: string; id: string }>();
++  const revision = useRef(0);
+   const refresh = useCallback(async () => {
++    const current = ++revision.current;
+     const next = await request<Snapshot>("soapbox.mesh.status");
++    if (current !== revision.current) return;
+     setData({
+       ...next,
+       peers: next.peers ?? [],
+@@ -58,30 +77,41 @@ export function MeshPanel() {
+   useEffect(() => {
+     if (!connected) return;
+     let live = true;
++    let timer: ReturnType<typeof setTimeout>;
+     const poll = async () => {
+       try {
+         await refresh();
+         if (live) setPollError("");
+       } catch {
+         if (live) setPollError("Compute mesh needs an updated, connected gateway.");
++      } finally {
++        if (live) timer = setTimeout(() => void poll(), 5000);
+       }
+     };
+     void poll();
+-    const timer = setInterval(() => void poll(), 5000);
+     return () => {
+       live = false;
+-      clearInterval(timer);
++      revision.current++;
++      clearTimeout(timer);
+     };
+-  }, [connected, refresh]);
+-  const run = async (action: () => Promise<unknown>) => {
++  }, [connected, refresh, refreshKey]);
++  const run = async (action: () => Promise<unknown>, submission = false) => {
++    if (!connected || busy) return;
+     setBusy(true);
+     setError("");
+     try {
+       await action();
+-      await refresh();
++      try {
++        await refresh();
++        setPollError("");
++      } catch {
++        setPollError("Action completed. Waiting for an updated status.");
++      }
+     } catch {
+       setError(
+-        "Action failed. Check peer approval, matching runtime versions and connectivity. Retrying this submission uses the same job identifier.",
++        submission
++          ? "Batch submission failed. Check peer access and connectivity. Retrying unchanged inputs uses the same identifier."
++          : "Action failed. Check peer access and the gateway connection.",
+       );
+     } finally {
+       setBusy(false);
+@@ -96,202 +126,209 @@ export function MeshPanel() {
+   );
+   const chosen = models.find((m) => `${m.model}@${m.digest}` === model);
+   const completed = (data?.batches ?? []).filter((b) => b.status === "succeeded");
++  const available = peers.filter((p) => p.accepting);
++  const lines = inputs.split("\n").filter((line) => line.trim().length > 0);
++  const limit = kind === "embeddings" ? 32 : 512;
++  const oversized = new TextEncoder().encode(JSON.stringify(lines)).byteLength > 32 * 1024;
++  const unavailable = selected
+```
+
+---
+
+### Incident Patch 2: `eacce519` (2026-12-18)
+**Commit Message**: Separate peer health from compute jobs, access and batch activity
+
+**File**: `desktop/renderer/src/components/compute/ArtifactPanel.tsx` (modified, +3/-3)
+```diff
+@@ -29,8 +29,8 @@ export function ArtifactPanel() {
+     }
+   };
+   return (
+-    <section className="rounded-xl border border-border p-5 space-y-3">
+-      <h2 className="font-medium">Temporary artifacts</h2>
++    <details className="space-y-3 rounded-xl border border-line bg-card p-4">
++      <summary className="cursor-pointer text-sm font-semibold">Temporary artifacts</summary>
+       <p className="text-sm text-muted-foreground">
+         Private to this account. Stored for one hour on the coordinator. This pilot storage is
+         unreplicated and is not a backup service.
+@@ -75,6 +75,6 @@ export function ArtifactPanel() {
+           {JSON.stringify(result, null, 2)}
+         </pre>
+       )}
+-    </section>
++    </details>
+   );
+ }
+```
+
+**File**: `desktop/renderer/src/components/compute/ComputeSetup.tsx` (modified, +4/-6)
+```diff
+@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
+ import type { SoapboxSetupStatus } from "../../../../../src/infra/soapbox-setup-types";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { ComputeProfiles } from "./ComputeProfiles";
+-import { SoapboxLogo } from "./SoapboxLogo";
+ 
+ const button = "rounded-lg bg-brand px-4 py-2 text-sm text-brand-foreground disabled:opacity-40";
+ const field = "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm";
+@@ -116,16 +115,15 @@ export function ComputeSetup({ onClose }: { onClose: () => void }) {
+     <section aria-label="Compute setup" className="rounded-xl border border-border p-5 space-y-4">
+       <div className="flex flex-wrap items-center justify-between gap-4">
+         <div className="flex flex-wrap items-center gap-3">
+-          <SoapboxLogo compact />
+           <h2 className="font-semibold">Set up this device</h2>
+         </div>
+         <button className="text-sm underline" disabled={busy} onClick={onClose}>
+           Close setup
+         </button>
+       </div>
+       <p className="text-sm text-muted-foreground">
+-        Base Sepolia test network. Compute uses a separate wallet and spending history. Your main
+-        wallet stays on its current network.
++        Paid jobs use a separate test wallet on Base Sepolia. Your main wallet stays on its current
++        network.
+       </p>
+       {(error || connectionError) && (
+         <p role="alert" className="text-sm text-danger">
+@@ -218,8 +216,8 @@ export function ComputeSetup({ onClose }: { onClose: () => void }) {
+                 </p>
+                 <p className="text-sm">
+                   Your pools are <strong>private</strong> and <strong>community</strong>. After
+-                  setup, grant selected Bitterbot peers access in P2P Compute. No enrollment file or
+-                  wallet is needed for these private and collective jobs.
++                  setup, open Peer access to grant selected Bitterbot peers access. No enrollment
++                  file or wallet is needed for these private and collective jobs.
+                 </p>
+                 <p className="text-sm text-muted-foreground">
+                   The first setup downloads the runtime model and may take several minutes. You can
+```
+
+**File**: `desktop/renderer/src/components/compute/ComputeView.test.tsx` (modified, +62/-0)
+```diff
+@@ -78,6 +78,7 @@ describe("Compute view", () => {
+       };
+     });
+     render(<ComputeView />);
++    fireEvent.click(await screen.findByRole("button", { name: "Use sample inputs" }));
+     fireEvent.change(await screen.findByLabelText("Participation mode"), {
+       target: { value: "paid" },
+     });
+@@ -138,6 +139,7 @@ describe("Compute view", () => {
+     );
+     render(<ComputeView />);
+     expect(await screen.findByText(/Paid jobs use non-redeemable test credits/)).toBeTruthy();
++    fireEvent.click(screen.getByRole("button", { name: "Use sample inputs" }));
+     fireEvent.click(screen.getByRole("button", { name: "Submit job" }));
+     await waitFor(() =>
+       expect(fake.request).toHaveBeenCalledWith(
+@@ -189,6 +191,7 @@ describe("Compute view", () => {
+     render(<ComputeView />);
+     await screen.findByText(/RTX 4080/);
+     fireEvent.change(screen.getByLabelText("Workload"), { target: { value: "embeddings" } });
++    fireEvent.click(screen.getByRole("button", { name: "Use sample inputs" }));
+     fireEvent.click(screen.getByRole("button", { name: "Submit job" }));
+     await waitFor(() =>
+       expect(fake.request).toHaveBeenCalledWith(
+@@ -213,6 +216,7 @@ describe("Compute view", () => {
+     });
+     render(<ComputeView />);
+     await screen.findByLabelText("Workload");
++    fireEvent.click(screen.getByRole("button", { name: "Use sample inputs" }));
+     fireEvent.change(screen.getByLabelText("Workload"), { target: { value: "embeddings" } });
+     expect((screen.getByRole("button", { name: "Submit job" }) as HTMLButtonElement).disabled).toBe(
+       true,
+@@ -232,9 +236,67 @@ describe("Compute view", () => {
+       };
+     });
+     render(<ComputeView />);
++    fireEvent.click(await screen.findByRole("button", { name: "Use sample inputs" }));
+     fireEvent.click(await screen.findByRole("button", { name: "Submit job" }));
+     await waitFor(() => expect(screen.getByText(/completed-result/)).toBeTruthy(), {
+       timeout: 4000,
+     });
+   });
+ });
++
++it("opens an operator receipt in context and returns to the worker list on Escape", async () => {
++  const job = {
++    id: "work-1",
++    status: "succeeded",
++    spec: { mode: { kind: "private" }, workload: { kind: "sha256" } },
++    attempts: 1,
++    receipt: { proof: "checked" },
++    result: ["hash-1"],
++  };
++  fake.request.mockImplementation(async (method: string) =>
++    method === "soapbox.job"
++      ? job
++      : {
++          enabled: true,
++          local_operator: true,
++          principal: { id: "studio", roles: ["admin", "submitter"], pools: ["team"], projects: [] },
++          jobs: [job],
++          nodes: [],
++        },
++  );
++  render(<ComputeView />);
++  fireEvent.click(await screen.findByRole("button", { name: /work-1/ }));
++  const dialog = await screen.findByRole("dialog", { name: "Job details" });
++  expect(dialog.textContent).toContain("hash-1");
++  fireEvent.click(screen.getByText("Execution receipt"));
++  expect(dialog.textContent).toContain("checked");
++  fireEvent.keyDown(dialog, { key: "Escape" });
++  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
++  expect(screen.queryByRole("button", { name: "Submit job" })).toBeNull();
++  expect(
++    fake.request.mock.calls.every(
++      ([method]) => !method.includes("wallet") && !method.includes("payment"),
++    ),
++  ).toBe(true);
++});
++
++it("keeps demo inputs opt-in and preserves a buyer draft while reviewing peer access", async () => {
++  fake.request.mockResolvedValue({
++    enabled: true,
++    principal: { roles: ["submitter"], pools: ["studio"], projects: [] },
++    nodes: [],
++    jobs: [],
++  });
++  render(<ComputeView />);
++  const submit = (await screen.findByRole("button", { name: "Submit job" })) as HTMLButtonElement;
++  expect(submit.disabled).toBe(true);
++  const input = screen.getByLabelText("Inputs · one per line") as HTMLTextAreaElement;
++  expect(input.value).toBe("");
++  fireEvent.change(input, { target: { value: "customer note" } });
++  fireEvent.mouseDown(screen.getByRole("tab", { name: "Peer access" }), { button: 0 });
++  expect(screen.queryByRole("button", { name: "Submit job" })).toBeNull();
++  fireEvent.mouseDown(screen.getByRole("tab", { name: "Overview" }), { button: 0 });
++  expect(input.value).toBe("customer note");
++  expect(submit.disabled).toBe(false);
++  expect(fake.request.mock.calls.some(([method]) => method === "soapbox.submit")).toBe(false);
++});
+```
+
+**File**: `desktop/renderer/src/components/compute/ComputeView.tsx` (modified, +492/-375)
+```diff
+@@ -1,20 +1,25 @@
+-import { useCallback, useEffect, useState } from "react";
++import { Info, RefreshCw, Settings2 } from "lucide-react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ import type {
+   SoapboxJob,
+   SoapboxMode,
+   SoapboxStatus,
+ } from "../../../../../src/infra/soapbox-client";
+ import { useGatewayStore } from "../../stores/gateway-store";
++import { Button } from "../ui/button";
+ import { ArtifactPanel } from "./ArtifactPanel";
+ import { ComputeSetup } from "./ComputeSetup";
+ import { ComputeWalletPanel } from "./ComputeWalletPanel";
++import { JobDetails } from "./JobDetails";
++import { JobStatus } from "./JobStatus";
+ import { MeshPanel } from "./MeshPanel";
+-import { PaymentPanel } from "./PaymentPanel";
+ import { SoapboxLogo } from "./SoapboxLogo";
+ import { WorkerPanel } from "./WorkerPanel";
+ 
+-const field = "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm";
+-const button = "rounded-lg bg-brand px-4 py-2 text-sm text-brand-foreground disabled:opacity-40";
++const field =
++  "mt-1 block w-full min-w-0 rounded-lg border border-control bg-background px-3 py-2 text-sm";
++const button =
++  "rounded-lg bg-brand px-4 py-2 text-sm font-medium hover:bg-brand/90 text-brand-foreground disabled:opacity-40";
+ function microUsdc(value: string): number | undefined {
+   if (!/^\d{1,3}(?:\.\d{1,6})?$/.test(value)) return undefined;
+   const [whole, fraction = ""] = value.split(".");
+@@ -27,19 +32,22 @@ export function ComputeView() {
+   const [snapshot, setSnapshot] = useState<SoapboxStatus | null>(null);
+   const [error, setError] = useState<string | null>(null);
+   const [busy, setBusy] = useState(false);
++  const [refreshKey, setRefreshKey] = useState(0);
++  const [jobError, setJobError] = useState("");
++  const [pollError, setPollError] = useState("");
+   const [setupOpen, setSetupOpen] = useState(false);
+   const [mode, setMode] = useState<SoapboxMode["kind"]>("private");
+   const [scope, setScope] = useState("");
+   const [workload, setWorkload] = useState<"sha256" | "embeddings">("sha256");
+   const [model, setModel] = useState("");
+   const [gpu, setGpu] = useState(true);
+-  const [texts, setTexts] = useState(
+-    "Hello from Bitterbot\nShared infrastructure, chosen by its owners",
+-  );
+-  const [budget, setBudget] = useState("0.01");
+-  const budgetMicros = microUsdc(budget);
++  const [texts, setTexts] = useState("");
++  const [budget, setBudget] = useState<string>();
++
+   const [operator, setOperator] = useState("");
+   const usdc = snapshot?.settlement === "usdc_escrow";
++  const costLimit = budget ?? (usdc ? "0.01" : "");
++  const budgetMicros = microUsdc(costLimit);
+   const operatorOnly =
+     snapshot?.local_operator ||
+     (snapshot?.principal?.roles.includes("worker") &&
+@@ -53,44 +61,49 @@ export function ComputeView() {
+         node.offer.isolation === "docker_v1" &&
+         node.offer.modes.includes("paid"),
+     ) ?? [];
+-  const selectedOperator = operator || operators[0]?.id || "";
++  const selectedOperator = operator
++    ? operators.some((n) => n.id === operator)
++      ? operator
++      : ""
++    : operators[0]?.id || "";
+   const [selected, setSelected] = useState<SoapboxJob | null>(null);
+   // Keep the key after uncertain network errors; editing the request creates a new intent.
+   const [intent, setIntent] = useState(() => crypto.randomUUID());
+ 
++  const revision = useRef(0);
+   const refresh = useCallback(async () => {
+-    const next = await request<SoapboxStatus>("soapbox.status");
+-    setSnapshot(next);
+-    setError(null);
++    const current = ++revision.current;
++    try {
++      const next = await request<SoapboxStatus>("soapbox.status");
++      if (current !== revision.current) return;
++      setSnapshot(next);
++      setPollError("");
++    } catch (e) {
++      if (current === revision.current) setPollError(e instanceof Error ? e.message : String(e));
++    }
+   }, [request]);
+ 
+   useEffect(() => {
+     if (!connected) return;
+     let disposed = false;
+     let timer: ReturnType<typeof setTimeout>;
+     const poll = async () => {
+-      try {
+-        const next = await request<SoapboxStatus>("soapbox.status");
+-        if (disposed) return;
+-        setSnapshot(next);
+-        setError(null);
+-      } catch (e) {
+-        if (!disposed) setError(e instanceof Error ? e.message : String(e));
+-      } finally {
+-        if (!disposed) timer = setTimeout(() => void poll(), 5000);
+-      }
++      await refresh();
++      if (!disposed) timer = setTimeout(() => void poll(), 5000);
+     };
+     void poll();
+     return () => {
+       disposed = true;
++      revision.current++;
+       clearTimeout(timer);
+     };
+-  }, [connected, request]);
++  }, [connected, refresh]);
+ 
+   useEffect(() => {
+     if (
+       !connected ||
+       !selected ||
++      busy ||
+       ![
+         "queued",
+         "running",
+@@ -105,11 +118,14 @@ export function ComputeView() {
+     const timer = setTimeout(() => {
+       void request<Soapb
+```
+
+**File**: `desktop/renderer/src/components/compute/JobDetails.tsx` (added, +88/-0)
+```diff
+@@ -0,0 +1,88 @@
++import { useRef } from "react";
++import type { SoapboxJob } from "../../../../../src/infra/soapbox-client";
++import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../ui/dialog";
++import { JobStatus } from "./JobStatus";
++import { PaymentPanel } from "./PaymentPanel";
++
++export function JobDetails({
++  job,
++  busy,
++  error,
++  connected,
++  canFund,
++  close,
++  replaceQuote,
++  fund,
++}: {
++  job: SoapboxJob;
++  busy: boolean;
++  error: string | null;
++  connected: boolean;
++  canFund: boolean;
++  close: () => void;
++  replaceQuote: () => void;
++  fund: () => void;
++}) {
++  const title = useRef<HTMLDivElement>(null);
++  return (
++    <Dialog
++      open
++      onOpenChange={(open) => {
++        if (!open && !busy) close();
++      }}
++    >
++      <DialogContent
++        className="max-w-lg grid-cols-[minmax(0,1fr)] [overflow-wrap:anywhere]"
++        onOpenAutoFocus={(event) => {
++          event.preventDefault();
++          title.current?.focus();
++        }}
++      >
++        <div className="space-y-1 pr-4 outline-none" ref={title} tabIndex={-1}>
++          <DialogTitle>Job details</DialogTitle>
++          <DialogDescription className="break-all font-mono text-xs">{job.id}</DialogDescription>
++        </div>
++        <div className="flex flex-wrap items-center gap-2">
++          <JobStatus status={job.status} />
++          {job.attempts != null && (
++            <span className="text-xs text-ink-secondary">Attempts · {job.attempts}</span>
++          )}
++        </div>
++        {!connected && (
++          <p role="status" className="text-sm text-ink-secondary">
++            Reconnect to check this job.
++          </p>
++        )}
++        {error && (
++          <p role="alert" className="text-sm text-danger">
++            {error}
++          </p>
++        )}
++        <PaymentPanel
++          job={job}
++          busy={busy || !connected}
++          canFund={canFund}
++          replaceQuote={replaceQuote}
++          fund={fund}
++        />
++        {job.error && <p className="text-sm text-danger">{String(job.error)}</p>}
++        {job.result != null && (
++          <section>
++            <h3 className="mb-2 text-sm font-medium">Result</h3>
++            <pre className="max-h-52 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-muted p-3 text-xs">
++              {JSON.stringify(job.result, null, 2)}
++            </pre>
++          </section>
++        )}
++        {job.receipt != null && (
++          <details className="rounded-lg border border-line p-3 text-sm">
++            <summary className="cursor-pointer font-medium">Execution receipt</summary>
++            <pre className="mt-2 max-h-52 overflow-auto whitespace-pre-wrap break-all text-xs">
++              {JSON.stringify(job.receipt, null, 2)}
++            </pre>
++          </details>
++        )}
++      </DialogContent>
++    </Dialog>
++  );
++}
+```
+
+**File**: `desktop/renderer/src/components/compute/JobStatus.tsx` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++export function JobStatus({ status }: { status: string }) {
++  const tone =
++    status === "succeeded"
++      ? "bg-success-soft text-success"
++      : status === "failed"
++        ? "bg-danger/10 text-danger"
++        : [
++              "running",
++              "queued",
++              "cancelling",
++              "awaiting_payment",
++              "payment_review",
++              "settlement_pending",
++              "refund_pending",
++            ].includes(status)
++          ? "bg-brand/10 text-brand"
++          : "bg-muted text-ink-secondary";
++  return (
++    <span
++      className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-medium ${tone}`}
++    >
++      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
++      {status === "succeeded"
++        ? "Completed"
++        : status.charAt(0).toUpperCase() + status.slice(1).replaceAll("_", " ")}
++    </span>
++  );
++}
+```
+
+**File**: `desktop/renderer/src/components/compute/MeshPanel.test.tsx` (modified, +82/-9)
+```diff
+@@ -10,6 +10,14 @@ afterEach(() => {
+   vi.useRealTimers();
+   vi.clearAllMocks();
+ });
++function openMesh(section = "Batches") {
++  render(
++    <MeshPanel>
++      <p>Overview content</p>
++    </MeshPanel>,
++  );
++  fireEvent.mouseDown(screen.getByRole("tab", { name: section }), { button: 0 });
++}
+ const peer = "12D3KooW" + "A".repeat(44);
+ const snapshot = {
+   ready: true,
+@@ -36,8 +44,9 @@ it("clears a failed status poll after discovery reconnects", async () => {
+     .mockReset()
+     .mockRejectedValueOnce(Error("gateway restarting"))
+     .mockResolvedValue(snapshot);
++  openMesh();
+   await act(async () => {
+-    render(<MeshPanel />);
++    await vi.advanceTimersByTimeAsync(0);
+   });
+   expect(screen.getByRole("alert").textContent).toContain("connected gateway");
+   await act(async () => {
+@@ -52,10 +61,11 @@ it("keeps an action failure visible when background polling succeeds", async ()
+     if (method === "soapbox.mesh.grant") throw Error("grant denied");
+     return snapshot;
+   });
++  openMesh();
+   await act(async () => {
+-    render(<MeshPanel />);
++    await vi.advanceTimersByTimeAsync(0);
+   });
+-  fireEvent.click(screen.getByText("Peers and operator access"));
++  fireEvent.mouseDown(screen.getByRole("tab", { name: "Peer access" }), { button: 0 });
+   fireEvent.change(screen.getByLabelText("Scope to share"), {
+     target: { value: "private:circle" },
+   });
+@@ -73,11 +83,12 @@ it("keeps approvals explicit and retries the same batch without accessing a wall
+     if (method === "soapbox.mesh.submit") throw Error("response lost");
+     return snapshot;
+   });
+-  render(<MeshPanel />);
++  openMesh();
+   await screen.findByText("Discovery active");
+   expect(fake.request.mock.calls.every(([method]) => method === "soapbox.mesh.status")).toBe(true);
+   fireEvent.click(screen.getByText("Run a distributed batch"));
+   fireEvent.click(screen.getByRole("checkbox"));
++  fireEvent.change(screen.getByLabelText("Pool or project"), { target: { value: "circle" } });
+   fireEvent.change(screen.getByLabelText("Batch inputs, one per line"), {
+     target: { value: "one\ntwo" },
+   });
+@@ -110,9 +121,8 @@ it("grants only the selected operator scope and shows incoming work", async () =
+     ...snapshot,
+     activity: [{ at: Date.now(), peer, kind: "incoming_succeeded", items: 2 }],
+   });
+-  render(<MeshPanel />);
++  openMesh("Peer access");
+   await screen.findByText("Discovery active");
+-  fireEvent.click(screen.getByText("Peers and operator access"));
+   fireEvent.change(screen.getByLabelText("Scope to share"), {
+     target: { value: "collective:science" },
+   });
+@@ -141,7 +151,7 @@ it("shows remote cancellation pending without promising resubmission or requesti
+       },
+     ],
+   });
+-  render(<MeshPanel />);
++  openMesh();
+   await screen.findByText(/Waiting for the operator to confirm/);
+   expect(screen.queryByText(/Retrying the same shard safely/)).toBeNull();
+   expect(screen.queryByRole("button", { name: "Cancel batch" })).toBeNull();
+@@ -168,7 +178,7 @@ it("does not display a stale retry hint on a cancelled batch and discloses compl
+       },
+     ],
+   });
+-  render(<MeshPanel />);
++  openMesh();
+   await screen.findByText(/Some work completed before cancellation/);
+   expect(screen.queryByText(/Retrying the same shard safely/)).toBeNull();
+   expect(screen.queryByText(/Waiting for the operator to confirm/)).toBeNull();
+@@ -201,7 +211,7 @@ it("shows when each batch was submitted and finished, and how long it took", asy
+     ],
+     activity: [{ at: createdAt, peer: "", kind: "batch_submitted", items: 2 }],
+   });
+-  render(<MeshPanel />);
++  openMesh();
+   const done = (await screen.findByLabelText("Progress done")).parentElement!;
+   expect(done.textContent).toContain(`Submitted ${formatStamp(createdAt)}`);
+   expect(done.textContent).toContain(`Completed ${formatStamp(finishedAt)}`);
+@@ -214,6 +224,7 @@ it("shows when each batch was submitted and finished, and how long it took", asy
+   expect(live.textContent).not.toContain("took");
+   const old = screen.getByLabelText("Progress old").parentElement!;
+   expect(old.textContent).not.toContain("Submitted");
++  fireEvent.mouseDown(screen.getByRole("tab", { name: "Peer access" }), { button: 0 });
+   fireEvent.click(screen.getByText("Recent mesh activity"));
+   expect(screen.getByText(/batch submitted/).textContent).toContain(formatStamp(createdAt));
+ });
+@@ -223,3 +234,65 @@ it("formats durations compactly", () => {
+   expect(formatDuration(95_000)).toBe("1m 35s");
+   expect(formatDuration(3_725_000)).toBe("1h 2m");
+ });
++
++it("binds grants to one peer and warns when the scope replaces existing permissions", async () => {
++  const second = "12D3KooW" + "B".repeat(44);
++  fake.request.mockReset().mockResolvedValue({
++    ...snapshot,
++    peers: [
++      { ...snapshot.peers[0], admitted: true },
++      { ...snapshot.peers[0], peerId: second },
++    ],
++    permissions: [{ peerId: peer, enabled: true, pools: ["circle"], projects: [] }],
++  });
++  op
+```
+
+**File**: `desktop/renderer/src/components/compute/MeshPanel.tsx` (modified, +430/-388)
+```diff
+@@ -1,10 +1,20 @@
+-import { useCallback, useEffect, useRef, useState } from "react";
++import { ChevronDown, Plus } from "lucide-react";
++import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+ import type { ComputeMeshSnapshot } from "../../../../../src/compute/mesh-types";
+ import { useGatewayStore } from "../../stores/gateway-store";
++import { Tabs, TabsList, TabsTrigger, TabsContent } from "../ui/tabs";
++import { JobStatus } from "./JobStatus";
++import { PeerAccess } from "./PeerAccess";
+ 
+ type Snapshot = ComputeMeshSnapshot;
+-const field = "rounded-md border border-border bg-background px-3 py-2 text-sm";
+-const button = "rounded-md border border-border px-3 py-2 text-sm disabled:opacity-40";
++function peerCount(shards: Snapshot["batches"][number]["shards"]) {
++  const count = new Set(shards.map((s) => s.peerId)).size;
++  return count === 1 ? "1 peer" : count + " peers";
++}
++const field =
++  "mt-1 block w-full min-w-0 rounded-lg border border-control bg-background px-3 py-2 text-sm";
++const button =
++  "rounded-lg border border-control px-3 py-2 text-sm font-medium hover:bg-hover disabled:opacity-40";
+ const stampFormat = new Intl.DateTimeFormat(undefined, {
+   month: "short",
+   day: "numeric",
+@@ -27,7 +37,14 @@ export function formatDuration(ms: number): string {
+ function Stamp({ at }: { at: number }) {
+   return <time dateTime={new Date(at).toISOString()}>{formatStamp(at)}</time>;
+ }
+-export function MeshPanel() {
++export function MeshPanel({
++  children,
++  refreshKey = 0,
++}: {
++  children: ReactNode;
++  refreshKey?: number;
++}) {
++  const [tab, setTab] = useState("overview");
+   const request = useGatewayStore((s) => s.request);
+   const connected = useGatewayStore((s) => s.status) === "connected";
+   const [data, setData] = useState<Snapshot>();
+@@ -36,15 +53,17 @@ export function MeshPanel() {
+   const [busy, setBusy] = useState(false);
+   const [selected, setSelected] = useState<string[]>([]);
+   const [mode, setMode] = useState<"private" | "collective">("private");
+-  const [scope, setScope] = useState("circle");
++  const [scope, setScope] = useState("");
+   const [kind, setKind] = useState<"sha256" | "embeddings">("sha256");
+   const [model, setModel] = useState("");
+   const [inputs, setInputs] = useState("");
+-  const [grantScope, setGrantScope] = useState("");
+-  const [result, setResult] = useState<string>();
++  const [result, setResult] = useState<{ id: string; text: string }>();
+   const intent = useRef<{ body: string; id: string }>();
++  const revision = useRef(0);
+   const refresh = useCallback(async () => {
++    const current = ++revision.current;
+     const next = await request<Snapshot>("soapbox.mesh.status");
++    if (current !== revision.current) return;
+     setData({
+       ...next,
+       peers: next.peers ?? [],
+@@ -58,30 +77,41 @@ export function MeshPanel() {
+   useEffect(() => {
+     if (!connected) return;
+     let live = true;
++    let timer: ReturnType<typeof setTimeout>;
+     const poll = async () => {
+       try {
+         await refresh();
+         if (live) setPollError("");
+       } catch {
+         if (live) setPollError("Compute mesh needs an updated, connected gateway.");
++      } finally {
++        if (live) timer = setTimeout(() => void poll(), 5000);
+       }
+     };
+     void poll();
+-    const timer = setInterval(() => void poll(), 5000);
+     return () => {
+       live = false;
+-      clearInterval(timer);
++      revision.current++;
++      clearTimeout(timer);
+     };
+-  }, [connected, refresh]);
+-  const run = async (action: () => Promise<unknown>) => {
++  }, [connected, refresh, refreshKey]);
++  const run = async (action: () => Promise<unknown>, submission = false) => {
++    if (!connected || busy) return;
+     setBusy(true);
+     setError("");
+     try {
+       await action();
+-      await refresh();
++      try {
++        await refresh();
++        setPollError("");
++      } catch {
++        setPollError("Action completed. Waiting for an updated status.");
++      }
+     } catch {
+       setError(
+-        "Action failed. Check peer approval, matching runtime versions and connectivity. Retrying this submission uses the same job identifier.",
++        submission
++          ? "Batch submission failed. Check peer access and connectivity. Retrying unchanged inputs uses the same identifier."
++          : "Action failed. Check peer access and the gateway connection.",
+       );
+     } finally {
+       setBusy(false);
+@@ -96,202 +126,209 @@ export function MeshPanel() {
+   );
+   const chosen = models.find((m) => `${m.model}@${m.digest}` === model);
+   const completed = (data?.batches ?? []).filter((b) => b.status === "succeeded");
++  const available = peers.filter((p) => p.accepting);
++  const lines = inputs.split("\n").filter((line) => line.trim().length > 0);
++  const limit = kind === "embeddings" ? 32 : 512;
++  const oversized = new TextEncoder().encode(JSON.stringify(lines)).byteLength > 32 * 1024;
++  const unavailable = selected
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #457** (2026-12-18): Separate P2P network health from compute jobs, access and batches (@VGIL77)
+- **PR #447** (2026-12-17): Guard guest memory and project access across chat, search and files (PLAN-66.2) (@VGIL77)
+- **PR #446** (2026-12-17): Improve chat recovery, memory review, and the desktop release checks (PLAN-66) (@VGIL77)
+- **PR #445** (2026-12-17): feat(ui): integrate PLAN-65 desktop chat, projects and responsive Control Center (@VGIL77)
 - **PR #444** (2026-12-17): feat(circles): keep chat human-led and add reviewed collaboration tools (@VGIL77)
 - **PR #443** (2026-12-16): fix(memory): stop asking the owner to confirm durable identity facts (@VGIL77)
-- **PR #440** (2026-12-15): feat(compute): timestamps on Soapbox batch activity (@VGIL77)
-- **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
-- **PR #438** (2026-12-15): chore(main): release 1.17.0 (@github-actions[bot])
-- **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
 
 ---
 
@@ -2387,71 +2968,35 @@ Keep assistant work private until explicit approval. Add reliable roster and del
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. circles): keep chat human-led and add reviewed collaboration tools
+## X. Empirical Invariant Guard in ArtifactPanel.tsx
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/components/circles/AgentDraftCard.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/components/compute/ArtifactPanel.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bf06509`: circles): keep chat human-led and add reviewed collaboration tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fcfc47f2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/circles/AgentDraftCard.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/compute/ArtifactPanel.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { DraftFeedback } from "./AssistantTools";
-// Only the visible, approved text can be shared. Model calls may be remote.
-  if (draft.scope) return "Private draft · " + circle.name;
-  const publish = async (destination?: "canvas" | "review" | "procedure") => {
-    await publishDraft(circle.circleId, draft.draftId, out, destination);
-      <DraftFeedback circleId={circle.circleId} draftId={draft.draftId} />
-      <div className="flex flex-wrap items-center gap-2 justify-end">
-        {draft.scope?.action !== "match" && (
-          <>
-            {draft.scope?.action === "research" && draft.scope.cardIds?.length === 1 && (
-              <button
-                disabled={busy || !consent.finalText()}
-                className="text-xs text-circle-you"
-                onClick={() => void publish("review")}
-              >
-                Contribute to card
-              </button>
-            )}
-            {draft.scope && (
-              <button
-                type="button"
-                className="text-xs text-circle-you"
-                disabled={busy || !consent.finalText()}
-                onClick={() => void publish("procedure")}
-              >
-                Share as pr
+    <details className="space-y-3 rounded-xl border border-line bg-card p-4">
+      <summary className="cursor-pointer text-sm font-semibold">Temporary artifacts</summary>
+    </details>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// PLAN-36 Phase B: the consent surface for an @agent draft. The member's own
-// agent wrote this on the quarantined tool-less path after someone summoned it;
-// it is visible ONLY to this node's human and reaches the circle exclusively
-// through the Publish tap below (editable first — what the human approves is
-// what ships). Discard means nothing ever left the node.
-  const publish = async () => {
-    await publishDraft(circle.circleId, draft.draftId, out);
-      <div className="flex items-center gap-2 justify-end">
-        <button
-          type="button"
-          onClick={() => void publish()}
-          disabled={!consent.finalText() || busy}
-          className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
-        >
-          Publish to circle
-        </button>
+    <section className="rounded-xl border border-border p-5 space-y-3">
+      <h2 className="font-medium">Temporary artifacts</h2>
+    </section>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bf06509` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fcfc47f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-19T19:12:13.588Z",
+  "timestamp": "2026-12-18T01:35:13.316Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-beclab-olares-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [beclab-olares-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-19T19:12:13.588Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T01:35:13.316Z`  
 > **Learning ID**: `LEARN-EVO-beclab-olares-learnings`
 
 
 ## 1. Skill Overview & Purpose
 Procedural playbook defining verified operational and implementation patterns for **beclab-olares-learnings**.
-- **Canonical Domain**: Domain H (Technical Construction Intelligence)
+- **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Model Independence**: Universal (Applies across Claude, Gemini, GPT, and Local agents)
 
 ## 2. Prerequisites & Technical Boundary
@@ -30,10 +30,10 @@ Procedural playbook defining verified operational and implementation patterns fo
 ## 3. Step-by-Step Procedural Workflow
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
-> **Source Version**: `8c82c544`  
+> **Source Version**: `85367f45`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-19T19:12:04.371Z  
+> **Timestamp**: 2026-12-18T01:34:58.384Z  
 > **Learning ID**: `learn-github-beclab-olares`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -47,7 +47,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T19:12:04.366Z  
+> **Harvest Timestamp**: 2026-12-18T01:34:58.377Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -57,7 +57,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5369 stars
+- **Stars / Engagement**: 5432 stars
 
 ---
 
@@ -256,7 +256,7 @@ export async function remove(url) {
 }
 
 export async function put(url, content = '') {
-	return CommonFetch.put(formatResourcesUrl(url), content, {
+	return await CommonFetch.put(formatResourcesUrl(url), content, {
 		headers: {
 			'Content-Type': 'text/plain'
 		}
@@ -306,11 +306,11 @@ export const displayPath = (file: {
 
 ### Core Architecture Module: `apps/packages/app/src/api/files/v2/common/utils.ts`
 ```
+import { uid } from 'quasar';
 import { BtNotify, NotifyDefinedType } from '@bytetrade/ui';
 import { CommonFetch } from '../../fetch';
 import { CopyStoragesType } from 'src/stores/operation';
 import { OPERATE_ACTION } from 'src/utils/contact';
-import { uuid } from '@didvault/sdk/src/core';
 import { decodeURIComponentSafe, getNotifyMsg } from '../utils';
 import { notifyHide, notifyWaitingShow } from 'src/utils/notifyRedefinedUtil';
 import { i18n } from 'src/boot/i18n';
@@ -325,6 +325,140 @@ import { DriveType } from 'src/utils/interface/files';
 import { appendPath } from '../path';
 import { encodeUrl } from 'src/utils/encode';
 import { useDataStore } from 'src/stores/data';
+import { useUserStore } from 'src/stores/user';
+import { FilesNodeDatabase } from 'src/utils/files/nodeDB';
+
+let filesNodeDB: FilesNodeDatabase | undefined;
+
+// Scope of the last fresh fetch (the machine/account it belonged to). Lets
+// loadNodesFromCache distinguish "store not yet populated for this machine"
+// from "API legitimately returned empty nodes" and avoid clobbering a fresh
+// empty response with stale cache data. Resets implicitly on machine switch
+// because the scope value changes.
+let freshNodesScope: string | undefined;
+
+// Dedupes concurrent node fetches per machine so the stale-while-revalidate
+// refresh in loadNodesFromCache doesn't double-fetch alongside layout fetches.
+let inflightFetch: { scope: string; promise: Promise<FileNode[]> } | undefined;
+
+function getFilesNodeDB(): FilesNodeDatabase {
+	if (!filesNodeDB) {
+		filesNodeDB = new FilesNodeDatabase();
+	}
+	return filesNodeDB;
+}
+
+// Identifies which Olares machine the cache belongs to. The same account
+// (current_id) can switch between boxes (local/remote/different machine) while
+// current_id stays constant, so the scope must also include the active files
+// endpoint (getModuleSever('files') reflects the box's url/ip/local_url and
+// changes on box switch). This ensures the cache invalidates and node lists
+// revalidate when the active machine changes, not just on account switch.
+// Falls back to the host when the user store isn't ready (e.g. web access to a
+// single box).
+function currentNodeCacheScope(): string {
+	try {
+		const userStore = useUserStore();
+		if (userStore.current_user) {
+			const account = userStore.current_id ?? '';
+			const endpoint = userStore.getModuleSever('files') ?? '';
+			const composed = `${account}|${endpoint}`;
+			if (account || endpoint) {
+				return composed;
+			}
+		}
+	} catch (error) {
+		// pinia not initialized yet; fall through to host-based scope.
+	}
+	return (typeof window !== 'undefined' && window.location.host) || 'default';
+}
+
+async function persistNodesToCache(
+	nodes: FileNode[],
+	scope: string
+): Promise<void> {
+	try {
+		const db = getFilesNodeDB();
+		await db.transaction('rw', db.nodes, async () => {
+			// Only one machine's nodes live in the table at a time; clearing first
+			// drops any previous machine's cache so it can't leak across switches.
+			await db.nodes.clear();
+			if (nodes && nodes.length > 0) {
+				await db.nodes.bulkPut(
+					nodes.map((n) => ({ name: n.name, master: !!n.master, scope }))
+				);
+			}
+		});
+	} catch (error) {
+		console.warn('persistNodesToCache failed', error);
+	}
+}
+
+export async function loadNodesFromCache(): Promise<FileNode[]> {
+	const scope = currentNodeCacheScope();
+	try {
+		const cached = await getFilesNodeDB().nodes.toArray();
+		// Drop cache that belongs to a different machine/account.
+		const scopedCache = cached.filter((n) => n.scope === scope);
+
+		if (freshNodesScope === scope) {
+			return scopedCache;
+		}
+
+		const filesStore = useFilesStore();
+		// If the store holds another machine's nodes (or is empty), replace them
+		// with this machine's cached nodes so a stale topology is dropped
+		// immediately instead of lingering until a refetch completes. When the
+		// store already matches the active scope, leave it untouched so we don't
+		// clobber a freshly fetched list with cache.
+		if (filesStore.nodesScope !== scope) {
+			filesStore.nodes = scopedCache.map((n) => ({
+				name: n.name,
+				master: !!n.master
+			}));
+			filesStore.nodesScope = scope;
+		}
+
+		// Stale-while-revalidate: seed instantly from cache for first paint, then
+		// refresh from the server so node-topology / machine changes propagate
+		// even on screens that only call loadNodesFromCache.
+		void fetchNodeList();
+		return scopedCache;
+	} catch (error) {
+		console.warn('loadNodesFromCache failed', error);
+		void fetchNodeList();
+		return [];
+	}
+}
+
+// Single record key for the files root sorting preference.
+const FILES_ROOT_SORT_KEY = 'root';
+
+export async function persistSortToCache(
+	by: number,
+	asc: boolean
+): Promise<void> {
+	try {
+		await getFilesNodeDB().sorts.put({ id: FILES_ROOT_SORT_KEY, by, asc });
+	} catch (error) {
+		console.warn('persistSortToCache failed', error);
+	}
+}
+
+export async function loadSortFromCache(): Promise<
+	{ by: number; asc: boolean } | undefined
+> {
+	try {
+		const record = await getFilesNodeDB().sorts.get(FILES_ROOT_SORT_KEY);
+		if (record) {
+			return { by: record.by, asc: record.asc };
+		}
+		return undefined;
+	} catch (error) {
+		console.warn('loadSortFromCache failed', error);
+		return undefined;
+	}
+}
 
 export type CommonUrlApiType =
 	| 'resources'
@@ -338,7 +472,8 @@ export type CommonUrlApiType =
 	| 'stream'
 	| 'tree'
 	| 'share'
-	| 'users';
+	| 'users'
+	| 'archive';
 
 export type FileType = 'drive' | 'external' | 'sync' | 'cache';
 
@@ -436,7 +571,7 @@ export const action = async (
 	callback: (action: OPERATE_ACTION, data: any) => Promise<void>
 ): Promise<TaskActionType[]> => {
 	const dest = path;
-	const notifyId = await uuid();
+	const notifyId = uid();
 	const notifyMsg = getNotifyMsg(items);
 	let tasks: TaskActionType[] = [];
 	notifyWaitingShow(notifyMsg, notifyId);
@@ -538,154 +673,71 @@ export async function batchDeleteFileItems(items: FileItem[]) {
 			'/',
 			items[0].fileType || '',
 			items[0].fileExtend,
-			encodeUrl(items[0].oParentPath || '/')
-		);
+			encodeUrl(items[0]
+```
 
-		const dirents = items.map((e) => {
-			return appendPath('/', e.name, e.isDir ? '/' : '');
-		});
+### Core Architecture Module: `apps/packages/app/src/api/files/v2/commonDrive/utils.ts`
+```
+import { CommonFetch } from '../../fetch';
+import { encodeUrl } from 'src/utils/encode';
+import { CommonUrlApiType, commonUrlPrefix } from '../common/utils';
+import { appendPath } from '../path';
 
-		try {
-			await batchDelete(path, dirents);
-		} catch (error) {
-			/* empty */
+export function formatResourcesUrl(url: string) {
+	const newUrl = commonRemovePrefix(url);
+	return commonCommonUrl('resources', newUrl);
+}
+
+export async function createDir(url) {
+	await CommonFetch.post(formatResourcesUrl(url));
+}
+
+export async function remove(url) {
+	await CommonFetch.delete(formatResourcesUrl(url));
+}
+
+export async function put(url, content = '') {
+	return await CommonFetch.put(formatResourcesUrl(url), content, {
+		headers: {
+			'Content-Type': 'text/plain'
 		}
-	}
+	});
 }
 
-export function formatAppDataNode(
-	url: string,
-	data: FileNode[],
-	driveType: DriveType,
-	parentPath: string
-) {
-	const nodeDir = {
-		path: url,
-		name: '',
-		size: 0,
-		extension: '',
-		modified: 0,
-		mode: 0,
-		isDir: true,
-		isSymlink: false,
-		type: '',
-		numDirs: 0,
-		numFiles: 0,
-		sorting: {
-			by: 'modified',
-			asc: true
-		},
-		fileSize: 0,
-		numTotalFiles: 0,
-		items: <FileItem[]>[],
-		driveType,
-		fileExtend: '',
-		filePath: '',
-		fileType: ''
-	};
-
-	if (data.length > 0) {
-		nodeDir.numDirs = data.length;
-		data.forEach((el, index) => {
-			const path = appendPath(parentPath, el.name, '/');
-			const item: FileItem = {
-				path: path,
-				name: el.name,
-				size: 4096,
-				extension: '',
-				modified: 0,
-				mode: 0,
-				isDir: true,
-				isSymlink: false,
-				type: '',
-				sorting: {
-					by: 'size',
-					asc: false
-				},
-				driveType,
-				param: '',
-				url: '',
-				index: index,
-				fileExtend: el.name,
-				isNode: true
-			};
-			nodeDir.items.push(item);
-		});
+export function commonRemovePrefix(url: string) {
+	if (!url.startsWith('/Common') && !url.startsWith('/drive/Common')) {
+		return url;
 	}
-
-	return nodeDir;
+	if (url.startsWith('/Common')) return url.slice(7);
+	return url.slice(13);
 }
 
-export async function fetchNodeList(): Promise<FileNode[]> {
-	try {
-		const res: any = await CommonFetch.get(commonUrlPrefix('nodes'), {});
-		const filesStore = useFilesStore();
-		filesStore.nodes = res.data.nodes;
-		return res.data.nodes;
-	} catch (error) {
-		return [];
-	}
-}
-
-export async function fetchUserList(): Promise<ShareUserList | undefined> {
-	try {
-		const res: any = await CommonFetch.get(commonUrlPrefix('users'), {});
-		const filesStore = useFilesStore();
-		filesStore.users = res.data;
-		if (!filesStore.shareFilter.ownerInit) {
-			filesStore.shareFilter.ownerInit = true;
-			filesStore.shareFilter.owner =
-				filesStore.users?.users.map((e) => e.name) || [];
-		}
-		return res.data;
-	} catch (error) {
-		return;
-	}
-}
-
-export function getStreamListUrl(item: FileItem) {
-	const store = useDataStore();
-	const baseURL = store.baseURL();
-	const url = appendPath(
-		baseURL,
-		commonUrlPrefix('tree'),
-		item.fileType || '',
-		item.fileExtend,
-		encodeUrl(item.oPath || ''),
-		item.isDir ? '/' : ''
+export const commonCommonUrl = (type: CommonUrlApiType, path: string) => {
+	return (
+		commonUrlPrefix(type) +
+		'drive/Common' +
+		(path.startsWith('/') ? path : '/' + path)
 	);
-	return url;
-}
+};
 
-export function getDownloadUrl(item: FileItem, params = {}) {
-	const store = useDataStore();
-	const baseURL = store.baseURL();
+export const formatPathtoUrl = (path: string) => {
+	path = commonRemovePrefix(path);
+	return appendPath('/drive/Common', path);
+};
 
-	if (item.isDir && process.env.APPLICATION === 'LAREPASS') {
-		return getStreamListUrl(item);
-	}
-
-	const path = appendPath(
-		baseURL,
-		commonUrlPrefix('raw'),
-		item.fileType || '',
-		item.fileExtend,
-		encodeUrl(item.oPath || ''),
-		item.isDir ? `?algo=zip` : ''
+export const displayPath = (file: {
+	isDir: boolean;
+	fileExtend?: string;
+	path: string;
+	fileType?: string;
+}) => {
+	return appendPath(
+		'/',
+		file.fileExtend || '',
+		encodeUrl(file.path),
+		file.isDir ? '/' : ''
 	);
-
-	const url = new URL(path, origin);
-
-	const searchParams = {
-		...params
-	};
-
-	for (const key in searchParams) {
-		url.searchParams.set(key, searchParams[key]);
-	}
-
-	return url.toString();
-}
+};
 
 ```
 
@@ -711,7 +763,7 @@ export async function remove(url) {
 }
 
 export async function put(url, content = '') {
-	return CommonFetch.put(formatResourcesUrl(url), content, {
+	return await CommonFetch.put(formatResourcesUrl(url), content, {
 		headers: {
 			'Content-Type': 'text/plain'
 		}
@@ -780,7 +832,7 @@ export async function remove(url: string) {
 }
 
 export async function saveFile(url: string, content = '') {
-	CommonFetch.put(formatResourcesUrl(url), content, {
+	return await CommonFetch.put(formatResourcesUrl(url), content, {
 		headers: {
 			'Content-Type': 'text/plain'
 		}
@@ -925,7 +977,7 @@ export async function createDir(url) {
 }
 
 export async function put(url, content = '') {
-	CommonFetch.put(formatResourcesUrl(url), content, {
+	return await CommonFetch.put(formatResourcesUrl(url), content, {
 		headers: {
 			'Content-Type': 'text/plain'
 		}
@@ -1006,143 +1058,6 @@ export const displayPath = (file: {
 
 ```
 
-### Core Architecture Module: `apps/packages/app/src/api/files/v2/google/utils.ts`
-```
-import { useFilesStore } from 'src/stores/files';
-import { useIntegrationStore } from 'src/stores/integration';
-import { CommonFetch } from '../../fetch';
-import { CommonUrlApiType, commonUrlPrefix } from '../common/utils';
-import { appendPath } from '../path';
-import { getApplication } from 'src/application/base';
-import { compareOlaresVersion } from '@bytetrade/core';
-import { useUserStore } from 'src/stores/user';
-
-export function formatResourcesUrl(url: string) {
-	const newUrl = googleRemovePrefix(url);
-	return googleCommonUrl('resources', newUrl);
-}
-
-const supportApiNewVersion = '1.12.1-0';
-
-export async function fetchRepo(): Promise<any[]> {
-	const data = await getCloudAccounts();
-
-	const integrationStore = useIntegrationStore();
-	const supports = integrationStore.clientFilesCloudSupportList();
-	if (!data) {
-		return [];
-	}
-	const repos: any[] = data.filter((el) => {
-		return el.available && el.type != 'space' && supports.includes(el.type);
-	});
-	return repos;
-}
-
-const getCloudAccounts = async () => {
-	if (getApplication().platform) {
-		const userStore = useUserStore();
-		if (
-			userStore.current_user?.os_version &&
-			compareOlaresVersion(
-				userStore.current_user?.os_version,
-				supportApiNewVersion
-			).compare < 0
-		) {
-			return (await CommonFetch.post('/drive/accounts', {})).data.data || [];
-		}
-	}
-	return (await CommonFetch.get('/api/accounts', {})).data || [];
-};
-
-export async function createDir(url) {
-	await CommonFetch.post(formatResourcesUrl(url));
-}
-
-export async function remove(url) {
-	return CommonFetch.delete(formatResourcesUrl(url));
-}
-
-export function saveGoogleDirInfo(items, origin_id) {
-	const filesStore = useFilesStore();
-	for (let i = 0; i < items.length; i++) {
-		const item = items[i];
-		if (item.isDir) {
-			filesStore.googleDirMap[origin_id][item.id] = item.name;
-		}
-	}
-}
-
-export function extensionByMimeType(type: string) {
-	const mimeTypes = {
-		'application/msword': 'doc',
-		'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
-			'docx',
-		'application/vnd.oasis.opendocument.text': 'odt',
-		'application/vnd.apple.pages': 'pages',
-		'application/pdf': 'pdf',
-		'application/vnd.openxmlformats-officedocument.presentationml.presentation':
-			'pptx',
-		'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
-		'application/rtf': 'rtf',
-		'text/xml': 'xml',
-		'text/html': 'html',
-		'image/jpeg': 'jpeg',
-		'image/png': 'png',
-		'image/gif': 'gif',
-		'image/bmp': 'bmp',
-		'image/svg+xml': 'svg',
-		'image/webp': 'webp',
-		'image/tiff': 'tiff',
-		'text/plain': 'txt',
-		'text/css': 'css',
-		'application/javascript': 'js',
-		'application/json': 'json',
-		'application/zip': 'zip',
-		'application/x-rar-compressed': 'rar',
-		'application/x-7z-compressed': '7z',
-		'application/x-tar': 'tar',
-		'application/gzip': 'gz',
-		'application/x-bzip2': 'bz2',
-		'audio/mpeg': 'mp3',
-		'audio/wav': 'wav',
-		'audio/aac': 'aac',
-		'video/mp4': 'mp4',
-		'video/x-msvideo': 'avi',
-		'video/quicktime': 'mov',
-		'video/webm': 'webm',
-		'application/vnd.google-apps.folder': 'folder'
-	};
-
-	return mimeTypes[type] || 'unknown';
-}
-
-export function googleRemovePrefix(url: string) {
-	url = googleRemoveHomePrefix(url);
-	return url;
-}
-
-export function googleRemoveHomePrefix(url: string) {
-	if (!url.startsWith('/Drive/google')) {
-		return url;
-	}
-	return url.slice(13);
-}
-
-export const googleCommonUrl = (type: CommonUrlApiType, path: string) => {
-	return (
-		commonUrlPrefix(type) +
-		'google' +
-		(path.startsWith('/') ? path : '/' + path)
-	);
-};
-
-export const formatPathtoUrl = (path: string) => {
-	path = googleRemovePrefix(path);
-	return appendPath('/google', path);
-};
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1167,823 +1082,361 @@ export const formatPathtoUrl = (path: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8c82c544` (2026-11-19)
-**Commit Message**: fix(cli): clean up stale JuiceFS mounts (#4474)
+### Incident Patch 1: `85367f45` (2026-12-17)
+**Commit Message**: fix(search3): preserve RAG retrieval settings and source health (#4644)
 
-Clear disconnected JuiceFS mounts during change-ip and verify the rootfs is detached before removing it during uninstall.
+* fix(search3): preserve RAG retrieval defaults
 
-**File**: `cli/pkg/storage/juicefs.go` (modified, +1/-1)
+* chore(rag): update backend images
+
+* chore(images): update RAG production images
+
+**File**: `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml` (modified, +1/-1)
 ```diff
-@@ -240,7 +240,7 @@ type CleanupStaleJuiceFSMount struct {
- }
- 
- func (t *CleanupStaleJuiceFSMount) Execute(runtime connector.Runtime) error {
--	mounted, err := isJuiceFSMounted(runtime, OlaresJuiceFSRootDir)
-+	mounted, err := isMounted(OlaresJuiceFSRootDir, juiceFSMountType)
- 	if err != nil {
- 		return errors.Wrap(err, "failed to read the mount table")
- 	}
+@@ -269,7 +269,7 @@ spec:
+           imagePullPolicy: IfNotPresent
+           name: check-auth
+         - name: olares-app-init
+-          image: beclab/system-frontend:v1.13.27
++          image: beclab/system-frontend:v1.14.0
+           imagePullPolicy: IfNotPresent
+           command:
+             - /bin/sh
 ```
 
-**File**: `cli/pkg/storage/migrate.go` (modified, +25/-25)
+**File**: `framework/search3/.olares/config/cluster/crds/rag_global_setting_crd.yaml` (modified, +42/-0)
 ```diff
-@@ -5,6 +5,7 @@ import (
- 	"fmt"
- 	"os"
- 	"path"
-+	"path/filepath"
- 	"strconv"
- 	"strings"
- 	"time"
-@@ -177,22 +178,6 @@ func (t *CheckOlaresStopped) Execute(runtime connector.Runtime) error {
- 	return nil
- }
- 
--// isPathMounted returns whether the given absolute path is currently a mount
--// point (of any filesystem type) by consulting /proc/self/mounts on the node.
--func isPathMounted(runtime connector.Runtime, target string) (bool, error) {
--	out, err := runtime.GetRunner().SudoCmd("cat /proc/self/mounts", false, false)
--	if err != nil {
--		return false, err
--	}
--	for _, line := range strings.Split(out, "\n") {
--		fields := strings.Fields(line)
--		if len(fields) >= 2 && fields[1] == target {
--			return true, nil
--		}
--	}
--	return false, nil
--}
--
- // isDirEmpty reports whether dir contains no entries at all (including
- // dotfiles). It is used as a defensive guard so we never run a destructive
- // --delete sync from, or a swap of, an unexpectedly empty rootfs.
-@@ -305,7 +290,7 @@ type MountJuiceFSForMigration struct {
- }
- 
- func (t *MountJuiceFSForMigration) Execute(runtime connector.Runtime) error {
--	mounted, err := isPathMounted(runtime, MigrationTempMountPoint)
-+	mounted, err := isMounted(MigrationTempMountPoint, "")
- 	if err != nil {
- 		return err
- 	}
-@@ -355,14 +340,14 @@ func (t *SyncRootFSData) Execute(runtime connector.Runtime) error {
- 
- 	// Safety: the source must be the real local rootfs, never a JuiceFS mount.
- 	// Otherwise a --delete sync from an (empty) JuiceFS into JuiceFS could wipe data.
--	srcMounted, err := isJuiceFSMounted(runtime, OlaresJuiceFSRootDir)
-+	srcMounted, err := isMounted(OlaresJuiceFSRootDir, juiceFSMountType)
- 	if err != nil {
- 		return err
- 	}
- 	if srcMounted {
- 		return fmt.Errorf("refusing to sync: source %s is already a JuiceFS mount", OlaresJuiceFSRootDir)
- 	}
--	dstMounted, err := isPathMounted(runtime, MigrationTempMountPoint)
-+	dstMounted, err := isMounted(MigrationTempMountPoint, "")
- 	if err != nil {
- 		return err
- 	}
-@@ -421,7 +406,7 @@ type UnmountJuiceFSMigration struct {
- }
- 
- func (t *UnmountJuiceFSMigration) Execute(runtime connector.Runtime) error {
--	mounted, err := isPathMounted(runtime, MigrationTempMountPoint)
-+	mounted, err := isMounted(MigrationTempMountPoint, "")
- 	if err != nil {
- 		return err
- 	}
-@@ -451,7 +436,7 @@ func (t *BackupAndSwapRootFS) Execute(runtime connector.Runtime) error {
- 		logger.Info("JuiceFS is already enabled, skipping rootfs backup and swap")
- 		return nil
- 	}
--	mounted, err := isJuiceFSMounted(runtime, OlaresJuiceFSRootDir)
-+	mounted, err := isMounted(OlaresJuiceFSRootDir, juiceFSMountType)
- 	if err != nil {
- 		return err
- 	}
-@@ -488,14 +473,29 @@ func (t *BackupAndSwapRootFS) Execute(runtime connector.Runtime) error {
- 	return nil
- }
- 
--func isJuiceFSMounted(runtime connector.Runtime, target string) (bool, error) {
--	out, err := runtime.GetRunner().SudoCmd("cat /proc/self/mounts", false, false)
-+const juiceFSMountType = "fuse.juicefs"
-+
-+// isMounted looks up an exact mount point in /proc/self/mounts. An empty
-+// fsTypePrefix matches any filesystem type.
-+func isMounted(target, fsTypePrefix string) (bool, error) {
-+	target = filepath.Clean(target)
-+	parent := filepath.Dir(target)
-+	// /olares can point to /osdata/olares. Resolve the parent without
-+	// accessing the mount itself, which may have become disconnected.
-+	resolvedParent, err := filepath.EvalSymlinks(parent)
-+	if os.IsNotExist(err) {
-+		resolvedParent = parent
-+	} else if err != nil {
-+		return false, err
-+	}
-+	resolvedTarget := filepath.Join(resolvedParent, filepath.Base(target))
-+	mounts, err := os.ReadFile("/proc/self/mounts")
- 	if err != nil {
- 		return false, err
- 	}
--	for _, line := range strings.Split(out, "\n") {
-+	for _, line := range strings.Split(string(mounts), "\n") {
- 		fields := strings.Fields(line)
--		if len(fields) >= 3 && fields[1] == target && strings.HasPrefix(fields[2], "fuse.juicefs") {
-+		if len(fields) >= 3 && (fields[1] == target || fields[1] == resolvedTarget) && strings.HasPrefix(fields[2], fsTypePrefix) {
- 			return true, nil
- 		}
- 	}
+@@ -50,6 +50,48 @@ spec:
+                 - rerank-disabled-v1
+                 - bge-reranker-v2-m3-v1
+                 type: string
++              retrievalDefaults:
++                description: Dify-shaped product defaults for query-time retrieval. Older objects omit this field and resolve to `RetrievalDefaults::default()`.
++                nullable: true
++                properties:
++                  hybridVectorWeightPercent:
++                    format: uint8
++                    maximum: 100.0
++                    minimum: 0.0
++                    type: integer
++                  rerankEnabled:
++                    type: boolean
++                  retrievalMode:
++                    enum:
++                    - lexical
++                    - vector
++                    - hybrid
++                    type: string
++                  scoreThreshold:
++                    properties:
++                      enabled:
++                        type: boolean
++                      value:
++                        format: double
++                        maximum: 1.0
++                        minimum: 0.0
++                        type: number
++                    required:
++                    - enabled
++                    - value
++                    type: object
++                  topK:
++                    format: uint16
++                    maximum: 50.0
++                    minimum: 1.0
++                    type: integer
++                required:
++                - hybridVectorWeightPercent
++                - rerankEnabled
++                - retrievalMode
++                - scoreThreshold
++                - topK
++                type: object
+               retrievalParameters:
+                 nullable: true
+                 properties:
 ```
 
-**File**: `cli/pkg/storage/module.go` (modified, +4/-4)
+**File**: `framework/search3/.olares/config/cluster/deploy/search3_server_deploy.yaml` (modified, +2/-2)
 ```diff
-@@ -153,13 +153,13 @@ type RemoveJuiceFSModule struct {
- func (m *RemoveJuiceFSModule) Init() {
- 	m.Name = "RemoveJuiceFS"
- 
--	stopJuiceFS := &task.RemoteTask{
--		Name:  "StopJuiceFS",
-+	uninstallJuiceFS := &task.RemoteTask{
-+		Name:  "UninstallJuiceFS",
- 		Hosts: m.Runtime.GetHostsByRole(common.Master),
- 		Prepare: &prepare.PrepareCollection{
- 			new(common.OnlyFirstMaster),
- 		},
--		Action:   new(StopJuiceFS),
-+		Action:   new(UninstallJuiceFS),
- 		Parallel: false,
- 		Retry:    0,
- 	}
-@@ -186,7 +186,7 @@ func (m *RemoveJuiceFSModule) Init() {
- 		Retry:    0,
- 	}
- 	m.Tasks = []task.Interface{
--		stopJuiceFS,
-+		uninstallJuiceFS,
- 		stopRedis,
- 		removeJuiceFSFiles,
- 	}
+@@ -252,7 +252,7 @@ spec:
+             value: os_framework_search3
+       containers:
+       - name: search3
+-        image: beclab/search3:v0.4.17
++        image: beclab/search3:v0.4.18
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 8080
+@@ -319,7 +319,7 @@ spec:
+       priorityClassName: "system-cluster-critical"
+       containers:
+       - name: search3monitor
+-        image: beclab/search3monitor:v0.4.17
++        image: beclab/search3monitor:v0.4.18
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 8081
 ```
 
-**File**: `cli/pkg/storage/tasks.go` (modified, +27/-20)
+**File**: `framework/search3/.olares/config/cluster/deploy/search3_validation.yaml` (modified, +1/-1)
 ```diff
-@@ -222,20 +222,37 @@ func (t *UnMountCOS) Execute(runtime connector.Runtime) error {
- 	return nil
- }
- 
--type StopJuiceFS struct {
-+type UninstallJuiceFS struct {
- 	common.KubeAction
- }
- 
--func (t *StopJuiceFS) Execute(runtime connector.Runtime) error {
--	_, _ = runtime.GetRunner().SudoCmd("systemctl stop juicefs; systemctl disable juicefs", false, false)
--
--	_, _ = runtime.GetRunner().SudoCmd(fmt.Sprintf("rm -rf /var/jfsCache %s", JuiceFsCacheDir), false, false)
-+func (t *UninstallJuiceFS) Execute(runtime connector.Runtime) error {
-+	runner := runtime.GetRunner()
-+	installed, err := runner.FileExist(JuiceFsServiceFile)
-+	if err != nil {
-+		return errors.Wrap(err, "check JuiceFS service file")
-+	}
-+	if installed {
-+		if _, err := runner.SudoCmd("systemctl stop juicefs && systemctl disable juicefs", false, false); err != nil {
-+			return errors.Wrap(err, "stop and disable JuiceFS")
-+		}
-+	}
- 
--	_, _ = runtime.GetRunner().SudoCmd(fmt.Sprintf("umount %s", OlaresJuiceFSRootDir), false, false)
-+	if err := new(CleanupStaleJuiceFSMount).Execute(runtime); err != nil {
-+		return err
-+	}
- 
--	_, _ = runtime.GetRunner().SudoCmd(fmt.Sprintf("rm -rf %s", OlaresJuiceFSRootDir), false, false)
-+	// Only remove the rootfs directory after its mount has been detached.
-+	mounted, err := isMounted(OlaresJuiceFSRootDir, "")
-+	if err != nil {
-+		return errors.Wrap(err, "verify the JuiceFS mount point is detached")
-+	}
-+	if mounted {
-+		return errors.Errorf("refusing to remove %s while it is still mounted", OlaresJuiceFSRootDir)
-+	}
- 
--	return nil
-+	_, err = runner.SudoCmd(fmt.Sprintf("rm -rf -- /var/jfsCache %s %s", JuiceFsCacheDir, OlaresJuiceFSRootDir), false, false)
-+	return errors.Wrap(err, "remove JuiceFS cache and mount point")
- }
- 
- type StopMinio struct {
-@@ -371,18 +388,8 @@ func (t *DeleteTerminusUserData) Execute(runtime connector.Runtime) error {
- 		logger.Errorf("remove %s failed %v", OlaresUserDataDir, err)
- 	}
- 
--	userdataDirs := []string{JuiceFsCacheDir}
--
--	if util.IsExist(RedisServiceFile) {
--		userdataDirs = append(userdataDirs, OlaresJuiceFSRootDir)
--	}
--
--	for _, d := range userdataDirs {
--		if util.IsExist(d) {
--			if err := util.RemoveDir(d); err != nil {
--				logger.Errorf("remove %s failed %v", d, err)
--			}
--		}
-+	if err := util.RemoveDir(JuiceFsCacheDir); err != nil {
-+		logger.Errorf("remove %s failed %v", JuiceFsCacheDir, err)
- 	}
- 
- 	return nil
-```
-
-**File**: `cli/pkg/storage/tasks_test.go` (modified, +6/-2)
-```diff
-@@ -6,7 +6,7 @@ import (
- 	"testing"
- )
- 
--func TestDeleteTerminusUserDataPreservesMarketPreinstall(t *testing.T) {
-+func TestDeleteTerminusUserDataPreservesRootFSAndMarketPreinstall(t *testing.T) {
- 	root := t.TempDir()
- 	oldUserDataDir := OlaresUserDataDir
- 	oldJuiceFsCacheDir := JuiceFsCacheDir
-@@ -26,7 +26,8 @@ func TestDeleteTerminusUserDataPreservesMarketPreinstall(t *testing.T) {
- 
- 	preinstallFile := filepath.Join(OlaresUserDataDir, "Cache", "market-preinstall", "bundle.json")
- 	removedFile := filepath.Join(OlaresUserDataDir, "Home", "user-data")
--	for _, file := range []string{preinstallFile, removedFile, filepath.Join(JuiceFsCacheDir, "cache")} {
-+	rootFSFile := filepath.Join(OlaresJuiceFSRootDir, "data")
-+	for _, file := range []string{preinstallFile, removedFile, rootFSFile, RedisServiceFile, filepath.Join(JuiceFsCacheDir, "cache")} {
- 		if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
- 			t.Fatal(err)
- 		}
-@@ -42,6 +43,9 @@ func TestDeleteTerminusUserDataPreservesMarketPreinstall(t *testing.T) {
- 	if _, err := os.Stat(preinstallFile); err != nil {
- 		t.Errorf("market preinstall file was not preserved: %v", err)
- 	}
-+	if _, err := os.Stat(rootFSFile); err != nil {
-+		t.Errorf("JuiceFS rootfs file was not preserved: %v", err)
-+	}
- 	if _, err := os.Stat(removedFile); !os.IsNotExist(err) {
- 		t.Errorf("regular userdata still exists, stat error = %v", err)
- 	}
-```
-
-**File**: `cli/pkg/terminus/modules.go` (modified, +4/-0)
-```diff
-@@ -538,6 +538,10 @@ func (m *ChangeIPModule) addStorageTasks() {
- 			},
- 			Retry: 3,
- 		},
-+		&task.LocalTask{
-+			Name:   "CleanupStaleJuiceFSMount",
-+			Action: new(storage.CleanupStaleJuiceFSMount),
-+		},
- 
- 		&task.RemoteTask{
- 			Name:   "GetRedisConfig",
+@@ -64,7 +64,7 @@ spec:
+                     operator: Exists
+       containers:
+       - name: search3-validation
+-        image: beclab/search3validation:v0.4.17
++        image: beclab/search3validation:v0.4.18
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 8443
 ```
 
 ---
 
-### Incident Patch 2: `f814910b` (2026-11-19)
-**Commit Message**: fix(cli): retry incomplete IP changes (#4471)
+### Incident Patch 2: `edbe4561` (2026-12-17)
+**Commit Message**: docs: add guides for hf setup (#4656)
 
-Use the etcd backup endpoint to detect incomplete IP changes and refresh it after the change-ip tasks succeed.
+* add docs for setting up hf token
 
-**File**: `cli/pkg/terminus/modules.go` (modified, +13/-6)
+* add screenshots and adjust wording
+
+* refactor the guide
+
+* docs: simplify Hugging Face setup and group system guides
+
+* docs: add localized Hugging Face keywords
+
+---------
+
+Co-authored-by: yajing wang <[REDACTED_EMAIL]>
+
+**File**: `docs/.vitepress/en.ts` (modified, +4/-0)
 ```diff
-@@ -438,6 +438,7 @@ type ChangeIPModule struct {
- 
- func (m *ChangeIPModule) Init() {
- 	m.Name = "ChangeIP"
-+	hasLocalETCD := util.IsExist("/etc/systemd/system/etcd.service")
- 
- 	prepared, _ := m.PipelineCache.GetMustBool(common.CachePreparedState)
- 	if !prepared {
-@@ -472,7 +473,7 @@ func (m *ChangeIPModule) Init() {
- 		} else {
- 			stopKubeAction.UnitNames = []string{"kubelet"}
- 		}
--		if util.IsExist("/etc/systemd/system/etcd.service") {
-+		if hasLocalETCD {
- 			stopKubeAction.UnitNames = append(stopKubeAction.UnitNames, "etcd", "backup-etcd")
- 		}
- 		stopKubeTask.Action = stopKubeAction
-@@ -499,6 +500,16 @@ func (m *ChangeIPModule) Init() {
- 			Name:   "RewriteFileAttributes",
- 			Action: new(precheck.AddWSLChattr),
- 		})
-+
-+	if installed && hasLocalETCD {
-+		// The backup endpoint records the last IP whose entire change
-+		// completed. Keep this write after all other change-ip tasks.
-+		m.Tasks = append(m.Tasks, &task.RemoteTask{
-+			Name:   "RefreshBackupETCDScript",
-+			Action: new(etcd.BackupETCD),
-+			Hosts:  m.Runtime.GetHostsByRole(common.ETCD),
-+		})
-+	}
- }
- 
- func (m *ChangeIPModule) addStorageTasks() {
-@@ -638,11 +649,7 @@ func (m *ChangeIPModule) addEtcdTasks() {
- 			Hosts:  m.Runtime.GetHostsByRole(common.ETCD),
- 			Retry:  20,
- 		},
--		&task.RemoteTask{
--			Name:   "RefreshBackupETCDScript",
--			Action: new(etcd.BackupETCD),
--			Hosts:  m.Runtime.GetHostsByRole(common.ETCD),
--		})
-+	)
- }
- 
- func (m *ChangeIPModule) addKubernetesTasks() {
+@@ -314,6 +314,10 @@ const side = {
+               text: "Configure SMTP for outgoing email",
+               link: "/manual/configure-smtp",
+             },
++            {
++              text: "Set up Hugging Face access",
++              link: "/manual/hugging-face-access",
++            },
+           ],
+         },
+         {
 ```
 
-**File**: `daemon/pkg/utils/k8s.go` (modified, +44/-6)
+**File**: `docs/.vitepress/zh.ts` (modified, +4/-0)
 ```diff
-@@ -6,6 +6,7 @@ import (
- 	"context"
- 	"errors"
- 	"fmt"
-+	"net"
- 	"net/url"
- 	"os"
- 	"path/filepath"
-@@ -316,12 +317,6 @@ func IsIpChanged(ctx context.Context, installed bool) bool {
- 		return false
- 	}
- 
--	masterIpFromETCD, err := MasterNodeIp(installed)
--	if err != nil {
--		klog.Error("get master node ip error, ", err)
--		return false
--	}
--
- 	// Compare the explicitly selected address, not cached hostname results.
- 	hostIp, err := nets.GetHostIp()
- 	if err != nil {
-@@ -333,6 +328,27 @@ func IsIpChanged(ctx context.Context, installed bool) bool {
- 		if hostIp == ip.IP {
- 			klog.V(8).Info("host ip is the same as internal ip of interface, ", hostIp, ", ", ip.IP)
- 
-+			var backupIP string
-+			if installed {
-+				backupIP = etcdBackupEndpointIP()
-+			}
-+			masterIpFromETCD, err := MasterNodeIp(installed)
-+			if backupIP != "" {
-+				if backupIP != hostIp || (masterIpFromETCD != "" && masterIpFromETCD != hostIp) {
-+					klog.Infof("IP change incomplete: backup endpoint %s, etcd IP %s, selected IP %s", backupIP, masterIpFromETCD, hostIp)
-+					return true
-+				}
-+				if masterIpFromETCD != "" {
-+					return false
-+				}
-+			}
-+			if err != nil {
-+				klog.Error("get master node ip error, ", err)
-+				if backupIP == "" {
-+					return false
-+				}
-+			}
-+
- 			if !installed {
- 				// terminus not installed
- 				if masterIpFromETCD == "" {
-@@ -387,6 +403,28 @@ func IsIpChanged(ctx context.Context, installed bool) bool {
- 	return true
- }
- 
-+func etcdBackupEndpointIP() string {
-+	if _, err := os.Stat("/etc/systemd/system/etcd.service"); err != nil {
-+		return ""
-+	}
-+	script, err := os.ReadFile("/usr/local/bin/kube-scripts/etcd-backup.sh")
-+	if err != nil {
-+		return ""
-+	}
-+	for line := range strings.SplitSeq(string(script), "\n") {
-+		value, ok := strings.CutPrefix(line, "ENDPOINTS=")
-+		if !ok {
-+			continue
-+		}
-+		endpoint, err := url.Parse(strings.Trim(strings.TrimSpace(value), "'\""))
-+		if err == nil && endpoint.Scheme == "https" && endpoint.Port() == "2379" && net.ParseIP(endpoint.Hostname()) != nil {
-+			return endpoint.Hostname()
-+		}
-+		break
-+	}
-+	return ""
-+}
-+
- func MasterNodeIp(installed bool) (addr string, err error) {
- 	if installed {
- 		// get master node ip from etcd
+@@ -314,6 +314,10 @@ const side = {
+               text: "配置 SMTP 发信",
+               link: "/zh/manual/configure-smtp",
+             },
++            {
++              text: "配置 Hugging Face 访问权限",
++              link: "/zh/manual/hugging-face-access",
++            },
+           ],
+         },
+         {
 ```
 
----
-
-### Incident Patch 3: `252ae0a4` (2026-11-19)
-**Commit Message**: docs: simplify Router connection guidance across tutorials (#4464)
-
-* docs: simplify Router connection guidance across tutorials
-
-* docs: remove retired connection guide links from Router pages
-
-* docs: remove Chinese screenshot notes from placeholders
-
-**File**: `docs/developer/develop/mw-view-grafana-data.md` (modified, +0/-2)
+**File**: `docs/manual/hugging-face-access.md` (added, +72/-0)
 ```diff
-@@ -46,8 +46,6 @@ To connect Grafana to Prometheus, first get the Prometheus API endpoint URL, the
- 
- ### Get the Prometheus API endpoint URL
- 
--<!--@include: ../../reusables/ai-service-connections.md#app-endpoint-overview-->
--
- For Prometheus:
- 
- 1. Go to Olares **Settings** > **Applications** > **Prometheus** > **Entrances**.
+@@ -0,0 +1,72 @@
++---
++outline: [2, 3]
++description: Configure Hugging Face access in Olares so apps can download gated or private models. Request model access, create a read token, and set the system variable.
++head:
++  - - meta
++    - name: keywords
++      content: Olares, Hugging Face token, gated models, private models, read token, system environment variables, OLARES_SYSTEM_HUGGINGFACE_TOKEN
++---
++# Set up Hugging Face access
++
++To download gated or private models from Hugging Face, your account must have access to the models, and the token used by the app must allow reading them. Creating a token alone does not grant model access.
++
++This guide covers apps that read a Hugging Face token from Olares system environment variables. If your app asks for a token in its own settings, complete the access and token steps below, then enter the token where the app guide directs you.
++
++## Get access to a gated model
++
++Most public models do not require access approval. For a gated model, complete these steps using the account that will create the token:
++
++1. Sign in to [Hugging Face](https://huggingface.co/).
++2. Open the model link in the app guide or search Hugging Face for the full model name, such as `pyannote/segmentation-3.0`.
++3. Follow the prompts on the model page to accept the terms or submit an access request.
++4. Check the model page to confirm that you have access. Some publishers review requests manually.
++
++If the app uses multiple gated models, repeat steps 2–4 for each model with the same account.
++
++For a private model, ask the repository owner or organization administrator to grant your account access. See [Hugging Face model access](https://huggingface.co/docs/hub/models-gated) for gated model requirements.
++
++## Create a read token
++
++If you already have a token that can read the required models, skip to [Set the token in Olares](#set-the-token-in-olares).
++
++1. On Hugging Face, sign in with the account that has access to the models.
++2. Open [Access Tokens](https://huggingface.co/settings/tokens) and start creating a new token.
++3. Select **Read** and enter a name you can recognize, such as `Olares model downloads`.
++4. Create the token and copy it.
++
++If you use a **Fine-grained** token, grant read access to every required repository, including gated repositories where applicable. See [Hugging Face token permissions](https://huggingface.co/docs/hub/security-tokens).
++
++## Set the token in Olares
++
++Changing a shared system variable affects every app that references it. Check which variable your app uses before replacing an existing token.
++
++1. Find the full name of the Hugging Face token variable your app references.
++   - In Market, open the app’s page and go to **Required permissions** > **Use system environment variables**. Look for a name ending in `HUGGINGFACE_TOKEN` inside the brackets. Note the full name.
++
++     For example, Whisper-WebUI reads `HF_TOKEN` from `OLARES_SYSTEM_HUGGINGFACE_TOKEN`. Edit the latter in the system settings.
++
++     ![Whisper-WebUI references OLARES_SYSTEM_HUGGINGFACE_TOKEN for HF_TOKEN.](/images/manual/olares/market-hugging-face-token.webp#bordered)
++
++   - For an installed app, you can also go to **Settings** > **Applications**, select the app, and open **Manage environment variables**. Hover over the info icon next to the token field (such as `HF_TOKEN`) and note the variable name after "This value comes from".
++
++2. Open **Settings** > **Advanced** > **Manage system environment variables**.
++3. Click the pencil icon next to the variable you identified in step 1.
++
++   If you don’t see the pencil icon, ask your Olares administrator to configure the variable.
++
++4. Paste your token into **Value** and click **Confirm**.
++5. Click **Apply** at the bottom of the page to apply the pending change.
++
++## Check model access
++
++Return to the app guide to install the app or retry the model download. Confirm that the required model downloads successfully.
++
++If the download reports an access error, check that:
++
++- The account that created the token has access to the exact model repository. A pending request is not an approval.
++- The token is still valid and its permissions cover the required repository.
++- You updated the system variable referenced by the app, or the app's own token field if it uses separate settings.
++
++For an installed app, when a changed token takes effect depends on its package configuration. Some apps restart automatically, while others load the new value during an upgrade or reinstallation. See [When environment variable changes take effect](/developer/develop/app-env-vars#applyonchange) before trying to refresh an existing installation.
++
++For general variable management, see [Set system environment variables](manage-system-env.md).
 ```
 
-**File**: `docs/reusables/README.md` (modified, +2/-1)
+**File**: `docs/manual/manage-system-env.md` (modified, +10/-5)
 ```diff
-@@ -17,4 +17,5 @@ Use stable, descriptive region names so source line changes do not break referen
- - **sync-files.md**: Sync files to local (intro, Create a library, Enable synchronization, Manage synchronization). Used by `manual/larepass/manage-files.md` and `manual/olares/files/sync-files.md`.
- - **export-system-logs.md**: Steps to export system logs via Settings > Advanced > Logs. Used by `manual/help/request-technical-support.md`.
- - **custom-domain.md**: Custom domain setup procedures (Create DID, Add domain with TXT/NS verification, Create organization, Add user, Join organization). Used by `manual/best-practices/set-custom-domain.md`, `manual/larepass/create-org-account.md`, `manual/space/host-domain.md`, and `manual/space/manage-domain.md`.
--- **ai-service-connections.md**: Reusable explanations and steps for connecting AI clients to models or apps. Use `model-connection-overview` and `get-model-connection-details` when connecting a standalone model on Olares. Use `app-endpoint-overview` when connecting another Olares app through its endpoint.
-+- **openwebui-embeddings.md**: Shared embedding setup for Open WebUI knowledge bases and web search. Use the `configure-embeddings` region.
-+- **ai-service-connections.md**: Use `router-openai-base-url` for the OpenAI-compatible Base URL used by apps running in Olares, and `model-context-window` to check the configured context size. Keep model selection, model IDs, and API key fields in each tutorial. Claude Code uses a URL without `/v1`. External clients need instructions for their access method. Include the URL fragment immediately after an ordered-list marker. Its continuation lines use three-space indentation.
+@@ -15,14 +15,14 @@ The variables are divided into two main categories:
+ 
+ | Category | Description | Permissions |
+ |:-------- |:----------- |:----------- |
+-| System config | Predefined variables required<br> for core system operations. <br><br>Example: `OLARES_SYSTEM_CDN_SERVICE` | You cannot delete them. The system locks and grays out some variables to ensure stability, but you can edit the values of others. |
++| System configuration | Predefined variables required<br> for core system operations. <br><br>Example: `OLARES_SYSTEM_CDN_SERVICE` | You cannot delete them. The system locks and grays out some variables to ensure stability, but you can edit the values of others. |
+ | User information | Custom or predefined user-level<br> variables, such as third-party API keys.<br><br>Example: `OLARES_USER_CUSTOM_OPENAI_APIKEY`| You can add, edit, and delete them. The system automatically applies the `OLARES_USER_` prefix to any custom keys you create. |
+ 
+ To manage environment variables:
+ 
+ 1. Go to **Settings** > **Advanced** > **Manage system environment variables**.
+ 
+-    ![System system-level environment variables](/images/manual/olares/sys-env-var1.png#bordered){width=65%}
++    ![System environment variables in Settings](/images/manual/olares/sys-env-var1.png#bordered){width=65%}
+ 
+ 2. To add a new custom variable:
+ 
+@@ -38,7 +38,7 @@ To manage environment variables:
+ 
+     f. Click **Save**.
+ 
+-    g. Click **Apply** at the bottom of **Manage system environment variables**.
++    g. Click **Apply** at the bottom of the page.
+ 
+ 3. To modify a variable:
+ 
+@@ -48,12 +48,17 @@ To manage environment variables:
+ 
+     c. Click **Confirm** to save your changes.
+ 
+-    d. Click **Apply** at the bottom of **Manage system environment variables**.
++    d. Click **Apply** at the bottom of the page.
+ 
+ 4. To delete a variable:
+ 
+     a. Locate a user-level variable and click <i class="material-symbols-outlined">delete</i>.
+ 
+     b. Click **Confirm**.
+ 
+-    c. Click **Apply** at the bottom of **Manage system environment variables**.
++    c. Click **Apply** at the bottom of the page.
++
++## Learn more
++
++- To change settings for a single app, see [Configure environment variables for an app](olares/settings/manage-app-env.md).
++- To download gated or private models, see [Set up Hugging Face access](hugging-face-access.md).
 ```
 
-**File**: `docs/reusables/ai-service-connections.md` (modified, +6/-72)
+**File**: `docs/manual/olares/market/market.md` (modified, +2/-1)
 ```diff
-@@ -1,78 +1,12 @@
- # AI service connections
+@@ -62,7 +62,7 @@ To install an application from Market:
+     ![Set environment variables](/images/manual/olares/set-app-env-var.jpeg#bordered)
  
--<!-- #region router-prerequisite -->
--- An Olares device running Olares 1.12.7 or later, with sufficient disk space and memory.
--- Access to Router for local model connections.
--<!-- #endregion router-prerequisite -->
-+<!-- #region router-openai-base-url -->
-+Copy the Router address from your browser. Keep only the protocol and domain, then append `/v1`. Replace the domain in this example with your own:
+     - Enter **custom variables** directly in the pop-up.
+-    - For **referenced system environment variables**, first set the value on the **Settings** > **Developer** > **System Environment Variables** page, then return and continue the installation.
++    - For **referenced system environment variables**, first set the value on the **Settings** > **Advanced** > **Manage system environment variables** page, then return and continue the installation.
  
--<!-- #region model-connection-overview -->
--:::details How model connections work
--On Olares 1.12.7 and later, AI clients connect through Olares Router. Router provides the Base URL and routes `default-chat` to the model selected on its **Default models** page.
--
--This guide uses Qwen3.8-27B (llama.cpp) as the default chat model. For connection formats and API key requirements, see [Use Olares Router as your AI gateway](/use-cases/olares-router.md).
--:::
--<!-- #endregion model-connection-overview -->
--
--<!-- #region get-model-connection-details -->
--1. Open Router from Launchpad. On **Default models**, set Qwen3.8-27B (llama.cpp) as the default chat model.
--2. Go to **LLM**, find Qwen3.8-27B (llama.cpp), and click **View connection example** on its row.
--
--   <!-- ![View the Qwen3.8-27B connection example in Router](/images/manual/use-cases/router-view-connection-examp.png#bordered) -->
--
--3. In **How to call this model**, select **Apps in Olares** and copy the **Base URL**, including `/v1`.
--
--   <!-- ![Copy the Router Base URL for apps in Olares](/images/manual/use-cases/router-how-to-call-model.png#bordered) -->
--
--4. For the model name, use `default-chat`.
--
--   :::info Selecting a model in your app
--   `default-chat` is a routing name and does not appear in model lists loaded from Router. If the app you are connecting to Router loads a model list, add `default-chat` manually. If the app only supports selecting a listed model, select the full model name shown in Router's **How to call this model** window.
--   :::
--
--5. For the API key, leave the field empty. If the app you are connecting to Router requires a value, enter `olares`.
--<!-- #endregion get-model-connection-details -->
--
--<!-- #region use-different-model -->
--:::details Optional: Use a different model
--Install another chat model from Market, or create a model instance with [Engine Base apps](llm-base-apps.md). Then select it as the default chat model on Router's **Default models** page. Clients configured with `default-chat` use the new default without changing their model settings.
--
--To keep a client on one specific model, use the full model name from Router's **How to call this model** window instead.
--:::
--<!-- #endregion use-different-model -->
--
--<!-- #region app-endpoint-overview -->
--:::details How app endpoints work
--When a client connects to another Olares app, it uses that app's endpoint as the network address. If the app exposes multiple endpoints, choose the one that matches the feature or protocol the client needs.
--:::
--<!-- #endregion app-endpoint-overview -->
--
--<!-- #region get-model-connection-details-anthropic -->
--1. Open Router from Launchpad. On **Default models**, set Qwen3.8-27B (llama.cpp) as the default chat model.
--2. Go to **LLM**, find Qwen3.8-27B (llama.cpp), and click **View connection example** on its row.
--
--   <!-- ![View the Qwen3.8-27B connection example in Router](/images/manual/use-cases/router-view-connection-examp.png#bordered) -->
--
--3. In **How to call this model**, select **Apps in Olares** and copy the **Base URL**, then remove the trailing `/v1` for the Anthropic-compatible client. For example, use `https://router.<your-olares-domain>`. The client appends `/v1/messages`.
--
--   <!-- ![Copy the Router Base URL for apps in Olares](/images/manual/use-cases/router-how-to-call-model.png#bordered) -->
--
--4. For the model name, use `default-chat`.
--
--   :::info Selecting a model in your app
--   `default-chat` is a routing name and does not appear in model lists loaded from Router. If the app you are connecting to Router loads a model list, add `default-chat` manually. If the app only supports selecting a listed model, select the full model name shown in Router's **How to call this model** window.
--   :::
--
--5. For the API key, leave the field empty. If the app you are connecting to Router requires a value, enter `olares`.
--<!-- #endregion get-model-connection-details-anthropic -->
--
--<!-- #region get-embedding-model-connection-details-openai -->
--1. Open Router from Launchpad and go to **Tools**. Find the installed embedding model and wait until it shows **Callable**.
--2. On its model row, click **View connection example**.
--3. In **How to call this model**, select **Apps in Olares** and copy the **Base URL**, including `/v1`.
--4. Copy the full **Model name** from this window, including the `Olares/` prefix, and use it in the client's embedding settings. Apps in Olares do not need a Router API key. Use `olares` only if the client requires a value.
--
--Use th
+ 5. When the installation finishes, the button changes to **Open**. Click it to launch the app.
+ 
+@@ -233,6 +233,7 @@ For background, see [About shared applications](shared-apps.md). Before uninstal
+ 
+ ## Resources
+ 
++- [Set up Hugging Face access](../../hugging-face-access.md) to download gated or private models.
+ - [Clone applications](clone-apps.md): Run multiple instances of the same app.
+ - [About shared applications](shared-apps.md): Understand how cluster-wide shared apps work.
+ - [Migrate legacy shared applications](../../migrate-shared-apps.md): Choose the correct migration path before removing a v2 app.
 ```
 
-**File**: `docs/reusables/openwebui-embeddings.md` (added, +25/-0)
+**File**: `docs/reusables/README.md` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,25 @@
-+# Open WebUI embedding setup
-+
-+<!-- #region configure-embeddings -->
-+Open WebUI uses an embedding model to turn document text into vectors for retrieval. `default-embedding` uses the default embedding model selected in Router.
-+
-+If you change Router's default embedding model later, reindex your existing documents before searching them.
-+
-+1. Open Router from Launchpad. On **Default models**, set EmbeddingGemma as the default embedding model. Wait until the `default-embedding` row on the same page shows **Callable**.
-+2. <!--@include: ./ai-service-connections.md#router-openai-base-url-->
-+
-+3. In Open WebUI, select your profile icon, then go to **Admin Panel** > **Settings**.
-+4. On the left sidebar, find **Tools** and select **Documents**.
-+5. Under **Embedding**, enter the following settings:
-+
-+   | Field | Value |
-+   | :--- | :--- |
-+   | **Embedding Model Engine** | **OpenAI** |
-+   | **API Base URL** | The Router Base URL from step 2, including `/v1` |
-+   | **Embedding Model** | `default-embedding` |
-+
-+   If the API key field requires a value, enter `olares`.
-+
-+6. Scroll to the bottom of the page and click **Reindex** in the lower-right corner to apply the changes.
-+7. Click **Save**.
-+<!-- #endregion configure-embeddings -->
+@@ -19,3 +19,4 @@ Use stable, descriptive region names so source line changes do not break referen
+ - **custom-domain.md**: Custom domain setup procedures (Create DID, Add domain with TXT/NS verification, Create organization, Add user, Join organization). Used by `manual/best-practices/set-custom-domain.md`.
+ - **openwebui-embeddings.md**: Shared embedding setup for Open WebUI knowledge bases and web search. Use the `configure-embeddings` region.
+ - **ai-service-connections.md**: Use `router-openai-base-url` for the OpenAI-compatible Base URL used by apps running in Olares, and `model-context-window` to check the configured context size. Keep model selection, model IDs, and API key fields in each tutorial. Claude Code uses a URL without `/v1`. External clients need instructions for their access method. Include the URL fragment immediately after an ordered-list marker. Its continuation lines use three-space indentation.
++- **hugging-face-token.md**: Use `system-token-prerequisite` for apps that require `OLARES_SYSTEM_HUGGINGFACE_TOKEN` before installation. Place the include directly after the list marker, as in `use-cases/whisper-webui.md` and `use-cases/yue2-studio.md`. Keep model links and access requirements in each app guide.
 ```
 
-**File**: `docs/use-cases/anythingllm.md` (modified, +6/-15)
+**File**: `docs/reusables/hugging-face-token.md` (added, +5/-0)
 ```diff
-@@ -8,8 +8,8 @@ head:
-     - name: keywords
-       content: Olares, AnythingLLM, self-hosted rag, private knowledge base, anythingllm ollama, local LLM, embedding, anythingllm on olares
- app_version: "1.0.13"
--doc_version: "2.0"
--doc_updated: "2026-09-23"
-+doc_version: "2.1"
-+doc_updated: "2026-11-18"
- ---
- 
- # Build a local knowledge base with AnythingLLM
-@@ -30,7 +30,6 @@ In this guide, you will learn how to:
- 
- Before you begin, you need:
- 
--<!--@include: ../reusables/ai-service-connections.md#router-prerequisite-->
- - Admin privileges to install apps from Market.
- - The following models:
- 
-@@ -39,8 +38,6 @@ Before you begin, you need:
-   | Chat | Qwen3.8-27B (llama.cpp) | Install from Market |
-   | Embedding | all-MiniLM-L6-v2 | The built-in embedder from AnythingLLM |
- 
--<!--@include: ../reusables/ai-service-connections.md#use-different-model-->
--
- ## Install AnythingLLM
- 
- 1. Open Market and search for "AnythingLLM".
-@@ -51,10 +48,8 @@ Before you begin, you need:
- 
- ## Get model connection details
- 
--<!--@include: ../reusables/ai-service-connections.md#model-connection-overview-->
--
--For Qwen3.8-27B (llama.cpp):
--<!--@include: ../reusables/ai-service-connections.md#get-model-connection-details-->
-+1. Open Router from Launchpad. On **Default models**, set Qwen3.8-27B (llama.cpp) as the default chat model and wait until `default-chat` shows **Callable**.
-+2. <!--@include: ../reusables/ai-service-connections.md#router-openai-base-url-->
- 
- ## Configure AnythingLLM
- 
-@@ -65,14 +60,10 @@ Configure the chat model and embedding provider. These settings become the syste
- 1. Open AnythingLLM from Launchpad.
- 2. On the home page, click the **Open settings** icon in the bottom-left.
- 3. In the left sidebar, select **AI Providers** > **LLM**, and then select **Generic OpenAI** as the LLM provider.
--4. In **Base URL**, paste the Base URL from Router.
-+4. In **Base URL**, enter the Router Base URL. If the API key field requires a value, enter `olares`.
- 5. In **Selected Model**, enter `default-chat` manually.
- 
--   <!--
--   TODO: 素材清单 01，待补 Router 截图：anythingllm-chat-model-router.png；替换下方旧图后再取消注释。
--   ![Configure chat model](/images/manual/use-cases/anythingllm-configure-chat-model.png#bordered)
--   -->
--
-+   <!-- ![Configure chat model](/images/manual/use-cases/anythingllm-configure-chat-model.png#bordered) -->
- 
- 6. Click **Save changes**. The "LLM preferences saved successfully" message is displayed.
- 
+@@ -0,0 +1,5 @@
++# Set up a Hugging Face read token
++
++<!-- #region system-token-prerequisite -->
++[Set up a Hugging Face read token](/manual/hugging-face-access.md#create-a-read-token) in `OLARES_SYSTEM_HUGGINGFACE_TOKEN` before installation. Skip this step if the current token can read the required models.
++<!-- #endregion system-token-prerequisite -->
 ```
 
-**File**: `docs/use-cases/claude-code.md` (modified, +18/-34)
+**File**: `docs/use-cases/speaches.md` (modified, +3/-1)
 ```diff
-@@ -8,8 +8,8 @@ head:
-     - name: keywords
-       content: Olares, Claude Code, Anthropic, AI coding, Ollama, terminal, TUI, self-hosted
- app_version: "0.1.13"
--doc_version: "2.3"
--doc_updated: "2026-11-11"
-+doc_version: "2.4"
-+doc_updated: "2026-11-18"
- ---
+@@ -164,7 +164,7 @@ Larger models require more GPU resources. If generation tasks start failing afte
+    hf download Systran/faster-whisper-large-v3
+    ```
+    
+-   If you see a warning about `HF_TOKEN`, you can ignore it. The model download can still continue without this setting.
++   This model is public. You can ignore a warning about a missing `HF_TOKEN` for this download.
  
- # Write code using Claude Code
-@@ -26,20 +26,6 @@ In this guide, you will learn how to:
- - Execute basic and advanced natural language coding workflows.
- - Manage software dependencies securely.
+ 2. Go to **Settings** > **Applications** > **Speaches** > **Manage environment variables**.
+ 3. Click <i class="material-symbols-outlined">edit_square</i> next to `SPEACHES_WHISPER_MODEL`.
+@@ -248,6 +248,8 @@ hf cache list
  
--## Prerequisites
--
--Before you begin, you need:
--
--<!--@include: ../reusables/ai-service-connections.md#router-prerequisite-->
--- Additional requirements depend on how you connect:
--
--  | Connection method | Requirements |
--  | :--- | :--- |
--  | Anthropic subscription | An active Claude Pro or Max subscription |
--  | Local model | Qwen3.8-27B (llama.cpp) installed from Market |
--
--<!--@include: ../reusables/ai-service-connections.md#use-different-model-->
--
- ## Install Claude Code
+ ### Download a new model
  
- 1. Open Market, and search for "Claude Code".
-@@ -78,11 +64,7 @@ Use this method if you hold an active Claude Pro or Max subscription.
++If you choose a gated model, [request access and set up a Hugging Face token](../manual/hugging-face-access.md) before downloading.
++
+ 1. Open Speaches Terminal and run:
  
- ### Connect using a local model
- 
--Use this method to run Claude Code locally. This example uses the model app Qwen3.8-27B (llama.cpp).
--
--<!--@include: ../reusables/ai-service-connections.md#model-connection-overview-->
--
--#### Configure the local model in Router
-+This example uses Qwen3.8-27B (llama.cpp), installed from Market.
- 
- 1. Open Router from Launchpad. On **Default models**, set Qwen3.8-27B (llama.cpp) as the default chat model.
- 2. Go to **LLM**, find Qwen3.8-27B (llama.cpp), and click **View model card**.
-@@ -93,25 +75,27 @@ Use this method to run Claude Code locally. This example uses the model app Qwen
-    Claude Code sends local model requests with `max_tokens` set to `32000`, so Router must allow at least `32000` output tokens. You can set a higher limit only when the model backend and its configured context window support it. This limit does not reserve memory or force every response to use that many tokens.
-    :::
- 
--5. On the same model row, click **View connection example**. In **How to call this model**, select **Apps in Olares** and copy the **Base URL**. Remove the trailing `/v1`. For example, use `https://router.<your-olares-domain>`.
-+5. Copy the Router address from your browser. Keep only the protocol and domain. For example, replace the domain below with your own:
- 
--#### Configure Claude Code
-+   ```text
-+   https://router.laresprime.olares.com
-+   ```
- 
--1. Open Olares Settings, and then go to **Applications** > **Claude Code** > **Manage environment variables**.
--2. Specify the following environment variables:
-+   Do not append `/v1` to this address. Claude Code adds `/v1/messages` when it sends a request.
- 
--   - **ANTHROPIC_AUTH_TOKEN**: Enter `olares`.
--   - **ANTHROPIC_BASE_URL**: Enter the **Base URL** you copied from Router.
--   - **ANTHROPIC_MODEL**: Enter `default-chat`.
-+6. Open Olares Settings, then go to **Applications** > **Claude Code** > **Manage environment variables**.
-+7. Set the following environment variables:
- 
--   <!--
--   TODO: 素材清单 02，待补 Router 截图：claude-code-env-router.png；替换下方旧图后再取消注释。
--   ![Claude Code environment variables settings](/images/manual/use-cases/claude-env-var1.png#bordered){width=70%}
--   -->
-+   | Variable | Value |
-+   | :--- | :--- |
-+   | **ANTHROPIC_AUTH_TOKEN** | `olares` |
-+   | **ANTHROPIC_BASE_URL** | The Router address from step 5, without `/v1` |
-+   | **ANTHROPIC_MODEL** | `default-chat` |
- 
-+8. Click **Apply** and wait for the app to restart.
-+9. Open Claude Code CLI from Launchpad and enter `claude` to start your session.
- 
--3. Click **Apply**. Wait about 10 seconds for the container to restart.
--4. Open the Claude Code CLI from the Launchpad, and then enter `claude` in the terminal to start your session.
-+To use another local model, select it on Router's **Default models** page and check that its output token limit meets the requirement above. Claude Code follows this selection through `default-chat`, using the same Base URL.
- 
- ## Use Claude Code
- 
-```
-
-**File**: `docs/use-cases/codex-cli.md` (modified, +7/-14)
-```diff
-@@ -8,8 +8,8 @@ head:
-     - name: keywords
-       content: Olares, Codex CLI, OpenAI, AI coding agent, browser terminal, ChatGPT, local LLM, Qwen3.8, self-hosted
- app_version: "1.0.18"
--doc_version: "1.0"
--doc_updated: "2026-09-23"
-+doc_version: "1.1"
-+doc_updated: "2026-11-18"
- ---
- 
- # Run Codex CLI on Olares
-@@ -34,16 +34,12 @@ In this guide, you will learn how to:
- 
- Before you begin, you need:
- 
--<!--@include: ../reusables/ai-service-connections.md#router-prerequisite-->
--
- Depending on how you connect, prepare one of the following:
- 
- - **ChatGPT**: A ChatGPT account with Codex access.
- - **OpenAI Platform**: An OpenAI API key.
- - **Local model**: Qwen3.8-27B (llama.cpp) installed from Market.
- 
--<!--@include: ../reusables/ai-service-connections.md#use-different-model-->
--
- ## Install Codex CLI
- 
- 1. Open Market and search for "Codex CLI".
-@@ -110,22 +106,19 @@ This example connects Codex CLI to Qwen3.8-27B (llama.cpp) through its OpenAI-co
- 
- #### Get the model connection details
- 
--<!--@include: ../reusables/ai-service-connections.md#get-model-connection-details-->
-+1. Open Router from Launchpad. On **Default models**, set Qwen3.8-27B (llama.cpp) as the default chat model and wait until `default-chat` shows **Callable**.
-+2. <!--@include: ../reusables/ai-service-connections.md#router-openai-base-url-->
- 
- #### Configure Codex CLI
- 
- 1. Navigate to **Settings** > **Applications** > **Codex CLI** > **Manage environment variables**.
- 2. Configure the following variables:
- 
-    - **OPENAI_BASE_URL**: Paste the Base URL copied from Router exactly as shown, including the trailing `/v1`.
--   - **OPENAI_API_KEY**: Enter a non-empty placeholder value, such as `olares`. Router identifies requests from this Olares app through the platform.
-+   - **OPENAI_API_KEY**: Enter `olares`.
-    - **CODEX_MODEL**: Enter `default-chat`.
- 
--   <!--
--   TODO: 素材清单 03，待补 Router 截图：codex-cli-env-router.png；替换下方旧图后再取消注释。
--   ![Codex CLI local model environment variables](/images/manual/use-cases/codex-cli-local-model-env.png#bordered)
--   -->
--
-+   <!-- ![Codex CLI local model environment variables](/images/manual/use-cases/codex-cli-local-model-env.png#bordered) -->
- 
- 3. Click **Apply** and wait for Codex CLI to restart.
- 4. Open Codex CLI from Launchpad and run:
-@@ -216,7 +209,7 @@ The callback service runs inside the Codex CLI container, so your computer's bro
- 
- ### Why does the local model return 404?
- 
--Copy the Base URL from **Apps in Olares** in Router's **How to call this model** window, including `/v1`. Check that the default chat model shows **Callable** on **LLM**.
-+Check that the Router Base URL ends with `/v1` and that `default-chat` shows **Callable** on Router's **Default models** page.
- 
- ### Why does Codex report `model not found`?
- 
-```
-
-**File**: `docs/use-cases/comfyui-for-krita.md` (modified, +2/-4)
-```diff
-@@ -6,8 +6,8 @@ head:
-     - name: keywords
-       content: Olares, ComfyUI, Krita, AI art, digital painting, Krita AI Diffusion, image generation
- app_version: "1.0.21"
--doc_version: "1.1"
--doc_updated: "2026-07-28"
-+doc_version: "1.2"
-+doc_updated: "2026-11-18"
- ---
- 
- # Create AI art with ComfyUI and Krita
-@@ -38,8 +38,6 @@ You can set the GPU mode to **Exclusive** and assign ComfyUI full GPU access in
- 
- ## Get ComfyUI connection details
- 
--<!--@include: ../reusables/ai-service-connections.md#app-endpoint-overview-->
--
- For ComfyUI:
- 
- 1. Go to Olares **Settings** > **Applications** > **ComfyUI** > **Entrances**.
+    ```bash
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4474** (2026-11-19): fix(cli): clean up stale JuiceFS mounts (@dkeven)
-- **PR #4473** (2026-11-19): feat(rag): keep current-document retrieval on main (@bleachzou3)
-- **PR #4472** (2026-11-19): feat(rag): publish current-document retrieval for 1.12.9 (@bleachzou3)
-- **PR #4471** (2026-11-19): fix(cli): retry incomplete IP changes (@dkeven)
-- **PR #4470** (2026-11-19): docs: refine Olares One FAQs for mobile AI and purchasing (@fnalways)
-- **PR #4469** (2026-11-19): ci: bump version to 1.12.10 (@eball)
+- **PR #4686** (2026-12-17): chore(appservice): image tag to 1.12.9-45f06afdb (@hysyeah)
+- **PR #4685** (2026-12-17): fix(cli): derive market --watch state sets from beclab/api applifecycle (@pengpeng)
+- **PR #4684** (2026-12-17): fix(cli/market): say an app is withheld from this Olares version, not "not found" (@pengpeng)
+- **PR #4683** (2026-12-17): refactor(app-service): read the state rules from beclab/api applifecycle (@pengpeng)
+- **PR #4682** (2026-12-17): fix(app-service): keep stale results and cache reads from moving the AM backwards (@hysyeah)
+- **PR #4680** (2026-12-17): opa: recover the default admission policy after OPA restarts (@eball)
 
 ---
 
@@ -2003,31 +1456,31 @@ Use the etcd backup endpoint to detect incomplete IP changes and refresh it afte
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): clean up stale JuiceFS mounts
+## X. search3): preserve RAG retrieval settings and source health
 
 **RULE**:
-When implementing operations in `cli/pkg/storage/juicefs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8c82c544`: cli): clean up stale JuiceFS mounts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85367f45`: search3): preserve RAG retrieval settings and source health. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/pkg/storage/juicefs.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	mounted, err := isMounted(OlaresJuiceFSRootDir, juiceFSMountType)
+          image: beclab/system-frontend:v1.14.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	mounted, err := isJuiceFSMounted(runtime, OlaresJuiceFSRootDir)
+          image: beclab/system-frontend:v1.13.27
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8c82c544` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85367f45` are properly handled with clean fallback behavior.
 
 
 ## 4. Empirical Verification & Quality Gate

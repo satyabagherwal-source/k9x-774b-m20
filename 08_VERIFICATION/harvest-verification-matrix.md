@@ -19901,3 +19901,6 @@
 | `CYCLE-20261218-WQ7P` | `2026-12-18T01:20:03.253Z` | `openkruise/kruise` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14703` | Yes (`dc88ff85...`) |
 | `CYCLE-20261218-WSUR` | `2026-12-18T01:20:06.675Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14704` | Yes (`32b88985...`) |
 | `CYCLE-20261218-WVF7` | `2026-12-18T01:20:10.003Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14705` | Yes (`3e1a6838...`) |
+| `CYCLE-20261218-FP0T` | `2026-12-18T01:34:48.173Z` | `OpenUncensored/Inkling-2-Mini-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md` | Yes (`7e8b972a...`) |
+| `CYCLE-20261218-FYOM` | `2026-12-18T01:35:00.694Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14706` | Yes (`e0317ffc...`) |
+| `CYCLE-20261218-G35Q` | `2026-12-18T01:35:06.494Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14707` | Yes (`7a95fe49...`) |
