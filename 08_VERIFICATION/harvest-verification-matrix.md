@@ -19964,3 +19964,5 @@
 | `CYCLE-20261218-NIK7` | `2026-12-18T05:52:49.591Z` | `alesha-pro/Looped-Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md` | Yes (`4d3ab689...`) |
 | `CYCLE-20261218-NPQV` | `2026-12-18T05:52:58.903Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14738` | Yes (`fef07ad5...`) |
 | `CYCLE-20261218-NW1B` | `2026-12-18T05:53:07.055Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14739` | Yes (`71aa7a2e...`) |
+| `CYCLE-20261218-3H4V` | `2026-12-18T06:05:14.239Z` | `caveman-so/caveling-2-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md` | Yes (`045636f2...`) |
+| `CYCLE-20261218-3SHE` | `2026-12-18T06:05:28.946Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14740` | Yes (`8b828959...`) |

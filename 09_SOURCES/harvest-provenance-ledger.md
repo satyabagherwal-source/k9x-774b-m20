@@ -19997,3 +19997,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-alesha-pro-looped-qwen3-8-flash-next` | `https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next` | `hf-alesha-` | Multi-dimensional audit evidence | 2026-12-18T05:52:49.595Z |
 | `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `b71a1d6e` | Multi-dimensional audit evidence | 2026-12-18T05:52:58.907Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4364e667` | Multi-dimensional audit evidence | 2026-12-18T05:53:07.060Z |
+| `learn-huggingface-caveman-so-caveling-2-mini` | `https://huggingface.co/caveman-so/caveling-2-mini` | `hf-caveman` | Multi-dimensional audit evidence | 2026-12-18T06:05:14.247Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `37235553` | Multi-dimensional audit evidence | 2026-12-18T06:05:28.954Z |

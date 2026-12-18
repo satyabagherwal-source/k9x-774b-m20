@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-QAUC",
-    "timestamp": "2026-12-16T13:19:32.964Z",
-    "repository": "dkhamsing/open-source-ios-apps",
-    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "2eca4fc7b3803983b9f8c6025671ca88f863c68325d851fddf07c11531f74b8f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-QJY2",
-    "timestamp": "2026-12-16T13:19:44.762Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "166c39defcd73a23fc11b1c9604ac9d257abbbcce7bcb45b6f2b585e489c0070",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-QJYF",
     "timestamp": "2026-12-16T13:19:44.775Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "71aa7a2ec406ec6a9ef2ec094286f7f164070b009efc75f6310658b350d1cc9a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-3H4V",
+    "timestamp": "2026-12-18T06:05:14.239Z",
+    "repository": "caveman-so/caveling-2-mini",
+    "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+    "contentHash": "045636f2c4bc41fbe61cbba0467ada3112204bb894b56a491cae33526eb898c4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-3SHE",
+    "timestamp": "2026-12-18T06:05:28.946Z",
+    "repository": "clockworklabs/SpacetimeDB",
+    "learningId": "learn-github-clockworklabs-spacetimedb",
+    "contentHash": "8b828959d8b004d30ca599b5a94abac726ef1830b58281c6436681b4777f8200",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

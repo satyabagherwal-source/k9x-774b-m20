@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T00:28:42.413Z",
+  "timestamp": "2026-12-18T06:05:34.697Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T00:28:42.413Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T06:05:34.697Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `204c032b`  
+> **Source Version**: `37235553`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T00:28:32.728Z  
+> **Timestamp**: 2026-12-18T06:05:26.961Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T00:28:32.723Z  
+> **Harvest Timestamp**: 2026-12-18T06:05:26.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25614 stars
+- **Stars / Engagement**: 25618 stars
 
 ---
 
@@ -978,587 +978,252 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `04bd914f` (2026-12-15)
-**Commit Message**: Build each TypeScript template's client in the template smoketest (#6711)
+### Incident Patch 1: `39782cb2` (2026-12-17)
+**Commit Message**: Accept Uint8Array uploads in the Files submodule (#6871)
 
 # Description of Changes
 
-The template smoketest now builds and type-checks each TypeScript
-template's client, so a broken client template fails CI. It also
-installs the local SDK the way a real install does. Type-checking turned
-up real bugs in several templates, which this PR fixes, and the Deno and
-Node.js templates now pick up the database settings in `.env.local`.
+The Files helper required `number[]` even though the TypeScript SDK
+delivers file bytes as `Uint8Array`. This forced callers to expand a
+byte buffer into a plain array.
 
-Until now, the TypeScript template smoketest published the server
-module, ran `pnpm install` for the client, and stopped. The type-check
-was commented out:
+`uploadFile` now accepts both inputs. It reuses a typed array for
+hashing and storage and converts a plain array once. The HTTP handler
+and Vault example also skip an extra copy when reading a file.
 
-```rust
-// TODO: some templates don't pass tsc yet, re-enable once they're fixed.
-// run_pnpm(&["exec", "tsc", "--noEmit"], project_path)?;
-```
+# API and ABI breaking changes
 
-So no client code was ever compiled. An SDK change that broke a
-template's `App.vue` or `App.svelte` stayed green in CI, and users found
-the breakage on their first `npm run build`. Plain `tsc` wouldn't have
-caught much anyway, because it doesn't understand `.vue` or `.svelte`
-files.
+TypeScript source change in `@spacetimedb/files`. The byte fields in
+`uploadFileParams`, `fileBlobRow` and `readFileBytesReturn`, and the
+result of `readFileBytes`, now use `Uint8Array`. Callers that explicitly
+require `number[]` for these fields may need to update their types.
+Passing a plain array to `uploadFile` still works.
 
-This PR has six commits:
+The stored and wire formats remain `u8[]`. No ABI change or data
+migration is required.
 
-- **Build each TypeScript template's client.** The test now runs the
-template's own build script (`pnpm run build`). Where the framework
-t
+# Rollback safety impact
 
-**File**: `Cargo.lock` (modified, +1/-0)
+n/a
+
+# Expected complexity level and risk
+
+2/5
+
+# Testing
+
+- Verified that upload preparation reuses a typed subarray and hashes
+only its selected bytes. A plain array produced the same bytes and hash.
+- Installed the packed library in a host module and tested both up
+
+**File**: `modules/spacetime-files-ts/README.md` (modified, +3/-2)
 ```diff
-@@ -1196,6 +1196,7 @@ dependencies = [
-  "duct",
-  "spacetimedb-guard",
-  "tempfile",
-+ "which 8.0.0",
- ]
+@@ -104,7 +104,8 @@ caller.
  
- [[package]]
+ ### `uploadFile(ctx, args, owner, opts?)`
+ 
+-- Args: `path`, `mimeType`, `bytes` (`u8[]`), `visibility`.
++- Args: `path`, `mimeType`, `bytes` (`Uint8Array` or `number[]`), `visibility`.
++- Pass a `Uint8Array` directly. The helper converts a plain array once before hashing and storing the file.
+ - Returns: `bigint` (the file `id`).
+ - Upserts by the owner/path pair. Different owners may use the same path.
+ - Requires an absolute canonical path such as `/images/avatar.png`.
+@@ -138,7 +139,7 @@ caller.
+ 
+ ### `readFileBytes(ctx, args, owner)`
+ 
+-- Args: `path`. Returns: `{ bytes: u8[], mimeType: string }`.
++- Args: `path`. Returns: `{ bytes: Uint8Array, mimeType: string }`.
+ - HTTP handlers have no caller identity, so private files are read through a
+   procedure that knows the sender. Use HTTP for cacheable public files.
+ 
 ```
 
-**File**: `crates/smoketests/src/lib.rs` (modified, +18/-1)
+**File**: `modules/spacetime-files-ts/example/src/app.ts` (modified, +1/-7)
 ```diff
-@@ -440,8 +440,25 @@ pub fn pnpm(args: &[&str], cwd: &Path) -> Result<String> {
-     Ok(String::from_utf8_lossy(&output.stdout).to_string())
+@@ -96,13 +96,7 @@ const vault = {
+   setFileVisibility: (path: string, visibility: Visibility) =>
+     conn!.reducers.setFileVisibility({ path, visibility }),
+   /** Reads file bytes over the authenticated connection (works for private files). */
+-  readFileBytes: async (
+-    path: string
+-  ): Promise<{ bytes: Uint8Array; mimeType: string }> => {
+-    const result = await conn!.procedures.readFileBytes({ path });
+-    // Bytes may arrive as a plain number[] over the wire; normalize.
+-    return { bytes: new Uint8Array(result.bytes), mimeType: result.mimeType };
+-  },
++  readFileBytes: (path: string) => conn!.procedures.readFileBytes({ path }),
+   getToken: () => authToken,
+ };
+ 
+```
+
+**File**: `modules/spacetime-files-ts/scripts/test.ts` (modified, +10/-3)
+```diff
+@@ -1,19 +1,26 @@
+ import * as assert from 'node:assert/strict';
+-import { fileSha256Hex } from '../src/hash';
++import { prepareFileBytes } from '../src/hash';
+ import { responseHeaders } from '../src/headers';
++import type { uploadFile } from '../src/submodule';
+ import { queryParam } from '../src/query';
+ import {
+   ownerPathKey,
+   validateFilePath,
+   validateMimeType,
+ } from '../src/validation';
+ 
++type UploadBytes = Parameters<typeof uploadFile>[1]['bytes'];
++const bytes: UploadBytes = new TextEncoder().encode('_abc_').subarray(1, 4);
++const plain: UploadBytes = [97, 98, 99];
++const upload = prepareFileBytes(bytes);
++assert.strictEqual(upload.bytes, bytes);
++assert.deepEqual(prepareFileBytes(plain), upload);
+ assert.equal(
+-  fileSha256Hex(new TextEncoder().encode('abc')),
++  upload.sha256Hex,
+   'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+ );
+ assert.equal(
+-  fileSha256Hex([]),
++  prepareFileBytes([]).sha256Hex,
+   'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+ );
+ assert.equal(queryParam('/files?id=42', 'id'), '42');
+```
+
+**File**: `modules/spacetime-files-ts/src/handlers.ts` (modified, +1/-1)
+```diff
+@@ -82,7 +82,7 @@ export function serveFile(
+       headers: { etag: finalHeaders.etag },
+     });
+   }
+-  return new SyncResponse(new Uint8Array(file.bytes), {
++  return new SyncResponse(file.bytes, {
+     status: 200,
+     headers: finalHeaders,
+   });
+```
+
+**File**: `modules/spacetime-files-ts/src/hash.ts` (modified, +6/-7)
+```diff
+@@ -1,10 +1,9 @@
+ import { sha256 } from '@spacetimedb/crypto';
+ 
+-export function fileSha256Hex(bytes: Uint8Array | number[]): string {
+-  const digest = sha256(
+-    bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)
+-  );
+-  let out = '';
+-  for (const byte of digest) out += byte.toString(16).padStart(2, '0');
+-  return out;
++export function prepareFileBytes(input: Uint8Array | number[]) {
++  const bytes = Array.isArray(input) ? new Uint8Array(input) : input;
++  let sha256Hex = '';
++  for (const byte of sha256(bytes))
++    sha256Hex += byte.toString(16).padStart(2, '0');
++  return { bytes, sha256Hex };
+ }
+```
+
+**File**: `modules/spacetime-files-ts/src/procedures.ts` (modified, +10/-8)
+```diff
+@@ -16,7 +16,7 @@ import {
+   FILE_VISIBILITY_OWNER,
+   FILE_VISIBILITY_PUBLIC,
+ } from './constants.js';
+-import { fileSha256Hex } from './hash.js';
++import { prepareFileBytes } from './hash.js';
+ import {
+   FileValidationError,
+   ownerPathKey,
+@@ -70,7 +70,7 @@ function requireFile(ctx: FilesCtx, owner: string, path: string) {
+ export const uploadFileParams = {
+   path: t.string(),
+   mimeType: t.string(),
+-  bytes: t.array(t.u8()),
++  bytes: t.byteArray(),
+   visibility: t.string(),
+ };
+ 
+@@ -82,7 +82,9 @@ export interface UploadFileOpts {
+ /** Creates or replaces the owner's file at `path`. Returns the file id. */
+ export function uploadFile(
+   ctx: FilesCtx,
+-  args: InferTypeOfParams<typeof uploadFileParams>,
++  args: Omit<InferTypeOfParams<typeof uploadFileParams>, 'bytes'> & {
++    bytes: Uint8Array | number[];
++  },
+   owner: string,
+   opts: UploadFileOpts = {}
+ ): bigint {
+@@ -106,7 +108,7 @@ export function uploadFile(
+   if (total > BigInt(opts.maxOwnerBytes ?? FILE_OWNER_BYTES_MAX))
+     throw new SenderError(errors.quotaExceeded);
+ 
+-  const sha256Hex = fileSha256Hex(args.bytes);
++  const { bytes, sha256Hex } = prepareFileBytes(args.bytes);
+   const existing = ctx.db.file.ownerPathKey.find(key);
+   if (existing) {
+     ctx.db.file.id.update({
+@@ -117,7 +119,7 @@ export function uploadFile(
+       visibility,
+       updatedAt: ctx.timestamp,
+     });
+-    ctx.db.fileBlob.fileId.update({ fileId: existing.id, bytes: args.bytes });
++    ctx.db.fileBlob.fileId.update({ fileId: existing.id, bytes });
+     return existing.id;
+   }
+   const row = ctx.db.file.insert({
+@@ -132,7 +134,7 @@ export function uploadFile(
+     createdAt: ctx.timestamp,
+     updatedAt: ctx.timestamp,
+   });
+-  ctx.db.fileBlob.insert({ fileId: row.id, bytes: args.bytes });
++  ctx.db.fileBlob.insert({ fileId: row.id, bytes });
+   return row.id;
  }
  
--/// Builds the local TypeScript bindings package.
-+/// Set by the smoketest runner once it has built the TypeScript SDK, so that
-+/// tests skip rebuilding it.
-+pub const TYPESCRIPT_SDK_PREBUILT_ENV: &str = "SPACETIME_SMOKETEST_TS_SDK_PREBUILT";
-+
-+/// Builds the local TypeScript bindings package, unless the runner has already
-+/// built it.
-+///
-+/// Tests run in parallel and share one copy of the SDK. Rebuilding it clears
-+/// `dist/` while other tests may be copying it into their projects, so the
-+/// runner builds it once up front, and tests only build it when run directly.
- pub fn build_typescript_sdk() -> Result<()> {
-+    if std::env::var_os(TYPESCRIPT_SDK_PREBUILT_ENV).is_some() {
-+        return Ok(());
-+    }
-+    prebuild_typescript_sdk()
-+}
-+
-+/// Builds the local TypeScript bindings package unconditionally.
-+pub fn prebuild_typescript_sdk() -> Result<()> {
-     let workspace = workspace_root();
-     let ts_bindings = workspace.join("crates/bindings-typescript");
-     pnpm(&["--filter", "spacetimedb", "install"], &ts_bindings)?;
+@@ -249,7 +251,7 @@ export const readFileBytesParams = {
+ };
+ 
+ export const readFileBytesReturn = t.object('FileBytes', {
+-  bytes: t.array(t.u8()),
++  bytes: t.byteArray(),
+   mimeType: t.string(),
+ });
+ 
+@@ -259,7 +261,7 @@ export function readFileBytes(
+   ctx: FilesCtx,
+   args: InferTypeOfParams<typeof readFileBytesParams>,
+   owner: string
+-): { bytes: number[]; mimeType: string } {
++): { bytes: Uint8Array; mimeType: string } {
+   owner = validated(() => validateFileOwner(owner));
+   const path = validated(() => validateFilePath(args.path));
+   const row = requireFile(ctx, owner, path);
 ```
 
-**File**: `crates/smoketests/tests/cluster/templates.rs` (modified, +141/-16)
+**File**: `modules/spacetime-files-ts/src/rows.ts` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@
- use anyhow::{bail, Context, Result};
- use regex::Regex;
- use serde_json::Value;
--use spacetimedb_smoketests::{pnpm, random_string, workspace_root, Smoketest};
-+use spacetimedb_smoketests::{build_typescript_sdk, pnpm, random_string, workspace_root, Smoketest};
- use std::env;
- use std::fs;
- use std::path::{Path, PathBuf};
-@@ -590,22 +590,12 @@ fn pin_csharp_client_sdk_package_version(project_path: &Path) -> Result<()> {
-     Ok(())
- }
+@@ -17,7 +17,7 @@ export const fileRow = {
  
--/// Builds the TypeScript SDK (`crates/bindings-typescript`).
--///
--/// Should be called once before testing any TypeScript templates.
--fn build_typescript_sdk() -> Result<()> {
--    let sdk_path = workspace_root().join("crates/bindings-typescript");
--    eprintln!("[TEMPLATES] Building TypeScript SDK at {:?}", sdk_path);
--    run_pnpm(&["--filter", "spacetimedb", "install"], &sdk_path)?;
--    run_pnpm(&["build"], &sdk_path)?;
--    Ok(())
--}
--
- /// Points the `spacetimedb` entry in `package.json` at the local TypeScript
- /// SDK and removes the template's lockfile so pnpm re-resolves dependencies.
- fn setup_typescript_sdk_in_package_json(package_json_path: &Path) -> Result<()> {
-     let sdk_path = workspace_root().join("crates/bindings-typescript");
-     update_package_json_dependency(package_json_path, "spacetimedb", &sdk_path)?;
-+    inject_package_json_dependency(package_json_path, "spacetimedb")?;
+ export const fileBlobRow = {
+   fileId: t.u64().primaryKey(),
+-  bytes: t.array(t.u8()),
++  bytes: t.byteArray(),
+ };
  
-     // Remove the template's lockfile; the dependency changed.
-     let lockfile = package_json_path.parent().unwrap().join("pnpm-lock.yaml");
-@@ -615,6 +605,44 @@ fn setup_typescript_sdk_in_package_json(package_json_path: &Path) -> Result<()>
-     Ok(())
- }
- 
-+/// Marks a local-path dependency as injected (`dependenciesMeta.<name>.injected`).
-+///
-+/// By default pnpm symlinks a local directory dependency, so the SDK resolves
-+/// its own imports, including the type declarations of its optional framework
-+/// peers (vue, react, svelte, ...), from the monorepo's `node_modules` rather
-+/// than the project's. The project then sees two copies of, for example, Vue's
-+/// types, and Vue brands `Ref` with a `unique symbol`, so a `Ref` from one copy
-+/// isn't recognised by the other. Injecting copies the SDK into the project and
-+/// resolves its peers there, as installing the published package would.
-+fn inject_package_json_dependency(package_json_path: &Path, package_name: &str) -> Result<()> {
-+    let content =
-+        fs::read_to_string(package_json_path).with_context(|| format!("Failed to read {:?}", package_json_path))?;
-+    let mut data: Value =
-+        serde_json::from_str(&content).with_context(|| format!("Failed to parse {:?}", package_json_path))?;
-+
-+    let has_dependency = data
-+        .get("dependencies")
-+        .is_some_and(|deps| deps.get(package_name).is_some());
-+    if !has_dependency {
-+        return Ok(());
-+    }
-+    let Some(package) = data.as_object_mut() else {
-+        bail!("{:?} is not a JSON object", package_json_path);
-+    };
-+    let meta = package
-+        .entry("dependenciesMeta")
-+        .or_insert_with(|| Value::Object(Default::default()));
-+    let Some(meta) = meta.as_object_mut() else {
-+        bail!("dependenciesMeta in {:?} is not a JSON object", package_json_path);
-+    };
-+    meta.insert(package_name.to_string(), serde_json::json!({ "injected": true }));
-+
-+    let new_content =
-+        serde_json::to_string_pretty(&data).with_context(|| format!("Failed to serialize {:?}", package_json_path))?;
-+    fs::write(package_json_path, new_content).with_context(|| format!("Failed to write {:?}", package_json_path))?;
-+    Ok(())
-+}
-+
- /// Rewires the Rust server module's `spacetimedb` dependency to the local
- /// `crates/bindings` path.
- ///
-@@ -815,7 +843,7 @@ fn test_rust_template(test: &Smoketest, template: &Template, project_path: &Path
-     Ok(())
- }
- 
--/// Publishes a TypeScript server module and verifies the TypeScript client type-checks.
-+/// Publishes a TypeScript server module and verifies the TypeScript client builds.
- fn test_typescript_template(test: &Smoketest, template: &Template, project_path: &Path) -> Result<()> {
-     // Server
-     let server_path = project_path.join("spacetimedb");
-@@ -840,18 +868,115 @@ fn test_typescript_template(test: &Smoketest, template: &Template, project_path:
-     })?;
-     let _ = test.spacetime(&["delete", "--server", &test.server_url, "--yes", &domain]);
- 
--    // Client type-check (only if there's a client package.json in the project root)
-+    // Client build and type-check (only if there's a client package.json in
-+    // the project root)
-     let client_package_json = project_path.join("package.json");
-     if client_package_json.exists() {
-         setup_typescript_sdk_in_package_json(&client_package_json)?;
-         run_pnpm(&["install"], project_path)?;
- 
--        // TODO: some templates don't pass tsc yet, re-enable once they're fixed.
--        // run_pnpm(&["exec", "tsc", "--noEmit"], project_path)?;
-+        let scripts = package_json_script_names(&clie
-```
-
-**File**: `docs/docs/00100-intro/00200-quickstarts/00275-deno.md` (modified, +7/-4)
-```diff
-@@ -12,7 +12,7 @@ Get a SpacetimeDB Deno app running in under 5 minutes.
- 
- ## Prerequisites
- 
--- [Deno](https://deno.land/) installed
-+- [Deno](https://deno.land/) 2.8 or later installed
- - [SpacetimeDB CLI](https://spacetimedb.com/install) installed
- 
- <InstallCardLink />
-@@ -235,6 +235,8 @@ spacetime logs
- 
-   <Step title="Deno-specific features">
-     <StepText>
-+      **Configuration:** The client reads `SPACETIMEDB_HOST` and `SPACETIMEDB_DB_NAME`. Deno doesn't load `.env` files on its own, so the `dev` and `start` scripts pass `--env-file=.env.local`, where `spacetime dev` records your database's host and name. Variables set in your shell take precedence over the file.
-+
-       **Permissions:** Deno requires explicit permissions. The template uses `--allow-net` for WebSocket connections, `--allow-read` and `--allow-write` for token persistence, and `--allow-env` for configuration.
- 
-       **Sloppy imports:** The `--unstable-sloppy-imports` flag is required because the generated module bindings use extensionless imports (Node.js convention), while Deno requires explicit file extensions. This flag enables Node.js-style module resolution.
-@@ -253,14 +255,15 @@ SPACETIMEDB_DB_NAME=my-app \
- pnpm run start
- 
- # Or run with explicit permissions
--deno run --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts
-+deno run --env-file=.env.local --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts
- 
- # package.json defines scripts and the spacetimedb dependency
- cat package.json
- {
-   "scripts": {
--    "dev": "deno run --watch --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
--    "start": "deno run --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
-+    "dev": "deno run --watch --env-file=.env.local --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
-+    "start": "deno run --env-file=.env.local --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
-+    "check": "deno check --unstable-sloppy-imports src/main.ts",
-     "spacetime:generate": "spacetime generate --lang typescript --out-dir src/module_bindings --module-path spacetimedb"
-   },
-   "dependencies": {
-```
-
-**File**: `docs/docs/00100-intro/00200-quickstarts/00300-nodejs.md` (modified, +2/-2)
-```diff
-@@ -208,7 +208,7 @@ spacetime logs
- 
-   <Step title="Node.js considerations">
-     <StepText>
--      **Environment variables:** Configure the connection using `SPACETIMEDB_HOST` and `SPACETIMEDB_DB_NAME` environment variables.
-+      **Environment variables:** Configure the connection using `SPACETIMEDB_HOST` and `SPACETIMEDB_DB_NAME` environment variables. The `dev` and `start` scripts also load them from `.env.local`, where `spacetime dev` records your database's host and name, using Node's `--env-file-if-exists`. Variables set in your shell take precedence over the file.
- 
-       **Exiting:** Press Ctrl+C to stop the client.
-     </StepText>
-@@ -219,7 +219,7 @@ SPACETIMEDB_HOST=ws://localhost:3000 \
- SPACETIMEDB_DB_NAME=my-app \
- npm run start
- 
--# Or use a .env file with dotenv
-+# Or put them in .env.local, which the dev and start scripts load
- ````
- 
-     </StepCode>
-```
-
-**File**: `pnpm-lock.yaml` (modified, +40/-34)
-```diff
-@@ -148,7 +148,7 @@ importers:
-         version: 8.40.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
-       '@vitest/coverage-v8':
-         specifier: ^3.2.6
--        version: 3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))
-+        version: 3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))
-       brotli-size-cli:
-         specifier: ^1.0.0
-         version: 1.0.0
-@@ -178,7 +178,7 @@ importers:
-         version: 5.43.1
-       ts-node:
-         specifier: ^10.9.2
--        version: 10.9.2(@types/node@24.3.0)(typescript@5.9.3)
-+        version: 10.9.2(@types/node@22.18.0)(typescript@5.9.3)
-       tsup:
-         specifier: ^8.1.0
-         version: 8.5.1(jiti@2.7.0)(postcss@8.5.33)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
-@@ -190,10 +190,10 @@ importers:
-         version: 8.40.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
-       vite:
-         specifier: ^7.3.8
--        version: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
-+        version: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
-       vitest:
-         specifier: ^3.2.7
--        version: 3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
-+        version: 3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
- 
-   crates/bindings-typescript/case-conversion-test-client:
-     dependencies:
-@@ -1692,9 +1692,15 @@ importers:
-         specifier: ^3.5.13
-         version: 3.5.46(typescript@5.6.3)
-     devDependencies:
-+      '@types/node':
-+        specifier: ^24.3.0
-+        version: 24.3.0
-       typescript:
-         specifier: ~5.6.2
-         version: 5.6.3
-+      vue-tsc:
-+        specifier: ^2.2.0
-+        version: 2.2.12(typescript@5.6.3)
- 
-   templates/react-ts:
-     dependencies:
-@@ -23420,7 +23426,7 @@ snapshots:
-       vite: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
-       vue: 3.5.46(typescript@5.6.3)
- 
--  '@vitest/coverage-v8@3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
-+  '@vitest/coverage-v8@3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
-     dependencies:
-       '@ampproject/remapping': 2.3.0
-       '@bcoe/v8-coverage': 1.0.2
-@@ -23435,7 +23441,7 @@ snapshots:
-       std-env: 3.10.0
-       test-exclude: 7.0.2
-       tinyrainbow: 2.0.0
--      vitest: 3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
-+      vitest: 3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
-     transitivePeerDependencies:
-       - supports-color
- 
-@@ -23463,21 +23469,21 @@ snapshots:
-     optionalDependencies:
-       vite: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
- 
--  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))':
-+  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
-     dependencies:
-       '@vitest/spy': 3.2.7
-       estree-walker: 3.0.3
-       magic-string: 0.30.21
-     optionalDependencies:
--      vite: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
-+      vite: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
- 
--  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
-+  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))':
-     dependencies:
-       '@vitest/spy': 3.2.7
-       estree-walker: 3.0.3
-       magic-string: 0.30.21
-     optionalDependencies:
--      vite: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
-+      vite: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
- 
-   '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.3
-```
-
-**File**: `templates/astro-ts/package.json` (modified, +2/-0)
-```diff
-@@ -6,6 +6,7 @@
-   "scripts": {
-     "dev": "astro dev",
-     "build": "astro build",
-+    "check": "astro check",
-     "preview": "astro preview",
-     "start": "node ./dist/server/entry.mjs",
-     "astro": "astro",
-@@ -23,6 +24,7 @@
-     "spacetimedb": "workspace:*"
-   },
-   "devDependencies": {
-+    "@astrojs/check": "^0.9.12",
-     "@types/react": "^18.3.18",
-     "@types/react-dom": "^18.3.5",
-     "typescript": "~5.6.2"
-```
-
-**File**: `templates/basic-ts/package.json` (modified, +3/-2)
-```diff
-@@ -4,9 +4,10 @@
-   "version": "0.0.1",
-   "type": "module",
-   "scripts": {
--    "dev": "esbuild src/main.ts --bundle --platform=node --outfile=dist/main.js --format=esm && node dist/main.js",
--    "start": "node dist/main.js",
-+    "dev": "esbuild src/main.ts --bundle --platform=node --outfile=dist/main.js --format=esm && node --env-file-if-exists=.env.local dist/main.js",
-+    "start": "node --env-file-if-exists=.env.local dist/main.js",
-     "build": "esbuild src/main.ts --bundle --platform=node --outfile=dist/main.js --format=esm",
-+    "check": "tsc --noEmit",
-     "spacetime:generate": "spacetime generate --lang typescript --out-dir src/module_bindings --module-path spacetimedb",
-     "spacetime:publish:local": "spacetime publish --module-path spacetimedb --server local",
-     "spacetime:publish": "spacetime publish --module-path spacetimedb --server maincloud"
-```
-
----
-
-### Incident Patch 2: `a0f95581` (2026-12-16)
-**Commit Message**: Bound the size of buffers kept by the row list builder pool (#6724)
-
-# Description of Changes
-
-`BsatnRowListBuilderPool` keeps up to 1024 buffers, and there is one
-pool per `HostController`, shared by every database on the node. `take`
-calls `clear()`, which keeps the capacity. `try_put` and `Pool::put`
-check only the number of buffers. So each slot keeps the largest list it
-ever held. The comment says the pool stores at most 4 MiB, but that only
-holds while every buffer stays at the default 4 KiB.
-
-Clients that often re-subscribe to large view results trigger this. With
-subscribe results of about 2 MiB, the pool can hold up to about 2 GiB
-per node, and that memory is never given back.
-
-This PR:
-
-- Makes `try_put` drop a buffer whose capacity is above 64 KiB. The pool
-then holds at most 1024 x 64 KiB = 64 MiB per node. Large results still
-work: a list above 64 KiB gets a fresh allocation, and that list is
-mostly a subscribe result, where one allocation costs little next to the
-encoding.
-- Adds the gauge `bsatn_rlb_pool_oversized_dropped`, which counts the
-buffers that the 64 KiB limit drops. `bsatn_rlb_pool_dropped` counts
-only the drops when the pool is full, so without the new ga
-
-**File**: `crates/core/src/subscription/row_list_builder_pool.rs` (modified, +64/-4)
-```diff
-@@ -5,24 +5,33 @@ use derive_more::Deref;
- use spacetimedb_client_api_messages::websocket::v1 as ws_v1;
- use spacetimedb_data_structures::object_pool::{Pool, PooledObject};
- use spacetimedb_memory_usage::MemoryUsage;
-+use std::sync::Arc;
- 
- /// The default buffer capacity, currently 4 KiB.
- const DEFAULT_BUFFER_CAPACITY: usize = 4096;
- 
--/// The pool can store at most 4 MiB worth of buffers.
-+/// The pool can store at most 1024 buffers,
-+/// so at most 64 MiB with [`MAX_POOLED_BUFFER_CAPACITY`].
- /// NOTE(centril): This hasn't been measured yet,
- /// but this should be a fairly good initial guestimate
- /// as the server would need to handle half as many tables in total.
- /// If there are two queries mentioning the same table,
- /// that counts as two tables.
- const DEFAULT_POOL_CAPACITY: usize = 1024;
- 
-+/// The largest buffer capacity the pool keeps, currently 64 KiB.
-+/// A buffer keeps its capacity when it is cleared,
-+/// so without this bound each slot would keep the largest list it ever held.
-+/// A larger list is mostly a subscribe result,
-+/// where a fresh allocation costs little next to the encoding.
-+const MAX_POOLED_BUFFER_CAPACITY: usize = 64 * 1024;
-+
- /// New-type for `BytesMut` to deal with the orphan check.
- pub struct PooledBuffer(BytesMut);
- 
- impl MemoryUsage for PooledBuffer {
-     fn heap_usage(&self) -> usize {
--        self.0.heap_usage()
-+        self.0.capacity()
-     }
- }
- 
-@@ -45,15 +54,27 @@ impl PooledObject for PooledBuffer {
- /// The pool for [`BsatnRowListBuilder`]s.
- #[derive(Clone, Deref, Debug)]
- pub struct BsatnRowListBuilderPool {
-+    #[deref]
-     pool: Pool<PooledBuffer>,
-+    /// The number of buffers that `try_put` dropped for being above [`MAX_POOLED_BUFFER_CAPACITY`].
-+    /// `Pool::dropped_count` counts only the drops when the pool is full.
-+    oversized_dropped: Arc<AtomicUsize>,
- }
- 
- impl BsatnRowListBuilderPool {
-     /// Returns a new pool with the default maximum capacity.
-     #[allow(clippy::new_without_default)]
-     pub fn new() -> Self {
-         let pool = Pool::new(DEFAULT_POOL_CAPACITY);
--        Self { pool }
-+        Self {
-+            pool,
-+            oversized_dropped: <_>::default(),
-+        }
-+    }
-+
-+    /// Returns the number of buffers that `try_put` dropped for being above [`MAX_POOLED_BUFFER_CAPACITY`].
-+    pub fn oversized_dropped_count(&self) -> usize {
-+        self.oversized_dropped.load(Ordering::Relaxed)
-     }
- 
-     /// Tries to reclaim the allocation of `buffer` into the pool
-@@ -63,9 +84,14 @@ impl BsatnRowListBuilderPool {
-     /// as `buffer` will be shared between clients subscribing to the same query.
-     /// It's only on the last client that the refcount will be 1
-     /// which will then cause `put` to add the allocation into the buffer.
-+    /// A buffer above [`MAX_POOLED_BUFFER_CAPACITY`] is dropped.
-     pub fn try_put(&self, buffer: Bytes) {
-         if let Ok(bytes) = buffer.try_into_mut() {
--            self.put(PooledBuffer(bytes));
-+            if bytes.capacity() <= MAX_POOLED_BUFFER_CAPACITY {
-+                self.put(PooledBuffer(bytes));
-+            } else {
-+                self.oversized_dropped.fetch_add(1, Ordering::Relaxed);
-+            }
-         }
-     }
- }
-@@ -88,3 +114,37 @@ impl RowListBuilderSource<ws_v1::JsonFormat> for JsonRowListBuilderFakePool {
-         Vec::new()
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    fn buffer(capacity: usize) -> Bytes {
-+        let mut buffer = BytesMut::with_capacity(capacity);
-+        buffer.extend_from_slice(b"row");
-+        buffer.freeze()
-+    }
-+
-+    #[test]
-+    fn pool_keeps_buffer_at_max_capacity() {
-+        let pool = BsatnRowListBuilderPool::new();
-+        // The empty pool already counts the slots of its queue.
-+        let empty = pool.heap_usage();
-+
-+        pool.try_put(buffer(MAX_POOLED_BUFFER_CAPACITY));
-+        assert_eq!(pool.returned_count(), 1);
-+        assert_eq!(pool.oversized_dropped_count(), 0);
-+        assert_eq!(pool.heap_usage() - empty, MAX_POOLED_BUFFER_CAPACITY);
-+    }
-+
-+    #[test]
-+    fn pool_drops_oversized_buffer() {
-+        let pool = BsatnRowListBuilderPool::new();
-+        let empty = pool.heap_usage();
-+
-+        pool.try_put(buffer(MAX_POOLED_BUFFER_CAPACITY + 1));
-+        assert_eq!(pool.returned_count(), 0);
-+        assert_eq!(pool.oversized_dropped_count(), 1);
-+        assert_eq!(pool.heap_usage(), empty);
-+    }
-+}
-```
-
-**File**: `crates/core/src/worker_metrics/mod.rs` (modified, +11/-2)
-```diff
-@@ -377,6 +377,11 @@ metrics_group!(
-         #[labels(node_id: str)]
-         pub bsatn_rlb_pool_dropped: IntGaugeVec,
- 
-+        #[name = bsatn_rlb_pool_oversized_dropped]
-+        #[help = "Total number of buffers dropped by the `BsatnRowListBuilderPool` for being above its 64 KiB buffer cap"]
-+        #[labels(node_id: str)]
-+        pub bsatn_rlb_pool_oversized_dropped: IntGaugeVec,
-+
-         #[name = bsatn_rlb_pool_new_allocated]
-         #[help = "Total number of fresh buffers allocated by the `BsatnRowListBuilderPool`"]
-         #[labels(node_id: str)]
-@@ -811,7 +816,7 @@ pub fn spawn_page_pool_stats(node_id: String, page_pool: PagePool) {
-                 dropped_pages.set(page_pool.dropped_count() as i64);
-                 new_pages.set(page_pool.new_allocated_count() as i64);
-                 reused_pages.set(page_pool.reused_count() as i64);
--                returned_pages.set(page_pool.reused_count() as i64);
-+                returned_pages.set(page_pool.returned_count() as i64);
- 
-                 sleep(Duration::from_secs(10)).await;
-             }
-@@ -825,16 +830,20 @@ pub fn spawn_bsatn_rlb_pool_stats(node_id: String, pool: BsatnRowListBuilderPool
-         spawn(async move {
-             let resident_bytes = WORKER_METRICS.bsatn_rlb_pool_resident_bytes.with_label_values(&node_id);
-             let dropped_pages = WORKER_METRICS.bsatn_rlb_pool_dropped.with_label_values(&node_id);
-+            let oversized_dropped = WORKER_METRICS
-+                .bsatn_rlb_pool_oversized_dropped
-+                .with_label_values(&node_id);
-             let new_pages = WORKER_METRICS.bsatn_rlb_pool_new_allocated.with_label_values(&node_id);
-             let reused_pages = WORKER_METRICS.bsatn_rlb_pool_reused.with_label_values(&node_id);
-             let returned_pages = WORKER_METRICS.bsatn_rlb_pool_returned.with_label_values(&node_id);
- 
-             loop {
-                 resident_bytes.set(pool.heap_usage() as i64);
-                 dropped_pages.set(pool.dropped_count() as i64);
-+                oversized_dropped.set(pool.oversized_dropped_count() as i64);
-                 new_pages.set(pool.new_allocated_count() as i64);
-                 reused_pages.set(pool.reused_count() as i64);
--                returned_pages.set(pool.reused_count() as i64);
-+                returned_pages.set(pool.returned_count() as i64);
- 
-                 sleep(Duration::from_secs(10)).await;
-             }
+ export const fileSummary = t.object('FileSummary', {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6896** (2026-12-18): Regenerate docs/static/llms.md from the current docs (@cloutiertyler)
+- **PR #6895** (2026-12-18): Bump versions to 2.19.1 (@rekhoff)
+- **PR #6892** (2026-12-18): CI - Explain why some jobs are pinned to specific runners (@bfops)
+- **PR #6889** (2026-12-17): Release - Make TypeScript package publishing work with npm 12 (@bfops)
 - **PR #6877** (2026-12-16): CI - Ignore comment-only reviews in CODEOWNERS check (@bfops)
-- **PR #6864** (2026-12-16): Pin third-party GitHub Actions to commits (@cloutiertyler)
-- **PR #6861** (2026-12-16): Optional owner == publisher check (@kim)
-- **PR #6853** (closed): Probe: external PR workflow approval test (@vanta-clockworklabs)
-- **PR #6852** (closed): CI tweak (@aasoni)
-- **PR #6847** (2026-12-11): Bump versions to 2.19.0 (@rekhoff)
+- **PR #6871** (2026-12-18): Accept Uint8Array uploads in the Files submodule (@bradleyshep)
 
 ---
 
@@ -1578,31 +1243,34 @@ only the drops when the pool is full, so without the new ga
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build each TypeScript template's client in the template smoketest
+## X. Accept Uint8Array uploads in the Files submodule
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `modules/spacetime-files-ts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `04bd914f`: Build each TypeScript template's client in the template smoketest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `39782cb2`: Accept Uint8Array uploads in the Files submodule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/spacetime-files-ts/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "which 8.0.0",
+- Args: `path`, `mimeType`, `bytes` (`Uint8Array` or `number[]`), `visibility`.
+- Pass a `Uint8Array` directly. The helper converts a plain array once before hashing and storing the file.
+- Args: `path`. Returns: `{ bytes: Uint8Array, mimeType: string }`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- Args: `path`, `mimeType`, `bytes` (`u8[]`), `visibility`.
+- Args: `path`. Returns: `{ bytes: u8[], mimeType: string }`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `04bd914f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `39782cb2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

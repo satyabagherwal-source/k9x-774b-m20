@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T05:53:15.381Z",
+  "last_updated": "2026-12-18T06:05:38.289Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T05:31:27.423Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-18T05:20:46.807Z",
+      "processed_at": "2026-12-18T06:05:36.176Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1183,7 +1183,7 @@
       "staged_for_review": 1
     },
     "clockworklabs-spacetimedb-learnings.md": {
-      "processed_at": "2026-12-17T00:28:41.495Z",
+      "processed_at": "2026-12-18T06:05:34.322Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4248,7 +4248,7 @@
       "staged_for_review": 1
     },
     "hf-caveman-so-caveling-2-mini-learnings.md": {
-      "processed_at": "2026-12-06T14:07:54.443Z",
+      "processed_at": "2026-12-18T06:05:33.322Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11787,
+  "total_dossiers_evaluated": 11790,
   "total_canonical_promoted": 1051,
-  "total_staged_for_review": 8734
+  "total_staged_for_review": 8736
 }

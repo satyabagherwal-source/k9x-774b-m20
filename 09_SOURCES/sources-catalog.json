@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "204c032b",
+    "sourceVersion": "37235553",
     "license": "NOASSERTION",
-    "contentHash": "60afdb632d25f5a2876e53b8371935dd912c32ba69076a41f8876c2407bdabdc",
-    "lastHarvestedAt": "2026-12-17T00:28:34.507Z",
+    "contentHash": "8b828959d8b004d30ca599b5a94abac726ef1830b58281c6436681b4777f8200",
+    "lastHarvestedAt": "2026-12-18T06:05:28.954Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -13935,8 +13935,8 @@
     "sourceUrl": "https://huggingface.co/caveman-so/caveling-2-mini",
     "sourceVersion": "hf-caveman-so-caveling-2-mini",
     "license": "Open-Source",
-    "contentHash": "0997cb4b71f41478c924135acabba72c5d91c2711185ebe63843f0df5ba5f040",
-    "lastHarvestedAt": "2026-12-06T14:07:02.564Z",
+    "contentHash": "045636f2c4bc41fbe61cbba0467ada3112204bb894b56a491cae33526eb898c4",
+    "lastHarvestedAt": "2026-12-18T06:05:14.247Z",
     "learningId": "learn-huggingface-caveman-so-caveling-2-mini"
   },
   "librechat-ai-librechat": {

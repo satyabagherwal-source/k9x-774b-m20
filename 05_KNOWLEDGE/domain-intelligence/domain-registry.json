@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T05:53:14.898Z",
+  "last_updated": "2026-12-18T06:05:37.507Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -30621,8 +30621,8 @@
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "e656ba06e7c86b2fbab88a201f0cffd7f0715583c4cf0cb979b63d38b60feaec",
-      "created_at": "2026-12-17T00:28:35.308Z"
+      "content_hash": "ceda5c23532b3496566c34309d8fa21ac617bf0c6069fee23dac6b61320cf51d",
+      "created_at": "2026-12-18T06:05:29.709Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv",
@@ -30630,8 +30630,8 @@
       "title": "Technical Construction Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-learnings-technical-construction-intelligence-clockwor.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "424fac34136010c5c9aeb3f6bce8904a50ce8000cf83a85a53d3d0f07ff13e05",
-      "created_at": "2026-12-17T00:28:42.992Z"
+      "content_hash": "df0b20342561465f7a8debb33fcf1030ca231a8f8f491fbb71f8d38f605f89f6",
+      "created_at": "2026-12-18T06:05:35.311Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants",
@@ -55473,8 +55473,8 @@
       "title": "Research & Knowledge Intelligence: caveman-so/caveling-2-mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-research-knowledge-intelligence-caveman-so-cavelin.md",
       "repository": "caveman-so/caveling-2-mini",
-      "content_hash": "fe66c89eb226a5931ad0bcd6b8d1ebffd0da4052fb5f9d6616eb6e6eb6237a61",
-      "created_at": "2026-12-06T14:07:02.956Z"
+      "content_hash": "978043c0b1e299ff61db0fdc207644f870d0a3a9871bb08636eb49f562ac2ef2",
+      "created_at": "2026-12-18T06:05:14.652Z"
     },
     "DOM-D-C2595308": {
       "record_id": "DOM-D-C2595308",
@@ -55524,8 +55524,8 @@
       "title": "Research & Knowledge Intelligence: hf-caveman-so-caveling-2-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-learnings-research-knowledge-intelligence-hf-cavem.md",
       "repository": "hf-caveman-so-caveling-2-mini-learnings",
-      "content_hash": "b084b203a635a229b7ec31370933fdfbe368dc6d3f85e2beb23bbc13a16d58b7",
-      "created_at": "2026-12-06T14:07:54.921Z"
+      "content_hash": "cbdab63b5c03e8d7294065f3bde0512db987a094d63006b3bc16f62b1920ce2e",
+      "created_at": "2026-12-18T06:05:33.812Z"
     },
     "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-core-invariants",
@@ -76131,8 +76131,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9b23269c6cfc053bbcf0f7e5bc00b6e9300de9994070d8022b0e893a7ae54a34",
-      "created_at": "2026-12-18T05:20:48.025Z"
+      "content_hash": "09dce2c772e9897c08f2205e709b7de3e73f3c79f40f302c9222ab439af91b47",
+      "created_at": "2026-12-18T06:05:37.507Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T05:53:07.065Z",
-  "total_cycles_completed": 18780,
-  "total_learnings_persisted": 18780,
-  "total_rules_promoted": 15950,
+  "last_updated": "2026-12-18T06:05:28.961Z",
+  "total_cycles_completed": 18782,
+  "total_learnings_persisted": 18782,
+  "total_rules_promoted": 15951,
   "history": [
-    {
-      "timestamp": "2026-12-17T15:42:03.716Z",
-      "repository": "Reson8/Rumble-2-Flash",
-      "learningId": "learn-huggingface-reson8-rumble-2-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T15:42:17.637Z",
-      "repository": "prometheus/prometheus",
-      "learningId": "learn-github-prometheus-prometheus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T15:58:26.047Z",
       "repository": "RadixArk/DaisyRose-27B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T05:53:07.065Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:05:14.255Z",
+      "repository": "caveman-so/caveling-2-mini",
+      "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:05:28.961Z",
+      "repository": "clockworklabs/SpacetimeDB",
+      "learningId": "learn-github-clockworklabs-spacetimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

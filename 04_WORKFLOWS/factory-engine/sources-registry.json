@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T05:20:44.137Z",
-    "lastVerified": "2026-12-18T05:20:44.137Z",
+    "lastChecked": "2026-12-18T06:05:25.191Z",
+    "lastVerified": "2026-12-18T06:05:25.191Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T05:53:10.830Z",
-    "lastVerified": "2026-12-18T05:53:10.830Z",
+    "lastChecked": "2026-12-18T06:05:33.066Z",
+    "lastVerified": "2026-12-18T06:05:33.066Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -482,8 +482,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T23:30:19.240Z",
-    "lastVerified": "2026-12-17T23:30:19.240Z",
+    "lastChecked": "2026-12-18T06:05:20.210Z",
+    "lastVerified": "2026-12-18T06:05:20.210Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -1164,14 +1164,14 @@
     "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T00:28:32.723Z",
-    "lastVerified": "2026-12-17T00:28:32.723Z",
+    "lastChecked": "2026-12-18T06:05:26.956Z",
+    "lastVerified": "2026-12-18T06:05:26.956Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "60afdb632d25f5a2876e53b8371935dd912c32ba69076a41f8876c2407bdabdc",
+    "contentHash": "8b828959d8b004d30ca599b5a94abac726ef1830b58281c6436681b4777f8200",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2853,9 +2853,9 @@
   "xampprocky-tokei": {
     "name": "tokei",
     "officialUrl": "https://github.com/XAMPPRocky/tokei",
-    "lastChecked": "2026-12-16T16:38:06.439Z",
+    "lastChecked": "2026-12-18T06:05:10.265Z",
     "revisionIdentifier": "c14f7447",
-    "lastVerified": "2026-12-16T16:38:06.439Z"
+    "lastVerified": "2026-12-18T06:05:10.265Z"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
     "name": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -4227,9 +4227,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-12-17T03:05:26.857Z",
+    "lastChecked": "2026-12-18T06:05:17.948Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-12-17T03:05:26.857Z"
+    "lastVerified": "2026-12-18T06:05:17.948Z"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -9647,9 +9647,9 @@
   "buresdv-cork": {
     "name": "Cork",
     "officialUrl": "https://github.com/buresdv/Cork",
-    "lastChecked": "2026-12-14T23:09:14.127Z",
+    "lastChecked": "2026-12-18T06:05:15.370Z",
     "revisionIdentifier": "3db58136",
-    "lastVerified": "2026-12-14T23:09:14.127Z"
+    "lastVerified": "2026-12-18T06:05:15.370Z"
   },
   "kaiopiola-seocheck": {
     "name": "SEOCheck",
@@ -15915,6 +15915,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
     "contentHash": "4d3ab689f17e53c12ba344c47b55defade234d50400e525131f6d07e2736edbe",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-caveman-so-caveling-2-mini": {
+    "name": "caveman-so/caveling-2-mini",
+    "officialUrl": "https://huggingface.co/caveman-so/caveling-2-mini",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T06:05:13.025Z",
+    "lastVerified": "2026-12-18T06:05:13.025Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+    "contentHash": "045636f2c4bc41fbe61cbba0467ada3112204bb894b56a491cae33526eb898c4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
