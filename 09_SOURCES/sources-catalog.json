@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "91f732a5",
+    "sourceVersion": "21448bf0",
     "license": "AGPL-3.0",
-    "contentHash": "a19774965b52df9205afaf60ee01bf8ce6a15bd049bf047a02c79a7821d60a49",
-    "lastHarvestedAt": "2026-12-17T03:44:41.995Z",
+    "contentHash": "bf672695e56b6498ff31cdd1c54c17512f13b65e279bc7abfb741b7a59816c3e",
+    "lastHarvestedAt": "2026-12-18T09:42:50.193Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -8423,10 +8423,10 @@
     "repository": "thebaselab/codeapp",
     "platform": "github",
     "sourceUrl": "https://github.com/thebaselab/codeapp",
-    "sourceVersion": "ef33ee57",
+    "sourceVersion": "2c0bd195",
     "license": "MIT",
-    "contentHash": "c15e583b02ac891f0ccba8933d0a53fdf9427cfa3d63148ad6968f83eba37b87",
-    "lastHarvestedAt": "2026-11-05T08:02:56.122Z",
+    "contentHash": "3a37f8d73c6185c3f8f59c948389d38d720953c38de178dedf13429f9e5ed51e",
+    "lastHarvestedAt": "2026-12-18T09:42:43.382Z",
     "learningId": "learn-github-thebaselab-codeapp"
   },
   "callstack-react-native-builder-bob": {
@@ -14195,8 +14195,8 @@
     "sourceUrl": "https://huggingface.co/ai-coustics/quail-voice-focus",
     "sourceVersion": "hf-ai-coustics-quail-voice-focus",
     "license": "Open-Source",
-    "contentHash": "f99860f7331df499afe849dc72914b66e493dac2717f82d9cd287fccc3629aea",
-    "lastHarvestedAt": "2026-12-09T16:14:26.309Z",
+    "contentHash": "bf7fe893370183495612faf9a4abd87403f8e37e663022938fdbfab72ca200bd",
+    "lastHarvestedAt": "2026-12-18T09:44:38.408Z",
     "learningId": "learn-huggingface-ai-coustics-quail-voice-focus"
   },
   "neuralnomadsai-codenomad": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T09:23:57.500Z",
+  "updated_at": "2026-12-18T09:46:24.574Z",
   "stats": {
-    "total_discovered": 20011,
-    "approved_pending_harvest": 19039,
+    "total_discovered": 20017,
+    "approved_pending_harvest": 19044,
     "harvested_count": 0,
-    "rejected_count": 972,
+    "rejected_count": 973,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19000,
+      "COMMUNITY_AND_EXPERT": 19006,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -433468,6 +433468,131 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
         "fileName": "databendlabs-databend-learnings.md"
+      }
+    },
+    "SRC-0AFEC0F4D260": {
+      "id": "SRC-0AFEC0F4D260",
+      "url": "https://mcp.ai-coustics.com/mcp%60",
+      "title": "https://mcp.ai-coustics.com/mcp%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T09:46:18.960Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md",
+        "fileName": "hf-ai-coustics-quail-voice-focus-learnings.md"
+      }
+    },
+    "SRC-03A644403CEA": {
+      "id": "SRC-03A644403CEA",
+      "url": "https://github.com/thebaselab/codeapp",
+      "title": "https://github.com/thebaselab/codeapp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T09:46:23.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
+        "fileName": "thebaselab-codeapp-learnings.md"
+      }
+    },
+    "SRC-8FCF0981FE1B": {
+      "id": "SRC-8FCF0981FE1B",
+      "url": "https://stackoverflow.com/questions/59731724/swiftui-show-custom-view-with-delay",
+      "title": "https://stackoverflow.com/questions/59731724/swiftui-show-custom-view-with-delay",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T09:46:23.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
+        "fileName": "thebaselab-codeapp-learnings.md"
+      }
+    },
+    "SRC-F6D2491CFADE": {
+      "id": "SRC-F6D2491CFADE",
+      "url": "http://www.github.com/blinksh/blink",
+      "title": "http://www.github.com/blinksh/blink",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T09:46:24.069Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
+        "fileName": "thebaselab-codeapp-learnings.md"
+      }
+    },
+    "SRC-8711A8EFD9BA": {
+      "id": "SRC-8711A8EFD9BA",
+      "url": "https://github.com/ibireme/YYKit",
+      "title": "https://github.com/ibireme/YYKit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T09:46:24.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
+        "fileName": "thebaselab-codeapp-learnings.md"
+      }
+    },
+    "SRC-EDAD28D4ECFF": {
+      "id": "SRC-EDAD28D4ECFF",
+      "url": "https://microsoft.github.io/monaco-editor",
+      "title": "https://microsoft.github.io/monaco-editor",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T09:46:24.574Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
+        "fileName": "thebaselab-codeapp-learnings.md"
       }
     }
   }

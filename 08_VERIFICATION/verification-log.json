@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-TPZC",
-    "timestamp": "2026-12-16T16:38:09.864Z",
-    "repository": "LiquidAI/LFM3-Omni-2B",
-    "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
-    "contentHash": "7994b25d593bbc37001c5ec092cde966f3a7886ae683b2bf6d5d03ee4e5adf3d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-TWO4",
-    "timestamp": "2026-12-16T16:38:18.532Z",
-    "repository": "react-navigation/react-navigation",
-    "learningId": "learn-github-react-navigation-react-navigation",
-    "contentHash": "6cad7bd6fdcd5e35bed7c8401722680d216a4de900dd16a5b314b0eb1a1f6a73",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-U62J",
-    "timestamp": "2026-12-16T16:38:30.715Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "1d34555ae1797945c9ab8d25f9715f7b2d7ca5096836ae01ff9cb37b3abb97d2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-DXG4",
     "timestamp": "2026-12-16T16:53:52.660Z",
     "repository": "LiquidAI/LFM3-VL-2B",
@@ -7492,6 +7447,51 @@
     "contentHash": "2c7c47300d666d90b230e8049026396db6ea12c597b9d24f39e64e2cb74a1d14",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-V5WW",
+    "timestamp": "2026-12-18T09:42:43.376Z",
+    "repository": "thebaselab/codeapp",
+    "learningId": "learn-github-thebaselab-codeapp",
+    "contentHash": "3a37f8d73c6185c3f8f59c948389d38d720953c38de178dedf13429f9e5ed51e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-VB63",
+    "timestamp": "2026-12-18T09:42:50.187Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "bf672695e56b6498ff31cdd1c54c17512f13b65e279bc7abfb741b7a59816c3e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-XMO2",
+    "timestamp": "2026-12-18T09:44:38.402Z",
+    "repository": "ai-coustics/quail-voice-focus",
+    "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
+    "contentHash": "bf7fe893370183495612faf9a4abd87403f8e37e663022938fdbfab72ca200bd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

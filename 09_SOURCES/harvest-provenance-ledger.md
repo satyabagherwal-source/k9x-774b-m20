@@ -20038,3 +20038,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-paddlepaddle-paddleocr-vl-1-8` | `https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8` | `hf-paddlep` | Multi-dimensional audit evidence | 2026-12-18T09:23:37.853Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `ab9d7f2c` | Multi-dimensional audit evidence | 2026-12-18T09:23:46.110Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `c6fa0dd1` | Multi-dimensional audit evidence | 2026-12-18T09:23:50.859Z |
+| `learn-github-thebaselab-codeapp` | `https://github.com/thebaselab/codeapp` | `2c0bd195` | Multi-dimensional audit evidence | 2026-12-18T09:42:43.382Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `21448bf0` | Multi-dimensional audit evidence | 2026-12-18T09:42:50.193Z |
+| `learn-huggingface-ai-coustics-quail-voice-focus` | `https://huggingface.co/ai-coustics/quail-voice-focus` | `hf-ai-cous` | Multi-dimensional audit evidence | 2026-12-18T09:44:38.408Z |
+| `learn-dom-h-9ef00c13` | `project://hf-ai-coustics-quail-voice-focus` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md` | 2026-12-18T09:45:25.223Z |
+| `learn-dom-k-736000c0` | `project://hf-ai-coustics-quail-voice-focus` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md` | 2026-12-18T09:46:16.526Z |

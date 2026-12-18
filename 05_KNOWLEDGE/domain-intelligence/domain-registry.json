@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T09:23:58.173Z",
-  "total_records": 4365,
+  "last_updated": "2026-12-18T09:46:28.403Z",
+  "total_records": 4371,
   "domains": {
     "A": {
-      "total": 47,
+      "total": 49,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -53,7 +53,9 @@
         "domain_intelligence-human-need-intelligence-authzed-spicedb-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-neuron-core-neuron-ai-core-invariants",
         "domain_intelligence-human-need-intelligence-goharbor-harbor-core-invariants",
-        "domain_intelligence-human-need-intelligence-gravitl-netmaker-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-gravitl-netmaker-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-thebaselab-codeapp-core-invariants",
+        "domain_intelligence-human-need-intelligence-thebaselab-codeapp-learnings-core-invariants"
       ]
     },
     "B": {
@@ -2443,7 +2445,7 @@
       ]
     },
     "H": {
-      "total": 1176,
+      "total": 1179,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3620,7 +3622,10 @@
         "domain_intelligence-technical-construction-intelligence-google-medgemma-2-e4b-it-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-i",
         "domain_intelligence-technical-construction-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-cor",
-        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-"
+        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-",
+        "domain_intelligence-technical-construction-intelligence-ai-coustics-quail-voice-focus-core-invariant",
+        "DOM-H-9EF00C13",
+        "domain_intelligence-technical-construction-intelligence-hf-ai-coustics-quail-voice-focus-learnings-c"
       ]
     },
     "I": {
@@ -3983,7 +3988,7 @@
       ]
     },
     "K": {
-      "total": 362,
+      "total": 363,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4346,7 +4351,8 @@
         "DOM-K-8FE7C3F3",
         "DOM-K-AE980527",
         "domain_intelligence-quality-verification-intelligence-touchlab-skie-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-touchlab-skie-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-touchlab-skie-learnings-core-invariants",
+        "DOM-K-736000C0"
       ]
     },
     "L": {
@@ -23181,8 +23187,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "57f6904fb79f57eb7c5b7f49906da48f1337b7f6d0125527412818006d013117",
-      "created_at": "2026-12-17T03:44:42.882Z"
+      "content_hash": "25269280cd777cb995ee9707db3e6307bea965137777d28092e61f897cdcd710",
+      "created_at": "2026-12-18T09:42:51.122Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -26953,8 +26959,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "1f3ce9c8cc1da981501b15da5429e24171cf6dd2961195a1892c170005783633",
-      "created_at": "2026-12-15T22:30:09.155Z"
+      "content_hash": "a0abb09e4b01bc428d747af827e44e6c266d9fa5bf7458c591b7806306edfa37",
+      "created_at": "2026-12-18T09:46:28.403Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",
@@ -78051,6 +78057,110 @@
       "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
       "content_hash": "ed403ffb4306b2970e6ac992d727a6e121b56f233e5fbfa8fe65a727688edc57",
       "created_at": "2026-12-18T09:10:35.569Z"
+    },
+    "domain_intelligence-human-need-intelligence-thebaselab-codeapp-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-thebaselab-codeapp-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: thebaselab/codeapp Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-thebaselab-codeapp-human-need-intelligence-thebaselab-codeapp-core-invariants.md",
+      "repository": "thebaselab/codeapp",
+      "content_hash": "9d02d574099b3ba6c21e70d2621c414df44aa877048cff1e14aa84d42e545685",
+      "created_at": "2026-12-18T09:42:44.304Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ai-coustics-quail-voice-focus-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ai-coustics-quail-voice-focus-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ai-coustics/quail-voice-focus Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ai-coustics-quail-voice-focus-technical-construction-intelligence-ai-coustics.md",
+      "repository": "ai-coustics/quail-voice-focus",
+      "content_hash": "2f7908e0a47237119154159db1014705f556aec9e3fffd3a3b173e91174f3997",
+      "created_at": "2026-12-18T09:44:39.521Z"
+    },
+    "DOM-H-9EF00C13": {
+      "record_id": "DOM-H-9EF00C13",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Unhandled Multichannel Interleaved Audio Buffer Injection (BUG-AUDIO-01)",
+      "content": "High-level DSP wrappers must either explicitly convert multi-channel planar/interleaved audio to single-channel mono via linear downmixing or reject with explicit descriptive exceptions before hitting native C arrays.",
+      "content_hash": "24b951288096008643d6ef35f6461b3344b023118c0416f6b2a01f0fb9e4d4c5",
+      "summary": "Missing input validation and automatic downmixing inside the high-level Python SDK wrapper, delegating raw array layouts directly to the nat -> High-level DSP wrappers must either explicitly convert multi-channel planar/interleaved audio to single-channel mono via linear downmixing o",
+      "provenance": {
+        "source_uri": "project://hf-ai-coustics-quail-voice-focus/hf-ai-coustics-quail-voice-focus-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T09:44:43.963Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-coustics-quail-voice-focus)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` explicitly adds strict guard:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T09:45:25.136Z"
+    },
+    "DOM-K-736000C0": {
+      "record_id": "DOM-K-736000C0",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Incompatible Sample Rate Mismatch Causing Low-Pass Aliasing (BUG-AUDIO-02)",
+      "content": "Audio model configs must enforce sample rate parity between raw source stream metadata and internal inference tensor layouts.",
+      "content_hash": "3a9f7cc12be04d4458d14470990ded27b7b93d83ff1c14088d3daf6c772971f5",
+      "summary": "Under-the-hood model kernels are hardcoded to fixed frame step rates (e.g., 16000 samples/sec). Without sample-rate agreement, mathematical  -> Audio model configs must enforce sample rate parity between raw source stream metadata and internal inference tensor layouts.",
+      "provenance": {
+        "source_uri": "project://hf-ai-coustics-quail-voice-focus/hf-ai-coustics-quail-voice-focus-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T09:44:43.963Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-coustics-quail-voice-focus)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` introduces explicit passing of `sample_rate=sample_rate` to `ProcessorConfig.optimal(model, sample_rate=sample_rate)`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T09:46:16.442Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ai-coustics-quail-voice-focus-learnings-c": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-ai-coustics-quail-voice-focus-learnings-c",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-ai-coustics-quail-voice-focus-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ai-coustics-quail-voice-focus-learnings-technical-construction-intelligence-h.md",
+      "repository": "hf-ai-coustics-quail-voice-focus-learnings",
+      "content_hash": "681631062df9be15103b1382c08cdaf9b57230ea9bec9f7f60bd92e909e8cc97",
+      "created_at": "2026-12-18T09:46:22.034Z"
+    },
+    "domain_intelligence-human-need-intelligence-thebaselab-codeapp-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-thebaselab-codeapp-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: thebaselab-codeapp-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-thebaselab-codeapp-learnings-human-need-intelligence-thebaselab-codeapp-learning.md",
+      "repository": "thebaselab-codeapp-learnings",
+      "content_hash": "4893d275d642ac28d9b883de714f68fb7f89dcc693c6543e512d76e1ad84ef6b",
+      "created_at": "2026-12-18T09:46:25.752Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T09:23:50.868Z",
+  "last_updated": "2026-12-18T09:44:38.421Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "a19774965b52df9205afaf60ee01bf8ce6a15bd049bf047a02c79a7821d60a49",
-      "verified_at": "2026-12-17T03:44:42.009Z",
+      "content_hash": "bf672695e56b6498ff31cdd1c54c17512f13b65e279bc7abfb741b7a59816c3e",
+      "verified_at": "2026-12-18T09:42:50.204Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:44:42.009Z"
+      "last_updated": "2026-12-18T09:42:50.204Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -12681,14 +12681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thebaselab-codeapp",
-      "content_hash": "c15e583b02ac891f0ccba8933d0a53fdf9427cfa3d63148ad6968f83eba37b87",
-      "verified_at": "2026-11-05T08:02:56.134Z",
+      "content_hash": "3a37f8d73c6185c3f8f59c948389d38d720953c38de178dedf13429f9e5ed51e",
+      "verified_at": "2026-12-18T09:42:43.394Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-05T08:02:56.134Z"
+      "last_updated": "2026-12-18T09:42:43.394Z"
     },
     "callstack/react-native-builder-bob": {
       "repository": "callstack/react-native-builder-bob",
@@ -21471,14 +21471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-coustics-quail-voice-focus",
-      "content_hash": "f99860f7331df499afe849dc72914b66e493dac2717f82d9cd287fccc3629aea",
-      "verified_at": "2026-12-09T16:14:26.321Z",
+      "content_hash": "bf7fe893370183495612faf9a4abd87403f8e37e663022938fdbfab72ca200bd",
+      "verified_at": "2026-12-18T09:44:38.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:14:26.321Z"
+      "last_updated": "2026-12-18T09:44:38.420Z"
     },
     "NeuralNomadsAI/CodeNomad": {
       "repository": "NeuralNomadsAI/CodeNomad",

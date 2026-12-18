@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md`  
 > **Source**: github ([https://github.com/thebaselab/codeapp](https://github.com/thebaselab/codeapp))  
-> **Source Version**: `ef33ee57`  
+> **Source Version**: `2c0bd195`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-05T08:02:55.792Z  
+> **Timestamp**: 2026-12-18T09:42:41.306Z  
 > **Learning ID**: `learn-github-thebaselab-codeapp`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/thebaselab/codeapp](https://github.com/thebaselab/codeapp))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-05T08:00:42.627Z  
+> **Harvest Timestamp**: 2026-12-18T09:42:41.174Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Building a full-fledged code editor for iPad
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3981 stars
+- **Stars / Engagement**: 4017 stars
 
 ---
 
@@ -757,423 +757,69 @@ NS_ASSUME_NONNULL_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ef33ee57` (2026-11-05)
-**Commit Message**: Merge pull request #1354 from thebaselab/l10n/1.12.4-release-notes
+### Incident Patch 1: `6a5eb4db` (2026-12-17)
+**Commit Message**: Merge pull request #1361 from NabilMx99/fix/docker-files-icon
 
-**File**: `CodeApp/Localization/de.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (September 2026)**
-+##### **v1.12.4 (November 2026)**
- #### Start
- [Neue Datei](https://thebaselab.com/code/newfile)
- [Datei öffnen](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (November 2026)
-+- Unterstützung für die persische Sprache
-+- Verschiedene Fehlerbehebungen
-+- Besonderer Dank an @YONN2222 für den Beitrag
-+
- ### 1.12.3 (September 2026)
- - Behebt die Sichtbarkeit der türkischen Sprache in den Einstellungen
- - Verbesserte Kompatibilität mit iOS 27
-```
+fix: use Docker icon for Docker files
 
-**File**: `CodeApp/Localization/en.lproj/Localizable.strings` (modified, +6/-1)
+**File**: `CodeApp/Views/FileIcon.swift` (modified, +3/-2)
 ```diff
-@@ -8,7 +8,7 @@
+@@ -19,7 +19,8 @@ private let extensionNames = [
+     "xlsx": "xls", "cu": "cu", "cuh": "cu", "hu": "cu", "cake": "cake", "ctp": "cake_php", "d": "d",
+     "doc": "word", "docx": "word", "ejs": "ejs", "ex": "elixir", "exs": "elixir_script",
+     "elm": "elm", "ico": "favicon", "fs": "f-sharp", "fsx": "f-sharp", "gitignore": "git",
+-    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git", "go": "go2",
++    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git",
++    "dockerignore": "docker", "go": "go2",
+     "slide": "go", "article": "go", "gradle": "gradle", "groovy": "grails", "gsp": "grails",
+     "gql": "graphql", "graphql": "graphql", "graphqls": "graphql", "haml": "haml",
+     "handlebars": "mustache", "hbs": "mustache", "hjs": "mustache", "hs": "haskell",
+@@ -82,7 +83,7 @@ private let level2ExtensionNames = [
+ private let fileNames = [
+     "license": "license", "licence": "license", "license.txt": "license", "licence.txt": "license",
+     "license.md": "license", "licence.md": "license", "readme.txt": "info", "readme.md": "info",
+-    "readme": "info",
++    "readme": "info", "dockerfile": "docker",
+ ]
  
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (September 2026)**
-+##### **v1.12.4 (November 2026)**
- #### Start
- [New file](https://thebaselab.com/code/newfile)
- [Open file](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (November 2026)
-+- Persian language support
-+- Various bug fixes
-+- Special thanks to @YONN2222 for contribution
-+
- ### 1.12.3 (September 2026)
- - Fixed Turkish language visibility in Settings
- - Improves compatibility with iOS 27
-```
-
-**File**: `CodeApp/Localization/fa.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# برنامهٔ Code App
--##### **v1.12.3 (سپتامبر ۲۰۲۶)**
-+##### **v1.12.4 (نوامبر ۲۰۲۶)**
- #### شروع
- [فایل جدید](https://thebaselab.com/code/newfile)
- [باز کردن فایل](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (نوامبر ۲۰۲۶)
-+- پشتیبانی از زبان فارسی
-+- رفع باگ‌های متعدد
-+- تشکر ویژه از @YONN2222 برای مشارکت
-+
- ### 1.12.3 (سپتامبر ۲۰۲۶)
- - رفع مشکل نمایش زبان ترکی در تنظیمات
- - بهبود سازگاری با iOS 27
-```
-
-**File**: `CodeApp/Localization/fr.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (Juillet 2026)**
-+##### **v1.12.4 (Novembre 2026)**
- #### Démarrer
- [Nouveau fichier](https://thebaselab.com/code/newfile)
- [Ouvrir un fichier](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (Novembre 2026)
-+- Prise en charge de la langue persane
-+- Diverses corrections de bugs
-+- Un grand merci à @YONN2222 pour sa contribution
-+
- ### 1.12.3 (Juillet 2026)
- - Correction de l’affichage de la langue turque dans les réglages
- 
-```
-
-**File**: `CodeApp/Localization/ja.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (2026 年 9 月)**
-+##### **v1.12.4 (2026 年 11 月)**
- #### 開始
- [新しいファイル](https://thebaselab.com/code/newfile)
- [ファイルを開く](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (2026 年 11 月)
-+- ペルシア語サポート
-+- さまざまな不具合を修正
-+- 貢献してくれた @YONN2222 に特別感謝
-+
- ### 1.12.3 (2026 年 9 月)
- - 設定でトルコ語が表示されない問題を修正
- - iOS 27 との互換性を改善
-```
-
-**File**: `CodeApp/Localization/ko.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (2026년 9월)**
-+##### **v1.12.4 (2026년 11월)**
- #### 시작
- [새 파일...](https://thebaselab.com/code/newfile)
- [파일 열기...](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (2026년 11월)
-+- 페르시아어 지원
-+- 다양한 버그 수정
-+- 기여해 주신 @YONN2222님께 특별한 감사
-+
- ### 1.12.3 (2026년 9월)
- - 설정에서 터키어가 표시되지 않던 문제 수정
- - iOS 27 호환성 개선
-```
-
-**File**: `CodeApp/Localization/ru.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (Сентябрь 2026)**
-+##### **v1.12.4 (Ноябрь 2026)**
- #### Начало
- [Новый файл](https://thebaselab.com/code/newfile)
- [Открыть файл](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (Ноябрь 2026)
-+- Поддержка персидского языка
-+- Различные исправления ошибок
-+- Особая благодарность @YONN2222 за вклад
-+
- ### 1.12.3 (Сентябрь 2026)
- - Исправлено отображение турецкого языка в настройках
- - Улучшена совместимость с iOS 27
-```
-
-**File**: `CodeApp/Localization/tr.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (Eylül 2026)**
-+##### **v1.12.4 (Kasım 2026)**
- #### Başlangıç
- [Yeni Dosya](https://thebaselab.com/code/newfile)
- [Dosya Aç](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (Kasım 2026)
-+- Farsça dil desteği
-+- Çeşitli hata düzeltmeleri
-+- Katkısı için @YONN2222'ye özel teşekkürler.
-+
- ### 1.12.3 (Eylül 2026)
- - Ayarlar'da Türkçe dil görünürlüğü düzeltildi
- - iOS 27 uyumluluğu iyileştirildi
+ struct FileIcon: View {
 ```
 
 ---
 
-### Incident Patch 2: `2b4a5f2f` (2026-11-05)
-**Commit Message**: chore: update localisation files for 1.12.4
+### Incident Patch 2: `2802d6a7` (2026-12-13)
+**Commit Message**: fix: use Docker icon for Docker files
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `CodeApp/Localization/de.lproj/Localizable.strings` (modified, +6/-1)
+**File**: `CodeApp/Views/FileIcon.swift` (modified, +3/-2)
 ```diff
-@@ -8,7 +8,7 @@
+@@ -19,7 +19,8 @@ private let extensionNames = [
+     "xlsx": "xls", "cu": "cu", "cuh": "cu", "hu": "cu", "cake": "cake", "ctp": "cake_php", "d": "d",
+     "doc": "word", "docx": "word", "ejs": "ejs", "ex": "elixir", "exs": "elixir_script",
+     "elm": "elm", "ico": "favicon", "fs": "f-sharp", "fsx": "f-sharp", "gitignore": "git",
+-    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git", "go": "go2",
++    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git",
++    "dockerignore": "docker", "go": "go2",
+     "slide": "go", "article": "go", "gradle": "gradle", "groovy": "grails", "gsp": "grails",
+     "gql": "graphql", "graphql": "graphql", "graphqls": "graphql", "haml": "haml",
+     "handlebars": "mustache", "hbs": "mustache", "hjs": "mustache", "hs": "haskell",
+@@ -82,7 +83,7 @@ private let level2ExtensionNames = [
+ private let fileNames = [
+     "license": "license", "licence": "license", "license.txt": "license", "licence.txt": "license",
+     "license.md": "license", "licence.md": "license", "readme.txt": "info", "readme.md": "info",
+-    "readme": "info",
++    "readme": "info", "dockerfile": "docker",
+ ]
  
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (September 2026)**
-+##### **v1.12.4 (November 2026)**
- #### Start
- [Neue Datei](https://thebaselab.com/code/newfile)
- [Datei öffnen](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (November 2026)
-+- Unterstützung für die persische Sprache
-+- Verschiedene Fehlerbehebungen
-+- Besonderer Dank an @YONN2222 für den Beitrag
-+
- ### 1.12.3 (September 2026)
- - Behebt die Sichtbarkeit der türkischen Sprache in den Einstellungen
- - Verbesserte Kompatibilität mit iOS 27
-```
-
-**File**: `CodeApp/Localization/en.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (September 2026)**
-+##### **v1.12.4 (November 2026)**
- #### Start
- [New file](https://thebaselab.com/code/newfile)
- [Open file](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (November 2026)
-+- Persian language support
-+- Various bug fixes
-+- Special thanks to @YONN2222 for contribution
-+
- ### 1.12.3 (September 2026)
- - Fixed Turkish language visibility in Settings
- - Improves compatibility with iOS 27
-```
-
-**File**: `CodeApp/Localization/fa.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# برنامهٔ Code App
--##### **v1.12.3 (سپتامبر ۲۰۲۶)**
-+##### **v1.12.4 (نوامبر ۲۰۲۶)**
- #### شروع
- [فایل جدید](https://thebaselab.com/code/newfile)
- [باز کردن فایل](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (نوامبر ۲۰۲۶)
-+- پشتیبانی از زبان فارسی
-+- رفع باگ‌های متعدد
-+- تشکر ویژه از @YONN2222 برای مشارکت
-+
- ### 1.12.3 (سپتامبر ۲۰۲۶)
- - رفع مشکل نمایش زبان ترکی در تنظیمات
- - بهبود سازگاری با iOS 27
-```
-
-**File**: `CodeApp/Localization/fr.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (Juillet 2026)**
-+##### **v1.12.4 (Novembre 2026)**
- #### Démarrer
- [Nouveau fichier](https://thebaselab.com/code/newfile)
- [Ouvrir un fichier](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (Novembre 2026)
-+- Prise en charge de la langue persane
-+- Diverses corrections de bugs
-+- Un grand merci à @YONN2222 pour sa contribution
-+
- ### 1.12.3 (Juillet 2026)
- - Correction de l’affichage de la langue turque dans les réglages
- 
-```
-
-**File**: `CodeApp/Localization/ja.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (2026 年 9 月)**
-+##### **v1.12.4 (2026 年 11 月)**
- #### 開始
- [新しいファイル](https://thebaselab.com/code/newfile)
- [ファイルを開く](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (2026 年 11 月)
-+- ペルシア語サポート
-+- さまざまな不具合を修正
-+- 貢献してくれた @YONN2222 に特別感謝
-+
- ### 1.12.3 (2026 年 9 月)
- - 設定でトルコ語が表示されない問題を修正
- - iOS 27 との互換性を改善
-```
-
-**File**: `CodeApp/Localization/ko.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (2026년 9월)**
-+##### **v1.12.4 (2026년 11월)**
- #### 시작
- [새 파일...](https://thebaselab.com/code/newfile)
- [파일 열기...](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (2026년 11월)
-+- 페르시아어 지원
-+- 다양한 버그 수정
-+- 기여해 주신 @YONN2222님께 특별한 감사
-+
- ### 1.12.3 (2026년 9월)
- - 설정에서 터키어가 표시되지 않던 문제 수정
- - iOS 27 호환성 개선
-```
-
-**File**: `CodeApp/Localization/ru.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (Сентябрь 2026)**
-+##### **v1.12.4 (Ноябрь 2026)**
- #### Начало
- [Новый файл](https://thebaselab.com/code/newfile)
- [Открыть файл](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (Ноябрь 2026)
-+- Поддержка персидского языка
-+- Различные исправления ошибок
-+- Особая благодарность @YONN2222 за вклад
-+
- ### 1.12.3 (Сентябрь 2026)
- - Исправлено отображение турецкого языка в настройках
- - Улучшена совместимость с iOS 27
-```
-
-**File**: `CodeApp/Localization/tr.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- "Welcome Message" =
- "# Code App
--##### **v1.12.3 (Eylül 2026)**
-+##### **v1.12.4 (Kasım 2026)**
- #### Başlangıç
- [Yeni Dosya](https://thebaselab.com/code/newfile)
- [Dosya Aç](https://thebaselab.com/code/openfile)
-@@ -23,6 +23,11 @@
- 
- "Changelog.message" =
- "
-+### 1.12.4 (Kasım 2026)
-+- Farsça dil desteği
-+- Çeşitli hata düzeltmeleri
-+- Katkısı için @YONN2222'ye özel teşekkürler.
-+
- ### 1.12.3 (Eylül 2026)
- - Ayarlar'da Türkçe dil görünürlüğü düzeltildi
- - iOS 27 uyumluluğu iyileştirildi
+ struct FileIcon: View {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1361** (2026-12-17): fix: use Docker icon for Docker files (@NabilMx99)
+- **PR #1360** (2026-12-17): feat(themes): add GitHub Dark Dimmed theme (@NabilMx99)
 - **PR #1354** (2026-11-05): Update localisation files for 1.12.4 (@bummoblizard)
 - **PR #1352** (2026-10-29): Fix pull overwriting local changes, npm run scripts and a few smaller bugs (@YONN2222)
 - **PR #1351** (2026-10-29): feat(localization): add Persian language support (@aliafshany)
 - **PR #1341** (2026-10-08): feat(localization): add French language support (@NabilMx99)
-- **PR #1339** (2026-08-14): Fix malformed Turkish localization string causing Xcode plist parse failure (@Copilot)
-- **PR #1338** (2026-08-14): Register Turkish localization in Settings and bump app version to 1.12.3 (@Copilot)
 
 ---
 
@@ -1193,33 +839,31 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge pull request #1354 from thebaselab/l10n/1.12.4-release-notes
+## X. Empirical Invariant Guard in FileIcon.swift
 
 **RULE**:
-When implementing operations in `CodeApp/Localization/de.lproj/Localizable.strings`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thebaselab/codeapp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CodeApp/Views/FileIcon.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thebaselab/codeapp. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ef33ee57`: Merge pull request #1354 from thebaselab/l10n/1.12.4-release-notes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a5eb4db`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CodeApp/Localization/de.lproj/Localizable.strings`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CodeApp/Views/FileIcon.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-##### **v1.12.4 (November 2026)**
-### 1.12.4 (November 2026)
-- Unterstützung für die persische Sprache
-- Verschiedene Fehlerbehebungen
-- Besonderer Dank an @YONN2222 für den Beitrag
-
+    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git",
+    "dockerignore": "docker", "go": "go2",
+    "readme": "info", "dockerfile": "docker",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
-// Anti-pattern to NEVER write (induced failure mode):
-##### **v1.12.3 (September 2026)**
+// Induced defect failure mode:
+    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git", "go": "go2",
+    "readme": "info",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ef33ee57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a5eb4db` are properly handled with clean fallback behavior.

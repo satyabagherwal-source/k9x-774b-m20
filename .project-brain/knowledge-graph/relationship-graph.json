@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T09:10:33.016Z",
+  "updated_at": "2026-12-18T09:46:16.520Z",
   "statistics": {
-    "total_nodes": 1070,
+    "total_nodes": 1072,
     "total_edges": 380,
     "domain_distribution": {
       "D": 524,
       "M": 1,
-      "H": 282,
+      "H": 283,
       "J": 33,
-      "K": 93,
+      "K": 94,
       "L": 29,
       "G": 1,
       "F": 68,
@@ -23848,6 +23848,50 @@
       ],
       "created_at": "2026-12-18T09:10:33.016Z",
       "updated_at": "2026-12-18T09:10:33.016Z"
+    },
+    "DOM-H-9EF00C13": {
+      "id": "DOM-H-9EF00C13",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Unhandled Multichannel Interleaved Audio Buffer Injection (BUG-AUDIO-01)",
+      "summary": "Missing input validation and automatic downmixing inside the high-level Python SDK wrapper, delegating raw array layouts directly to the nat -> High-level DSP wrappers must either explicitly convert multi-channel planar/interleaved audio to single-channel mono via linear downmixing o",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ai-coustics-quail-voice-focus/hf-ai-coustics-quail-voice-focus-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T09:44:43.963Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-coustics-quail-voice-focus)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-18T09:45:25.217Z",
+      "updated_at": "2026-12-18T09:45:25.217Z"
+    },
+    "DOM-K-736000C0": {
+      "id": "DOM-K-736000C0",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Incompatible Sample Rate Mismatch Causing Low-Pass Aliasing (BUG-AUDIO-02)",
+      "summary": "Under-the-hood model kernels are hardcoded to fixed frame step rates (e.g., 16000 samples/sec). Without sample-rate agreement, mathematical  -> Audio model configs must enforce sample rate parity between raw source stream metadata and internal inference tensor layouts.",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ai-coustics-quail-voice-focus/hf-ai-coustics-quail-voice-focus-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T09:44:43.963Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-coustics-quail-voice-focus)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-18T09:46:16.520Z",
+      "updated_at": "2026-12-18T09:46:16.520Z"
     }
   },
   "edges": [

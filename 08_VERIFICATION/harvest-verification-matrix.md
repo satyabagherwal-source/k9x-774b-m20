@@ -20005,3 +20005,8 @@
 | `CYCLE-20261218-6M0O` | `2026-12-18T09:23:37.848Z` | `PaddlePaddle/PaddleOCR-VL-1.8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md` | Yes (`2389f657...`) |
 | `CYCLE-20261218-6SE1` | `2026-12-18T09:23:46.105Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14769` | Yes (`ed5de384...`) |
 | `CYCLE-20261218-6W1Y` | `2026-12-18T09:23:50.854Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14770` | Yes (`2c7c4730...`) |
+| `CYCLE-20261218-V5WW` | `2026-12-18T09:42:43.376Z` | `thebaselab/codeapp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14771` | Yes (`3a37f8d7...`) |
+| `CYCLE-20261218-VB63` | `2026-12-18T09:42:50.187Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14772` | Yes (`bf672695...`) |
+| `CYCLE-20261218-XMO2` | `2026-12-18T09:44:38.402Z` | `ai-coustics/quail-voice-focus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14773, Rule 14774, Rule 14775` | Yes (`bf7fe893...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T09:45:25.223Z` | `hf-ai-coustics-quail-voice-focus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9EF00C13` [Domain H] | Yes (`24b95128...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T09:46:16.526Z` | `hf-ai-coustics-quail-voice-focus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-736000C0` [Domain K] | Yes (`3a9f7cc1...`) |
