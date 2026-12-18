@@ -4,22 +4,22 @@
 {
   "source_repository": "FalkorDB/FalkorDB",
   "source_url": "https://github.com/FalkorDB/FalkorDB",
-  "source_version": "fa4a565c",
+  "source_version": "d5e90b81",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T10:58:43.853Z",
+  "timestamp": "2026-12-18T02:40:02.187Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-falkordb-falkordb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `fa4a565c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T10:58:43.853Z`  
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `d5e90b81`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-18T02:40:02.187Z`  
 > **Learning ID**: `learn-github-falkordb-falkordb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `fa4a565c`)
+- **Target Repository**: `FalkorDB/FalkorDB` (Commit: `d5e90b81`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T10:58:41.532Z  
+> **Harvest Timestamp**: 2026-12-18T02:40:00.244Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10597 stars
+- **Stars / Engagement**: 10599 stars
 
 ---
 
@@ -1373,722 +1373,174 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa4a565c` (2026-12-16)
-**Commit Message**: ci: run only the flow test files a pull request affects (Auryn test impact) (#4282)
+### Incident Patch 1: `2e9a69ba` (2026-12-17)
+**Commit Message**: fix(parser): match the CYPHER parameter prefix in any case (#4250)
 
-* ci: run only the flow test files a pull request affects (Auryn test impact)
+`parse_parameters` compared the leading identifier to "CYPHER" exactly,
+so `cypher a=1 RETURN $a` left the prefix unparsed and failed as a syntax
+error. Every other keyword is case-insensitive, and the C engine's
+grammar matches the prefix as `[Cc][Yy][Pp][Hh][Ee][Rr]` followed by a
+word boundary. Compare ignoring ASCII case; the lexer already yields the
+whole identifier, so `cypherx` is still not taken for the prefix.
 
-On a pull request, select-tests asks FalkorDB/auryn-test-impact which flow
-files ran the code the change touches, and flow-test-matrix splits only those
-(test_matrix_split.py --only). The merge queue and pushes keep every file;
-ci-gate now fails a merge-queue run whose matrix is not the full list.
+Co-authored-by: akhandagrwl-29 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Avi Avni <[REDACTED_EMAIL]>
 
-Changes coverage cannot see run every file: build/, deps/, native-deps/,
-Cargo manifests and build.rs, the workflows the flow tests run in, tests/infra,
-flow.sh, flow_tests_done.txt and any non-test file under tests/flow/. If the
-action fails or is unavailable, every file runs.
-
-An empty bucket no longer breaks the matrix: the flow jobs in _flow-flavour.yml
-and _flow-artifact.yml skip on [].
-
-On a push to main, coverage-flow keeps each file's LCOV (engine sources only,
-repo-relative) as an artifact, and auryn-record feeds them to the action
-through a command runner in .auryn/tests.toml that copies them: no test runs
-twice.
-
-Needs Auryn 1.4.0 and auryn-test-impact v1.1.0; until then select-tests falls
-back to every file and aur
-
-**File**: `.auryn/tests.toml` (added, +14/-0)
+**File**: `graph/src/parser/cypher.rs` (modified, +31/-1)
 ```diff
-@@ -0,0 +1,14 @@
-+# Auryn test impact (.github/workflows/rust-pr.yml `select-tests`, rust-push.yml `auryn-record`).
-+#
-+# One flow test file is one test: its id is the file's path, as flow_tests_done.txt names it
-+# with the .py made explicit. The coverage is not produced here: rust-push.yml's coverage-flow
-+# job already runs every flow file under the coverage build on each push to main and uploads its
-+# LCOV, and auryn-record downloads them into $FLOW_LCOV_DIR (not AURYN_*: Auryn keeps its own
-+# settings out of the tests' environment). "Running" a test is copying its LCOV; a file whose
-+# coverage job failed has none, so the copy fails and it counts as failed.
-+[[runner]]
-+name = "flow"
-+kind = "command"
-+list = "sed -e '/^[[:space:]]*$/d' -e 's/\\.py$//' -e 's/$/.py/' flow_tests_done.txt"
-+run = "cp \"$FLOW_LCOV_DIR/$(basename {id} .py).info\" {coverage_out}"
-+format = "lcov"
-```
-
-**File**: `.github/workflows/_ci-pipeline.yml` (modified, +157/-29)
-```diff
-@@ -35,18 +35,13 @@ on:
-         description: "Toolchain image used as the job container and the chef stage base"
-         required: true
-         type: string
--      services_files:
--        description: "JSON array of services-bucket flow test files (image vehicle)"
--        required: true
--        type: string
--      spawn_files:
--        description: "JSON array of spawn-bucket flow test files (image vehicle)"
--        required: true
--        type: string
--      test_files:
--        description: "JSON array of all flow test files (artifact vehicle)"
--        required: true
--        type: string
-+      select_tests:
-+        description: >
-+          Run only the flow test files the change needs (select-tests below,
-+          FalkorDB/auryn-test-impact) instead of every file. A pull request.
-+        required: false
-+        type: boolean
-+        default: false
-       use_image:
-         description: >
-           Gate the image vehicle. True in the merge queue, where the published
-@@ -77,11 +72,138 @@ on:
-         required: false
-         type: string
-         default: "off"
-+    outputs:
-+      flow_scope:
-+        description: "`all` or `selected`: whether the flow jobs ran every flow test file"
-+        value: ${{ jobs.flow-test-matrix.outputs.scope }}
- 
- permissions:
-   contents: read
- 
- jobs:
-+  # Which flow test files a pull request needs (FalkorDB/auryn-test-impact).
-+  # Only with select_tests (a pull request): the merge queue runs them all.
-+  # It runs next to the engine builds, which don't wait for it; the flow jobs
-+  # read the files it picks. The image legs (image-valkey, image-redis) wait
-+  # for it, their image builds included. The action keeps a code graph of the
-+  # engine in the Actions cache, with
-+  # the lines each flow file ran under the coverage build (recorded by
-+  # rust-push.yml's auryn-record), and lists the files that ran the code this
-+  # pull request changes. Whatever goes wrong here, flow-test-matrix runs
-+  # every file: the scope is `selected` only when everything below worked.
-+  select-tests:
-+    if: ${{ inputs.select_tests }}
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 15
-+    permissions:
-+      contents: read
-+      # the action deletes the graph's older cache entries
-+      actions: write
-+    outputs:
-+      scope: ${{ steps.pick.outputs.scope }}
-+      tests: ${{ steps.pick.outputs.tests }}
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          # the merge commit and its first parent, the base branch's tip
-+          fetch-depth: 2
-+          persist-credentials: false
+@@ -386,7 +386,7 @@ impl<'a> Parser<'a> {
+             keyword: None,
+         }) = self.lexer.current()
+         {
+-            if id.as_str() == "CYPHER" {
++            if id.eq_ignore_ascii_case("CYPHER") {
+                 self.lexer.next();
+                 let mut state = self.save_state();
+                 while let Some(id) = self.try_parse_ident() {
+@@ -4370,4 +4370,34 @@ mod tests {
+             assert!(Parser::new(query).parse().is_ok(), "rejected {query:?}");
+         }
+     }
 +
-+      # Changes coverage cannot see run every file: the toolchain and images
-+      # (build/, deps/, native-deps/), the workflows the flow tests run in,
-+      # the flow harness and its list, and Cargo manifests. So does any file
-+      # under tests/flow/ that flow_tests_done.txt doesn't list (a helper,
-+      # fixture, data file, or test_matrix_split.py), and a shared helper at the
-+      # top of tests/ (conftest.py, record.py...). A changed listed test file is
-+      # selected by the action itself.
-+      - name: Changes that need every flow test
-+        id: paths
-+        run: |
-+          set -euo pipefail
-+          git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
-+          FORCE='^(\.github/workflows/(rust-pr|build-toolchain|_[^/]*)\.yml$|\.github/actions/|build/|deps/|native-deps/|tests/infra/|tests/requirements[^/]*\.txt$|flow\.sh$|flow_tests_done\.txt$|\.gitmodules$|\.dockerignore$|rust-toolchain(\.toml)?$|\.cargo/)|(^|/)(Cargo\.(toml|lock)|build\.rs)$'
-+          sed -e '/^[[:space:]]*$/d' -e 's/\.py$//' -e 's/$/.py/' flow_tests_done.txt > "$RUNNER_TEMP/flow-files.txt"
-+          hit=$( { grep -E "$FORCE" "$RUNNER_TEMP/changed.txt" || true
-+                   grep -E '^tests/flow/' "$RUNNER_TEMP/changed.txt" | grep -vxFf "$RUNNER_TEMP/flow-files.txt" || true
-+                   grep -E '^tests/[^/]+\.py$' "$RUNNER_TEMP/changed.txt" | grep -vE '^tests/test_[^/]*\.py$' || true; } | head -5)
-+          if [ -n "$hit" ]; then
-+            echo "all=true" >> "$GITHUB_OUTPUT"
-+            echo "Every flow test: $(echo "$hit" | tr '\n' ' ')changed."
-+          fi
++    // The `CYPHER` parameter prefix is a keyword, so like every other keyword
++    // it matches in any case, as it does in the C engine.
++    #[test]
++    fn cypher_prefix_is_case_insensitive() {
++        for prefix in ["CYPHER", "cypher", "Cypher", "cYpHeR"] {
++            let query = format!("{prefix} a=1 RETURN $a");
++            let (params, rest) = Parser::new(&query)
++                .parse_parameters()
++                .unwrap_or_else(|e| panic!("{query:?}: {e}"));
++            assert_eq!(params.len(), 1, "{query:?}");
++            assert!(matches!(params.get("a"), Some(Value::Int(1))), "{query:?}");
++            assert_eq!(rest.trim_start(), "RETURN $a", "{query:?}");
++        }
 +
-+      # Auryn 1.4.0 runs flow files as tests (FalkorDB/Auryn#1057). If this step
-+      # fails, the run falls back to every file.
-+      #
-+      # run-all-above: never by count. Auryn also lists tests it finds in the
-+      # code but no runner here records (bench/ pytest, Rust unit tests), so
-+      # a percentage of its list says nothing about the flow files; the step
-+      # below keeps only those.
-+      - name: Select the flow tests
-+        id: auryn
-+        if: ${{ steps.paths.outputs.all != 'true' }}
-+        continue-on-error: true
-+        uses: FalkorDB/auryn-test-impact@44af9959fc2db3da407ee8d92f932c884d217b9b # v1.2.0
-+        with:
-+          auryn-version: "1.4.0"
-+          runners: flow
-+          run-all-above: 
-```
-
-**File**: `.github/workflows/_flow-artifact.yml` (modified, +3/-0)
-```diff
-@@ -73,6 +73,9 @@ jobs:
-   # that split exists to decide which cells can share a docker service, and
-   # there is no docker here.
-   flow:
-+    # A pull request may select no flow file (rust-pr.yml, select-tests): an
-+    # empty matrix is an error, so the job skips instead.
-+    if: ${{ inputs.test_files != '[]' }}
-     name: ${{ inputs.flavour }}-flow ${{ matrix.test_file }} (${{ inputs.server }}, ${{ matrix.arch }})
-     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
-     container: ${{ inputs.build_image }}
-```
-
-**File**: `.github/workflows/_flow-flavour.yml` (modified, +5/-1)
-```diff
-@@ -69,7 +69,11 @@ jobs:
-   # test_file × arch; the flavour is fixed by the caller. The image at
-   # `inputs.image` must already exist — the caller is responsible for
-   # building it via _build-flavour.yml in rust-pr.yml.
-+  #
-+  # A pull request may select no file of a bucket (rust-pr.yml, select-tests):
-+  # an empty matrix is an error, so the bucket's job skips instead.
-   services:
-+    if: ${{ inputs.services_files != '[]' }}
-     name: ${{ inputs.flavour }}-flow-svc ${{ matrix.test_file }} (${{ inputs.server }}, ${{ matrix.arch }})
-     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
-     timeout-minutes: 30
-@@ -195,7 +199,7 @@ jobs:
-   # Disabled when the caller passes include_spawn=false (coverage, until
-   # spawn-mode profraw bind-mount lands in tests/flow/common.py).
-   spawn:
--    if: ${{ inputs.include_spawn }}
-+    if: ${{ inputs.include_spawn && inputs.spawn_files != '[]' }}
-     name: ${{ inputs.flavour }}-flow ${{ matrix.test_file }} (${{ inputs.server }}, ${{ matrix.arch }})
-     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
-     timeout-minutes: 30
-```
-
-**File**: `.github/workflows/rust-pr.yml` (modified, +12/-26)
-```diff
-@@ -300,42 +300,25 @@ jobs:
-     # build-toolchain.yml only uses the auto-injected GITHUB_TOKEN; no
-     # custom secrets to forward, so we don't need `secrets: inherit`.
- 
--  # Flow-test file split, shared by the image-free tier below and by the
--  # RC pipeline. One definition; both callers read the same buckets.
--  flow-test-matrix:
--    runs-on: ubuntu-latest
--    timeout-minutes: 10
--    outputs:
--      services_files: ${{ steps.set-matrix.outputs.services_files }}
--      spawn_files: ${{ steps.set-matrix.outputs.spawn_files }}
--      test_files: ${{ steps.set-matrix.outputs.test_files }}
--    steps:
--      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--        with:
--          persist-credentials: false
--      - name: Generate test matrix
--        id: set-matrix
--        run: |
--          python3 tests/flow/test_matrix_split.py >> $GITHUB_OUTPUT
--
-   # The CI suites. One definition; the vehicle is what changes between events.
-   ci-pipeline:
--    needs: [check-files, docker, flow-test-matrix]
-+    needs: [check-files, docker]
-     if: >-
-       ${{ !cancelled()
--          && (needs.docker.result == 'success' || needs.docker.result == 'skipped')
--          && needs.flow-test-matrix.result == 'success' }}
-+          && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
-     uses: ./.github/workflows/_ci-pipeline.yml
-     permissions:
-       contents: read
-       packages: write
-+      # select-tests (FalkorDB/auryn-test-impact) deletes the graph's older cache entries
-+      actions: write
-     with:
-       ci_key: ${{ needs.check-files.outputs.ci_key }}
-       commit_sha: ${{ github.event.pull_request.head.sha || github.sha }}
-       build_image: ${{ needs.check-files.outputs.toolchain_tag }}
--      services_files: ${{ needs.flow-test-matrix.outputs.services_files }}
--      spawn_files: ${{ needs.flow-test-matrix.outputs.spawn_files }}
--      test_files: ${{ needs.flow-test-matrix.outputs.test_files }}
-+      # Only a pull request runs a selection of the flow files; the merge
-+      # queue runs them all (ci-gate checks it).
-+      select_tests: ${{ github.event_name == 'pull_request' }}
-       # The image vehicle only in the queue, and only from a branch that can
-       # push. A fork pull request runs the artifact vehicle and nothing else.
-       use_image: ${{ github.event_name == 'merge_group' || github.event.pull_request.head.repo.full_name == github.repository }}
-@@ -692,7 +675,6 @@ jobs:
-     needs:
-       - check-files
-       - docker
--      - flow-test-matrix
-       - ci-pipeline
-       - lint
-       - coverage
-@@ -718,8 +700,12 @@ jobs:
-           # `perf` and `perf-cov` (the release gate) must succeed in the merge
-           # queue of a version branch for a pull request from this repository,
-           # and are skipped everywhere else (a fork's queued pull request too).
-+          # The flow matrix may be a selection only on a pull request
-+          # (ci-pipeline's select-tests); in the merge queue it must hold every
-+          # file, so a selection that leaked past the pull request fails here.
-           echo "$RESULTS" | jq -e --arg event "$EVENT" --arg perf "$PERF_REQUIRED" '
--            (.docker.result | . == "success" or . == "skipped")
-+            (.["ci-pipeline"].outputs.flow_scope == "all" or $event == "pull_request")
-+            and (.docker.result | . == "success" or . == "skipped")
-             and (.macos.result | . == "success" or (. == "skipped" and $event != "merge_group"))
-             and ([.perf.result, .["perf-cov"].result]
-                  | all(. == "success" or (. == "skipped" and $perf != "true")))
-```
-
-**File**: `.github/workflows/rust-push.yml` (modified, +62/-0)
-```diff
-@@ -254,6 +254,33 @@ jobs:
-           llvm-profdata-23 merge --sparse `find . -name "*.profraw"` -o cov.profdata
-           llvm-cov-23 export --format=lcov --instr-profile cov.profdata target/debug/libfalkordb.so > codecov.txt.all
-           lcov --ignore-errors unused -r codecov.txt.all -o codecov.txt
-+      # This file's coverage, for auryn-record below: only the engine's own
-+      # sources (not the crates it pulls in), named relative to the repository,
-+      # since auryn-record runs outside this container's workspace path. Only
-+      # after the test passed: a failed file uploads nothing and counts as
-+      # failed there, so pull requests keep running it.
-+      - name: Keep the coverage for Auryn
-+        id: auryn-lcov
-+        if: ${{ github.ref == 'refs/heads/main' }}
-+        env:
-+          TEST_FILE: ${{ matrix.test_file }}
-+        run: |
-+          set -euo pipefail
-+          name=$(basename "${TEST_FILE%.py}")
-+          mkdir -p auryn-lcov
-+          awk -v root="$GITHUB_WORKSPACE/" '
-+            /^SF:/ { keep = index($0, "SF:" root) == 1; if (keep) sub("^SF:" root, "SF:") }
-+            keep { print }
-+            /^end_of_record/ { keep = 0 }
-+          ' codecov.txt > "auryn-lcov/$name.info"
-+          echo "name=$name" >> "$GITHUB_OUTPUT"
-+      - name: Upload the coverage for Auryn
-+        if: ${{ steps.auryn-lcov.outcome == 'success' }}
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-+        with:
-+          name: auryn-lcov-${{ steps.auryn-lcov.outputs.name }}
-+          path: auryn-lcov/
-+          retention-days: 1
-       - name: Upload flow logs on failure
-         if: failure()
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-@@ -266,3 +293,38 @@ jobs:
-         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
-         with:
-           token: ${{ secrets.CODECOV_TOKEN }}
++        // A second prefix need not repeat the first one's spelling.
++        let (params, rest) = Parser::new("CYPHER a=1 cypher b=2 RETURN $a + $b")
++            .parse_parameters()
++            .unwrap();
++        assert!(matches!(params.get("a"), Some(Value::Int(1))));
++        assert!(matches!(params.get("b"), Some(Value::Int(2))));
++        assert_eq!(rest.trim_start(), "RETURN $a + $b");
 +
-+  # Auryn test impact (FalkorDB/auryn-test-impact): move the code graph pull
-+  # requests select from (rust-pr.yml, select-tests) to this commit, and record
-+  # the lines each flow file ran. Nothing runs again for it: "running" a flow
-+  # file copies the LCOV coverage-flow above uploaded (.auryn/tests.toml), so
-+  # every push records every file (run-all-above 0). A file whose coverage job
-+  # failed has none and is recorded as failed, which pull requests then run.
-+  # Pinned as in rust-pr.yml.
-+  auryn-record:
-+    needs: [coverage-flow]
-+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.coverage-flow.result != 'skipped' }}
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 30
-+    permissions:
-+      contents: read
-+      # the action deletes the graph's older cache entries
-+      actions: write
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+      - name: Download the flow files' coverage
-+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-+        with:
-+          pattern: auryn-lcov-*
-+          path: ${{ runner.temp }}/flow-lcov
-+          merge-multiple: true
-+      - name: Record the coverage
-+        uses: FalkorDB/auryn-test-impact@44af9959fc2db3da407ee8d92f932c884d217b9b # v1.2.0
-+        env:
-+          FLOW_LCOV_DIR: ${{ runner.temp }}/flow-lcov
-+        with:
-+          auryn-version: "1.4.0"
-+          runners: flow
-+          run-all-above: "0"
-```
-
-**File**: `tests/flow/test_matrix_split.py` (modified, +21/-4)
-```diff
-@@ -21,7 +21,12 @@
-                          shared service after FLUSHALL.
- 
- Outputs are emitted as `services_files=<json>` and `spawn_files=<json>` lines
--suitable for `>> $GITHUB_OUTPUT`."""
-+suitable for `>> $GITHUB_OUTPUT`.
-+
-+`--only FILE` keeps only the entries FILE names, one test file per line as
-+Auryn's test selection prints them (`tests/flow/test_xyz.py`, the .py always
-+there); the pull-request run passes it (rust-pr.yml, `select-tests`). Either
-+bucket may then be empty: its matrix jobs skip on `[]`."""
- 
- import json
- import os
-@@ -143,17 +148,29 @@ def needs_spawn(paths):
-     return False
- 
- 
-+def canonical(entry):
-+    """The id test selection names an entry by: its file's path, with the .py."""
-+    return entry if entry.endswith(".py") else entry + ".py"
-+
-+
- def main():
--    list_path = "flow_tests_done.txt"
--    if len(sys.argv) > 1:
--        list_path = sys.argv[1]
-+    args = sys.argv[1:]
-+    only = None
-+    if "--only" in args:
-+        i = args.index("--only")
-+        with open(args[i + 1]) as f:
-+            only = {line.strip() for line in f if line.strip()}
-+        del args[i:i + 2]
-+    list_path = args[0] if args else "flow_tests_done.txt"
- 
-     services, spawn = [], []
-     with open(list_path) as f:
-         for line in f:
-             entry = line.strip()
-             if not entry:
-                 continue
-+            if only is not None and canonical(entry) not in only:
-+                continue
-             paths = files_for_entry(entry)
-             if not paths:
-                 # Unresolvable entry — treat as spawn to be safe (better to
++        // Only the whole word is the prefix.
++        for query in ["cypherx a=1 RETURN $a", "CYPHER_ a=1 RETURN $a"] {
++            let (params, rest) = Parser::new(query).parse_parameters().unwrap();
++            assert!(params.is_empty(), "{query:?}");
++            assert_eq!(rest.trim_start(), query);
++        }
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `05f15548` (2026-12-15)
-**Commit Message**: proofs: make the Lean models follow the Rust code where a differential audit found they differ (#4255)
+### Incident Patch 2: `d5e90b81` (2026-12-17)
+**Commit Message**: Fix UDF maps with __proto__ point values (#4235)
 
-* proofs(ops_apply): key_as_i64 saturates, so Float(2^63) keys as i64::MAX
+* Fix UDF maps with __proto__ point values
 
-The hash-join key model kept a whole float f as the unbounded Int f.
-Rust's `*f as i64` saturates: Float(2^63) keys as i64::MAX (the pair
-`=` calls equal), i64::MIN is exact, and every other float outside the
-i64 range gets no integer key. keyAsI64_spec was false at f = 2^63; it
-now states all three cases, fillMatches_int is restated the same way,
-and keyAsI64_float_2pow63_joins_i64max pins the 2^63 pair.
+Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
 
-Found by a Diffo differential audit of proofs/ (ops_apply F1).
+* fix(udf): propagate object key enumeration errors
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Addresses the PR review by returning enumeration errors instead of silently producing an empty map.
 
-* proofs(optimizer_rewrites): bool order, range overflow, cannot_fail OR, get_variables at Aggregate
+Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
-- cmpLt orders Bool (false < true) as compare_value does, so WHERE true > false
-  is constant-true and its Filter is removed (constTrue_true_gt_false).
-- IndexSeek.rangeEst returns none when the range length reaches 2^64
-  (usize::try_from); rangeEst_exact takes rangeLen < 2^64.
-- Implied.cannotFail accepts OR like AND (cannotFail_or).
-- PushPlan.gv stops at Aggregate, as get_variables doe
+---------
 
-**File**: `.claude/skills/proofs/REFERENCE.md` (modified, +19/-7)
+Co-authored-by: gkorland <[REDACTED_EMAIL]>
+Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
+Co-authored-by: Copilot App <[REDACTED_EMAIL]>
+
+**File**: `graph/src/udf/type_convert.rs` (modified, +51/-4)
 ```diff
-@@ -5,11 +5,10 @@
- ```
- proofs/<area>/
-   lakefile.toml        # name, defaultTargets, [[lean_lib]] (copy an existing one)
--  lean-toolchain       # leanprover/lean4:v4.36.0
-+  lean-toolchain       # leanprover/lean4:v4.37.0
-   .gitignore           # .lake/
-   <Root>.lean          # imports the modules; header doc-comment = the report
-   <Root>/*.lean        # modules, < ~400 lines each, build after each
--  COVERAGE.tsv
-   repro.py             # optional: live repros needing RediSearch / a server
- ```
+@@ -354,7 +354,12 @@ fn js_to_value_level(
+             return Ok(entity);
+         }
  
-@@ -33,18 +32,31 @@ names. All projects pin the same toolchain; `lean_ci.sh` builds dependencies fir
- 
- ## Faithful models
- 
--- Follow the Rust line by line: same branch structure, same names. Cite the modelled fn by file and name in a docstring (`graph.rs` `Graph::delete_nodes`), never by line number: COVERAGE.tsv holds the line, and line cites in comments go stale on every merge.
-+- Follow the Rust line by line: same branch structure, same names. Cite the modelled fn by file and name in a docstring (`graph.rs` `Graph::delete_nodes`), never by line number: line cites go stale on every merge.
- - Model machine integers faithfully where overflow matters: `BitVec 64` or `Int` with Rust's semantics (debug panic vs release wrap, `checked_*`, `wrapping_*`, `as` casts).
- - f64 stays abstract: use a float structure or class with only the laws you need. Never add an `axiom` for it.
- - Where hashing or equality is involved, the float model must represent `-0.0` and NaN sign/payload (and vector/point components, not just a type tag): `to_bits` tells them apart while `==`/`partial_cmp` do not (see value_order `F`).
- - A premise about another Rust fn's behaviour must be discharged (copy that fn's model and prove the premise) or the row is CONDITIONAL with the hypothesis named in the reason.
- - FFI (GraphBLAS, LAGraph, RediSearch, the Redis module API, QuickJS, libc): state the C API spec you rely on as a hypothesis structure (preferred), or as an `axiom` with a `-- AXIOM-OK: <C doc>` comment. Those fns are AXIOMATISED.
- 
--## COVERAGE.tsv
-+## Coverage rows
- 
--`file<TAB>function<TAB>line<TAB>bucket<TAB>lean_name_or_reason`, where `file` is the
--repo-relative path (`graph/src/...` or `src/...`). There is one row per Rust fn in the
--files the project targets; `#` lines are comments.
-+One comment line per Rust fn, above the definition or theorem that covers it:
+-        if let Ok(ftype) = obj.get::<_, String>("__falkor_type")
++        let keys: Vec<String> = obj
++            .keys::<String>()
++            .collect::<Result<_, _>>()
++            .map_err(|e| format!("Object keys error: {e}"))?;
++        if keys.iter().any(|key| key == "__falkor_type")
++            && let Ok(ftype) = obj.get::<_, String>("__falkor_type")
+             && ftype == "point"
+         {
+             let lat: f64 = obj.get("latitude").map_err(|e| format!("{e}"))?;
+@@ -401,9 +406,8 @@ fn js_to_value_level(
+             return Err(udf_nesting_error());
+         }
+         // Filter out internal __falkor_* metadata, but keep escaped user keys (__falkor_esc_*)
+-        let keys: Vec<String> = obj
+-            .keys::<String>()
+-            .filter_map(Result::ok)
++        let keys: Vec<String> = keys
++            .into_iter()
+             .filter(|k| !k.starts_with("__falkor_") || k.starts_with("__falkor_esc_"))
+             .collect();
+         let mut map = Vec::with_capacity(keys.len());
+@@ -568,4 +572,47 @@ mod nesting_tests {
+             assert_eq!(js_to_value(js).unwrap(), v);
+         });
+     }
 +
-+```lean
-+-- RUST graph/src/runtime/ops/merge.rs `MergeOp::new` [PROVEN] mergeNew_spec
-+def MergeSt.new ...
-+```
++    #[test]
++    fn object_key_enumeration_failure_is_an_error() {
++        in_js_on_worker_stack(|ctx| {
++            let object: JsValue = ctx
++                .eval("new Proxy({a: 1}, { ownKeys() { throw new Error('cannot enumerate'); } })")
++                .unwrap();
++            let err = js_to_value(object).unwrap_err();
++            assert!(err.starts_with("Object keys error:"), "{err}");
++        });
++    }
 +
-+After the bucket comes free text: the Lean names, or the reason. A fn with no Lean of
-+its own (NOT COVERED, or proved in another file) has its row at the end of the root file.
++    #[test]
++    fn proto_point_key_does_not_change_map_type() {
++        ensure_init();
++        in_js_on_worker_stack(|ctx| {
++            let g = Graph::new(16, 16, 1, 0, "udf_proto_key");
++            let v = Value::Map(Arc::new(
++                [
++                    (ArcStr::from("a"), Value::Int(1)),
++                    (
++                        ArcStr::from("__proto__"),
++                        Value::Point(crate::runtime::value::Point::new(1.0, 2.0)),
++                    ),
++                    (ArcStr::from("b"), Value::Int(2)),
++                ]
++                .into_iter()
++                .collect(),
++            ));
 +
-+- Name the fn with its scope: `f`, `Type::f`, `<Type as Trait>::f`, `module::f`, `outer::inner`.
-+  Leave out type arguments unless the file has several (`Matrix<u64>::new`, `Matrix<bool>::new`).
-+  `bash proofs/coverage.sh --fns <file>` prints the exact name of every fn in a file.
-+- There is no line number, so a row changes only when its fn is renamed or its proof changes.
-+- Functions declared in an `extern` block (the GraphBLAS, LAGraph and RediSearch bindings) need
-+  no row: `coverage.sh` counts them as AXIOMATISED.
- 
- | bucket | meaning |
- | --- | --- |
-```
-
-**File**: `.claude/skills/proofs/SKILL.md` (modified, +8/-8)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: proofs
--description: Work with FalkorDB's Lean 4 proofs of the Rust engine in proofs/ — build and check them, keep them in sync with main, prove new or changed functions, confirm bugs the models find, and review a PR against the proofs. Use when asked to update/run/extend the proofs, check Lean coverage, re-target proofs after main moves, verify a function or PR formally, or when a change touches code listed in proofs/*/COVERAGE.tsv.
-+description: Work with FalkorDB's Lean 4 proofs of the Rust engine in proofs/ — build and check them, keep them in sync with main, prove new or changed functions, confirm bugs the models find, and review a PR against the proofs. Use when asked to update/run/extend the proofs, check Lean coverage, re-target proofs after main moves, verify a function or PR formally, or when a change touches code that a `-- RUST` comment in proofs/ names.
- allowed-tools: Bash, Read, Edit, Write
- ---
- 
-@@ -10,10 +10,10 @@ allowed-tools: Bash, Read, Edit, Write
- `binder`, `pending_commit`, `index_layer`, …). Each models the Rust code it
- covers line by line and proves properties about that model. Lean 4 only, no
- Mathlib. The toolchain comes from each project's `lean-toolchain`
--(all pin `leanprover/lean4:v4.36.0`).
-+(all pin `leanprover/lean4:v4.37.0`).
- 
- - `proofs/<area>/<Root>.lean` — imports the modules; its header is a few lines (what the project models, a pointer to the README). The project's `README.md` is the report: what is modelled, the headline theorems, open bugs, gaps.
--- `proofs/<area>/COVERAGE.tsv` — one row per Rust fn: bucket PROVEN / CONDITIONAL / AXIOMATISED / MODELLED / NOT COVERED.
-+- Coverage rows — one comment per Rust fn, above the Lean that covers it: ``-- RUST graph/src/x.rs `Type::fn` [PROVEN] theorem_name``. Buckets: PROVEN / CONDITIONAL / AXIOMATISED / MODELLED / NOT COVERED. No line numbers, so moving Rust code never touches a row.
- - `proofs/FINDINGS.md` — the bug ledger. Each bug is confirmed by a repro unless its entry is marked Lean-only, Unconfirmed or a model note; a fixed bug is deleted from the ledger (the file's git history keeps it).
- - `proofs/lean_ci.sh`, `proofs/coverage.sh` — the two gates. `.github/workflows/lean-proofs.yml` (check name `Lean proofs`) reports on every pull request, so it can be a required check: the job itself skips, with a summary line, a PR that touches none of `proofs/**`, `graph/src/**`, `src/**` or the workflow file, and otherwise (and on pushes to `main`) runs both (a separate check, not in `ci-gate`).
- 
-@@ -34,13 +34,13 @@ a clean worktree: `git worktree add --detach ../fdb-main origin/main` then
- 
- **Re-target after main moves** (keep the proofs true for the current code):
- 1. `git diff <old-sha> origin/main --stat -- graph/src src`. The old sha is in FINDINGS.md "Current state".
--2. Find the projects to update: `grep -l "<file>" proofs/*/COVERAGE.tsv` for each changed file.
--3. For each changed fn: update the Lean model to the new code, re-prove, and fix the line in its COVERAGE.tsv row (the only place that carries Rust line numbers; Lean comments cite the file and fn name). Add rows for new fns and delete rows for removed ones. A fn has exactly one row, in the project that proves it.
-+2. Find the rows to check: `grep -rn --include='*.lean' -- '-- RUST <file>' proofs` for each changed file.
-+3. For each changed fn: update the Lean model to the new code, re-prove, and update its `-- RUST` row if its name, bucket or theorems changed. Add rows for new fns and delete rows for removed ones; `bash proofs/coverage.sh --fns <file>` prints the name to use for each fn. A fn has exactly one row, in the project that proves it.
- 4. If the commit fixed a bug, turn its counterexample theorem into a correctness theorem and delete the counterexample and any model of the old code (`pre<PR>_…`, `old…`): the fix PR's Rust test guards against a regression, and git history keeps the old proof. Remove the bug from the README and FINDINGS.md.
- 5. Run `lean_ci.sh` (all green) and `COVERAGE_RUST_ROOT=../fdb-main bash proofs/coverage.sh` (the worktree override above, when this checkout is not main; 0 unlisted; PROVEN + CONDITIONAL = 100% non-FFI, and no new CONDITIONAL), then update FINDINGS.md "Current state".
- 
- **Prove a new or changed function**: model it in the owning project, or start a new
--project by copying the shape of an existing one. Then add the COVERAGE row and prove.
-+project by copying the shape of an existing one. Then add its `-- RUST` row and prove.
- Conventions are in [REFERENCE.md](REFERENCE.md).
- 
- **When a theorem is false** (the model has a bug): get a concrete counterexample
-@@ -56,9 +56,9 @@ live. Also check that the existing theorems still hold for the new code. A PR th
- changes `Eq`/`Hash`/`Ord`/`sort_cmp`/`compare_value` (or anything a `HashMap` key or a
- sort uses) **must** get a `pr<N>_review` project proving Eq ⇒ equal Hash and the order
- laws on the PR's code (value_order `Main.lean` holds what
-```
-
-**File**: `.github/workflows/lean-proofs.yml` (modified, +5/-5)
-```diff
-@@ -3,7 +3,7 @@ name: Lean proofs
- # The Lean 4 proofs in proofs/ are models of the Rust engine. Two gates keep them
- # true: `proofs/lean_ci.sh` builds every project and rejects sorry, admit,
- # native_decide and unjustified axioms; `proofs/coverage.sh --unmatched` checks
--# every Rust fn is listed in a COVERAGE.tsv and every row still points at a fn.
-+# every Rust fn has a coverage row (a `-- RUST` comment in a .lean file) and every row still names a fn.
- #
- # Built to be a REQUIRED check, which drives two deliberate choices:
- #
-@@ -125,8 +125,8 @@ jobs:
- 
-       # coverage.sh prints a report and exits 0 whatever it finds, so read the
-       # report: every Rust fn listed (0 unlisted), every row matching a fn
--      # (0 unmatched), no row in an unknown bucket, no project without a
--      # COVERAGE.tsv, no TEST-ONLY row on a fn the scanner sees as production code.
-+      # (0 unmatched), no row in an unknown bucket, no TEST-ONLY row on a fn the
-+      # scanner sees as production code.
-       - name: Coverage gate (coverage.sh --unmatched)
-         if: steps.scope.outputs.run == 'true'
-         run: |
-@@ -135,9 +135,9 @@ jobs:
-           unlisted=$(awk '/^TOTAL over all/ { print $(NF-3) }' "$RUNNER_TEMP/coverage.txt")
-           unmatched=$(sed -nE 's/.* ([0-9]+) rows unmatched.*/\1/p' "$RUNNER_TEMP/coverage.txt")
-           bad=$(sed -nE 's/.* ([0-9]+) bad buckets.*/\1/p' "$RUNNER_TEMP/coverage.txt")
--          untracked=$(grep -cE '^(projects without COVERAGE\.tsv|TEST-ONLY rows on fns the scanner sees as production code)' "$RUNNER_TEMP/coverage.txt" || true)
-+          untracked=$(grep -cE '^TEST-ONLY rows on fns the scanner sees as production code' "$RUNNER_TEMP/coverage.txt" || true)
-           echo "unlisted=${unlisted:-?} unmatched=${unmatched:-?} bad_buckets=${bad:-?} untracked_report_lines=${untracked}"
-           if [[ "${unlisted:-}" != 0 || "${unmatched:-}" != 0 || "${bad:-}" != 0 || "$untracked" != 0 ]]; then
--            echo "::error::coverage gate failed: unlisted=${unlisted:-?} unmatched=${unmatched:-?} bad_buckets=${bad:-?} untracked_report_lines=${untracked}. List new Rust fns in a proofs/*/COVERAGE.tsv and fix stale rows (see .claude/skills/proofs/SKILL.md)."
-+            echo "::error::coverage gate failed: unlisted=${unlisted:-?} unmatched=${unmatched:-?} bad_buckets=${bad:-?} untracked_report_lines=${untracked}. Give new Rust fns a \`-- RUST\` comment in their Lean project and fix stale ones (see .claude/skills/proofs/SKILL.md)."
-             exit 1
-           fi
-```
-
-**File**: `.github/workflows/proof-impact.yml` (modified, +11/-9)
-```diff
-@@ -36,7 +36,7 @@
- #
- # Which proofs/ each job reads:
- #   - the scripts (pr_impact.py; the gate's proof_gate.sh, proof_gate_checks.py,
--#     lean_ci.sh and coverage.sh; the report's proof_review.py) and the COVERAGE
-+#     lean_ci.sh and coverage.sh; the report's proof_review.py) and the coverage
- #     rows that say which functions are verified come from the PR's base commit,
- #     so a PR cannot change the checks that judge it;
- #   - the Lean sources the re-prove edits, and the patch it suggests, are the
-@@ -76,13 +76,13 @@ env:
-   # Author email of the commits proof-apply.yml pushes (keep in sync with proofs/proof_apply.py).
-   BOT_COMMIT_EMAIL: falkordb-proof-bot@users.noreply.github.com
-   # The only paths a re-prove patch may touch: Lean sources (no dot directories,
--  # so never .lake/), each project's COVERAGE.tsv and README.md, and FINDINGS.md.
-+  # so never .lake/), each project's README.md, and FINDINGS.md.
-   # Not any Lake configuration (lakefile.toml / lakefile.lean, lake-manifest.json,
-   # lean-toolchain: the build uses the base's projects and targets), the gate
-   # scripts, or anything outside proofs/.
-   # lakefile.lean is a Lake configuration (and build-time code), denied though it ends in .lean.
-   PROOF_DENY: '(^|/)lakefile\.lean$'
--  PROOF_PATHS: '^proofs/(FINDINGS\.md|[A-Za-z0-9_]+/(COVERAGE\.tsv|README\.md|([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean))$'
-+  PROOF_PATHS: '^proofs/(FINDINGS\.md|[A-Za-z0-9_]+/(README\.md|([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean))$'
- 
- jobs:
-   impact:
-@@ -246,11 +246,12 @@ jobs:
-             - ./code: the PR head (${{ github.event.pull_request.head.sha }}), full history.
-               Its diff is `git -C code diff ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}`.
-             - ./proofs-src: a separate, clean checkout of the same PR head; edit the proofs here.
--              proofs/<project>/ are Lake projects; proofs/<project>/COVERAGE.tsv maps each Rust
--              fn (file, name, line, bucket, Lean names) to its model and theorems. Read
-+              proofs/<project>/ are Lake projects. A comment in their .lean files,
-+              ``-- RUST <file> `<fn>` [<bucket>] <Lean names>``, maps each Rust fn to its
-+              model and theorems (its coverage row). Read
-               proofs/FINDINGS.md and the .claude/skills/proofs skill there first if present.
-             - ./impact.json: `changed` lists every verified fn the PR's diff touches, with its
--              COVERAGE rows (project, bucket, Lean names); `added` new fns with no row;
-+              coverage rows (project, bucket, Lean names); `added` new fns with no row;
-               `removed` fns gone or renamed that still have rows.
- 
-             For each fn in `changed`, read its new Rust body and the Lean model and theorems
-@@ -270,9 +271,10 @@ jobs:
-                that bug, the verdict is "model updated": replace the counterexample with the
-                correctness theorem, delete the model of the old code, and remove the bug from
-                FINDINGS.md and the README (git history keeps them).
--            For `removed` and `added`, update COVERAGE.tsv rows (renamed fns keep their
--            proofs; new fns get a row, with a model and proof when they are small, else
--            NOT COVERED with a reason). Line numbers in rows must match ./code.
-+            For `removed` and `added`, update the `-- RUST` comments (renamed fns keep their
-+            proofs; new fns get one, with a model and proof when they are small, else
-+            NOT COVERED with a reason). Name each fn as
-+            `COVERAGE_RUST_ROOT=$PWD/../code proofs/coverage.sh --fns <file>` prints it.
- 
-             Check your work from ./proofs-src with `proofs/lean_ci.sh <project> ...` for every
-             project you touched and every project that requires it (lakefile path
-```
-
-**File**: `CLAUDE.md` (modified, +1/-1)
-```diff
-@@ -208,7 +208,7 @@ Cypher Query String
- ## Lean proofs
- 
- Do not update or generate Lean proofs (`proofs/`) as part of a code change, even
--when the change touches a function listed in `proofs/*/COVERAGE.tsv`. CI handles
-+when the change touches a function a `-- RUST` comment in `proofs/` names. CI handles
- it: `proof-impact.yml` lists the verified functions a PR changes, re-proves them,
- and posts the resulting patch on the PR, which a maintainer applies with
- `/proofs apply` (`proof-apply.yml`), including a patch the gate *holds* for
-```
-
-**File**: `proofs/FINDINGS.md` (modified, +7/-3)
-```diff
-@@ -4,9 +4,10 @@ The open ledger of what the Lean proofs found, grouped by area of the code: bugs
- 
- ## Current state
- 
--- Proofs re-targeted to `origin/main` @ add693e1a (branch `proofs-sync-1203`); the sha the next re-target diffs from is add693e1a. Besides the rows the merged PRs left NOT COVERED, every PROVEN row whose Rust fn body changed since the previous re-target (d070f1f9b) without its row being rewritten was re-checked against the new body (78 rows; most were #3966's `Arc<String>` → `ArcStr` rename, which the models abstract over). The `COVERAGE.tsv` rows are the authoritative per-function list.
--- 35 Lake projects, one per area under `proofs/<area>/` (including `native_index` and `core`, the shared `FalkorCore` library imported by value_order, value_math, expr_semantics, functions_str_list). All pin Lean `leanprover/lean4:v4.36.0`. The #3738 string-leaf page format (`cow_btree/str_leaf.rs`, `page.rs`, `str_cursor.rs`) is proven in `cow_btree`.
-+- Proofs re-targeted to `origin/main` @ add693e1a (branch `proofs-sync-1203`); the sha the next re-target diffs from is add693e1a. Besides the rows the merged PRs left NOT COVERED, every PROVEN row whose Rust fn body changed since the previous re-target (d070f1f9b) without its row being rewritten was re-checked against the new body (78 rows; most were #3966's `Arc<String>` → `ArcStr` rename, which the models abstract over). The coverage rows are the authoritative per-function list.
-+- 35 Lake projects, one per area under `proofs/<area>/` (including `native_index` and `core`, the shared `FalkorCore` library imported by value_order, value_math, expr_semantics, functions_str_list). All pin Lean `leanprover/lean4:v4.37.0`. The #3738 string-leaf page format (`cow_btree/str_leaf.rs`, `page.rs`, `str_cursor.rs`) is proven in `cow_btree`.
- - Coverage (`bash proofs/coverage.sh`, 2026-12-03 @ add693e1a): of 3233 non-FFI, non-test functions, **3219 PROVEN (99.6%), 13 CONDITIONAL, 3232 PROVEN + CONDITIONAL**, 1 MODELLED, 0 NOT COVERED, 0 unlisted, 0 unmatched. 1290 FFI functions are AXIOMATISED; 1464 test/bench functions are excluded. CONDITIONAL means proven only under an undischarged hypothesis about other Rust code, named in the row. The 13: the six batched Apply/Optional/SemiApply/OrApply operator rows rest on planner output being in the admitted operator class `Adm`; the four `runtime.rs` attribute accessors rest on every entity id a row carries being live in the snapshot or created/freed by this query (see Modelling gaps); the three `replace_cartesian_with_index_seek` rows rest on two planner invariants (disjoint CartesianProduct branch variables, branch filters not reading the feeders). The MODELLED one is CCH `seed` at the slot level.
-+- Model corrections from a differential audit (Diffo, arXiv 2612.15219; the Rust and the Lean model run side by side on generated inputs, at 73be68882): where a model differed from correct Rust behaviour it now follows the Rust, each with a theorem pinning the input that showed it. ops_apply (`key_as_i64` saturates at 2^63), optimizer_rewrites (Bool order, `rangeEst` overflow, `cannot_fail` OR, `get_variables` stops at Aggregate), optimizer_scan (stable label sort), planner_build (pattern-order conjuncts), binder (aggregate placeholder slot), expr_semantics (String + Int/Float/Bool), lexer (numeric lex errors, octal "0"), parser_grammar (bare 9223372036854775808 refused; a keyword used as a variable name keeps its spelling), functions_str_list (final sigma), cow_btree and native_index (public asserts as preconditions), algo_udf (f32 points, JS key order, lossy UTF-8, delete removes one), effects_emit_apply (`effectsCount` per relationship, lowest dangling id), graph_persist and effects_codec ("" never interned, nesting cap, vector layout), graph_queries (label write past `node_cap` dropped), graphblas_wrappers (`resize` is unbounded). new premises are named in the coverage rows.
- - `bash proofs/lean_ci.sh` builds all projects and fails on any `sorry`, `admit`, `native_decide` or an axiom that is not justified with a `-- AXIOM-OK:` comment. Headline theorems depend only on `propext`, `Quot.sound` and `Classical.choice`.
- - Each project's root `.lean` file holds its report in the header: a table mapping Lean definitions to Rust `file:line`, the theorems, the bugs and the gaps. See `.claude/skills/proofs/SKILL.md` for how to work with them.
- - The workflow `.github/workflows/lean-proofs.yml` (check name `Lean proofs`) runs on every pull request to `main` or a release branch (`N.M`) and on every push to `main`, with no `paths:` filter so that it can be a required check; inside the job a PR that touches none of `proofs/**`, `graph/src/**`, `src/**` or the workflow file reports success at once with a summary line saying it was skipped, and every other run executes both gates (`lean_ci.sh`, `coverage.sh --unmatched`). It is a separate check, not part of `ci-gate`.
-@@ -35,7 +36,7 @@ A bug is **confirmed** only if a repro against the re
-```
-
-**File**: `proofs/algo_udf/AlgoUdf.lean` (modified, +7/-1)
-```diff
-@@ -3,7 +3,7 @@
- 
- Models and proofs for the `algo.*` procedures (`graph/src/runtime/functions/algo_procedures.rs`)
- and the JavaScript UDF layer (`graph/src/udf/`).
--See README.md for the theorems, open bugs and gaps; COVERAGE.tsv for the per-fn map.
-+See README.md for the theorems, open bugs and gaps; the `-- RUST` comments for the per-fn map.
- -/
- import AlgoUdf.Value
- import AlgoUdf.Config
-@@ -39,3 +39,9 @@ import AlgoUdf.UdfRepoOps
- import AlgoUdf.Betweenness
- import AlgoUdf.CostProp
- import AlgoUdf.LagContract
-+
-+/-! ## Rust functions covered without a declaration of their own -/
-+
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `extract_vector_f64` [AXIOMATISED] GrB_Vector_extractTuples_FP64: (index,value) pairs
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `extract_vector_i64` [AXIOMATISED] GrB_Vector_extractTuples_INT64: (index,value) pairs
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `build_bool_pattern` [AXIOMATISED] GxB_Matrix_build_Scalar iso build, duplicates collapse
-```
-
-**File**: `proofs/algo_udf/AlgoUdf/AlgoBfsReg.lean` (modified, +11/-0)
-```diff
-@@ -60,6 +60,7 @@ contract: a parent is adjacent to its child in the typed adjacency matrix). -/
- def ParentsAdjacent (src : Nat) (relOf : Nat → Nat → Option Nat) (parent : List (Nat × Nat)) : Prop :=
-   ∀ c p, (c, p) ∈ parent → c ≠ src → relOf p c ≠ none
- 
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_bfs::algo_bfs` [PROVEN] AlgoBfsReg.edgesBranch_aligned, branches_agree, levelBranch_no_src, algoBfs_deleted_src, algoBfs_null (LAGr_BreadthFirstSearch_Extended AXIOMATISED)
- /-- **Aligned columns**: under the LAGraph contract each reported node comes
- with exactly one edge, the parent→node relationship. -/
- theorem edgesBranch_aligned (src : Nat) (hasDel : Bool) (del : Nat → Bool) (relOf : Nat → Nat → Option Nat) :
-@@ -187,6 +188,15 @@ def register (fs : List Entry) : Option (List Entry) :=
- an empty table never hits the duplicate-name panic. -/
- theorem table_names_distinct : (table.map (fun e => Repo.asciiLow e.name)).Nodup := by decide
- 
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_pagerank` [PROVEN] AlgoBfsReg.addProc_spec, register_empty (entry ePagerank; cypher_fn! procedure arm functions/mod.rs:328-352)
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_wcc` [PROVEN] AlgoBfsReg.addProc_spec, register_empty (entry eWcc; cypher_fn! procedure arm functions/mod.rs:328-352)
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_betweenness` [PROVEN] AlgoBfsReg.addProc_spec, register_empty (entry eBetweenness; cypher_fn! procedure arm functions/mod.rs:328-352)
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_bfs` [PROVEN] AlgoBfsReg.addProc_spec, register_empty (entry eBfs; cypher_fn! procedure arm functions/mod.rs:328-352)
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_cdlp` [PROVEN] AlgoBfsReg.addProc_spec, register_empty (entry eCdlp; cypher_fn! procedure arm functions/mod.rs:328-352)
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_msf` [PROVEN] AlgoBfsReg.addProc_spec, register_empty (entry eMsf; cypher_fn! procedure arm functions/mod.rs:328-352)
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_ss_paths` [PROVEN] AlgoBfsReg.addProc_spec, register_empty (entry eSs; cypher_fn! procedure arm functions/mod.rs:328-352)
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_harmonic_centrality` [PROVEN] AlgoBfsReg.addProc_spec, register_empty (entry eHarmonic; cypher_fn! procedure arm functions/mod.rs:328-352)
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register_maxflow` [PROVEN] AlgoBfsReg.addProc_spec, register_empty (entry eMaxflow; cypher_fn! procedure arm functions/mod.rs:328-352)
- /-- Each `register_*` appends its entry unless the lowercased name is taken. -/
- theorem addProc_spec (fs : List Entry) (e : Entry) :
-     (addProc fs e = some (fs ++ [e]) ↔ ∀ e' ∈ fs, Repo.asciiLow e'.name ≠ Repo.asciiLow e.name) ∧
-@@ -196,6 +206,7 @@ theorem addProc_spec (fs : List Entry) (e : Entry) :
-   · split <;> simp_all
-   · split <;> simp_all
- 
-+-- RUST graph/src/runtime/functions/algo_procedures.rs `register` [PROVEN] AlgoBfsReg.register_empty, table_names_distinct
- theorem register_empty : register [] = some table := by
-   simp only [register, registerPagerank,
-     ]
++            let js = value_to_js(ctx, &v, &g, None).unwrap();
++            let round_tripped = js_to_value(js).unwrap();
++            let expected = Value::Map(Arc::new(
++                [
++                    (ArcStr::from("a"), Value::Int(1)),
++                    (ArcStr::from("b"), Value::Int(2)),
++                ]
++                .into_iter()
++                .collect(),
++            ));
++            assert_eq!(round_tripped, expected);
++        });
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4299** (closed): test: an Enterprise backend for the flow tests, and the nightly that runs it (@DvirDukhan)
 - **PR #4282** (2026-12-16): ci: run only the flow test files a pull request affects (Auryn test impact) (@swilly22)
+- **PR #4280** (2026-12-17): fix(vector): descriptive errors for db.idx.vector.query* procedures (@swilly22)
 - **PR #4276** (2026-12-14): fix(bench): the callgrind setup waits for its index, and two micro-hw rows are waived for 6.4 (@DvirDukhan)
 - **PR #4272** (2026-12-15): version 6.4.0 (@DvirDukhan)
 - **PR #4271** (2026-12-14): 4.24.1 (@swilly22)
-- **PR #4270** (2026-12-14): Upgrade Redis and Valkey patch versions (@gkorland)
-- **PR #4256** (2026-12-14): fix(keyspace): introspection commands don't reset the graph key's LRU (@swilly22)
 
 ---
 
@@ -2108,44 +1560,56 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: run only the flow test files a pull request affects (Auryn test impact)
+## X. parser): match the CYPHER parameter prefix in any case
 
 **RULE**:
-When implementing operations in `.auryn/tests.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `graph/src/parser/cypher.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fa4a565c`: ci: run only the flow test files a pull request affects (Auryn test impact). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e9a69ba`: parser): match the CYPHER parameter prefix in any case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.auryn/tests.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/parser/cypher.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Auryn test impact (.github/workflows/rust-pr.yml `select-tests`, rust-push.yml `auryn-record`).
-#
-# One flow test file is one test: its id is the file's path, as flow_tests_done.txt names it
-# with the .py made explicit. The coverage is not produced here: rust-push.yml's coverage-flow
-# job already runs every flow file under the coverage build on each push to main and uploads its
-# LCOV, and auryn-record downloads them into $FLOW_LCOV_DIR (not AURYN_*: Auryn keeps its own
-# settings out of the tests' environment). "Running" a test is copying its LCOV; a file whose
-# coverage job failed has none, so the copy fails and it counts as failed.
-[[runner]]
-name = "flow"
-kind = "command"
-list = "sed -e '/^[[:space:]]*$/d' -e 's/\\.py$//' -e 's/$/.py/' flow_tests_done.txt"
-run = "cp \"$FLOW_LCOV_DIR/$(basename {id} .py).info\" {coverage_out}"
-format = "lcov"
+            if id.eq_ignore_ascii_case("CYPHER") {
+
+    // The `CYPHER` parameter prefix is a keyword, so like every other keyword
+    // it matches in any case, as it does in the C engine.
+    #[test]
+    fn cypher_prefix_is_case_insensitive() {
+        for prefix in ["CYPHER", "cypher", "Cypher", "cYpHeR"] {
+            let query = format!("{prefix} a=1 RETURN $a");
+            let (params, rest) = Parser::new(&query)
+                .parse_parameters()
+                .unwrap_or_else(|e| panic!("{query:?}: {e}"));
+            assert_eq!(params.len(), 1, "{query:?}");
+            assert!(matches!(params.get("a"), Some(Value::Int(1))), "{query:?}");
+            assert_eq!(rest.trim_start(), "RETURN $a", "{query:?}");
+        }
+
+        // A second prefix need not repeat the first one's spelling.
+        let (params, rest) = Parser::new("CYPHER a=1 cypher b=2 RETURN $a + $b")
+            .parse_parameters()
+            .unwrap();
+        assert!(matches!(params.get("a"), Some(Value::Int(1))));
+        assert!(matches!(params.get("b"), Some(Value::Int(2))));
+        assert_eq!(rest.trim_start(), "RETURN $a + $b");
+
+        // Only the whole word is the prefix.
+        for query in [
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            if id.as_str() == "CYPHER" {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fa4a565c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e9a69ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

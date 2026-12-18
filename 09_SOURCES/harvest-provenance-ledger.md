@@ -19943,3 +19943,7 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `d7f2a405` | Multi-dimensional audit evidence | 2026-12-18T02:06:22.254Z |
 | `learn-huggingface-ai-sage-gigaam-v4` | `https://huggingface.co/ai-sage/GigaAM-v4` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-18T02:20:42.958Z |
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `6d0b822b` | Multi-dimensional audit evidence | 2026-12-18T02:20:57.788Z |
+| `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4` | `https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-18T02:39:58.836Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `d5e90b81` | Multi-dimensional audit evidence | 2026-12-18T02:40:01.835Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `803e54b1` | Multi-dimensional audit evidence | 2026-12-18T02:40:15.497Z |
+| `learn-dom-h-f72558df` | `project://falkordb-falkordb` | `d5e90b81` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md` | 2026-12-18T02:40:47.335Z |

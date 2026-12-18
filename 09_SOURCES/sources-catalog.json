@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "fa4a565c",
+    "sourceVersion": "d5e90b81",
     "license": "NOASSERTION",
-    "contentHash": "140517dd07ad2e47a58078216a206642fcd16e38b454385a799966666c423a45",
-    "lastHarvestedAt": "2026-12-16T10:58:43.380Z",
+    "contentHash": "329913249ccf26df5d8bf35fa414cdb608f56d26edbacab5ce56e82914e43710",
+    "lastHarvestedAt": "2026-12-18T02:40:01.835Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -13705,8 +13705,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
     "sourceVersion": "hf-xingchen-agi-xing4.1-preview-nvfp4",
     "license": "Open-Source",
-    "contentHash": "6794f59463c9e625c0cb34a5a51139e9dae92521b87f7cebc1c7199762469a58",
-    "lastHarvestedAt": "2026-12-09T20:04:04.914Z",
+    "contentHash": "2b4815f8d461ea6216e0216ebb6d27f55106671b009178be1e988a9040eea752",
+    "lastHarvestedAt": "2026-12-18T02:39:58.836Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4"
   },
   "spree-spree": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "bcf4c37f",
+    "sourceVersion": "803e54b1",
     "license": "Apache-2.0",
-    "contentHash": "baeba7dfe443ab1b18b0388fadf570d95a5959f51e6b0f8a581ef29f6e23912b",
-    "lastHarvestedAt": "2026-12-16T21:01:14.157Z",
+    "contentHash": "21d3dd220ccb876b877da820c32ad7d6c79ff69d90c69c8985bd7177f83e3b4d",
+    "lastHarvestedAt": "2026-12-18T02:40:15.497Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {

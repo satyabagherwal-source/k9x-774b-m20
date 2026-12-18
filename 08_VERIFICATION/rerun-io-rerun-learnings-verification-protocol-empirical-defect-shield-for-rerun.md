@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T21:01:23.846Z",
+  "timestamp": "2026-12-18T02:40:54.507Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rerun-io-rerun-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rerun-io-rerun-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T21:01:23.846Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T02:40:54.507Z`  
 > **Learning ID**: `LEARN-EVO-rerun-io-rerun-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source**: github ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
-> **Source Version**: `bcf4c37f`  
+> **Source Version**: `803e54b1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T21:01:12.222Z  
+> **Timestamp**: 2026-12-18T02:40:13.892Z  
 > **Learning ID**: `learn-github-rerun-io-rerun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:01:12.216Z  
+> **Harvest Timestamp**: 2026-12-18T02:40:13.886Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The interface to robotics data.   Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 12013 stars
+- **Stars / Engagement**: 12020 stars
 
 ---
 
@@ -625,14 +625,20 @@ impl Lenses {
     }
 
     /// The input and component outputs of each lens that applies to all entities
-    /// and keeps the input's `RowId`s.
-    pub fn unfiltered_row_preserving_outputs(
+    /// and derives exactly one output row per input row on the input's entity.
+    pub fn unfiltered_one_to_one_outputs(
         &self,
     ) -> impl Iterator<Item = (ComponentIdentifier, &[ComponentOutput])> {
         let all_entities = re_log_types::EntityPathFilter::all().resolve_without_substitutions();
         self.same_entity_derives
             .iter()
-            .filter(move |(filter, lens)| filter == &all_entities && lens.is_merge_candidate())
+            .filter(move |(filter, lens)| {
+                let one_to_one = match lens.rows {
+                    Rows::OneToOne => true,
+                    Rows::OneToMany => false,
+                };
+                filter == &all_entities && one_to_one
+            })
             .map(|(_, lens)| (lens.input, lens.output_components.as_slice()))
     }
 
@@ -1018,13 +1024,6 @@ pub enum Error {
         available_fields: Vec<String>,
     },
 
-    #[error("Field '{field_name}' has wrong type: expected {expected_type}, got {actual_type}")]
-    FieldTypeMismatch {
-        field_name: String,
-        expected_type: String,
-        actual_type: DataType,
-    },
-
     #[error("Type mismatch in {context}: expected {expected}, got {actual}")]
     TypeMismatch {
         expected: String,
@@ -1086,7 +1085,7 @@ pub enum Error {
     #[error("Offset overflow: cannot fit {actual} into {expected_type}")]
     OffsetOverflow {
         actual: usize,
-        expected_type: &'static str,
+        expected_type: DataType,
     },
 
     #[error("Unexpected null in '{field_name}' in {context}")]
@@ -1724,8 +1723,11 @@ pub(crate) use self::index::{GetIndexFixedSizeList, GetIndexList};
 - **Issue #13087** (2026-12-16): **[experiment refactoring] mcap reader: read chunks once even if several encodings in MCAP**
   *Symptoms*: Optimization experiment for files with several encodings. Tested on synthetic mcap with ROS2 and protobuf encoded messages. (see below mcap generator )     <!-- Include links to any related issues/PRs in a bulleted list, for example: * Closes #1234 * Part of #1337 -->  ### Why Was curious how mcap files are read and noticed that chunks thing. With many workers difference is not that noticeable and probably there are not many real life MCAP with > 1 encoding. <!-- Explain why this change is needed: what problem it solves, or what would go wrong without it. This context helps reviewers today and readers of the history later.  This section explains the problem that motivates the change, the `What` section explains how it solves the problem. -->  ### What benchmarks called it with following params ` cargo run --release -p re_mcap --example make_bench_mcap -- target/bench_data/bench_av.mcap 500 600 lz4 3` so ~1 GiB MCAP file with 2 channels and different encodings.   `cargo run --bin rerun --no-default-features --profile release -- mcap convert target/bench_data/bench_av.mcap -o target/out.rrd` rerun mcap convert with 1 worker to read chunk timings on this branch  ~ 0.75 sec rerun mcap convert with 1 worker to read chunk timings on main  ~ 1 sec  for 6 Gb MCAP `cargo run --release -p re_mcap --example make_bench_mcap -- target/bench_data/bench_large.mcap 3000 3000 lz4 1`  rerun mcap convert with **1 worker** to read chunk timings on this branch  ~ 
 
-- **Issue #13085** (2026-12-16): **fix(sdk): validate time columns and expose 3D view backgrounds**
-  *Symptoms*:  Validate time arrays before converting them to nanoseconds, reject duplicate columns, and add Spatial3DView::with_background for #13021. Thirty-three Python time-column tests passed with native bindings stubbed. The Rust regression still needs a native run. Codex assisted with implementation and testing.   
+- **Issue #13086** (2026-12-17): **Release 0.47.0**
+  *Symptoms*: ### Next steps The release captain finishes this release with the `oss-release` skill: testing, publishing the GitHub release, and the post-release chores. See [`RELEASES.md`](https://github.com/rerun-io/rerun/blob/main/RELEASES.md) for what this workflow does.  Do not merge this PR. The commits of an rc or final are merged back to `main` through the internal monorepo (step 8 of `RELEASES.md`).  The branch is based on `main` at `f65ad67f73`, and only adds changelog and release-docs commits on top of it. There is no `[patch.crates-io]`, so 0.47.0 is planned to ship with Rust crates (`publish-crates=true`). This final ships without an rc.  ### Changelog for review - [`CHANGELOG.md`](https://github.com/rerun-io/rerun/blob/prepare-release-0.47.0/CHANGELOG.md) - [`changeset-0-47.md`](https://github.com/rerun-io/rerun/blob/prepare-release-0.47.0/docs/content/changelog/changeset-0-47.md)  Please approve this PR (or comment that you approve the changelog) once it reads well; a later edit to either file needs a fresh approval.  Points for the reviewer: - There are no highlights: no `upcoming/` entry was typed `highlight`, so the changeset starts at "New features". Say if any feature should be promoted. - "Table view layout" is built on blueprint types marked `state = "unstable"` (`TableBlueprint`, `ViewLayout`, `TableLayoutKind`), but its entry does not call it experimental, so it is in the main overview. Say if it belongs under "Experimental and unstable". - Under "Experimental and u
+  **Post-Mortem & Fix Analysis**:
+  > Changelog approved
+  > Changelog still approved
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1742,420 +1744,1076 @@ pub(crate) use self::index::{GetIndexFixedSizeList, GetIndexList};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbf59f4a` (2026-12-16)
-**Commit Message**: Fix flaky `test_sink_dependent_batcher_config`
+### Incident Patch 1: `9af703de` (2026-12-17)
+**Commit Message**: Reduce memory spikes when scrubbing images in the web viewer
+
+### Why
+
+Rapidly scrubbing the
+[nuScenes](<https://rerun.io/viewer?url=https%3A%2F%2Fapp.rerun.io%2Fversion%2F0.43.1%2Fexamples%2Fnuscenes_dataset.rrd>)
+timeline in Firefox was reported to cause a sharp rise in memory use,
+missing camera images, and eventually a viewer crash.
+
+The viewer can start hundreds of JPEG decodes across six cameras before
+earlier requests finish.
+Each 1600 × 900 bitmap costs about 5.5 MiB, and Firefox can retain those
+pixels until garbage collection.
+
+### What
+
+Limit browser image decoding to 32 jobs across cameras, without changing
+how far the player prefetches - previously we sometimes ended up
+swamping the browser with decode requests and when they came back we
+OOMed.
+
+Why 32? Lower wasn't significantly better and that seems quite high 🤷
+
+The queue rotates between sources and drops waiting jobs when a decoder
+resets or is dropped. (Running jobs keep their slots until they finish.)
+
+Also, close each `ImageBitmap` as soon as the `VideoFrame` constructor
+returns.
+
+### Testing
+
+Please scrub [nuScenes in the PR
+viewer](<https://rerun.io/viewer/pr/6040?url=https%3A%2F%2Fapp.rerun.io%2Fversion%2F0.
+
+**File**: `.cargo/config.toml` (modified, +2/-0)
+```diff
+@@ -71,6 +71,8 @@ AR = "llvm-ar" # Various Wasm targets fail on mac without llvm-ar
+ # Note `bulk-memory` is already on by default in rustc 1.82+; listing it is
+ # redundant but explicit. `mutable-globals`, `sign-ext`, and `reference-types`
+ # are also enabled by default and not listed.
++# CI overrides these flags with RUSTFLAGS. Also check scripts/ci/rust_checks.py
++# and the Buildkite jobs web_tests.ts and rust_lints.ts when changing them.
+ [target.wasm32-unknown-unknown]
+ rustflags = [
+   '--cfg=web_sys_unstable_apis',
+```
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -12178,6 +12178,7 @@ dependencies = [
+  "thiserror 2.0.19",
+  "tiff",
+  "wasm-bindgen",
++ "wasm-bindgen-test",
+  "web-sys",
+  "web-time",
+ ]
+```
+
+**File**: `crates/utils/re_video/Cargo.toml` (modified, +6/-2)
+```diff
+@@ -112,12 +112,16 @@ web-sys = { workspace = true, features = [
+   "Window",
+ ] }
+ 
+-[dev-dependencies]
++[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
++criterion.workspace = true
++
+ # For the `frames` example:
+ indicatif.workspace = true
+-criterion.workspace = true
+ re_log = { workspace = true, features = ["setup"] }
+ 
++[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
++wasm-bindgen-test.workspace = true
++
+ # For build.rs:
+ [build-dependencies]
+ cfg_aliases.workspace = true
+```
+
+**File**: `crates/utils/re_video/examples/frames/main.rs` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++//! Decodes an mp4 to a folder of images.
++
++// The example needs a thread that can block on the decoder's output channel.
++#[cfg(not(target_arch = "wasm32"))]
++mod native;
++
++fn main() {
++    #[cfg(not(target_arch = "wasm32"))]
++    native::run();
++}
+```
+
+**File**: `crates/utils/re_video/examples/frames/native.rs` (renamed, +1/-3)
+```diff
+@@ -1,5 +1,3 @@
+-//! Decodes an mp4 to a folder of images.
+-
+ #![expect(clippy::unwrap_used)]
+ #![expect(clippy::print_stdout)] // Example
+ 
+@@ -13,7 +11,7 @@ use indicatif::ProgressBar;
+ use re_mutex::Mutex;
+ use re_video::player::VideoSliceSource;
+ 
+-fn main() {
++pub fn run() {
+     re_log::setup_logging();
+ 
+     // frames <video.mp4>
+```
+
+**File**: `crates/utils/re_video/src/decode/mod.rs` (modified, +2/-0)
+```diff
+@@ -102,6 +102,8 @@ pub use ffmpeg_cli::{
+ #[cfg(target_arch = "wasm32")]
+ mod web_image_decoder;
+ #[cfg(target_arch = "wasm32")]
++mod web_image_queue;
++#[cfg(target_arch = "wasm32")]
+ mod webcodecs;
+ 
+ #[cfg(target_arch = "wasm32")]
+```
+
+**File**: `crates/utils/re_video/src/decode/web_image_decoder.rs` (modified, +47/-31)
+```diff
+@@ -1,12 +1,33 @@
+ use js_sys::Uint8Array;
+ use wasm_bindgen::JsCast as _;
+ 
++use re_tuid::Tuid;
++
++use super::web_image_queue;
+ use super::{
+     AsyncDecoder, Chunk, Frame, FrameContent, FrameInfo, Result, webcodecs::string_from_js_value,
+ };
+ use crate::{ChromaSubsamplingModes, DecodeError, FrameResult, Sender, VideoDataDescription};
+ 
++pub struct DecodeJob {
++    chunk: Chunk,
++    mime_type: String,
++    output_sender: Sender<FrameResult>,
++}
++
++impl DecodeJob {
++    pub async fn run(self) {
++        let result = match decode_image_with_browser(&self.chunk, &self.mime_type).await {
++            Ok(frame) => Ok(frame),
++            Err(_) => decode_image_on_cpu(self.chunk, &self.mime_type),
++        };
++        self.output_sender.send(result).ok();
++    }
++}
++
+ pub struct WebImageDecoder {
++    /// Groups this decoder's jobs for round-robin scheduling and cancellation on reset or drop.
++    id: Tuid,
+     image_mime_type: String,
+     bit_depth: Option<u8>,
+     chroma_subsampling: Option<ChromaSubsamplingModes>,
+@@ -19,6 +40,7 @@ impl WebImageDecoder {
+         output_sender: Sender<FrameResult>,
+     ) -> Option<Self> {
+         Some(Self {
++            id: Tuid::new(),
+             image_mime_type: video_descr.image_codec_mime_type()?.to_owned(),
+             bit_depth: video_descr
+                 .encoding_details
+@@ -37,24 +59,27 @@ impl AsyncDecoder for WebImageDecoder {
+     fn submit_chunk(&mut self, chunk: Chunk) -> Result<()> {
+         let output_sender = self.output_sender.clone();
+         let mime_type = self.image_mime_type.clone();
+-        let bit_depth = self.bit_depth;
+-        let chroma_subsampling = self.chroma_subsampling;
+-
+-        re_async::spawn_local(async move {
+-            match decode_image(chunk, &mime_type, bit_depth, chroma_subsampling).await {
+-                Ok(frame) => {
+-                    output_sender.send(Ok(frame)).ok();
+-                }
+-                Err(err) => {
+-                    output_sender.send(Err(err)).ok();
+-                }
+-            }
+-        });
+-
++        if should_decode_on_cpu(self.bit_depth, self.chroma_subsampling) {
++            // Unlike `createImageBitmap` requests, CPU decodes cannot overlap on the main thread.
++            // `spawn_local` defers the work, but limiting its duration would require a time budget.
++            re_async::spawn_local(async move {
++                output_sender
++                    .send(decode_image_on_cpu(chunk, &mime_type))
++                    .ok();
++            });
++        } else {
++            let job = DecodeJob {
++                chunk,
++                mime_type,
++                output_sender,
++            };
++            web_image_queue::enqueue(self.id, job);
++        }
+         Ok(())
+     }
+ 
+     fn reset(&mut self, descr: &VideoDataDescription) -> Result<()> {
++        web_image_queue::cancel_pending(self.id);
+         if let Some(encoding_details) = &descr.encoding_details {
+             self.image_mime_type = encoding_details.codec_string.clone();
+             self.bit_depth = encoding_details.bit_depth;
+@@ -64,19 +89,9 @@ impl AsyncDecoder for WebImageDecoder {
+     }
+ }
+ 
+-async fn decode_image(
+-    chunk: Chunk,
+-    mime_type: &str,
+-    bit_depth: Option<u8>,
+-    chroma_subsampling: Option<ChromaSubsamplingModes>,
+-) -> Result<Frame> {
+-    if should_decode_on_cpu(bit_depth, chroma_subsampling) {
+-        decode_image_on_cpu(chunk, mime_type)
+-    } else {
+-        match decode_image_with_browser(&chunk, mime_type).await {
+-            Ok(frame) => Ok(frame),
+-            Err(_) => decode_image_on_cpu(chunk, mime_type),
+-        }
++impl Drop for WebImageDecoder {
++    fn drop(&mut self) {
++        web_image_queue::cancel_pending(self.id);
+     }
+ }
+ 
+@@ -139,10 +154,11 @@ async fn decode_image_with_browser(chunk: &Chunk, mime_type: &str) -> Result<Fra
+     // The timestamp is required by the VideoFrame constructor.
+     let init = web_sys::VideoFrameInit::new();
+     init.set_timestamp(0);
+-    let video_frame = web_sys::VideoFrame::new_with_image_bitmap_and_video_frame_init(
+-        &bitmap, &init,
+-    )
+-    .map_err(|err| {
++    let video_frame =
++        web_sys::VideoFrame::new_with_image_bitmap_and_video_frame_init(&bitmap, &init);
++    // The frame holds its own reference to the pixels. Release the bitmap even if construction failed.
++    bitmap.close();
++    let video_frame = video_frame.map_err(|err| {
+         DecodeError::WebDecoder(super::webcodecs::WebError::Decoding(format!(
+             "Failed to create VideoFrame from ImageBitmap: {}",
+             string_from_js_value(&err)
+```
+
+**File**: `crates/utils/re_video/src/decode/web_image_queue.rs` (added, +157/-0)
+```diff
+@@ -0,0 +1,157 @@
++use std::collections::VecDeque;
++use std::sync::LazyLock;
++
++use re_mutex::Mutex;
++use re_tuid::Tuid;
++
++use super::web_image_decoder::DecodeJob;
++
++// 32 concurrent decodes allow several frames per camera in a six-camera view.
++// At 1920 × 1080, that's about 253 MiB of RGBA pixels in flight.
++const MAX_IN_FLIGHT: usize = 32;
++
++// Players from different recordings submit work on the same browser event loop.
++// A per-player or per-recording queue would multiply the limit.
++static QUEUE: LazyLock<Mutex<ImageDecodeQueue<DecodeJob>>> =
++    LazyLock::new(|| Mutex::new(ImageDecodeQueue::new(MAX_IN_FLIGHT)));
++
++pub fn enqueue(decoder: Tuid, job: DecodeJob) {
++    if QUEUE.lock().enqueue_and_try_reserve_worker(decoder, job) {
++        re_async::spawn_local(decode_worker());
++    }
++}
++
++pub fn cancel_pending(decoder: Tuid) {
++    QUEUE.lock().cancel_pending(decoder);
++}
++
++/// Workers take jobs in round-robin order across parallel video streams.
++/// Each worker holds one slot until the queue is empty. A decoder reset cancels waiting
++/// jobs for that stream, but a running decode keeps its slot until the promise settles.
++async fn decode_worker() {
++    loop {
++        let Some(job) = QUEUE.lock().next() else {
++            return;
++        };
++        job.run().await;
++    }
++}
++
++struct Stream<T> {
++    decoder: Tuid,
++    pending: VecDeque<T>,
++}
++
++/// Shared by the image decoders on the browser event loop.
++struct ImageDecodeQueue<T> {
++    streams: VecDeque<Stream<T>>,
++    workers: usize,
++    limit: usize,
++}
++
++impl<T> ImageDecodeQueue<T> {
++    fn new(limit: usize) -> Self {
++        Self {
++            streams: VecDeque::new(),
++            workers: 0,
++            limit,
++        }
++    }
++
++    /// A worker must call `next` until it returns `None`, even after a decode error.
++    #[must_use = "start a worker if this returns true"]
++    fn enqueue_and_try_reserve_worker(&mut self, decoder: Tuid, job: T) -> bool {
++        if let Some(stream) = self.streams.iter_mut().find(|s| s.decoder == decoder) {
++            stream.pending.push_back(job);
++        } else {
++            self.streams.push_back(Stream {
++                decoder,
++                pending: VecDeque::from([job]),
++            });
++        }
++
++        if self.workers < self.limit {
++            self.workers += 1;
++            true
++        } else {
++            false
++        }
++    }
++
++    /// A browser decode already in flight still occupies its worker until its promise settles.
++    fn cancel_pending(&mut self, decoder: Tuid) {
++        self.streams.retain(|s| s.decoder != decoder);
++    }
++
++    /// Rotate between streams so one stream's prefetch cannot monopolize the workers.
++    fn next(&mut self) -> Option<T> {
++        if let Some(mut stream) = self.streams.pop_front()
++            && let Some(job) = stream.pending.pop_front()
++        {
++            if !stream.pending.is_empty() {
++                self.streams.push_back(stream);
++            }
++            Some(job)
++        } else {
++            self.workers -= 1;
++            None
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use wasm_bindgen_test::wasm_bindgen_test;
++
++    use super::*;
++
++    wasm_bindgen_test::wasm_bindgen_test_configure!(run_in_browser);
++
++    #[wasm_bindgen_test]
++    fn resetting_does_not_release_in_flight_slots() {
++        let mut queue = ImageDecodeQueue::new(2);
++        let a = Tuid::new();
++        let b = Tuid::new();
++        assert!(queue.enqueue_and_try_reserve_worker(a, 0));
++        assert!(queue.enqueue_and_try_reserve_worker(b, 1));
++        assert!(!queue.enqueue_and_try_reserve_worker(a, 2));
++        assert_eq!(queue.next(), Some(0));
++        assert_eq!(queue.next(), Some(1));
++
++        queue.cancel_pending(a);
++        assert!(!queue.enqueue_and_try_reserve_worker(a, 3));
++        assert_eq!(queue.next(), Some(3));
++        assert_eq!(queue.next(), None);
++        assert_eq!(queue.next(), None);
++        assert!(queue.enqueue_and_try_reserve_worker(b, 4));
++    }
++
++    #[wasm_bindgen_test]
++    fn cancel_before_workers_start() {
++        let mut queue = ImageDecodeQueue::new(1);
++        let decoder = Tuid::new();
++        assert!(queue.enqueue_and_try_reserve_worker(decoder, 0));
++        queue.cancel_pending(decoder);
++        assert!(!queue.enqueue_and_try_reserve_worker(decoder, 1));
++        assert_eq!(queue.next(), Some(1));
++        assert_eq!(queue.next(), None);
++    }
++
++    #[wasm_bindgen_test]
++    fn round_robin_preserves_order_within_each_stream() {
++        let mut queue = ImageDecodeQueue::new(1);
++        let a = Tuid::new();
++        let b = Tuid::new();
++        assert!(queue.enqueue_and_try_reserve_worker(a, 1));
++        assert!(!queue.enqueue_and_try_reserve_worker(a, 2));
++        assert!(!queue.enqueue_and_try_reserve_worker(b, 3));
++        assert!(!queue.enqueue_and_try_reserve_worker(b, 4));
++        assert!(!queue.enqueue_and_try_reserve_worker(b, 5));
++        assert_eq
+```
+
+---
+
+### Incident Patch 2: `53c6dd01` (2026-12-17)
+**Commit Message**: Fix login error flicker and cross-origin iframe OAuth
 
 ### Related
 
-* Earlier fix in the same area:
-https://github.com/rerun-io/rerun/pull/10810
+* Part of RR-6736
+* Related to RR-6672
+* #5893 ✅
+* #5936 ✅
+* #5937 ✅
+* #5938 ✅
+* #5939 ✅
+* #5957 ✅
+* #6078
+* #6084
+* #6119 ← this PR
 
 ### Why
 
-`test_sink_dependent_batcher_config` and `test_explicit_batcher_config`
-both change `RERUN_FLUSH_*` environment variables.
-`cargo test` runs them in parallel threads of one process, so one test
-can see the variables of the other, and fail.
-`cargo nextest` uses one process per test, so it is not affected.
+When the web viewer is embedded inside an iframe (e.g. an MCP App) or
+when `window.open` is blocked:
+
+1. Clicking **Log in** produces `LoginError::NoPopupHandle` /
+`OpenPopup`, sets `auth.error`, and resets `LoginFlow`. On the next
+frame, `auth_ui` calls `start_login_flow()`, which immediately resets
+`self.error = None` — making the button flicker with no visible error.
+2. `web_viewer/index.html` only disables `login` when `location.origin
+=== "null"`, so cross-origin iframes with `allow-same-origin` still show
+**Account login** even though popups and partitioned `localStorage`
+OAuth callbacks fail there.
 
 ### What
 
-Both tests now hold a shared lock while they use the environment.
+* Preserve `auth.error` across `start_login_flow()`
+auto-reinitialization in `ServerModal`, clearing it only when a new
+popup flow actually starts, on login success, or when switching
+authentication tabs.
+* Disable `Account login` in
+`re_web_viewer_server/web_viewer/index.html` when running inside a
+cross-origin iframe so `ServerModal` offers **Access token** and
 
-### Testing
-
-I ran the test binary in a loop, before and after the fix:
-
-| Tests run          | Failures before | Failures after |
-| ------------------ | --------------- | -------------- |
-| Only these two     | 165 of 1000     | 0 of 1000      |
-| All `re_sdk` `lib` | 32 of 200       | 0 of 200       |
-
-### Agent
-
-🛂 Created with the `create-pr` skill by an LLM (Claude)
-
-Source-Ref: e0d44f4e30dfe9081438df4535763949c727f52f
-
-**File**: `crates/top/re_sdk/src/recording_stream.rs` (modified, +11/-3)
+**File**: `crates/panels/re_redap_browser/src/server_modal/login_flow/mod.rs` (modified, +9/-0)
 ```diff
-@@ -3600,7 +3600,13 @@ mod tests {
- 
-     const CONFIG_CHANGE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(1);
- 
--    fn clear_environment() {
-+    /// Clears the batcher environment variables, and serializes the tests that use them.
-+    ///
-+    /// The environment is shared by all test threads, so hold the guard for the whole test.
-+    fn lock_and_clear_environment() -> parking_lot::MutexGuard<'static, ()> {
-+        static ENV_LOCK: Mutex<()> = Mutex::new(());
-+        let guard = ENV_LOCK.lock();
-+
-         // SAFETY: only used in tests.
-         #[expect(unsafe_code)]
-         unsafe {
-@@ -3610,11 +3616,13 @@ mod tests {
-             std::env::remove_var("RERUN_FLUSH_TICK_SECS");
-             std::env::remove_var("RERUN_MAX_CHUNK_ROWS_IF_UNSORTED");
+@@ -143,6 +143,15 @@ impl LoginFlow {
          }
-+
-+        guard
      }
  
-     #[test]
-     fn test_sink_dependent_batcher_config() {
--        clear_environment();
-+        let _env_lock = lock_and_clear_environment();
++    /// Whether an `OAuth` popup flow has been started.
++    #[allow(clippy::allow_attributes, clippy::unused_self)] // Only used on web.
++    pub fn is_started(&self) -> bool {
++        cfg_select! {
++            target_arch = "wasm32" => self.started,
++            _ => false,
++        }
++    }
++
+     pub fn ui(&mut self, ui: &mut egui::Ui, cmd: &CommandSender) -> Option<LoginFlowResult> {
+         cfg_select! {
+             target_arch = "wasm32" => {
+```
+
+**File**: `crates/panels/re_redap_browser/src/server_modal/mod.rs` (modified, +82/-12)
+```diff
+@@ -69,7 +69,6 @@ impl Authentication {
+         match result {
+             Ok(flow) => {
+                 self.kind = AuthKind::RerunAccount(Some(Box::new(flow)));
+-                self.error = None;
+             }
+             Err(err) => {
+                 self.error = Some(err);
+@@ -136,10 +135,12 @@ impl ServerModal {
+                     Some(re_redap_client::Credentials::Token(token)) => {
+                         Authentication::new(AuthKind::Token(token.as_str().to_owned()))
+                     }
+-                    Some(re_redap_client::Credentials::Stored) => {
++                    Some(re_redap_client::Credentials::Stored) if login_enabled => {
+                         Authentication::new(AuthKind::RerunAccount(None))
+                     }
+-                    None => Authentication::new(AuthKind::None),
++                    Some(re_redap_client::Credentials::Stored) | None => {
++                        Authentication::new(AuthKind::None)
++                    }
+                 };
  
-         let (tx, rx) = crossbeam::channel::bounded(16);
+                 Self {
+@@ -274,6 +275,7 @@ impl ServerModal {
+                                         .clicked()
+                                     {
+                                         self.auth.kind = AuthKind::RerunAccount(None);
++                                        self.auth.error = None;
+                                     }
+                                 });
+                             }
+@@ -287,6 +289,7 @@ impl ServerModal {
+                                     .clicked()
+                                 {
+                                     self.auth.kind = AuthKind::Token(String::new());
++                                    self.auth.error = None;
+                                 }
+                             });
  
-@@ -3673,7 +3681,7 @@ mod tests {
+@@ -299,6 +302,7 @@ impl ServerModal {
+                                     .clicked()
+                                 {
+                                     self.auth.kind = AuthKind::None;
++                                    self.auth.error = None;
+                                 }
+                             });
+                         });
+@@ -384,7 +388,12 @@ impl ServerModal {
  
-     #[test]
-     fn test_explicit_batcher_config() {
--        clear_environment();
-+        let _env_lock = lock_and_clear_environment();
+                     let cancel_button_response = ui.add(egui::Button::new("Cancel").size_small());
+                     if cancel_button_response.clicked() {
+-                        self.auth = Authentication::new(AuthKind::RerunAccount(None));
++                        let default_auth_kind = if app_ctx.login_enabled {
++                            AuthKind::RerunAccount(None)
++                        } else {
++                            AuthKind::None
++                        };
++                        self.auth = Authentication::new(default_auth_kind);
+                         self.auth.reset_login_flow();
+                         ui.close();
+                     }
+@@ -407,15 +416,19 @@ fn auth_ui(ui: &mut egui::Ui, ctx: &AppContext<'_>, auth: &mut Authentication) {
  
-         // This environment variable should *not* override the explicit config.
-         let _scoped_env_guard = ScopedEnvVarSet::new("RERUN_FLUSH_TICK_SECS", "456");
+             if let Some(flow) = login_flow {
+                 // Login flow is in progress - show login buttons or loading indicator
+-                if let Some(result) = flow.ui(ui, ctx.command_sender) {
+-                    match result {
+-                        LoginFlowResult::Success => {
++                let was_started = flow.is_started();
++                match flow.ui(ui, ctx.command_sender) {
++                    Some(LoginFlowResult::Success) => {
++                        auth.error = None;
++                        auth.reset_login_flow();
++                    }
++                    Some(LoginFlowResult::Failure(err)) => {
++                        auth.error = Some(err);
++                        auth.reset_login_flow();
++                    }
++                    None => {
++                        if !was_started && flow.is_started() {
+                             auth.error = None;
+-                            auth.reset_login_flow();
+-                        }
+-                        LoginFlowResult::Failure(err) => {
+-                            auth.error = Some(err);
+-                            auth.reset_login_flow();
+                         }
+                     }
+                 }
+@@ -464,3 +477,60 @@ fn auth_ui(ui: &mut egui::Ui, ctx: &AppContext<'_>, auth: &mut Authentication) {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use egui_kittest::kittest::Queryable as _;
++    use re_test_context::TestContext;
++
++    use super::*;
++
++    #[test]
++    fn edit_server_without_login_hides_account_login_and_shows_access_token() {
++        let test_context = TestContext::new();
++        let origin: re_uri::Origin = "rerun+https://api.latest-eu.cloud.rerun.io:443"
++            .parse()
++            .expect("valid origin");
++        test_context
++            .connection_registry
++            .set_credentials(&origin, re_redap_client::Credentials::Stored);
++
++        let mut modal = ServerModal::default();
++        modal.open(
++            ServerModalMode::Edit(EditRedapServerModalCommand {
++       
+```
+
+**File**: `crates/top/re_web_viewer_server/web_viewer/index.html` (modified, +14/-3)
+```diff
+@@ -552,6 +552,17 @@
+ 
+         const query = new URLSearchParams(window.location.search);
+ 
++        function is_cross_origin_iframe() {
++          if (window.self === window.top) {
++            return false;
++          }
++          try {
++            return window.top.location.origin !== window.location.origin;
++          } catch {
++            return true;
++          }
++        }
++
+         /*
+           url: Option<StringOrStringArray>,
+           manifestUrl: Option<String>,
+@@ -588,10 +599,10 @@
+           analytics:
+             document.querySelector('meta[name="rerun-analytics"]')?.content ??
+             query.get("analytics"),
+-          // An opaque origin (`file://`, sandboxed iframe) is the string "null",
+-          // which has no absolute URL to redirect to after login.
++          // An opaque origin (`file://`, sandboxed iframe) or cross-origin iframe
++          // cannot complete popup + `localStorage` OAuth redirects.
+           login:
+-            location.origin === "null"
++            location.origin === "null" || is_cross_origin_iframe()
+               ? undefined
+               : {
+                   signedInUrl: location.origin + "/signed-in",
 ```
 
 ---
 
-### Incident Patch 2: `8fd85adf` (2026-12-16)
-**Commit Message**: Fix a video stream duration panic and duplicate cache keys
+### Incident Patch 3: `237c470a` (2026-12-17)
+**Commit Message**: Type the OAuth tokens of `re_auth` and redact their `Debug`
 
-### Why
-Two bugs in video stream handling:
-* `VideoDataDescription::duration()` divides by zero, and panics, when
-only one of several samples is loaded.
-* When a store event drops a video stream cache entry and it is rebuilt,
-its key is listed twice, so every later store event for that entity is
-handled twice (and more with each further rebuild).
+### Related
 
-### What
-Clamp the frame-number distance to at least 1, and don't re-list a key
-that is still listed.
+Stack that adds a `weak_typing` rule to `relint`, after fixing what it
+finds:
 
-### Testing
-A regression test for each; both fail on `main`.
+* https://github.com/rerun-io/reality/pull/5966 ✅
+* https://github.com/rerun-io/reality/pull/5975 ✅
+* https://github.com/rerun-io/reality/pull/5986 ✅
+* The `dataplatform` core crates: #5998 ✅, #5999 ✅, #6000 ✅, #6001 ✅,
+#6002 ✅, #6003 ✅, #6004
+* https://github.com/rerun-io/reality/pull/5997 ✅
+* `crates/data_flow`, split in four:
+  * https://github.com/rerun-io/reality/pull/6027 ✅
+  * https://github.com/rerun-io/reality/pull/6028 ✅
+  * https://github.com/rerun-io/reality/pull/6029 ✅
+  * https://github.com/rerun-io/reality/pull/6005 ✅
+* https://github.com/rerun-io/reality/pull/6018 ✅
+* https://github.com/rerun-io/reality/pull/6019 ✅
+* https://github.com/rerun-io/reality/pull/6020 ✅
+* https://github.com/rerun-io/reality/pull/6021 ✅
+* https://github.com/rerun-io/reality/pull/6036
+* Credential words (`token`, `secret`, `hash`, …), split in six that do
+not depend on the PRs above:
+  * **This PR**: the tokens of `re_auth`
+  * https://github.com/rerun-io/reality/pull/6073 ✅
+  * https://github.com/rerun-io/reality/pull/6074 ✅
+  * https://gi
 
-### Compatibility
-No data or API change.
-
-### Agent
-
-🛂 Created with the `create-pr` skill
-
-Source-Ref: 1c28ea2f88079c9ac5204807abf99050d40951c2
-
-**File**: `crates/utils/re_video/src/demux/mod.rs` (modified, +22/-1)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -794,7 +794,7 @@ impl VideoDataDescription {
-                             // Use average duration of all samples so far.
-                             (last.presentation_timestamp - first.presentation_timestamp)
-                                 .duration(timescale)
--                                / (last.frame_nr - first.frame_nr)
-+                                / last.frame_nr.abs_diff(first.frame_nr).max(1)
-                         },
-                         |d| d.duration(timescale),
-                     );
-@@ -1995,6 +1995,27 @@ mod tests {
-         }
+@@ -9586,6 +9586,7 @@ dependencies = [
+  "serde_json",
+  "sha2 0.10.9",
+  "signature",
++ "static_assertions",
+  "thiserror 2.0.19",
+  "tiny_http",
+  "tokio",
+```
+
+**File**: `crates/top/re_viewer/src/app/command_handling.rs` (modified, +7/-8)
+```diff
+@@ -831,14 +831,13 @@ impl AppCore {
+                 access_token,
+                 email,
+             } => {
+-                let credentials =
+-                    match re_auth::oauth::Credentials::try_new(access_token, None, email) {
+-                        Ok(credentials) => credentials,
+-                        Err(err) => {
+-                            re_log::error!("Failed to create credentials: {err}");
+-                            return;
+-                        }
+-                    };
++                let credentials = match re_auth::oauth::Credentials::try_new(access_token, email) {
++                    Ok(credentials) => credentials,
++                    Err(err) => {
++                        re_log::error!("Failed to create credentials: {err}");
++                        return;
++                    }
++                };
+                 if let Err(err) = credentials.ensure_stored() {
+                     re_log::error!("Failed to store credentials: {err}");
+                 }
+```
+
+**File**: `crates/utils/re_auth/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -60,6 +60,7 @@ sha2.workspace = true
+ signature.workspace = true
+ serde.workspace = true
+ serde_json.workspace = true
++static_assertions.workspace = true
+ thiserror.workspace = true
+ tokio = { workspace = true, features = ["time"] }
+ tonic.workspace = true
+```
+
+**File**: `crates/utils/re_auth/src/oauth/api.rs` (modified, +15/-12)
+```diff
+@@ -9,7 +9,7 @@ use url::Url;
+ use uuid::Uuid;
+ 
+ use super::{ClientId, OrganizationId, RefreshToken, SessionId, UserId};
+-use crate::{Permission, oauth::OAUTH_CLIENT_ID};
++use crate::{Jwt, Permission, oauth::OAUTH_CLIENT_ID};
+ 
+ /// Panics on an invalid `RERUN_OAUTH_SERVER_URL`, rather than sending its auth traffic to the
+ /// production `WorkOS` API.
+@@ -133,7 +133,7 @@ pub trait IntoRequest: Sized {
+ pub struct AuthenticateWithRefresh<'a> {
+     grant_type: &'a str,
+     client_id: &'a ClientId,
+-    refresh_token: &'a str,
++    refresh_token: &'a RefreshToken,
+ 
+     #[serde(skip_serializing_if = "Option::is_none")]
+     organization_id: Option<&'a OrganizationId>,
+@@ -151,8 +151,9 @@ impl IntoRequest for AuthenticateWithRefresh<'_> {
+ pub struct RefreshResponse {
+     pub user: super::User,
+     pub organization_id: Option<OrganizationId>,
+-    pub access_token: String,
+-    pub refresh_token: String,
++
++    pub access_token: Jwt,
++    pub refresh_token: RefreshToken,
+ }
+ 
+ pub(crate) async fn refresh(
+@@ -162,7 +163,7 @@ pub(crate) async fn refresh(
+     send_async(AuthenticateWithRefresh {
+         grant_type: "refresh_token",
+         client_id: &OAUTH_CLIENT_ID,
+-        refresh_token: &refresh_token.0,
++        refresh_token,
+         organization_id,
+     })
+     .await
+@@ -265,7 +266,7 @@ pub fn authorization_url(redirect_uri: &Url, state: Uuid, pkce: &Pkce) -> Url {
+     url
+ }
+ 
+-#[derive(Debug, serde::Serialize)]
++#[derive(serde::Serialize)]
+ pub struct AuthenticateWithCode<'a> {
+     grant_type: &'a str,
+     client_id: &'a ClientId,
+@@ -296,8 +297,9 @@ impl IntoRequest for AuthenticateWithCode<'_> {
+ pub struct AuthenticateWithCodeResponse {
+     user: User,
+     organization_id: Option<OrganizationId>,
+-    access_token: String,
+-    refresh_token: String,
++
++    access_token: Jwt,
++    refresh_token: RefreshToken,
+ }
+ 
+ impl From<AuthenticateWithCodeResponse> for RefreshResponse {
+@@ -361,7 +363,7 @@ impl IntoRequest for GetDeviceAuthUrl<'_> {
+     }
+ }
+ 
+-#[derive(Debug, serde::Serialize)]
++#[derive(serde::Serialize)]
+ pub struct AuthenticateWithDeviceCode<'a> {
+     client_id: &'a ClientId,
+     device_code: &'a str,
+@@ -384,8 +386,9 @@ pub enum AuthenticateWithDeviceCodeResponse {
+     Success {
+         user: super::User,
+         organization_id: Option<OrganizationId>,
+-        access_token: String,
+-        refresh_token: String,
++
++        access_token: Jwt,
++        refresh_token: RefreshToken,
+     },
+     Error {
+         error: DeviceCodeFlowStatus,
+@@ -425,7 +428,7 @@ pub struct GenerateToken<'a> {
+ 
+ #[derive(serde::Deserialize)]
+ pub struct GenerateTokenResponse {
+-    pub token: String,
++    pub token: Jwt,
+ }
+ 
+ impl IntoRequest for GenerateToken<'_> {
+```
+
+**File**: `crates/utils/re_auth/src/oauth/mod.rs` (modified, +40/-15)
+```diff
+@@ -318,28 +318,30 @@ impl Credentials {
+     pub fn from_auth_response(
+         res: api::RefreshResponse,
+     ) -> Result<InMemoryCredentials, JwtDecodeError> {
+-        let jwt = Jwt(res.access_token);
+-        let claims = RerunCloudClaims::try_from_unverified_jwt(&jwt)?;
+-        let access_token = AccessToken::try_from_unverified_jwt(jwt)?;
++        let claims = RerunCloudClaims::try_from_unverified_jwt(&res.access_token)?;
++        let access_token = AccessToken::try_from_unverified_jwt(res.access_token)?;
+         let mut user: User = res.user;
+         user.org_name.clone_from(&claims.org_name);
+         Ok(InMemoryCredentials(Self {
+             user,
+-            refresh_token: Some(RefreshToken(res.refresh_token)),
++            refresh_token: Some(res.refresh_token),
+             access_token,
+             claims,
+         }))
+     }
+ 
+-    /// Creates credentials from raw token strings.
++    /// Creates credentials from the raw text of an access token.
++    ///
++    /// The credentials have no refresh token: whoever handed out the access token must
++    /// also replace it before it expires.
+     ///
+     /// Warning: it does not check the signature of the access token.
+     pub fn try_new(
+         access_token: String,
+-        refresh_token: Option<String>,
+         email: String,
+     ) -> Result<InMemoryCredentials, JwtDecodeError> {
+-        let claims = RerunCloudClaims::try_from_unverified_jwt(&Jwt(access_token.clone()))?;
++        let access_token = Jwt(access_token);
++        let claims = RerunCloudClaims::try_from_unverified_jwt(&access_token)?;
+ 
+         let user = User {
+             id: UserId::new(claims.sub.clone()),
+@@ -350,11 +352,10 @@ impl Credentials {
+             token: access_token,
+             expires_at: claims.exp,
+         };
+-        let refresh_token = refresh_token.map(RefreshToken);
+ 
+         Ok(InMemoryCredentials(Self {
+             user,
+-            refresh_token,
++            refresh_token: None,
+             access_token,
+             claims,
+         }))
+@@ -396,17 +397,19 @@ pub struct User {
+ /// Every time it's used, you should first check if it's expired, and refresh it if so.
+ #[derive(Clone, serde::Deserialize, serde::Serialize)]
+ pub struct AccessToken {
+-    token: String,
++    token: Jwt,
+     expires_at: i64,
+ }
+ 
++static_assertions::assert_not_impl_any!(AccessToken: std::fmt::Display);
++
+ impl AccessToken {
+     pub fn jwt(&self) -> Jwt {
+-        Jwt(self.token.clone())
++        self.token.clone()
+     }
+ 
+     pub fn as_str(&self) -> &str {
+-        &self.token
++        self.token.as_str()
+     }
+ 
+     pub fn is_expired(&self) -> bool {
+@@ -427,7 +430,7 @@ impl AccessToken {
+     pub(crate) fn try_from_unverified_jwt(jwt: Jwt) -> Result<Self, JwtDecodeError> {
+         let claims = RerunCloudClaims::try_from_unverified_jwt(&jwt)?;
+         Ok(Self {
+-            token: jwt.0,
++            token: jwt,
+             expires_at: claims.exp,
+         })
+     }
+@@ -442,12 +445,34 @@ impl std::fmt::Debug for AccessToken {
+     }
+ }
+ 
+-#[derive(serde::Deserialize, serde::Serialize)]
++/// A token that the auth provider exchanges for a new access token.
++///
++/// It is opaque: only the auth provider knows how to read it.
++/// `Debug` does not show the token.
++#[derive(Clone, serde::Deserialize, serde::Serialize)]
+ #[serde(transparent)]
+-pub(crate) struct RefreshToken(String);
++pub struct RefreshToken(String);
++
++static_assertions::assert_not_impl_any!(RefreshToken: std::fmt::Display);
+ 
+ impl std::fmt::Debug for RefreshToken {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+         f.debug_tuple("RefreshToken").field(&"…").finish()
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::AccessToken;
++
++    #[test]
++    fn access_token_is_validated_when_loaded() -> Result<(), serde_json::Error> {
++        let json = r#"{"token":"eyJhbGciOiJIUzI1NiJ9.e30.sig","expires_at":1}"#;
++        let token: AccessToken = serde_json::from_str(json)?;
++        assert_eq!(serde_json::to_string(&token)?, json);
++
++        let header_without_alg = r#"{"token":"e30.e30.sig","expires_at":1}"#;
++        assert!(serde_json::from_str::<AccessToken>(header_without_alg).is_err());
++        Ok(())
++    }
++}
+```
+
+**File**: `crates/utils/re_auth/src/provider.rs` (modified, +10/-5)
+```diff
+@@ -45,12 +45,17 @@ struct RerunCloudProvider {
+     org_id: crate::oauth::OrganizationId,
+ }
+ 
++/// The HS256 key that signs and verifies tokens.
++///
++/// `Debug` does not show the key: use [`Self::as_bytes`] for the bytes.
+ #[derive(Clone, PartialEq, Eq)]
+ pub struct SecretKey(Vec<u8>);
+ 
++static_assertions::assert_not_impl_any!(SecretKey: std::fmt::Display);
++
+ impl SecretKey {
+     #[inline]
+-    pub fn reveal(&self) -> &[u8] {
++    pub fn as_bytes(&self) -> &[u8] {
+         &self.0
+     }
+ 
+@@ -81,7 +86,7 @@ impl SecretKey {
+ 
+ impl std::fmt::Debug for SecretKey {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+-        f.write_str("********")
++        f.debug_tuple("SecretKey").field(&"…").finish()
+     }
+ }
+ 
+@@ -230,7 +235,7 @@ impl RedapProvider {
+         let token = encode(
+             &Header::default(),
+             &claims,
+-            &EncodingKey::from_secret(self.secret_key.reveal()),
++            &EncodingKey::from_secret(self.secret_key.as_bytes()),
+         )?;
+ 
+         Ok(Jwt(token))
+@@ -258,15 +263,15 @@ impl RedapProvider {
+             let validation = options.for_provider(KeyProvider::RerunCloud);
+             (key, validation)
+         } else {
+-            let key = DecodingKey::from_secret(self.secret_key.reveal());
++            let key = DecodingKey::from_secret(self.secret_key.as_bytes());
+             let validation = options.for_provider(KeyProvider::Redap);
+             (key, validation)
+         };
+ 
+         // relint: allow(non_additive_feature): secret-key fallback when oauth is disabled
+         #[cfg(not(feature = "oauth"))]
+         let (key, validation) = {
+-            let key = DecodingKey::from_secret(self.secret_key.reveal());
++            let key = DecodingKey::from_secret(self.secret_key.as_bytes());
+             let validation = options.for_provider(KeyProvider::Redap);
+             (key, validation)
+         };
+```
+
+**File**: `crates/utils/re_auth/src/service/client.rs` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ where
+                         match format!("{TOKEN_PREFIX}{token}")
+                             .parse::<http::HeaderValue>()
+                             .map_err(|err: InvalidHeaderValue| {
+-                                re_log::debug!("malformed token '{token}': {err}");
++                                re_log::debug!("malformed token: {err}");
+                                 err
+                             }) {
+                             Ok(token) => {
+```
+
+**File**: `crates/utils/re_auth/src/token.rs` (modified, +34/-1)
+```diff
+@@ -82,7 +82,12 @@ impl HostPattern {
+ }
+ 
+ /// A JWT that is used to authenticate the client.
+-#[derive(Debug, Clone, PartialEq, Eq, Hash, re_byte_size::SizeBytes)]
++///
++/// `Debug` does not show the token: use [`Jwt::as_str`] or `Display` for the text.
++///
++/// Serialized as the token text.
++#[derive(Clone, PartialEq, Eq, Hash, re_byte_size::SizeBytes, serde::Serialize)]
++#[serde(transparent)]
+ #[repr(transparent)]
+ pub struct Jwt(pub(crate) String);
+ 
+@@ -152,6 +157,19 @@ impl TryFrom<String> for Jwt {
+     }
+ }
+ 
++impl<'de> serde::Deserialize<'de> for Jwt {
++    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++        let token: String = serde::Deserialize::deserialize(deserializer)?;
++        Self::try_from(token).map_err(serde::de::Error::custom)
++    }
++}
++
++impl std::fmt::Debug for Jwt {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.debug_tuple("Jwt").field(&"…").finish()
++    }
++}
++
+ impl std::fmt::Display for Jwt {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+         write!(f, "{}", self.0)
+@@ -344,6 +362,21 @@ mod tests {
+         Jwt(format!("e30.{payload}.sig"))
      }
  
 +    #[test]
-+    fn test_stream_duration_with_one_present_sample() {
-+        let mut last = sample(5, true);
-+        if let Some(meta) = last.sample_mut() {
-+            meta.duration = None;
-+        }
-+        let samples: StableIndexDeque<_> = [unloaded(0), last].into_iter().collect();
-+        let video = VideoDataDescription {
-+            codec: VideoCodec::H264,
-+            encoding_details: None,
-+            timescale: Some(Timescale::new(30)),
-+            delivery_method: VideoDeliveryMethod::new_stream(),
-+            keyframe_indices: vec![1],
-+            samples_statistics: SamplesStatistics::new(&samples),
-+            samples,
-+            mp4_tracks: Default::default(),
-+        };
-+
-+        assert_eq!(video.duration(), Some(std::time::Duration::ZERO));
++    fn test_jwt_debug_hides_the_token() {
++        let jwt = jwt_with_claims("{}");
++        assert_eq!(format!("{jwt:?}"), r#"Jwt("…")"#);
 +    }
 +
-     #[test]
-     fn test_gop_sizes_empty() {
-         let samples = StableIndexDeque::new();
-```
-
-**File**: `crates/viewer_support/re_viewer_context/src/cache/video_stream_cache/mod.rs` (modified, +5/-8)
-```diff
-@@ -280,9 +280,6 @@ impl VideoStreamCache {
-                 occupied_entry.into_mut()
-             }
-             entry => {
--                // Reloading an existing entry on a codec change keeps the same key.
--                let is_new_entry = matches!(entry, std::collections::hash_map::Entry::Vacant(_));
--
-                 let (video_descr, known_chunk_ranges) = load_video_data_from_chunks(
-                     store,
-                     entity_path,
-@@ -297,11 +294,11 @@ impl VideoStreamCache {
-                     decode_settings,
-                 );
- 
--                if is_new_entry {
--                    self.keys_per_entity
--                        .entry(key.entity_path)
--                        .or_default()
--                        .push(key);
-+                // The key is already listed if the entry is reloaded on a codec change, or was
-+                // dropped by a store event and not yet purged.
-+                let keys = self.keys_per_entity.entry(key.entity_path).or_default();
-+                if !keys.contains(&key) {
-+                    keys.push(key);
-                 }
- 
-                 entry
-```
-
-**File**: `crates/viewer_support/re_viewer_context/src/cache/video_stream_cache/tests.rs` (modified, +84/-0)
-```diff
-@@ -454,6 +454,90 @@ fn video_stream_cache_from_chunk_per_frame_with_gc() {
-     assert_eq!(data_descr.keyframe_indices.first(), Some(&10));
- }
- 
-+/// A store event that drops the cache entry must not list the rebuilt entry's key twice:
-+/// every later event would be handled once per listing.
-+#[test]
-+fn video_stream_cache_rebuilt_entry_handles_each_event_once() {
-+    let mut cache = VideoStreamCache::default();
-+    let enable_viewer_indexes = true;
-+    let mut store = re_entity_db::EntityDb::with_store_config(
-+        StoreId::random(re_log_types::StoreKind::Recording, "test_app"),
-+        enable_viewer_indexes,
-+        re_chunk_store::ChunkStoreConfig::COMPACTION_DISABLED,
-+    );
-+    let timeline = Timeline::new_sequence("frame");
-+    let frame_chunk = |i: usize, frame_bytes: &[u8]| {
-+        Arc::new(
-+            ChunkBuilder::new(ChunkId::new(), "vid".into())
-+                .with_archetype(
-+                    RowId::new(),
-+                    TimePoint::from_iter([(timeline, i as i64)]),
-+                    &VideoStream::new(VideoCodec::H264).with_sample(frame_bytes),
-+                )
-+                .build()
-+                .unwrap(),
-+        )
-+    };
-+
-+    let frames: Vec<_> = iter_h264_frames(RAW_H264_DATA).collect();
-+    let (last_frame, frames) = frames.split_last().unwrap();
-+    for (i, frame_bytes) in frames.iter().enumerate() {
-+        store.add_chunk(&frame_chunk(i, frame_bytes)).unwrap();
++    #[test]
++    fn test_jwt_is_serialized_as_its_text() {
++        let jwt = jwt_with_claims("{}");
++        assert_eq!(
++            serde_json::to_string(&jwt).ok().as_deref(),
++            Some(r#""e30.e30.sig""#)
++        );
 +    }
 +
-+    let video_entry = |cache: &mut VideoStreamCache, store: &re_entity_db::EntityDb| {
-+        cache
-+            .video_entry(
-+                store,
-+                &"vid".into(),
-+                *timeline.name(),
-+                DecodeSettings::default(),
-+                ChunkTrackingMode::Report,
-+            )
-+            .unwrap()
-+    };
-+    video_entry(&mut cache, &store);
-+
-+    // Samples can't be removed from the middle of a stream, so this deletion drops the entry.
-+    let middle_chunk = {
-+        let storage_engine = store.storage_engine();
-+        storage_engine
-+            .store()
-+            .iter_physical_chunks()
-+            .nth(frames.len() / 2)
-+            .unwrap()
-+            .clone()
-+    };
-+    cache.on_store_events(
-+        &[&ChunkStoreEvent {
-+            store_id: store.store_id().clone(),
-+            store_generation: store.generation(),
-+            event_id: 0, // Wrong but don't care.
-+            diff: ChunkStoreDiff::deletion(
-+                middle_chunk,
-+                re_chunk_store::ChunkDeletionReason::GarbageCollection,
-+            ),
-+        }],
-+        &store,
-+    );
-+    video_entry(&mut cache, &store);
-+
-+    let keys_listed: Vec<_> = cache.keys_per_entity.values().map(Vec::len).collect();
-+    assert_eq!(
-+        keys_listed,
-+        [1],
-+        "each event would reach the rebuilt entry once per listing"
-+    );
-+
-+    let events = store
-+        .add_chunk(&frame_chunk(frames.len(), last_frame))
-+        .unwrap();
-+    cache.on_store_events(&events.iter().collect::<Vec<_>>(), &store);
-+
-+    let video_stream_lock = video_entry(&mut cache, &store);
-+    validate_stream_from_test_data(&video_stream_lock.read(), NUM_FRAMES);
-+}
-+
- /// A single statically-logged encoded image should produce a valid one-sample
- /// video description.
- #[test]
-```
-
----
-
-### Incident Patch 3: `c6a1afe8` (2026-12-16)
-**Commit Message**: Build the video stream cache faster
-
-### Why
-Building a video stream cache entry was O(chunks × samples): every chunk
-renumbered all the still-unloaded samples after it.
-
-### What
-`update_frame_numbers` stops at the first unloaded sample after the
-changed range, since counting restarts there.
-A late chunk that changes the sample count still renumbers to the end,
-because it shifts every later sample.
-
-For a 30-minute, 54,000-sample stream with one chunk per GOP:
-
-| | `main` | this PR |
-|---|---|---|
-| Build cache entry | 100.8 ms | 70.0 ms (−30%) |
-
-The benchmark behind these numbers is not included, to keep the diff
-small.
-
-### Testing
-* New `cache_out_of_order_chunk_keeps_frame_numbers_consistent`, which
-compares frame numbers against a full renumber; it fails without the
-renumber-to-end path.
-* Existing `re_viewer_context` tests.
-
-### Compatibility
-No data or API change.
-
-### Agent
-
-🛂 Created with the `create-pr` skill
-
-Source-Ref: 0b702c4e0d3eb6470df1ea36aaacf8738d741b5f
-
-**File**: `crates/viewer_support/re_viewer_context/src/cache/video_stream_cache/mod.rs` (modified, +11/-4)
-```diff
-@@ -1370,6 +1370,10 @@ fn update_frame_numbers(
-             }
-             SampleMetadataState::Clear { .. } => {}
-             SampleMetadataState::Unloaded { .. } => {
-+                if changed_end <= idx {
-+                    // Counting restarts at the index, so no later number changes.
-+                    break;
-+                }
-                 next_frame_nr = (idx + 1) as re_video::FrameNumber;
-             }
-         }
-@@ -2269,10 +2273,13 @@ fn handle_out_of_order_chunk(
-         video_descr.keyframe_indices.extend(shifted);
+     fn domain(host: &str) -> url::Host {
+         url::Host::Domain(host.to_owned())
      }
- 
--    update_frame_numbers(
--        SampleIndexSpan::from_start_len(*sample_range.start(), new_count),
--        &mut video_descr.samples,
--    );
-+    // A size change shifts every later sample, so their frame numbers change too.
-+    let renumbered = if size_delta == 0 {
-+        SampleIndexSpan::from_start_len(*sample_range.start(), new_count)
-+    } else {
-+        SampleIndexSpan::from_start_end(*sample_range.start(), video_descr.samples.next_index())
-+    };
-+    update_frame_numbers(renumbered, &mut video_descr.samples);
- 
-     update_sample_durations(
-         SampleIndexSpan::from_start_len(*sample_range.start(), new_count),
-```
-
-**File**: `crates/viewer_support/re_viewer_context/src/cache/video_stream_cache/test_player/video_stream.rs` (modified, +50/-0)
-```diff
-@@ -484,6 +484,56 @@ fn cache_with_out_of_order_chunk_arrival() {
-     player.expect_decoded_samples(0..40);
- }
- 
-+/// After a late chunk is merged in, frame numbers count up across present samples and restart at
-+/// the index after an unloaded one, as a full renumbering would give.
-+#[test]
-+fn cache_out_of_order_chunk_keeps_frame_numbers_consistent() {
-+    let mut cache = VideoStreamCache::default();
-+    let mut store = EntityDb::new(StoreId::recording("test", "test"));
-+
-+    let codec = Arc::new(codec_chunk());
-+    let loaded_before = Arc::new(video_chunk(1.0, 1.0, 1, 4));
-+    let unloaded = Arc::new(video_chunk(10.0, 1.0, 1, 4));
-+    let loaded_after = Arc::new(video_chunk(20.0, 1.0, 1, 4));
-+    load_into_rrd_manifest(
-+        &mut store,
-+        &[
-+            codec.clone(),
-+            loaded_before.clone(),
-+            unloaded,
-+            loaded_after.clone(),
-+        ],
-+    );
-+
-+    load_chunks(&mut store, &mut cache, &[codec, loaded_before]);
-+    let video_stream = playable_stream(&mut cache, &store);
-+    load_chunks(&mut store, &mut cache, &[loaded_after]);
-+
-+    // Unknown to the manifest, and interleaved with the first loaded chunk, so the merge grows
-+    // the stream and shifts every later sample.
-+    let late = Arc::new(video_chunk(0.5, 1.0, 2, 1));
-+    load_chunks(&mut store, &mut cache, &[late]);
-+
-+    let stream = video_stream.read();
-+    let samples = &stream.video_descr().samples;
-+    assert!(
-+        samples.iter().any(|s| s.is_unloaded()),
-+        "a chunk must stay unloaded"
-+    );
-+    let mut expected = None;
-+    for (idx, sample) in samples.iter_indexed() {
-+        match sample {
-+            re_video::SampleMetadataState::Present(sample) => {
-+                let frame_nr = expected.unwrap_or(idx as re_video::FrameNumber);
-+                assert_eq!(sample.frame_nr, frame_nr, "frame number of sample {idx}");
-+                expected = Some(frame_nr + 1);
-+            }
-+            re_video::SampleMetadataState::Clear { .. } => {}
-+            re_video::SampleMetadataState::Unloaded { .. } => expected = None,
-+        }
-+    }
-+}
-+
- /// Out-of-order chunk arrival followed by compaction, where a
- /// `ChunkSampleRange` has less samples than the amount of samples it spans.
- #[test]
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #13087** (closed): [experiment refactoring] mcap reader: read chunks once even if several encodings in MCAP (@AnastasiaTamazlykar)
+- **PR #13086** (closed): Release 0.47.0 (@alanpq)
 - **PR #13085** (closed): fix(sdk): validate time columns and expose 3D view backgrounds (@chosen-141)
 - **PR #13082** (2026-12-15): Disable the container kind that would merge a container into its parent (@shanmukhram)
 - **PR #13080** (2026-12-14): Only run Rust lints in contrib CI (@MichaelGrupp)
 - **PR #13079** (2026-12-14): remove unused common::v1alpha1::RerunChunk (@AnastasiaTamazlykar)
-- **PR #13078** (2026-12-14): Document that Safari only plays AV1 with a hardware decoder (@shanmukhram)
 
 ---
 
@@ -2175,43 +2833,32 @@ Source-Ref: 0b702c4e0d3eb6470df1ea36aaacf8738d741b5f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flaky `test_sink_dependent_batcher_config`
+## X. Reduce memory spikes when scrubbing images in the web viewer
 
 **RULE**:
-When implementing operations in `crates/top/re_sdk/src/recording_stream.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.cargo/config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbf59f4a`: flaky `test_sink_dependent_batcher_config`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9af703de`: Reduce memory spikes when scrubbing images in the web viewer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/top/re_sdk/src/recording_stream.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/config.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Clears the batcher environment variables, and serializes the tests that use them.
-    ///
-    /// The environment is shared by all test threads, so hold the guard for the whole test.
-    fn lock_and_clear_environment() -> parking_lot::MutexGuard<'static, ()> {
-        static ENV_LOCK: Mutex<()> = Mutex::new(());
-        let guard = ENV_LOCK.lock();
-
-
-        guard
-        let _env_lock = lock_and_clear_environment();
-        let _env_lock = lock_and_clear_environment();
+# CI overrides these flags with RUSTFLAGS. Also check scripts/ci/rust_checks.py
+# and the Buildkite jobs web_tests.ts and rust_lints.ts when changing them.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    fn clear_environment() {
-        clear_environment();
-        clear_environment();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbf59f4a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9af703de` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

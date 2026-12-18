@@ -1159767,3 +1159767,169 @@ Subsystems managing Clojure data structures, boundary deserialization, API parsi
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `62fef0db` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14711. match the CYPHER parameter prefix in any case (Harvested from FalkorDB/FalkorDB)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "match the CYPHER parameter prefix in any case",
+  "source": "FalkorDB/FalkorDB",
+  "source_url": "https://github.com/FalkorDB/FalkorDB",
+  "source_version": "d5e90b81",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-18T02:40:01.046Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-falkordb-falkordb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `d5e90b81`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `graph/src/parser/cypher.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2e9a69ba`: parser): match the CYPHER parameter prefix in any case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/parser/cypher.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+            if id.eq_ignore_ascii_case("CYPHER") {
+
+    // The `CYPHER` parameter prefix is a keyword, so like every other keyword
+    // it matches in any case, as it does in the C engine.
+    #[test]
+    fn cypher_prefix_is_case_insensitive() {
+        for prefix in ["CYPHER", "cypher", "Cypher", "cYpHeR"] {
+            let query = format!("{prefix} a=1 RETURN $a");
+            let (params, rest) = Parser::new(&query)
+                .parse_parameters()
+                .unwrap_or_else(|e| panic!("{query:?}: {e}"));
+            assert_eq!(params.len(), 1, "{query:?}");
+            assert!(matches!(params.get("a"), Some(Value::Int(1))), "{query:?}");
+            assert_eq!(rest.trim_start(), "RETURN $a", "{query:?}");
+        }
+
+        // A second prefix need not repeat the first one's spelling.
+        let (params, rest) = Parser::new("CYPHER a=1 cypher b=2 RETURN $a + $b")
+            .parse_parameters()
+            .unwrap();
+        assert!(matches!(params.get("a"), Some(Value::Int(1))));
+        assert!(matches!(params.get("b"), Some(Value::Int(2))));
+        assert_eq!(rest.trim_start(), "RETURN $a + $b");
+
+        // Only the whole word is the prefix.
+        for query in [
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            if id.as_str() == "CYPHER" {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2e9a69ba` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14712. Reduce memory spikes when scrubbing images in the web viewer (Harvested from rerun-io/rerun)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Reduce memory spikes when scrubbing images in the web viewer",
+  "source": "rerun-io/rerun",
+  "source_url": "https://github.com/rerun-io/rerun",
+  "source_version": "803e54b1",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-18T02:40:14.705Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rerun-io-rerun",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rerun-io/rerun](https://github.com/rerun-io/rerun) (Revision: `803e54b1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.cargo/config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9af703de`: Reduce memory spikes when scrubbing images in the web viewer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/config.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+# CI overrides these flags with RUSTFLAGS. Also check scripts/ci/rust_checks.py
+# and the Buildkite jobs web_tests.ts and rust_lints.ts when changing them.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9af703de` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T02:20:57.799Z",
+  "last_updated": "2026-12-18T02:40:15.507Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4476,14 +4476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-falkordb-falkordb",
-      "content_hash": "140517dd07ad2e47a58078216a206642fcd16e38b454385a799966666c423a45",
-      "verified_at": "2026-12-16T10:58:43.390Z",
+      "content_hash": "329913249ccf26df5d8bf35fa414cdb608f56d26edbacab5ce56e82914e43710",
+      "verified_at": "2026-12-18T02:40:01.843Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:58:43.391Z"
+      "last_updated": "2026-12-18T02:40:01.843Z"
     },
     "feathersjs/feathers": {
       "repository": "feathersjs/feathers",
@@ -20721,14 +20721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-      "content_hash": "6794f59463c9e625c0cb34a5a51139e9dae92521b87f7cebc1c7199762469a58",
-      "verified_at": "2026-12-09T20:04:04.926Z",
+      "content_hash": "2b4815f8d461ea6216e0216ebb6d27f55106671b009178be1e988a9040eea752",
+      "verified_at": "2026-12-18T02:39:58.851Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:04:04.926Z"
+      "last_updated": "2026-12-18T02:39:58.851Z"
     },
     "spree/spree": {
       "repository": "spree/spree",
@@ -21936,14 +21936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "baeba7dfe443ab1b18b0388fadf570d95a5959f51e6b0f8a581ef29f6e23912b",
-      "verified_at": "2026-12-16T21:01:14.168Z",
+      "content_hash": "21d3dd220ccb876b877da820c32ad7d6c79ff69d90c69c8985bd7177f83e3b4d",
+      "verified_at": "2026-12-18T02:40:15.506Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:01:14.168Z"
+      "last_updated": "2026-12-18T02:40:15.506Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",

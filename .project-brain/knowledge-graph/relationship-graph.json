@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T00:00:02.291Z",
+  "updated_at": "2026-12-18T02:40:47.330Z",
   "statistics": {
-    "total_nodes": 1062,
+    "total_nodes": 1063,
     "total_edges": 379,
     "domain_distribution": {
       "D": 520,
       "M": 1,
-      "H": 281,
+      "H": 282,
       "J": 33,
       "K": 91,
       "L": 29,
@@ -23671,6 +23671,28 @@
       ],
       "created_at": "2026-12-18T00:00:02.290Z",
       "updated_at": "2026-12-18T00:00:02.290Z"
+    },
+    "DOM-H-F72558DF": {
+      "id": "DOM-H-F72558DF",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "parser): match the CYPHER parameter prefix in any case",
+      "summary": "Prevents defects observed in production commit `2e9a69ba`: parser): match the CYPHER parameter prefix in any case. Unvalidated execution pat -> When implementing operations in `graph/src/parser/cypher.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, a",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://falkordb-falkordb/falkordb-falkordb-learnings.md",
+        "source_version": "d5e90b81",
+        "observed_at": "2026-12-18T02:40:00.249Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (falkordb-falkordb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-18T02:40:47.330Z",
+      "updated_at": "2026-12-18T02:40:47.330Z"
     }
   },
   "edges": [

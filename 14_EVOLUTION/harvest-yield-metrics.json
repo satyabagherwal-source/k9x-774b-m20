@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T02:20:57.795Z",
-  "total_cycles_completed": 18728,
-  "total_learnings_persisted": 18728,
-  "total_rules_promoted": 15918,
+  "last_updated": "2026-12-18T02:40:15.504Z",
+  "total_cycles_completed": 18731,
+  "total_learnings_persisted": 18731,
+  "total_rules_promoted": 15920,
   "history": [
-    {
-      "timestamp": "2026-12-17T10:27:49.749Z",
-      "repository": "ouch-org/ouch",
-      "learningId": "learn-github-ouch-org-ouch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T10:27:51.028Z",
-      "repository": "n4ze3m/tiny-voca",
-      "learningId": "learn-huggingface-n4ze3m-tiny-voca",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T10:48:02.139Z",
-      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T10:48:08.107Z",
       "repository": "lysine-dev/okio",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T02:20:57.795Z",
       "repository": "datalevin/datalevin",
       "learningId": "learn-github-datalevin-datalevin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:39:58.842Z",
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:40:01.841Z",
+      "repository": "FalkorDB/FalkorDB",
+      "learningId": "learn-github-falkordb-falkordb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:40:15.504Z",
+      "repository": "rerun-io/rerun",
+      "learningId": "learn-github-rerun-io-rerun",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -19910,3 +19910,7 @@
 | `CYCLE-20261218-KAI0` | `2026-12-18T02:06:22.248Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14709` | Yes (`83bd8b76...`) |
 | `CYCLE-20261218-2QMF` | `2026-12-18T02:20:42.951Z` | `ai-sage/GigaAM-v4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | Yes (`eaa5039b...`) |
 | `CYCLE-20261218-322E` | `2026-12-18T02:20:57.782Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14710` | Yes (`79b85d0e...`) |
+| `CYCLE-20261218-RII6` | `2026-12-18T02:39:58.830Z` | `XingChen-AGI/Xing4.1-Preview-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md` | Yes (`2b4815f8...`) |
+| `CYCLE-20261218-RKTI` | `2026-12-18T02:40:01.830Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14711` | Yes (`32991324...`) |
+| `CYCLE-20261218-RVD0` | `2026-12-18T02:40:15.492Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14712` | Yes (`21d3dd22...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T02:40:47.335Z` | `falkordb-falkordb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-F72558DF` [Domain H] | Yes (`0b6942e3...`) |
