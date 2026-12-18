@@ -14345,8 +14345,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata",
     "sourceVersion": "hf-sc117-qwen4-35b-a3b-abliterated-strata",
     "license": "Open-Source",
-    "contentHash": "edd6763a2353cc92c27520bfc9baaef068dbdd1356e6ea02628040299f6a70ce",
-    "lastHarvestedAt": "2026-12-07T07:50:32.233Z",
+    "contentHash": "cb63f908bfec0b47df032a41934faebd5303f77a726bee4225bd1c24061a30d4",
+    "lastHarvestedAt": "2026-12-18T12:11:46.451Z",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata"
   },
   "hf-dealignai-qwen4-35b-a3b-uncensored-gguf": {

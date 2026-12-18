@@ -20029,3 +20029,4 @@
 | `CYCLE-20261218-NRGQ` | `2026-12-18T11:28:56.522Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14791` | Yes (`15552d9b...`) |
 | `CYCLE-20261218-F2MN` | `2026-12-18T11:50:10.703Z` | `SC117/Qwen4-35B-A3B-abliterated-UD-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md` | Yes (`b27a89c8...`) |
 | `CYCLE-20261218-FBUU` | `2026-12-18T11:50:22.662Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14792` | Yes (`2d96b219...`) |
+| `CYCLE-20261218-6UFH` | `2026-12-18T12:11:46.445Z` | `SC117/Qwen4-35B-A3B-abliterated-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md` | Yes (`cb63f908...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T11:50:35.073Z",
+  "last_updated": "2026-12-18T12:12:03.249Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T11:29:04.345Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-18T06:33:06.883Z",
+      "processed_at": "2026-12-18T12:12:01.275Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-17T13:34:28.552Z",
+      "processed_at": "2026-12-18T12:11:59.062Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4528,8 +4528,8 @@
       "staged_for_review": 1
     },
     "hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md": {
-      "processed_at": "2026-12-07T07:51:31.460Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-18T12:11:58.044Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "rehypejs-rehype-learnings.md": {
@@ -5043,7 +5043,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11850,
+  "total_dossiers_evaluated": 11853,
   "total_canonical_promoted": 1062,
-  "total_staged_for_review": 8771
+  "total_staged_for_review": 8773
 }

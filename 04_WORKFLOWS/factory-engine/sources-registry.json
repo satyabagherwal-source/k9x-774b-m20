@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T11:50:26.967Z",
-    "lastVerified": "2026-12-18T11:50:26.967Z",
+    "lastChecked": "2026-12-18T12:11:57.768Z",
+    "lastVerified": "2026-12-18T12:11:57.768Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T10:37:47.500Z",
-    "lastVerified": "2026-12-18T10:37:47.500Z",
+    "lastChecked": "2026-12-18T12:11:57.755Z",
+    "lastVerified": "2026-12-18T12:11:57.755Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2185,12 +2185,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tailscale-tailscale": {
-    "name": "tailscale/tailscale",
+    "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T04:42:37.743Z",
-    "lastVerified": "2026-12-18T04:42:37.743Z",
+    "lastChecked": "2026-12-18T12:11:52.800Z",
+    "lastVerified": "2026-12-18T12:11:52.800Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
@@ -2199,7 +2199,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4c8d345d"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -2856,9 +2857,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-17T05:11:16.811Z",
+    "lastChecked": "2026-12-18T12:11:55.214Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-17T05:11:16.811Z"
+    "lastVerified": "2026-12-18T12:11:55.214Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -3921,9 +3922,9 @@
   "pimalaya-himalaya": {
     "name": "himalaya",
     "officialUrl": "https://github.com/pimalaya/himalaya",
-    "lastChecked": "2026-12-16T21:50:18.221Z",
+    "lastChecked": "2026-12-18T12:11:42.695Z",
     "revisionIdentifier": "4a408ddc",
-    "lastVerified": "2026-12-16T21:50:18.221Z"
+    "lastVerified": "2026-12-18T12:11:42.695Z"
   },
   "hf-comfy-org-minimax-h3": {
     "name": "Comfy-Org/MiniMax-H3",
@@ -5541,9 +5542,9 @@
   "aquasecurity-tfsec": {
     "name": "tfsec",
     "officialUrl": "https://github.com/aquasecurity/tfsec",
-    "lastChecked": "2026-12-17T07:34:22.480Z",
+    "lastChecked": "2026-12-18T12:11:50.206Z",
     "revisionIdentifier": "b692c20b",
-    "lastVerified": "2026-12-17T07:34:22.480Z"
+    "lastVerified": "2026-12-18T12:11:50.206Z"
   },
   "rqlite-rqlite": {
     "name": "rqlite",
@@ -10011,9 +10012,9 @@
   "rickclephas-kmp-nativecoroutines": {
     "name": "KMP-NativeCoroutines",
     "officialUrl": "https://github.com/rickclephas/KMP-NativeCoroutines",
-    "lastChecked": "2026-12-15T03:24:29.280Z",
+    "lastChecked": "2026-12-18T12:11:48.136Z",
     "revisionIdentifier": "fb166e0b",
-    "lastVerified": "2026-12-15T03:24:29.280Z"
+    "lastVerified": "2026-12-18T12:11:48.136Z"
   },
   "samvelik-sitemap-checker": {
     "name": "sitemap-checker",
@@ -16350,6 +16351,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
     "contentHash": "b27a89c87c44a5d5ea99145a400c73547374eaef495fa2ab83f7412a66100deb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sc117-qwen4-35b-a3b-abliterated-strata": {
+    "name": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "officialUrl": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T12:11:45.301Z",
+    "lastVerified": "2026-12-18T12:11:45.301Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
+    "contentHash": "cb63f908bfec0b47df032a41934faebd5303f77a726bee4225bd1c24061a30d4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

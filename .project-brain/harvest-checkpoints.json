@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T11:50:22.684Z",
+  "last_updated": "2026-12-18T12:11:46.473Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -21711,14 +21711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
-      "content_hash": "edd6763a2353cc92c27520bfc9baaef068dbdd1356e6ea02628040299f6a70ce",
-      "verified_at": "2026-12-07T07:50:32.244Z",
+      "content_hash": "cb63f908bfec0b47df032a41934faebd5303f77a726bee4225bd1c24061a30d4",
+      "verified_at": "2026-12-18T12:11:46.472Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T07:50:32.244Z"
+      "last_updated": "2026-12-18T12:11:46.472Z"
     },
     "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF": {
       "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",

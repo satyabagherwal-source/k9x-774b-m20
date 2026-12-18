@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata",
   "source_version": "hf-sc117-qwen4-35b-a3b-abliterated-strata",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T07:50:32.630Z",
+  "timestamp": "2026-12-18T12:11:46.976Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [SC117/Qwen4-35B-A3B-abliterated-Strata](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata) (Revision: `hf-sc117-q`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T07:50:32.630Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T12:11:46.976Z`  
 > **Learning ID**: `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:50:31.208Z  
+> **Harvest Timestamp**: 2026-12-18T12:11:45.301Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 165048 downloads | 229 likes
+- **Stars / Engagement**: 965301 downloads | 821 likes
 
 ---
 

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-5SMW",
-    "timestamp": "2026-12-16T17:43:32.408Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "2b644642a9c8b7681f27b7f9b315ad6aab86fa8557ece27c15f5231840f6d398",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-5UUA",
     "timestamp": "2026-12-16T17:43:35.266Z",
     "repository": "dragonflydb/dragonfly",
@@ -7492,6 +7477,21 @@
     "contentHash": "2d96b2196e6acec071082d8d0bf3e7a5f5b9803e782600a55554e3d8039e4811",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-6UFH",
+    "timestamp": "2026-12-18T12:11:46.445Z",
+    "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
+    "contentHash": "cb63f908bfec0b47df032a41934faebd5303f77a726bee4225bd1c24061a30d4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

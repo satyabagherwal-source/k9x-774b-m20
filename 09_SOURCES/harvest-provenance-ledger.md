@@ -20062,3 +20062,4 @@ Every entry in this ledger must capture:
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `2b2f52a1` | Multi-dimensional audit evidence | 2026-12-18T11:28:56.528Z |
 | `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf` | `https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-18T11:50:10.710Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `f1c99826` | Multi-dimensional audit evidence | 2026-12-18T11:50:22.671Z |
+| `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata` | `https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-18T12:11:46.451Z |
