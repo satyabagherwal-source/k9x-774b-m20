@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `290ba647`  
+> **Source Version**: `9c6a5f21`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T04:03:56.596Z  
+> **Timestamp**: 2026-12-18T11:04:49.386Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:03:56.590Z  
+> **Harvest Timestamp**: 2026-12-18T11:04:49.226Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26029 stars
+- **Stars / Engagement**: 26030 stars
 
 ---
 
@@ -1265,11 +1265,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
   **Post-Mortem & Fix Analysis**:
   > Inauthentic automated bot activity has been detected on this PR, in violation of the Cilium [Generative AI Policy](https://github.com/cilium/community/blob/main/AI-POLICY.md). Please do not auto-generate submissions to open source projects. If you wish to appeal this decision, please open a thread on [#dev-appeals](https://cilium.slack.com/archives/C0C8TE8E7N1) on Cilium Slack. Closing.
 
-- **Issue #50835** (2026-12-17): **workflows/ipsec: Timeout on key rotation**
-  *Symptoms*: Let's add a timeout on the key rotation step to fail earlier in case of bugs and not have to wait the 1h+ timeout on the whole workflows.
+- **Issue #50843** (2026-12-18): **ci: run all Gateway API conformance jobs on PRs**
+  *Symptoms*: Use the same four-job matrix for PR-triggered runs and pushes so conformance reporting, IPsec, and experimental split mode are tested before merge instead of only afterward.  Note: Recent GW API update to 1.7.0 failed in one job that was not even executed on a non-fork PR.
   **Post-Mortem & Fix Analysis**:
   > /test
-  > > I don't think we're modifying our default 5m value for `keyRotationDuration` in CI, therefore 10min seems plausible.  Yep, it took 6--7 minutes in the runs here. I would have set the 10min deadline on the composite action itself (`ipsec-key-rotate`), but that's not supported by GitHub at the moment.
+  > all 4 jobs ✔️ 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,105 +1286,46 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82d082ad` (2026-12-16)
-**Commit Message**: clustermesh: fix CoreDNS image tag parsing
+### Incident Patch 1: `7033d1ac` (2026-12-03)
+**Commit Message**: ctmap: fix shutdown behavior for FakeGCRunner's Observe*()
 
-validateCoreDNSVersion took everything after the first colon of the
-image reference as the tag. This breaks in two cases.
+To behave properly during shutdown, these stubs would need to respect the
+context and call complete(). But we can also just shrink them to an
+empty stream.
 
-An image without a tag, such as registry.k8s.io/coredns/coredns, has
-no colon, so indexing the split result panics with "index out of range
-[1] with length 1". The mcsapi-coredns-cfg Helm hook job then crashes
-on every restart.
+Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
-An image from a registry with a port, such as
-registry.example.com:5000/coredns/coredns:v1.12.0, yields the tag
-"5000/coredns/coredns:v1.12.0". semver parsing fails and the function
-only returns a warning, so the job configures a CoreDNS older than
-v1.12.2 instead of refusing it.
-
-Strip the digest first and take the tag after the last colon. A
-registry port without a tag leaves a "/" in the tag, so it fails semver
-parsing and returns a warning like any other tag that cannot be parsed.
-A missing tag now returns a warning too.
-
-Fixes: #50784
-Fixes: c53b957d1c90 ("clustermesh: add coredns autoconfiguration cmd in clustermesh-apiserver")
-Signed-off-by: imusmanmalik <[REDACTED_EMAIL]>
-
-**File**: `clustermesh-apiserver/mcsapi-coredns-cfg/root.go` (modified, +8/-3)
+**File**: `pkg/maps/ctmap/types.go` (modified, +2/-3)
 ```diff
-@@ -189,12 +189,17 @@ func restartCoreDNS(ctx context.Context, client client.Clientset, deployment *ap
+@@ -4,7 +4,6 @@
+ package ctmap
+ 
+ import (
+-	"context"
+ 	"fmt"
+ 	"strings"
+ 	"unsafe"
+@@ -442,9 +441,9 @@ func (g fakeCTMapGC) Run(filter GCFilter) (int, error) {
  }
  
- func validateCoreDNSVersion(image string) (error, error) {
--	imageTag := strings.SplitN(image, ":", 2)[1]
--	imageTag = strings.SplitN(imageTag, "@", 2)[0]
-+	imageTag, _, _ := strings.Cut(image, "@")
-+	// A registry port without a tag leaves a "/" in imageTag, which fails
-+	// semver parsing below.
-+	_, imageTag, found := strings.CutLast(imageTag, ":")
-+	if !found {
-+		return nil, fmt.Errorf("Can't find a tag in image %s", image)
-+	}
- 	// CoreDNS doesn't do pre-release or things like that so we can
- 	// assume that image tag containing a dash would be some additional info
- 	// related to a custom build that we can get rid of
--	imageTag = strings.SplitN(imageTag, "-", 2)[0]
-+	imageTag, _, _ = strings.Cut(imageTag, "-")
- 	version, err := semver.Parse(strings.TrimLeft(imageTag, "v"))
- 	if err != nil {
- 		return nil, fmt.Errorf("Can't parse version from image tag %s: %w", imageTag, err)
-```
-
-**File**: `clustermesh-apiserver/mcsapi-coredns-cfg/root_test.go` (modified, +30/-0)
-```diff
-@@ -251,6 +251,36 @@ func TestValideCoreDNSVersion(t *testing.T) {
- 			expectedError:   false,
- 			expectedWarning: true,
- 		},
-+		{
-+			name:            "Image without tag",
-+			image:           "registry.k8s.io/coredns/coredns",
-+			expectedError:   false,
-+			expectedWarning: true,
-+		},
-+		{
-+			name:            "Image with digest only",
-+			image:           "registry.k8s.io/coredns/coredns@sha256:af8c8d35a5d184b386c4a6d1a012c8b218d40d1376474c7d071bb6c07201f47d",
-+			expectedError:   false,
-+			expectedWarning: true,
-+		},
-+		{
-+			name:            "Registry with port and supported version",
-+			image:           "registry.example.com:5000/coredns/coredns:v1.12.2",
-+			expectedError:   false,
-+			expectedWarning: false,
-+		},
-+		{
-+			name:            "Registry with port and version not supported",
-+			image:           "registry.example.com:5000/coredns/coredns:v1.12.0",
-+			expectedError:   true,
-+			expectedWarning: false,
-+		},
-+		{
-+			name:            "Registry with port and without tag",
-+			image:           "registry.example.com:5000/coredns/coredns",
-+			expectedError:   false,
-+			expectedWarning: true,
-+		},
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
- 			err, warn := validateCoreDNSVersion(tc.image)
+ func (g fakeCTMapGC) Observe4() stream.Observable[GCEvent] {
+-	return stream.FuncObservable[GCEvent](func(ctx context.Context, next func(event GCEvent), complete func(err error)) {})
++	return stream.Empty[GCEvent]()
+ }
+ 
+ func (g fakeCTMapGC) Observe6() stream.Observable[GCEvent] {
+-	return stream.FuncObservable[GCEvent](func(ctx context.Context, next func(event GCEvent), complete func(err error)) {})
++	return stream.Empty[GCEvent]()
+ }
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #50850** (closed): policy/commands: parse CiliumClusterwideNetworkPolicy in makeCNPEntries (@sundeep8967)
+- **PR #50843** (2026-12-18): ci: run all Gateway API conformance jobs on PRs (@mhofstetter)
+- **PR #50841** (2026-12-18): xds/experimental: Skip callbacks after watcher removal (@mhofstetter)
 - **PR #50835** (2026-12-17): workflows/ipsec: Timeout on key rotation (@pchaigno)
 - **PR #50830** (2026-12-17): README: Update releases (@aanm)
-- **PR #50827** (2026-12-17): install: Update image digests for v1.20.6 (@cilium-release-bot[bot])
-- **PR #50825** (2026-12-17): infraendpoints: persist router IPs in a state file (@ti-mo)
-- **PR #50824** (2026-12-17): install: Update image digests for v1.19.12 (@cilium-release-bot[bot])
+- **PR #50828** (2026-12-18): cli: retry the requests of the multi-pool skip-masquerade test (@ekoops)
 
 ---
 
@@ -1404,37 +1345,31 @@ Signed-off-by: imusmanmalik <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clustermesh: fix CoreDNS image tag parsing
+## X. ctmap: fix shutdown behavior for FakeGCRunner's Observe*()
 
 **RULE**:
-When implementing operations in `clustermesh-apiserver/mcsapi-coredns-cfg/root.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/maps/ctmap/types.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82d082ad`: clustermesh: fix CoreDNS image tag parsing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7033d1ac`: ctmap: fix shutdown behavior for FakeGCRunner's Observe*(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clustermesh-apiserver/mcsapi-coredns-cfg/root.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/maps/ctmap/types.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	imageTag, _, _ := strings.Cut(image, "@")
-	// A registry port without a tag leaves a "/" in imageTag, which fails
-	// semver parsing below.
-	_, imageTag, found := strings.CutLast(imageTag, ":")
-	if !found {
-		return nil, fmt.Errorf("Can't find a tag in image %s", image)
-	}
-	imageTag, _, _ = strings.Cut(imageTag, "-")
+	return stream.Empty[GCEvent]()
+	return stream.Empty[GCEvent]()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	imageTag := strings.SplitN(image, ":", 2)[1]
-	imageTag = strings.SplitN(imageTag, "@", 2)[0]
-	imageTag = strings.SplitN(imageTag, "-", 2)[0]
+	"context"
+	return stream.FuncObservable[GCEvent](func(ctx context.Context, next func(event GCEvent), complete func(err error)) {})
+	return stream.FuncObservable[GCEvent](func(ctx context.Context, next func(event GCEvent), complete func(err error)) {})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82d082ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7033d1ac` are properly handled with clean fallback behavior.

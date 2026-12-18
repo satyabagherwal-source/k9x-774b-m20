@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "e2708e88",
+    "sourceVersion": "970ce8f3",
     "license": "Apache-2.0",
-    "contentHash": "8f7ec35d4f3f4e58513bc062c84226c4c2731a496bac655a9d594c326f10cbe8",
-    "lastHarvestedAt": "2026-12-17T04:33:32.431Z",
+    "contentHash": "2cd52cecad4425ece6f568d952407a281ed82ba74826fcce788f01cb1d74d5cd",
+    "lastHarvestedAt": "2026-12-18T11:04:52.881Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "290ba647",
+    "sourceVersion": "9c6a5f21",
     "license": "Apache-2.0",
-    "contentHash": "531265777f41d7867a2f6e4285f0051ec77d0c35414e5c62b11f2c35c153f853",
-    "lastHarvestedAt": "2026-12-18T04:03:58.787Z",
+    "contentHash": "9ef73e6796d36756a2dfbd20f22b3bdc461a849a03f166d32f1b9a0d4f6ec780",
+    "lastHarvestedAt": "2026-12-18T11:04:50.860Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -14265,8 +14265,8 @@
     "sourceUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
     "sourceVersion": "hf-sliderforthewin-looped-qwen4-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "efb49961524a2316b73aef9b6f7d41842fef7f752d6e5847be9eed08bbacb9a1",
-    "lastHarvestedAt": "2026-12-10T11:33:46.453Z",
+    "contentHash": "45c33f3ae3e4ab53514f84245e18504bc35674d6ccc5ffcd692b377071f6b808",
+    "lastHarvestedAt": "2026-12-18T11:09:01.343Z",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b"
   },
   "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf": {

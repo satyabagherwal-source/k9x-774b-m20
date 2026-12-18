@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T10:40:23.502Z",
-  "total_records": 4375,
+  "last_updated": "2026-12-18T11:09:37.117Z",
+  "total_records": 4380,
   "domains": {
     "A": {
       "total": 49,
@@ -126,7 +126,7 @@
       ]
     },
     "D": {
-      "total": 1422,
+      "total": 1425,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1549,7 +1549,10 @@
         "DOM-D-20337977",
         "domain_intelligence-research-knowledge-intelligence-hf-apple-flito-learnings-core-invariants",
         "DOM-D-EDC48575",
-        "DOM-D-FB4CEDC1"
+        "DOM-D-FB4CEDC1",
+        "domain_intelligence-research-knowledge-intelligence-crate-crate-core-invariants",
+        "DOM-D-0815D318",
+        "domain_intelligence-research-knowledge-intelligence-crate-crate-learnings-core-invariants"
       ]
     },
     "E": {
@@ -1772,7 +1775,7 @@
       ]
     },
     "G": {
-      "total": 669,
+      "total": 671,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2442,7 +2445,9 @@
         "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-core-invariants",
         "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-freenet-freenet-core-core-invariants",
-        "domain_intelligence-architecture-intelligence-freenet-freenet-core-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-freenet-freenet-core-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-core"
       ]
     },
     "H": {
@@ -10118,8 +10123,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "f94e3b70b26f7b14a51cca123c4013a3dba6062306d1614209b5f53be4485128",
-      "created_at": "2026-12-17T21:07:22.704Z"
+      "content_hash": "d897b075ad46e150bfecb7658b37e1bd7b73754aae2cfe885a18e798d2a415e1",
+      "created_at": "2026-12-18T11:04:51.519Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10136,8 +10141,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "475f86c80e81b7c633866db4d3da206f0418389998051467ab59c369ec3c87d6",
-      "created_at": "2026-12-17T21:07:28.686Z"
+      "content_hash": "d733c9016f455603364af1caf9c655665f46571d291a5a628b8eb16da1d3bbaa",
+      "created_at": "2026-12-18T11:09:35.038Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -78259,6 +78264,76 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-18T10:40:22.285Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-crate-crate-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-crate-crate-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: crate/crate Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-crate-crate-research-knowledge-intelligence-crate-crate-core-invariants.md",
+      "repository": "crate/crate",
+      "content_hash": "d2d05c1b272c7e111f38a06d2f345d695c386b2cd95326dd61c175adcc0288bf",
+      "created_at": "2026-12-18T11:04:53.601Z"
+    },
+    "domain_intelligence-architecture-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: sliderforthewin/Looped-Qwen4-35B-A3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-sliderforthewin-looped-qwen4-35b-a3b-architecture-intelligence-sliderforthewi.md",
+      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "content_hash": "d0884c731cd05aa28cf5f8ff45b5256e5c1647e83138eccef57821bd479850a1",
+      "created_at": "2026-12-18T11:09:01.949Z"
+    },
+    "DOM-D-0815D318": {
+      "record_id": "DOM-D-0815D318",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "Single-Seed Unforced Truncation Confound (BUG-LOOPEDQWEN-01)",
+      "content": "Benchmark improvements in reasoning models must isolate sequence compression from reasoning correctness via strict token budget-forcing and multi-seed replication.",
+      "content_hash": "be0404b42c7b8570a5bcb5c5e7e7d35cf25537dcf54a2e89c3b9d67cdcbc6c40",
+      "summary": "The evaluation script executed single-seed rollouts without a forced reasoning budget. Stock Qwen4 generated elaborate `<think>` traces exce -> Benchmark improvements in reasoning models must isolate sequence compression from reasoning correctness via strict token budget-forcing and ",
+      "provenance": {
+        "source_uri": "project://hf-sliderforthewin-looped-qwen4-35b-a3b/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T11:09:05.572Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sliderforthewin-looped-qwen4-35b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` lines: *\"Following community audits by @bojieli... lightweight SFT recurrence does not raise Qwen4's general accuracy ceiling over full-budget xhigh stock (our initial single-seed v1.0 +18.3 pp LCB-60 jump was single-sample variance + unforced cap truncation).\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T11:09:32.045Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-core": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-core",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-sliderforthewin-looped-qwen4-35b-a3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-architecture-intelligence-hf-s.md",
+      "repository": "hf-sliderforthewin-looped-qwen4-35b-a3b-learnings",
+      "content_hash": "51bd2321b21c4978cc5689d2c1666d4665baa0416f0be6c5553b89cc7bac03f1",
+      "created_at": "2026-12-18T11:09:33.348Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-crate-crate-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-crate-crate-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: crate-crate-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-crate-crate-learnings-research-knowledge-intelligence-crate-crate-learnings-core.md",
+      "repository": "crate-crate-learnings",
+      "content_hash": "c7b83462f142ff567981721529dfd1e99e4bcbf071580f63606cb806799681e9",
+      "created_at": "2026-12-18T11:09:37.117Z"
     }
   }
 }

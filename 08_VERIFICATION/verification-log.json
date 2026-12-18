@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-PFJR",
-    "timestamp": "2026-12-16T17:30:48.951Z",
-    "repository": "feathersjs/feathers",
-    "learningId": "learn-github-feathersjs-feathers",
-    "contentHash": "b71f505d4efa763fa60896f7696e9e82ecea713155eaffcccfb06edf7c12ce9f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-PIVU",
-    "timestamp": "2026-12-16T17:30:53.274Z",
-    "repository": "zeromicro/go-zero",
-    "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "2f64e993e3d22d830be20ea90da7bd130fcac76d4f7d7c174687cc89429bb0ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-PJQ1",
-    "timestamp": "2026-12-16T17:30:54.361Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "3f11e8dcb15801fe5c9315847a8c09058b3985dc8f252b0002fd978c31a071ab",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-5J2Z",
     "timestamp": "2026-12-16T17:43:20.027Z",
     "repository": "Diffuspace/Clover-35B-A3B-Preview",
@@ -7492,6 +7447,51 @@
     "contentHash": "abf1d6289b8996209d3dea5efcd0aa51a7258d6a00b36af0e68b8d241e7bd6c2",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-SRZC",
+    "timestamp": "2026-12-18T11:04:50.856Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "9ef73e6796d36756a2dfbd20f22b3bdc461a849a03f166d32f1b9a0d4f6ec780",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-STJH",
+    "timestamp": "2026-12-18T11:04:52.877Z",
+    "repository": "crate/crate",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "2cd52cecad4425ece6f568d952407a281ed82ba74826fcce788f01cb1d74d5cd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-Y596",
+    "timestamp": "2026-12-18T11:09:01.338Z",
+    "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+    "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
+    "contentHash": "45c33f3ae3e4ab53514f84245e18504bc35674d6ccc5ffcd692b377071f6b808",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

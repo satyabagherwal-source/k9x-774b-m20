@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T10:40:22.361Z",
+  "updated_at": "2026-12-18T11:09:32.095Z",
   "statistics": {
-    "total_nodes": 1074,
+    "total_nodes": 1075,
     "total_edges": 380,
     "domain_distribution": {
-      "D": 524,
+      "D": 525,
       "M": 1,
       "H": 284,
       "J": 33,
@@ -23936,6 +23936,28 @@
       ],
       "created_at": "2026-12-18T10:40:22.361Z",
       "updated_at": "2026-12-18T10:40:22.361Z"
+    },
+    "DOM-D-0815D318": {
+      "id": "DOM-D-0815D318",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Single-Seed Unforced Truncation Confound (BUG-LOOPEDQWEN-01)",
+      "summary": "The evaluation script executed single-seed rollouts without a forced reasoning budget. Stock Qwen4 generated elaborate `<think>` traces exce -> Benchmark improvements in reasoning models must isolate sequence compression from reasoning correctness via strict token budget-forcing and ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-sliderforthewin-looped-qwen4-35b-a3b/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T11:09:05.572Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sliderforthewin-looped-qwen4-35b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-18T11:09:32.095Z",
+      "updated_at": "2026-12-18T11:09:32.095Z"
     }
   },
   "edges": [

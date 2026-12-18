@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T10:38:50.450Z",
-    "lastVerified": "2026-12-18T10:38:50.450Z",
+    "lastChecked": "2026-12-18T11:09:05.407Z",
+    "lastVerified": "2026-12-18T11:09:05.407Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T09:42:46.725Z",
+    "lastChecked": "2026-12-18T11:04:48.711Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T09:42:46.725Z"
+    "lastVerified": "2026-12-18T11:04:48.711Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1940,12 +1940,12 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T04:03:56.590Z",
-    "lastVerified": "2026-12-18T04:03:56.590Z",
+    "lastChecked": "2026-12-18T11:04:49.226Z",
+    "lastVerified": "2026-12-18T11:04:49.226Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "531265777f41d7867a2f6e4285f0051ec77d0c35414e5c62b11f2c35c153f853",
+    "contentHash": "9ef73e6796d36756a2dfbd20f22b3bdc461a849a03f166d32f1b9a0d4f6ec780",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -2639,14 +2639,14 @@
     "officialUrl": "https://github.com/crate/crate",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-17T04:33:30.835Z",
-    "lastVerified": "2026-12-17T04:33:30.835Z",
+    "lastChecked": "2026-12-18T11:04:51.196Z",
+    "lastVerified": "2026-12-18T11:04:51.196Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-crate",
-    "contentHash": "8f7ec35d4f3f4e58513bc062c84226c4c2731a496bac655a9d594c326f10cbe8",
+    "contentHash": "2cd52cecad4425ece6f568d952407a281ed82ba74826fcce788f01cb1d74d5cd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3773,9 +3773,9 @@
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
     "officialUrl": "https://github.com/mufeedvh/code2prompt",
-    "lastChecked": "2026-12-16T21:11:43.223Z",
+    "lastChecked": "2026-12-18T11:04:33.739Z",
     "revisionIdentifier": "d762d9bb",
-    "lastVerified": "2026-12-16T21:11:43.223Z"
+    "lastVerified": "2026-12-18T11:04:33.739Z"
   },
   "hf-qwen-qwen3-0.6b": {
     "name": "Qwen/Qwen3-0.6B",
@@ -5344,8 +5344,8 @@
     "officialUrl": "https://github.com/bridgecrewio/checkov",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-17T06:56:50.691Z",
-    "lastVerified": "2026-12-17T06:56:50.691Z",
+    "lastChecked": "2026-12-18T11:04:41.306Z",
+    "lastVerified": "2026-12-18T11:04:41.306Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bridgecrewio-checkov",
@@ -9950,9 +9950,9 @@
   "obytes-react-native-template-obytes": {
     "name": "react-native-template-obytes",
     "officialUrl": "https://github.com/obytes/react-native-template-obytes",
-    "lastChecked": "2026-12-15T02:48:15.833Z",
+    "lastChecked": "2026-12-18T11:04:38.777Z",
     "revisionIdentifier": "fd9b358e",
-    "lastVerified": "2026-12-15T02:48:15.833Z"
+    "lastVerified": "2026-12-18T11:04:38.777Z"
   },
   "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb": {
     "name": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
@@ -16298,6 +16298,23 @@
     "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
     "contentHash": "1c00b6925e7bf708fbe7dee0ea6de8e929e4331286a4c18b9070f1e9138172e7",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sliderforthewin-looped-qwen4-35b-a3b": {
+    "name": "sliderforthewin/Looped-Qwen4-35B-A3B",
+    "officialUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T11:04:36.426Z",
+    "lastVerified": "2026-12-18T11:04:36.426Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
+    "contentHash": "45c33f3ae3e4ab53514f84245e18504bc35674d6ccc5ffcd692b377071f6b808",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

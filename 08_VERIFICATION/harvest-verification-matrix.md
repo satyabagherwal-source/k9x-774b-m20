@@ -20021,3 +20021,7 @@
 | `CYCLE-20261218-V7LT` | `2026-12-18T10:38:44.801Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14785, Rule 14786, Rule null` | Yes (`abf1d628...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T10:39:29.622Z` | `hf-obliteratus-qwen4-35b-a3b-obliterated` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-5B4135A8` [Domain F] | Yes (`9fd9eebf...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T10:40:22.368Z` | `caviraoss-longmemory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-53FCFEEF` [Domain H] | Yes (`3dbfc556...`) |
+| `CYCLE-20261218-SRZC` | `2026-12-18T11:04:50.856Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14787` | Yes (`9ef73e67...`) |
+| `CYCLE-20261218-STJH` | `2026-12-18T11:04:52.877Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14788` | Yes (`2cd52cec...`) |
+| `CYCLE-20261218-Y596` | `2026-12-18T11:09:01.338Z` | `sliderforthewin/Looped-Qwen4-35B-A3B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14789, Rule 14790` | Yes (`45c33f3a...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T11:09:32.099Z` | `hf-sliderforthewin-looped-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0815D318` [Domain D] | Yes (`be0404b4...`) |

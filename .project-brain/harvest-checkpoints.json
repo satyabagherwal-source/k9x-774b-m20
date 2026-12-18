@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T10:38:45.041Z",
+  "last_updated": "2026-12-18T11:09:01.352Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "8f7ec35d4f3f4e58513bc062c84226c4c2731a496bac655a9d594c326f10cbe8",
-      "verified_at": "2026-12-17T04:33:32.439Z",
+      "content_hash": "2cd52cecad4425ece6f568d952407a281ed82ba74826fcce788f01cb1d74d5cd",
+      "verified_at": "2026-12-18T11:04:52.889Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:33:32.439Z"
+      "last_updated": "2026-12-18T11:04:52.889Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "531265777f41d7867a2f6e4285f0051ec77d0c35414e5c62b11f2c35c153f853",
-      "verified_at": "2026-12-18T04:03:58.802Z",
+      "content_hash": "9ef73e6796d36756a2dfbd20f22b3bdc461a849a03f166d32f1b9a0d4f6ec780",
+      "verified_at": "2026-12-18T11:04:50.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:03:58.802Z"
+      "last_updated": "2026-12-18T11:04:50.868Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -21576,14 +21576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
-      "content_hash": "efb49961524a2316b73aef9b6f7d41842fef7f752d6e5847be9eed08bbacb9a1",
-      "verified_at": "2026-12-10T11:33:46.462Z",
+      "content_hash": "45c33f3ae3e4ab53514f84245e18504bc35674d6ccc5ffcd692b377071f6b808",
+      "verified_at": "2026-12-18T11:09:01.352Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T11:33:46.462Z"
+      "last_updated": "2026-12-18T11:09:01.352Z"
     },
     "Aleph-Alpha/Bienenelfe-1": {
       "repository": "Aleph-Alpha/Bienenelfe-1",

@@ -20054,3 +20054,7 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `3a80b755` | Multi-dimensional audit evidence | 2026-12-18T10:38:44.807Z |
 | `learn-dom-f-5b4135a8` | `project://hf-obliteratus-qwen4-35b-a3b-obliterated` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md` | 2026-12-18T10:39:29.622Z |
 | `learn-dom-h-53fcfeef` | `project://caviraoss-longmemory` | `7b080238` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | 2026-12-18T10:40:22.368Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `9c6a5f21` | Multi-dimensional audit evidence | 2026-12-18T11:04:50.860Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `970ce8f3` | Multi-dimensional audit evidence | 2026-12-18T11:04:52.881Z |
+| `learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b` | `https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-18T11:09:01.343Z |
+| `learn-dom-d-0815d318` | `project://hf-sliderforthewin-looped-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md` | 2026-12-18T11:09:32.099Z |
