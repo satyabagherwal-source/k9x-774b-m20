@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-6QYU",
-    "timestamp": "2026-12-17T00:16:11.526Z",
-    "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
-    "contentHash": "920edf76abf3aa9654616d5a224ec71a242e2f90321cfc18114e18819e8d48af",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-MCYC",
-    "timestamp": "2026-12-17T00:28:19.860Z",
-    "repository": "ricursiveAI/Ripple-65B-Preview",
-    "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
-    "contentHash": "f69c0ec617bb45466d938deac344e5a8523db9814dd7619515f9019694bb1596",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-MKY2",
-    "timestamp": "2026-12-17T00:28:30.218Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "62198a835680e211990785bc689d71ace761ef8b5d74247d15ed20fb9acb3abe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-MO91",
     "timestamp": "2026-12-17T00:28:34.501Z",
     "repository": "clockworklabs/SpacetimeDB",
@@ -7490,6 +7445,51 @@
     "repository": "mitmproxy/mitmproxy",
     "learningId": "learn-github-mitmproxy-mitmproxy",
     "contentHash": "15038cbb284fccdf98c9005fd6a89611fc5a1704cee6f8a48203e5008e04ece2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-MS63",
+    "timestamp": "2026-12-18T20:48:03.099Z",
+    "repository": "black-forest-labs/FLUX.1-dev",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+    "contentHash": "0192fa99e7e7909bbd7cc3f81f499f7580a904a3f3b0ba0db6a4cb0c65c8fcf0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-N0TR",
+    "timestamp": "2026-12-18T20:48:14.319Z",
+    "repository": "duongductrong/Snapzy",
+    "learningId": "learn-github-duongductrong-snapzy",
+    "contentHash": "f04c001208f9ffe6b2b552a3204736ee2846070f5cfb06c8ae815eaaa52ac46b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-N1SO",
+    "timestamp": "2026-12-18T20:48:15.576Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "1f40f5a04f6f6e0871ddf8692ea80852b40ea581aec9b7c71d1dcb10681b1ee2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

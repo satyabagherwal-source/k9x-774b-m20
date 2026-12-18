@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T20:35:33.010Z",
+  "last_updated": "2026-12-18T20:48:15.620Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -230,14 +230,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-dev",
-      "content_hash": "c66eba765219aa4283cb49f2295b3a9c52a77cdd787e7ea3cf5f578b0cf0a041",
-      "verified_at": "2026-12-13T08:11:35.422Z",
+      "content_hash": "0192fa99e7e7909bbd7cc3f81f499f7580a904a3f3b0ba0db6a4cb0c65c8fcf0",
+      "verified_at": "2026-12-18T20:48:03.123Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T08:11:35.422Z"
+      "last_updated": "2026-12-18T20:48:03.123Z"
     },
     "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF": {
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "1919d4258f97ab6ed07114598d435d6619f9e9b182519a4216cab606572a6ea7",
-      "verified_at": "2026-12-18T17:04:44.087Z",
+      "content_hash": "1f40f5a04f6f6e0871ddf8692ea80852b40ea581aec9b7c71d1dcb10681b1ee2",
+      "verified_at": "2026-12-18T20:48:15.619Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T17:04:44.087Z"
+      "last_updated": "2026-12-18T20:48:15.619Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -13776,14 +13776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duongductrong-snapzy",
-      "content_hash": "bc15dfc16fc92728bedaea82da78a33fe1512f1b239dcd5683e87e22a0220d67",
-      "verified_at": "2026-12-15T10:59:21.121Z",
+      "content_hash": "f04c001208f9ffe6b2b552a3204736ee2846070f5cfb06c8ae815eaaa52ac46b",
+      "verified_at": "2026-12-18T20:48:14.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T10:59:21.121Z"
+      "last_updated": "2026-12-18T20:48:14.336Z"
     },
     "scrapy-plugins/scrapy-deltafetch": {
       "repository": "scrapy-plugins/scrapy-deltafetch",

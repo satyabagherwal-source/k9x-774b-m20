@@ -20155,3 +20155,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-18T20:35:20.097Z |
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `f2adafde` | Multi-dimensional audit evidence | 2026-12-18T20:35:22.687Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `484d8a5b` | Multi-dimensional audit evidence | 2026-12-18T20:35:32.999Z |
+| `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-18T20:48:03.105Z |
+| `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `5b303df1` | Multi-dimensional audit evidence | 2026-12-18T20:48:14.325Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `7c97739d` | Multi-dimensional audit evidence | 2026-12-18T20:48:15.609Z |

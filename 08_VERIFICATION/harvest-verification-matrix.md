@@ -20122,3 +20122,6 @@
 | `CYCLE-20261218-6FFF` | `2026-12-18T20:35:20.091Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`1a6e201e...`) |
 | `CYCLE-20261218-6HFE` | `2026-12-18T20:35:22.682Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14842` | Yes (`9a577336...`) |
 | `CYCLE-20261218-6PDU` | `2026-12-18T20:35:32.994Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14843` | Yes (`15038cbb...`) |
+| `CYCLE-20261218-MS63` | `2026-12-18T20:48:03.099Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`0192fa99...`) |
+| `CYCLE-20261218-N0TR` | `2026-12-18T20:48:14.319Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14844` | Yes (`f04c0012...`) |
+| `CYCLE-20261218-N1SO` | `2026-12-18T20:48:15.576Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`1f40f5a0...`) |

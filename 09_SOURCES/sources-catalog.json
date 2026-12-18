@@ -215,8 +215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceVersion": "hf-black-forest-labs-flux.1-dev",
     "license": "Open-Source",
-    "contentHash": "c66eba765219aa4283cb49f2295b3a9c52a77cdd787e7ea3cf5f578b0cf0a041",
-    "lastHarvestedAt": "2026-12-13T08:11:35.414Z",
+    "contentHash": "0192fa99e7e7909bbd7cc3f81f499f7580a904a3f3b0ba0db6a4cb0c65c8fcf0",
+    "lastHarvestedAt": "2026-12-18T20:48:03.105Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev"
   },
   "hf-francisring-prism": {
@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "741e511b",
+    "sourceVersion": "7c97739d",
     "license": "Apache-2.0",
-    "contentHash": "d422ac15dd24fab99203514acec825f171dd9c81f49bbe4b581e47e665b44ea9",
-    "lastHarvestedAt": "2026-12-18T05:08:31.361Z",
+    "contentHash": "1f40f5a04f6f6e0871ddf8692ea80852b40ea581aec9b7c71d1dcb10681b1ee2",
+    "lastHarvestedAt": "2026-12-18T20:48:15.609Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -9153,10 +9153,10 @@
     "repository": "duongductrong/Snapzy",
     "platform": "github",
     "sourceUrl": "https://github.com/duongductrong/Snapzy",
-    "sourceVersion": "d7d196aa",
+    "sourceVersion": "5b303df1",
     "license": "BSD-3-Clause",
-    "contentHash": "bc15dfc16fc92728bedaea82da78a33fe1512f1b239dcd5683e87e22a0220d67",
-    "lastHarvestedAt": "2026-12-15T10:59:21.111Z",
+    "contentHash": "f04c001208f9ffe6b2b552a3204736ee2846070f5cfb06c8ae815eaaa52ac46b",
+    "lastHarvestedAt": "2026-12-18T20:48:14.325Z",
     "learningId": "learn-github-duongductrong-snapzy"
   },
   "scrapy-plugins-scrapy-deltafetch": {

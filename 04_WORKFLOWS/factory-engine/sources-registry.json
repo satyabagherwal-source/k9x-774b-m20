@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T20:35:37.055Z",
-    "lastVerified": "2026-12-18T20:35:37.055Z",
+    "lastChecked": "2026-12-18T20:48:20.194Z",
+    "lastVerified": "2026-12-18T20:48:20.194Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -199,9 +199,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-17T16:58:25.725Z",
+    "lastChecked": "2026-12-18T20:48:06.728Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-17T16:58:25.725Z"
+    "lastVerified": "2026-12-18T20:48:06.728Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -322,8 +322,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T19:54:37.470Z",
-    "lastVerified": "2026-12-18T19:54:37.470Z",
+    "lastChecked": "2026-12-18T20:48:14.260Z",
+    "lastVerified": "2026-12-18T20:48:14.260Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -709,13 +709,13 @@
     "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T08:09:56.119Z",
-    "lastVerified": "2026-12-13T08:09:56.119Z",
+    "lastChecked": "2026-12-18T20:48:01.985Z",
+    "lastVerified": "2026-12-18T20:48:01.985Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
-    "contentHash": "c66eba765219aa4283cb49f2295b3a9c52a77cdd787e7ea3cf5f578b0cf0a041",
-    "promotedRulesCount": 2,
+    "contentHash": "0192fa99e7e7909bbd7cc3f81f499f7580a904a3f3b0ba0db6a4cb0c65c8fcf0",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -2335,22 +2335,21 @@
     "revisionIdentifier": "2b748185"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T13:01:09.141Z",
-    "lastVerified": "2026-12-18T13:01:09.141Z",
+    "lastChecked": "2026-12-18T20:48:14.168Z",
+    "lastVerified": "2026-12-18T20:48:14.168Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "d422ac15dd24fab99203514acec825f171dd9c81f49bbe4b581e47e665b44ea9",
+    "contentHash": "1f40f5a04f6f6e0871ddf8692ea80852b40ea581aec9b7c71d1dcb10681b1ee2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "741e511b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -4708,9 +4707,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-12-17T13:47:07.355Z",
+    "lastChecked": "2026-12-18T20:48:11.717Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-12-17T13:47:07.355Z"
+    "lastVerified": "2026-12-18T20:48:11.717Z"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -5895,9 +5894,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-17T04:18:39.731Z",
+    "lastChecked": "2026-12-18T20:47:59.307Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-17T04:18:39.731Z"
+    "lastVerified": "2026-12-18T20:47:59.307Z"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -10632,14 +10631,14 @@
     "officialUrl": "https://github.com/duongductrong/Snapzy",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-15T10:59:19.210Z",
-    "lastVerified": "2026-12-15T10:59:19.210Z",
+    "lastChecked": "2026-12-18T20:48:12.364Z",
+    "lastVerified": "2026-12-18T20:48:12.364Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-duongductrong-snapzy",
-    "contentHash": "bc15dfc16fc92728bedaea82da78a33fe1512f1b239dcd5683e87e22a0220d67",
+    "contentHash": "f04c001208f9ffe6b2b552a3204736ee2846070f5cfb06c8ae815eaaa52ac46b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

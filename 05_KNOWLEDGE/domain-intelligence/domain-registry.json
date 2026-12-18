@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T20:35:41.091Z",
+  "last_updated": "2026-12-18T20:48:24.618Z",
   "total_records": 4402,
   "domains": {
     "A": {
@@ -10506,10 +10506,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "6f1771ee07f6477af5b4cc39e1be07b865a0e72c69a82af9fcd6fa063c4f8a05",
-      "created_at": "2026-12-18T17:04:44.964Z"
+      "content_hash": "fc7ef1c317837ca2468148411b6742f673c3eaddbfdf5fa0fd4a40643a8fa3bf",
+      "created_at": "2026-12-18T20:48:16.505Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -25924,8 +25924,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "1e2bddd86cca601900ab002de1811339345ad230d15ccc9a4d5f76ce09ae4bcd",
-      "created_at": "2026-12-18T05:08:46.221Z"
+      "content_hash": "0f767be8ea73a7c9e86fad68fb32a5d61431d9fb3e4c2384dd063aaa3b64f2c8",
+      "created_at": "2026-12-18T20:48:24.618Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -31388,8 +31388,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-research-knowledge-intelligence-black-forest-lab.md",
       "repository": "black-forest-labs/FLUX.1-dev",
-      "content_hash": "4b9542e9cd9c7fa1def2c209867940095e6b79c64c497e397f53932c61081bc6",
-      "created_at": "2026-12-11T14:09:56.221Z"
+      "content_hash": "f443b671ced7f8c91c219b47cea539b04dd48791139b16da04cab3991f813e28",
+      "created_at": "2026-12-18T20:48:03.560Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -31397,8 +31397,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-learnings-research-knowledge-intelligence-hf-bla.md",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
-      "content_hash": "e64d6352f631978e2ceb8823c1a4d87d0fce14b1dc5e34729f1b28fecc4f9f30",
-      "created_at": "2026-12-11T14:10:15.393Z"
+      "content_hash": "aac2bd208208feacfde2ef008f6a19a04149981b052d4e9151c0f72d2088f695",
+      "created_at": "2026-12-18T20:48:20.928Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants",
@@ -42763,8 +42763,8 @@
       "title": "Architecture Intelligence: duongductrong/Snapzy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duongductrong-snapzy-architecture-intelligence-duongductrong-snapzy-core-invaria.md",
       "repository": "duongductrong/Snapzy",
-      "content_hash": "5977126d803cfe9e8c93e09ff708b621afcc552f9f4b7f4e2bc3ca94016f5a60",
-      "created_at": "2026-11-26T02:09:40.896Z"
+      "content_hash": "75e370a52c530a37e61bd4e0b402e5a6ba2563b53943d651749d7afba74b38cf",
+      "created_at": "2026-12-18T20:48:15.212Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-learnings-core-invariants",
@@ -42772,8 +42772,8 @@
       "title": "Architecture Intelligence: duongductrong-snapzy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duongductrong-snapzy-learnings-architecture-intelligence-duongductrong-snapzy-le.md",
       "repository": "duongductrong-snapzy-learnings",
-      "content_hash": "c0385ce4a86a0431ce3ecdc9bc3b89243c94734a2ab071ef49fe3b6434affca0",
-      "created_at": "2026-11-26T02:10:14.726Z"
+      "content_hash": "2aec90b3615a0fef7fb686b5cfe495997863d20a1a6caa0f457b3b85a1705022",
+      "created_at": "2026-12-18T20:48:22.474Z"
     },
     "DOM-D-9A12E1C8": {
       "record_id": "DOM-D-9A12E1C8",

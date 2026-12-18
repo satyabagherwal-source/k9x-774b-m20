@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T20:35:40.604Z",
+  "last_updated": "2026-12-18T20:48:24.187Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1632,13 +1632,13 @@
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base"
     },
     {
-      "id": "CD-NLS7",
+      "id": "CD-N8FU",
       "directive_title": "Empirical Invariant Guard in mod.rs",
-      "source_repo": "aleo-labs-protocol/snarkOS",
-      "source_commit": "7c97739d",
-      "staged_file": "11_INBOX/candidate-directives/CD-NLS7-empirical-invariant-guard-in-mod-rs.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-N8FU-empirical-invariant-guard-in-mod-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "D"
     },
@@ -165269,6 +165269,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-N6S4",
+      "directive_title": "prevent crash on multi-channel audio metering and skip audio in GIF mode",
+      "source_repo": "duongductrong-snapzy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-N6S4-prevent-crash-on-multi-channel-audio-metering-and-skip-audio-in-gif-mode.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-DE45A3",
+      "directive_title": "prevent crash on multi-channel audio metering and skip audio in GIF mode",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duongductrong-snapzy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DE45A3-prevent-crash-on-multi-channel-audio-met.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-CBD397",
+      "directive_title": "Empirical Invariant Guard in mod.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aleo-labs-protocol-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CBD397-empirical-invariant-guard-in-mod-rs.md",
+      "staged_date": "2026-12-18"
     }
   ]
 }
