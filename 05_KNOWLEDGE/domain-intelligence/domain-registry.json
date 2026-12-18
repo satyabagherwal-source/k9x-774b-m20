@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T04:14:36.965Z",
+  "last_updated": "2026-12-18T04:28:36.988Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -33443,8 +33443,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b0a66830b44c4be68e5b2b1b5fae79c299bbef19405c7225e11b47c74b3d0e44",
-      "created_at": "2026-12-18T01:50:38.836Z"
+      "content_hash": "c87b7a07c44eed0f7329b3458d124ff6a26f2b59f8a287a8265daf6d47c08bf6",
+      "created_at": "2026-12-18T04:28:36.988Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -51138,8 +51138,8 @@
       "title": "Quality & Verification Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-quality-verification-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "314b5f4a513d7e86b0c2f4ddd497102720eedbf131f9cfc4d1016c114a24c75c",
-      "created_at": "2026-12-16T14:07:09.788Z"
+      "content_hash": "7af81cef04b4c27f949a6c502bfe6d312fcfa506ffcd0146ba6e43d872d9d443",
+      "created_at": "2026-12-18T04:28:25.500Z"
     },
     "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -51147,8 +51147,8 @@
       "title": "Quality & Verification Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-learnings-quality-verification-intelligence-kuddev-pebrel-learning.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "1d4550f3a1a9567edfbd294c4728f5aa49883057f29ea2785b936da0d1634a14",
-      "created_at": "2026-12-16T14:07:22.223Z"
+      "content_hash": "d3840db6905ee4efcbb7a578f9d60cdfd2d83e02e194539134d17977c346ae00",
+      "created_at": "2026-12-18T04:28:34.018Z"
     },
     "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants",
@@ -54146,8 +54146,8 @@
       "title": "Research & Knowledge Intelligence: RightNowAI/duplex-v0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-rightnowai-duplex-v0-research-knowledge-intelligence-rightnowai-duplex-v0-cor.md",
       "repository": "RightNowAI/duplex-v0",
-      "content_hash": "e072555315dac59ec18c33949a5862f874eb68c07718351bdcdf44b3f5bf503c",
-      "created_at": "2026-12-09T23:59:06.536Z"
+      "content_hash": "37bdbc90d340271df4028794e396cad4fef331c1abcbcda92f9bbba6d10afd5d",
+      "created_at": "2026-12-18T04:28:21.582Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants",
@@ -54206,8 +54206,8 @@
       "title": "Research & Knowledge Intelligence: hf-rightnowai-duplex-v0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-rightnowai-duplex-v0-learnings-research-knowledge-intelligence-hf-rightnowai-.md",
       "repository": "hf-rightnowai-duplex-v0-learnings",
-      "content_hash": "c587ceb1cee18367c0981b09dadb0e4811c2d48ac2a5aebe917212bc6aa682a3",
-      "created_at": "2026-12-09T23:59:21.947Z"
+      "content_hash": "877e50bb678f6b00b37bcbd1be6f213cbffe2c5047eb1052e86d4daf5f17e63d",
+      "created_at": "2026-12-18T04:28:35.282Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants",

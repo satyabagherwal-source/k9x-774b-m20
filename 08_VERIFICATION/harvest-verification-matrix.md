@@ -19942,3 +19942,5 @@
 | `CYCLE-20261218-50GW` | `2026-12-18T04:14:27.488Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | Yes (`569290df...`) |
 | `CYCLE-20261218-525L` | `2026-12-18T04:14:29.673Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14726` | Yes (`1c51a31f...`) |
 | `CYCLE-20261218-52MX` | `2026-12-18T04:14:30.297Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14727` | Yes (`481a6b94...`) |
+| `CYCLE-20261218-MVNX` | `2026-12-18T04:28:21.069Z` | `RightNowAI/duplex-v0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md` | Yes (`634e7a1e...`) |
+| `CYCLE-20261218-MYB4` | `2026-12-18T04:28:24.496Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14728` | Yes (`ae5b6cef...`) |

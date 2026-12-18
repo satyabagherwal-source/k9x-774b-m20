@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-7O3O",
-    "timestamp": "2026-12-16T11:13:05.220Z",
-    "repository": "storybookjs/storybook",
-    "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "103af3559e85e96ef654b03c156aa53b7d2573fc1cbda2fb508fe94bb9db8b6a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-7PZU",
-    "timestamp": "2026-12-16T11:13:07.674Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "7f7a41ce628e865f3b3d7a4d70bb3fcd0e38182c443dd9713a9c0c0f5a15f2ab",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-7UQL",
     "timestamp": "2026-12-16T11:13:13.821Z",
     "repository": "trinodb/trino",
@@ -7490,6 +7460,36 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "481a6b94b18bedf35bb77a743fe950baaf632e1bf6390b9a43e3ac6ec4039e62",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-MVNX",
+    "timestamp": "2026-12-18T04:28:21.069Z",
+    "repository": "RightNowAI/duplex-v0",
+    "learningId": "learn-huggingface-rightnowai-duplex-v0",
+    "contentHash": "634e7a1ea477d290aca9aa29f17042d44d3e425e71ed23f451ec262f984d976c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-MYB4",
+    "timestamp": "2026-12-18T04:28:24.496Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "ae5b6cef71c2b30ad1784ceeefbdc976469687d142da2191f0c71ae03ae44c1a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

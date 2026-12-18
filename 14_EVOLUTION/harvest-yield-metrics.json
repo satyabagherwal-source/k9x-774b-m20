@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T04:14:30.324Z",
-  "total_cycles_completed": 18758,
-  "total_learnings_persisted": 18758,
-  "total_rules_promoted": 15937,
+  "last_updated": "2026-12-18T04:28:24.520Z",
+  "total_cycles_completed": 18760,
+  "total_learnings_persisted": 18760,
+  "total_rules_promoted": 15938,
   "history": [
-    {
-      "timestamp": "2026-12-17T13:34:22.125Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T13:46:58.851Z",
-      "repository": "tencent/Hy4-flash",
-      "learningId": "learn-huggingface-tencent-hy4-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T13:47:08.665Z",
       "repository": "kubeshark/kubeshark",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T04:14:30.324Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T04:28:21.084Z",
+      "repository": "RightNowAI/duplex-v0",
+      "learningId": "learn-huggingface-rightnowai-duplex-v0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T04:28:24.520Z",
+      "repository": "Kuddev/pebrel",
+      "learningId": "learn-github-kuddev-pebrel",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

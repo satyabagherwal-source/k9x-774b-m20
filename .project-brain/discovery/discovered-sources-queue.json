@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T04:04:08.334Z",
+  "updated_at": "2026-12-18T04:28:32.955Z",
   "stats": {
-    "total_discovered": 19929,
-    "approved_pending_harvest": 18959,
+    "total_discovered": 19931,
+    "approved_pending_harvest": 18961,
     "harvested_count": 0,
     "rejected_count": 970,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18921,
+      "COMMUNITY_AND_EXPERT": 18923,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -431678,6 +431678,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/koderover-zadig-learnings.md",
         "fileName": "koderover-zadig-learnings.md"
+      }
+    },
+    "SRC-2419C7870488": {
+      "id": "SRC-2419C7870488",
+      "url": "https://archive.ubuntu.com/ubuntu",
+      "title": "https://archive.ubuntu.com/ubuntu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T04:28:32.755Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
+      }
+    },
+    "SRC-C639197C3B1E": {
+      "id": "SRC-C639197C3B1E",
+      "url": "https://azure.archive.ubuntu.com/ubuntu",
+      "title": "https://azure.archive.ubuntu.com/ubuntu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T04:28:32.955Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
       }
     }
   }

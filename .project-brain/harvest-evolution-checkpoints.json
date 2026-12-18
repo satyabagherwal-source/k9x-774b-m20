@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T04:14:37.412Z",
+  "last_updated": "2026-12-18T04:28:37.754Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-18T01:50:37.579Z",
+      "processed_at": "2026-12-18T04:28:35.782Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -488,7 +488,7 @@
       "staged_for_review": 1
     },
     "kuddev-pebrel-learnings.md": {
-      "processed_at": "2026-12-16T14:07:21.437Z",
+      "processed_at": "2026-12-18T04:28:32.550Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4193,7 +4193,7 @@
       "staged_for_review": 1
     },
     "hf-rightnowai-duplex-v0-learnings.md": {
-      "processed_at": "2026-12-09T23:59:21.591Z",
+      "processed_at": "2026-12-18T04:28:34.755Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11763,
+  "total_dossiers_evaluated": 11766,
   "total_canonical_promoted": 1051,
-  "total_staged_for_review": 8719
+  "total_staged_for_review": 8721
 }

@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T03:37:30.916Z",
-    "lastVerified": "2026-12-18T03:37:30.916Z",
+    "lastChecked": "2026-12-18T04:28:32.218Z",
+    "lastVerified": "2026-12-18T04:28:32.218Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T04:14:34.123Z",
-    "lastVerified": "2026-12-18T04:14:34.123Z",
+    "lastChecked": "2026-12-18T04:28:32.230Z",
+    "lastVerified": "2026-12-18T04:28:32.230Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -516,9 +516,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-16T22:40:54.029Z",
+    "lastChecked": "2026-12-18T04:28:29.765Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-16T22:40:54.029Z"
+    "lastVerified": "2026-12-18T04:28:29.765Z"
   },
   "hf-baai-bge-small-en-v1.5": {
     "name": "BAAI/bge-small-en-v1.5",
@@ -2108,8 +2108,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T21:35:32.561Z",
-    "lastVerified": "2026-12-17T21:35:32.561Z",
+    "lastChecked": "2026-12-18T04:28:27.422Z",
+    "lastVerified": "2026-12-18T04:28:27.422Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2288,14 +2288,14 @@
     "officialUrl": "https://github.com/Kuddev/pebrel",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T14:07:07.272Z",
-    "lastVerified": "2026-12-16T14:07:07.272Z",
+    "lastChecked": "2026-12-18T04:28:22.330Z",
+    "lastVerified": "2026-12-18T04:28:22.330Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "1a5c26c1a748397799d1f2f63d37aa42a1159fdbee832c4c1770d87c5bffae34",
+    "contentHash": "ae5b6cef71c2b30ad1784ceeefbdc976469687d142da2191f0c71ae03ae44c1a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3754,9 +3754,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-17T01:08:53.213Z",
+    "lastChecked": "2026-12-18T04:28:25.084Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-17T01:08:53.213Z"
+    "lastVerified": "2026-12-18T04:28:25.084Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -9488,9 +9488,9 @@
   "vinceglb-filekit": {
     "name": "FileKit",
     "officialUrl": "https://github.com/vinceglb/FileKit",
-    "lastChecked": "2026-12-14T21:25:30.026Z",
+    "lastChecked": "2026-12-18T04:28:22.655Z",
     "revisionIdentifier": "701e8f81",
-    "lastVerified": "2026-12-14T21:25:30.026Z"
+    "lastVerified": "2026-12-18T04:28:22.655Z"
   },
   "booltools-booltools-seo-crawler": {
     "name": "booltools-seo-crawler",
@@ -15769,6 +15769,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
     "contentHash": "5a28371e100f522df7f8cee6d9080a0d2dd3158ec667c795790b9a14ac5d280d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-rightnowai-duplex-v0": {
+    "name": "RightNowAI/duplex-v0",
+    "officialUrl": "https://huggingface.co/RightNowAI/duplex-v0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T04:28:19.891Z",
+    "lastVerified": "2026-12-18T04:28:19.891Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-rightnowai-duplex-v0",
+    "contentHash": "634e7a1ea477d290aca9aa29f17042d44d3e425e71ed23f451ec262f984d976c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

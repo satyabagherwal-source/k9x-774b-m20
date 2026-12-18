@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "a9145f6f",
+    "sourceVersion": "dbf11276",
     "license": "GPL-3.0",
-    "contentHash": "1a5c26c1a748397799d1f2f63d37aa42a1159fdbee832c4c1770d87c5bffae34",
-    "lastHarvestedAt": "2026-12-16T14:07:09.042Z",
+    "contentHash": "ae5b6cef71c2b30ad1784ceeefbdc976469687d142da2191f0c71ae03ae44c1a",
+    "lastHarvestedAt": "2026-12-18T04:28:24.504Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -13825,8 +13825,8 @@
     "sourceUrl": "https://huggingface.co/RightNowAI/duplex-v0",
     "sourceVersion": "hf-rightnowai-duplex-v0",
     "license": "Open-Source",
-    "contentHash": "60b2e7204e2799b940b88ccf5d755a289175beb79438dbe8bdc0c47fa6a863a2",
-    "lastHarvestedAt": "2026-12-09T23:59:06.222Z",
+    "contentHash": "634e7a1ea477d290aca9aa29f17042d44d3e425e71ed23f451ec262f984d976c",
+    "lastHarvestedAt": "2026-12-18T04:28:21.075Z",
     "learningId": "learn-huggingface-rightnowai-duplex-v0"
   },
   "hf-ashmotv-h3-style-transfer-lora": {

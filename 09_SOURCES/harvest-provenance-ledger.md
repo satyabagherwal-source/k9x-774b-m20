@@ -19975,3 +19975,5 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `cc5a0218` | Multi-dimensional audit evidence | 2026-12-18T04:14:27.492Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `0a50d56e` | Multi-dimensional audit evidence | 2026-12-18T04:14:29.677Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `25d4e224` | Multi-dimensional audit evidence | 2026-12-18T04:14:30.319Z |
+| `learn-huggingface-rightnowai-duplex-v0` | `https://huggingface.co/RightNowAI/duplex-v0` | `hf-rightno` | Multi-dimensional audit evidence | 2026-12-18T04:28:21.075Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `dbf11276` | Multi-dimensional audit evidence | 2026-12-18T04:28:24.504Z |
