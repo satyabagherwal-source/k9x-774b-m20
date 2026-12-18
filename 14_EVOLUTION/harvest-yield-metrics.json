@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T06:32:54.242Z",
-  "total_cycles_completed": 18787,
-  "total_learnings_persisted": 18787,
-  "total_rules_promoted": 15953,
+  "last_updated": "2026-12-18T06:43:40.338Z",
+  "total_cycles_completed": 18790,
+  "total_learnings_persisted": 18790,
+  "total_rules_promoted": 15955,
   "history": [
-    {
-      "timestamp": "2026-12-17T16:31:45.727Z",
-      "repository": "pola-rs/polars",
-      "learningId": "learn-github-pola-rs-polars",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T16:31:50.897Z",
-      "repository": "tw93/Mole",
-      "learningId": "learn-github-tw93-mole",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T16:31:53.526Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T16:31:56.431Z",
       "repository": "sfu-db/connector-x",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T06:32:54.242Z",
       "repository": "ClementTsang/bottom",
       "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:43:25.330Z",
+      "repository": "OpenUncensored/Ergo-Uncensored",
+      "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:43:36.236Z",
+      "repository": "zarf-dev/zarf",
+      "learningId": "learn-github-zarf-dev-zarf",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:43:40.338Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

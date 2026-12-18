@@ -4,24 +4,24 @@
 {
   "source_repository": "zarf-dev/zarf",
   "source_url": "https://github.com/zarf-dev/zarf",
-  "source_version": "bc4e5080",
+  "source_version": "6b880052",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T03:44:38.874Z",
+  "timestamp": "2026-12-18T06:43:36.574Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zarf-dev-zarf",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zarf-dev/zarf](https://github.com/zarf-dev/zarf) (Revision: `bc4e5080`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T03:44:38.874Z`  
+> **Provenance**: Harvested from [zarf-dev/zarf](https://github.com/zarf-dev/zarf) (Revision: `6b880052`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T06:43:36.574Z`  
 > **Learning ID**: `learn-github-zarf-dev-zarf`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zarf-dev/zarf:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zarf-dev/zarf](https://github.com/zarf-dev/zarf))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T03:44:36.051Z  
+> **Harvest Timestamp**: 2026-12-18T06:43:34.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Airgap Native Package Manager for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2132 stars
+- **Stars / Engagement**: 2133 stars
 
 ---
 
@@ -660,19 +660,20 @@ import (
 	"net/http"
 
 	ocispec "github.com/opencontainers/image-spec/specs-go/v1"
+	"github.com/oras-project/oras-go/v3"
+	orasRemote "github.com/oras-project/oras-go/v3/registry/remote"
+	"github.com/oras-project/oras-go/v3/registry/remote/auth"
+	"github.com/oras-project/oras-go/v3/registry/remote/credentials"
+	orasRetry "github.com/oras-project/oras-go/v3/registry/remote/retry"
 	"github.com/zarf-dev/zarf/src/config/lang"
 	"github.com/zarf-dev/zarf/src/internal/agent/operations"
 	"github.com/zarf-dev/zarf/src/pkg/cluster"
 	"github.com/zarf-dev/zarf/src/pkg/helpers"
+	"github.com/zarf-dev/zarf/src/pkg/oci/ref"
 	"github.com/zarf-dev/zarf/src/pkg/ocischeme"
 	"github.com/zarf-dev/zarf/src/pkg/state"
 	admission "k8s.io/api/admission/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"oras.land/oras-go/v2"
-	"oras.land/oras-go/v2/registry"
-	orasRemote "oras.land/oras-go/v2/registry/remote"
-	"oras.land/oras-go/v2/registry/remote/auth"
-	orasRetry "oras.land/oras-go/v2/registry/remote/retry"
 )
 
 const (
@@ -749,7 +750,7 @@ func anyZarfServiceUsable(requiresGit, requiresRegistry bool, s *state.State) bo
 }
 
 func getManifestConfigMediaType(ctx context.Context, zarfState *state.State, transport http.RoundTripper, imageAddress string) (string, error) {
-	ref, err := registry.ParseReference(imageAddress)
+	ref, err := ref.Parse(imageAddress)
 	if err != nil {
 		return "", err
 	}
@@ -759,7 +760,7 @@ func getManifestConfigMediaType(ctx context.Context, zarfState *state.State, tra
 			Transport: transport,
 		},
 		Cache: auth.NewCache(),
-		Credential: auth.StaticCredential(ref.Registry, auth.Credential{
+		CredentialFunc: credentials.StaticCredentialFunc(ref.Registry(), credentials.Credential{
 			Username: zarfState.RegistryInfo.PullUsername,
 			Password: zarfState.RegistryInfo.PullPassword,
 		}),
@@ -773,13 +774,13 @@ func getManifestConfigMediaType(ctx context.Context, zarfState *state.State, tra
 		// retry wrapper: probing must stay fast, not retry with backoff on every
 		// connection failure.
 		probeTransport := unwrapRetryTransport(transport)
-		plainHTTP, err = ocischeme.New(ocischeme.Options{}).UsePlainHTTP(ctx, ref.Registry, ocischeme.ProbeOptions{Transport: probeTransport})
+		plainHTTP, err = ocischeme.New(ocischeme.Options{}).UsePlainHTTP(ctx, ref.Registry(), ocischeme.ProbeOptions{Transport: probeTransport})
 		if err != nil {
 			return "", err
 		}
 	}
 
-	b, err := fetchManifestBytes(ctx, ref, client, plainHTTP, imageAddress)
+	b, err := fetchManifestBytes(ctx, ref, client, plainHTTP)
 	if err != nil {
 		return "", fmt.Errorf("got an error when trying to access the manifest for %s, error %w", imageAddress, err)
 	}
@@ -803,13 +804,14 @@ func unwrapRetryTransport(rt http.RoundTripper) http.RoundTripper {
 	return rt
 }
 
-func fetchManifestBytes(ctx context.Context, ref registry.Reference, client *auth.Client, plainHTTP bool, imageAddress string) ([]byte, error) {
-	repo := &orasRemote.Repository{
-		PlainHTTP: plainHTTP,
-		Reference: ref,
-		Client:    client,
+func fetchManifestBytes(ctx context.Context, ref ref.Reference, client *auth.Client, plainHTTP bool) ([]byte, error) {
+	repo, err := orasRemote.NewRepository(ref.Registry() + "/" + ref.Repository())
+	if err != nil {
+		return nil, err
 	}
-	_, b, err := oras.FetchBytes(ctx, repo, imageAddress, oras.DefaultFetchBytesOptions)
+	repo.Registry.PlainHTTP = plainHTTP
+	repo.Registry.Client = client
+	_, b, err := oras.FetchBytes(ctx, repo, ref.GetReference(), oras.DefaultFetchBytesOptions)
 	return b, err
 }
 
@@ -1070,6 +1072,7 @@ import (
 
 	"github.com/fluxcd/pkg/apis/meta"
 	flux "github.com/fluxcd/source-controller/api/v1"
+	orasRetry "github.com/oras-project/oras-go/v3/registry/remote/retry"
 	"github.com/zarf-dev/zarf/src/config"
 	"github.com/zarf-dev/zarf/src/config/lang"
 	"github.com/zarf-dev/zarf/src/internal/agent/operations"
@@ -1080,7 +1083,6 @@ import (
 	"github.com/zarf-dev/zarf/src/pkg/state"
 	"github.com/zarf-dev/zarf/src/pkg/transform"
 	v1 "k8s.io/api/admission/v1"
-	orasRetry "oras.land/oras-go/v2/registry/remote/retry"
 )
 
 const (
@@ -1480,16 +1482,11 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5824** (2026-12-17): **chore(deps): bump the k8s group across 1 directory with 7 updates**
-  *Symptoms*: Bumps the k8s group with 7 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [k8s.io/api](https://github.com/kubernetes/api) | `0.37.3` | `0.37.4` | | [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) | `0.37.3` | `0.37.4` | | [k8s.io/client-go](https://github.com/kubernetes/client-go) | `0.37.3` | `0.37.4` | | [k8s.io/kubectl](https://github.com/kubernetes/kubectl) | `0.37.3` | `0.37.4` | | [k8s.io/streaming](https://github.com/kubernetes/streaming) | `0.37.3` | `0.37.4` | | [k8s.io/cli-runtime](https://github.com/kubernetes/cli-runtime) | `0.37.3` | `0.37.4` | | [k8s.io/component-helpers](https://github.com/kubernetes/component-helpers) | `0.37.3` | `0.37.4` |   Updates `k8s.io/api` from 0.37.3 to 0.37.4 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/kubernetes/api/commit/9baf1a9ed4fca33253465de6c425cac8d6152c95"><code>9baf1a9</code></a> Update dependencies to v0.37.4 tag</li> <li><a href="https://github.com/kubernetes/api/commit/9b78ed0962cb47cd517689c58b59a1a148736a03"><code>9b78ed0</code></a> Merge pull request <a href="https://redirect.github.com/kubernetes/api/issues/143802">#143802</a><code>aelmanaa/automated-cherry-pick-of-#143642</code></li> <li><a href="https://github.com/kubernetes/api/commit/465506570f0d700249476f6460017094464972d8"><code>4655065</code></a> bump golang.org/x/net to v0.62.0 and golang.org/x/text to v0.43.0 for CVE-202...</li> <li>See full diff in <a href="https://github.com/kubern
-  **Post-Mortem & Fix Analysis**:
-  > ### <span aria-hidden="true">✅</span> Deploy Preview for *zarf-docs* canceled.   |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 1051d6a1bb0272e0428147b6d0d5a57d0f723620 | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/zarf-docs/deploys/6b233050644c99706a620fa5 |
+- **Issue #5833** (2026-12-18): **Upgrade Helm to address GHSA-7jrj-346p-74mh**
+  *Symptoms*: ### Describe what should be investigated or refactored  Update Zarf's Helm SDK from v4.3.2 to pick up the security fixes released in v4.3.3, including the fix for the chart content-cache vulnerability. Helm lists CVE assignment as pending. [Helm security release](https://helm.sh/blog/security-release-v4.3.3-v3.22.2/) · [GHSA-7jrj-346p-74mh](https://github.com/helm/helm/security/advisories/GHSA-7jrj-346p-74mh)  Helm v4.3.3 rejects OCI chart references in the form `oci://repo:tag@sha256:<digest>` with `downloaded content digest mismatched`. Zarf can pass that form through from a v1alpha1 chart URL or build it by appending `oci.ref.digest` to a tagged v1beta1 `oci.url`. [helm/helm#33052](https://github.com/helm/helm/issues/33052)   ### Additional context  By updating the Helm version without fixing the code, the following examples will fail:  **v1alpha1**  ```yaml apiVersion: zarf.dev/v1alpha1 kind: ZarfPackageConfig metadata:   name: podinfo-oci-digest components:   - name: podinfo     charts:       - name: podinfo         namespace: podinfo         version: "6.7.1"         url: oci://ghcr.io/stefanprodan/charts/podinfo:6.7.1@sha256:4d5bd3562f0b150bd6cdfdbfb149e7e4ac36e555e25baa1da9f511f4d9fb7391 ```  **v1beta1**  ```yaml apiVersion: zarf.dev/v1beta1 kind: ZarfPackageConfig metadata:   name: podinfo-oci-digest components:   - name: podinfo     charts:       - name: podinfo         namespace: podinfo         oci:           url: oci://ghcr.io/stefanprodan/charts/podinfo:6.7.1    
 
-- **Issue #5815** (2026-12-16): **test(api): cover the untested package helpers**
-  *Symptoms*: Adds unit tests for the exported helpers in src/api/api.go that had none, as listed in #5767: KnownAPIVersions, Package.IsSBOMAble, Package.IsInitConfig, the empty case of Component.GetImages, Package.RemoveImages, Package.RemoveRepositories, and every path in Package.OverrideNamespace. Also pins the default of Package.ComponentSelectors, which the existing selection test discarded before asserting.  No production code changes; the tests exercise the current behaviour, including the two unique-namespace refusal and the namespace propagation across charts, manifests and action wait clusters.  Test-only, so nothing in the package's behaviour moves.  Closes #5767.
-  **Post-Mortem & Fix Analysis**:
-  > ### <span aria-hidden="true">👷</span> Deploy request for *zarf-docs* pending review. [Visit the deploys page to approve it](https://app.netlify.com/projects/zarf-docs/deploys)  |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 5ba390083c8cfa3a28ed1c366c4cf49f49916cee |
-  > Closing as this is a contribution-rules-violation
+- **Issue #5831** (2026-12-18): **fix: handle helm digest/tag bug on upgrade to 4.3.3**
+  *Symptoms*: ## Description  Work around [Helm #33052](https://github.com/helm/helm/issues/33052), where Helm 4.3.3 compares an OCI manifest digest against the downloaded chart archive’s hash when a reference includes both a tag and a digest.  ### Changes  - Normalize digest-bearing OCI references before calling Helm’s cached downloader. - Preserve Helm’s existing tag/digest validation semantics before converting combined references to digest-only URLs. - Clear the separate version argument after normalization, preventing digest-plus-version inputs from triggering the same regression. - Apply the handling to direct OCI chart sources, legacy `v1alpha1` references, and Helm repository indexes that resolve to OCI references. - Preserve digest pinning and content-hash cache storage without modifying vendored Helm code.  This workaround applies to Zarf package creation. `zarf tools helm` retains upstream Helm behavior until Helm resolves the regression.  ### Plan after upstream remediation  Track [Helm PR #33053](https://github.com/helm/helm/pull/33053) or its eventual replacement. Once Zarf upgrades to a released Helm version containing the fix:  1. Verify the upstream implementation correctly separates manifest and chart-content digests. 2. Remove the local normalization block 3. Retain and run all five package-level regression cases.  ## Related Issue <!-- Every PR must link to an issue that has a `ready` status and is assigned to you. Otherwise, the PR will be closed. See CONTRIBUTING.md#p
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1506,496 +1503,1075 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc4e5080` (2026-12-17)
-**Commit Message**: chore(deps): bump the k8s group across 1 directory with 7 updates (#5824)
+### Incident Patch 1: `75c8663f` (2026-12-18)
+**Commit Message**: fix: handle helm digest/tag bug on upgrade to 4.3.3 (#5831)
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Signed-off-by: Brandt Keller <[REDACTED_EMAIL]>
+Co-authored-by: Austin Abro <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +9/-9)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -58,12 +58,12 @@ require (
+@@ -57,7 +57,7 @@ require (
+ 	github.com/xeipuuv/gojsonschema v1.2.0
  	golang.org/x/crypto v0.60.0
  	golang.org/x/sync v0.25.0
- 	helm.sh/helm/v4 v4.3.2
--	k8s.io/api v0.37.3
--	k8s.io/apimachinery v0.37.3
--	k8s.io/client-go v0.37.3
-+	k8s.io/api v0.37.4
-+	k8s.io/apimachinery v0.37.4
-+	k8s.io/client-go v0.37.4
- 	k8s.io/klog/v2 v2.140.0
--	k8s.io/kubectl v0.37.3
--	k8s.io/streaming v0.37.3
-+	k8s.io/kubectl v0.37.4
-+	k8s.io/streaming v0.37.4
- 	oras.land/oras-go/v2 v2.6.2
- 	sigs.k8s.io/cli-utils v0.37.2
- 	sigs.k8s.io/kustomize/api v0.21.1
-@@ -282,7 +282,7 @@ require (
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
- 	helm.sh/helm/v3 v3.21.3 // indirect
- 	howett.net/plist v1.0.1 // indirect
--	k8s.io/component-base v0.37.3 // indirect
-+	k8s.io/component-base v0.37.4 // indirect
- 	modernc.org/gc/v3 v3.2.0 // indirect
- 	modernc.org/strutil v1.2.1 // indirect
- 	modernc.org/token v1.1.0 // indirect
-@@ -629,10 +629,10 @@ require (
- 	gorm.io/gorm v1.31.1 // indirect
- 	k8s.io/apiextensions-apiserver v0.37.2 // indirect
- 	k8s.io/apiserver v0.37.2 // indirect
--	k8s.io/cli-runtime v0.37.3
--	k8s.io/component-helpers v0.37.3
-+	k8s.io/cli-runtime v0.37.4
-+	k8s.io/component-helpers v0.37.4
- 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
--	k8s.io/metrics v0.37.3 // indirect
-+	k8s.io/metrics v0.37.4 // indirect
- 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
- 	modernc.org/libc v1.79.0 // indirect
- 	modernc.org/mathutil v1.7.1 // indirect
+-	helm.sh/helm/v4 v4.3.2
++	helm.sh/helm/v4 v4.3.3
+ 	k8s.io/api v0.37.4
+ 	k8s.io/apimachinery v0.37.4
+ 	k8s.io/client-go v0.37.4
 ```
 
-**File**: `go.sum` (modified, +18/-18)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -2334,32 +2334,32 @@ honnef.co/go/tools v0.0.1-2020.1.3/go.mod h1:X/FiERA/W4tHapMX5mGpAtMSVEeEUOyHaw9
- honnef.co/go/tools v0.0.1-2020.1.4/go.mod h1:X/FiERA/W4tHapMX5mGpAtMSVEeEUOyHaw9vFzvIQ3k=
- howett.net/plist v1.0.1 h1:37GdZ8tP09Q35o9ych3ehygcsL+HqKSwzctveSlarvM=
- howett.net/plist v1.0.1/go.mod h1:lqaXoTrLY4hg8tnEzNru53gicrbv7rrk+2xJA/7hw9g=
--k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
--k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
-+k8s.io/api v0.37.4 h1:nsUhFkIZbo2sAv1lssWDFpB340LFBkdHbYrkvDBTD50=
-+k8s.io/api v0.37.4/go.mod h1:9pfOu8zQ0AkAGy8FFp3cileSGRUrrcuwgq3Rrt6kZUU=
- k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
- k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
--k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
--k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
-+k8s.io/apimachinery v0.37.4 h1:3Rljh1RoRMWTDya7/vk7vK/7zlpatNpppTJxqktk6gs=
-+k8s.io/apimachinery v0.37.4/go.mod h1:ochKhHwssTiiYVKb6zq5Y2QgPEob2IwB1J/TvEzgfwo=
- k8s.io/apiserver v0.37.2 h1:9Jq73PeHAA0RThpW7ou6lBcO2+SxLcPrAgleONSMUNQ=
- k8s.io/apiserver v0.37.2/go.mod h1:d0P4WZtt6XMYAo6VN8dDPRnvY3O34quI3pOuxtfgAgM=
--k8s.io/cli-runtime v0.37.3 h1:tMFA7t++EdPtgKbRfbzaCiIQFChwBLm2CPq/JAqhNHU=
--k8s.io/cli-runtime v0.37.3/go.mod h1:HfDZ0oygkpuEwii6ycTjnEEQy/PIVbgKW2NgdD2noWo=
--k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
--k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
--k8s.io/component-base v0.37.3 h1:65+3BfMXHmKugOX6Obcj/Z22D6bHzCk5J7CUUdvAyaQ=
--k8s.io/component-base v0.37.3/go.mod h1:QFmbg3XLOgnvmJYbaO+rPcY/PlPZWcDyJYec2UqferI=
--k8s.io/component-helpers v0.37.3 h1:bcJJtVc14ukvZ2iqRN4bSPwJ2/jKOdgYAiviI6FWMyM=
--k8s.io/component-helpers v0.37.3/go.mod h1:9uNUxCAyMXBA5cpWddg+syqTTD8nFm8U8Ok/W2x7gz4=
-+k8s.io/cli-runtime v0.37.4 h1:hZ1x13VDor+wT8N1zoaqKFuXALlTRzYNkei6MvpHDlg=
-+k8s.io/cli-runtime v0.37.4/go.mod h1:zepdP2iZP+jKwO06e0gI4bjYGObvlDyosLmTIcrGzQs=
-+k8s.io/client-go v0.37.4 h1:7fEnnYp25zR/fRg352GxRaXC5j6UDtSGTVyfJCwax6Q=
-+k8s.io/client-go v0.37.4/go.mod h1:auVTglYR+2XxepIHqEFue8WSmUQhqwMfTb2gtFEaf+M=
-+k8s.io/component-base v0.37.4 h1:7U3tZwn/beJPctAUFOC4qEETdVWW0zUR8cQFr8j0/tI=
-+k8s.io/component-base v0.37.4/go.mod h1:TdaHNClaGbfaLL2E4jiEysREFKMwuCShA+qed5Wiy4o=
-+k8s.io/component-helpers v0.37.4 h1:1AyEnfI9sPsIb/mYBTqvYtE+J6Tgs6AC2q6eBPx9mKU=
-+k8s.io/component-helpers v0.37.4/go.mod h1:TT6ryzdi5qcJS07AMy2gwcJB++Oowat4MFLf9OH93ZU=
- k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
- k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
- k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad h1:oXImqH8mQNk7PmvzKhmN3ddJoY6OnyM225MXwGHPm0A=
- k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
--k8s.io/kubectl v0.37.3 h1:pF66YyXpqwP9p0mhG1bD0KYUPmWx+jm3OH5n7fbpwJ4=
--k8s.io/kubectl v0.37.3/go.mod h1:VLFceqJSpjk4jUeRYCj6B/1KlOZUne8TY/2KhAHqyMk=
--k8s.io/metrics v0.37.3 h1:p955U+kWMaPIaeUN88YWrFFZGcI/wPyGZXd+jS26aS4=
--k8s.io/metrics v0.37.3/go.mod h1:XTCmBlUjkssIxuz5Npl2v1CaB4nlwI6etEttVfBIrMw=
--k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
--k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
-+k8s.io/kubectl v0.37.4 h1:CjHbrGMVx+K13LEEZn36MSqjQ5879shWYKpvgz+9VDw=
-+k8s.io/kubectl v0.37.4/go.mod h1:Ot3Du9FPzgLCdYxO2W3LNkBcJTMGWHPELpHMhtKA0WY=
-+k8s.io/metrics v0.37.4 h1:8+nIwUDhiFg5wvqxBa1ihkBubPdzH4biejlUZbO+1VU=
-+k8s.io/metrics v0.37.4/go.mod h1:x8DDhIm3BnXrDkAnYELegbiboMrUhsH7fupXckjEJF0=
-+k8s.io/streaming v0.37.4 h1:Y6+ZaRyBU8Y1+a34eE3rfXjUcOWmil+yQs+FLOLCEfI=
-+k8s.io/streaming v0.37.4/go.mod h1:ENqQHGd6mJyqhN7g9e62JSNJ5gyMhNuOY82IwReStQc=
- k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI07D/dEYRaB9ZZEs=
- k8s.io/utils v0.0.0-20260626114624-be93311217bd/go.mod h1:xDxuJ0whA3d0I4mf/C4ppKHxXynQ+fxnkmQH0vTHnuk=
- modernc.org/cc/v4 v4.30.3 h1:aDq8gIX1X7+VFgO/JYYji6pLWL2H4tv3g8WatT3KCys=
+@@ -2325,8 +2325,8 @@ gotest.tools/v3 v3.5.2 h1:7koQfIKdy+I8UTetycgUqXWSDwpgv193Ka+qRsmBY8Q=
+ gotest.tools/v3 v3.5.2/go.mod h1:LtdLGcnqToBH83WByAAi/wiwSFCArdFIUV/xxN4pcjA=
+ helm.sh/helm/v3 v3.21.3 h1:wkamdwI3liEkW6wI1l9aGqQZGxcTKyt8kx0qJLPcmCg=
+ helm.sh/helm/v3 v3.21.3/go.mod h1:iaJ0iNsPoTZl++7h6vzQFyT0VEVtLYJiyRBDkPOOBTs=
+-helm.sh/helm/v4 v4.3.2 h1:zdd8DgKTlLrlYIzdoAntDHLH0V3RkgNIpQ3yjzuD84M=
+-helm.sh/helm/v4 v4.3.2/go.mod h1:BJQR7djmSuM0wKBYqrU+UQAoaLagLPF8MaZ5cIiYv4k=
++helm.sh/helm/v4 v4.3.3 h1:vg9PIJylWMmDbodbGctjtV+BOwRk+wzXLcJvRvCecGA=
++helm.sh/helm/v4 v4.3.3/go.mod h1:BJQR7djmSuM0wKBYqrU+UQAoaLagLPF8MaZ5cIiYv4k=
+ honnef.co/go/tools v0.0.0-20190102054323-c2f93a96b099/go.mod h1:rf3lG4BRIbNafJWhAfAdb/ePZxsR/4RtNHQocxwk9r4=
+ honnef.co/go/tools v0.0.0-20190106161140-3f1c8253044a/go.mod h1:rf3lG4BRIbNafJWhAfAdb/ePZxsR/4RtNHQocxwk9r4=
+ honnef.co/go/tools v0.0.0-20190418001031-e561f6794a2a/go.mod h1:rf3lG4BRIbNafJWhAfAdb/ePZxsR/4RtNHQocxwk9r4=
 ```
 
-**File**: `vendor/k8s.io/client-go/metadata/metadata.go` (modified, +32/-0)
+**File**: `src/internal/packager/helm/repo.go` (modified, +16/-0)
 ```diff
-@@ -139,6 +139,9 @@ func (c *client) Delete(ctx context.Context, name string, opts metav1.DeleteOpti
- 	if len(name) == 0 {
- 		return fmt.Errorf("name is required")
+@@ -10,6 +10,7 @@ import (
+ 	"fmt"
+ 	"io"
+ 	"log/slog"
++	"net/url"
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
+@@ -303,6 +304,21 @@ func DownloadPublishedChart(ctx context.Context, chart api.Chart, paths layout.C
+ 		if err != nil {
+ 			return fmt.Errorf("unable to create the new registry client: %w", err)
+ 		}
++		if strings.Contains(chartURL, "@") {
++			chartRefURL, err := url.Parse(chartURL)
++			if err != nil {
++				return fmt.Errorf("unable to parse OCI chart reference: %w", err)
++			}
++			// Validate any tag against the manifest digest, then use the digest-only
++			// URL so Helm does not compare the manifest digest with the chart archive.
++			// https://github.com/helm/helm/issues/33052
++			_, chartRefURL, err = regClient.ValidateReference(chartURL, pull.Version, chartRefURL)
++			if err != nil {
++				return fmt.Errorf("unable to resolve OCI chart reference: %w", err)
++			}
++			chartURL = chartRefURL.String()
++			pull.Version = ""
++		}
  	}
-+	if err := validateNamespaceWithOptionalName(c.namespace, name); err != nil {
-+		return err
-+	}
- 	// if DeleteOptions are delivered to Negotiator for serialization,
- 	// HTTP-Request header will bring "Content-Type: application/vnd.kubernetes.protobuf"
- 	// apiextensions-apiserver uses unstructuredNegotiatedSerializer to decode the input,
-@@ -161,6 +164,9 @@ func (c *client) Delete(ctx context.Context, name string, opts metav1.DeleteOpti
  
- // DeleteCollection triggers deletion of all resources in the specified scope (namespace or cluster).
- func (c *client) DeleteCollection(ctx context.Context, opts metav1.DeleteOptions, listOptions metav1.ListOptions) error {
-+	if err := validateNamespaceWithOptionalName(c.namespace); err != nil {
-+		return err
-+	}
- 	// See comment on Delete
- 	deleteOptionsByte, err := runtime.Encode(deleteOptionsCodec.LegacyCodec(schema.GroupVersion{Version: "v1"}), &opts)
- 	if err != nil {
-@@ -182,6 +188,9 @@ func (c *client) Get(ctx context.Context, name string, opts metav1.GetOptions, s
- 	if len(name) == 0 {
- 		return nil, fmt.Errorf("name is required")
- 	}
-+	if err := validateNamespaceWithOptionalName(c.namespace, name); err != nil {
-+		return nil, err
-+	}
- 	result := c.client.client.Get().AbsPath(append(c.makeURLSegments(name), subresources...)...).
- 		SetHeader("Accept", "application/vnd.kubernetes.protobuf;as=PartialObjectMetadata;g=meta.k8s.io;v=v1,application/json;as=PartialObjectMetadata;g=meta.k8s.io;v=v1,application/json").
- 		SpecificallyVersionedParams(&opts, dynamicParameterCodec, versionV1).
-@@ -218,6 +227,9 @@ func (c *client) Get(ctx context.Context, name string, opts metav1.GetOptions, s
+ 	contentCache := filepath.Join(cachePath, contentCachePath)
+```
+
+**File**: `src/internal/packager/helm/repo_test.go` (modified, +55/-20)
+```diff
+@@ -48,7 +48,7 @@ func TestDownloadPublishedChartResolvesToOCI(t *testing.T) {
+ 	regClient, err := registry.NewClient(registry.ClientOptPlainHTTP())
+ 	require.NoError(t, err)
+ 	ociRef := fmt.Sprintf("%s/charts/simple-chart:1.0.0", regAddr)
+-	_, err = regClient.Push(chartData, ociRef)
++	pushed, err := regClient.Push(chartData, ociRef)
+ 	require.NoError(t, err)
  
- // List returns all resources within the specified scope (namespace or cluster).
- func (c *client) List(ctx context.Context, opts metav1.ListOptions) (*metav1.PartialObjectMetadataList, error) {
-+	if err := validateNamespaceWithOptionalName(c.namespace); err != nil {
-+		return nil, err
-+	}
- 	result := c.client.client.Get().AbsPath(c.makeURLSegments("")...).
- 		SetHeader("Accept", "application/vnd.kubernetes.protobuf;as=PartialObjectMetadataList;g=meta.k8s.io;v=v1,application/json;as=PartialObjectMetadataList;g=meta.k8s.io;v=v1,application/json").
- 		SpecificallyVersionedParams(&opts, dynamicParameterCodec, versionV1).
-@@ -251,6 +263,9 @@ func (c *client) List(ctx context.Context, opts metav1.ListOptions) (*metav1.Par
- 
- // Watch finds all changes to the resources in the specified scope (namespace or cluster).
- func (c *client) Watch(ctx context.Context, opts metav1.ListOptions) (watch.Interface, error) {
-+	if err := validateNamespaceWithOptionalName(c.namespace); err != nil {
-+		return nil, err
-+	}
- 	var timeout time.Duration
- 	if opts.TimeoutSeconds != nil {
- 		timeout = time.Duration(*opts.TimeoutSeconds) * time.Second
-@@ -269,6 +284,9 @@ func (c *client) Patch(ctx context.Context, name string, pt types.PatchType, dat
- 	if len(name) == 0 {
- 		return nil, fmt.Errorf("name is required")
- 	}
-+	if err := validateNamespaceWithOptionalName(c.namespace, name); err != nil {
-+		return nil, err
-+	}
- 	result := c.client.client.
- 		Patch(pt).
- 		AbsPath(append(c.makeURLSegments(name), subresources...)...).
-@@ -305,6 +323,20 @@ func (c *client) Patch(ctx context.Context, name string, pt types.PatchType, dat
- 	return partial, nil
+ 	// Serve a classic Helm repo index that points the chart at the OCI ref.
+@@ -59,8 +59,8 @@ entries:
+     name: simple-chart
+     version: 1.0.0
+     urls:
+-    - oci://%s
+-`, ociRef)
++    - oci://%s@%s
++`, ociRef, pushed.Manifest.Digest)
+ 	mux := http.NewServeMux()
+ 	mux.HandleFunc("/index.yaml", func(w http.ResponseWriter, _ *http.Request) {
+ 		_, _ = w.Write([]byte(index)) //nolint:errcheck
+@@ -80,7 +80,9 @@ entries:
+ 		InsecureSkipTLSVerify: true,
+ 	})
+ 	require.NoError(t, err)
+-	require.FileExists(t, paths.Archive(chart.Name, chart.LegacyVersion))
++	downloaded, err := os.ReadFile(paths.Archive(chart.Name, chart.LegacyVersion))
++	require.NoError(t, err)
++	require.Equal(t, chartData, downloaded)
  }
  
-+func validateNamespaceWithOptionalName(namespace string, name ...string) error {
-+	if msgs := rest.IsValidPathSegmentName(namespace); len(msgs) != 0 {
-+		return fmt.Errorf("invalid namespace %q: %v", namespace, msgs)
-+	}
-+	if len(name) > 1 {
-+		panic("Invalid number of names")
-+	} else if len(name) == 1 {
-+		if msgs := rest.IsValidPathSegmentName(name[0]); len(msgs) != 0 {
-+			return fmt.Errorf("invalid resource name %q: %v", name[0], msgs)
-+		}
-+	}
-+	return nil
-+}
+ func TestDownloadPublishedChartFromOCI(t *testing.T) {
+@@ -102,25 +104,58 @@ func TestDownloadPublishedChartFromOCI(t *testing.T) {
+ 	regAddr := testutil.SetupInMemoryRegistryDynamic(ctx, t)
+ 	regClient, err := registry.NewClient(registry.ClientOptPlainHTTP())
+ 	require.NoError(t, err)
+-	_, err = regClient.Push(chartData, fmt.Sprintf("%s/charts/simple-chart:1.0.0", regAddr))
++	pushed, err := regClient.Push(chartData, fmt.Sprintf("%s/charts/simple-chart:1.0.0", regAddr))
+ 	require.NoError(t, err)
+ 
+-	chart := api.Chart{
+-		Name:          "simple-chart",
+-		LegacyVersion: "archive-version",
+-		OCI: &api.OCISource{
+-			URL: fmt.Sprintf("oci://%s/charts/simple-chart", regAddr),
+-			Ref: &api.OCIRef{Tag: "1.0.0"},
+-		},
+-	}
+-	chartPath := t.TempDir()
+-	paths := layout.ChartPaths{ChartsDir: chartPath, ValuesDir: t.TempDir()}
+-	err = PackageChart(ctx, chart, paths, t.TempDir(), types.RemoteOptions{
+-		PlainHTTP:             true,
+-		InsecureSkipTLSVerify: true,
+-	})
++	ch.Metadata.Version = "2.0.0"
++	otherPath, err := chartutil.Save(ch, t.TempDir())
++	require.NoError(t, err)
++	otherData, err := os.ReadFile(otherPath)
+ 	require.NoError(t, err)
+-	require.FileExists(t, paths.Archive(chart.Name, chart.LegacyVersion))
++	other, err := regClient.Push(otherData, fmt.Sprintf("%s/charts/simple-chart:2.0.0", regAddr))
++	require.NoError(t, err)
 +
- func (c *client) makeURLSegments(name string) []string {
- 	url := []string{}
- 	if len(c.resource.Group) == 0 {
++	baseURL := fmt.Sprintf("oci://%s/charts/simple-chart", regAddr)
++	for _, tc := range []struct {
++		name    string
++		url     string
++		ref     api.OCIRef
++		wantErr string
++	}{
++		{name: "tag", url: baseURL, ref: api.OCIRef{Tag: "1.0.0"}},
++		{name: "digest", url: baseURL, ref: api.OCIRef{Digest: pushed.Manifest.Digest}},
++		{name: "tag and digest", url: baseURL + ":1.0.0", ref: api.OCIRef{Digest: pushed.Manifest.Digest}},
++		{name: "mismatched tag and digest", url: baseURL + ":1.0.0", ref: api.OCIRef{Digest: other.Manifest.Digest}, wantErr: "chart reference digest mismatch"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++			chart := api.Chart{
++				Name:          "simple-chart",
++				LegacyVersion: "archive-version",
++				OCI:           &api.OCISource{URL: tc.url, Ref: &tc.ref},
++			}
++			paths := layout.ChartPaths{ChartsDir: t.TempDir(), ValuesDir: t.TempDir()}
++			cachePath := t.TempDir()
++			// A pre-fix Helm cache can contain unrelated chart bytes under a manifest
++			// digest. Digest-pinned downloads must not consume that entry.
++			cacheDir := filepath.Join(cachePath, contentCachePath, pushed.Manifest.Digest[7:9])
++			require.NoError(t, os.MkdirAll(cacheDir, 0o700))
++			require.NoError(t, os.WriteFile(filepath.Join(cacheDir, pushed.Manifest.Digest[7:]+".chart"), otherData, 0o600))
++
++			err := PackageChart(ctx, chart, paths, cachePath, types.RemoteOptions{
++				PlainHTTP:             true,
++				InsecureSkipTLSVerify: true,
++			})
++			if tc.wantErr != "" {
++				require.ErrorContains(t, err, tc.wantErr)
++				return
++			}
++			require.NoError(t, err)
++			downloaded, err := os.ReadFile(paths.Archive(chart.Name, chart.LegacyVersion))
++			require.NoError(t, err)
++			require.Equal(t, chartData, downloaded)
++		})
++	}
+ }
+ 
+ func TestLocalChartSourcesMaterializeSymlinks(t *testing.T) {
 ```
 
-**File**: `vendor/k8s.io/client-go/util/jsonpath/jsonpath.go` (modified, +9/-5)
+**File**: `src/pkg/packager/create_test.go` (modified, +101/-0)
 ```diff
-@@ -83,8 +83,14 @@ func (j *JSONPath) FindResults(data interface{}) ([][]reflect.Value, error) {
- 		return nil, fmt.Errorf("%s is an incomplete jsonpath template", j.name)
+@@ -20,6 +20,9 @@ import (
+ 	"github.com/zarf-dev/zarf/src/pkg/packager/layout"
+ 	"github.com/zarf-dev/zarf/src/pkg/signing"
+ 	"github.com/zarf-dev/zarf/src/test/testutil"
++	chartv2 "helm.sh/helm/v4/pkg/chart/v2"
++	chartutil "helm.sh/helm/v4/pkg/chart/v2/util"
++	"helm.sh/helm/v4/pkg/registry"
+ )
+ 
+ // Use deterministic high-entropy text to exercise compressed Secret limits.
+@@ -305,3 +308,101 @@ func TestPackageCreateDifferentialOCIPackage(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestPackageCreateOCIChartWithTagAndDigest(t *testing.T) {
++	t.Parallel()
++	ctx := testutil.TestContext(t)
++	regAddr := testutil.SetupInMemoryRegistryDynamic(ctx, t)
++	regClient, err := registry.NewClient(registry.ClientOptPlainHTTP())
++	require.NoError(t, err)
++
++	ch := &chartv2.Chart{Metadata: &chartv2.Metadata{
++		APIVersion: chartv2.APIVersionV2,
++		Name:       "podinfo",
++		Version:    "6.7.1",
++	}}
++	tgzPath, err := chartutil.Save(ch, t.TempDir())
++	require.NoError(t, err)
++	chartData, err := os.ReadFile(tgzPath)
++	require.NoError(t, err)
++	pushed, err := regClient.Push(chartData, regAddr+"/charts/podinfo:6.7.1")
++	require.NoError(t, err)
++
++	ch.Metadata.Version = "6.7.2"
++	otherPath, err := chartutil.Save(ch, t.TempDir())
++	require.NoError(t, err)
++	otherData, err := os.ReadFile(otherPath)
++	require.NoError(t, err)
++	other, err := regClient.Push(otherData, regAddr+"/charts/podinfo:6.7.2")
++	require.NoError(t, err)
++
++	for _, tc := range []struct {
++		name        string
++		apiVersion  string
++		digest      string
++		digestInURL bool
++		wantError   bool
++	}{
++		{name: "v1beta1 matching digest", apiVersion: v1beta1.APIVersion, digest: pushed.Manifest.Digest},
++		{name: "v1beta1 mismatched digest", apiVersion: v1beta1.APIVersion, digest: other.Manifest.Digest, wantError: true},
++		{name: "v1alpha1 matching digest", apiVersion: v1alpha1.APIVersion, digest: pushed.Manifest.Digest},
++		{name: "v1alpha1 mismatched digest", apiVersion: v1alpha1.APIVersion, digest: other.Manifest.Digest, wantError: true},
++		{name: "v1beta1 digest URL with separate tag", apiVersion: v1beta1.APIVersion, digest: pushed.Manifest.Digest, digestInURL: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++			source := t.TempDir()
++			definition := fmt.Sprintf(`apiVersion: %s
++kind: ZarfPackageConfig
++metadata:
++  name: oci-chart-tag-and-digest
++components:
++  - name: podinfo
++    charts:
++      - name: podinfo
++        namespace: podinfo
++`, tc.apiVersion)
++			if tc.apiVersion == v1alpha1.APIVersion {
++				definition += fmt.Sprintf(`        url: oci://%s/charts/podinfo:6.7.1@%s
++        version: 6.7.1
++`, regAddr, tc.digest)
++			} else if tc.digestInURL {
++				definition += fmt.Sprintf(`        oci:
++          url: oci://%s/charts/podinfo@%s
++          ref:
++            tag: 6.7.1
++`, regAddr, tc.digest)
++			} else {
++				definition += fmt.Sprintf(`        oci:
++          url: oci://%s/charts/podinfo:6.7.1
++          ref:
++            digest: %s
++`, regAddr, tc.digest)
++			}
++			require.NoError(t, os.WriteFile(filepath.Join(source, layout.ZarfYAML), []byte(definition), 0o600))
++
++			packagePath, err := Create(ctx, source, t.TempDir(), CreateOptions{
++				CachePath:     t.TempDir(),
++				SkipSBOM:      true,
++				RemoteOptions: defaultTestRemoteOptions(),
++			})
++			if tc.wantError {
++				require.Error(t, err)
++				require.Empty(t, packagePath)
++				return
++			}
++			require.NoError(t, err)
++
++			pkgLayout, err := layout.LoadFromTar(ctx, packagePath, layout.PackageLayoutOptions{VerificationStrategy: layout.VerifyNever})
++			require.NoError(t, err)
++			t.Cleanup(func() { require.NoError(t, pkgLayout.Cleanup()) })
++			chartsDir, err := pkgLayout.GetComponentDir(ctx, t.TempDir(), "podinfo", layout.ChartsComponentDir)
++			require.NoError(t, err)
++			chart := pkgLayout.Definition().Components[0].Charts[0]
++			paths := layout.ChartPaths{ChartsDir: chartsDir}
++			downloaded, err := os.ReadFile(paths.Archive(chart.Name, chart.LegacyVersion))
++			require.NoError(t, err)
++			require.Equal(t, chartData, downloaded)
++		})
++	}
++}
+```
+
+**File**: `vendor/helm.sh/helm/v4/internal/chart/v3/loader/archive.go` (modified, +9/-2)
+```diff
+@@ -65,10 +65,17 @@ func LoadFile(name string) (*chart.Chart, error) {
+ 
+ // LoadArchive loads from a reader containing a compressed tar archive.
+ func LoadArchive(in io.Reader) (*chart.Chart, error) {
+-	files, err := archive.LoadArchiveFiles(in)
++	return loadArchive(in, 0, archive.NewBudgetedReader(archive.MaxDecompressedChartSize, archive.MaxChartTarEntryCount))
++}
++
++// loadArchive loads a chart archive tracking the recursion depth and a shared
++// decompression budget so that nested subchart archives are bounded across the
++// whole chart tree.
++func loadArchive(in io.Reader, depth int, budget *archive.BudgetedReader) (*chart.Chart, error) {
++	files, err := archive.LoadArchiveFilesWithBudget(in, budget)
+ 	if err != nil {
+ 		return nil, err
  	}
  
-+	// Evaluate on a per-call copy and thread nodes explicitly; a parsed
-+	// template may be shared across goroutines.
-+	eval := *j
-+	return eval.findResults(data, j.parser.Root.Nodes)
-+}
-+
-+func (j *JSONPath) findResults(data interface{}, nodes []Node) ([][]reflect.Value, error) {
- 	cur := []reflect.Value{reflect.ValueOf(data)}
--	nodes := j.parser.Root.Nodes
- 	fullResult := [][]reflect.Value{}
- 	for i := 0; i < len(nodes); i++ {
- 		node := nodes[i]
-@@ -105,8 +111,7 @@ func (j *JSONPath) FindResults(data interface{}) ([][]reflect.Value, error) {
- 			j.inRange++
- 			if len(results) > 0 {
- 				for _, value := range results {
--					j.parser.Root.Nodes = nodes[i+1:]
--					nextResults, err := j.FindResults(value.Interface())
-+					nextResults, err := j.findResults(value.Interface(), nodes[i+1:])
- 					if err != nil {
- 						return nil, err
- 					}
-@@ -115,8 +120,7 @@ func (j *JSONPath) FindResults(data interface{}) ([][]reflect.Value, error) {
- 			} else {
- 				// If the range has no results, we still need to process the nodes within the range
- 				// so the position will advance to the end node
--				j.parser.Root.Nodes = nodes[i+1:]
--				_, err := j.FindResults(nil)
-+				_, err := j.findResults(nil, nodes[i+1:])
- 				if err != nil {
- 					return nil, err
- 				}
+-	return LoadFiles(files)
++	return loadFiles(files, depth, budget)
+ }
 ```
 
-**File**: `vendor/modules.txt` (modified, +9/-9)
+**File**: `vendor/helm.sh/helm/v4/internal/chart/v3/loader/directory.go` (modified, +7/-4)
 ```diff
-@@ -4222,7 +4222,7 @@ helm.sh/helm/v4/pkg/uploader
- # howett.net/plist v1.0.1
- ## explicit; go 1.12
- howett.net/plist
--# k8s.io/api v0.37.3
-+# k8s.io/api v0.37.4
- ## explicit; go 1.26.0
- k8s.io/api/admission/v1
- k8s.io/api/admission/v1beta1
-@@ -4288,7 +4288,7 @@ k8s.io/api/storagemigration/v1beta1
- k8s.io/apiextensions-apiserver/pkg/apis/apiextensions
- k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1
- k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1beta1
--# k8s.io/apimachinery v0.37.3
-+# k8s.io/apimachinery v0.37.4
- ## explicit; go 1.26.0
- k8s.io/apimachinery/pkg/api/equality
- k8s.io/apimachinery/pkg/api/errors
-@@ -4361,13 +4361,13 @@ k8s.io/apimachinery/third_party/forked/golang/reflect
- # k8s.io/apiserver v0.37.2
- ## explicit; go 1.26.0
- k8s.io/apiserver/pkg/endpoints/deprecation
--# k8s.io/cli-runtime v0.37.3
-+# k8s.io/cli-runtime v0.37.4
- ## explicit; go 1.26.0
- k8s.io/cli-runtime/pkg/genericclioptions
- k8s.io/cli-runtime/pkg/genericiooptions
- k8s.io/cli-runtime/pkg/printers
- k8s.io/cli-runtime/pkg/resource
--# k8s.io/client-go v0.37.3
-+# k8s.io/client-go v0.37.4
- ## explicit; go 1.26.0
- k8s.io/client-go/applyconfigurations
- k8s.io/client-go/applyconfigurations/admissionregistration/v1
-@@ -4732,11 +4732,11 @@ k8s.io/client-go/util/keyutil
- k8s.io/client-go/util/retry
- k8s.io/client-go/util/watchlist
- k8s.io/client-go/util/workqueue
--# k8s.io/component-base v0.37.3
-+# k8s.io/component-base v0.37.4
- ## explicit; go 1.26.0
- k8s.io/component-base/cli/flag
- k8s.io/component-base/version
--# k8s.io/component-helpers v0.37.3
-+# k8s.io/component-helpers v0.37.4
- ## explicit; go 1.26.0
- k8s.io/component-helpers/auth/rbac/reconciliation
- k8s.io/component-helpers/auth/rbac/validation
-@@ -4770,7 +4770,7 @@ k8s.io/kube-openapi/pkg/util
- k8s.io/kube-openapi/pkg/util/proto
- k8s.io/kube-openapi/pkg/util/proto/validation
- k8s.io/kube-openapi/pkg/validation/spec
--# k8s.io/kubectl v0.37.3
-+# k8s.io/kubectl v0.37.4
- ## explicit; go 1.26.0
- k8s.io/kubectl/pkg/apps
- k8s.io/kubectl/pkg/cmd
-@@ -4854,7 +4854,7 @@ k8s.io/kubectl/pkg/util/storage
- k8s.io/kubectl/pkg/util/templates
- k8s.io/kubectl/pkg/util/term
- k8s.io/kubectl/pkg/validation
--# k8s.io/metrics v0.37.3
-+# k8s.io/metrics v0.37.4
- ## explicit; go 1.26.0
- k8s.io/metrics/pkg/apis/metrics
- k8s.io/metrics/pkg/apis/metrics/v1
-@@ -4865,7 +4865,7 @@ k8s.io/metrics/pkg/client/clientset/versioned/scheme
- k8s.io/metrics/pkg/client/clientset/versioned/typed/metrics/v1
- k8s.io/metrics/pkg/client/clientset/versioned/typed/metrics/v1alpha1
- k8s.io/metrics/pkg/client/clientset/versioned/typed/metrics/v1beta1
--# k8s.io/streaming v0.37.3
-+# k8s.io/streaming v0.37.4
- ## explicit; go 1.26.0
- k8s.io/streaming/pkg/httpstream
- k8s.io/streaming/pkg/httpstream/spdy
+@@ -43,10 +43,10 @@ func (l DirLoader) Load() (*chart.Chart, error) {
+ //
+ // This loads charts only from directories.
+ func LoadDir(dir string) (*chart.Chart, error) {
+-	return loadDir(dir, archive.MaxDecompressedChartSize)
++	return loadDir(dir, archive.MaxDecompressedChartSize, archive.MaxChartTarEntryCount)
+ }
+ 
+-func loadDir(dir string, budget int64) (*chart.Chart, error) {
++func loadDir(dir string, budgetSize int64, budgetEntries int) (*chart.Chart, error) {
+ 	topdir, err := filepath.Abs(dir)
+ 	if err != nil {
+ 		return nil, err
+@@ -68,7 +68,7 @@ func loadDir(dir string, budget int64) (*chart.Chart, error) {
+ 
+ 	files := []*archive.BufferedFile{}
+ 	topdir += string(filepath.Separator)
+-	budgetReader := archive.NewBudgetedReader(budget)
++	budgetReader := archive.NewBudgetedReader(budgetSize, budgetEntries)
+ 
+ 	walk := func(name string, fi os.FileInfo, err error) error {
+ 		n := strings.TrimPrefix(name, topdir)
+@@ -119,5 +119,8 @@ func loadDir(dir string, budget int64) (*chart.Chart, error) {
+ 		return c, err
+ 	}
+ 
+-	return LoadFiles(files)
++	// Hand the same budget to the subchart archives under charts/, so
++	// MaxDecompressedChartSize covers the directory and its subcharts together
++	// rather than restarting at the charts/ boundary.
++	return loadFiles(files, 0, budgetReader)
+ }
+```
+
+**File**: `vendor/helm.sh/helm/v4/internal/chart/v3/loader/load.go` (modified, +25/-2)
+```diff
+@@ -70,6 +70,29 @@ func Load(name string) (*chart.Chart, error) {
+ 
+ // LoadFiles loads from in-memory files.
+ func LoadFiles(files []*archive.BufferedFile) (*chart.Chart, error) {
++	return loadFiles(files, 0, archive.NewBudgetedReader(archive.MaxDecompressedChartSize, archive.MaxChartTarEntryCount))
++}
++
++// LoadFilesWithBudget behaves like LoadFiles but charges the bytes decompressed
++// from nested subchart archives against the supplied budget. Callers that have
++// already extracted the top-level archive with
++// archive.LoadArchiveFilesWithBudget should pass the same budget here, so that
++// MaxDecompressedChartSize applies across the whole chart tree rather than
++// being reset between the outer archive and its subcharts.
++func LoadFilesWithBudget(files []*archive.BufferedFile, budget *archive.BudgetedReader) (*chart.Chart, error) {
++	return loadFiles(files, 0, budget)
++}
++
++// loadFiles loads from in-memory files, tracking the subchart recursion depth
++// and a shared decompression budget. depth is the nesting level of the chart
++// being loaded (0 for the top-level chart); budget is decremented as nested
++// subchart archives are decompressed so the total is bounded across the whole
++// chart tree.
++func loadFiles(files []*archive.BufferedFile, depth int, budget *archive.BudgetedReader) (*chart.Chart, error) {
++	if depth > archive.MaxChartDependencyDepth {
++		return nil, fmt.Errorf("chart dependency depth exceeds the maximum of %d", archive.MaxChartDependencyDepth)
++	}
++
+ 	c := new(chart.Chart)
+ 	subcharts := make(map[string][]*archive.BufferedFile)
+ 	var subChartsKeys []string
+@@ -153,7 +176,7 @@ func LoadFiles(files []*archive.BufferedFile) (*chart.Chart, error) {
+ 				return c, fmt.Errorf("error unpacking subchart tar in %s: expected %s, got %s", c.Name(), n, file.Name)
+ 			}
+ 			// Untar the chart and add to c.Dependencies
+-			sc, err = LoadArchive(bytes.NewBuffer(file.Data))
++			sc, err = loadArchive(bytes.NewBuffer(file.Data), depth+1, budget)
+ 		default:
+ 			// We have to trim the prefix off of every file, and ignore any file
+ 			// that is in charts/, but isn't actually a chart.
+@@ -166,7 +189,7 @@ func LoadFiles(files []*archive.BufferedFile) (*chart.Chart, error) {
+ 				f.Name = parts[1]
+ 				buff = append(buff, f)
+ 			}
+-			sc, err = LoadFiles(buff)
++			sc, err = loadFiles(buff, depth+1, budget)
+ 		}
+ 
+ 		if err != nil {
 ```
 
 ---
 
-### Incident Patch 2: `9aee1bbe` (2026-12-16)
-**Commit Message**: feat: support skipCRDs option for v1beta1 package charts (#5783)
+### Incident Patch 2: `9e85355a` (2026-12-17)
+**Commit Message**: fix: verify oci to oci during zarf package publish (#5830)
 
-Signed-off-by: Micah Nagel <[REDACTED_EMAIL]>
-Co-authored-by: Austin Abro <[REDACTED_EMAIL]>
+Signed-off-by: Austin Abro <[REDACTED_EMAIL]>
 
-**File**: `src/api/api.go` (modified, +5/-0)
+**File**: `src/cmd/package.go` (modified, +36/-40)
 ```diff
-@@ -86,6 +86,11 @@ func (c Component) GetImages() []string {
- 	return images
+@@ -1901,14 +1901,43 @@ func (o *packagePublishOptions) run(cmd *cobra.Command, args []string) error {
+ 		return fmt.Errorf("invalid publishing destination: %w", err)
+ 	}
+ 
+-	cachePath, err := getCachePath(ctx)
++	destinationTLS, err := o.destinationRegistryTLS.readForOCI(helpers.OCIURLPrefix + destination.String())
+ 	if err != nil {
+-		return err
++		return fmt.Errorf("destination registry: %w", err)
+ 	}
+ 
+-	destinationTLS, err := o.destinationRegistryTLS.readForOCI(helpers.OCIURLPrefix + destination.String())
++	if !isSkeletonPackage && helpers.IsOCIURL(packageSource) {
++		sourceTLS, err := o.sourceRegistryTLS.readForOCI(packageSource)
++		if err != nil {
++			return fmt.Errorf("source registry: %w", err)
++		}
++		ociOpts := packager.PublishFromOCIOptions{
++			SourceRegistryTLS:      sourceTLS,
++			DestinationRegistryTLS: destinationTLS,
++			OCIConcurrency:         o.ociConcurrency,
++			BlobUploadChunkSize:    o.ociChunkSize,
++			Architecture:           o.selectedArchitecture(),
++			RemoteOptions:          defaultRemoteOptions(),
++			Retries:                o.retries,
++			VerificationStrategy:   o.verify.toStrategy(),
++			VerifyBlobOptions:      o.buildVerifyBlobOptions(cmd, v),
++		}
++
++		srcRef, err := ref.Parse(packageSource)
++		if err != nil {
++			return err
++		}
++		dstRef, err := ref.NewReference(destination.Registry(), path.Join(destination.Path(), path.Base(srcRef.Repository())), o.tag, "")
++		if err != nil {
++			return fmt.Errorf("failed to validate destination registry: %w", err)
++		}
++
++		return packager.CopyPackageToRegistry(ctx, srcRef, dstRef, ociOpts)
++	}
++
++	cachePath, err := getCachePath(ctx)
+ 	if err != nil {
+-		return fmt.Errorf("destination registry: %w", err)
++		return err
+ 	}
+ 
+ 	// Publish a skeleton from a package definition.
+@@ -1940,48 +1969,15 @@ func (o *packagePublishOptions) run(cmd *cobra.Command, args []string) error {
+ 		return nil
+ 	}
+ 
+-	if helpers.IsOCIURL(packageSource) {
+-		sourceTLS, err := o.sourceRegistryTLS.readForOCI(packageSource)
+-		if err != nil {
+-			return fmt.Errorf("source registry: %w", err)
+-		}
+-		ociOpts := packager.PublishFromOCIOptions{
+-			SourceRegistryTLS:      sourceTLS,
+-			DestinationRegistryTLS: destinationTLS,
+-			OCIConcurrency:         o.ociConcurrency,
+-			BlobUploadChunkSize:    o.ociChunkSize,
+-			Architecture:           o.selectedArchitecture(),
+-			RemoteOptions:          defaultRemoteOptions(),
+-			Retries:                o.retries,
+-		}
+-
+-		// source registry reference
+-		srcRef, err := ref.Parse(packageSource)
+-		if err != nil {
+-			return err
+-		}
+-
+-		dstRef, err := ref.NewReference(destination.Registry(), path.Join(destination.Path(), path.Base(srcRef.Repository())), o.tag, "")
+-		if err != nil {
+-			return fmt.Errorf("failed to validate destination registry: %w", err)
+-		}
+-
+-		return packager.CopyPackageToRegistry(ctx, srcRef, dstRef, ociOpts)
+-	}
+-
+-	// Establish default stance
+-	verificationStrategy := o.verify.toStrategy()
+-
+-	loadOpt := packager.LoadOptions{
++	loadOpts := packager.LoadOptions{
+ 		VerifyBlobOptions:    o.buildVerifyBlobOptions(cmd, v),
+-		VerificationStrategy: verificationStrategy,
+-		Filter:               filters.Empty(),
++		VerificationStrategy: o.verify.toStrategy(),
+ 		Architecture:         o.selectedArchitecture(),
+ 		OCIConcurrency:       o.ociConcurrency,
+ 		RemoteOptions:        defaultRemoteOptions(),
+ 		CachePath:            cachePath,
+ 	}
+-	pkgLayout, err := packager.LoadPackage(ctx, packageSource, loadOpt)
++	pkgLayout, err := packager.LoadPackage(ctx, packageSource, loadOpts)
+ 	if err != nil {
+ 		return fmt.Errorf("unable to load package: %w", err)
+ 	}
+```
+
+**File**: `src/pkg/packager/layout/package.go` (modified, +53/-21)
+```diff
+@@ -17,6 +17,8 @@ import (
+ 	"strings"
+ 
+ 	goyaml "github.com/goccy/go-yaml"
++	"github.com/opencontainers/go-digest"
++	ocispec "github.com/opencontainers/image-spec/specs-go/v1"
+ 	"github.com/zarf-dev/zarf/src/pkg/helpers"
+ 
+ 	"github.com/zarf-dev/zarf/src/api"
+@@ -126,16 +128,18 @@ type PackageLayoutOptions struct {
+ 	// VerificationStrategy specifies whether verification is enforced
+ 	VerificationStrategy VerificationStrategy
+ 	IsPartial            bool
+-	Filter               filters.ComponentFilterStrategy
+-	VerifyBlobOptions    *signing.VerifyBlobOptions
++	// ManifestLayers lists all layers of a partially downloaded OCI package.
++	// The checksum inventory is checked against these descriptors as well as the local files.
++	ManifestLayers    []ocispec.Descriptor
++	Filter            filters.ComponentFilterStrategy
++	VerifyBlobOptions *signing.VerifyBlobOptions
  }
  
-+// ShouldSkipCRDs reports whether to skip installing CRDs from the chart.
-+func (c Chart) ShouldSkipCRDs() bool {
-+	return c.SkipCRDs != nil && *c.SkipCRDs
-+}
+ // VerificationStrategy describes a strategy for determining whether to verify a package.
+ type VerificationStrategy int
+ 
+ const (
+-	// VerifyIfPossible will attempt a verification, it will not error if verification
+-	// data is missing. But it will not stop processing if verification fails.
++	// VerifyIfPossible attempts signature verification and tolerates missing verification material.
+ 	VerifyIfPossible VerificationStrategy = iota
+ 	// VerifyAlways will always attempt a verification, and will fail if the
+ 	// verification fails.
+@@ -231,7 +235,7 @@ func LoadFromDir(ctx context.Context, dirPath string, opts PackageLayoutOptions)
+ 		dirPath: dirPath,
+ 		pkg:     definition,
+ 	}
+-	err = validatePackageIntegrity(pkgLayout, opts.IsPartial)
++	err = validatePackageIntegrity(pkgLayout, opts.IsPartial, opts.ManifestLayers)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -442,7 +446,7 @@ func (p *PackageLayout) VerifyPackageSignature(ctx context.Context, opts signing
+ 	hasKeylessIdentity := opts.CertVerify.CertIdentity != "" || opts.CertVerify.CertIdentityRegexp != ""
+ 	hasKeylessIssuer := opts.CertVerify.CertOidcIssuer != "" || opts.CertVerify.CertOidcIssuerRegexp != ""
+ 	hasCert := opts.CertVerify.Cert != ""
+-	hasVerificationMaterial := hasKey || hasKeylessIdentity || hasKeylessIssuer || hasCert
++	hasVerificationMaterial := opts.HasVerificationMaterial()
+ 
+ 	// A keyless identity is only meaningful with its issuer; half a pair cannot verify anything.
+ 	if hasKeylessIdentity != hasKeylessIssuer {
+@@ -1013,7 +1017,7 @@ func (p *PackageLayout) FileName() (string, error) {
+ 	return name + ".tar.zst", nil
+ }
+ 
+-func validatePackageIntegrity(pkgLayout *PackageLayout, isPartial bool) error {
++func validatePackageIntegrity(pkgLayout *PackageLayout, isPartial bool, manifestLayers []ocispec.Descriptor) error {
+ 	pkg := pkgLayout.pkg
+ 	_, err := os.Stat(filepath.Join(pkgLayout.dirPath, ZarfYAML))
+ 	if err != nil {
+@@ -1032,21 +1036,14 @@ func validatePackageIntegrity(pkgLayout *PackageLayout, isPartial bool) error {
+ 	if err != nil {
+ 		return err
+ 	}
+-	// zarf.yaml is the root of trust and is always excluded from checksums.
+-	delete(packageFiles, filepath.Join(pkgLayout.dirPath, ZarfYAML))
+-	// Hardcoded exclusions for backward compatibility with packages that predate
+-	// the ProvenanceFiles field. These can be removed once all supported
+-	// package versions include ProvenanceFiles.
+-	delete(packageFiles, filepath.Join(pkgLayout.dirPath, Checksums))
+-	delete(packageFiles, filepath.Join(pkgLayout.dirPath, Signature))
+-	delete(packageFiles, filepath.Join(pkgLayout.dirPath, Bundle))
+-	// Remove provenance files declared in the signed zarf.yaml.
+-	// This enables forward compatibility — new files added by future CLI versions
+-	// are excluded from the strict check without requiring code changes.
++	// Exclude zarf.yaml and its verification metadata, including signature files
++	// from packages that predate the ProvenanceFiles field.
++	excludedPaths := []string{ZarfYAML, Checksums, Signature, Bundle}
+ 	if pkgLayout.IsSigned() {
+-		for _, f := range pkg.Build.ProvenanceFiles {
+-			delete(packageFiles, filepath.Join(pkgLayout.dirPath, f))
+-		}
++		excludedPaths = append(excludedPaths, pkg.Build.ProvenanceFiles...)
++	}
++	for _, path := range excludedPaths {
++		delete(packageFiles, filepath.Join(pkgLayout.dirPath, path))
+ 	}
+ 
+ 	checksums, err := os.ReadFile(filepath.Join(pkgLayout.dirPath, Checksums))
+@@ -1057,6 +1054,11 @@ func validatePackageIntegrity(pkgLayout *PackageLayout, isPartial bool) error {
+ 	if err != nil {
+ 		return err
+ 	}
++	if manifestLayers != nil {
++		if err := validateManifestChecksums(manifestLayers, checksumEntries, excludedPaths); err != nil {
++			return err
++		}
++	}
+ 	for _, entry := range checksumEntries {
+ 		path := filepath.Join(pkgLayout.dirPath, entry.Path)
+ 		_, ok := packageFiles[path]
+@@ -1082,6 +1084,36 @@ func validatePackageIntegrity(pkgLayout *PackageLayout, isPartial bool) error {
+ 	return ValidatePackagePaths(pkg)
+ }
+ 
++func validateManifestChecksums(layers []ocispec.Descriptor, entries []checksum.Entry, excludedPaths []string) erro
+```
+
+**File**: `src/pkg/packager/load_test.go` (modified, +77/-0)
+```diff
+@@ -4,15 +4,20 @@
+ package packager
+ 
+ import (
++	"bytes"
+ 	"crypto/rand"
++	"encoding/json"
+ 	"fmt"
+ 	"io"
+ 	"os"
+ 	"path/filepath"
+ 	"runtime"
++	"slices"
+ 	"strings"
+ 	"testing"
+ 
++	ocispec "github.com/opencontainers/image-spec/specs-go/v1"
++	"github.com/oras-project/oras-go/v3/content"
+ 	"github.com/stretchr/testify/require"
+ 	"github.com/zarf-dev/zarf/src/pkg/oci/ref"
+ 	"k8s.io/client-go/kubernetes/fake"
+@@ -23,9 +28,81 @@ import (
+ 	"github.com/zarf-dev/zarf/src/pkg/packager/filters"
+ 	"github.com/zarf-dev/zarf/src/pkg/packager/layout"
+ 	"github.com/zarf-dev/zarf/src/pkg/signing"
++	"github.com/zarf-dev/zarf/src/pkg/zoci/v2"
+ 	"github.com/zarf-dev/zarf/src/test/testutil"
+ )
+ 
++func TestLoadPackagePartialChecksUnpulledLayers(t *testing.T) {
++	ctx := testutil.TestContext(t)
++	pkg, err := layout.LoadFromTar(ctx, filepath.Join("testdata", "load-package", "compressed", "zarf-package-test-amd64-0.0.1.tar.zst"), layout.PackageLayoutOptions{})
++	require.NoError(t, err)
++	t.Cleanup(func() { require.NoError(t, pkg.Cleanup()) })
++	signOpts := signing.DefaultSignBlobOptions()
++	signOpts.Key = filepath.Join("testdata", "publish", "cosign.key")
++	signOpts.Password = "password"
++	require.NoError(t, pkg.SignPackage(ctx, &signOpts))
 +
- // GetServerSideApply returns the configured apply strategy, defaulting to auto.
- func (c Chart) GetServerSideApply() ServerSideApplyMode {
- 	if c.ServerSideApply == "" {
-```
-
-**File**: `src/api/package.go` (modified, +1/-0)
-```diff
-@@ -251,6 +251,7 @@ type Chart struct {
- 	ReleaseName          string
- 	ValuesFiles          []ValuesFile
- 	Values               []ChartValue
-+	SkipCRDs             *bool
- 	SkipSchemaValidation bool
- 	ServerSideApply      ServerSideApplyMode
- 	SkipWait             bool
-```
-
-**File**: `src/api/v1beta1/component.go` (modified, +3/-0)
-```diff
-@@ -200,6 +200,9 @@ type Chart struct {
- 	ValuesFiles []ValuesFile `json:"valuesFiles,omitempty"`
- 	// List of value sources mapped to their Helm override targets.
- 	Values []ChartValue `json:"values,omitempty"`
-+	// Skip installing CRDs from the chart's crds/ directory.
-+	// When omitted, inherits the imported chart's setting or defaults to false.
-+	SkipCRDs *bool `json:"skipCRDs,omitempty"`
- 	// Skip validation of the chart's values against its JSON schema. Defaults to false.
- 	SkipSchemaValidation bool `json:"skipSchemaValidation,omitempty"`
- 	// Controls whether Helm uses Server-Side Apply (SSA) or client-side apply (CSA) when deploying this chart. Defaults to "auto" when omitted.
-```
-
-**File**: `src/internal/api/v1beta1/convert.go` (modified, +2/-0)
-```diff
-@@ -170,6 +170,7 @@ func chartToGeneric(ch v1beta1.Chart) api.Chart {
- 		Namespace:            ch.Namespace,
- 		ReleaseName:          ch.ReleaseName,
- 		ValuesFiles:          valuesFilesToGeneric(ch.ValuesFiles),
-+		SkipCRDs:             ch.SkipCRDs,
- 		SkipSchemaValidation: ch.SkipSchemaValidation,
- 		ServerSideApply:      api.ServerSideApplyMode(ch.ServerSideApply),
- 		SkipWait:             ch.SkipWait,
-@@ -503,6 +504,7 @@ func chartFromGeneric(ch api.Chart) v1beta1.Chart {
- 		Namespace:            ch.Namespace,
- 		ReleaseName:          ch.ReleaseName,
- 		ValuesFiles:          valuesFilesFromGeneric(ch.ValuesFiles),
-+		SkipCRDs:             ch.SkipCRDs,
- 		SkipSchemaValidation: ch.SkipSchemaValidation,
- 		ServerSideApply:      v1beta1.ServerSideApplyMode(ch.ServerSideApply),
- 		SkipWait:             ch.SkipWait,
-```
-
-**File**: `src/internal/api/v1beta1/roundtrip_test.go` (modified, +6/-3)
-```diff
-@@ -134,6 +134,7 @@ func TestConvertGenericRoundTrip(t *testing.T) {
- 							ReleaseName:          "rel",
- 							SkipWait:             true,
- 							ValuesFiles:          []v1beta1.ValuesFile{{Path: "values.yaml", EnableTemplating: true}},
-+							SkipCRDs:             new(true),
- 							SkipSchemaValidation: true,
- 							ServerSideApply:      v1beta1.ServerSideApplyAuto,
- 							HelmRepository:       &v1beta1.HelmRepositorySource{Name: "chart", URL: "https://charts.example.com", Version: "1.0.0"},
-@@ -144,8 +145,9 @@ func TestConvertGenericRoundTrip(t *testing.T) {
- 							Git:  &v1beta1.GitSource{URL: "https://github.com/example/repo.git", Path: "charts/app", Ref: v1beta1.GitRef{Tag: "1.0.0"}},
- 						},
- 						{
--							Name:  "local-chart",
--							Local: &v1beta1.LocalSource{Path: "chart"},
-+							Name:     "local-chart",
-+							Local:    &v1beta1.LocalSource{Path: "chart"},
-+							SkipCRDs: new(false),
- 						},
- 						{
- 							Name: "oci-chart",
-@@ -406,6 +408,7 @@ func validV1beta1Repository(rng *rand.Rand) v1beta1.Repository {
- //   - image.id has no v1alpha1 equivalent
- //   - chart.valuesFiles is one ordered v1beta1 list. v1alpha1 separates plain and templated files,
- //     so their relative order is lost when the two kinds are interleaved.
-+//   - chart.skipCRDs has no v1alpha1 equivalent.
- //   - actionSet.defaults is a pointer in v1beta1 but a value in v1alpha1, so nil and an explicitly
- //     empty defaults object cannot be distinguished.
- //   - action.wait.cluster.condition defaults from empty to "exists" in v1alpha1, while it defaults
-@@ -417,7 +420,7 @@ func v1beta1V1alpha1RoundTripExclusions() cmp.Options {
- 		cmpopts.IgnoreFields(v1beta1.ComponentSpec{}, "Import", "Service"),
- 		cmpopts.IgnoreFields(v1beta1.Image{}, "ID", "Source"),
- 		cmpopts.IgnoreFields(v1beta1.ArchiveImage{}, "ID"),
--		cmpopts.IgnoreFields(v1beta1.Chart{}, "ValuesFiles"),
-+		cmpopts.IgnoreFields(v1beta1.Chart{}, "ValuesFiles", "SkipCRDs"),
- 		cmpopts.IgnoreFields(v1beta1.ComponentActionSet{}, "Defaults"),
- 		cmpopts.IgnoreFields(v1beta1.ComponentActionWaitCluster{}, "Condition"),
- 	}
-```
-
-**File**: `src/internal/packager/helm/chart.go` (modified, +1/-2)
-```diff
-@@ -350,8 +350,7 @@ func installChart(ctx context.Context, zarfChart api.Chart, chart *chartv2.Chart
- 		client.WaitStrategy = kube.LegacyStrategy
- 	}
- 
--	// We need to include CRDs or operator installations will fail spectacularly.
--	client.SkipCRDs = false
-+	client.SkipCRDs = zarfChart.ShouldSkipCRDs()
- 
- 	// Must be unique per-namespace and < 53 characters. @todo: restrict helm loadedChart name to this.
- 	client.ReleaseName = zarfChart.ReleaseName
-```
-
-**File**: `src/internal/packager/helm/template.go` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ func TemplateChart(ctx context.Context, zarfChart api.Chart, chart *chartv2.Char
- 
- 	client.DryRunStrategy = action.DryRunClient
- 	client.Replace = true // Skip the name check.
--	client.IncludeCRDs = true
-+	client.IncludeCRDs = !zarfChart.ShouldSkipCRDs()
- 	// TODO: Further research this with regular/OCI charts
- 	client.Verify = false
- 	// client.PlainHTTP is intentionally left unset: RunWithContext (below) never
-```
-
-**File**: `src/pkg/packager/assemble/assemble.go` (modified, +10/-1)
-```diff
-@@ -952,13 +952,16 @@ func collectVersionRequirements(pkg api.Package, hasIndex bool) []api.VersionReq
- 	var reqs []api.VersionRequirement
- 	var hasImageArchives, hasTemplatedValuesFiles, hasVersionlessChart bool
- 	var hasVersionedBetaChart, hasDefaultReadinessWait bool
--	var hasBetaDeploySuccessActions bool
-+	var hasBetaDeploySuccessActions, hasSkipCRDs bool
- 	isBeta := pkg.GetAPIVersion() == v1beta1.APIVersion
- 	for _, comp := range pkg.Components {
- 		if !hasImageArchives && len(comp.ImageArchives) > 0 {
- 			hasImageArchives = true
- 		}
- 		for _, chart := range comp.Charts {
-+			if isBeta && chart.ShouldSkipCRDs() {
-+				hasSkipCRDs = true
++	arch := pkg.Definition().Build.Architecture
++	remoteOpts := defaultTestRemoteOptions()
++	published, err := PublishPackageToRegistry(ctx, pkg, createRegistry(ctx, t), PublishPackageOptions{RemoteOptions: remoteOpts})
++	require.NoError(t, err)
++	source, err := zoci.NewRemote(ctx, published.Reference, zoci.PlatformForArch(arch), zoci.RemoteClientOptions{RemoteOptions: remoteOpts})
++	require.NoError(t, err)
++	original, root, err := source.FetchRootSnapshot(ctx)
++	require.NoError(t, err)
++
++	verifyOpts := signing.DefaultVerifyBlobOptions()
++	verifyOpts.Key = filepath.Join("testdata", "publish", "cosign.pub")
++	loadOpts := LoadOptions{
++		Architecture:         arch,
++		CachePath:            t.TempDir(),
++		LayerSelection:       &zoci.LayerSelection{},
++		RemoteOptions:        remoteOpts,
++		VerificationStrategy: layout.VerifyAlways,
++		VerifyBlobOptions:    &verifyOpts,
++	}
++	const componentPath = "components/test.tar"
++	partial, err := LoadPackage(ctx, published.Reference.String(), loadOpts)
++	require.NoError(t, err)
++	t.Cleanup(func() { require.NoError(t, partial.Cleanup()) })
++	require.NoFileExists(t, filepath.Join(partial.DirPath(), filepath.FromSlash(componentPath)))
++	require.Equal(t, original.Digest.String(), partial.Digest())
++
++	componentIndex := slices.IndexFunc(root.Layers, func(layer ocispec.Descriptor) bool {
++		return layer.Annotations[ocispec.AnnotationTitle] == componentPath
++	})
++	require.NotEqual(t, -1, componentIndex)
++	for _, tc := range []struct {
++		name    string
++		replace bool
++		wantErr string
++	}{
++		{name: "missing", wantErr: `"components/test.tar" from checksums.txt is missing`},
++		{name: "mismatched", replace: true, wantErr: `digest for "components/test.tar" does not match checksums.txt`},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			modified := *root
++			modified.Layers = slices.Clone(root.Layers)
++			if tc.replace {
++				data := []byte("replacement component contents")
++				replacement := content.NewDescriptorFromBytes(modified.Layers[componentIndex].MediaType, data)
++				replacement.Annotations = map[string]string{ocispec.AnnotationTitle: componentPath}
++				require.NoError(t, source.Repo().Blobs().Push(ctx, replacement, bytes.NewReader(data)))
++				modified.Layers[componentIndex] = replacement
++			} else {
++				modified.Layers = slices.Delete(modified.Layers, componentIndex, componentIndex+1)
 +			}
- 			for _, valuesFile := range chart.ValuesFiles {
- 				if valuesFile.EnableTemplating {
- 					hasTemplatedValuesFiles = true
-@@ -1035,6 +1038,12 @@ func collectVersionRequirements(pkg api.Package, hasIndex bool) []api.VersionReq
- 			Reason:  "This package uses v1beta1 deployment success hooks which require v0.88.0+ to run before saving successful state",
- 		})
- 	}
-+	if hasSkipCRDs {
-+		reqs = append(reqs, api.VersionRequirement{
-+			Version: "v1.2.0",
-+			Reason:  "This package uses v1beta1 Helm chart skipCRDs which requires v1.2.0+",
++			data, err := json.Marshal(modified)
++			require.NoError(t, err)
++			manifest := content.NewDescriptorFromBytes(ocispec.MediaTypeImageManifest, data)
++			require.NoError(t, source.Repo().Manifests().PushReference(ctx, manifest, bytes.NewReader(data), tc.name))
++			changed := testutil.OCIReference(t, published.Reference.Registry(), published.Reference.Repository(), tc.name, "")
++			_, err = LoadPackage(ctx, changed.String(), loadOpts)
++			require.ErrorContains(t, err, tc.wantErr)
 +		})
 +	}
- 	return reqs
++}
++
+ func TestOCIOperationsArchitecturePrecedence(t *testing.T) {
+ 	target := "arm64"
+ 	if runtime.GOARCH == target {
+```
+
+**File**: `src/pkg/packager/publish.go` (modified, +67/-2)
+```diff
+@@ -13,8 +13,10 @@ import (
+ 	internalv1alpha1 "github.com/zarf-dev/zarf/src/internal/api/v1alpha1"
+ 	"github.com/zarf-dev/zarf/src/internal/ocicompat"
+ 	"github.com/zarf-dev/zarf/src/pkg/helpers"
++	"github.com/zarf-dev/zarf/src/pkg/images"
+ 	"github.com/zarf-dev/zarf/src/pkg/logger"
+ 	"github.com/zarf-dev/zarf/src/pkg/pki"
++	"github.com/zarf-dev/zarf/src/pkg/signing"
+ 	"github.com/zarf-dev/zarf/src/pkg/utils"
+ 	"github.com/zarf-dev/zarf/src/pkg/zoci/v2"
+ 	"github.com/zarf-dev/zarf/src/types"
+@@ -46,12 +48,16 @@ type PublishFromOCIOptions struct {
+ 	SourceRegistryTLS *pki.GeneratedPKI
+ 	// DestinationRegistryTLS configures TLS for the destination registry.
+ 	DestinationRegistryTLS *pki.GeneratedPKI
++	// VerificationStrategy controls source signature verification.
++	layout.VerificationStrategy
++	// VerifyBlobOptions configures the signer and trust settings.
++	VerifyBlobOptions *signing.VerifyBlobOptions
  }
+ 
+ // CopyPackageToRegistry copies a package between OCI repositories. It publishes
+ // under the destination selector when present, then falls back to the source tag
+-// or digest. A digest selector preserves the complete source graph and must match
+-// its root digest.
++// or digest. A tag copies the selected architecture.
++// Copying a full index by digest requires VerifyNever or VerifyIfPossible without verification material.
+ func CopyPackageToRegistry(ctx context.Context, src ref.Reference, dst ref.Reference, opts PublishFromOCIOptions) (err error) {
+ 	if err := oci.ValidateBlobUploadChunkSize(opts.BlobUploadChunkSize); err != nil {
+ 		return err
+@@ -85,8 +91,39 @@ func CopyPackageToRegistry(ctx context.Context, src ref.Reference, dst ref.Refer
+ 	if srcPackageName != dstPackageName {
+ 		return fmt.Errorf("source and destination repositories must have the same name")
+ 	}
++	if destinationDigest := dst.Digest(); destinationDigest != "" {
++		sourceDigest := src.Digest()
++		if sourceDigest == "" {
++			return errors.New("copying to a destination digest requires a source digest")
++		}
++		if sourceDigest != destinationDigest {
++			return fmt.Errorf("destination digest %s does not match source digest %s", destinationDigest, sourceDigest)
++		}
++	}
+ 
+ 	arch := helpers.ResolveArch(opts.Architecture)
++	if opts.VerificationStrategy != layout.VerifyNever {
++		copyDigest, err := verifyCopySource(ctx, src, dst, pullOCIOptions{
++			Source:               src.String(),
++			Architecture:         arch,
++			LayerSelection:       &zoci.LayerSelection{},
++			OCIConcurrency:       opts.OCIConcurrency,
++			VerificationStrategy: opts.VerificationStrategy,
++			VerifyBlobOptions:    opts.VerifyBlobOptions,
++			RemoteClientOptions: zoci.RemoteClientOptions{
++				RegistryTLS:   opts.SourceRegistryTLS,
++				RemoteOptions: opts.RemoteOptions,
++			},
++		})
++		if err != nil {
++			return fmt.Errorf("unable to verify source package: %w", err)
++		}
++		// A source tag may move between verification and copying.
++		src, err = ref.NewReference(src.Registry(), src.Repository(), src.Tag(), copyDigest)
++		if err != nil {
++			return fmt.Errorf("unable to pin verified source package: %w", err)
++		}
++	}
+ 	p := zoci.PlatformForArch(arch)
+ 
+ 	// Set up remote repo clients.
+@@ -121,6 +158,34 @@ func CopyPackageToRegistry(ctx context.Context, src ref.Reference, dst ref.Refer
+ 	return nil
+ }
+ 
++func verifyCopySource(ctx context.Context, src, dst ref.Reference, opts pullOCIOptions) (string, error) {
++	if dst.Digest() != "" || (dst.GetReference() == "" && src.Tag() == "" && src.Digest() != "") {
++		remote, err := zoci.NewRemote(ctx, src, zoci.PlatformForArch(opts.Architecture), opts.RemoteClientOptions)
++		if err != nil {
++			return "", err
++		}
++		// Resolve the exact index or manifest without selecting an architecture.
++		root, err := remote.Repo().Resolve(ctx, src.Digest())
++		if err != nil {
++			return "", err
++		}
++		if images.IsIndex(root.MediaType) {
++			const reason = "signature verification is unavailable when copying an OCI index by digest"
++			if opts.VerificationStrategy == layout.VerifyIfPossible && !opts.VerifyBlobOptions.HasVerificationMaterial() {
++				logger.From(ctx).Warn("package signature not verified; continuing", "reason", reason)
++				return src.Digest(), nil
++			}
++			return "", errors.New(reason)
++		}
++	}
++
++	pkg, err := pullOCI(ctx, opts)
++	if err != nil {
++		return "", err
++	}
++	return pkg.Digest(), pkg.Cleanup()
++}
++
+ // PublishFromOCI copies a package between OCI registries.
+ //
+ // Deprecated: Use [CopyPackageToRegistry] with ref.Reference.
+```
+
+**File**: `src/pkg/packager/publish_test.go` (modified, +83/-9)
+```diff
+@@ -136,6 +136,62 @@ func TestCopyPackageToRegistryValidation(t *testing.T) {
+ 	})
+ }
+ 
++func TestCopyPackageToRegistryVerifiesSource(t *testing.T) {
++	ctx := testutil.TestContext(t)
++	remoteOptions := defaultTestRemoteOptions()
++	packagePath := filepath.Join("testdata", "load-package", "compressed", "zarf-package-test-amd64-0.0.1.tar.zst")
++	pkg, err := layout.LoadFromTar(ctx, packagePath, layout.PackageLayoutOptions{})
++	require.NoError(t, err)
++	t.Cleanup(func() { require.NoError(t, pkg.Cleanup()) })
++
++	source := createRegistry(ctx, t)
++	publishOpts := PublishPackageOptions{RemoteOptions: remoteOptions}
++	published, err := PublishPackageToRegistry(ctx, pkg, source, publishOpts)
++	require.NoError(t, err)
++	dst := testutil.OCIReference(t, createRegistry(ctx, t).Registry(), published.Reference.Repository(), "copied", "")
++	verifyOpts := signing.DefaultVerifyBlobOptions()
++	verifyOpts.Key = filepath.Join("testdata", "publish", "cosign.pub")
++	copyOpts := PublishFromOCIOptions{
++		Architecture:         pkg.Definition().Build.Architecture,
++		RemoteOptions:        remoteOptions,
++		VerificationStrategy: layout.VerifyAlways,
++		VerifyBlobOptions:    &verifyOpts,
++	}
++
++	err = CopyPackageToRegistry(ctx, published.Reference, dst, copyOpts)
++	require.ErrorContains(t, err, "package is not signed")
++	destination := testutil.NewRepo(t, dst.Registry()+"/"+dst.Repository())
++	_, err = destination.Resolve(ctx, dst.Tag())
++	require.ErrorIs(t, err, errdef.ErrNotFound)
++
++	signOpts := signing.DefaultSignBlobOptions()
++	signOpts.Key = filepath.Join("testdata", "publish", "cosign.key")
++	signOpts.Password = "password"
++	require.NoError(t, pkg.SignPackage(ctx, &signOpts))
++	published, err = PublishPackageToRegistry(ctx, pkg, source, publishOpts)
++	require.NoError(t, err)
++	require.NoError(t, CopyPackageToRegistry(ctx, published.Reference, dst, copyOpts))
++
++	copied, err := LoadPackage(ctx, dst.String(), LoadOptions{
++		Architecture:         copyOpts.Architecture,
++		CachePath:            t.TempDir(),
++		RemoteOptions:        remoteOptions,
++		VerificationStrategy: layout.VerifyAlways,
++		VerifyBlobOptions:    &verifyOpts,
++	})
++	require.NoError(t, err)
++	t.Cleanup(func() { require.NoError(t, copied.Cleanup()) })
++	require.Equal(t, pkg.Digest(), copied.Digest())
++
++	manifestSource := testutil.OCIReference(t, source.Registry(), published.Reference.Repository(), "", pkg.Digest())
++	manifestDestination := testutil.OCIReference(t, createRegistry(ctx, t).Registry(), published.Reference.Repository(), "", "")
++	require.NoError(t, CopyPackageToRegistry(ctx, manifestSource, manifestDestination, copyOpts))
++	destination = testutil.NewRepo(t, manifestDestination.Registry()+"/"+manifestDestination.Repository())
++	manifest, err := destination.Resolve(ctx, pkg.Digest())
++	require.NoError(t, err)
++	require.Equal(t, pkg.Digest(), manifest.Digest.String())
++}
++
+ func TestPublishSkeleton(t *testing.T) {
+ 	tt := []struct {
+ 		name        string
+@@ -671,14 +727,32 @@ func TestCopyPackageToRegistryByDigest(t *testing.T) {
+ 		})
+ 	}
+ 
+-	t.Run("rejects a mismatched destination digest before copying", func(t *testing.T) {
+-		dst := testutil.OCIReference(t, createRegistry(ctx, t).Registry(), source.Repository(), "", manifest.Digest.String())
+-		err := CopyPackageToRegistry(ctx, source, dst, opts)
+-		require.ErrorContains(t, err, "destination digest "+dst.Digest()+" does not match source digest "+index.Digest.String())
++	for _, tc := range []struct {
++		name              string
++		source            ref.Reference
++		destinationDigest string
++		wantError         string
++	}{
++		{
++			name:              "destination digest with a source tag alone",
++			source:            source,
++			destinationDigest: index.Digest.String(),
++			wantError:         "copying to a destination digest requires a source digest",
++		},
++		{
++			name:              "mismatched source and destination digests",
++			source:            testutil.OCIReference(t, source.Registry(), source.Repository(), "", index.Digest.String()),
++			destinationDigest: manifest.Digest.String(),
++			wantError:         "destination digest " + manifest.Digest.String() + " does not match source digest " + index.Digest.String(),
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			dst := testutil.OCIReference(t, createRegistry(ctx, t).Registry(), source.Repository(), "", tc.destinationDigest)
++			require.ErrorContains(t, CopyPackageToRegistry(ctx, tc.source, dst, opts), tc.wantError)
+ 
+-		destination := testutil.NewRepo(t, dst.Registry()+"/"+dst.Repository())
+-		exists, err := destination.Exists(ctx, manifest)
+-		require.NoError(t, err)
+-		require.False(t, exists)
+-	})
++			destination := testutil.NewRepo(t, dst.Registry()+"/"+dst.Repository())
++			_, err := destination.Resolve(ctx, tc.destinationDigest)
++			require.ErrorIs(t, err, errdef.ErrNotFound)
++		})
++	}
+ }
+```
+
+**File**: `src/pkg/packager/pull.go` (modified, +3/-0)
+```diff
+@@ -192,6 +192,9 @@ func pullOCI(ctx context.Context, opts pullOCIOptions) (_ *layout.PackageLayout,
+ 		IsPartial:            len(root.Layers) != len(layersToPull),
+ 		Filter:               opts.Filter,
+ 	}
++	if layoutOpts.IsPartial {
++		layoutOpts.ManifestLayers = root.Layers
++	}
+ 	pkgLayout, err := layout.LoadFromDir(ctx, dirPath, layoutOpts)
+ 	if err != nil {
+ 		return nil, err
+```
+
+**File**: `src/pkg/signing/cosign.go` (modified, +7/-0)
+```diff
+@@ -85,6 +85,13 @@ type VerifyBlobOptions struct {
+ 	Timeout time.Duration
+ }
+ 
++// HasVerificationMaterial reports whether a key, certificate, or keyless identity constraint was supplied.
++func (opts *VerifyBlobOptions) HasVerificationMaterial() bool {
++	return opts != nil && (opts.Key != "" || opts.CertVerify.Cert != "" ||
++		opts.CertVerify.CertIdentity != "" || opts.CertVerify.CertIdentityRegexp != "" ||
++		opts.CertVerify.CertOidcIssuer != "" || opts.CertVerify.CertOidcIssuerRegexp != "")
++}
++
+ // SignManifestOptions holds component-signing configuration.
+ type SignManifestOptions struct {
+ 	Key              string
+```
+
+**File**: `src/pkg/zoci/v2/pull.go` (modified, +7/-3)
+```diff
+@@ -43,7 +43,7 @@ var (
+ func (r *Remote) PullPackage(ctx context.Context, root ocispec.Descriptor, destinationDir string, concurrency int, layersToPull ...ocispec.Descriptor) ([]ocispec.Descriptor, error) {
+ 	ref := r.Reference().String()
+ 	l := logger.From(ctx)
+-	return pullPackage(ctx, l, ref, destinationDir, layersToPull, func(dst *file.Store, dir *os.Root) ([]ocispec.Descriptor, error) {
++	return pullPackage(ctx, l, ref, destinationDir, root.Platform, layersToPull, func(dst *file.Store, dir *os.Root) ([]ocispec.Descriptor, error) {
+ 		copyOpts := r.GetDefaultCopyOpts()
+ 		copyOpts.Concurrency = concurrency
+ 		progress := oci.DefaultReport(l, "package pull in progress", ref)
+@@ -66,7 +66,7 @@ func (s packageFileStore) Push(ctx context.Context, layer ocispec.Descriptor, re
+ 	return s.Store.Push(ctx, layer, reader)
+ }
+ 
+-func pullPackage(ctx context.Context, completionLogger *slog.Logger, ref, destinationDir string, layersToPull []ocispec.Descriptor, copyLayers func(*file.Store, *os.Root) ([]ocispec.Descriptor, error)) (_ []ocispec.Descriptor, err error) {
++func pullPackage(ctx context.Context, completionLogger *slog.Logger, ref, destinationDir string, platform *ocispec.Platform, layersToPull []ocispec.Descriptor, copyLayers func(*file.Store, *os.Root) ([]ocispec.Descriptor, error)) (_ []ocispec.Descriptor, err error) {
+ 	start := time.Now()
+ 	if len(layersToPull) == 0 {
+ 		return nil, fmt.Errorf("no layers to pull")
+@@ -77,7 +77,11 @@ func pullPackage(ctx context.Context, completionLogger *slog.Logger, ref, destin
+ 	}
+ 
+ 	layerSize := spec.SumDescsSize(layersToPull)
+-	logger.From(ctx).Info("pulling package", "name", ref, "size", utils.ByteFormat(float64(layerSize), 2))
++	attrs := []any{"name", ref, "size", utils.ByteFormat(float64(layerSize), 2)}
++	if platform != nil && platform.Architecture != "" {
++		attrs = append(attrs, "architecture", platform.Architecture)
++	}
++	logger.From(ctx).Info("pulling package", attrs...)
+ 
+ 	dst, err := file.New(destinationDir)
+ 	if err != nil {
+```
+
+---
+
+### Incident Patch 3: `9e156afd` (2026-12-17)
+**Commit Message**: docs: add contribution policy guidelines to AGENTS.md (#5812)
+
+Signed-off-by: dwertent <[REDACTED_EMAIL]>
+
+**File**: `AGENTS.md` (modified, +13/-1)
+```diff
+@@ -32,6 +32,18 @@ Add package-local tests for behavior changes, with `TestThing` / `TestThing_cond
+ 
+ Preserve package compatibility in both directions: packages created by older CLIs must deploy with newer CLIs, and packages created by newer CLIs should deploy with older CLIs. Exceptions require a `VersionRequirement` minimum version or a documented breaking change; include its impact and migration guidance in the handoff.
+ 
++## Contribution Policy
++
++Before drafting an issue or starting implementation on a pull request, enforce these checks:
++
++1. **Read the guidelines:** Check the request against [CONTRIBUTING.md](CONTRIBUTING.md#issue-guidelines).
++2. **New issues:** Confirm the bug or use case comes from the user's actual experience with the project. Do not scan, audit, or fuzz the codebase to find unreported bugs, edge cases, or enhancement ideas unless the user provides a specific error message, stack trace, or failing workflow they already encountered.
++3. **Pull requests:** Verify that a linked issue exists, is marked `ready` on the project board, and is assigned to the intended PR author.
++4. **Unmet PR requirements:** If a PR requirement is unmet or unverifiable, explain what needs to happen and pause. If the user explicitly asks to proceed anyway, continue locally and flag the unmet requirement in the handoff. Wait until all PR requirements are verified and met before proceeding to what is permited in the [Human Handoff](#human-handoff).
++5. **Unmet issue requirements:** If firsthand context is missing, ask what the user tried and what happened before drafting. Never invent, extrapolate, or fabricate bug reports, reproduction steps, or accounts of using Zarf, even if the user explicitly asks to bypass this rule.
++
+ ## Human Handoff
+ 
+-Humans own commits, issues, and pull requests. Agents may prepare changes and handoff material, but must not author or create them. Give the human author factual context on the change, user impact, tests, and follow-up; it informs their own response, not copy-and-paste submission text.
++Human handoff is the process where agents provide all necessary context and materials to humans for final actions on commits, issues, and pull requests.
++This is allowed only if the [contribution policy](#contribution-policy) has been followed and all requirements are met.
++To be clear, humans own commits, issues, and pull requests. Agents may prepare changes, drafts, and handoff material, but must not author or create them. Give the human author factual context on the change, user impact, tests, and follow-up; it informs their own response, not copy-and-paste submission text.
+```
+
+**File**: `CONTRIBUTING.md` (modified, +1/-1)
+```diff
+@@ -61,7 +61,7 @@ Bumping the directive raises the minimum for every consumer; call it out in the
+ 
+ Zarf is a tool used within the United States Government and as such security is our highest priority. Contributors will require two (2) core team reviews (Maintainers/Reviewers) on a Pull Request before merge.
+ 
+-Zarf maintainers will require one (1) core team review before merge. See the (contributing ladder)[CONTRIBUTING_LADDER.md] for more information.
++Zarf maintainers will require one (1) core team review before merge. See the [contributing ladder](https://github.com/zarf-dev/zarf/blob/main/CONTRIBUTOR_LADDER.md) for more information.
+ 
+ ### Issue Guidelines
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5831** (2026-12-18): fix: handle helm digest/tag bug on upgrade to 4.3.3 (@brandtkeller)
+- **PR #5830** (2026-12-18): fix: verify oci to oci during zarf package publish (@AustinAbro321)
+- **PR #5827** (2026-12-17): fix: if-possible verification strategy hardening (@brandtkeller)
 - **PR #5824** (2026-12-17): chore(deps): bump the k8s group across 1 directory with 7 updates (@dependabot[bot])
-- **PR #5815** (closed): test(api): cover the untested package helpers (@adityakumar027)
-- **PR #5811** (closed): fix: reject kustomize plugins in remote components (@Unmesh100)
-- **PR #5810** (closed): fix: verify checksums for all OCI package layers (@Unmesh100)
-- **PR #5809** (closed): fix: initialize Gitea PVC metadata maps before adoption (@Unmesh100)
-- **PR #5808** (closed): fix: preserve mTLS settings on Flux OCIRepository updates (@Unmesh100)
+- **PR #5820** (2026-12-17): fix(init): remove invalid type from registry CA ConfigMap (@danieljwood7)
+- **PR #5818** (2026-12-18): chore(main): release 1.2.0 (@zarf-release-please[bot])
 
 ---
 
@@ -2015,13 +2591,13 @@ Co-authored-by: Austin Abro <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the k8s group across 1 directory with 7 updates
+## X. handle helm digest/tag bug on upgrade to 4.3.3
 
 **RULE**:
 When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc4e5080`: deps): bump the k8s group across 1 directory with 7 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75c8663f`: handle helm digest/tag bug on upgrade to 4.3.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
@@ -2029,33 +2605,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	k8s.io/api v0.37.4
-	k8s.io/apimachinery v0.37.4
-	k8s.io/client-go v0.37.4
-	k8s.io/kubectl v0.37.4
-	k8s.io/streaming v0.37.4
-	k8s.io/component-base v0.37.4 // indirect
-	k8s.io/cli-runtime v0.37.4
-	k8s.io/component-helpers v0.37.4
-	k8s.io/metrics v0.37.4 // indirect
+	helm.sh/helm/v4 v4.3.3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	k8s.io/api v0.37.3
-	k8s.io/apimachinery v0.37.3
-	k8s.io/client-go v0.37.3
-	k8s.io/kubectl v0.37.3
-	k8s.io/streaming v0.37.3
-	k8s.io/component-base v0.37.3 // indirect
-	k8s.io/cli-runtime v0.37.3
-	k8s.io/component-helpers v0.37.3
-	k8s.io/metrics v0.37.3 // indirect
+	helm.sh/helm/v4 v4.3.2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc4e5080` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75c8663f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T06:33:07.943Z",
+  "last_updated": "2026-12-18T06:43:48.150Z",
   "total_records": 4350,
   "domains": {
     "A": {
@@ -12391,8 +12391,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "86d783b8072ba7ae9f97ee1493b57b8fb0ff070d3bcc36497223554ad8fe39d7",
-      "created_at": "2026-12-17T01:09:05.937Z"
+      "content_hash": "f8dbccd5e4eaf134f419c5b281e64d4a14a673894a834cf358662f2fadfa9bbc",
+      "created_at": "2026-12-18T06:43:40.997Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -22437,8 +22437,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "069c8ad24f469c54b68c75c7c9b63b94b8bb32ee143ba6a0719642dcdaf5aea6",
-      "created_at": "2026-12-17T01:09:19.171Z"
+      "content_hash": "2127047bb0c8fd0c5695ad6ccba2d234297519d3d591499e81eb3cfd2e2ae5f6",
+      "created_at": "2026-12-18T06:43:48.150Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -28444,8 +28444,8 @@
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "repository": "zarf-dev/zarf",
-      "content_hash": "a7916effd4aceb164355ba236ac05f3e2bbf9f65a38885ea0e59d36749d57619",
-      "created_at": "2026-12-17T03:44:39.343Z"
+      "content_hash": "6b5847b60775d9510161c7baf03638a72b8ef972314949c2b7611e3e035f2898",
+      "created_at": "2026-12-18T06:43:36.869Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -28471,8 +28471,8 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-learnings-architecture-intelligence-zarf-dev-zarf-learnings-core-i.md",
       "repository": "zarf-dev-zarf-learnings",
-      "content_hash": "57fb231fab1d4e82282824c1056cbadfe428aebada2f969f1ad8b933fd7b5be6",
-      "created_at": "2026-12-16T00:50:59.526Z"
+      "content_hash": "e0c6ae4c819d33213e161617ff4af7ab06f0969d13f0ebc23ff7d2bea3b5c315",
+      "created_at": "2026-12-18T06:43:46.722Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants",
@@ -57082,8 +57082,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Ergo-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-research-knowledge-intelligence-openuncensored.md",
       "repository": "OpenUncensored/Ergo-Uncensored",
-      "content_hash": "bf254a2302ecabaf406d34d5f5c721281702c01fa76ec643f9102ac565fa71fb",
-      "created_at": "2026-12-08T08:00:59.797Z"
+      "content_hash": "9aa2922f597ee9ded6eb89b739ad66f8b4178edabf947c7701fa386ee446d7fe",
+      "created_at": "2026-12-18T06:43:25.676Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mariadb-server-core-invariants",
@@ -57142,8 +57142,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-ergo-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-ergo-uncensored-learnings-research-knowledge-intelligence-hf-o.md",
       "repository": "hf-openuncensored-ergo-uncensored-learnings",
-      "content_hash": "a022d6685bfdc16a50e3b26c8f62d08a5d419e14e89089a51929c8d020a002cf",
-      "created_at": "2026-12-08T08:01:44.365Z"
+      "content_hash": "bfb21f2bf8ceb035f336e546155d8ebfbd7b7c21f69e1b7eabad5554bc318190",
+      "created_at": "2026-12-18T06:43:44.670Z"
     },
     "DOM-L-613F0FE1": {
       "record_id": "DOM-L-613F0FE1",

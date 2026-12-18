@@ -19972,3 +19972,6 @@
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T06:20:53.536Z` | `hf-apple-flito` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-20337977` [Domain D] | Yes (`b475c789...`) |
 | `CYCLE-20261218-309V` | `2026-12-18T06:32:52.003Z` | `openbmb/MiniCPM5-15B-A2.5B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md` | Yes (`37baf56e...`) |
 | `CYCLE-20261218-31ZQ` | `2026-12-18T06:32:54.230Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14742` | Yes (`0aa8a375...`) |
+| `CYCLE-20261218-GKY0` | `2026-12-18T06:43:25.320Z` | `OpenUncensored/Ergo-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md` | Yes (`45823e09...`) |
+| `CYCLE-20261218-GTCZ` | `2026-12-18T06:43:36.227Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14743` | Yes (`93476151...`) |
+| `CYCLE-20261218-GWIX` | `2026-12-18T06:43:40.329Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14744` | Yes (`e7a9a98b...`) |

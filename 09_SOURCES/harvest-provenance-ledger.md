@@ -20005,3 +20005,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-20337977` | `project://hf-apple-flito` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-apple-flito-learnings.md` | 2026-12-18T06:20:53.536Z |
 | `learn-huggingface-openbmb-minicpm5-15b-a2-5b` | `https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-18T06:32:52.009Z |
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `24353554` | Multi-dimensional audit evidence | 2026-12-18T06:32:54.235Z |
+| `learn-huggingface-openuncensored-ergo-uncensored` | `https://huggingface.co/OpenUncensored/Ergo-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-18T06:43:25.324Z |
+| `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `6b880052` | Multi-dimensional audit evidence | 2026-12-18T06:43:36.231Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `66b089cb` | Multi-dimensional audit evidence | 2026-12-18T06:43:40.333Z |

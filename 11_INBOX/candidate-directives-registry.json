@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T06:33:07.534Z",
+  "last_updated": "2026-12-18T06:43:47.770Z",
   "directives": [
     {
       "id": "CD-001",
@@ -163270,6 +163270,46 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0ECE21-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-H18K",
+      "directive_title": "handle helm digest/tag bug on upgrade to 4.3.3",
+      "source_repo": "zarf-dev-zarf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H18K-handle-helm-digest-tag-bug-on-upgrade-to-4-3-3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-H29L",
+      "directive_title": "revert(duckdb): roll back the default DuckDB 2.0.1 upgrade",
+      "source_repo": "t8y2-dbx-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H29L-revert-duckdb-roll-back-the-default-duckdb-2-0-1-upgrade.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-FAD92E",
+      "directive_title": "handle helm digest/tag bug on upgrade to 4.3.3",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zarf-dev-zarf",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FAD92E-handle-helm-digest-tag-bug-on-upgrade-to.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-23A48A",
+      "directive_title": "revert(duckdb): roll back the default DuckDB 2.0.1 upgrade",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "t8y2-dbx",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-23A48A-revert-duckdb-roll-back-the-default-duck.md",
       "staged_date": "2026-12-18"
     }
   ]

@@ -4463,10 +4463,10 @@
     "repository": "zarf-dev/zarf",
     "platform": "github",
     "sourceUrl": "https://github.com/zarf-dev/zarf",
-    "sourceVersion": "bc4e5080",
+    "sourceVersion": "6b880052",
     "license": "Apache-2.0",
-    "contentHash": "30fa29ccc1d2fb9f52f95be95812be94c2c8e9747b8ced69faadbfd1ae13da10",
-    "lastHarvestedAt": "2026-12-17T03:44:38.380Z",
+    "contentHash": "9347615176b4d3e9fba2976fdf6216e4e8b0a6ca29cad3d602d76c528df77f40",
+    "lastHarvestedAt": "2026-12-18T06:43:36.231Z",
     "learningId": "learn-github-zarf-dev-zarf"
   },
   "vlcn-io-cr-sqlite": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "feab2354",
+    "sourceVersion": "66b089cb",
     "license": "Apache-2.0",
-    "contentHash": "a569af164c80e7f29f26dd192715f57359fb6bfc71b98a26df093a722cefe5e6",
-    "lastHarvestedAt": "2026-12-17T01:09:04.974Z",
+    "contentHash": "e7a9a98b2299be4d6c9999123698c51198e23ec9e088621c5c1d05c02937c31b",
+    "lastHarvestedAt": "2026-12-18T06:43:40.333Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -14045,8 +14045,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
     "sourceVersion": "hf-openuncensored-ergo-uncensored",
     "license": "Open-Source",
-    "contentHash": "47d05e798ff03b0732879257961e7c1f65ddeeed6f9ac959a4de36c422423c59",
-    "lastHarvestedAt": "2026-12-08T08:00:59.380Z",
+    "contentHash": "45823e098c78f9656a26991764aa7bd8e2d48b95d26237b2001cc0eb1ec98a6c",
+    "lastHarvestedAt": "2026-12-18T06:43:25.324Z",
     "learningId": "learn-huggingface-openuncensored-ergo-uncensored"
   },
   "hf-recursivesi-flint-v1.1": {

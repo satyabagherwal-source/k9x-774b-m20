@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T06:33:03.281Z",
-    "lastVerified": "2026-12-18T06:33:03.281Z",
+    "lastChecked": "2026-12-18T06:43:44.084Z",
+    "lastVerified": "2026-12-18T06:43:44.084Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -320,12 +320,12 @@
     "lastVerified": "2026-12-18T03:49:55.910Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T05:53:05.560Z",
-    "lastVerified": "2026-12-18T05:53:05.560Z",
+    "lastChecked": "2026-12-18T06:43:37.041Z",
+    "lastVerified": "2026-12-18T06:43:37.041Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -334,7 +334,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4364e667"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -761,8 +762,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T00:12:44.667Z",
-    "lastVerified": "2026-12-18T00:12:44.667Z",
+    "lastChecked": "2026-12-18T06:43:31.943Z",
+    "lastVerified": "2026-12-18T06:43:31.943Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -1442,14 +1443,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T01:09:02.784Z",
-    "lastVerified": "2026-12-17T01:09:02.784Z",
+    "lastChecked": "2026-12-18T06:43:38.873Z",
+    "lastVerified": "2026-12-18T06:43:38.873Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "a569af164c80e7f29f26dd192715f57359fb6bfc71b98a26df093a722cefe5e6",
+    "contentHash": "e7a9a98b2299be4d6c9999123698c51198e23ec9e088621c5c1d05c02937c31b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2973,9 +2974,9 @@
   "orf-gping": {
     "name": "gping",
     "officialUrl": "https://github.com/orf/gping",
-    "lastChecked": "2026-12-16T17:10:04.172Z",
+    "lastChecked": "2026-12-18T06:43:21.890Z",
     "revisionIdentifier": "32c80e01",
-    "lastVerified": "2026-12-16T17:10:04.172Z"
+    "lastVerified": "2026-12-18T06:43:21.890Z"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
     "name": "Alissonerdx/BFS-Best-Face-Swap",
@@ -4403,14 +4404,14 @@
     "officialUrl": "https://github.com/zarf-dev/zarf",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T03:44:36.051Z",
-    "lastVerified": "2026-12-17T03:44:36.051Z",
+    "lastChecked": "2026-12-18T06:43:34.770Z",
+    "lastVerified": "2026-12-18T06:43:34.770Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zarf-dev-zarf",
-    "contentHash": "30fa29ccc1d2fb9f52f95be95812be94c2c8e9747b8ced69faadbfd1ae13da10",
+    "contentHash": "9347615176b4d3e9fba2976fdf6216e4e8b0a6ca29cad3d602d76c528df77f40",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9688,9 +9689,9 @@
   "emergetools-pow": {
     "name": "Pow",
     "officialUrl": "https://github.com/EmergeTools/Pow",
-    "lastChecked": "2026-12-14T23:44:09.383Z",
+    "lastChecked": "2026-12-18T06:43:27.004Z",
     "revisionIdentifier": "1b4b1dda",
-    "lastVerified": "2026-12-14T23:44:09.383Z"
+    "lastVerified": "2026-12-18T06:43:27.004Z"
   },
   "logiover-website-seo-audit-crawler": {
     "name": "website-seo-audit-crawler",
@@ -15982,6 +15983,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
     "contentHash": "37baf56e7606f6651a1252e2be562ae40f46e18362f994a5b4d3a2f4859da208",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openuncensored-ergo-uncensored": {
+    "name": "OpenUncensored/Ergo-Uncensored",
+    "officialUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T06:43:24.501Z",
+    "lastVerified": "2026-12-18T06:43:24.501Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
+    "contentHash": "45823e098c78f9656a26991764aa7bd8e2d48b95d26237b2001cc0eb1ec98a6c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

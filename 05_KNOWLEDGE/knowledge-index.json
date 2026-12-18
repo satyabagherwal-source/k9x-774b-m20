@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T06:33:08.247Z",
+  "last_updated": "2026-12-18T06:43:48.404Z",
   "total_verified_learnings": 9351,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37648,
+  "total_items": 37652,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215833,8 +215833,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "feab2354",
-      "content_hash": "a569af164c80e7f29f26dd192715f57359fb6bfc71b98a26df093a722cefe5e6",
+      "source_version": "66b089cb",
+      "content_hash": "e7a9a98b2299be4d6c9999123698c51198e23ec9e088621c5c1d05c02937c31b",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -216012,6 +216012,11 @@
           "number": 14511,
           "title": "constrain connection badge icons in pickers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14744,
+          "title": "revert(duckdb): roll back the default DuckDB 2.0.1 upgrade",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216019,7 +216024,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T01:09:04.464Z",
+      "verified_at": "2026-12-18T06:43:39.985Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216061,10 +216066,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "feab2354",
-      "content_hash": "86d783b8072ba7ae9f97ee1493b57b8fb0ff070d3bcc36497223554ad8fe39d7",
+      "source_version": "66b089cb",
+      "content_hash": "f8dbccd5e4eaf134f419c5b281e64d4a14a673894a834cf358662f2fadfa9bbc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T01:09:05.937Z"
+      "persisted_at": "2026-12-18T06:43:40.997Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -216073,10 +216078,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "feab2354",
-      "content_hash": "a220bf1969ac7b26f56837096dcafc6d850825f00f39f1c330592f3d7e763bfd",
+      "source_version": "66b089cb",
+      "content_hash": "8114d6a6bb51393ea46f9276bb4f5dea5fbf8b2cd90424c2dc17c5cb511dcef8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T01:09:06.445Z"
+      "persisted_at": "2026-12-18T06:43:41.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -259649,9 +259654,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "069c8ad24f469c54b68c75c7c9b63b94b8bb32ee143ba6a0719642dcdaf5aea6",
+      "content_hash": "2127047bb0c8fd0c5695ad6ccba2d234297519d3d591499e81eb3cfd2e2ae5f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T01:09:19.171Z"
+      "persisted_at": "2026-12-18T06:43:48.150Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -259661,9 +259666,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "35514219f193a5f1c55c2dcae9175edef46874e9c6aa8eb45793d576cd22c46a",
+      "content_hash": "0ea1bff6e6cc91cd39d6ef39135f3d81178c41fc96cb086c408c14fcdd68a390",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T01:09:19.593Z"
+      "persisted_at": "2026-12-18T06:43:48.404Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -289671,8 +289676,8 @@
       "slug": "zarf-dev-zarf",
       "platform": "github",
       "source_url": "https://github.com/zarf-dev/zarf",
-      "source_version": "bc4e5080",
-      "content_hash": "30fa29ccc1d2fb9f52f95be95812be94c2c8e9747b8ced69faadbfd1ae13da10",
+      "source_version": "6b880052",
+      "content_hash": "9347615176b4d3e9fba2976fdf6216e4e8b0a6ca29cad3d602d76c528df77f40",
       "dossier_path": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "promoted_rules": [
@@ -289735,6 +289740,11 @@
           "number": 14528,
           "title": "bump the k8s group across 1 directory with 7 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14743,
+          "title": "handle helm digest/tag bug on upgrade to 4.3.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289742,7 +289752,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T03:44:37.873Z",
+      "verified_at": "2026-12-18T06:43:35.850Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289784,10 +289794,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "repository": "zarf-dev/zarf",
-      "source_version": "bc4e5080",
-      "content_hash": "a7916effd4aceb164355ba236ac05f3e2bbf9f65a38885ea0e59d36749d57619",
+      "source_version": "6b880052",
+      "content_hash": "6b5847b60775d9510161c7baf03638a72b8ef972314949c2b7611e3e035f2898",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:44:39.343Z"
+      "persisted_at": "2026-12-18T06:43:36.869Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf",
@@ -289796,10 +289806,10 @@
       "relative_path": "08_VERIFICATION/zarf-dev-zarf-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf.md",
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev/zarf",
       "repository": "zarf-dev/zarf",
-      "source_version": "6fdd650f",
-      "content_hash": "7e307e07690efb9f348dfc401b233e61edb29253aed2566063dbef844bac4726",
+      "source_version": "6b880052",
+      "content_hash": "3d937f5d44a13a2773b43d1d7775984a4e7576030213c3b099ac07a3bfaf046a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:50:43.637Z"
+      "persisted_at": "2026-12-18T06:43:37.124Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -289883,9 +289893,9 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "57fb231fab1d4e82282824c1056cbadfe428aebada2f969f1ad8b933fd7b5be6",
+      "content_hash": "e0c6ae4c819d33213e161617ff4af7ab06f0969d13f0ebc23ff7d2bea3b5c315",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:50:59.526Z"
+      "persisted_at": "2026-12-18T06:43:46.722Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings",
@@ -289895,9 +289905,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev-zarf-learnings",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd6f1ea1bb52d0997f91e46d8a3fbac7ac8c7953554d631f50a65e6c23a13bb0",
+      "content_hash": "8b18a26551a70fe29daecd431454f85ba449debac4f7841abccee611eeaec46e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:50:59.787Z"
+      "persisted_at": "2026-12-18T06:43:46.971Z"
     },
     "learn-huggingface-facebook-sam-3d-body-dinov3": {
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
@@ -427374,7 +427384,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
       "source_version": "hf-openuncensored-ergo-uncensored",
-      "content_hash": "47d05e798ff03b0732879257961e7c1f65ddeeed6f9ac959a4de36c422423c59",
+      "content_hash": "45823e098c78f9656a26991764aa7bd8e2d48b95d26237b2001cc0eb1ec98a6c",
       "dossier_path": "07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openuncensored-ergo-uncensored-learnings.md",
       "promoted_rules": [],
@@ -427383,7 +427393,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T08:00:58.941Z",
+      "verified_at": "2026-12-18T06:43:25.023Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -427400,9 +427410,9 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Ergo-Uncensored Core Invariants",
       "repository": "OpenUncensored/Ergo-Uncensored",
       "source_version": "hf-openuncensored-ergo-uncensored",
-      "content_hash": "bf254a2302ecabaf406d34d5f5c721281702c01fa76ec643f9102ac565fa71fb",
+      "content_hash": "9aa2922f597ee9ded6eb89b739ad66f8b4178edabf947c7701fa386ee446d7fe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T08:00:59.797Z"
+      "persisted_at": "2026-12-18T06:43:25.676Z"
     },
     "rule-12097": {
       "learning_id": "rule-12097",
@@ -427464,9 +427474,9 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-ergo-uncensored-learnings Core Invariants",
       "repository": "hf-openuncensored-ergo-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "a022d6685bfdc16a50e3b26c8f62d08a5d419e14e89089a51929c8d020a002cf",
+      "content_hash": "bfb21f2bf8ceb035f336e546155d8ebfbd7b7c21f69e1b7eabad5554bc318190",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T08:01:44.365Z"
+      "persisted_at": "2026-12-18T06:43:44.670Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants",
@@ -527874,6 +527884,58 @@
       "content_hash": "5cf28c5dcfe7c4a8e5b66121f688421cf9a77a0e545166719724adf84c897de6",
       "domain_letter": "B",
       "persisted_at": "2026-12-18T06:33:04.810Z"
+    },
+    "rule-14743": {
+      "learning_id": "rule-14743",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14743,
+      "title": "handle helm digest/tag bug on upgrade to 4.3.3",
+      "source_url": "https://github.com/zarf-dev/zarf",
+      "source_version": "6b880052",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T06:43:35.850Z"
+    },
+    "candidate_directive-handle-helm-digest-tag-bug-on-upgrade-to-4-3-3": {
+      "item_id": "candidate_directive-handle-helm-digest-tag-bug-on-upgrade-to-4-3-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H18K-handle-helm-digest-tag-bug-on-upgrade-to-4-3-3.md",
+      "title": "handle helm digest/tag bug on upgrade to 4.3.3",
+      "repository": "zarf-dev-zarf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9193633199a87e9fb91dfbf7d594728f4effa1e35ed571e6c77402157dca2a8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T06:43:46.437Z"
+    },
+    "rule-14744": {
+      "learning_id": "rule-14744",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14744,
+      "title": "revert(duckdb): roll back the default DuckDB 2.0.1 upgrade",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "66b089cb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T06:43:39.985Z"
+    },
+    "candidate_directive-revert-duckdb-roll-back-the-default-duckdb-2-0-1-upgrade": {
+      "item_id": "candidate_directive-revert-duckdb-roll-back-the-default-duckdb-2-0-1-upgrade",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H29L-revert-duckdb-roll-back-the-default-duckdb-2-0-1-upgrade.md",
+      "title": "revert(duckdb): roll back the default DuckDB 2.0.1 upgrade",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8f803495a3c3f87fb7e64514ec57e7b379e25c0eef4da7050f4dacce6c513cae",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T06:43:47.770Z"
     }
   },
   "ai-builder-brain": {
