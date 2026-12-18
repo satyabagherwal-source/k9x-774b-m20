@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T00:24:58.744Z",
-  "total_cycles_completed": 18710,
-  "total_learnings_persisted": 18710,
+  "last_updated": "2026-12-18T00:38:26.358Z",
+  "total_cycles_completed": 18711,
+  "total_learnings_persisted": 18711,
   "total_rules_promoted": 15907,
   "history": [
-    {
-      "timestamp": "2026-12-17T07:34:36.575Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T07:49:32.810Z",
       "repository": "deepseek-ai/DeepSeek-V3.2",
@@ -1403,6 +1396,13 @@
       "repository": "karmada-io/karmada",
       "learningId": "learn-github-karmada-io-karmada",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T00:38:26.358Z",
+      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

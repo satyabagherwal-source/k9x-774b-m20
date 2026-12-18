@@ -19892,3 +19892,4 @@
 | `CYCLE-20261218-IERA` | `2026-12-18T00:12:55.990Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14699` | Yes (`54e085f0...`) |
 | `CYCLE-20261218-XNJG` | `2026-12-18T00:24:47.212Z` | `kandinskylab/Kandinsky-ImageSR-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md` | Yes (`c88c42ad...`) |
 | `CYCLE-20261218-XWFG` | `2026-12-18T00:24:58.732Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14700` | Yes (`7092538b...`) |
+| `CYCLE-20261218-F7L5` | `2026-12-18T00:38:26.346Z` | `ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md` | Yes (`04a7b8d2...`) |

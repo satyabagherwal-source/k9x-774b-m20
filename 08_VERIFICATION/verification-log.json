@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-3I4W",
-    "timestamp": "2026-12-16T07:25:53.936Z",
-    "repository": "orcarouter/OrcaCyber-Nano-1.0",
-    "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-    "contentHash": "787120c8972309ddf383a50d1bfbf2c272a0ef15e403f0f88a416b12788b92d8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-3L67",
     "timestamp": "2026-12-16T07:25:57.871Z",
     "repository": "max-sixty/worktrunk",
@@ -7492,6 +7477,21 @@
     "contentHash": "7092538b45e9e618f48b1bf4dec553367de6ec622c5f480d874aa61540c9446a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-F7L5",
+    "timestamp": "2026-12-18T00:38:26.346Z",
+    "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
+    "contentHash": "04a7b8d2f3963ac54971977667a7b146544862aed214b679d77b5ad658190445",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

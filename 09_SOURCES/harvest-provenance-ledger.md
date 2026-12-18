@@ -19925,3 +19925,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5dcc6993` | Multi-dimensional audit evidence | 2026-12-18T00:12:55.998Z |
 | `learn-huggingface-kandinskylab-kandinsky-imagesr-2-0` | `https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0` | `hf-kandins` | Multi-dimensional audit evidence | 2026-12-18T00:24:47.219Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `a2c9d112` | Multi-dimensional audit evidence | 2026-12-18T00:24:58.737Z |
+| `learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-18T00:38:26.351Z |

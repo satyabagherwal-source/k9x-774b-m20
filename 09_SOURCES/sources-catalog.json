@@ -13595,8 +13595,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "bc02936c3608863e465039c0d4250b2f88865ddccac90d0ee5bc86d57743a4be",
-    "lastHarvestedAt": "2026-12-09T18:35:41.109Z",
+    "contentHash": "04a7b8d2f3963ac54971977667a7b146544862aed214b679d77b5ad658190445",
+    "lastHarvestedAt": "2026-12-18T00:38:26.351Z",
     "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf"
   },
   "geoportapp-geoport": {
