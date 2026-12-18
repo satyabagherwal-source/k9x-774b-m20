@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T06:20:58.002Z",
+  "last_updated": "2026-12-18T06:33:07.534Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,14 +134382,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-AB8U",
+      "id": "CD-3C99",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-AB8U-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3C99-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-17",
+      "date_staged": "2026-12-18",
       "domain_letter": "I"
     },
     {
@@ -163239,6 +163239,37 @@
       "source_repo": "tursodatabase-turso",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-19A425-merge-core-vdbe-lower-the-visibility-of-.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-32BD",
+      "directive_title": "make the CPU legend sortable",
+      "source_repo": "ClementTsang/bottom",
+      "source_commit": "24353554",
+      "staged_file": "11_INBOX/candidate-directives/CD-32BD-make-the-cpu-legend-sortable.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3A5K",
+      "directive_title": "feature: make the CPU legend sortable",
+      "source_repo": "clementtsang-bottom-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3A5K-feature-make-the-cpu-legend-sortable.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-0ECE21",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0ECE21-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-18"
     }
   ]

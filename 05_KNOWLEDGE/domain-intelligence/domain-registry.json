@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T06:20:58.437Z",
+  "last_updated": "2026-12-18T06:33:07.943Z",
   "total_records": 4350,
   "domains": {
     "A": {
@@ -13741,8 +13741,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "e68d55bcacf873e57f8a6e288d7d2a1715bef996baf7ba6d664f1c178a9e1d37",
-      "created_at": "2026-12-17T11:58:48.484Z"
+      "content_hash": "773fc7dc1f2b50e231c65a47aa012653fb33785db24541175bd6408dfdf817e5",
+      "created_at": "2026-12-18T06:33:07.943Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -22512,8 +22512,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "a021d24f2045d1d3228617bf50bf9b48e98133cf9978f85a4ea3944834f0fa07",
-      "created_at": "2026-12-15T01:47:14.813Z"
+      "content_hash": "f78ac8c898271842ca8e4df692e6ee88459738105017d5fd9d3f9a6f39f84566",
+      "created_at": "2026-12-18T06:32:55.044Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -22521,8 +22521,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "c9fcb60e8f829f748baf423e8c61e66ae5d00ae0de419b28687fdacffaed6e43",
-      "created_at": "2026-12-15T01:47:24.578Z"
+      "content_hash": "ccd8a8df25b66c5cd087e027ea473d63dc448f94f1a7ff9e1451faea8d41a2c6",
+      "created_at": "2026-12-18T06:33:05.221Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",
@@ -56875,8 +56875,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM5-15B-A2.5B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm5-15b-a2-5b-research-knowledge-intelligence-openbmb-minicpm5-1.md",
       "repository": "openbmb/MiniCPM5-15B-A2.5B",
-      "content_hash": "513947080c86237d652f72cb94941d0c72f61444ef21ca8da43feb18f20eceeb",
-      "created_at": "2026-12-08T03:56:09.475Z"
+      "content_hash": "79f413ced03c01549c98e150d7ecf206e81ab87bac0b4a24300940099e4c6acd",
+      "created_at": "2026-12-18T06:32:52.466Z"
     },
     "DOM-D-58891F4A": {
       "record_id": "DOM-D-58891F4A",
@@ -56926,8 +56926,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm5-15b-a2.5b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm5-15b-a2-5b-learnings-research-knowledge-intelligence-hf-openb.md",
       "repository": "hf-openbmb-minicpm5-15b-a2.5b-learnings",
-      "content_hash": "27e997db9c307187010ad1951f206e3b4b91f933cebcbd478b262da65606e0c1",
-      "created_at": "2026-12-08T03:56:32.341Z"
+      "content_hash": "a2cbce241cca45f22a415042a948c516e5925a68ccdd478b3b00068a5f4cc21e",
+      "created_at": "2026-12-18T06:33:06.340Z"
     },
     "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants",

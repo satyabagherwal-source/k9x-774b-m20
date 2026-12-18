@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T06:20:53.632Z",
+  "updated_at": "2026-12-18T06:33:04.249Z",
   "stats": {
-    "total_discovered": 19947,
-    "approved_pending_harvest": 18975,
+    "total_discovered": 19948,
+    "approved_pending_harvest": 18976,
     "harvested_count": 0,
     "rejected_count": 972,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18936,
+      "COMMUNITY_AND_EXPERT": 18937,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -432060,6 +432060,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-apple-flito-learnings.md",
         "fileName": "hf-apple-flito-learnings.md"
+      }
+    },
+    "SRC-2C473F55028E": {
+      "id": "SRC-2C473F55028E",
+      "url": "https://github.com/ClementTsang/bottom/pull/2368",
+      "title": "https://github.com/ClementTsang/bottom/pull/2368",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T06:33:04.249Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
+        "fileName": "clementtsang-bottom-learnings.md"
       }
     }
   }

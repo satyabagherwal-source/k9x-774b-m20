@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T06:20:15.378Z",
+  "last_updated": "2026-12-18T06:32:54.246Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5961,14 +5961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clementtsang-bottom",
-      "content_hash": "2a1c53d3a7fe15df84eb19602db62c8416f16f41666ca74afe1c38ce7ec3b9dc",
-      "verified_at": "2026-12-15T01:47:14.126Z",
+      "content_hash": "0aa8a375a7c8130921a9fc6305400996c693296150c7d6cba791cf9ffb85a55d",
+      "verified_at": "2026-12-18T06:32:54.246Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T01:47:14.126Z"
+      "last_updated": "2026-12-18T06:32:54.246Z"
     },
     "jhen0409/react-native-debugger": {
       "repository": "jhen0409/react-native-debugger",
@@ -21216,14 +21216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
-      "content_hash": "5eda70a47976d21645d037c83c821a1073441eaa017b0a23f21b4489a2953521",
-      "verified_at": "2026-12-08T03:56:09.086Z",
+      "content_hash": "37baf56e7606f6651a1252e2be562ae40f46e18362f994a5b4d3a2f4859da208",
+      "verified_at": "2026-12-18T06:32:52.028Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:56:09.086Z"
+      "last_updated": "2026-12-18T06:32:52.028Z"
     },
     "OpenUncensored/Ergo-Uncensored": {
       "repository": "OpenUncensored/Ergo-Uncensored",

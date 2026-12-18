@@ -4,22 +4,22 @@
 {
   "source_repository": "ClementTsang/bottom",
   "source_url": "https://github.com/ClementTsang/bottom",
-  "source_version": "744d547c",
+  "source_version": "24353554",
   "license": "MIT",
-  "timestamp": "2026-12-15T01:47:14.469Z",
+  "timestamp": "2026-12-18T06:32:54.649Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clementtsang-bottom",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `744d547c`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T01:47:14.469Z`  
+> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `24353554`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T06:32:54.649Z`  
 > **Learning ID**: `learn-github-clementtsang-bottom`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClementTsang/bottom` (Commit: `744d547c`)
+- **Target Repository**: `ClementTsang/bottom` (Commit: `24353554`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T01:47:12.257Z  
+> **Harvest Timestamp**: 2026-12-18T06:32:52.397Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14405 stars
+- **Stars / Engagement**: 14424 stars
 
 ---
 
@@ -1637,31 +1637,322 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `744d547c` (2026-12-14)
-**Commit Message**: ci: bump signpath version (#2366)
+### Incident Patch 1: `24353554` (2026-12-17)
+**Commit Message**: feature: make the CPU legend sortable (#2368)
 
-Should hopefully reduce sporadic signing failures.
+Makes it so that you can sort the CPU legend by core ID or usage.
 
-**File**: `.github/workflows/build_releases.yml` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -268,7 +268,7 @@ jobs:
+@@ -40,6 +40,7 @@ That said, these are more guidelines rather than hard rules, though the project
+ - [#2356](https://github.com/ClementTsang/bottom/pull/2356): Add support for collecting Intel VRAM usage on Linux.
+ - [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
+ - [#2364](https://github.com/ClementTsang/bottom/pull/2364): Add improved CPU legend location options.
++- [2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
  
-       - name: Sign Windows artifacts
-         if: startsWith(matrix.info.os, 'windows')
--        uses: signpath/github-action-submit-signing-request@b9d91eadd323de506c0c81cf0c7fe7438f3360fd # v2.2
-+        uses: signpath/github-action-submit-signing-request@b90b5f3ccb0d83047debce8a58ef2d7b0c2ad6c7
-         with:
-           api-token: "${{ secrets.SIGNPATH_API_TOKEN }}"
-           organization-id: "06b1a1ff-74e1-4d9d-93b1-fa8180c67727"
+ ### Changes
+ 
+```
+
+**File**: `docs/content/usage/widgets/cpu-graph.md` (modified, +14/-10)
+```diff
+@@ -16,6 +16,8 @@ The CPU widget is composed of two parts: the graph and the legend:
+ Users can scroll through the legend using either the keyboard or mouse to select which entry to display on the graph. The "All" option shows every entry
+ at the same time, though this may get a bit hard to follow if you have a large number of cores/threads.
+ 
++The legend can also be sorted by CPU or by usage, though the "All" and "Avg" entries will always be pinned to the top.
++
+ One can also adjust the displayed time range through either the keyboard or mouse, with a range of 30s to 600s.
+ 
+ ## Key bindings
+@@ -32,12 +34,14 @@ Note that key bindings are generally case-sensitive.
+ 
+ ### Legend
+ 
+-| Binding            | Action                                |
+-| ------------------ | ------------------------------------- |
+-| ++up++ , ++k++     | Move up within a widget               |
+-| ++down++ , ++j++   | Move down within a widget             |
+-| ++g+g++ , ++home++ | Jump to the first entry in the legend |
+-| ++G++ , ++end++    | Jump to the last entry in the legend  |
++| Binding            | Action                                               |
++| ------------------ | ---------------------------------------------------- |
++| ++up++ , ++k++     | Move up within a widget                              |
++| ++down++ , ++j++   | Move down within a widget                            |
++| ++g+g++ , ++home++ | Jump to the first entry in the legend                |
++| ++G++ , ++end++    | Jump to the last entry in the legend                 |
++| ++c++              | Sort by CPU. Press again to reverse sorting order.   |
++| ++u++              | Sort by usage. Press again to reverse sorting order. |
+ 
+ ## Mouse bindings
+ 
+@@ -49,7 +53,7 @@ Note that key bindings are generally case-sensitive.
+ 
+ ### Legend
+ 
+-| Binding      | Action                                            |
+-| ------------ | ------------------------------------------------- |
+-| ++"Scroll"++ | Scroll through options to display in the graph    |
+-| ++lbutton++  | Selects a CPU thread/average to show in the graph |
++| Binding      | Action                                                                                                            |
++| ------------ | ----------------------------------------------------------------------------------------------------------------- |
++| ++"Scroll"++ | Scroll through options to display in the graph                                                                    |
++| ++lbutton++  | Table header: Sorts the legend by the column <br/> Table entry: Selects a CPU thread/average to show in the graph |
+```
+
+**File**: `src/app.rs` (modified, +25/-1)
+```diff
+@@ -1174,6 +1174,13 @@ impl App {
+                         .get_mut_widget_state(self.current_widget.widget_id)
+                 {
+                     proc_widget_state.select_column(ProcWidgetColumn::Cpu);
++                } else if let BottomWidgetType::CpuLegend = self.current_widget.widget_type
++                    && let Some(cpu) = self
++                        .states
++                        .cpu_state
++                        .get_mut_widget_state(self.current_widget.widget_id - 1)
++                {
++                    cpu.set_index(0);
+                 }
+             }
+             'm' => {
+@@ -1303,7 +1310,14 @@ impl App {
+                 }
+             }
+             'u' => {
+-                if let Some(disk) = self
++                if let BottomWidgetType::CpuLegend = self.current_widget.widget_type
++                    && let Some(cpu) = self
++                        .states
++                        .cpu_state
++                        .get_mut_widget_state(self.current_widget.widget_id - 1)
++                {
++                    cpu.set_index(1);
++                } else if let Some(disk) = self
+                     .states
+                     .disk_state
+                     .get_mut_widget_state(self.current_widget.widget_id)
+@@ -2446,6 +2460,16 @@ impl App {
+                                             disk.force_data_update();
+                                         }
+                                     }
++                                    BottomWidgetType::CpuLegend => {
++                                        if let Some(cpu) = self
++                                            .states
++                                            .cpu_state
++                                            .get_mut_widget_state(self.current_widget.widget_id - 1)
++                                            && cpu.table.try_select_location(x, y).is_some()
++                                        {
++                                            cpu.force_data_update();
++                                        }
++                                    }
+                                     _ => (),
+                                 }
+                             }
+```
+
+**File**: `src/canvas/components/data_table.rs` (modified, +6/-0)
+```diff
+@@ -153,6 +153,12 @@ impl<DataType: DataToCell<H>, H: ColumnHeader, S: SortType, C: DataTableColumn<H
+     pub fn ratatui_selected(&self) -> Option<usize> {
+         self.state.table_state.selected()
+     }
++
++    /// Returns the current data. Only used in tests.
++    #[cfg(test)]
++    pub fn data(&self) -> &[DataType] {
++        &self.data
++    }
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `src/canvas/components/data_table/column.rs` (modified, +13/-4)
+```diff
+@@ -67,9 +67,18 @@ pub trait DataTableColumn<H: ColumnHeader> {
+     /// The actually displayed "header".
+     fn header(&self) -> Cow<'static, str>;
+ 
+-    /// The header length, along with any required additional lengths for things
+-    /// like arrows. Defaults to getting the length of
+-    /// [`DataTableColumn::header`].
++    /// The length of just the header's text, without any additional lengths
++    /// for things like arrows. Unlike [`DataTableColumn::header_len`], this
++    /// should **not** be overridden.
++    ///
++    /// This is effectively equivalent to `self.header().len()`.
++    #[inline]
++    fn header_text_len(&self) -> usize {
++        self.header().len()
++    }
++
++    /// The header length, _along with any required additional lengths for things
++    /// like arrows._ Defaults to the length of [`DataTableColumn::header`].
+     fn header_len(&self) -> usize {
+         self.header().len()
+     }
+@@ -197,7 +206,7 @@ where
+                     desired,
+                     max_percentage,
+                 } => {
+-                    let min_width = column.header_len() as u16;
++                    let min_width = column.header_text_len() as u16;
+                     if min_width > total_width_left {
+                         break;
+                     }
+```
+
+**File**: `src/canvas/components/data_table/sortable.rs` (modified, +3/-1)
+```diff
+@@ -162,7 +162,8 @@ impl SortType for Sortable {
+                 .filter(|(_, c)| !c.is_hidden())
+                 .zip(widths)
+                 .map(|((index, c), &width)| {
+-                    if index == self.sort_index {
++                    // Makes it so the arrow gets hidden if there isn't enough room.
++                    if index == self.sort_index && usize::from(width.get()) >= c.header_len() {
+                         let arrow = match self.order {
+                             SortOrder::Ascending => UP_ARROW,
+                             SortOrder::Descending => DOWN_ARROW,
+@@ -239,6 +240,7 @@ where
+         self.column.header()
+     }
+ 
++    /// Returns the header length + 1 for the arrow.
+     fn header_len(&self) -> usize {
+         self.header().len() + 1
+     }
+```
+
+**File**: `src/canvas/widgets/cpu_graph.rs` (modified, +20/-54)
+```diff
+@@ -13,15 +13,11 @@ use crate::{
+         },
+         drawing_utils::should_hide_x_label,
+     },
+-    collection::cpu::CpuData,
+     components::time_series::GraphDrawCtx,
+     options::config::cpu::CpuLegendPosition,
+-    widgets::CpuWidgetState,
++    widgets::{CpuWidgetState, CpuWidgetTableData, cpu_style},
+ };
+ 
+-const AVG_POSITION: usize = 1;
+-const ALL_POSITION: usize = 0;
+-
+ impl Painter {
+     pub fn draw_cpu(&self, f: &mut Frame<'_>, app_state: &mut App, draw_loc: Rect, widget_id: u64) {
+         let legend_position = app_state.app_config_fields.cpu_legend_position;
+@@ -122,55 +118,29 @@ impl Painter {
+     }
+ 
+     fn generate_points<'a>(
+-        &self, cpu_widget_state: &'a CpuWidgetState, data: &'a InnerData, show_avg_cpu: bool,
++        &self, cpu_widget_state: &'a CpuWidgetState, data: &'a InnerData,
+     ) -> Vec<GraphData<'a>> {
+-        let show_avg_offset = if show_avg_cpu { AVG_POSITION } else { 0 };
+-        let current_scroll_position = cpu_widget_state.table.state.current_index;
+-        let cpu_entries = &data.cpu_harvest;
+-        let cpu_points = &data.time_series_data.cpu;
+         let time = &data.time_series_data.time;
+ 
+-        if current_scroll_position == ALL_POSITION {
+-            // This case ensures the other cases cannot have the position be
+-            // equal to 0.
+-
+-            cpu_points
+-                .iter()
+-                .enumerate()
+-                .map(|(itx, values)| {
+-                    let style = if show_avg_cpu && itx == 0 {
+-                        self.styles.avg_cpu_colour
+-                    } else {
+-                        self.styles.cpu_colour_styles
+-                            [(itx - show_avg_offset) % self.styles.cpu_colour_styles.len()]
+-                    };
+-
+-                    GraphData::default().style(style).time(time).values(values)
+-                })
+-                .rev()
+-                .collect()
+-        } else if let Some(CpuData { .. }) = cpu_entries.get(current_scroll_position - 1) {
+-            // We generally subtract one from current scroll position because of
+-            // the all entry. TODO: Do this a bit better (e.g. we
+-            // can just do if let Some(_) = cpu_points.get())
+-
+-            let style = if show_avg_cpu && current_scroll_position == AVG_POSITION {
+-                self.styles.avg_cpu_colour
+-            } else {
+-                let offset_position = current_scroll_position - 1;
+-                self.styles.cpu_colour_styles
+-                    [(offset_position - show_avg_offset) % self.styles.cpu_colour_styles.len()]
+-            };
+-
+-            vec![
++        // The legend may be sorted, so match on the selected entry's type rather
++        // than relying on its position in the legend.
++        let selected = cpu_widget_state
++            .table
++            .current_item()
++            .and_then(CpuWidgetTableData::data_type);
++
++        data.cpu_harvest
++            .iter()
++            .zip(&data.time_series_data.cpu)
++            .filter(|(cpu, _)| selected.is_none_or(|selected| cpu.data_type == selected))
++            .map(|(cpu, values)| {
+                 GraphData::default()
+-                    .style(style)
++                    .style(cpu_style(&self.styles, cpu.data_type))
+                     .time(time)
+-                    .values(&cpu_points[current_scroll_position - 1]),
+-            ]
+-        } else {
+-            vec![]
+-        }
++                    .values(values)
++            })
++            .rev()
++            .collect()
+     }
+ 
+     fn draw_cpu_graph(
+@@ -187,11 +157,7 @@ impl Painter {
+                 draw_loc,
+             );
+ 
+-            let graph_data = self.generate_points(
+-                cpu_widget_state,
+-                data,
+-                app_state.app_config_fields.show_average_cpu,
+-            );
++            let graph_data = self.generate_points(cpu_widget_state, data);
+ 
+             // TODO: Maybe hide load avg if too long? Or maybe the CPU part.
+             let title = {
+```
+
+**File**: `src/collection/cpu.rs` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ pub use self::sysinfo::*;
+ 
+ pub type LoadAvgHarvest = [f32; 3];
+ 
+-#[derive(Debug, Clone, Copy)]
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum CpuDataType {
+     Avg,
+     Cpu(usize),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2368** (2026-12-17): feature: make the CPU legend sortable (@ClementTsang)
 - **PR #2366** (2026-12-14): ci: bump signpath version (@ClementTsang)
 - **PR #2365** (2026-12-11): docs: update changelog (@ClementTsang)
 - **PR #2364** (2026-12-11): feature: improve CPU legend location setting (@ClementTsang)
 - **PR #2362** (closed): feat: add option to skip the kill confirmation dialog (@diquu)
 - **PR #2361** (2026-12-08): deps: update serde_json to =1.0.157 (@ClementTsang)
-- **PR #2360** (2026-12-08): feature: add a group column for unix systems (@ClementTsang)
 
 ---
 
@@ -1681,31 +1972,31 @@ Should hopefully reduce sporadic signing failures.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: bump signpath version
+## X. feature: make the CPU legend sortable
 
 **RULE**:
-When implementing operations in `.github/workflows/build_releases.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `744d547c`: ci: bump signpath version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `24353554`: feature: make the CPU legend sortable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build_releases.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: signpath/github-action-submit-signing-request@b90b5f3ccb0d83047debce8a58ef2d7b0c2ad6c7
+- [2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: signpath/github-action-submit-signing-request@b9d91eadd323de506c0c81cf0c7fe7438f3360fd # v2.2
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `744d547c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `24353554` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

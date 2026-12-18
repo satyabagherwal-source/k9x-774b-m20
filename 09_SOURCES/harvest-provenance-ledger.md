@@ -20003,3 +20003,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lumineresearch-lumine2` | `https://huggingface.co/LumineResearch/Lumine2` | `hf-luminer` | Multi-dimensional audit evidence | 2026-12-18T06:20:00.351Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `40a3c595` | Multi-dimensional audit evidence | 2026-12-18T06:20:15.367Z |
 | `learn-dom-d-20337977` | `project://hf-apple-flito` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-apple-flito-learnings.md` | 2026-12-18T06:20:53.536Z |
+| `learn-huggingface-openbmb-minicpm5-15b-a2-5b` | `https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-18T06:32:52.009Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `24353554` | Multi-dimensional audit evidence | 2026-12-18T06:32:54.235Z |

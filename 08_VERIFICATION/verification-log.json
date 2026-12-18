@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-AMWY",
-    "timestamp": "2026-12-16T13:35:21.730Z",
-    "repository": "actions/actions-runner-controller",
-    "learningId": "learn-github-actions-actions-runner-controller",
-    "contentHash": "cf06818eae4d800f160ae0b354dd0c55c348d58f617ad1f95940293ec4aeb52d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-AS7M",
-    "timestamp": "2026-12-16T13:35:28.594Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "91859ab26ce9b1e8f3231820d93d17bdbd412d3929ac22f7677891d772bdd028",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-FG0W",
     "timestamp": "2026-12-16T14:07:05.696Z",
     "repository": "FastVideo/FastH3-Omni-Comfy",
@@ -7490,6 +7460,36 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "2bca206d7d44cc4974731005f5d6eb60a69d9399e0207166e225008b156532d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-309V",
+    "timestamp": "2026-12-18T06:32:52.003Z",
+    "repository": "openbmb/MiniCPM5-15B-A2.5B",
+    "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
+    "contentHash": "37baf56e7606f6651a1252e2be562ae40f46e18362f994a5b4d3a2f4859da208",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-31ZQ",
+    "timestamp": "2026-12-18T06:32:54.230Z",
+    "repository": "ClementTsang/bottom",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "0aa8a375a7c8130921a9fc6305400996c693296150c7d6cba791cf9ffb85a55d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

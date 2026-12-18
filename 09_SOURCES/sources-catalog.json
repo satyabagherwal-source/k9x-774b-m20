@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "744d547c",
+    "sourceVersion": "24353554",
     "license": "MIT",
-    "contentHash": "2a1c53d3a7fe15df84eb19602db62c8416f16f41666ca74afe1c38ce7ec3b9dc",
-    "lastHarvestedAt": "2026-12-15T01:47:14.117Z",
+    "contentHash": "0aa8a375a7c8130921a9fc6305400996c693296150c7d6cba791cf9ffb85a55d",
+    "lastHarvestedAt": "2026-12-18T06:32:54.235Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {
@@ -14035,8 +14035,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
     "sourceVersion": "hf-openbmb-minicpm5-15b-a2.5b",
     "license": "Open-Source",
-    "contentHash": "5eda70a47976d21645d037c83c821a1073441eaa017b0a23f21b4489a2953521",
-    "lastHarvestedAt": "2026-12-08T03:56:09.075Z",
+    "contentHash": "37baf56e7606f6651a1252e2be562ae40f46e18362f994a5b4d3a2f4859da208",
+    "lastHarvestedAt": "2026-12-18T06:32:52.009Z",
     "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b"
   },
   "hf-openuncensored-ergo-uncensored": {

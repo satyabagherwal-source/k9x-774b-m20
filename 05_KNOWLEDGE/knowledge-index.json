@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T06:20:58.881Z",
+  "last_updated": "2026-12-18T06:33:08.247Z",
   "total_verified_learnings": 9351,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37645,
+  "total_items": 37648,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222545,9 +222545,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e68d55bcacf873e57f8a6e288d7d2a1715bef996baf7ba6d664f1c178a9e1d37",
+      "content_hash": "773fc7dc1f2b50e231c65a47aa012653fb33785db24541175bd6408dfdf817e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T11:58:48.484Z"
+      "persisted_at": "2026-12-18T06:33:07.943Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222557,9 +222557,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc2192b3d52b4cfb2d132340bb082270375b05c86dc6a9a97b1fdbf47d76e687",
+      "content_hash": "5ba2aed1486b913a102f2e6df174c8fd3f0b46bd6725394a8915ed04571ac7d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:58:48.772Z"
+      "persisted_at": "2026-12-18T06:33:08.247Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -259766,8 +259766,8 @@
       "slug": "clementtsang-bottom",
       "platform": "github",
       "source_url": "https://github.com/ClementTsang/bottom",
-      "source_version": "744d547c",
-      "content_hash": "2a1c53d3a7fe15df84eb19602db62c8416f16f41666ca74afe1c38ce7ec3b9dc",
+      "source_version": "24353554",
+      "content_hash": "0aa8a375a7c8130921a9fc6305400996c693296150c7d6cba791cf9ffb85a55d",
       "dossier_path": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "promoted_rules": [
@@ -259855,6 +259855,11 @@
           "number": 14088,
           "title": "bump signpath version",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14742,
+          "title": "make the CPU legend sortable",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259862,7 +259867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T01:47:13.622Z",
+      "verified_at": "2026-12-18T06:32:53.796Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259904,10 +259909,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "repository": "ClementTsang/bottom",
-      "source_version": "744d547c",
-      "content_hash": "a021d24f2045d1d3228617bf50bf9b48e98133cf9978f85a4ea3944834f0fa07",
+      "source_version": "24353554",
+      "content_hash": "f78ac8c898271842ca8e4df692e6ee88459738105017d5fd9d3f9a6f39f84566",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T01:47:14.813Z"
+      "persisted_at": "2026-12-18T06:32:55.044Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom",
@@ -259916,10 +259921,10 @@
       "relative_path": "08_VERIFICATION/clementtsang-bottom-verification-protocol-empirical-defect-shield-for-clementtsa.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClementTsang/bottom",
       "repository": "ClementTsang/bottom",
-      "source_version": "744d547c",
-      "content_hash": "0a69314e49e461893cb9aa1d797902304afd14dcc07d5fcdda5c2e70d1ec3856",
+      "source_version": "24353554",
+      "content_hash": "f396f0747da99e92e084727a51941802ef2f058ef2def0e80933dd50c30cb320",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:47:15.164Z"
+      "persisted_at": "2026-12-18T06:32:55.349Z"
     },
     "candidate_directive-other-set-unused_dependencies-lint-to-deny": {
       "item_id": "candidate_directive-other-set-unused_dependencies-lint-to-deny",
@@ -259941,9 +259946,9 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9fcb60e8f829f748baf423e8c61e66ae5d00ae0de419b28687fdacffaed6e43",
+      "content_hash": "ccd8a8df25b66c5cd087e027ea473d63dc448f94f1a7ff9e1451faea8d41a2c6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T01:47:24.578Z"
+      "persisted_at": "2026-12-18T06:33:05.221Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings",
@@ -259953,9 +259958,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clementtsang-bottom-learnings",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d011481357f307bc01c6bf0ec18ee26c281868c37ae5d24718bc93bde93fb40",
+      "content_hash": "15a5db189efb916d4a69138e13f934324fd81309137eafcdf969697087cbc60b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:47:24.844Z"
+      "persisted_at": "2026-12-18T06:33:05.520Z"
     },
     "learn-huggingface-burner22-numbat": {
       "learning_id": "learn-huggingface-burner22-numbat",
@@ -425571,7 +425576,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
       "source_version": "hf-openbmb-minicpm5-15b-a2.5b",
-      "content_hash": "5eda70a47976d21645d037c83c821a1073441eaa017b0a23f21b4489a2953521",
+      "content_hash": "37baf56e7606f6651a1252e2be562ae40f46e18362f994a5b4d3a2f4859da208",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md",
       "promoted_rules": [],
@@ -425580,7 +425585,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T03:56:08.661Z",
+      "verified_at": "2026-12-18T06:32:51.612Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -425597,9 +425602,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM5-15B-A2.5B Core Invariants",
       "repository": "openbmb/MiniCPM5-15B-A2.5B",
       "source_version": "hf-openbmb-minicpm5-15b-a2.5b",
-      "content_hash": "513947080c86237d652f72cb94941d0c72f61444ef21ca8da43feb18f20eceeb",
+      "content_hash": "79f413ced03c01549c98e150d7ecf206e81ab87bac0b4a24300940099e4c6acd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T03:56:09.475Z"
+      "persisted_at": "2026-12-18T06:32:52.466Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm5-15b-a2-5b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm5-15b-a2-5b-learnings-core-inv",
@@ -425609,9 +425614,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm5-15b-a2.5b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm5-15b-a2.5b-learnings",
       "source_version": "HEAD",
-      "content_hash": "27e997db9c307187010ad1951f206e3b4b91f933cebcbd478b262da65606e0c1",
+      "content_hash": "a2cbce241cca45f22a415042a948c516e5925a68ccdd478b3b00068a5f4cc21e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T03:56:32.341Z"
+      "persisted_at": "2026-12-18T06:33:06.340Z"
     },
     "candidate_directive-docs-readme-update-geoport-for-ios-to-general-availability-ga-20-languages": {
       "item_id": "candidate_directive-docs-readme-update-geoport-for-ios-to-general-availability-ga-20-languages",
@@ -480316,13 +480321,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AB8U-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3C99-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a64de467aab73c54d2216a0a32ff5218f47718602b9a6d5848055d60cdf7c4ad",
+      "content_hash": "1c4224404df124c6b4b69e656f13a65d501913a6274f0b1373ae408fedb1b8cd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T11:58:48.175Z"
+      "persisted_at": "2026-12-18T06:33:07.534Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -527831,6 +527836,44 @@
       "content_hash": "4d9ec08c2eb76195cdfc82dd6e7d0a71aedb832baffceff7e69819ffb047e289",
       "domain_letter": "D",
       "persisted_at": "2026-12-18T06:20:54.299Z"
+    },
+    "rule-14742": {
+      "learning_id": "rule-14742",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14742,
+      "title": "make the CPU legend sortable",
+      "source_url": "https://github.com/ClementTsang/bottom",
+      "source_version": "24353554",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T06:32:53.796Z"
+    },
+    "candidate_directive-make-the-cpu-legend-sortable": {
+      "item_id": "candidate_directive-make-the-cpu-legend-sortable",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-32BD-make-the-cpu-legend-sortable.md",
+      "title": "make the CPU legend sortable",
+      "repository": "ClementTsang/bottom",
+      "source_version": "24353554",
+      "content_hash": "4ec4d2d22922cf17d0cecae85c7c8a72c0dfcff0be7d11d67da480909925c5cb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T06:32:54.650Z"
+    },
+    "candidate_directive-feature-make-the-cpu-legend-sortable": {
+      "item_id": "candidate_directive-feature-make-the-cpu-legend-sortable",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3A5K-feature-make-the-cpu-legend-sortable.md",
+      "title": "feature: make the CPU legend sortable",
+      "repository": "clementtsang-bottom-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5cf28c5dcfe7c4a8e5b66121f688421cf9a77a0e545166719724adf84c897de6",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-18T06:33:04.810Z"
     }
   },
   "ai-builder-brain": {

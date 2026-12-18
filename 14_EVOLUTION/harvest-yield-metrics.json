@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T06:20:15.374Z",
-  "total_cycles_completed": 18785,
-  "total_learnings_persisted": 18785,
-  "total_rules_promoted": 15952,
+  "last_updated": "2026-12-18T06:32:54.242Z",
+  "total_cycles_completed": 18787,
+  "total_learnings_persisted": 18787,
+  "total_rules_promoted": 15953,
   "history": [
-    {
-      "timestamp": "2026-12-17T16:16:25.907Z",
-      "repository": "astral-sh/uv",
-      "learningId": "learn-github-astral-sh-uv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T16:31:41.611Z",
-      "repository": "Cloudflare/clairic",
-      "learningId": "learn-huggingface-cloudflare-clairic",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T16:31:45.727Z",
       "repository": "pola-rs/polars",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T06:20:15.374Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:32:52.016Z",
+      "repository": "openbmb/MiniCPM5-15B-A2.5B",
+      "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:32:54.242Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
