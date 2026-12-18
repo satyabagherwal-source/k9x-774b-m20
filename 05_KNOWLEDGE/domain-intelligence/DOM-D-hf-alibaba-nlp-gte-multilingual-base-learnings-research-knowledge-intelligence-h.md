@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T09:15:06.266Z",
+  "timestamp": "2026-12-18T13:55:41.659Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-alibaba-nlp-gte-multilingual-base-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-alibaba-nlp-gte-multilingual-base-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T09:15:06.266Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T13:55:41.659Z`  
 > **Learning ID**: `LEARN-EVO-hf-alibaba-nlp-gte-multilingual-base-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-alibaba-n`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T09:09:23.823Z  
+> **Timestamp**: 2026-12-18T13:54:33.061Z  
 > **Learning ID**: `learn-huggingface-alibaba-nlp-gte-multilingual-base`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Alibaba-NLP/gte-multilingual-base](https://huggingface.co/Alibaba-NLP/gte-multilingual-base))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T09:09:12.621Z  
+> **Harvest Timestamp**: 2026-12-18T13:54:32.028Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: sentence-similarity
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 9551899 downloads | 386 likes
+- **Stars / Engagement**: 15433168 downloads | 393 likes
 
 ---
 

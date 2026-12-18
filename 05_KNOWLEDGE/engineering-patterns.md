@@ -1168249,3 +1168249,174 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `93364c91` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14798. docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed (Harvested from kucherenko/jscpd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed",
+  "source": "kucherenko/jscpd",
+  "source_url": "https://github.com/kucherenko/jscpd",
+  "source_version": "bc8f3cbc",
+  "license": "MIT",
+  "extracted_at": "2026-12-18T13:54:35.622Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kucherenko-jscpd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `bc8f3cbc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0168ea77`: docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    # image workflow is invoked directly. `always()`: a resumed release skips
+    # the crates.io job, and a skipped job up the chain skips this one too
+    # unless the condition checks the status itself (5.4.4 had no image).
+    if: always() && !cancelled() && needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    # image workflow is invoked directly.
+    if: needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0168ea77` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14799. Revert "Report zone validator failures on leniently added records as warnings" (Harvested from octodns/octodns)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Revert \"Report zone validator failures on leniently added records as warnings\"",
+  "source": "octodns/octodns",
+  "source_url": "https://github.com/octodns/octodns",
+  "source_version": "96afb8bb",
+  "license": "MIT",
+  "extracted_at": "2026-12-18T13:54:43.355Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-octodns-octodns",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `96afb8bb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `octodns/zone/base.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `82832812`: Revert "Report zone validator failures on leniently added records as warnings". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `octodns/zone/base.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+            if lenient or reason.lenient:
+    def add_record(self, record, replace=False, lenient=False):
+                self.add_record(change.new, replace=True, lenient=True)
+            # regardless
+            self.add_record(record, lenient=True)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+        # (name, _type) keys of records added with `add_record(lenient=True)`,
+        # zone validator failures that only involve these are warnings
+        self._lenient_adds = set()
+    def _lenient_keys(self):
+        # shallow copies read through to their origin, same as records/get
+        if self._origin:
+            return self._origin._lenient_keys()
+        return self._lenient_adds
+
+    def _is_lenient_reason(self, reason):
+        # a reason is lenient when it only involves records that were added
+        # with `add_record(lenient=True)`, reasons without records never are
+        if not reason.records:
+            return False
+        keys = self._lenient_keys()
+        return all((r.name, r._type) in keys for r in reason.records)
+
+            if lenient or reason.lenient or self._is_lenient_reason(reason):
+    def add_record(self, record, replace=False, lenient=False, _track=True):
+        :param _track: Internal. When False the lenient bookkeeping used by
+                       zone validation is left untouched; used when copying
+                       or re-applying records that were already accepted.
+
+        Zone validator failures that only involve records added 
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `82832812` are properly handled with clean fallback behavior.

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T13:39:45.395Z",
-    "lastVerified": "2026-12-18T13:39:45.395Z",
+    "lastChecked": "2026-12-18T13:54:49.217Z",
+    "lastVerified": "2026-12-18T13:54:49.217Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T12:26:32.431Z",
+    "lastChecked": "2026-12-18T13:54:44.325Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T12:26:32.431Z"
+    "lastVerified": "2026-12-18T13:54:44.325Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -298,8 +298,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-18T05:41:57.980Z",
-    "lastVerified": "2026-12-18T05:41:57.980Z",
+    "lastChecked": "2026-12-18T13:54:39.678Z",
+    "lastVerified": "2026-12-18T13:54:39.678Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -3153,9 +3153,9 @@
   "milvus-io-bootcamp": {
     "name": "bootcamp",
     "officialUrl": "https://github.com/milvus-io/bootcamp",
-    "lastChecked": "2026-12-17T06:19:28.227Z",
+    "lastChecked": "2026-12-18T13:54:42.153Z",
     "revisionIdentifier": "b2be8cc8",
-    "lastVerified": "2026-12-17T06:19:28.227Z"
+    "lastVerified": "2026-12-18T13:54:42.153Z"
   },
   "imsnif-bandwhich": {
     "name": "bandwhich",
@@ -4265,14 +4265,14 @@
     "officialUrl": "https://github.com/kucherenko/jscpd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T22:54:33.995Z",
-    "lastVerified": "2026-12-16T22:54:33.995Z",
+    "lastChecked": "2026-12-18T13:54:34.336Z",
+    "lastVerified": "2026-12-18T13:54:34.336Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kucherenko-jscpd",
-    "contentHash": "9f0da9006a37bca5fb2d8be1044dd311ccc1ee8fce7964b80110c2c3569a478e",
+    "contentHash": "c19790981e793af1001b4ac4b950b9af647c9a2de8684e99b3b66588789b2568",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5898,22 +5898,21 @@
     "lastVerified": "2026-12-17T07:20:32.896Z"
   },
   "octodns-octodns": {
-    "name": "octodns",
+    "name": "octodns/octodns",
     "officialUrl": "https://github.com/octodns/octodns",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-17T09:15:36.347Z",
-    "lastVerified": "2026-12-17T09:15:36.347Z",
+    "lastChecked": "2026-12-18T13:54:42.177Z",
+    "lastVerified": "2026-12-18T13:54:42.177Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-octodns-octodns",
-    "contentHash": "815816dcd990f1cb63cd0ef391754a94f3a34c749de8c8c19cdf8432e3034ab0",
+    "contentHash": "ec26cab29b7d3cb3c924c083be3ea3037f1181a18287ca3f2c3a79bc1b9196f3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 4,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "91e819b7"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "citusdata-citus": {
     "name": "citus",
@@ -10103,9 +10102,9 @@
   "michaelbull-kotlin-result": {
     "name": "kotlin-result",
     "officialUrl": "https://github.com/michaelbull/kotlin-result",
-    "lastChecked": "2026-12-15T04:29:17.469Z",
+    "lastChecked": "2026-12-18T13:54:34.379Z",
     "revisionIdentifier": "aed7438b",
-    "lastVerified": "2026-12-15T04:29:17.469Z"
+    "lastVerified": "2026-12-18T13:54:34.379Z"
   },
   "beautifulrem-tdl-next": {
     "name": "tdl-next",
@@ -16457,6 +16456,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-genspi-vidu-s3",
     "contentHash": "574d308436172361c47f07c5054c4c1af19940f482ef10cfe062582153d12ac0",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-alibaba-nlp-gte-multilingual-base": {
+    "name": "Alibaba-NLP/gte-multilingual-base",
+    "officialUrl": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T13:54:32.028Z",
+    "lastVerified": "2026-12-18T13:54:32.028Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
+    "contentHash": "deb9afd7361b0712c2a202b5a4bc1cda7b6f87f0f6480b0b7cee238f8e6f0b75",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

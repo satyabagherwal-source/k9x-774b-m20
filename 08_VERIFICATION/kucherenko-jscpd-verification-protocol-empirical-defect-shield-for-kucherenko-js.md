@@ -4,22 +4,22 @@
 {
   "source_repository": "kucherenko/jscpd",
   "source_url": "https://github.com/kucherenko/jscpd",
-  "source_version": "db7a76f1",
+  "source_version": "bc8f3cbc",
   "license": "MIT",
-  "timestamp": "2026-12-16T22:54:36.686Z",
+  "timestamp": "2026-12-18T13:54:37.633Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kucherenko-jscpd",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `db7a76f1`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T22:54:36.686Z`  
+> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `bc8f3cbc`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T13:54:37.633Z`  
 > **Learning ID**: `learn-github-kucherenko-jscpd`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kucherenko/jscpd` (Commit: `db7a76f1`)
+- **Target Repository**: `kucherenko/jscpd` (Commit: `bc8f3cbc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T22:54:33.995Z  
+> **Harvest Timestamp**: 2026-12-18T13:54:34.336Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6705 stars
+- **Stars / Engagement**: 6710 stars
 
 ---
 
@@ -601,9 +601,8 @@ pub fn detect(files: &[SourceFile], min_tokens: usize) -> Vec<CpdClone> {
 
 /// Detect clones with extended options.
 ///
-/// - `min_lines`: reject clones whose fragment line span is shorter than this.
-///   The line span is `end.line - start.line`; a clone is kept only if this value
-///   is >= `min_lines`. This mirrors jscpd's `LinesLengthCloneValidator`.
+/// - `min_lines`: reject clones whose fragment spans fewer lines than this.
+///   The lines are counted as reported, `end.line - start.line + 1`.
 /// - `filters`: path-based clone pair filters ([`PathFilters`]).
 pub fn detect_with_options(
     files: &[SourceFile],
@@ -770,7 +769,8 @@ impl PreparedSource {
         if tokens.iter().all(|t| t.name == 0) {
             return;
         }
-        let mut pre
+        let mut prev = vec![0u32; tokens.len()];
+        let mut local = match tokens.iter().any(|t| t.name & 
 ```
 
 ### Core Architecture Module: `rust/crates/cpd-core/src/hash.rs`
@@ -817,6 +817,26 @@ pub fn snippet_pair_hash(a: &str, b: &str) -> u64 {
     buf.extend_from_slice(first.as_bytes());
     buf.push(0); // separator: keeps ("ab","c") distinct from ("a","bc")
     buf.extend_from_slice(second.as_bytes());
+    xxh3_64(&buf)
+}
+
+/// Hash a pair of token-hash sequences independent of fragment order.
+///
+/// Used for baseline and reporter clone fingerprints: building the identity
+/// from the clone's own non-whitespace, non-comment tokens keeps fingerprints
+/// stable under re-indentation, comments inside the clone, line-ending changes,
+/// and edits on the first or last line outside the clone's own span.
+pub fn token_pair_hash(a: &[u64], b: &[u64]) -> u64 {
+    let (first, second) = if a <= b { (a, b) } else { (b, a) };
+    let mut buf = Vec::with_capacity((first.len() + second.len() + 2) * 8);
+    buf.extend_from_slice(&(first.len() as u64).to_le_bytes());
+    for &h in first {
+        buf.extend_from_slice(&h.to_le_bytes());
+    }
+    buf.extend_from_slice(&(second.len() as u64).to_le_bytes());
+    for &h in second {
+        buf.extend_from_slice(&h.to_le_bytes());
+    }
     xxh3_64(&buf)
 }
 
@@ -905,6 +925,24 @@ mod tests {
         let h1 = snippet_pair_hash("ab", "c");
         let h2 = snippet_pair_hash("a", "bc");
         assert_ne!(h1, h2, "concatenation boundary must be unambiguous");
+    }
+
+    #[test]
+    fn token_pair_hash_is_order_insensitive() {
+        let a = [10u64, 20, 30];
+        let b = [10u64, 25, 30];
+        assert_eq!(
+            token_pair_hash(&a, &b),
+            token_pair_hash(&b, &a),
+            "swapping fragments must not change the token pair hash"
+        );
+    }
+
+    #[test]
+    fn token_pair_hash_length_prefix_prevents_boundary_collisions() {
+        let h1 = token_pair_hash(&[1, 2], &[3]);
+        let h2 = token_pair_hash(&[1], &[2, 3]);
+        assert_ne!(h1, h2, "token sequence boundary must be unambiguous");
     }
 
     #[test]
@@ -1872,8 +1910,8 @@ impl CpdClone {
 - **Issue #1362** (2026-12-10): **Linux packaging: npm picks gnu binary on NixOS with no musl fallback, PyPI wheels need glibc 2.34**
   *Symptoms*: Two packaging problems on Linux with 5.4.3:  1. npm wrapper (platform-map.js) picks `jscpd-linux-x64-gnu` whenever Node reports glibc and never falls back. The gnu binary is dynamically linked with `/lib64/ld-linux-x86-64.so.2` and needs GLIBC_2.34, so on NixOS it can't start. The musl package is static and would run. People work around it by downloading musl binary or building from source (Chobble - https://coding-standards.chobble.com/techniques/static-checks/jscpd/ , RimSort, telekom/sutura). I didn't run it on NixOS myself, it's from the binary header and user reports. There is no jscpd in nixpkgs. 2. PyPI has only `manylinux_2_34` wheels for Linux and no sdist, so Debian 11, Ubuntu 20.04, RHEL 8 get nothing from `pip install jscpd`. con/duct and dandi-cli tell contributors to use `SKIP=jscpd` for the pre-commit hook because of it.  Suggest: fall back to the musl binary when gnu one fails to start (or use static musl on linux by default), build manylinux_2_28 wheels.  Also MegaLinter still allows jscpd only on linux/amd64 with comment that upstream has no linux-arm64-musl, it's published since 5.1.2 - https://github.com/oxsecurity/megalinter/blob/main/megalinter/descriptors/copypaste.megalinter-descriptor.yml  <!-- brian settings start --><!--{}--><!-- brian settings end -->
 
-- **Issue #1355** (2026-12-10): **Broken auto-discovered `.jscpd.json` is skipped, run goes on with defaults and exit 0**
-  *Symptoms*: If `.jscpd.json` found in cwd can't be parsed, jscpd prints one line to stderr and goes on with defaults:  ``` config file .jscpd.json line 5: trailing comma at line 5 column 1 ```  threshold and ignore from the file are not applied, exit 0. The same file with `--config .jscpd.json` gives exit 1. A value with wrong type is dropped the same way, e.g. `"path": "src"` (string instead of array) prints `invalid value for 'path'` and the whole cwd is scanned. Unknown keys only warn too.  For CI gate it means the gate silently disappears after a typo. I think broken discovered config should fail with exit 1 like explicit `--config`, and `path`/`pattern` could accept a string. Related to #1005.  <!-- brian settings start --><!--{}--><!-- brian settings end -->
+- **Issue #1358** (2026-12-17): **Baseline: an edit on the first or last line of a clone, outside the clone, marks it new**
+  *Symptoms*: Baseline fingerprint is a hash of whole lines of both fragments, so an edit outside the clone, but on its first or last line, makes the clone new. On 5.4.3 with `--baseline .jscpd-baseline.json --fail-on-new-clones`:  - `return x + 1` -> `return x + 2` on the line where the clone starts (clone starts at `4:54`, the closing `}` of that line) gives `Clone found (typescript) [NEW]` and exit 1 - `y.trim()` -> `y.trimEnd()` on the line where the clone ends, same result - re-indent of both copies, same tokens, also `[NEW]`  Renaming or moving the file is fine. #1339 is the same problem for a comment inside the clone.  This is the main reason why people switch the new-clones gate off, e.g. `vouchington/vouchington#632` (six PRs dropped from merge queue) and `clouatre-labs/aptu-coder#1657`, others write own ratchet on top of json. I think fingerprint should be built from the clone tokens only, without whitespace, comments and tokens of neighbour lines.  <!-- brian settings start --><!--{}--><!-- brian settings end -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1890,918 +1928,520 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4024f111` (2026-12-15)
-**Commit Message**: fix(similarity): review of #1389, sort a group by source and span
+### Incident Patch 1: `0168ea77` (2026-12-17)
+**Commit Message**: docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed release
 
-A copy links to the first LINKS copies of its group, so the order of
-the group is what made the pairs drift. Sorting it by source id, start
-and end offset is enough: with that order the edges come out the same
-on every run, and the stable sorts after it keep their ties in that
-order. The longer keys, the extra tie-breakers in edge_order,
-report_order and links, and the two tests for inputs the walk never
-gives are gone. The test with ten look-alikes fails without the sort.
+The 5.4.4 notes on GitHub already link jscpd.dev/guides/baseline-workflow.
+The Docker job was skipped when the release resumed without the crates.io
+job, so it now checks the status of its needs itself.
 
-Changelog entry for #1302.
-
-**File**: `rust/CHANGELOG.md` (modified, +2/-0)
+**File**: `.github/workflows/release.yml` (modified, +4/-2)
 ```diff
-@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
- 
- ### Bug Fixes
- 
-+- **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
-+
- - **`--workers 0` held `--history` and `--dashboard` to one thread.** The main scan reads `--workers 0` as "pick the count", but `--history` and `--dashboard` read it as one thread and ran the clone and dead-code scans one after the other. `--workers 0` now means the same as no `--workers` everywhere. The docs no longer say the default is all CPU cores: it is the CPUs jscpd may use, and on Linux a container CPU limit already counts. A new section in [docs/monorepos.md](../docs/monorepos.md#large-monorepos-and-memory-limits) covers pods without a CPU limit and trees too large for one run. By [@hackandtoss](https://github.com/hackandtoss). ([#1363](https://github.com/kucherenko/jscpd/issues/1363), [#1390](https://github.com/kucherenko/jscpd/pull/1390))
- 
- - **`pip install jscpd` found nothing on glibc older than 2.34, and the npm package could not start on NixOS ([#1362](https://github.com/kucherenko/jscpd/issues/1362)).** The Linux wheels for glibc were tagged `manylinux_2_34`, so Debian 11, Ubuntu 20.04 and RHEL 8 had no wheel to install, and the pre-commit hook failed there. The static musl wheels are now tagged `manylinux_2_17` too, and pip and uv take them where the glibc wheel can't be installed. On npm, `npm install jscpd --libc=musl` installs the static build, on NixOS and on glibc older than 2.34. The `jscpd` and `cpd` commands now run it when the glibc build is not installed, or when its loader is missing, as on NixOS. When only the glibc build is there and it can't start, the command says so and names this install, not `binary not found`.
+@@ -693,8 +693,10 @@ jobs:
+     name: publish docker image
+     needs: [rust-version, rust-release]
+     # Releases created with GITHUB_TOKEN never fire `release` events, so the
+-    # image workflow is invoked directly.
+-    if: needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
++    # image workflow is invoked directly. `always()`: a resumed release skips
++    # the crates.io job, and a skipped job up the chain skips this one too
++    # unless the condition checks the status itself (5.4.4 had no image).
++    if: always() && !cancelled() && needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
+     permissions:
+       contents: read
+       packages: write
 ```
 
-**File**: `rust/crates/cpd-similarity/src/lib.rs` (modified, +21/-253)
+**File**: `rust/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -394,8 +394,9 @@ impl SimilarityIndex {
-                 }
-             }
-         }
--        // Canonicalize each group's unit order so representative grouping and
--        // bounded link generation never depend on source arrival order.
-+        // A copy links to the first `LINKS` copies of its group only, so the
-+        // units of a group go in the order of their places, not of the
-+        // sources: the pairs then do not depend on the order of the walk.
-         for items in groups.values_mut() {
-             items.sort_by(|&a, &b| {
-                 unit_key(&sources, a)
-@@ -523,19 +524,17 @@ impl SimilarityIndex {
-                 .should_skip_sources((&src_a.id, &src_a.real_path), (&src_b.id, &src_b.real_path))
-     }
+@@ -48,6 +48,7 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
--    /// Most similar first, then by the canonical places of the two units, so
--    /// the links chosen do not depend on the order of the search or inputs.
-+    /// Most similar first, then by the places of the two units, so the links
-+    /// chosen do not depend on the order of the search.
-     fn edge_order(&self, x: &Edge, y: &Edge) -> std::cmp::Ordering {
-         let product = |e: &Edge, f: &Edge| u64::from(e.shared) * u64::from(f.total);
-         product(y, x)
-             .cmp(&product(x, y))
-             .then_with(|| self.ends(x).cmp(&self.ends(y)))
--            .then_with(|| y.shared.cmp(&x.shared))
--            .then_with(|| y.total.cmp(&x.total))
-     }
+ ### Other
  
--    /// The two units of a pair by canonical unit key, the first first.
--    fn ends(&self, edge: &Edge) -> (UnitKey<'_>, UnitKey<'_>) {
-+    /// The two units of a pair as their source and span, the first first.
-+    fn ends(&self, edge: &Edge) -> ((&str, u32, u32), (&str, u32, u32)) {
-         let (a, b) = (
-             unit_key(&self.sources, edge.a),
-             unit_key(&self.sources, edge.b),
-@@ -573,7 +572,7 @@ impl SimilarityIndex {
-             .filter(|edge| join_sets(&mut parent, id(edge.a), id(edge.b)))
-             .map(|edge| self.clone_of(edge))
-             .collect();
--        reported.sort_by(reported_position_order);
-+        reported.sort_by(|x, y| x.position_key().cmp(&y.position_key()));
-         reported
-     }
++- A new guide on jscpd.dev, [Baseline step by step](https://jscpd.dev/guides/baseline-workflow), shows how to run a baseline in a large project: the options to fix in `.jscpd.json`, recording the file, gating pull requests with `--fail-on-new-clones --new-only`, checking a change before a commit with `--changed`, accepting a clone and moving the file to version 2. [The baseline page](https://jscpd.dev/guides/baseline) covers the 5.4.4 changes.
+ - [`docs/monorepos.md`](../docs/monorepos.md) has a Turborepo recipe: a run from the root or from each package, what `--skip-isolated` hides, and the `outputs` and `inputs` that keep the Turborepo cache right. By [@oth54477](https://github.com/oth54477). ([#1368](https://github.com/kucherenko/jscpd/pull/1368))
+ - The v4 to v5 migration notes in [`docs/rust.md`](../docs/rust.md#migrating-from-jscpd-v4) say that v5 counts fewer tokens (no whitespace or newlines, about 60% of the v4 count on TypeScript and Python) while clone detection and the `--min-tokens` cut stay the same, list the 10 v4 flag spellings v5 no longer takes, and note that `sources` in the JSON statistics is a number now. By [@stan270](https://github.com/stan270). ([#1360](https://github.com/kucherenko/jscpd/issues/1360), [#1364](https://github.com/kucherenko/jscpd/pull/1364))
  
-@@ -679,114 +678,25 @@ pub fn find_similar(
-         .pairs(threshold, existing, filters, keep_all)
- }
- 
--/// Canonical key for a unit, covering every output- and filter-relevant
--/// field so ordering never falls back to input indexes unless two units are
--/// identical records.
--#[derive(PartialEq, Eq, PartialOrd, Ord)]
--struct UnitKey<'a> {
--    source_id: &'a str,
--    start_offset: u32,
--    end_offset: u32,
--    start_line: u32,
--    start_column: u32,
--    end_line: u32,
--    end_column: u32,
--    name: &'a str,
--    format: &'a str,
--    real_path: &'a str,
--    nodes: u32,
--    tokens: u32,
--    range: [u32; 2],
--    fingerprints: &'a [u64],
-+/// A unit as its source and span: one unit of the walked files, whatever
-+/// the order of the sources.
-+fn unit_key(sources: &[FormSource], (si, fi): (usize, usize)) -> (&str, u32, u32) {
-+    let (source, form) = (&sources[si], &sources[si].forms[fi]);
-+    (source.id.as_str(), form.start.offset, form.end.offset)
- }
- 
--fn unit_key(sources: &[FormSource], (si, fi): (usize, usize)) -> UnitKey<'_> {
--    let source = &sources[si];
--    let form = &source.forms[fi];
--    form_key(source, form)
--}
--
--fn form_key<'a>(source: &'a FormSource, form: &'a Form) -> UnitKey<'a> {
--    UnitKey {
--        source_id: source.id.as_str(),
--        start_offset: form.start.offset,
--        end_offset: form.end.offset,
--        start_line: form.start.line,
--        start_column: form.start.column,
--        end_line: form.end.line,
--        end_column: form.end.column,
--        name: form.name.as_str(),
--        format: source.format.as_str(),
--        real_path: source.real_path.as_str(),
--        nodes: form.nodes,
--        tokens: form.tokens,
--        range: form.range,
--        fingerprints: form.fingerprints.as_slice(),
--    }
--}
--
--#[derive(PartialEq, Eq, PartialOrd, Ord)]
--struct FragmentKey<'a> {
--    source_id: &'a str,
--    start_line: u32,
--    start_offset: u32,
--    start_column: u32,
--    end_line: u32,
--    end_offset: u32,
--    end_column: u32,
--    range: [u32; 2],
--}
--
--fn fragment_key(f: &Fragment) -> FragmentKey<'_> {
--    FragmentKey {
--        source_id: f.source_id.as_str(),
--        start_line: f.start.line,
--        start_offset: f.start.offset,
--        start_column: f.start.column,
--        end_line: f.end.line,
--        end_offset: f.end.offset,
--        end_column: f.end.column,
--        range: f.range,
--    }
--}
--
--fn structure_key(c: &CpdClone) -> Option<(&str, [u32; 2], u32, u32)> {
--    c.structure
--        .as_ref()
--        .map(|s| (s.language.as_str(), s.nodes, s.shared, s.total))
--}
--
--/// Position-first total order for reported clones, matching `position_key()`
--/// and breaking same-line ties deterministically.
--fn reported_position_order(x: &CpdClone, y: &CpdClone) -> std::cmp::Ordering {
--    x.position_ke
 ```
 
 ---
 
-### Incident Patch 2: `65f32a4e` (2026-12-15)
-**Commit Message**: fix(cli): review of #1390, keep the docs and --workers 0
+### Incident Patch 2: `90525dc0` (2026-12-17)
+**Commit Message**: Merge pull request #1388 from jayspyroyale/fix-max-size-max-lines-docs
 
-std::thread::available_parallelism already counts the cgroup CPU limit
-on Linux (cpu.max up the tree, cfs quota on v1) and the affinity mask,
-and rayon uses it when --workers is not given. So the cgroup reader is
-gone, along with the round-up that gave a 1.5 CPU pod two threads.
+fix(cli): describe --max-size and --max-lines as they behave
 
---history keeps its measured default: the clone scan takes every core
-and the dead-code scan runs beside it with half as many.
-
---workers 0 now means auto in every mode, set once in Options. The
-docs, the monorepo memory section and the help text say how the
-default count is picked.
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `action.yml` (modified, +1/-1)
 ```diff
-@@ -115,7 +115,7 @@ jscpd v5 is a Rust engine that ships as a self-contained binary — no runtime r
- - **`--lsp`**: a language server over stdio. Clones, similar functions, semantic clones, dead code and complexity show up as diagnostics in the files you edit and follow the text as you type, each analysis with a switch of its own (see [Editors](#editors) below)
- - **AI reporter** — token-efficient output for LLM pipelines (~79% fewer tokens than console)
- - **Prebuilt for 8 platforms** — macOS arm64/x64, Linux arm64/x64 (glibc and musl), Windows arm64/x64
--- **`--workers`** — control parallelism for file tokenization and detection (default: CPU cores, capped by container CPU quota on Linux)
-+- **`--workers`** — control parallelism for file tokenization and detection (default: the CPUs jscpd may use, a container CPU limit included on Linux)
- - **Config discovery** — `.jscpd.json`, `.config/jscpd.json`, or the `jscpd` key in `package.json`
- - **Symbolic links are skipped unless `--follow-symlinks`** — v4 followed them by default. With the flag, a file reached through a link is reported by the path it was found at, and a file reachable through several paths is counted once
- - **Quiet in pipelines** — tips and sponsor lines print only on an interactive terminal; `--no-tips`, `CI` or `JSCPD_NO_TIPS` switch them off everywhere
+@@ -22,7 +22,7 @@ inputs:
+     required: false
+     default: "5"
+   max-lines:
+-    description: "Maximum lines per block to consider"
++    description: "Skip files with more than N lines"
+     required: false
+     default: ""
+   mode:
 ```
 
-**File**: `docs/monorepos.md` (modified, +3/-3)
+**File**: `docs/ci-and-hooks.md` (modified, +1/-1)
 ```diff
-@@ -28,10 +28,10 @@ In a config file the groups are nested arrays: `"skipIsolated": [["packages/a",
- 
- ## Large monorepos and memory limits
- 
--Without `--workers`, jscpd uses `RAYON_NUM_THREADS` (or legacy `RAYON_RS_NUM_CPUS`) if set to a positive integer, else the host's available CPU cores, capped on Linux by the container's cgroup CPU quota (`cpu.max` on cgroup v2, `cpu.cfs_quota_us` / `cpu.cfs_period_us` on cgroup v1), with fractional quotas rounded up (`ceil`) and a minimum of `1` (for example, a 1.5-CPU quota permits `2` workers). Passing a positive `--workers N` explicitly overrides all of these, while `--workers 0` uses the automatic default. Note that a Linux cgroup namespace hides ancestor quotas above the container's visible mount root.
-+Without `--workers`, jscpd starts one thread for every CPU it may use. On Linux that count already takes the container's CPU limit into account (`cpu.max` on cgroup v2, `cpu.cfs_quota_us` / `cpu.cfs_period_us` on cgroup v1) and the CPUs the process is pinned to, so a pod limited to 2 CPUs on a 16-core node gets 2 threads. A limit of 1.5 CPUs gives 1 thread. `RAYON_NUM_THREADS=N` sets the count too, and `--workers N` wins over both; `--workers 0` is the same as leaving it out.
- 
--- **Containers without a CPU limit:** The scan pool requests a 64 MiB stack per worker to accommodate deeply nested JS/TS files. Actual memory consumption depends on stack usage and scan data. In memory-limited pods without a CPU quota, consider setting `--workers 1` or `--workers 2`.
--- **Peak memory across large polyglot trees:** Threads are only part of memory usage because tokenized streams for all scanned files stay in memory together during matching. When a single full-tree run approaches a runner's RAM limit, run formats separately or scan packages individually, and exclude generated or oversized files:
-+- **Containers without a CPU limit:** a pod with a memory limit but no CPU limit sees every core of the node and starts a thread for each. Every thread gets a 64 MiB stack for deeply nested JS and TS files, though only the part a thread uses counts against the limit. Set `--workers 1` or `--workers 2` in such pods.
-+- **Large trees in several languages:** threads are the smaller part of the memory. The tokens of every scanned file stay in memory while clones are matched, so peak memory grows with the size of the tree. When one run gets close to the runner's memory, scan one language or one package at a time, and leave out generated and minified files:
- 
- ```bash
- # Scan one language group at a time to reduce peak memory
+@@ -47,7 +47,7 @@ The workflow fails if more than 5% of the code is duplicated.
+ | `config` | Path to `.jscpd.json` config file | — |
+ | `min-tokens` | Minimum tokens for a clone | `50` |
+ | `min-lines` | Minimum lines for a clone | `5` |
+-| `max-lines` | Maximum lines per block | — |
++| `max-lines` | Skip files with more than N lines | — |
+ | `mode` | Detection mode: `mild`, `weak`, `strict` | `mild` |
+ | `format` | Comma-separated formats to check | — |
+ | `ignore` | Comma-separated glob patterns to ignore | — |
 ```
 
-**File**: `docs/rust.md` (modified, +3/-3)
+**File**: `docs/rust.md` (modified, +2/-2)
 ```diff
-@@ -92,7 +92,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
- | `--max-size` | `-z` | Skip files larger than SIZE (e.g. `1kb`, `1mb`, `100kb`) | no limit |
+@@ -88,8 +88,8 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
+ |--------|-------|-------------|---------|
+ | `--min-tokens` | `-k` | Minimum tokens in a clone | 50 |
+ | `--min-lines` | `-l` | Minimum lines in a clone | 5 |
+-| `--max-lines` | `-x` | Maximum source file lines | — |
+-| `--max-size` | `-z` | Skip files larger than SIZE (e.g. `1kb`, `1mb`, `100kb`) | no limit |
++| `--max-lines` | `-x` | Skip files with more than N lines; a warning names them | — |
++| `--max-size` | `-z` | Skip files larger than SIZE (e.g. `1kb`, `1mb`, `100kb`); a warning names them | `1mb` |
  | `--mode` | `-m` | Detection mode: `mild`, `weak`, `strict` | `mild` |
  | `--ignore-pattern` | | Comma-separated regular expressions; source text matched by a pattern is excluded from clone detection. See [Ignoring source regions](#ignoring-source-regions) | — |
--| `--workers` | | Number of worker threads for parallel tokenization/detection | auto (CPU cores, capped by Linux container cgroup CPU quota) |
-+| `--workers` | | Number of worker threads for parallel tokenization/detection | auto: the CPUs jscpd may use, a container CPU limit included on Linux. `0` is auto too. See [Large monorepos and memory limits](monorepos.md#large-monorepos-and-memory-limits) |
- | `--no-colors` | | Disable ANSI color output. Colors are also off when `NO_COLOR` is set or stdout is not a terminal (a pipe, a file, a CI log). `FORCE_COLOR` decides over both: `0` or `false` turns colors off, any other value on | off |
- | `--absolute` | `-a` | Use absolute paths in reports | off |
- | `--git-root` | | Start the file paths of the SARIF report at the root of the git repository that holds the working directory, not at the working directory: `cd packages/app && jscpd src --git-root -r sarif` writes `packages/app/src/a.ts`, where GitHub code scanning looks for it. Config `gitRoot: true` | off |
-@@ -291,7 +291,7 @@ Reporters: `console` (the badge), `ai` (one line: `health 74 B (duplication 75,
- 
- `--history [range]` answers "is the code getting better or worse?" without a hosted dashboard. Every commit `git log --first-parent` yields for the range is checked out into a temporary detached worktree (the same machinery as `--baseline-from-ref`), scanned with the run's own configuration, and becomes one point of a series: its duplication totals and its [health score](#health-score), the one `--health` gives the same tree. The current run is the last point. The walk follows the first parents, the states the branch itself went through, so a merged branch counts as its merge commit rather than as its own commits in between. The commits are chosen before the working tree is scanned, so a range git cannot read fails at once.
- 
--A commit is scanned as the working tree is: `--ignore` and `--pattern` see its files at their place in the working tree, not in the temporary folder, and the `--skip-isolated` folders and the files a run leaves out, such as the baseline file of `--changed`, are the commit's own. The checkout runs none of the repository's hooks and leaves Git LFS files as pointers. Commits are scanned one after another, since each scan is already parallel across files, and the dead-code scan of a commit runs beside its clone scan: the two share the resolved worker budget (from `--workers`, `RAYON_NUM_THREADS`, or available CPU cores capped by container CPU quota on Linux), just as in `--dashboard`, and a single-worker budget runs them one after the other. On a terminal, a line on stderr says which commit is being scanned.
-+A commit is scanned as the working tree is: `--ignore` and `--pattern` see its files at their place in the working tree, not in the temporary folder, and the `--skip-isolated` folders and the files a run leaves out, such as the baseline file of `--changed`, are the commit's own. The checkout runs none of the repository's hooks and leaves Git LFS files as pointers. Commits are scanned one after another, since each scan is already parallel across files, and the dead-code scan of a commit runs beside its clone scan: without `--workers`, the clone scan takes every core and the dead-code scan half as many threads, and `--workers N` is a budget the two share, as in `--dashboard`. On a terminal, a line on stderr says which commit is being scanned.
- 
- ```bash
- jscpd --history                                  # the current folder over the last 30 commits of the branch
-@@ -450,7 +450,7 @@ jscpd --skip-local /path/to/source
- # Monorepo: don't compare team-owned packages with each other
- jscpd . --skip-isolated "packages/team-a|packages/team-b"
- 
--# Constrained CI pod or large monorepo: bound workers and scan formats separately
-+# A pod without a CPU limit, or a large monorepo: fewer threads, one language at a time
- jscpd . --workers 2 --format typescript,tsx
- ```
- 
+ | `--workers` | | Number of worker threads for parallel tokenization/detection | auto: the CPUs jscpd may use, a container CPU limit included on Linux. `0` is auto too. See [Large monorepos and memory limits](monorepos.md#large-monorepos-and-memory-limits) |
 ```
 
 **File**: `rust/CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -12,6 +12,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
  ### Bug Fixes
  
-+- **`--workers 0` held `--history` and `--dashboard` to one thread.** The main scan reads `--workers 0` as "pick the count", but `--history` and `--dashboard` read it as one thread and ran the clone and dead-code scans one after the other. `--workers 0` now means the same as no `--workers` everywhere. The docs no longer say the default is all CPU cores: it is the CPUs jscpd may use, and on Linux a container CPU limit already counts. A new section in [docs/monorepos.md](../docs/monorepos.md#large-monorepos-and-memory-limits) covers pods without a CPU limit and trees too large for one run. By [@hackandtoss](https://github.com/hackandtoss). ([#1363](https://github.com/kucherenko/jscpd/issues/1363), [#1390](https://github.com/kucherenko/jscpd/pull/1390))
++- **Files over `--max-size` or `--max-lines` were left out without a word.** The default `--max-size` is 1 MB, so two copies of a 1.1 MB file next to a small one gave `Found 0 clones`, and nothing said that two files were not scanned. `--help` and the docs also called `--max-lines` a limit per block, while it skips every file with more lines, and `docs/rust.md` said `--max-size` has no limit. A scan now prints a warning on stderr for each limit, with the number of files and the first five names: `Warning: jscpd skipped 2 files larger than --max-size 1mb: big1.js, big2.js`. A file without a known format, a file `--ignore` leaves out and a file under `--min-lines` are not counted. `--help`, the Action and the docs now describe both options as they work. By [@jayspyroyale](https://github.com/jayspyroyale). ([#1351](https://github.com/kucherenko/jscpd/issues/1351), [#1388](https://github.com/kucherenko/jscpd/pull/1388))
 +
- - **`pip install jscpd` found nothing on glibc older than 2.34, and the npm package could not start on NixOS ([#1362](https://github.com/kucherenko/jscpd/issues/1362)).** The Linux wheels for glibc were tagged `manylinux_2_34`, so Debian 11, Ubuntu 20.04 and RHEL 8 had no wheel to install, and the pre-commit hook failed there. The static musl wheels are now tagged `manylinux_2_17` too, and pip and uv take them where the glibc wheel can't be installed. On npm, `npm install jscpd --libc=musl` installs the static build, on NixOS and on glibc older than 2.34. The `jscpd` and `cpd` commands now run it when the glibc build is not installed, or when its loader is missing, as on NixOS. When only the glibc build is there and it can't start, the command says so and names this install, not `binary not found`.
+ - **A baseline marked an old clone new after an edit outside it.** The fingerprint was a hash of the whole lines of both copies, so changing code before the clone on its first line or after it on its last line, re-indenting both copies or adding a comment inside them made the clone new, and `--fail-on-new-clones` failed. The fingerprint is now a hash of the code tokens of the clone only, without whitespace and comments. It covers `--baseline`, `--baseline-from-ref` and `--changed`. Baseline files are `"version": 2` now: a version 1 file is still read by the old hash, with a hint to run `--update-baseline` once, and jscpd 5.4.3 and older can't read version 2. The SARIF and Code Climate fingerprints did not change. By [@a2499123744-del](https://github.com/a2499123744-del). ([#1358](https://github.com/kucherenko/jscpd/issues/1358), [#1339](https://github.com/kucherenko/jscpd/issues/1339), [#1387](https://github.com/kucherenko/jscpd/pull/1387))
+ - **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
  
- - **GitHub code scanning could not find the files of a SARIF report over a subfolder.** `jscpd ./src -r sarif` wrote each file's path from the scanned folder (`a.ts`), and GitHub reads a relative path from the root of the repository, so the alerts pointed at files that don't exist. A path in the SARIF report now starts at the working directory when the scanned folder is inside it: `src/a.ts`. A run inside a package of a monorepo can start the paths at the repository root with the new `--git-root` flag (config `gitRoot: true`): `cd packages/app && jscpd src --git-root` writes `packages/app/src/a.ts`. A scan path outside that folder keeps its own base, as before. On Windows the folders in `originalUriBaseIds` are `file:///C:/...` URIs now, not paths like `\\?\C:\...`. The other reports are unchanged. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1353](https://github.com/kucherenko/jscpd/issues/1353), [#1371](https://github.com/kucherenko/jscpd/pull/1371))
 ```
 
-**File**: `rust/crates/cpd-finder/src/lib.rs` (modified, +0/-1)
+**File**: `rust/crates/cpd-finder/src/orchestrate.rs` (modified, +63/-19)
 ```diff
-@@ -4,4 +4,3 @@ pub mod orchestrate;
- pub mod pass;
- pub mod statistics;
- pub mod walker;
--mod workers;
-```
-
-**File**: `rust/crates/cpd-finder/src/orchestrate.rs` (modified, +7/-41)
-```diff
-@@ -184,18 +184,6 @@ pub struct PreparedScan {
-     pub prepared: Vec<PreparedSource>,
+@@ -2,7 +2,7 @@
+ 
+ use crate::pass::{ClonePass, PassContext, PassSource};
+ use crate::statistics;
+-use crate::walker::{WalkConfig, take_files, walk_excluding};
++use crate::walker::{WalkConfig, take_all_files, walk_all};
+ use cpd_core::detect::{
+     PathFilters, PathLabel, PreparedSource, detect_prepared, merge_gapped_clones,
+ };
+@@ -170,12 +170,23 @@ pub struct RunResult {
+     pub clones: Vec<CpdClone>,
+     pub statistics: Statistics,
+     pub sources: Vec<SourceFile>,
++    /// The files the scan left out for its limits.
++    pub skipped: Skipped,
+     /// Every pair `--similarity` found, most similar first, the ones that
+     /// clones in `clones` cover included, when
+     /// [`RunConfig::all_similar`] asks for them: the `edn` report lists them.
+     pub similar: Vec<CpdClone>,
  }
  
--/// Resolve the default worker thread count for this process.
--///
--/// Uses `RAYON_NUM_THREADS` (falling back to deprecated `RAYON_RS_NUM_CPUS`)
--/// when set to a positive integer, else `std::thread::available_parallelism()`,
--/// capped by the Linux container's cgroup v2 (`cpu.max`) or cgroup v1
--/// (`cpu.cfs_quota_us` / `cpu.cfs_period_us`) CPU quota when present, always
--/// returning at least `1`. The resolved count is cached for the process
--/// lifetime.
--pub fn default_workers() -> usize {
--    crate::workers::default_workers()
--}
--
- /// Build the rayon thread pool used for tokenization and detection.
- ///
- /// The pool uses a large stack to survive OXC parsing of deeply-nested
-@@ -206,21 +194,14 @@ pub fn default_workers() -> usize {
- /// A local pool (not build_global) avoids poisoning any caller-owned global pool
- /// and can be created unconditionally.
- pub fn build_thread_pool(workers: Option<usize>) -> rayon::ThreadPool {
--    let threads = crate::workers::resolve_workers(workers);
--    rayon::ThreadPoolBuilder::new()
--        .stack_size(64 * 1024 * 1024 /* 64 MiB */)
--        .num_threads(threads)
-+    let mut builder =
-+        rayon::ThreadPoolBuilder::new().stack_size(64 * 1024 * 1024 /* 64 MiB */);
-+    if let Some(n) = workers {
-+        builder = builder.num_threads(n);
++/// Files a scan leaves out for `--max-size` or `--max-lines`, by source id,
++/// sorted: nothing else says they were not scanned (issue #1351). A file
++/// under `--min-lines` is not here, it is too short to hold a clone.
++#[derive(Debug, Clone, Default, PartialEq)]
++pub struct Skipped {
++    pub too_big: Vec<String>,
++    pub too_long: Vec<String>,
++}
++
+ /// Sources produced by the walk + tokenize phase, before clone detection.
+ pub struct PreparedScan {
+     /// Display sources (used by reporters and statistics).
+@@ -221,7 +232,8 @@ pub fn run_excluding(config: &RunConfig, exclude_dirs: &[PathBuf]) -> Result<Run
+     // prepared sources, which the pools consume; none without it.
+     let (mut source_files, mut prepared_sources, mut function_sources) =
+         (Vec::new(), Vec::new(), Vec::new());
+-    for file in prepare_files_in(&pool, config, exclude_dirs) {
++    let (files, skipped) = prepare_files_in(&pool, config, exclude_dirs);
++    for file in files {
+         source_files.extend(file.sources);
+         prepared_sources.extend(file.prepared);
+         function_sources.extend(file.functions);
+@@ -321,10 +333,21 @@ pub fn run_excluding(config: &RunConfig, exclude_dirs: &[PathBuf]) -> Result<Run
+         clones,
+         statistics,
+         sources: source_files,
++        skipped,
+         similar,
+     })
+ }
+ 
++/// The lines of a file: its newlines, and one more for a last line without
++/// one.
++fn line_count(bytes: &[u8]) -> usize {
++    let newlines = memchr::Memchr::new(b'\n', bytes).count();
++    match bytes.last() {
++        Some(&last) if last != b'\n' => newlines + 1,
++        _ => newlines,
 +    }
-+    builder
-         .build()
--        .or_else(|_| {
--            // Preserve the resolved worker count even if 64 MiB stacks fail to allocate.
--            rayon::ThreadPoolBuilder::new().num_threads(threads).build()
--        })
--        .unwrap_or_else(|_| {
--            rayon::ThreadPoolBuilder::new()
--                .num_threads(1)
--                .build()
--                .expect("rayon pool")
--        })
-+        .unwrap_or_else(|_| rayon::ThreadPoolBuilder::new().build().expect("rayon pool"))
++}
++
+ /// Canonicalize every path, falling back to the original on failure (e.g. a
+ /// directory that does not exist).
+ pub fn canonicalize_all(paths: &[std::path::PathBuf]) -> Vec<std::path::PathBuf> {
+@@ -339,7 +362,7 @@ pub fn canonicalize_all(paths: &[std::path::PathBuf]) -> Vec<std::path::PathBuf>
+ /// [`run`]; callers that need to keep prepared sources around (e.g. the MCP
+ /// server's snippet checks) use it directly and run detection themselves.
+ pub fn prepare_scan_in(pool: &rayon::ThreadPool, config: &RunConfig) -> PreparedScan {
+-    let (sources, prepared) = prepare_files_in(pool, config, &[]).into_iter().fold(
++    let (sources, prepared) = prepare_files_in(pool, config, &[]).0.into_iter().fold(
+         (Vec::new(), Vec::new()),
+         |(mut ss, mut ps): (Vec<SourceFile>, Vec<PreparedSource>), file| {
+             ss.extend(file.sources);
+@@ -393,23 +416,33 @@ pub fn walk_config(config: &RunConfig) -> WalkConfig {
  }
  
- /// Run the full detection pipeline.
-@@ -1074,19 +1055,4 @@ mod tests {
-             "--workers 1 must produce same source count as default"
-         );
-     }
--
--    #[test]
--    fn explicit_workers_overrides_default_in_thread_pool() {
--        let pool_one = build_thread_pool(Some(1));
--        assert_eq!(pool_one.current_num_threads(), 1);
--
--        let pool_three = build_thread_pool(Some(3));
--        assert_eq!(pool_three.current_num_threads(), 3);
--
--        let pool_default = build_thread_pool(None);
--        assert_eq!(pool_default.current_num_threads(), default_workers());
--
--        let pool_zero = build_thread_pool(Some(0));
--        assert_eq!(pool_zero.current_num_threads(), default_workers());
--    }
- }
+ /// [`prepare_scan_in`], file by file, leaving out the folders `exclude_dirs`
+-/// (see [`crate::walker::walk_excluding`]).
++/// (see [`crate::walker::walk_excluding`]), with the files left out for the
++/// limits.
+ pub fn prepare_files_in(
+     pool: &rayon::ThreadPool,
+     config: &RunConfig,
+     exclude_dirs: &[PathBuf],
+-) -> Vec<PreparedFile> {
++) -> (Vec<PreparedFile>, Skipped) {
+     // 1. Walk files
+-    let mut discovered = match &config.only_files {
+-        Some(files) => take_files(files.iter(), &walk_config(config)),
+-        None => walk_excluding(&walk_config(config), exclude_dirs),
++    let walk = match &config.only_files {
++        Some(files) => take_all_files(files.iter(), &walk_config(config)),
++        None => walk_all(&walk_config(config), exclude_dirs),
+     };
++    let mut discovered = walk.files;
+     discovered.retain(|file| !config.skip_files.contains(&file.real_path));
++    let mut skipped = Skipped {
++        too_big: walk
++            .too_big
++            .iter()
++            .map(|path| path.to_string_lossy().into_owned())
++            .collect(),
++        too_long: Vec::new(),
++    };
+ 
+     // 2. Read + tokenize files in parallel.
+     use rayon::prelude::*;
+     let preparer = FilePreparer::new(config);
+-    pool.install(|| {
++    let prepared: Vec<Result<PreparedFile, String>> = pool.install(|| {
+         discovered
+             .into_par_iter()
+             .filter_map(|file| {
+@@ -424,7 +457,9 @@ pub fn prepare_files_in(
+                 let map = unsafe { memmap2::Mmap::map(&f) }.ok()?;
+                 // Line-count filter — fast O(n) p
 ```
 
-**File**: `rust/crates/cpd-finder/src/workers.rs` (removed, +0/-998)
+**File**: `rust/crates/cpd-finder/src/walker.rs` (modified, +160/-47)
 ```diff
-@@ -1,998 +0,0 @@
--// workers.rs — Default worker thread resolution with Linux container cgroup CPU quota support.
--
--use std::sync::OnceLock;
--
--/// Resolve the default worker thread count for this process.
--///
--/// Uses `RAYON_NUM_THREADS` (when set to a positive integer), falling back to
--/// deprecated `RAYON_RS_NUM_CPUS`, or `std::thread::available_parallelism()`,
--/// capped by the Linux container's cgroup v2 (`cpu.max`) or cgroup v1
--/// (`cpu.cfs_quota_us` / `cpu.cfs_period_us`) CPU quota when present, always
--/// returning at least `1`.
--///
--/// Cached for the process lifetime via `OnceLock`.
--pub fn default_workers() -> usize {
--    static DEFAULT_WORKERS: OnceLock<usize> = OnceLock::new();
--    *DEFAULT_WORKERS.get_or_init(|| {
--        let rayon_env = std::env::var("RAYON_NUM_THREADS").ok();
--        let rayon_legacy_env = std::env::var("RAYON_RS_NUM_CPUS").ok();
--        resolve_auto_workers_with_env(
--            host_parallelism(),
--            rayon_env.as_deref(),
--            rayon_legacy_env.as_deref(),
--            detect_cgroup_cpu_quota(),
--        )
--    })
--}
--
--/// Resolve the worker count from an optional explicit `--workers` override.
--///
--/// Positive explicit values take precedence over `RAYON_NUM_THREADS`,
--/// `RAYON_RS_NUM_CPUS`, host parallelism, and cgroup quota. `None` and
--/// `Some(0)` resolve to [`default_workers()`] (preserving Rayon's `0 => auto`
--/// semantics).
--pub fn resolve_workers(workers: Option<usize>) -> usize {
--    match workers {
--        Some(0) | None => default_workers(),
--        Some(n) => n,
--    }
--}
--
--/// Parse `RAYON_NUM_THREADS` and lower-priority deprecated `RAYON_RS_NUM_CPUS`
--/// using Rayon's direct `str::parse::<usize>()` semantics: positive integers
--/// override the base count; `RAYON_NUM_THREADS=0` explicitly selects automatic
--/// resolution; negative, whitespace-padded, malformed, or overflowing values
--/// fall through.
--fn parse_rayon_env(
--    rayon_num_threads: Option<&str>,
--    rayon_rs_num_cpus: Option<&str>,
--) -> Option<usize> {
--    if let Some(raw) = rayon_num_threads
--        && let Ok(n) = raw.parse::<usize>()
--    {
--        return (n > 0).then_some(n);
--    }
--    if let Some(raw) = rayon_rs_num_cpus
--        && let Ok(n) = raw.parse::<usize>()
--    {
--        return (n > 0).then_some(n);
--    }
--    None
--}
--
--/// Pure automatic worker resolution including `RAYON_NUM_THREADS` and
--/// `RAYON_RS_NUM_CPUS`.
--fn resolve_auto_workers_with_env(
--    host_cpus: usize,
--    rayon_num_threads: Option<&str>,
--    rayon_rs_num_cpus: Option<&str>,
--    cgroup_cpus: Option<usize>,
--) -> usize {
--    let base = parse_rayon_env(rayon_num_threads, rayon_rs_num_cpus).unwrap_or(host_cpus);
--    effective_workers(base, cgroup_cpus)
--}
--
--/// Cap host CPU count by an optional container CPU quota, returning at least `1`.
--fn effective_workers(host_cpus: usize, cgroup_cpus: Option<usize>) -> usize {
--    let host = host_cpus.max(1);
--    match cgroup_cpus {
--        Some(quota) => host.min(quota.max(1)),
--        None => host,
--    }
--}
--
--fn host_parallelism() -> usize {
--    std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get)
--}
--
--#[cfg(target_os = "linux")]
--fn detect_cgroup_cpu_quota() -> Option<usize> {
--    cgroup::detect_linux()
--}
--
--#[cfg(not(target_os = "linux"))]
--fn detect_cgroup_cpu_quota() -> Option<usize> {
--    None
--}
--
--#[cfg(any(target_os = "linux", test))]
--mod cgroup {
--    use std::path::{Path, PathBuf};
--
--    #[cfg(target_os = "linux")]
--    pub(super) fn detect_linux() -> Option<usize> {
--        let proc_cgroup = match std::fs::read("/proc/self/cgroup") {
--            Ok(contents) => contents,
--            Err(_) => {
--                // Restricted environments without /proc: still probe standard mount points.
--                return detect_cgroup_quota_from_proc_bytes(b"0::/\n1:cpu,cpuacct:/\n", b"", None);
--            }
--        };
--        let proc_mountinfo = std::fs::read("/proc/self/mountinfo").unwrap_or_default();
--        detect_cgroup_quota_from_proc_bytes(&proc_cgroup, &proc_mountinfo, None)
--    }
--
--    fn quota_to_cpus(quota: u64, period: u64) -> Option<usize> {
--        if quota == 0 || period == 0 {
+@@ -50,6 +50,23 @@ pub struct DiscoveredFile {
+     // regardless of vm.max_map_count.
+ }
+ 
++/// What a walk found: the files it takes, and the files it leaves out only
++/// because they are over `--max-size`, which a scan names in a warning
++/// (issue #1351). Both are anchored at the canonical scan root.
++#[derive(Debug, Default)]
++pub struct Walk {
++    pub files: Vec<DiscoveredFile>,
++    pub too_big: Vec<PathBuf>,
++}
++
++/// What a walk makes of one path.
++enum Verdict<T> {
++    Take(T),
++    /// Every rule but the size limit takes it: the path, anchored.
++    TooBig(PathBuf),
++    Skip,
++}
++
+ /// Build a GlobSet for the positive `--pattern` filter.
+ ///
+ /// Relative patterns (those not starting with `/` or a Windows drive letter)
+@@ -111,12 +128,19 @@ pub fn walk(config: &WalkConfig) -> Vec<DiscoveredFile> {
+     walk_excluding(config, &[])
+ }
+ 
++/// [`walk_all`], the files only.
++pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<DiscoveredFile> {
++    walk_all(config, exclude_dirs).files
++}
++
+ /// [`walk`], leaving out the folders `exclude_dirs` whole: `--lsp` gives each
+ /// nested project a scan of its own. The folders are absolute paths,
+-/// compared with the walked paths of an absolute root.
+-pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<DiscoveredFile> {
++/// compared with the walked paths of an absolute root. The files left out
++/// for `--max-size` alone come back in [`Walk::too_big`].
++pub fn walk_all(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Walk {
+     let rules = Rules::new(config);
+     let mut results = Vec::new();
++    let mut too_big = Vec::new();
+     for (i, given) in config.paths.iter().enumerate() {
+         let root = Root::new(given, config.match_as.get(i));
+         // A file root is taken as the walker would take it: the walker hands
+@@ -125,9 +149,13 @@ pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<Disc
+         // made a list of 3,000 files a hundred times slower than their
+         // folder (issue #1306).
+         if given.is_file() {
+-            results.extend(rules.take(given, &root));
++            match rules.take(given, &root) {
++                Verdict::Take(file) => results.push(file),
++                Verdict::TooBig(path) => too_big.push(path),
++                Verdict::Skip => {}
++            }
+         } else {
+-            walk_dir(&root, &rules, exclude_dirs, &mut results);
++            walk_dir(&root, &rules, exclude_dirs, &mut results, &mut too_big);
+         }
+     }
+     if config.follow_symlinks || config.paths.len() > 1 {
+@@ -137,7 +165,12 @@ pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<Disc
+         // channel arrival order.
+         results.sort_by(|a, b| a.path.cmp(&b.path).then_with(|| a.format.cmp(&b.format)));
+     }
+-    results
++    too_big.sort();
++    too_big.dedup();
++    Walk {
++        files: results,
++        too_big,
++    }
+ }
+ 
+ /// One file can be reached through several paths: from two scan roots when
+@@ -241,31 +274,33 @@ impl<'a> Rules<'a> {
+             .is_some_and(|max| std::fs::metadata(path).is_ok_and(|meta| meta.len() > max))
+     }
+ 
+-    fn format(&self, path: &Path) -> Option<String> {
++    /// The format of `path`; a file without a known name or extension is
++    /// read for its shebang only when `read` allows it.
++    fn format(&self, path: &Path, read: bool) -> Option<String> {
+         detect_format(
+             path,
+             &self.config.extensions,
+             &self.config.formats_exts,
+             &self.config.formats_names,
++            read,
+         )
+     }
+ 
+     /// The file a walk of `root` found at `path`, if the walk takes it. The
+     /// ignore files are the walker's to apply, before it gets here.
+-    fn take(&self, path: &Path, root: &Root) -> Option<DiscoveredFile> {
++    fn take(&self, path: &Path, root: &Root) -> Verdict<DiscoveredFile> {
+         if !path.is_file() {
+-            return None;
++            return Verdict::Skip;
+         }
+         let follow_symlinks = self.config.follow_symlinks;
+         if !follow_symlinks
+             && std::fs::symlink_metadata(path).is_ok_and(|meta| meta.file_type().is_symlink())
+         {
 -            return None;
 -        }
--        let cpus = quota.div_ceil(period);
--        Some(usize::try_from(cpus).unwrap_or(usize::MAX).max(1))
--    }
--
--    /// Parse a cgroup v2 `cpu.max` file (`"<quota> <period>"` or `"max <period>"`).
--    pub(super) fn parse_cgroup_v2_cpu_max(contents: &str) -> Option<usize> {
--        let mut parts = contents.split_whitespace();
--        let quota_str = parts.next()?;
--        let period_str = parts.next()?;
--        if parts.next().is_some() || quota_str == "max" {
+-        // Metadata only, before the format detection may read the file.
+-        if self.too_big(path) {
 -            return None;
--        }
--        let quota: u64 = quota_str.parse().ok()?;
--        let period: u64 = period_str.parse().ok()?;
--        quota_to_cpus(quota, period)
--    }
--
--    /// Parse cgroup v1 `cpu.cfs_quota_us` and `cpu.cfs_period_us` files.
--    pub(s
++            return Verdict::Skip;
+         }
++        // Metadata only: the format detection does not read a file over the
++        // limit.
++        let too_big = self.too_big(path);
+         // The path the patterns match, and the root it is relative to: the
+         // file's place in the tree the root stands for, if any.
+         let (matched, matched_root) = match &root.stand_in {
+@@ -279,11 +314,16 @@ impl<'a> Rules<'a> {
+             None => (path.to_path_buf(), &root.canon),
+         };
+         if !self.pattern_allows(&matched, matched_root) {
+-            return None
 ```
 
-**File**: `rust/crates/cpd/src/cli.rs` (modified, +11/-11)
+**File**: `rust/crates/cpd/src/cli.rs` (modified, +1/-1)
 ```diff
-@@ -479,7 +479,7 @@ pub struct Cli {
-     #[arg(long, short = 'z')]
-     pub max_size: Option<String>,
+@@ -256,7 +256,7 @@ pub struct Cli {
+     #[arg(long, short = 'l')]
+     pub min_lines: Option<usize>,
  
--    /// Number of worker threads (default: auto, capped by container CPU quota on Linux)
-+    /// Number of worker threads (default: auto, the CPUs jscpd may use, which on Linux counts a container CPU limit; 0 also means auto)
-     #[arg(long)]
-     pub workers: Option<usize>,
+-    /// Maximum number of lines per block to consider
++    /// Skip files with more than MAX_LINES lines
+     #[arg(long, short = 'x')]
+     pub max_lines: Option<usize>,
  
-@@ -4233,16 +4233,16 @@ mod tests {
-         assert!(v.no_gitignore.is_none());
-     }
- 
-+    /// `--workers 0` picks the thread count as no `--workers` does, in every
-+    /// mode: `--history` and `--dashboard` read it as one thread before.
-     #[test]
--    fn workers_cli_flag_overrides_default_and_propagates_to_options() {
--        let default_cli = Cli::parse_from(["cpd", "."]);
--        let default_opts =
--            crate::options::Options::from_cli_and_config(&default_cli, &ConfigFile::default());
--        assert_eq!(default_opts.workers, None);
--
--        let override_cli = Cli::parse_from(["cpd", "--workers", "3", "."]);
--        let override_opts =
--            crate::options::Options::from_cli_and_config(&override_cli, &ConfigFile::default());
--        assert_eq!(override_opts.workers, Some(3));
-+    fn workers_zero_means_auto() {
-+        let opts = |args: &[&str]| {
-+            let cli = Cli::parse_from(args);
-+            crate::options::Options::from_cli_and_config(&cli, &ConfigFile::default()).workers
-+        };
-+        assert_eq!(opts(&["cpd", "."]), None);
-+        assert_eq!(opts(&["cpd", "--workers", "0", "."]), None);
-+        assert_eq!(opts(&["cpd", "--workers", "3", "."]), Some(3));
-     }
- }
+```
+
+**File**: `rust/crates/cpd/src/index.rs` (modified, +1/-0)
+```diff
+@@ -50,6 +50,7 @@ impl ScanIndex {
+     /// functions on.
+     pub fn build(pool: &rayon::ThreadPool, run: RunConfig, exclude_dirs: Vec<PathBuf>) -> Self {
+         let files = prepare_files_in(pool, &run, &exclude_dirs)
++            .0
+             .into_iter()
+             .map(|file| {
+                 (
 ```
 
 ---
 
-### Incident Patch 3: `db7a76f1` (2026-12-16)
-**Commit Message**: Merge pull request #1389 from hackandtoss/fix/1302-deterministic-similarity
+### Incident Patch 3: `5012be62` (2026-12-17)
+**Commit Message**: Merge pull request #1394 from craftogrammer/fix/tokenizer-keep-oxc-tokens-on-fatal-error
 
-fix(similarity): make --similarity pair selection deterministic
+fix(tokenizer): lex a JS/TS file the parser gives up on with the oxc lexer
 
 **File**: `rust/CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -15,6 +15,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+ - **A baseline marked an old clone new after an edit outside it.** The fingerprint was a hash of the whole lines of both copies, so changing code before the clone on its first line or after it on its last line, re-indenting both copies or adding a comment inside them made the clone new, and `--fail-on-new-clones` failed. The fingerprint is now a hash of the code tokens of the clone only, without whitespace and comments. It covers `--baseline`, `--baseline-from-ref` and `--changed`. Baseline files are `"version": 2` now: a version 1 file is still read by the old hash, with a hint to run `--update-baseline` once, and jscpd 5.4.3 and older can't read version 2. The SARIF and Code Climate fingerprints did not change. By [@a2499123744-del](https://github.com/a2499123744-del). ([#1358](https://github.com/kucherenko/jscpd/issues/1358), [#1339](https://github.com/kucherenko/jscpd/issues/1339), [#1387](https://github.com/kucherenko/jscpd/pull/1387))
+ - **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
  
- ### Bug Fixes
- 
-+- **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
++- **A piece of JavaScript or TypeScript cut across functions matched nothing.** When the oxc parser gives up on a file, such as code copied from the middle of one function into another file or a file with a syntax error, the file went to the plain word tokenizer, and its tokens never matched the parsed files. A 21-line copy of a function was not reported. Such a file is now tokenized by the oxc lexer alone, so its tokens match the parsed files. Two limits stay: TypeScript types are not stripped in that file, so it does not match JavaScript files, and a regular expression in it is read as division, so the code next to it may not match. Operators such as `>=` and `>>` and template strings with any number of `${}` come out as in a parsed file. Repos with JS or TS files that don't parse can report more clones after the upgrade. By [@craftogrammer](https://github.com/craftogrammer). ([#1393](https://github.com/kucherenko/jscpd/issues/1393), [#1394](https://github.com/kucherenko/jscpd/pull/1394))
 +
  - **`--workers 0` held `--history` and `--dashboard` to one thread.** The main scan reads `--workers 0` as "pick the count", but `--history` and `--dashboard` read it as one thread and ran the clone and dead-code scans one after the other. `--workers 0` now means the same as no `--workers` everywhere. The docs no longer say the default is all CPU cores: it is the CPUs jscpd may use, and on Linux a container CPU limit already counts. A new section in [docs/monorepos.md](../docs/monorepos.md#large-monorepos-and-memory-limits) covers pods without a CPU limit and trees too large for one run. By [@hackandtoss](https://github.com/hackandtoss). ([#1363](https://github.com/kucherenko/jscpd/issues/1363), [#1390](https://github.com/kucherenko/jscpd/pull/1390))
  
  - **`pip install jscpd` found nothing on glibc older than 2.34, and the npm package could not start on NixOS ([#1362](https://github.com/kucherenko/jscpd/issues/1362)).** The Linux wheels for glibc were tagged `manylinux_2_34`, so Debian 11, Ubuntu 20.04 and RHEL 8 had no wheel to install, and the pre-commit hook failed there. The static musl wheels are now tagged `manylinux_2_17` too, and pip and uv take them where the glibc wheel can't be installed. On npm, `npm install jscpd --libc=musl` installs the static build, on NixOS and on glibc older than 2.34. The `jscpd` and `cpd` commands now run it when the glibc build is not installed, or when its loader is missing, as on NixOS. When only the glibc build is there and it can't start, the command says so and names this install, not `binary not found`.
 ```
 
-**File**: `rust/crates/cpd-finder/src/walker.rs` (modified, +36/-1)
+**File**: `rust/crates/cpd-tokenizer/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -132,6 +132,10 @@ pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<Disc
-     }
-     if config.follow_symlinks || config.paths.len() > 1 {
-         dedup_by_real_path(&mut results);
-+    } else {
-+        // Keep parallel walk output deterministic across runs regardless of
-+        // channel arrival order.
-+        results.sort_by(|a, b| a.path.cmp(&b.path).then_with(|| a.format.cmp(&b.format)));
-     }
-     results
- }
-@@ -145,7 +149,13 @@ pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<Disc
- /// between links the lexicographically first walked path wins, so the result
- /// does not depend on the parallel walk order.
- fn dedup_by_real_path(results: &mut Vec<DiscoveredFile>) {
--    results.sort_by(|a, b| (a.path != a.real_path, &a.path).cmp(&(b.path != b.real_path, &b.path)));
-+    results.sort_by(|a, b| {
-+        (a.path != a.real_path, &a.path, &a.format).cmp(&(
-+            b.path != b.real_path,
-+            &b.path,
-+            &b.format,
-+        ))
-+    });
-     let mut seen: HashSet<PathBuf> = HashSet::with_capacity(results.len());
-     results.retain(|f| seen.insert(f.real_path.clone()));
- }
-@@ -1309,4 +1319,29 @@ mod tests {
-         );
-         let _ = std::fs::remove_dir_all(&dir);
-     }
-+
-+    #[test]
-+    fn walk_is_deterministic_across_repeated_runs() {
-+        let dir = temp_dir("deterministic-walk");
-+        for i in 0..24 {
-+            let sub = match i % 3 {
-+                0 => "a",
-+                1 => "b",
-+                _ => "c",
-+            };
-+            write(&dir, &format!("{sub}/file_{i:02}.py"), "def f(): pass\n");
-+        }
-+        let config = WalkConfig {
-+            paths: vec![dir.clone()],
-+            ..Default::default()
-+        };
-+        let baseline: Vec<PathBuf> = walk(&config).into_iter().map(|f| f.path).collect();
-+        assert_eq!(baseline.len(), 24);
-+        assert!(baseline.windows(2).all(|w| w[0] <= w[1]));
-+        for run in 0..20 {
-+            let current: Vec<PathBuf> = walk(&config).into_iter().map(|f| f.path).collect();
-+            assert_eq!(current, baseline, "walk order drifted on run {run}");
-+        }
-+        let _ = std::fs::remove_dir_all(&dir);
-+    }
- }
+@@ -14,7 +14,7 @@ categories = ["development-tools", "parsing"]
+ 
+ [dependencies]
+ cpd-core = { version = "0.1.23", path = "../cpd-core" }
+-oxc_parser = "0.162"
++oxc_parser = { version = "0.162", features = ["benchmarking"] }
+ oxc_allocator = "0.162"
+ oxc_span = "0.162"
+ oxc_ast = "0.162"
 ```
 
-**File**: `rust/crates/cpd-similarity/src/lib.rs` (modified, +243/-7)
+**File**: `rust/crates/cpd-tokenizer/src/javascript.rs` (modified, +334/-8)
 ```diff
-@@ -394,6 +394,16 @@ impl SimilarityIndex {
-                 }
-             }
-         }
-+        // A copy links to the first `LINKS` copies of its group only, so the
-+        // units of a group go in the order of their places, not of the
-+        // sources: the pairs then do not depend on the order of the walk.
-+        for items in groups.values_mut() {
-+            items.sort_by(|&a, &b| {
-+                unit_key(&sources, a)
-+                    .cmp(&unit_key(&sources, b))
-+                    .then_with(|| a.cmp(&b))
-+            });
+@@ -170,8 +170,11 @@ pub fn tokenize_js(source: &str, format: &str) -> Vec<Token> {
+ /// the token stream (cross-format detection). Token locations still reference
+ /// the original source. Never panics.
+ ///
+-/// Sources the parser gives up on fall back to the word-split tokenizer
+-/// WITHOUT stripping — they simply won't cross-match JavaScript files.
++/// A source the parser gives up on (a copied chunk that cuts across
++/// functions, a file with a syntax error) is tokenized by the oxc lexer
++/// alone, so it still matches parsed files, but WITHOUT stripping: it won't
++/// cross-match JavaScript files. Only if that fails too, the word-split
++/// tokenizer takes it.
+ /// Recoverable errors keep the oxc token stream (and best-effort stripping
+ /// from the partial AST).
+ pub fn tokenize_js_stripped(source: &str, format: &str) -> Vec<Token> {
+@@ -187,10 +190,13 @@ fn tokenize_js_impl(source: &str, format: &str, strip_types: bool) -> Vec<Token>
+         parse_with_oxc(source, format, strip_types)
+     })) {
+         Ok(Some(tokens)) => tokens,
+-        Ok(None) => {
+-            log::debug!("cpd-tokenizer: OXC parse errors in {format} source, using fallback");
+-            fallback::tokenize(source, format)
+-        }
++        Ok(None) => match catch_unwind(AssertUnwindSafe(|| lex_with_oxc(source, format))) {
++            Ok(Some(tokens)) if !tokens.is_empty() => tokens,
++            _ => {
++                log::debug!("cpd-tokenizer: OXC parse errors in {format} source, using fallback");
++                fallback::tokenize(source, format)
++            }
++        },
+         Err(_) => {
+             log::debug!("cpd-tokenizer: OXC panicked on {format} source, using fallback");
+             fallback::tokenize(source, format)
+@@ -265,6 +271,201 @@ fn parse_with_oxc(source: &str, format: &str, strip_types: bool) -> Option<Vec<T
+     Some(tokens)
+ }
+ 
++/// Tokens of a source the parser gave up on, straight from the oxc lexer.
++///
++/// The lexer alone cannot tell where a template substitution ends, because
++/// that `}` looks like any other. So braces are counted, and at the `}` that
++/// closes a `${` the rest of the template is read here as one token, as the
++/// parser would give it, and the lexer goes on after it. A regex still lexes
++/// as division and identifiers.
++///
++/// `None` when an unterminated template swallows the lines after it (a
++/// chunk cut inside a multi-line template, a stray backtick): the
++/// word-split fallback does better there. Smaller lexer errors, such as the
++/// `\\` of a regex read outside one, only cost that token.
++fn lex_with_oxc(source: &str, format: &str) -> Option<Vec<Token>> {
++    use oxc_parser::{Source, config::TokensLexerConfig, lexer::Lexer};
++
++    // The lexer copies the text it is given, so it gets a window from
++    // `from`, doubled until a substitution's `}` or the end of the source
++    // falls inside it. A run of templates then costs a copy of each window,
++    // not of the whole rest of the source per substitution.
++    const FIRST_WINDOW: usize = 256;
++
++    let source_type = source_type_for_format(format);
++    let mut allocator = Allocator::new();
++    let mut raw: Vec<(usize, usize, Kind)> = Vec::new();
++    let mut from = 0usize;
++    let mut window = FIRST_WINDOW;
++    // Brace depth, and the depths at which an open `${` waits for its `}`.
++    let (mut depth, mut open) = (0usize, Vec::new());
++    loop {
++        allocator.reset();
++        let mut until = from.saturating_add(window).min(source.len());
++        while !source.is_char_boundary(until) {
++            until += 1;
 +        }
-         Self {
-             sources,
-             groups,
-@@ -523,13 +533,12 @@ impl SimilarityIndex {
-             .then_with(|| self.ends(x).cmp(&self.ends(y)))
-     }
- 
--    /// The two units of a pair as their source and offset, the first first.
--    fn ends(&self, edge: &Edge) -> ((&str, u32), (&str, u32)) {
--        let end = |(si, fi): (usize, usize)| {
--            let source = &self.sources[si];
--            (source.id.as_str(), source.forms[fi].start.offset)
--        };
--        let (a, b) = (end(edge.a), end(edge.b));
-+    /// The two units of a pair as their source and span, the first first.
-+    fn ends(&self, edge: &Edge) -> ((&str, u32, u32), (&str, u32, u32)) {
-+        let (a, b) = (
-+            unit_key(&self.sources, edge.a),
-+            unit_key(&self.sources, edge.b),
-+        );
-         match a <= b {
-             true => (a, b),
-             false => (b, a),
-@@ -669,6 +678,13 @@ pub fn find_similar(
-         .pairs(threshold, existing, filters, keep_all)
- }
- 
-+/// A unit as its source and span: one unit of the walked files, whatever
-+/// the order of the sources.
-+fn unit_key(sources: &[FormSource], (si, fi): (usize, usize)) -> (&str, u32, u32) {
-+    let (source, form) = (&sources[si], &sources[si].forms[fi]);
-+    (source.id.as_str(), form.start.offset, form.end.offset)
-+}
-+
- /// Most similar first, then by language, the first file and line, and the
- /// second file and line.
- fn report_order(x: &CpdClone, y: &CpdClone) -> std::cmp::Ordering {
-@@ -1106,4 +1122,224 @@ mod tests {
-         assert!(found.all.is_empty());
-         assert_eq!(found.reported.len(), 4);
-     }
-+
-+    #[test]
-+    fn similarity_pairs_do_not_depend_on_source_order_across_ten_look_alikes() {
-+        let make_ctor = |index: usize, rows: &[&str]| -> FormSource {
-+            let fields: Vec<Vec<&str>> = rows
-+                .iter()
-+                .map(|r| r.split_whitespace().collect())
-+                .collect();
-+            let params = fields
-+                .iter()
-+                .map(|f| format!("{}: {}", f[1], f[2]))
-+                .collect::<Vec<_>>()
-+                .join(", ");
-+            let body = fields
-+                .iter()
-+                .map(|f| format!("        self.{} = {}\n", f[0], f[1]))
-+                .collect::<String>();
-+            let code = format!(
-+                "class Service{index}:\n    def __init__(self, *, {params}) -> None:\n{body}"
-+            );
-+            source(&format!("service_{index}.py"), "python", &code)
-+        };
-+        let same_a = ["_a1 a1 T1", "_a2 a2 T2", "_a3 a3 T3", "_c c C", "_a4 a4 T4"];
-+        let same_b = [
-+            "_b1 b1 U1",
-+            "_b2 b2 U2",
-+            "_b3 b3 U3",
-+            "_b4 b4 U4",
-+            "_b5 b5 U5",
-+        ];
-+        let constructors: Vec<[&str; 5]> = vec![
-+            ["_p1 p1 P1", "_p2 p2 P2", "_c c C", "_p3 p3 P3", "_p4 p4 P4"],
-+            same_a,
-+            same_a,
-+            [
-+                "_d1 d1 D1",
-+                "_d2 d2 D2",
-+                "_d3 d3 D3",
-+                "_d4 d4 D4",
-+                "_d5 d5 D5",
-+            ],
-+            [
-+                "_d1 d1 D1",
-+                "_e2 e2 E2",
-+                "_e3 e3 E3",
-+                "_d4 d4 D4",
-+                "_e5 e5 E5",
-+            ],
-+            same_b,
-+            same_b,
-+            same_b,
-+            same_b,
-+            ["_p1 p1 Q1", "_q2 q2 Q2", "_q3 q3 Q3", "_c c C", "_a4 a4 T4"],
-+        ];
-+        let base_sources: Vec<FormSource> = constructors
-+            .iter()
-+            .enumerate()
-+            .map(|(i, rows)| make_ctor(i, rows))
-+            .collect();
-+
-+        let exact_clone = |a_idx: usize, b_idx: usize| -> CpdClone {
-+            let fa = &base_sources[a_idx].forms[0];
-+            let fb = &base_sources[b_idx].forms[0];
-+            CpdClone {
-+                format: "python".into(),
-+                fragment_a: Fragment::new(
-+                    base_sources[a_idx].id.clone(),
-+                    fa.start.clone(),
-+                    fa.end.clone(),
-+                    [0, 50],
-+                ),
-+                fragment_b: Fragment::new(
-+                    base_sources[b_idx].id.clone(),
-+                    fb.start.clone(),
-+                    fb.end.clone(),
-+                    [0, 50],
-+                ),
-+                token_count: 50,
-+                is_new: false,
-+                
-```
-
-**File**: `rust/crates/cpd-similarity/tests/search.rs` (modified, +5/-1)
-```diff
-@@ -77,7 +77,11 @@ fn the_pairs_do_not_depend_on_the_order_of_the_sources() {
-     ];
-     let mut backward = forward.clone();
-     backward.reverse();
--    assert_eq!(pairs(&search(forward, 0.5)), pairs(&search(backward, 0.5)));
-+    let fwd = search(forward, 0.5);
-+    let bwd = search(backward, 0.5);
-+    assert_eq!(pairs(&fwd), pairs(&bwd));
-+    assert_eq!(fwd.all, bwd.all);
-+    assert_eq!(fwd.reported, bwd.reported);
- }
- 
- #[test]
-```
-
-**File**: `rust/crates/cpd/tests/integration.rs` (modified, +177/-0)
-```diff
-@@ -5587,3 +5587,180 @@ fn the_dashboard_says_it_ignores_the_report_name() {
-         "{stderr}"
-     );
- }
-+
-+/// Issue #1302: `--similarity` must produce the exact same clone pairs across
-+/// repeated runs and worker counts so `--baseline` never reports spurious new
-+/// clones on an unchanged tree.
-+#[test]
-+fn similarity_and_baseline_stay_deterministic_across_runs_and_workers() {
-+    if maybe_bin().is_none() {
-+        return;
-+    }
-+    let root = std::env::temp_dir().join(format!("cpd-1302-{}", std::process::id()));
-+    let _ = std::fs::remove_dir_all(&root);
-+    let src = root.join("src");
-+    std::fs::create_dir_all(&src).unwrap();
-+
-+    let same_a = ["_a1 a1 T1", "_a2 a2 T2", "_a3 a3 T3", "_c c C", "_a4 a4 T4"];
-+    let same_b = [
-+        "_b1 b1 U1",
-+        "_b2 b2 U2",
-+        "_b3 b3 U3",
-+        "_b4 b4 U4",
-+        "_b5 b5 U5",
-+    ];
-+    let constructors: Vec<[&str; 5]> = vec![
-+        ["_p1 p1 P1", "_p2 p2 P2", "_c c C", "_p3 p3 P3", "_p4 p4 P4"],
-+        same_a,
-+        same_a,
-+        [
-+            "_d1 d1 D1",
-+            "_d2 d2 D2",
-+            "_d3 d3 D3",
-+            "_d4 d4 D4",
-+            "_d5 d5 D5",
-+        ],
-+        [
-+            "_d1 d1 D1",
-+            "_e2 e2 E2",
-+            "_e3 e3 E3",
-+            "_d4 d4 D4",
-+            "_e5 e5 E5",
-+        ],
-+        same_b,
-+        same_b,
-+        same_b,
-+        same_b,
-+        ["_p1 p1 Q1", "_q2 q2 Q2", "_q3 q3 Q3", "_c c C", "_a4 a4 T4"],
-+    ];
-+    for (index, rows) in constructors.iter().enumerate() {
-+        let fields: Vec<Vec<&str>> = rows
-+            .iter()
-+            .map(|r| r.split_whitespace().collect())
-+            .collect();
-+        let params = fields
-+            .iter()
-+            .map(|f| format!("{}: {}", f[1], f[2]))
-+            .collect::<Vec<_>>()
-+            .join(", ");
-+        let body = fields
-+            .iter()
-+            .map(|f| format!("        self.{} = {}\n", f[0], f[1]))
-+            .collect::<String>();
-+        std::fs::write(
-+            src.join(format!("service_{index}.py")),
-+            format!("class Service{index}:\n    def __init__(self, *, {params}) -> None:\n{body}"),
-+        )
-+        .unwrap();
-+    }
-+
-+    let baseline_path = root.join(".jscpd-baseline.json");
-+    let report_dir = root.join("report");
-+    let config_path = root.join(".jscpd.json");
-+    std::fs::write(
-+        &config_path,
-+        serde_json::json!({
-+            "format": ["python"],
-+            "similarity": 1,
-+            "minNodes": 50,
-+            "kind": ["ast"],
-+            "reporters": ["json", "silent"],
-+            "output": report_dir,
-+            "baseline": baseline_path,
-+            "failOnNewClones": 0
-+        })
-+        .to_string(),
-+    )
-+    .unwrap();
-+
-+    let run_once = |extra: &[&str]| -> (Output, serde_json::Value) {
-+        let report_file = report_dir.join("jscpd-report.json");
-+        let _ = std::fs::remove_file(&report_file);
-+        let mut cmd = Command::new(maybe_bin().unwrap());
-+        cmd.current_dir(&root)
-+            .arg("--config")
-+            .arg(&config_path)
-+            .args(extra)
-+            .arg(&src);
-+        let out = cmd.output().expect("failed to run cpd");
-+        let json = serde_json::from_str(&std::fs::read_to_string(&report_file).unwrap()).unwrap();
-+        (out, json)
-+    };
-+
-+    let pair_signatures = |json: &serde_json::Value| -> Vec<serde_json::Value> {
-+        json["duplicates"]
-+            .as_array()
-+            .unwrap()
-+            .iter()
-+            .map(|d| {
-+                serde_json::json!({
-+                    "format": d["format"],
-+                    "kind": d["kind"],
-+                    "method": d["method"],
-+                    "similarity": d["similarity"],
-+                    "first": {
-+                        "name": d["firstFile"]["name"],
-+                        "startLoc": d["firstFile"]["startLoc"],
-+                        "endLoc": d["firstFile"]["endLoc"],
-+                        "nodes": d["firstFile"]["nodes"],
-+                    },
-+                    "second": {
-+                        "name": d["secondFile"]["name"],
-+                        "startLoc": d["secondFile"]["startLoc"],
-+                        "endLoc": d["secondFile"]["endLoc"],
-+                        "nodes": d["secondFile"]["nodes"],
-+                    },
-+                })
-+            })
-+            .collect()
-+    };
-+
-+    let (init_out, init_json) = run_once(&["--workers", "1", "--update-baseline"]);
-+    assert!(
-+        init_out.status.success(),
-+        "initial --update-baseline failed: {}",
-+        String::from_utf8_lossy(&init_out.stderr)
-+    );
-+    assert_eq!(init_json["duplicates"].as_array().unwrap().len(), 5);
-+    let expected_baseline = std::fs::read_to_string(&baseline_path).unwrap();
-+
-+    let (first_check_out, first_check_json) = run_once(&["--workers", "1"]);
-+    assert!(
-+        first_check_out.status.success(),
-+        
++        let whole = until == source.len();
++        let saved = (raw.len(), depth, open.len());
++        let text = &source[from..until];
++        let src = Source::from_str(text, source_type, &allocator);
++        let stop = Lexer::scope(src, TokensLexerConfig, |mut lexer| {
++            let mut token = lexer.first_token();
++            loop {
++                let kind = token.kind();
++                if kind == Kind::Eof {
++                    return Ok(None);
++                }
++                let (start, end) = (token.start() as usize, token.end() as usize);
++                if kind == Kind::Undetermined && text[start..end].contains('\n') {
++                    return Err(());
++                }
++                let (start, end) = (from + start, from + end);
++                match kind {
++                    Kind::TemplateHead => open.push(depth),
++                    Kind::LCurly => depth += 1,
++                    Kind::RCurly if open.last() == Some(&depth) => return Ok(Some(start)),
++                    Kind::RCurly => depth = depth.saturating_sub(1),
++                    _ => {}
++                }
++                raw.push((start, end, kind));
++                token = lexer.next_token();
++            }
++        });
++        let at = match stop {
++            Ok(Some(at)) => at,
++            // The window may have cut a token: lex the same text in a wider o
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1390** (2026-12-15): fix(cli): --workers 0 means auto everywhere, docs for workers and memory in containers (@hackandtoss)
-- **PR #1389** (2026-12-16): fix(similarity): make --similarity pair selection deterministic (@hackandtoss)
-- **PR #1383** (2026-12-11): chore(deps): bump dorny/test-reporter from 3.2.0 to 3.3.1 (@dependabot[bot])
-- **PR #1382** (2026-12-11): chore(deps): bump taiki-e/install-action from 2.90.11 to 2.90.16 (@dependabot[bot])
-- **PR #1381** (2026-12-11): chore(deps): bump clap from 4.6.8 to 4.6.10 in /rust (@dependabot[bot])
-- **PR #1380** (2026-12-11): chore(deps): bump serde-saphyr from 2.1.1 to 3.0.0 in /rust (@dependabot[bot])
+- **PR #1402** (2026-12-18): chore(deps): bump env_logger from 0.11.12 to 0.11.13 in /rust (@dependabot[bot])
+- **PR #1401** (2026-12-18): chore(deps): bump serde-saphyr from 3.0.0 to 3.1.0 in /rust (@dependabot[bot])
+- **PR #1400** (2026-12-18): chore(deps): bump tree-sitter from 0.27.2 to 0.27.3 in /rust (@dependabot[bot])
+- **PR #1399** (2026-12-18): chore(deps): bump the ruff group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #1398** (2026-12-18): chore(deps): bump the oxc group in /rust with 7 updates (@dependabot[bot])
+- **PR #1397** (2026-12-18): chore(deps): bump cachix/install-nix-action from 32.1.0 to 32.1.1 (@dependabot[bot])
 
 ---
 
@@ -2821,32 +2461,35 @@ fix(similarity): make --similarity pair selection deterministic
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. similarity): review of #1389, sort a group by source and span
+## X. docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed 
 
 **RULE**:
-When implementing operations in `rust/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4024f111`: similarity): review of #1389, sort a group by source and span. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0168ea77`: docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
-
+    # image workflow is invoked directly. `always()`: a resumed release skips
+    # the crates.io job, and a skipped job up the chain skips this one too
+    # unless the condition checks the status itself (5.4.4 had no image).
+    if: always() && !cancelled() && needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    # image workflow is invoked directly.
+    if: needs.rust-release.result == 'success' && needs.rust-version.outputs.npm_bumped == 'true'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4024f111` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0168ea77` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

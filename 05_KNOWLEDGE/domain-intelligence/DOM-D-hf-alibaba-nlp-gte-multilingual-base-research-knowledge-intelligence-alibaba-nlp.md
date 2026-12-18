@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
   "source_version": "hf-alibaba-nlp-gte-multilingual-base",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T09:09:24.852Z",
+  "timestamp": "2026-12-18T13:54:34.893Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Alibaba-NLP/gte-multilingual-base](https://huggingface.co/Alibaba-NLP/gte-multilingual-base) (Revision: `hf-alibaba`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T09:09:24.852Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T13:54:34.893Z`  
 > **Learning ID**: `learn-huggingface-alibaba-nlp-gte-multilingual-base`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-alibaba-nlp-gte-multilingual-base-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Alibaba-NLP/gte-multilingual-base](https://huggingface.co/Alibaba-NLP/gte-multilingual-base))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T09:09:12.621Z  
+> **Harvest Timestamp**: 2026-12-18T13:54:32.028Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: sentence-similarity
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 9551899 downloads | 386 likes
+- **Stars / Engagement**: 15433168 downloads | 393 likes
 
 ---
 

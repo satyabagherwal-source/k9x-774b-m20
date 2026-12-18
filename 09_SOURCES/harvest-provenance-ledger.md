@@ -20072,3 +20072,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-genspi-vidu-s3` | `https://huggingface.co/GensPI/Vidu-S3` | `hf-genspi-` | Multi-dimensional audit evidence | 2026-12-18T13:39:31.480Z |
 | `learn-github-simonschubert-kai` | `https://github.com/SimonSchubert/Kai` | `cfb5f208` | Multi-dimensional audit evidence | 2026-12-18T13:39:37.890Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `be58f173` | Multi-dimensional audit evidence | 2026-12-18T13:39:41.450Z |
+| `learn-huggingface-alibaba-nlp-gte-multilingual-base` | `https://huggingface.co/Alibaba-NLP/gte-multilingual-base` | `hf-alibaba` | Multi-dimensional audit evidence | 2026-12-18T13:54:34.353Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `bc8f3cbc` | Multi-dimensional audit evidence | 2026-12-18T13:54:37.012Z |
+| `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `96afb8bb` | Multi-dimensional audit evidence | 2026-12-18T13:54:44.660Z |
+| `learn-dom-h-d88eb7db` | `project://kucherenko-jscpd` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md` | 2026-12-18T13:55:32.022Z |

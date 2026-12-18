@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T13:39:41.461Z",
+  "last_updated": "2026-12-18T13:54:44.674Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7596,14 +7596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kucherenko-jscpd",
-      "content_hash": "9f0da9006a37bca5fb2d8be1044dd311ccc1ee8fce7964b80110c2c3569a478e",
-      "verified_at": "2026-12-16T22:54:36.197Z",
+      "content_hash": "c19790981e793af1001b4ac4b950b9af647c9a2de8684e99b3b66588789b2568",
+      "verified_at": "2026-12-18T13:54:37.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:54:36.197Z"
+      "last_updated": "2026-12-18T13:54:37.029Z"
     },
     "akveo/kittenTricks": {
       "repository": "akveo/kittenTricks",
@@ -8316,14 +8316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-octodns-octodns",
-      "content_hash": "815816dcd990f1cb63cd0ef391754a94f3a34c749de8c8c19cdf8432e3034ab0",
-      "verified_at": "2026-12-14T01:24:42.009Z",
+      "content_hash": "ec26cab29b7d3cb3c924c083be3ea3037f1181a18287ca3f2c3a79bc1b9196f3",
+      "verified_at": "2026-12-18T13:54:44.673Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T01:24:42.009Z"
+      "last_updated": "2026-12-18T13:54:44.673Z"
     },
     "Netflix/dynomite": {
       "repository": "Netflix/dynomite",
@@ -21876,14 +21876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
-      "content_hash": "7f52823257f0c758aef69ffd5476e5acd6f3bc71563a7e27e9c690f1126075e2",
-      "verified_at": "2026-12-08T09:09:24.579Z",
+      "content_hash": "deb9afd7361b0712c2a202b5a4bc1cda7b6f87f0f6480b0b7cee238f8e6f0b75",
+      "verified_at": "2026-12-18T13:54:34.380Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T09:09:24.579Z"
+      "last_updated": "2026-12-18T13:54:34.380Z"
     },
     "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA": {
       "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",

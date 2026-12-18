@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T13:39:49.281Z",
+  "last_updated": "2026-12-18T13:55:43.342Z",
   "directives": [
     {
       "id": "CD-001",
@@ -164279,6 +164279,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-WFZ6",
+      "directive_title": "docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed",
+      "source_repo": "kucherenko-jscpd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WFZ6-docs-changelog-link-the-baseline-guide-in-5-4-4-build-the-image-on-a-resumed.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-WIUM",
+      "directive_title": "Revert \"Report zone validator failures on leniently added records as warnings\"",
+      "source_repo": "octodns-octodns-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WIUM-revert-report-zone-validator-failures-on-leniently-added-records-as-warnings.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-980C45",
+      "directive_title": "docs(changelog): link the baseline guide in 5.4.4, build the image on a resumed",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kucherenko-jscpd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-980C45-docs-changelog-link-the-baseline-guide-i.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-F00EB2",
+      "directive_title": "Revert \"Report zone validator failures on leniently added records as warnings\"",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "octodns-octodns",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F00EB2-revert-report-zone-validator-failures-on.md",
+      "staged_date": "2026-12-18"
     }
   ]
 }

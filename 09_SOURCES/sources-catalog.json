@@ -4983,10 +4983,10 @@
     "repository": "kucherenko/jscpd",
     "platform": "github",
     "sourceUrl": "https://github.com/kucherenko/jscpd",
-    "sourceVersion": "db7a76f1",
+    "sourceVersion": "bc8f3cbc",
     "license": "MIT",
-    "contentHash": "9f0da9006a37bca5fb2d8be1044dd311ccc1ee8fce7964b80110c2c3569a478e",
-    "lastHarvestedAt": "2026-12-16T22:54:36.186Z",
+    "contentHash": "c19790981e793af1001b4ac4b950b9af647c9a2de8684e99b3b66588789b2568",
+    "lastHarvestedAt": "2026-12-18T13:54:37.012Z",
     "learningId": "learn-github-kucherenko-jscpd"
   },
   "akveo-kittentricks": {
@@ -5463,10 +5463,10 @@
     "repository": "octodns/octodns",
     "platform": "github",
     "sourceUrl": "https://github.com/octodns/octodns",
-    "sourceVersion": "91e819b7",
+    "sourceVersion": "96afb8bb",
     "license": "MIT",
-    "contentHash": "815816dcd990f1cb63cd0ef391754a94f3a34c749de8c8c19cdf8432e3034ab0",
-    "lastHarvestedAt": "2026-12-14T01:24:41.997Z",
+    "contentHash": "ec26cab29b7d3cb3c924c083be3ea3037f1181a18287ca3f2c3a79bc1b9196f3",
+    "lastHarvestedAt": "2026-12-18T13:54:44.660Z",
     "learningId": "learn-github-octodns-octodns"
   },
   "netflix-dynomite": {
@@ -14455,8 +14455,8 @@
     "sourceUrl": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
     "sourceVersion": "hf-alibaba-nlp-gte-multilingual-base",
     "license": "Open-Source",
-    "contentHash": "7f52823257f0c758aef69ffd5476e5acd6f3bc71563a7e27e9c690f1126075e2",
-    "lastHarvestedAt": "2026-12-08T09:09:24.570Z",
+    "contentHash": "deb9afd7361b0712c2a202b5a4bc1cda7b6f87f0f6480b0b7cee238f8e6f0b75",
+    "lastHarvestedAt": "2026-12-18T13:54:34.353Z",
     "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base"
   },
   "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora": {

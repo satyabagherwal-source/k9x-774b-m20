@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T13:39:49.850Z",
-  "total_records": 4385,
+  "last_updated": "2026-12-18T13:55:43.869Z",
+  "total_records": 4386,
   "domains": {
     "A": {
       "total": 49,
@@ -2453,7 +2453,7 @@
       ]
     },
     "H": {
-      "total": 1183,
+      "total": 1184,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3637,7 +3637,8 @@
         "domain_intelligence-technical-construction-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-i",
         "domain_intelligence-technical-construction-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-lea",
         "DOM-H-53FCFEEF",
-        "DOM-H-D23749F1"
+        "DOM-H-D23749F1",
+        "DOM-H-D88EB7DB"
       ]
     },
     "I": {
@@ -11847,8 +11848,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "2f5eb11f001388dd8f7891db7c48a643c5ea2c6eaa3052026897359af0d0add5",
-      "created_at": "2026-12-16T22:54:37.085Z"
+      "content_hash": "37b761a68fd8cc958451c8704c43d86d57e0c967cb967d2dfc1c2afc931edda0",
+      "created_at": "2026-12-18T13:54:38.272Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -11865,8 +11866,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "f83fbe7c17dfac6cf6f4610b9c25161f684e3f15471b182b2ea55e7b796dff81",
-      "created_at": "2026-12-16T22:54:49.351Z"
+      "content_hash": "8aaf0b015a8bbb0d5605b3087221463acbd4a7a46ffaf3f88df5cb5be49112c5",
+      "created_at": "2026-12-18T13:55:40.227Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -34732,8 +34733,8 @@
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "repository": "octodns/octodns",
-      "content_hash": "8c2853f7bf5c06dd908ad31fdc3e9823235d748bfce7cab7db1e1fd4f8c3a439",
-      "created_at": "2026-12-14T01:24:42.851Z"
+      "content_hash": "e7ed78fa4a31e53a9cb5aa472d937a78c85d68f6a10b2a77502ab766c7fa150c",
+      "created_at": "2026-12-18T13:54:45.684Z"
     },
     "DOM-D-9B951EAF": {
       "record_id": "DOM-D-9B951EAF",
@@ -37237,8 +37238,8 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-learnings-technical-construction-intelligence-octodns-octodns-le.md",
       "repository": "octodns-octodns-learnings",
-      "content_hash": "1390916a22e7e697fcc9ef78781986028628acf3ad039c67df48995f85e3bd81",
-      "created_at": "2026-12-14T01:24:49.101Z"
+      "content_hash": "a88b91f9f2e0195e3ec4c9bcfe93a3ba0b97cdc65c4a4212aa2aca40cceb0318",
+      "created_at": "2026-12-18T13:55:43.869Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -63886,8 +63887,8 @@
       "title": "Research & Knowledge Intelligence: Alibaba-NLP/gte-multilingual-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alibaba-nlp-gte-multilingual-base-research-knowledge-intelligence-alibaba-nlp.md",
       "repository": "Alibaba-NLP/gte-multilingual-base",
-      "content_hash": "26404b9adca3b988ecc5030388926114739f9dbe72405080c4e57ba9e10a5150",
-      "created_at": "2026-12-08T09:09:24.853Z"
+      "content_hash": "6e85d514a5829041dc50ef3b4ffda9719df146bc2519d0290a8c5430aabfe265",
+      "created_at": "2026-12-18T13:54:34.897Z"
     },
     "DOM-D-0885C5A0": {
       "record_id": "DOM-D-0885C5A0",
@@ -63937,8 +63938,8 @@
       "title": "Research & Knowledge Intelligence: hf-alibaba-nlp-gte-multilingual-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alibaba-nlp-gte-multilingual-base-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-alibaba-nlp-gte-multilingual-base-learnings",
-      "content_hash": "d0700d857ff4b33c6c8e70a3de861020ca82e1919a18999543043a02b9322b3c",
-      "created_at": "2026-12-08T09:15:06.416Z"
+      "content_hash": "dc16a3a4c087bf2866cd4a58887b9e3c3a2034780365209d5f876a41fcccc342",
+      "created_at": "2026-12-18T13:55:41.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-core",
@@ -78409,6 +78410,54 @@
       "repository": "hf-blackfrost-ai-cyber-frost-35b-learnings",
       "content_hash": "9bcc6d5b4b0f8a3bf798ec885a4d21c21f4ba694af92e00bc33c74c899afe79d",
       "created_at": "2026-12-18T13:03:33.210Z"
+    },
+    "DOM-H-D88EB7DB": {
+      "record_id": "DOM-H-D88EB7DB",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "Number of worker threads for parallel tokenization/detection: auto the CPUs jscpd may use a container CPU limit included on Linux 0 is au",
+      "content": "auto: the CPUs jscpd may use, a container CPU limit included on Linux. `0` is auto too. See [Large monorepos and memory limits](monorepos.md#large-monorepos-and-memory-limits)",
+      "content_hash": "97599cd72545a3f3d4a5cc8d01f7bdbec4f5ae7cda0ce1dafc1b74c0f991339c",
+      "summary": "auto: the CPUs jscpd may use, a container CPU limit included on Linux. `0` is auto too. See [Large monorepos and memory limits](monorepos.md -> auto: the CPUs jscpd may use, a container CPU limit included on Linux. `0` is auto too. See [Large monorepos and memory limits](monorepos.md",
+      "provenance": {
+        "source_uri": "project://kucherenko-jscpd/kucherenko-jscpd-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--workers`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kucherenko-jscpd)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kucherenko-jscpd"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T13:55:31.894Z"
     }
   }
 }
