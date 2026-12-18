@@ -20060,3 +20060,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-0815d318` | `project://hf-sliderforthewin-looped-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md` | 2026-12-18T11:09:32.099Z |
 | `learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-18T11:28:39.146Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `2b2f52a1` | Multi-dimensional audit evidence | 2026-12-18T11:28:56.528Z |
+| `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf` | `https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-18T11:50:10.710Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `f1c99826` | Multi-dimensional audit evidence | 2026-12-18T11:50:22.671Z |

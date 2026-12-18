@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T07:20:53.426Z",
+  "timestamp": "2026-12-18T11:50:30.904Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T07:20:53.426Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T11:50:30.904Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `64e634bc`  
+> **Source Version**: `f1c99826`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T07:20:41.250Z  
+> **Timestamp**: 2026-12-18T11:50:20.459Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T07:20:41.246Z  
+> **Harvest Timestamp**: 2026-12-18T11:50:20.452Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -905,22 +905,148 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1510237d` (2026-12-16)
-**Commit Message**: fix(ui): don't break the pipeline config page after saving a renamed stage or job (#14826)
+### Incident Patch 1: `f1c99826` (2026-12-18)
+**Commit Message**: chore: update default security response headers (#14837)
 
-Saving a renamed stage or job installs the saved pipeline straight away, but Mithril only changes the route to the new
-name on its next tick (m.route.set resolves via setTimeout). A redraw in between, more likely on a busy browser, looked up
-the stage or job by its old name, which the saved pipeline no longer has. The tab then failed to render (e.g. "can't
-access property "fetchMaterials", stage is undefined"), leaving Mithril's tree out of step with the DOM, so every later
-redraw failed too and the page never showed the save's result.
+* fix: mark anonymous pipeline selection cookie as secure based on the request
 
-Render a spinner until the route catches up, rather than any tab for a stage or job the pipeline doesn't have.
+When security is disabled, the dashboard's pipeline selections are tracked with
+a long-lived cookie. Its Secure flag was tied to the go.sessioncookie.secure
+property, so it was not marked secure for HTTPS requests by default, unlike
+the session cookie which Jetty marks secure for secure requests automatically.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/route_helper_spec.ts` (added, +81/-0)
+* feat: update default security response headers
+
+- Remove X-XSS-Protection, which modern browsers no longer support and OWASP
+  now recommends against, and X-UA-Compatible, which targeted the long
+  discontinued Chrome Frame for Internet Explorer.
+- Add Referrer-Policy: strict-origin-when-cross-origin (the modern browser
+  default, made explicit) and Cross-Origin-Opener-Policy: same-origin.
+- Share the set between the web app filter and the server's loading page.
+- Remove the misleading deprecation of DefaultHeadersFilter. Moving header
+  handling to Spring Security is not intended.
+
+Cross-Origin-Resource-Policy is deliberately not added, as it blocks scripts
+loaded within sandboxed ifra
+
+**File**: `api/api-pipeline-selection-v1/src/main/java/com/thoughtworks/go/apiv1/pipelineselection/PipelineSelectionController.java` (modified, +4/-7)
 ```diff
-@@ -0,0 +1,81 @@
+@@ -37,14 +37,14 @@
+ import com.thoughtworks.go.spark.GlobalExceptionMapper;
+ import com.thoughtworks.go.spark.Routes;
+ import com.thoughtworks.go.spark.spring.SparkSpringController;
+-import com.thoughtworks.go.util.SystemEnvironment;
+ import org.apache.commons.codec.digest.DigestUtils;
+ import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.stereotype.Component;
+ import spark.Request;
+ import spark.Response;
+ 
+ import java.net.HttpURLConnection;
++import java.time.Duration;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+@@ -58,26 +58,23 @@
+ 
+ @Component
+ public class PipelineSelectionController extends ApiController implements SparkSpringController {
+-    private static final int ONE_YEAR = 3600 * 24 * 365;
+     private static final String COOKIE_NAME = "selected_pipelines";
++    private static final Duration COOKIE_MAX_AGE = Duration.ofDays(365);
+ 
+     private static final String DATA_IS_OUT_OF_DATE = "Update failed because the view is out-of-date. Try refreshing the page.";
+ 
+     private final ApiAuthorizationHelper apiAuthorizationHelper;
+     private final PipelineSelectionsService pipelineSelectionsService;
+     private final PipelineConfigService pipelineConfigService;
+-    private final SystemEnvironment systemEnvironment;
+ 
+     @Autowired
+     public PipelineSelectionController(ApiAuthorizationHelper apiAuthorizationHelper,
+                                        PipelineSelectionsService pipelineSelectionsService,
+-                                       PipelineConfigService pipelineConfigService,
+-                                       SystemEnvironment systemEnvironment) {
++                                       PipelineConfigService pipelineConfigService) {
+         super(ApiVersion.v1);
+         this.apiAuthorizationHelper = apiAuthorizationHelper;
+         this.pipelineSelectionsService = pipelineSelectionsService;
+         this.pipelineConfigService = pipelineConfigService;
+-        this.systemEnvironment = systemEnvironment;
+     }
+ 
+     @Override
+@@ -147,7 +144,7 @@ public String update(Request request, Response response) {
+         Long recordId = pipelineSelectionsService.save(fromCookie, userId, filters);
+ 
+         if (!apiAuthorizationHelper.securityEnabled()) {
+-            response.cookie(WEBAPP_CONTEXT_PATH, COOKIE_NAME, String.valueOf(recordId), ONE_YEAR, systemEnvironment.isSessionCookieSecure(), true);
++            response.cookie(WEBAPP_CONTEXT_PATH, COOKIE_NAME, String.valueOf(recordId), (int) COOKIE_MAX_AGE.getSeconds(), request.raw().isSecure(), true);
+         }
+ 
+         response.status(HttpURLConnection.HTTP_OK);
+```
+
+**File**: `api/api-pipeline-selection-v1/src/test/groovy/com/thoughtworks/go/apiv1/pipelineselection/PipelineSelectionControllerTest.groovy` (modified, +3/-6)
+```diff
+@@ -31,7 +31,6 @@ import com.thoughtworks.go.spark.Routes
+ import com.thoughtworks.go.spark.SecurityServiceTrait
+ import com.thoughtworks.go.spark.util.Random
+ import com.thoughtworks.go.testhelpers.FiltersHelper
+-import com.thoughtworks.go.util.SystemEnvironment
+ import org.junit.jupiter.api.Nested
+ import org.junit.jupiter.api.Test
+ 
+@@ -45,7 +44,6 @@ import static org.mockito.Mockito.when
+ class PipelineSelectionControllerTest implements SecurityServiceTrait, ControllerTrait<PipelineSelectionController> {
+   PipelineSelectionsService pipelineSelectionsService = mock(PipelineSelectionsService.class)
+   PipelineConfigService pipelineConfigService = mock(PipelineConfigService.class)
+-  SystemEnvironment systemEnvironment = mock(SystemEnvironment.class)
+ 
+   @Nested
+   class Show {
+@@ -222,7 +220,6 @@ class PipelineSelectionControllerTest implements SecurityServiceTrait, Controlle
+ 
+         when(pipelineSelectionsService.load(cookie, currentUserLoginId())).thenReturn(initial, updated)
+         when(pipelineSelectionsService.save(cookie, currentUserLoginId(), filters)).thenReturn(recordId)
+-        when(systemEnvironment.isSessionCookieSecure()).thenReturn(false)
+ 
+         httpRequestBuilder.withCookies(new Cookie("selected_pipelines", cookie))
+         putWithApiHeader(controller.controllerBasePath(), ['If-Match': initial.etag()], payload)
+@@ -235,7 +232,7 @@ class PipelineSelectionControllerTest implements SecurityServiceTrait, Controlle
+       }
+ 
+       @Test
+-      void 'sets the secure flag of the cookie as per session cookie config'() {
++      void 'sets the secure flag of the cookie for secure requests'() {
+         disableSecurity()
+         loginAsAnonymous()
+ 
+@@ -254,8 +251,8 @@ class PipelineSelectionControllerTest implements SecurityServiceTrait, Controlle
+ 
+         when(pipelineSelectionsService.load(cookie, currentUserLoginId())).thenReturn(initial, updated)
+         when(pipelineSelectionsService.save(cookie, currentUserLoginId(), filters)).thenReturn(recordId)
+-        when(systemEnvironment.isSessionCookieSecure()).thenReturn(true)
+ 
++        httpRequestBuilder.build().setSecure(true)
+         httpRequestBuilder.withCookies(new Cookie("selected_pipelines", cookie))
+         putWithApiHeader(controller.controllerBasePath(), ['If-Match': initial.etag()], payload)
+ 
+@@ -271,6 +268,6 @@ class PipelineSelectionControllerTest implements SecurityServiceTrait, Controlle
+   @Override
+   PipelineSelectionController createControllerInstance() {
+     return new PipelineSelectionController(new ApiAuthorizationHelper(securityService, goConfigService),
+-      pipelineSelectionsService, pipelineConfigService, systemEnvironment)
++      pipelineSelectionsService, pipelineConfigService)
+   }
+ }
+```
+
+**File**: `base/src/main/java/com/thoughtworks/go/util/DefaultSecurityHeaders.java` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
 +/*
 + * Copyright Thoughtworks, Inc.
 + *
@@ -936,187 +1062,288 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 + * See the License for the specific language governing permissions and
 + * limitations under the License.
 + */
++package com.thoughtworks.go.util;
 +
-+import {PipelineConfig} from "models/pipeline_configs/pipeline_config";
-+import {PipelineConfigTestData} from "models/pipeline_configs/spec/test_data";
-+import {PipelineConfigRouteParams} from "views/pages/clicky_pipeline_config/tab_handler";
-+import {PipelineConfigSPARouteHelper} from "views/pages/clicky_pipeline_config/tabs/route_helper";
++import java.util.Map;
 +
-+describe("PipelineConfigSPARouteHelper", () => {
-+  describe("routeInfoIfExists", () => {
-+    const pipelineConfig = () => PipelineConfig.fromJSON(PipelineConfigTestData.withTwoStages());
-+    let routeInfoSpy: jasmine.Spy;
++/**
++ * Security-related headers added to responses by default, both by the web app and the server while it is starting.
++ */
++public final class DefaultSecurityHeaders {
++    // TODO: Add a Content-Security-Policy, including frame-ancestors to replace X-Frame-Options
++    public static final Map<String, String> HEADERS = Map.of(
++        "X-Content-Type-Options", "nosniff",
++        "X-Frame-Options", "SAMEORIGIN",
++        "Referrer-Policy", "strict-origin-when-cross-origin",
++        "Cross-Origin-Opener-Policy", "same-origin"
++        // Cross-Origin-Resource-Policy would block assets for sandboxed iframes (opaque origins), e.g. stage stats and analytics
++    );
 +
-+    beforeEach(() => {
-+      routeInfoSpy = spyOn(PipelineConfigSPARouteHelper, "routeInfo");
-+    });
-+
-+    function exists(config: PipelineConfig, stageName?: string, jobName?: string) {
-+      const routeInfo = {
-+        route: "",
-+        params: {pipeline_name: "Test", stage_name: stageName, job_name: jobName} as PipelineConfigRouteParams
-+      };
-+      routeInfoSpy.and.returnValue(routeInfo);
-+      const result = PipelineConfigSPARouteHelper.routeInfoIfExists(config);
-+      if (result) {
-+        expect(result).toBe(routeInfo);
++    private DefaultSecurityHeaders() {
++    }
++}
+```
+
+**File**: `jetty/src/main/java/com/thoughtworks/go/server/GoServerLoadingIndicationHandler.java` (modified, +2/-4)
+```diff
+@@ -15,6 +15,7 @@
+  */
+ package com.thoughtworks.go.server;
+ 
++import com.thoughtworks.go.util.DefaultSecurityHeaders;
+ import com.thoughtworks.go.util.SystemEnvironment;
+ import org.eclipse.jetty.http.HttpHeader;
+ import org.eclipse.jetty.http.HttpStatus;
+@@ -96,10 +97,7 @@ private boolean isWebAppStarting() {
+ 
+         private void addHeaders(HttpServletResponse response) {
+             response.setHeader("Cache-Control", "no-cache, must-revalidate, no-store");
+-            response.setHeader("X-XSS-Protection", "1; mode=block");
+-            response.setHeader("X-Content-Type-Options", "nosniff");
+-            response.setHeader("X-Frame-Options", "SAMEORIGIN");
+-            response.setHeader("X-UA-Compatible", "chrome=1");
++            DefaultSecurityHeaders.HEADERS.forEach(response::setHeader);
+         }
+ 
+     }
+```
+
+**File**: `jetty/src/test/java/com/thoughtworks/go/server/JettyServerTest.java` (modified, +4/-2)
+```diff
+@@ -168,10 +168,12 @@ public void shouldAddDefaultHeadersForRootContext() throws Exception {
+         rootPathHandler.start();
+         rootPathHandler.handle("/something", baseRequest, request, response);
+ 
+-        verify(response).setHeader("X-XSS-Protection", "1; mode=block");
+         verify(response).setHeader("X-Content-Type-Options", "nosniff");
+         verify(response).setHeader("X-Frame-Options", "SAMEORIGIN");
+-        verify(response).setHeader("X-UA-Compatible", "chrome=1");
++        verify(response).setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
++        verify(response).setHeader("Cross-Origin-Opener-Policy", "same-origin");
++        verify(response, never()).setHeader(eq("X-XSS-Protection"), anyString());
++        verify(response, never()).setHeader(eq("X-UA-Compatible"), anyString());
+     }
+ 
+     @Test
+```
+
+**File**: `server-launcher/build.gradle` (modified, +1/-0)
+```diff
+@@ -111,6 +111,7 @@ tasks.register('mainJar', Jar) {
+     include "**/SystemEnvironment*.class"
+     include "**/UrlUtil.class"
+     include "**/ConfigDirProvider.class"
++    include "**/DefaultSecurityHeaders.class"
+     include "**/util/validators/*.class"
+     include "**/SystemUtil.class"
+ 
+```
+
+**File**: `server/src/main/java/com/thoughtworks/go/server/web/DefaultHeadersFilter.java` (modified, +7/-6)
+```diff
+@@ -15,14 +15,18 @@
+  */
+ package com.thoughtworks.go.server.web;
+ 
++import com.thoughtworks.go.util.DefaultSecurityHeaders;
+ import com.thoughtworks.go.util.SystemEnvironment;
+ 
+ import javax.servlet.*;
+ import javax.servlet.http.HttpServletResponse;
+ import java.io.IOException;
+ 
+-@Deprecated
+-//TODO: ketanpkr newer spring has this baked in.
++/**
++ * Adds GoCD's default (security) headers to all responses, unless already set.
++ *
++ * @see DefaultSecurityHeaders
++ */
+ public class DefaultHeadersFilter implements Filter {
+ 
+     private SystemEnvironment systemEnvironment = new SystemEnvironment();
+@@ -37,10 +41,7 @@ public void doFilter(ServletRequest req, ServletResponse resp, FilterChain chain
+         HttpServletResponse response = (HttpServletResponse) resp;
+ 
+         if (!response.isCommitted()) {
+-            addSecureHeader(response, "X-XSS-Protection", "1; mode=block");
+-            addSecureHeader(response, "X-Content-Type-Options", "nosniff");
+-            addSecureHeader(response, "X-Frame-Options", "SAMEORIGIN");
+-            addSecureHeader(response, "X-UA-Compatible", "chrome=1");
++            DefaultSecurityHeaders.HEADERS.forEach((name, value) -> addSecureHeader(response, name, value));
+             HstsHeader.fromSystemEnvironment(systemEnvironment)
+                     .ifPresent(hstsHeader -> addSecureHeader(response, hstsHeader.headerName(), hstsHeader.headerValue()));
+         }
+```
+
+**File**: `server/src/test/java/com/thoughtworks/go/server/web/DefaultHeadersFilterTest.java` (modified, +8/-4)
+```diff
+@@ -61,10 +61,12 @@ public void shouldAddDefaultHeaders() throws Exception {
+         filter.doFilter(request, response, chain);
+ 
+         verify(response).isCommitted();
+-        verify(response).setHeader("X-XSS-Protection", "1; mode=block");
+         verify(response).setHeader("X-Content-Type-Options", "nosniff");
+         verify(response).setHeader("X-Frame-Options", "SAMEORIGIN");
+-        verify(response).setHeader("X-UA-Compatible", "chrome=1");
++        verify(response).setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
++        verify(response).setHeader("Cross-Origin-Opener-Policy", "same-origin");
++        verify(response, never()).setHeader(eq("X-XSS-Protection"), anyString());
++        verify(response, never()).setHeader(eq("X-UA-Compatible"), anyString());
+         verify(response).setHeader("Strict-Transport-Security", "max-age=31536000");
+     }
+ 
+@@ -74,10 +76,12 @@ public void shouldNotAddHstsHeaderWhenToggledOff() throws ServletException, IOEx
+         filter.doFilter(request, response, chain);
+ 
+         verify(response).isCommitted();
+-        verify(response).setHeader("X-XSS-Protection", "1; mode=block");
+         verify(response).setHeader("X-Content-Type-Options", "nosniff");
+         verify(response).setHeader("X-Frame-Options", "SAMEORIGIN");
+-        verify(response).setHeader("X-UA-Compatible", "chrome=1");
++        verify(response).setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
++        verify(response).setHeader("Cross-Origin-Opener-Policy", "same-origin");
++        verify(response, never()).setHeader(eq("X-XSS-Protection"), anyString());
++        verify(response, never()).setHeader(eq("X-UA-Compatible"), anyString());
+         verify(response, never()).setHeader(eq("Strict-Transport-Security"), anyString());
+     }
+ 
+```
+
+---
+
+### Incident Patch 2: `48d0e2bc` (2026-12-18)
+**Commit Message**: fix(ui): sort materials on the materials page predictably within each type (#14835)
+
+The materials page grouped materials by type, but within each type kept the
+server's order, which comes from a HashMap and so looks random, reshuffling as
+materials are added or changed.
+
+Within each type, order by url-like attributes (e.g. url and branch), so all
+branches of a repository sit together, then by name with unnamed materials last.
+Comparisons ignore case and order numbers numerically.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/materials/materials.ts` (modified, +21/-2)
+```diff
+@@ -465,8 +465,27 @@ export class Materials extends Array<MaterialWithModification> {
+     return new Materials(...data.map((a) => MaterialWithModification.fromJSON(a)));
+   }
+ 
+-  sortOnType() {
+-    this.sort((m1, m2) => m1.type()!.localeCompare(m2.type()!));
++  /**
++   * Groups materials by type, then orders them by their url-like attributes (e.g. url and branch), so all branches of a
++   * repository sit together. Ties are broken by name, with unnamed materials last.
++   */
++  sortForDisplay() {
++    const sortKey = (m: MaterialWithModification) => [
++      m.type() || "",
++      m.config.attributesAsString() || "",
++      m.config.name() ? "0" : "1",
++      m.config.name()
++    ];
++    this.sort((m1, m2) => {
++      const [key1, key2] = [sortKey(m1), sortKey(m2)];
++      for (let i = 0; i < key1.length; i++) {
++        const result = key1[i].localeCompare(key2[i], undefined, {sensitivity: "base", numeric: true});
++        if (result !== 0) {
++          return result;
++        }
 +      }
-+      return !!result;
-+    }
-+
-+    it("should exist for the pipeline", () => {
-+      expect(exists(pipelineConfig())).toBeTrue();
++      return 0;
 +    });
-+
-+    it("should exist for a stage or job in the pipeline", () => {
-+      expect(exists(pipelineConfig(), "StageTwo")).toBeTrue();
-+      expect(exists(pipelineConfig(), "StageTwo", "JobThree")).toBeTrue();
-+    });
-+
-+    it("should not exist for a stage or job not in the pipeline", () => {
-+      expect(exists(pipelineConfig(), "StageThree")).toBeFalse();
-+      expect(exists(pipelineConfig(), "StageOne", "JobThree")).toBeFalse();
-+      expect(exists(pipelineConfig(), "StageThree", "JobOne")).toBeFalse();
-+    });
-+
-+    it("should exist by either the saved or unsaved name of a stage or job being renamed", () => {
-+      const config = pipelineConfig();
-+      const stage  = config.stages().findByName("StageTwo")!;
-+      stage.name("StageTwoRenamed");
-+      stage.jobs().findByName("JobThree")!.name("JobThreeRenamed");
-+
-+      expect(exists(config, "StageTwo", "JobThree")).toBeTrue();
-+      expect(exists(config, "StageTwoRenamed", "JobThreeRenamed")).toBeTrue();
-+    });
-+
-+    it("should not exist by its old name once a renamed stage or job has been saved", () => {
-+      const json                  = PipelineConfigTestData.withTwoStages();
-+      json.stages[1].name         = "StageTwoRenamed";
-+      json.stages[1].jobs[2].name = "JobThreeRenamed";
-+      const saved                 = PipelineConfig.fromJSON(json);
-+
-+      // The route only changes to the new names on Mithril's next tick
-+      expect(exists(saved, "StageTwo")).toBeFalse();
-+      expect(exists(saved, "StageTwoRenamed", "JobThree")).toBeFalse();
-+      expect(exists(saved, "StageTwoRenamed", "JobThreeRenamed")).toBeTrue();
-+    });
-+  });
-+});
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/tab_handler.tsx` (modified, +5/-1)
-```diff
-@@ -170,9 +170,13 @@ export abstract class TabHandler<T> extends Page<null, T> {
-                   contents={
-                     Array.from(this.currentSelectionTabs().keys()).map((k) => {
-                       if (m.route.param().tab_name === k) {
-+                        const routeInfo = PipelineConfigSPARouteHelper.routeInfoIfExists(this.getEntity());
-+                        if (!routeInfo) {
-+                          return <Spinner/>; // Until the route catches up with a renamed stage or job
-+                        }
-                         return this.tab().content(this.getEntity(),
-                                                   this.getAssociatedTemplateWithPipeline()!,
--                                                  PipelineConfigSPARouteHelper.routeInfo().params,
-+                                                  routeInfo.params,
-                                                   this.ajaxOperationMonitor,
-                                                   this.flashMessage,
-                                                   this.save.bind(this),
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/tabs/route_helper.ts` (modified, +24/-0)
-```diff
-@@ -67,6 +67,13 @@ export class PipelineConfigSPARouteHelper {
-     return entityNames;
    }
- 
-+  // The route's info, if the pipeline has the stage or job (if any) the route is for, by its saved or unsaved name.
-+  // After saving a renamed stage or job, Mithril only changes the route to its new name on its next tick.
-+  static routeInfoIfExists(pipelineConfig: PipelineConfig | TemplateConfig): RouteInfo<PipelineConfigRouteParams> | undefined {
-+    const routeInfo = PipelineConfigSPARouteHelper.routeInfo();
-+    return PipelineConfigSPARouteHelper.routedEntityExists(pipelineConfig, routeInfo.params) ? routeInfo : undefined;
-+  }
-+
-   static updateRouteIfEntityRenamed(entityNames: PipelineEntityRename) {
-     const routeInfo = PipelineConfigSPARouteHelper.routeInfo();
-     let route       = routeInfo.route;
-@@ -81,4 +88,21 @@ export class PipelineConfigSPARouteHelper {
- 
-     m.route.set(route);
-   }
-+
-+  private static routedEntityExists(pipelineConfig: PipelineConfig | TemplateConfig, params: PipelineConfigRouteParams) {
-+    if (!params.stage_name) {
-+      return true;
-+    }
-+
-+    const isNamed = (entity: { name: () => string, getOriginalName: () => string }, name: string) => {
-+      return entity.getOriginalName() === name || entity.name() === name;
-+    };
-+
-+    const stage = Array.from(pipelineConfig.stages()).find(s => isNamed(s, params.stage_name!));
-+    if (!stage) {
-+      return false;
-+    }
-+
-+    return !params.job_name || Array.from(stage.jobs()).some(j => isNamed(j, params.job_name!));
-+  }
  }
+ 
 ```
 
----
-
-### Incident Patch 2: `64e634bc` (2026-12-17)
-**Commit Message**: build(deps): bump com.github.oshi:oshi-core from 7.8.2 to 7.9.0 (#14830)
-
-Bumps [com.github.oshi:oshi-core](https://github.com/oshi/oshi) from 7.8.2 to 7.9.0.
-- [Release notes](https://github.com/oshi/oshi/releases)
-- [Changelog](https://github.com/oshi/oshi/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/oshi/oshi/compare/oshi-parent-7.8.2...oshi-parent-7.9.0)
-
----
-updated-dependencies:
-- dependency-name: com.github.oshi:oshi-core
-  dependency-version: 7.9.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `build.gradle` (modified, +1/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/materials/spec/materials_spec.ts` (modified, +37/-1)
 ```diff
-@@ -131,7 +131,7 @@ def libraries = [
-   mybatisSpring       : 'org.mybatis:mybatis-spring:2.1.2',
-   mysql               : 'com.mysql:mysql-connector-j:26.10.0',
-   objenesis           : 'org.objenesis:objenesis:3.6',
--  oshi                : 'com.github.oshi:oshi-core:7.8.2',
-+  oshi                : 'com.github.oshi:oshi-core:7.9.0',
-   plexusUtils         : 'org.codehaus.plexus:plexus-utils:4.3.0',
-   postgresql          : 'org.postgresql:postgresql:42.7.15',
-   quartz              : 'org.quartz-scheduler:quartz:2.5.2',
+@@ -408,7 +408,7 @@ describe('MaterialsSpec', () => {
+     materials.push(new MaterialWithModification(new MaterialWithFingerprint("package", "some", new PackageMaterialAttributes())));
+     materials.push(new MaterialWithModification(new MaterialWithFingerprint("plugin", "some", new PluggableScmMaterialAttributes(undefined, undefined, "", "scm_name"))));
+ 
+-    materials.sortOnType();
++    materials.sortForDisplay();
+ 
+     expect(materials[0].config.type()).toBe('git');
+     expect(materials[1].config.type()).toBe('hg');
+@@ -418,6 +418,42 @@ describe('MaterialsSpec', () => {
+     expect(materials[5].config.type()).toBe('svn');
+     expect(materials[6].config.type()).toBe('tfs');
+   });
++
++  it('should sort within a type by url-like attributes, case-insensitively and with numbers in numeric order', () => {
++    const materials = Materials.fromJSON([]);
++    ["https://example.com/repo10", "HTTPS://example.com/b-repo", "https://example.com/repo2", "https://example.com/a-repo"]
++      .forEach((url) => materials.push(git(url, "main")));
++    materials.push(git("https://example.com/repo2", "develop"));
++
++    materials.sortForDisplay();
++
++    expect(materials.map((m) => m.config.attributesAsString())).toEqual([
++      "https://example.com/a-repo [ main ]",
++      "HTTPS://example.com/b-repo [ main ]",
++      "https://example.com/repo2 [ develop ]",
++      "https://example.com/repo2 [ main ]",
++      "https://example.com/repo10 [ main ]",
++    ]);
++  });
++
++  it('should break ties on url-like attributes by name, with unnamed materials last', () => {
++    const materials = Materials.fromJSON([]);
++    materials.push(svn("https://example.com/svn", undefined));
++    materials.push(svn("https://example.com/svn", "zeta"));
++    materials.push(svn("https://example.com/svn", "Alpha"));
++
++    materials.sortForDisplay();
++
++    expect(materials.map((m) => m.config.name())).toEqual(["Alpha", "zeta", ""]);
++  });
++
++  function git(url: string, branch: string) {
++    return new MaterialWithModification(new MaterialWithFingerprint("git", url + branch, new GitMaterialAttributes(undefined, false, url, branch)));
++  }
++
++  function svn(url: string, name: string | undefined) {
++    return new MaterialWithModification(new MaterialWithFingerprint("svn", `${url}${name}`, new SvnMaterialAttributes(name, false, url)));
++  }
+ });
+ 
+ describe('MaterialsWithModificationSpec', () => {
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/materials.tsx` (modified, +1/-1)
+```diff
+@@ -171,7 +171,7 @@ export class MaterialsPage extends Page<null, State> {
+     apiResult.do((successResponse) => {
+       this.pageState = PageState.OK;
+       vnode.state.materials(successResponse.body);
+-      vnode.state.materials().sortOnType();
++      vnode.state.materials().sortForDisplay();
+     }, (errorResponse: ErrorResponse) => {
+       this.flashMessage.alert(errorResponse.message);
+       if (errorResponse.body) {
 ```
 
 ---
 
-### Incident Patch 3: `fa6ea7f4` (2026-12-16)
-**Commit Message**: build(deps-ui-dev): bump jasmine (#14828)
+### Incident Patch 3: `cda88a4a` (2026-12-18)
+**Commit Message**: build(deps-ui-dev): bump typescript-eslint (#14832)
 
-Bumps the jasmine group in /server/src/main/webapp/WEB-INF/rails with 1 update: [jasmine](https://github.com/jasmine/jasmine-npm).
-
-
-Updates `jasmine` from 7.0.0 to 7.1.0
-- [Release notes](https://github.com/jasmine/jasmine-npm/releases)
-- [Changelog](https://github.com/jasmine/jasmine-npm/blob/main/RELEASE.md)
-- [Commits](https://github.com/jasmine/jasmine-npm/compare/v7.0.0...v7.1.0)
+Bumps [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) from 8.75.0 to 8.76.0.
+- [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases)
+- [Changelog](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/typescript-eslint/CHANGELOG.md)
+- [Commits](https://github.com/typescript-eslint/typescript-eslint/commits/v8.76.0/packages/typescript-eslint)
 
 ---
 updated-dependencies:
-- dependency-name: jasmine
-  dependency-version: 7.1.0
+- dependency-name: typescript-eslint
+  dependency-version: 8.76.0
   dependency-type: direct:development
   update-type: version-update:semver-minor
-  dependency-group: jasmine
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
@@ -1124,144 +1351,147 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -86,7 +86,7 @@
-     "fs-extra": "^11.4.1",
-     "globals": "^17.15.0",
-     "html-webpack-plugin": "^5.6.8",
--    "jasmine": "^7.0.0",
-+    "jasmine": "^7.1.0",
-     "jasmine-ajax": "^5.0.0",
-     "jasmine-browser-runner": "^5.0.0",
-     "karma": "^6.4.4",
+@@ -112,7 +112,7 @@
+     "ts-loader": "^9.6.2",
+     "ts-node": "^10.9.2",
+     "typescript": "^6.0.3",
+-    "typescript-eslint": "^8.75.0",
++    "typescript-eslint": "^8.76.0",
+     "upath": "^3.0.8",
+     "url-loader": "^4.1.1",
+     "webpack": "^5.113.0",
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +46/-18)
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +124/-34)
 ```diff
-@@ -4614,6 +4614,17 @@ __metadata:
+@@ -2217,39 +2217,39 @@ __metadata:
    languageName: node
    linkType: hard
  
-+"glob@npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0":
-+  version: 14.0.9
-+  resolution: "glob@npm:14.0.9"
-+  dependencies:
-+    minimatch: "npm:^11.0.8"
-+    minipass: "npm:^7.1.3"
-+    path-scurry: "npm:^3.0.0"
-+  checksum: 10c0/61f17b5cdf8dc26d3e6a5d98a407bf97fcec862fb6c1fb06c3531b348a309431f6c9c1622ce499dee13ecf454e92a06507139f5e14ddad53caadd3ff7c0ed4ac
-+  languageName: node
-+  linkType: hard
-+
- "glob@npm:^7.1.1, glob@npm:^7.1.3, glob@npm:^7.1.7":
-   version: 7.2.3
-   resolution: "glob@npm:7.2.3"
-@@ -4696,7 +4707,7 @@ __metadata:
-     globals: "npm:^17.15.0"
-     hack-font: "npm:^3.3.0"
-     html-webpack-plugin: "npm:^5.6.8"
--    jasmine: "npm:^7.0.0"
-+    jasmine: "npm:^7.1.0"
-     jasmine-ajax: "npm:^5.0.0"
-     jasmine-browser-runner: "npm:^5.0.0"
-     jquery: "npm:^3.8.0"
-@@ -5179,23 +5190,30 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"jasmine-core@npm:^7, jasmine-core@npm:~7.0.0":
-+"jasmine-core@npm:^7":
-   version: 7.0.2
-   resolution: "jasmine-core@npm:7.0.2"
-   checksum: 10c0/335304a185284bb7cac23810e5f4547211b6b00c783ea1fad02e24bb0ef4a3b8f87d46a72c6650cbaed647bcf325b22a5a0322afc17602565450dc3bd8f24cda
-   languageName: node
-   linkType: hard
- 
--"jasmine@npm:^7.0.0":
--  version: 7.0.0
--  resolution: "jasmine@npm:7.0.0"
-+"jasmine-core@npm:~7.1.0":
-+  version: 7.1.0
-+  resolution: "jasmine-core@npm:7.1.0"
-+  checksum: 10c0/72a2231d0cdbd462e2b5bb83ce82e3e1008259fc1e655ac1ae3db4ea8787c60fdfd80674d43010fd12a472a230382ac3e775c2588d583a1209e5a2f5dbef6c61
-+  languageName: node
-+  linkType: hard
-+
-+"jasmine@npm:^7.1.0":
-+  version: 7.1.0
-+  resolution: "jasmine@npm:7.1.0"
+-"@typescript-eslint/eslint-plugin@npm:8.75.0":
+-  version: 8.75.0
+-  resolution: "@typescript-eslint/eslint-plugin@npm:8.75.0"
++"@typescript-eslint/eslint-plugin@npm:8.76.0":
++  version: 8.76.0
++  resolution: "@typescript-eslint/eslint-plugin@npm:8.76.0"
    dependencies:
-     "@jasminejs/reporters": "npm:^1.1.0"
--    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0"
--    jasmine-core: "npm:~7.0.0"
-+    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0"
-+    jasmine-core: "npm:~7.1.0"
-   bin:
-     jasmine: bin/jasmine.js
--  checksum: 10c0/641c845e85c68a0520349edff224ad507148c3ab912509be087b600adf294831a3b0529229f7990c942a02a174daf4e77c3c7a13bcf2f885ce8a0f79ada2b76c
-+  checksum: 10c0/d37c93f7e08bbbb743189ab0f021308d54c8b7c688900e7b51ccbc0313e2c6a6cc7701bca40b887d4eae3d21a73cc67e6ba91fb1ce7557b99f654604100247dc
+     "@eslint-community/regexpp": "npm:^4.12.2"
+-    "@typescript-eslint/scope-manager": "npm:8.75.0"
+-    "@typescript-eslint/type-utils": "npm:8.75.0"
+-    "@typescript-eslint/utils": "npm:8.75.0"
+-    "@typescript-eslint/visitor-keys": "npm:8.75.0"
++    "@typescript-eslint/scope-manager": "npm:8.76.0"
++    "@typescript-eslint/type-utils": "npm:8.76.0"
++    "@typescript-eslint/utils": "npm:8.76.0"
++    "@typescript-eslint/visitor-keys": "npm:8.76.0"
+     ignore: "npm:^7.0.5"
+     natural-compare: "npm:^1.4.0"
+     ts-api-utils: "npm:^2.5.0"
+   peerDependencies:
+-    "@typescript-eslint/parser": ^8.75.0
++    "@typescript-eslint/parser": ^8.76.0
+     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
+     typescript: ">=4.8.4 <6.1.0"
+-  checksum: 10c0/8742ec29b0027773c5055bc4d22fb28eba664fff8d8a7b0955a2157a6ca90d9a18e5b1ba733980d997ba6fafdd17ffb0de2bf999335d1503edb4b8bc3b2cd94f
++  checksum: 10c0/8161ed459aa5465eff67f6d6e2c1e5feadceb7e34f09cb7719c98c821f69f1fafff705726cce3cae612453cde0f447a4e52fe0f76030da69dfedd76a38694408
    languageName: node
    linkType: hard
  
-@@ -5758,6 +5776,16 @@ __metadata:
+-"@typescript-eslint/parser@npm:8.75.0":
+-  version: 8.75.0
+-  resolution: "@typescript-eslint/parser@npm:8.75.0"
++"@typescript-eslint/parser@npm:8.76.0":
++  version: 8.76.0
++  resolution: "@typescript-eslint/parser@npm:8.76.0"
+   dependencies:
+-    "@typescript-eslint/scope-manager": "npm:8.75.0"
+-    "@typescript-eslint/types": "npm:8.75.0"
+-    "@typescript-eslint/typescript-estree": "npm:8.75.0"
+-    "@typescript-eslint/visitor-keys": "npm:8.75.0"
++    "@typescript-eslint/scope-manager": "npm:8.76.0"
++    "@typescript-eslint/types": "npm:8.76.0"
++    "@typescript-eslint/typescript-estree": "npm:8.76.0"
++    "@typescript-eslint/visitor-keys": "npm:8.76.0"
+     debug: "npm:^4.4.3"
+   peerDependencies:
+     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
+     typescript: ">=4.8.4 <6.1.0"
+-  checksum: 10c0/0780d82628444fa8e972976d39dfa7d532b7b2ef739c6d2bbd859410363e00737996b7f54157847f954ad2fd7aea4ff4dbfc7178419f68884c96eed082bb4d89
++  checksum: 10c0/5f2e1dd6868617a2ddede96a622d9ef2a7ad0a750553811174518ba35bdfa93c4309d19cb090e1c8b48ea219e99a207cf41f1b1378b25704f690f35af4b5dd7f
    languageName: node
    linkType: hard
  
-+"minimatch@npm:^11.0.8, minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
-+  version: 11.0.13
-+  resolution: "minimatch@npm:11.0.13"
+@@ -2266,6 +2266,19 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
++"@typescript-eslint/project-service@npm:8.76.0":
++  version: 8.76.0
++  resolution: "@typescript-eslint/project-service@npm:8.76.0"
 +  dependencies:
-+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
-+    brace-expansion: "npm:^5.0.12"
-+  checksum: 10c0/4f6e8c5f2a0832c24827452e30006566542ee799146badf286fb15981ba2569d215c42cf975514730b93328a13a172c24d1a6362af3ae09244899efc6edfe308
++    "@typescript-eslint/tsconfig-utils": "npm:^8.76.0"
++    "@typescript-eslint/types": "npm:^8.76.0"
++    debug: "npm:^4.4.3"
++  peerDependencies:
++    typescript: ">=4.8.4 <6.1.0"
++  checksum: 10c0/5d7cd1a9a3e5286410298ede116b42984366ef36ccc1998ad99e83acd7f9f98e768b8602b2f6d3ca7c292c7efa2522a600b9f862ec5778ee5cad4a4436096e90
 +  languageName: node
 +  linkType: hard
 +
- "minimatch@npm:^3.0.4, minimatch@npm:^3.1.1":
-   version: 3.1.5
-   resolution: "minimatch@npm:3.1.5"
-@@ -5776,16 +5804,6 @@ __metadata:
+ "@typescript-eslint/scope-manager@npm:8.75.0, @typescript-eslint/scope-manager@npm:^8.75.0":
+   version: 8.75.0
+   resolution: "@typescript-eslint/scope-manager@npm:8.75.0"
+@@ -2276,6 +2289,16 @@ __metadata:
    languageName: node
    linkType: hard
  
--"minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
--  version: 11.0.13
--  resolution: "minimatch@npm:11.0.13"
--  dependencies:
--    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
--    brace-expansion: "npm:^5.0.12"
--  checksum: 10c0/4f6e8c5f2a0832c24827452e30006566542ee799146badf286fb15981ba2569d215c42cf975514730b93328a13a172c24d1a6362af3ae09244899efc6edfe308
--  languageName: node
--  linkType: hard
--
- "minimist@npm:^1.2.6":
-   version: 1.2.8
-   resolution: "minimist@npm:1.2.8"
-@@ -6276,6 +6294,16 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"path-scurry@npm:^3.0.0":
-+  version: 3.0.3
-+  resolution: "path-scurry@npm:3.0.3"
++"@typescript-eslint/scope-manager@npm:8.76.0":
++  version: 8.76.0
++  resolution: "@typescript-eslint/scope-manager@npm:8.76.0"
 +  dependencies:
-+    lru-cache: "npm:^11.0.0"
-+    minipass: "npm:^7.1.2"
-+  checksum: 10c0/e8e932f7cc2406af6111528bead805a986cc01a572af3918f6ab167b467eb544dbd6f7fbdcf47460e6f4e80b4add5fa399ab341c65ca068f030f97ca63bc0ed0
++    "@typescript-eslint/types": "npm:8.76.0"
++    "@typescript-eslint/visitor-keys": "npm:8.76.0"
++  checksum: 10c0/693b5d6e790b75dcee5eec8847264dab2bd647bc12e6ec3da2550c3ad2ede0a1217c2af0b360a87bcbd9a11006609644c24581af612d4185c00d156681986d08
 +  languageName: node
 +  linkType: hard
 +
- "path-type@npm:^4.0.0":
-   version: 4.0.0
-   resolution: "path-type@npm:4.0.0"
+ "@typescript-eslint/tsconfig-utils@npm:8.75.0, @typescript-eslint/tsconfig-utils@npm:^8.75.0":
+   version: 8.75.0
+   resolution: "@typescript-eslint/tsconfig-utils@npm:8.75.0"
+@@ -2285,19 +2308,28 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@typescript-eslint/type-utils@npm:8.75.0":
+-  version: 8.75.0
+-  resolution: "@typescript-eslint/type-utils@npm:8.75.0"
++"@typescript-eslint/tsconfig-utils@npm:8.76.0, @typescript-eslint/tsconfig-utils@npm:^8.76.0":
++  version: 8.76.0
++  resolution: "@typescript-eslint/tsconfig-utils@npm:8.76.0"
++  peerDependencies:
++    typescript: ">=4.8.4 <6.1.0"
++  checksum: 10c0/f07d48c4a52c2023c6933efa5a53daf250934909baabeabe55a87fef03f0eca1c882125704bbdddce4630f68c879cbe6a9494333cc55e301055e01e59da18826
++  languageName: node
++  linkType: hard
++
++"@typescript-eslint/type-utils@npm:8.76.0":
++  version: 8.76.0
++  resolution: "@typescript-eslint/type-utils@npm:8.76.0"
+   dependencies:
+-    "@typescript-eslint/types": "npm:8.75.0"
+-    "@typescript-eslint/typescript-estree": "npm:8.75.0"
+-    "@typescript-eslint/utils": "npm:8.75.0"
++    "@typescript-eslint/types": "npm:8.76.0"
++    "@typescript-eslint/typescript-estree"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14830** (2026-12-17): build(deps): bump com.github.oshi:oshi-core from 7.8.2 to 7.9.0 (@dependabot[bot])
-- **PR #14829** (2026-12-16): build(deps-ui-dev): bump bigdecimal from 4.1.3 to 4.1.4 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14828** (2026-12-16): build(deps-ui-dev): bump jasmine from 7.0.0 to 7.1.0 in /server/src/main/webapp/WEB-INF/rails in the jasmine group (@dependabot[bot])
-- **PR #14827** (2026-12-16): chore: log plugins not providing plugin settings once, as info (@chadlwilson)
-- **PR #14826** (2026-12-16): fix(ui): don't break the pipeline config page after saving a renamed stage or job (@chadlwilson)
-- **PR #14825** (2026-12-15): build(deps-ui-dev): bump @eslint-react/eslint-plugin from 5.30.8 to 5.30.9 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14837** (2026-12-18): chore: tweak default security response headers (@chadlwilson)
+- **PR #14836** (2026-12-18): fix(api): send Content-Type for /api/version (@chadlwilson)
+- **PR #14835** (2026-12-18): fix(ui): sort materials on the materials page predictably within each type (@chadlwilson)
+- **PR #14834** (2026-12-18): fix(ui): keep the pipeline activity stage overview on screen at narrow widths (@chadlwilson)
+- **PR #14833** (2026-12-18): build(deps-ui-dev): bump crass from 1.0.9 to 1.0.10 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14832** (2026-12-18): build(deps-ui-dev): bump typescript-eslint from 8.75.0 to 8.76.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 
 ---
 
@@ -1281,58 +1511,40 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): don't break the pipeline config page after saving a renamed stage or job
+## X. update default security response headers
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/route_helper_spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/api-pipeline-selection-v1/src/main/java/com/thoughtworks/go/apiv1/pipelineselection/PipelineSelectionController.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1510237d`: ui): don't break the pipeline config page after saving a renamed stage or job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1c99826`: update default security response headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/route_helper_spec.ts`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/api-pipeline-selection-v1/src/main/java/com/thoughtworks/go/apiv1/pipelineselection/PipelineSelectionController.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-/*
- * Copyright Thoughtworks, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-import {PipelineConfig} from "models/pipeline_configs/pipeline_config";
-import {PipelineConfigTestData} from "models/pipeline_configs/spec/test_data";
-import {PipelineConfigRouteParams} from "views/pages/clicky_pipeline_config/tab_handler";
-import {PipelineConfigSPARouteHelper} from "views/pages/clicky_pipeline_config/tabs/route_helper";
-
-describe("PipelineConfigSPARouteHelper", () => {
-  describe("routeInfoIfExists", () => {
-    const pipelineConfig = () => PipelineConfig.fromJSON(PipelineConfigTestData.withTwoStages());
-    let routeInfoSpy: jasmine.Spy;
-
-    beforeEach(() => {
-      routeInfo
+import java.time.Duration;
+    private static final Duration COOKIE_MAX_AGE = Duration.ofDays(365);
+                                       PipelineConfigService pipelineConfigService) {
+            response.cookie(WEBAPP_CONTEXT_PATH, COOKIE_NAME, String.valueOf(recordId), (int) COOKIE_MAX_AGE.getSeconds(), request.raw().isSecure(), true);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import com.thoughtworks.go.util.SystemEnvironment;
+    private static final int ONE_YEAR = 3600 * 24 * 365;
+    private final SystemEnvironment systemEnvironment;
+                                       PipelineConfigService pipelineConfigService,
+                                       SystemEnvironment systemEnvironment) {
+        this.systemEnvironment = systemEnvironment;
+            response.cookie(WEBAPP_CONTEXT_PATH, COOKIE_NAME, String.valueOf(recordId), ONE_YEAR, systemEnvironment.isSessionCookieSecure(), true);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1510237d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1c99826` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

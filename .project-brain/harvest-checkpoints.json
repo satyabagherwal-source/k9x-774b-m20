@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T11:28:56.540Z",
+  "last_updated": "2026-12-18T11:50:22.684Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "becb8b5bb39807e25c66a74b72621fc7eb9fe3bcec1692def16b58f5c8a9f472",
-      "verified_at": "2026-12-17T07:20:43.023Z",
+      "content_hash": "2d96b2196e6acec071082d8d0bf3e7a5f5b9803e782600a55554e3d8039e4811",
+      "verified_at": "2026-12-18T11:50:22.683Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T07:20:43.023Z"
+      "last_updated": "2026-12-18T11:50:22.683Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -21651,14 +21651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
-      "content_hash": "a5e6e6d0f9df589c2b203bd75078aae50ad0d6e2453ada39aec109d440339899",
-      "verified_at": "2026-12-06T14:06:59.954Z",
+      "content_hash": "b27a89c87c44a5d5ea99145a400c73547374eaef495fa2ab83f7412a66100deb",
+      "verified_at": "2026-12-18T11:50:10.731Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T14:06:59.954Z"
+      "last_updated": "2026-12-18T11:50:10.731Z"
     },
     "gnekt/My-Brain-Is-Full-Crew": {
       "repository": "gnekt/My-Brain-Is-Full-Crew",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T11:29:05.972Z",
+  "last_updated": "2026-12-18T11:50:34.662Z",
   "total_verified_learnings": 9354,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37802,
+  "total_items": 37804,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "64e634bc",
-      "content_hash": "674c63a2af1fddae47eb3ade4860f8d21e82a9f4fc0cb1e0378eed97154bed15",
+      "source_version": "f1c99826",
+      "content_hash": "28ad5839c5167f70d88ab5b08f1c5e8583a9d28df9191617388f230507ad0714",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T07:20:43.669Z"
+      "persisted_at": "2026-12-18T11:50:23.567Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "64e634bc",
-      "content_hash": "0311f21959bc7c6829cb8d2e6e7808426383c78a0be9e3a5c1a29c00fb4e540f",
+      "source_version": "f1c99826",
+      "content_hash": "9de34161ab0b50bf6b443111d20faffe80061df9a1beeb8fea8fc36d81e51c93",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T07:20:43.957Z"
+      "persisted_at": "2026-12-18T11:50:24.030Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ea85b7f1dc1bb889de54e7e4f72f80dee0e9a77c4992bfd245236c4db401772",
+      "content_hash": "032eb6443a813ebbd7520354b4eef2e9e011c0284cbc657fcac3b02c42ac2899",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T07:20:53.916Z"
+      "persisted_at": "2026-12-18T11:50:31.593Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113379,9 +113379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "27e4c2c0cfccf0aecd0be16a6021404de70178dfbb6c8486a5a2728ed7574847",
+      "content_hash": "dafb9cb9026c68699f67685879a75e69dcb9db4d416e75abe0f260eb80f4c085",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T07:20:54.201Z"
+      "persisted_at": "2026-12-18T11:50:32.053Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6b0d97200827d76f0807c827073844d4a9c621053be0e536f6bbf035a411167",
+      "content_hash": "8f87319e2f30b1843319208bd7cc55ebe3ae1900ff11bb363aa2e1dbf7358266",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T09:10:39.237Z"
+      "persisted_at": "2026-12-18T11:50:34.662Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -251483,8 +251483,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "64e634bc",
-      "content_hash": "becb8b5bb39807e25c66a74b72621fc7eb9fe3bcec1692def16b58f5c8a9f472",
+      "source_version": "f1c99826",
+      "content_hash": "2d96b2196e6acec071082d8d0bf3e7a5f5b9803e782600a55554e3d8039e4811",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -251642,6 +251642,11 @@
           "number": 14551,
           "title": "don't break the pipeline config page after saving a renamed stage or job",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14792,
+          "title": "update default security response headers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251649,7 +251654,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T07:20:42.570Z",
+      "verified_at": "2026-12-18T11:50:22.111Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -448164,7 +448169,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
       "source_version": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
-      "content_hash": "a5e6e6d0f9df589c2b203bd75078aae50ad0d6e2453ada39aec109d440339899",
+      "content_hash": "b27a89c87c44a5d5ea99145a400c73547374eaef495fa2ab83f7412a66100deb",
       "dossier_path": "07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md",
       "promoted_rules": [],
@@ -448173,7 +448178,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T14:06:59.556Z",
+      "verified_at": "2026-12-18T11:50:10.187Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -448190,9 +448195,9 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen4-35B-A3B-abliterated-UD-GGUF Core Invariants",
       "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
       "source_version": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
-      "content_hash": "329f029b48dea126c638cf2e332d2b659697d271b969ea4ad24300827e38f4b6",
+      "content_hash": "7048279a66f1cc9aaaf52a640daa7e934b5c3de81430161e68cd56333761a488",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T14:07:00.352Z"
+      "persisted_at": "2026-12-18T11:50:11.178Z"
     },
     "rule-12631": {
       "learning_id": "rule-12631",
@@ -448240,9 +448245,9 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings Core Invariants",
       "repository": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a505f26774c1abf3b13a139b6896283ce7effbdac5d63925c06f0d97c22a658",
+      "content_hash": "4073f9e4b94bb163ccbfe6faaf32d5e33a0fe0b134796a539104fcb802ab4579",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T14:07:54.060Z"
+      "persisted_at": "2026-12-18T11:50:27.784Z"
     },
     "candidate_directive-desktop-sign-native-node-and-dll-files-on-windows": {
       "item_id": "candidate_directive-desktop-sign-native-node-and-dll-files-on-windows",
@@ -519884,13 +519889,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PWHS-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FKF5-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "392a3ea9cbefee456b3fe7daff4579026ceda5afa743805647e3716e28c89b5d",
+      "content_hash": "f294b1fb60f4007aa4b019868d1031c0368ec5fcca657866c5a14caccb2c46a9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T09:10:38.273Z"
+      "persisted_at": "2026-12-18T11:50:33.762Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -519900,9 +519905,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bb59920aafa069a5f0b3fecec33421f4b204e4e2229d6553d93a8cc86b581e2",
+      "content_hash": "4c591d660765b7617af554ad9ad18f40e8b4078ad094fb67524d9fc12a0f3547",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T09:10:38.771Z"
+      "persisted_at": "2026-12-18T11:50:34.242Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -530120,6 +530125,32 @@
       "content_hash": "457a6ef4f1acf35ea54ded3b18fe369711ccb013bf4d17677f7026ccdcd7cd87",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T11:29:03.080Z"
+    },
+    "rule-14792": {
+      "learning_id": "rule-14792",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14792,
+      "title": "update default security response headers",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "f1c99826",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T11:50:22.111Z"
+    },
+    "candidate_directive-update-default-security-response-headers": {
+      "item_id": "candidate_directive-update-default-security-response-headers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FIDR-update-default-security-response-headers.md",
+      "title": "update default security response headers",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7cc543960dc905f703353552991d695e51b44fc11f21e527fa4d78c63ef97560",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T11:50:31.119Z"
     }
   },
   "ai-builder-brain": {

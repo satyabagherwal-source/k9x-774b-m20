@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T11:28:56.535Z",
-  "total_cycles_completed": 18832,
-  "total_learnings_persisted": 18832,
-  "total_rules_promoted": 16003,
+  "last_updated": "2026-12-18T11:50:22.679Z",
+  "total_cycles_completed": 18834,
+  "total_learnings_persisted": 18834,
+  "total_rules_promoted": 16004,
   "history": [
-    {
-      "timestamp": "2026-12-17T19:13:48.597Z",
-      "repository": "yyjeqhc/webcodex",
-      "learningId": "learn-github-yyjeqhc-webcodex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T19:29:59.942Z",
-      "repository": "SulphurAI/Sulphur-3",
-      "learningId": "learn-huggingface-sulphurai-sulphur-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T19:30:03.237Z",
       "repository": "tuist/tuist",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T11:28:56.535Z",
       "repository": "Ontos-AI/knowhere",
       "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T11:50:10.719Z",
+      "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T11:50:22.679Z",
+      "repository": "gocd/gocd",
+      "learningId": "learn-github-gocd-gocd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

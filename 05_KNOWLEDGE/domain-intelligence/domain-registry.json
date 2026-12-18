@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T11:29:05.596Z",
+  "last_updated": "2026-12-18T11:50:34.242Z",
   "total_records": 4380,
   "domains": {
     "A": {
@@ -10774,8 +10774,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "674c63a2af1fddae47eb3ade4860f8d21e82a9f4fc0cb1e0378eed97154bed15",
-      "created_at": "2026-12-17T07:20:43.669Z"
+      "content_hash": "28ad5839c5167f70d88ab5b08f1c5e8583a9d28df9191617388f230507ad0714",
+      "created_at": "2026-12-18T11:50:23.567Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -10852,8 +10852,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "9ea85b7f1dc1bb889de54e7e4f72f80dee0e9a77c4992bfd245236c4db401772",
-      "created_at": "2026-12-17T07:20:53.916Z"
+      "content_hash": "032eb6443a813ebbd7520354b4eef2e9e011c0284cbc657fcac3b02c42ac2899",
+      "created_at": "2026-12-18T11:50:31.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -62144,8 +62144,8 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen4-35B-A3B-abliterated-UD-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-research-knowledge-intelligence-sc117.md",
       "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-      "content_hash": "329f029b48dea126c638cf2e332d2b659697d271b969ea4ad24300827e38f4b6",
-      "created_at": "2026-12-06T14:07:00.352Z"
+      "content_hash": "7048279a66f1cc9aaaf52a640daa7e934b5c3de81430161e68cd56333761a488",
+      "created_at": "2026-12-18T11:50:11.178Z"
     },
     "domain_intelligence-content-information-intelligence-streetwriters-notesnook-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-streetwriters-notesnook-core-invariants",
@@ -62204,8 +62204,8 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings",
-      "content_hash": "0a505f26774c1abf3b13a139b6896283ce7effbdac5d63925c06f0d97c22a658",
-      "created_at": "2026-12-06T14:07:54.060Z"
+      "content_hash": "4073f9e4b94bb163ccbfe6faaf32d5e33a0fe0b134796a539104fcb802ab4579",
+      "created_at": "2026-12-18T11:50:27.784Z"
     },
     "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian": {
       "record_id": "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian",
@@ -76164,8 +76164,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "7bb59920aafa069a5f0b3fecec33421f4b204e4e2229d6553d93a8cc86b581e2",
-      "created_at": "2026-12-18T09:10:38.771Z"
+      "content_hash": "4c591d660765b7617af554ad9ad18f40e8b4078ad094fb67524d9fc12a0f3547",
+      "created_at": "2026-12-18T11:50:34.242Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

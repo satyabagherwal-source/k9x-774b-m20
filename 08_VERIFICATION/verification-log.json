@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-5PES",
-    "timestamp": "2026-12-16T17:43:28.228Z",
-    "repository": "streetwriters/notesnook",
-    "learningId": "learn-github-streetwriters-notesnook",
-    "contentHash": "a62793b688be41ef39450e0c3c1a09ebfa540a9361fd9887a4daddfe20083ff5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-5QYQ",
-    "timestamp": "2026-12-16T17:43:30.242Z",
-    "repository": "goharbor/harbor",
-    "learningId": "learn-github-goharbor-harbor",
-    "contentHash": "ee7cdb055bbb2a4157eaf8b675cb4eac950d8ba0d26bcca6a18fd7a08ca296da",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-5SMW",
     "timestamp": "2026-12-16T17:43:32.408Z",
     "repository": "tailscale/tailscale",
@@ -7490,6 +7460,36 @@
     "repository": "Ontos-AI/knowhere",
     "learningId": "learn-github-ontos-ai-knowhere",
     "contentHash": "15552d9b8471479c0c3fb887c58dfc7b55511a66004204566246cae8f19c7b6f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-F2MN",
+    "timestamp": "2026-12-18T11:50:10.703Z",
+    "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
+    "contentHash": "b27a89c87c44a5d5ea99145a400c73547374eaef495fa2ab83f7412a66100deb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-FBUU",
+    "timestamp": "2026-12-18T11:50:22.662Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "2d96b2196e6acec071082d8d0bf3e7a5f5b9803e782600a55554e3d8039e4811",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

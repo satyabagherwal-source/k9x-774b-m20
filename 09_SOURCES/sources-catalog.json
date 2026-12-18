@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "64e634bc",
+    "sourceVersion": "f1c99826",
     "license": "Apache-2.0",
-    "contentHash": "becb8b5bb39807e25c66a74b72621fc7eb9fe3bcec1692def16b58f5c8a9f472",
-    "lastHarvestedAt": "2026-12-17T07:20:43.014Z",
+    "contentHash": "2d96b2196e6acec071082d8d0bf3e7a5f5b9803e782600a55554e3d8039e4811",
+    "lastHarvestedAt": "2026-12-18T11:50:22.671Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -14305,8 +14305,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
     "sourceVersion": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
     "license": "Open-Source",
-    "contentHash": "a5e6e6d0f9df589c2b203bd75078aae50ad0d6e2453ada39aec109d440339899",
-    "lastHarvestedAt": "2026-12-06T14:06:59.942Z",
+    "contentHash": "b27a89c87c44a5d5ea99145a400c73547374eaef495fa2ab83f7412a66100deb",
+    "lastHarvestedAt": "2026-12-18T11:50:10.710Z",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf"
   },
   "gnekt-my-brain-is-full-crew": {
