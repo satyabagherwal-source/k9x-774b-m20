@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-PA99",
-    "timestamp": "2026-12-16T23:06:37.485Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "263f427b9ed74d12d915b56e347ba2b769ac24bc1bbe6b78016c0febff65f47e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-4ANH",
-    "timestamp": "2026-12-16T23:18:17.837Z",
-    "repository": "moonshotai/Kimi-K3.1-Pro",
-    "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
-    "contentHash": "98eec948a8a433bcd82d7798e4076334d403468d3f2b9885590f7aad0f5e348b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-4E7L",
-    "timestamp": "2026-12-16T23:18:22.449Z",
-    "repository": "keybase/client",
-    "learningId": "learn-github-keybase-client",
-    "contentHash": "5ba36fe904542e09f597182cf0cdd20e9764d7ea32582ed81d2960740fc2bb46",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-4HUU",
-    "timestamp": "2026-12-16T23:18:27.174Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "6d9295bbd044b888f194a604c1fc4dd49b7fada19435118746dbd1b2665a1aca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-4JQW",
     "timestamp": "2026-12-16T23:18:29.624Z",
     "repository": "topoteretes/cognee",
@@ -7490,6 +7430,66 @@
     "repository": "MaterializeInc/materialize",
     "learningId": "learn-github-materializeinc-materialize",
     "contentHash": "4b41ed2b9b538b5b4734d4478915f1028b6e9f5a23635115afa69628ed85ac76",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-921O",
+    "timestamp": "2026-12-18T19:41:23.484Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+    "contentHash": "5920b85e7187a79b97bbeaff951c2c168bf23814cd1f7685f9fbe1d4ae9e10c9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-9AR1",
+    "timestamp": "2026-12-18T19:41:34.765Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "f490fb1aa844a2b4122dcb48bc52bac91c1fc282cf1b914b45a5ce0e27444f50",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-9EG6",
+    "timestamp": "2026-12-18T19:41:39.558Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "da1fc417a448561b37ed220b053b8870e2c40692e0bbe427352ba813c4a56736",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-9EST",
+    "timestamp": "2026-12-18T19:41:40.013Z",
+    "repository": "HelixDB/helix-db",
+    "learningId": "learn-github-helixdb-helix-db",
+    "contentHash": "cf5c4f9e0a047923cf451df954add83bbe1d7ae64821cf147aae4a3c7956312e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

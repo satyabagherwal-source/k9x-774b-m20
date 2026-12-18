@@ -20106,3 +20106,7 @@
 | `CYCLE-20261218-SVQ5` | `2026-12-18T19:28:48.797Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14834` | Yes (`ab1b4b82...`) |
 | `CYCLE-20261218-SW49` | `2026-12-18T19:28:49.305Z` | `sigstore/cosign` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/sigstore-cosign-learnings.md` | Yes (`e24216c6...`) |
 | `CYCLE-20261218-SZZQ` | `2026-12-18T19:28:54.326Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14835` | Yes (`4b41ed2b...`) |
+| `CYCLE-20261218-921O` | `2026-12-18T19:41:23.484Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`5920b85e...`) |
+| `CYCLE-20261218-9AR1` | `2026-12-18T19:41:34.765Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14836` | Yes (`f490fb1a...`) |
+| `CYCLE-20261218-9EG6` | `2026-12-18T19:41:39.558Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14837` | Yes (`da1fc417...`) |
+| `CYCLE-20261218-9EST` | `2026-12-18T19:41:40.013Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14838` | Yes (`cf5c4f9e...`) |

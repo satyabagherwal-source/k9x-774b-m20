@@ -4,22 +4,22 @@
 {
   "source_repository": "HelixDB/helix-db",
   "source_url": "https://github.com/HelixDB/helix-db",
-  "source_version": "03612c77",
+  "source_version": "ec0ebb85",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T12:17:29.443Z",
+  "timestamp": "2026-12-18T19:41:40.481Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-helixdb-helix-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `03612c77`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T12:17:29.443Z`  
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `ec0ebb85`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T19:41:40.481Z`  
 > **Learning ID**: `learn-github-helixdb-helix-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `HelixDB/helix-db` (Commit: `03612c77`)
+- **Target Repository**: `HelixDB/helix-db` (Commit: `ec0ebb85`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T12:17:27.120Z  
+> **Harvest Timestamp**: 2026-12-18T19:41:38.015Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6383 stars
+- **Stars / Engagement**: 6384 stars
 
 ---
 
@@ -2060,289 +2060,781 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a437175f` (2026-12-16)
-**Commit Message**: Skip embedded wheel builds on engine-only PRs
+### Incident Patch 1: `ec0ebb85` (2026-12-18)
+**Commit Message**: Correct the cypher_scaling guards that edge-pair point gets outgrew (#1425)
 
-Python and JavaScript packages ran on every crates/** PR, building
-manylinux x86_64 and aarch64 wheels in release mode (~9 min each, about
-700-800 runner-min a week).
+HEL-1097
 
-Drop crates/** from the pull_request paths and keep it on push to main.
-Rust CI already compiles helixdb-uniffi (a workspace member) on every
-crates PR, and SDK query parity runs embedded parity for crates/db, ast
-and server. Binding, SDK, Cargo.toml and Cargo.lock changes still run
-the wheels on the PR. Publishing stays dispatch-only.
+## Problem
 
-Coverage moved post-merge: a crates change that breaks only manylinux
-packaging or the wheel smoke test now shows on the main push run.
+The `cypher_scaling` example stopped at `correlated_index_chain` at size
+64 with a memory/read-guard error, and at every other size too.
 
-**File**: `.github/workflows/python-js-packages.yml` (modified, +3/-1)
+The guard was wrong, not the sizes or the engine. Commit 76c252cc2 moved
+edge-pair reads from multi-gets to concurrent point gets on purpose. The
+plans read no more than before, but the point-get limits were written
+for the old split. Three guards then failed, and three more kept passing
+while no longer limiting the reads they name. Nothing in CI ran the
+example, so nobody noticed.
+
+## Fix
+
+Only the example, its docs and the test inventory change. No engine code
+does.
+
+- **Guards:** each one now limits the reads its case really makes.
+- `correlated_index_chain`, `bound_chain` and `optional_hub_limit` allow
+the new point gets, and no longer allow the multi-gets they replaced.
+- `chain`, `cycle` and `star_limit` limit point gets too, and `skew` and
+`optional` get a read limit for the first time.
+- The other indexed cases each get their own limit. They shared one that
+was up to 380 times what they read.
+- **Join memory:** `correlated_index_join` is all
+
+**File**: `crates/db/examples/cypher_scaling.rs` (modified, +140/-52)
 ```diff
-@@ -13,12 +13,14 @@ on:
-         required: false
-         type: string
-         default: ""
-+  # Engine-only PRs (crates/**) skip the two release-mode wheel builds: Rust
-+  # CI already compiles helixdb-uniffi on every crates PR, and the push run
-+  # below still builds and smoke-tests the wheels after merge.
-   pull_request:
-     paths:
-       - ".github/workflows/python-js-packages.yml"
-       - "bindings/uniffi/**"
-       - "bindings/uniffi-bindgen/**"
--      - "crates/**"
-       - "sdks/python/**"
-       - "sdks/typescript/**"
-       - "LICENSE"
+@@ -11,6 +11,22 @@ use std::{
+ type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+ 
+ fn main() -> Result<()> {
++    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
++    let sizes = if arguments.is_empty() {
++        vec![64, 512, 4096]
++    } else {
++        arguments
++            .iter()
++            .map(|value| value.parse())
++            .collect::<std::result::Result<Vec<usize>, _>>()?
++    };
++    println!("{}", serde_json::to_string_pretty(&report(sizes)?)?);
++    Ok(())
++}
++
++/// Measures every case at each size, failing on the first wrong result or
++/// exceeded guard.
++fn report(sizes: Vec<usize>) -> Result<serde_json::Value> {
+     // Match the existing index lifecycle integration suite's stack allowance.
+     std::thread::Builder::new()
+         .name("cypher-scaling".into())
+@@ -19,23 +35,17 @@ fn main() -> Result<()> {
+             tokio::runtime::Builder::new_current_thread()
+                 .enable_all()
+                 .build()?
+-                .block_on(run())
++                .block_on(run(sizes))
+         })?
+         .join()
+         .expect("benchmark thread did not panic")
+ }
+-async fn run() -> Result<()> {
+-    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
+-    let sizes = if arguments.is_empty() {
+-        vec![64, 512, 4096]
+-    } else {
+-        arguments
+-            .iter()
+-            .map(|value| value.parse())
+-            .collect::<std::result::Result<Vec<usize>, _>>()?
+-    };
+-    if sizes.iter().any(|n| !(3..=100_000).contains(n)) {
+-        return Err("benchmark sizes must be between 3 and 100000".into());
++
++async fn run(sizes: Vec<usize>) -> Result<serde_json::Value> {
++    // `composed_window_limit` expects three rows past a skip of two, and by
++    // 36,000 creating the fixture exceeds the query memory budget.
++    if sizes.iter().any(|n| !(5..=32_768).contains(n)) {
++        return Err("benchmark sizes must be between 5 and 32768".into());
+     }
+     let mut reports = Vec::new();
+     for size in sizes {
+@@ -59,16 +69,12 @@ async fn run() -> Result<()> {
+         reports.extend(measure_duplicate_join(size).await?);
+         reports.extend(measure_product(size).await?);
+     }
+-    println!(
+-        "{}",
+-        serde_json::to_string_pretty(&json!({
+-            "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
+-            "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
+-            "storage_measurement":"foreground object-store reads and cache accesses from SlateDB task-scoped observer",
+-            "samples":reports
+-        }))?
+-    );
+-    Ok(())
++    Ok(json!({
++        "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
++        "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
++        "storage_measurement":"foreground object-store reads and cache accesses from SlateDB task-scoped observer",
++        "samples":reports
++    }))
+ }
+ 
+ async fn fixture(db: &HelixDB, size: usize) -> Result<()> {
+@@ -579,14 +585,16 @@ async fn measure_cases(
+                 .into());
+             }
+             // A limit across a pure OPTIONAL MATCH expands only demanded
+-            // parents, and stops a hub parent after one correlated batch.
++            // parents, and stops a hub parent after one correlated batch: 170
++            // edge pairs, each one point get and two multi-get keys.
+             if (case == "optional_limit"
+-                && (response.resources.reads.point_gets > 4
++                && (response.resources.reads.scans != 0
++                    || response.resources.reads.point_gets > 4
+                     || response.resources.reads.multi_get_keys > 16))
+                 || (case == "optional_hub_limit"
+-                    && (response.resources.reads.point_gets > 4
+-                        // Smaller hubs fit one correlated batch either way.
+-                        || (size > 512 && response.resources.reads.multi_get_keys > 1536)))
++                    && (response.resources.reads.scans != 0
++                        || response.resources.reads.point_gets > 180
++                        || response.resources.reads.multi_get_keys > 360))
+             {
+                 return Err(format!(
+                     "{case} expanded beyond its demanded parents at size {size}: {:?}",
+@@ -712,23 +720,46 @@ async fn measure_cases(
+                     response.resources.peak_memory_bytes, response.resources.reads,
+                 ).into());
+             }
+-            if matches!(
+-                case,
+-                "correlated_index_chain"
+-                    | "correlated_index_product"
+-                    | "correlated_index_join"
+-                    | "barrier_distinct_product"
+-                    | "barrier_sorted_top_k"
+-                    | "barrier_aggregate_star"
+-            ) && (response.resources.peak_memory_bytes > 2 * 1024 * 1024 
+```
+
+**File**: `crates/db/tests/TEST_TARGET_INVENTORY.md` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ Cargo discovers these targets:
+ |---|---|---|---|
+ | `db` | `lib` | `crates/db/src/lib.rs` | Unit-test behavior, including contracts over private internals whose bodies live in `crates/db/tests/unit/` and are path-included by their owning modules. Unit tests that need `index-lifecycle-testing` live in `lifecycle_testing_tests` modules. Tests that arm process-global failpoints, environment variables, or locks rerun themselves alone in a child process of the test binary. |
+ | `bench_internals_contracts` | `test` | `crates/db/tests/bench_internals_contracts.rs` | Requires `bench-internals`. Checks that the vector batch and FTS prefilter benchmark fixtures reject invalid cases, run every metric, workload, layout and strategy, and match the FTS fixture's exact oracle. |
+-| `cypher_scaling` | `example` | `crates/db/examples/cypher_scaling.rs` | Runs local release graph workloads with deterministic result, planning-work, storage-read, and memory guards; latency measurements are reported separately. |
++| `cypher_scaling` | `example` | `crates/db/examples/cypher_scaling.rs` | Runs local release graph workloads with deterministic result, planning-work, storage-read, and memory guards; latency measurements are reported separately. Its one test runs every case at size 200. |
+ | `concurrent_request_throughput` | `bench` | `crates/db/benches/concurrent_request_throughput.rs` | Measures request throughput and latency percentiles for concurrent indexed reads, writes, and a 90/10 mix in one scope; under `cargo test` it runs short smoke rounds that fail on any request error. |
+ | `edge_insert_existence` | `bench` | `crates/db/benches/edge_insert_existence.rs` | Measures bulk edge inserts between nodes carrying large embeddings (literal `add_e` entries and `for_each_param` groups), reporting edges per second, latency percentiles and process CPU per thousand edges; under `cargo test` it runs one small smoke round per shape that fails on any request error. |
+ | `shortest_path_reach` | `bench` | `crates/db/benches/shortest_path_reach.rs` | Measures `shortest_path` latency for an isolated target, a target in another component and a hub source next to a large strongly connected component, reporting the median and p90 per probe; under `cargo test` it runs a small smoke fixture and checks every answer. |
+```
+
+**File**: `docs/planner-regressions.md` (modified, +4/-1)
+```diff
+@@ -92,7 +92,10 @@ cargo run --release -p db --example cypher_scaling > target/cypher-scaling.json
+ 
+ That executable asserts result/resource contracts and records logical reads,
+ foreground object-store reads, query admission peaks, planner work and elapsed
+-time separately. Keep the same cases and sizes in before/after comparisons.
++time separately. It stops at the first exceeded guard, so its own test runs
++every case at size 200 in CI. When a change moves reads on purpose, such as from
++multi-gets to point gets, update the guard with it. Keep the same cases and
++sizes in before/after comparisons.
+ Logical KV reads are not necessarily remote requests, and admission peaks do not
+ include all native buffers or allocator overhead. Timing requires repeated runs
+ under comparable cache and storage conditions; do not infer a latency improvement
 ```
 
 ---
 
-### Incident Patch 2: `e2dc92af` (2026-12-16)
-**Commit Message**: Fix and restructure the nightly fuzz jobs
+### Incident Patch 2: `9241aacb` (2026-12-18)
+**Commit Message**: Plan index counts whose equality parameter has no value yet (#1424)
 
-All ten fuzz legs had failed every night since the nightly was pinned:
-nightly-2026-11-01 (rustc f9ceb4a4d) cannot compile db, failing with
-E0391 "cycle detected when computing when `ScalarExpression` needs async
-drop". That is rustc regression rust-lang/rust#165263, for recursive
-types without any async_drop feature; the same code compiles on stable
-1.97.1. Upstream reverted it in rust-lang/rust#165266 (4ee7d8ee8).
+HEL-1094
 
-- Pin nightly-2026-11-03 (rustc 1c3a65069, which contains the revert).
-- Link with the toolchain's rust-lld. With the compile fixed, 9 of the
-  10 sanitized binaries (300-700 MB) failed to link with GNU ld on
-  aarch64: "relocation truncated to fit: R_AARCH64_CALL26". rust-lld
-  inserts range-extension thunks.
-- Build each fuzz workspace once (`cargo fuzz build`, the flags
-  `cargo fuzz run` uses) instead of ten separate ASAN compiles of two
-  workspaces, and install cargo-fuzz with taiki-e/install-action.
-- Run one leg per target from the uploaded binaries, keeping per-target
-  isolation: the checked-in corpus plus the five-minute window, the same
-  artifact prefix and ASAN_OPTIONS as cargo-fuzz. A workspace that fails
-  to b
+## Problem
 
-**File**: `.github/workflows/cloud-launch-nightly.yml` (modified, +89/-14)
+`g().n_with_label("User").where_(eq_param("tenant",
+"t")).bind("u").count()` failed to plan when `t` had no value yet:
+"selected optimizer result did not contain a best physical alternative".
+
+`bind()` was not the cause. The count rule rejected any equality
+parameter without a value, and a count has no other implementation. So
+`count()` failed with or without `bind()` or `as()`, on nodes and edges,
+while `exists()`, `id()` and plain reads of the same index worked.
+
+## Fix
+
+- **Planner:** the count rule now plans the same run-time lookup that
+`for_each` bodies already use. Plans for supplied parameters do not
+change.
+- **Missing parameter:** a request that never supplies it now fails with
+`unbound_parameter` naming it, not `internal_planner_error`. Nothing
+returns `missing_planning_equality_parameter` any more, so the docs mark
+it reserved.
+- **Parameter beside a range** (`tenant = $t AND age > 0`): the executor
+streams the range and tests the parameter's index before it verifies a
+row, as it does when the value is known. Without this, a `limit` before
+a later filter counted other rows than th
+
+**File**: `crates/ast/src/error_code.rs` (modified, +2/-1)
 ```diff
-@@ -38,12 +38,71 @@ jobs:
-           HELIX_PLANNER_SHARD_INDEX: ${{ matrix.shard }}
-         run: cargo run --release -p helix-db-testkit --example check_planner_matrix
+@@ -36,7 +36,8 @@ pub enum QueryErrorCode {
+     UnsupportedEdgeAllTarget,
+     /// An index expression was not a literal or parameter.
+     NonLiteralIndexExpression,
+-    /// A parameter required to select an equality algorithm was not bound.
++    /// Reserved. A query that reads an unbound parameter fails with
++    /// [`Self::UnboundParameter`] when it runs.
+     MissingPlanningEqualityParameter,
+     /// A bound equality parameter cannot be represented by an index literal.
+     UnsupportedPlanningEqualityParameter,
+```
+
+**File**: `crates/db/src/execution/interpreter/pull/count.rs` (modified, +66/-25)
+```diff
+@@ -22,7 +22,12 @@ enum Program<'a> {
+ }
  
-+  # Each fuzz workspace builds every target once, with the same sanitizer
-+  # and flags `cargo fuzz run` uses; the run legs below fuzz one target
-+  # each from those binaries.
-+  fuzz-build:
-+    name: Build fuzz targets in ${{ matrix.fuzz_dir }}
-+    runs-on: ubuntu-24.04-arm
-+    # ~12-14 min on 4 jobs on EC2 (c8g/m8g), peak rustc RSS ~13.6 GB.
-+    timeout-minutes: 45
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        fuzz_dir: [crates/db-testkit/fuzz, crates/db/fuzz]
-+    # cargo-fuzz passes -Z flags, so override the stable rust-toolchain.toml
-+    # pin with a dated nightly: a new one each day breaks builds. Not
-+    # nightly-2026-11-01, which cannot compile db (rust-lang/rust#165263,
-+    # reverted in nightly-2026-11-03).
-+    env:
-+      RUSTUP_TOOLCHAIN: nightly-2026-11-03
-+    steps:
-+      - uses: actions/checkout@v6
-+      - uses: dtolnay/rust-toolchain@master
-+        with:
-+          toolchain: nightly-2026-11-03
-+      - uses: taiki-e/install-action@v2
-+        with:
-+          tool: cargo-fuzz@0.13.2
-+      # No rust-cache: the sanitizer build only runs nightly, and its target
-+      # directory would push PR caches out of the full repository cache.
-+      # The sanitized binaries are 300-700 MB, too large for GNU ld's aarch64
-+      # branches ("relocation truncated to fit: R_AARCH64_CALL26"), so link
-+      # with the toolchain's rust-lld, which inserts range-extension thunks.
-+      # cargo-fuzz appends its own flags to these.
-+      - name: Build every fuzz target
-+        working-directory: ${{ matrix.fuzz_dir }}
-+        env:
-+          RUSTFLAGS: -Clinker-features=+lld -Clink-self-contained=+linker -Zunstable-options
-+        run: cargo fuzz build
-+      - name: Collect the fuzz binaries
-+        id: artifact
-+        working-directory: ${{ matrix.fuzz_dir }}
-+        env:
-+          FUZZ_DIR: ${{ matrix.fuzz_dir }}
-+        run: |
-+          mkdir "$RUNNER_TEMP/fuzz-targets"
-+          targets=$(cargo fuzz list)
-+          for target in $targets; do
-+            cp "target/aarch64-unknown-linux-gnu/release/$target" "$RUNNER_TEMP/fuzz-targets/"
-+          done
-+          echo "name=fuzz-targets-${FUZZ_DIR//\//-}" >> "$GITHUB_OUTPUT"
-+      # About 2 GB of binaries per workspace, 300-400 MB zipped.
-+      - uses: actions/upload-artifact@v4
-+        with:
-+          name: ${{ steps.artifact.outputs.name }}
-+          path: ${{ runner.temp }}/fuzz-targets/
-+          if-no-files-found: error
-+          retention-days: 1
+ /// The row path's ordered intersection of a node range `driver` with node
+-/// bitmap and range filters, or `None` for any other intersection.
++/// bitmap, range and runtime equality filters, or `None` for any other
++/// intersection.
++///
++/// The planner leads with a range whose other children are all bitmaps. An
++/// equality value only known now keeps it from doing so, and then the first
++/// range drives wherever it is.
+ ///
+ /// It streams the range in index order and tests every filter before a row is
+ /// verified against its record, so a window stops early and only matching
+@@ -34,26 +39,44 @@ fn node_ordered_intersection(
+     driver: &exec::ExecCountCursorPlan,
+     rest: &ir::AtLeast<exec::ExecCountCursorPlan, 1>,
+ ) -> Option<exec::ExecAccessPlan> {
+-    let exec::ExecCountCursorPlan::NodeRange(range) = driver else {
++    use exec::{ExecCountCursorPlan as C, ExecNodeSecondarySetPlan as S};
++    let mut children = std::iter::once(driver)
++        .chain(rest.as_ref())
++        .collect::<Vec<_>>();
++    let runtime_equality = children
++        .iter()
++        .any(|child| matches!(child, C::NodeDynamicEquality { .. }));
++    let position = match runtime_equality {
++        true => children
++            .iter()
++            .position(|child| matches!(child, C::NodeRange(_)))?,
++        false => 0,
++    };
++    let C::NodeRange(range) = children.remove(position) else {
+         return None;
+     };
+-    let filters = rest
+-        .iter()
++    let filters = children
++        .into_iter()
+         .map(|child| {
+-            let exec::ExecCountCursorPlan::NodeRange(range) = child else {
+-                let exec::ExecCountCursorPlan::NodeBitmap(bitmap) = child else {
+-                    return None;
++            let C::NodeDynamicEquality { index, key, param } = child else {
++                let C::NodeRange(range) = child else {
++                    let C::NodeBitmap(bitmap) = child else {
++                        return None;
++                    };
++                    return Some(S::Bitmap(bitmap.clone()));
+                 };
+-                return Some(exec::ExecNodeSecondarySetPlan::Bitmap(bitmap.clone()));
+-            };
+-            Some(exec::ExecNodeSecondarySetPlan::Range(
+-                exec::ExecNodeSecondaryRangePlan {
++                return Some(S::Range(exec::ExecNodeSecondaryRangePlan {
+                     index: range.index.clone(),
+                     key: range.key.clone(),
+                     range: range.range.clone(),
+                     iteration: ir::RangeScanIteration::Forward,
+-                },
+-            ))
++                }));
++            };
++            Some(S::DynamicEquality {
++                index: index.clone(),
++                key: key.clone(),
++                param: param.clone(),
++            })
+         })
+         .collect::<Option<Vec<_>>>()?;
+     Some(exec::ExecAccessPlan::Node(
+@@ -76,26 +99,44 @@ fn edge_ordered_intersection(
+     driver: &exec::ExecCountCursorPlan,
+     rest: &ir::AtLeast<exec::ExecCountCursorPlan, 1>,
+ ) -> Option<exec::ExecAccessPlan> {
+-    let exec::ExecCountCursorPlan::EdgeRange(range) = driver else {
++    use exec::{ExecCountCursorPlan as C, ExecEdgeSecondarySetPlan as S};
++    let mut children = std::iter::once(driver)
++        .chain(rest.as_ref())
++        .collect::<Vec<_>>();
++    let runtime_equality = children
++        .iter()
++        .any(|child| matches!(child, C::EdgeDynamicEquality { .. }));
++    let position = match runtime_equality {
++        true => children
++            .iter()
++            .position(|child| matches!(child, C::EdgeRange(_)))?,
++        false => 0,
++    };
++    let C::EdgeRange(range) = children.remove(position) else {
+         return None;
+     };
+-    let filters = rest
+-        .iter()
++    let filters = children
++        .into_iter()
+         .map(|child| {
+-            let exec::ExecCountCursorPlan::EdgeRange(range) = child else {
+-                let exec::ExecCountCursorPlan::EdgeBitmap(bitmap) = child else {
+-                    return None;
++            let C::EdgeDynamicEquality { index, key, param } = child else {
++                let C::EdgeRange(range) = child else {
++                    let C::EdgeBitmap(bitmap) = child else {
++                        return None;
++                    };
++                    return Some(S::Bitmap(bitmap.clone()));
+                 };
+-                return Some(exec::ExecEdgeSecondarySetPlan::Bitmap(bitmap.clone()));
+-            };
+-            Some(exec::ExecEdgeSecondarySetPlan::Range(
+-                exec::ExecEdgeSecondaryRangePlan {
++                return Some(S::Range(exec::ExecEdgeSecondaryRangePlan {
+                     index: range.index.clone(),
+                     key: range.key.clone(),
+                     range: range.range.clone(),
+                     iteration: ir::RangeScanIteration::Forward,
+-                },
+-            ))
++                }));
++            };
+```
+
+**File**: `crates/db/tests/TEST_TARGET_INVENTORY.md` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ Cargo discovers these targets:
+ | `mutation_count_visibility` | `test` | `crates/db/tests/mutation_count_visibility.rs` | Covers counts of a write's own rows through the public query boundary: they return their rows without flushing deferred index maintenance, later index-backed counts and expansions in the same batch still see every staged write, and a unique conflict between counted writes fails the commit and writes nothing. |
+ | `mutation_stream_state` | `test` | `crates/db/tests/mutation_stream_state.rs` | Pins the stream state the DSL declares after `add_e`, `set_property`, and `remove_property` to the rows the engine returns through the public query boundary: each traversal continues with a step that exists only on the declared node or edge state and asserts the resulting endpoints and properties. |
+ | `object_storage_contract` | `test` | `crates/db/tests/object_storage_contract.rs` | Ignored by default: each service's module needs a real bucket or container and credentials (`HELIX_TEST_S3_BUCKET`, `HELIX_TEST_GCS_BUCKET`, `HELIX_TEST_AZURE_CONTAINER`). Runs the same five contracts against S3, GCS and Azure Blob Storage: create-only puts, version-matched overwrites and conditional GETs, put-ID metadata on single and multipart uploads, and consistent offset listings, then that a newer SlateDB writer and a newer HelixDB writer opened through the service's `ObjectStorageBucket` fence the older one and a reader sees exactly what survived. |
+-| `production_contracts` | `test` | `crates/db/tests/production_contracts.rs` | Imports the compiled `db` library without `cfg(test)` and covers the public query/interpreter boundary, including graph behavior, source-fed node/edge mutations, all typed KV read modes, explicit comparison/membership shapes, limited and empty access, branch partition and mixed-row invariants, nested branch-context restoration, unbound conditional variables, scalar and operator-specific predicate-error propagation, repeat-predicate and shortest-path missing/ambiguous/revisited/isolated endpoint shapes, nested and edge-endpoint property paths, typed/transport ID parameters and variable ID-source shapes, label mutation/no-op/cascade plus empty/unlabeled deletion invariants, malformed requests, dynamic and typed AST `FOREACH`, complete literal/runtime property-value conversion, stable parallel-stage execution on a public reader, scalar/malformed multi-dependency composition, ordinary/folded/scalar stream-operation shapes, scalar aggregate and aggregate-after-fold shape contracts, typed and rejected dynamic bounds, empty intersection, fail-closed index-lifecycle value consumption, shared-runtime vector/text search and DDL availability, chained injection, sparse/selected/binding projections, vector-distance metadata and search-label projections, typed vector-array conversions through the live planner context, missing-property ordering, mixed/empty aggregates, expression value/error edges, managed secondary/range/search read-your-writes, range-index-delivered order preservation, same-transaction labeled/unfiltered out/in/both topology reads across parallel differently labeled edges, and index-served source filters and counts (null, runtime, range-only and unique equality, long IN lists, and point, runtime, label and text-search count sets) checked against an unindexed database. |
++| `production_contracts` | `test` | `crates/db/tests/production_contracts.rs` | Imports the compiled `db` library without `cfg(test)` and covers the public query/interpreter boundary, including graph behavior, source-fed node/edge mutations, all typed KV read modes, explicit comparison/membership shapes, limited and empty access, branch partition and mixed-row invariants, nested branch-context restoration, unbound conditional variables, scalar and operator-specific predicate-error propagation, repeat-predicate and shortest-path missing/ambiguous/revisited/isolated endpoint shapes, nested and edge-endpoint property paths, typed/transport ID parameters and variable ID-source shapes, label mutation/no-op/cascade plus empty/unlabeled deletion invariants, malformed requests, dynamic and typed AST `FOREACH`, complete literal/runtime property-value conversion, stable parallel-stage execution on a public reader, scalar/malformed multi-dependency composition, ordinary/folded/scalar stream-operation shapes, scalar aggregate and aggregate-after-fold shape contracts, typed and rejected dynamic bounds, empty intersection, fail-closed index-lifecycle value consumption, shared-runtime vector/text search and DDL availability, chained injection, sparse/selected/binding projections, vector-distance metadata and search-label projections, typed vector-array conversions through the live planner context, missing-property ordering, mixed/empty aggregates, expression value/error edges, managed secondary/range/search read-your-writes, range-index-delivered order preservation, same-transaction labeled/unfiltered out/in/both t
+```
+
+**File**: `crates/db/tests/production_contracts.rs` (modified, +2/-0)
+```diff
+@@ -45,6 +45,8 @@ mod order_through_dedup;
+ mod pull_paths;
+ #[path = "production_contracts/repeat_frontier.rs"]
+ mod repeat_frontier;
++#[path = "production_contracts/unbound_parameter_counts.rs"]
++mod unbound_parameter_counts;
+ #[path = "production_contracts/unread_variables.rs"]
+ mod unread_variables;
+ 
+```
+
+**File**: `crates/db/tests/production_contracts/unbound_parameter_counts.rs` (added, +402/-0)
+```diff
+@@ -0,0 +1,402 @@
++//! Counts over an equality index planned before their parameter has a value.
++//!
++//! The plan reads the parameter when it runs, so one plan counts every value,
++//! and a request that never supplies the value fails by naming it.
 +
-   fuzz:
-     name: Fuzz ${{ matrix.target }}
-+    needs: fuzz-build
-+    # A workspace that fails to build fails only its own legs, at download.
-+    if: ${{ !cancelled() }}
-     runs-on: ubuntu-24.04-arm
--    # A cold leg builds cargo-fuzz and the ASAN target before its five-minute
--    # window; set from a cold estimate, tighten to the measured p95 + 5 min.
--    timeout-minutes: 40
-+    # The checked-in corpus, then a five-minute fuzz window.
-+    timeout-minutes: 15
-     strategy:
-       fail-fast: false
-       matrix:
-@@ -70,21 +129,37 @@ jobs:
-             target: current_index_v2_bitmap
-     steps:
-       - uses: actions/checkout@v6
--      # A dated nightly: a new one each day breaks builds and cache keys.
--      - uses: dtolnay/rust-toolchain@master
--        with:
--          toolchain: nightly-2026-11-01
--      - uses: Swatinem/rust-cache@v2
-+      - name: Name the build artifact
-+        id: artifact
-+        env:
-+          FUZZ_DIR: ${{ matrix.fuzz_dir }}
-+        run: echo "name=fuzz-targets-${FUZZ_DIR//\//-}" >> "$GITHUB_OUTPUT"
-+      - uses: actions/download-artifact@v5
-         with:
--          key: ${{ matrix.fuzz_dir }}
--          workspaces: ${{ matrix.fuzz_dir }} -> target
--      - run: cargo install cargo-fuzz --version 0.13.2 --locked
-+          name: ${{ steps.artifact.outputs.name }}
-+          path: ${{ runner.temp }}/fuzz-targets
-+      # What `cargo fuzz run <target> -- -max_total_time=300` runs, without
-+      # rebuilding: the target's corpus directory, its artifact prefix, and
-+      # the ASAN options cargo-fuzz sets.
-       - name: Run checked-in regression corpus and five-minute fuzz window
-         working-directory: ${{ matrix.fuzz_dir }}
--        # cargo-fuzz passes -Z flags, so override the stable rust-toolchain.toml pin.
-         env:
--          RUSTUP_TOOLCHAIN: nightly-2026-11-01
--        run: cargo fuzz run ${{ matrix.target }} -- -max_total_time=300
-+          ASAN_OPTIONS: detect_odr_violation=0
-+          FUZZ_TARGET: ${{ matrix.target }}
-+          FUZZ_BINARIES: ${{ runner.temp }}/fuzz-targets
-+        run: |
-+          chmod +x "$FUZZ_BINARIES/$FUZZ_TARGET"
-+          mkdir -p "corpus/$FUZZ_TARGET" "artifacts/$FUZZ_TARGET"
-+          "$FUZZ_BINARIES/$FUZZ_TARGET" -artifact_prefix="artifacts/$FUZZ_TARGET/" \
-+            -max_total_time=300 
-```
-
-**File**: `scripts/tests/test_validate_cargo_target_references.py` (modified, +25/-0)
-```diff
-@@ -288,6 +288,31 @@ def test_yaml_folded_commands_keep_multiline_target_flags(self):
-             ["cargo test -p db --test valid_contracts"],
-         )
- 
-+    def test_fuzz_matrices_name_existing_workspaces_and_targets(self):
-+        with tempfile.TemporaryDirectory() as directory:
-+            root = Path(directory)
-+            (root / "fuzz").mkdir()
-+            (root / "fuzz" / "Cargo.toml").write_text("")
-+            workflows = root / ".github" / "workflows"
-+            workflows.mkdir(parents=True)
-+            # Run legs execute prebuilt binaries, so no `cargo fuzz run` text.
-+            (workflows / "nightly.yml").write_text(
-+                "matrix:\n"
-+                "  fuzz_dir: [fuzz]\n"
-+                "  include:\n"
-+                "    - fuzz_dir: fuzz\n"
-+                "      target: valid_binary\n"
-+                "    - fuzz_dir: missing\n"
-+                "      target: removed_binary\n"
-+            )
-+            self.assertEqual(
-+                MODULE.validate_fuzz_matrices(root, self.catalog),
-+                [
-+                    ".github/workflows/nightly.yml: fuzz workspace 'missing' has no Cargo.toml",
-+                    ".github/workflows/nightly.yml: unknown Cargo fuzz target 'removed_binary'",
-+                ],
-+            )
++use db::execution::interpreter::ExecutionValue;
++use db::{HelixDB, HelixDbSource};
++use helix_ast::batch::{self, ReadBatch};
++use helix_ast::error_code::QueryErrorCode;
++use helix_ast::expr::Predicate;
++use helix_ast::graph::NodeRef;
++use helix_ast::index::IndexSpec;
++use helix_ast::query::{QueryRequest, QueryValue};
++use helix_ast::traversal;
++use helix_ast::value::{PropertyInput, PropertyValue};
++use helix_planner::{context, exec, ir, planning};
 +
-     def test_codec_boundary_rules_accept_typed_v2_and_reject_obsolete_dispatch(self):
-         self.assertEqual(
-             MODULE.forbidden_codec_source(
++/// Opens a database holding one `User` per entry of `properties` and, between
++/// consecutive users, one `FOLLOWS` edge with the source's properties, then
++/// builds `indexes`.
++async fn followed_users(
++    database: &str,
++    properties: &[Vec<(&str, PropertyValue)>],
++    indexes: impl IntoIterator<Item = IndexSpec>,
++) -> HelixDB {
++    let db = HelixDB::open(HelixDbSource::InMemory {
++        database: database.to_owned(),
++    })
++    .await
++    .expect("count fixture opens");
++    let inputs = |index: usize| {
++        properties[index]
++            .iter()
++            .map(|(name, value)| (*name, PropertyInput::from(value.clone())))
++            .collect::<Vec<_>>()
++    };
++    let seed = (0..properties.len()).fold(batch::write_batch(), |write, index| {
++        let write = write.var_as(
++            &format!("n{index}"),
++            traversal::g().add_n("User", inputs(index)),
++        );
++        match index {
++            0 => write,
++            _ => write.var_as(
++                &format!("e{index}"),
++                traversal::g()
++                    .n(NodeRef::var(format!("n{}", index - 1)))
++                    .add_e(
++                        "FOLLOWS",
++                        NodeRef::var(format!("n{index}")),
++                        inputs(index - 1),
++                    ),
++            ),
++        }
++    });
++    db.query(QueryRequest::write(seed.returning(Vec::<String>::new())))
++        .await
++        .expect("count fixture commits");
++    for spec in indexes {
++        let receipt = db
++            .query(QueryRequest::write(
++                batch::write_batch()
++                    .var_as("operation", traversal::g().create_index_if_not_exists(spec))
++                    .returning(["operation"]),
++            ))
++            .await
++            .expect("count index is accepted");
++        let Some(operation_id) = receipt["operation"]["operation_id"].as_str() else {
++            panic!("accepted count index has an operation ID: {receipt}");
++        };
++        super::await_index_operation_success(&db, operation_id, "count index").await;
++    }
++    db
++}
++
++/// Each count under test, over `User` nodes and over `FOLLOWS` edges.
++fn counts(predicate: &Predicate) -> Vec<ReadBatch> {
++    let users = || {
++        traversal::g()
++            .n_with_label("User")
++            .where_(predicate.clone())
++    };
++    let follows = || {
++        traversal::g()
++            .e_with_label("FOLLOWS")
++            .where_(predicate.clone())
++    };
++    [
++        users().count(),
++        users().bind("u").count(),
++        users().as_("u").count(),
++        users().bind("u").limit(2_usize).count(),
++        follows().count(),
++        follows().bind("f").count(),
++        follows().as_("f").count(),
++        follows().bind("f").limit(2_usize).count(),
++    ]
++    .map(|count| {
++        batch::read_batch()
++            .var_as("count", count)
++            .returning(["count"])
++    })
++    .into()
++}
++
++#[tokio::test]
++async fn counts_planned_without_a_parameter_value_count_every_value() {
++    // `None` stores no tenant, and every code but the missing one is unique.
++    let list = || PropertyValue::StringArray(vec!["a".to_owned()]);
++    // No index holds a mixed list, so a build over a stored one would stop.
++    let mixed = || PropertyValue::Array(vec!["a".into(), 1_i64.into()]);
++    let properties = [
++        Some("a".into()),
++        Some("a".into()),
++        Some("a".into()),
++        Some("b".into()),
++        Some(PropertyValue::Null),
++        None,
++        Some(list()),
++        Some("b".into()),
++    ]
++    .into_iter()
++    .enumerate()
++    .map(|(index, tenant)| {
++        tenant
++            .map(|tenant| ("tenant", tenant))
++            .into_iter()
++            .chain((index != 5).then(|| ("code", format!("c{index}").into())))
++            .collect()
++    })
++    .collect::<Vec<_>>();
++    let db = followed_users(
++        "production-unbound-parameter-counts",
++        &properties,
++        [
++            IndexSpec::node_equality("User", "tenant"),
++            IndexSpec::edge_equality("FOLLOWS", "tenant"),
++            IndexSpec::node_unique_equality("User", "code"),
++            IndexSpec::edge_unique_equality("FOLLOWS", "code"),
++        ],
++    )
++    .
 ```
 
-**File**: `scripts/validate-cargo-target-references.py` (modified, +0/-2)
+**File**: `crates/planner/src/error/mod.rs` (modified, +2/-1)
 ```diff
-@@ -593,8 +593,6 @@ def validate_fuzz_matrices(root: Path, catalog: Catalog) -> list[str]:
-     errors = []
-     for path in (root / ".github" / "workflows").glob("*.yml"):
-         text = path.read_text()
--        if "cargo fuzz run ${{ matrix.target }}" not in text:
--            continue
-         for match in MATRIX_FUZZ.finditer(text):
-             directory = match.group("directory")
-             target = match.group("target")
+@@ -76,7 +76,8 @@ pub enum PlannerError {
+         /// Debug rendering of the non-literal expression.
+         expression: String,
+     },
+-    /// An equality parameter was not bound when its algorithm had to be selected.
++    /// Reserved. An equality parameter without a value plans as a lookup that
++    /// reads it at run time.
+     #[error("missing planning equality parameter `{param}`")]
+     MissingPlanningEqualityParameter {
+         /// Missing parameter name.
 ```
 
----
-
-### Incident Patch 3: `ce690d4a` (2026-12-17)
-**Commit Message**: Build pull-request Docker images with the dist profile again
-
-Reverts 0d850e928. Measured PR image builds were no faster with the
-release profile, and a different profile cannot reuse the dist layers
-main writes to the GHA cache. Dockerfile is back to main's fixed dist
-build; amd64-only PR builds and the PR no-cache-to change stay.
-
-**File**: `.github/workflows/docker-image.yml` (modified, +1/-5)
+**File**: `crates/planner/src/planning/tests/optimizer/parameter_specialization.rs` (modified, +148/-0)
 ```diff
-@@ -93,11 +93,7 @@ jobs:
-           file: Dockerfile
-           platforms: linux/${{ matrix.architecture }}
-           tags: ${{ env.HELIX_IMAGE_REF }}
--          # PR images skip the shipped profile's thin LTO to build faster;
--          # pushes to main and releases build the `dist` binary they ship.
--          build-args: |
--            HELIX_BUILD_COMMIT=${{ github.sha }}
--            HELIX_CARGO_PROFILE=${{ github.event_name == 'pull_request' && 'release' || 'dist' }}
-+          build-args: HELIX_BUILD_COMMIT=${{ github.sha }}
-           load: true
-           push: false
-           provenance: false
-```
-
-**File**: `Dockerfile` (modified, +2/-5)
-```diff
-@@ -25,15 +25,12 @@ ARG HELIX_CARGO_FEATURES=""
- # Commit the server reports in its telemetry version. Release tags are applied
- # after the image is built, so the commit is what identifies a release.
- ARG HELIX_BUILD_COMMIT=""
--# Cargo profile of the server binary. Shipped images use `dist`; CI builds
--# pull-request images with `release`, which skips LTO to build faster.
--ARG HELIX_CARGO_PROFILE=dist
+@@ -1,3 +1,4 @@
++use crate::exec;
+ use crate::planning::tests::support::*;
+ use helix_ast::query::QueryRequest;
  
- RUN --mount=type=cache,target=/usr/local/cargo/registry \
-     --mount=type=cache,target=/usr/local/cargo/git \
-     --mount=type=cache,target=/workspace/target \
--    cargo build --locked --profile "${HELIX_CARGO_PROFILE}" --package server --bin server --features "${HELIX_CARGO_FEATURES}" \
--    && cp "target/${HELIX_CARGO_PROFILE}/server" /tmp/helix-server \
-+    cargo build --locked --profile dist --package server --bin server --features "${HELIX_CARGO_FEATURES}" \
-+    && cp target/dist/server /tmp/helix-server \
-     && readelf -l /tmp/helix-server \
-         | grep -Eq '/(lib/ld-linux-aarch64\.so\.1|lib64/ld-linux-x86-64\.so\.2)' \
-     && ! readelf -l /tmp/helix-server | grep -qi musl \
+@@ -554,3 +555,150 @@ fn ordinary_request_parameters_specialize_non_indexable_predicates_recursively()
+ 
+     assert_eq!(parameterized.steps(), literal.steps());
+ }
++
++#[test]
++fn counts_after_an_equality_filter_plan_with_and_without_the_parameter_value() {
++    let param = || NonEmptyString::new("t").unwrap();
++    let shapes = |predicate: Predicate| {
++        let users = || g().n_with_label("User").where_(predicate.clone());
++        let follows = || g().e_with_label("FOLLOWS").where_(predicate.clone());
++        [
++            users().count().into_ast(),
++            users().bind("u").count().into_ast(),
++            users().as_("u").count().into_ast(),
++            users().bind("u").limit(3_usize).count().into_ast(),
++            follows().count().into_ast(),
++            follows().bind("u").count().into_ast(),
++            follows().as_("u").count().into_ast(),
++            follows().bind("u").limit(3_usize).count().into_ast(),
++        ]
++    };
++    for uniqueness in [IndexUniqueness::NonUnique, IndexUniqueness::Unique] {
++        let mut indexes = builtin_label_indexes();
++        indexes.node_eq.insert(
++            ScopedPropertyKey::try_new("User", "tenant").unwrap(),
++            NodeEqualityIndexMeta::try_new("user_tenant")
++                .unwrap()
++                .with_uniqueness(uniqueness),
++        );
++        indexes.edge_eq.insert(
++            ScopedPropertyKey::try_new("FOLLOWS", "tenant").unwrap(),
++            EdgeEqualityIndexMeta::try_new("follows_tenant")
++                .unwrap()
++                .with_uniqueness(uniqueness),
++        );
++        let unbound = ctx(indexes);
++        let mut bound = unbound.clone();
++        bound.params = ParamBindings::default()
++            .with_query_value(param(), QueryValue::String("acme".to_owned()))
++            .into();
++        for (parameterized, literal) in shapes(Predicate::eq_param("tenant", "t"))
++            .into_iter()
++            .zip(shapes(Predicate::eq("tenant", "acme")))
++        {
++            // With a value, the parameter plans as the literal does.
++            assert_eq!(
++                executable_ast(parameterized.clone(), bound.clone()).steps(),
++                executable_ast(literal, unbound.clone()).steps(),
++                "{parameterized:?}"
++            );
++            // Without one, the count reads the parameter when it runs, and
++            // still counts from the index.
++            let plan = executable_ast(parameterized.clone(), unbound.clone());
++            let [step] = plan.steps() else {
++                panic!("one count step for {parameterized:?}: {:?}", plan.steps());
++            };
++            let ExecOp::Count { plan } = &step.op else {
++                panic!("a count for {parameterized:?}: {:?}", step.op);
++            };
++            let read = match plan.as_ref() {
++                ExecCountPlan::NodeDynamicEquality(count) => &count.param,
++                ExecCountPlan::EdgeDynamicEquality(count) => &count.param,
++                ExecCountPlan::Stream(stream) => match &stream.cursor {
++                    exec::ExecCountCursorPlan::Variable { input, .. } => match input.as_ref() {
++                        exec::ExecCountCursorPlan::NodeDynamicEquality { param, .. }
++                        | exec::ExecCountCursorPlan::EdgeDynamicEquality { param, .. } => param,
++                        input => panic!("an index cursor for {parameterized:?}: {input:?}"),
++                    },
++                    cursor => panic!("a bound cursor for {parameterized:?}: {cursor:?}"),
++                },
++                plan => panic!("an index count for {parameterized:?}: {plan:?}"),
++            };
++            assert_eq!(*read, param(), "{parameterized:?}");
++        }
++    }
++}
++
++#[test]
++fn counts_combining_an_unbound_equality_parameter_with_other_predicates_use_their_indexes() {
++    use exec::ExecCountCursorPlan as C;
++    type Expected = fn(&C) -> bool;
++    let indexes = builtin_label_indexes()
++        .with_node_eq(ScopedPropertyKey::try_new("User", "tenant").unwrap())
++        .with_node_eq(ScopedPropertyKey::try_new("User", "status").unwrap())
++        .with_node_range(
++            ScopedPropertyDirectionKey::try_new("User", "age", RangeIndexDirection::Asc).unwrap(),
++        );
++    let tenant = || Predicate::eq_param("tenant", "t");
++    let cases: [(Predicate, Expected); 5] = [
++        (
++            Predicate::and(vec![tenant(), Predicate::eq("status", "active")]),
++            |cursor| {
++                matches!(cursor, C::Intersect { driver, rest }
++                    if matches!(driver.as_ref(), C::NodeDynamicEquality { .. })
++                        && matches!(rest.as_ref(), [C::NodeBitmap(_)]))
++            },
++        ),
++        (
++            Predicate::and(vec![tenant(), Predicate::gt("age", 18_i64)]),
++            |cursor| {
++                matches!(curs
+```
+
+**File**: `crates/planner/src/rules/cardinality.rs` (modified, +72/-54)
+```diff
+@@ -734,12 +734,12 @@ fn classify_equality(
+             return Ok(EqualityValue::Dynamic(param.clone()));
+         }
+         ir::IndexValue::Param(param) => {
+-            let value = if let Some(value) = params.values.get(param) {
+-                value.clone()
+-            } else if let Some(value) = params.query_values.get(param) {
+-                query_property_value(value)?
+-            } else {
+-                return Err(rejection("missing_planning_equality_parameter"));
++            let value = match (params.values.get(param), params.query_values.get(param)) {
++                (Some(value), _) => value.clone(),
++                (None, Some(value)) => query_property_value(value)?,
++                // A plan made before its parameters are bound reads the value
++                // when it runs, as the row access of the same index does.
++                (None, None) => return Ok(EqualityValue::Dynamic(param.clone())),
+             };
+             ir::SecondaryIndexLiteral::new(value)
+                 .map_err(|_| rejection("unsupported_planning_equality_parameter"))?
+@@ -2826,16 +2826,17 @@ mod tests {
+             access(node_path(node_equality(
+                 "user_email",
+                 "email",
+-                ir::IndexValue::Param(name("missing")),
++                ir::IndexValue::Param(name("email")),
+                 catalog::IndexUniqueness::NonUnique,
+             ))),
+-            context::ParamBindings::default(),
++            context::ParamBindings::default()
++                .with_query_value(name("email"), QueryValue::Array(Vec::new())),
+             BTreeSet::new(),
+         );
+         assert!(matches!(
+             rejected,
+             optimizer::RuleResult::Rejected(RuleRejection { reason })
+-                if reason.as_ref() == "missing_planning_equality_parameter"
++                if reason.as_ref() == "unsupported_planning_equality_parameter"
+         ));
+     }
+ 
+@@ -2948,15 +2949,20 @@ mod tests {
+             plans(apply(source(), query_params, BTreeSet::new())).as_slice(),
+             [exec::ExecCountPlan::NodeAuthoritativeScan(_)]
+         ));
+-        assert!(matches!(
+-            plans(apply(
+-                source(),
+-                context::ParamBindings::default(),
+-                BTreeSet::from([foreach_container.clone()]),
+-            ))
+-            .as_slice(),
+-            [exec::ExecCountPlan::NodeDynamicEquality(_)]
+-        ));
++        // Without a value, the count reads the parameter when it runs, in a
++        // foreach body or not.
++        for late_bound in [BTreeSet::new(), BTreeSet::from([foreach_container.clone()])] {
++            assert!(matches!(
++                plans(apply(
++                    source(),
++                    context::ParamBindings::default(),
++                    late_bound,
++                ))
++                .as_slice(),
++                [exec::ExecCountPlan::NodeDynamicEquality(dynamic)]
++                    if dynamic.param == parameter
++            ));
++        }
+ 
+         let edge_source = || {
+             access(edge_path(edge_equality(
+@@ -2965,15 +2971,18 @@ mod tests {
+                 ir::IndexValue::Param(parameter.clone()),
+             )))
+         };
+-        assert!(matches!(
+-            plans(apply(
+-                edge_source(),
+-                context::ParamBindings::default(),
+-                BTreeSet::from([foreach_container]),
+-            ))
+-            .as_slice(),
+-            [exec::ExecCountPlan::EdgeDynamicEquality(_)]
+-        ));
++        for late_bound in [BTreeSet::new(), BTreeSet::from([foreach_container])] {
++            assert!(matches!(
++                plans(apply(
++                    edge_source(),
++                    context::ParamBindings::default(),
++                    late_bound,
++                ))
++                .as_slice(),
++                [exec::ExecCountPlan::EdgeDynamicEquality(dynamic)]
++                    if dynamic.param == parameter
++            ));
++        }
+     }
+ 
+     #[test]
+@@ -4102,44 +4111,51 @@ mod tests {
+         assert!(trailing_count_window(&[invalid_limit()]).is_err());
+         assert!(fold_cursor(exec::ExecCountCursorPlan::NodeFullScan, &[invalid_limit()],).is_err());
+ 
+-        let missing_node = || {
++        // A bound value no index can hold is the one equality a count rejects.
++        let unindexable = || {
++            context::ParamBindings::default()
++                .with_query_value(name("status"), QueryValue::Array(Vec::new()))
++        };
++        let unindexable_node = || {
+             node_equality(
+                 "node_eq:User:status",
+                 "status",
+-                ir::IndexValue::Param(name("missing")),
++                ir::IndexValue::Param(name("status")),
+                 catalog::IndexUniqueness::NonUnique,
+             )
+         };
+-        let missing_edge = || {
++        let unindexable_edge = || {
+             edge_equality(
+                 "edge_eq:LIKES:status",
+                 "status",
+-
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1428** (2026-12-18): docs: update which sorts and filters a range index serves (@mintlify[bot])
+- **PR #1425** (2026-12-18): Correct the cypher_scaling guards that edge-pair point gets outgrew (@matthewsanetra)
+- **PR #1424** (2026-12-18): Plan index counts whose equality parameter has no value yet (@matthewsanetra)
 - **PR #1423** (2026-12-17): Cut CI time and duplicate work (@xav-db)
 - **PR #1419** (2026-12-16): Stream repeat levels so a later limit or exists can stop them (@xav-db)
 - **PR #1418** (2026-12-16): Keep one row per element in repeat frontiers read by dedup or exists (@xav-db)
-- **PR #1417** (2026-12-17): Drive two-range intersections from the narrower range and honour LIMIT (@xav-db)
-- **PR #1416** (2026-12-16): Merge same-key range bounds into one range scan (@xav-db)
-- **PR #1415** (2026-12-16): Serve $id equality and membership filters with point reads (@xav-db)
 
 ---
 
@@ -2362,33 +2854,83 @@ build; amd64-only PR builds and the PR no-cache-to change stay.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Skip embedded wheel builds on engine-only PRs
+## X. Correct the cypher_scaling guards that edge-pair point gets outgrew
 
 **RULE**:
-When implementing operations in `.github/workflows/python-js-packages.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/db/examples/cypher_scaling.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a437175f`: Skip embedded wheel builds on engine-only PRs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec0ebb85`: Correct the cypher_scaling guards that edge-pair point gets outgrew. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/python-js-packages.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/examples/cypher_scaling.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  # Engine-only PRs (crates/**) skip the two release-mode wheel builds: Rust
-  # CI already compiles helixdb-uniffi on every crates PR, and the push run
-  # below still builds and smoke-tests the wheels after merge.
+    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
+    let sizes = if arguments.is_empty() {
+        vec![64, 512, 4096]
+    } else {
+        arguments
+            .iter()
+            .map(|value| value.parse())
+            .collect::<std::result::Result<Vec<usize>, _>>()?
+    };
+    println!("{}", serde_json::to_string_pretty(&report(sizes)?)?);
+    Ok(())
+}
+
+/// Measures every case at each size, failing on the first wrong result or
+/// exceeded guard.
+fn report(sizes: Vec<usize>) -> Result<serde_json::Value> {
+                .block_on(run(sizes))
+
+async fn run(sizes: Vec<usize>) -> Result<serde_json::Value> {
+    // `composed_window_limit` expects three rows past a skip of two, and by
+    // 36,000 creating the fixture exceeds the query memory budget.
+    if sizes.iter().any(|n| !(5..=32_768).contains(n)) {
+        return Err("benchmark sizes must be between 5 and 32768".into());
+    Ok(json!({
+        "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
+        "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
+        "storage_measurement":"foreground object-store reads and cache accesses from SlateD
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      - "crates/**"
+                .block_on(run())
+async fn run() -> Result<()> {
+    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
+    let sizes = if arguments.is_empty() {
+        vec![64, 512, 4096]
+    } else {
+        arguments
+            .iter()
+            .map(|value| value.parse())
+            .collect::<std::result::Result<Vec<usize>, _>>()?
+    };
+    if sizes.iter().any(|n| !(3..=100_000).contains(n)) {
+        return Err("benchmark sizes must be between 3 and 100000".into());
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&json!({
+            "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
+            "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
+            "storage_measurement":"foreground object-store reads and cache accesses from SlateDB task-scoped observer",
+            "samples":reports
+        }))?
+    );
+    Ok(())
+            // parents, and stops a hub parent after one correlated batch.
+                && (response.resources.reads.point_gets > 4
+                    && (response.resources.reads.point_gets > 4
+                        // Smaller hubs fit one correlated bat
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a437175f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec0ebb85` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

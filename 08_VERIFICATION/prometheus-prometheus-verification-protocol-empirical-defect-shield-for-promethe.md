@@ -4,22 +4,22 @@
 {
   "source_repository": "prometheus/prometheus",
   "source_url": "https://github.com/prometheus/prometheus",
-  "source_version": "978434c6",
+  "source_version": "032e10b2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T15:42:18.048Z",
+  "timestamp": "2026-12-18T19:41:35.213Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prometheus-prometheus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `978434c6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T15:42:18.048Z`  
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `032e10b2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T19:41:35.213Z`  
 > **Learning ID**: `learn-github-prometheus-prometheus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `prometheus/prometheus` (Commit: `978434c6`)
+- **Target Repository**: `prometheus/prometheus` (Commit: `032e10b2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T15:42:16.275Z  
+> **Harvest Timestamp**: 2026-12-18T19:41:32.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68414 stars
+- **Stars / Engagement**: 68427 stars
 
 ---
 
@@ -1793,11 +1793,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20924** (2026-12-18): **chore: Update repo sync message**
+  *Symptoms*: Update the repo sync commit/PR title with `chore` tag to statisfy automatic title checks in some repos.  <!--     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"      - Please sign CNCF's Developer Certificate of Origin and sign-off your commits by adding the -s / --signoff flag to `git commit`. See https://github.com/apps/dco for more information.      - If the PR adds or changes a behaviour or fixes a bug of an exported API it would need a unit/e2e test.      - Where possible use only exported APIs for tests to simplify the review and make it as close as possible to an actual library usage.      - Performance improvements would need a benchmark test to prove it.      - All exposed objects should have a comment.      - All comments should start with a capital letter and end with a full stop.  -->  #### Which issue(s) does the PR fix: <!-- If it applies. Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`. More at https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  <!-- Write NONE only if there is no user-facing change.  Otherwise use one of: [FEATURE] [ENHANCEMENT] [PERF] [BUGFIX] [SECURITY] [CHANGE] Following th
+
 - **Issue #20906** (2026-12-17): **scripts: fix file removal in sync_repo_files.sh**
   *Symptoms*: Follow-up to [#20863](https://github.com/prometheus/prometheus/pull/20863) and [#20873](https://github.com/prometheus/prometheus/pull/20873). File removal in [scripts/sync_repo_files.sh](https://github.com/prometheus/prometheus/blob/main/scripts/sync_repo_files.sh) still missed removals across synced repositories (for example, [prometheus-community/prometheus.rs#29](https://github.com/prometheus-community/prometheus.rs/pull/29) updated `approve-workflows.yml` without deleting `zizmor.yml`).  This PR fixes three bugs in `REMOVE_FILES` handling:  - Check file existence against `https://raw.githubusercontent.com/${org_repo}/${default_branch}/${remove_file}` instead of `[[ -f "${remove_file}" ]]`, which ran before cloning the target repo and inspected whichever directory was active from the previous loop iteration. Also honor `no_prometheus_repo_sync` on removed files, matching `SYNC_FILES`. - Remove the duplicate `in` in `for remove_file in in "${needs_remove[@]}"` that caused `fatal: pathspec 'in' did not match any files`. - Append removed files to `synced_paths` and stage changes (`git add .`) before running `git diff --cached --quiet FETCH_HEAD -- "${synced_paths[@]}"`, so open bot-only PRs get force-updated when files are removed or newly added.  ```release-notes NONE ```
-
-- **Issue #20897** (2026-12-17): **storage/remote/googleiam: support all Google credential types in credentials_file**
-  *Symptoms*: Commit `0ede19e2e` replaced `google.CredentialsFromJSON` with `option.WithAuthCredentialsFile(option.ServiceAccount, cfg.CredentialsFile)`, which rejects any credentials file whose JSON `type` is not `service_account` (such as Workload Identity Federation `external_account`, `authorized_user`, and `impersonated_service_account` configurations).  This reads the JSON `type` field from `credentials_file`, validates it against the four supported `option.CredentialsType` values, and passes the bytes to `option.WithAuthCredentialsJSON` without using deprecated APIs.  #### Release notes for end users  ```release-notes [BUGFIX] Remote write: Restore support for non-`service_account` Google credential types (including Workload Identity Federation `external_account`) in `google_iam.credentials_file`. ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1814,477 +1814,87 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd1907f3` (2026-12-17)
-**Commit Message**: Merge pull request #20657 from AynSiddiqui/scrape-inherited-timeout-relabel
+### Incident Patch 1: `9ec66d50` (2026-12-18)
+**Commit Message**: Fixup: check if we have any mmap markers
 
-scrape: apply inherited global timeout to discovered intervals
+We are clearing the map now, so should not check for nil.
 
-**File**: `config/config.go` (modified, +21/-0)
+Signed-off-by: Bryan Boreham <[REDACTED_EMAIL]>
+
+**File**: `tsdb/head_append.go` (modified, +1/-1)
 ```diff
-@@ -813,6 +813,11 @@ type ScrapeConfig struct {
- 	ScrapeInterval model.Duration `yaml:"scrape_interval,omitempty"`
- 	// The timeout for scraping targets of this config.
- 	ScrapeTimeout model.Duration `yaml:"scrape_timeout,omitempty"`
-+
-+	// globalScrapeTimeout keeps the uncapped global timeout when ScrapeTimeout
-+	// was inherited. ScrapeTimeout itself remains capped for configuration
-+	// output and jobs whose targets do not override the interval.
-+	globalScrapeTimeout model.Duration
- 	// The protocols to negotiate during a scrape. It tells clients what
- 	// protocol are accepted by Prometheus and with what preference (most wanted is first).
- 	// Supported values (case sensitive): PrometheusProto, OpenMetricsText0.0.1,
-@@ -948,6 +953,7 @@ func (c *ScrapeConfig) Validate(globalConfig GlobalConfig) error {
- 		return fmt.Errorf("scrape timeout greater than scrape interval for scrape config with job name %q", c.JobName)
+@@ -1500,7 +1500,7 @@ func (acc *appenderCommitContext) collectOOORecords(a *headAppenderBase) {
+ 	// WBL Graphically:
+ 	//	WBL Before this Commit(): [old samples before this commit for chunk 1]
+ 	//	WBL After this Commit():  [old samples before this commit for chunk 1][new samples in this commit for chunk 1]mmapmarker1[samples for chunk 2]mmapmarker2[samples for chunk 3]
+-	if acc.oooMmapMarkers != nil {
++	if len(acc.oooMmapMarkers) != 0 {
+ 		markers := make([]record.RefMmapMarker, 0, acc.oooMmapMarkersCount)
+ 		for ref, mmapRefs := range acc.oooMmapMarkers {
+ 			for _, mmapRef := range mmapRefs {
+```
+
+---
+
+### Incident Patch 2: `e4a0707f` (2026-12-17)
+**Commit Message**: Merge pull request #20146 from Huang-404-Q/fix/pool-max-size-bucket
+
+util/pool: create a bucket for maxSize
+
+**File**: `util/pool/pool.go` (modified, +7/-0)
+```diff
+@@ -36,6 +36,9 @@ func New(minSize, maxSize int, factor float64, makeFunc func(int) any) *Pool {
+ 	if maxSize < 1 {
+ 		panic("invalid maximum pool size")
  	}
- 	if c.ScrapeTimeout == 0 {
-+		c.globalScrapeTimeout = globalConfig.ScrapeTimeout
- 		c.ScrapeTimeout = min(globalConfig.ScrapeTimeout, c.ScrapeInterval)
++	if minSize > maxSize {
++		panic("invalid pool size range")
++	}
+ 	if factor <= 1 {
+ 		panic("invalid factor")
  	}
- 	if c.BodySizeLimit == 0 {
-@@ -1089,6 +1095,21 @@ func (c *ScrapeConfig) Validate(globalConfig GlobalConfig) error {
- 	return nil
- }
- 
-+// ScrapeTimeoutForInterval returns the timeout for a target interval.
-+// An inherited global timeout is resolved against an interval overridden per target.
-+func (c *ScrapeConfig) ScrapeTimeoutForInterval(interval model.Duration) model.Duration {
-+	if c.globalScrapeTimeout > 0 && interval > 0 {
-+		return min(c.globalScrapeTimeout, interval)
-+	}
-+	return c.ScrapeTimeout
-+}
-+
-+// ClearScrapeTimeout unsets the timeout, including one inherited from the global config.
-+func (c *ScrapeConfig) ClearScrapeTimeout() {
-+	c.ScrapeTimeout = 0
-+	c.globalScrapeTimeout = 0
-+}
-+
- // MarshalYAML implements the yaml.Marshaler interface.
- func (c *ScrapeConfig) MarshalYAML() (any, error) {
- 	return discovery.MarshalYAMLWithInlineConfigs(c)
-```
-
-**File**: `config/config_test.go` (modified, +29/-0)
-```diff
-@@ -1856,6 +1856,25 @@ func TestYAMLNotLongerSupportedAMApi(t *testing.T) {
- 	require.Error(t, err)
- }
- 
-+func TestScrapeTimeoutForInterval(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		cfg      ScrapeConfig
-+		interval model.Duration
-+		want     model.Duration
-+	}{
-+		{"zero interval", ScrapeConfig{ScrapeTimeout: 40, globalScrapeTimeout: 60}, 0, 40},
-+		{"negative interval", ScrapeConfig{ScrapeTimeout: 40, globalScrapeTimeout: 60}, -1, 40},
-+		{"shorter interval", ScrapeConfig{ScrapeTimeout: 40, globalScrapeTimeout: 60}, 30, 30},
-+		{"longer interval", ScrapeConfig{ScrapeTimeout: 40, globalScrapeTimeout: 60}, 90, 60},
-+		{"explicit timeout", ScrapeConfig{ScrapeTimeout: 40}, 30, 40},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			require.Equal(t, tc.want, tc.cfg.ScrapeTimeoutForInterval(tc.interval))
-+		})
-+	}
-+}
-+
- func TestYAMLRoundtrip(t *testing.T) {
- 	want, err := LoadFile("testdata/roundtrip.good.yml", false, promslog.NewNopLogger())
- 	require.NoError(t, err)
-@@ -1866,6 +1885,12 @@ func TestYAMLRoundtrip(t *testing.T) {
- 	got, err := Load(string(out), promslog.NewNopLogger())
- 	require.NoError(t, err)
- 
-+	for _, cfg := range got.ScrapeConfigs {
-+		require.Zero(t, cfg.globalScrapeTimeout)
-+	}
-+	for _, cfg := range want.ScrapeConfigs {
-+		cfg.globalScrapeTimeout = 0
-+	}
- 	require.Equal(t, want, got)
- }
- 
-@@ -2297,6 +2322,7 @@ func TestLoadConfig(t *testing.T) {
- 		cmpopts.IgnoreUnexported(regexp.Regexp{}),
- 		cmpopts.IgnoreUnexported(hetzner.SDConfig{}),
- 		cmpopts.IgnoreUnexported(Config{}),
-+		cmpopts.IgnoreUnexported(ScrapeConfig{}),
- 	})
- }
- 
-@@ -3483,6 +3509,9 @@ func TestGetScrapeConfigs(t *testing.T) {
- 			if tc.expectedError != "" {
- 				require.ErrorContains(t, err, tc.expectedError)
- 			}
-+			for _, cfg := range scfgs {
-+				cfg.globalScrapeTimeout = 0
-+			}
- 			require.Equal(t, tc.expectedResult, scfgs)
- 		})
- 	}
-```
-
-**File**: `docs/configuration/configuration.md` (modified, +6/-1)
-```diff
-@@ -3784,7 +3784,12 @@ The `__param_<name>`
- label is set to the value of the first passed URL parameter called `<name>`, as defined in `scrape_config`.
- 
- The `__scrape_interval__` and `__scrape_timeout__` labels are set to the target's
--interval and timeout, as specified in `scrape_config`.
-+interval and timeout, as specified in `scrape_config`. Service discovery integrations
-+that override `__scrape_interval__` should also override `__scrape_timeout__` to keep
-+the settings consistent. If a scrape config has no `scrape_timeout` and service discovery
-+has not set `__scrape_timeout__`, the global timeout is capped by an interval supplied
-+by service discovery, before relabeling. Relabeling `__scrape_interval__` does not
-+recalculate `__scrape_timeout__`.
- 
- The `__convert_classic_histograms_to_nhcb__` label is set to the target's
- `convert_classic_histograms_to_nhcb` value, as specified in `scrape_config`
-```
-
-**File**: `scrape/manager_test.go` (modified, +134/-0)
-```diff
-@@ -623,6 +623,140 @@ func TestPopulateLabels(t *testing.T) {
- 	}
- }
- 
-+func TestInheritedGlobalScrapeTimeoutWithDiscoveredInterval(t *testing.T) {
-+	for _, tc := range []struct {
-+		name                  string
-+		jobInterval           string
-+		jobTimeout            string
-+		targetInterval        model.LabelValue
-+		targetTimeout         model.LabelValue
-+		wantTimeout           string
-+		relabelTimeout        bool
-+		groupInterval         bool
-+		relabelInterval       string
-+		wantDiscoveredTimeout string
-+		wantErr               string
-+	}{
-+		{name: "group interval", jobInterval: "    scrape_interval: 40s\n", targetInterval: "30s", groupInterval: true, wantTimeout: "30s"},
-+		{name: "zero interval", jobInterval: "    scrape_interval: 40s\n", targetInterval: "0s", wantDiscoveredTimeout: "40s", wantErr: "scrape interval cannot be 0"},
-+		{name: "invalid interval", jobInterval: "    scrape_interval: 40s\n", targetInterval: "invalid", wantDiscoveredTimeout: "40s", wantErr: "error parsing scrape interval"},
-+		{name: "relabel shorter interval", targetInterval: "5m", relabelInterval: "30s", wantDiscoveredTimeout: "1m", wantErr: "scrape timeout cannot be greater than scrape interval"},
-+		{name: "relabel longer interval", targetInterval: "30s", relabelInterval: "5m", wantTimeout: "30s"},
-+		{name: "explicit timeout exceeds discovered interval", jobInterval: "    scrape_interval: 40s\n", jobTimeout: "    scrape_timeout: 30s\n", targetInterval: "20s", wantDiscoveredTimeout: "30s", wantErr: "scrape timeout cannot be greater than scrape interval"},
-+		{
-+			name:           "global timeout applies to longer discovered interval",
-+			jobInterval:    "    scrape_interval: 40s\n",
-+			targetInterval: "5m",
-+			wantTimeout:    "1m",
-+		},
-+		{
-+			name:           "global timeout is capped to shorter discovered interval",
-+			jobInterval:    "    scrape_interval: 40s\n",
-+			targetInterval: "30s",
-+			wantTimeout:    "30s",
-+		},
-+		{
-+			name:           "discovered timeout takes precedence",
-+			jobInterval:    "    scrape_interval: 40s\n",
-+			targetInterval: "5m",
-+			targetTimeout:  "2m",
-+			wantTimeout:    "2m",
-+		},
-+		{
-+			name:           "discovered timeout equal to job default takes precedence",
-+			jobInterval:    "    scrape_interval: 40s\n",
-+			targetInterval: "5m",
-+			targetTimeout:  "40s",
-+			wantTimeout:    "40s",
-+		},
-+		{
-+			name:           "relabeled timeout equal to job default takes precedence",
-+			jobInterval:    "    scrape_interval: 40s\n",
-+			targetInterval: "5m",
-+			relabelTimeout: true,
-+			wantTimeout:    "40s",
-+		},
-+		{
-+			name:           "inherited job interval with shorter discovered interval",
-+			targetInterval: "30s",
-+			wantTimeout:    "30s",
-+		},
-+		{
-+			name:           "explicit job timeout is preserved",
-+			jobInterval:    "    scrape_interval: 40s\n",
-+			jobTimeout:     "    scrape_timeout: 30s\n",
-+			targetInterval: "5m",
-+			wantTimeout:    "30s",
-+		},
-+		{
-+			name:        "job defaults are unchanged without a discovered interval",
-+			jobInterval: "    scrape_interval: 40s\n",
-+			wantTimeout: "40s",
-+		},
-+		{
-+			name:           "inherited job interval is unchanged",
-+			targetInterval: "5m",
-+			wantTimeout:    "1m",
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			relabelConfig := ""
-+			if tc.relabelTimeout {
-+				relabelConfig = "    relabel_configs:\n      - target_label: __scrape_timeout__\n        replacement: 40s\n"
-+			}
-+			if tc.relabelInterval != "" {
-+				relabelConfig = "    relabel_configs:\n      - target_label: __scrape_interval__\n        replacement: " + tc.relabelInterval + "\n"
-+			}
-+			cfg := loadConfiguration(t, fmt.Sprintf(`
-+global:
-+  scrape_interval: 1m
-+  scrape_timeout: 1m
-+scrape_configs:
-+  - job_name: example
-+%s%s%s    static_configs:
-+      - targets: ["target.example:9100"]
-+`, tc.jobInterval, tc.jobTimeout, relabelConfig))
-+			sc := cfg.ScrapeConfigs[0]
-+
-+			if tc.name == "global timeout applies to longer discovered interval" {
-+				b, err := yaml.Marshal(sc)
-+				require.NoError(t, err)
-+				require.Contains(t, string(b), "scrape_timeout: 40s", "marshaled configuration must keep showing the job-level capped timeout")
-+			}
-+
-+			targetLabels := model.LabelSet{model.AddressLabel: "target.example:9100"}
-+			if tc.targetInterval != "" {
-+				targetLabels[model.ScrapeIntervalLabel] = tc.targetInterval
-+			}
-+			if tc.targetTimeout != "" {
-+				targetLabels[model.ScrapeTimeoutLabel] = tc.targetTimeout
-+			}
-+			groupLabels := model.LabelSet{}
-+			if tc.groupInterval {
-+				groupLabels[model.ScrapeIntervalLabel] = targetLabels[model.ScrapeIntervalLabel]
-+				delete(targetLabels, model.ScrapeIntervalLabel)
-+			}
-+			lb := labels.NewBuilder(labels.EmptyLabels())
-+			PopulateDiscoveredLabels(lb, sc, targetLabels, groupLabels)
-+			wantDiscovered := tc.wantDiscoveredTimeout
-+			if wantDiscovered == "" {
-+				wantDiscovered = tc.wantTimeout
-+			}
-+			if tc.relabelTimeout {
-+				wantDiscovered = "1m"
-+			}
-+			require.Equ
-```
-
-**File**: `scrape/scrape.go` (modified, +1/-1)
-```diff
-@@ -3165,7 +3165,7 @@ func zeroConfig(c *config.ScrapeConfig) *config.ScrapeConfig {
- 	z := *c
- 	// We zero out the fields that for sure don't affect scrape.
- 	z.ScrapeInterval = 0
--	z.ScrapeTimeout = 0
-+	z.ClearScrapeTimeout()
- 	z.SampleLimit = 0
- 	z.HTTPClientConfig = config_util.HTTPClientConfig{}
- 	return &z
-```
-
-**File**: `scrape/scrape_test.go` (modified, +17/-0)
-```diff
-@@ -7766,6 +7766,23 @@ func TestReusableConfig(t *testing.T) {
- 	}
- }
- 
-+func TestReusableConfigInheritedTimeout(t *testing.T) {
-+	load := func(globalTimeout string) *config.ScrapeConfig {
-+		cfg, err := config.Load(fmt.Sprintf(`
-+global:
-+  scrape_interval: 1m
-+  scrape_timeout: %s
-+scrape_configs:
-+  - job_name: test
-+`, globalTimeout), promslog.NewNopLogger())
-+		require.NoError(t, err)
-+		scfgs, err := cfg.GetScrapeConfigs()
-+		require.NoError(t, err)
-+		return scfgs[0]
-+	}
-+	require.True(t, reusableCache(load("20s"), load("30s")))
-+}
-+
- func TestReuseScrapeCache(t *testing.T) {
- 	foreachAppendable(t, func(t *testing.T, appV2 bool) {
- 		testReuseScrapeCache(t, appV2)
-```
-
-**File**: `scrape/target.go` (modified, +9/-1)
-```diff
-@@ -617,11 +617,19 @@ func PopulateDiscoveredLabels(lb *labels.Builder, cfg *config.ScrapeConfig, tLab
+@@ -51,6 +54,10 @@ func New(minSize, maxSize int, factor float64, makeFunc func(int) any) *Pool {
  		}
+ 		s = next
  	}
- 
-+	// Resolve the inherited timeout against the discovered interval before relabeling.
-+	timeout := cfg.ScrapeTimeout
-+	if value := lb.Get(model.ScrapeIntervalLabel); value != "" {
-+		if interval, err := model.ParseDuration(value); err == nil && interval > 0 {
-+			timeout = cfg.ScrapeTimeoutForInterval(interval)
-+		}
++	// Ensure maxSize has a bucket; otherwise Get allocates and Put drops the slice.
++	if sizes[len(sizes)-1] < maxSize {
++		sizes = append(sizes, maxSize)
 +	}
-+
- 	// Copy labels into the labelset for the target if they are not set already.
- 	scrapeLabels := []labels.Label{
- 		{Name: model.JobLabel, Value: cfg.JobName},
- 		{Name: model.ScrapeIntervalLabel, Value: cfg.ScrapeInterval.String()},
--		{Name: model.ScrapeTimeoutLabel, Value: cfg.ScrapeTimeout.String()},
-+		{Name: model.ScrapeTimeoutLabel, Value: timeout.String()},
- 		{Name: model.MetricsPathLabel, Value: cfg.MetricsPath},
- 		{Name: model.SchemeLabel, Value: cfg.Scheme},
- 		{Name: convertClassicHistogramsToNHCBLabel, Value: strconv.FormatBool(cfg.ConvertClassicHistogramsToNHCBEnabled())},
+ 
+ 	p := &Pool{
+ 		buckets: make([]sync.Pool, len(sizes)),
 ```
 
----
-
-### Incident Patch 2: `300f81cb` (2026-12-17)
-**Commit Message**: scripts: fix file removal in sync_repo_files.sh (#20906)
-
-Fixes three bugs in REMOVE_FILES handling in scripts/sync_repo_files.sh:
-
-- Check file presence against the target repository on GitHub (and honor no_prometheus_repo_sync) instead of checking the local working directory before cloning.
-- Fix the duplicate 'in' in the removal loop that passed 'in' to git rm.
-- Track removed paths in synced_paths and stage changes before comparing against FETCH_HEAD, so stale open bot PRs get force-updated when files are added or removed.
-
-Signed-off-by: Bartek Plotka <[REDACTED_EMAIL]>
-
-**File**: `scripts/sync_repo_files.sh` (modified, +13/-6)
+**File**: `util/pool/pool_test.go` (modified, +14/-0)
 ```diff
-@@ -272,10 +272,15 @@ process_repo() {
-   done
- 
-   for remove_file in ${REMOVE_FILES}; do
--    if [[ -f "${remove_file}" ]] ; then
--      repo_log_yellow "${remove_file} needs removing."
--      needs_remove+=("${remove_file}")
-+    if ! target_file="$(curl -sL --fail "https://raw.githubusercontent.com/${org_repo}/${default_branch}/${remove_file}")"; then
-+      continue
-+    fi
-+    if check_no_sync "${target_file}" ; then
-+      repo_log "${remove_file} is marked as do not sync, skipping removal."
-+      continue
-     fi
-+    repo_log_yellow "${remove_file} needs removing."
-+    needs_remove+=("${remove_file}")
-   done
- 
-   if [[ "${#needs_update[@]}" -eq 0 ]] && [[ "${#needs_remove[@]}" -eq 0 ]] ; then
-@@ -309,8 +314,9 @@ process_repo() {
- 
-   repo_log "File sync complete"
- 
--  for remove_file in in "${needs_remove[@]}"; do
-+  for remove_file in "${needs_remove[@]}"; do
-     git rm "${remove_file}"
-+    synced_paths+=("${remove_file}")
-   done
- 
-   repo_log "File remove complete"
-@@ -319,6 +325,8 @@ process_repo() {
-     git config user.email "${git_mail}"
-     git config user.name "${git_user}"
- 
-+    git add .
-+
-     if [[ -n "${force_fork}" ]]; then
-       # An open, bot-only PR already exists. The branch is rebuilt from the
-       # default branch above so it stays current with the base; only force-push
-@@ -328,14 +336,13 @@ process_repo() {
-         repo_log_red "Can't fetch '${branch}' from fork ${force_fork}."
-         return 1
-       fi
--      if git diff --quiet FETCH_HEAD -- "${synced_paths[@]}"; then
-+      if git diff --cached --quiet FETCH_HEAD -- "${synced_paths[@]}"; then
-         repo_log_green "Open PR is already up to date, not force-pushing."
-         return
-       fi
-       repo_log_yellow "Open PR is stale, force-updating the branch."
-     fi
- 
--    git add .
-     git commit -s -m "${commit_msg}"
-     repo_log "Commit created"
-     local fork_org_repo
-```
-
----
-
-### Incident Patch 3: `2c49b4e2` (2026-12-17)
-**Commit Message**: scrape: ignore inherited timeout when comparing configs for cache reuse
-
-Signed-off-by: Ayaan <[REDACTED_EMAIL]>
-
-**File**: `config/config.go` (modified, +6/-0)
-```diff
-@@ -1104,6 +1104,12 @@ func (c *ScrapeConfig) ScrapeTimeoutForInterval(interval model.Duration) model.D
- 	return c.ScrapeTimeout
+@@ -62,3 +62,17 @@ func TestPoolAdvancesWithFractionalFactor(t *testing.T) {
+ 	p := New(1, 5, 1.01, makeFunc)
+ 	require.Equal(t, []int{1, 2, 3, 4, 5}, p.sizes)
  }
- 
-+// ClearScrapeTimeout unsets the timeout, including one inherited from the global config.
-+func (c *ScrapeConfig) ClearScrapeTimeout() {
-+	c.ScrapeTimeout = 0
-+	c.globalScrapeTimeout = 0
++
++func TestPoolRejectsInvertedRange(t *testing.T) {
++	require.Panics(t, func() { New(10, 5, 2, makeFunc) })
 +}
 +
- // MarshalYAML implements the yaml.Marshaler interface.
- func (c *ScrapeConfig) MarshalYAML() (any, error) {
- 	return discovery.MarshalYAMLWithInlineConfigs(c)
-```
-
-**File**: `scrape/scrape.go` (modified, +1/-1)
-```diff
-@@ -3165,7 +3165,7 @@ func zeroConfig(c *config.ScrapeConfig) *config.ScrapeConfig {
- 	z := *c
- 	// We zero out the fields that for sure don't affect scrape.
- 	z.ScrapeInterval = 0
--	z.ScrapeTimeout = 0
-+	z.ClearScrapeTimeout()
- 	z.SampleLimit = 0
- 	z.HTTPClientConfig = config_util.HTTPClientConfig{}
- 	return &z
-```
-
-**File**: `scrape/scrape_test.go` (modified, +17/-0)
-```diff
-@@ -7766,6 +7766,23 @@ func TestReusableConfig(t *testing.T) {
- 	}
- }
- 
-+func TestReusableConfigInheritedTimeout(t *testing.T) {
-+	load := func(globalTimeout string) *config.ScrapeConfig {
-+		cfg, err := config.Load(fmt.Sprintf(`
-+global:
-+  scrape_interval: 1m
-+  scrape_timeout: %s
-+scrape_configs:
-+  - job_name: test
-+`, globalTimeout), promslog.NewNopLogger())
-+		require.NoError(t, err)
-+		scfgs, err := cfg.GetScrapeConfigs()
-+		require.NoError(t, err)
-+		return scfgs[0]
-+	}
-+	require.True(t, reusableCache(load("20s"), load("30s")))
-+}
++func TestPoolCoversMaxSize(t *testing.T) {
++	p := New(1_000, 1_000_000, 3, makeFunc)
 +
- func TestReuseScrapeCache(t *testing.T) {
- 	foreachAppendable(t, func(t *testing.T, appV2 bool) {
- 		testReuseScrapeCache(t, appV2)
++	// Assert the bucket table rather than allocations: sync.Pool may drop entries on GC.
++	require.Equal(t, []int{1000, 3000, 9000, 27000, 81000, 243000, 729000, 1000000}, p.sizes)
++	s := p.Get(1_000_000)
++	require.Equal(t, 1_000_000, cap(s.([]int)))
++	p.Put(s)
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20924** (2026-12-18): chore: Update repo sync message (@SuperQ)
 - **PR #20906** (2026-12-17): scripts: fix file removal in sync_repo_files.sh (@bwplotka)
+- **PR #20898** (2026-12-18): perf(tsdb): Reduce memory allocation when appending out-of-order series (@bboreham)
 - **PR #20897** (2026-12-17): storage/remote/googleiam: support all Google credential types in credentials_file (@bwplotka)
 - **PR #20894** (2026-12-16): test(tsdb/index): expand V4 postings page corruption coverage (@roidelapluie)
 - **PR #20892** (2026-12-16): chore: only mention authors needing action in pr-triage-board (@bwplotka)
-- **PR #20886** (2026-12-16): docs: improve contributing guide (@SoloJacobs)
-- **PR #20879** (2026-12-16): web/api/v1: compile search in parseSearchParams (@tcp13equals2)
 
 ---
 
@@ -2304,51 +1914,31 @@ Signed-off-by: Ayaan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in config.go
+## X. Fixup: check if we have any mmap markers
 
 **RULE**:
-When implementing operations in `config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tsdb/head_append.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd1907f3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ec66d50`: Fixup: check if we have any mmap markers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/config.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/head_append.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-	// globalScrapeTimeout keeps the uncapped global timeout when ScrapeTimeout
-	// was inherited. ScrapeTimeout itself remains capped for configuration
-	// output and jobs whose targets do not override the interval.
-	globalScrapeTimeout model.Duration
-		c.globalScrapeTimeout = globalConfig.ScrapeTimeout
-// ScrapeTimeoutForInterval returns the timeout for a target interval.
-// An inherited global timeout is resolved against an interval overridden per target.
-func (c *ScrapeConfig) ScrapeTimeoutForInterval(interval model.Duration) model.Duration {
-	if c.globalScrapeTimeout > 0 && interval > 0 {
-		return min(c.globalScrapeTimeout, interval)
-	}
-	return c.ScrapeTimeout
-}
-
-// ClearScrapeTimeout unsets the timeout, including one inherited from the global config.
-func (c *ScrapeConfig) ClearScrapeTimeout() {
-	c.ScrapeTimeout = 0
-	c.globalScrapeTimeout = 0
-}
-
+	if len(acc.oooMmapMarkers) != 0 {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	if acc.oooMmapMarkers != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd1907f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ec66d50` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

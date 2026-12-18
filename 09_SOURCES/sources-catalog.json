@@ -135,8 +135,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "b6121f17e4b96a9c59d969c7dc54f013f6936623c51fda63497a4cf849f10ee5",
-    "lastHarvestedAt": "2026-12-13T07:09:12.301Z",
+    "contentHash": "5920b85e7187a79b97bbeaff951c2c168bf23814cd1f7685f9fbe1d4ae9e10c9",
+    "lastHarvestedAt": "2026-12-18T19:41:23.490Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf"
   },
   "hf-sentence-transformers-all-minilm-l6-v2": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "9c6a5f21",
+    "sourceVersion": "c654121f",
     "license": "Apache-2.0",
-    "contentHash": "9ef73e6796d36756a2dfbd20f22b3bdc461a849a03f166d32f1b9a0d4f6ec780",
-    "lastHarvestedAt": "2026-12-18T11:04:50.860Z",
+    "contentHash": "da1fc417a448561b37ed220b053b8870e2c40692e0bbe427352ba813c4a56736",
+    "lastHarvestedAt": "2026-12-18T19:41:39.564Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "03612c77",
+    "sourceVersion": "ec0ebb85",
     "license": "Apache-2.0",
-    "contentHash": "bdce9d2947a63afa2f79f26a9aef35ac3d1657dbf26f9c7b4ce8b5653ab2b29c",
-    "lastHarvestedAt": "2026-12-17T12:17:29.010Z",
+    "contentHash": "cf5c4f9e0a047923cf451df954add83bbe1d7ae64821cf147aae4a3c7956312e",
+    "lastHarvestedAt": "2026-12-18T19:41:40.019Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "978434c6",
+    "sourceVersion": "032e10b2",
     "license": "Apache-2.0",
-    "contentHash": "ef6f1f260ca6615b2568b3b172d23228730327b8cf1d713bcca17f610cb12085",
-    "lastHarvestedAt": "2026-12-17T15:42:17.631Z",
+    "contentHash": "f490fb1aa844a2b4122dcb48bc52bac91c1fc282cf1b914b45a5ce0e27444f50",
+    "lastHarvestedAt": "2026-12-18T19:41:34.771Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {

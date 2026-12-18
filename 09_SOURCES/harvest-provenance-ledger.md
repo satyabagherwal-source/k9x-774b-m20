@@ -20139,3 +20139,7 @@ Every entry in this ledger must capture:
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `66879188` | Multi-dimensional audit evidence | 2026-12-18T19:28:48.805Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `b20c2163` | Multi-dimensional audit evidence | 2026-12-18T19:28:49.313Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `b0b797fd` | Multi-dimensional audit evidence | 2026-12-18T19:28:54.334Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-18T19:41:23.490Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `032e10b2` | Multi-dimensional audit evidence | 2026-12-18T19:41:34.771Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `c654121f` | Multi-dimensional audit evidence | 2026-12-18T19:41:39.564Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `ec0ebb85` | Multi-dimensional audit evidence | 2026-12-18T19:41:40.019Z |

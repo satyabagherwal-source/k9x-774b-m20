@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T19:29:04.363Z",
+  "last_updated": "2026-12-18T19:41:50.180Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T16:01:23.527Z",
@@ -248,7 +248,7 @@
       "staged_for_review": 1
     },
     "prometheus-prometheus-learnings.md": {
-      "processed_at": "2026-12-17T15:42:22.710Z",
+      "processed_at": "2026-12-18T19:41:45.752Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-18T11:09:33.950Z",
+      "processed_at": "2026-12-18T19:41:48.205Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1723,7 +1723,7 @@
       "staged_for_review": 1
     },
     "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-13T07:09:23.862Z",
+      "processed_at": "2026-12-18T19:41:44.764Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5053,7 +5053,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11925,
+  "total_dossiers_evaluated": 11928,
   "total_canonical_promoted": 1070,
-  "total_staged_for_review": 8817
+  "total_staged_for_review": 8819
 }

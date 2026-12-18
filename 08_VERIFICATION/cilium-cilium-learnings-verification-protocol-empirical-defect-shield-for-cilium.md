@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T11:09:34.493Z",
+  "timestamp": "2026-12-18T19:41:48.793Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T11:09:34.493Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T19:41:48.793Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `9c6a5f21`  
+> **Source Version**: `c654121f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T11:04:49.386Z  
+> **Timestamp**: 2026-12-18T19:41:37.511Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T11:04:49.226Z  
+> **Harvest Timestamp**: 2026-12-18T19:41:37.506Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26030 stars
+- **Stars / Engagement**: 26034 stars
 
 ---
 
@@ -1285,16 +1285,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50850** (2026-12-17): **policy/commands: parse CiliumClusterwideNetworkPolicy in makeCNPEntries**
-  *Symptoms*: Fixes #50811  ### Summary - Decode `CiliumClusterwideNetworkPolicy` manifests into `ciliumv2.CiliumClusterwideNetworkPolicy` instead of `ciliumv2.CiliumNetworkPolicy` in `makeCNPEntries`, and call `ccnp.Parse(s.log, clusterName)`. - Resolves `CiliumNetworkPolicy must have name` when staging a valid CCNP with `policy/mapstate/stage`.
-  **Post-Mortem & Fix Analysis**:
-  > Inauthentic automated bot activity has been detected on this PR, in violation of the Cilium [Generative AI Policy](https://github.com/cilium/community/blob/main/AI-POLICY.md). Please do not auto-generate submissions to open source projects. If you wish to appeal this decision, please open a thread on [#dev-appeals](https://cilium.slack.com/archives/C0C8TE8E7N1) on Cilium Slack. Closing.
-
-- **Issue #50843** (2026-12-18): **ci: run all Gateway API conformance jobs on PRs**
-  *Symptoms*: Use the same four-job matrix for PR-triggered runs and pushes so conformance reporting, IPsec, and experimental split mode are tested before merge instead of only afterward.  Note: Recent GW API update to 1.7.0 failed in one job that was not even executed on a non-fork PR.
+- **Issue #50862** (2026-12-18): **servicemesh: Replace pointer helpers with new expressions**
+  *Symptoms*: Use Go’s built-in `new(value)` (since go 1.26) in servicemesh related code, model ingestion and translation, and related tests.  ``` The built-in new function, which creates a new variable, now allows its operand to be an expression, specifying the initial value of the variable.  This feature is particularly useful when working with serialization packages such as encoding/json or protocol buffers that use a pointer to represent an optional value, as it enables an optional field to be populated in a simple expression, for example: ```  https://go.dev/doc/go1.26#language
   **Post-Mortem & Fix Analysis**:
   > /test
-  > all 4 jobs ✔️ 
+
+- **Issue #50854** (2026-12-18): **k8s: Delegate kcnp,np ownership to policy owners**
+  *Symptoms*: These files were previously not owned by the policy code owner, but it makes sense for them to review any changes to these files.  @cilium/sig-k8s  @cilium/sig-policy 
+  **Post-Mortem & Fix Analysis**:
+  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1311,46 +1310,116 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7033d1ac` (2026-12-03)
-**Commit Message**: ctmap: fix shutdown behavior for FakeGCRunner's Observe*()
+### Incident Patch 1: `01cd1288` (2026-12-17)
+**Commit Message**: examples/gateway: bound external authz server timeouts
 
-To behave properly during shutdown, these stubs would need to respect the
-context and call complete(). But we can also just shrink them to an
-empty stream.
+Set header, write, and idle timeouts and limit request headers. With these
+timeout fields left at zero, ReadHeaderTimeout and IdleTimeout fall back to
+ReadTimeout (also zero here), while WriteTimeout is disabled.
 
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
+See https://pkg.go.dev/net/http#Server for details.
 
-**File**: `pkg/maps/ctmap/types.go` (modified, +2/-3)
+Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
+
+**File**: `examples/kubernetes/gateway/external-authz/main.go` (modified, +3/-0)
 ```diff
-@@ -4,7 +4,6 @@
- package ctmap
+@@ -61,6 +61,9 @@ func main() {
+ 		Addr:              fmt.Sprintf(":%d", httpPort),
+ 		Handler:           newHTTPMux(logger),
+ 		ReadHeaderTimeout: 5 * time.Second,
++		WriteTimeout:      60 * time.Second,
++		IdleTimeout:       60 * time.Second,
++		MaxHeaderBytes:    64 << 10,
+ 	}
  
- import (
--	"context"
- 	"fmt"
- 	"strings"
- 	"unsafe"
-@@ -442,9 +441,9 @@ func (g fakeCTMapGC) Run(filter GCFilter) (int, error) {
- }
+ 	grpcLis, err := net.Listen("tcp", fmt.Sprintf(":%d", grpcPort))
+```
+
+---
+
+### Incident Patch 2: `77d890e0` (2026-12-17)
+**Commit Message**: pprof: bound HTTP server timeouts
+
+Set header, write, and idle timeouts and limit request headers. With these
+timeout fields left at zero, ReadHeaderTimeout and IdleTimeout fall back to
+ReadTimeout (also zero here), while WriteTimeout is disabled.
+
+See https://pkg.go.dev/net/http#Server for details.
+
+Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
+
+**File**: `pkg/pprof/cell.go` (modified, +6/-1)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"github.com/spf13/pflag"
  
- func (g fakeCTMapGC) Observe4() stream.Observable[GCEvent] {
--	return stream.FuncObservable[GCEvent](func(ctx context.Context, next func(event GCEvent), complete func(err error)) {})
-+	return stream.Empty[GCEvent]()
- }
+ 	"github.com/cilium/cilium/pkg/logging/logfields"
++	"github.com/cilium/cilium/pkg/time"
+ )
  
- func (g fakeCTMapGC) Observe6() stream.Observable[GCEvent] {
--	return stream.FuncObservable[GCEvent](func(ctx context.Context, next func(event GCEvent), complete func(err error)) {})
-+	return stream.Empty[GCEvent]()
- }
+ const (
+@@ -129,7 +130,11 @@ func (s *server) Start(ctx cell.HookContext) error {
+ 	mux.HandleFunc("/debug/pprof/trace", pprof.Trace)
+ 
+ 	s.httpSrv = &http.Server{
+-		Handler: mux,
++		Handler:           mux,
++		ReadHeaderTimeout: 5 * time.Second,
++		WriteTimeout:      60 * time.Second,
++		IdleTimeout:       60 * time.Second,
++		MaxHeaderBytes:    64 << 10,
+ 	}
+ 	go func() {
+ 		if err := s.httpSrv.Serve(s.listener); !errors.Is(err, http.ErrServerClosed) {
+```
+
+---
+
+### Incident Patch 3: `147a4108` (2026-12-17)
+**Commit Message**: hubble/relay: bound metrics server timeouts
+
+Set header, write, and idle timeouts and limit request headers. With these
+timeout fields left at zero, ReadHeaderTimeout and IdleTimeout fall back to
+ReadTimeout (also zero here), while WriteTimeout is disabled.
+
+See https://pkg.go.dev/net/http#Server for details.
+
+Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
+
+**File**: `pkg/hubble/relay/server/server.go` (modified, +7/-2)
+```diff
+@@ -28,6 +28,7 @@ import (
+ 	"github.com/cilium/cilium/pkg/hubble/relay/observer"
+ 	"github.com/cilium/cilium/pkg/hubble/relay/pool"
+ 	"github.com/cilium/cilium/pkg/logging/logfields"
++	"github.com/cilium/cilium/pkg/time"
+ )
+ 
+ var (
+@@ -135,8 +136,12 @@ func New(options ...Option) (*Server, error) {
+ 		mux := http.NewServeMux()
+ 		mux.Handle("/metrics", promhttp.HandlerFor(registry, promhttp.HandlerOpts{}))
+ 		metricsServer = &http.Server{
+-			Addr:    opts.metricsListenAddress,
+-			Handler: mux,
++			Addr:              opts.metricsListenAddress,
++			Handler:           mux,
++			ReadHeaderTimeout: 5 * time.Second,
++			WriteTimeout:      60 * time.Second,
++			IdleTimeout:       60 * time.Second,
++			MaxHeaderBytes:    64 << 10,
+ 		}
+ 	}
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50862** (2026-12-18): servicemesh: Replace pointer helpers with new expressions (@mhofstetter)
+- **PR #50854** (2026-12-18): k8s: Delegate kcnp,np ownership to policy owners (@joestringer)
 - **PR #50850** (closed): policy/commands: parse CiliumClusterwideNetworkPolicy in makeCNPEntries (@sundeep8967)
 - **PR #50843** (2026-12-18): ci: run all Gateway API conformance jobs on PRs (@mhofstetter)
 - **PR #50841** (2026-12-18): xds/experimental: Skip callbacks after watcher removal (@mhofstetter)
-- **PR #50835** (2026-12-17): workflows/ipsec: Timeout on key rotation (@pchaigno)
-- **PR #50830** (2026-12-17): README: Update releases (@aanm)
-- **PR #50828** (2026-12-18): cli: retry the requests of the multi-pool skip-masquerade test (@ekoops)
+- **PR #50838** (2026-12-18): Bound additional HTTP server timeouts (@tklauser)
 
 ---
 
@@ -1370,34 +1439,33 @@ Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ctmap: fix shutdown behavior for FakeGCRunner's Observe*()
+## X. examples/gateway: bound external authz server timeouts
 
 **RULE**:
-When implementing operations in `pkg/maps/ctmap/types.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/kubernetes/gateway/external-authz/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7033d1ac`: ctmap: fix shutdown behavior for FakeGCRunner's Observe*(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01cd1288`: examples/gateway: bound external authz server timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/maps/ctmap/types.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/kubernetes/gateway/external-authz/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	return stream.Empty[GCEvent]()
-	return stream.Empty[GCEvent]()
+		WriteTimeout:      60 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		MaxHeaderBytes:    64 << 10,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"context"
-	return stream.FuncObservable[GCEvent](func(ctx context.Context, next func(event GCEvent), complete func(err error)) {})
-	return stream.FuncObservable[GCEvent](func(ctx context.Context, next func(event GCEvent), complete func(err error)) {})
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7033d1ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01cd1288` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

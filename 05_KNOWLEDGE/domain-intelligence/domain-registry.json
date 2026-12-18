@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T19:29:03.609Z",
+  "last_updated": "2026-12-18T19:41:49.371Z",
   "total_records": 4402,
   "domains": {
     "A": {
@@ -10145,8 +10145,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "d897b075ad46e150bfecb7658b37e1bd7b73754aae2cfe885a18e798d2a415e1",
-      "created_at": "2026-12-18T11:04:51.519Z"
+      "content_hash": "8d294b368998fb8d7d932667e7bfb954dfa83b6aec1afa9fcaf892c1b3c87d07",
+      "created_at": "2026-12-18T19:41:40.511Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10163,8 +10163,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "d733c9016f455603364af1caf9c655665f46571d291a5a628b8eb16da1d3bbaa",
-      "created_at": "2026-12-18T11:09:35.038Z"
+      "content_hash": "7eb6e63860c821338851580c64e50a14b3c0fd7d041d65c31bcae1f9d32b3286",
+      "created_at": "2026-12-18T19:41:49.371Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -13148,8 +13148,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "53ec6cb936341d6ded3123b1617941c678065d7ff89f4cda4d082ffa5e30e670",
-      "created_at": "2026-12-17T15:42:18.407Z"
+      "content_hash": "f71c67d62fdb70476adb543b60f4d8408ab57e978e8e033e35c93a69b068a510",
+      "created_at": "2026-12-18T19:41:35.667Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -20801,10 +20801,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "626bd99b5fa83b8da0fe11057d6cb1666baca23214ab1a97c2bd0c21381a3c22",
-      "created_at": "2026-12-16T22:40:45.697Z"
+      "content_hash": "16727eae3a150a825e994d809f1f2737b2396c8eb58bc4f293dce42f16eae36d",
+      "created_at": "2026-12-18T19:41:23.971Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -26465,8 +26465,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "76f90561139c8910e882b0b21d34e415df5f9133f09b09c0238792fec7d441cd",
-      "created_at": "2026-12-17T15:42:24.510Z"
+      "content_hash": "b6f9e14acdfd1484c9d525f48e3295fc46414c7653ba18d8e2271d814738cdf5",
+      "created_at": "2026-12-18T19:41:47.330Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -31133,8 +31133,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
-      "content_hash": "3cc53e0d4a4e217a8914862b53a2a5404ba5955090901db26f466e6911bc9c10",
-      "created_at": "2026-12-13T07:09:24.322Z"
+      "content_hash": "649091fe4561902a1e2d7b48c861fd627405d1f300a4d577360419c4f369f376",
+      "created_at": "2026-12-18T19:41:45.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva",
@@ -55678,8 +55678,8 @@
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "ed4b6c127de475958a92dd67fd4edde9f2f2c378bfc55b0ad17703970cb6d219",
-      "created_at": "2026-12-07T16:11:01.862Z"
+      "content_hash": "bba310c9c8a335e63376d6005dcf42166ee767605af0cc0010f30cde3ec9b9bb",
+      "created_at": "2026-12-18T19:41:40.976Z"
     },
     "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",

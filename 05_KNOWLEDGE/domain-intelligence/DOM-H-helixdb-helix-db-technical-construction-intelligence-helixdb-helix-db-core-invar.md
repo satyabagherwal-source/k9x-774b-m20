@@ -4,24 +4,24 @@
 {
   "source_repository": "HelixDB/helix-db",
   "source_url": "https://github.com/HelixDB/helix-db",
-  "source_version": "715ad5cc",
+  "source_version": "ec0ebb85",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T16:11:01.425Z",
+  "timestamp": "2026-12-18T19:41:40.481Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-helixdb-helix-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `715ad5cc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T16:11:01.425Z`  
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `ec0ebb85`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T19:41:40.481Z`  
 > **Learning ID**: `learn-github-helixdb-helix-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from HelixDB/helix-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T16:10:59.491Z  
+> **Harvest Timestamp**: 2026-12-18T19:41:38.015Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6346 stars
+- **Stars / Engagement**: 6384 stars
 
 ---
 
@@ -1848,11 +1848,11 @@ mod tests {
 //!   queue, so every removal follows its insert;
 //! - SlateDB applies every committed operand exactly once in every view: its
 //!   merge contract requires associativity but not idempotence (additive
-//!   counters are valid operators, and Helix's metadata counters already
-//!   depend on that). Concretely, WAL replay in writers and readers skips
-//!   every entry at or below `last_l0_seq`, a flush swaps its memtable for
-//!   its L0 under one state lock, and compactions replace their sources
-//!   atomically, so no view holds two copies of one committed operand.
+//!   counters are valid operators). Concretely, WAL replay in writers and
+//!   readers skips every entry at or below `last_l0_seq`, a flush swaps its
+//!   memtable for its L0 under one state lock, and compactions replace their
+//!   sources atomically, so no view holds two copies of one committed
+//!   operand.
 //!
 //! Under those histories a composition that holds an ID's insert holds its
 //! only insert, so nothing below can resurrect it once the pair cancels, and
@@ -2033,7 +2033,7 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
                     let tag = cursor.take_u8()?;
                     skip_partition_body(&mut cursor, tag)?;
                     let dimension = usize::try_from(cursor.take_varint()?).map_err(|_| {
-                        Encod
+                        EncodingError::Custom("queued vector dimension overflows".t
 ```
 
 
@@ -2042,13 +2042,11 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1361** (2026-12-09): **Planner returns internal_planner_error instead of a budget error when a large write batch exhausts the rule budget**
+  *Symptoms*: ## Summary  A large `/v2/query` write batch can exhaust the optimizer's shared rule-fire budget. When it does, the request fails with:  ``` 400 internal_planner_error: planner error: unsupported cascades plan: selected optimizer result root count did not match pending roots ```  That message reads like an internal bug. It does not tell the client that the batch is too large, or that splitting it fixes the problem. The failure is also deterministic, so a client that retries the same batch loops forever.  ## Cause  - `optimize_many` (`crates/planner/src/optimizer/driver/exploration.rs`) explores all pending roots of a request under one shared budget, `rule_fires` = 250,000 (`crates/planner/src/context/limits.rs:59`). - When `rule_budget_guardrail` fires, the loop returns `Ok(run.finish(Some(guardrail)))`. The result then holds fewer roots than were submitted. - `selected_uncached_logical_run_roots` (`crates/planner/src/planning/selected/session.rs`, around line 85) sees `result.roots().len() != pending_len` and rejects with `OptimizerRootCountMismatch`.  The real condition is "planning budget exhausted", but it surfaces as a root-count invariant failure.  ## Reproduction  The batch is a write of lookup-guarded upserts: per row, a `nodes_where` lookup on a unique `(label, key)` index, then a conditional `add_n` with about 10 literal properties (including a 1536-d `f32_array`) or conditional `set_property` / `remove_property` chains. There are also similar edge steps (`edges_wher
+
 - **Issue #944** (2026-07-08): **[Bug]: helix update installs wrong version**
   *Symptoms*: ### What happened?  ```bash PS C:\web projects\my-helix-app> helix update    Updating 'CLI'   ✓ Checked for updates (v3.0.6 -> v3.0.7)   ⠸ Downloading and installing   ✓ Downloaded and installed  Updated 'CLI' successfully ────────────────────────────────   • Note: Please restart your terminal to use the new version PS C:\web projects\my-helix-app> helix --version Helix CLI 3.0.6 PS C:\web projects\my-helix-app> helix update    Updating 'CLI'   ✓ Checked for updates (v3.0.6 -> v3.0.7)   ⠼ Downloading and installing   ✓ Downloaded and installed  Updated 'CLI' successfully ────────────────────────────────   • Note: Please restart your terminal to use the new version PS C:\web projects\my-helix-app> helix --version Helix CLI 3.0.6 PS C:\web projects\my-helix-app>  ```  ### Steps to reproduce  1. Start helix update locally in Windows... 2. Run `helix update` 3. The version installed is still 3.06, not 3.07.  ### Version  3.06 ---> trying to upgrade  ### Environment  Self-hosted  ### Relevant log output  ```shell  ```  ### Additional context  It does look like `  ⠼ Downloading and installing` was never resolved.  _No response_
-
-- **Issue #876** (2026-03-05): **[Bug]: helix init clears .gitignore**
-  *Symptoms*: ### What happened?  After running `helix init`, .gitignore is wiped and overwritten when really this should be an additive procedure  ### Steps to reproduce  Run `helix init` in a folder with a non-empty `.gitignore`  ### Version  2.3.0  ### Environment  Self-hosted  ### Relevant log output  ```shell  ```  ### Additional context  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > fixing 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2065,377 +2063,781 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `715ad5cc` (2026-12-07)
-**Commit Message**: Stop write-transaction index memberships from depending on the whole label row (#1385)
+### Incident Patch 1: `ec0ebb85` (2026-12-18)
+**Commit Message**: Correct the cypher_scaling guards that edge-pair point gets outgrew (#1425)
 
-* Depend on decided node rows, not whole label rows, in write memberships
+HEL-1097
 
-A node index membership filter without a `$label` conjunct (for example
-`out(E).where(k == $v).limit(1)`) is planned with the `Evaluate` outside
-policy, so it reads the label's whole node-label row to drop label nodes
-outside the index set. Inside a write transaction that read was tracked,
-so the row of every node of the label joined the SSI read set, and any
-concurrent create or delete of a node of that label aborted the request
-with a transaction conflict. Existence-check-then-link writes conflicted
-about 10x more often than when the filter was a residual.
+## Problem
 
-In write transactions the membership now reads `$label` rows without a
-conflict dependency (`Bitmap::read_without_dependency`, own writes still
-visible) and marks the row of each node it decides from them instead:
-nodes outside `matches` under `Evaluate`, and every node of a `Labels`
-set. Both consumers mark at decision time (the eager operator once per
-stream, the pull cursor per row), so a cached membership marks each
-later execution's candidates too.
+The `cypher_scaling` example stopped at `correlated_index_chain` at size
+64 with a memory/read-guard error, and at every other size too.
 
-This is soun
+The guard was wrong, not the sizes or the engine. Commit 76c252cc2 moved
+edge-pair reads from multi-gets to concurrent point gets on purpose. The
+plans read no more than before, but the point-get limits were written
+for the old split. Three guards then failed, and three more kept passing
+while no longer limiting the reads they name. Nothing in CI ran the
+example, so nobody noticed.
 
-**File**: `crates/db/src/execution/interpreter/access/substring/tests.rs` (modified, +66/-0)
+## Fix
+
+Only the example, its docs and the test inventory change. No engine code
+does.
+
+- **Guards:** each one now limits the reads its case really makes.
+- `correlated_index_chain`, `bound_chain` and `optional_hub_limit` allow
+the new point gets, and no longer allow the multi-gets they replaced.
+- `chain`, `cycle` and `star_limit` limit point gets too, and `skew` and
+`optional` get a read limit for the first time.
+- The other indexed cases each get their own limit. They shared one that
+was up to 380 times what they read.
+- **Join memory:** `correlated_index_join` is all
+
+**File**: `crates/db/examples/cypher_scaling.rs` (modified, +140/-52)
 ```diff
-@@ -663,6 +663,72 @@ async fn a_write_request_verifies_its_scope_and_sees_its_own_writes() {
-     fixture.db.close().await.unwrap();
- }
+@@ -11,6 +11,22 @@ use std::{
+ type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
  
-+/// A write request's substring filter over a label reads the label row with
-+/// its conflict dependency, as every label-wide read does: a concurrent
-+/// create of any node of the label aborts it, matching or not.
-+#[tokio::test(flavor = "multi_thread")]
-+async fn a_write_request_depends_on_its_whole_label_scope() {
-+    use super::super::super::{context, ExecutionContext};
-+    use helix_planner::planning;
-+    let db = test_support::open_db_with_config(test_support::in_memory_config(
-+        "substring-write-label-scope",
-+    ))
-+    .await;
-+    add_nodes(
-+        &db,
-+        "Resource",
-+        vec![vec![("payload", PropertyValue::from("a needle here"))]],
-+    )
-+    .await;
-+    let source = Arc::new(MemorySubstringSource::default());
-+    source.activate(
-+        &resource_key(),
-+        meta(&resource_key()),
-+        MemoryGeneration::build(gram::Scheme::V1, Vec::new(), std::iter::empty()),
-+    );
-+    db.install_substring_test_indexes(source, [resource_key()]);
-+    let request = batch::write_batch()
-+        .var_as(
-+            "found",
-+            resources().where_(Predicate::contains("payload", "needle")),
-+        )
-+        .var_as(
-+            "created",
-+            traversal::g().add_n(
-+                "Other",
-+                Vec::<(String, helix_ast::value::PropertyInput)>::new(),
-+            ),
-+        )
-+        .returning(["found"]);
-+    let params = context::ParamBindings::default();
-+    // The handle's prepared planner contexts add the test index; this one is
-+    // built directly, so it adds it here.
-+    let mut planner = db.planner_context(params.clone());
-+    planner.indexes = planner.indexes.with_substring(resource_key());
-+    let plan = planning::plan_write_batch(&request, &planner).unwrap();
-+    let planned = format!("{plan:?}");
-+    assert!(planned.contains("Substring"), "{planned}");
-+    let mut ctx = ExecutionContext::new(&db, params);
-+    ctx.enable_request_write_scope().await.unwrap();
-+    ctx.execute_steps(
-+        plan.steps(),
-+        plan.execution_order(),
-+        plan.root(),
-+        plan.execution_program(),
-+    )
-+    .await
-+    .unwrap();
-+    add_nodes(
-+        &db,
-+        "Resource",
-+        vec![vec![("payload", PropertyValue::from("no match"))]],
-+    )
-+    .await;
-+    let error = ctx.commit_request_write_scope().await.unwrap_err();
-+    assert!(error.is_transaction_conflict(), "{error}");
-+    db.close().await.unwrap();
+ fn main() -> Result<()> {
++    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
++    let sizes = if arguments.is_empty() {
++        vec![64, 512, 4096]
++    } else {
++        arguments
++            .iter()
++            .map(|value| value.parse())
++            .collect::<std::result::Result<Vec<usize>, _>>()?
++    };
++    println!("{}", serde_json::to_string_pretty(&report(sizes)?)?);
++    Ok(())
 +}
 +
- async fn run_invalid_pattern(db: &HelixDB) -> crate::Result<serde_json::Value> {
-     db.query(
-         QueryRequest::read(
-```
-
-**File**: `crates/db/src/execution/interpreter/mutation/topology.rs` (modified, +10/-0)
-```diff
-@@ -324,6 +324,11 @@ impl TopologyMutationRuntime {
++/// Measures every case at each size, failing on the first wrong result or
++/// exceeded guard.
++fn report(sizes: Vec<usize>) -> Result<serde_json::Value> {
+     // Match the existing index lifecycle integration suite's stack allowance.
+     std::thread::Builder::new()
+         .name("cypher-scaling".into())
+@@ -19,23 +35,17 @@ fn main() -> Result<()> {
+             tokio::runtime::Builder::new_current_thread()
+                 .enable_all()
+                 .build()?
+-                .block_on(run())
++                .block_on(run(sizes))
+         })?
+         .join()
+         .expect("benchmark thread did not panic")
+ }
+-async fn run() -> Result<()> {
+-    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
+-    let sizes = if arguments.is_empty() {
+-        vec![64, 512, 4096]
+-    } else {
+-        arguments
+-            .iter()
+-            .map(|value| value.parse())
+-            .collect::<std::result::Result<Vec<usize>, _>>()?
+-    };
+-    if sizes.iter().any(|n| !(3..=100_000).contains(n)) {
+-        return Err("benchmark sizes must be between 3 and 100000".into());
++
++async fn run(sizes: Vec<usize>) -> Result<serde_json::Value> {
++    // `composed_window_limit` expects three rows past a skip of two, and by
++    // 36,000 creating the fixture exceeds the query memory budget.
++    if sizes.iter().any(|n| !(5..=32_768).contains(n)) {
++        return Err("benchmark sizes must be between 5 and 32768".into());
      }
- 
-     /// Adds one node-label membership through the canonical typed key.
-+    ///
-+    /// The caller must put or delete the node's own row in the same commit:
-+    /// write transactions decide node label membership from that row's
-+    /// conflict dependency, not the label row's (see
-+    /// `stream::filter::LabelDependency`).
-     pub(in crate::execution::interpreter) fn add_node_label(
-         &mut self,
-         scope: DataScope,
-@@ -341,6 +346,11 @@ impl TopologyMutationRuntime {
+     let mut reports = Vec::new();
+     for size in sizes {
+@@ -59,16 +69,12 @@ async fn run() -> Result<()> {
+         reports.extend(measure_duplicate_join(size).await?);
+         reports.extend(measure_product(size).await?);
      }
- 
-     /// Removes one node-label membership through the canonical typed key.
-+    ///
-+    /// The caller must put or delete the node's own row in the same commit:
-+    /// write transactions decide node label membership from that row's
-+    /// conflict dependency, not the label row's (see
-+    /// `stream::filter::LabelDependency`).
-     pub(in crate::execution::interpreter) fn remove_node_label(
-         &mut self,
-         scope: DataScope,
-```
-
-**File**: `crates/db/src/execution/interpreter/mutation/tx.rs` (modified, +13/-3)
-```diff
-@@ -25,6 +25,7 @@ use super::*;
- pub(super) struct MutationWriteScope {
-     pub(super) txn: crate::transaction::Owned,
-     pub(super) index_context: MutationIndexContext,
-+    membership_marks: super::super::stream::MembershipMarks,
-     request_scoped: bool,
+-    println!(
+-        "{}",
+-        serde_json::to_string_pretty(&json!({
+-            "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
+-            "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
+-            "storage_measurement":"foreground object-store reads and cache accesses from SlateDB task-scoped observer",
+-            "samples":reports
+-        }))?
+-    );
+-    Ok(())
++    Ok(json!({
++        "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
++        "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
++        "storage_measurement":"foreground object-store reads and cache accesses from SlateDB task-scoped observer",
++        "samples":reports
++    }))
  }
  
-@@ -50,8 +51,11 @@ impl<'db> ExecutionContext<'db> {
-         // Sets read before the transaction came from another snapshot.
-         self.prepared_memberships.clear();
-         self.pending_sets = Arc::default();
--        self.request_write_scope =
--            RequestWriteScopeState::Active(Box::new(ActiveWriteTx { txn, index_context }));
-+        self.request_write_scope = RequestWriteScopeState::Active(Box::new(ActiveWriteTx {
-+            txn,
-+            index_context,
-+            membership_marks: Default::default(),
-+        }));
-         Ok(())
-     }
- 
-@@ -150,13 +154,15 @@ impl<'db> ExecutionContext<'db> {
-             RequestWriteScopeState::Active(active) => Ok(MutationWriteScope {
-                 txn: active.txn,
-                 index_context: active.index_context,
-+                membership_marks: active.membership_marks,
-                 request_scoped: true,
-             }),
-             RequestWriteScopeState::Disabled => {
-                 let (txn, index_context) = self.begin_write_tx().await?;
-                 Ok(MutationWriteScope {
-                     txn,
-                     index_context,
-+                    membership_marks: Default::default(),
-                     request_scoped: false,
-                 })
+ async fn fixture(db: &HelixDB, size: usize) -> Result<()> {
+@@ -579,14 +585,16 @@ async fn measure_cases(
+                 .into());
              }
-@@ -182,6 +188,7 @@ impl<'db> ExecutionContext<'db> {
-             self.request_write_scope = RequestWriteScopeState::Active(Box::new(ActiveWriteTx {
-                 txn: scope.txn,
-                 index_context: scope.index_context,
-+                membership_marks: scope.membership_marks,
-             }));
-             return Ok(());
-         }
-@@ -192,6 +199,7 @@ impl<'db> ExecutionContext<'db> {
-             .commit_write_tx(ActiveWriteTx {
-                 txn: scope.txn,
-                 index_context: scope.index_context,
-+                membership_marks: scope.membership_marks,
-             })
-             .await?;
-         self.commit_timings.add(timings);
-@@ -300,7 +308,9 @@ impl<'db> ExecutionContext<'db> {
-             self.db.index_operand_limit(),
-             self.db.active_text_mutation_limits(),
-         )?;
--        let ActiveWriteTx { txn, index_context } = active;
-+        let ActiveWriteTx {
-+            txn, index_context, ..
-+        } = active;
-         let prepared_index_context = index_context.into_prepared()?;
-         // Reserve every touched index atomically, then stage one blind
-         // operand per queue key in the same transaction as the graph change.
+             // A limit across a pure OPTIONAL MATCH expands only demanded
+-            // parents, and stops a hub parent after one correlated batch.
++            // parents, and stops a hub parent after one correlated batch: 170
++            // edge pairs, each one point get and two multi-get keys.
+             if (case == "optional_limit"
+-                && (response.resources.reads.point_gets > 4
++                && (response.resources.reads.scans != 0
++                    || response.resources.reads.point_gets > 4
+                     || response.resources.reads.multi_get_keys > 16))
+                 || (case == "optional_hub_limit"
+-                    && (response.resources.reads.point_gets > 4
+-                        // Smaller hubs fit one correlated batch either way.
+-                        || (size > 512 && response.resources.reads.multi_get_keys > 1536)))
++                    && (response.resources.reads.scans != 0
++                        || response.resources.reads.point_gets > 180
++                        || response.resources.reads.multi_get_keys > 360))
+             {
+                 return Err(format!(
+                     "{case} expanded beyond its demanded parents at size {size}: {:?}",
+@@ -712,23 +720,46 @@ async fn measure_cases(
+                     response.resources.peak_memory_bytes, response.resources.reads,
+                 ).into());
+             }
+-            if matches!(
+-                case,
+-                "correlated_index_chain"
+-                    | "correlated_index_product"
+-                    | "correlated_index_join"
+-                    | "barrier_distinct_product"
+-                    | "barrier_sorted_top_k"
+-                    | "barrier_aggregate_star"
+-            ) && (response.resources.peak_memory_bytes > 2 * 1024 * 1024 
 ```
 
-**File**: `crates/db/src/execution/interpreter/pull/mod.rs` (modified, +2/-0)
+**File**: `crates/db/tests/TEST_TARGET_INVENTORY.md` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,8 @@ mod value;
- 
- use super::*;
- use futures::future::BoxFuture;
-+#[cfg(test)]
-+pub(super) use retain::retain_membership;
- use std::collections::{BTreeMap, BTreeSet};
- use value::{Items, Shape};
- 
+@@ -20,7 +20,7 @@ Cargo discovers these targets:
+ |---|---|---|---|
+ | `db` | `lib` | `crates/db/src/lib.rs` | Unit-test behavior, including contracts over private internals whose bodies live in `crates/db/tests/unit/` and are path-included by their owning modules. Unit tests that need `index-lifecycle-testing` live in `lifecycle_testing_tests` modules. Tests that arm process-global failpoints, environment variables, or locks rerun themselves alone in a child process of the test binary. |
+ | `bench_internals_contracts` | `test` | `crates/db/tests/bench_internals_contracts.rs` | Requires `bench-internals`. Checks that the vector batch and FTS prefilter benchmark fixtures reject invalid cases, run every metric, workload, layout and strategy, and match the FTS fixture's exact oracle. |
+-| `cypher_scaling` | `example` | `crates/db/examples/cypher_scaling.rs` | Runs local release graph workloads with deterministic result, planning-work, storage-read, and memory guards; latency measurements are reported separately. |
++| `cypher_scaling` | `example` | `crates/db/examples/cypher_scaling.rs` | Runs local release graph workloads with deterministic result, planning-work, storage-read, and memory guards; latency measurements are reported separately. Its one test runs every case at size 200. |
+ | `concurrent_request_throughput` | `bench` | `crates/db/benches/concurrent_request_throughput.rs` | Measures request throughput and latency percentiles for concurrent indexed reads, writes, and a 90/10 mix in one scope; under `cargo test` it runs short smoke rounds that fail on any request error. |
+ | `edge_insert_existence` | `bench` | `crates/db/benches/edge_insert_existence.rs` | Measures bulk edge inserts between nodes carrying large embeddings (literal `add_e` entries and `for_each_param` groups), reporting edges per second, latency percentiles and process CPU per thousand edges; under `cargo test` it runs one small smoke round per shape that fails on any request error. |
+ | `shortest_path_reach` | `bench` | `crates/db/benches/shortest_path_reach.rs` | Measures `shortest_path` latency for an isolated target, a target in another component and a hub source next to a large strongly connected component, reporting the median and p90 per probe; under `cargo test` it runs a small smoke fixture and checks every answer. |
 ```
 
-**File**: `crates/db/src/execution/interpreter/pull/retain.rs` (modified, +64/-21)
+**File**: `docs/planner-regressions.md` (modified, +4/-1)
 ```diff
-@@ -22,9 +22,12 @@
- //!   stops earlier never sees it, as with per-row evaluation. A row's error
- //!   precedes the input error that ended its batch, since per-row evaluation
- //!   decides the row before pulling further input. Only a read error of the
--//!   batch's multi-get (storage, deadline) fails before the batch's rows.
--//! - Index membership resolves its set on the first node row it decides; see
--//!   [`stream::MembershipCursor`].
-+//!   batch's multi-get (storage, deadline), or a membership's failure to mark
-+//!   the batch's decisions (the request budget), fails before the batch's
-+//!   rows.
-+//! - Index membership resolves its set on the first node row it decides, and
-+//!   marks each batch's label decisions with one call before any row of the
-+//!   batch is emitted; see [`stream::MembershipCursor`].
- use super::*;
+@@ -92,7 +92,10 @@ cargo run --release -p db --example cypher_scaling > target/cypher-scaling.json
  
- /// Rows of the largest batch, shared with dispatch record batches.
-@@ -106,37 +109,77 @@ impl<'a> Retain<'a> {
-         }
-     }
- 
--    /// Pull and decide up to `batch_rows` input rows into `batch`, in order,
--    /// stopping at the first error. Answers whether the input may hold more
--    /// rows.
-+    /// Pull up to `batch_rows` input rows, stopping at the first input
-+    /// error, and decide them into `batch`, in order. Answers whether the
-+    /// input may hold more rows.
-+    ///
-+    /// A membership decides the whole batch at once (see
-+    /// [`stream::MembershipCursor::decide_batch`]), so it marks the batch's
-+    /// label decisions with one call. A decision error precedes the input
-+    /// error that ended the batch.
-     async fn pull(
-         &mut self,
-         ctx: &mut ExecutionContext<'_>,
-         batch: &mut Vec<(stream::RowDecision<'a>, ExecutionRow)>,
-     ) -> Result<bool> {
--        while batch.len() < self.batch_rows {
-+        let mut rows = Vec::with_capacity(self.batch_rows);
-+        let pulled = self.pull_rows(ctx, &mut rows).await;
-+        match self.rule {
-+            Rule::Filter(predicate) => batch.extend(
-+                rows.into_iter()
-+                    .map(|row| (stream::RowDecision::Evaluate(predicate), row)),
-+            ),
-+            Rule::IndexMembership {
-+                plan,
-+                ref mut membership,
-+            } => Box::pin(membership.decide_batch(ctx, plan, rows, batch)).await?,
-+        }
-+        pulled
-+    }
-+
-+    /// Pull up to `batch_rows` input rows into `rows`, stopping at the first
-+    /// error. Answers whether the input may hold more rows.
-+    async fn pull_rows(
-+        &mut self,
-+        ctx: &mut ExecutionContext<'_>,
-+        rows: &mut Vec<ExecutionRow>,
-+    ) -> Result<bool> {
-+        let operator = match self.rule {
-+            Rule::Filter(_) => "filter",
-+            Rule::IndexMembership { .. } => "index membership",
-+        };
-+        while rows.len() < self.batch_rows {
-             let Some(item) = self.input.next(ctx).await? else {
-                 return Ok(false);
-             };
--            let operator = match self.rule {
--                Rule::Filter(_) => "filter",
--                Rule::IndexMembership { .. } => "index membership",
--            };
--            for row in ctx.stream_rows(item, operator)? {
--                let decision = match self.rule {
--                    Rule::Filter(predicate) => stream::RowDecision::Evaluate(predicate),
--                    Rule::IndexMembership {
--                        plan,
--                        ref mut membership,
--                    } => Box::pin(membership.decide(ctx, plan, &row)).await?,
--                };
--                batch.push((decision, row));
--            }
-+            rows.extend(ctx.stream_rows(item, operator)?);
-         }
-         Ok(true)
-     }
+ That executable asserts result/resource contracts and records logical reads,
+ foreground object-store reads, query admission peaks, planner work and elapsed
+-time separately. Keep the same cases and sizes in before/after comparisons.
++time separately. It stops at the first exceeded guard, so its own test runs
++every case at size 200 in CI. When a change moves reads on purpose, such as from
++multi-gets to point gets, update the guard with it. Keep the same cases and
++sizes in before/after comparisons.
+ Logical KV reads are not necessarily remote requests, and admission peaks do not
+ include all native buffers or allocator overhead. Timing requires repeated runs
+ under comparable cache and storage conditions; do not infer a latency improvement
+```
+
+---
+
+### Incident Patch 2: `9241aacb` (2026-12-18)
+**Commit Message**: Plan index counts whose equality parameter has no value yet (#1424)
+
+HEL-1094
+
+## Problem
+
+`g().n_with_label("User").where_(eq_param("tenant",
+"t")).bind("u").count()` failed to plan when `t` had no value yet:
+"selected optimizer result did not contain a best physical alternative".
+
+`bind()` was not the cause. The count rule rejected any equality
+parameter without a value, and a count has no other implementation. So
+`count()` failed with or without `bind()` or `as()`, on nodes and edges,
+while `exists()`, `id()` and plain reads of the same index worked.
+
+## Fix
+
+- **Planner:** the count rule now plans the same run-time lookup that
+`for_each` bodies already use. Plans for supplied parameters do not
+change.
+- **Missing parameter:** a request that never supplies it now fails with
+`unbound_parameter` naming it, not `internal_planner_error`. Nothing
+returns `missing_planning_equality_parameter` any more, so the docs mark
+it reserved.
+- **Parameter beside a range** (`tenant = $t AND age > 0`): the executor
+streams the range and tests the parameter's index before it verifies a
+row, as it does when the value is known. Without this, a `limit` before
+a later filter counted other rows than th
+
+**File**: `crates/ast/src/error_code.rs` (modified, +2/-1)
+```diff
+@@ -36,7 +36,8 @@ pub enum QueryErrorCode {
+     UnsupportedEdgeAllTarget,
+     /// An index expression was not a literal or parameter.
+     NonLiteralIndexExpression,
+-    /// A parameter required to select an equality algorithm was not bound.
++    /// Reserved. A query that reads an unbound parameter fails with
++    /// [`Self::UnboundParameter`] when it runs.
+     MissingPlanningEqualityParameter,
+     /// A bound equality parameter cannot be represented by an index literal.
+     UnsupportedPlanningEqualityParameter,
+```
+
+**File**: `crates/db/src/execution/interpreter/pull/count.rs` (modified, +66/-25)
+```diff
+@@ -22,7 +22,12 @@ enum Program<'a> {
  }
  
-+/// Keeps `rows` through a pull membership cursor over `plan`, as a pull
-+/// region runs it, until the first error.
-+#[cfg(test)]
-+pub(in crate::execution::interpreter) async fn retain_membership(
-+    ctx: &mut ExecutionContext<'_>,
-+    plan: &exec::ExecNodeIndexMembershipPlan,
-+    rows: Vec<ExecutionRow>,
-+) -> Result<Vec<ExecutionRow>> {
-+    let mut retain = Retain::new(
-+        Box::new(Cursor::materialized(ExecutionValue::Stream(rows))?),
-+        Rule::IndexMembership {
-+            plan,
-+            membership: stream::MembershipCursor::default(),
-+        },
-+    );
-+    let mut kept = Vec::new();
-+    while let Some(item) = retain.next(ctx).await? {
-+        kept.extend(ctx.stream_rows(item, "index membership")?);
+ /// The row path's ordered intersection of a node range `driver` with node
+-/// bitmap and range filters, or `None` for any other intersection.
++/// bitmap, range and runtime equality filters, or `None` for any other
++/// intersection.
++///
++/// The planner leads with a range whose other children are all bitmaps. An
++/// equality value only known now keeps it from doing so, and then the first
++/// range drives wherever it is.
+ ///
+ /// It streams the range in index order and tests every filter before a row is
+ /// verified against its record, so a window stops early and only matching
+@@ -34,26 +39,44 @@ fn node_ordered_intersection(
+     driver: &exec::ExecCountCursorPlan,
+     rest: &ir::AtLeast<exec::ExecCountCursorPlan, 1>,
+ ) -> Option<exec::ExecAccessPlan> {
+-    let exec::ExecCountCursorPlan::NodeRange(range) = driver else {
++    use exec::{ExecCountCursorPlan as C, ExecNodeSecondarySetPlan as S};
++    let mut children = std::iter::once(driver)
++        .chain(rest.as_ref())
++        .collect::<Vec<_>>();
++    let runtime_equality = children
++        .iter()
++        .any(|child| matches!(child, C::NodeDynamicEquality { .. }));
++    let position = match runtime_equality {
++        true => children
++            .iter()
++            .position(|child| matches!(child, C::NodeRange(_)))?,
++        false => 0,
++    };
++    let C::NodeRange(range) = children.remove(position) else {
+         return None;
+     };
+-    let filters = rest
+-        .iter()
++    let filters = children
++        .into_iter()
+         .map(|child| {
+-            let exec::ExecCountCursorPlan::NodeRange(range) = child else {
+-                let exec::ExecCountCursorPlan::NodeBitmap(bitmap) = child else {
+-                    return None;
++            let C::NodeDynamicEquality { index, key, param } = child else {
++                let C::NodeRange(range) = child else {
++                    let C::NodeBitmap(bitmap) = child else {
++                        return None;
++                    };
++                    return Some(S::Bitmap(bitmap.clone()));
+                 };
+-                return Some(exec::ExecNodeSecondarySetPlan::Bitmap(bitmap.clone()));
+-            };
+-            Some(exec::ExecNodeSecondarySetPlan::Range(
+-                exec::ExecNodeSecondaryRangePlan {
++                return Some(S::Range(exec::ExecNodeSecondaryRangePlan {
+                     index: range.index.clone(),
+                     key: range.key.clone(),
+                     range: range.range.clone(),
+                     iteration: ir::RangeScanIteration::Forward,
+-                },
+-            ))
++                }));
++            };
++            Some(S::DynamicEquality {
++                index: index.clone(),
++                key: key.clone(),
++                param: param.clone(),
++            })
+         })
+         .collect::<Option<Vec<_>>>()?;
+     Some(exec::ExecAccessPlan::Node(
+@@ -76,26 +99,44 @@ fn edge_ordered_intersection(
+     driver: &exec::ExecCountCursorPlan,
+     rest: &ir::AtLeast<exec::ExecCountCursorPlan, 1>,
+ ) -> Option<exec::ExecAccessPlan> {
+-    let exec::ExecCountCursorPlan::EdgeRange(range) = driver else {
++    use exec::{ExecCountCursorPlan as C, ExecEdgeSecondarySetPlan as S};
++    let mut children = std::iter::once(driver)
++        .chain(rest.as_ref())
++        .collect::<Vec<_>>();
++    let runtime_equality = children
++        .iter()
++        .any(|child| matches!(child, C::EdgeDynamicEquality { .. }));
++    let position = match runtime_equality {
++        true => children
++            .iter()
++            .position(|child| matches!(child, C::EdgeRange(_)))?,
++        false => 0,
++    };
++    let C::EdgeRange(range) = children.remove(position) else {
+         return None;
+     };
+-    let filters = rest
+-        .iter()
++    let filters = children
++        .into_iter()
+         .map(|child| {
+-            let exec::ExecCountCursorPlan::EdgeRange(range) = child else {
+-                let exec::ExecCountCursorPlan::EdgeBitmap(bitmap) = child else {
+-                    return None;
++            let C::EdgeDynamicEquality { index, key, param } = child else {
++                let C::EdgeRange(range) = child else {
++                    let C::EdgeBitmap(bitmap) = child else {
++                        return None;
++                    };
++                    return Some(S::Bitmap(bitmap.clone()));
+                 };
+-                return Some(exec::ExecEdgeSecondarySetPlan::Bitmap(bitmap.clone()));
+-            };
+-            Some(exec::ExecEdgeSecondarySetPlan::Range(
+-                exec::ExecEdgeSecondaryRangePlan {
++                return Some(S::Range(exec::ExecEdgeSecondaryRangePlan {
+                     index: range.index.clone(),
+                     key: range.key.clone(),
+                     range: range.range.clone(),
+                     iteration: ir::RangeScanIteration::Forward,
+-                },
+-            ))
++                }));
++            };
+```
+
+**File**: `crates/db/tests/TEST_TARGET_INVENTORY.md` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ Cargo discovers these targets:
+ | `mutation_count_visibility` | `test` | `crates/db/tests/mutation_count_visibility.rs` | Covers counts of a write's own rows through the public query boundary: they return their rows without flushing deferred index maintenance, later index-backed counts and expansions in the same batch still see every staged write, and a unique conflict between counted writes fails the commit and writes nothing. |
+ | `mutation_stream_state` | `test` | `crates/db/tests/mutation_stream_state.rs` | Pins the stream state the DSL declares after `add_e`, `set_property`, and `remove_property` to the rows the engine returns through the public query boundary: each traversal continues with a step that exists only on the declared node or edge state and asserts the resulting endpoints and properties. |
+ | `object_storage_contract` | `test` | `crates/db/tests/object_storage_contract.rs` | Ignored by default: each service's module needs a real bucket or container and credentials (`HELIX_TEST_S3_BUCKET`, `HELIX_TEST_GCS_BUCKET`, `HELIX_TEST_AZURE_CONTAINER`). Runs the same five contracts against S3, GCS and Azure Blob Storage: create-only puts, version-matched overwrites and conditional GETs, put-ID metadata on single and multipart uploads, and consistent offset listings, then that a newer SlateDB writer and a newer HelixDB writer opened through the service's `ObjectStorageBucket` fence the older one and a reader sees exactly what survived. |
+-| `production_contracts` | `test` | `crates/db/tests/production_contracts.rs` | Imports the compiled `db` library without `cfg(test)` and covers the public query/interpreter boundary, including graph behavior, source-fed node/edge mutations, all typed KV read modes, explicit comparison/membership shapes, limited and empty access, branch partition and mixed-row invariants, nested branch-context restoration, unbound conditional variables, scalar and operator-specific predicate-error propagation, repeat-predicate and shortest-path missing/ambiguous/revisited/isolated endpoint shapes, nested and edge-endpoint property paths, typed/transport ID parameters and variable ID-source shapes, label mutation/no-op/cascade plus empty/unlabeled deletion invariants, malformed requests, dynamic and typed AST `FOREACH`, complete literal/runtime property-value conversion, stable parallel-stage execution on a public reader, scalar/malformed multi-dependency composition, ordinary/folded/scalar stream-operation shapes, scalar aggregate and aggregate-after-fold shape contracts, typed and rejected dynamic bounds, empty intersection, fail-closed index-lifecycle value consumption, shared-runtime vector/text search and DDL availability, chained injection, sparse/selected/binding projections, vector-distance metadata and search-label projections, typed vector-array conversions through the live planner context, missing-property ordering, mixed/empty aggregates, expression value/error edges, managed secondary/range/search read-your-writes, range-index-delivered order preservation, same-transaction labeled/unfiltered out/in/both topology reads across parallel differently labeled edges, and index-served source filters and counts (null, runtime, range-only and unique equality, long IN lists, and point, runtime, label and text-search count sets) checked against an unindexed database. |
++| `production_contracts` | `test` | `crates/db/tests/production_contracts.rs` | Imports the compiled `db` library without `cfg(test)` and covers the public query/interpreter boundary, including graph behavior, source-fed node/edge mutations, all typed KV read modes, explicit comparison/membership shapes, limited and empty access, branch partition and mixed-row invariants, nested branch-context restoration, unbound conditional variables, scalar and operator-specific predicate-error propagation, repeat-predicate and shortest-path missing/ambiguous/revisited/isolated endpoint shapes, nested and edge-endpoint property paths, typed/transport ID parameters and variable ID-source shapes, label mutation/no-op/cascade plus empty/unlabeled deletion invariants, malformed requests, dynamic and typed AST `FOREACH`, complete literal/runtime property-value conversion, stable parallel-stage execution on a public reader, scalar/malformed multi-dependency composition, ordinary/folded/scalar stream-operation shapes, scalar aggregate and aggregate-after-fold shape contracts, typed and rejected dynamic bounds, empty intersection, fail-closed index-lifecycle value consumption, shared-runtime vector/text search and DDL availability, chained injection, sparse/selected/binding projections, vector-distance metadata and search-label projections, typed vector-array conversions through the live planner context, missing-property ordering, mixed/empty aggregates, expression value/error edges, managed secondary/range/search read-your-writes, range-index-delivered order preservation, same-transaction labeled/unfiltered out/in/both t
+```
+
+**File**: `crates/db/tests/production_contracts.rs` (modified, +2/-0)
+```diff
+@@ -45,6 +45,8 @@ mod order_through_dedup;
+ mod pull_paths;
+ #[path = "production_contracts/repeat_frontier.rs"]
+ mod repeat_frontier;
++#[path = "production_contracts/unbound_parameter_counts.rs"]
++mod unbound_parameter_counts;
+ #[path = "production_contracts/unread_variables.rs"]
+ mod unread_variables;
+ 
+```
+
+**File**: `crates/db/tests/production_contracts/unbound_parameter_counts.rs` (added, +402/-0)
+```diff
+@@ -0,0 +1,402 @@
++//! Counts over an equality index planned before their parameter has a value.
++//!
++//! The plan reads the parameter when it runs, so one plan counts every value,
++//! and a request that never supplies the value fails by naming it.
++
++use db::execution::interpreter::ExecutionValue;
++use db::{HelixDB, HelixDbSource};
++use helix_ast::batch::{self, ReadBatch};
++use helix_ast::error_code::QueryErrorCode;
++use helix_ast::expr::Predicate;
++use helix_ast::graph::NodeRef;
++use helix_ast::index::IndexSpec;
++use helix_ast::query::{QueryRequest, QueryValue};
++use helix_ast::traversal;
++use helix_ast::value::{PropertyInput, PropertyValue};
++use helix_planner::{context, exec, ir, planning};
++
++/// Opens a database holding one `User` per entry of `properties` and, between
++/// consecutive users, one `FOLLOWS` edge with the source's properties, then
++/// builds `indexes`.
++async fn followed_users(
++    database: &str,
++    properties: &[Vec<(&str, PropertyValue)>],
++    indexes: impl IntoIterator<Item = IndexSpec>,
++) -> HelixDB {
++    let db = HelixDB::open(HelixDbSource::InMemory {
++        database: database.to_owned(),
++    })
++    .await
++    .expect("count fixture opens");
++    let inputs = |index: usize| {
++        properties[index]
++            .iter()
++            .map(|(name, value)| (*name, PropertyInput::from(value.clone())))
++            .collect::<Vec<_>>()
++    };
++    let seed = (0..properties.len()).fold(batch::write_batch(), |write, index| {
++        let write = write.var_as(
++            &format!("n{index}"),
++            traversal::g().add_n("User", inputs(index)),
++        );
++        match index {
++            0 => write,
++            _ => write.var_as(
++                &format!("e{index}"),
++                traversal::g()
++                    .n(NodeRef::var(format!("n{}", index - 1)))
++                    .add_e(
++                        "FOLLOWS",
++                        NodeRef::var(format!("n{index}")),
++                        inputs(index - 1),
++                    ),
++            ),
++        }
++    });
++    db.query(QueryRequest::write(seed.returning(Vec::<String>::new())))
++        .await
++        .expect("count fixture commits");
++    for spec in indexes {
++        let receipt = db
++            .query(QueryRequest::write(
++                batch::write_batch()
++                    .var_as("operation", traversal::g().create_index_if_not_exists(spec))
++                    .returning(["operation"]),
++            ))
++            .await
++            .expect("count index is accepted");
++        let Some(operation_id) = receipt["operation"]["operation_id"].as_str() else {
++            panic!("accepted count index has an operation ID: {receipt}");
++        };
++        super::await_index_operation_success(&db, operation_id, "count index").await;
 +    }
-+    Ok(kept)
++    db
 +}
 +
- #[cfg(test)]
- #[path = "retain_tests.rs"]
- mod tests;
++/// Each count under test, over `User` nodes and over `FOLLOWS` edges.
++fn counts(predicate: &Predicate) -> Vec<ReadBatch> {
++    let users = || {
++        traversal::g()
++            .n_with_label("User")
++            .where_(predicate.clone())
++    };
++    let follows = || {
++        traversal::g()
++            .e_with_label("FOLLOWS")
++            .where_(predicate.clone())
++    };
++    [
++        users().count(),
++        users().bind("u").count(),
++        users().as_("u").count(),
++        users().bind("u").limit(2_usize).count(),
++        follows().count(),
++        follows().bind("f").count(),
++        follows().as_("f").count(),
++        follows().bind("f").limit(2_usize).count(),
++    ]
++    .map(|count| {
++        batch::read_batch()
++            .var_as("count", count)
++            .returning(["count"])
++    })
++    .into()
++}
++
++#[tokio::test]
++async fn counts_planned_without_a_parameter_value_count_every_value() {
++    // `None` stores no tenant, and every code but the missing one is unique.
++    let list = || PropertyValue::StringArray(vec!["a".to_owned()]);
++    // No index holds a mixed list, so a build over a stored one would stop.
++    let mixed = || PropertyValue::Array(vec!["a".into(), 1_i64.into()]);
++    let properties = [
++        Some("a".into()),
++        Some("a".into()),
++        Some("a".into()),
++        Some("b".into()),
++        Some(PropertyValue::Null),
++        None,
++        Some(list()),
++        Some("b".into()),
++    ]
++    .into_iter()
++    .enumerate()
++    .map(|(index, tenant)| {
++        tenant
++            .map(|tenant| ("tenant", tenant))
++            .into_iter()
++            .chain((index != 5).then(|| ("code", format!("c{index}").into())))
++            .collect()
++    })
++    .collect::<Vec<_>>();
++    let db = followed_users(
++        "production-unbound-parameter-counts",
++        &properties,
++        [
++            IndexSpec::node_equality("User", "tenant"),
++            IndexSpec::edge_equality("FOLLOWS", "tenant"),
++            IndexSpec::node_unique_equality("User", "code"),
++            IndexSpec::edge_unique_equality("FOLLOWS", "code"),
++        ],
++    )
++    .
 ```
 
-**File**: `crates/db/src/execution/interpreter/runtime_context.rs` (modified, +2/-0)
+**File**: `crates/planner/src/error/mod.rs` (modified, +2/-1)
 ```diff
-@@ -46,6 +46,8 @@ impl ProjectionReadCounters {
- pub(in crate::execution::interpreter) struct ActiveWriteTx {
-     pub(in crate::execution::interpreter) txn: crate::transaction::Owned,
-     pub(in crate::execution::interpreter) index_context: super::mutation::MutationIndexContext,
-+    /// Rows this transaction's index memberships marked as dependencies.
-+    pub(in crate::execution::interpreter) membership_marks: super::stream::MembershipMarks,
+@@ -76,7 +76,8 @@ pub enum PlannerError {
+         /// Debug rendering of the non-literal expression.
+         expression: String,
+     },
+-    /// An equality parameter was not bound when its algorithm had to be selected.
++    /// Reserved. An equality parameter without a value plans as a lookup that
++    /// reads it at run time.
+     #[error("missing planning equality parameter `{param}`")]
+     MissingPlanningEqualityParameter {
+         /// Missing parameter name.
+```
+
+**File**: `crates/planner/src/planning/tests/optimizer/parameter_specialization.rs` (modified, +148/-0)
+```diff
+@@ -1,3 +1,4 @@
++use crate::exec;
+ use crate::planning::tests::support::*;
+ use helix_ast::query::QueryRequest;
+ 
+@@ -554,3 +555,150 @@ fn ordinary_request_parameters_specialize_non_indexable_predicates_recursively()
+ 
+     assert_eq!(parameterized.steps(), literal.steps());
  }
- 
- /// Complete request-scoped write ownership state.
++
++#[test]
++fn counts_after_an_equality_filter_plan_with_and_without_the_parameter_value() {
++    let param = || NonEmptyString::new("t").unwrap();
++    let shapes = |predicate: Predicate| {
++        let users = || g().n_with_label("User").where_(predicate.clone());
++        let follows = || g().e_with_label("FOLLOWS").where_(predicate.clone());
++        [
++            users().count().into_ast(),
++            users().bind("u").count().into_ast(),
++            users().as_("u").count().into_ast(),
++            users().bind("u").limit(3_usize).count().into_ast(),
++            follows().count().into_ast(),
++            follows().bind("u").count().into_ast(),
++            follows().as_("u").count().into_ast(),
++            follows().bind("u").limit(3_usize).count().into_ast(),
++        ]
++    };
++    for uniqueness in [IndexUniqueness::NonUnique, IndexUniqueness::Unique] {
++        let mut indexes = builtin_label_indexes();
++        indexes.node_eq.insert(
++            ScopedPropertyKey::try_new("User", "tenant").unwrap(),
++            NodeEqualityIndexMeta::try_new("user_tenant")
++                .unwrap()
++                .with_uniqueness(uniqueness),
++        );
++        indexes.edge_eq.insert(
++            ScopedPropertyKey::try_new("FOLLOWS", "tenant").unwrap(),
++            EdgeEqualityIndexMeta::try_new("follows_tenant")
++                .unwrap()
++                .with_uniqueness(uniqueness),
++        );
++        let unbound = ctx(indexes);
++        let mut bound = unbound.clone();
++        bound.params = ParamBindings::default()
++            .with_query_value(param(), QueryValue::String("acme".to_owned()))
++            .into();
++        for (parameterized, literal) in shapes(Predicate::eq_param("tenant", "t"))
++            .into_iter()
++            .zip(shapes(Predicate::eq("tenant", "acme")))
++        {
++            // With a value, the parameter plans as the literal does.
++            assert_eq!(
++                executable_ast(parameterized.clone(), bound.clone()).steps(),
++                executable_ast(literal, unbound.clone()).steps(),
++                "{parameterized:?}"
++            );
++            // Without one, the count reads the parameter when it runs, and
++            // still counts from the index.
++            let plan = executable_ast(parameterized.clone(), unbound.clone());
++            let [step] = plan.steps() else {
++                panic!("one count step for {parameterized:?}: {:?}", plan.steps());
++            };
++            let ExecOp::Count { plan } = &step.op else {
++                panic!("a count for {parameterized:?}: {:?}", step.op);
++            };
++            let read = match plan.as_ref() {
++                ExecCountPlan::NodeDynamicEquality(count) => &count.param,
++                ExecCountPlan::EdgeDynamicEquality(count) => &count.param,
++                ExecCountPlan::Stream(stream) => match &stream.cursor {
++                    exec::ExecCountCursorPlan::Variable { input, .. } => match input.as_ref() {
++                        exec::ExecCountCursorPlan::NodeDynamicEquality { param, .. }
++                        | exec::ExecCountCursorPlan::EdgeDynamicEquality { param, .. } => param,
++                        input => panic!("an index cursor for {parameterized:?}: {input:?}"),
++                    },
++                    cursor => panic!("a bound cursor for {parameterized:?}: {cursor:?}"),
++                },
++                plan => panic!("an index count for {parameterized:?}: {plan:?}"),
++            };
++            assert_eq!(*read, param(), "{parameterized:?}");
++        }
++    }
++}
++
++#[test]
++fn counts_combining_an_unbound_equality_parameter_with_other_predicates_use_their_indexes() {
++    use exec::ExecCountCursorPlan as C;
++    type Expected = fn(&C) -> bool;
++    let indexes = builtin_label_indexes()
++        .with_node_eq(ScopedPropertyKey::try_new("User", "tenant").unwrap())
++        .with_node_eq(ScopedPropertyKey::try_new("User", "status").unwrap())
++        .with_node_range(
++            ScopedPropertyDirectionKey::try_new("User", "age", RangeIndexDirection::Asc).unwrap(),
++        );
++    let tenant = || Predicate::eq_param("tenant", "t");
++    let cases: [(Predicate, Expected); 5] = [
++        (
++            Predicate::and(vec![tenant(), Predicate::eq("status", "active")]),
++            |cursor| {
++                matches!(cursor, C::Intersect { driver, rest }
++                    if matches!(driver.as_ref(), C::NodeDynamicEquality { .. })
++                        && matches!(rest.as_ref(), [C::NodeBitmap(_)]))
++            },
++        ),
++        (
++            Predicate::and(vec![tenant(), Predicate::gt("age", 18_i64)]),
++            |cursor| {
++                matches!(curs
 ```
 
-**File**: `crates/db/src/execution/interpreter/scheduler.rs` (modified, +1/-0)
+**File**: `crates/planner/src/rules/cardinality.rs` (modified, +72/-54)
 ```diff
-@@ -670,6 +670,7 @@ mod tests {
-             runtime_context::ActiveWriteTx {
-                 txn,
-                 index_context: mutation::MutationIndexContext::for_configured_index_test(),
-+                membership_marks: Default::default(),
-             },
+@@ -734,12 +734,12 @@ fn classify_equality(
+             return Ok(EqualityValue::Dynamic(param.clone()));
+         }
+         ir::IndexValue::Param(param) => {
+-            let value = if let Some(value) = params.values.get(param) {
+-                value.clone()
+-            } else if let Some(value) = params.query_values.get(param) {
+-                query_property_value(value)?
+-            } else {
+-                return Err(rejection("missing_planning_equality_parameter"));
++            let value = match (params.values.get(param), params.query_values.get(param)) {
++                (Some(value), _) => value.clone(),
++                (None, Some(value)) => query_property_value(value)?,
++                // A plan made before its parameters are bound reads the value
++                // when it runs, as the row access of the same index does.
++                (None, None) => return Ok(EqualityValue::Dynamic(param.clone())),
+             };
+             ir::SecondaryIndexLiteral::new(value)
+                 .map_err(|_| rejection("unsupported_planning_equality_parameter"))?
+@@ -2826,16 +2826,17 @@ mod tests {
+             access(node_path(node_equality(
+                 "user_email",
+                 "email",
+-                ir::IndexValue::Param(name("missing")),
++                ir::IndexValue::Param(name("email")),
+                 catalog::IndexUniqueness::NonUnique,
+             ))),
+-            context::ParamBindings::default(),
++            context::ParamBindings::default()
++                .with_query_value(name("email"), QueryValue::Array(Vec::new())),
+             BTreeSet::new(),
+         );
+         assert!(matches!(
+             rejected,
+             optimizer::RuleResult::Rejected(RuleRejection { reason })
+-                if reason.as_ref() == "missing_planning_equality_parameter"
++                if reason.as_ref() == "unsupported_planning_equality_parameter"
          ));
+     }
  
-```
-
-**File**: `crates/db/src/execution/interpreter/stream.rs` (modified, +1/-0)
-```diff
-@@ -27,6 +27,7 @@ pub(in crate::execution::interpreter) const RECORD_BATCH_ROWS: usize =
-     helix_planner::cost::RECORD_BATCH_ROWS as usize;
+@@ -2948,15 +2949,20 @@ mod tests {
+             plans(apply(source(), query_params, BTreeSet::new())).as_slice(),
+             [exec::ExecCountPlan::NodeAuthoritativeScan(_)]
+         ));
+-        assert!(matches!(
+-            plans(apply(
+-                source(),
+-                context::ParamBindings::default(),
+-                BTreeSet::from([foreach_container.clone()]),
+-            ))
+-            .as_slice(),
+-            [exec::ExecCountPlan::NodeDynamicEquality(_)]
+-        ));
++        // Without a value, the count reads the parameter when it runs, in a
++        // foreach body or not.
++        for late_bound in [BTreeSet::new(), BTreeSet::from([foreach_container.clone()])] {
++            assert!(matches!(
++                plans(apply(
++                    source(),
++                    context::ParamBindings::default(),
++                    late_bound,
++                ))
++                .as_slice(),
++                [exec::ExecCountPlan::NodeDynamicEquality(dynamic)]
++                    if dynamic.param == parameter
++            ));
++        }
  
- pub(super) use self::eval::property_value_is_in;
-+pub(super) use self::filter::MembershipMarks;
- pub(super) use self::filter::{MembershipCursor, RowDecision};
- pub(super) use self::grep::GrepBatches;
- pub(super) use self::grep_matchers::GrepMatchers;
+         let edge_source = || {
+             access(edge_path(edge_equality(
+@@ -2965,15 +2971,18 @@ mod tests {
+                 ir::IndexValue::Param(parameter.clone()),
+             )))
+         };
+-        assert!(matches!(
+-            plans(apply(
+-                edge_source(),
+-                context::ParamBindings::default(),
+-                BTreeSet::from([foreach_container]),
+-            ))
+-            .as_slice(),
+-            [exec::ExecCountPlan::EdgeDynamicEquality(_)]
+-        ));
++        for late_bound in [BTreeSet::new(), BTreeSet::from([foreach_container])] {
++            assert!(matches!(
++                plans(apply(
++                    edge_source(),
++                    context::ParamBindings::default(),
++                    late_bound,
++                ))
++                .as_slice(),
++                [exec::ExecCountPlan::EdgeDynamicEquality(dynamic)]
++                    if dynamic.param == parameter
++            ));
++        }
+     }
+ 
+     #[test]
+@@ -4102,44 +4111,51 @@ mod tests {
+         assert!(trailing_count_window(&[invalid_limit()]).is_err());
+         assert!(fold_cursor(exec::ExecCountCursorPlan::NodeFullScan, &[invalid_limit()],).is_err());
+ 
+-        let missing_node = || {
++        // A bound value no index can hold is the one equality a count rejects.
++        let unindexable = || {
++            context::ParamBindings::default()
++                .with_query_value(name("status"), QueryValue::Array(Vec::new()))
++        };
++        let unindexable_node = || {
+             node_equality(
+                 "node_eq:User:status",
+                 "status",
+-                ir::IndexValue::Param(name("missing")),
++                ir::IndexValue::Param(name("status")),
+                 catalog::IndexUniqueness::NonUnique,
+             )
+         };
+-        let missing_edge = || {
++        let unindexable_edge = || {
+             edge_equality(
+                 "edge_eq:LIKES:status",
+                 "status",
+-
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1385** (2026-12-07): Stop write-transaction index memberships from depending on the whole label row (@xav-db)
-- **PR #1384** (2026-12-05): Fail native division by zero and non-finite results with arithmetic_error (@xav-db)
-- **PR #1383** (2026-12-04): Return 400 type_error and arithmetic_error for per-row evaluation failures (@xav-db)
-- **PR #1382** (2026-12-05): Run Cypher and SQL counts on native count programs (@xav-db)
-- **PR #1381** (2026-12-05): Read expansion rows in sorted batches (@xav-db)
-- **PR #1380** (2026-12-05): Count substring-indexed grep and matches through index candidates (@xav-db)
+- **PR #1428** (2026-12-18): docs: update which sorts and filters a range index serves (@mintlify[bot])
+- **PR #1425** (2026-12-18): Correct the cypher_scaling guards that edge-pair point gets outgrew (@matthewsanetra)
+- **PR #1424** (2026-12-18): Plan index counts whose equality parameter has no value yet (@matthewsanetra)
+- **PR #1423** (2026-12-17): Cut CI time and duplicate work (@xav-db)
+- **PR #1419** (2026-12-16): Stream repeat levels so a later limit or exists can stop them (@xav-db)
+- **PR #1418** (2026-12-16): Keep one row per element in repeat frontiers read by dedup or exists (@xav-db)
 
 ---
 
@@ -2455,62 +2857,83 @@ This is soun
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop write-transaction index memberships from depending on the whole label row
+## X. Correct the cypher_scaling guards that edge-pair point gets outgrew
 
 **RULE**:
-When implementing operations in `crates/db/src/execution/interpreter/access/substring/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/db/examples/cypher_scaling.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `715ad5cc`: Stop write-transaction index memberships from depending on the whole label row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec0ebb85`: Correct the cypher_scaling guards that edge-pair point gets outgrew. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/execution/interpreter/access/substring/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/examples/cypher_scaling.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// A write request's substring filter over a label reads the label row with
-/// its conflict dependency, as every label-wide read does: a concurrent
-/// create of any node of the label aborts it, matching or not.
-#[tokio::test(flavor = "multi_thread")]
-async fn a_write_request_depends_on_its_whole_label_scope() {
-    use super::super::super::{context, ExecutionContext};
-    use helix_planner::planning;
-    let db = test_support::open_db_with_config(test_support::in_memory_config(
-        "substring-write-label-scope",
-    ))
-    .await;
-    add_nodes(
-        &db,
-        "Resource",
-        vec![vec![("payload", PropertyValue::from("a needle here"))]],
-    )
-    .await;
-    let source = Arc::new(MemorySubstringSource::default());
-    source.activate(
-        &resource_key(),
-        meta(&resource_key()),
-        MemoryGeneration::build(gram::Scheme::V1, Vec::new(), std::iter::empty()),
-    );
-    db.install_substring_test_indexes(source, [resource_key()]);
-    let request = batch::write_batch()
-        .var_as(
-            "found",
-            resources().where_(Predicate::contains("payload", "needle")),
-        )
-        .var_as(
-            "created",
-            traversal::g(
+    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
+    let sizes = if arguments.is_empty() {
+        vec![64, 512, 4096]
+    } else {
+        arguments
+            .iter()
+            .map(|value| value.parse())
+            .collect::<std::result::Result<Vec<usize>, _>>()?
+    };
+    println!("{}", serde_json::to_string_pretty(&report(sizes)?)?);
+    Ok(())
+}
+
+/// Measures every case at each size, failing on the first wrong result or
+/// exceeded guard.
+fn report(sizes: Vec<usize>) -> Result<serde_json::Value> {
+                .block_on(run(sizes))
+
+async fn run(sizes: Vec<usize>) -> Result<serde_json::Value> {
+    // `composed_window_limit` expects three rows past a skip of two, and by
+    // 36,000 creating the fixture exceeds the query memory budget.
+    if sizes.iter().any(|n| !(5..=32_768).contains(n)) {
+        return Err("benchmark sizes must be between 5 and 32768".into());
+    Ok(json!({
+        "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
+        "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
+        "storage_measurement":"foreground object-store reads and cache accesses from SlateD
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                .block_on(run())
+async fn run() -> Result<()> {
+    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
+    let sizes = if arguments.is_empty() {
+        vec![64, 512, 4096]
+    } else {
+        arguments
+            .iter()
+            .map(|value| value.parse())
+            .collect::<std::result::Result<Vec<usize>, _>>()?
+    };
+    if sizes.iter().any(|n| !(3..=100_000).contains(n)) {
+        return Err("benchmark sizes must be between 3 and 100000".into());
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&json!({
+            "schema_version":1,"storage":"local_disk","debug_build":cfg!(debug_assertions),
+            "memory_measurement":"query admission estimate; excludes unintegrated native buffers",
+            "storage_measurement":"foreground object-store reads and cache accesses from SlateDB task-scoped observer",
+            "samples":reports
+        }))?
+    );
+    Ok(())
+            // parents, and stops a hub parent after one correlated batch.
+                && (response.resources.reads.point_gets > 4
+                    && (response.resources.reads.point_gets > 4
+                        // Smaller hubs fit one correlated bat
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `715ad5cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec0ebb85` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

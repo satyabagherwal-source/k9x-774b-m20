@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T19:28:54.346Z",
+  "last_updated": "2026-12-18T19:41:40.032Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "9ef73e6796d36756a2dfbd20f22b3bdc461a849a03f166d32f1b9a0d4f6ec780",
-      "verified_at": "2026-12-18T11:04:50.868Z",
+      "content_hash": "da1fc417a448561b37ed220b053b8870e2c40692e0bbe427352ba813c4a56736",
+      "verified_at": "2026-12-18T19:41:39.575Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T11:04:50.868Z"
+      "last_updated": "2026-12-18T19:41:39.575Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "bdce9d2947a63afa2f79f26a9aef35ac3d1657dbf26f9c7b4ce8b5653ab2b29c",
-      "verified_at": "2026-12-17T12:17:29.020Z",
+      "content_hash": "cf5c4f9e0a047923cf451df954add83bbe1d7ae64821cf147aae4a3c7956312e",
+      "verified_at": "2026-12-18T19:41:40.031Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:17:29.020Z"
+      "last_updated": "2026-12-18T19:41:40.031Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "ef6f1f260ca6615b2568b3b172d23228730327b8cf1d713bcca17f610cb12085",
-      "verified_at": "2026-12-17T15:42:17.640Z",
+      "content_hash": "f490fb1aa844a2b4122dcb48bc52bac91c1fc282cf1b914b45a5ce0e27444f50",
+      "verified_at": "2026-12-18T19:41:34.782Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T15:42:17.640Z"
+      "last_updated": "2026-12-18T19:41:34.782Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -17810,15 +17810,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-      "content_hash": "88d3b88b90fb959f276abdb3412a484955e603f2b1abf61368c2f30d1b3e1404",
-      "verified_at": "2026-12-16T22:40:45.326Z",
+      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+      "content_hash": "5920b85e7187a79b97bbeaff951c2c168bf23814cd1f7685f9fbe1d4ae9e10c9",
+      "verified_at": "2026-12-18T19:41:23.510Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:40:45.326Z"
+      "last_updated": "2026-12-18T19:41:23.510Z"
     },
     "agentlas-ai/Agentlas-OS": {
       "repository": "agentlas-ai/Agentlas-OS",
