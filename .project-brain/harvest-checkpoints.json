@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T16:32:06.814Z",
+  "last_updated": "2026-12-18T16:47:33.267Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "ce88ea1296823f55f8de355470a41bc5ae520d8dab0d9f31a3c2eb81d9e71654",
-      "verified_at": "2026-12-17T12:29:44.347Z",
+      "content_hash": "ec374bf8d23895b38fc004573a631b1fb543db4f700f26b54b3d217824ed0e93",
+      "verified_at": "2026-12-18T16:47:33.266Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:29:44.347Z"
+      "last_updated": "2026-12-18T16:47:33.266Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -13356,14 +13356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chrisbanes-skills",
-      "content_hash": "6578536e0f8004fddfe44b2be9d83f7b0c6e616adcde999a8c77d68334dc0088",
-      "verified_at": "2026-12-15T06:36:03.750Z",
+      "content_hash": "129a5566dc60deb6dbbce345ad599eea5df56a3d5d37942ebee940558402e283",
+      "verified_at": "2026-12-18T16:47:30.208Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T06:36:03.750Z"
+      "last_updated": "2026-12-18T16:47:30.208Z"
     },
     "joreilly/Confetti": {
       "repository": "joreilly/Confetti",
@@ -22176,14 +22176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-magenta-realtime-3",
-      "content_hash": "799ea5475b53e99e189f027b267c402479c72ab3471657c94bd2a32109b95b09",
-      "verified_at": "2026-12-11T01:58:52.595Z",
+      "content_hash": "20020ab4ae7a88226513b7c0e9e6aee411c94daf15952e3edc8b5e41f022d1c6",
+      "verified_at": "2026-12-18T16:47:21.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T01:58:52.595Z"
+      "last_updated": "2026-12-18T16:47:21.446Z"
     },
     "Nexting-ai/nexting": {
       "repository": "Nexting-ai/nexting",

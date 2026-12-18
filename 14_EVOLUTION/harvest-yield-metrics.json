@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T16:32:06.810Z",
-  "total_cycles_completed": 18870,
-  "total_learnings_persisted": 18870,
-  "total_rules_promoted": 16025,
+  "last_updated": "2026-12-18T16:47:33.262Z",
+  "total_cycles_completed": 18873,
+  "total_learnings_persisted": 18873,
+  "total_rules_promoted": 16027,
   "history": [
-    {
-      "timestamp": "2026-12-17T21:35:28.178Z",
-      "repository": "NeuralNomadsAI/CodeNomad",
-      "learningId": "learn-github-neuralnomadsai-codenomad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T21:35:34.367Z",
-      "repository": "darrylmorley/whatcable",
-      "learningId": "learn-github-darrylmorley-whatcable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T21:35:37.089Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T21:46:58.001Z",
       "repository": "baidu/ERNIE-5.5-Flash-Preview",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T16:32:06.810Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:47:21.432Z",
+      "repository": "google/magenta-realtime-3",
+      "learningId": "learn-huggingface-google-magenta-realtime-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:47:30.201Z",
+      "repository": "chrisbanes/skills",
+      "learningId": "learn-github-chrisbanes-skills",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:47:33.262Z",
+      "repository": "juicedata/juicefs",
+      "learningId": "learn-github-juicedata-juicefs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

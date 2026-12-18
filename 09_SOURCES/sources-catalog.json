@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "508114aa",
+    "sourceVersion": "787c8c52",
     "license": "Apache-2.0",
-    "contentHash": "ce88ea1296823f55f8de355470a41bc5ae520d8dab0d9f31a3c2eb81d9e71654",
-    "lastHarvestedAt": "2026-12-17T12:29:44.338Z",
+    "contentHash": "ec374bf8d23895b38fc004573a631b1fb543db4f700f26b54b3d217824ed0e93",
+    "lastHarvestedAt": "2026-12-18T16:47:33.253Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -8873,10 +8873,10 @@
     "repository": "chrisbanes/skills",
     "platform": "github",
     "sourceUrl": "https://github.com/chrisbanes/skills",
-    "sourceVersion": "dff8980e",
+    "sourceVersion": "a9434f7d",
     "license": "Apache-2.0",
-    "contentHash": "6578536e0f8004fddfe44b2be9d83f7b0c6e616adcde999a8c77d68334dc0088",
-    "lastHarvestedAt": "2026-12-15T06:36:03.741Z",
+    "contentHash": "129a5566dc60deb6dbbce345ad599eea5df56a3d5d37942ebee940558402e283",
+    "lastHarvestedAt": "2026-12-18T16:47:30.191Z",
     "learningId": "learn-github-chrisbanes-skills"
   },
   "joreilly-confetti": {
@@ -14645,8 +14645,8 @@
     "sourceUrl": "https://huggingface.co/google/magenta-realtime-3",
     "sourceVersion": "hf-google-magenta-realtime-3",
     "license": "Open-Source",
-    "contentHash": "799ea5475b53e99e189f027b267c402479c72ab3471657c94bd2a32109b95b09",
-    "lastHarvestedAt": "2026-12-11T01:58:52.585Z",
+    "contentHash": "20020ab4ae7a88226513b7c0e9e6aee411c94daf15952e3edc8b5e41f022d1c6",
+    "lastHarvestedAt": "2026-12-18T16:47:21.423Z",
     "learningId": "learn-huggingface-google-magenta-realtime-3"
   },
   "nexting-ai-nexting": {

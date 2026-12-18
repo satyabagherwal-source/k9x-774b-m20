@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T16:18:20.634Z",
+  "updated_at": "2026-12-18T16:48:23.973Z",
   "statistics": {
-    "total_nodes": 1080,
+    "total_nodes": 1081,
     "total_edges": 381,
     "domain_distribution": {
       "D": 527,
       "M": 1,
       "H": 287,
       "J": 33,
-      "K": 94,
+      "K": 95,
       "L": 29,
       "G": 1,
       "F": 69,
@@ -24069,6 +24069,28 @@
       ],
       "created_at": "2026-12-18T16:18:20.633Z",
       "updated_at": "2026-12-18T16:18:20.633Z"
+    },
+    "DOM-K-B50AEC7D": {
+      "id": "DOM-K-B50AEC7D",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "`tdd` at approved test seams: Matt Pococks skillshttpsgithubcommattpocockskills npx skills add ma",
+      "summary": "[Matt Pocock's skills](https://github.com/mattpocock/skills): `npx skills add mattpocock/skills --skill tdd` -> [Matt Pocock's skills](https://github.com/mattpocock/skills): `npx skills add mattpocock/skills --skill tdd`",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://chrisbanes-skills/chrisbanes-skills-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "[`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) when the user or repository requires TDD",
+        "author_or_entity": "AI-Builder-Brain Project Learning (chrisbanes-skills)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-18T16:48:23.972Z",
+      "updated_at": "2026-12-18T16:48:23.972Z"
     }
   },
   "edges": [

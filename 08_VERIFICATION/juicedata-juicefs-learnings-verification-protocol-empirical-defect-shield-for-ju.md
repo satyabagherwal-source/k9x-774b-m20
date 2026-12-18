@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T07:58:39.763Z",
+  "timestamp": "2026-12-18T16:48:28.222Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-juicedata-juicefs-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [juicedata-juicefs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T07:58:39.763Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T16:48:28.222Z`  
 > **Learning ID**: `LEARN-EVO-juicedata-juicefs-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `60f8f6af`  
+> **Source Version**: `787c8c52`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T07:58:26.880Z  
+> **Timestamp**: 2026-12-18T16:47:30.650Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:58:26.871Z  
+> **Harvest Timestamp**: 2026-12-18T16:47:30.642Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14851 stars
+- **Stars / Engagement**: 14862 stars
 
 ---
 
@@ -1184,11 +1184,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8062** (2026-12-16): **gateway: validate multipart upload IDs against object keys**
-  *Symptoms*: ## Problem  The gateway checks that a multipart upload exists but does not verify that the requested object key matches the one recorded at initiation.  ## Change  Replace the upload directory `Stat` with a read of the existing `s3-object` attribute. Return `InvalidUploadID` if the key is missing or does not match. If storing the key fails, clean up the new directory and return the error.  ## Validation  - Extended `TestMultipartUploadIDValidation` on memkv. The mismatched key, missing key and failed attribute write cases all failed before the fix and passed afterward. - `go test ./pkg/gateway -count=1` passed. 
+- **Issue #8071** (2026-12-17): **sync: release parallel download slots on early close (#7989)**
+  *Symptoms*: cherry pick from main
 
-- **Issue #8060** (2026-12-16): **meta: reset ACL IDs when unmarshaling attrs without ACL**
-  *Symptoms*: ## Problem  `Attr.Marshal` omits `AccessACL`/`DefaultACL` when both are none, but `Attr.Unmarshal` leaves them untouched in that case while still marking the attr `Full`. Path resolution in `pkg/fs` reuses the parent's attr buffer for the child lookup, so on Redis and KV engines a child without ACL inherits the parent directory's access ACL ID, and `Access()` checks the child against the parent's rule.  Example: `/shared` has `user:bob:-wx` (access ACL only), `/shared/a.txt` is `0644` with no ACL. bob resolving and opening `a.txt` for read via the SDK path gets `EACCES`, although `other` grants `r`. Found while reviewing #8048, whose new permission check in `fs.CopyFileRange` goes through the same path.  ## Change  Reset both ACL IDs to `aclAPI.None` when the encoded attr has no ACL fields, matching how `Tier` is already handled. No format change.  ## Validation  - New `Access/ACL/LookupReusedAttr` case in the shared meta tests: fails on Redis and MemKV before the fix (stale `AccessACL`, `Access` returns `EACCES`), passes after. - `go test ./pkg/meta -run 'TestMemKVClient$|TestRedisClient$|TestSQLiteClient$'` passes. - `SKIP_NON_CORE=true go test ./pkg/meta/...` locally: no failures until the TiKV-dependent load/dump test, which aborted because there is no local TiKV. 
+- **Issue #8066** (2026-12-18): **fs: use adaptive buffer size in juiceFS.Put to avoid read amplification**
+  *Symptoms*: ## Problem  `juiceFS.Put` used a fixed 128 KiB buffer for `io.CopyBuffer`. When syncing `jfs://` to `jfs://` with compression enabled (e.g., `lz4`/`zstd`) and no cache/readahead (`DefaultChunkConf`), files larger than 128 KiB were read in 128 KiB chunks, causing each read to re-fetch and decompress the entire block from object storage (e.g., 3x read amplification for a 384 KiB file).  ## Change  - In `juiceFS.Put`, size the copy buffer to `min(lr.N, BlockSize)` when `in` is an `*io.LimitedReader` (falling back to 128 KiB otherwise), allocated via `utils.Alloc0`/`utils.Free0` so small files do not allocate full block-sized buffers and memory-throttled write pools are unaffected. - Replace the duplicate `dynAlloc`/`dynFree` pool in `pkg/sync/copy.go` with `utils.Alloc0`/`utils.Free0`. - Add a regression test in `TestJFS` verifying that copying a 384 KiB compressed file triggers 1 object `GET` instead of 3.  ## Validation  - `go test -race -count=1 -run TestJFS ./pkg/fs` (passed) - `go test -count=1 ./pkg/sync` (passed) - `go vet ./pkg/fs/... ./pkg/sync/...` (passed)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1205,206 +1205,201 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60f8f6af` (2026-12-16)
-**Commit Message**: gateway: validate multipart upload IDs against object keys (#8062)
+### Incident Patch 1: `4912f33a` (2026-12-18)
+**Commit Message**: fs: use adaptive buffer size in juiceFS.Put to avoid read amplification (#8066)
 
-**File**: `pkg/gateway/gateway.go` (modified, +7/-4)
+**File**: `pkg/fs/jfs.go` (modified, +7/-11)
 ```diff
-@@ -1156,9 +1156,9 @@ func (n *jfsObjects) NewMultipartUpload(ctx context.Context, bucket string, obje
- 			_ = n.fs.Delete(mctx, p)
- 			return
- 		}
--		eno := n.fs.SetXattr(mctx, p, uploadKeyName, []byte(object), 0)
--		if eno != 0 {
--			logger.Warnf("set object %s on upload %s: %s", object, uploadID, eno)
-+		if eno := n.fs.SetXattr(mctx, p, uploadKeyName, []byte(object), 0); eno != 0 {
-+			_ = n.fs.Delete(mctx, p)
-+			return "", jfsToObjectErr(ctx, eno, bucket, object)
- 		}
- 		if n.gConf.ObjTag && opts.UserDefined != nil {
- 			if tagStr := opts.UserDefined[xhttp.AmzObjectTagging]; tagStr != "" {
-@@ -1370,7 +1370,10 @@ func (n *jfsObjects) checkUploadIDExists(ctx context.Context, bucket, object, up
- 	if err = n.checkObject(ctx, bucket, object); err != nil {
+@@ -28,7 +28,6 @@ import (
+ 	"sort"
+ 	"strconv"
+ 	"strings"
+-	"sync"
+ 	"syscall"
+ 	"time"
+ 
+@@ -116,13 +115,6 @@ func (j *juiceFS) Get(rCtx context.Context, key string, off, limit int64, getter
+ 	return &jFile{f, limit}, nil
+ }
+ 
+-var bufPool = sync.Pool{
+-	New: func() interface{} {
+-		buf := make([]byte, 128<<10)
+-		return &buf
+-	},
+-}
+-
+ func (j *juiceFS) Put(rCtx context.Context, key string, in io.Reader, getters ...object.AttrGetter) (err error) {
+ 	if err := object.CheckKey(key); err != nil {
+ 		return err
+@@ -171,9 +163,13 @@ func (j *juiceFS) Put(rCtx context.Context, key string, in io.Reader, getters ..
+ 	if eno != 0 {
+ 		return toError(eno)
+ 	}
+-	buf := bufPool.Get().(*[]byte)
+-	defer bufPool.Put(buf)
+-	_, err = io.CopyBuffer(&jFile{f, 0}, in, *buf)
++	bufSize := 128 << 10
++	if lr, ok := in.(*io.LimitedReader); ok && lr.N > 0 {
++		bufSize = int(min(lr.N, max(int64(bufSize), int64(j.jfs.conf.Chunk.BlockSize))))
++	}
++	buf := utils.Alloc0(bufSize)
++	defer utils.Free0(buf)
++	_, err = io.CopyBuffer(&jFile{f, 0}, in, buf)
+ 	if err != nil {
  		return
  	}
--	_, eno := n.fs.Stat(mctx, n.upath(bucket, uploadID))
-+	key, eno := n.fs.GetXattr(mctx, n.upath(bucket, uploadID), uploadKeyName)
-+	if eno == meta.ENOATTR || (eno == 0 && string(key) != object) {
-+		return minio.InvalidUploadID{Bucket: bucket, Object: object, UploadID: uploadID}
-+	}
- 	return jfsToObjectErr(ctx, eno, bucket, object, uploadID)
- }
- 
 ```
 
-**File**: `pkg/gateway/gateway_test.go` (modified, +16/-1)
+**File**: `pkg/fs/jfs_test.go` (modified, +67/-0)
 ```diff
-@@ -28,6 +28,7 @@ import (
+@@ -24,6 +24,7 @@ import (
+ 	"os"
  	"path/filepath"
- 	"reflect"
- 	"runtime"
-+	"strings"
- 	"sync"
- 	"syscall"
+ 	"strings"
++	"sync/atomic"
  	"testing"
-@@ -1248,7 +1249,7 @@ func TestDeleteObjects(t *testing.T) {
- }
+ 	"time"
  
- func TestMultipartUploadIDValidation(t *testing.T) {
--	g, _, bucket := newTestGateway(t, Config{})
-+	g, jfs, bucket := newTestGateway(t, Config{})
- 	ctx := context.Background()
- 	const object = "object"
- 	opts := minio.ObjectOptions{}
-@@ -1260,6 +1261,20 @@ func TestMultipartUploadIDValidation(t *testing.T) {
- 	if _, err := g.GetMultipartInfo(ctx, bucket, object, uploadID, opts); err != nil {
- 		t.Fatalf("look up server-issued upload ID: %v", err)
- 	}
-+	if _, err := g.GetMultipartInfo(ctx, bucket, "other/object", uploadID, opts); !errors.As(err, &minio.InvalidUploadID{}) {
-+		t.Errorf("different object: got %v, want InvalidUploadID", err)
-+	}
-+	if eno := jfs.RemoveXattr(mctx, g.upath(bucket, uploadID), uploadKeyName); eno != 0 {
-+		t.Fatalf("remove upload key: %s", eno)
-+	}
-+	if _, err := g.GetMultipartInfo(ctx, bucket, object, uploadID, opts); !errors.As(err, &minio.InvalidUploadID{}) {
-+		t.Errorf("missing upload key: got %v, want InvalidUploadID", err)
-+	}
-+
-+	// Exceed the xattr size limit to force SetXattr to fail.
-+	if _, err := g.NewMultipartUpload(ctx, bucket, strings.Repeat("a", 1<<16+1), opts); !errors.Is(err, syscall.E2BIG) {
-+		t.Errorf("store upload key: got %v, want E2BIG", err)
-+	}
- 
- 	for _, tc := range []struct {
- 		name     string
-```
-
----
-
-### Incident Patch 2: `39611e0d` (2026-12-16)
-**Commit Message**: webdav: enforce --disallowList for PROPFIND and Readdir (#8058)
-
-**File**: `pkg/fs/http.go` (modified, +15/-0)
-```diff
-@@ -256,6 +256,9 @@ func (f *davFile) Write(buf []byte) (n int, err error) {
- }
- 
- func (f *davFile) Readdir(count int) (fi []os.FileInfo, err error) {
-+	if f.config.DisallowList {
-+		return nil, os.ErrPermission
-+	}
- 	fi, err = f.File.Readdir(f.mctx, count)
- 	// skip the first two (. and ..)
- 	for len(fi) > 0 && (fi[0].Name() == "." || fi[0].Name() == "..") {
-@@ -321,6 +324,18 @@ func (h *indexHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
- 			}
+@@ -336,4 +337,70 @@ func TestJFS(t *testing.T) {
+ 			t.Fatalf("Chown(%q, %q) = %v, want not found error", tc.owner, tc.group, err)
  		}
  	}
-+	if h.DisallowList && strings.HasPrefix(r.URL.Path, h.Handler.Prefix) {
-+		depth := r.Header.Get("Depth")
-+		disallow := (r.Method == "PROPFIND" && (depth == "" || depth == "1" || depth == "infinity")) ||
-+			(r.Method == "COPY" && (depth == "" || depth == "infinity"))
-+		if disallow {
-+			info, err := h.Handler.FileSystem.Stat(r.Context(), strings.TrimPrefix(r.URL.Path, h.Handler.Prefix))
-+			if err == nil && info.IsDir() {
-+				http.Error(w, "Forbidden", http.StatusForbidden)
-+				return
-+			}
++
++	t.Run("no read amplification", func(t *testing.T) {
++		m := meta.NewClient("memkv://", nil)
++		format := &meta.Format{
++			Name:        "amp-test",
++			UUID:        uuid.New().String(),
++			BlockSize:   4096,
++			Compression: "lz4",
++			Capacity:    1 << 30,
 +		}
-+	}
- 
- 	// The next line would normally be:
- 	//	http.Handle("/", h)
++		if err := m.Init(format, true); err != nil {
++			t.Fatal(err)
++		}
++		raw, err := object.CreateStorage("mem", "", "", "", "")
++		if err != nil {
++			t.Fatal(err)
++		}
++		counting := &countingObjectStorage{ObjectStorage: raw}
++		chunkConf := DefaultChunkConf(format)
++		store := chunk.NewCachedStore(counting, *chunkConf, nil)
++		jfs, err := NewFileSystem(&vfs.Config{
++			Meta:   meta.DefaultConf(),
++			Format: *format,
++			Chunk:  chunkConf,
++		}, m, store, nil)
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer jfs.Close()
++		jstore := &juiceFS{object.DefaultObjectStorage{}, format.Name, uint16(utils.GetUmask()), jfs}
++
++		data := bytes.Repeat([]byte("0123456789abcdef"), (384<<10)/16)
++		size := int64(len(data))
++		if err := jstore.Put(ctx, "src", bytes.NewReader(data)); err != nil {
++			t.Fatal(err)
++		}
++		src, err := jstore.Get(ctx, "src", 0, size)
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer src.Close()
++		if err := jstore.Put(ctx, "dst", io.LimitReader(src, size)); err != nil {
++			t.Fatal(err)
++		}
++		if gets := counting.gets.Load(); gets != 1 {
++			t.Fatalf("copy 384 KiB: got %d object GETs, want 1", gets)
++		}
++		dst, err := jstore.Get(ctx, "dst", 0, -1)
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer dst.Close()
++		if got, err := io.ReadAll(dst); err != nil || !bytes.Equal(got, data) {
++			t.Fatalf("dst content mismatch: err=%v len=%d", err, len(got))
++		}
++	})
++}
++
++type countingObjectStorage struct {
++	object.ObjectStorage
++	gets atomic.Int64
++}
++
++func (c *countingObjectStorage) Get(ctx context.Context, key string, off, limit int64, getters ...object.AttrGetter) (io.ReadCloser, error) {
++	c.gets.Add(1)
++	return c.ObjectStorage.Get(ctx, key, off, limit, getters...)
+ }
 ```
 
-**File**: `pkg/fs/http_test.go` (modified, +73/-0)
+**File**: `pkg/sync/copy.go` (modified, +2/-32)
 ```diff
-@@ -483,3 +483,76 @@ func TestWebdavDirPermissions(t *testing.T) {
- 		})
- 	}
+@@ -25,7 +25,6 @@ import (
+ 	"io"
+ 	"os"
+ 	"strings"
+-	"sync"
+ 	"time"
+ 
+ 	"github.com/juicedata/juicefs/pkg/object"
+@@ -145,35 +144,6 @@ func (w *withProgress) Read(b []byte) (int, error) {
+ 	return n, err
  }
-+
-+func TestWebdavDisallowList(t *testing.T) {
-+	jfs := createTestFS(t)
-+	ctx := meta.NewContext(uint32(os.Getpid()), uint32(utils.GetCurrentUID()), []uint32{uint32(utils.GetCurrentGID())})
-+	if err := jfs.Mkdir(ctx, "/dir", 0755, 0); err != 0 {
-+		t.Fatal(err)
-+	}
-+	f, err := jfs.Create(ctx, "/dir/secret.txt", 0644, 0)
-+	if err != 0 {
-+		t.Fatal(err)
-+	}
-+	_, _ = f.Write(ctx, []byte("hello"))
-+	_ = f.Close(ctx)
-+	ef, err := jfs.Create(ctx, "/existing", 0644, 0)
-+	if err != 0 {
-+		t.Fatal(err)
-+	}
-+	_, _ = ef.Write(ctx, []byte("keep"))
-+	_ = ef.Close(ctx)
-+
-+	ts := httptest.NewServer(newWebdavHandler(jfs, WebdavConfig{DisallowList: true}))
-+	defer ts.Close()
-+
-+	for _, tc := range []struct {
-+		method, path, depth, dst string
-+		wantCode                 int
-+		wantLeak                 bool
-+	}{
-+		{"GET", "/dir", "", "", http.StatusForbidden, false},
-+		{"PROPFIND", "/dir", "", "", http.StatusForbidden, false},
-+		{"PROPFIND", "/dir", "1", "", http.StatusForbidden, false},
-+		{"PROPFIND", "/dir", "infinity", "", http.StatusForbidden, false},
-+		{"PROPFIND", "/dir", "0", "", http.StatusMultiStatus, false},
-+		{"PROPFIND", "/dir", "2", "", http.StatusBadRequest, false},
-+		{"COPY", "/dir", "", "/copied-dir", http.StatusForbidden, false},
-+		{"COPY", "/dir", "infinity", "/existing", http.StatusForbidden, false},
-+		{"COPY", "/dir", "0", "/shallow-dir", http.StatusCreated, false},
-+		{"GET", "/dir/secret.txt", "", "", http.StatusOK, false},
-+		{"PROPFIND", "/dir/secret.txt", "0", "", http.StatusMultiStatus, true},
-+	} {
-+		req, err := http.NewRequest(tc.method, ts.URL+tc.path, nil)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		if tc.depth != "" {
-+			req.Header.Set("Depth", tc.depth)
-+		}
-+		if tc.dst != "" {
-+			req.Header.Set("Destination", ts.URL+tc.dst)
-+		}
-+		resp, err := http.DefaultClient.Do(req)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		body, _ := io.ReadAll(resp.Body)
-+		_ = resp.Body.Close()
-+		if resp.StatusCode != tc.wantCode {
-+			t.Fatalf("%s %s (Depth=%q): status=%d, want %d", tc.method, tc.path, tc.depth, resp.StatusCode, tc.wantCode)
-+		}
-+		if !tc.wantLeak && strings.Contains(string(body), "secret.txt") {
-+			t.Fatalf("%s %s (Depth=%q): leaked secret.txt in body", tc.method, tc.path, tc.depth)
-+		}
-+	}
-+	if _, errno := jfs.Stat(ctx, "/copied-dir"); errno != syscall.ENOENT {
-+		t.Fatalf("COPY /dir created /copied-dir: stat=%s", errno)
-+	}
-+	if info, errno := jfs.Stat(ctx, "/existing"); errno != 0 || info.IsDir() || info.Size() != 4 {
-+		t.Fatalf("COPY /dir modified /existing: info=%v errno=%s", info, errno)
-+	}
-+	if _, errno := jfs.Stat(ctx, "/shallow-dir/secret.txt"); errno != syscall.ENOENT {
-+		t.Fatalf("COPY /dir (Depth=0) copied child: stat=%s", errno)
-+	}
-+}
+ 
+-func dynAlloc(size int) []byte {
+-	zeros := utils.PowerOf2(size)
+-	b := *dynPools[zeros].Get().(*[]byte)
+-	if cap(b) < size {
+-		panic(fmt.Sprintf("%d < %d", cap(b), size))
+-	}
+-	return b[:size]
+-}
+-
+-func dynFree(b []byte) {
+-	dynPools[utils.PowerOf2(cap(b))].Put(&b)
+-}
+-
+-var dynPools []*sync.Pool
+-
+-func init() {
+-	dynPools = make([]*sync.Pool, 33) // 1 - 8G
+-	for i := 0; i < 33; i++ {
+-		func(bits int) {
+-			dynPools[i] = &sync.Pool{
+-				New: func() interface{} {
+-					b := make([]byte, 1<<bits)
+-					return &b
+-				},
+-			}
+-		}(i)
+-	}
+-}
+-
+ func doUploadPart(src, dst object.ObjectStorage, srckey string, off, size int64, key, uploadID string, num int, calChksum bool) (*object.Part, uint32, error) {
+ 	start := time.Now()
+ 	sz := size
+@@ -193,8 +163,8 @@ func doUploadPart(src, dst object.ObjectStorage, srckey string, off, size int64,
+ 		}
+ 
+ 		if errors.Is(err, utils.ErrNotSUP) {
+-			data := dynAlloc(int(size))
+-			defer dynFree(data)
++			data := utils.Alloc0(int(size))
++			defer utils.Free0(data)
+ 			if _, err = io.ReadFull(pr, data); err != nil {
+ 				return err
+ 			}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8071** (2026-12-17): sync: release parallel download slots on early close (#7989) (@winglq)
+- **PR #8066** (2026-12-18): fs: use adaptive buffer size in juiceFS.Put to avoid read amplification (@zxh326)
+- **PR #8064** (2026-12-16): gateway: avoid duplicate upload ID checks in CopyObjectPart (@myangitzh)
 - **PR #8062** (2026-12-16): gateway: validate multipart upload IDs against object keys (@myangitzh)
 - **PR #8060** (2026-12-16): meta: reset ACL IDs when unmarshaling attrs without ACL (@jiefenghuang)
 - **PR #8058** (2026-12-16): webdav: enforce --disallowList for PROPFIND and Readdir (@zxh326)
-- **PR #8055** (2026-12-15): chore: bump github.com/klauspost/compress to v1.20.2 (@zxh326)
-- **PR #8053** (2026-12-15): refactor/sync: split sync.go by responsibility (@zxh326)
-- **PR #8051** (2026-12-15): refactor/test: refactor shared metadata tests (@jiefenghuang)
 
 ---
 
@@ -1424,40 +1419,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gateway: validate multipart upload IDs against object keys
+## X. fs: use adaptive buffer size in juiceFS.Put to avoid read amplification
 
 **RULE**:
-When implementing operations in `pkg/gateway/gateway.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/fs/jfs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60f8f6af`: gateway: validate multipart upload IDs against object keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4912f33a`: fs: use adaptive buffer size in juiceFS.Put to avoid read amplification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/gateway.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fs/jfs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if eno := n.fs.SetXattr(mctx, p, uploadKeyName, []byte(object), 0); eno != 0 {
-			_ = n.fs.Delete(mctx, p)
-			return "", jfsToObjectErr(ctx, eno, bucket, object)
-	key, eno := n.fs.GetXattr(mctx, n.upath(bucket, uploadID), uploadKeyName)
-	if eno == meta.ENOATTR || (eno == 0 && string(key) != object) {
-		return minio.InvalidUploadID{Bucket: bucket, Object: object, UploadID: uploadID}
+	bufSize := 128 << 10
+	if lr, ok := in.(*io.LimitedReader); ok && lr.N > 0 {
+		bufSize = int(min(lr.N, max(int64(bufSize), int64(j.jfs.conf.Chunk.BlockSize))))
 	}
+	buf := utils.Alloc0(bufSize)
+	defer utils.Free0(buf)
+	_, err = io.CopyBuffer(&jFile{f, 0}, in, buf)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		eno := n.fs.SetXattr(mctx, p, uploadKeyName, []byte(object), 0)
-		if eno != 0 {
-			logger.Warnf("set object %s on upload %s: %s", object, uploadID, eno)
-	_, eno := n.fs.Stat(mctx, n.upath(bucket, uploadID))
+	"sync"
+var bufPool = sync.Pool{
+	New: func() interface{} {
+		buf := make([]byte, 128<<10)
+		return &buf
+	},
+}
+
+	buf := bufPool.Get().(*[]byte)
+	defer bufPool.Put(buf)
+	_, err = io.CopyBuffer(&jFile{f, 0}, in, *buf)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60f8f6af` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4912f33a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

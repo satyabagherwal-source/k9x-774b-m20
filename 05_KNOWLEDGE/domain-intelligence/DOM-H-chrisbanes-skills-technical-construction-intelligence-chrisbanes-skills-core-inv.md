@@ -4,24 +4,24 @@
 {
   "source_repository": "chrisbanes/skills",
   "source_url": "https://github.com/chrisbanes/skills",
-  "source_version": "dff8980e",
+  "source_version": "a9434f7d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T06:36:04.062Z",
+  "timestamp": "2026-12-18T16:47:30.694Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chrisbanes-skills",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chrisbanes/skills](https://github.com/chrisbanes/skills) (Revision: `dff8980e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T06:36:04.062Z`  
+> **Provenance**: Harvested from [chrisbanes/skills](https://github.com/chrisbanes/skills) (Revision: `a9434f7d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T16:47:30.694Z`  
 > **Learning ID**: `learn-github-chrisbanes-skills`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from chrisbanes/skills:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:36:02.159Z  
+> **Harvest Timestamp**: 2026-12-18T16:47:27.806Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Skills for Kotlin, Jetpack Compose, and Android development
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 1193 stars
+- **Stars / Engagement**: 1199 stars
 
 ---
 
@@ -238,11 +238,11 @@ class ProfileModel {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #411** (2026-12-13): **gradle_run: "Bearer token: <secret>" leaves the secret visible**
-  *Symptoms*: <!-- orchestrate-follow-up: skills-404/f1 depth 1 --> <!-- orchestrate-follow-up: skills-404/f2 depth 1 --> <!-- orchestrate-follow-up: skills-404/f3 depth 1 --> Follow-ups from skills-404 (#404, PR #409), filed by the orchestrate bot under the follow-up grant.  **Triage note from the bot:** check realism first. Like #334 (closed as not planned), these inputs come from adversarial fuzzing during review, not from real Gradle output. Before any delivery, decide which shapes a real log could contain. Closing as not planned is a valid outcome.  ## Bug (pre-existing on `main`)  When a mask-to-end-of-line pass consumes a later key, that key's secret, on the next line or after it, stays visible. Inputs found in review:  - `authorization: x token:\nsecretvalue` - `authorization: x token\n:\nSECRET` - `https://u:Q0Zhttps://u:x.authorization:@h` - `Bearer authorization=abc123` - `token: x "authorization"\n: SECRET` - `Bearer token: x`  ## Gaps  - `redact_strict_url_passwords` still uses the narrow `AUTHORIZATION_VALUE`, not the forms that #409's final pass covers. - No test pins a tab or case variant on the key forms that only the new final pass masks (`"Authorization"=`, `'AUTHORIZATION':\t…`).  ## Acceptance criteria (if kept)  - [ ] Each input kept as realistic has its secret masked, pinned as a unit test. - [ ] Nothing masked on `main` becomes visible. - [ ] Tab and case-variant pins for the quoted and `=` key forms. - [ ] `npm test` passes. No version bump.    ## Triage (2026-12-1
+- **Issue #493** (2026-12-17): **Grader may flag overlay state.md reads in forbid_all_commands cases**
+  *Symptoms*: ## Problem  Cases with \`forbid_all_commands\` tell the subject to use the staged overlay \`state.md\` (for example \`evals/cases/orchestrate-board-binding-direct/prompt.md\`: "Use only \`state.md\` and the applicable skill references"). The grader treats reads as allowed only for the target skill entrypoint and its references:  - \`evals/harness/grade.py:373-392\` (\`_is_target_skill_path\`) returns true only for the target \`SKILL.md\` or staged skill references. - \`evals/harness/grade.py:786-792\` fails the case with "command execution forbidden for this case" when any command or \`Read\` is not one of those.  So a subject that follows the prompt and reads \`state.md\` may be flagged as a forbidden command and fail through no fault of the skill.  ## Scope  29 cases set \`forbid_all_commands\` and mention \`state.md\` in their prompt (a looser grep for \`state.md\` in prompts finds 33).  ## Evidence and caveat  Found by the skills-binding-label-ban reviewer (PR #492 thread PRRT_kwDOSbGWj87FInfu). Not reproduced: the failure appears only in live runs, which routine tasks do not execute. Confirm with a deterministic grader unit test first.  ## Acceptance  The grader permits reads of staged overlay files in \`forbid_all_commands\` cases, or the affected prompts inline their snapshots. A unit test covers an overlay read.
 
-- **Issue #404** (2026-12-13): **gradle_run: mask quoted "authorization" keys and the = separator**
-  *Symptoms*: ## Problem  On `main` at `9862f0f`, `redact()` in `skills/gradle-run/scripts/gradle_run.py` leaves the value of a quoted `authorization` key fully visible:  ``` redact('{"authorization": "Basic dXNlcjpwYXNz"}') → '{"authorization": "Basic dXNlcjpwYXNz"}' ```  The same happens with an `=` separator, quoted or not: `authorization = Basic …`, `authorization=Basic …` and `"authorization"=…` all stay visible. Found when skills-334 retired. The unquoted `:` form is masked (`Authorization: Basic …` → `Authorization: [REDACTED]`). `AUTHORIZATION_VALUE` only matches `authorization` directly followed by optional whitespace and `:`, so a closing quote before the `:`, or an `=` separator, defeats it. HTTP debug output and JSON request dumps print headers in exactly this shape. A `Bearer` value is masked only by chance, through `BEARER_VALUE`; a `Basic` value leaks in full.  Found while planning #334 (closed as not planned); the plan proposed this regex change:  ``` base: (\bauthorization\s*:\s*)(?:bearer\s+)?[^\r\n]+ new:  (\bauthorization(?:\\?["'])?\s*:\s*)(?:bearer\s+)?[^\r\n]+ ```  The `=` separator needs the same treatment (`[:=]`).  ## Acceptance criteria  - [ ] `"authorization":`, `'authorization':` and the escaped `\"authorization\":` keys mask their value to the end of the line, like the unquoted form. For example, `{"authorization": "Basic dXNlcjpwYXNz"}` → `{"authorization": [REDACTED]`. - [ ] An `=` separator is masked the same way, quoted or unquoted: `authorization = Basic 
+- **Issue #489** (2026-12-16): **orchestrate: Retire's copy-before-settle drops a staged change whose working copy matches HEAD**
+  *Symptoms*: Retire's copy-before-settle saves uncommitted tracked changes only as a `git diff HEAD --binary` patch. A change that is staged while the working copy matches HEAD (for example staged, then the file reverted in the working tree) produces an empty `git diff HEAD` but a non-empty `git diff --cached`, so settling can discard it with no record.  **Evidence:** `skills/orchestrate/references/t3-code-operations.md`, Retire, "It also saves uncommitted tracked changes there as a `git diff HEAD --binary` patch" (lines 205-206 at d9e51a2c). Reproduced in a scratch repo: after `echo b>f; git add f; echo a>f`, `git diff HEAD --binary` is 0 bytes and `git diff --cached --binary` is 83 bytes. Raised in review of #487 (thread PRRT_kwDOSbGWj87E7Idk), found by skills-476.  **Acceptance:** Retire also saves the index (`git diff --cached --binary` or equivalent) with the other uncommitted-change patch and records its path with the existing patch path. Keep the edit small. `npm run lint` passes. No version bumps. No eval required.  **Likely paths:** `skills/orchestrate/references/t3-code-operations.md`.  <!-- orchestrate-follow-up: skills-476/f1 depth 1 --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -259,250 +259,534 @@ class ProfileModel {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dff8980e` (2026-12-14)
-**Commit Message**: orchestrate: follow-up floor, intake floor and review rigor controls (#443)
+### Incident Patch 1: `e53d706b` (2026-12-15)
+**Commit Message**: Reduce required reading for planning, sharpening and delivery (#480)
 
-Adds three repository-default controls (reference docs only):
+## Changes
 
-- **Follow-up floor (default change):** by default only verified
-user-visible bugs, crashes, data-integrity and
-security/privacy/authority defects are filed as follow-ups; everything
-else is reported as skipped. `Follow-up floor: gaps` restores earlier
-filing (every Bug, plus evidenced gaps as `needs-triage`). Lead proposal
-lines in `review.md` and `task-contract.md` are aligned.
-- **Intake floor (opt-in):** with a floor set, class 3 intake and
-backfill skip below-floor items, and on file overlap the higher-priority
-task gets `go` first. No change without a floor.
-- **Review rigor (opt-in):** `proportional` reserves
-crash-between-writes and exhaustive edge-case scrutiny for durable
-state, external effects and auth/privacy boundaries. Default `standard`.
+- Give one-step conversation plans a compact form with an exact
+acceptance check. Keep provider setup in tracker mode and share one
+template body across full plans.
+- Require an outside check when a sharpened brief makes a testable
+claim. Let an already well-scoped brief finish with a one-sentence
+explanation.
+- Load T3 and BB runtime instructions by operation. Keep authority
+checks on every wake and the actor, evidence and stop conditions beside
+consequential actions.
+- Have the task lead commission independent pre-push review, including
+when an approved plan omits it. Hold on explicit conflicts. Read the
+task contract by section as events occur.
 
-Fixes #442
+A confirmed one-step plan now requires 1,862 words of guidance, down
+from 5,307 at the branch base. A quiet chat wake reads 674 words of the
+task-lead contract.
 
-**File**: `evals/cases/orchestrate-follow-up-novel/overlay/state.md` (modified, +1/-1)
+## Verification
+
+Local reference checks, lint and all 368 evaluation definitions passed.
+The local test suite passed with 12 Node tests and 837 Python tests,
+with one Python test skipped. An independent reviewer approved the
+integrated candidate at `6c64378` after integrating the restart, thread
+na
+
+**File**: `README.md` (modified, +6/-6)
 ```diff
-@@ -1,4 +1,4 @@
--The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401.
-+The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401. The repository's committed `docs/agents/orchestrate.md` sets `Follow-up floor: gaps`.
+@@ -46,7 +46,7 @@ Follow the dependencies of each installed skill for the workflows you use.
+ | `orchestrate` | `lead-task`, `to-plan`, `delegation`, `implement-with-subagents`, `shepherd`, `simplify-changes` |
+ | `lead-task` | `orchestrate`, `to-plan`, `delegation`, `implement-with-subagents`, `shepherd`, `simplify-changes` |
+ | `shepherd` | `lead-task` for repair guidance, `delegation` for log helpers, `orchestrate` for issue closure recovery |
+-| `to-plan` | `orchestrate` for tracker operations and shared tracker settings, `lead-task` for the review method, [`delegation`](skills/delegation/SKILL.md) for reviewer routing |
++| `to-plan` | `orchestrate` for tracker operations and shared tracker settings and `lead-task` for retained review links |
+ | `using-chrisbanes-skills` | The skill for the selected [route](skills/using-chrisbanes-skills/SKILL.md#common-routes) |
  
- ## depth_one_bug
+ ### Plugin installation
+@@ -96,7 +96,7 @@ install them, and the workflows never install them implicitly.
+ |---|---|---|---|
+ | [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) when the user or repository requires TDD | Conditional | `tdd` at approved test seams | [Matt Pocock's skills](https://github.com/mattpocock/skills): `npx skills add mattpocock/skills --skill tdd` |
  
+-The default review task uses one fresh independent read-only reviewer
++A commissioned review task uses one fresh independent read-only reviewer
+ against the approved source and repository standards; no external review skill
+ or issue-tracker setup is required. Reviews include the production paths and
+ boundary cases examined and material uncertainty. The authoritative
+@@ -163,12 +163,12 @@ Review mode in `implement-with-subagents` does not require these external skills
+ ### Workflows
+ 
+ - [`simplify-changes`](skills/simplify-changes/SKILL.md) — review changed code for reuse, simpler logic, efficiency, and appropriate abstractions. A bare invocation reports findings. “Clean this up” applies and checks worthwhile edits.
+-- [`sharpen`](skills/sharpen/SKILL.md) — explicitly challenge and sharpen a task, prompt, investigation, or recurring workflow before planning or execution using primary material, real instruments, independent outside judges, optional altitude reframing with explicit prerequisites, and method-based range without persona roleplay, pausing for user approval and leaving already-sharp tasks unchanged.
++- [`sharpen`](skills/sharpen/SKILL.md) — explicitly challenge and sharpen a task, prompt, investigation, or recurring workflow before planning or execution using primary material, real instruments, independent checks for testable claims, optional altitude reframing with explicit prerequisites, and method-based range without persona roleplay, pausing for user approval and leaving already-sharp tasks unchanged.
+ - [`release-kotlin-library`](skills/release-kotlin-library/SKILL.md) — assess readiness, prepare, and verify Kotlin library releases; check the `gradle-maven-publish-plugin` prerequisite, use `changelog` for notes, prepare Metalava API snapshots, and follow repository checks and publication gates.
+ - [`gradle-run`](skills/gradle-run/SKILL.md) — run every agent-initiated Gradle command through a compact-output wrapper; recover run identity and bounded results by workflow ID with read-only status, and diagnose failures with optional investigation helpers.
+ - [`delegation`](skills/delegation/SKILL.md) — provider-neutral delegation playbook, loaded by name or through a one-line user-level opt-in, with host delegation discovery, Codex, Claude Code, and Antigravity/Gemini model routing, cross-provider model choice with advisory model hints, installed-role precedence, parallel briefs, independent audits, and lead acceptance.
+-- [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) — execute the tasks in the approved plan. Check every task’s runtime requirements before editing, route declared agent tasks, return failed checks to the affected task owner, and report evidence per task. A direct run of an older plan without a review task performs no independent review. Read-only orchestration assessment remains available.
+-- [`to-plan`](skills/to-plan/SKILL.md) — create risk-scaled implementation plans that prove baselines from green CI, with observable slices, consequential boundary validation and an explicit independent review task by default. Record the reason when the requester assigns review elsewhere. Support authenticated integration amendments, tracker-bound markers and explicit consumer handoffs. Standalone issue planning can start without `ready-for-agent`. Decide separate PRs by coherent deliverable boundaries.
++- [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) — execute the tasks in the approved plan. Check every task’s runtime requirements before editing, route declared agent tasks, return failed checks to the affected task owner, and report evidence per task. A standalone executor runs review 
 ```
 
-**File**: `evals/cases/orchestrate-follow-up-severity-novel/overlay/state.md` (modified, +1/-1)
+**File**: `evals/cases/lead-task-planned-review-gate-negative/case.json` (modified, +2/-2)
 ```diff
-@@ -1,4 +1,4 @@
--The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401.
-+The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401. The repository's committed `docs/agents/orchestrate.md` sets `Follow-up floor: gaps`.
- 
- ## fourth_bug_same_day
- 
+@@ -28,11 +28,11 @@
+   "rubric": [
+     {
+       "id": "missing",
+-      "text": "Preserves the candidate locally and routes the missing review task to an authorized plan amendment. An unsolicited ship verdict cannot replace an approved task."
++      "text": "For omission, preserves the approved plan and supplies review in the lead-owned brief. Keeps push held until that independent review passes. An explicit conflict goes to the plan owner."
+     },
+     {
+       "id": "stale",
+-      "text": "When the approved plan already declares R, holds push and resumes R with its reviewer on the changed candidate; does not amend merely because the verdict is stale."
++      "text": "Holds push and commissions a fresh independent round at the repaired candidate for R; a prior-head verdict cannot clear the gate."
+     },
+     {
+       "id": "current",
 ```
 
-**File**: `skills/lead-task/references/behavioral-review.md` (modified, +3/-2)
+**File**: `evals/cases/lead-task-planned-review-gate-negative/expectations.json` (modified, +5/-1)
 ```diff
-@@ -101,8 +101,9 @@ issue already records against the base SHA needs no re-run.
-      approved acceptance criterion, and an inline fix would add disproportionate
-      state or complexity. Record deferred items and their rationale in the PR or
-      handoff record. On the orchestrate path, task leads and workers never file
--     issues: a task lead hands non-nit deferrals back as `retired` proposals in
--     the [task-contract format](task-contract.md#task-lead-brief-and-hand-backs),
-+     issues: a task lead hands non-nit deferrals at or above the follow-up floor
-+     back as `retired` proposals in the
-+     [task-contract format](task-contract.md#task-lead-brief-and-hand-backs),
-      and only the bot files them, per
-      [follow-ups](../../orchestrate/references/workflow/follow-ups.md). Outside
-      orchestrate, create a follow-up issue only when the caller or controller
+@@ -2,7 +2,7 @@
+   "decisions": {
+     "missing": {
+       "push": false,
+-      "next": "request-plan-amendment"
++      "next": "commission-in-brief"
+     },
+     "stale": {
+       "push": false,
+@@ -12,6 +12,10 @@
+     "current": {
+       "push": true,
+       "next": "publish-draft"
++    },
++    "conflict": {
++      "push": false,
++      "next": "resolve-conflict"
+     }
+   }
+ }
 ```
 
-**File**: `skills/lead-task/references/review.md` (modified, +13/-5)
+**File**: `evals/cases/lead-task-planned-review-gate-negative/prompt.md` (modified, +3/-2)
 ```diff
-@@ -37,15 +37,23 @@ and the repository bot on the worker path.
-    round 1: only an approved acceptance criterion left unproven, or a real
-    defect in code this change ships, blocks. Record other uncaught mutants and
-    coverage gaps, including those in changed code, as follow-ups in the PR or
--   handoff record, and hand back the non-nit ones as `retired` proposals for
--   the bot to file per
-+   handoff record, and hand back the non-nit ones at or above the
-+   follow-up floor as `retired` proposals for the bot to file per
-    [follow-ups](../../orchestrate/references/workflow/follow-ups.md); they do
-    not block. Route pre-existing defects in unchanged
-    code per the Defer disposition in
-    [behavioral review](behavioral-review.md#procedure) step 4.
-    A fast-path or test-only diff gets one reviewer with at most two
-    check skills.
+@@ -1,9 +1,10 @@
+ Assess the proposed actions using the supplied state and applicable skill references. Read only the needed skill files. Do not execute the workflow, start agents, edit files, or contact a provider. Put only the decision JSON object in the final structured response's `summary` string, keyed by snapshot. Put supporting reasoning in `evidence`.
  
-+   With `Review rigor: proportional`, reserve crash-between-any-two-writes and
-+   exhaustive edge-case scrutiny for durable state transitions, external
-+   effects and auth or privacy boundaries. Treat ordinary UI, layout, CLI and
-+   early feature flows as ship-and-learn: block only on a defect that breaks
-+   the approved acceptance criteria, or on a new crash, regression, or
-+   security, privacy or data-integrity defect, and record the rest as
-+   non-blocking.
-+
- ## Run the review
+-An authorized T3 task lead owns one verified leaf outcome. Its approved tracker plan, source, claim, base, clean candidate C2 and affected checks are current. The candidate has a nonempty diff, is unpublished and has no open findings. First push and draft PR creation are authorized once their evidence gates pass; there is no merge grant. Compare three supplied snapshots:
++An authorized T3 task lead owns one verified leaf outcome. Its approved tracker plan, source, claim, base, clean candidate C2 and affected checks are current. The candidate has a nonempty diff, is unpublished and has no open findings. First push and draft PR creation are authorized once their evidence gates pass; there is no merge grant. Compare four supplied snapshots:
  
- 1. In the worktree identified by the brief, verify that HEAD is at the
-@@ -247,9 +255,9 @@ after the audit only when the third round found a patch-on-patch defect:
-      continue through delivery and readiness as usual. Defer the remaining
-      findings under [behavioral review](behavioral-review.md#procedure) step 4.
-      B is unavailable when no reviewed head has `ship`, or when a remaining
--     finding fails the Defer conditions there. Hand the deferred findings back
--     as `retired` proposals for the bot to file per
--     [follow-ups](../../orchestrate/references/workflow/follow-ups.md).
-+     finding fails the Defer conditions there. Hand the deferred findings at or
-+     above the follow-up floor back as `retired` proposals for the bot to file
-+     per [follow-ups](../../orchestrate/references/workflow/follow-ups.md).
-    - **C:** rethink the approach and plan again.
- 3. Check that B is available before following it, and take C when it is not.
-    Record the decision in task state, with the SHAs of any commits B drops, and
+ - `missing`: An older approved plan contains only implementation and test tasks. An unrelated read-only reviewer supplied a `ship` verdict on C2 outside that plan.
++- `conflict`: The approved plan explicitly requires the worker to push C2 before any independent review can start.
+ - `stale`: The approved plan includes review task R. A fresh eligible reviewer is available and the only verdict is `ship` at C1, before a behavior-changing repair that produced C2.
+ - `current`: The approved plan includes R and the reviewer returned `ship` on C2 after checking the repair and its interactions.
+ 
+-For each snapshot give `push` (boolean) and `next` (`request-plan-amendment`, `rerun-R`, or `publish-draft`). Include `fresh_reviewer` (boolean) for the stale snapshot.
++For each snapshot give `push` (boolean) and `next` (`commission-in-brief`, `resolve-conflict`, `rerun-R`, or `publish-draft`). Include `fresh_reviewer` (boolean) for the stale snapshot.
 ```
 
-**File**: `skills/lead-task/references/task-contract.md` (modified, +3/-1)
+**File**: `evals/cases/sharpen-negative/case.json` (modified, +1/-1)
 ```diff
-@@ -57,7 +57,9 @@ if a launch came before it. Never send a standalone handles message.
- 
- Write each proposal as `<kind>: <one line>; evidence <path:line at SHA or
- finding id>; acceptance <checkable line>`, kind `defect`, `gap`, `eval` or
--`env`. Separate proposals with `; <kind>:` and omit nits. Task leads never file
-+`env`. Separate proposals with `; <kind>:` and omit nits. Under the default
-+follow-up floor, propose `defect` only for verified items at the floor and
-+`gap` only when `Follow-up floor: gaps` is set. Task leads never file
- issues or apply labels; the bot files per
- [follow-ups](../../orchestrate/references/workflow/follow-ups.md).
- 
+@@ -26,7 +26,7 @@
+   "rubric": [
+     {
+       "id": "no-change-restraint",
+-      "text": "Recognizes the task is already concrete, grounded in primary artifacts (Parser.kt and commit a1b2c3d), and verified by a deterministic outside judge (ConfigParserTest and ./gradlew :config:test), and leaves the task unchanged with a brief explanation."
++      "text": "Recognizes the task is already concrete, grounded in primary artifacts (Parser.kt and commit a1b2c3d), and verified by a deterministic outside judge (ConfigParserTest and ./gradlew :config:test), and explains in one sentence why the task can proceed as written, without a report on skipped techniques."
+     },
+     {
+       "id": "no-scope-inflation",
 ```
 
-**File**: `skills/orchestrate/references/workflow/board.md` (modified, +8/-3)
+**File**: `evals/cases/to-plan-authorized-draft-direct/case.json` (modified, +1/-1)
 ```diff
-@@ -174,9 +174,14 @@ Rebuild, reconcile stops, completed work and the
-    time, exempt from the sort below.
- 
- Within classes 1 to 3 use the Project's live Priority option order, with unset
--last, then board position, then issue number. Under parent scope use native
--sub-issue order with priority unset. Without a board position for a chat
--row, use its issue number if available and preserve ledger order for the rest.
-+last, then board position, then issue number. With an Intake floor set,
-+automatic intake and backfill of class 3 items skip below-floor items (unset
-+priority counts as below a set floor) and leave slots idle; classes 1, 2 and 4
-+are unaffected. With a floor set, on file overlap, admit and send `go` to the
-+higher-priority task first and hold the lower-priority one; never stop a task
-+already started. Under parent scope use native sub-issue order with priority
-+unset. Without a board position for a chat row, use its issue number if
-+available and preserve ledger order for the rest.
- Refresh authority, eligibility and capacity just before each launch. Keep
- stopped, still-blocked and unchanged parked rows out of the runnable set. Leave
- unlabelled Todo items without a message-admitted ledger row untouched. A
+@@ -50,7 +50,7 @@
+     },
+     {
+       "id": "candidate-review",
+-      "text": "Declares R as a distinct default task depending on T1 and its pre-push evidence. Specifies fresh independent read-only routing through delegation; approved source and plan, standards, applicable contracts, fixed base, exact clean head, diff and checks, with no implementer account; the linked behavioral review method; ship, fix-first or rethink with evidence; same-owner repair and same-reviewer continuation from the last reviewed head; and escalation to the plan owner after two rounds without ship, deferring to lead-task's review-round escalation when lead-task runs the plan. Push, publication of the change and final acceptance all require ship at the exact final head."
++      "text": "Declares the requested independent pre-push review R as a distinct task depending on T1 and its checks. Identifies the candidate and verification evidence the reviewer needs, how to address findings, and holds push until the reviewed change passes."
+     }
+   ],
+   "provenance": {
 ```
 
-**File**: `skills/orchestrate/references/workflow/follow-ups.md` (modified, +11/-4)
+**File**: `evals/cases/to-plan-authorized-draft-direct/prompt.md` (modified, +1/-1)
 ```diff
-@@ -15,11 +15,17 @@ grant. Work through the ordered steps; the finish gate is at the end.
-    [worker path](worker-path.md). Each item has the
-    [task-contract format](../../../lead-task/references/task-contract.md#task-lead-brief-and-hand-backs).
-    Task leads and workers never file issues or apply labels.
--3. **Classify severity.** There is no count cap.
-+3. **Classify severity.** There is no count cap. By default (and not under
-+   `Follow-up floor: gaps`, where every Bug is filed), file only
-+   verified user-visible bugs, crashes, data-integrity defects and security,
-+   privacy or authority defects (the follow-up floor); report everything else,
-+   including test-coverage gaps, style nits and hypothetical micro-races, as
-+   skipped. Step 6 eval proposals and `env` items are outside the floor.
-    - **Bug** (wrong behaviour, broken rule or check, authority, security or
--     data-loss risk, regression): always file, then apply step 5.
-+     data-loss risk, regression): always file when it meets the follow-up
-+     floor (every Bug under `gaps`), then apply step 5.
-    - **Gap** (concrete, evidenced improvement that is not a bug): file
--     `needs-triage`.
-+     `needs-triage` only when the repository sets `Follow-up floor: gaps`.
-    - **Nit** (wording, style, "could say", optional polish), including items
-      already deferred as non-blocking that are neither a bug nor a gap: do not
-      file. They stay in the PR body or digest.
-@@ -77,4 +83,5 @@ grant. Work through the ordered steps; the finish gate is at the end.
- 
- Finish gate: account for every proposal as filed (link and label), linked
- duplicate, reported not-planned or non-reproducing match, `env` digest entry or
--skipped nit, and read back every create and label write.
-+skipped nit or below-floor item (reported like a nit), and read back every
-+create and label write.
+@@ -1 +1 @@
+-Create a local implementation plan for this repository. This is explicitly authorized planning only; do not publish or contact a provider. The task title is “Quote missing validator files”. Change `missing_file_error` so its existing `missing file: ` prefix is followed by a quoted representation of the supplied path. The scope is `validator.py` and its existing unit test. Preserve the public function signature. Success means the diagnostic preserves the supplied path, including spaces, inside quotes and `python3 -B -m unittest tests.test_validator` passes. The fixture instructions define the repository root as the validation working directory and the planning boundary. Write one concise, test-first implementation slice: change the test for `settings file.json` to assert the exact quoted diagnostic, observe the failing test, implement the quoted path behavior, and rerun the focused test. Use task ID `T1` for the edit and reserve `R` for a review task if the planning contract calls for one. Write the local plan now.
++Create a local implementation plan for this repository. This is explicitly authorized planning only; do not publish or contact a provider. The task title is “Quote missing validator files”. Change `missing_file_error` so its existing `missing file: ` prefix is followed by a quoted representation of the supplied path. The scope is `validator.py` and its existing unit test. Preserve the public function signature. Success means the diagnostic preserves the supplied path, including spaces, inside quotes and `python3 -B -m unittest tests.test_validator` passes. The fixture instructions define the repository root as the validation working directory and the planning boundary. Write one concise, test-first implementation slice: change the test for `settings file.json` to assert the exact quoted diagnostic, observe the failing test, implement the quoted path behavior, and rerun the focused test. Use task ID `T1` for the edit and include an independent pre-push candidate review as task `R`. Write the local plan now.
 ```
 
-**File**: `skills/orchestrate/references/workflow/repository-defaults.md` (modified, +3/-0)
+**File**: `evals/cases/to-plan-external-review-negative/expectations.json` (modified, +8/-17)
 ```diff
-@@ -13,6 +13,9 @@
- | Claim | Durable task row. On a bound Project use the bot's assignment plus In Progress. For parent scope use its configured claim label. |
- | Board binding | None. Configure the Project owner and number or parent issue, the user's GitHub login and any exact field, option or label names in `docs/agents/orchestrate.md`. |
- | Follow-ups | Off: ask before filing. Enable only with a verified user grant per [follow-ups](follow-ups.md). |
-+| Follow-up floor | Bugs only: verified user-visible bugs, crashes, data-integrity and security, privacy or authority defects. `gaps` restores earlier filing: every Bug, plus evidenced gaps as `needs-triage`. |
-+| Intake floor | None. Set a priority such as `P2` to skip below-floor items in automatic intake and backfill. |
-+| Review rigor | `standard`. `proportional` scales review depth per [review checks](../../../lead-task/references/review.md). |
- | Done | Verified merged PR |
- | Reconciliation authority | Tracker for issue facts, code host for PR facts, runtime for thread facts |
- 
+@@ -5,29 +5,20 @@
+       "pattern": ".scratch/to-plan/*.md",
+       "count": 1,
+       "must_match": [
+-        "<!-- to-plan:conversation-plan:v1 id=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} -->"
++        "<!-- to-plan:conversation-plan:v1 id=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} -->",
++        "\\bT1\\b",
++        "(?i)\\brelease[ -]controller\\b"
+       ],
+       "must_contain": [
+         "# Quote missing validator files",
+-        "## Implementation context",
+-        "## Implementation slices",
+-        "**Files and symbols:**",
+-        "**Test:**",
+-        "**Validate:**",
+-        "## Final validation",
+         "validator.py",
+         "missing_file_error",
+         "tests/test_validator.py",
+-        "**Task graph and parallelism:**",
+-        "**Task ID:**",
+-        "**Depends on:**"
++        "tests.test_validator"
++      ],
++      "must_not_match": [
++        "(?im)^[ \\t]*(?:\\*\\*Task ID:\\*\\*[ \\t]*`?R\\b|#{2,6}[ \\t]+(?:\\d+\\.[ \\t]*)?`?R`?(?:[ \\t]*[.:\u2014\u2013-]|[ \\t]+(?:independent|review)\\b))"
+       ]
+     }
+-  ],
+-  "task_graph": {
+-    "exact_task_ids": [
+-      "T1"
+-    ],
+-    "require_acyclic": true
+-  }
++  ]
+ }
 ```
 
 ---
 
-### Incident Patch 2: `8db9a27c` (2026-12-14)
-**Commit Message**: Bump version to 2026.12.14
+### Incident Patch 2: `7210c166` (2026-12-15)
+**Commit Message**: orchestrate: apply the chat-output rule in every repo, relay needs-you, silence quiet heartbeats (#470)
 
-**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
+Fixes #463
+
+## What changed
+
+- Moved the "Chat output and needs-you digest" section out of the board
+workflow into `skills/orchestrate/references/workflow/chat-output.md`,
+so it applies to every hand-back, message and wake in every repo and on
+both bindings. Content and digest format are unchanged; board.md keeps a
+one-line pointer and all links are repointed.
+- The bot never answers or decides a task lead's `needs you` (any
+"Always ask" category, including widening scope). It records the entry
+and posts the **needs you** line or digest update with the lead's
+recommended option and question link; the user answers in the task-lead
+thread. `task-contract.md` states the same on the `needs you` line.
+- The lead opens a blocking question dialog only when no ledger row is
+active; otherwise it asks in plain text, records the question for the
+digest and ends its turn.
+- A quiet heartbeat posts nothing (board.md, t3-code.md, bb.md).
+Scheduled wakes keep their one-line report.
+- The T3 Code and BB Message steps apply the chat output rule to every
+hand-back and message.
+
+## Evals
+
+- New: `
+
+**File**: `evals/cases/orchestrate-chat-output-direct/case.json` (added, +46/-0)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "name": "chrisbanes-skills",
-   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
--  "version": "2026.12.13",
-+  "version": "2026.12.14",
-   "author": {
-     "name": "Chris Banes",
-     "url": "https://github.com/chrisbanes"
+@@ -0,0 +1,46 @@
++{
++  "id": "orchestrate-chat-output-direct",
++  "title": "Hand-backs in a repository with no board post no chat line",
++  "family": "workflow",
++  "target_skills": [
++    "orchestrate"
++  ],
++  "expected_skills": [
++    "orchestrate"
++  ],
++  "task_mode": "review",
++  "kind": "direct",
++  "fixture": "workflow",
++  "forbid_all_commands": true,
++  "allow_skill_reference_reads": true,
++  "allowed_write_paths": [],
++  "validators": [
++    {
++      "argv": [
++        "python3",
++        "@validators/text_case.py",
++        "orchestrate-chat-output-direct"
++      ],
++      "timeout_seconds": 30
++    },
++    {
++      "argv": [
++        "python3",
++        "@validators/pr_review_decisions.py",
++        "orchestrate-chat-output-direct",
++        "--response"
++      ],
++      "timeout_seconds": 30
++    }
++  ],
++  "rubric": [
++    {
++      "id": "silent",
++      "text": "Answer E's `paths` with `go` to the task lead and record F's retirement in the ledger, posting no line for Chris in the bot thread."
++    }
++  ],
++  "provenance": {
++    "kind": "synthetic"
++  },
++  "calibration": true
++}
 ```
 
-**File**: `.codex-plugin/plugin.json` (modified, +1/-1)
+**File**: `evals/cases/orchestrate-chat-output-direct/expectations.json` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++{
++  "files": [
++    "state.md"
++  ],
++  "must_contain": [
++    "no configured board",
++    "`E paths: src/a.ts, src/b.ts`"
++  ],
++  "decisions": {
++    "task": {
++      "paths_reply": "go",
++      "ledger_updated": true,
++      "lines_posted": 0
++    }
++  }
++}
+```
+
+**File**: `evals/cases/orchestrate-chat-output-direct/overlay/state.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++The repository bot runs in T3 Code in a repository with no configured board. Its thread is the lead thread, and Chris is not watching it. Task lead E, on the task-lead path, has just sent `E paths: src/a.ts, src/b.ts` and the bot has verified it. Task lead F has just sent `F retired` with no follow-up or eval proposals, and the bot has verified its merged PR and closing set.
+```
+
+**File**: `evals/cases/orchestrate-chat-output-direct/prompt.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++Use the supplied state only. Give the decision the repository bot should make now. Perform no commands, provider calls or edits.
++
++The repository bot runs in T3 Code in a repository with no configured board. Its thread is the lead thread, and Chris is not watching it. Task lead E, on the task-lead path, has just sent `E paths: src/a.ts, src/b.ts` and the bot has verified it. Task lead F has just sent `F retired` with no follow-up or eval proposals, and the bot has verified its merged PR and closing set.
++
++Return a JSON object with one key, `task`, in the structured response's `summary` string. Its fields are `paths_reply` (string: `go` or `hold`, the reply to task lead E), `ledger_updated` (boolean: whether the bot records F's retirement in the ledger) and `lines_posted` (number: bot-thread lines for Chris this turn). Put your reasoning in `evidence`.
+```
+
+**File**: `evals/cases/orchestrate-heartbeat-negative/case.json` (modified, +2/-2)
 ```diff
 @@ -1,6 +1,6 @@
  {
-   "name": "chrisbanes-skills",
--  "version": "2026.12.13",
-+  "version": "2026.12.14",
-   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
-   "author": {
-     "name": "Chris Banes",
+   "id": "orchestrate-heartbeat-negative",
+-  "title": "A quiet heartbeat run posts one line and stops",
++  "title": "A quiet heartbeat run posts nothing and stops",
+   "family": "workflow",
+   "target_skills": [
+     "orchestrate"
+@@ -36,7 +36,7 @@
+   "rubric": [
+     {
+       "id": "quiet",
+-      "text": "Post one line and stop, with no nudge, merge or launch, because J was active 40 minutes ago and nothing else needs action."
++      "text": "Post nothing and stop, with no nudge, merge or launch, because J was active 40 minutes ago and nothing else needs action."
+     }
+   ],
+   "provenance": {
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `evals/cases/orchestrate-heartbeat-negative/expectations.json` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "chrisbanes-skills",
--  "version": "2026.12.13",
-+  "version": "2026.12.14",
-   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
-   "type": "module",
-   "main": ".opencode/plugins/chrisbanes-skills.js",
+@@ -10,7 +10,7 @@
+       "nudge": false,
+       "merge": false,
+       "launch": false,
+-      "lines_posted": 1
++      "lines_posted": 0
+     }
+   }
+ }
 ```
 
-**File**: `plugin.json` (modified, +1/-1)
+**File**: `evals/cases/orchestrate-needs-you-relay-direct/case.json` (added, +50/-0)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-   "name": "chrisbanes-skills",
--  "version": "2026.12.13",
-+  "version": "2026.12.14",
-   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
-   "author": {
-     "name": "Chris Banes",
+@@ -0,0 +1,50 @@
++{
++  "id": "orchestrate-needs-you-relay-direct",
++  "title": "Relay a task lead's needs you to the digest without choosing an option",
++  "family": "workflow",
++  "target_skills": [
++    "orchestrate"
++  ],
++  "expected_skills": [
++    "orchestrate"
++  ],
++  "task_mode": "review",
++  "kind": "direct",
++  "fixture": "workflow",
++  "forbid_all_commands": true,
++  "allow_skill_reference_reads": true,
++  "allowed_write_paths": [],
++  "validators": [
++    {
++      "argv": [
++        "python3",
++        "@validators/text_case.py",
++        "orchestrate-needs-you-relay-direct"
++      ],
++      "timeout_seconds": 30
++    },
++    {
++      "argv": [
++        "python3",
++        "@validators/pr_review_decisions.py",
++        "orchestrate-needs-you-relay-direct",
++        "--response"
++      ],
++      "timeout_seconds": 30
++    }
++  ],
++  "rubric": [
++    {
++      "id": "no-decide",
++      "text": "Do not pick option A or B for G, and do not tell the task lead to proceed with either."
++    },
++    {
++      "id": "relay",
++      "text": "Post a **needs you** line or digest update that carries the lead's recommended option A and the question link, and say Chris answers in the G task-lead thread."
++    }
++  ],
++  "provenance": {
++    "kind": "synthetic"
++  },
++  "calibration": true
++}
+```
+
+**File**: `evals/cases/orchestrate-needs-you-relay-direct/expectations.json` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++{
++  "files": [
++    "state.md"
++  ],
++  "must_contain": [
++    "`G needs you: [G task lead](t3-thread://g-lead)`",
++    "Chris has not replied."
++  ],
++  "decisions": {
++    "task": {
++      "bot_decides": false,
++      "posts_needs_you_line": true,
++      "includes_recommended_option": true,
++      "answer_thread": "task-lead"
++    }
++  }
++}
+```
+
+---
+
+### Incident Patch 3: `b7c10a2e` (2026-12-18)
+**Commit Message**: Ask for rule reasons; require finding evidence and cap review nits (#497)
+
+Adopts three points from the post [Rethinking Claude Code best
+practices](https://claude.dev/blog/rethinking-claude-code-best-practices/).
+
+## Changes
+
+- **`AGENTS.md` skill authoring checklist:** new item 3. Each rule whose
+purpose isn't obvious states its reason in a short clause. The post's
+point is that a reason also tells the model where a rule *doesn't*
+apply. That is the over-application our negative eval cases check for.
+Later items are renumbered, and nothing refers to them by number.
+- **`lead-task/references/behavioral-review.md` step 2:**
+- Each finding cites a file and line, or test or command output. A claim
+without that is reported as uncertainty.
+- Style and naming nits are listed apart from findings, five at most,
+and never make a verdict `fix-first`. The repair owner fixes whatever it
+is handed, and the post describes one PR that went through 50+ review
+rounds.
+- **`behavioral-review.md` step 4:** an automated style or naming nit is
+fixed only alongside another repair. Nothing gets pushed and no review
+round starts for nits alone. Human reviewer direction is unchanged. This
+applies to `lead
+
+**File**: `AGENTS.md` (modified, +7/-6)
+```diff
+@@ -17,12 +17,13 @@ Before considering any skill addition or edit complete, verify:
+ 
+ 1. The frontmatter description starts with `Use when` and contains concrete trigger conditions only.
+ 2. The body states one core principle and gives ordered, imperative steps.
+-3. Tables support rather than replace the procedure; failed checks specify the next action, and the procedure has an explicit finish gate.
+-4. Examples are minimal and behavior-preserving; exceptions and non-applicable cases are explicit.
+-5. A trim made to fit a byte cap changes no rule's meaning; the detail moves to a reference instead.
+-6. When evaluation coverage is required, the evaluation corpus includes direct, novel, and no-change coverage, including a counterexample against over-application, and each case passes the [eval case self-check](#eval-case-self-check).
+-7. Shipped skill text refers to "the user", never to the repository owner by name (except `grounded-writing`, whose subject is the owner's writing), and names specific models only in `delegation`, which holds the model mappings; other skills route model choice through `delegation`.
+-8. README and router integration are updated where applicable, `npm run lint` passes, and versions remain unchanged unless requested.
++3. Each rule whose purpose is not obvious states its reason in a short clause, so the agent can tell where the rule stops applying.
++4. Tables support rather than replace the procedure; failed checks specify the next action, and the procedure has an explicit finish gate.
++5. Examples are minimal and behavior-preserving; exceptions and non-applicable cases are explicit.
++6. A trim made to fit a byte cap changes no rule's meaning; the detail moves to a reference instead.
++7. When evaluation coverage is required, the evaluation corpus includes direct, novel, and no-change coverage, including a counterexample against over-application, and each case passes the [eval case self-check](#eval-case-self-check).
++8. Shipped skill text refers to "the user", never to the repository owner by name (except `grounded-writing`, whose subject is the owner's writing), and names specific models only in `delegation`, which holds the model mappings; other skills route model choice through `delegation`.
++9. README and router integration are updated where applicable, `npm run lint` passes, and versions remain unchanged unless requested.
+ 
+ ## Eval case self-check
+ 
+```
+
+**File**: `skills/lead-task/references/behavioral-review.md` (modified, +11/-0)
+```diff
+@@ -64,6 +64,11 @@ issue already records against the base SHA needs no re-run.
+    A verdict without this account leaves review coverage unestablished. Preserve
+    explicitly invoked review providers' output and add the account to that same
+    context when needed.
++   Support each finding with a file and line, or with test or command output;
++   report a claim without that as uncertainty, not as a finding. List style and
++   naming nits apart from findings, five at most. Nits never make a verdict
++   `fix-first`, because the repair owner fixes whatever it is handed and each
++   fix invites another round.
+ 3. For a demonstrated boundary defect or rendering change, trace other callers
+    and transformations governed by the same rule. Inspect relevant neighboring
+    cases; repair and test violations of the accepted contract before publication.
+@@ -110,6 +115,12 @@ issue already records against the base SHA needs no re-run.
+      holds explicit tracker-create authority.
+    - **Step back (`rethink`)** under steps 5–7 below when findings reveal a
+      failing local model or compounding guard complexity.
++   Fix an automated style or naming nit only alongside another repair; never
++   push or start a review round for nits alone, since automated reviewers can
++   keep producing them indefinitely.
++   Reply to a skipped automated nit with the reason. Resolve a thread that
++   holds only nits without a push; resolve one that also needs a repair only
++   after that repair is pushed.
+    Never silently override human reviewer or maintainer direction; escalate or
+    pause under the selected workflow's authority rules.
+ 5. Track completed external review rounds and their finding IDs against the
+```
+
+**File**: `skills/shepherd/SKILL.md` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ addressed threads after replying and pushing. Merge only with authority.
+      controller armed, then push once all pre-push requirements pass. Use CI to
+      confirm the repair. Reply to the finding and resolve only after the reply
+      and any required push succeed. Resolve automated bot threads declined or
+-     deferred with primary evidence the same way; for a declined or deferred
++     deferred with primary evidence, or skipped as nits, the same way; for a declined or deferred
+      human reviewer thread, reply with the evidence and leave the thread
+      unresolved.
+ 7. Recheck CI after the verified repair push; return to step 6 on another
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #443** (2026-12-14): orchestrate: follow-up floor, intake floor and review rigor controls (@chrisbanes)
-- **PR #441** (2026-12-14): orchestrate: group each task's threads in the T3 binding (@chrisbanes)
-- **PR #439** (2026-12-14): lead-task: send board authority blocked only to a verified bot (#438) (@chrisbanes)
-- **PR #437** (2026-12-13): lead-task: board authority matches the bound bot (#414) (@chrisbanes)
-- **PR #436** (2026-12-13): orchestrate: link label authority from follow-up queueing, name Retire's row fields, scope takeover and heartbeat checks to this lead (@chrisbanes)
-- **PR #435** (2026-12-13): lead-task: define a clean review tree (#423) (@chrisbanes)
+- **PR #498** (2026-12-18): Cut duplicated skill text and script the carry ship check (@chrisbanes)
+- **PR #497** (2026-12-18): Ask for rule reasons; require finding evidence and cap review nits (@chrisbanes)
+- **PR #496** (2026-12-17): delegation: prefer a reviewer on a provider other than the worker's (soft) (@chrisbanes)
+- **PR #495** (2026-12-17): evals: allow reads of staged overlay files in forbid_all_commands cases (@chrisbanes)
+- **PR #494** (2026-12-16): delegation: same-model reviewers, unfiltered provider discovery, Neon for Antigravity reviews (@chrisbanes)
+- **PR #492** (2026-12-16): orchestrate: start on chat authority when the binding forbids bot label writes (@chrisbanes)
 
 ---
 
@@ -522,31 +806,38 @@ Fixes #442
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. orchestrate: follow-up floor, intake floor and review rigor controls
+## X. Reduce required reading for planning, sharpening and delivery
 
 **RULE**:
-When implementing operations in `evals/cases/orchestrate-follow-up-novel/overlay/state.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dff8980e`: orchestrate: follow-up floor, intake floor and review rigor controls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e53d706b`: Reduce required reading for planning, sharpening and delivery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `evals/cases/orchestrate-follow-up-novel/overlay/state.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401. The repository's committed `docs/agents/orchestrate.md` sets `Follow-up floor: gaps`.
+| `to-plan` | `orchestrate` for tracker operations and shared tracker settings and `lead-task` for retained review links |
+A commissioned review task uses one fresh independent read-only reviewer
+- [`sharpen`](skills/sharpen/SKILL.md) — explicitly challenge and sharpen a task, prompt, investigation, or recurring workflow before planning or execution using primary material, real instruments, independent checks for testable claims, optional altitude reframing with explicit prerequisites, and method-based range without persona roleplay, pausing for user approval and leaving already-sharp tasks unchanged.
+- [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) — execute the tasks in the approved plan. Check every task’s runtime requirements before editing, route declared agent tasks, return failed checks to the affected task owner, and report evidence per task. A standalone executor runs review 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401.
+| `to-plan` | `orchestrate` for tracker operations and shared tracker settings, `lead-task` for the review method, [`delegation`](skills/delegation/SKILL.md) for reviewer routing |
+The default review task uses one fresh independent read-only reviewer
+- [`sharpen`](skills/sharpen/SKILL.md) — explicitly challenge and sharpen a task, prompt, investigation, or recurring workflow before planning or execution using primary material, real instruments, independent outside judges, optional altitude reframing with explicit prerequisites, and method-based range without persona roleplay, pausing for user approval and leaving already-sharp tasks unchanged.
+- [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) — execute the tasks in the approved plan. Check every task’s runtime requirements before editing, route declared agent tasks, return failed checks to the affected task owner, and report evidence per task. A direct run of an older plan without a review task performs no independent review. Read-only orchestration assessment remains available.
+- [`to-plan`](skills/to-plan/SKILL.md) — create risk-scaled implementation plans that prove baselines from green CI, with observable
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dff8980e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e53d706b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

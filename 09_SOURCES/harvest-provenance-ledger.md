@@ -20103,3 +20103,7 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `2412e03f` | Multi-dimensional audit evidence | 2026-12-18T16:31:58.695Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `91993666` | Multi-dimensional audit evidence | 2026-12-18T16:32:01.729Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `54b6d2a6` | Multi-dimensional audit evidence | 2026-12-18T16:32:06.803Z |
+| `learn-huggingface-google-magenta-realtime-3` | `https://huggingface.co/google/magenta-realtime-3` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-18T16:47:21.423Z |
+| `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `a9434f7d` | Multi-dimensional audit evidence | 2026-12-18T16:47:30.191Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `787c8c52` | Multi-dimensional audit evidence | 2026-12-18T16:47:33.253Z |
+| `learn-dom-k-b50aec7d` | `project://chrisbanes-skills` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chrisbanes-skills-learnings.md` | 2026-12-18T16:48:23.980Z |

@@ -20070,3 +20070,7 @@
 | `CYCLE-20261218-HGWW` | `2026-12-18T16:31:58.688Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12237` | Yes (`21fdc01a...`) |
 | `CYCLE-20261218-HJ97` | `2026-12-18T16:32:01.723Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14809` | Yes (`61a5a678...`) |
 | `CYCLE-20261218-HN65` | `2026-12-18T16:32:06.797Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14810` | Yes (`291e7820...`) |
+| `CYCLE-20261218-18W7` | `2026-12-18T16:47:21.415Z` | `google/magenta-realtime-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md` | Yes (`20020ab4...`) |
+| `CYCLE-20261218-1FNR` | `2026-12-18T16:47:30.183Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14811` | Yes (`129a5566...`) |
+| `CYCLE-20261218-1I0T` | `2026-12-18T16:47:33.245Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14812` | Yes (`ec374bf8...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T16:48:23.980Z` | `chrisbanes-skills` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-B50AEC7D` [Domain K] | Yes (`980f238c...`) |

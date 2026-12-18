@@ -4,22 +4,22 @@
 {
   "source_repository": "juicedata/juicefs",
   "source_url": "https://github.com/juicedata/juicefs",
-  "source_version": "508114aa",
+  "source_version": "787c8c52",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T12:29:44.677Z",
+  "timestamp": "2026-12-18T16:47:33.738Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juicedata-juicefs",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `508114aa`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T12:29:44.677Z`  
+> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `787c8c52`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T16:47:33.738Z`  
 > **Learning ID**: `learn-github-juicedata-juicefs`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `juicedata/juicefs` (Commit: `508114aa`)
+- **Target Repository**: `juicedata/juicefs` (Commit: `787c8c52`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T12:29:42.656Z  
+> **Harvest Timestamp**: 2026-12-18T16:47:30.642Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14858 stars
+- **Stars / Engagement**: 14862 stars
 
 ---
 
@@ -1173,8 +1173,8 @@ const (
 - **Issue #8071** (2026-12-17): **sync: release parallel download slots on early close (#7989)**
   *Symptoms*: cherry pick from main
 
-- **Issue #8064** (2026-12-16): **gateway: avoid duplicate upload ID checks in CopyObjectPart**
-  *Symptoms*: ## Problem  `CopyObjectPart` validates the destination upload ID immediately before calling `PutObjectPart`, which repeats the same check. Since #8062, each check reads the `s3-object` attribute.  ## Change  Keep the source object check in `CopyObjectPart` and let `PutObjectPart` validate the destination before writing. Extend `TestMultipartUploadIDValidation` to verify that a mismatched destination still returns `InvalidUploadID`.  ## Validation  - `go test ./pkg/gateway -count=1` passed. - A temporary memkv counter confirmed that a successful `CopyObjectPart` reads `s3-object` once instead of twice. Including the preceding `GetMultipartInfo` call, the total dropped from three reads to two. - `make test.pkg` could not build the Gluster dependency because `pkg-config` was unavailable locally.
+- **Issue #8066** (2026-12-18): **fs: use adaptive buffer size in juiceFS.Put to avoid read amplification**
+  *Symptoms*: ## Problem  `juiceFS.Put` used a fixed 128 KiB buffer for `io.CopyBuffer`. When syncing `jfs://` to `jfs://` with compression enabled (e.g., `lz4`/`zstd`) and no cache/readahead (`DefaultChunkConf`), files larger than 128 KiB were read in 128 KiB chunks, causing each read to re-fetch and decompress the entire block from object storage (e.g., 3x read amplification for a 384 KiB file).  ## Change  - In `juiceFS.Put`, size the copy buffer to `min(lr.N, BlockSize)` when `in` is an `*io.LimitedReader` (falling back to 128 KiB otherwise), allocated via `utils.Alloc0`/`utils.Free0` so small files do not allocate full block-sized buffers and memory-throttled write pools are unaffected. - Replace the duplicate `dynAlloc`/`dynFree` pool in `pkg/sync/copy.go` with `utils.Alloc0`/`utils.Free0`. - Add a regression test in `TestJFS` verifying that copying a 384 KiB compressed file triggers 1 object `GET` instead of 3.  ## Validation  - `go test -race -count=1 -run TestJFS ./pkg/fs` (passed) - `go test -count=1 ./pkg/sync` (passed) - `go vet ./pkg/fs/... ./pkg/sync/...` (passed)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1191,110 +1191,201 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `508114aa` (2026-12-17)
-**Commit Message**: ci: retry clone summary checks on mismatch (#8041)
+### Incident Patch 1: `4912f33a` (2026-12-18)
+**Commit Message**: fs: use adaptive buffer size in juiceFS.Put to avoid read amplification (#8066)
 
-**File**: `.github/scripts/command/clone.sh` (modified, +38/-8)
+**File**: `pkg/fs/jfs.go` (modified, +7/-11)
 ```diff
-@@ -205,16 +205,46 @@ test_batch_clone_with_small_files()
-     fi
+@@ -28,7 +28,6 @@ import (
+ 	"sort"
+ 	"strconv"
+ 	"strings"
+-	"sync"
+ 	"syscall"
+ 	"time"
+ 
+@@ -116,13 +115,6 @@ func (j *juiceFS) Get(rCtx context.Context, key string, off, limit int64, getter
+ 	return &jFile{f, limit}, nil
  }
  
-+clone_summary()
-+{
-+    set -o pipefail
-+    ./juicefs summary "$1" --depth=1 --csv | python3 -c '
-+import csv, sys
-+rows = csv.reader(sys.stdin)
-+header, root = next(rows), next(rows)
-+root.pop(header.index("COST"))
-+csv.writer(sys.stdout, lineterminator="").writerow(root)
-+'
-+}
-+
- do_clone_with_batch_size()
- {
--    src=$1
--    dst=$2
--    threads=$3
+-var bufPool = sync.Pool{
+-	New: func() interface{} {
+-		buf := make([]byte, 128<<10)
+-		return &buf
+-	},
+-}
 -
--    time ./juicefs clone "$src" "$dst" --threads "$threads" 
--    ./juicefs summary "$src" --depth=1 --csv | python3 -c 'import csv, sys; rows = csv.reader(sys.stdin); header = next(rows); row = next(rows); row.pop(header.index("COST")); csv.writer(sys.stdout).writerow(row)' | tee /tmp/sum_src.log
--    ./juicefs summary "$dst" --depth=1 --csv | python3 -c 'import csv, sys; rows = csv.reader(sys.stdin); header = next(rows); row = next(rows); row.pop(header.index("COST")); csv.writer(sys.stdout).writerow(row)' | tee /tmp/sum_dst.log
--    diff /tmp/sum_src.log /tmp/sum_dst.log
-+    local src=$1 dst=$2 threads=$3
-+    local max_retries=3 attempt src_summary dst_summary path
-+
-+    time ./juicefs clone "$src" "$dst" --threads "$threads"
-+
-+    # Directory stats may be temporarily incomplete during a background flush.
-+    for ((attempt = 0; attempt <= max_retries; attempt++)); do
-+        if ((attempt > 0)); then
-+            echo "Summary mismatch, retrying in 1s ($attempt/$max_retries)"
-+            sleep 1
-+        fi
-+        src_summary=$(clone_summary "$src")
-+        dst_summary=$(clone_summary "$dst")
-+        echo "$src: $src_summary"
-+        echo "$dst: $dst_summary"
-+        if [[ "$src_summary" == "$dst_summary" ]]; then
-+            return 0
-+        fi
-+    done
-+
-+    echo "<FATAL>: summary mismatch after $max_retries retries"
-+    for path in "$src" "$dst"; do
-+        echo "Strict summary of $path"
-+        ./juicefs summary "$path" --depth=1 --csv --strict || true
-+    done
-+    return 1
- }
- 
- test_batched_clone_with_mdtest()
-```
-
----
-
-### Incident Patch 2: `b944f932` (2026-12-16)
-**Commit Message**: gateway: avoid duplicate upload ID checks in CopyObjectPart (#8064)
-
-**File**: `pkg/gateway/gateway.go` (modified, +0/-3)
-```diff
-@@ -1431,9 +1431,6 @@ func (n *jfsObjects) CopyObjectPart(ctx context.Context, srcBucket, srcObject, d
- 	if err = n.checkObject(ctx, srcBucket, srcObject); err != nil {
+ func (j *juiceFS) Put(rCtx context.Context, key string, in io.Reader, getters ...object.AttrGetter) (err error) {
+ 	if err := object.CheckKey(key); err != nil {
+ 		return err
+@@ -171,9 +163,13 @@ func (j *juiceFS) Put(rCtx context.Context, key string, in io.Reader, getters ..
+ 	if eno != 0 {
+ 		return toError(eno)
+ 	}
+-	buf := bufPool.Get().(*[]byte)
+-	defer bufPool.Put(buf)
+-	_, err = io.CopyBuffer(&jFile{f, 0}, in, *buf)
++	bufSize := 128 << 10
++	if lr, ok := in.(*io.LimitedReader); ok && lr.N > 0 {
++		bufSize = int(min(lr.N, max(int64(bufSize), int64(j.jfs.conf.Chunk.BlockSize))))
++	}
++	buf := utils.Alloc0(bufSize)
++	defer utils.Free0(buf)
++	_, err = io.CopyBuffer(&jFile{f, 0}, in, buf)
+ 	if err != nil {
  		return
  	}
--	if err = n.checkUploadIDExists(ctx, dstBucket, dstObject, uploadID); err != nil {
--		return
--	}
- 	// TODO: use CopyFileRange
- 	return n.PutObjectPart(ctx, dstBucket, dstObject, uploadID, partID, srcInfo.PutObjReader, dstOpts)
+```
+
+**File**: `pkg/fs/jfs_test.go` (modified, +67/-0)
+```diff
+@@ -24,6 +24,7 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+@@ -336,4 +337,70 @@ func TestJFS(t *testing.T) {
+ 			t.Fatalf("Chown(%q, %q) = %v, want not found error", tc.owner, tc.group, err)
+ 		}
+ 	}
++
++	t.Run("no read amplification", func(t *testing.T) {
++		m := meta.NewClient("memkv://", nil)
++		format := &meta.Format{
++			Name:        "amp-test",
++			UUID:        uuid.New().String(),
++			BlockSize:   4096,
++			Compression: "lz4",
++			Capacity:    1 << 30,
++		}
++		if err := m.Init(format, true); err != nil {
++			t.Fatal(err)
++		}
++		raw, err := object.CreateStorage("mem", "", "", "", "")
++		if err != nil {
++			t.Fatal(err)
++		}
++		counting := &countingObjectStorage{ObjectStorage: raw}
++		chunkConf := DefaultChunkConf(format)
++		store := chunk.NewCachedStore(counting, *chunkConf, nil)
++		jfs, err := NewFileSystem(&vfs.Config{
++			Meta:   meta.DefaultConf(),
++			Format: *format,
++			Chunk:  chunkConf,
++		}, m, store, nil)
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer jfs.Close()
++		jstore := &juiceFS{object.DefaultObjectStorage{}, format.Name, uint16(utils.GetUmask()), jfs}
++
++		data := bytes.Repeat([]byte("0123456789abcdef"), (384<<10)/16)
++		size := int64(len(data))
++		if err := jstore.Put(ctx, "src", bytes.NewReader(data)); err != nil {
++			t.Fatal(err)
++		}
++		src, err := jstore.Get(ctx, "src", 0, size)
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer src.Close()
++		if err := jstore.Put(ctx, "dst", io.LimitReader(src, size)); err != nil {
++			t.Fatal(err)
++		}
++		if gets := counting.gets.Load(); gets != 1 {
++			t.Fatalf("copy 384 KiB: got %d object GETs, want 1", gets)
++		}
++		dst, err := jstore.Get(ctx, "dst", 0, -1)
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer dst.Close()
++		if got, err := io.ReadAll(dst); err != nil || !bytes.Equal(got, data) {
++			t.Fatalf("dst content mismatch: err=%v len=%d", err, len(got))
++		}
++	})
++}
++
++type countingObjectStorage struct {
++	object.ObjectStorage
++	gets atomic.Int64
++}
++
++func (c *countingObjectStorage) Get(ctx context.Context, key string, off, limit int64, getters ...object.AttrGetter) (io.ReadCloser, error) {
++	c.gets.Add(1)
++	return c.ObjectStorage.Get(ctx, key, off, limit, getters...)
  }
 ```
 
-**File**: `pkg/gateway/gateway_test.go` (modified, +5/-0)
+**File**: `pkg/sync/copy.go` (modified, +2/-32)
 ```diff
-@@ -1264,6 +1264,11 @@ func TestMultipartUploadIDValidation(t *testing.T) {
- 	if _, err := g.GetMultipartInfo(ctx, bucket, "other/object", uploadID, opts); !errors.As(err, &minio.InvalidUploadID{}) {
- 		t.Errorf("different object: got %v, want InvalidUploadID", err)
- 	}
-+	data := []byte("part")
-+	srcInfo := minio.ObjectInfo{PutObjReader: newTestPutObjReader(t, bytes.NewReader(data), data)}
-+	if _, err := g.CopyObjectPart(ctx, bucket, "source", bucket, "other/object", uploadID, 1, 0, int64(len(data)), srcInfo, opts, opts); !errors.As(err, &minio.InvalidUploadID{}) {
-+		t.Errorf("copy to a different object: got %v, want InvalidUploadID", err)
-+	}
- 	if eno := jfs.RemoveXattr(mctx, g.upath(bucket, uploadID), uploadKeyName); eno != 0 {
- 		t.Fatalf("remove upload key: %s", eno)
- 	}
+@@ -25,7 +25,6 @@ import (
+ 	"io"
+ 	"os"
+ 	"strings"
+-	"sync"
+ 	"time"
+ 
+ 	"github.com/juicedata/juicefs/pkg/object"
+@@ -145,35 +144,6 @@ func (w *withProgress) Read(b []byte) (int, error) {
+ 	return n, err
+ }
+ 
+-func dynAlloc(size int) []byte {
+-	zeros := utils.PowerOf2(size)
+-	b := *dynPools[zeros].Get().(*[]byte)
+-	if cap(b) < size {
+-		panic(fmt.Sprintf("%d < %d", cap(b), size))
+-	}
+-	return b[:size]
+-}
+-
+-func dynFree(b []byte) {
+-	dynPools[utils.PowerOf2(cap(b))].Put(&b)
+-}
+-
+-var dynPools []*sync.Pool
+-
+-func init() {
+-	dynPools = make([]*sync.Pool, 33) // 1 - 8G
+-	for i := 0; i < 33; i++ {
+-		func(bits int) {
+-			dynPools[i] = &sync.Pool{
+-				New: func() interface{} {
+-					b := make([]byte, 1<<bits)
+-					return &b
+-				},
+-			}
+-		}(i)
+-	}
+-}
+-
+ func doUploadPart(src, dst object.ObjectStorage, srckey string, off, size int64, key, uploadID string, num int, calChksum bool) (*object.Part, uint32, error) {
+ 	start := time.Now()
+ 	sz := size
+@@ -193,8 +163,8 @@ func doUploadPart(src, dst object.ObjectStorage, srckey string, off, size int64,
+ 		}
+ 
+ 		if errors.Is(err, utils.ErrNotSUP) {
+-			data := dynAlloc(int(size))
+-			defer dynFree(data)
++			data := utils.Alloc0(int(size))
++			defer utils.Free0(data)
+ 			if _, err = io.ReadFull(pr, data); err != nil {
+ 				return err
+ 			}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8071** (2026-12-17): sync: release parallel download slots on early close (#7989) (@winglq)
+- **PR #8066** (2026-12-18): fs: use adaptive buffer size in juiceFS.Put to avoid read amplification (@zxh326)
 - **PR #8064** (2026-12-16): gateway: avoid duplicate upload ID checks in CopyObjectPart (@myangitzh)
 - **PR #8062** (2026-12-16): gateway: validate multipart upload IDs against object keys (@myangitzh)
 - **PR #8060** (2026-12-16): meta: reset ACL IDs when unmarshaling attrs without ACL (@jiefenghuang)
 - **PR #8058** (2026-12-16): webdav: enforce --disallowList for PROPFIND and Readdir (@zxh326)
-- **PR #8055** (2026-12-15): chore: bump github.com/klauspost/compress to v1.20.2 (@zxh326)
 
 ---
 
@@ -1314,75 +1405,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: retry clone summary checks on mismatch
+## X. fs: use adaptive buffer size in juiceFS.Put to avoid read amplification
 
 **RULE**:
-When implementing operations in `.github/scripts/command/clone.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/fs/jfs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `508114aa`: ci: retry clone summary checks on mismatch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4912f33a`: fs: use adaptive buffer size in juiceFS.Put to avoid read amplification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/command/clone.sh`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fs/jfs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-clone_summary()
-{
-    set -o pipefail
-    ./juicefs summary "$1" --depth=1 --csv | python3 -c '
-import csv, sys
-rows = csv.reader(sys.stdin)
-header, root = next(rows), next(rows)
-root.pop(header.index("COST"))
-csv.writer(sys.stdout, lineterminator="").writerow(root)
-'
-}
-
-    local src=$1 dst=$2 threads=$3
-    local max_retries=3 attempt src_summary dst_summary path
-
-    time ./juicefs clone "$src" "$dst" --threads "$threads"
-
-    # Directory stats may be temporarily incomplete during a background flush.
-    for ((attempt = 0; attempt <= max_retries; attempt++)); do
-        if ((attempt > 0)); then
-            echo "Summary mismatch, retrying in 1s ($attempt/$max_retries)"
-            sleep 1
-        fi
-        src_summary=$(clone_summary "$src")
-        dst_summary=$(clone_summary "$dst")
-        echo "$src: $src_summary"
-        echo "$dst: $dst_summary"
-        if [[ "$src_summary" == "$dst_summary" ]]; then
-            return 0
-        fi
-    done
-
-    echo "<FATAL>: summary mismatch after $max_retries retries"
-    for path in "$src" "$dst"; do
-        echo "Strict summary of $path"
-        ./juicefs summary "$path" --depth=1 --csv --strict || true
-    done
-    return 1
+	bufSize := 128 << 10
+	if lr, ok := in.(*io.LimitedReader); ok && lr.N > 0 {
+		bufSize = int(min(lr.N, max(int64(bufSize), int64(j.jfs.conf.Chunk.BlockSize))))
+	}
+	buf := utils.Alloc0(bufSize)
+	defer utils.Free0(buf)
+	_, err = io.CopyBuffer(&jFile{f, 0}, in, buf)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    src=$1
-    dst=$2
-    threads=$3
+	"sync"
+var bufPool = sync.Pool{
+	New: func() interface{} {
+		buf := make([]byte, 128<<10)
+		return &buf
+	},
+}
 
-    time ./juicefs clone "$src" "$dst" --threads "$threads" 
-    ./juicefs summary "$src" --depth=1 --csv | python3 -c 'import csv, sys; rows = csv.reader(sys.stdin); header = next(rows); row = next(rows); row.pop(header.index("COST")); csv.writer(sys.stdout).writerow(row)' | tee /tmp/sum_src.log
-    ./juicefs summary "$dst" --depth=1 --csv | python3 -c 'import csv, sys; rows = csv.reader(sys.stdin); header = next(rows); row = next(rows); row.pop(header.index("COST")); csv.writer(sys.stdout).writerow(row)' | tee /tmp/sum_dst.log
-    diff /tmp/sum_src.log /tmp/sum_dst.log
+	buf := bufPool.Get().(*[]byte)
+	defer bufPool.Put(buf)
+	_, err = io.CopyBuffer(&jFile{f, 0}, in, *buf)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `508114aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4912f33a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

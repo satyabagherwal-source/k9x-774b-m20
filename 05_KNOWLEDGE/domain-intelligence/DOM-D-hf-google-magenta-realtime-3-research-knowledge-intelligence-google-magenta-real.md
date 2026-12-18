@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/google/magenta-realtime-3",
   "source_version": "hf-google-magenta-realtime-3",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T01:58:52.942Z",
+  "timestamp": "2026-12-18T16:47:21.898Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-google-magenta-realtime-3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google/magenta-realtime-3](https://huggingface.co/google/magenta-realtime-3) (Revision: `hf-google-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T01:58:52.942Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T16:47:21.898Z`  
 > **Learning ID**: `learn-huggingface-google-magenta-realtime-3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google/magenta-realtime-3](https://huggingface.co/google/magenta-realtime-3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T01:58:51.772Z  
+> **Harvest Timestamp**: 2026-12-18T16:47:20.042Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: audio-to-audio
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4556 downloads | 315 likes
+- **Stars / Engagement**: 23630 downloads | 645 likes
 
 ---
 

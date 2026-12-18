@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T16:32:16.035Z",
-  "total_records": 4391,
+  "last_updated": "2026-12-18T16:48:29.001Z",
+  "total_records": 4392,
   "domains": {
     "A": {
       "total": 49,
@@ -4008,7 +4008,7 @@
       ]
     },
     "K": {
-      "total": 363,
+      "total": 364,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4372,7 +4372,8 @@
         "DOM-K-AE980527",
         "domain_intelligence-quality-verification-intelligence-touchlab-skie-core-invariants",
         "domain_intelligence-quality-verification-intelligence-touchlab-skie-learnings-core-invariants",
-        "DOM-K-736000C0"
+        "DOM-K-736000C0",
+        "DOM-K-B50AEC7D"
       ]
     },
     "L": {
@@ -12159,8 +12160,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "412c11e1dc27759867e1c5813444656bee49ad389e2f6feece66efca60af0eda",
-      "created_at": "2026-12-17T12:29:44.971Z"
+      "content_hash": "98c8e863ecef5186b657121187acdd32676c9fad34fddae72e2a8dab68ad2fc7",
+      "created_at": "2026-12-18T16:47:34.258Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -25922,8 +25923,8 @@
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "repository": "chrisbanes/skills",
-      "content_hash": "22f280b1cfc62e2db923b7561a4a93b9711b6b21174b309fb47492f955c115c8",
-      "created_at": "2026-12-15T06:36:04.335Z"
+      "content_hash": "efdc654e1b7c4e44c9b80ca0eed7c6d137e0f70aeed2bf56168171b2ce84eca0",
+      "created_at": "2026-12-18T16:47:31.298Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -25931,8 +25932,8 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-learnings-technical-construction-intelligence-chrisbanes-skill.md",
       "repository": "chrisbanes-skills-learnings",
-      "content_hash": "173282e1896854091298731f57bc0f7e46904b5b83ad8a83ed32a85ca8c4f599",
-      "created_at": "2026-12-15T06:36:16.138Z"
+      "content_hash": "483d28273b2a61baa59bb34b8438f37bea4d86dabeae7023a625465dade73058",
+      "created_at": "2026-12-18T16:48:25.681Z"
     },
     "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants",
@@ -26126,8 +26127,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "d8fb037f3afef17f243b16c2a2f749a452c21fa3b4d21babfa6e5b54a0cf7015",
-      "created_at": "2026-12-16T07:58:40.416Z"
+      "content_hash": "bf1af21718161b0000166a3606cd54b229650ff1197a9b01c7cae0f54f0b3cad",
+      "created_at": "2026-12-18T16:48:29.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -66881,8 +66882,8 @@
       "title": "Research & Knowledge Intelligence: google/magenta-realtime-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-magenta-realtime-3-research-knowledge-intelligence-google-magenta-real.md",
       "repository": "google/magenta-realtime-3",
-      "content_hash": "b780ee231fa044d79daf882754b9b71a307d387ff83e386446332d75091a22e5",
-      "created_at": "2026-12-11T01:58:52.943Z"
+      "content_hash": "839fab8ddc403fd688fbafb62b175246985e83c19060864bb33dbc8e5366e8eb",
+      "created_at": "2026-12-18T16:47:21.900Z"
     },
     "DOM-D-F2995BF4": {
       "record_id": "DOM-D-F2995BF4",
@@ -66983,8 +66984,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-magenta-realtime-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-magenta-realtime-3-learnings-research-knowledge-intelligence-hf-google.md",
       "repository": "hf-google-magenta-realtime-3-learnings",
-      "content_hash": "27f4e0e2a7181f81ccf89d7402b062bacfb6d53b02cd2c6639c9d7d85f0148ab",
-      "created_at": "2026-12-11T02:00:18.815Z"
+      "content_hash": "2bbe1bb989286cc0ded67a405e3ef2ef16a167209b9783b61e298adf306807c7",
+      "created_at": "2026-12-18T16:47:38.623Z"
     },
     "DOM-D-EA3F1454": {
       "record_id": "DOM-D-EA3F1454",
@@ -78607,6 +78608,40 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-18T16:18:20.554Z"
+    },
+    "DOM-K-B50AEC7D": {
+      "record_id": "DOM-K-B50AEC7D",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "`tdd` at approved test seams: Matt Pococks skillshttpsgithubcommattpocockskills npx skills add ma",
+      "content": "[Matt Pocock's skills](https://github.com/mattpocock/skills): `npx skills add mattpocock/skills --skill tdd`",
+      "content_hash": "980f238c72ca615c3a5f80a1acf182d5c2ab8598eb5c953620548f5a4c0e7105",
+      "summary": "[Matt Pocock's skills](https://github.com/mattpocock/skills): `npx skills add mattpocock/skills --skill tdd` -> [Matt Pocock's skills](https://github.com/mattpocock/skills): `npx skills add mattpocock/skills --skill tdd`",
+      "provenance": {
+        "source_uri": "project://chrisbanes-skills/chrisbanes-skills-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "[`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) when the user or repository requires TDD",
+        "author_or_entity": "AI-Builder-Brain Project Learning (chrisbanes-skills)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of chrisbanes-skills"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T16:48:23.877Z"
     }
   }
 }

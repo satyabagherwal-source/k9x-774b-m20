@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T15:45:11.668Z",
-    "lastVerified": "2026-12-18T15:45:11.668Z",
+    "lastChecked": "2026-12-18T16:47:33.076Z",
+    "lastVerified": "2026-12-18T16:47:33.076Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T16:32:10.752Z",
-    "lastVerified": "2026-12-18T16:32:10.752Z",
+    "lastChecked": "2026-12-18T16:47:37.749Z",
+    "lastVerified": "2026-12-18T16:47:37.749Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1079,9 +1079,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-18T07:48:25.085Z",
+    "lastChecked": "2026-12-18T16:47:27.418Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-18T07:48:25.085Z"
+    "lastVerified": "2026-12-18T16:47:27.418Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -3778,9 +3778,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-17T08:46:54.043Z",
+    "lastChecked": "2026-12-18T16:47:29.878Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-17T08:46:54.043Z"
+    "lastVerified": "2026-12-18T16:47:29.878Z"
   },
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
@@ -4885,9 +4885,9 @@
   "tokio-rs-console": {
     "name": "console",
     "officialUrl": "https://github.com/tokio-rs/console",
-    "lastChecked": "2026-12-17T00:53:20.179Z",
+    "lastChecked": "2026-12-18T16:47:17.434Z",
     "revisionIdentifier": "b59758e5",
-    "lastVerified": "2026-12-17T00:53:20.179Z"
+    "lastVerified": "2026-12-18T16:47:17.434Z"
   },
   "hf-bigscience-bloom": {
     "name": "bigscience/bloom",
@@ -6504,14 +6504,14 @@
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T12:29:42.656Z",
-    "lastVerified": "2026-12-17T12:29:42.656Z",
+    "lastChecked": "2026-12-18T16:47:30.642Z",
+    "lastVerified": "2026-12-18T16:47:30.642Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "ce88ea1296823f55f8de355470a41bc5ae520d8dab0d9f31a3c2eb81d9e71654",
+    "contentHash": "ec374bf8d23895b38fc004573a631b1fb543db4f700f26b54b3d217824ed0e93",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10302,14 +10302,14 @@
     "officialUrl": "https://github.com/chrisbanes/skills",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T06:36:02.159Z",
-    "lastVerified": "2026-12-15T06:36:02.159Z",
+    "lastChecked": "2026-12-18T16:47:27.806Z",
+    "lastVerified": "2026-12-18T16:47:27.806Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chrisbanes-skills",
-    "contentHash": "6578536e0f8004fddfe44b2be9d83f7b0c6e616adcde999a8c77d68334dc0088",
+    "contentHash": "129a5566dc60deb6dbbce345ad599eea5df56a3d5d37942ebee940558402e283",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16663,6 +16663,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
     "contentHash": "5b793ce3929f4a768d6737584b0f08b4ced8536b6985e500f13018001adaf087",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-google-magenta-realtime-3": {
+    "name": "google/magenta-realtime-3",
+    "officialUrl": "https://huggingface.co/google/magenta-realtime-3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T16:47:20.042Z",
+    "lastVerified": "2026-12-18T16:47:20.042Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-magenta-realtime-3",
+    "contentHash": "20020ab4ae7a88226513b7c0e9e6aee411c94daf15952e3edc8b5e41f022d1c6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
