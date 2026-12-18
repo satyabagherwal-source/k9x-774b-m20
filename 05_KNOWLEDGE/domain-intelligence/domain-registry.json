@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T03:08:54.548Z",
+  "last_updated": "2026-12-18T03:22:56.164Z",
   "total_records": 4343,
   "domains": {
     "A": {
@@ -11007,8 +11007,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "4b03465802dc3f757eeb20ca671df7fe841e61ca583db3a8af960a902a1c6776",
-      "created_at": "2026-12-16T21:34:47.059Z"
+      "content_hash": "ce26bf557515193d58bef377356f1839bfcceced7dfeecdc95c21a4da9669999",
+      "created_at": "2026-12-18T03:22:47.180Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -11067,8 +11067,8 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-learnings-technical-construction-intelligence-mintple.md",
       "repository": "mintplex-labs-anything-llm-learnings",
-      "content_hash": "5fdaf2534fd45cf7573bdbadd927eaa5cb3896146b02375f18af25e69cc5e0f3",
-      "created_at": "2026-12-16T21:34:52.923Z"
+      "content_hash": "7e296f593f9daafd8bfb343f8072cd753793d7410e48c7ed80a19eea298c87e9",
+      "created_at": "2026-12-18T03:22:56.164Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant",
@@ -32040,8 +32040,8 @@
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "repository": "unhappychoice/gitlogue",
-      "content_hash": "1848bf811e2878063cd7d8e3ac8b05f54f2b75634f41fd02808248bdd649a269",
-      "created_at": "2026-12-16T12:03:22.469Z"
+      "content_hash": "35701c49e1e00c6af785b8bf13a9e002a808f774a3d4b73f0e65544d996cbc16",
+      "created_at": "2026-12-18T03:22:34.479Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants",
@@ -32049,8 +32049,8 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-learnings-design-intelligence-unhappychoice-gitlogue-lear.md",
       "repository": "unhappychoice-gitlogue-learnings",
-      "content_hash": "e1c9ee645a99ad5261e7703cf30370b6e47db40e4fad3d0566e8d79cf26f955d",
-      "created_at": "2026-12-16T12:04:23.860Z"
+      "content_hash": "c22e089b2b160699f915bbed313e65131a26d40e58b75db3467596110ade39b7",
+      "created_at": "2026-12-18T03:22:52.893Z"
     },
     "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants",
@@ -53294,8 +53294,8 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-2b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-research-knowledge-intelligence-ibm-granite.md",
       "repository": "ibm-granite/granite-docling-v2-2b",
-      "content_hash": "b735bc46cf0935517feffcf70c2a402862256431c59a336c2be874c10c3d3003",
-      "created_at": "2026-12-09T20:39:13.863Z"
+      "content_hash": "d6a27938ff6c0f7ac30401ed0f1d12929a5f15a61d05154a957cc8833b071548",
+      "created_at": "2026-12-18T03:22:30.836Z"
     },
     "DOM-D-E5BDF5B1": {
       "record_id": "DOM-D-E5BDF5B1",
@@ -53345,8 +53345,8 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
-      "content_hash": "1f13789312fbec4cc44ad4545ca164d0c76958db8e1d5378995b2be694a3a793",
-      "created_at": "2026-12-09T20:39:26.627Z"
+      "content_hash": "9036beee566991722356427390ad5e989c267d2d3301fb72da93df99b3fe5be4",
+      "created_at": "2026-12-18T03:22:54.204Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar",

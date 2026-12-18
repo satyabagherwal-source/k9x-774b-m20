@@ -3073,10 +3073,10 @@
     "repository": "unhappychoice/gitlogue",
     "platform": "github",
     "sourceUrl": "https://github.com/unhappychoice/gitlogue",
-    "sourceVersion": "2f49493f",
+    "sourceVersion": "8901f30a",
     "license": "ISC",
-    "contentHash": "ab81302d722523622c2e1635ab4c16908766f56aeff1f76671db2e4244b40ac5",
-    "lastHarvestedAt": "2026-12-16T12:03:21.618Z",
+    "contentHash": "a1c4d8c71abb756803aa186f862f2ed3c5b02a1ca7d0c386b0f73feeb546c862",
+    "lastHarvestedAt": "2026-12-18T03:22:33.527Z",
     "learningId": "learn-github-unhappychoice-gitlogue"
   },
   "faridsafi-react-native-gifted-chat": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "fe7f7d8f",
+    "sourceVersion": "f4634c2a",
     "license": "MIT",
-    "contentHash": "8bb2410de46826e14f174ff5a4a9076a56643abd3ef746c74155817400fd4e83",
-    "lastHarvestedAt": "2026-12-16T21:34:46.218Z",
+    "contentHash": "9a264b42398936c59e49e20ccb8df1ba3e5b210fcfa38ffbeac5bc552df60e3e",
+    "lastHarvestedAt": "2026-12-18T03:22:46.273Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -13745,8 +13745,8 @@
     "sourceUrl": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
     "sourceVersion": "hf-ibm-granite-granite-docling-v2-2b",
     "license": "Open-Source",
-    "contentHash": "a1aa8696a8fcba0ae9612e7f26aac8f42f8304ebdf127b11c769a6bb6b508b5a",
-    "lastHarvestedAt": "2026-12-09T20:39:13.563Z",
+    "contentHash": "9b405fc5fbcee84de1d3153541174f1835ed22bcc429599c8c5f8eb449befb02",
+    "lastHarvestedAt": "2026-12-18T03:22:30.332Z",
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b"
   },
   "hf-mistralai-mistral-multimodal-embed-1b": {

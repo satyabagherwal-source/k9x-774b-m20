@@ -19956,3 +19956,6 @@ Every entry in this ledger must capture:
 | `learn-github-vanniktech-gradle-maven-publish-plugin` | `https://github.com/vanniktech/gradle-maven-publish-plugin` | `e942de48` | Multi-dimensional audit evidence | 2026-12-18T03:08:37.713Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `aa6674cd` | Multi-dimensional audit evidence | 2026-12-18T03:08:40.412Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `37bf4b34` | Multi-dimensional audit evidence | 2026-12-18T03:08:45.951Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-2b` | `https://huggingface.co/ibm-granite/granite-docling-v2-2b` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-18T03:22:30.332Z |
+| `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `8901f30a` | Multi-dimensional audit evidence | 2026-12-18T03:22:33.527Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `f4634c2a` | Multi-dimensional audit evidence | 2026-12-18T03:22:46.273Z |

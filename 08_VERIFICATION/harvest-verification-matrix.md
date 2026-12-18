@@ -19923,3 +19923,6 @@
 | `CYCLE-20261218-SCSR` | `2026-12-18T03:08:37.707Z` | `vanniktech/gradle-maven-publish-plugin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14715` | Yes (`e5392703...`) |
 | `CYCLE-20261218-SEVQ` | `2026-12-18T03:08:40.406Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14716` | Yes (`dab01bc7...`) |
 | `CYCLE-20261218-SJ5M` | `2026-12-18T03:08:45.946Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14717` | Yes (`c2d91b3d...`) |
+| `CYCLE-20261218-A791` | `2026-12-18T03:22:30.325Z` | `ibm-granite/granite-docling-v2-2b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | Yes (`9b405fc5...`) |
+| `CYCLE-20261218-A9PS` | `2026-12-18T03:22:33.520Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`a1c4d8c7...`) |
+| `CYCLE-20261218-AJJV` | `2026-12-18T03:22:46.267Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14718` | Yes (`9a264b42...`) |

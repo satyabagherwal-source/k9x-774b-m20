@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T03:08:45.963Z",
+  "last_updated": "2026-12-18T03:22:46.285Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4731,14 +4731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-unhappychoice-gitlogue",
-      "content_hash": "ab81302d722523622c2e1635ab4c16908766f56aeff1f76671db2e4244b40ac5",
-      "verified_at": "2026-12-16T12:03:21.628Z",
+      "content_hash": "a1c4d8c71abb756803aa186f862f2ed3c5b02a1ca7d0c386b0f73feeb546c862",
+      "verified_at": "2026-12-18T03:22:33.541Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T12:03:21.628Z"
+      "last_updated": "2026-12-18T03:22:33.541Z"
     },
     "FaridSafi/react-native-gifted-chat": {
       "repository": "FaridSafi/react-native-gifted-chat",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "8bb2410de46826e14f174ff5a4a9076a56643abd3ef746c74155817400fd4e83",
-      "verified_at": "2026-12-16T21:34:46.228Z",
+      "content_hash": "9a264b42398936c59e49e20ccb8df1ba3e5b210fcfa38ffbeac5bc552df60e3e",
+      "verified_at": "2026-12-18T03:22:46.284Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:34:46.228Z"
+      "last_updated": "2026-12-18T03:22:46.285Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",
@@ -20781,14 +20781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
-      "content_hash": "a1aa8696a8fcba0ae9612e7f26aac8f42f8304ebdf127b11c769a6bb6b508b5a",
-      "verified_at": "2026-12-09T20:39:13.571Z",
+      "content_hash": "9b405fc5fbcee84de1d3153541174f1835ed22bcc429599c8c5f8eb449befb02",
+      "verified_at": "2026-12-18T03:22:30.353Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:39:13.571Z"
+      "last_updated": "2026-12-18T03:22:30.353Z"
     },
     "mistralai/Mistral-Multimodal-Embed-1B": {
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T03:08:55.002Z",
+  "last_updated": "2026-12-18T03:22:56.535Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37582,
+  "total_items": 37584,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113654,10 +113654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "fe7f7d8f",
-      "content_hash": "4b03465802dc3f757eeb20ca671df7fe841e61ca583db3a8af960a902a1c6776",
+      "source_version": "f4634c2a",
+      "content_hash": "ce26bf557515193d58bef377356f1839bfcceced7dfeecdc95c21a4da9669999",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T21:34:47.059Z"
+      "persisted_at": "2026-12-18T03:22:47.180Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm",
@@ -113666,10 +113666,10 @@
       "relative_path": "08_VERIFICATION/mintplex-labs-anything-llm-verification-protocol-empirical-defect-shield-for-min.md",
       "title": "Verification Protocol: Empirical Defect Shield for Mintplex-Labs/anything-llm",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "fe7f7d8f",
-      "content_hash": "5a67c75546d9b35557184074937f775b01ca9d1522ea310b1703917f06395171",
+      "source_version": "f4634c2a",
+      "content_hash": "4448ebcec05c2cafa07f8c3fa8007658794bf17174f08592bfd9a56e42612610",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T21:34:47.486Z"
+      "persisted_at": "2026-12-18T03:22:47.642Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants",
@@ -113691,9 +113691,9 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fdaf2534fd45cf7573bdbadd927eaa5cb3896146b02375f18af25e69cc5e0f3",
+      "content_hash": "7e296f593f9daafd8bfb343f8072cd753793d7410e48c7ed80a19eea298c87e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T21:34:52.923Z"
+      "persisted_at": "2026-12-18T03:22:56.164Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea",
@@ -113703,9 +113703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mintplex-labs-anything-llm-learnings",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "073c4a5b26d82a7aed41f9d37b05128dac81ffccf92e26bd9f54af0a7e91ae5b",
+      "content_hash": "6532c4d03daed8f6ad3e901f126c62e400a1dc11a6ea490b67d217209e85eb87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T21:34:53.240Z"
+      "persisted_at": "2026-12-18T03:22:56.535Z"
     },
     "candidate_directive-editor-add-scoped-ios-account-deletion": {
       "item_id": "candidate_directive-editor-add-scoped-ios-account-deletion",
@@ -218308,26 +218308,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "25b224ee",
+      "source_url": "https://github.com/unhappychoice/gitlogue",
+      "source_version": "8901f30a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-17T18:57:32.808Z"
+      "verified_at": "2026-12-18T03:22:33.056Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EWO3-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AOBU-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "25b224ee",
-      "content_hash": "34acb5c0902cd7d27dc63bfcfb582907e1db5f32bb00a9a442bdfee645c6049d",
+      "repository": "unhappychoice-gitlogue-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69bf9ff785058bc84350bf53d2be1535ffc7e064c667157641cccedf7babd46b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T22:18:14.117Z"
+      "persisted_at": "2026-12-18T03:22:52.460Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -254592,8 +254592,8 @@
       "slug": "mintplex-labs-anything-llm",
       "platform": "github",
       "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-      "source_version": "fe7f7d8f",
-      "content_hash": "8bb2410de46826e14f174ff5a4a9076a56643abd3ef746c74155817400fd4e83",
+      "source_version": "f4634c2a",
+      "content_hash": "9a264b42398936c59e49e20ccb8df1ba3e5b210fcfa38ffbeac5bc552df60e3e",
       "dossier_path": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "promoted_rules": [
@@ -254686,6 +254686,11 @@
           "number": 14486,
           "title": "leave developer API session chats out of memory extraction",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14718,
+          "title": "strip thinking from replies cut off before the closing tag",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254693,7 +254698,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T21:34:45.733Z",
+      "verified_at": "2026-12-18T03:22:45.815Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305549,8 +305554,8 @@
       "slug": "unhappychoice-gitlogue",
       "platform": "github",
       "source_url": "https://github.com/unhappychoice/gitlogue",
-      "source_version": "2f49493f",
-      "content_hash": "ab81302d722523622c2e1635ab4c16908766f56aeff1f76671db2e4244b40ac5",
+      "source_version": "8901f30a",
+      "content_hash": "a1c4d8c71abb756803aa186f862f2ed3c5b02a1ca7d0c386b0f73feeb546c862",
       "dossier_path": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "promoted_rules": [
@@ -305565,7 +305570,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T12:03:21.225Z",
+      "verified_at": "2026-12-18T03:22:33.056Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305581,10 +305586,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "2f49493f",
-      "content_hash": "1848bf811e2878063cd7d8e3ac8b05f54f2b75634f41fd02808248bdd649a269",
+      "source_version": "8901f30a",
+      "content_hash": "35701c49e1e00c6af785b8bf13a9e002a808f774a3d4b73f0e65544d996cbc16",
       "domain_letter": "F",
-      "persisted_at": "2026-12-16T12:03:22.469Z"
+      "persisted_at": "2026-12-18T03:22:34.479Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue",
@@ -305593,10 +305598,10 @@
       "relative_path": "08_VERIFICATION/unhappychoice-gitlogue-verification-protocol-empirical-defect-shield-for-unhappy.md",
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice/gitlogue",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "2f49493f",
-      "content_hash": "cae1727a85e6521cfb90b22eb1e6dd2dff3b7e37dcf11836f9df598111d6cd0b",
+      "source_version": "8901f30a",
+      "content_hash": "42c3157a1959515f287503a2d8c7c7f7da426834357e538b901885293cab348a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T12:03:22.877Z"
+      "persisted_at": "2026-12-18T03:22:34.862Z"
     },
     "rule-9126": {
       "learning_id": "rule-9126",
@@ -305658,9 +305663,9 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1c9ee645a99ad5261e7703cf30370b6e47db40e4fad3d0566e8d79cf26f955d",
+      "content_hash": "c22e089b2b160699f915bbed313e65131a26d40e58b75db3467596110ade39b7",
       "domain_letter": "F",
-      "persisted_at": "2026-12-16T12:04:23.860Z"
+      "persisted_at": "2026-12-18T03:22:52.893Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin",
@@ -305670,9 +305675,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice-gitlogue-learnings",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ab566f16856f256942ff2131107058823aac15cf67b1e802108b17e20d745ab",
+      "content_hash": "5dd5e67fc7015e91bb08fcbc5e06c4be77fe3aebdda09602b66e15f6da6793d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T12:04:24.178Z"
+      "persisted_at": "2026-12-18T03:22:53.276Z"
     },
     "learn-huggingface-efficient-large-model-open-h3-regenerate-2k": {
       "learning_id": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
@@ -403324,7 +403329,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
       "source_version": "hf-ibm-granite-granite-docling-v2-2b",
-      "content_hash": "a1aa8696a8fcba0ae9612e7f26aac8f42f8304ebdf127b11c769a6bb6b508b5a",
+      "content_hash": "9b405fc5fbcee84de1d3153541174f1835ed22bcc429599c8c5f8eb449befb02",
       "dossier_path": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
       "promoted_rules": [],
@@ -403333,7 +403338,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T20:39:13.209Z",
+      "verified_at": "2026-12-18T03:22:29.873Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -403350,9 +403355,9 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-2b Core Invariants",
       "repository": "ibm-granite/granite-docling-v2-2b",
       "source_version": "hf-ibm-granite-granite-docling-v2-2b",
-      "content_hash": "b735bc46cf0935517feffcf70c2a402862256431c59a336c2be874c10c3d3003",
+      "content_hash": "d6a27938ff6c0f7ac30401ed0f1d12929a5f15a61d05154a957cc8833b071548",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T20:39:13.863Z"
+      "persisted_at": "2026-12-18T03:22:30.836Z"
     },
     "rule-11456": {
       "learning_id": "rule-11456",
@@ -403414,9 +403419,9 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-2b-learnings Core Invariants",
       "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f13789312fbec4cc44ad4545ca164d0c76958db8e1d5378995b2be694a3a793",
+      "content_hash": "9036beee566991722356427390ad5e989c267d2d3301fb72da93df99b3fe5be4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T20:39:26.627Z"
+      "persisted_at": "2026-12-18T03:22:54.204Z"
     },
     "candidate_directive-ty-fix-stack-overflow-when-checking-generic-return-types-with-recursive-aliase": {
       "item_id": "candidate_directive-ty-fix-stack-overflow-when-checking-generic-return-types-with-recursive-aliase",
@@ -526901,6 +526906,32 @@
       "content_hash": "7ae96910e571a86849b599fbc3dc4e0fb8e59564238efcde8f42ebc0931f469c",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T03:08:51.173Z"
+    },
+    "rule-14718": {
+      "learning_id": "rule-14718",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14718,
+      "title": "strip thinking from replies cut off before the closing tag",
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "source_version": "f4634c2a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T03:22:45.815Z"
+    },
+    "candidate_directive-strip-thinking-from-replies-cut-off-before-the-closing-tag": {
+      "item_id": "candidate_directive-strip-thinking-from-replies-cut-off-before-the-closing-tag",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AQV9-strip-thinking-from-replies-cut-off-before-the-closing-tag.md",
+      "title": "strip thinking from replies cut off before the closing tag",
+      "repository": "mintplex-labs-anything-llm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "39af4829b6db36acd106ab1f735ad29f4a79696ac9c787b4f5b994e231a06b16",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T03:22:55.750Z"
     }
   },
   "ai-builder-brain": {

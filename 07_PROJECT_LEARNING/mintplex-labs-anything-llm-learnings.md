@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `fe7f7d8f`  
+> **Source Version**: `f4634c2a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T21:34:44.352Z  
+> **Timestamp**: 2026-12-18T03:22:44.205Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:34:44.346Z  
+> **Harvest Timestamp**: 2026-12-18T03:22:44.198Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69316 stars
+- **Stars / Engagement**: 69358 stars
 
 ---
 
@@ -1297,699 +1297,362 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `22028575` (2026-12-16)
-**Commit Message**: fix: leave developer API session chats out of memory extraction (#7695)
+### Incident Patch 1: `4b3ac34a` (2026-12-17)
+**Commit Message**: fix: strip thinking from replies cut off before the closing tag (#7723)
 
-* fix: leave developer API session chats out of memory extraction
+resolves #7713
 
-API session chats have no user, so the job grouped every session of a workspace, and in single-user mode the owner's own chats, as one person and saved what they said as the owner's memories.
+A reply that is stopped or hits its token limit while the model is still thinking has no closing tag. stripThinkingFromText now removes that block when it starts the reply, and scheduled jobs use the shared helper instead of their own copy.
 
-* fix: skip chats without a user in multi-user memory extraction
-
-* test: cover the memory extraction job and its helpers
-
-* chore: shorten memory extraction comment
-
----------
-
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `server/__tests__/jobs/extract-memories.test.js` (added, +571/-0)
+**File**: `server/__tests__/utils/helpers/stripThinkingFromText.test.js` (added, +133/-0)
 ```diff
-@@ -0,0 +1,571 @@
+@@ -0,0 +1,133 @@
 +/* eslint-env jest, node */
 +
-+/**
-+ * Runs the real job, its helpers, and the real WorkspaceChats and Memory models
-+ * over in-memory tables. Only the agent loop is scripted: `mockObserve` and
-+ * `mockReflect` get the prompt that would be sent to the LLM and return what the
-+ * LLM would submit through its tool (undefined = it never called the tool).
-+ */
-+const MINUTE = 60 * 1000;
-+const WORKSPACE = 1;
-+const OTHER_WORKSPACE = 2;
-+const USER_A = 10;
-+const USER_B = 20;
++const { stripThinkingFromText } = require("../../../utils/helpers");
 +
-+const mockTables = { chats: [], memories: [], workspaces: [] };
-+const mockSettings = { enabled: true, multiUser: false };
-+const mockObserve = jest.fn();
-+const mockReflect = jest.fn();
-+const mockGetWorkspace = jest.fn();
-+const mockLog = jest.fn();
-+let mockConclude;
-+
-+// Prisma `where` semantics for the clauses these models use.
-+const mockMatches = (row, where = {}) =>
-+  Object.entries(where).every(([field, value]) => {
-+    if (value === undefined) return true;
-+    if (field === "OR") return value.some((clause) => mockMatches(row, clause));
-+    if (value !== null && typeof value === "object") {
-+      if ("in" in value) return value.in.includes(row[field]);
-+      if ("not" in value) return row[field] !== value.not;
-+      throw new Error(`Unsupported filter on ${field}`);
-+    }
-+    return row[field] === value;
-+  });
-+
-+const mockTable = (name) => ({
-+  findMany: async ({ where, take, orderBy }) => {
-+    const [field, direction] = Object.entries(orderBy)[0];
-+    return mockTables[name]
-+      .filter((row) => mockMatches(row, where))
-+      .sort((a, b) => (a[field] - b[field]) * (direction === "desc" ? -1 : 1))
-+      .slice(0, take)
-+      .map((row) => ({ ...row }));
-+  },
-+  count: async ({ where }) =>
-+    mockTables[name].filter((row) => mockMatches(row, where)).length,
-+  createMany: async ({ data }) => {
-+    for (const row of data)
-+      mockTables[name].push({ id: mockTables[name].length + 1, ...row });
-+  },
-+  updateMany: async ({ where, data }) => {
-+    const rows = mockTables[name].filter((row) => mockMatches(row, where));
-+    rows.forEach((row) => Object.assign(row, data));
-+    return { count: rows.length };
-+  },
-+});
-+
-+jest.mock("../../utils/prisma", () => {
-+  const prisma = {
-+    workspace_chats: mockTable("chats"),
-+    memories: mockTable("memories"),
-+  };
-+  prisma.$transaction = (callback) => callback(prisma);
-+  return prisma;
-+});
-+jest.mock("../../jobs/helpers/index.js", () => ({
-+  log: mockLog,
-+  conclude: () => mockConclude(),
-+}));
-+jest.mock("../../models/systemSettings.js", () => ({
-+  SystemSettings: {
-+    autoMemoriesEnabled: async () => {
-+      if (mockSettings.enabled instanceof Error) throw mockSettings.enabled;
-+      return mockSettings.enabled;
-+    },
-+    isMultiUserMode: async () => mockSettings.multiUser,
-+  },
-+}));
-+jest.mock("../../models/workspace.js", () => ({
-+  Workspace: { get: mockGetWorkspace },
-+}));
-+jest.mock(
-+  "../../utils/agents/aibitat/index.js",
-+  () =>
-+    class {
-+      onMessage() {}
-+      function(tool) {
-+        this.tool = tool;
-+        return this;
++describe("stripThinkingFromText", () => {
++  describe("complete blocks", () => {
++    it.each(["thought", "thinking", "think", "thought_chain"])(
++      "strips a <%s> block",
++      (tag) => {
++        expect(stripThinkingFromText(`<${tag}>reasoning</${tag}>Answer`)).toBe(
++          "Answer"
++        );
 +      }
-+      agent() {
-+        return this;
-+      }
-+      async start({ content }) {
-+        const isObserver = this.tool.name === "submit-observations";
-+        const submitted = (isObserver ? mockObserve : mockReflect)(content);
-+        if (submitted !== undefined)
-+          this.tool.handler({
-+            [isObserver ? "observations" : "memories"]: submitted,
-+          });
-+      }
-+    }
-+);
-+
-+let clock;
-+/** Adds chats one second apart. The last one added is the most recent. */
-+function addChats(count, label, fields = {}) {
-+  return Array.from({ length: count }, (_, i) => {
-+    const chat = {
-+      id: mockTables.chats.length + 1,
-+      workspaceId: WORKSPACE,
-+      user_id: null,
-+      thread_id: null,
-+      api_session_id: null,
-+      include: true,
-+      memoryProcessed: null,
-+      prompt: `${label}-${i + 1}`,
-+      response: JSON.stringify({ text: "ok" }),
-+      createdAt: new Date((clock += 1000)),
-+      ...fields,
-+    };
-+    mockTables.chats.push(chat);
-+    return chat;
-+  });
-+}
-+
-+function addMemories(count, fields = {}) {
-+  return Array.from({ length: count }, () => {
-+    const id = mockTables.memories.length + 1;
-+    const memory = {
-+      id,
-+      userId: null,
-+      workspaceId: WORKSPACE,
-+      scope: "workspace",
-+      content: `existing-${id}`,
-+      createdAt: new Date(id),
-+      ...fields,
-+    };
-+    mockTables.memories.push(memory);
-+    return memory;
-+  });
-+}
-+
-+const candidate = (content) => ({
-+  content,
-+  confidence: "high",
-+  reasoning: "stated",
-+});
-+const memory = (content, fields = {}) => ({
-+  content,
-+  scope: "WORKSPACE",
-+  action: "create",
-+  reasoning: "useful",
-+  ...fields,
-+});
-+
-+/** The user prompts the observer was shown, one array for each time it ran. */
-+const observed = () =>
-+  mockObserve.mock.calls.map(([prompt]) =>
-+    [...prompt.matchAll(/^User: (.*)$/gm)].map(([, text]) 
-```
-
-**File**: `server/__tests__/jobs/helpers/memory-extraction-utils.test.js` (added, +270/-0)
-```diff
-@@ -0,0 +1,270 @@
-+/* eslint-env jest, node */
-+
-+// `mockLLM` plays the agent loop: it gets the tool handler and a function that
-+// emits chat messages, and does what the LLM would do with them.
-+const mockLLM = jest.fn();
-+const mockCreated = jest.fn();
-+
-+jest.mock("../../../models/workspaceChats.js", () => ({ WorkspaceChats: {} }));
-+jest.mock(
-+  "../../../utils/agents/aibitat/index.js",
-+  () =>
-+    class {
-+      constructor(config) {
-+        mockCreated(config);
-+      }
-+      onMessage(listener) {
-+        this.emit = listener;
-+      }
-+      function(tool) {
-+        this.tool = tool;
-+        return this;
-+      }
-+      agent() {
-+        return this;
-+      }
-+      async start({ content }) {
-+        await mockLLM({ submit: this.tool.handler, emit: this.emit, content });
-+      }
-+    }
-+);
-+
-+const {
-+  groupByUserWorkspace,
-+  resolveLLM,
-+  buildObserverUserMessage,
-+  runObserver,
-+  buildReflectorUserMessage,
-+  runReflector,
-+} = require("../../../jobs/helpers/memory-extraction-utils");
-+
-+const LLM = { provider: "openai", model: "test-model", userMessage: "hello" };
-+
-+beforeEach(() => jest.clearAllMocks());
-+
-+describe("groupByUserWorkspace", () => {
-+  it("returns no groups for no chats", () => {
-+    expect(groupByUserWorkspace([]).size).toBe(0);
-+  });
-+
-+  it("keeps ids that concatenate to the same digits apart, and chats in order", () => {
-+    const chats = [
-+      { id: 1, user_id: 1, workspaceId: 23 },
-+      { id: 2, user_id: 12, workspaceId: 3 },
-+      { id: 3, user_id: null, workspaceId: 23 },
-+      { id: 4, user_id: 1, workspaceId: 23 },
-+    ];
-+    const ids = [...groupByUserWorkspace(chats).values()].map((group) =>
-+      group.map(({ id }) => id)
 +    );
-+    expect(ids).toEqual([[1, 4], [2], [3]]);
-+  });
-+});
 +
-+describe("resolveLLM", () => {
-+  const { LLM_PROVIDER, OPEN_MODEL_PREF } = process.env;
-+  const restore = (key, value) =>
-+    value === undefined ? delete process.env[key] : (process.env[key] = value);
-+  beforeEach(() => {
-+    process.env.LLM_PROVIDER = "openai";
-+    process.env.OPEN_MODEL_PREF = "system-model";
-+  });
-+  afterAll(() => {
-+    restore("LLM_PROVIDER", LLM_PROVIDER);
-+    restore("OPEN_MODEL_PREF", OPEN_MODEL_PREF);
-+  });
-+
-+  const chat = { chatProvider: "anthropic", chatModel: "chat-model" };
-+  const agent = { agentProvider: "ollama", agentModel: "agent-model" };
-+  const system = { provider: "openai", model: "system-model" };
-+
-+  it.each([
-+    [
-+      "the chat model first",
-+      { ...chat, ...agent },
-+      { provider: "anthropic", model: "chat-model" },
-+    ],
-+    [
-+      "the agent model when the chat model is not set",
-+      { ...chat, chatModel: null, ...agent },
-+      { provider: "ollama", model: "agent-model" },
-+    ],
-+    ["the system default when neither is set", {}, system],
-+    [
-+      "the system default when both are only half set",
-+      { chatProvider: "anthropic", agentModel: "agent-model" },
-+      system,
-+    ],
-+  ])("uses %s", (_, workspace, expected) => {
-+    expect(resolveLLM(workspace)).toEqual(expected);
-+  });
-+
-+  it.each(["LLM_PROVIDER", "OPEN_MODEL_PREF"])(
-+    "returns null when nothing is set and %s is missing",
-+    (key) => {
-+      delete process.env[key];
-+      expect(resolveLLM({})).toBeNull();
-+    }
-+  );
-+});
-+
-+describe("buildObserverUserMessage", () => {
-+  it("lists each prompt with its answer", () => {
-+    const message = buildObserverUserMessage([
-+      { prompt: "hi", response: JSON.stringify({ text: "hello" }) },
-+      { prompt: "bye", response: "{broken" },
-+    ]);
-+    expect(message).toBe(
-+      "Recent conversations to analyze:\nUser: hi\nAssistant: hello\n\nUser: bye"
-+    );
-+  });
-+
-+  it("cuts prompts and answers at 1500 characters", () => {
-+    const message = buildObserverUserMessage([
-+      {
-+        prompt: "p".repeat(1501),
-+        response: JSON.stringify({ text: "r".repeat(1500) }),
-+      },
-+    ]);
-+    expect(message).toContain(`User: ${"p".repeat(1500)}…`);
-+    expect(message.endsWith(`Assistant: ${"r".repeat(1500)}`)).toBe(true);
-+  });
-+});
-+
-+describe("buildReflectorUserMessage", () => {
-+  const candidates = [
-+    { content: "likes tea", confidence: "high", reasoning: "said so" },
-+  ];
-+
-+  it("lists candidates, existing memories with their ids, and free slots", () => {
-+    const message = buildReflectorUserMessage(
-+      candidates,
-+      [{ id: 7, content: "ws fact" }],
-+      [{ id: 8, content: "global fact" }],
-+      4
-+    );
-+    expect(message).toBe(
++    it.each([
++      ["upper case tags", "<THINK>reasoning</THINK>Answer", "Answer"],
++      ["mixed case tags", "<Think>reasoning</tHINK>Answer", "Answer"],
 +      [
-+        'Candidate observations from the Observer:\n1. "likes tea" (confidence: high) — said so',
-+        "Existing GLOBAL memories:\n- [ID: 8] global fact",
-+        "Available GLOBAL slots: 4",
-+        "Existing WORKSPACE memories:\n- [ID: 7] ws fact",
-+      ].join("\n\n")
-+    );
++        "attributes on the opening tag",
++        '<think lang="en" data-id="1">reasoning</think>Answer',
++        "Answer",
++      ],
++      [
++        "whitespace inside the tags",
++        "<think >reasoning</think >Answer",
++        "Answer",
++      ],
++      ["an empty block", "<think></think>Answer", "Answer"],
++      [
++        "reasoning over several lines",
++        "<think>\nstep 1\n\nstep 2\r\n</think>\n\nAnswer",
++        "Answer",
++      ],
++      [
++        "several blocks",
++        "<think>a</think>One <thinking>b</thinking>Two",
++        "One Two",
++      ],
++      [
++        "a block in the middle of the answer",
++        "Before <think>a</think>after",
++        "Before after",
++      ],
++      [
++        "markup and regex characters in the reasoning",
++        "<think>if (a < b && b > c) $& $1 <div>\\d+</div></think>Answer",
++        "Answer",
++      ],
++      [
++        "unicode",
++        "<think>考えています 🤔</think>答えは 42 です 🎉",
++        "答えは 42 です 🎉",
++      ],
++      ["reasoning with no answer", "<think>reasoning</think>", ""],
++    ])("handles %s", (_name, text, expected) => {
++      expect(stripThinkingFromText(text)).toBe(expected);
++    });
 +  });
 +
-+  it.each([0, -1])("says global is full with %s slots left", (slots) => {
-+    const message = buildReflectorUserMessage(candidates, [], [], slots);
-+    expect(message
-```
-
-**File**: `server/jobs/extract-memories.js` (modified, +8/-1)
-```diff
-@@ -31,8 +31,15 @@ const MIN_CHATS_TO_PROCESS = 5;
- 
-     // Discover (user, workspace) groups with unprocessed visible chats.
-     // include:true filters out chats deleted via /reset — they must never be summarized.
-+    // Only chats visible in the UI count, which in multi-user mode means they have a user.
-+    const isMultiUser = await SystemSettings.isMultiUserMode();
-     const allUnprocessed = await WorkspaceChats.where(
--      { memoryProcessed: null, include: true },
-+      {
-+        memoryProcessed: null,
-+        include: true,
-+        api_session_id: null,
-+        ...(isMultiUser ? { user_id: { not: null } } : {}),
-+      },
-       null,
-       { createdAt: "asc" }
-     );
-```
-
-**File**: `server/jobs/helpers/memory-extraction-utils.js` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@ function groupByUserWorkspace(chats) {
-  */
- async function loadLatestChats(userId, workspaceId) {
-   const latest = await WorkspaceChats.where(
--    { user_id: userId, workspaceId, include: true },
-+    { user_id: userId, workspaceId, include: true, api_session_id: null },
-     CHATS_PER_RUN_LIMIT,
-     { createdAt: "desc" }
-   );
-```
-
----
-
-### Incident Patch 2: `fe7f7d8f` (2026-12-16)
-**Commit Message**: fix: let a workspace-members-only role use the Members tab (#7703)
-
-* fix: let workspace-members role load the Members tab user list
-
-GET /admin/users now also accepts workspaces.members, and the Members
-tab takes the workspace and current member ids from props and
-GET /admin/workspaces/:id/users instead of GET /admin/workspaces
-(which needs workspaces.viewAll and left the modal with an undefined
-workspace). Adds a route-access test for a members-only role.
-
-Fixes #7702
-
-* fix: use userId for the Members tab selection and drop comments
-
----------
-
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `frontend/src/pages/WorkspaceSettings/Members/index.jsx` (modified, +4/-8)
-```diff
-@@ -11,19 +11,12 @@ export default function Members({ workspace }) {
-   const [loading, setLoading] = useState(true);
-   const [users, setUsers] = useState([]);
-   const [workspaceUsers, setWorkspaceUsers] = useState([]);
--  const [adminWorkspace, setAdminWorkspace] = useState(null);
- 
-   const { isOpen, openModal, closeModal } = useModal();
-   useEffect(() => {
-     async function fetchData() {
-       const _users = await Admin.users();
-       const workspaceUsers = await Admin.workspaceUsers(workspace.id);
--      const adminWorkspaces = await Admin.workspaces();
--      setAdminWorkspace(
--        adminWorkspaces.find(
--          (adminWorkspace) => adminWorkspace.id === workspace.id
--        )
--      );
-       setWorkspaceUsers(workspaceUsers);
-       setUsers(_users);
-       setLoading(false);
-@@ -83,7 +76,10 @@ export default function Members({ workspace }) {
-         <AddMemberModal
-           closeModal={closeModal}
-           users={users}
--          workspace={adminWorkspace}
-+          workspace={{
-+            ...workspace,
-+            userIds: workspaceUsers.map(({ userId }) => userId),
-+          }}
-         />
-       </Modal>
-     </div>
-```
-
-**File**: `server/__tests__/utils/permissions/routeAccess.test.js` (modified, +23/-0)
-```diff
-@@ -186,6 +186,29 @@ describe("route access", () => {
-     }
-   });
- 
-+  it("lets a members-only role read the user list but not manage users", async () => {
-+    const membersOnly = {
-+      role: "members-only",
-+      permissions: [PERMISSIONS.workspacesMembers],
-+    };
-+    expect(routes["GET /admin/users"]).toBeDefined();
-+    expect(
-+      await allowed(routes["GET /admin/users"], {
-+        multiUserMode: true,
-+        user: membersOnly,
-+      })
-+    ).toBe(true);
-+    for (const key of ["POST /admin/users/new", "GET /admin/workspaces"]) {
-+      expect(routes[key]).toBeDefined();
++  describe("a reply cut off while thinking", () => {
++    it.each([
++      ["only an opening tag", "<think>", ""],
++      ["reasoning that never closes", "<think>still reasoning", ""],
++      ["several lines of it", "<think>\nstep 1\n\nstep 2", ""],
++      ["leading whitespace", "\n  <think>still reasoning", ""],
++      ["another keyword", "<thought_chain>still reasoning", ""],
++      ["attributes", '<thinking lang="en">still reasoning', ""],
++      ["upper case", "<THINK>still reasoning", ""],
++      ["a half written closing tag", "<think>still reasoning</thi", ""],
++      [
++        "a second block after a complete one",
++        "<think>a</think>\n<think>still reasoning",
++        "",
++      ],
++    ])("strips %s", (_name, text, expected) => {
++      expect(stripThinkingFromText(text)).toBe(expected);
++    });
++  });
++
++  describe("text about thinking tags", () => {
++    it("keeps the answer when the reasoning mentions an opening tag", () => {
 +      expect(
-+        await allowed(routes[key], {
-+          multiUserMode: true,
-+          user: membersOnly,
-+        })
-+      ).toBe(false);
-+    }
++        stripThinkingFromText(
++          "<think>They ask what the <think> tag does</think>It marks reasoning."
++        )
++      ).toBe("It marks reasoning.");
++    });
++
++    it.each([
++      "Wrap the reasoning in a `<think>` tag first.",
++      "Models emit <think> before they reply.",
++      "Close it with </think> at the end.",
++    ])("keeps an answer that mentions a tag: %s", (answer) => {
++      expect(stripThinkingFromText(answer)).toBe(answer);
++      expect(stripThinkingFromText(`<think>reasoning</think>${answer}`)).toBe(
++        answer
++      );
++    });
 +  });
 +
-   it("only uses role lists for admin only routes and routes open to all", () => {
-     const allowedLists = [[ROLES.admin], [ROLES.all]];
-     for (const [key, guards] of Object.entries(routes))
-```
-
-**File**: `server/endpoints/admin.js` (modified, +7/-1)
-```diff
-@@ -46,7 +46,13 @@ function adminEndpoints(app) {
- 
-   app.get(
-     "/admin/users",
--    [validatedRequest, strictPermissionValid(PERMISSIONS.usersManage)],
-+    [
-+      validatedRequest,
-+      strictPermissionValid([
-+        PERMISSIONS.usersManage,
-+        PERMISSIONS.workspacesMembers,
-+      ]),
-+    ],
-     async (_request, response) => {
-       try {
-         const users = await User.where();
-```
-
----
-
-### Incident Patch 3: `585cd7c4` (2026-12-16)
-**Commit Message**: fix: allow custom role names in non-Latin scripts (#7705)
-
-fix: allow custom role names in non-Latin scripts and show role labels to workspace members
-
-**File**: `frontend/src/pages/WorkspaceSettings/Members/WorkspaceMemberRow/index.jsx` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ export default function WorkspaceMemberRow({ user }) {
-         <th scope="row" className="px-6 py-4 whitespace-nowrap">
-           {user.username}
-         </th>
--        <td className="px-6 py-4">{titleCase(user.role)}</td>
-+        <td className="px-6 py-4">{user.roleLabel ?? titleCase(user.role)}</td>
-         <td className="px-6 py-4">
-           {moment(user.lastUpdatedAt).format("lll")}
-         </td>
-```
-
-**File**: `server/__tests__/models/role.test.js` (modified, +38/-0)
-```diff
-@@ -116,6 +116,34 @@ describe("creating a role", () => {
-     ).toMatch(/Unknown permissions: system.admin/);
-   });
- 
-+  it.each(["Редакторы", "编辑组", "Éditeurs", "संपादक"])(
-+    "accepts the label %s and can look the role up by its name",
-+    async (label) => {
-+      const { role, error } = await Role.create({
-+        label,
-+        permissions: [PERMISSIONS.documentsManage],
-+      });
-+      expect(error).toBeNull();
-+      expect(role.label).toBe(label);
-+      expect(role.name).toMatch(/^role-[0-9a-f]{12}$/);
-+      expect(await Role.permissionsOf(role.name)).toEqual([
-+        PERMISSIONS.documentsManage,
-+      ]);
-+    }
-+  );
++  describe("text without thinking", () => {
++    it.each([
++      "Just an answer",
++      "I think, therefore I am",
++      "<thinkpad>is a laptop",
++      "<thoughtful>reply",
++      "<div>markup</div>",
++      "a < think and b > c",
++      "<think",
++      "0",
++    ])("leaves %j as it is", (text) => {
++      expect(stripThinkingFromText(text)).toBe(text);
++    });
 +
-+  it("tells apart labels that differ only in their non-Latin part", async () => {
-+    expect((await Role.create({ label: "编辑组 10" })).error).toBeNull();
-+    expect((await Role.create({ label: "翻译组 10" })).error).toBeNull();
++    it("trims the result", () => {
++      expect(stripThinkingFromText("  \n Answer \t\n")).toBe("Answer");
++    });
++
++    it.each([[""], ["  \n "], [undefined]])("returns '' for %j", (text) => {
++      expect(stripThinkingFromText(text)).toBe("");
++    });
 +  });
 +
-+  it("refuses a non-Latin label that differs only in case or punctuation", async () => {
-+    await Role.create({ label: "Редакторы" });
-+    expect((await Role.create({ label: "редакторы!" })).error).toMatch(
-+      /already exists/
-+    );
-+  });
-+
-   it("keeps the name when the label changes", async () => {
-     const { role } = await Role.create({ label: "Uploader", permissions: [] });
-     const { role: updated } = await Role.update(role.id, {
-@@ -155,6 +183,16 @@ describe("deleting a role", () => {
-   });
- });
- 
-+describe("the labels of roles", () => {
-+  it("gives the current label of each custom role and leaves out other names", async () => {
-+    const { role } = await Role.create({ label: "Редакторы" });
-+    await Role.create({ label: "Docs Curator" });
-+    expect(
-+      await Role.labelsByName([role.name, "docs-curator", "admin", "gone"])
-+    ).toEqual({ [role.name]: "Редакторы", "docs-curator": "Docs Curator" });
++  it("gives the same result when it is called again", () => {
++    const text = "<think>a</think>Answer";
++    expect([1, 2, 3].map(() => stripThinkingFromText(text))).toEqual([
++      "Answer",
++      "Answer",
++      "Answer",
++    ]);
 +  });
 +});
-+
- describe("the permissions a user holds", () => {
-   it("reads a custom role's permissions from the database", async () => {
-     await Role.create({
 ```
 
-**File**: `server/endpoints/admin.js` (modified, +3/-0)
+**File**: `server/jobs/helpers/index.js` (modified, +0/-20)
 ```diff
-@@ -299,6 +299,7 @@ function adminEndpoints(app) {
-             "role_created",
-             {
-               role: role.name,
-+              label: role.label,
-               permissions: role.permissions,
-               createdBy: currUser.username,
-             },
-@@ -328,6 +329,7 @@ function adminEndpoints(app) {
-             "role_updated",
-             {
-               role: role.name,
-+              label: role.label,
-               permissions: role.permissions,
-               updatedBy: currUser.username,
-             },
-@@ -357,6 +359,7 @@ function adminEndpoints(app) {
-             "role_deleted",
-             {
-               role: role?.name,
-+              label: role?.label,
-               usersMovedToDefault: movedUsers,
-               deletedBy: currUser.username,
-             },
+@@ -56,28 +56,8 @@ function updateSourceDocument(docPath = null, jsonContent = {}) {
+   return true;
+ }
+ 
+-/**
+- * Strips thought/thinking tags from text (e.g., <thinking>...</thinking>)
+- * Useful for cleaning LLM responses before sending notifications.
+- * @param {string} text - The text to strip thoughts from.
+- * @returns {string} - The text with thought tags and their content removed.
+- */
+-const THOUGHT_KEYWORDS = ["thought", "thinking", "think", "thought_chain"];
+-const THOUGHT_REGEX_COMPLETE = new RegExp(
+-  THOUGHT_KEYWORDS.map(
+-    (keyword) =>
+-      `<${keyword}\\s*(?:[^>]*?)?\\s*>[\\s\\S]*?<\\/${keyword}\\s*(?:[^>]*?)?>`
+-  ).join("|"),
+-  "gi"
+-);
+-
+-function stripThinkingFromText(text = "") {
+-  return text.replace(THOUGHT_REGEX_COMPLETE, "").trim();
+-}
+-
+ module.exports = {
+   log,
+   conclude,
+   updateSourceDocument,
+-  stripThinkingFromText,
+ };
 ```
 
-**File**: `server/models/role.js` (modified, +35/-2)
+**File**: `server/jobs/helpers/scheduled-job-helper.js` (modified, +1/-1)
 ```diff
-@@ -1,3 +1,4 @@
-+const { createHash } = require("crypto");
- const prisma = require("../utils/prisma");
- const { safeJsonParse } = require("../utils/http");
+@@ -1,5 +1,5 @@
+ const { safeJsonParse } = require("../../utils/http");
+-const { stripThinkingFromText } = require("./index.js");
++const { stripThinkingFromText } = require("../../utils/helpers");
+ 
+ /**
+  * Maximum time in milliseconds a scheduled job can run before being terminated.
+```
+
+**File**: `server/utils/helpers/index.js` (modified, +10/-1)
+```diff
+@@ -809,9 +809,18 @@ const THOUGHT_REGEX_COMPLETE = new RegExp(
+   ).join("|"),
+   "gi"
+ );
++// A reply stopped while the model was still thinking has no closing tag. Only
++// matched at the start, so an answer that mentions a <think> tag is kept whole.
++const THOUGHT_REGEX_UNCLOSED = new RegExp(
++  `^\\s*<(?:${THOUGHT_KEYWORDS.join("|")})(?:\\s[^>]*)?>[\\s\\S]*$`,
++  "i"
++);
+ 
+ function stripThinkingFromText(text = "") {
+-  return text.replace(THOUGHT_REGEX_COMPLETE, "").trim();
++  return text
++    .replace(THOUGHT_REGEX_COMPLETE, "")
++    .replace(THOUGHT_REGEX_UNCLOSED, "")
++    .trim();
+ }
+ 
+ module.exports = {
+```
+
+---
+
+### Incident Patch 2: `aef6bee7` (2026-12-17)
+**Commit Message**: fix: check workspace access when importing a system prompt from the Community Hub (#7721)
+
+POST /community-hub/apply now needs workspaces.manage for a system prompt in
+multi-user mode and only finds a workspace the user can reach, as
+POST /workspace/:slug/update does.
+
+**File**: `server/endpoints/communityHub.js` (modified, +9/-1)
+```diff
+@@ -1,6 +1,6 @@
+ const { SystemSettings } = require("../models/systemSettings");
+ const { validatedRequest } = require("../utils/middleware/validatedRequest");
+-const { reqBody } = require("../utils/http");
++const { reqBody, multiUserMode } = require("../utils/http");
+ const { CommunityHub } = require("../models/communityHub");
  const {
-@@ -72,12 +73,22 @@ const Role = {
+   communityHubDownloadsEnabled,
+@@ -12,6 +12,7 @@ const {
+   flexPermissionValid,
+   PERMISSIONS,
+ } = require("../utils/middleware/multiUserProtected");
++const { userCan } = require("../utils/permissions");
  
-   /**
-    * Makes a role name from a label: lowercase letters, numbers and dashes.
-+   * A label with letters or numbers outside a-z and 0-9 gets a hash of itself
-+   * instead. Either way, labels that differ only in case or punctuation make
-+   * the same name.
-    * @param {string} label
-    * @returns {string}
-    */
-   nameFromLabel: function (label) {
--    return String(label)
--      .toLowerCase()
-+    const text = String(label).normalize("NFKC").toLowerCase();
-+    if (/(?![a-z0-9])[\p{L}\p{N}]/u.test(text)) {
-+      const words = text
-+        .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
-+        .replace(/^-+|-+$/g, "");
-+      const hash = createHash("sha256").update(words).digest("hex");
-+      return `role-${hash.slice(0, 12)}`;
-+    }
-+    return text
-       .replace(/[^a-z0-9]+/g, "-")
-       .replace(/^-+|-+$/g, "")
-       .slice(0, 64)
-@@ -266,6 +277,28 @@ const Role = {
-     }
-   },
- 
-+  /**
-+   * The labels of several custom roles at once, for lists of users.
-+   * A name with no custom role is left out.
-+   * @param {string[]} names
-+   * @returns {Promise<Object<string, string>>}
-+   */
-+  labelsByName: async function (names = []) {
-+    const custom = [...new Set(names)].filter((name) => this.isValidName(name));
-+    if (custom.length === 0) return {};
-+    try {
-+      const records = await prisma.roles.findMany({
-+        where: { name: { in: custom } },
-+      });
-+      return Object.fromEntries(
-+        records.map((record) => [record.name, record.label])
-+      );
-+    } catch (error) {
-+      console.error(error.message);
-+      return {};
-+    }
-+  },
+ const {
+   canAccessSystemSetting,
+@@ -113,6 +114,13 @@ function communityHubEndpoints(app) {
+       try {
+         const { options = {} } = reqBody(request);
+         const item = response.locals.bundleItem;
++        if (
++          item?.itemType === "system-prompt" &&
++          multiUserMode(response) &&
++          !userCan(response.locals.user, PERMISSIONS.workspacesManage)
++        )
++          return response.sendStatus(401).end();
 +
-   /**
-    * @param {string} name - A built-in or custom role name.
-    * @returns {Promise<boolean>}
+         const { error: applyError } = await CommunityHub.applyItem(item, {
+           ...options,
+           currentUser: response.locals?.user,
 ```
 
-**File**: `server/models/workspace.js` (modified, +6/-0)
+**File**: `server/models/communityHub.js` (modified, +4/-3)
 ```diff
-@@ -5,6 +5,7 @@ const { WorkspaceUser } = require("./workspaceUsers");
- const { PERMISSIONS, userCan } = require("../utils/permissions");
- const { v4: uuidv4 } = require("uuid");
- const { User } = require("./user");
-+const { Role } = require("./role");
- const { PromptHistory } = require("./promptHistory");
- const { SystemSettings } = require("./systemSettings");
+@@ -114,9 +114,10 @@ const CommunityHub = {
+         return { success: false, error: "Workspace slug is required" };
  
-@@ -522,12 +523,17 @@ const Workspace = {
-         id: { in: users.map((user) => user.user_id) },
-       });
+       const { Workspace } = require("./workspace");
+-      const workspace = await Workspace.get({
+-        slug: String(options.workspaceSlug),
+-      });
++      const clause = { slug: String(options.workspaceSlug) };
++      const workspace = options.currentUser
++        ? await Workspace.getWithUser(options.currentUser, clause)
++        : await Workspace.get(clause);
+       if (!workspace) return { success: false, error: "Workspace not found" };
+       await Workspace.update(workspace.id, { openAiPrompt: item.prompt });
+       return { success: true, error: null };
+```
+
+---
+
+### Incident Patch 3: `da7852de` (2026-12-17)
+**Commit Message**: fix: hide invite codes from API keys that could not have created the invite (#7718)
+
+resolves #7716
+
+GET /v1/admin/invites returns a null code for invites whose role or workspaces are outside the key's scope. Any key with the users scope can still deactivate any invite, and an invalid invite id returns a 400.
+
+**File**: `server/endpoints/api/admin/index.js` (modified, +9/-1)
+```diff
+@@ -7,6 +7,7 @@ const { WorkspaceChats } = require("../../../models/workspaceChats");
+ const { WorkspaceUser } = require("../../../models/workspaceUsers");
+ const { canModifyAdmin } = require("../../../utils/helpers/admin");
+ const { multiUserMode, reqBody, toBoundedInt } = require("../../../utils/http");
++const { canKeyIssueInvite } = require("../../../utils/middleware/apiKeyScopes");
+ const { validApiKey } = require("../../../utils/middleware/validApiKey");
  
-+      const roleLabels = await Role.labelsByName(
-+        usersById.map((user) => user.role)
-+      );
+ function apiAdminEndpoints(app) {
+@@ -305,6 +306,9 @@ function apiAdminEndpoints(app) {
+       }
+ 
+       const invites = await Invite.whereWithUsers();
++      const { apiKey } = response.locals;
++      for (const invite of invites)
++        if (!(await canKeyIssueInvite(apiKey, invite))) invite.code = null;
+       response.status(200).json({ invites });
+     } catch (e) {
+       console.error(e);
+@@ -413,7 +417,11 @@ function apiAdminEndpoints(app) {
+ 
+         const { id } = request.params;
+         const parsedId = Number(id);
+-        if (isNaN(parsedId)) {
++        if (
++          !/^\d+$/.test(id) ||
++          !Number.isSafeInteger(parsedId) ||
++          parsedId <= 0
++        ) {
+           response
+             .status(400)
+             .json({ success: false, error: "Invalid invite id" });
+```
+
+**File**: `server/utils/middleware/apiKeyScopes.js` (modified, +18/-0)
+```diff
+@@ -482,8 +482,26 @@ async function validUploadWorkspaces(request, response, next) {
+   next();
+ }
+ 
++/**
++ * Whether an API key could have issued an invite: it can assign the invite's
++ * role and access every workspace the invite grants.
++ * @param {import("../../models/apiKeys").ApiKeyRecord} apiKey
++ * @param {{role: string|null, workspaceIds: string|null}} invite - An invite record. `workspaceIds` is a JSON array.
++ * @returns {Promise<boolean>}
++ */
++async function canKeyIssueInvite(apiKey, invite) {
++  if (ApiKey.isFullAccess(apiKey)) return true;
++  if (!ApiKey.scopesOf(apiKey).includes(SCOPES.users)) return false;
 +
-       const userInfo = usersById.map((user) => {
-         const workspaceUser = users.find((u) => u.user_id === user.id);
-         return {
-           userId: user.id,
-           username: user.username,
-           role: user.role,
-+          roleLabel: roleLabels[user.role] ?? null,
-           lastUpdatedAt: workspaceUser.lastUpdatedAt,
-         };
-       });
++  if (invite.role && (await isAdminTierRole(invite.role))) return false;
++
++  const workspaceIds = [safeJsonParse(invite.workspaceIds, [])].flat();
++  return workspaceIds.every((id) => ApiKey.canAccessWorkspace(apiKey, id));
++}
++
+ module.exports = {
+   ROUTE_SCOPES,
+   authorize,
++  canKeyIssueInvite,
+   validUploadWorkspaces,
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7705** (2026-12-16): fix: allow custom role names in non-Latin scripts (@timothycarambat)
-- **PR #7703** (2026-12-16): fix: let a workspace-members-only role use the Members tab (@wangentong50-cmyk)
-- **PR #7701** (2026-12-16): fix: allow two decimal places in workspace LLM temperature (@timothycarambat)
-- **PR #7699** (2026-12-16): fix: re-check user, workspace access and quota on agent socket turns and inline /img (@yjhannis)
-- **PR #7698** (2026-12-16): fix: validate workspace before accepting upload on /parse and /upload-and-embed (@yjhannis)
-- **PR #7697** (2026-12-16): fix: keep table cells apart in EPUB, mbox and Paperless-ngx HTML (@kstanghere)
+- **PR #7733** (2026-12-17): perf: reuse the token counts of long strings (@jankreimeier)
+- **PR #7724** (closed): chore: bump Docker built-in llama.cpp to b12485 (@timothycarambat)
+- **PR #7723** (2026-12-17): fix: strip nested and unclosed think blocks in stripThinkingFromText (@amazon-yu)
+- **PR #7721** (2026-12-17): fix: check workspace access when importing a system prompt from the Community Hub (@jankreimeier)
+- **PR #7719** (2026-12-17): fix(embed): require string message in canRespond middleware (@baijl9924)
+- **PR #7718** (2026-12-17): fix(api-keys): scope invite listing and revocation to key permissions (@baijl9924)
 
 ---
 
@@ -2009,51 +1672,62 @@ fix: allow custom role names in non-Latin scripts and show role labels to worksp
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. leave developer API session chats out of memory extraction
+## X. strip thinking from replies cut off before the closing tag
 
 **RULE**:
-When implementing operations in `server/__tests__/jobs/extract-memories.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/__tests__/utils/helpers/stripThinkingFromText.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `22028575`: leave developer API session chats out of memory extraction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b3ac34a`: strip thinking from replies cut off before the closing tag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/jobs/extract-memories.test.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/utils/helpers/stripThinkingFromText.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
 /* eslint-env jest, node */
 
-/**
- * Runs the real job, its helpers, and the real WorkspaceChats and Memory models
- * over in-memory tables. Only the agent loop is scripted: `mockObserve` and
- * `mockReflect` get the prompt that would be sent to the LLM and return what the
- * LLM would submit through its tool (undefined = it never called the tool).
- */
-const MINUTE = 60 * 1000;
-const WORKSPACE = 1;
-const OTHER_WORKSPACE = 2;
-const USER_A = 10;
-const USER_B = 20;
+const { stripThinkingFromText } = require("../../../utils/helpers");
 
-const mockTables = { chats: [], memories: [], workspaces: [] };
-const mockSettings = { enabled: true, multiUser: false };
-const mockObserve = jest.fn();
-const mockReflect = jest.fn();
-const mockGetWorkspace = jest.fn();
-const mockLog = jest.fn();
-let mockConclude;
+describe("stripThinkingFromText", () => {
+  describe("complete blocks", () => {
+    it.each(["thought", "thinking", "think", "thought_chain"])(
+      "strips a <%s> block",
+      (tag) => {
+        expect(stripThinkingFromText(`<${tag}>reasoning</${tag}>Answer`)).toBe(
+          "Answer"
+        );
+      }
+    );
 
-// Prisma `where` semantics for the clauses these models use.
-const mockMatches = (row, where = {}) =>
-  Object.entries(where).every(([field, value]) => {
-    if (value === undefined) return true;
-    if (field === "OR") return value.some((clause) => mockMatches(row, clause));
-    if (value !== null && typeof value === "object") {
-      if ("in" in value) return value.in.includes(row[field]);
-      if ("not" in value) return row[field] !== value.not;
-      throw 
+    it.each([
+      ["upper case tags", "<THINK>reasoning</THINK>Answer", "Answer"],
+      ["mixed case tags", "<Think>reasoning</tHINK>Answer", "Answer"],
+      [
+        "attributes on the opening tag",
+        '<think lang="en" data-id="1">reasoning</think>Answer',
+        "Answer",
+      ],
+      [
+        "whitespace inside the tags",
+        "<think >reasoning</think >Answer",
+        "Answer",
+      ],
+      ["an empty block", "<think></think>Answer", "Answer"],
+      [
+        "reasoning over several lines",
+        "<think>\nstep 1\n\nstep 2\r\n</think>\n\nAnswer",
+        "Answer",
+      ],
+      [
+        "several blocks",
+        "<think>a</think>One <thinking>b</thinking>Two",
+        "One Two",
+      ],
+      [
+        "a block in the middle of the answer",
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2063,4 +1737,4 @@ const mockMatches = (row, where = {}) =>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `22028575` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b3ac34a` are properly handled with clean fallback behavior.

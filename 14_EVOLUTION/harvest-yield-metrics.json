@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T03:08:45.958Z",
-  "total_cycles_completed": 18739,
-  "total_learnings_persisted": 18739,
-  "total_rules_promoted": 15925,
+  "last_updated": "2026-12-18T03:22:46.280Z",
+  "total_cycles_completed": 18742,
+  "total_learnings_persisted": 18742,
+  "total_rules_promoted": 15927,
   "history": [
-    {
-      "timestamp": "2026-12-17T11:43:35.713Z",
-      "repository": "kotest/kotest",
-      "learningId": "learn-github-kotest-kotest",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T11:43:46.002Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T11:58:23.684Z",
-      "repository": "internlm/Sage-S2.1-Flash",
-      "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T11:58:40.214Z",
       "repository": "MaterializeInc/materialize",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T03:08:45.958Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T03:22:30.340Z",
+      "repository": "ibm-granite/granite-docling-v2-2b",
+      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T03:22:33.536Z",
+      "repository": "unhappychoice/gitlogue",
+      "learningId": "learn-github-unhappychoice-gitlogue",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T03:22:46.280Z",
+      "repository": "Mintplex-Labs/anything-llm",
+      "learningId": "learn-github-mintplex-labs-anything-llm",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

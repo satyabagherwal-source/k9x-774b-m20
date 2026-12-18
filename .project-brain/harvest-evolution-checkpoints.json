@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T03:08:55.403Z",
+  "last_updated": "2026-12-18T03:22:56.869Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T01:50:37.579Z",
@@ -438,7 +438,7 @@
       "staged_for_review": 1
     },
     "unhappychoice-gitlogue-learnings.md": {
-      "processed_at": "2026-12-16T12:04:22.402Z",
+      "processed_at": "2026-12-18T03:22:50.863Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1998,7 +1998,7 @@
       "staged_for_review": 0
     },
     "mintplex-labs-anything-llm-learnings.md": {
-      "processed_at": "2026-12-16T21:34:51.611Z",
+      "processed_at": "2026-12-18T03:22:54.688Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4143,7 +4143,7 @@
       "staged_for_review": 0
     },
     "hf-ibm-granite-granite-docling-v2-2b-learnings.md": {
-      "processed_at": "2026-12-09T20:39:26.287Z",
+      "processed_at": "2026-12-18T03:22:53.649Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11748,
+  "total_dossiers_evaluated": 11751,
   "total_canonical_promoted": 1051,
-  "total_staged_for_review": 8709
+  "total_staged_for_review": 8711
 }
