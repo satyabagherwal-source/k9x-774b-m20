@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T01:50:39.212Z",
+  "last_updated": "2026-12-18T02:06:31.984Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37561,
+  "total_items": 37563,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "24ea04cd2d091e9da59f429282a240eb9ee649fe85e0e23528b54318cfcf305e",
+      "content_hash": "193807404e20287d21926a5cb8b6f34c449676d7d476c2f8abc7bdac556f33ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:38:40.258Z"
+      "persisted_at": "2026-12-18T02:06:31.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "a640682a",
-      "content_hash": "fa030dbf8c573cfa484eb608542c06741510436299f6d045784527dd95dafcc7",
+      "source_version": "d7f2a405",
+      "content_hash": "197717e70b3659149996b9e66a8ad444643cab9007970b645dfeda9b85d90900",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T05:44:45.066Z"
+      "persisted_at": "2026-12-18T02:06:23.187Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "a640682a",
-      "content_hash": "17834633b9fd6aade977611cda51471d4350e82970d12bc3a93cc5ba21eba0a1",
+      "source_version": "d7f2a405",
+      "content_hash": "f0748c6553d94fe027975287029ce3adcf285956b3602137518b7c8d260a9556",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:44:46.132Z"
+      "persisted_at": "2026-12-18T02:06:23.673Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "03ea1f12f151814c833b01b62e026350f836473659af2dfba1fab94f194b5446",
+      "content_hash": "073a214d8e8f29377529704db21cd5066a00fbb338bb264d49ca20786aa57388",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T23:48:36.590Z"
+      "persisted_at": "2026-12-18T02:06:29.213Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "e08966658f32b7df353787f9a575e9b6382677428a16df38625a0a27091f3f48",
+      "content_hash": "0ffee3e4dec00a3785757e618ec0a7ed9baf34e68757815c4f78c0d269e2bdb2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:48:36.877Z"
+      "persisted_at": "2026-12-18T02:06:29.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -224754,8 +224754,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "a640682a",
-      "content_hash": "8e75a19bfff6bed7b3c3adcca3f4ba594d39f01f895d7f0310e948a4f6d96305",
+      "source_version": "d7f2a405",
+      "content_hash": "83bd8b760b9bd40fc65b4c7e7dbd326c78eba633722bfa041b01404464c06266",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -225273,6 +225273,11 @@
           "number": 14256,
           "title": "sync main to 0.2.178 after release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14709,
+          "title": "accept base58 gateway public keys alongside hex",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225280,7 +225285,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:44:43.682Z",
+      "verified_at": "2026-12-18T02:06:21.794Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -397086,7 +397091,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
-      "content_hash": "e201f09e951fcc53764d17cbf4a7cc9475dab29554af36327f1c8ee029186136",
+      "content_hash": "7bd2812f4190fb69fa9d3085b5ef0b08965bd6aaae9cbf8bd5c1b5641bd7e715",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -397095,7 +397100,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:35:09.151Z",
+      "verified_at": "2026-12-18T02:06:09.270Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -397112,9 +397117,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
-      "content_hash": "5dda43320ca5ff24ddad14b0f944967ba006025e26b121d2cbc8f2fb5875d678",
+      "content_hash": "2f96d039110b8c98da91090d9d84efde30958823eee73a20811e0aff8cc4bda3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T19:35:09.805Z"
+      "persisted_at": "2026-12-18T02:06:10.248Z"
     },
     "rule-11292": {
       "learning_id": "rule-11292",
@@ -397150,9 +397155,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "66baeb14bcbc362a0c212e6fc80b008854cb19577088817611e18c7c4da57610",
+      "content_hash": "90524c1786230ee3d367e488ae6b19c5cdbbf131e666ff3b3928084f1ebf67dd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T19:36:02.644Z"
+      "persisted_at": "2026-12-18T02:06:27.479Z"
     },
     "rule-11293": {
       "learning_id": "rule-11293",
@@ -519480,13 +519485,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FHP4-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KHEN-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "695bdddda5278a31b6c5037ba14a35983b8367d075dc689dc53d543714c3a399",
+      "content_hash": "c8e6dbff1a4518d85506610b63519e80b16468a139854930a300dbd8177e1418",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T00:38:39.449Z"
+      "persisted_at": "2026-12-18T02:06:31.200Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -519496,9 +519501,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6456a80c40c84edc2ca327377bb2769d44319e9e668bc8c8333d350ea18a79c",
+      "content_hash": "a500bb441205554fec609da080967af582b482abcea5d80ff60219a1b3fc0a3b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T00:38:39.853Z"
+      "persisted_at": "2026-12-18T02:06:31.604Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -526586,6 +526591,32 @@
       "content_hash": "68b549e153f411453e6d1fa2c6681d9013bb0546a1451247382470a94a001f2e",
       "domain_letter": "F",
       "persisted_at": "2026-12-18T01:50:36.398Z"
+    },
+    "rule-14709": {
+      "learning_id": "rule-14709",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14709,
+      "title": "accept base58 gateway public keys alongside hex",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "d7f2a405",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T02:06:21.794Z"
+    },
+    "candidate_directive-accept-base58-gateway-public-keys-alongside-hex": {
+      "item_id": "candidate_directive-accept-base58-gateway-public-keys-alongside-hex",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KFJS-accept-base58-gateway-public-keys-alongside-hex.md",
+      "title": "accept base58 gateway public keys alongside hex",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6d7ef99a5fcafaafd4bfeb03d613123558befbe1cd5014969121a29172bf517e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T02:06:28.793Z"
     }
   },
   "ai-builder-brain": {

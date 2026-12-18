@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T01:50:33.284Z",
-    "lastVerified": "2026-12-18T01:50:33.284Z",
+    "lastChecked": "2026-12-18T02:06:26.560Z",
+    "lastVerified": "2026-12-18T02:06:26.560Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T00:50:26.805Z",
+    "lastChecked": "2026-12-18T02:06:20.803Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T00:50:26.805Z"
+    "lastVerified": "2026-12-18T02:06:20.803Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1246,22 +1246,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
-    "name": "freenet-core",
+    "name": "freenet/freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T19:13:52.792Z",
-    "lastVerified": "2026-12-17T19:13:52.792Z",
+    "lastChecked": "2026-12-18T02:06:20.131Z",
+    "lastVerified": "2026-12-18T02:06:20.131Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "8e75a19bfff6bed7b3c3adcca3f4ba594d39f01f895d7f0310e948a4f6d96305",
-    "promotedRulesCount": 0,
+    "contentHash": "83bd8b760b9bd40fc65b4c7e7dbd326c78eba633722bfa041b01404464c06266",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a640682a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -1457,12 +1456,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "cachix-devenv": {
-    "name": "cachix/devenv",
+    "name": "devenv",
     "officialUrl": "https://github.com/cachix/devenv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T10:12:35.996Z",
-    "lastVerified": "2026-12-16T10:12:35.996Z",
+    "lastChecked": "2026-12-18T02:06:05.799Z",
+    "lastVerified": "2026-12-18T02:06:05.799Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cachix-devenv",
@@ -1471,7 +1470,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e3f2634a"
   },
   "hf-lightricks-ltx-2.5": {
     "name": "Lightricks/LTX-2.5",
@@ -3125,9 +3125,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-16T22:54:38.089Z",
+    "lastChecked": "2026-12-18T02:06:13.301Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-16T22:54:38.089Z"
+    "lastVerified": "2026-12-18T02:06:13.301Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -7703,9 +7703,9 @@
   "oracle-devrel-oracle-ai-developer-hub": {
     "name": "oracle-ai-developer-hub",
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "lastChecked": "2026-12-16T20:31:47.279Z",
+    "lastChecked": "2026-12-18T02:06:18.270Z",
     "revisionIdentifier": "5ea8ccdc",
-    "lastVerified": "2026-12-16T20:31:47.279Z"
+    "lastVerified": "2026-12-18T02:06:18.270Z"
   },
   "hf-nokeepai-qwen4-35b-a3b-unbound-gguf": {
     "name": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
@@ -9304,9 +9304,9 @@
   "amosgyamfi-open-swiftui-animations": {
     "name": "open-swiftui-animations",
     "officialUrl": "https://github.com/amosgyamfi/open-swiftui-animations",
-    "lastChecked": "2026-12-14T19:02:10.479Z",
+    "lastChecked": "2026-12-18T02:06:11.207Z",
     "revisionIdentifier": "abc1d4ce",
-    "lastVerified": "2026-12-14T19:02:10.479Z"
+    "lastVerified": "2026-12-18T02:06:11.207Z"
   },
   "serpapi-google-search-results-nodejs": {
     "name": "google-search-results-nodejs",
@@ -15575,6 +15575,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
     "contentHash": "3070fb652e10a5b6d0ae9de76a29a42ba8222fa2dae0c5fec2693263495084a7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf": {
+    "name": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T02:06:08.526Z",
+    "lastVerified": "2026-12-18T02:06:08.526Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+    "contentHash": "7bd2812f4190fb69fa9d3085b5ef0b08965bd6aaae9cbf8bd5c1b5641bd7e715",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

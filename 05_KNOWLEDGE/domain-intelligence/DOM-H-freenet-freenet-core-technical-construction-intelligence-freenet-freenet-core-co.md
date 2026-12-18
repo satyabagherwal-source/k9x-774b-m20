@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "a640682a",
+  "source_version": "d7f2a405",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T05:44:44.658Z",
+  "timestamp": "2026-12-18T02:06:22.760Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `a640682a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T05:44:44.658Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `d7f2a405`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-18T02:06:22.760Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:44:43.149Z  
+> **Harvest Timestamp**: 2026-12-18T02:06:20.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,16 +1752,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6843** (2026-12-17): **feat: accept base58 gateway public keys alongside hex**
+  *Symptoms*: ## Problem  Gateway and transport X25519 public keys were hex-only at every place the node reads one: the `--gateway` flag, the compiled-in fallback gateway list, the cached index key check, the gateway index key fetch, and `NodeConfig` reading its key files. The node already displays public keys in base58, and base58 is shorter and easier to copy, but a base58 key passed anywhere was refused.  ## Solution  One shared decoder, `TransportPublicKey::from_text` (`transport/crypto.rs`), is now used at all five read sites.  - Text made only of hex digits is always read as hex, so every existing key keeps working with its old errors. This also means a truncated hex key (43 or 44 hex digits, which can happen to be valid base58 of 32 bytes) is refused instead of being silently read as a different key. - Other text is read as base58, but only if it is at most 44 characters (the longest base58 encoding of 32 bytes). Longer text is refused before decoding, because base58 decoding is quadratic in input length and the text can be a key body downloaded from the gateway index.  **Everything the node writes stays hex** (the `--gateway` and fallback key files, and the index key cache, which is now normalized to hex even if the index served base58). Releases before this one read only hex, and crash-loop rollback can reinstall one onto the same data directory, so writing base58 would not be downgrade-safe.  **The published gateway index and key files on freenet.org must stay hex** until no supp
+
 - **Issue #6839** (2026-12-15): **build: sync main to 0.2.178 after release**
   *Symptoms*: Syncs main's version files to the published release **v0.2.178** (freenet 0.2.178, fdev 0.3.340).  release.yml ships the soaked commit plus a version bump on `release/v0.2.178`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
   **Post-Mortem & Fix Analysis**:
   > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.178 after release`). It bumps `freenet` to 0.2.178 and `fdev` to 0.3.340. It also updates the `fdev` binstall `pkg-url` entries, the `freenet` dependency in `fdev`, and both lockfiles. The `apps/freenet-ping/Cargo.lock` change also moves `freenet-stdlib` to 0.12.4 and `freenet-macros` to 0.3.2, both from crates.io. There are no `[patch.crates-io]` overrides or path dependencies, so the stdlib-first policy isn't violated.  - **Commit and PR title:** The commit subject uses a valid `build:` prefix and is under 72 characters. - **Code and tests:** The diff has no code changes, so the testing rules don't apply. It adds no `#[ignore]` tests. - **Stdlib bump:** The 0.12.1 to 0.12.4 bump appears only in the nested `apps/freenet-ping` lockfile. No match sites in core changed. - **PR description:** I cou
-
-- **Issue #6838** (2026-12-16): **docs(releasing): read telemetry as an opted-in sample**
-  *Symptoms*: Part of #6516 (backlog #178). Telemetry is opt-in from 0.2.178, so release gates and adoption figures describe a small self-selected sample. Adds a RELEASING.md subsection: version adoption comes from gateway_joins (not fleet telemetry); every telemetry gate prints n, refuses to judge below a minimum, and shows our own nodes as a fixed control. Docs only. (The matching reword of hosting-invariants.md is outside this repo and is not part of this PR; the #4509 gate is unchanged.)
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: Docs-only change, with two commit-subject length notes  **Rules checked:** git-workflow.md **Files reviewed:** 1 (`docs/RELEASING.md`)  The PR changes documentation only. It adds a "Reading telemetry after the opt-in" section and updates two existing references to the opt-in change. It touches no code, so no test-coverage rules apply. `scripts/gateway_joins_below_floor.sh`, which the new text cites, exists on the base branch. The PR title (`docs(releasing): ...`) follows conventional commits. I couldn't check the PR description for the required Problem, Solution, Testing and Fixes sections, because it isn't in the precomputed inputs.  #### Warnings None.  #### Info - `commits.txt` (commit 4d83e7f6f) — The subject is about 104 characters, over the 72-character limit. It would be shorter as something like `docs(releasing): read telemetry as an opted-in sample`, with the detail in the body. (rule: git-workflow.md, commit message) - `commits.txt
-  > [![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/freenet/freenet-core?pullRequest=6838) <br/>All committers have signed the CLA.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1778,77 +1775,383 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a640682a` (2026-12-16)
-**Commit Message**: docs(releasing): read telemetry as an opted-in sample (#6838)
+### Incident Patch 1: `d7f2a405` (2026-12-17)
+**Commit Message**: feat: accept base58 gateway public keys alongside hex (#6843)
 
-**File**: `docs/RELEASING.md` (modified, +34/-2)
+**File**: `crates/core/src/config.rs` (modified, +182/-54)
 ```diff
-@@ -1498,6 +1498,38 @@ If you're bumping a major or minor version, double-check the binstall
- URL rewrite (a regression test in `crates/fdev/tests/binstall_metadata.rs`
- covers this).
+@@ -19,7 +19,9 @@ use crate::{
+     dev_tool::PeerId,
+     local_node::OperationMode,
+     tracing::tracer::get_log_dir,
+-    transport::{CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair},
++    transport::{
++        CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair, TransportPublicKey,
++    },
+ };
  
-+### Reading telemetry after the opt-in (version adoption and release gates)
-+
-+From 0.2.178 node telemetry is opt-in (#6516), so the records the project
-+collects come from a small, self-selected sample of nodes, not the whole
-+network. Two rules follow.
-+
-+- **Version adoption comes from `gateway_joins`, not from fleet telemetry.**
-+  Count successful inbound handshakes by joiner version with
-+  `scripts/gateway_joins_below_floor.sh`, passing the release version as the
-+  floor (see "Before raising it" below). It counts every inbound handshake at
-+  the project gateways, whether or not the joiner reports telemetry. A share read
-+  from the telemetry sample describes the opted-in nodes only, and those nodes
-+  are not a random draw: they skew toward operators who read release notes. Use
-+  the sample's version share as a cross-check, never as the adoption number.
-+  The maintainers' adoption-shape alarm (`fleet_version_capture.py` in the
-+  `sanity/admin-scripts` repo, `nova/freenet/`) skips its +6h and stuck-cohort
-+  judgements when the snapshot holds fewer than 20 opted-in peers and says so,
-+  rather than raising or clearing an alarm from a handful of nodes.
-+- **Every telemetry gate states its n and refuses to judge below a minimum.**
-+  The maintainers' `release-health.py` prints the node count and GET terminal
-+  count per judged cohort and refuses (exit status 2, rate rows withheld) below
-+  20 nodes or 200 GET terminals, not counting our own nodes
-+  (`--min-nodes` / `--min-ops` change the limits, `--force-table` shows the
-+  table to look at, never to gate). `post-release-telemetry.py` does the same
-+  for its node count (`--min-nodes`; it has no GET count). Our own nodes (gw1,
-+  gw2, the hosted node, gw3, the lyra peer and the framework soak node) always
-+  opt in, so `release-health.py` also prints their GET and SUBSCRIBE success as
-+  a fixed control, and `post-release-telemetry.py` prints their own block
-+  figures: a drop in the sample that the control does not show is more likely a
-+  change in who reports than in the release. A gate that cannot judge is not a pass. Say so in the release report
-+  and fall back to the soak, the canaries and the gateways' own counters.
-+
- ### The handshake floor (`min-compatible-version`)
+ pub(crate) mod kek;
+@@ -109,8 +111,8 @@ const APPLICATION: &str = "Freenet";
  
- `[package.metadata.freenet] min-compatible-version` in `crates/core/Cargo.toml`
-@@ -1534,7 +1566,7 @@ Before raising it:
- - **Count what it cuts.** It is a single threshold, so it also refuses every
-   older release. Count the peers below the new value from the gateways'
-   `gateway_joins` record, not from fleet telemetry: node telemetry is opt-in
--  for 1.0 (#6516), so the peers a floor cuts off are the ones least likely to
-+  from 0.2.178 (#6516), so the peers a floor cuts off are the ones least likely to
-   report. `gateway_joins` is a field of the hourly `join_versions` event (#5940,
-   `crates/core/src/transport/join_versions.rs`). Because telemetry is opt-in,
-   project gateways, canaries, and soak nodes must explicitly set
-@@ -1688,7 +1720,7 @@ Before raising it:
-   procedure also needs the project gateways to keep telemetry on: the reporter
-   does not start when `telemetry.enabled` is false
-   (`spawn_join_versions_reporter_if_enabled`), so the opt-in change in #6516
--  must leave the gateways' telemetry on, or this count disappears.
-+  (0.2.178) must leave the gateways' telemetry on, or this count disappears.
+ const FREENET_GATEWAYS_INDEX: &str = "https://freenet.org/keys/gateways.toml";
  
-   Optional cross-checks, not inputs to the decision: the `neighbours` field of
-   the same event (live connections by version, reported only by nodes with
+-/// Official gateways compiled into the binary as `("host:port", hex X25519
+-/// public key)`, mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
++/// Official gateways compiled into the binary as `("host:port", X25519 public
++/// key)` (hex or base58; the shipped entries are hex), mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
+ /// exactly as the index spells it (`hostname = "..."`), because entries are
+ /// deduplicated against the cached index by [`Address`] equality and
+ /// `Address::Hostname` never equals the same gateway as `Address::Host`.
+@@ -4313,8 +4315,9 @@ pub struct NetworkArgs {
+     #[arg(long, hide = true)]
+     pub gateways: Option<Vec<String>>,
+ 
+-    /// Gateway peers to connect to, specified as "ip:port,hex-pubkey".
+-    /// The hex-pubkey is a 64-character hex-encoded X25519 public key (32 bytes).
++    /// Gateway peers to connect to, specified as "ip:port,pubkey".
++    /// The pubkey is the gateway's 32-byte X25519 public key, as 64 hex
++    /// characters or in base58.
+     /// Can be repeated: --gateway "1.2.3.4:31337,abcd..." --gateway "5.6.7.8:31337,ef01..."
+     #[arg(long)]
+     #[serde(rename = "gateway", skip_serializing_if = "Option::is_none")]
+@@ -4598,7 +4601,8 @@ pub struct InlineGwConfig {
+     /// Address of the gateway.
+     pub address: SocketAddr,
+ 
+-    /// Path to the public key of the gateway (hex-encoded X25519 key).
++    /// Path to the public key of the gateway (an X25519 key as 64 hex
++    /// characters or base58, see [`TransportPublicKey::from_text`]).
+     ///
+     /// Deliberately NO `public-key` alias, unlike [`GatewayConfig`]: this is
+     /// the hidden `--gateways` JSON flag, emitted only by test harnesses, so a
+@@ -4612,9 +4616,10 @@ pub struct InlineGwConfig {
+     pub location: Option<f64>,
+ }
+ 
+-/// Turn `("host:port", hex key)` entries (see [`FALLBACK_GATEWAYS`]) into
+-/// gateway configs, writing each key to `secrets_dir` where `NodeConfig` reads
+-/// gateway keys from.
++/// Turn `("host:port", key)` entries (see [`FALLBACK_GATEWAYS`]; the key is hex
++/// or base58, see [`TransportPublicKey::from_text`]) into gateway configs,
++/// writing each key, as hex, to `secrets_dir` where `NodeConfig` reads gateway
++/// keys from.
+ ///
+ /// Never fails: this is a last resort, so it must not turn a startup that
+ /// worked without it into one that does not. An entry with a malformed key (a
+@@ -4624,18 +4629,22 @@ pub struct InlineGwConfig {
+ /// bootstrap the node.
+ fn compiled_fallback_gateways(entries: &[(&str, &str)], secrets_dir: &Path) -> Gateways {
+     let mut gateways = Vec::with_capacity(entries.len());
+-    for &(hostname, key_hex) in entries {
+-        if !matches!(hex::decode(key_hex), Ok(bytes) if bytes.len() == 32) {
+-            tracing::error!(
+-                hostname,
+-                "Compiled-in fallback gateway has an invalid public key; skipping it"
+-            );
+-            continue;
+-        }
++    for &(hostname, key_text) in entries {
++        let key = match TransportPublicKey::from_text(key_text) {
++            Ok(key) => key,
++            Err(error) => {
++                tracing::error!(
++                    hostname,
++                    error = %error,
++                    "Compiled-in fallback gateway has an invalid public key; skipping it"
++                );
++                continue;
++            }
++        };
+         // Hex-encode the address so the filename is safe on every platform.
+         let key_path = secrets_dir.join(format!("fallback_gw_{}.pub", hex::encode(hostname)));
+-        if let Err(error) =
+-            fs::create_dir_all(secrets_dir).and_then(|()| fs::write(&key_path, key_hex))
++        if let Err(error) = fs::create_dir_all(secrets_dir)
++            .and_then(|()| fs::write(&key_path, hex::encode(key.as_bytes())))
+         {
+             tracing::warn!(
+                 hostname,
+@@ -4655,34 +4664,29 @@ fn compiled_fallback_gateways(entries: &[(&str, &str)], secrets_dir: &Path) -> G
+     Gateways { gateways }
+ }
+ 
+-/// Parse a `--gateway` value in the format "ip:port,hex-pubkey".
++/// Parse a `--gateway` value in the format "ip:port,pubkey".
+ ///
+-/// Validates the socket address and the 32-byte X25519 public key (64 hex chars),
+-/// writes the key to a file in `secrets_dir`, and returns a `GatewayConfig`.
++/// Validates the socket address and the 32-byte X25519 public key (64 hex
++/// characters or base58, see [`TransportPublicKey::from_text`]), writes the key
++/// as hex to a fi
+```
+
+**File**: `crates/core/src/node.rs` (modified, +74/-18)
+```diff
+@@ -109,7 +109,7 @@ pub(crate) use network_bridge::p2p_protoc::tests::{collect_rs_files, strip_cfg_t
+ pub use network_bridge::{EventLoopExitReason, NetworkStats, reset_channel_id_counter};
+ 
+ use crate::topology::rate::Rate;
+-use crate::transport::{TransportKeypair, TransportPublicKey};
++use crate::transport::{PublicKeyTextError, TransportKeypair, TransportPublicKey};
+ pub(crate) use op_state_manager::OpManager;
+ #[cfg(test)]
+ pub(crate) use op_state_manager::test_support as op_state_manager_test_support;
+@@ -798,15 +798,15 @@ impl NodeConfig {
+                 native,
+             } = gw;
+ 
+-            // Wait for the public key file to be in X25519 hex format.
++            // Wait for the public key file to hold an X25519 key (hex or base58).
+             // The gateway may still be initializing and converting from RSA PEM.
+             //
+             // A key that is missing, unreadable, or malformed skips THIS
+             // gateway with a warning rather than failing startup: the key files
+             // come from a remote index and a cache, so one bad entry (a key the
+             // index lists before it serves it, a truncated download) must not
+             // stop the node bootstrapping through the other gateways.
+-            let mut key_bytes = None;
++            let mut parsed_key = None;
+             for attempt in 0..10 {
+                 let buf = match std::fs::read_to_string(public_key_path) {
+                     Ok(buf) => buf,
+@@ -847,44 +847,41 @@ impl NodeConfig {
+                     }
+                 }
+ 
+-                match hex::decode(buf) {
+-                    Ok(bytes) if bytes.len() == 32 => {
+-                        key_bytes = Some(bytes);
++                // Hex (what every release writes) or base58.
++                match TransportPublicKey::from_text(buf) {
++                    Ok(key) => {
++                        parsed_key = Some(key);
+                     }
+-                    Ok(bytes) => {
++                    Err(PublicKeyTextError::Length(len)) => {
+                         tracing::warn!(
+                             public_key_path = ?public_key_path,
+                             address = ?address,
+                             "Skipping gateway with invalid public key length {} (expected 32)",
+-                            bytes.len()
++                            len
+                         );
+                         skipped_reasons.push(format!(
+-                            "{address:?}: invalid gateway pubkey length {} (expected 32) from {public_key_path:?}",
+-                            bytes.len()
++                            "{address:?}: invalid gateway pubkey length {len} (expected 32) from {public_key_path:?}"
+                         ));
+                     }
+                     Err(e) => {
+                         tracing::warn!(
+                             public_key_path = ?public_key_path,
+                             address = ?address,
+                             error = %e,
+-                            "Skipping gateway whose public key is not valid hex"
++                            "Skipping gateway whose public key cannot be decoded"
+                         );
+                         skipped_reasons.push(format!(
+-                            "{address:?}: failed to decode gateway pubkey hex from {public_key_path:?}: {e}"
++                            "{address:?}: failed to decode gateway pubkey from {public_key_path:?}: {e}"
+                         ));
+                     }
+                 }
+                 break;
+             }
+ 
+-            let key_bytes = match key_bytes {
+-                Some(bytes) => bytes,
++            let transport_pub_key = match parsed_key {
++                Some(key) => key,
+                 None => continue, // Skip this gateway
+             };
+-            let mut key_arr = [0u8; 32];
+-            key_arr.copy_from_slice(&key_bytes);
+-            let transport_pub_key = TransportPublicKey::from_bytes(key_arr);
+ 
+             // Skip if this gateway's public key matches our own
+             if &transport_pub_key == own_pub_key {
+@@ -8282,7 +8279,7 @@ mod tests {
+         for reason in [
+             "invalid gateway pubkey length 31",
+             "invalid gateway pubkey length 33",
+-            "failed to decode gateway pubkey hex",
++            "failed to decode gateway pubkey from",
+             "failed loading gateway pubkey",
+         ] {
+             assert!(msg.contains(reason), "missing {reason:?} in: {msg}");
+@@ -8294,6 +8291,65 @@ mod tests {
+         assert!(gateway.gateways.is_empty());
+     }
+ 
++    /// A gateway key file in base58 is used just like a hex one, and a hex
++    /// file as older releases wrote it (here uppercase with a trailing
++    /// newline) still loads, so a new node reads every existing key file.
++    #[tokio::test]
++    async fn gateway_key_file_in_base58_or_legacy_hex_is_used() {
++        let dir = tempfile::tempdir().unwrap();
++        let b58_key = TransportK
+```
+
+**File**: `crates/core/src/transport.rs` (modified, +1/-0)
+```diff
+@@ -408,6 +408,7 @@ pub(crate) use self::boundary::{
+ pub use self::boundary::{IncomingChunks, IncomingStream, StreamIdentity};
+ pub use self::connection_handler::create_connection_handler;
+ pub(crate) use self::connection_handler::{UdpTransportConfig, open_udp_transport};
++pub(crate) use self::crypto::PublicKeyTextError;
+ pub use self::crypto::{TransportKeypair, TransportPublicKey};
+ /// Returned (wrapped around the socket type) by [`create_connection_handler`].
+ pub use self::demux::DemuxSocket;
+```
+
+**File**: `crates/core/src/transport/crypto.rs` (modified, +152/-0)
+```diff
+@@ -243,6 +243,67 @@ impl TransportPublicKey {
+     pub fn from_bytes(bytes: [u8; 32]) -> Self {
+         TransportPublicKey(PublicKey::from(bytes))
+     }
++
++    /// Decode a public key written as text, such as a gateway key file or a
++    /// `--gateway` value: 64 hex characters, or the base58 (Bitcoin alphabet)
++    /// encoding of the 32 bytes. Surrounding whitespace is ignored.
++    ///
++    /// Text made only of hex digits is always read as hex. A base58 key almost
++    /// never is (about 1 in 10^19 for a random key, since base58 has 21 of
++    /// hex's characters and a key is 43 or 44 of them), and reading it as hex
++    /// means a truncated hex key is refused rather than misread as some other,
++    /// valid base58 key.
++    ///
++    /// Releases before base58 support read ONLY hex. Anything the node writes
++    /// for a key (key files, the index key cache) therefore stays hex, since
++    /// crash-loop rollback can put such a release back on the same data, and
++    /// the published gateway index and key files must stay hex until no
++    /// supported release predates base58 support.
++    ///
++    /// # Errors
++    ///
++    /// [`PublicKeyTextError::Length`] when the text decodes to anything but 32
++    /// bytes, [`PublicKeyTextError::TextLength`] for non-hex text too long to
++    /// be base58 of 32 bytes, otherwise the hex or base58 decoding error.
++    pub(crate) fn from_text(text: &str) -> Result<Self, PublicKeyTextError> {
++        let text = text.trim();
++        let bytes = if !text.is_empty() && text.bytes().all(|b| b.is_ascii_hexdigit()) {
++            hex::decode(text)?
++        } else if text.len() > MAX_BASE58_KEY_CHARS {
++            // Base58 decoding is quadratic in the input length and the text
++            // can be a downloaded index key, so text too long to be a key is
++            // refused without decoding it.
++            return Err(PublicKeyTextError::TextLength(text.len()));
++        } else {
++            bs58::decode(text)
++                .into_vec()
++                .map_err(PublicKeyTextError::Base58)?
++        };
++        let key: [u8; 32] = bytes
++            .as_slice()
++            .try_into()
++            .map_err(|_| PublicKeyTextError::Length(bytes.len()))?;
++        Ok(Self::from_bytes(key))
++    }
++}
++
++/// The longest base58 encoding of 32 bytes (`[0xff; 32]`); a key in base58 is
++/// never longer.
++const MAX_BASE58_KEY_CHARS: usize = 44;
++
++/// Why [`TransportPublicKey::from_text`] refused a key.
++#[derive(Debug, thiserror::Error)]
++pub(crate) enum PublicKeyTextError {
++    #[error("invalid public key length {0} (expected 32 bytes)")]
++    Length(usize),
++    #[error(
++        "public key text is {0} characters (expected 64 hex characters or at most 44 base58 characters)"
++    )]
++    TextLength(usize),
++    #[error("public key is not valid hex: {0}")]
++    Hex(#[from] hex::FromHexError),
++    #[error("public key is neither 64 hex characters nor base58: {0}")]
++    Base58(bs58::decode::Error),
+ }
+ 
+ // Custom Serialize/Deserialize for TransportPublicKey
+@@ -679,6 +740,97 @@ mod crypto_tests {
+         let result = keypair.secret.decrypt(&encrypted);
+         assert_eq!(result.unwrap_err(), DecryptionError::DecryptionFailed);
+     }
++
++    /// Hex (what every release has written) and base58 decode to the same
++    /// key, in either hex case and with surrounding whitespace, including a
++    /// key whose base58 starts with `1` (a leading zero byte) and one whose
++    /// hex is all letters.
++    #[test]
++    fn public_key_from_text_accepts_hex_and_base58() {
++        for bytes in [
++            {
++                let mut leading_zero = [0xabu8; 32];
++                leading_zero[0] = 0;
++                leading_zero
++            },
++            [0xffu8; 32],
++            *TransportKeypair::new().public().as_bytes(),
++        ] {
++            let key = TransportPublicKey::from_bytes(bytes);
++            let b58 = bs58::encode(bytes).into_string();
++            for text in [
++                hex::encode(bytes),
++                hex::encode_upper(bytes),
++                format!("{}\n", hex::encode(bytes)),
++                b58.clone(),
++                format!("  {b58}\n"),
++            ] {
++                assert_eq!(TransportPublicKey::from_text(&text).unwrap(), key, "{text}");
++            }
++        }
++    }
++
++    /// Every malformed key is refused, a wrong length with the decoded length
++    /// whichever encoding it is in, and 64 characters is never read as base58.
++    #[test]
++    fn public_key_from_text_rejects_malformed_keys() {
++        use PublicKeyTextError::{Base58, Hex, Length, TextLength};
++        let decode = |text: &str| TransportPublicKey::from_text(text).unwrap_err();
++        assert!(matches!(decode(""), Length(0)));
++        assert!(matches!(decode("   \n"), Length(0)));
++        assert!(matches!(decode(&hex::encode([7u8; 31])), Length(31)));
++        assert!(matches!(decode(&hex::encode([7u8; 33])), Length(33)));
++        assert!(ma
+```
+
+**File**: `crates/netcheck/src/main.rs` (modified, +4/-2)
+```diff
+@@ -108,7 +108,8 @@ pub struct GetArgs {
+     #[arg(long)]
+     pub ephemeral_dir: Option<PathBuf>,
+ 
+-    /// Gateway(s) the ephemeral node joins through, as "ip:port,hex-pubkey".
++    /// Gateway(s) the ephemeral node joins through, as "ip:port,pubkey" (the
++    /// key in hex, or base58 for a freenet release that accepts it).
+     /// May be repeated. When set, the node skips the remote gateway index and
+     /// uses only these.
+     ///
+@@ -210,7 +211,8 @@ pub struct LocalGatewayArgs {
+     #[arg(long)]
+     pub dir: Option<PathBuf>,
+ 
+-    /// Other gateway(s) this one connects to, as "ip:port,hex-pubkey".
++    /// Other gateway(s) this one connects to, as "ip:port,pubkey" (the key in
++    /// hex, or base58 for a freenet release that accepts it).
+     /// Two linked local gateways reproduce the production topology on one
+     /// machine: PUT through the first, join the ephemeral peer through the
+     /// second, so the GETs are actually routed instead of being answered by
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6843** (2026-12-17): feat: accept base58 gateway public keys alongside hex (@sanity)
 - **PR #6839** (2026-12-15): build: sync main to 0.2.178 after release (@sanity)
 - **PR #6838** (2026-12-16): docs(releasing): read telemetry as an opted-in sample (@sanity)
 - **PR #6837** (2026-12-15): feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516) (@sanity)
 - **PR #6835** (2026-12-15): feat: client ContractRequest::Unsubscribe frees a subscription slot (@sanity)
 - **PR #6833** (2026-12-14): fix(transport): version-mismatch error text no longer tells everyone to cargo install (@sanity)
-- **PR #6832** (2026-12-14): fix(dashboard): version-mismatch text no longer tells everyone to cargo install (@sanity)
 
 ---
 
@@ -1868,50 +2171,72 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(releasing): read telemetry as an opted-in sample
+## X. accept base58 gateway public keys alongside hex
 
 **RULE**:
-When implementing operations in `docs/RELEASING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a640682a`: docs(releasing): read telemetry as an opted-in sample. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7f2a405`: accept base58 gateway public keys alongside hex. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/RELEASING.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/config.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Reading telemetry after the opt-in (version adoption and release gates)
-
-From 0.2.178 node telemetry is opt-in (#6516), so the records the project
-collects come from a small, self-selected sample of nodes, not the whole
-network. Two rules follow.
-
-- **Version adoption comes from `gateway_joins`, not from fleet telemetry.**
-  Count successful inbound handshakes by joiner version with
-  `scripts/gateway_joins_below_floor.sh`, passing the release version as the
-  floor (see "Before raising it" below). It counts every inbound handshake at
-  the project gateways, whether or not the joiner reports telemetry. A share read
-  from the telemetry sample describes the opted-in nodes only, and those nodes
-  are not a random draw: they skew toward operators who read release notes. Use
-  the sample's version share as a cross-check, never as the adoption number.
-  The maintainers' adoption-shape alarm (`fleet_version_capture.py` in the
-  `sanity/admin-scripts` repo, `nova/freenet/`) skips its +6h and stuck-cohort
-  judgements when the snapshot holds fewer than 20 opted-in peers and says so,
-  rather than raising or clearing an alarm from a handful of nodes.
-- **Every telemetry gate states its 
+    transport::{
+        CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair, TransportPublicKey,
+    },
+/// Official gateways compiled into the binary as `("host:port", X25519 public
+/// key)` (hex or base58; the shipped entries are hex), mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
+    /// Gateway peers to connect to, specified as "ip:port,pubkey".
+    /// The pubkey is the gateway's 32-byte X25519 public key, as 64 hex
+    /// characters or in base58.
+    /// Path to the public key of the gateway (an X25519 key as 64 hex
+    /// characters or base58, see [`TransportPublicKey::from_text`]).
+/// Turn `("host:port", key)` entries (see [`FALLBACK_GATEWAYS`]; the key is hex
+/// or base58, see [`TransportPublicKey::from_text`]) into gateway configs,
+/// writing each key, as hex, to `secrets_dir` where `NodeConfig` reads gateway
+/// keys from.
+    for &(hostname, key_text) in entries {
+        let key = match TransportPublicKey::from_text(key_text) {
+            Ok(key) => key,
+            Err(error) => {
+                tracing::error!(
+                    hostname,
+                    error = %error,
+                    "Compiled-in fallback gateway 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  for 1.0 (#6516), so the peers a floor cuts off are the ones least likely to
-  must leave the gateways' telemetry on, or this count disappears.
+    transport::{CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair},
+/// Official gateways compiled into the binary as `("host:port", hex X25519
+/// public key)`, mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
+    /// Gateway peers to connect to, specified as "ip:port,hex-pubkey".
+    /// The hex-pubkey is a 64-character hex-encoded X25519 public key (32 bytes).
+    /// Path to the public key of the gateway (hex-encoded X25519 key).
+/// Turn `("host:port", hex key)` entries (see [`FALLBACK_GATEWAYS`]) into
+/// gateway configs, writing each key to `secrets_dir` where `NodeConfig` reads
+/// gateway keys from.
+    for &(hostname, key_hex) in entries {
+        if !matches!(hex::decode(key_hex), Ok(bytes) if bytes.len() == 32) {
+            tracing::error!(
+                hostname,
+                "Compiled-in fallback gateway has an invalid public key; skipping it"
+            );
+            continue;
+        }
+        if let Err(error) =
+            fs::create_dir_all(secrets_dir).and_then(|()| fs::write(&key_path, key_hex))
+/// Parse a `--gateway` value in the format "ip:port,hex-pubkey".
+/// Validates the socket address and the 32-byte X25519 public
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a640682a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7f2a405` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

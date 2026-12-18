@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T01:50:38.836Z",
+  "last_updated": "2026-12-18T02:06:31.604Z",
   "total_records": 4341,
   "domains": {
     "A": {
@@ -11707,8 +11707,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "fa030dbf8c573cfa484eb608542c06741510436299f6d045784527dd95dafcc7",
-      "created_at": "2026-12-16T05:44:45.066Z"
+      "content_hash": "197717e70b3659149996b9e66a8ad444643cab9007970b645dfeda9b85d90900",
+      "created_at": "2026-12-18T02:06:23.187Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11785,8 +11785,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "03ea1f12f151814c833b01b62e026350f836473659af2dfba1fab94f194b5446",
-      "created_at": "2026-12-15T23:48:36.590Z"
+      "content_hash": "073a214d8e8f29377529704db21cd5066a00fbb338bb264d49ca20786aa57388",
+      "created_at": "2026-12-18T02:06:29.213Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -52178,8 +52178,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-research-knowledge-intellig.md",
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
-      "content_hash": "5dda43320ca5ff24ddad14b0f944967ba006025e26b121d2cbc8f2fb5875d678",
-      "created_at": "2026-12-09T19:35:09.805Z"
+      "content_hash": "2f96d039110b8c98da91090d9d84efde30958823eee73a20811e0aff8cc4bda3",
+      "created_at": "2026-12-18T02:06:10.248Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-",
@@ -52187,8 +52187,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-learnings-research-knowledg.md",
       "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
-      "content_hash": "66baeb14bcbc362a0c212e6fc80b008854cb19577088817611e18c7c4da57610",
-      "created_at": "2026-12-09T19:36:02.644Z"
+      "content_hash": "90524c1786230ee3d367e488ae6b19c5cdbbf131e666ff3b3928084f1ebf67dd",
+      "created_at": "2026-12-18T02:06:27.479Z"
     },
     "DOM-D-E4FA6356": {
       "record_id": "DOM-D-E4FA6356",
@@ -76125,8 +76125,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a6456a80c40c84edc2ca327377bb2769d44319e9e668bc8c8333d350ea18a79c",
-      "created_at": "2026-12-18T00:38:39.853Z"
+      "content_hash": "a500bb441205554fec609da080967af582b482abcea5d80ff60219a1b3fc0a3b",
+      "created_at": "2026-12-18T02:06:31.604Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T01:50:29.116Z",
-  "total_cycles_completed": 18724,
-  "total_learnings_persisted": 18724,
-  "total_rules_promoted": 15916,
+  "last_updated": "2026-12-18T02:06:22.262Z",
+  "total_cycles_completed": 18726,
+  "total_learnings_persisted": 18726,
+  "total_rules_promoted": 15917,
   "history": [
-    {
-      "timestamp": "2026-12-17T09:43:44.702Z",
-      "repository": "IFM/PAN2",
-      "learningId": "learn-huggingface-ifm-pan2",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T10:06:55.690Z",
-      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
-      "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T10:07:21.972Z",
       "repository": "zvec-ai/zvec-grep",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T01:50:29.116Z",
       "repository": "kividbio/kividb",
       "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:06:09.736Z",
+      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:06:22.262Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
