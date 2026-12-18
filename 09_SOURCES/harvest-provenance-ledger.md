@@ -19981,3 +19981,4 @@ Every entry in this ledger must capture:
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `59afbb46` | Multi-dimensional audit evidence | 2026-12-18T04:42:30.350Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `4c8d345d` | Multi-dimensional audit evidence | 2026-12-18T04:42:39.866Z |
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `75804be8` | Multi-dimensional audit evidence | 2026-12-18T04:42:43.076Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-500m` | `https://huggingface.co/ibm-granite/granite-docling-v2-500m` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-18T04:53:51.249Z |

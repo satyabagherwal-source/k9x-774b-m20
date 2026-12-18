@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T04:42:43.090Z",
+  "last_updated": "2026-12-18T04:53:51.267Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20931,14 +20931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
-      "content_hash": "98a91ad42a33336aae0a9b258b261c71c300fe5e3266134643536cc9b75e2cfd",
-      "verified_at": "2026-12-10T06:14:19.856Z",
+      "content_hash": "693d7fdfb65f490bb76dee7a2cbe01630f8130c755a480c190dc0dd3ec965cc2",
+      "verified_at": "2026-12-18T04:53:51.266Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:14:19.856Z"
+      "last_updated": "2026-12-18T04:53:51.266Z"
     },
     "Amazon-FMR/Ergo": {
       "repository": "Amazon-FMR/Ergo",

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T04:42:43.084Z",
-  "total_cycles_completed": 18764,
-  "total_learnings_persisted": 18764,
+  "last_updated": "2026-12-18T04:53:51.255Z",
+  "total_cycles_completed": 18765,
+  "total_learnings_persisted": 18765,
   "total_rules_promoted": 15941,
   "history": [
-    {
-      "timestamp": "2026-12-17T14:11:47.046Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T14:33:13.514Z",
       "repository": "briaai/RMBG-3.0",
@@ -1403,6 +1396,13 @@
       "repository": "VectifyAI/PageIndex",
       "learningId": "learn-github-vectifyai-pageindex",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T04:53:51.255Z",
+      "repository": "ibm-granite/granite-docling-v2-500m",
+      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

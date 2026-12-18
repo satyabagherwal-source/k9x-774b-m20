@@ -1,14 +1,14 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T04:42:52.437Z",
+  "last_updated": "2026-12-18T04:54:07.520Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-18T04:28:35.782Z",
+      "processed_at": "2026-12-18T04:54:03.759Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-18T02:21:03.930Z",
+      "processed_at": "2026-12-18T04:54:05.368Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4203,7 +4203,7 @@
       "staged_for_review": 0
     },
     "hf-ibm-granite-granite-docling-v2-500m-learnings.md": {
-      "processed_at": "2026-12-10T06:14:38.466Z",
+      "processed_at": "2026-12-18T04:54:02.981Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11769,
+  "total_dossiers_evaluated": 11772,
   "total_canonical_promoted": 1051,
-  "total_staged_for_review": 8723
+  "total_staged_for_review": 8724
 }

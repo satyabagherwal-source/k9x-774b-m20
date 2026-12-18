@@ -19948,3 +19948,4 @@
 | `CYCLE-20261218-52YW` | `2026-12-18T04:42:30.344Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14729` | Yes (`7cc369f1...`) |
 | `CYCLE-20261218-5AB8` | `2026-12-18T04:42:39.860Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14730` | Yes (`2160e85e...`) |
 | `CYCLE-20261218-5CSE` | `2026-12-18T04:42:43.070Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14731` | Yes (`465af93d...`) |
+| `CYCLE-20261218-JOCS` | `2026-12-18T04:53:51.244Z` | `ibm-granite/granite-docling-v2-500m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | Yes (`693d7fdf...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T04:42:51.719Z",
+  "last_updated": "2026-12-18T04:54:06.721Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -33443,8 +33443,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c87b7a07c44eed0f7329b3458d124ff6a26f2b59f8a287a8265daf6d47c08bf6",
-      "created_at": "2026-12-18T04:28:36.988Z"
+      "content_hash": "b8bffead152a1f662c65c61e7f05a291b1686cca42f7272dff851f6574a969ae",
+      "created_at": "2026-12-18T04:54:04.678Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -35477,8 +35477,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0e21ea2fe2f78774e7b0d622e01a001554bbb2ac0517976328a46e10c08230cd",
-      "created_at": "2026-12-18T02:21:05.180Z"
+      "content_hash": "551c5dbe31ddf6e1c268300859711343515a12dc6708425f0ae512a8a2c6bf84",
+      "created_at": "2026-12-18T04:54:06.721Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -54503,8 +54503,8 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-500m Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-research-knowledge-intelligence-ibm-grani.md",
       "repository": "ibm-granite/granite-docling-v2-500m",
-      "content_hash": "25ca13f27b4a52d1bd73eb8128d75a6c48dd0426b8abe2974312cc6583e95ad0",
-      "created_at": "2026-12-10T06:14:20.161Z"
+      "content_hash": "52aa430819492a283822e7f900a46e8a9e6e9320a40eb88fc192a8c0ff52cb9b",
+      "created_at": "2026-12-18T04:53:51.611Z"
     },
     "DOM-D-9EC401BC": {
       "record_id": "DOM-D-9EC401BC",
@@ -54554,8 +54554,8 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-500m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-learnings-research-knowledge-intelligence.md",
       "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
-      "content_hash": "b0f86992b6c970177c6ba204e81e54af0cf94da9ae06ff56a5a4a0d5d7721e44",
-      "created_at": "2026-12-10T06:14:38.845Z"
+      "content_hash": "c7325c2436b1a76965bb06f235b9f9c9340b17444417e8226fd7b02fe8944115",
+      "created_at": "2026-12-18T04:54:03.401Z"
     },
     "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants",

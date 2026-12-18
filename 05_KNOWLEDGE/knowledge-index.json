@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T04:42:52.097Z",
+  "last_updated": "2026-12-18T04:54:07.271Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba3b73e7e5c666ecf00adb5528508771255f796f2b4e7047f11894f9475d51cf",
+      "content_hash": "e59b98e64fe1308731c49c6edb005206dfc757bdc6512638dbe27497351ea0d1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T02:21:05.460Z"
+      "persisted_at": "2026-12-18T04:54:07.025Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8264e2b2b3a21fa832d1e198d861d40b797e313e448211a0ab6740f7957f458",
+      "content_hash": "5c36c1eeb7ae037c238a6f136953a6e8a17e07d389ef35f5b86c25a9eddfef13",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T02:21:05.689Z"
+      "persisted_at": "2026-12-18T04:54:07.271Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "837460f9e204514d7cd10fba500510825fc09f29dca71d2654532897ed03ab8f",
+      "content_hash": "075061009fc0d0bb4145ad2050ecc1a684b2135f2b782732002861737de0b0df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:28:37.364Z"
+      "persisted_at": "2026-12-18T04:54:05.062Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -310532,9 +310532,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c87b7a07c44eed0f7329b3458d124ff6a26f2b59f8a287a8265daf6d47c08bf6",
+      "content_hash": "b8bffead152a1f662c65c61e7f05a291b1686cca42f7272dff851f6574a969ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T04:28:36.988Z"
+      "persisted_at": "2026-12-18T04:54:04.678Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -317701,9 +317701,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e21ea2fe2f78774e7b0d622e01a001554bbb2ac0517976328a46e10c08230cd",
+      "content_hash": "551c5dbe31ddf6e1c268300859711343515a12dc6708425f0ae512a8a2c6bf84",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T02:21:05.180Z"
+      "persisted_at": "2026-12-18T04:54:06.721Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -409509,7 +409509,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
       "source_version": "hf-ibm-granite-granite-docling-v2-500m",
-      "content_hash": "98a91ad42a33336aae0a9b258b261c71c300fe5e3266134643536cc9b75e2cfd",
+      "content_hash": "693d7fdfb65f490bb76dee7a2cbe01630f8130c755a480c190dc0dd3ec965cc2",
       "dossier_path": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md",
       "promoted_rules": [],
@@ -409518,7 +409518,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:14:19.484Z",
+      "verified_at": "2026-12-18T04:53:50.888Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -409535,9 +409535,9 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-500m Core Invariants",
       "repository": "ibm-granite/granite-docling-v2-500m",
       "source_version": "hf-ibm-granite-granite-docling-v2-500m",
-      "content_hash": "25ca13f27b4a52d1bd73eb8128d75a6c48dd0426b8abe2974312cc6583e95ad0",
+      "content_hash": "52aa430819492a283822e7f900a46e8a9e6e9320a40eb88fc192a8c0ff52cb9b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T06:14:20.161Z"
+      "persisted_at": "2026-12-18T04:53:51.611Z"
     },
     "candidate_directive-update-vulnerable-dependencies": {
       "item_id": "candidate_directive-update-vulnerable-dependencies",
@@ -409585,9 +409585,9 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-500m-learnings Core Invariants",
       "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0f86992b6c970177c6ba204e81e54af0cf94da9ae06ff56a5a4a0d5d7721e44",
+      "content_hash": "c7325c2436b1a76965bb06f235b9f9c9340b17444417e8226fd7b02fe8944115",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T06:14:38.845Z"
+      "persisted_at": "2026-12-18T04:54:03.401Z"
     },
     "rule-11620": {
       "learning_id": "rule-11620",
@@ -516396,13 +516396,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N7MU-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JYG1-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "67dd498289712dad67105ff2fdd14392c5efb2c72126587d176a1475ad8e8c6d",
+      "content_hash": "3126923978b53d6a6eb0482e08685ab7bd5da4000afaad727c6d7823e1eae257",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T04:28:36.582Z"
+      "persisted_at": "2026-12-18T04:54:04.322Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -521656,37 +521656,37 @@
       "item_id": "candidate_directive-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-373Q-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JZK1-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
       "title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1504d7b68e88193c8e19015afec90a4c46299b3a7f90c43adfe08812d1412de5",
+      "content_hash": "37f417d63f96d71435e37e150d76427e8634c8e6ff778fe9d5b8961b281130cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T02:21:04.311Z"
+      "persisted_at": "2026-12-18T04:54:05.762Z"
     },
     "candidate_directive-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers": {
       "item_id": "candidate_directive-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-373R-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JZK2-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
       "title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "29df1f01b22c25fc9cca6b660ca34caab4b452d3f0aecb94b5d35ebcff6eae44",
+      "content_hash": "4ee33a657e6e61103882de4e90ce345d76b159e218fdbf4af3e20de9080c9930",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T02:21:04.632Z"
+      "persisted_at": "2026-12-18T04:54:06.133Z"
     },
     "candidate_directive-asynchronous-task-pool-active-cancellation-on-barrier-abort": {
       "item_id": "candidate_directive-asynchronous-task-pool-active-cancellation-on-barrier-abort",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-373R-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JZK2-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
       "title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "dba4ef3b2bae05cec13350592152f6f1e9ef247b74dab4be0cff39a6e2eeaa4f",
+      "content_hash": "5960a1f3059cd4a804a7b2ac6241ce4e85547b7b24516e546f9b45cba4232cc6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T02:21:04.906Z"
+      "persisted_at": "2026-12-18T04:54:06.429Z"
     },
     "rule-14583": {
       "learning_id": "rule-14583",

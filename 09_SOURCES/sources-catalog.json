@@ -13845,8 +13845,8 @@
     "sourceUrl": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
     "sourceVersion": "hf-ibm-granite-granite-docling-v2-500m",
     "license": "Open-Source",
-    "contentHash": "98a91ad42a33336aae0a9b258b261c71c300fe5e3266134643536cc9b75e2cfd",
-    "lastHarvestedAt": "2026-12-10T06:14:19.846Z",
+    "contentHash": "693d7fdfb65f490bb76dee7a2cbe01630f8130c755a480c190dc0dd3ec965cc2",
+    "lastHarvestedAt": "2026-12-18T04:53:51.249Z",
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m"
   },
   "hf-amazon-fmr-ergo": {

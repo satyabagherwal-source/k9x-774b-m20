@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-3ZN8",
-    "timestamp": "2026-12-16T11:38:13.172Z",
-    "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-    "contentHash": "bc0ce822890ce76478fadd6125462ea2c7a6471ce1f764d939670e919b65f106",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-4987",
     "timestamp": "2026-12-16T11:38:25.591Z",
     "repository": "metalbear-co/mirrord",
@@ -7492,6 +7477,21 @@
     "contentHash": "465af93db6c4b05759a687ca945fca7ccec538f59467dba2844193bacd8356bc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-JOCS",
+    "timestamp": "2026-12-18T04:53:51.244Z",
+    "repository": "ibm-granite/granite-docling-v2-500m",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+    "contentHash": "693d7fdfb65f490bb76dee7a2cbe01630f8130c755a480c190dc0dd3ec965cc2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
