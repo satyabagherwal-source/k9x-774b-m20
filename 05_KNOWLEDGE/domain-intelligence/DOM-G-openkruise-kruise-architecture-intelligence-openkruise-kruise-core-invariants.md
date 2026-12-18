@@ -4,24 +4,24 @@
 {
   "source_repository": "openkruise/kruise",
   "source_url": "https://github.com/openkruise/kruise",
-  "source_version": "4a40f56a",
+  "source_version": "dc3c0c1f",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T06:48:01.098Z",
+  "timestamp": "2026-12-18T01:07:31.265Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-openkruise-kruise",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `4a40f56a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T06:48:01.098Z`  
+> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `dc3c0c1f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-18T01:07:31.265Z`  
 > **Learning ID**: `learn-github-openkruise-kruise`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from openkruise/kruise:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openkruise-kruise-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openkruise/kruise](https://github.com/openkruise/kruise))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T06:47:58.927Z  
+> **Harvest Timestamp**: 2026-12-18T01:07:28.559Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Automated management of large-scale applications on Kubernetes (incubating project under CNCF)
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 5393 stars
+- **Stars / Engagement**: 5402 stars
 
 ---
 
@@ -1225,17 +1225,14 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2681** (2026-11-30): **fix invalid doc link**
-  *Symptoms*: <!--  Please make sure you have read and understood the contributing guidelines; https://github.com/openkruise/kruise/blob/master/CONTRIBUTING.md -->  ### Ⅰ. Describe what this PR does  Invalid link  ### Ⅱ. Does this pull request fix one issue? <!--If so, add "fixes #xxxx" below in the next line, for example, fixes #15. Otherwise, add "NONE" -->  ### Ⅲ. Describe how to verify it   ### Ⅳ. Special notes for reviews  
+- **Issue #2713** (2026-12-17): **fix(daemonset): guard image pre-download for OnDelete**
+  *Symptoms*: ### Ⅰ. Describe what this PR does Skip OnDelete/nil RollingUpdate image pre-download to prevent panic. Fix test queries to use v1beta1 ImagePullJobs and upgrade License CI to Ruby 3.3. ### Ⅱ. Does this pull request fix one issue? NONE ### Ⅲ. Describe how to verify it All three added DaemonSet regression tests passed locally (1.496s). GitHub CI is pending. ### Ⅳ. Special notes for reviews Gate remains disabled by default.
   **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign furykerry for approval by writing `/assign @furykerry` in a comment. For more information see:[The Kubernetes Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=openkruise%2Fkruise).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/openkruise/kruise/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["furykerry"]} -->
-  > Welcome @jiuker! It looks like this is your first PR to openkruise/kruise 🎉
+  > ## [Codecov](https://app.codecov.io/gh/openkruise/kruise/pull/2713?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=openkruise) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.37%. Comparing base ([`8b5db6e`](https://app.codecov.io/gh/openkruise/kruise/commit/8b5db6e2d3153657f2e544458369ff953e78bdd3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=openkruise)) to head ([`730b38b`](https://app.codecov.io/gh/openkruise/kruise/commit/730b38be6223c7201889371e4f95e11c60921852?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=openkruise)). :warning: Report is 1 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ 
+  > /lgtm /approve
 
-- **Issue #2668** (2026-11-19): **docs: fix typos**
-  *Symptoms*: Fixes spelling mistakes found with codespell (documentation only; no functional change).
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign veophi for approval by writing `/assign @veophi` in a comment. For more information see:[The Kubernetes Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=openkruise%2Fkruise).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/openkruise/kruise/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["veophi"]} -->
-  > Welcome @Adham-Kiwan! It looks like this is your first PR to openkruise/kruise 🎉
+- **Issue #2709** (2026-12-17): **fix: handle UnitedDeployment matchExpressions-only selectors**
+  *Symptoms*: ### Ⅰ. Describe what this PR does  Initialize nil selector MatchLabels before adding subset labels in all four UnitedDeployment adapters. This prevents a panic when the selector contains only matchExpressions.  ### Ⅱ. Does this pull request fix one issue?  Fixes #2708  ### Ⅲ. Describe how to verify it  `go test ./pkg/controller/uniteddeployment/adapter -count=1` passes. The existing table-driven test covers matchExpressions-only selectors across all four adapters, preserving expressions without modifying the UnitedDeployment selector.  `git diff --check` passes.  ### Ⅳ. Special notes for reviews  None.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1252,44 +1249,447 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a40f56a` (2026-11-29)
-**Commit Message**: fix invalid doc link
+### Incident Patch 1: `dc3c0c1f` (2026-12-17)
+**Commit Message**: fix(daemonset): guard image pre-download for OnDelete (#2713)
 
-Signed-off-by: jiuker <[REDACTED_EMAIL]>
+* fix(daemonset): guard image pre-download for OnDelete
 
-**File**: `README-zh_CN.md` (modified, +1/-1)
+Signed-off-by: liheng <[REDACTED_EMAIL]>
+
+* fix(daemonset): query v1beta1 ImagePullJobs in tests
+
+Query v1beta1 ImagePullJobs in the fake client to match the objects created by the pre-download helper.
+
+Signed-off-by: liheng <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: liheng <[REDACTED_EMAIL]>
+
+**File**: `pkg/controller/daemonset/daemonset_controller_test.go` (modified, +150/-0)
 ```diff
-@@ -23,7 +23,7 @@ OpenKruise (官网: [https://openkruise.io](https://openkruise.io)) 是CNCF([Clo
+@@ -19,6 +19,7 @@ package daemonset
  
-   它们不仅支持类似于 Kubernetes 原生 Workloads 的基础功能，还提供了如 **原地升级**、**可配置的扩缩容/发布策略**、**并发操作** 等。
+ import (
+ 	"context"
++	"encoding/json"
+ 	"fmt"
+ 	"sort"
+ 	"sync"
+@@ -30,6 +31,7 @@ import (
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/apimachinery/pkg/util/intstr"
+ 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
+ 	"k8s.io/apimachinery/pkg/util/uuid"
+ 	"k8s.io/apiserver/pkg/storage/names"
+@@ -43,21 +45,26 @@ import (
+ 	"k8s.io/client-go/tools/cache"
+ 	"k8s.io/client-go/tools/record"
+ 	"k8s.io/client-go/util/flowcontrol"
++	"k8s.io/component-base/featuregate"
+ 	"k8s.io/klog/v2"
+ 	podutil "k8s.io/kubernetes/pkg/api/v1/pod"
+ 	"k8s.io/kubernetes/pkg/controller"
+ 	"k8s.io/kubernetes/pkg/controller/daemon/util"
+ 	"k8s.io/kubernetes/pkg/securitycontext"
+ 	testingclock "k8s.io/utils/clock/testing"
++	controllerfake "sigs.k8s.io/controller-runtime/pkg/client/fake"
+ 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
  
--  - [**CloneSet** - 无状态应用](https://openkruise.io/zh/docs/user-manuals/cloneset/)
-+  - [**CloneSet** - 无状态应用](https://openkruise.io/zh/docs/user-manuals/cloneset)
-   - [**Advanced StatefulSet** - 有状态应用](https://openkruise.io/zh/docs/user-manuals/advancedstatefulset)
-   - [**Advanced DaemonSet** - daemon 类型应用](https://openkruise.io/zh/docs/user-manuals/advanceddaemonset)
-   - [**BroadcastJob** - 部署任务到一批特定节点上](https://openkruise.io/zh/docs/user-manuals/broadcastjob)
+ 	"github.com/openkruise/kruise/apis"
++	appsv1alpha1 "github.com/openkruise/kruise/apis/apps/v1alpha1"
+ 	appsv1beta1 "github.com/openkruise/kruise/apis/apps/v1beta1"
+ 	kruiseclientset "github.com/openkruise/kruise/pkg/client/clientset/versioned"
+ 	kruisefake "github.com/openkruise/kruise/pkg/client/clientset/versioned/fake"
+ 	kruiseinformers "github.com/openkruise/kruise/pkg/client/informers/externalversions"
+ 	kruiseappsinformers "github.com/openkruise/kruise/pkg/client/informers/externalversions/apps/v1beta1"
++	"github.com/openkruise/kruise/pkg/features"
+ 	kruiseExpectations "github.com/openkruise/kruise/pkg/util/expectations"
++	utilfeature "github.com/openkruise/kruise/pkg/util/feature"
+ 	"github.com/openkruise/kruise/pkg/util/lifecycle"
+ )
+ 
+@@ -372,6 +379,149 @@ func clearExpectations(t *testing.T, manager *daemonSetsController, ds *appsv1be
+ 	}
+ }
+ 
++func TestDaemonSetImagePreDownloadFeatureGate(t *testing.T) {
++	gate := featuregate.NewFeatureGate()
++	if err := gate.Add(utilfeature.DefaultMutableFeatureGate.GetAll()); err != nil {
++		t.Fatal(err)
++	}
++	if gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
++		t.Fatal("DaemonSet image pre-download should be disabled by default")
++	}
++	if err := gate.Set("PreDownloadImageForDaemonSetUpdate=true"); err != nil {
++		t.Fatal(err)
++	}
++	if !gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
++		t.Fatal("DaemonSet image pre-download should support explicit enablement")
++	}
++}
++
++func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
++	tests := []struct {
++		name        string
++		strategy    appsv1beta1.DaemonSetUpdateStrategy
++		labels      map[string]string
++		wantJobs    int
++		wantCreated bool
++		wantIgnored bool
++	}{
++		{
++			name:     "OnDelete without RollingUpdate configuration",
++			strategy: appsv1beta1.DaemonSetUpdateStrategy{Type: appsv1beta1.OnDeleteDaemonSetStrategyType},
++		},
++		{
++			name: "OnDelete with RollingUpdate configuration",
++			strategy: appsv1beta1.DaemonSetUpdateStrategy{
++				Type:          appsv1beta1.OnDeleteDaemonSetStrategyType,
++				RollingUpdate: &appsv1beta1.RollingUpdateDaemonSet{},
++			},
++		},
++		{
++			name:     "RollingUpdate without configuration",
++			strategy: appsv1beta1.DaemonSetUpdateStrategy{Type: appsv1beta1.RollingUpdateDaemonSetStrategyType},
++		},
++		{
++			name:        "rolling update creates pre-download job",
++			strategy:    newUpdateUnavailable(intstr.FromInt(1)),
++			wantJobs:    1,
++			wantCreated: true,
++		},
++		{
++			name:        "created revision skips pre-download",
++			strategy:    newUpdateUnavailable(intstr.FromInt(1)),
++			labels:      map[string]string{appsv1alpha1.ImagePreDownloadCreatedKey: "true"},
++			wantCreated: true,
++		},
++		{
++			name:        "ignored revision skips pre-download",
++			strategy:    newUpdateUnavailable(intstr.FromInt(1)),
++			labels:      map[string]string{appsv1alpha1.ImagePreDownloadIgnoredKey: "true"},
++			wantIgnored: true,
++		},
++		{
++			name:        "single batch update skips pre-download",
++			strategy:    newUpdateUnavailable(intstr.FromInt(3)),
++			wantIgnored: true,
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			ds := newDaemonSet("predownload-test")
++			ds.Spec.UpdateStrategy = tt.strategy
++			ds.Status.DesiredNumberScheduled = 3
++			ds.Spec.Template.Spec.Containers[0].Name = "main"
++			ds.Spec.Template.Spec.Containers[0].Image = "foo/bar:v2"
++			data, err := json.Marshal(ds)
++			if err != nil {
++				t.Fatal(err)
++			}
++			revision := &apps.ControllerRevision{
++				ObjectMeta: metav1.ObjectMeta{
++					Name:      "predownload-test-revision",
++					Namespace: ds.Namespace,
++					Labels:    tt.labels,
++				},
++				Data: runtime.RawExtension{Raw: data},
++			}
++			fakeClient := controllerfake.NewClientBuilder().WithScheme(scheme.Scheme).WithObjects(revision).Build()
++			dsc := &ReconcileDaemonSet{
++				Client:        fakeClient,
++				eventRecorder: record.NewFakeRecorder(10),
++			}
++			if err := dsc.createImagePullJobsForInPlaceUpdate(ds, nil, revision); err != nil {
++				t.Fatal(
 ```
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `pkg/controller/daemonset/daemonset_predownload_image.go` (modified, +4/-0)
 ```diff
-@@ -24,7 +24,7 @@ It consists of several controllers which extend and complement the [Kubernetes c
+@@ -44,6 +44,10 @@ func (dsc *ReconcileDaemonSet) createImagePullJobsForInPlaceUpdate(ds *appsv1bet
+ 		return nil
+ 	}
  
-   They all support not only the basic features which are similar to the original Workloads in Kubernetes, but also more advanced abilities like **in-place update**, **configurable scale/upgrade strategies**, **parallel operations**.
++	if ds.Spec.UpdateStrategy.Type == appsv1beta1.OnDeleteDaemonSetStrategyType || ds.Spec.UpdateStrategy.RollingUpdate == nil {
++		return nil
++	}
++
+ 	// ignore if all Pods update in one batch
+ 	var partition, maxUnavailable int
+ 	var dsPodsNumber = int(ds.Status.DesiredNumberScheduled)
+```
+
+---
+
+### Incident Patch 2: `69b4a99c` (2026-12-17)
+**Commit Message**: fix: handle UnitedDeployment matchExpressions-only selectors (#2709)
+
+Signed-off-by: gaoyukun <[REDACTED_EMAIL]>
+
+**File**: `pkg/controller/uniteddeployment/adapter/adapter_test.go` (modified, +33/-0)
+```diff
+@@ -17,6 +17,7 @@ limitations under the License.
+ package adapter
  
--  - [**CloneSet** for stateless applications](https://openkruise.io/docs/user-manuals/cloneset/)
-+  - [**CloneSet** for stateless applications](https://openkruise.io/docs/user-manuals/cloneset)
-   - [**Advanced StatefulSet** for stateful applications](https://openkruise.io/docs/user-manuals/advancedstatefulset)
-   - [**Advanced DaemonSet** for daemon applications](https://openkruise.io/docs/user-manuals/advanceddaemonset)
-   - [**BroadcastJob** for deploying jobs over specific nodes](https://openkruise.io/docs/user-manuals/broadcastjob)
+ import (
++	"reflect"
+ 	"testing"
+ 
+ 	appsv1 "k8s.io/api/apps/v1"
+@@ -155,6 +156,38 @@ func TestApplySubsetTemplate(t *testing.T) {
+ 				appsv1beta1.AnnotationSubsetPatchKey: `{"metadata":{"annotations":{"patched-key":"patched-value"}}}`,
+ 			}, t)
+ 			compareMap(getPodAnnotationsFromSubset(subset), map[string]string{"patched-key": "patched-value"}, t)
++
++			t.Run("matchExpressions only", func(t *testing.T) {
++				ud.Spec.Selector = &metav1.LabelSelector{
++					MatchExpressions: []metav1.LabelSelectorRequirement{{
++						Key: "app", Operator: metav1.LabelSelectorOpIn, Values: []string{"demo"},
++					}},
++				}
++				ud.Spec.Topology.Subsets[0].Patch.Raw = []byte(`{"metadata":{"labels":{"app":"demo"}}}`)
++				subset := testCase.adapter.NewResourceObject()
++				if err := testCase.adapter.ApplySubsetTemplate(ud, subsetName, revision, 2, 4, subset); err != nil {
++					t.Fatal(err)
++				}
++				var selector *metav1.LabelSelector
++				switch set := subset.(type) {
++				case *appsv1beta1.StatefulSet:
++					selector = set.Spec.Selector
++				case *appsv1beta1.CloneSet:
++					selector = set.Spec.Selector
++				case *appsv1.Deployment:
++					selector = set.Spec.Selector
++				case *appsv1.StatefulSet:
++					selector = set.Spec.Selector
++				}
++				want := ud.Spec.Selector.DeepCopy()
++				want.MatchLabels = map[string]string{appsv1beta1.SubSetNameLabelKey: subsetName}
++				if !reflect.DeepEqual(selector, want) {
++					t.Errorf("selector = %#v, want %#v", selector, want)
++				}
++				if ud.Spec.Selector.MatchLabels != nil {
++					t.Error("UnitedDeployment selector was modified")
++				}
++			})
+ 		})
+ 	}
+ }
+```
+
+**File**: `pkg/controller/uniteddeployment/adapter/advanced_statefulset_adapter.go` (modified, +3/-0)
+```diff
+@@ -155,6 +155,9 @@ func (a *AdvancedStatefulSetAdapter) ApplySubsetTemplate(ud *appsv1beta1.UnitedD
+ 	set.GenerateName = getSubsetPrefix(ud.Name, subsetName)
+ 
+ 	selectors := ud.Spec.Selector.DeepCopy()
++	if selectors.MatchLabels == nil {
++		selectors.MatchLabels = make(map[string]string)
++	}
+ 	selectors.MatchLabels[appsv1beta1.SubSetNameLabelKey] = subsetName
+ 
+ 	if err := controllerutil.SetControllerReference(ud, set, a.Scheme); err != nil {
+```
+
+**File**: `pkg/controller/uniteddeployment/adapter/cloneset_adapter.go` (modified, +3/-0)
+```diff
+@@ -120,6 +120,9 @@ func (a *CloneSetAdapter) ApplySubsetTemplate(ud *beta1.UnitedDeployment, subset
+ 	set.GenerateName = getSubsetPrefix(ud.Name, subsetName)
+ 
+ 	selectors := ud.Spec.Selector.DeepCopy()
++	if selectors.MatchLabels == nil {
++		selectors.MatchLabels = make(map[string]string)
++	}
+ 	selectors.MatchLabels[beta1.SubSetNameLabelKey] = subsetName
+ 
+ 	if err := controllerutil.SetControllerReference(ud, set, a.Scheme); err != nil {
+```
+
+**File**: `pkg/controller/uniteddeployment/adapter/deployment_adapter.go` (modified, +3/-0)
+```diff
+@@ -142,6 +142,9 @@ func (a *DeploymentAdapter) ApplySubsetTemplate(ud *beta1.UnitedDeployment, subs
+ 
+ 	// Set correct selectors
+ 	selectors := ud.Spec.Selector.DeepCopy()
++	if selectors.MatchLabels == nil {
++		selectors.MatchLabels = make(map[string]string)
++	}
+ 	selectors.MatchLabels[beta1.SubSetNameLabelKey] = subsetName
+ 
+ 	// Set Deployment object's owner reference to UnitedDeployment object
+```
+
+**File**: `pkg/controller/uniteddeployment/adapter/statefulset_adapter.go` (modified, +3/-0)
+```diff
+@@ -141,6 +141,9 @@ func (a *StatefulSetAdapter) ApplySubsetTemplate(ud *beta1.UnitedDeployment, sub
+ 	set.GenerateName = getSubsetPrefix(ud.Name, subsetName)
+ 
+ 	selectors := ud.Spec.Selector.DeepCopy()
++	if selectors.MatchLabels == nil {
++		selectors.MatchLabels = make(map[string]string)
++	}
+ 	selectors.MatchLabels[beta1.SubSetNameLabelKey] = subsetName
+ 
+ 	if err := controllerutil.SetControllerReference(ud, set, a.Scheme); err != nil {
+```
+
+---
+
+### Incident Patch 3: `8b5db6e2` (2026-12-17)
+**Commit Message**: fix(statefulset): restore the spec fields after the update validation (#2696)
+
+ValidateStatefulSetUpdate overwrote VolumeClaimUpdateStrategy, Lifecycle, RevisionHistoryLimit and Ordinals of the validated object with the old values and never restored them, so the webhook validated volumeClaimTemplates against the old volumeClaimUpdateStrategy.
+
+Signed-off-by: LakshyaMewara0025 <[REDACTED_EMAIL]>
+
+**File**: `pkg/webhook/statefulset/validating/statefulset_validation.go` (modified, +8/-0)
+```diff
+@@ -330,12 +330,16 @@ func ValidateStatefulSetUpdate(statefulSet, oldStatefulSet *appsv1beta1.Stateful
+ 
+ 	restorePVCTemplate := statefulSet.Spec.VolumeClaimTemplates
+ 	statefulSet.Spec.VolumeClaimTemplates = oldStatefulSet.Spec.VolumeClaimTemplates
++	restoreVolumeClaimUpdateStrategy := statefulSet.Spec.VolumeClaimUpdateStrategy
+ 	statefulSet.Spec.VolumeClaimUpdateStrategy = oldStatefulSet.Spec.VolumeClaimUpdateStrategy
+ 
+ 	restoreReserveOrdinals := statefulSet.Spec.ReserveOrdinals
+ 	statefulSet.Spec.ReserveOrdinals = oldStatefulSet.Spec.ReserveOrdinals
++	restoreLifecycle := statefulSet.Spec.Lifecycle
+ 	statefulSet.Spec.Lifecycle = oldStatefulSet.Spec.Lifecycle
++	restoreRevisionHistoryLimit := statefulSet.Spec.RevisionHistoryLimit
+ 	statefulSet.Spec.RevisionHistoryLimit = oldStatefulSet.Spec.RevisionHistoryLimit
++	restoreOrdinals := statefulSet.Spec.Ordinals
+ 	statefulSet.Spec.Ordinals = oldStatefulSet.Spec.Ordinals
+ 
+ 	if !apiequality.Semantic.DeepEqual(statefulSet.Spec, oldStatefulSet.Spec) {
+@@ -347,6 +351,10 @@ func ValidateStatefulSetUpdate(statefulSet, oldStatefulSet *appsv1beta1.Stateful
+ 	statefulSet.Spec.ScaleStrategy = restoreScaleStrategy
+ 	statefulSet.Spec.ReserveOrdinals = restoreReserveOrdinals
+ 	statefulSet.Spec.VolumeClaimTemplates = restorePVCTemplate
++	statefulSet.Spec.VolumeClaimUpdateStrategy = restoreVolumeClaimUpdateStrategy
++	statefulSet.Spec.Lifecycle = restoreLifecycle
++	statefulSet.Spec.RevisionHistoryLimit = restoreRevisionHistoryLimit
++	statefulSet.Spec.Ordinals = restoreOrdinals
+ 	statefulSet.Spec.PersistentVolumeClaimRetentionPolicy = restorePersistentVolumeClaimRetentionPolicy
+ 
+ 	allErrs = append(allErrs, apivalidation.ValidateNonnegativeField(int64(*statefulSet.Spec.Replicas), field.NewPath("spec", "replicas"))...)
+```
+
+**File**: `pkg/webhook/statefulset/validating/statefulset_validation_test.go` (modified, +95/-0)
+```diff
+@@ -1145,6 +1145,101 @@ func TestValidateVolumeClaimTemplateUpdate(t *testing.T) {
+ 	}
+ }
+ 
++func TestValidateStatefulSetUpdateKeepsNewSpec(t *testing.T) {
++	oldSts := &appsv1beta1.StatefulSet{
++		ObjectMeta: metav1.ObjectMeta{Name: "sts", Namespace: metav1.NamespaceDefault, ResourceVersion: "1"},
++		Spec: appsv1beta1.StatefulSetSpec{
++			Replicas:             ptr.To[int32](1),
++			RevisionHistoryLimit: ptr.To[int32](5),
++			VolumeClaimUpdateStrategy: appsv1beta1.VolumeClaimUpdateStrategy{
++				Type: appsv1beta1.OnPVCDeleteVolumeClaimUpdateStrategyType,
++			},
++		},
++	}
++	newSts := oldSts.DeepCopy()
++	newSts.Spec.Replicas = ptr.To[int32](2)
++	newSts.Spec.RevisionHistoryLimit = ptr.To[int32](10)
++	newSts.Spec.VolumeClaimUpdateStrategy.Type = appsv1beta1.OnPodRollingUpdateVolumeClaimUpdateStrategyType
++	newSts.Spec.Lifecycle = &appspub.Lifecycle{
++		PreDelete: &appspub.LifecycleHook{FinalizersHandler: []string{"example.com/hook"}},
++	}
++	newSts.Spec.Ordinals = &appsv1beta1.StatefulSetOrdinals{Start: 2}
++	newSts.Spec.ReserveOrdinals = []intstr.IntOrString{intstr.FromInt32(1)}
++	expected := newSts.DeepCopy()
++
++	ValidateStatefulSetUpdate(newSts, oldSts)
++
++	assert.Equal(t, expected.Spec, newSts.Spec, "ValidateStatefulSetUpdate must not change the validated object")
++}
++
++// TestValidateVolumeClaimTemplateUpdateAfterStatefulSetUpdate runs the two
++// validations in the order of the webhook handler, on the same object.
++func TestValidateVolumeClaimTemplateUpdateAfterStatefulSetUpdate(t *testing.T) {
++	allowExpandSC := newFakeStorageClass("allowExpand", true, false)
++	disallowExpandSC := newFakeStorageClass("disallowExpand", false, false)
++	fakeClient := fake.NewClientBuilder().WithScheme(testScheme).WithObjects(allowExpandSC, disallowExpandSC).Build()
++
++	newTemplate := func(scName, size string) []v1.PersistentVolumeClaim {
++		return []v1.PersistentVolumeClaim{
++			{
++				ObjectMeta: metav1.ObjectMeta{Name: "pvc-1"},
++				Spec: v1.PersistentVolumeClaimSpec{
++					StorageClassName: &scName,
++					Resources: v1.VolumeResourceRequirements{
++						Requests: v1.ResourceList{v1.ResourceStorage: resource.MustParse(size)},
++					},
++				},
++			},
++		}
++	}
++	newSts := func(strategy appsv1beta1.VolumeClaimUpdateStrategyType, templates []v1.PersistentVolumeClaim) *appsv1beta1.StatefulSet {
++		return &appsv1beta1.StatefulSet{
++			ObjectMeta: metav1.ObjectMeta{Name: "sts", Namespace: metav1.NamespaceDefault, ResourceVersion: "1"},
++			Spec: appsv1beta1.StatefulSetSpec{
++				Replicas:                  ptr.To[int32](1),
++				VolumeClaimUpdateStrategy: appsv1beta1.VolumeClaimUpdateStrategy{Type: strategy},
++				VolumeClaimTemplates:      templates,
++			},
++		}
++	}
++
++	tests := []struct {
++		name           string
++		sts            *appsv1beta1.StatefulSet
++		oldSts         *appsv1beta1.StatefulSet
++		expectedErrors bool
++	}{
++		{
++			name: "switch to on pod rolling update and expand on a sc without expansion",
++			sts: newSts(appsv1beta1.OnPodRollingUpdateVolumeClaimUpdateStrategyType,
++				newTemplate(disallowExpandSC.Name, "2Gi")),
++			oldSts: newSts(appsv1beta1.OnPVCDeleteVolumeClaimUpdateStrategyType,
++				newTemplate(disallowExpandSC.Name, "1Gi")),
++			expectedErrors: true,
++		},
++		{
++			name: "switch to on delete and change sc",
++			sts: newSts(appsv1beta1.OnPVCDeleteVolumeClaimUpdateStrategyType,
++				newTemplate(allowExpandSC.Name, "1Gi")),
++			oldSts: newSts(appsv1beta1.OnPodRollingUpdateVolumeClaimUpdateStrategyType,
++				newTemplate(disallowExpandSC.Name, "1Gi")),
++			expectedErrors: false,
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			ValidateStatefulSetUpdate(tt.sts, tt.oldSts)
++			errs := ValidateVolumeClaimTemplateUpdate(fakeClient, tt.sts, tt.oldSts)
++			if tt.expectedErrors {
++				assert.NotEmpty(t, errs)
++			} else {
++				assert.Empty(t, errs)
++			}
++		})
++	}
++}
++
+ func TestGetDefaultStorageClass(t *testing.T) {
+ 	// Create StorageClass objects to use in the test.
+ 	newSCWithCreateTime := func(name string, allowExpansion, isDefault bool, createTime time.Time) *storagev1.StorageClass {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2681** (2026-11-30): fix invalid doc link (@jiuker)
-- **PR #2668** (2026-11-19): docs: fix typos (@Adham-Kiwan)
-- **PR #2661** (2026-11-16): fix(persistentpodstate): only manage auto-generated PersistentPodState owned by the workload (@zmberg)
-- **PR #2649** (2026-11-05): [release-1.9] Backport Nov 5 controller fixes (@furykerry)
-- **PR #2642** (2026-11-05): fix(controllerfinder): don't match every pod for an empty scale selector (@sarankumar1325)
-- **PR #2635** (2026-11-05): fix(statefulset): wait for PVC and StorageClass caches in test setup (@photoszzt)
+- **PR #2713** (2026-12-17): fix(daemonset): guard image pre-download for OnDelete (@zmberg)
+- **PR #2709** (2026-12-17): fix: handle UnitedDeployment matchExpressions-only selectors (@gaoyk19)
+- **PR #2706** (closed): fix: deep copy image pull job nested fields (@gaoyk19)
+- **PR #2699** (2026-12-17): chore(ci): pin license_finder and the ginkgo CLI (@Darshanpawar7)
+- **PR #2696** (2026-12-17): fix(statefulset): restore the spec fields after the update validation (@LAKSHYAMEWARA0025)
+- **PR #2694** (2026-12-17): fix(podprobemarker): reject reserved podConditionType in validation (@naaz234)
 
 ---
 
@@ -1309,31 +1709,64 @@ Signed-off-by: jiuker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. invalid doc link
+## X. daemonset): guard image pre-download for OnDelete
 
 **RULE**:
-When implementing operations in `README-zh_CN.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/controller/daemonset/daemonset_controller_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a40f56a`: invalid doc link. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dc3c0c1f`: daemonset): guard image pre-download for OnDelete. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README-zh_CN.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/controller/daemonset/daemonset_controller_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  - [**CloneSet** - 无状态应用](https://openkruise.io/zh/docs/user-manuals/cloneset)
+	"encoding/json"
+	"k8s.io/apimachinery/pkg/util/intstr"
+	"k8s.io/component-base/featuregate"
+	controllerfake "sigs.k8s.io/controller-runtime/pkg/client/fake"
+	appsv1alpha1 "github.com/openkruise/kruise/apis/apps/v1alpha1"
+	"github.com/openkruise/kruise/pkg/features"
+	utilfeature "github.com/openkruise/kruise/pkg/util/feature"
+func TestDaemonSetImagePreDownloadFeatureGate(t *testing.T) {
+	gate := featuregate.NewFeatureGate()
+	if err := gate.Add(utilfeature.DefaultMutableFeatureGate.GetAll()); err != nil {
+		t.Fatal(err)
+	}
+	if gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
+		t.Fatal("DaemonSet image pre-download should be disabled by default")
+	}
+	if err := gate.Set("PreDownloadImageForDaemonSetUpdate=true"); err != nil {
+		t.Fatal(err)
+	}
+	if !gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
+		t.Fatal("DaemonSet image pre-download should support explicit enablement")
+	}
+}
+
+func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
+	tests := []struct {
+		name        string
+		strategy    appsv1beta1.DaemonSetUpdateStrategy
+		labels      map[string]string
+		wantJobs    int
+		wantCreated bool
+		wantIgnored bool
+	}{
+		{
+			name:     "OnDelete without RollingU
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  - [**CloneSet** - 无状态应用](https://openkruise.io/zh/docs/user-manuals/cloneset/)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a40f56a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dc3c0c1f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

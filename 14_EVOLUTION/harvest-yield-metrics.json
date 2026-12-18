@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T00:50:31.005Z",
-  "total_cycles_completed": 18714,
-  "total_learnings_persisted": 18714,
-  "total_rules_promoted": 15909,
+  "last_updated": "2026-12-18T01:07:35.802Z",
+  "total_cycles_completed": 18719,
+  "total_learnings_persisted": 18719,
+  "total_rules_promoted": 15912,
   "history": [
-    {
-      "timestamp": "2026-12-17T08:04:51.159Z",
-      "repository": "higurashi-ai/Haru-4B",
-      "learningId": "learn-huggingface-higurashi-ai-haru-4b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T08:06:39.961Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T08:33:09.529Z",
-      "repository": "ConceptCountry/qwen-concept-27b",
-      "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T08:34:02.857Z",
-      "repository": "komi-store/komi-store",
-      "learningId": "learn-github-komi-store-komi-store",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T08:46:47.038Z",
-      "repository": "Abiray/MiniMax-H3-Image-GGUF",
-      "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T08:47:03.489Z",
       "repository": "DNSControl/dnscontrol",
@@ -1403,6 +1368,41 @@
       "repository": "volcengine/OpenViking",
       "learningId": "learn-github-volcengine-openviking",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:07:18.777Z",
+      "repository": "ai-sage/GigaChat4-708B-A41B",
+      "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:07:22.696Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:07:30.783Z",
+      "repository": "openkruise/kruise",
+      "learningId": "learn-github-openkruise-kruise",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:07:34.412Z",
+      "repository": "apache/pinot",
+      "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:07:35.802Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -19896,3 +19896,8 @@
 | `CYCLE-20261218-UET2` | `2026-12-18T00:50:15.542Z` | `inclusionAI/Ming-Image-0.2-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.2-design-learnings.md` | Yes (`f75fb62c...`) |
 | `CYCLE-20261218-UNNJ` | `2026-12-18T00:50:27.007Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14701` | Yes (`e351e1ca...`) |
 | `CYCLE-20261218-UQQ9` | `2026-12-18T00:50:30.993Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14702` | Yes (`036dcf71...`) |
+| `CYCLE-20261218-GCBU` | `2026-12-18T01:07:18.762Z` | `ai-sage/GigaChat4-708B-A41B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md` | Yes (`06b8e953...`) |
+| `CYCLE-20261218-GFCP` | `2026-12-18T01:07:22.681Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14606` | Yes (`986805fb...`) |
+| `CYCLE-20261218-GLLD` | `2026-12-18T01:07:30.769Z` | `openkruise/kruise` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14703` | Yes (`64c16713...`) |
+| `CYCLE-20261218-GOE6` | `2026-12-18T01:07:34.398Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14704` | Yes (`b193d659...`) |
+| `CYCLE-20261218-GPCQ` | `2026-12-18T01:07:35.643Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`3788d1d2...`) |

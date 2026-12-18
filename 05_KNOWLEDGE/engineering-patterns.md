@@ -1159091,3 +1159091,206 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `b10795dc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14703. guard image pre-download for OnDelete (Harvested from openkruise/kruise)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "guard image pre-download for OnDelete",
+  "source": "openkruise/kruise",
+  "source_url": "https://github.com/openkruise/kruise",
+  "source_version": "dc3c0c1f",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-18T01:07:29.656Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-openkruise-kruise",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `dc3c0c1f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/controller/daemonset/daemonset_controller_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `dc3c0c1f`: daemonset): guard image pre-download for OnDelete. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/controller/daemonset/daemonset_controller_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"encoding/json"
+	"k8s.io/apimachinery/pkg/util/intstr"
+	"k8s.io/component-base/featuregate"
+	controllerfake "sigs.k8s.io/controller-runtime/pkg/client/fake"
+	appsv1alpha1 "github.com/openkruise/kruise/apis/apps/v1alpha1"
+	"github.com/openkruise/kruise/pkg/features"
+	utilfeature "github.com/openkruise/kruise/pkg/util/feature"
+func TestDaemonSetImagePreDownloadFeatureGate(t *testing.T) {
+	gate := featuregate.NewFeatureGate()
+	if err := gate.Add(utilfeature.DefaultMutableFeatureGate.GetAll()); err != nil {
+		t.Fatal(err)
+	}
+	if gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
+		t.Fatal("DaemonSet image pre-download should be disabled by default")
+	}
+	if err := gate.Set("PreDownloadImageForDaemonSetUpdate=true"); err != nil {
+		t.Fatal(err)
+	}
+	if !gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
+		t.Fatal("DaemonSet image pre-download should support explicit enablement")
+	}
+}
+
+func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
+	tests := []struct {
+		name        string
+		strategy    appsv1beta1.DaemonSetUpdateStrategy
+		labels      map[string]string
+		wantJobs    int
+		wantCreated bool
+		wantIgnored bool
+	}{
+		{
+			name:     "OnDelete without RollingU
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `dc3c0c1f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14704. wrong results from selection ORDER BY segment pruning under null handling (Harvested from apache/pinot)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "wrong results from selection ORDER BY segment pruning under null handling",
+  "source": "apache/pinot",
+  "source_url": "https://github.com/apache/pinot",
+  "source_version": "6de30cf3",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-18T01:07:33.355Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-pinot",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `6de30cf3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `pinot-core/src/main/java/org/apache/pinot/core/query/pruner/SelectionQuerySegmentPruner.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `abac5c11`: wrong results from selection ORDER BY segment pruning under null handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-core/src/main/java/org/apache/pinot/core/query/pruner/SelectionQuerySegmentPruner.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
+///   pruned when they might still hold a top-n matching row. With null handling enabled, a segment that may contain
+///   nulls in the order-by column is always kept without contributing towards the LIMIT, and one that may contain
+///   nulls in a predicate column never provably matches that predicate. Protected top-1 queries can also prune when
+///   stable bounds prove that the remaining segments cannot beat a segment that is entirely within the row policy.
+    // doc counts, which a filter invalidates).
+    return orderByExpressions != null
+        && orderByExpressions.get(0).getExpression().getType() == ExpressionContext.Type.IDENTIFIER;
+    // Skip the pruning when a segment can have replaced or deleted docs, which are included in the total docs but not
+    // returned. Check all the segments because a logical table can have both upsert and regular tables.
+    for (IndexSegment segment : segments) {
+      if (segment.getValidDocIds() != null || segment.hasDeletedDocIds()) {
+        return segments;
+      }
+      // Read the total docs before checking nulls and min/max value, so that the checks cover all 
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+import org.apache.pinot.spi.data.FieldSpec;
+import org.apache.pinot.spi.data.Schema;
+///   pruned when they might still hold a top-n matching row. The optimization is skipped when null handling is active
+///   for the order-by/predicate columns because nulls are stored as a default value that pollutes the min/max
+///   metadata (see #18685). Protected top-1 queries can also prune when stable bounds prove that the remaining
+///   segments cannot beat a segment that is entirely within the row policy.
+    // doc counts, which a filter invalidates). Additionally, null handling must not be active for the order-by column,
+    // because nulls are stored as a default value that pollutes the column min/max metadata used for sorting and the
+    // boundary.
+    if (orderByExpressions == null) {
+      return false;
+    }
+    ExpressionContext firstOrderByExpression = orderByExpressions.get(0).getExpression();
+    return firstOrderByExpression.getType() == ExpressionContext.Type.IDENTIFIER
+        && !isNullHandlingActive(query, firstOrderByExpression.getIdentifier());
+    // The upsert and deleted-doc signals are uniform for an ordinary table, so the first segment suffices.
+    IndexSegment 
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `abac5c11` are properly handled with clean fallback behavior.

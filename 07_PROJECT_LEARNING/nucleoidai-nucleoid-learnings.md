@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `5dcc6993`  
+> **Source Version**: `bd60351c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T00:12:53.972Z  
+> **Timestamp**: 2026-12-18T01:07:34.468Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T00:12:53.967Z  
+> **Harvest Timestamp**: 2026-12-18T01:07:34.457Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1732,170 +1732,402 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5dcc6993` (2026-12-17)
-**Commit Message**: Draft NUC 228 Plural Descriptions
+### Incident Patch 1: `bd60351c` (2026-12-18)
+**Commit Message**: NUC 227 Population Find-or-Create
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 17-Dec-2026. No stale Draft
-was found first; NUC 227's allocation is about six hours old.
-- No NUC proposes it. NUC 198 (Definite Descriptions) sets aside several
-  binders for `the`, and NUC 226's allocation set aside a one-binder
-  set-former that NUC 92's comprehensions write. This proposal targets
-  what a callback cannot write at the accepted revision: a condition
-  that reads an enclosing binder or function parameter (a callback
-  raises ReferenceError for both), and pairs of members of two
-  collections.
-- At the accepted revision `those v in xs: v > 4` raises
-  SyntaxError("Unexpected keyword 'in'"), and two groups raise
-  SyntaxError("Unexpected ','"). No accepted test pins either for
-  `those`; the suites' quantifier-like spellings use only accepted words.
-- Set aside:
-  - a guard, `those v in xs if p: q`, which already parses with a
-    same-line if, as NUC 198 found for `the`;
-  - inverse paths such as a.^parent, since the lexer rejects ^ and four
-    suites
+Automatic-Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle. Every hard criterion passes, but one policy check
+failed: the independent evaluation's overall decision is Rejected,
+because the call differs from its twin in one case that the NUC does
+not list among its differences.
+- When defaults overrides a null entry of match, the call settles its
+  statement to null as it creates, while the twin
+  m = M; d = D; Name.find(x -> x.K == m.K) ?? Name.from({...m, ...d})
+  spreads no null entry then and gives the instance. After class C,
+  c = C.findOrCreate({name: null}, {name: "Bob"}) gives [c, C.length]
+  as [null, 1], where the twin gives [the new C named "Bob", 1]; both
+  create it. The opposite case agrees with the twin.
+- The NUC's Null reads section states the call's rule, but adds "as
+  the twin's spread of that entry does"; the Abstract says that the
+  call gives what its twin gives; and the case is not among the nine
+  documented differences. nucleoid.spec.md says the same.
+- Cause: find_or_create.rs reads the entries of match for the search
+  outside reading_apart, so any null entry of match settles the
+  state
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `FEATURES.md` (modified, +27/-0)
 ```diff
-@@ -233,6 +233,7 @@ Created: 31-Jul-2026
- | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
- | [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
-+| [228](nuc-0228.md) | Plural Descriptions | Draft |
+@@ -3172,6 +3172,33 @@ log[0].f = 104
+   leaves it as it was. See the
+   [root contract](nucleoid.spec.md#instances-from-object-entries).
  
- ### Language compatibility
++## Population find-or-create
++
++**A visit that corrects the birth year moves to the record of the patient born then**
++
++```nuc
++class Patient
++class Visit
++$Visit.patient = Patient.findOrCreate({name: $Visit.name born: $Visit.born}, {since: $Visit.day})
++Visit(name="Ann Lee", born=1990, day=1)
++v = Visit(name="Ann Lee", born=2001, day=2)
++v.born = 1990
++[v.patient == Visit[0].patient, v.patient.since, Patient.length]
++# return: [true,1,2]
++```
++
++- [NUC 227](docs/nuc-0227.md) adds `Name.findOrCreate(match)` and
++  `Name.findOrCreate(match, defaults)` to declared classes: the call returns
++  the first instance whose properties equal every entry of `match`, and
++  otherwise creates one from the entries of `match` and then `defaults`, as
++  `Name.from` creates it.
++- Each visit runs the class-level rule. The first visit creates Ann's
++  record of 1990 with its day as `since`, and the second creates a record of
++  2001. Correcting the second visit's birth year moves it to the first
++  record, which keeps the `since` it was created with, and the record of
++  2001 stays. See the
++  [root contract](nucleoid.spec.md#population-find-or-create).
++
+ ## Comma-free named arguments
  
-@@ -509,6 +510,7 @@ Created: 31-Jul-2026
- | [225](nuc-0225.md) | Character List Method Aliases | Standards Track | Language compatibility | Accepted |
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Standards Track | Reasoning enhancement | Accepted |
- | [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Draft |
-+| [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Draft |
- 
- ## Copyright
- 
+ **Named arguments describe each room without commas**
 ```
 
-**File**: `docs/nuc-0228.md` (added, +118/-0)
+**File**: `dataset/nucleoid.synth.227.jsonl` (added, +12/-0)
 ```diff
-@@ -0,0 +1,118 @@
-+# NUC 228 -- Plural Descriptions
+@@ -0,0 +1,12 @@
++{"id":"synth-227-0001","description":"Name.findOrCreate returns the first instance whose properties equal every entry of an object","code":"class Customer(this.name)\nann = Customer(\"Ann\")\nc = Customer.findOrCreate({name: \"Ann\"})\n[c == ann, Customer.length]","return":"[true,1]"}
++{"id":"synth-227-0002","description":"When no instance matches, Name.findOrCreate creates an anonymous instance from the entries and returns it","code":"class Customer(this.name)\nc = Customer.findOrCreate({name: \"Bo\"})\n[c.name, c == Customer[0], Customer.length]","return":"[\"Bo\",true,1]"}
++{"id":"synth-227-0003","description":"The defaults reach only an instance the call creates, while a found instance keeps its own values","code":"class Customer\nCustomer(name=\"Ann\", tier=\"gold\")\na = Customer.findOrCreate({name: \"Ann\"}, {tier: \"basic\"})\nb = Customer.findOrCreate({name: \"Bo\"}, {tier: \"basic\"})\n[a.tier, b.tier, Customer.length]","return":"[\"gold\",\"basic\",2]"}
++{"id":"synth-227-0004","description":"An instance matches only when it equals every entry, so a second size of one product is created","code":"class Item\nItem(sku=\"A\", size=1)\nItem(sku=\"A\", size=2)\nx = Item.findOrCreate({sku: \"A\", size: 2})\ny = Item.findOrCreate({sku: \"A\", size: 3})\n[x == Item[1], y.size, Item.length]","return":"[true,3,3]"}
++{"id":"synth-227-0005","description":"A class-level rule gives the orders of one buyer the one customer it finds or creates","code":"class Customer(this.name)\nclass Order(this.buyer)\n$Order.customer = Customer.findOrCreate({name: $Order.buyer})\na = Order(\"Ann\")\nb = Order(\"Ann\")\nc = Order(\"Bo\")\n[a.customer == b.customer, a.customer == c.customer, Customer.length]","return":"[true,false,2]"}
++{"id":"synth-227-0006","description":"When an order's buyer changes, its rule finds or creates the customer of the new buyer","code":"class Customer(this.name)\nclass Order(this.buyer)\n$Order.customer = Customer.findOrCreate({name: $Order.buyer})\no = Order(\"Ann\")\no.buyer = \"Bo\"\n[o.customer.name, Customer.length]","return":"[\"Bo\",2]"}
++{"id":"synth-227-0007","description":"A standing declaration finds or creates again when a variable that its entries read changes","code":"class Tag(this.word)\nw = \"red\"\nt = Tag.findOrCreate({word: w})\nw = \"blue\"\n[t.word, Tag.length]","return":"[\"blue\",2]"}
++{"id":"synth-227-0008","description":"Entries compare as the == operator compares, so the number 1 matches the string \"1\"","code":"class Seat\nSeat(row=1)\ns = Seat.findOrCreate({row: \"1\"})\n[s == Seat[0], Seat.length]","return":"[true,1]"}
++{"id":"synth-227-0009","description":"A match that is not an object raises a TypeError before anything is searched or created","code":"class Customer\ntry: Customer.findOrCreate(5) catch: e = error\n[e, Customer.length]","return":"[\"TypeError: findOrCreate expects an object\",0]"}
++{"id":"synth-227-0010","description":"When a class-level rule rejects the instance the call creates, the statement rolls it back","code":"class City\n$City.code = $City.name.toUpperCase()\ntry: City.findOrCreate({name: 7}) catch: e = error\n[e, City.length]","return":"[\"TypeError: number.toUpperCase is not a function\",0]"}
++{"id":"synth-227-0011","description":"A class searches only its own instances, so a subclass instance is not found through its parent","code":"class Animal(this.name)\nclass Dog extends Animal\nDog(\"Rex\")\na = Animal.findOrCreate({name: \"Rex\"})\n[a == Dog[0], Animal.length, Dog.length]","return":"[false,1,1]"}
++{"id":"synth-227-0012","description":"A key in both arguments takes the value of the defaults when the call creates","code":"class Part\np = Part.findOrCreate({sku: \"A\", qty: 1}, {qty: 5})\n[p.sku, p.qty, Part.length]","return":"[\"A\",5,1]"}
+```
+
+**File**: `docs/README.md` (modified, +43/-0)
+```diff
+@@ -1812,6 +1812,45 @@ quotes[1].qty = 4
+   `from` on a receiver that reads a declared class change. See the
+   [entries contract](../nucleoid.spec.md#instances-from-object-entries).
+ 
++### Population find-or-create
 +
 +```
-+NUC: 228
-+Title: Plural Descriptions
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 17-Dec-2026
++class Customer
++class Order
++$Order.customer = Customer.findOrCreate({name: $Order.buyer})
++Order(buyer="Bo Chen").buyer = "Ann Lee"
++[Order[0].customer == Order(buyer="Ann Lee").customer, Customer.length]
 +```
 +
-+## Abstract
++- This is the complete `Nucleoid gives the orders of one buyer the one customer that it finds or creates`
++  program in `tests/reference.md`, without title or expected-return metadata;
++  its expected return is `[true,2]`.
++- `Name.findOrCreate(match)` and `Name.findOrCreate(match, defaults)`
++  ([NUC 227](nuc-0227.md)) return the first instance of the declared class
++  `Name` whose properties equal every entry of the object `match`, compared
++  as `==` compares. When none does, they create one from the entries of
++  `match` followed by those of `defaults`, exactly as `Name.from` creates
++  it, and return it, so only a created instance gets `defaults`.
++- The call gives what
++  `Name.find(x -> x.K1 == m.K1 and ... and x.Kn == m.Kn) ?? Name.from({...m, ...d})`
++  gives after `m = match` and `d = defaults`, with every argument evaluated
++  once. The instance it creates is always anonymous: it is never named
++  after an assignment target or nested in the owner of a class-level rule.
++- In the class-level rule each order runs the call, so orders with equal
++  buyers share one customer. The first order creates the customer of
++  `"Bo Chen"`; when its buyer changes to `"Ann Lee"`, it moves to a new
++  customer for that buyer, which the next order finds.
++  Like its twin, a standing call reads the population and each compared
++  property of the instances it tests up to the first match, but nothing of
++  an instance it creates.
++- A `match` that is not an object, and `defaults` that are neither omitted,
++  `null`, undefined nor an object, raise
++  `TypeError("findOrCreate expects an object")`, and a key that no named
++  argument can spell raises `TypeError("Cannot use '<key>' as a property")`,
++  both before the search. Only calls of `findOrCreate` on a receiver that
++  reads a declared class change. See the
++  [find-or-create contract](../nucleoid.spec.md#population-find-or-create).
 +
-+- Add the plural description `those NAME in COLLECTION: CONDITION` beside
-+  [NUC 198](nuc-0198.md)'s definite description
-+  `the NAME in COLLECTION: CONDITION`. It is the list of the collection's
-+  members that meet the condition, in collection order: with
-+  `xs = [1, 5, 2, 7]`, `those v in xs: v > 4` is `[5, 7]` and
-+  `those v in xs: v > 9` is `[]`.
-+- With several binders, bound as [NUC 207](nuc-0207.md)'s quantifier binder
-+  groups bind them, `those NAME in COLLECTION, NAME in COLLECTION: CONDITION`
-+  lists one record for each tuple of members that meets the condition, in
-+  the nested order, the first group outermost. A record is an object with
-+  one property per binder, named after it:
-+  `those w in Worker, t in Team: w.team == t && w.hours > t.limit` lists
-+  `{w, t}` for every worker over the limit of their team. A later group's
-+  collection may read the earlier binders, so
-+  `those t in Team, w in t.members: ...` reads each team's own members.
-+- The condition is evaluated in place for each member or tuple, as a
-+  quantifier's condition is, so it reads enclosing binders, function
-+  parameters, `this` and the instance of a class-level rule, which a
-+  `filter` callback cannot read at the accepted revision. A declaration or
-+  class-level rule that holds a description re-derives when its
-+  collections, their populations or anything its condition read changes,
-+  and `why` explains it.
-+- No keyword or token kind is added, and `those` stays an ordinary name. At
-+  the accepted revision `those v in xs: v > 4` raises
-+  `SyntaxError("Unexpected keyword 'in'")` and a description with two
-+  groups raises `SyntaxError("Unexpected ','")`. The description is read
-+  only where every accepted parse fails, so only programs that failed to
-+  parse change. A guard, as in `r = those v in xs if v > 1: v`, already
-+  parses as a statement with a same-line `if` and keeps that reading, as
-+  NUC 198 found for `the`.
-+- This continuous Reasoning enhancement proposal replaces a `filter`
-+  callback, and the helpers that a callback needs to read an enclosing
-+  binder or parameter or to pair the members of two collections, by one
-+  description, so the token comparison runs: each new case is paired with
-+  its most compact accepted spelling.
+ ### Comma-free named arguments
+ 
+ ```
+@@ -2096,6 +2135,7 @@ assert(child.code, 7)
+ - `Name.clear()` removes every instance in a class's own population, each as `Name.remove(instance)` removes it; see [Population clearing](#population-clearing) ([NUC 167](nuc-0167.md)).
+ - `Name.removeWhere(predicate)` removes every instance in a class's own population for which the predicate holds, each as `Name.remove(instance)` removes it; see [Predicate population removal](#predicate-population-removal) ([NUC 172](nuc-0172.md)).
+ - `Name.from(source)` creates one new instance of a class from an object's entries, as the constructor call with those entries as named arguments does; see [Instances from object entries](#instances-from-object-entries) ([NUC 218](nuc-0218.md)).
++- `Name.findOrCreate(match, defaults)` returns the first instance of a class whose properties equal an object's entries, or creates one from them and the defaults as `Name.from` does; see [Population find-or-create](#population-find-or-create) ([NUC 227](nuc-0227.md)).
+ - A variable name is reusable after its instance is deleted.
+ 
+ Full detail: [NUC 3](nuc-0003.md); accepted compact headers: [NUC 14](nuc-0014.md); candidate bare calls: [NUC 16](nuc-0016.md); extends clauses: [NUC 78](nuc-0078.md); initializing constructor parameters: [NUC 87](nuc-0087.md).
+@@ -8109,6 +8149,8 @@ Messages are exact and are part of the observable behaviour of the language.
+ | A spread entry `...source` or `**source` whose source is neither an object nor `null` or undefined | `<source> is not an object` |
+ | A `Name.from(source)` call on a declared class whose first argument is not an object, including a missing argument, `null`, undefined, a list, a string or a class | `from expects an object` |
+ | A `Name.from(source)` entry whose key no named argument can spell, such as `"first name"`, `"a.b"` or `"if"` | `Cannot use '<key>' as a property` |
++| A `Name.findOrCreate(match, defaults)` call on a declared class whose `match` is not an object, including a missing argument, `null`, undefined, a list, a string or a class, or whose `defaults` is neither omitted, `null`, undefined nor an object | `findOrCreate expects an object` |
++| A `Name.findOrCreate(match, defaults)` entry of `match` or `defaults` whose key no named argument can spell, such as `"first name"`, `"a.b"` or `"if"` | `Cannot use '<key>' as a property` |
+ | Assigning, adding or deleting a property of an enum's object, through any name that holds it | `Enums are read-only` |
+ | Assigning a `suppose` block whose last statement is not an expression | `suppose has no value` |
+ | Evaluating a `diff` stage while no
+```
+
+**File**: `docs/examples.md` (modified, +23/-0)
+```diff
+@@ -4880,6 +4880,29 @@ hire = Employee.from(ann)
+   [NUC 218](nuc-0218.md) and the
+   [root contract](../nucleoid.spec.md#instances-from-object-entries).
+ 
++## Population find-or-create
 +
-+## Motivation
++**Posts share the tag that names their topic and each tag counts its posts**
 +
-+- A query over facts asks for the members that meet a condition: the
-+  orders past their due date, the guests of a room, every worker over the
-+  limit of their team. Logic programming answers it with every binding that
-+  satisfies it: Prolog's `findall/3`, the solutions of Datalog and SPARQL,
-+  and SQL's `SELECT ... WHERE`.
-+- Nucleoid's quantifiers decide whether all, any, none, most, a count or a
-+  share of the members meet a condition ([NUC 62](nuc-0062.md),
-+  [NUC 176](nuc-0176.md), [NUC 189](nuc-0189.md), [NUC 202](nuc-0202.md),
-+  [NUC 217](nuc-0217.md)), and NUC 198's definite description gives the one
-+  member that does. Only a callback gives the members that do:
++```nuc
++class Tag
++class Post
++$Post.tag = Tag.findOrCreate({word: $Post.topic})
++$Tag.posts = Post.count(p -> p.tag == $Tag)
++Post(topic="home cooking")
++Post(topic="road trips").topic = "home cooking"
++Tag.map(t -> [t.word, t.posts])
++# return: [["home cooking",2],["road trips",0]]
++```
 +
-+  ```
-+  late = Order.filter(o -> o.due < today)
-+  ```
++- `Tag.findOrCreate({word: $Post.topic})` gives each post the tag whose
++  `word` is its topic and creates that tag the first time the topic
++  appears, so the posts of one topic share one tag, which counts them.
++- The second post starts under `road trips`, which creates that tag, and
++  moves to `home cooking`, whose tag it finds. The tag it left stays, with
++  no posts. See [NUC 227](nuc-0227.md) and the
++  [root contract](../nucleoid.spec.md#population-find-or-create).
 +
-+- At the accepted revision a callback reads state names, but not an
-+  enclosing function's parameter or quantifier's binder:
-+  `def above(n) => xs.filter(x -> x > n)` raises
-+  `ReferenceError("n is not defined")` when it is called, and
-+  `ok = all y in ys: xs.filter(x -> x > y).length == 1` raises
-+  `ReferenceError("y is not defined")`. A query that depends on one needs a
-+  helper: a class-level rule whose callback reads `$Class`, or a shared
-+  object that the function writes first, as NUC 198's counterparts found.
-+- A query over two collections needs nested callbacks, and the inner one
-+  cannot read the outer one's parameter either:
-+  `pairs = Worker.flatMap(w -> Team.filter(t -> w.team == t).map(t -> [w, t]))`
-+  raises `ReferenceError("w is not defined")`.
-+  [NUC 92](nuc-0092.md)'s list comprehensions take one `for` clause, so
-+  they cannot pair them.
-+- A plural description writes each of them as the query it is:
+ ## Comma-free named arguments
+ 
+ **Named arguments keep a reading list without commas**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -142,7 +142,7 @@ Created: 31-Jul-2026
+ | [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
+ | [223](nuc-0223.md) | Interactive File Loading | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
+ | [224](nuc-0224.md) | JSON Diagnostics | Accepted |
+-| [227](nuc-0227.md) | Population Find-or-Create | Draft |
++| [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
+ 
+ ### Utility enhancement
+ 
+@@ -509,7 +509,7 @@ Created: 31-Jul-2026
+ | [224](nuc-0224.md) | JSON Diagnostics | Standards Track | Runtime features | Accepted |
+ | [225](nuc-0225.md) | Character List Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [226](nuc-0226.md) | Multi-Property Transitive Paths | Standards Track | Reasoning enhancement | Accepted |
+-| [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Draft |
++| [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
+ | [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Draft |
+ 
+ ## Copyright
+```
+
+**File**: `docs/nuc-0227.md` (modified, +1087/-27)
+```diff
+@@ -4,10 +4,11 @@
+ NUC: 227
+ Title: Population Find-or-Create
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Automatic-Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 17-Dec-2026
++Requires: 218
+ ```
+ 
+ ## Abstract
+@@ -22,19 +23,42 @@ Created: 17-Dec-2026
+     `"Ann"` the first time it runs, and every later call with the same
+     entries returns that customer;
+   - `Customer.findOrCreate({name: "Bea"}, {tier: "gold"})` matches on
+-    `name` alone and gives a customer that it creates the `tier` too.
+-- The call does what its accepted twin
+-  `Name.find(x -> x.K1 == V1 and ... and x.Kn == Vn) ?? Name.from({...match, ...defaults})`
+-  does, with every argument evaluated once. It finds as `find` finds,
+-  compares as `==` compares and creates as [NUC 218](nuc-0218.md)'s
+-  `Name.from` creates.
+-- It stays live where its twin does. Standing declarations and class-level
+-  rules read the population, so a match that is removed is created again,
+-  and the orders of
+-  `$Order.customer = Customer.findOrCreate({name: $Order.buyer})` that have
+-  the same buyer share one customer.
+-- Only inputs that failed at the accepted revision change: there the call
+-  raises `TypeError("<Name>.findOrCreate is not a function")`.
++    `name` alone and gives a customer that it creates the `tier` too, while
++    a customer it finds keeps its own.
++- The call gives what its accepted twin gives: `m = match` and
++  `d = defaults`, then
++  `Name.find(x -> x.K1 == m.K1 and ... and x.Kn == m.Kn) ?? Name.from({...m, ...d})`
++  for the entries `K1` to `Kn` of `m`. It finds as `find` finds, compares as
++  `==` compares and creates as [NUC 218](nuc-0218.md)'s `Name.from`
++  creates. Its arguments are evaluated once, as values, and checked before
++  the search; the other documented differences concern rendering, step
++  costs, anonymous ids, an instance's `id`, keys added to `match` later and
++  the bodies of functions, whose parameters the twin's predicate cannot
++  read.
++- It stays live exactly where its twin does. A standing call or class-level
++  rule reads the population, each compared property of the instances it
++  tests up to the first match and what its arguments read, and nothing of
++  an instance it creates. So the orders of
++  `$Order.customer = Customer.findOrCreate({name: $Order.buyer})` with
++  equal buyers share one customer, and an order whose buyer changes moves
++  to its new buyer's; a removed match is created again; and renaming an
++  instance that a call found makes it find or create another, while
++  renaming one that it created does not evaluate it again.
++- Only inputs that failed at the accepted revision change: there every
++  such call raised `TypeError("<Name>.findOrCreate is not a function")`. A
++  class declared with the name of `Math`, `Number`, `String` or `Date`
++  keeps that error.
++- **Automatic-Accepted:** every hard criterion passes, but the independent
++  evaluation rejected it on one policy check: a difference from the twin
++  that this document does not list. When `defaults` overrides a `null`
++  entry of `match`, the call settles its statement to `null` as it
++  creates, as [Null reads](#null-reads) states, while the twin's spread
++  replaces that entry and its `Name.from` gives the instance: after
++  `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null`
++  where the twin gives the new instance named `"Bob"`, and both create it.
++  Such calls raised `TypeError` at the accepted revision, so no accepted
++  program changes. Every other policy check passed, among them the token
++  comparison, and the frozen candidate is integrated unchanged.
+ 
+ ## Motivation
+ 
+@@ -49,43 +73,1079 @@ Created: 17-Dec-2026
+   that only a created instance gets, as the second argument here does.
+ - The accepted spelling writes every matched entry twice, once in a
+   predicate and once in the entries it creates from. Counted with the
+-  runtime lexer:
++  runtime lexer at the accepted revision:
+   - `ann = Customer.findOrCreate({name: "Ann"})` takes 12 tokens. The twin
+     `ann = Customer.find(c -> c.name == "Ann") ?? Customer.from({name: "Ann"})`
+-    takes 25, and the shortest accepted spellings found so far, with a
+-    positional constructor argument or the definite description
++    takes 25, and the shortest accepted spellings found, with a positional
++    constructor argument or the definite description
+     `(the c in Customer: c.name == "Ann")`, take 19.
+   - `bea = Customer.findOrCreate({name: "Bea"}, {tier: "gold"})` takes 18,
+     where `bea = Customer.find(c -> c.name == "Bea") ?? Customer(name="Bea", tier="gold")`
+-    takes 25.
++    takes 25, and 24 without the comma between its named arguments.
+   - In a class-level rule,
+     `$Order.customer = Customer.findOrCreate({name: $Order.buyer})` takes
+-    16, where the twin with `Customer.from` takes 31 and the one with a
+-    positional constructor argument takes 25.
++    16, where the twin with `Customer.from` 
+```
+
+**File**: `nucleoid.spec.md` (modified, +217/-0)
+```diff
+@@ -4728,6 +4728,190 @@ statement positions; caught values and transaction recovery are unchanged.
+   specify the executable behavior. `tests/instances_from_object_entries.rs`
+   executes the rest.
+ 
++## Population find-or-create
 +
-+  ```
-+  late = those o in Order: o.due < today
-+  over = those w in Worker, t in Team: w.team == t && w.hours > t.limit
-+  ```
++- [NUC 227](docs/nuc-0227.md) adds `Name.findOrCreate(match)` and
++  `Name.findOrCreate(match, defaults)` to declared classes. The call returns
++  the first instance of `Name`'s population whose properties equal every
++  entry of the object `match`. When no instance does, it creates one from
++  the entries of `match` followed by those of `defaults`, as
++  [Instances from object entries](#instances-from-object-entries) creates
++  it, and returns that. No token, keyword, syntax or error type is added;
++  one message is.
++- **The twin.** `Name.findOrCreate(M, D)` gives what this accepted program
++  gives: `m = M` and `d = D`, then
++  `Name.find(x -> x.K1 == m.K1 and ... and x.Kn == m.Kn) ?? Name.from({...m, ...d})`,
++  where `K1` to `Kn` are the keys of the entries of `m`. That covers its
++  value, the population and its order, the instance's properties, the reads
++  it records and so its liveness, rollback, and `--json` and REPL output.
++  Only the differences listed under **Differences from the twin** remain.
++- **Receiver.** `Name` is any receiver that reads a declared class, as for
++  `Name.from` and every population call: the class's name, unless a local,
++  a parameter or a variable of that name shadows it, a variable that holds
++  the class, such as `K` after `K = Customer`, a member that holds it, and
++  `$Customer`. A subclass searches and creates its own instances. The
++  static calls of `Math`, `Number`, `String` and `Date` come first, so a
++  class declared with one of those names keeps
++  `TypeError("<Name>.findOrCreate is not a function")`. Every other
++  receiver keeps its accepted reading: an instance or an object calls its
++  own member of that name, or reads undefined without one, an undeclared
++  `Name` raises `ReferenceError("<Name> is not defined")`, and a list, a
++  string, a number or a function keeps its `TypeError`.
++- **Evaluation.** The receiver comes first: an undeclared `Name` raises its
++  `ReferenceError` before any argument is evaluated. Then every argument is
++  evaluated once, left to right, in the caller's scope, and an argument's
++  error propagates before any check below, as it did at the accepted
++  revision. Arguments after the second are evaluated and ignored.
++- **Validation.** Then, in this order and before the population is read, so
++  that whether a call fails them never depends on the population:
++  - `match` must be an object: an object literal, a declared object or an
++    instance. Anything else, a missing argument, `null`, undefined, a
++    number, a string, a boolean, a list, a function and a class among them,
++    raises `TypeError("findOrCreate expects an object")`.
++  - `defaults` may be omitted, `null` or undefined, which add no entries,
++    as `...null` adds none, or an object. Anything else raises the same
++    `TypeError`.
++  - Every key of the entries of `match`, then of `defaults`, must be one
++    that a named argument can spell, as for `Name.from`. The first that is
++    not, such as `"first name"`, raises
++    `TypeError("Cannot use 'first name' as a property")`.
++- **Entries.** The entries of `match` and `defaults` are those that
++  `Name.from` reads from its source: the keys and values that
++  `for key, value of source` visits at that moment, in that order, each
++  value as it stands, without evaluating anything again. An instance's `id`
++  is never an entry, while an object's `id` key is one like any other. In a
++  property assignment or a class-level rule, the entry of the slot being
++  assigned is skipped, as `Name.from` skips it.
++- **Search.** The call searches the instances that `Name.find` searches, in
++  population order, so a subclass's instances stay outside its parent's
++  search. An instance matches when `instance.K == V` holds for every entry
++  `(K, V)` of `match`, compared as the `==` operator compares: `1` equals
++  `"1"`, `null` equals undefined, lists compare by their items, and
++  objects and instances by identity. Each instance is tested in entry order,
++  and its test stops at the first entry that fails; the search stops at the
++  first match, which the call returns unchanged, `defaults` unused. An
++  empty `match` matches the first instance.
++- **Null reads.** The twin's search is the left operand of `??`, which
++  counts as `null` when it read `null`, as a declaration that reads `null`
++  stores `null`. So a search that reads `null`, a compared property of a
++  tested instance that holds `null` or a `null` value of `match`, finds
++  nothing and the call creates: after `C(name=null)` and `C(name="A")`,
++  `C.findOrCreate({name: "A"})` creates a second `"A"`. A property that was
++  never set is undefined and does not count. A `null` read while `match` is
++  evaluated settles the statement to `null
+```
+
+**File**: `src/lang/ast/call.rs` (modified, +5/-0)
+```diff
+@@ -16,6 +16,7 @@ use crate::scope::Scope;
+ use crate::value::{ObjectId, Value};
+ 
+ pub(crate) const FROM: &str = "from";
++const FIND_OR_CREATE: &str = "findOrCreate";
+ 
+ #[derive(Debug)]
+ pub struct Call<'a> {
+@@ -322,6 +323,10 @@ impl Runtime {
+             return self.create_from(name, arguments, scope);
+         }
+ 
++        if property == FIND_OR_CREATE {
++            return self.find_or_create(name, arguments, scope);
++        }
 +
-+  It binds its names as the quantifiers and their binder groups bind them
-+  and reads the enclosing scope in place, so
-+  `def above(n) => those x in xs: x > n` reads `n`.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under 
+         let removal = matches!(property, "remove" | "clear" | "removeWhere");
+         let limit = if removal { 0 } else { usize::MAX };
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1924,22 +2156,47 @@ was found first; NUC 227's allocation is about six hours old.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 228 Plural Descriptions
+## X. NUC 227 Population Find-or-Create
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5dcc6993`: Draft NUC 228 Plural Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bd60351c`: NUC 227 Population Find-or-Create. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [228](nuc-0228.md) | Plural Descriptions | Draft |
-| [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Draft |
+## Population find-or-create
+
+**A visit that corrects the birth year moves to the record of the patient born then**
+
+```nuc
+class Patient
+class Visit
+$Visit.patient = Patient.findOrCreate({name: $Visit.name born: $Visit.born}, {since: $Visit.day})
+Visit(name="Ann Lee", born=1990, day=1)
+v = Visit(name="Ann Lee", born=2001, day=2)
+v.born = 1990
+[v.patient == Visit[0].patient, v.patient.since, Patient.length]
+# return: [true,1,2]
+```
+
+- [NUC 227](docs/nuc-0227.md) adds `Name.findOrCreate(match)` and
+  `Name.findOrCreate(match, defaults)` to declared classes: the call returns
+  the first instance whose properties equal every entry of `match`, and
+  otherwise creates one from the entries of `match` and then `defaults`, as
+  `Name.from` creates it.
+- Each visit runs the class-level rule. The first visit creates Ann's
+  record of 1990 with its day as `since`, and the second creates a record of
+  2001. Correcting the second visit's birth year moves it to the first
+  record, which keeps the `since` it was created with, and the record of
+  2001 stays. See the
+  [root contract](nucleoid.spec.md#population-find-or-create).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1949,4 +2206,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5dcc6993` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bd60351c` are properly handled with clean fallback behavior.

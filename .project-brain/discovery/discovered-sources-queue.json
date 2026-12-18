@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T00:50:36.205Z",
+  "updated_at": "2026-12-18T01:07:44.918Z",
   "stats": {
-    "total_discovered": 19869,
-    "approved_pending_harvest": 18900,
+    "total_discovered": 19872,
+    "approved_pending_harvest": 18903,
     "harvested_count": 0,
     "rejected_count": 969,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18863,
+      "COMMUNITY_AND_EXPERT": 18866,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -430365,6 +430365,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
         "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-D134B3854BE3": {
+      "id": "SRC-D134B3854BE3",
+      "url": "https://app.codecov.io/gh/openkruise/kruise/pull/2713?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/openkruise/kruise/pull/2713?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T01:07:44.454Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-D96E4EEAE0D0": {
+      "id": "SRC-D96E4EEAE0D0",
+      "url": "https://app.codecov.io/gh/openkruise/kruise/commit/8b5db6e2d3153657f2e544458369ff953e78bdd3?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/openkruise/kruise/commit/8b5db6e2d3153657f2e544458369ff953e78bdd3?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T01:07:44.711Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
+      }
+    },
+    "SRC-56648D231CD7": {
+      "id": "SRC-56648D231CD7",
+      "url": "https://app.codecov.io/gh/openkruise/kruise/commit/730b38be6223c7201889371e4f95e11c60921852?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/openkruise/kruise/commit/730b38be6223c7201889371e4f95e11c60921852?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T01:07:44.918Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
+        "fileName": "openkruise-kruise-learnings.md"
       }
     }
   }
