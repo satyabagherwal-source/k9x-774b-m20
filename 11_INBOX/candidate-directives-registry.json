@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T22:44:33.758Z",
+  "last_updated": "2026-12-18T23:03:43.573Z",
   "directives": [
     {
       "id": "CD-001",
@@ -165565,6 +165565,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7BD980-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-H5PR",
+      "directive_title": "docs(changelog): add information about CVE fix in changelog",
+      "source_repo": "kong-kubernetes-ingress-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H5PR-docs-changelog-add-information-about-cve-fix-in-changelog.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GZYW",
+      "directive_title": "release 1.18.0",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "d968e51e",
+      "staged_file": "11_INBOX/candidate-directives/CD-GZYW-release-1-18-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AB4913",
+      "directive_title": "docs(changelog): add information about CVE fix in changelog",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kong-kubernetes-ingress-controller",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AB4913-docs-changelog-add-information-about-cve.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-H9EC",
+      "directive_title": "main): release 1.18.0",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H9EC-main-release-1-18-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
     }
   ]
 }

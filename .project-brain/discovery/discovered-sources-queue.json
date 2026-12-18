@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T22:31:41.823Z",
+  "updated_at": "2026-12-18T23:03:42.993Z",
   "stats": {
-    "total_discovered": 20199,
-    "approved_pending_harvest": 19213,
+    "total_discovered": 20216,
+    "approved_pending_harvest": 19230,
     "harvested_count": 0,
     "rejected_count": 986,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19186,
+      "COMMUNITY_AND_EXPERT": 19201,
       "OFFICIAL_DOCUMENTATION": 586,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
-      "SECURITY_ADVISORIES": 154,
+      "SECURITY_ADVISORIES": 156,
       "LEGAL_AND_REGULATORY": 5,
       "RESEARCH_AND_ACADEMIA": 17
     }
@@ -437506,6 +437506,380 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
         "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-CB0F047E1A13": {
+      "id": "SRC-CB0F047E1A13",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-16543",
+      "title": "https://www.cve.org/CVERecord?id=CVE-2026-16543",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:37.047Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
+        "fileName": "kong-kubernetes-ingress-controller-learnings.md"
+      }
+    },
+    "SRC-871BE106BA62": {
+      "id": "SRC-871BE106BA62",
+      "url": "https://github.com/Kong/kubernetes-ingress-controller/pull/8025",
+      "title": "https://github.com/Kong/kubernetes-ingress-controller/pull/8025",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:37.256Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
+        "fileName": "kong-kubernetes-ingress-controller-learnings.md"
+      }
+    },
+    "SRC-1944329CF44B": {
+      "id": "SRC-1944329CF44B",
+      "url": "https://github.com/Kong/kubernetes-ingress-controller/pull/8024",
+      "title": "https://github.com/Kong/kubernetes-ingress-controller/pull/8024",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:37.535Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
+        "fileName": "kong-kubernetes-ingress-controller-learnings.md"
+      }
+    },
+    "SRC-C1BB6E1B665F": {
+      "id": "SRC-C1BB6E1B665F",
+      "url": "https://github.com/Kong/kubernetes-ingress-controller/pull/8166",
+      "title": "https://github.com/Kong/kubernetes-ingress-controller/pull/8166",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:37.760Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
+        "fileName": "kong-kubernetes-ingress-controller-learnings.md"
+      }
+    },
+    "SRC-CFAF55CF0464": {
+      "id": "SRC-CFAF55CF0464",
+      "url": "https://github.com/kubernetes-sigs/controller-runtime/issues/3218",
+      "title": "https://github.com/kubernetes-sigs/controller-runtime/issues/3218",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:37.969Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
+        "fileName": "kong-kubernetes-ingress-controller-learnings.md"
+      }
+    },
+    "SRC-EEA664B450F9": {
+      "id": "SRC-EEA664B450F9",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-16543",
+      "title": "Vulnerability Advisory CVE-2026-16543",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:38.190Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
+        "fileName": "kong-kubernetes-ingress-controller-learnings.md"
+      }
+    },
+    "SRC-756FF0D54C75": {
+      "id": "SRC-756FF0D54C75",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.17.0...v1.18.0",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.17.0...v1.18.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:40.557Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-800F3F30B9EA": {
+      "id": "SRC-800F3F30B9EA",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/444",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/444",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:40.767Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-8BAFF450E89B": {
+      "id": "SRC-8BAFF450E89B",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/8bf065097bfee9a8eab6d23be890f1383744145e",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/8bf065097bfee9a8eab6d23be890f1383744145e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:40.989Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-40100483C9D4": {
+      "id": "SRC-40100483C9D4",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/440",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/440",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:41.203Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-6A2274F59E3E": {
+      "id": "SRC-6A2274F59E3E",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/32db442028acfeada0d288ad110d527a2d2e0a27",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/32db442028acfeada0d288ad110d527a2d2e0a27",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:41.428Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-4021F08C4AFB": {
+      "id": "SRC-4021F08C4AFB",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5fd9914e764027e320c3d86afd74e46783117620",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5fd9914e764027e320c3d86afd74e46783117620",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:41.637Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-FC9EEF12083F": {
+      "id": "SRC-FC9EEF12083F",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/460",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/460",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:41.863Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-1B282D5CA00E": {
+      "id": "SRC-1B282D5CA00E",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/76b414570892a14e8939b22402416a87f059d244",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/76b414570892a14e8939b22402416a87f059d244",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:42.068Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-DD1980CDBC9E": {
+      "id": "SRC-DD1980CDBC9E",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/443",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/443",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:42.281Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-A4CDAFE8C1D2": {
+      "id": "SRC-A4CDAFE8C1D2",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/e304605497350887f6d1ee2ee30dc584b63ed66d",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/e304605497350887f6d1ee2ee30dc584b63ed66d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:42.509Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-6A57111D5B14": {
+      "id": "SRC-6A57111D5B14",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-de",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-de",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:03:42.993Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
       }
     }
   }

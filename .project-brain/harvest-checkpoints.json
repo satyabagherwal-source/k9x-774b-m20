@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T22:44:18.767Z",
+  "last_updated": "2026-12-18T23:03:30.858Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -410,14 +410,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lightricks-ltx-2-5",
-      "content_hash": "0f6249bbb509eec8af3bf3272dc7869a9a8bf05c04fb9a38ae591223cc50fb05",
-      "verified_at": "2026-12-13T10:37:19.611Z",
+      "content_hash": "e412d3328962c4380a7b155d406021cef5d558f8797de936ab296bd4ceaa3730",
+      "verified_at": "2026-12-18T23:03:14.755Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T10:37:19.611Z"
+      "last_updated": "2026-12-18T23:03:14.755Z"
     },
     "prism-ml/Ternary-Bonsai-2-27B-gguf": {
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "133ec08b8b5e30251dc106e3a4bbd3a6d9ec9915aa83e649ac55fc0d58eb0664",
-      "verified_at": "2026-12-18T22:03:06.139Z",
+      "content_hash": "9034e4bfe6d88d9df56d6a7ef96b77006a1a7ea3360be2bab497161115c93276",
+      "verified_at": "2026-12-18T23:03:30.857Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T22:03:06.139Z"
+      "last_updated": "2026-12-18T23:03:30.857Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -10551,14 +10551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kong-kubernetes-ingress-controller",
-      "content_hash": "4040b823bb6fbf103f44307ceb6a085bbf1253c3b917738a78f4fe2496c02d5e",
-      "verified_at": "2026-12-16T16:23:31.395Z",
+      "content_hash": "88d0efb9bad50fe9d3bd1fc7172aa187602589047b68e51f2e5828e4feb33157",
+      "verified_at": "2026-12-18T23:03:24.638Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T16:23:31.395Z"
+      "last_updated": "2026-12-18T23:03:24.638Z"
     },
     "Comfy-Org/z_image_turbo": {
       "repository": "Comfy-Org/z_image_turbo",

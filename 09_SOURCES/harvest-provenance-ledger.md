@@ -20180,3 +20180,6 @@ Every entry in this ledger must capture:
 | `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `ae5312ae` | Multi-dimensional audit evidence | 2026-12-18T22:31:26.775Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `1514ec7f` | Multi-dimensional audit evidence | 2026-12-18T22:31:30.931Z |
 | `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-18T22:44:18.750Z |
+| `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-18T23:03:14.735Z |
+| `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `d543d21a` | Multi-dimensional audit evidence | 2026-12-18T23:03:24.626Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `d968e51e` | Multi-dimensional audit evidence | 2026-12-18T23:03:30.676Z |

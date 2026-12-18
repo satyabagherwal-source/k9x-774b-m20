@@ -20147,3 +20147,6 @@
 | `CYCLE-20261218-BQY9` | `2026-12-18T22:31:26.769Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md` | Yes (`49a57fe2...`) |
 | `CYCLE-20261218-BU5P` | `2026-12-18T22:31:30.925Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14852` | Yes (`703ad3c9...`) |
 | `CYCLE-20261218-SAM0` | `2026-12-18T22:44:18.744Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`4bc34cd5...`) |
+| `CYCLE-20261218-GN55` | `2026-12-18T23:03:14.729Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`e412d332...`) |
+| `CYCLE-20261218-GURW` | `2026-12-18T23:03:24.620Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14853` | Yes (`88d0efb9...`) |
+| `CYCLE-20261218-GZFY` | `2026-12-18T23:03:30.670Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`9034e4bf...`) |

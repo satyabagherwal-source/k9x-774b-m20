@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-KD97",
-    "timestamp": "2026-12-17T02:18:45.403Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "713e1759c99c1865ef26fadfd54ad7af353c4a41a17cf6ebd76397f97ef6eebd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-5GJG",
-    "timestamp": "2026-12-17T02:35:09.436Z",
-    "repository": "Viggle/Viggle-Remake",
-    "learningId": "learn-huggingface-viggle-viggle-remake",
-    "contentHash": "33bad18ca518204cd9a3aaf8f0b5ee2b5cf390c855aacdb82222beccfda5c824",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-NM3W",
-    "timestamp": "2026-12-17T02:49:16.460Z",
-    "repository": "audio-cpp/audio.cpp-gguf",
-    "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
-    "contentHash": "3cfeb7b54e51272e59c1f5fe99436bfe04c31b128a9b24ca29ca47263073e507",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-NOM5",
     "timestamp": "2026-12-17T02:49:19.709Z",
     "repository": "ntex-rs/ntex",
@@ -7490,6 +7445,51 @@
     "repository": "nvidia/Nemotron-3-Diarization",
     "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
     "contentHash": "4bc34cd55e6e1cc569293598876ba3b5901ede9077de74341e83eade4cc96206",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-GN55",
+    "timestamp": "2026-12-18T23:03:14.729Z",
+    "repository": "Lightricks/LTX-2.5",
+    "learningId": "learn-huggingface-lightricks-ltx-2-5",
+    "contentHash": "e412d3328962c4380a7b155d406021cef5d558f8797de936ab296bd4ceaa3730",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-GURW",
+    "timestamp": "2026-12-18T23:03:24.620Z",
+    "repository": "Kong/kubernetes-ingress-controller",
+    "learningId": "learn-github-kong-kubernetes-ingress-controller",
+    "contentHash": "88d0efb9bad50fe9d3bd1fc7172aa187602589047b68e51f2e5828e4feb33157",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-GZFY",
+    "timestamp": "2026-12-18T23:03:30.670Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "9034e4bfe6d88d9df56d6a7ef96b77006a1a7ea3360be2bab497161115c93276",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

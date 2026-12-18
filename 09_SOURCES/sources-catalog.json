@@ -345,8 +345,8 @@
     "sourceUrl": "https://huggingface.co/Lightricks/LTX-2.5",
     "sourceVersion": "hf-lightricks-ltx-2.5",
     "license": "Open-Source",
-    "contentHash": "0f6249bbb509eec8af3bf3272dc7869a9a8bf05c04fb9a38ae591223cc50fb05",
-    "lastHarvestedAt": "2026-12-13T10:37:19.603Z",
+    "contentHash": "e412d3328962c4380a7b155d406021cef5d558f8797de936ab296bd4ceaa3730",
+    "lastHarvestedAt": "2026-12-18T23:03:14.735Z",
     "learningId": "learn-huggingface-lightricks-ltx-2-5"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "76b41457",
+    "sourceVersion": "d968e51e",
     "license": "MIT",
-    "contentHash": "133ec08b8b5e30251dc106e3a4bbd3a6d9ec9915aa83e649ac55fc0d58eb0664",
-    "lastHarvestedAt": "2026-12-18T22:03:06.126Z",
+    "contentHash": "9034e4bfe6d88d9df56d6a7ef96b77006a1a7ea3360be2bab497161115c93276",
+    "lastHarvestedAt": "2026-12-18T23:03:30.676Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -6993,10 +6993,10 @@
     "repository": "Kong/kubernetes-ingress-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "sourceVersion": "7e58e334",
+    "sourceVersion": "d543d21a",
     "license": "Apache-2.0",
-    "contentHash": "4040b823bb6fbf103f44307ceb6a085bbf1253c3b917738a78f4fe2496c02d5e",
-    "lastHarvestedAt": "2026-12-16T16:23:31.383Z",
+    "contentHash": "88d0efb9bad50fe9d3bd1fc7172aa187602589047b68e51f2e5828e4feb33157",
+    "lastHarvestedAt": "2026-12-18T23:03:24.626Z",
     "learningId": "learn-github-kong-kubernetes-ingress-controller"
   },
   "hf-comfy-org-z_image_turbo": {

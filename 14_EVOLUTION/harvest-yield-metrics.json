@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T22:44:18.756Z",
-  "total_cycles_completed": 18943,
-  "total_learnings_persisted": 18943,
-  "total_rules_promoted": 16073,
+  "last_updated": "2026-12-18T23:03:30.853Z",
+  "total_cycles_completed": 18946,
+  "total_learnings_persisted": 18946,
+  "total_rules_promoted": 16074,
   "history": [
-    {
-      "timestamp": "2026-12-18T03:37:22.278Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T03:37:27.447Z",
-      "repository": "MohamedRejeb/Calf",
-      "learningId": "learn-github-mohamedrejeb-calf",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T03:37:35.096Z",
-      "repository": "meilisearch/meilisearch",
-      "learningId": "learn-github-meilisearch-meilisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T03:49:46.455Z",
       "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T22:44:18.756Z",
       "repository": "nvidia/Nemotron-3-Diarization",
       "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:03:14.743Z",
+      "repository": "Lightricks/LTX-2.5",
+      "learningId": "learn-huggingface-lightricks-ltx-2-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:03:24.633Z",
+      "repository": "Kong/kubernetes-ingress-controller",
+      "learningId": "learn-github-kong-kubernetes-ingress-controller",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:03:30.853Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

@@ -21,14 +21,14 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T22:03:04.561Z",
-    "lastVerified": "2026-12-18T22:03:04.561Z",
+    "lastChecked": "2026-12-18T23:03:29.635Z",
+    "lastVerified": "2026-12-18T23:03:29.635Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "133ec08b8b5e30251dc106e3a4bbd3a6d9ec9915aa83e649ac55fc0d58eb0664",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "9034e4bfe6d88d9df56d6a7ef96b77006a1a7ea3360be2bab497161115c93276",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T22:44:30.272Z",
-    "lastVerified": "2026-12-18T22:44:30.272Z",
+    "lastChecked": "2026-12-18T23:03:35.042Z",
+    "lastVerified": "2026-12-18T23:03:35.042Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -104,12 +104,12 @@
     "lastVerified": "2026-12-18T20:35:23.782Z"
   },
   "gravitl-netmaker": {
-    "name": "gravitl/netmaker",
+    "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T15:45:12.262Z",
-    "lastVerified": "2026-12-18T15:45:12.262Z",
+    "lastChecked": "2026-12-18T23:03:21.054Z",
+    "lastVerified": "2026-12-18T23:03:21.054Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -118,7 +118,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "23163c07"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -997,22 +998,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kong-kubernetes-ingress-controller": {
-    "name": "kubernetes-ingress-controller",
+    "name": "Kong/kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T19:13:50.583Z",
-    "lastVerified": "2026-12-17T19:13:50.583Z",
+    "lastChecked": "2026-12-18T23:03:22.520Z",
+    "lastVerified": "2026-12-18T23:03:22.520Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kong-kubernetes-ingress-controller",
-    "contentHash": "4040b823bb6fbf103f44307ceb6a085bbf1253c3b917738a78f4fe2496c02d5e",
+    "contentHash": "88d0efb9bad50fe9d3bd1fc7172aa187602589047b68e51f2e5828e4feb33157",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "7e58e334"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rustls-rustls": {
     "name": "rustls/rustls",
@@ -1495,12 +1495,12 @@
     "officialUrl": "https://huggingface.co/Lightricks/LTX-2.5",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T10:37:18.744Z",
-    "lastVerified": "2026-12-13T10:37:18.744Z",
+    "lastChecked": "2026-12-18T23:03:13.594Z",
+    "lastVerified": "2026-12-18T23:03:13.594Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-lightricks-ltx-2-5",
-    "contentHash": "0f6249bbb509eec8af3bf3272dc7869a9a8bf05c04fb9a38ae591223cc50fb05",
+    "contentHash": "e412d3328962c4380a7b155d406021cef5d558f8797de936ab296bd4ceaa3730",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5284,12 +5284,12 @@
     "revisionIdentifier": "62562ed7"
   },
   "sfu-db-connector-x": {
-    "name": "sfu-db/connector-x",
+    "name": "connector-x",
     "officialUrl": "https://github.com/sfu-db/connector-x",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T16:31:54.925Z",
-    "lastVerified": "2026-12-17T16:31:54.925Z",
+    "lastChecked": "2026-12-18T23:03:23.572Z",
+    "lastVerified": "2026-12-18T23:03:23.572Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sfu-db-connector-x",
@@ -5298,7 +5298,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9d670fad"
   },
   "mlua-rs-mlua": {
     "name": "mlua",
@@ -6433,9 +6434,9 @@
   "dalance-procs": {
     "name": "procs",
     "officialUrl": "https://github.com/dalance/procs",
-    "lastChecked": "2026-12-17T06:19:15.709Z",
+    "lastChecked": "2026-12-18T23:03:11.053Z",
     "revisionIdentifier": "31039376",
-    "lastVerified": "2026-12-17T06:19:15.709Z"
+    "lastVerified": "2026-12-18T23:03:11.053Z"
   },
   "hf-qwen-qwen3-8b": {
     "name": "Qwen/Qwen3-8B",
@@ -10856,9 +10857,9 @@
   "relatedcode-progresshud": {
     "name": "ProgressHUD",
     "officialUrl": "https://github.com/relatedcode/ProgressHUD",
-    "lastChecked": "2026-12-15T14:07:11.301Z",
+    "lastChecked": "2026-12-18T23:03:16.229Z",
     "revisionIdentifier": "25471d6e",
-    "lastVerified": "2026-12-15T14:07:11.301Z"
+    "lastVerified": "2026-12-18T23:03:16.229Z"
   },
   "syntax-tree-hast-util-from-html": {
     "name": "hast-util-from-html",

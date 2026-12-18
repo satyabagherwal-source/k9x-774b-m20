@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T22:44:34.096Z",
-  "total_records": 4405,
+  "last_updated": "2026-12-18T23:03:44.012Z",
+  "total_records": 4407,
   "domains": {
     "A": {
       "total": 49,
@@ -3654,7 +3654,7 @@
       ]
     },
     "I": {
-      "total": 259,
+      "total": 261,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3914,7 +3914,9 @@
         "domain_intelligence-content-information-intelligence-indexable-inc-blaze-core-invariants",
         "domain_intelligence-content-information-intelligence-indexable-inc-blaze-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-microsoft-security-101-core-invariants",
-        "domain_intelligence-content-information-intelligence-microsoft-security-101-learnings-core-invariant"
+        "domain_intelligence-content-information-intelligence-microsoft-security-101-learnings-core-invariant",
+        "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-core-invaria",
+        "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-learnings-co"
       ]
     },
     "J": {
@@ -20683,8 +20685,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "104138a214f576213421c47faf703e100cd473825addf88b770b39ec36956486",
-      "created_at": "2026-12-18T22:03:07.089Z"
+      "content_hash": "aebb73620e933e8c7a07991edcee0886d3f2b220b990c2c57df0a3aa16489963",
+      "created_at": "2026-12-18T23:03:31.766Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -30295,8 +30297,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "a46a04c45c5fb6265267a3715eab3b0aa25fc6506c81085e1f26858feef8bc18",
-      "created_at": "2026-12-18T22:03:18.972Z"
+      "content_hash": "188b7e74400c377b9a287b7f56fb0a4210ec8317c4f6e5cf9d7a084320080f02",
+      "created_at": "2026-12-18T23:03:44.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -31829,8 +31831,8 @@
       "title": "Research & Knowledge Intelligence: Lightricks/LTX-2.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lightricks-ltx-2-5-research-knowledge-intelligence-lightricks-ltx-2-5-core-in.md",
       "repository": "Lightricks/LTX-2.5",
-      "content_hash": "a085198ad6cfb1da850c276b35bdd5b483d2efdb42f5dfec71b91e24679a3ce4",
-      "created_at": "2026-12-13T10:37:19.920Z"
+      "content_hash": "11d1f0455772f62277468540701582e42a168d3c926a7732298dc542ed95fec2",
+      "created_at": "2026-12-18T23:03:15.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lightricks-ltx-2-5-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lightricks-ltx-2-5-learnings-core-invariants",
@@ -31838,8 +31840,8 @@
       "title": "Research & Knowledge Intelligence: hf-lightricks-ltx-2.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lightricks-ltx-2-5-learnings-research-knowledge-intelligence-hf-lightricks-lt.md",
       "repository": "hf-lightricks-ltx-2.5-learnings",
-      "content_hash": "b0ad0415e41f90ad277fae79d617c3f23213bb28449b90b2fb1a7a92d2a6041d",
-      "created_at": "2026-12-13T10:37:31.848Z"
+      "content_hash": "b97f1e09c6732ee2b8f50bed59b5f7c7a5f6bf488acc4bc83ac23599d314cc4b",
+      "created_at": "2026-12-18T23:03:35.896Z"
     },
     "DOM-D-B990E946": {
       "record_id": "DOM-D-B990E946",
@@ -78855,6 +78857,24 @@
       "repository": "microsoft-security-101-learnings",
       "content_hash": "4a3c1c49e10534739193eabacfbade275368b1236f6bf6c9afa9170f60e060d6",
       "created_at": "2026-12-18T21:20:43.617Z"
+    },
+    "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-core-invaria": {
+      "record_id": "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-core-invaria",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: Kong/kubernetes-ingress-controller Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kong-kubernetes-ingress-controller-content-information-intelligence-kong-kuberne.md",
+      "repository": "Kong/kubernetes-ingress-controller",
+      "content_hash": "20cdd390bbd6988c95776b8bd0a161c4d125782977c50c82849469449127f3b9",
+      "created_at": "2026-12-18T23:03:25.539Z"
+    },
+    "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-learnings-co": {
+      "record_id": "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-learnings-co",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: kong-kubernetes-ingress-controller-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kong-kubernetes-ingress-controller-learnings-content-information-intelligence-ko.md",
+      "repository": "kong-kubernetes-ingress-controller-learnings",
+      "content_hash": "10d91c9d3eb520d9daace02173967787d008e8bc8c8ba8681235f22b3b2472cf",
+      "created_at": "2026-12-18T23:03:39.214Z"
     }
   }
 }
