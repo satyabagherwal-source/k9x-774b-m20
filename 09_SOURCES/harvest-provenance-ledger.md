@@ -20171,3 +20171,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-18T21:46:45.227Z |
 | `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `1e97e201` | Multi-dimensional audit evidence | 2026-12-18T21:46:57.864Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `5c3c3031` | Multi-dimensional audit evidence | 2026-12-18T21:47:00.243Z |
+| `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-18T22:02:49.464Z |
+| `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `e2c5e78d` | Multi-dimensional audit evidence | 2026-12-18T22:02:59.714Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `76b41457` | Multi-dimensional audit evidence | 2026-12-18T22:03:06.126Z |

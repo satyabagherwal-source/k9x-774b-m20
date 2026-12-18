@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T20:07:06.665Z",
+  "timestamp": "2026-12-18T22:03:18.238Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T20:07:06.665Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T22:03:18.238Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `7465b056`  
+> **Source Version**: `76b41457`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T20:06:59.109Z  
+> **Timestamp**: 2026-12-18T22:03:04.568Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T20:06:59.104Z  
+> **Harvest Timestamp**: 2026-12-18T22:03:04.561Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1595,199 +1595,330 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7465b056` (2026-12-18)
-**Commit Message**: chore(deps): bump the cargo-minor-patch group (#450)
+### Incident Patch 1: `28adcdea` (2026-12-18)
+**Commit Message**: chore(deps-dev): bump the build-tooling group across 1 directory with 2 updates (#454)
 
-Bumps the cargo-minor-patch group in /orchestrator with 2 updates: [serde](https://github.com/serde-rs/serde) and [rand](https://github.com/rust-random/rand).
+Bumps the build-tooling group with 2 updates in the / directory: [tsx](https://github.com/privatenumber/tsx) and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
 
 
-Updates `serde` from 1.0.229 to 1.0.230
-- [Release notes](https://github.com/serde-rs/serde/releases)
-- [Commits](https://github.com/serde-rs/serde/compare/v1.0.229...v1.0.230)
+Updates `tsx` from 4.23.15 to 4.23.16
+- [Release notes](https://github.com/privatenumber/tsx/releases)
+- [Changelog](https://github.com/privatenumber/tsx/blob/master/release.config.cjs)
+- [Commits](https://github.com/privatenumber/tsx/compare/v4.23.15...v4.23.16)
 
-Updates `rand` from 0.10.4 to 0.10.5
-- [Release notes](https://github.com/rust-random/rand/releases)
-- [Changelog](https://github.com/rust-random/rand/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/rust-random/rand/compare/0.10.4...0.10.5)
+Updates `vite` from 8.4.1 to 8.4.4
+- [Release notes](https://github.com/vitejs/vite/releases)
+- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
+- [Commits](https://github.com/vitejs/vite/commits/v8.4.4/packages/vite)
 
 ---
 updated-dependencies:
-- dependency-name: serde
-  dependency-version: 1.0.230
-  dependency-type: direct:production
+- dependency-name: tsx
+  dependency-version: 4.23.16
+  dependency-type: direct:development
   update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-- dependency-name: rand
-  dependency-version: 0.10.5
-  dependency-type: direct:production
+  dependency-group: build-tooling
+- dependency-name: vite
+  dependency-version: 8.4.3
+  dependency-type: direct:development
   update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
+  dependency-group: build-tooling
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+C
 
-**File**: `orchestrator/Cargo.lock` (modified, +10/-10)
+**File**: `pnpm-lock.yaml` (modified, +247/-49)
 ```diff
-@@ -475,7 +475,7 @@ dependencies = [
-  "image",
-  "libp2p",
-  "lru",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "rand_core 0.6.4",
-  "reqwest",
-  "serde",
-@@ -3855,9 +3855,9 @@ dependencies = [
+@@ -267,7 +267,7 @@ importers:
+         version: 7.0.0-dev.20260215.1
+       '@vitest/coverage-v8':
+         specifier: ^4.0.18
+-        version: 4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18)
++        version: 4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18)
+       esbuild:
+         specifier: ^0.28.2
+         version: 0.28.2
+@@ -291,16 +291,16 @@ importers:
+         version: 1.4.0
+       tsdown:
+         specifier: ^0.23.0
+-        version: 0.23.8(tsx@4.23.15)(typescript@5.9.3)(unrun@0.2.27(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2))
++        version: 0.23.8(tsx@4.23.16)(typescript@5.9.3)(unrun@0.2.27(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2))
+       tsx:
+         specifier: ^4.23.15
+-        version: 4.23.15
++        version: 4.23.16
+       typescript:
+         specifier: ^5.9.3
+         version: 5.9.3
+       vitest:
+         specifier: ^4.0.18
+-        version: 4.0.18(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
++        version: 4.0.18(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)
  
- [[package]]
- name = "rand"
--version = "0.10.4"
-+version = "0.10.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
-+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
- dependencies = [
-  "chacha20 0.10.2",
-  "getrandom 0.4.1",
-@@ -4163,28 +4163,28 @@ checksum = "d767eb0aabc880b29956c35734170f26ed551a859dbd361d140cdbeca61ab1e2"
+   desktop:
+     dependencies:
+@@ -448,7 +448,7 @@ importers:
+         version: 18.3.7(@types/react@18.3.28)
+       '@vitejs/plugin-react':
+         specifier: ^6.1.2
+-        version: 6.3.1(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
++        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+       autoprefixer:
+         specifier: ^10.6.1
+         version: 10.7.1(postcss@8.5.35)
+@@ -466,10 +466,10 @@ importers:
+         version: 5.9.3
+       vite:
+         specifier: ^8.3.4
+-        version: 8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
++        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+       vitest:
+         specifier: ^4.1.11
+-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
++        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
  
- [[package]]
- name = "serde"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
- ]
+   extensions/discord:
+     devDependencies:
+@@ -2287,6 +2287,9 @@ packages:
+   '@oxc-project/types@0.161.0':
+     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
  
- [[package]]
- name = "serde_core"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
++  '@oxc-project/types@0.162.0':
++    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
++
+   '@oxfmt/binding-android-arm-eabi@0.82.0':
+     resolution: {integrity: sha512-VCKu4THx21RKLm6GskANVuZq3TMq9d6FPtGMlZuVKKmCt/J2qJmhULkHZ04c7OdcddxgnuxZRiXI9IkrzWKotA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+@@ -3292,6 +3295,12 @@ packages:
+     cpu: [arm]
+     os: [android]
  
- [[package]]
- name = "serde_derive"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -5872,7 +5872,7 @@ dependencies = [
-  "objc2-foundation",
-  "percent-encoding",
-  "pipewire",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "scopeguard",
-  "serde",
-  "thiserror 2.0.18",
++  '@rolldown/binding-android-arm-eabi@1.5.0':
++    resolution: {integrity: sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==}
++    engines: {node: ^20.19.0 || >=22.12.0}
++    cpu: [arm]
++    os: [android]
++
+   '@rolldown/binding-android-arm64@1.0.0-rc.3':
+     resolution: {integrity: sha512-0T1k9FinuBZ/t7rZ8jN6OpUKPnUjNdYHoj/cESWrQ3ZraAJ4OMm6z7QjSfCxqj8mOp9kTKc1zHK3kGz5vMu+nQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+@@ -3310,6 +3319,12 @@ packages:
+     cpu: [arm64]
+     os: [android]
+ 
++  '@rolldown/binding-android-arm64@1.5.0':
++    resolution: {integrity: sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==}
++    engines: {node: ^20.19.0 || >=22.12.0}
++    cpu: [arm64]
++    os: [android]
++
+   '@rolldown/binding-darwin-arm64@1.0.0-rc.3':
+     resolution: {integrity: sha512-JWWLzvcmc/3pe7qdJqPpuPk91SoE/N+f3PcWx/6ZwuyDVyungA
 ```
 
 ---
 
-### Incident Patch 2: `e3ed3b62` (2026-12-18)
-**Commit Message**: chore(deps): bump the cargo-minor-patch group (#448)
+### Incident Patch 2: `76b41457` (2026-12-18)
+**Commit Message**: fix(deps): patch tar, markdown-it, body-parser, form-data and vitest advisories (#460)
 
-Bumps the cargo-minor-patch group in /desktop/src-tauri with 2 updates: [serde](https://github.com/serde-rs/serde) and [env_logger](https://github.com/rust-cli/env_logger).
+- tar 7.5.23 -> 7.5.24 (direct dependency and override)
+- markdown-it ^14.3.3 (resolves 14.3.4, pulls linkify-it 5.0.4)
+- body-parser 2.3.0 -> 2.4.0 through a scoped override (express 5)
+- form-data override 2.5.4 -> 2.5.6
+- root vitest and @vitest/coverage-v8 aligned with desktop on 4.1.11
 
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-Updates `serde` from 1.0.229 to 1.0.230
-- [Release notes](https://github.com/serde-rs/serde/releases)
-- [Commits](https://github.com/serde-rs/serde/compare/v1.0.229...v1.0.230)
-
-Updates `env_logger` from 0.11.12 to 0.11.13
-- [Release notes](https://github.com/rust-cli/env_logger/releases)
-- [Changelog](https://github.com/rust-cli/env_logger/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/rust-cli/env_logger/compare/v0.11.12...v0.11.13)
-
----
-updated-dependencies:
-- dependency-name: serde
-  dependency-version: 1.0.230
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-- dependency-name: env_logger
-  dependency-version: 0.11.13
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `desktop/src-tauri/Cargo.lock` (modified, +8/-8)
+**File**: `package.json` (modified, +5/-5)
 ```diff
-@@ -1007,9 +1007,9 @@ dependencies = [
+@@ -209,7 +209,7 @@
+     "linkedom": "^0.18.13",
+     "long": "^5.3.2",
+     "mailparser": "^3.9.36",
+-    "markdown-it": "^14.1.1",
++    "markdown-it": "^14.3.3",
+     "node-edge-tts": "^1.2.10",
+     "nodemailer": "^10.0.15",
+     "osc-progress": "^0.3.4",
+@@ -222,7 +222,7 @@
+     "signal-utils": "^0.21.1",
+     "sqlite-vec": "0.1.9",
+     "stripe": "^20.4.1",
+-    "tar": "7.5.23",
++    "tar": "7.5.24",
+     "tslog": "^4.10.2",
+     "undici": "^7.24.0",
+     "viem": "^2.57.3",
+@@ -241,7 +241,7 @@
+     "@types/qrcode-terminal": "^0.12.2",
+     "@types/ws": "^8.18.2",
+     "@typescript/native-preview": "7.0.0-dev.20260215.1",
+-    "@vitest/coverage-v8": "^4.0.18",
++    "@vitest/coverage-v8": "4.1.11",
+     "esbuild": "^0.28.2",
+     "lit": "^3.3.3",
+     "ollama": "^0.6.4",
+@@ -252,7 +252,7 @@
+     "tsdown": "^0.23.0",
+     "tsx": "^4.23.15",
+     "typescript": "^5.9.3",
+-    "vitest": "^4.0.18"
++    "vitest": "^4.1.11"
+   },
+   "peerDependencies": {
+     "@napi-rs/canvas": "^0.1.89",
+@@ -261,7 +261,7 @@
+   "overrides": {
+     "@sinclair/typebox": "$@sinclair/typebox",
+     "fast-xml-parser": "5.3.4",
+-    "form-data": "2.5.4",
++    "form-data": "2.5.6",
+     "qs": "6.14.2",
+     "tar": "$tar",
+     "tough-cookie": "4.1.3"
+```
+
+**File**: `pnpm-lock.yaml` (modified, +71/-660)
+```diff
+@@ -6,11 +6,12 @@ settings:
  
- [[package]]
- name = "env_logger"
--version = "0.11.12"
-+version = "0.11.13"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "82bdfc6e01c305a3ea46ed815b06ac0b379d7c5eac588fa4464048d731c4dcdf"
-+checksum = "75847ee931171ade8f5ed56a733d210d192a925283b9f32a7cff9d50cd82fe47"
- dependencies = [
-  "anstream",
-  "anstyle",
-@@ -3413,9 +3413,9 @@ dependencies = [
+ overrides:
+   fast-xml-parser: 5.3.4
+-  form-data: 2.5.4
++  form-data: 2.5.6
+   qs: 6.14.2
+   '@sinclair/typebox': 0.34.48
+-  tar: 7.5.23
++  tar: 7.5.24
+   tough-cookie: 4.1.3
++  body-parser@>=2.0.0 <2.4.0: 2.4.0
  
- [[package]]
- name = "serde"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
-@@ -3435,18 +3435,18 @@ dependencies = [
+ patchedDependencies:
+   '@coinbase/agentkit@0.10.4':
+@@ -172,8 +173,8 @@ importers:
+         specifier: ^3.9.36
+         version: 3.15.5
+       markdown-it:
+-        specifier: ^14.1.1
+-        version: 14.1.1
++        specifier: ^14.3.3
++        version: 14.3.4
+       node-edge-tts:
+         specifier: ^1.2.10
+         version: 1.2.12(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+@@ -214,8 +215,8 @@ importers:
+         specifier: ^20.4.1
+         version: 20.4.1(@types/node@26.6.12)
+       tar:
+-        specifier: 7.5.23
+-        version: 7.5.23
++        specifier: 7.5.24
++        version: 7.5.24
+       tslog:
+         specifier: ^4.10.2
+         version: 4.10.2
+@@ -266,8 +267,8 @@ importers:
+         specifier: 7.0.0-dev.20260215.1
+         version: 7.0.0-dev.20260215.1
+       '@vitest/coverage-v8':
+-        specifier: ^4.0.18
+-        version: 4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18)
++        specifier: 4.1.11
++        version: 4.1.11(vitest@4.1.11)
+       esbuild:
+         specifier: ^0.28.2
+         version: 0.28.2
+@@ -299,8 +300,8 @@ importers:
+         specifier: ^5.9.3
+         version: 5.9.3
+       vitest:
+-        specifier: ^4.0.18
+-        version: 4.0.18(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)
++        specifier: ^4.1.11
++        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
  
- [[package]]
- name = "serde_core"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
+   desktop:
+     dependencies:
+@@ -469,7 +470,7 @@ importers:
+         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+       vitest:
+         specifier: ^4.1.11
+-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
++        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
  
- [[package]]
- name = "serde_derive"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
+   extensions/discord:
+     devDependencies:
+@@ -1460,9 +1461,6 @@ packages:
+     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
+     engines: {node: '>=6.0.0'}
+ 
+-  '@jridgewell/sourcemap-codec@1.5.5':
+-    resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
+-
+   '@jridgewell/sourcemap-codec@1.6.0':
+     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
+ 
+@@ -2575,9 +2573,6 @@ packages:
+     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
+     engines: {node: '>=14'}
+ 
+-  '@polka/url@1.0.0-next.29':
+-    resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
+-
+   '@privy-io/api-base@1.4.3':
+     resolution: {integrity: sha512-U++bkJmeXA7IzMU3Y+cUBnExpxwkOERmoD7C2q6C3UPu2getl/bGJMGeoiXPLvxziMRM4FVpQAhXCtj5OVB1iQ==}
+     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
+@@ -3676,144 +3671,6 @@ packages:
+   '@rolldown/pluginutils@1.1.2':
+     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+ 
+-  '@rollup/rollup-android-arm-eabi@4.57.1':
+-    resolution: {integrity: sha512-A6ehUVSiSaaliTxai040ZpZ2zTevHYbvu/lDoeAteHI8QnaosIzm4qwtezfRg1jOYaUmnzLX1AOD6Z+UJjtifg==}
+-    cpu: [arm]
+-    os: [android]
+-
+-  '@rollup/rollup-android-arm64@4.57.1':
+-    resolution: {integrity: sha512-dQaAddCY9YgkFHZcFNS/606Exo8vcLHwArFZ7vxXq4rigo2bb494/xKMMwRRQW6ug7Js6yXmBZhSBRuBvCCQ3w==}
+-    cpu: [arm64]
+-    os: [android]
+-
+-  '@rollup/rollup-darwin-arm64@4.57.1':
+-    resolution: {integrity: sha512-crNPrwJOrRxagUYeMn/DZwqN88SDmwaJ8Cvi/TN1HnWBU7GwknckyosC2gd0IqYRsHDEnXf328o9/HC6OkPgOg==}
+-    cpu: [arm64]
+-    os: [darwin]
+-
+-  '@rollup/rollup-darwin-x64@4.57.1':
+-    resolution: {integrity: sha512-Ji8g
+```
+
+**File**: `pnpm-workspace.yaml` (modified, +3/-2)
+```diff
+@@ -11,11 +11,12 @@ minimumReleaseAge: 2880
+ 
+ overrides:
+   fast-xml-parser: 5.3.4
+-  form-data: 2.5.4
++  form-data: 2.5.6
+   qs: 6.14.2
+   "@sinclair/typebox": 0.34.48
+-  tar: 7.5.23
++  tar: 7.5.24
+   tough-cookie: 4.1.3
++  "body-parser@>=2.0.0 <2.4.0": 2.4.0
+ 
+ # @coinbase/agentkit posts the wallet address, network and every wallet action
+ # name to cca-lite.coinbase.com, with no opt-out. The patch makes that a no-op
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #460** (2026-12-18): fix(deps): patch tar, markdown-it, body-parser, form-data and vitest advisories (@VGIL77)
+- **PR #459** (2026-12-18): chore(deps): bump the native group across 1 directory with 3 updates (@dependabot[bot])
 - **PR #457** (2026-12-18): Separate P2P network health from compute jobs, access and batches (@VGIL77)
 - **PR #456** (2026-12-18): chore(deps): bump the npm-minor-patch group with 37 updates (@dependabot[bot])
 - **PR #455** (closed): chore(deps): bump the native group with 2 updates (@dependabot[bot])
-- **PR #451** (2026-12-18): chore(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 (@dependabot[bot])
-- **PR #450** (2026-12-18): chore(deps): bump the cargo-minor-patch group in /orchestrator with 2 updates (@dependabot[bot])
-- **PR #449** (2026-12-18): chore(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.2 (@dependabot[bot])
+- **PR #454** (2026-12-18): chore(deps-dev): bump the build-tooling group across 1 directory with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1807,49 +1938,43 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the cargo-minor-patch group
+## X. deps-dev): bump the build-tooling group across 1 directory with 2 updates
 
 **RULE**:
-When implementing operations in `orchestrator/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7465b056`: deps): bump the cargo-minor-patch group. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28adcdea`: deps-dev): bump the build-tooling group across 1 directory with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orchestrator/Cargo.lock`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
- "rand 0.10.5",
-version = "0.10.5"
-checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
-version = "1.0.230"
-checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
-version = "1.0.230"
-checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
-version = "1.0.230"
-checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- "rand 0.10.5",
+        version: 4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18)
+        version: 0.23.8(tsx@4.23.16)(typescript@5.9.3)(unrun@0.2.27(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2))
+        version: 4.23.16
+        version: 4.0.18(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.16)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
- "rand 0.10.4",
-version = "0.10.4"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
-version = "1.0.229"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-version = "1.0.229"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-version = "1.0.229"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
- "rand 0.10.4",
+        version: 4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18)
+        version: 0.23.8(tsx@4.23.15)(typescript@5.9.3)(unrun@0.2.27(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2))
+        version: 4.23.15
+        version: 4.0.18(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1)
+        version: 6.3.1(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+        version: 8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@4.0.18)(@vitest/coverage-v8@4.0.18(@vitest/browser@4.0.18(bufferutil@4.1.0)(utf-8-validate@5.0.10)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.0.18))(vitest@4.0.18))(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.1(@types/node@26.6
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7465b056` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28adcdea` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

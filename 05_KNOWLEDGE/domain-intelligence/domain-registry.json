@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T21:47:09.057Z",
+  "last_updated": "2026-12-18T22:03:18.972Z",
   "total_records": 4405,
   "domains": {
     "A": {
@@ -20683,8 +20683,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "f431f7b75df1e3032f554eb9e1d81b2f658f6a463c008338832fd8113acce9d1",
-      "created_at": "2026-12-18T21:04:39.410Z"
+      "content_hash": "104138a214f576213421c47faf703e100cd473825addf88b770b39ec36956486",
+      "created_at": "2026-12-18T22:03:07.089Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -30295,8 +30295,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "0ff299b9db5b8c05f94ecd7c8c7d01fbc547214e1a7629e71f51bba6491abdc7",
-      "created_at": "2026-12-18T20:07:07.139Z"
+      "content_hash": "a46a04c45c5fb6265267a3715eab3b0aa25fc6506c81085e1f26858feef8bc18",
+      "created_at": "2026-12-18T22:03:18.972Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -31576,8 +31576,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-research-knowledge-intelligence-xingchen-agi-teleocr-cor.md",
       "repository": "XingChen-AGI/TeleOCR",
-      "content_hash": "6380ee7bcde87ca30990d7568ad692a5c994fb9253d5812f4a7139d814084b8f",
-      "created_at": "2026-12-11T15:14:08.158Z"
+      "content_hash": "b2b64b5b383a0bdacb7dc035a1bda4df9fcf353c8d3040179838f1cb331a3bc0",
+      "created_at": "2026-12-18T22:02:49.944Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant",
@@ -31585,8 +31585,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-learnings-research-knowledge-intelligence-hf-xingchen-ag.md",
       "repository": "hf-xingchen-agi-teleocr-learnings",
-      "content_hash": "ef02e6d2e0c5744bc9b5a3413b1ac0a631a5e4d12f2e212b76acce2a739e9047",
-      "created_at": "2026-12-11T15:14:29.153Z"
+      "content_hash": "51fabd82c13a0fb5576496967738e9d49ac68369bcbcde08bea6fc93d263b29d",
+      "created_at": "2026-12-18T22:03:11.295Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants",
@@ -33252,8 +33252,8 @@
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "repository": "projectcontour/contour",
-      "content_hash": "2fa9a9f807806c4c30a94ffbbe45ef31b77bc2d4091b8bce8768c3974a0d2cfe",
-      "created_at": "2026-12-17T18:14:17.833Z"
+      "content_hash": "07c128a860aacf404418e7d9a469afedaa4f06931d22937bfb5d8ba3c5a10e66",
+      "created_at": "2026-12-18T22:03:00.742Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -33261,8 +33261,8 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-learnings-content-information-intelligence-projectcontour.md",
       "repository": "projectcontour-contour-learnings",
-      "content_hash": "d4a65f056f8215e6c44f9d1b35f171d06bc88067796b4c5d1e3cfe1f25ba1676",
-      "created_at": "2026-12-17T18:15:02.799Z"
+      "content_hash": "3d67c37b3ffb9cd36e86365be819219a88d887d82ea9da0823a076daca135ad2",
+      "created_at": "2026-12-18T22:03:15.165Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants",

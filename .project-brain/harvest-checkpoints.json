@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T21:47:00.255Z",
+  "last_updated": "2026-12-18T22:03:06.140Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -350,14 +350,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
-      "content_hash": "a9e7beefdf6a997a62c95ff905cf8accf2e8075ca403650e0ebe39619eadc4fb",
-      "verified_at": "2026-12-13T09:33:48.344Z",
+      "content_hash": "fd6754cd0b516f072c6c46b42be3b9c016b1f4b3e683e85923e9caaa51c459b9",
+      "verified_at": "2026-12-18T22:02:49.487Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T09:33:48.344Z"
+      "last_updated": "2026-12-18T22:02:49.487Z"
     },
     "Qwen/Qwen-Image-2.1": {
       "repository": "Qwen/Qwen-Image-2.1",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "10cec6a306fe19cb88fc75013c1f9f81a70cb727fdc1bef44ce9f492d3c99b2e",
-      "verified_at": "2026-12-18T21:04:38.446Z",
+      "content_hash": "133ec08b8b5e30251dc106e3a4bbd3a6d9ec9915aa83e649ac55fc0d58eb0664",
+      "verified_at": "2026-12-18T22:03:06.139Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T21:04:38.446Z"
+      "last_updated": "2026-12-18T22:03:06.139Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -10251,14 +10251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectcontour-contour",
-      "content_hash": "08940f036c3026c6a646a1e37429f0f04765a7c3deb8194d997833cc46ff0b4d",
-      "verified_at": "2026-12-17T18:14:17.085Z",
+      "content_hash": "48e0052de8b2e24794e8d4964e0cd3c1ea39b7544534dd7bd01a7fb5bd734f41",
+      "verified_at": "2026-12-18T22:02:59.726Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:14:17.085Z"
+      "last_updated": "2026-12-18T22:02:59.726Z"
     },
     "topoteretes/cognee": {
       "repository": "topoteretes/cognee",

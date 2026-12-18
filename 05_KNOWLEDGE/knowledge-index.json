@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T21:47:09.430Z",
+  "last_updated": "2026-12-18T22:03:19.409Z",
   "total_verified_learnings": 9358,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37969,
+  "total_items": 37971,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222201,8 +222201,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b659e206",
-      "content_hash": "10cec6a306fe19cb88fc75013c1f9f81a70cb727fdc1bef44ce9f492d3c99b2e",
+      "source_version": "76b41457",
+      "content_hash": "133ec08b8b5e30251dc106e3a4bbd3a6d9ec9915aa83e649ac55fc0d58eb0664",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222219,7 +222219,7 @@
         {
           "number": 8413,
           "title": "bump the build-tooling group across 1 directory with 2 updates",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 8547,
@@ -222372,7 +222372,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T21:04:37.947Z",
+      "verified_at": "2026-12-18T22:03:05.598Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222423,13 +222423,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
-      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b659e206",
-      "content_hash": "586c849c2b227d3bde7e9b5797edf455dce91b26a0aebaf940d11cbf0d81a593",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "85b6fe5d780ab3525cbfdf4ec313f29c3cdd122b84a1bcff0a33c9d97f7e414e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T21:04:39.812Z"
+      "persisted_at": "2026-12-18T22:03:19.409Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -225806,25 +225806,25 @@
       "rule_number": 8413,
       "title": "bump the build-tooling group across 1 directory with 2 updates",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "e4d179d3",
+      "source_version": "76b41457",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-14T00:48:51.021Z"
+      "verified_at": "2026-12-18T22:03:05.598Z"
     },
     "candidate_directive-bump-the-build-tooling-group-across-1-directory-with-2-updates": {
       "item_id": "candidate_directive-bump-the-build-tooling-group-across-1-directory-with-2-updates",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TN5O-bump-the-build-tooling-group-across-1-directory-with-2-updates.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BB39-bump-the-build-tooling-group-across-1-directory-with-2-updates.md",
       "title": "bump the build-tooling group across 1 directory with 2 updates",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "e4d179d3",
-      "content_hash": "f43f028042569dd06284797a4334da5ec38e233ef4c9d6b2cb49b3c32d8879d7",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-14T00:48:51.330Z"
+      "source_version": "76b41457",
+      "content_hash": "891a04775d1081e31bb19907b6c5a56876fba9f77530f972b835dd9f521bf2d1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T22:03:06.599Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-scantist-glm-5-3-slim-gguf-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-scantist-glm-5-3-slim-gguf-learnings-core-inv",
@@ -225842,13 +225842,13 @@
       "item_id": "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UCKB-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BK9Q-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates.md",
       "title": "deps-dev): bump the build-tooling group across 1 directory with 2 updates",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "82fee1c018d7d78c05c6f71f6d16cd2e105577f6fac7de845c34c9cf4c98e964",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-14T00:49:24.263Z"
+      "content_hash": "f240f923114a18bef91bd627aebee28f6ceea794c3a53c2c99bcd108826260cf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T22:03:18.495Z"
     },
     "learn-huggingface-minimaxai-minimax-h3": {
       "learning_id": "learn-huggingface-minimaxai-minimax-h3",
@@ -253079,10 +253079,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "b659e206",
-      "content_hash": "f431f7b75df1e3032f554eb9e1d81b2f658f6a463c008338832fd8113acce9d1",
+      "source_version": "76b41457",
+      "content_hash": "104138a214f576213421c47faf703e100cd473825addf88b770b39ec36956486",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T21:04:39.410Z"
+      "persisted_at": "2026-12-18T22:03:07.089Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -296913,9 +296913,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ff299b9db5b8c05f94ecd7c8c7d01fbc547214e1a7629e71f51bba6491abdc7",
+      "content_hash": "a46a04c45c5fb6265267a3715eab3b0aa25fc6506c81085e1f26858feef8bc18",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T20:07:07.139Z"
+      "persisted_at": "2026-12-18T22:03:18.972Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -303075,7 +303075,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "a9e7beefdf6a997a62c95ff905cf8accf2e8075ca403650e0ebe39619eadc4fb",
+      "content_hash": "fd6754cd0b516f072c6c46b42be3b9c016b1f4b3e683e85923e9caaa51c459b9",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "promoted_rules": [
@@ -303100,7 +303100,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T09:33:47.891Z",
+      "verified_at": "2026-12-18T22:02:48.894Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303117,9 +303117,9 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "repository": "XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "6380ee7bcde87ca30990d7568ad692a5c994fb9253d5812f4a7139d814084b8f",
+      "content_hash": "b2b64b5b383a0bdacb7dc035a1bda4df9fcf353c8d3040179838f1cb331a3bc0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T15:14:08.158Z"
+      "persisted_at": "2026-12-18T22:02:49.944Z"
     },
     "rule-9085": {
       "learning_id": "rule-9085",
@@ -303207,9 +303207,9 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "repository": "hf-xingchen-agi-teleocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef02e6d2e0c5744bc9b5a3413b1ac0a631a5e4d12f2e212b76acce2a739e9047",
+      "content_hash": "51fabd82c13a0fb5576496967738e9d49ac68369bcbcde08bea6fc93d263b29d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T15:14:29.153Z"
+      "persisted_at": "2026-12-18T22:03:11.295Z"
     },
     "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity": {
       "item_id": "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity",
@@ -309957,8 +309957,8 @@
       "slug": "projectcontour-contour",
       "platform": "github",
       "source_url": "https://github.com/projectcontour/contour",
-      "source_version": "81d8b19d",
-      "content_hash": "08940f036c3026c6a646a1e37429f0f04765a7c3deb8194d997833cc46ff0b4d",
+      "source_version": "e2c5e78d",
+      "content_hash": "48e0052de8b2e24794e8d4964e0cd3c1ea39b7544534dd7bd01a7fb5bd734f41",
       "dossier_path": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "promoted_rules": [
@@ -310006,6 +310006,11 @@
           "number": 14639,
           "title": "Add a note for max request body size limit with streaming protocols",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14850,
+          "title": "Add an Ingress Class printer column to the HTTPProxy CRD",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -310013,7 +310018,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T18:14:16.541Z",
+      "verified_at": "2026-12-18T22:02:59.133Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -310055,10 +310060,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "repository": "projectcontour/contour",
-      "source_version": "81d8b19d",
-      "content_hash": "2fa9a9f807806c4c30a94ffbbe45ef31b77bc2d4091b8bce8768c3974a0d2cfe",
+      "source_version": "e2c5e78d",
+      "content_hash": "07c128a860aacf404418e7d9a469afedaa4f06931d22937bfb5d8ba3c5a10e66",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T18:14:17.833Z"
+      "persisted_at": "2026-12-18T22:03:00.742Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour",
@@ -310067,10 +310072,10 @@
       "relative_path": "08_VERIFICATION/projectcontour-contour-verification-protocol-empirical-defect-shield-for-project.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectcontour/contour",
       "repository": "projectcontour/contour",
-      "source_version": "81d8b19d",
-      "content_hash": "1a5ecb22d5dd1e40e39f1ad133d9747b67909231c5beaedbfb26060596a824a1",
+      "source_version": "e2c5e78d",
+      "content_hash": "629293d054f1b66747ce6c1ba689e04cd6d6ea9e0a08e007f4f858936c0d6d3d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:14:18.131Z"
+      "persisted_at": "2026-12-18T22:03:01.341Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "item_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -310080,9 +310085,9 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4a65f056f8215e6c44f9d1b35f171d06bc88067796b4c5d1e3cfe1f25ba1676",
+      "content_hash": "3d67c37b3ffb9cd36e86365be819219a88d887d82ea9da0823a076daca135ad2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T18:15:02.799Z"
+      "persisted_at": "2026-12-18T22:03:15.165Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin",
@@ -310092,9 +310097,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectcontour-contour-learnings",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8bf123812a233b0933fd24272b305620e7a2cdec6a04db58d31b55cf9c51da1",
+      "content_hash": "902091a0a8731b032503d9e7fd02db6978079f8446a2c714dfd3a877247e70a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:15:03.174Z"
+      "persisted_at": "2026-12-18T22:03:15.657Z"
     },
     "rule-9202": {
       "learning_id": "rule-9202",
@@ -532590,6 +532595,32 @@
       "content_hash": "4854c72083a38a9e867d79bf952333ea5f87f90bb1dd212bd485e4e3917de435",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T21:47:08.642Z"
+    },
+    "rule-14850": {
+      "learning_id": "rule-14850",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14850,
+      "title": "Add an Ingress Class printer column to the HTTPProxy CRD",
+      "source_url": "https://github.com/projectcontour/contour",
+      "source_version": "e2c5e78d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T22:02:59.133Z"
+    },
+    "candidate_directive-add-an-ingress-class-printer-column-to-the-httpproxy-crd": {
+      "item_id": "candidate_directive-add-an-ingress-class-printer-column-to-the-httpproxy-crd",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BHB4-add-an-ingress-class-printer-column-to-the-httpproxy-crd.md",
+      "title": "Add an Ingress Class printer column to the HTTPProxy CRD",
+      "repository": "projectcontour-contour-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d3e400e0607d7733c55ed5d8284aed88bb52e2f23888564a4282f31565b86b5",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-18T22:03:14.656Z"
     }
   },
   "ai-builder-brain": {

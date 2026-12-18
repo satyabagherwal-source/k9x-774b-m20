@@ -305,8 +305,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/TeleOCR",
     "sourceVersion": "hf-xingchen-agi-teleocr",
     "license": "Open-Source",
-    "contentHash": "a9e7beefdf6a997a62c95ff905cf8accf2e8075ca403650e0ebe39619eadc4fb",
-    "lastHarvestedAt": "2026-12-13T09:33:48.333Z",
+    "contentHash": "fd6754cd0b516f072c6c46b42be3b9c016b1f4b3e683e85923e9caaa51c459b9",
+    "lastHarvestedAt": "2026-12-18T22:02:49.464Z",
     "learningId": "learn-huggingface-xingchen-agi-teleocr"
   },
   "hf-qwen-qwen-image-2.1": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "b659e206",
+    "sourceVersion": "76b41457",
     "license": "MIT",
-    "contentHash": "10cec6a306fe19cb88fc75013c1f9f81a70cb727fdc1bef44ce9f492d3c99b2e",
-    "lastHarvestedAt": "2026-12-18T21:04:38.433Z",
+    "contentHash": "133ec08b8b5e30251dc106e3a4bbd3a6d9ec9915aa83e649ac55fc0d58eb0664",
+    "lastHarvestedAt": "2026-12-18T22:03:06.126Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -6793,10 +6793,10 @@
     "repository": "projectcontour/contour",
     "platform": "github",
     "sourceUrl": "https://github.com/projectcontour/contour",
-    "sourceVersion": "81d8b19d",
+    "sourceVersion": "e2c5e78d",
     "license": "Apache-2.0",
-    "contentHash": "08940f036c3026c6a646a1e37429f0f04765a7c3deb8194d997833cc46ff0b4d",
-    "lastHarvestedAt": "2026-12-17T18:14:17.075Z",
+    "contentHash": "48e0052de8b2e24794e8d4964e0cd3c1ea39b7544534dd7bd01a7fb5bd734f41",
+    "lastHarvestedAt": "2026-12-18T22:02:59.714Z",
     "learningId": "learn-github-projectcontour-contour"
   },
   "topoteretes-cognee": {

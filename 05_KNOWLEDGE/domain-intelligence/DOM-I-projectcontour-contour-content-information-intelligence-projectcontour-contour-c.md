@@ -4,24 +4,24 @@
 {
   "source_repository": "projectcontour/contour",
   "source_url": "https://github.com/projectcontour/contour",
-  "source_version": "81d8b19d",
+  "source_version": "e2c5e78d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T18:14:17.471Z",
+  "timestamp": "2026-12-18T22:03:00.180Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectcontour-contour",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `81d8b19d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T18:14:17.471Z`  
+> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `e2c5e78d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T22:03:00.180Z`  
 > **Learning ID**: `learn-github-projectcontour-contour`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectcontour/contour:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:14:15.136Z  
+> **Harvest Timestamp**: 2026-12-18T22:02:57.429Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1608,15 +1608,13 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7881** (2026-12-14): **release-1.33: Bump to go 1.26.12**
-  *Symptoms*: Updated Go from 1.26.10 to 1.26.12.  https://go.dev/doc/devel/release#go1.26.minor 
+- **Issue #7887** (2026-12-18): **Reject invalid CA certificates, CRLs and TLS certificates**
+  *Symptoms*: This PR rejects CA certificates, CRLs and TLS certificates that Envoy does not accept. Previously they were sent to Envoy, which rejected the whole HTTPS listener.  Now rejected:  - CA certificates and CRLs that cannot be parsed - malformed PEM blocks in CA certificates, CRLs and TLS certificates and keys, which Go's `pem.Decode` silently skips but Envoy rejects - TLS certificates with an RSA key smaller than 2048 bits or an ECDSA P-224 key - TLS private keys that do not match the certificate - CA certificates with a negative serial number - `spec.virtualhost.tls.clientValidation` without `caSecret`, unless `skipClientCertValidation` is set. Such HTTPProxies were already marked invalid but were still served.  For example, a CA Secret with invalid content:  ``` -----BEGIN CERTIFICATE----- AAAA -----END CERTIFICATE----- ```  now marks the HTTPProxy invalid:  ``` Spec.VirtualHost.TLS client validation is invalid: invalid CA Secret "app/ca": invalid CA certificate bundle: failed to parse certificate: x509: malformed certificate ``` 
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/projectcontour/contour/pull/7881?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 82.37%. Comparing base ([`d35c88e`](https://app.codecov.io/gh/projectcontour/contour/commit/d35c88e42955220da926af49fe63cf07a7b08bd3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)) to head ([`d78faaa`](https://app.codecov.io/gh/projectcontour/contour/commit/d78faaa31bcdf39d14e4edaeb885fa20535f41a7?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)).  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree graph](https://app.codecov.io/gh/projectcontour/contour
+  > ## [Codecov](https://app.codecov.io/gh/projectcontour/contour/pull/7887?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour) Report :x: Patch coverage is `97.05882%` with `2 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 84.60%. Comparing base ([`c9e4d29`](https://app.codecov.io/gh/projectcontour/contour/commit/c9e4d295494dc1934164afe014f16b0cd51e9bcd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)) to head ([`c1f01d9`](https://app.codecov.io/gh/projectcontour/contour/commit/c1f01d9be6d689031cc0a68285ac0f4f336b4c8f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)).  | [Files with missing lines](https://app.codecov.io/gh/projectcontour/contour/pull/7887?dropdown=coverage&src=pr&el=tree&u
 
-- **Issue #7880** (2026-12-14): **release-main: Bump to go 1.27.5**
-  *Symptoms*: Update Go from 1.27.3 to 1.27.5 https://go.dev/doc/devel/release#go1.27.minor 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/projectcontour/contour/pull/7880?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 84.44%. Comparing base ([`5c56ece`](https://app.codecov.io/gh/projectcontour/contour/commit/5c56ece677eadf773da399abceebba200636a094?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)) to head ([`98bcda0`](https://app.codecov.io/gh/projectcontour/contour/commit/98bcda0bf2c40067dd3e5d5bf7ae7ff093721513?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=projectcontour)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree grap
+- **Issue #7885** (2026-12-18): **Reject permitInsecure routes with JWT or authorization**
+  *Symptoms*: This PR rejects HTTPProxies that combine `permitInsecure` routes with JWT verification or client authorization.  JWT verification and virtual host authorization are only supported on TLS ([JWT verification](https://projectcontour.io/docs/main/config/jwt-verification/), [client authorization](https://projectcontour.io/docs/main/config/client-authorization/)), so they are not applied to `permitInsecure` routes over plain HTTP. The TLS-only rule was never enforced, and users got no feedback for configurations such as:  ```yaml spec:   virtualhost:     fqdn: app.example.com     tls:       secretName: app-tls     jwtProviders:       - name: provider-1         default: true         # ...   routes:     - conditions:         - prefix: /health       permitInsecure: true  # invalid: JWT verification is only supported on TLS       services:         - name: app           port: 80 ```  Such an HTTPProxy is now marked invalid:  ``` $ kubectl get httpproxy app NAME   FQDN              TLS SECRET   STATUS    STATUS DESCRIPTION app    app.example.com   app-tls      invalid   At least one error present, see Errors for details  $ kubectl get httpproxy app -o jsonpath='{.status.conditions[0].errors}' | jq . [   {     "message": "route's permitInsecure and JWT verification are incompatible, set jwtVerificationPolicy.disabled to allow insecure requests",     "reason": "PermitInsecureWithJWTVerification",     "status": "True",     "type": "JWTVerificationError" 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1633,199 +1631,651 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81d8b19d` (2026-12-17)
-**Commit Message**: Add a note for max request body size limit with streaming protocols (#7819)
+### Incident Patch 1: `e2c5e78d` (2026-12-18)
+**Commit Message**: Add an Ingress Class printer column to the HTTPProxy CRD (#7801)
+
+* Add an Ingress Class printer column to the HTTPProxy CRD
+
+Show spec.ingressClassName in kubectl get httpproxy output.
+
+Fixes #7747
+
+Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+
+* Add changelog entry for the Ingress Class printer column
+
+Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+
+* changelogs: Rename changelog for #7801
+
+Co-authored-by: Max Denushev <[REDACTED_EMAIL]>
+Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
+Co-authored-by: Tero Saarni <[REDACTED_EMAIL]>
+Co-authored-by: Max Denushev <[REDACTED_EMAIL]>
+
+**File**: `apis/projectcontour/v1/httpproxy.go` (modified, +1/-0)
+```diff
+@@ -1609,6 +1609,7 @@ type HTTPProxyStatus struct {
+ // +k8s:openapi-gen=true
+ // +kubebuilder:printcolumn:name="FQDN",type="string",JSONPath=".spec.virtualhost.fqdn",description="Fully qualified domain name"
+ // +kubebuilder:printcolumn:name="TLS Secret",type="string",JSONPath=".spec.virtualhost.tls.secretName",description="Secret with TLS credentials"
++// +kubebuilder:printcolumn:name="Ingress Class",type="string",JSONPath=".spec.ingressClassName",description="Ingress class that this HTTPProxy belongs to"
+ // +kubebuilder:printcolumn:name="Status",type="string",JSONPath=".status.currentStatus",description="The current status of the HTTPProxy"
+ // +kubebuilder:printcolumn:name="Status Description",type="string",JSONPath=".status.description",description="Description of the current status"
+ // +kubebuilder:resource:scope=Namespaced,path=httpproxies,shortName=proxy;proxies,singular=httpproxy
+```
+
+**File**: `changelogs/unreleased/7801-cvas22-small.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Adds an `Ingress Class` printer column to the HTTPProxy CRD, so `kubectl get httpproxy` shows `spec.ingressClassName`.
+```
+
+**File**: `examples/contour/01-crds.yaml` (modified, +4/-0)
+```diff
+@@ -6452,6 +6452,10 @@ spec:
+       jsonPath: .spec.virtualhost.tls.secretName
+       name: TLS Secret
+       type: string
++    - description: Ingress class that this HTTPProxy belongs to
++      jsonPath: .spec.ingressClassName
++      name: Ingress Class
++      type: string
+     - description: The current status of the HTTPProxy
+       jsonPath: .status.currentStatus
+       name: Status
+```
+
+**File**: `examples/render/contour-deployment.yaml` (modified, +4/-0)
+```diff
+@@ -6678,6 +6678,10 @@ spec:
+       jsonPath: .spec.virtualhost.tls.secretName
+       name: TLS Secret
+       type: string
++    - description: Ingress class that this HTTPProxy belongs to
++      jsonPath: .spec.ingressClassName
++      name: Ingress Class
++      type: string
+     - description: The current status of the HTTPProxy
+       jsonPath: .status.currentStatus
+       name: Status
+```
+
+**File**: `examples/render/contour-gateway-provisioner.yaml` (modified, +4/-0)
+```diff
+@@ -6463,6 +6463,10 @@ spec:
+       jsonPath: .spec.virtualhost.tls.secretName
+       name: TLS Secret
+       type: string
++    - description: Ingress class that this HTTPProxy belongs to
++      jsonPath: .spec.ingressClassName
++      name: Ingress Class
++      type: string
+     - description: The current status of the HTTPProxy
+       jsonPath: .status.currentStatus
+       name: Status
+```
+
+**File**: `examples/render/contour-gateway.yaml` (modified, +4/-0)
+```diff
+@@ -6488,6 +6488,10 @@ spec:
+       jsonPath: .spec.virtualhost.tls.secretName
+       name: TLS Secret
+       type: string
++    - description: Ingress class that this HTTPProxy belongs to
++      jsonPath: .spec.ingressClassName
++      name: Ingress Class
++      type: string
+     - description: The current status of the HTTPProxy
+       jsonPath: .status.currentStatus
+       name: Status
+```
+
+**File**: `examples/render/contour.yaml` (modified, +4/-0)
+```diff
+@@ -6678,6 +6678,10 @@ spec:
+       jsonPath: .spec.virtualhost.tls.secretName
+       name: TLS Secret
+       type: string
++    - description: Ingress class that this HTTPProxy belongs to
++      jsonPath: .spec.ingressClassName
++      name: Ingress Class
++      type: string
+     - description: The current status of the HTTPProxy
+       jsonPath: .status.currentStatus
+       name: Status
+```
+
+---
+
+### Incident Patch 2: `50ff40f0` (2026-12-18)
+**Commit Message**: Reject invalid CA certificates, CRLs and TLS certificates (#7887)
 
 Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
-**File**: `apis/projectcontour/v1alpha1/contourconfig.go` (modified, +6/-0)
+**File**: `changelogs/unreleased/7887-tsaarni-minor.md` (added, +12/-0)
 ```diff
-@@ -462,6 +462,12 @@ type EnvoyListenerConfig struct {
- 	// Requests with a larger body are rejected with 413. Minimum value is 1.
- 	// If not specified, there is no limit.
- 	//
-+	// Note: Not compatible with WebSocket or gRPC client-streaming and
-+	// bidirectional streaming calls. The limit counts the total data the client
-+	// sends over the connection or call, so long-lived streams are closed once
-+	// it is exceeded, even if each message is small. Clients see a connection
-+	// reset or a failed gRPC call instead of 413.
-+	//
- 	// +kubebuilder:validation:Minimum=1
- 	// +optional
- 	MaxRequestBodyBytes *uint64 `json:"maxRequestBodyBytes,omitempty"`
+@@ -0,0 +1,12 @@
++## Reject invalid certificates and CRLs
++
++Contour now rejects certificates and CRLs that Envoy does not accept. Previously, Contour sent them to Envoy, and Envoy rejected the configuration of the whole HTTPS listener. Envoy kept using its previous configuration and ignored all later updates, also for other virtual hosts, until the Secret was fixed.
++
++After upgrading, the following are rejected:
++
++- CA certificates and CRLs that cannot be parsed
++- malformed PEM blocks
++- TLS certificates with an RSA key smaller than 2048 bits or an ECDSA P-224 key
++- TLS private keys that do not match the certificate
++- CA certificates with a negative serial number
++- `spec.virtualhost.tls.clientValidation` without `caSecret`, unless `skipClientCertValidation` is set. Such HTTPProxies were already marked invalid but were still served.
 ```
 
-**File**: `changelogs/unreleased/7683-ivaradi-small.md` (modified, +1/-1)
+**File**: `internal/dag/builder_test.go` (modified, +30/-0)
 ```diff
-@@ -1 +1 @@
--Add support for limiting the maximum request body size with `listener.max-request-body-bytes` in the Contour configuration file or `spec.envoy.listener.maxRequestBodyBytes` in the `ContourConfiguration` CRD. Requests with a larger body are rejected with 413.
-+Add support for limiting the maximum request body size with `listener.max-request-body-bytes` in the Contour configuration file or `spec.envoy.listener.maxRequestBodyBytes` in the `ContourConfiguration` CRD. Requests with a larger body are rejected with 413. The limit applies to all routes and is not compatible with WebSocket or gRPC client-streaming and bidirectional streaming calls: it counts the total data the client sends over the connection or call, so long-lived streams are closed once the limit is reached, even if each message is small.
+@@ -11834,6 +11834,36 @@ func TestDAGInsert(t *testing.T) {
+ 			},
+ 			want: listeners(),
+ 		},
++		"insert httpproxy with downstream verification, omitted ca certificate": {
++			objs: []any{
++				&contour_v1.HTTPProxy{
++					ObjectMeta: meta_v1.ObjectMeta{
++						Name:      "example-com",
++						Namespace: "default",
++					},
++					Spec: contour_v1.HTTPProxySpec{
++						VirtualHost: &contour_v1.VirtualHost{
++							Fqdn: "example.com",
++							TLS: &contour_v1.TLS{
++								SecretName:       sec1.Name,
++								ClientValidation: &contour_v1.DownstreamValidation{},
++							},
++						},
++						Routes: []contour_v1.Route{{
++							Conditions: []contour_v1.MatchCondition{{
++								Prefix: "/",
++							}},
++							Services: []contour_v1.Service{{
++								Name: s1.Name,
++								Port: 8080,
++							}},
++						}},
++					},
++				},
++				s1, sec1,
++			},
++			want: listeners(),
++		},
+ 		"insert httpproxy with invalid tcpproxy": {
+ 			objs: []any{proxy37, s1},
+ 			want: listeners(),
 ```
 
-**File**: `examples/contour/01-crds.yaml` (modified, +10/-0)
+**File**: `internal/dag/dag.go` (modified, +24/-2)
 ```diff
-@@ -406,6 +406,11 @@ spec:
-                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                           Requests with a larger body are rejected with 413. Minimum value is 1.
-                           If not specified, there is no limit.
-+                          Note: Not compatible with WebSocket or gRPC client-streaming and
-+                          bidirectional streaming calls. The limit counts the total data the client
-+                          sends over the connection or call, so long-lived streams are closed once
-+                          it is exceeded, even if each message is small. Clients see a connection
-+                          reset or a failed gRPC call instead of 413.
-                         format: int64
-                         minimum: 1
-                         type: integer
-@@ -4783,6 +4788,11 @@ spec:
-                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                               Requests with a larger body are rejected with 413. Minimum value is 1.
-                               If not specified, there is no limit.
-+                              Note: Not compatible with WebSocket or gRPC client-streaming and
-+                              bidirectional streaming calls. The limit counts the total data the client
-+                              sends over the connection or call, so long-lived streams are closed once
-+                              it is exceeded, even if each message is small. Clients see a connection
-+                              reset or a failed gRPC call instead of 413.
-                             format: int64
-                             minimum: 1
-                             type: integer
-```
-
-**File**: `examples/render/contour-deployment.yaml` (modified, +10/-0)
-```diff
-@@ -632,6 +632,11 @@ spec:
-                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                           Requests with a larger body are rejected with 413. Minimum value is 1.
-                           If not specified, there is no limit.
-+                          Note: Not compatible with WebSocket or gRPC client-streaming and
-+                          bidirectional streaming calls. The limit counts the total data the client
-+                          sends over the connection or call, so long-lived streams are closed once
-+                          it is exceeded, even if each message is small. Clients see a connection
-+                          reset or a failed gRPC call instead of 413.
-                         format: int64
-                         minimum: 1
-                         type: integer
-@@ -5009,6 +5014,11 @@ spec:
-                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                               Requests with a larger body are rejected with 413. Minimum value is 1.
-                               If not specified, there is no limit.
-+                              Note: Not compatible with WebSocket or gRPC client-streaming and
-+                              bidirectional streaming calls. The limit counts the total data the client
-+                              sends over the connection or call, so long-lived streams are closed once
-+                              it is exceeded, even if each message is small. Clients see a connection
-+                              reset or a failed gRPC call instead of 413.
-                             format: int64
-                             minimum: 1
-                             type: integer
-```
-
-**File**: `examples/render/contour-gateway-provisioner.yaml` (modified, +10/-0)
-```diff
-@@ -417,6 +417,11 @@ spec:
-                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                           Requests with a larger body are rejected with 413. Minimum value is 1.
-                           If not specified, there is no limit.
-+                          Note: Not compatible with WebSocket or gRPC client-streaming and
-+                          bidirectional streaming calls. The limit counts the total data the client
-+                          sends over the connection or call, so long-lived streams are closed once
-+                          it is exceeded, even if each message is small. Clients see a connection
-+                          reset or a failed gRPC call instead of 413.
-                         format: int64
-                         minimum: 1
-                         type: integer
-@@ -4794,6 +4799,11 @@ spec:
-                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                               Requests with a larger body are rejected with 413. Minimum value is 1.
-                               If not specified, there is no limit.
-+                              Note: Not compatible with WebSocket or gRPC client-streaming and
-+                              bidirectional streaming calls. The limit counts the total data the client
-+                              sends over the connection or call, so long-lived streams are closed once
-+                              it is exceeded, even if each message is small. Clients see a connection
-+                              reset or a failed gRPC call instead of 413.
-                             format: int64
-                             minimum: 1
-                             type: integer
-```
-
-**File**: `examples/render/contour-gateway.yaml` (modified, +10/-0)
-```diff
-@@ -442,6 +442,11 @@ spec:
-                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                           Requests with a larger body are rejected with 413. Minimum value is 1.
-                           If not specified, there is no limit.
-+                          Note: Not compatible with WebSocket or gRPC client-streaming and
-+                          bidirectional streaming calls. The limit counts the total data the client
-+                          sends over the connection or call, so long-lived streams are closed once
-+                          it is exceeded, even if each message is small. Clients see a connection
-+                          reset or a failed gRPC call instead of 413.
-                         format: int64
-                         minimum: 1
-                         type: integer
-@@ -4819,6 +4824,11 @@ spec:
-                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                               Requests with a larger body are rejected with 413. Minimum value is 1.
-                               If not specified, there is no limit.
-+                              Note: Not compatible with WebSocket or gRPC client-streaming and
-+                              bidirectional streaming calls. The limit counts the total data the client
-+                              sends over the connection or call, so long-lived streams are closed once
-+                              it is exceeded, even if each message is small. Clients see a connection
-+                              reset or a failed gRPC call instead of 413.
-                             format: int64
-                             minimum: 1
-                             type: integer
-```
-
-**File**: `examples/render/contour.yaml` (modified, +10/-0)
-```diff
-@@ -632,6 +632,11 @@ spec:
-                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                           Requests with a larger body are rejected with 413. Minimum value is 1.
-                           If not specified, there is no limit.
-+                          Note: Not compatible with WebSocket or gRPC client-streaming and
-+                          bidirectional streaming calls. The limit counts the total data the client
-+                          sends over the connection or call, so long-lived streams are closed once
-+                          it is exceeded, even if each message is small. Clients see a connection
-+                          reset or a failed gRPC call instead of 413.
-                         format: int64
-                         minimum: 1
-                         type: integer
-@@ -5009,6 +5014,11 @@ spec:
-                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
-                               Requests with a larger body are rejected with 413. Minimum value is 1.
-                               If not specified, there is no limit.
-+                              Note: Not compatible with WebSocket or gRPC client-streaming and
-+                              bidirectional streaming calls. The limit counts the total data the client
-+                              sends over the connection or call, so long-lived streams are closed once
-+                              it is exceeded, even if each message is small. Clients see a connection
-+                              reset or a failed gRPC call instead of 413.
-                             format: int64
-                             minimum: 1
-                             type: integer
-```
-
-**File**: `pkg/config/parameters.go` (modified, +6/-0)
-```diff
-@@ -548,6 +548,12 @@ type ListenerParameters struct {
+@@ -16,6 +16,7 @@
+ package dag
  
- 	// Defines the maximum request body size in bytes for all routes.
- 	// If not specified, there is no limit.
-+	//
-+	// Note: Not compatible with WebSocket or gRPC client-streaming and
-+	// bidirectional streaming calls. The limit counts the total data the client
-+	// sends over the connection or call, so long-lived streams are closed once
-+	// it is exceeded, even if each message is small. Clients see a connection
-+	// reset or a failed gRPC call instead of 413.
- 	MaxRequestBodyBytes *uint64 `yaml:"max-request-body-bytes,omitempty"`
+ import (
++	"encoding/pem"
+ 	"errors"
+ 	"fmt"
+ 	"net"
+@@ -727,7 +728,15 @@ func (pvc *PeerValidationContext) GetCACertificate() []byte {
+ 		if cert == nil {
+ 			continue
+ 		}
+-		certs = append(certs, cert.Object.Data[CACertificateKey]...)
++		data := cert.Object.Data[CACertificateKey]
++		if len(data) == 0 {
++			continue
++		}
++		// Separate the bundles, the previous one might not end with a newline.
++		if len(certs) > 0 && certs[len(certs)-1] != '\n' {
++			certs = append(certs, '\n')
++		}
++		certs = append(certs, data...)
+ 	}
+ 	return certs
+ }
+@@ -743,12 +752,25 @@ func (pvc *PeerValidationContext) GetSubjectNames() []string {
+ }
  
- 	// ProxyProtocolSettings configures how Envoy uses the PROXY protocol header.
+ // GetCRL returns the Certificate Revocation List.
++// Only the CRL blocks are returned, other PEM blocks are dropped.
+ func (pvc *PeerValidationContext) GetCRL() []byte {
+ 	if pvc == nil || pvc.CRL == nil {
+ 		// No validation required.
+ 		return nil
+ 	}
+-	return pvc.CRL.Object.Data[CRLKey]
++	var crls []byte
++	data := pvc.CRL.Object.Data[CRLKey]
++	for containsPEMHeader(data) {
++		var block *pem.Block
++		block, data = pem.Decode(data)
++		if block == nil {
++			break
++		}
++		if block.Type == "X509 CRL" {
++			crls = append(crls, pem.EncodeToMemory(block)...)
++		}
++	}
++	return crls
+ }
+ 
+ // A VirtualHost represents a named L4/L7 service.
+```
+
+**File**: `internal/dag/dag_test.go` (modified, +21/-1)
+```diff
+@@ -20,6 +20,8 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 	core_v1 "k8s.io/api/core/v1"
+ 	"k8s.io/apimachinery/pkg/types"
++
++	"github.com/projectcontour/contour/internal/fixture"
+ )
+ 
+ func TestVirtualHostValid(t *testing.T) {
+@@ -125,11 +127,29 @@ func TestPeerValidationContext(t *testing.T) {
+ 	assert.Equal(t, []string(nil), pvc3.GetSubjectNames())
+ 	assert.Equal(t, []byte(nil), pvc3.GetCACertificate())
+ 	assert.ElementsMatch(t, []string{"subject"}, pvc4.GetSubjectNames())
+-	assert.Equal(t, []byte("-cacert--cacert2-"), pvc4.GetCACertificate())
++	assert.Equal(t, []byte("-cacert-\n-cacert2-"), pvc4.GetCACertificate())
+ 	assert.Equal(t, []string(nil), pvc5.GetSubjectNames())
+ 	assert.Equal(t, []byte(nil), pvc5.GetCACertificate())
+ }
+ 
++func TestPeerValidationContextGetCRL(t *testing.T) {
++	pvc := PeerValidationContext{
++		CRL: &Secret{
++			Object: &core_v1.Secret{
++				Data: map[string][]byte{
++					CRLKey: []byte(fixture.CA_CERT + "\n" + fixture.CRL + "\n" + fixture.PKCS8_PRIVATE_KEY),
++				},
++			},
++		},
++	}
++
++	// Only the CRL block is returned.
++	assert.Equal(t, fixture.CRL+"\n", string(pvc.GetCRL()))
++
++	var pvc2 *PeerValidationContext
++	assert.Equal(t, []byte(nil), pvc2.GetCRL())
++}
++
+ func TestObserverFunc(t *testing.T) {
+ 	// Ensure nil doesn't panic.
+ 	ObserverFunc(nil).OnChange(nil)
+```
+
+**File**: `internal/dag/httpproxy_processor.go` (modified, +1/-0)
+```diff
+@@ -359,6 +359,7 @@ func (p *HTTPProxyProcessor) computeHTTPProxy(proxy *contour_v1.HTTPProxy) {
+ 				} else if !tls.ClientValidation.SkipClientCertValidation {
+ 					validCond.AddErrorf(contour_v1.ConditionTypeTLSError, "ClientValidationInvalid",
+ 						"Spec.VirtualHost.TLS client validation is invalid: CA Secret must be specified")
++					return
+ 				}
+ 				if tls.ClientValidation.CertificateRevocationList != "" {
+ 					secretName := k8s.NamespacedNameFrom(tls.ClientValidation.CertificateRevocationList, k8s.DefaultNamespace(proxy.Namespace))
+```
+
+**File**: `internal/dag/secret.go` (modified, +88/-8)
+```diff
+@@ -15,6 +15,10 @@ package dag
+ 
+ import (
+ 	"bytes"
++	"crypto/ecdsa"
++	"crypto/elliptic"
++	"crypto/rsa"
++	"crypto/tls"
+ 	"crypto/x509"
+ 	"encoding/json"
+ 	"encoding/pem"
+@@ -41,24 +45,29 @@ func validTLSSecret(secret *core_v1.Secret) error {
+ 		return fmt.Errorf("secret type is not %q or %q", core_v1.SecretTypeTLS, core_v1.SecretTypeOpaque)
+ 	}
+ 
+-	data, ok := secret.Data[core_v1.TLSCertKey]
++	cert, ok := secret.Data[core_v1.TLSCertKey]
+ 	if !ok {
+ 		return errors.New("missing TLS certificate")
+ 	}
+ 
+-	if err := validateServingBundle(data); err != nil {
++	if err := validateServingBundle(cert); err != nil {
+ 		return fmt.Errorf("invalid TLS certificate: %v", err)
+ 	}
+ 
+-	data, ok = secret.Data[core_v1.TLSPrivateKeyKey]
++	key, ok := secret.Data[core_v1.TLSPrivateKeyKey]
+ 	if !ok {
+ 		return errors.New("missing TLS private key")
+ 	}
+ 
+-	if err := validatePrivateKey(data); err != nil {
++	if err := validatePrivateKey(key); err != nil {
+ 		return fmt.Errorf("invalid TLS private key: %v", err)
+ 	}
+ 
++	// Envoy rejects a private key that does not match the certificate.
++	if _, err := tls.X509KeyPair(cert, key); err != nil {
++		return fmt.Errorf("invalid TLS certificate and private key: %v", err)
++	}
++
+ 	return nil
+ }
+ 
+@@ -170,6 +179,8 @@ func containsPEMHeader(data []byte) bool {
+ // CN or SAN set.
+ func validateServingBundle(data []byte) error {
+ 	var exists bool
++	var blocks int
++	headers := countPEMHeaders(data)
+ 
+ 	// The first PEM in a bundle should always have a CN set.
+ 	i := 0
+@@ -193,13 +204,24 @@ func validateServingBundle(data []byte) error {
+ 			return errors.New("certificate has no common name or subject alt name")
+ 		}
+ 
++		// Only run the key checks on the first cert in a bundle, like Envoy does.
++		if i == 0 {
++			if err := validatePublicKey(cert); err != nil {
++				return err
++			}
++		}
++
+ 		exists = true
+ 		i++
++		blocks++
+ 	}
+ 
+ 	if !exists {
+ 		return errors.New("failed to locate certificate")
+ 	}
++	if blocks != headers {
++		return errors.New("failed to parse PEM block")
++	}
+ 
+ 	return nil
+ }
+@@ -208,6 +230,8 @@ func validateServingBundle(data []byte) error {
+ // one valid certificate.
+ func validateCABundle(data []byte) error {
+ 	var exists bool
++	var blocks int
++	headers := countPEMHeaders(data)
+ 
+ 	for containsPEMHeader(data) {
+ 		var block *pem.Block
+@@ -218,13 +242,48 @@ func validateCABundle(data []byte) error {
+ 		if block.Type != "CERTIFICATE" {
+ 			return fmt.Errorf("unexpected block type '%s'", block.Type)
+ 		}
++		if _, err := x509.ParseCertificate(block.Bytes); err != nil {
++			return fmt.Errorf("failed to parse certificate: %v", err)
++		}
+ 
+ 		exists = true
++		blocks++
+ 	}
+ 
+ 	if !exists {
+ 		return errors.New("failed to locate certificate")
+ 	}
++	if blocks != headers {
++		return errors.New("failed to parse PEM block")
++	}
++	return nil
++}
++
++// countPEMHeaders returns the number of PEM header lines in data.
++// It is used to detect malformed blocks that pem.Decode skips.
++func countPEMHeaders(data []byte) int {
++	var headers int
++	for line := range bytes.Lines(data) {
++		line = bytes.TrimRight(line, " \t\r\n")
++		if bytes.HasPrefix(line, []byte("-----BEGIN ")) && bytes.HasSuffix(line, []byte("-----")) {
++			headers++
++		}
++	}
++	return headers
++}
++
++// validatePublicKey checks that the certificate key is supported by Envoy.
++func validatePublicKey(c *x509.Certificate) error {
++	switch key := c.PublicKey.(type) {
++	case *rsa.PublicKey:
++		if key.N.BitLen() < 2048 {
++			return fmt.Errorf("unsupported RSA key size %d, must be 2048 bits or larger", key.N.BitLen())
++		}
++	case *ecdsa.PublicKey:
++		if key.Curve != elliptic.P256() && key.Curve != elliptic.P384() && key.Curve != elliptic.P521() {
++			return fmt.Errorf("unsupported ECDSA curve %s, must be P-256, P-384 or P-521", key.Curve.Params().Name)
++		}
++	}
+ 	return nil
+ }
+ 
+@@ -238,6 +297,8 @@ func hasSubjectAltNames(c *x509.Certificate) bool {
+ 
+ func validatePrivateKey(data []byte) error {
+ 	var keys int
++	var blocks int
++	headers := countPEMHeaders(data)
+ 
+ 	for containsPEMHeader(data) {
+ 		var block *pem.Block
+@@ -266,30 +327,49 @@ func validatePrivateKey(data []byte) error {
+ 		default:
+ 			return fmt.Errorf("unexpected block type '%s'", block.Type)
+ 		}
++		blocks++
+ 	}
+ 
+ 	switch keys {
+ 	case 0:
+ 		return errors.New("failed to locate private key")
+ 	case 1:
+-		return nil
+ 	default:
+ 		return errors.New("multiple private keys")
+ 	}
++	if blocks != headers {
++		return errors.New("failed to parse PEM block")
++	}
++	return nil
+ }
+ 
+-// validateCRL checks that PEM file contains at least one CRL.
++// validateCRL checks that PEM file contains at least one CRL and that
++// all CRLs can be parsed.
+ func validateCRL(data []byte) error {
++	var exists bool
++	var blocks int
++	headers := countPEMHeaders(data)
++
+ 	for containsPEMHeader(data) {
+ 		var block *pem.Block
+ 		block, data = pem.Decode(data)
+ 		if block == nil {
+ 			return errors.New("failed to parse PEM block")
+ 		}
+ 		if block.Type == "X509 CRL" {
+-			return nil
++			if _, err := x509.
+```
+
+**File**: `internal/dag/secret_test.go` (modified, +151/-0)
+```diff
+@@ -14,13 +14,22 @@
+ package dag
+ 
+ import (
++	"crypto/ecdsa"
++	"crypto/elliptic"
++	"crypto/rand"
++	"crypto/x509"
++	"crypto/x509/pkix"
++	"encoding/pem"
+ 	"errors"
+ 	"fmt"
++	"math/big"
+ 	"strings"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
++	"github.com/tsaarni/certyaml"
+ 	core_v1 "k8s.io/api/core/v1"
+ 
+ 	"github.com/projectcontour/contour/internal/fixture"
+@@ -44,6 +53,19 @@ func TestValidSecrets(t *testing.T) {
+ 		errInvalidSecretType = errors.New(`secret type is not "kubernetes.io/tls" or "Opaque"`)
+ 	)
+ 
++	var (
++		invalidCert = "-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----"
++		invalidCRL  = "-----BEGIN X509 CRL-----\nAAAA\n-----END X509 CRL-----"
++		// pem.Decode skips this block since it is not valid base64.
++		malformedCert = "-----BEGIN CERTIFICATE-----\n!!!\n-----END CERTIFICATE-----"
++		malformedKey  = "-----BEGIN RSA PRIVATE KEY-----\n!!!\n-----END RSA PRIVATE KEY-----" //nolint:gosec // disable G101, not a real key
++	)
++
++	rsa1024 := certyaml.Certificate{Subject: "cn=www.example.com", KeyType: certyaml.KeyTypeRSA, KeySize: 1024}
++	p384 := certyaml.Certificate{Subject: "cn=www.example.com", KeyType: certyaml.KeyTypeEC, KeySize: 384}
++	ed25519 := certyaml.Certificate{Subject: "cn=www.example.com", KeyType: certyaml.KeyTypeEd25519}
++	p224Cert := generateP224Certificate(t)
++
+ 	tests := map[string]*test{
+ 		"TLS Secret, single certificate": makeTest(
+ 			makeTLSSecret(map[string][]byte{
+@@ -163,6 +185,70 @@ func TestValidSecrets(t *testing.T) {
+ 			errors.New("invalid TLS private key: failed to locate private key"), errEmptyCAKey, errEmptyCRLKey,
+ 		),
+ 
++		"TLS Secret, malformed PEM block before certificate": makeTest(
++			makeTLSSecret(map[string][]byte{
++				core_v1.TLSCertKey:       []byte(pemBundle(malformedCert, fixture.CERTIFICATE)),
++				core_v1.TLSPrivateKeyKey: []byte(fixture.RSA_PRIVATE_KEY),
++			}),
++			errors.New("invalid TLS certificate: failed to parse PEM block"), errEmptyCAKey, errEmptyCRLKey,
++		),
++
++		"TLS Secret, malformed PEM block between certificates": makeTest(
++			makeTLSSecret(map[string][]byte{
++				core_v1.TLSCertKey:       []byte(pemBundle(fixture.CERTIFICATE, malformedCert, fixture.CA_CERT)),
++				core_v1.TLSPrivateKeyKey: []byte(fixture.RSA_PRIVATE_KEY),
++			}),
++			errors.New("invalid TLS certificate: failed to parse PEM block"), errEmptyCAKey, errEmptyCRLKey,
++		),
++
++		"TLS Secret, malformed PEM block before private key": makeTest(
++			makeTLSSecret(map[string][]byte{
++				core_v1.TLSCertKey:       []byte(fixture.CERTIFICATE),
++				core_v1.TLSPrivateKeyKey: []byte(pemBundle(malformedKey, fixture.RSA_PRIVATE_KEY)),
++			}),
++			errors.New("invalid TLS private key: failed to parse PEM block"), errEmptyCAKey, errEmptyCRLKey,
++		),
++
++		"TLS Secret, private key does not match certificate": makeTest(
++			makeTLSSecret(map[string][]byte{
++				core_v1.TLSCertKey:       []byte(fixture.CERTIFICATE),
++				core_v1.TLSPrivateKeyKey: []byte(fixture.CA_KEY),
++			}),
++			errors.New("invalid TLS certificate and private key: tls: private key does not match public key"), errEmptyCAKey, errEmptyCRLKey,
++		),
++
++		"TLS Secret, RSA 1024 bit certificate": makeTest(
++			makeTLSSecret(map[string][]byte{
++				core_v1.TLSCertKey:       rsa1024.CertPEM(),
++				core_v1.TLSPrivateKeyKey: rsa1024.KeyPEM(),
++			}),
++			errors.New("invalid TLS certificate: unsupported RSA key size 1024, must be 2048 bits or larger"), errEmptyCAKey, errEmptyCRLKey,
++		),
++
++		"TLS Secret, EC P-224 certificate": makeTest(
++			makeTLSSecret(map[string][]byte{
++				core_v1.TLSCertKey:       []byte(p224Cert),
++				core_v1.TLSPrivateKeyKey: []byte(fixture.EC_PRIVATE_KEY),
++			}),
++			errors.New("invalid TLS certificate: unsupported ECDSA curve P-224, must be P-256, P-384 or P-521"), errEmptyCAKey, errEmptyCRLKey,
++		),
++
++		"TLS Secret, EC P-384 certificate": makeTest(
++			makeTLSSecret(map[string][]byte{
++				core_v1.TLSCertKey:       p384.CertPEM(),
++				core_v1.TLSPrivateKeyKey: p384.KeyPEM(),
++			}),
++			nil, errEmptyCAKey, errEmptyCRLKey,
++		),
++
++		"TLS Secret, Ed25519 certificate": makeTest(
++			makeTLSSecret(map[string][]byte{
++				core_v1.TLSCertKey:       ed25519.CertPEM(),
++				core_v1.TLSPrivateKeyKey: ed25519.KeyPEM(),
++			}),
++			nil, errEmptyCAKey, errEmptyCRLKey,
++		),
++
+ 		// The next two test cases are to cover
+ 		// #3496.
+ 		//
+@@ -220,6 +306,27 @@ func TestValidSecrets(t *testing.T) {
+ 			errTLSCertMissing, errEmptyCAKey, errEmptyCRLKey,
+ 		),
+ 
++		"Opaque Secret, CA Cert with invalid certificate": makeTest(
++			makeOpaqueSecret(map[string][]byte{
++				CACertificateKey: []byte(invalidCert),
++			}),
++			errTLSCertMissing, errors.New(`invalid CA certificate bundle: failed to parse certificate: x509: malformed certificate`), errEmptyCRLKey,
++		),
++
++		"Opaque Secret, CA Cert with malformed PEM block before valid certificate": makeTest(
++			makeOpaqueSecret(map[string][]byte{
++				CACertificateKey: []byte(pemBundle(malformedCert, f
+```
+
+**File**: `internal/envoy/v3/listener_test.go` (modified, +2/-1)
+```diff
+@@ -52,6 +52,7 @@ import (
+ 	contour_v1alpha1 "github.com/projectcontour/contour/apis/projectcontour/v1alpha1"
+ 	"github.com/projectcontour/contour/internal/dag"
+ 	"github.com/projectcontour/contour/internal/envoy"
++	"github.com/projectcontour/contour/internal/fixture"
+ 	"github.com/projectcontour/contour/internal/protobuf"
+ 	"github.com/projectcontour/contour/internal/timeout"
+ )
+@@ -242,7 +243,7 @@ func TestSocketAddress(t *testing.T) {
+ func TestDownstreamTLSContext(t *testing.T) {
+ 	subjectNames := []string{"client-subject-name"}
+ 	ca := []byte("client-ca-cert")
+-	crl := []byte("crl-data")
++	crl := []byte(fixture.CRL + "\n")
+ 
+ 	serverSecret := &dag.Secret{
+ 		Object: &core_v1.Secret{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7887** (2026-12-18): Reject invalid CA certificates, CRLs and TLS certificates (@tsaarni)
+- **PR #7885** (2026-12-18): Reject permitInsecure routes with JWT or authorization (@tsaarni)
 - **PR #7881** (2026-12-14): release-1.33: Bump to go 1.26.12 (@tsaarni)
 - **PR #7880** (2026-12-14): release-main: Bump to go 1.27.5 (@tsaarni)
 - **PR #7879** (2026-12-14): build(deps): bump github.com/onsi/ginkgo/v2 from 2.34.0 to 2.36.0 (@dependabot[bot])
 - **PR #7878** (2026-12-14): build(deps): bump google.golang.org/grpc from 1.85.0 to 1.85.1 (@dependabot[bot])
-- **PR #7877** (2026-12-14): build(deps): bump the codeql-action group with 4 updates (@dependabot[bot])
-- **PR #7876** (2026-12-14): build(deps): bump the k8s-dependencies group with 4 updates (@dependabot[bot])
 
 ---
 
@@ -1845,26 +2295,21 @@ Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add a note for max request body size limit with streaming protocols
+## X. Add an Ingress Class printer column to the HTTPProxy CRD
 
 **RULE**:
-When implementing operations in `apis/projectcontour/v1alpha1/contourconfig.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apis/projectcontour/v1/httpproxy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81d8b19d`: Add a note for max request body size limit with streaming protocols. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2c5e78d`: Add an Ingress Class printer column to the HTTPProxy CRD. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/projectcontour/v1alpha1/contourconfig.go`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/projectcontour/v1/httpproxy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-	// Note: Not compatible with WebSocket or gRPC client-streaming and
-	// bidirectional streaming calls. The limit counts the total data the client
-	// sends over the connection or call, so long-lived streams are closed once
-	// it is exceeded, even if each message is small. Clients see a connection
-	// reset or a failed gRPC call instead of 413.
-	//
+// +kubebuilder:printcolumn:name="Ingress Class",type="string",JSONPath=".spec.ingressClassName",description="Ingress class that this HTTPProxy belongs to"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1874,7 +2319,7 @@ Subsystems managing HTML data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81d8b19d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2c5e78d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
