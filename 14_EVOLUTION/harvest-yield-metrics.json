@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T14:13:48.219Z",
-  "total_cycles_completed": 18850,
-  "total_learnings_persisted": 18850,
+  "last_updated": "2026-12-18T14:29:15.150Z",
+  "total_cycles_completed": 18852,
+  "total_learnings_persisted": 18852,
   "total_rules_promoted": 16015,
   "history": [
-    {
-      "timestamp": "2026-12-17T20:25:04.495Z",
-      "repository": "goharbor/harbor",
-      "learningId": "learn-github-goharbor-harbor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T20:40:50.008Z",
-      "repository": "inclusionAI/Ling-3.2-air",
-      "learningId": "learn-huggingface-inclusionai-ling-3-2-air",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T20:40:53.739Z",
       "repository": "xevrion/hatchzip",
@@ -1403,6 +1389,20 @@
       "repository": "lioensky/VCPToolBox",
       "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T14:29:12.560Z",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T14:29:15.150Z",
+      "repository": "CohereLabs/cohere-transcribe-2.0-nano",
+      "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

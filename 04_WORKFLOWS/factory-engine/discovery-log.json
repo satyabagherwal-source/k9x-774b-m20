@@ -24424,5 +24424,17 @@
     "qualityScore": 1001,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-18T07:03:49.329Z"
+  },
+  {
+    "name": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "fullName": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 (267 likes, 2800 downloads)",
+    "likes": 267,
+    "downloads": 2800,
+    "qualityScore": 4670,
+    "discoveredAt": "2026-12-18T14:26:57.893Z"
   }
 ]

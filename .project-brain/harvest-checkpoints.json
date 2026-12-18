@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T14:13:48.223Z",
+  "last_updated": "2026-12-18T14:29:15.161Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -21906,14 +21906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
-      "content_hash": "3de01d42484f768ea9039d69a93011f56fdea96777b7cf07189bd0e4d023f54e",
-      "verified_at": "2026-12-08T11:47:20.303Z",
+      "content_hash": "47b8b218dc34d0decbe77653f7cda35e88553ec0931a072aea23fc77b45b84e5",
+      "verified_at": "2026-12-18T14:29:15.160Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T11:47:20.303Z"
+      "last_updated": "2026-12-18T14:29:15.160Z"
     },
     "googleanalytics/google-analytics-mcp": {
       "repository": "googleanalytics/google-analytics-mcp",
@@ -22799,6 +22799,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-18T07:07:27.522Z"
+    },
+    "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4": {
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4",
+      "content_hash": "500421555bd12136b690576cdba325b5c717814374e6f846e43d0d8ea0d8f0a7",
+      "verified_at": "2026-12-18T14:29:12.570Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-18T14:29:12.570Z"
     }
   },
   "repos": {

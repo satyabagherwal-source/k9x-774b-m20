@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-8X18",
-    "timestamp": "2026-12-16T18:41:57.308Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "49aab20dbc3d57149196729e68c7b834806ebc2f8607c69b5a2e6ca7d2450f03",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-QR0U",
-    "timestamp": "2026-12-16T18:55:49.326Z",
-    "repository": "LiquidAI/LFM3-1.7B-GGUF",
-    "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-    "contentHash": "17c6327bfce3939449923a9a2b110c9bbc2052a176376935ae4fecd251729a03",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-QZLH",
     "timestamp": "2026-12-16T18:56:00.437Z",
     "repository": "siderolabs/talos",
@@ -7492,6 +7462,36 @@
     "contentHash": "6c8bb1a30eb62eb6c5c132bb764f62ec9d935f213685b7496f93d6468d78fc3c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-3L5V",
+    "timestamp": "2026-12-18T14:29:12.547Z",
+    "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4",
+    "contentHash": "500421555bd12136b690576cdba325b5c717814374e6f846e43d0d8ea0d8f0a7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-3N5T",
+    "timestamp": "2026-12-18T14:29:15.137Z",
+    "repository": "CohereLabs/cohere-transcribe-2.0-nano",
+    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
+    "contentHash": "47b8b218dc34d0decbe77653f7cda35e88553ec0931a072aea23fc77b45b84e5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T14:13:59.322Z",
-  "total_records": 4386,
+  "last_updated": "2026-12-18T14:30:01.157Z",
+  "total_records": 4389,
   "domains": {
     "A": {
       "total": 49,
@@ -126,7 +126,7 @@
       ]
     },
     "D": {
-      "total": 1425,
+      "total": 1428,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1552,7 +1552,10 @@
         "DOM-D-FB4CEDC1",
         "domain_intelligence-research-knowledge-intelligence-crate-crate-core-invariants",
         "DOM-D-0815D318",
-        "domain_intelligence-research-knowledge-intelligence-crate-crate-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-crate-crate-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-cor",
+        "DOM-D-3F68AB97",
+        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-"
       ]
     },
     "E": {
@@ -35516,8 +35519,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "5ad0a4d9c2bd52ca79bc01353d419afec5ed95112c119b19a7a4f02e4f9e5df7",
-      "created_at": "2026-12-18T13:21:58.182Z"
+      "content_hash": "442fed16c81b7b434a502b03e2105e7cd442cb8f34a9ed0be5d8c85b0dabd9ba",
+      "created_at": "2026-12-18T14:30:01.157Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -64007,8 +64010,8 @@
       "title": "Research & Knowledge Intelligence: CohereLabs/cohere-transcribe-2.0-nano Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-coherelabs-cohere-transcribe-2-0-nano-research-knowledge-intelligence-coherel.md",
       "repository": "CohereLabs/cohere-transcribe-2.0-nano",
-      "content_hash": "95df0a362a2eed6e8a6d955513fcd6136473e8d5ed1f5d42ddd965341f659b73",
-      "created_at": "2026-12-08T11:47:20.668Z"
+      "content_hash": "61b39802f238593866234e8ad0107948434cbce4e61020eb5fde6374045a2795",
+      "created_at": "2026-12-18T14:29:15.507Z"
     },
     "DOM-D-BCA6A21A": {
       "record_id": "DOM-D-BCA6A21A",
@@ -64058,8 +64061,8 @@
       "title": "Research & Knowledge Intelligence: hf-coherelabs-cohere-transcribe-2.0-nano-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-coherelabs-cohere-transcribe-2-0-nano-learnings-research-knowledge-intelligen.md",
       "repository": "hf-coherelabs-cohere-transcribe-2.0-nano-learnings",
-      "content_hash": "255a228b62e9ece3d157b3cac002d5ff0af914de286aea3b29d2a24f3bf69101",
-      "created_at": "2026-12-08T11:48:03.449Z"
+      "content_hash": "92980add5ab99abf7ba10e0303fabedb7026a334c9137c6ce9021e6e5d69ad0a",
+      "created_at": "2026-12-18T14:29:58.230Z"
     },
     "DOM-H-97D7F08E": {
       "record_id": "DOM-H-97D7F08E",
@@ -78458,6 +78461,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-18T13:55:31.894Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-cor": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-cor",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-research-knowledge-intelligence-.md",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "content_hash": "ef007af0e7baed68925ce5e78e737cc5b9740e0cabe9d3a88e0f508441602831",
+      "created_at": "2026-12-18T14:29:12.934Z"
+    },
+    "DOM-D-3F68AB97": {
+      "record_id": "DOM-D-3F68AB97",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4))  \n> **Source",
+      "content_hash": "0e915af819b94a04dce7d7e180eb78a14e8570314dda454c679430501202e409",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md`  \n> **Source**: huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md`  \n> **Source**: huggin",
+      "provenance": {
+        "source_uri": "project://hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T14:29:26.790Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T14:29:56.693Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-learnings-research-knowledge-int.md",
+      "repository": "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings",
+      "content_hash": "24efa5354c172dde79488274c632d6c551644aa4a7cc54e5c50b65f84bdab4f1",
+      "created_at": "2026-12-18T14:29:57.380Z"
     }
   }
 }

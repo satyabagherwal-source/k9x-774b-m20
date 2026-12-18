@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T11:48:03.272Z",
+  "timestamp": "2026-12-18T14:29:58.039Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-coherelabs-cohere-transcribe-2.0-nano-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-coherelabs-cohere-transcribe-2.0-nano-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T11:48:03.272Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T14:29:58.039Z`  
 > **Learning ID**: `LEARN-EVO-hf-coherelabs-cohere-transcribe-2.0-nano-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-coherelab`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T11:47:19.307Z  
+> **Timestamp**: 2026-12-18T14:29:14.307Z  
 > **Learning ID**: `learn-huggingface-coherelabs-cohere-transcribe-2-0-nano`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T11:45:04.996Z  
+> **Harvest Timestamp**: 2026-12-18T14:29:14.303Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10 downloads | 154 likes
+- **Stars / Engagement**: 30225 downloads | 641 likes
 
 ---
 

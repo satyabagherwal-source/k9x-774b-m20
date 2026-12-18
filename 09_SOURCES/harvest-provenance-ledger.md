@@ -20080,3 +20080,6 @@ Every entry in this ledger must capture:
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `acd54cfe` | Multi-dimensional audit evidence | 2026-12-18T14:13:35.024Z |
 | `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `a609219a` | Multi-dimensional audit evidence | 2026-12-18T14:13:39.268Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `eb1b90dd` | Multi-dimensional audit evidence | 2026-12-18T14:13:48.212Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-18T14:29:12.553Z |
+| `learn-huggingface-coherelabs-cohere-transcribe-2-0-nano` | `https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano` | `hf-coherel` | Multi-dimensional audit evidence | 2026-12-18T14:29:15.143Z |
+| `learn-dom-d-3f68ab97` | `project://hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md` | 2026-12-18T14:29:56.755Z |

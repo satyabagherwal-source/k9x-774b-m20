@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T13:55:32.015Z",
+  "updated_at": "2026-12-18T14:29:56.750Z",
   "statistics": {
-    "total_nodes": 1077,
+    "total_nodes": 1078,
     "total_edges": 381,
     "domain_distribution": {
-      "D": 525,
+      "D": 526,
       "M": 1,
       "H": 286,
       "J": 33,
@@ -24003,6 +24003,28 @@
       ],
       "created_at": "2026-12-18T13:55:32.014Z",
       "updated_at": "2026-12-18T13:55:32.014Z"
+    },
+    "DOM-D-3F68AB97": {
+      "id": "DOM-D-3F68AB97",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md`  \n> **Source**: huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md`  \n> **Source**: huggin",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T14:29:26.790Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-18T14:29:56.749Z",
+      "updated_at": "2026-12-18T14:29:56.749Z"
     }
   },
   "edges": [

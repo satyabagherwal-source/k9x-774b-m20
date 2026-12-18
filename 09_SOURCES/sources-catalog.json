@@ -14475,8 +14475,8 @@
     "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
     "sourceVersion": "hf-coherelabs-cohere-transcribe-2.0-nano",
     "license": "Open-Source",
-    "contentHash": "3de01d42484f768ea9039d69a93011f56fdea96777b7cf07189bd0e4d023f54e",
-    "lastHarvestedAt": "2026-12-08T11:47:20.291Z",
+    "contentHash": "47b8b218dc34d0decbe77653f7cda35e88553ec0931a072aea23fc77b45b84e5",
+    "lastHarvestedAt": "2026-12-18T14:29:15.143Z",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano"
   },
   "googleanalytics-google-analytics-mcp": {
@@ -15058,5 +15058,15 @@
     "contentHash": "e6e5d5efd1c962b044bf05f80b607ae26d55287a93173d09e2f05873b9093cf9",
     "lastHarvestedAt": "2026-12-18T07:07:27.511Z",
     "learningId": "learn-github-fossasia-arnstack"
+  },
+  "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4": {
+    "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4",
+    "license": "Open-Source",
+    "contentHash": "500421555bd12136b690576cdba325b5c717814374e6f846e43d0d8ea0d8f0a7",
+    "lastHarvestedAt": "2026-12-18T14:29:12.553Z",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4"
   }
 }
