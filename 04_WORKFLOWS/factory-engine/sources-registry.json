@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T21:32:29.872Z",
-    "lastVerified": "2026-12-18T21:32:29.872Z",
+    "lastChecked": "2026-12-18T21:47:04.532Z",
+    "lastVerified": "2026-12-18T21:47:04.532Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -332,8 +332,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T20:48:14.260Z",
-    "lastVerified": "2026-12-18T20:48:14.260Z",
+    "lastChecked": "2026-12-18T21:46:56.549Z",
+    "lastVerified": "2026-12-18T21:46:56.549Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -404,11 +404,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "openziti-zrok": {
-    "name": "zrok",
+    "name": "openziti/zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-18T14:13:38.752Z",
-    "revisionIdentifier": "e41bf4e1",
-    "lastVerified": "2026-12-18T14:13:38.752Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-18T21:46:55.718Z",
+    "lastVerified": "2026-12-18T21:46:55.718Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-openziti-zrok",
+    "contentHash": "f332a3ffd91850d688b6c8157fac35df768a90759f0365d1f1baa3fbeb49ad65",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -565,9 +575,9 @@
   "open-policy-agent-gatekeeper": {
     "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "lastChecked": "2026-12-17T17:54:35.764Z",
+    "lastChecked": "2026-12-18T21:46:49.062Z",
     "revisionIdentifier": "134f98ca",
-    "lastVerified": "2026-12-17T17:54:35.764Z"
+    "lastVerified": "2026-12-18T21:46:49.062Z"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -1050,13 +1060,13 @@
     "officialUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T09:09:46.037Z",
-    "lastVerified": "2026-12-13T09:09:46.037Z",
+    "lastChecked": "2026-12-18T21:46:44.096Z",
+    "lastVerified": "2026-12-18T21:46:44.096Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-    "contentHash": "987c987dff3069e307884aefc9005fb55afa34b93995a29ca64017456f8afd20",
-    "promotedRulesCount": 2,
+    "contentHash": "fa043a91cbf466c1f031ace0da8d12b896245b203678b1c639106f1799bf7adc",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -4960,12 +4970,12 @@
     "officialUrl": "https://github.com/slatedb/slatedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T15:07:59.356Z",
-    "lastVerified": "2026-12-17T15:07:59.356Z",
+    "lastChecked": "2026-12-18T21:46:58.085Z",
+    "lastVerified": "2026-12-18T21:46:58.085Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "4de4c58696b51259ffd1a31edffa3363064d5a43062125452905ee1660e1d250",
+    "contentHash": "b0060a4d9b5422c5e78b5346538d1ec619d49486da87308152646153e34cb269",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -6157,9 +6167,9 @@
   "sentrux-sentrux": {
     "name": "sentrux",
     "officialUrl": "https://github.com/sentrux/sentrux",
-    "lastChecked": "2026-12-17T05:11:04.450Z",
+    "lastChecked": "2026-12-18T21:46:41.511Z",
     "revisionIdentifier": "6f8ff3c1",
-    "lastVerified": "2026-12-17T05:11:04.450Z"
+    "lastVerified": "2026-12-18T21:46:41.511Z"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
     "name": "Qwen/Qwen3-VL-8B-Instruct",
@@ -10725,9 +10735,9 @@
   "kruszoneq-macusb": {
     "name": "macUSB",
     "officialUrl": "https://github.com/Kruszoneq/macUSB",
-    "lastChecked": "2026-12-15T12:24:30.530Z",
+    "lastChecked": "2026-12-18T21:46:46.931Z",
     "revisionIdentifier": "777ed534",
-    "lastVerified": "2026-12-15T12:24:30.530Z"
+    "lastVerified": "2026-12-18T21:46:46.931Z"
   },
   "inikulin-parse5": {
     "name": "inikulin/parse5",

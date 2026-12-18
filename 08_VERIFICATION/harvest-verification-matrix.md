@@ -20135,3 +20135,6 @@
 | `CYCLE-20261218-SMQ8` | `2026-12-18T21:20:35.600Z` | `microsoft/Security-101` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14846` | Yes (`8dba188f...`) |
 | `CYCLE-20261218-7OSG` | `2026-12-18T21:32:18.112Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`ed9e10bb...`) |
 | `CYCLE-20261218-7V07` | `2026-12-18T21:32:26.167Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14847` | Yes (`290976a1...`) |
+| `CYCLE-20261218-Q9US` | `2026-12-18T21:46:45.220Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`fa043a91...`) |
+| `CYCLE-20261218-QJLU` | `2026-12-18T21:46:57.858Z` | `openziti/zrok` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14848` | Yes (`f332a3ff...`) |
+| `CYCLE-20261218-QLFX` | `2026-12-18T21:47:00.237Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14849` | Yes (`b0060a4d...`) |

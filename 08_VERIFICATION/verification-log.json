@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-JUPE",
-    "timestamp": "2026-12-17T01:22:22.130Z",
-    "repository": "nativewind/nativewind",
-    "learningId": "learn-github-nativewind-nativewind",
-    "contentHash": "cb08e2fb390545a0b18751038e2f70a948a64c41432b35373e41be8ad448c22d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-K2F7",
-    "timestamp": "2026-12-17T01:22:32.131Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a679564ca1edcea5c1f7b2344451339d2ad91307a6be6d493efaaac1d88d80ce",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-O4ES",
-    "timestamp": "2026-12-17T01:25:41.332Z",
-    "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-    "contentHash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-28C1",
     "timestamp": "2026-12-17T01:36:39.601Z",
     "repository": "baidu/ERNIE-5.5-Flash-Base",
@@ -7490,6 +7445,51 @@
     "repository": "RevenueCat/purchases-ios",
     "learningId": "learn-github-revenuecat-purchases-ios",
     "contentHash": "290976a15716b00cffa4c276c9f7d1a6cee88edad8fc720ac23b89d77f72d3d2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-Q9US",
+    "timestamp": "2026-12-18T21:46:45.220Z",
+    "repository": "meta-llama/Llama-3.1-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+    "contentHash": "fa043a91cbf466c1f031ace0da8d12b896245b203678b1c639106f1799bf7adc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-QJLU",
+    "timestamp": "2026-12-18T21:46:57.858Z",
+    "repository": "openziti/zrok",
+    "learningId": "learn-github-openziti-zrok",
+    "contentHash": "f332a3ffd91850d688b6c8157fac35df768a90759f0365d1f1baa3fbeb49ad65",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-QLFX",
+    "timestamp": "2026-12-18T21:47:00.237Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "b0060a4d9b5422c5e78b5346538d1ec619d49486da87308152646153e34cb269",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

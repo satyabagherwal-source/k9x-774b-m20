@@ -295,8 +295,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "sourceVersion": "hf-meta-llama-llama-3.1-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "987c987dff3069e307884aefc9005fb55afa34b93995a29ca64017456f8afd20",
-    "lastHarvestedAt": "2026-12-13T09:13:56.616Z",
+    "contentHash": "fa043a91cbf466c1f031ace0da8d12b896245b203678b1c639106f1799bf7adc",
+    "lastHarvestedAt": "2026-12-18T21:46:45.227Z",
     "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct"
   },
   "hf-xingchen-agi-teleocr": {
@@ -2213,10 +2213,10 @@
     "repository": "openziti/zrok",
     "platform": "github",
     "sourceUrl": "https://github.com/openziti/zrok",
-    "sourceVersion": "e41bf4e1",
+    "sourceVersion": "1e97e201",
     "license": "Apache-2.0",
-    "contentHash": "a3cd4191c637976c66a9bcd53ec9a9ba3ff656164fe8066595e9b5322e4daa87",
-    "lastHarvestedAt": "2026-12-11T19:07:02.257Z",
+    "contentHash": "f332a3ffd91850d688b6c8157fac35df768a90759f0365d1f1baa3fbeb49ad65",
+    "lastHarvestedAt": "2026-12-18T21:46:57.864Z",
     "learningId": "learn-github-openziti-zrok"
   },
   "crate-crate": {
@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "3320937d",
+    "sourceVersion": "5c3c3031",
     "license": "Apache-2.0",
-    "contentHash": "4de4c58696b51259ffd1a31edffa3363064d5a43062125452905ee1660e1d250",
-    "lastHarvestedAt": "2026-12-17T15:08:00.748Z",
+    "contentHash": "b0060a4d9b5422c5e78b5346538d1ec619d49486da87308152646153e34cb269",
+    "lastHarvestedAt": "2026-12-18T21:47:00.243Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {

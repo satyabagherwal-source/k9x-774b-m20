@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T21:32:32.733Z",
+  "last_updated": "2026-12-18T21:47:08.642Z",
   "directives": [
     {
       "id": "CD-001",
@@ -165406,6 +165406,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9E7355-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-QQ7O",
+      "directive_title": "Empirical Invariant Guard in cla.yml",
+      "source_repo": "openziti-zrok-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QQ7O-empirical-invariant-guard-in-cla-yml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-QRXD",
+      "directive_title": "Encode writer_epoch in SST metadata",
+      "source_repo": "slatedb-slatedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QRXD-encode-writer_epoch-in-sst-metadata.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5AB2E6",
+      "directive_title": "Empirical Invariant Guard in cla.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "openziti-zrok",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5AB2E6-empirical-invariant-guard-in-cla-yml.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-3BE088",
+      "directive_title": "Encode writer_epoch in SST metadata",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "slatedb-slatedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3BE088-encode-writer-epoch-in-sst-metadata.md",
       "staged_date": "2026-12-18"
     }
   ]

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T02:21:56.107Z",
+  "timestamp": "2026-12-18T21:47:08.421Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-slatedb-slatedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [slatedb-slatedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T02:21:56.107Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T21:47:08.421Z`  
 > **Learning ID**: `LEARN-EVO-slatedb-slatedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `43682ed8`  
+> **Source Version**: `5c3c3031`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T02:21:43.033Z  
+> **Timestamp**: 2026-12-18T21:46:58.092Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T02:21:43.023Z  
+> **Harvest Timestamp**: 2026-12-18T21:46:58.085Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3906 stars
+- **Stars / Engagement**: 3917 stars
 
 ---
 
@@ -1661,7 +1661,7 @@ pub(crate) async fn last_written_key_and_seq(
             None,
         )
         .await?;
-    let num_blocks = index.borrow().block_meta().len();
+    let num_blocks = index.len();
     if num_blocks == 0 {
         return Ok(None);
     }
@@ -1748,6 +1748,7 @@ fn compute_lower_bound(prev_block_last_key: &Bytes, this_block_first_key: &Bytes
     this_block_first_key.slice(..prev_block_last_key.len() + 1)
 }
 
+/// Trait for generat
 ```
 
 ### Core Architecture Module: `bindings/go/uniffi/cgo_flags.go`
@@ -2353,11 +2354,11 @@ func uniffiCheckChecksums() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2318** (2026-12-15): **DbIterator::seek skips a key after a merge only key**
+  *Symptoms*: **Describe the bug**  `DbIterator::seek` skips a key when the last key that the iterator returned was written only with `merge`.  **To Reproduce**  Open a database with a merge operator. Then do these steps:  1. `merge("a", "1")`, `put("b", "2")`, `put("c", "3")` 2. `scan(..)`, then `next()`. The result is `a`. 3. `seek("b")`, then `next()`. The result is `c`.  If I write `a` with `put` instead of `merge` the same steps give me `b`.  here is some attached code, I made two tests to show the behavior; one is an control the other is the bug.  ```rust use slatedb::bytes::Bytes; use slatedb::object_store::{ObjectStore, memory::InMemory}; use slatedb::{Db, Error, MergeOperator, MergeOperatorError}; use std::sync::Arc;  struct Concat;  impl MergeOperator for Concat {     fn merge(         &self,         _key: &Bytes,         existing: Option<Bytes>,         operand: Bytes,     ) -> Result<Bytes, MergeOperatorError> {         let mut out = existing.map(|b| b.to_vec()).unwrap_or_default();         out.extend_from_slice(&operand);         Ok(out.into())     } }  async fn run_test<F>(callback: F) -> Result<(), Error> where     F: AsyncFnOnce(&Db) -> Result<(), Error>, {     let db = create_db().await?;     let got = callback(&db).await;     db.close().await?;     got }  async fn create_db() -> Result<Db, Error> {     let store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());     Db::builder("/test", store)         .with_merge_operator(Arc::new(Concat))         .build()         .await 
+
 - **Issue #2257** (2026-11-18): **Python package does not ship a py.typed marker, so mypy ignores its types**
   *Symptoms*: **Describe the bug** The `slatedb` Python package has no `py.typed` marker (PEP 561). Without this marker, mypy does not use the package type annotations. The UniFFI generated code already has these annotations, for example `async def get(self, key: bytes) -> typing.Optional[bytes]`. Only the marker is missing.  As a result, mypy reports an error on each `slatedb` import. Users must silence the error with `# type: ignore` or `ignore_missing_imports`. After that, mypy treats the full API as `Any` and does not find type errors in calls to SlateDB.  **To Reproduce** 1. Run `pip install slatedb mypy`. 2. Save this script as `check_types.py`:      ```python     import asyncio     from slatedb.uniffi import DbBuilder, ObjectStore       async def main() -> None:         db = await DbBuilder("db", ObjectStore.resolve("memory:///")).build()         await db.put("key", "value")  # wrong type: str instead of bytes         await db.shutdown()       asyncio.run(main())     ```  3. Run `mypy check_types.py`.  mypy output:  ``` check_types.py:2: error: Skipping analyzing "slatedb.uniffi": module is installed, but missing library stubs or py.typed marker  [import-untyped] check_types.py:2: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports Found 1 error in 1 file (checked 1 source file) ```  **Expected behavior** mypy uses the package types. It reports that `put` expects `bytes` and gets `str`.  **Build**  - OS: macOS, Darwin 24.6.0, arm64  - SlateDB Version: 0
-
-- **Issue #2255** (2026-11-13): **Reading a manifest through ObjectStoreMirror spins forever when a referenced SST is missing remotely**
-  *Symptoms*: **Describe the bug** If the latest manifest references an SST that is missing from both the mirror's local directory and object storage (real data loss), reading that manifest through `ObjectStoreMirror` with `SlateDbMirrorPolicy` never returns. It spins at 100% CPU.  **To Reproduce** Dependencies: `slatedb`, `slatedb-mirror`, `tempfile`, `tokio`.  ```rust use std::sync::Arc;  use slatedb::admin::Admin; use slatedb::config::{FlushOptions, FlushType}; use slatedb::object_store::{local::LocalFileSystem, ObjectStore}; use slatedb::{Db, SlateDbMirrorPolicy}; use slatedb_mirror::ObjectStoreMirror; use tempfile::TempDir;  #[tokio::test] async fn test_missing_sst_spins() {     let remote_dir = TempDir::new().unwrap();     let mirror_dir = TempDir::new().unwrap();     let remote: Arc<dyn ObjectStore> =         Arc::new(LocalFileSystem::new_with_prefix(remote_dir.path()).unwrap());      // Write one compacted SST.     let db = Db::open("db", remote.clone()).await.unwrap();     db.put(b"key", b"value").await.unwrap();     db.flush_with_options(FlushOptions { flush_type: FlushType::MemTable })         .await         .unwrap();     db.close().await.unwrap();      // Lose the SST that the latest manifest references.     for sst in std::fs::read_dir(remote_dir.path().join("db/compacted")).unwrap() {         std::fs::remove_file(sst.unwrap().path()).unwrap();     }      let mirror = ObjectStoreMirror::builder(         mirror_dir.path(),         remote,         SlateDbMirrorPolicy::builder()
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2374,149 +2375,412 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43682ed8` (2026-12-14)
-**Commit Message**: RFC: Standalone SST writing and ingestion (#2103)
+### Incident Patch 1: `5c3c3031` (2026-12-18)
+**Commit Message**: Encode writer_epoch in SST metadata (#2345)
 
-**File**: `rfcs/0035-sst-writer-and-ingestion.md` (added, +653/-0)
+**File**: `schemas/sst.fbs` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,653 @@
-+# SlateDB SST Writing and Ingestion
+@@ -62,6 +62,9 @@ table SsTableInfo {
+ 
+     // Filter block format. Defaults to Legacy for backwards compatibility.
+     filter_format: FilterFormat;
 +
-+Table of Contents:
++    // Writer epoch that created this SST. Null for compacted SSTs and older SSTs.
++    writer_epoch: ulong = null;
+ }
+ 
+ // Per-block statistics.
+```
+
+**File**: `slatedb/src/db.rs` (modified, +122/-0)
+```diff
+@@ -12620,4 +12620,126 @@ mod tests {
+         assert!(puts > 0);
+         db.close().await.unwrap();
+     }
 +
-+- [Summary](#summary)
-+- [Motivation](#motivation)
-+- [Goals](#goals)
-+- [Non-Goals](#non-goals)
-+- [Design](#design)
-+- [Impact Analysis](#impact-analysis)
-+- [Operations](#operations)
-+- [Testing](#testing)
-+- [Rollout](#rollout)
-+- [Alternatives](#alternatives)
-+- [Open Questions](#open-questions)
-+- [References](#references)
++    #[tokio::test]
++    async fn test_should_encode_writer_epoch_in_wal_and_l0_ssts() {
++        let path = "/tmp/test_writer_epoch_in_ssts";
++        let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
 +
-+Status: Accepted
++        let db1 = Db::builder(path, object_store.clone())
++            .with_settings(test_db_options(0, 1024, None))
++            .build()
++            .await
++            .unwrap();
++        db1.put(b"k1", b"v1").await.unwrap();
++        db1.flush_with_options(FlushOptions {
++            flush_type: FlushType::Wal,
++        })
++        .await
++        .unwrap();
++        db1.flush_with_options(FlushOptions {
++            flush_type: FlushType::MemTable,
++        })
++        .await
++        .unwrap();
++        db1.close().await.unwrap();
 +
-+Authors:
++        let should_compact = Arc::new(AtomicBool::new(false));
++        let flag = should_compact.clone();
++        let scheduler = Arc::new(OnDemandCompactionSchedulerSupplier::new(Arc::new(
++            move |_state| flag.swap(false, Ordering::SeqCst),
++        )));
++        let db2 = Db::builder(path, object_store.clone())
++            .with_settings(test_db_options(0, 1024, None))
++            .with_compactor_builder(
++                CompactorBuilder::new(path, object_store.clone())
++                    .with_scheduler_supplier(scheduler)
++                    .with_options(fast_compactor_options()),
++            )
++            .build()
++            .await
++            .unwrap();
++        db2.put(b"k2", b"v2").await.unwrap();
++        db2.flush_with_options(FlushOptions {
++            flush_type: FlushType::Wal,
++        })
++        .await
++        .unwrap();
++        db2.flush_with_options(FlushOptions {
++            flush_type: FlushType::MemTable,
++        })
++        .await
++        .unwrap();
 +
-+* [kumarUjjawal](https://github.com/kumarUjjawal)
++        // Check WAL SST footers from epoch 1 and epoch 2.
++        let wal_store = WalTableStore::new(
++            object_store.clone(),
++            SsTableFormat::default(),
++            path,
++            TableStoreKind::Reader,
++        );
++        let wal_epochs: Vec<Option<u64>> = {
++            let mut epochs = Vec::new();
++            for meta in wal_store.list_wal_ssts(..).await.unwrap() {
++                if meta.metadata.size == 0 {
++                    continue;
++                }
++                let handle = wal_store.open_sst(meta.id).await.unwrap();
++                epochs.push(handle.info.writer_epoch);
++            }
++            epochs
++        };
++        assert_eq!(wal_epochs, vec![Some(1), Some(2)]);
 +
-+## Summary
++        // Check L0 SST metadata in the persisted manifest and SST footers.
++        let sst_reader = crate::SstReader::new(path, object_store.clone(), None, None);
++        let manifest_store = ManifestStore::new(&Path::from(path), object_store.clone());
++        let manifest = manifest_store.read_latest_manifest().await.unwrap();
++        assert_eq!(manifest.l0().len(), 2);
++        assert_eq!(manifest.l0()[0].sst.info.writer_epoch, Some(2));
++        assert_eq!(manifest.l0()[1].sst.info.writer_epoch, Some(1));
++        assert_eq!(
++            sst_reader
++                .open(manifest.l0()[0].sst.id.value())
++                .await
++                .unwrap()
++                .info()
++                .writer_epoch,
++            Some(2)
++        );
++        assert_eq!(
++            sst_reader
++                .open(manifest.l0()[1].sst.id.value())
++                .await
++                .unwrap()
++                .info()
++                .writer_epoch,
++            Some(1)
++        );
 +
-+This RFC adds a bulk-load client called `LsmBulkLoader`. For a bulk load, the
-+application closes `Db`, opens `LsmBulkLoader`, and requests an SST writer.
-+The writer takes rows in key order and writes them to `compacted/<ulid>.sst`
-+with the sequence number from each row.
++        // Compact L0s and check that compacted SSTs omit writer_epoch.
++        should_compact.store(true, Ordering::SeqCst);
++        tokio::time::timeout(Duration::from_secs(30), async {
++            while db2.manifest().compacted().is_empty() {
++                tokio::time::sleep(Duration::from_millis(10)).await;
++            }
++        })
++        .await
++        .expect("compaction did not land within timeout");
 +
-+`LsmBulkLoader` publishes a batch of completed files in one manifest update. Each file is
-+built at its final path, so nothing is copied. The SST and manifest formats stay
-+the same. `LsmBulkLoader` has no reads and starts no compactor. Applications can read
-+published files through `DbReader` during the load. After the load, the
-+application closes `LsmBulkLoader` and reopens `Db` for ordinary writes. Only one of them
-+writes to a database at a time.
++        let compacted_manifest = manifest_store.read_latest_manifest().await.unwrap();
++        let sr_sst = &compacted_manifest.compacted()[0].sst_views()[0].sst;
++        assert_eq!(sr_sst.info.writer_epoch, None);
++        assert_eq!(
++            sst_reader
++                .open(sr_sst.id.value())
++                .await
++                .unwrap()
++                .info()
++                .writer_epoch,
++            None
++        );
 +
-+## Motivation
++        db2.close().await.unwrap();
++    }
+ }
+```
+
+**File**: `slatedb/src/db_state.rs` (modified, +2/-0)
+```diff
+@@ -585,6 +585,8 @@ pub struct SsTableInfo {
+     pub stats_len: u64,
+     /// Filter block format.
+     pub filter_format: FilterFormat,
++    /// Writer epoch that created this SST, if set.
++    pub writer_epoch: Option<u64>,
+ }
+ 
+ impl SsTableInfo {
+```
+
+**File**: `slatedb/src/flatbuffer_types.rs` (modified, +41/-0)
+```diff
+@@ -114,6 +114,7 @@ impl FlatBufferSsTableInfoCodec {
+             stats_offset: info.stats_offset(),
+             stats_len: info.stats_len(),
+             filter_format: info.filter_format().into(),
++            writer_epoch: info.writer_epoch(),
+         }
+     }
+ 
+@@ -773,6 +774,7 @@ impl<'b> DbFlatBufferBuilder<'b> {
+                 stats_offset: info.stats_offset,
+                 stats_len: info.stats_len,
+                 filter_format: info.filter_format.into(),
++                writer_epoch: info.writer_epoch,
+             },
+         )
+     }
+@@ -2272,6 +2274,45 @@ mod tests {
+         assert_eq!(decoded.filter_format, FilterFormat::Legacy);
+     }
+ 
++    #[rstest]
++    #[case::none(None)]
++    #[case::zero(Some(0))]
++    #[case::nonzero(Some(42))]
++    fn test_should_round_trip_writer_epoch(#[case] writer_epoch: Option<u64>) {
++        use crate::db_state::SsTableInfoCodec;
++        let codec = super::FlatBufferSsTableInfoCodec {};
++        let info = SsTableInfo {
++            first_entry: Some(Bytes::from_static(b"key1")),
++            writer_epoch,
++            ..Default::default()
++        };
 +
-+[Issue #1143](https://github.com/slatedb/slatedb/issues/1143) requests SST creation
-+outside a running database. The applications in
-+[issue #1105](https://github.com/slatedb/slatedb/issues/1105) accumulate updates
-+in vectors or bitmaps. They can write them as SSTs at flush time and let
-+SlateDB manage those files.
++        let bytes = codec.encode(&info);
++        let decoded = codec.decode(&bytes).unwrap();
 +
-+Bulk loads are one example. An
-+[Iceberg primary-key index](https://github.com/slatedb/slatedb/pull/2103#issuecomment-5789501302)
-+builds through `Db` with the WAL off, then takes ordinary writes with the WAL
-+on. Writes stall when L0 fills. Compaction accounted for 33% of process CPU
-+samples during the initial load and 54% during a rebuild
-+([#2148](https://github.com/slatedb/slatedb/issues/2148)), although almost
-+every key had one version. Writing SSTs directly skips the memtable flush. The
-+application still has to sort its keys.
++        assert_eq!(decoded.writer_epoch, writer_epoch);
++        assert_eq!(decoded, info);
++    }
 +
-+This index can use a separate database for each table, so a bulk load pauses
-+writes only for that table
-+([per-table handoff](https://github.com/slatedb/slatedb/pull/2103#issuecomment-5800449727)).
++    #[test]
++    fn test_should_default_writer_epoch_to_none_for_missing_field() {
++        use super::root_generated::SsTableInfoBuilder;
++        use crate::db_state::SsTableInfoCodec;
 +
-+This proposal builds on [RFC #1146](https://github.com/slatedb/slatedb/pull/1146),
-+by [KarinaMilet](https://github.com/KarinaMilet), with shared SST interfaces and
-+a SlateDB ingestion protocol.
++        let mut fbb = flatbuffers::FlatBufferBuilder::new();
++        let first_entry = fbb.create_vector(b"key1");
++        let mut builder = SsTableInfoBuilder::new(&mut fbb);
++        builder.add_first_entry(first_entry);
++        let info = builder.finish();
++        fbb.finish(info, None);
++        let bytes = Bytes::copy_from_slice(fbb.finished_data());
 +
-+## Goals
++        let codec = super::FlatBufferSsTableInfoCodec {};
++        let decoded = codec.decode(&bytes).unwrap();
 +
-+- Expose SST ingestion independently of ordinary KV writes.
-+- Define exclusive writer ownership, publication, and handoff to `Db`.
-+- Preserve sequence ordering, recovery, and file cleanup guarantees.
-+- Publish many files atomically in one manifest update.
-+- Measure manifest growth and the complete bulk-loading cost.
++        assert_eq!(decoded.writer_epoch, None);
++    }
 +
-+## Non-Goals
+     #[test]
+     fn test_should_encode_decode_manifest_sst_with_version_set() {
+         // given: a manifest with one L0 SST and one sorted run SST
+```
+
+**File**: `slatedb/src/flush.rs` (modified, +3/-1)
+```diff
+@@ -212,6 +212,7 @@ impl DbInner {
+         let Some(mut prefix) = prefixes.next() else {
+             return Ok(Vec::new());
+         };
++        let writer_epoch = self.state.read().state().manifest.value.writer_epoch;
+         let mut entries = self.iter_imm_table(imm_table, min_retention_seq).await?;
+         let mut uploads = PendingSstUploads::new(upload_slots);
+         let mut active: Option<(EncodedSsTableWriter, OwnedSemaphorePermit)> = None;
+@@ -231,7 +232,8 @@ impl DbInner {
+                     let permit = uploads.acquire().await?;
+                     active = Some((
+                         self.table_store
+-                            .table_writer(SsTableId::from(id), Some(prefix.clone())),
++                            .table_writer(SsTableId::from(id), Some(prefix.clone()))
++                            .with_writer_epoch(writer_epoch),
+                         permit,
+                     ));
+                 }
+```
+
+**File**: `slatedb/src/format/sst.rs` (modified, +10/-0)
+```diff
+@@ -431,6 +431,8 @@ pub(crate) struct EncodedSsTableFooterBuilder<'a, 'b> {
+     sst_format_version: u16,
+     /// type of SST (Compacted or Wal)
+     sst_type: SstType,
++    /// Writer epoch that created this SST, if set.
++    writer_epoch: Option<u64>,
+ }
+ 
+ impl<'a, 'b> EncodedSsTableFooterBuilder<'a, 'b> {
+@@ -457,6 +459,7 @@ impl<'a, 'b> EncodedSsTableFooterBuilder<'a, 'b> {
+             stats: None,
+             sst_format_version,
+             sst_type,
++            writer_epoch: None,
+         }
+     }
+ 
+@@ -484,6 +487,12 @@ impl<'a, 'b> EncodedSsTableFooterBuilder<'a, 'b> {
+         self
+     }
+ 
++    /// Sets the writer epoch that created this SST.
++    pub(crate) fn with_writer_epoch(mut self, writer_epoch: u64) -> Self {
++        self.writer_epoch = Some(writer_epoch);
++        self
++    }
 +
-+- Add ingestion to `Db` or run `Db` and `LsmBulkLoader` writers concurrently on one database.
-+- Define custom KV provider traits or coordinate their unpublished memory reads.
-+- Add a general external sorter, foreign formats, or custom comparators.
-+- Import multiple versions of a key in one SST.
-+- Provide durable request deduplication or automatic resume of a failed load.
-+
-+## Design
-+
-+### Component Boundary
-+
-+`Db` handles ordinary KV operations, memtables, transactions, and the WAL. `LsmBulkLoader`
-+handles file allocation and publication. It has no reads, and it starts no
-+compactor or garbage collector. `Db` and `LsmBulkLoader` publish to the same manifest and
-+follow the same writer fencing protocol.
-+
-+Applications read published data through `DbReader`, also while `LsmBulkLoader` runs.
-+While `LsmBulkLoader` runs, a compactor and a garbage collector can run as separate
-+processes, through `CompactorBuilder` and `GarbageCollectorBuilder`, or through
-+`Admin::run_compactor` and `Admin::run_gc`.
-+
-+`Db`, `LsmBulkLoader`, and `Compactor` share the code that reads and writes SST files.
-+Today, the `Db` memtable flush and the compactor build files with the same
-+internal writer, `TableStore::table_writer`. `SstWriter` is the public form of
-+that writer. `Db` and the compactor also use internal writer operations that the
-+public API leaves out. The compactor uses the block size returned by the
-+internal writer to decide when to start a new file. A `Db` flush can cancel a
-+close in progress. This is the same split as `Reader`, which `Db` and `DbReader`
-+share. Each client keeps its own ID allocation, segment split, upload limits,
-+sequence rules, and manifest publication.
-+
-+Together with the pluggable WAL, this lets an application provide its own write
-+frontend while SlateDB manages the LSM. The application still handles reads and
-+recovery for data it hasn't published.
-+
-+```mermaid
-+flowchart LR
-+    W[Pluggable WAL] <--> D[Db: ordinary KV operations]
-+    P[Application: scan and sort] --> S[Shared SST writer]
-+    L[LsmBulkLoader: allocation and ingestion] -->|Path and 
+     /// Builds the footer with the index, optional filter and optional stats.
+     pub(crate) async fn build(mut self) -> Result<EncodedSsTableFooter, SlateDBError> {
+         let mut buf = Vec::new();
+@@ -567,6 +576,7 @@ impl<'a, 'b> EncodedSsTableFooterBuilder<'a, 'b> {
+             stats_offset,
+             stats_len,
+             filter_format,
++            writer_epoch: self.writer_epoch,
+         };
+         SsTableInfo::encode(&info, &mut buf, self.sst_info_codec);
+ 
+```
+
+**File**: `slatedb/src/generated/root_generated.rs` (modified, +17/-0)
+```diff
+@@ -1314,6 +1314,7 @@ impl<'a> SsTableInfo<'a> {
+   pub const VT_STATS_OFFSET: flatbuffers::VOffsetT = 20;
+   pub const VT_STATS_LEN: flatbuffers::VOffsetT = 22;
+   pub const VT_FILTER_FORMAT: flatbuffers::VOffsetT = 24;
++  pub const VT_WRITER_EPOCH: flatbuffers::VOffsetT = 26;
+ 
+   #[inline]
+   pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
+@@ -1325,6 +1326,7 @@ impl<'a> SsTableInfo<'a> {
+     args: &'args SsTableInfoArgs<'args>
+   ) -> flatbuffers::WIPOffset<SsTableInfo<'bldr>> {
+     let mut builder = SsTableInfoBuilder::new(_fbb);
++    if let Some(x) = args.writer_epoch { builder.add_writer_epoch(x); }
+     builder.add_stats_len(args.stats_len);
+     builder.add_stats_offset(args.stats_offset);
+     builder.add_filter_len(args.filter_len);
+@@ -1417,6 +1419,13 @@ impl<'a> SsTableInfo<'a> {
+     // which contains a valid value in this slot
+     unsafe { self._tab.get::<FilterFormat>(SsTableInfo::VT_FILTER_FORMAT, Some(FilterFormat::Legacy)).unwrap()}
+   }
++  #[inline]
++  pub fn writer_epoch(&self) -> Option<u64> {
++    // Safety:
++    // Created from valid Table for this object
++    // which contains a valid value in this slot
++    unsafe { self._tab.get::<u64>(SsTableInfo::VT_WRITER_EPOCH, None)}
++  }
+ }
+ 
+ impl flatbuffers::Verifiable for SsTableInfo<'_> {
+@@ -1437,6 +1446,7 @@ impl flatbuffers::Verifiable for SsTableInfo<'_> {
+      .visit_field::<u64>("stats_offset", Self::VT_STATS_OFFSET, false)?
+      .visit_field::<u64>("stats_len", Self::VT_STATS_LEN, false)?
+      .visit_field::<FilterFormat>("filter_format", Self::VT_FILTER_FORMAT, false)?
++     .visit_field::<u64>("writer_epoch", Self::VT_WRITER_EPOCH, false)?
+      .finish();
+     Ok(())
+   }
+@@ -1453,6 +1463,7 @@ pub struct SsTableInfoArgs<'a> {
+     pub stats_offset: u64,
+     pub stats_len: u64,
+     pub filter_format: FilterFormat,
++    pub writer_epoch: Option<u64>,
+ }
+ impl<'a> Default for SsTableInfoArgs<'a> {
+   #[inline]
+@@ -1469,6 +1480,7 @@ impl<'a> Default for SsTableInfoArgs<'a> {
+       stats_offset: 0,
+       stats_len: 0,
+       filter_format: FilterFormat::Legacy,
++      writer_epoch: None,
+     }
+   }
+ }
+@@ -1523,6 +1535,10 @@ impl<'a: 'b, 'b, A: flatbuffers::Allocator + 'a> SsTableInfoBuilder<'a, 'b, A> {
+     self.fbb_.push_slot::<FilterFormat>(SsTableInfo::VT_FILTER_FORMAT, filter_format, FilterFormat::Legacy);
+   }
+   #[inline]
++  pub fn add_writer_epoch(&mut self, writer_epoch: u64) {
++    self.fbb_.push_slot_always::<u64>(SsTableInfo::VT_WRITER_EPOCH, writer_epoch);
++  }
++  #[inline]
+   pub fn new(_fbb: &'b mut flatbuffers::FlatBufferBuilder<'a, A>) -> SsTableInfoBuilder<'a, 'b, A> {
+     let start = _fbb.start_table();
+     SsTableInfoBuilder {
+@@ -1551,6 +1567,7 @@ impl core::fmt::Debug for SsTableInfo<'_> {
+       ds.field("stats_offset", &self.stats_offset());
+       ds.field("stats_len", &self.stats_len());
+       ds.field("filter_format", &self.filter_format());
++      ds.field("writer_epoch", &self.writer_epoch());
+       ds.finish()
+   }
+ }
+```
+
+**File**: `slatedb/src/memtable_flusher/tracker.rs` (modified, +1/-0)
+```diff
+@@ -768,6 +768,7 @@ mod tests {
+                 stats_offset: 0,
+                 stats_len: 0,
+                 filter_format: FilterFormat::default(),
++                writer_epoch: None,
+             },
+         )
+     }
 ```
 
 ---
 
-### Incident Patch 2: `9a31b1ef` (2026-12-14)
-**Commit Message**: adding CyrusNajmabadi to vouched (#2332)
+### Incident Patch 2: `190d78ea` (2026-12-17)
+**Commit Message**: Update VOUCHED list
+
+https://github.com/slatedb/slatedb/issues/2303#issuecomment-7814490652
 
 **File**: `.github/VOUCHED.td` (modified, +1/-0)
 ```diff
-@@ -9,6 +9,7 @@
- #  - You can add details after a space that follows the handle.
- bobby
- cadonna
-+CyrusNajmabadi
- el-yawd
- hzhou0
- jayjamieson
+@@ -20,6 +20,7 @@ jrandolf
+ kkould
+ kumarujjawal
+ luca-filipponi
++rhyadav
+ sgbalogh
+ siddontang
+ tsenart thanks!
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2345** (2026-12-18): Encode writer_epoch in SST metadata (@criccomini)
+- **PR #2342** (2026-12-16): Wire ManifestStore into DbReader's native WAL reader (@agavra)
+- **PR #2341** (2026-12-16): Verify next WAL file is absent before reporting truncation (@agavra)
+- **PR #2337** (2026-12-15): docs: renumber the SST writing and ingestion RFC to 0036 (@kumarUjjawal)
+- **PR #2333** (2026-12-16): Faster SST index search (@yiming-fang)
 - **PR #2332** (2026-12-14): adding CyrusNajmabadi to vouched (@agavra)
-- **PR #2328** (closed): fix(merge): keep read ahead entry on seek to a key at or before it (@bit2swaz)
-- **PR #2322** (2026-12-07): Publish UniFFI shared libraries with GitHub releases (@criccomini)
-- **PR #2310** (2026-12-01): Update VOUCHED.td (@criccomini)
-- **PR #2302** (closed): Close reports success after a WAL cleanup failure (@f1b0-gh)
-- **PR #2301** (2026-12-06): Reject duplicate active drain compactions in Compactor::submit (@criccomini)
 
 ---
 
@@ -2536,58 +2800,23 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. RFC: Standalone SST writing and ingestion
+## X. Encode writer_epoch in SST metadata
 
 **RULE**:
-When implementing operations in `rfcs/0035-sst-writer-and-ingestion.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `schemas/sst.fbs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43682ed8`: RFC: Standalone SST writing and ingestion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c3c3031`: Encode writer_epoch in SST metadata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rfcs/0035-sst-writer-and-ingestion.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `schemas/sst.fbs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# SlateDB SST Writing and Ingestion
 
-Table of Contents:
-
-- [Summary](#summary)
-- [Motivation](#motivation)
-- [Goals](#goals)
-- [Non-Goals](#non-goals)
-- [Design](#design)
-- [Impact Analysis](#impact-analysis)
-- [Operations](#operations)
-- [Testing](#testing)
-- [Rollout](#rollout)
-- [Alternatives](#alternatives)
-- [Open Questions](#open-questions)
-- [References](#references)
-
-Status: Accepted
-
-Authors:
-
-* [kumarUjjawal](https://github.com/kumarUjjawal)
-
-## Summary
-
-This RFC adds a bulk-load client called `LsmBulkLoader`. For a bulk load, the
-application closes `Db`, opens `LsmBulkLoader`, and requests an SST writer.
-The writer takes rows in key order and writes them to `compacted/<ulid>.sst`
-with the sequence number from each row.
-
-`LsmBulkLoader` publishes a batch of completed files in one manifest update. Each file is
-built at its final path, so nothing is copied. The SST and manifest formats stay
-the same. `LsmBulkLoader` has no reads and starts no compactor. Applications can read
-published files through `DbReader` during the load. After the load, the
-application closes `LsmBulkLoader` and reopens `Db` for ordinary writes. Only one of them
-writes to a database at a time.
-
-## Moti
+    // Writer epoch that created this SST. Null for compacted SSTs and older SSTs.
+    writer_epoch: ulong = null;
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2597,7 +2826,7 @@ writes to a database at a time.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43682ed8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c3c3031` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

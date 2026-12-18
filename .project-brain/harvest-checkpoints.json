@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T21:32:26.184Z",
+  "last_updated": "2026-12-18T21:47:00.255Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -335,14 +335,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-      "content_hash": "987c987dff3069e307884aefc9005fb55afa34b93995a29ca64017456f8afd20",
-      "verified_at": "2026-12-13T09:13:56.624Z",
+      "content_hash": "fa043a91cbf466c1f031ace0da8d12b896245b203678b1c639106f1799bf7adc",
+      "verified_at": "2026-12-18T21:46:45.247Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T09:13:56.624Z"
+      "last_updated": "2026-12-18T21:46:45.247Z"
     },
     "XingChen-AGI/TeleOCR": {
       "repository": "XingChen-AGI/TeleOCR",
@@ -3456,14 +3456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openziti-zrok",
-      "content_hash": "a3cd4191c637976c66a9bcd53ec9a9ba3ff656164fe8066595e9b5322e4daa87",
-      "verified_at": "2026-12-11T19:07:02.268Z",
+      "content_hash": "f332a3ffd91850d688b6c8157fac35df768a90759f0365d1f1baa3fbeb49ad65",
+      "verified_at": "2026-12-18T21:46:57.877Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T19:07:02.268Z"
+      "last_updated": "2026-12-18T21:46:57.877Z"
     },
     "crate/crate": {
       "repository": "crate/crate",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "4de4c58696b51259ffd1a31edffa3363064d5a43062125452905ee1660e1d250",
-      "verified_at": "2026-12-17T15:08:00.759Z",
+      "content_hash": "b0060a4d9b5422c5e78b5346538d1ec619d49486da87308152646153e34cb269",
+      "verified_at": "2026-12-18T21:47:00.254Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T15:08:00.759Z"
+      "last_updated": "2026-12-18T21:47:00.254Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T21:32:33.046Z",
+  "last_updated": "2026-12-18T21:47:09.057Z",
   "total_records": 4405,
   "domains": {
     "A": {
@@ -17475,8 +17475,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "983f7b997fc5abb995f50b5330ebd6ffcb49f737309083c1240eee939d37da06",
-      "created_at": "2026-12-17T15:08:01.609Z"
+      "content_hash": "f4a0f266956f8d6e3c6a30b52c5775a8fbf47c5cbcc037fc1bcef38fe66dcb84",
+      "created_at": "2026-12-18T21:47:01.171Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -24845,8 +24845,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "5a558e6d648123bb7f54f18684b4189d241b9f57b3221deea9e7cc861bf73a2b",
-      "created_at": "2026-12-15T02:21:56.741Z"
+      "content_hash": "d24598ca59e37cfb76aa57371ec303d417b60ffc0f5eb32d3210a203f5a349a4",
+      "created_at": "2026-12-18T21:47:09.057Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",
@@ -26771,8 +26771,8 @@
       "title": "Architecture Intelligence: openziti/zrok Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openziti-zrok-architecture-intelligence-openziti-zrok-core-invariants.md",
       "repository": "openziti/zrok",
-      "content_hash": "69834613037d5bd2f20e4ae4968a790defa9fe923a4ea0a41bbba0702f1dac6f",
-      "created_at": "2026-12-11T19:07:03.043Z"
+      "content_hash": "9f0f772c654e609877db509002f367c32e35de26750e2d632a92d287f36b5bb1",
+      "created_at": "2026-12-18T21:46:58.823Z"
     },
     "domain_intelligence-technical-construction-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alibaba-zvec-core-invariants",
@@ -26798,8 +26798,8 @@
       "title": "Architecture Intelligence: openziti-zrok-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openziti-zrok-learnings-architecture-intelligence-openziti-zrok-learnings-core-i.md",
       "repository": "openziti-zrok-learnings",
-      "content_hash": "cbedaa5a71bbff31d8b71a56a9d7c5a436bab15aee96cb0e785c2d1bf70f08a8",
-      "created_at": "2026-12-11T19:07:51.712Z"
+      "content_hash": "180c85060578d3a6615c6639977e4238a69a56fea325360b3fed7f8640800b98",
+      "created_at": "2026-12-18T21:47:06.834Z"
     },
     "domain_intelligence-technical-construction-intelligence-inikulin-parse5-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-inikulin-parse5-core-invariants",
@@ -31558,8 +31558,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-research-knowledge-intelligence-meta-llama-l.md",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "content_hash": "f41a27fb2388cb9169d671b02a72304a2510200aa833e167de3c86d174940039",
-      "created_at": "2026-12-11T15:03:09.089Z"
+      "content_hash": "d26f42f3f29637f0bc4fe5174db0456d0e68c5e65eba7247f6bc8b9272354516",
+      "created_at": "2026-12-18T21:46:45.749Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -31567,8 +31567,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
-      "content_hash": "6ac53286d15c372f5e15c4955491e8e3700b579c702af0b1ebdda74fac4dc169",
-      "created_at": "2026-12-11T15:03:30.545Z"
+      "content_hash": "7cf648b7f649413bdd6cbf09e87504564e6f41a83d2127dc16dbaf28894acdbc",
+      "created_at": "2026-12-18T21:47:05.410Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants",

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T21:32:26.181Z",
-  "total_cycles_completed": 18931,
-  "total_learnings_persisted": 18931,
-  "total_rules_promoted": 16067,
+  "last_updated": "2026-12-18T21:47:00.250Z",
+  "total_cycles_completed": 18934,
+  "total_learnings_persisted": 18934,
+  "total_rules_promoted": 16069,
   "history": [
-    {
-      "timestamp": "2026-12-18T02:55:12.664Z",
-      "repository": "ccore/Inkling-2-Mini-3D-Coder",
-      "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T02:55:22.199Z",
-      "repository": "kumahq/kuma",
-      "learningId": "learn-github-kumahq-kuma",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T02:55:26.442Z",
-      "repository": "ShayanAbbas1/dbdelve",
-      "learningId": "learn-github-shayanabbas1-dbdelve",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T03:08:30.562Z",
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T21:32:26.181Z",
       "repository": "RevenueCat/purchases-ios",
       "learningId": "learn-github-revenuecat-purchases-ios",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T21:46:45.234Z",
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T21:46:57.872Z",
+      "repository": "openziti/zrok",
+      "learningId": "learn-github-openziti-zrok",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T21:47:00.250Z",
+      "repository": "slatedb/slatedb",
+      "learningId": "learn-github-slatedb-slatedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

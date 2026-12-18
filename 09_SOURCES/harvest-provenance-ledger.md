@@ -20168,3 +20168,6 @@ Every entry in this ledger must capture:
 | `learn-github-microsoft-security-101` | `https://github.com/microsoft/Security-101` | `a197597e` | Multi-dimensional audit evidence | 2026-12-18T21:20:35.606Z |
 | `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-18T21:32:18.116Z |
 | `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `fc1cb6fb` | Multi-dimensional audit evidence | 2026-12-18T21:32:26.172Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-18T21:46:45.227Z |
+| `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `1e97e201` | Multi-dimensional audit evidence | 2026-12-18T21:46:57.864Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `5c3c3031` | Multi-dimensional audit evidence | 2026-12-18T21:47:00.243Z |
