@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T09:46:16.520Z",
+  "updated_at": "2026-12-18T10:40:22.361Z",
   "statistics": {
-    "total_nodes": 1072,
+    "total_nodes": 1074,
     "total_edges": 380,
     "domain_distribution": {
       "D": 524,
       "M": 1,
-      "H": 283,
+      "H": 284,
       "J": 33,
       "K": 94,
       "L": 29,
       "G": 1,
-      "F": 68,
+      "F": 69,
       "B": 12,
       "E": 3,
       "I": 22,
@@ -23892,6 +23892,50 @@
       ],
       "created_at": "2026-12-18T09:46:16.520Z",
       "updated_at": "2026-12-18T09:46:16.520Z"
+    },
+    "DOM-F-5B4135A8": {
+      "id": "DOM-F-5B4135A8",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Thinking Delimiter Generation Crash (BUG-QWEN4-01)",
+      "summary": "Representation surgery on intermediate MoE layers weakened the semantic boundary between internal self-critique (thinking) and final answer  -> Subspace ablation on reasoning models shifts the delicate exit threshold of Chain-of-Thought token loops; critical delimiter logits MUST be ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-obliteratus-qwen4-35b-a3b-obliterated/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T10:38:50.697Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-obliteratus-qwen4-35b-a3b-obliterated)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-18T10:39:29.615Z",
+      "updated_at": "2026-12-18T10:39:29.615Z"
+    },
+    "DOM-H-53FCFEEF": {
+      "id": "DOM-H-53FCFEEF",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "cli): add --type filter to memory list command",
+      "summary": "Prevents defects observed in production commit `39f28563`: cli): add --type filter to memory list command. Unvalidated execution paths cause -> When implementing operations in `src/cli/commands/memory/list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitio",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://caviraoss-longmemory/caviraoss-longmemory-learnings.md",
+        "source_version": "7b080238",
+        "observed_at": "2026-12-18T10:37:48.366Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (caviraoss-longmemory)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-18T10:40:22.361Z",
+      "updated_at": "2026-12-18T10:40:22.361Z"
     }
   },
   "edges": [

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-Z831",
-    "timestamp": "2026-12-16T17:10:26.221Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "dd7882d2c7442838b1b37a981776ee652ab2f43840b7edef8ee1dff8f20dce80",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-P8QU",
-    "timestamp": "2026-12-16T17:30:40.134Z",
-    "repository": "mistralai/Mistral-Large-4-1T-A52B",
-    "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
-    "contentHash": "12f06793cf77b6c71b1c5ba31daa720b7666724073dc7447816feeea7db97b08",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-PBBK",
-    "timestamp": "2026-12-16T17:30:43.472Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "365b33a59cdf409b14dcd27b99f4486beafe771ff14ebbd87fb3ac7ca7679906",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-PFJR",
     "timestamp": "2026-12-16T17:30:48.951Z",
     "repository": "feathersjs/feathers",
@@ -7492,6 +7447,51 @@
     "contentHash": "bebd683c40382cdc30bcad46bbfbc3c5d0ec8493350e81f2a185fc996419f559",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-U1O1",
+    "timestamp": "2026-12-18T10:37:50.449Z",
+    "repository": "CaviraOSS/LongMemory",
+    "learningId": "learn-github-caviraoss-longmemory",
+    "contentHash": "e4e6e5559d9b8123a3633cd6a8834fcac99efeaf6e716f9709b3e4cd7786f48a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-V5OB",
+    "timestamp": "2026-12-18T10:38:42.299Z",
+    "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
+    "contentHash": "1c00b6925e7bf708fbe7dee0ea6de8e929e4331286a4c18b9070f1e9138172e7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-V7LT",
+    "timestamp": "2026-12-18T10:38:44.801Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "abf1d6289b8996209d3dea5efcd0aa51a7258d6a00b36af0e68b8d241e7bd6c2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

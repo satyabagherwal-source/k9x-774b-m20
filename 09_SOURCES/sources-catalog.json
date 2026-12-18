@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "4b4ad12e",
+    "sourceVersion": "3a80b755",
     "license": "Apache-2.0",
-    "contentHash": "ede5cafa0cf7debc496b70f2d804b426ccf446a1e4d3a942c5978c3afdcf751c",
-    "lastHarvestedAt": "2026-12-17T06:43:48.079Z",
+    "contentHash": "abf1d6289b8996209d3dea5efcd0aa51a7258d6a00b36af0e68b8d241e7bd6c2",
+    "lastHarvestedAt": "2026-12-18T10:38:44.807Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "81686fc9",
+    "sourceVersion": "7b080238",
     "license": "Apache-2.0",
-    "contentHash": "674dc5280c7e4982e3ea9ae2b9d0a5e3f6d22edd2fe6bd53c8deaec46f127925",
-    "lastHarvestedAt": "2026-12-12T19:41:31.903Z",
+    "contentHash": "e4e6e5559d9b8123a3633cd6a8834fcac99efeaf6e716f9709b3e4cd7786f48a",
+    "lastHarvestedAt": "2026-12-18T10:37:50.455Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {
@@ -14255,8 +14255,8 @@
     "sourceUrl": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
     "sourceVersion": "hf-obliteratus-qwen4-35b-a3b-obliterated",
     "license": "Open-Source",
-    "contentHash": "e39ccab82321b114778f67a5f30c36c57effccc0b2f55d1f2c4e817cb6cf58a8",
-    "lastHarvestedAt": "2026-12-10T06:38:33.287Z",
+    "contentHash": "1c00b6925e7bf708fbe7dee0ea6de8e929e4331286a4c18b9070f1e9138172e7",
+    "lastHarvestedAt": "2026-12-18T10:38:42.306Z",
     "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated"
   },
   "hf-sliderforthewin-looped-qwen4-35b-a3b": {

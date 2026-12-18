@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T10:18:40.870Z",
-  "total_records": 4371,
+  "last_updated": "2026-12-18T10:40:23.502Z",
+  "total_records": 4375,
   "domains": {
     "A": {
       "total": 49,
@@ -1562,7 +1562,7 @@
       ]
     },
     "F": {
-      "total": 204,
+      "total": 205,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1767,7 +1767,8 @@
         "domain_intelligence-design-intelligence-hf-inclusionai-lingsante-3-1-air-vl-learnings-core-invariant",
         "domain_intelligence-design-intelligence-igorescodro-alkaa-core-invariants",
         "domain_intelligence-design-intelligence-igorescodro-alkaa-learnings-core-invariants",
-        "DOM-F-72CA00B5"
+        "DOM-F-72CA00B5",
+        "DOM-F-5B4135A8"
       ]
     },
     "G": {
@@ -2445,7 +2446,7 @@
       ]
     },
     "H": {
-      "total": 1179,
+      "total": 1182,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3625,7 +3626,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-",
         "domain_intelligence-technical-construction-intelligence-ai-coustics-quail-voice-focus-core-invariant",
         "DOM-H-9EF00C13",
-        "domain_intelligence-technical-construction-intelligence-hf-ai-coustics-quail-voice-focus-learnings-c"
+        "domain_intelligence-technical-construction-intelligence-hf-ai-coustics-quail-voice-focus-learnings-c",
+        "domain_intelligence-technical-construction-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-i",
+        "domain_intelligence-technical-construction-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-lea",
+        "DOM-H-53FCFEEF"
       ]
     },
     "I": {
@@ -29313,8 +29317,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "906fa10862e7d678a51dfa6b196f8cdf56dd21d934a6ea16c49c5a8ba3a0ee48",
-      "created_at": "2026-12-16T03:52:38.336Z"
+      "content_hash": "19dbe951f4843783383462f0860a1ad400f3ba8baa6da6da21b985eeee88813d",
+      "created_at": "2026-12-18T10:38:46.803Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -29340,8 +29344,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "1d6f9b0fe4d187371a273ee9061dfc2fc902ffae5d5760fca951ebccb4f5d6dc",
-      "created_at": "2026-12-16T03:52:42.741Z"
+      "content_hash": "30bf406f9de710fe5d7f76647ad103dac41b2643d985576b0655f73a8f6b6eb3",
+      "created_at": "2026-12-18T10:39:35.973Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",
@@ -48405,8 +48409,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "64c7ffa2dc56119dc1d020c0c57f497edf5379bf72a7329a24c78846633c0750",
-      "created_at": "2026-12-12T19:41:32.743Z"
+      "content_hash": "f500842e6f28d746a2b71ee30af8d1007592739e5f83eb75bee1850a9556219a",
+      "created_at": "2026-12-18T10:37:51.386Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -48414,8 +48418,8 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-learnings-technical-construction-intelligence-caviraoss-lon.md",
       "repository": "caviraoss-longmemory-learnings",
-      "content_hash": "d86320902f9db5f75d3623caa3f4d729c72e37b524600286a23d1a4c5b9fe125",
-      "created_at": "2026-12-12T19:41:38.893Z"
+      "content_hash": "4e4d240d61e874dda99ee46e3cef5d2b73f0ecf3bfa5be0b94524eab004a6742",
+      "created_at": "2026-12-18T10:40:23.502Z"
     },
     "DOM-H-82FF7827": {
       "record_id": "DOM-H-82FF7827",
@@ -78161,6 +78165,100 @@
       "repository": "thebaselab-codeapp-learnings",
       "content_hash": "4893d275d642ac28d9b883de714f68fb7f89dcc693c6543e512d76e1ad84ef6b",
       "created_at": "2026-12-18T09:46:25.752Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: OBLITERATUS/Qwen4-35B-A3B-OBLITERATED Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-obliteratus-qwen4-35b-a3b-obliterated-technical-construction-intelligence-obl.md",
+      "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "content_hash": "84030efedfab3a608a3782628f04e091c4f0d058d6e870ee0203741628d54ab4",
+      "created_at": "2026-12-18T10:38:43.366Z"
+    },
+    "DOM-F-5B4135A8": {
+      "record_id": "DOM-F-5B4135A8",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Thinking Delimiter Generation Crash (BUG-QWEN4-01)",
+      "content": "Subspace ablation on reasoning models shifts the delicate exit threshold of Chain-of-Thought token loops; critical delimiter logits MUST be calibrated post-surgery to prevent infinite recursion.",
+      "content_hash": "9fd9eebfbdca3269f8835b18b480afaef7cf1512f790c08abfcedc0c4f307aae",
+      "summary": "Representation surgery on intermediate MoE layers weakened the semantic boundary between internal self-critique (thinking) and final answer  -> Subspace ablation on reasoning models shifts the delicate exit threshold of Chain-of-Thought token loops; critical delimiter logits MUST be ",
+      "provenance": {
+        "source_uri": "project://hf-obliteratus-qwen4-35b-a3b-obliterated/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T10:38:50.697Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-obliteratus-qwen4-35b-a3b-obliterated)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` headline and method: *\"a subtle 1.03× `</think>` CoT-exit nudge\"* + `generation_config.json` defining dual EOS `[248046, 248044]`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T10:39:29.548Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-lea": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-lea",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-obliteratus-qwen4-35b-a3b-obliterated-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-obliteratus-qwen4-35b-a3b-obliterated-learnings-technical-construction-intell.md",
+      "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "content_hash": "07171cb57f48c12e7a038f54f70fa4a0b6e3be8404488f22fce0b736f233bf11",
+      "created_at": "2026-12-18T10:39:33.131Z"
+    },
+    "DOM-H-53FCFEEF": {
+      "record_id": "DOM-H-53FCFEEF",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "cli): add --type filter to memory list command",
+      "content": "When implementing operations in `src/cli/commands/memory/list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "3dbfc556c2acbac1a5d0559c028593014280a5d09c5f8ded6cb76b507c24abbb",
+      "summary": "Prevents defects observed in production commit `39f28563`: cli): add --type filter to memory list command. Unvalidated execution paths cause -> When implementing operations in `src/cli/commands/memory/list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitio",
+      "provenance": {
+        "source_uri": "project://caviraoss-longmemory/caviraoss-longmemory-learnings.md",
+        "source_version": "7b080238",
+        "observed_at": "2026-12-18T10:37:48.366Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (caviraoss-longmemory)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of caviraoss-longmemory"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T10:40:22.285Z"
     }
   }
 }

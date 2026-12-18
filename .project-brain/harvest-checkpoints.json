@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T10:18:30.313Z",
+  "last_updated": "2026-12-18T10:38:45.041Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "ede5cafa0cf7debc496b70f2d804b426ccf446a1e4d3a942c5978c3afdcf751c",
-      "verified_at": "2026-12-17T06:43:48.089Z",
+      "content_hash": "abf1d6289b8996209d3dea5efcd0aa51a7258d6a00b36af0e68b8d241e7bd6c2",
+      "verified_at": "2026-12-18T10:38:45.040Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:43:48.089Z"
+      "last_updated": "2026-12-18T10:38:45.040Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "674dc5280c7e4982e3ea9ae2b9d0a5e3f6d22edd2fe6bd53c8deaec46f127925",
-      "verified_at": "2026-12-12T19:41:31.915Z",
+      "content_hash": "e4e6e5559d9b8123a3633cd6a8834fcac99efeaf6e716f9709b3e4cd7786f48a",
+      "verified_at": "2026-12-18T10:37:50.467Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T19:41:31.915Z"
+      "last_updated": "2026-12-18T10:37:50.467Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",
@@ -21561,14 +21561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
-      "content_hash": "e39ccab82321b114778f67a5f30c36c57effccc0b2f55d1f2c4e817cb6cf58a8",
-      "verified_at": "2026-12-10T06:38:33.297Z",
+      "content_hash": "1c00b6925e7bf708fbe7dee0ea6de8e929e4331286a4c18b9070f1e9138172e7",
+      "verified_at": "2026-12-18T10:38:42.318Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:38:33.297Z"
+      "last_updated": "2026-12-18T10:38:42.318Z"
     },
     "sliderforthewin/Looped-Qwen4-35B-A3B": {
       "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",

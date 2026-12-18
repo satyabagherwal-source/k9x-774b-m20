@@ -20049,3 +20049,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-strata-engine-qwen4-35b-a3b-strata` | `https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2026-12-18T10:18:19.733Z |
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `66a1736d` | Multi-dimensional audit evidence | 2026-12-18T10:18:23.768Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `25d9b5ee` | Multi-dimensional audit evidence | 2026-12-18T10:18:30.299Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `7b080238` | Multi-dimensional audit evidence | 2026-12-18T10:37:50.455Z |
+| `learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated` | `https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED` | `hf-obliter` | Multi-dimensional audit evidence | 2026-12-18T10:38:42.306Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `3a80b755` | Multi-dimensional audit evidence | 2026-12-18T10:38:44.807Z |
+| `learn-dom-f-5b4135a8` | `project://hf-obliteratus-qwen4-35b-a3b-obliterated` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md` | 2026-12-18T10:39:29.622Z |
+| `learn-dom-h-53fcfeef` | `project://caviraoss-longmemory` | `7b080238` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | 2026-12-18T10:40:22.368Z |

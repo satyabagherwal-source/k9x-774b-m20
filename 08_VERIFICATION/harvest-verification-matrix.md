@@ -20016,3 +20016,8 @@
 | `CYCLE-20261218-4YBY` | `2026-12-18T10:18:19.726Z` | `strata-engine/Qwen4-35B-A3B-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md` | Yes (`c27215fa...`) |
 | `CYCLE-20261218-51G1` | `2026-12-18T10:18:23.761Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14778` | Yes (`8186ce89...`) |
 | `CYCLE-20261218-56HG` | `2026-12-18T10:18:30.292Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14780` | Yes (`bebd683c...`) |
+| `CYCLE-20261218-U1O1` | `2026-12-18T10:37:50.449Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14781` | Yes (`e4e6e555...`) |
+| `CYCLE-20261218-V5OB` | `2026-12-18T10:38:42.299Z` | `OBLITERATUS/Qwen4-35B-A3B-OBLITERATED` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14782, Rule 14783, Rule 14784` | Yes (`1c00b692...`) |
+| `CYCLE-20261218-V7LT` | `2026-12-18T10:38:44.801Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14785, Rule 14786, Rule null` | Yes (`abf1d628...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T10:39:29.622Z` | `hf-obliteratus-qwen4-35b-a3b-obliterated` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-5B4135A8` [Domain F] | Yes (`9fd9eebf...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T10:40:22.368Z` | `caviraoss-longmemory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-53FCFEEF` [Domain H] | Yes (`3dbfc556...`) |

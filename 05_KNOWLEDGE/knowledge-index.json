@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T10:18:41.321Z",
+  "last_updated": "2026-12-18T10:40:23.936Z",
   "total_verified_learnings": 9354,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37768,
+  "total_items": 37785,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "306475e969fcd05ccc96faa5437394d23d20717430736ff5f95f4ee12545331f",
+      "content_hash": "83ad0599db0b4f534425f86a8d99a452bd586905cd3b6fb1fcc641727e4c2a42",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:44:34.752Z"
+      "persisted_at": "2026-12-18T10:39:36.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -250070,14 +250070,19 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "4b4ad12e",
-      "content_hash": "ede5cafa0cf7debc496b70f2d804b426ccf446a1e4d3a942c5978c3afdcf751c",
+      "source_version": "3a80b755",
+      "content_hash": "abf1d6289b8996209d3dea5efcd0aa51a7258d6a00b36af0e68b8d241e7bd6c2",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
         {
           "number": null,
           "title": "no-mistakes(ci): Fixed CI failures on (fix/notification-drawer-mobile-view). Bot",
+          "status": "WITHHELD_REJECT"
+        },
+        {
+          "number": null,
+          "title": "Fail-Closed Machine-Readable CI/Agent Subprocess Boundaries",
           "status": "WITHHELD_REJECT"
         },
         {
@@ -250239,6 +250244,16 @@
           "number": 14302,
           "title": "test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14785,
+          "title": "In-Memory Graph Diffing via Public-Contract Canonical Snapshots",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14786,
+          "title": "State Machine Terminal Control Flow Signal Isolation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250246,7 +250261,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T06:43:47.647Z",
+      "verified_at": "2026-12-18T10:38:44.324Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250300,10 +250315,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "aff990f1",
-      "content_hash": "edc14c6890ada70daac7f0c77b3c6193f78791d5a507158bf4aa6223927dd60d",
+      "source_version": "3a80b755",
+      "content_hash": "9ea3174ee00a86b0ba5cc75ba13de4da98ec381908bd8ba8b2aeb105ea0f1155",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T03:52:38.722Z"
+      "persisted_at": "2026-12-18T10:38:47.557Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -293220,10 +293235,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "aff990f1",
-      "content_hash": "906fa10862e7d678a51dfa6b196f8cdf56dd21d934a6ea16c49c5a8ba3a0ee48",
+      "source_version": "3a80b755",
+      "content_hash": "19dbe951f4843783383462f0860a1ad400f3ba8baa6da6da21b985eeee88813d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T03:52:38.336Z"
+      "persisted_at": "2026-12-18T10:38:46.803Z"
     },
     "rule-8954": {
       "learning_id": "rule-8954",
@@ -293295,9 +293310,9 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d6f9b0fe4d187371a273ee9061dfc2fc902ffae5d5760fca951ebccb4f5d6dc",
+      "content_hash": "30bf406f9de710fe5d7f76647ad103dac41b2643d985576b0655f73a8f6b6eb3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T03:52:42.741Z"
+      "persisted_at": "2026-12-18T10:39:35.973Z"
     },
     "rule-8955": {
       "learning_id": "rule-8955",
@@ -323682,10 +323697,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/meshery-meshery-agent-contract-meshery-meshery-autonomous-specialist-persona.md",
       "title": "Agent Contract: meshery/meshery Autonomous Specialist Persona",
       "repository": "meshery/meshery",
-      "source_version": "5f96e08e",
-      "content_hash": "7088177eb7c694a93ef27f038327daf70a1d6b87bc9635a9029e058c74454ed3",
+      "source_version": "3a80b755",
+      "content_hash": "0e2c193a37d7d98fa312f09db9ab2d9ca0aecc0fc6b1a0d954046b52003a311f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T04:39:09.364Z"
+      "persisted_at": "2026-12-18T10:38:47.188Z"
     },
     "agent_contract-agent-contract-meshery-meshery-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-meshery-meshery-learnings-autonomous-specialist-persona",
@@ -323695,9 +323710,9 @@
       "title": "Agent Contract: meshery-meshery-learnings Autonomous Specialist Persona",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "1528ecb78d51cdb7e300f4e8b5e448ade051775237a88fe9abf30cfe52ef950d",
+      "content_hash": "4749b55339dd04870e5f15bc742caec5ae49facae0a30d0e9148a20174b087cb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-21T04:39:21.483Z"
+      "persisted_at": "2026-12-18T10:39:36.376Z"
     },
     "learn-github-bridgecrewio-checkov": {
       "learning_id": "learn-github-bridgecrewio-checkov",
@@ -377594,8 +377609,8 @@
       "slug": "caviraoss-longmemory",
       "platform": "github",
       "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "81686fc9",
-      "content_hash": "674dc5280c7e4982e3ea9ae2b9d0a5e3f6d22edd2fe6bd53c8deaec46f127925",
+      "source_version": "7b080238",
+      "content_hash": "e4e6e5559d9b8123a3633cd6a8834fcac99efeaf6e716f9709b3e4cd7786f48a",
       "dossier_path": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "promoted_rules": [
@@ -377613,6 +377628,11 @@
           "number": 11607,
           "title": "serialize writes to a project's state",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14781,
+          "title": "add --type filter to memory list command",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -377620,7 +377640,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T19:41:31.483Z",
+      "verified_at": "2026-12-18T10:37:49.987Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -377662,10 +377682,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "81686fc9",
-      "content_hash": "64c7ffa2dc56119dc1d020c0c57f497edf5379bf72a7329a24c78846633c0750",
+      "source_version": "7b080238",
+      "content_hash": "f500842e6f28d746a2b71ee30af8d1007592739e5f83eb75bee1850a9556219a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T19:41:32.743Z"
+      "persisted_at": "2026-12-18T10:37:51.386Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory",
@@ -377674,10 +377694,10 @@
       "relative_path": "08_VERIFICATION/caviraoss-longmemory-verification-protocol-empirical-defect-shield-for-caviraoss.md",
       "title": "Verification Protocol: Empirical Defect Shield for CaviraOSS/LongMemory",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "81686fc9",
-      "content_hash": "67c8ea90b3502eae5735044ca29ebd76dad3c4a1f495e3a409bc1f918a1fd62d",
+      "source_version": "7b080238",
+      "content_hash": "24125964b5ad1a0fedcf7cf3a9b3c35376f044f11a5be5d750af78c60187e2c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:41:33.093Z"
+      "persisted_at": "2026-12-18T10:37:51.867Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -377687,9 +377707,9 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "d86320902f9db5f75d3623caa3f4d729c72e37b524600286a23d1a4c5b9fe125",
+      "content_hash": "4e4d240d61e874dda99ee46e3cef5d2b73f0ecf3bfa5be0b94524eab004a6742",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T19:41:38.893Z"
+      "persisted_at": "2026-12-18T10:40:23.502Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings",
@@ -377699,9 +377719,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for caviraoss-longmemory-learnings",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "05165963429a18036b0e275d6590b7a587fbd19c57481b68178e731d8425f2a1",
+      "content_hash": "980d2529420d276971ab1eff8a93f1607c95b2d81a70a21bcd4ef205df697c98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T19:41:39.240Z"
+      "persisted_at": "2026-12-18T10:40:23.936Z"
     },
     "rule-10770": {
       "learning_id": "rule-10770",
@@ -441349,16 +441369,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
       "source_version": "hf-obliteratus-qwen4-35b-a3b-obliterated",
-      "content_hash": "e39ccab82321b114778f67a5f30c36c57effccc0b2f55d1f2c4e817cb6cf58a8",
+      "content_hash": "1c00b6925e7bf708fbe7dee0ea6de8e929e4331286a4c18b9070f1e9138172e7",
       "dossier_path": "07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14782,
+          "title": "Recurrent-State Shielding in Hybrid SSM-Attention Surgery",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14783,
+          "title": "Multi-Directional CoT-Shielded Subspace Orthogonalization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14784,
+          "title": "Hyper-Connection Mixed Residual Layer Isolation",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:38:32.957Z",
+      "verified_at": "2026-12-18T10:38:41.829Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -529628,6 +529664,222 @@
       "content_hash": "e37c585bc7e43bd3db6b77b4c7ff019f906deead54adf7071a58c2e7fa500295",
       "domain_letter": "K",
       "persisted_at": "2026-12-18T10:18:40.356Z"
+    },
+    "rule-14781": {
+      "learning_id": "rule-14781",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14781,
+      "title": "add --type filter to memory list command",
+      "source_url": "https://github.com/CaviraOSS/LongMemory",
+      "source_version": "7b080238",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:37:49.987Z"
+    },
+    "candidate_directive-add-type-filter-to-memory-list-command": {
+      "item_id": "candidate_directive-add-type-filter-to-memory-list-command",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U226-add-type-filter-to-memory-list-command.md",
+      "title": "add --type filter to memory list command",
+      "repository": "CaviraOSS/LongMemory",
+      "source_version": "7b080238",
+      "content_hash": "e3b0f0c391cb4d3ec74b1fd57bfaba12afe7dae0b6399a81e32998b5773f3033",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T10:37:50.959Z"
+    },
+    "rule-14782": {
+      "learning_id": "rule-14782",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14782,
+      "title": "Recurrent-State Shielding in Hybrid SSM-Attention Surgery",
+      "source_url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "source_version": "hf-obliteratus-qwen4-35b-a3b-obliterated",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:38:41.829Z"
+    },
+    "rule-14783": {
+      "learning_id": "rule-14783",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14783,
+      "title": "Multi-Directional CoT-Shielded Subspace Orthogonalization",
+      "source_url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "source_version": "hf-obliteratus-qwen4-35b-a3b-obliterated",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:38:41.829Z"
+    },
+    "rule-14784": {
+      "learning_id": "rule-14784",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14784,
+      "title": "Hyper-Connection Mixed Residual Layer Isolation",
+      "source_url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "source_version": "hf-obliteratus-qwen4-35b-a3b-obliterated",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:38:41.829Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-i": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-obliteratus-qwen4-35b-a3b-obliterated-technical-construction-intelligence-obl.md",
+      "title": "Technical Construction Intelligence: OBLITERATUS/Qwen4-35B-A3B-OBLITERATED Core Invariants",
+      "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "source_version": "hf-obliteratus-qwen4-35b-a3b-obliterated",
+      "content_hash": "84030efedfab3a608a3782628f04e091c4f0d058d6e870ee0203741628d54ab4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T10:38:43.366Z"
+    },
+    "rule-14785": {
+      "learning_id": "rule-14785",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14785,
+      "title": "In-Memory Graph Diffing via Public-Contract Canonical Snapshots",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "3a80b755",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:38:44.324Z"
+    },
+    "rule-14786": {
+      "learning_id": "rule-14786",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14786,
+      "title": "State Machine Terminal Control Flow Signal Isolation",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "3a80b755",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:38:44.324Z"
+    },
+    "candidate_directive-in-memory-graph-diffing-via-public-contract-canonical-snapshots": {
+      "item_id": "candidate_directive-in-memory-graph-diffing-via-public-contract-canonical-snapshots",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WA1O-in-memory-graph-diffing-via-public-contract-canonical-snapshots.md",
+      "title": "In-Memory Graph Diffing via Public-Contract Canonical Snapshots",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f0b7a33c8be6c340a6c44f4251e127b34a91eeb17706e872b8b4966454718cf1",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-18T10:39:34.621Z"
+    },
+    "candidate_directive-state-machine-terminal-control-flow-signal-isolation": {
+      "item_id": "candidate_directive-state-machine-terminal-control-flow-signal-isolation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WA1O-state-machine-terminal-control-flow-signal-isolation.md",
+      "title": "State Machine Terminal Control Flow Signal Isolation",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b7a556488ea67bde2babd660d2fb1a878ab744c7b37ddcd0ee9de5ec2bb14178",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T10:39:35.079Z"
+    },
+    "candidate_directive-fail-closed-machine-readable-ci-agent-subprocess-boundaries": {
+      "item_id": "candidate_directive-fail-closed-machine-readable-ci-agent-subprocess-boundaries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WA1P-fail-closed-machine-readable-ci-agent-subprocess-boundaries.md",
+      "title": "Fail-Closed Machine-Readable CI/Agent Subprocess Boundaries",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8feba26947147f5acf2eb441d98f7247e64e3bb1b2b58708cbd5ace790ad68c5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T10:39:35.519Z"
+    },
+    "candidate_directive-recurrent-state-shielding-in-hybrid-ssm-attention-surgery": {
+      "item_id": "candidate_directive-recurrent-state-shielding-in-hybrid-ssm-attention-surgery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W6P8-recurrent-state-shielding-in-hybrid-ssm-attention-surgery.md",
+      "title": "Recurrent-State Shielding in Hybrid SSM-Attention Surgery",
+      "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a64a829b73da1499720499eabc0aeace28969662250a842a678364e80d959b46",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T10:39:30.287Z"
+    },
+    "candidate_directive-multi-directional-cot-shielded-subspace-orthogonalization": {
+      "item_id": "candidate_directive-multi-directional-cot-shielded-subspace-orthogonalization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W6P9-multi-directional-cot-shielded-subspace-orthogonalization.md",
+      "title": "Multi-Directional CoT-Shielded Subspace Orthogonalization",
+      "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4633e000832c160a9031a231cf07f8615a0cae06a00456157b529536bfc510c0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T10:39:30.755Z"
+    },
+    "candidate_directive-hyper-connection-mixed-residual-layer-isolation": {
+      "item_id": "candidate_directive-hyper-connection-mixed-residual-layer-isolation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W6P9-hyper-connection-mixed-residual-layer-isolation.md",
+      "title": "Hyper-Connection Mixed Residual Layer Isolation",
+      "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "940d0738e0e8ea0b09512727f3b48bc6799ae122f833b867a954e90807e87e1d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T10:39:32.680Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-lea": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-lea",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-obliteratus-qwen4-35b-a3b-obliterated-learnings-technical-construction-intell.md",
+      "title": "Technical Construction Intelligence: hf-obliteratus-qwen4-35b-a3b-obliterated-learnings Core Invariants",
+      "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "07171cb57f48c12e7a038f54f70fa4a0b6e3be8404488f22fce0b736f233bf11",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T10:39:33.131Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-obliteratus-qwen4-35b-a3b-o": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-obliteratus-qwen4-35b-a3b-o",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf04fdd104893a597f7760d0415d41202eaa5b77c81642fcdfcf5b896c3b9d94",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T10:39:33.538Z"
+    },
+    "candidate_directive-cli-add-type-filter-to-memory-list-command": {
+      "item_id": "candidate_directive-cli-add-type-filter-to-memory-list-command",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XBE3-cli-add-type-filter-to-memory-list-command.md",
+      "title": "cli): add --type filter to memory list command",
+      "repository": "caviraoss-longmemory-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aeb22656e09ad3f9676b3897f49535bb9a574cefe6ca94fafdda3d2e3d664f7a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T10:40:23.020Z"
     }
   },
   "ai-builder-brain": {

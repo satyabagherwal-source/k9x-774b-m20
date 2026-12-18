@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T10:18:40.356Z",
+  "last_updated": "2026-12-18T10:40:23.020Z",
   "directives": [
     {
       "id": "CD-001",
@@ -163915,6 +163915,92 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-U226",
+      "directive_title": "add --type filter to memory list command",
+      "source_repo": "CaviraOSS/LongMemory",
+      "source_commit": "7b080238",
+      "staged_file": "11_INBOX/candidate-directives/CD-U226-add-type-filter-to-memory-list-command.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WA1P",
+      "directive_title": "Fail-Closed Machine-Readable CI/Agent Subprocess Boundaries",
+      "source_repo": "meshery-meshery-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WA1P-fail-closed-machine-readable-ci-agent-subprocess-boundaries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant): Opposing directive on 'treat': candidate forbids action ('never treat') while canonical Rule CANON-001 prescribes it ('always treat'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-001 (Untrusted External Input Boundary Invariant)",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WA1O",
+      "directive_title": "State Machine Terminal Control Flow Signal Isolation",
+      "source_repo": "meshery-meshery-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WA1O-state-machine-terminal-control-flow-signal-isolation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-V85U",
+      "directive_title": "State Machine Terminal Control Flow Signal Isolation",
+      "source_repo": "meshery/meshery",
+      "source_commit": "3a80b755",
+      "staged_file": "11_INBOX/candidate-directives/CD-V85U-state-machine-terminal-control-flow-signal-isolation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-W6P8",
+      "directive_title": "Recurrent-State Shielding in Hybrid SSM-Attention Surgery",
+      "source_repo": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W6P8-recurrent-state-shielding-in-hybrid-ssm-attention-surgery.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-W6P9",
+      "directive_title": "Hyper-Connection Mixed Residual Layer Isolation",
+      "source_repo": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W6P9-hyper-connection-mixed-residual-layer-isolation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A5FDB8",
+      "directive_title": "Engineering Pattern: FSM Life-Cycle State Machine",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meshery-meshery",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A5FDB8-engineering-pattern-fsm-life-cycle-state.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-XBE3",
+      "directive_title": "cli): add --type filter to memory list command",
+      "source_repo": "caviraoss-longmemory-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XBE3-cli-add-type-filter-to-memory-list-command.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
     }
   ]
 }
