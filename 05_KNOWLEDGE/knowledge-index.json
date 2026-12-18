@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T04:54:07.271Z",
+  "last_updated": "2026-12-18T05:08:46.504Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37620,
+  "total_items": 37626,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "25b224ee",
-      "content_hash": "86f7c77d2f0fee49f6fb4042f528ce2856428bb09833af07ce15ecd1fc3d0165",
+      "source_version": "741e511b",
+      "content_hash": "b02de79ec6523859a8eb70c5f9c8e10e66628217060891ab82fdc74fbda0a515",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T22:18:14.537Z"
+      "persisted_at": "2026-12-18T05:08:32.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "25b224ee",
-      "content_hash": "fe658e93801dadeec25be70ec3169ddbbc16223ee36de6ba287a104228b344f3",
+      "source_version": "741e511b",
+      "content_hash": "529a1eb04f3f7d61599aa8764d17226858febbfbb985fe5619a85dfc4025574c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:18:14.929Z"
+      "persisted_at": "2026-12-18T05:08:32.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114710,10 +114710,10 @@
       "relative_path": "08_VERIFICATION/topoteretes-cognee-verification-protocol-empirical-defect-shield-for-topoteretes.md",
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes/cognee",
       "repository": "topoteretes/cognee",
-      "source_version": "8754cb17",
-      "content_hash": "d20eae95f120f77764740c1593e50d0abd00f23f0ab6ddf909fb74a0e7e923f2",
+      "source_version": "6608d434",
+      "content_hash": "b2bc8b9d79ac15e2bc47ecfc76f14e7de6619984c834a7a513a390b60c68e2c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:18:30.638Z"
+      "persisted_at": "2026-12-18T05:08:36.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning",
@@ -213662,25 +213662,25 @@
       "rule_number": 7938,
       "title": "Empirical Invariant Guard in mod.rs",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "a19c324f",
+      "source_version": "741e511b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-15T20:24:36.288Z"
+      "verified_at": "2026-12-18T05:08:30.970Z"
     },
     "candidate_directive-empirical-invariant-guard-in-mod-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-mod-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HBJ1-empirical-invariant-guard-in-mod-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2UOO-empirical-invariant-guard-in-mod-rs.md",
       "title": "Empirical Invariant Guard in mod.rs",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e67f2755127562caf89d5f918ae3d3224d9d81273cfff8f4adc1c59cc13d68a",
+      "content_hash": "d0251413d83ed7b12dbeb9a6f76c26f9f76429287bd84d5f13c9e12f6553be0f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T20:24:47.774Z"
+      "persisted_at": "2026-12-18T05:08:45.912Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants",
@@ -218055,13 +218055,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "25b224ee",
-      "content_hash": "967dd2556e2f4df1a6e74ae9c844fe2f134b97fb04e669cf0baef77ad642fbe6",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "741e511b",
+      "content_hash": "d422ac15dd24fab99203514acec825f171dd9c81f49bbe4b581e47e665b44ea9",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218294,7 +218294,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T18:57:32.808Z",
+      "verified_at": "2026-12-18T05:08:30.970Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238335,10 +238335,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6c4d0280",
-      "content_hash": "affaa17fea7543b523ebf93ec5439cf2415884089a4cb6e4aedeee8226d3da5b",
+      "source_version": "c698526a",
+      "content_hash": "280baac4a5c2eab0202a5ca0eabdaba5e13fe760a0f68c127ec4d3953153efd1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:20:10.812Z"
+      "persisted_at": "2026-12-18T05:08:37.336Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238347,10 +238347,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6c4d0280",
-      "content_hash": "73c463af6ccd7aa2b49a6f243dc273c1625351beb2c3431e595fcad116551b62",
+      "source_version": "c698526a",
+      "content_hash": "4d038944140b73fe08a7a434915327012e02661d666a096a0f06054ee5035659",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:20:11.141Z"
+      "persisted_at": "2026-12-18T05:08:37.636Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -273274,9 +273274,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fe57f96cc76c4738fe760a334b569edd2c359eb89b8624987f4535b7e913c30",
+      "content_hash": "1e2bddd86cca601900ab002de1811339345ad230d15ccc9a4d5f76ce09ae4bcd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T20:24:48.169Z"
+      "persisted_at": "2026-12-18T05:08:46.221Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -273286,9 +273286,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "71eccbebf46de955012da2af2749c7d8bdc25fbd5a60d322c4ab9351cd43f993",
+      "content_hash": "48716bafb7cbfbd41530d1ded9acc2d457b12b4121b9edfb53838864f60092c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:24:48.499Z"
+      "persisted_at": "2026-12-18T05:08:46.504Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -275898,8 +275898,8 @@
       "slug": "topoteretes-cognee",
       "platform": "github",
       "source_url": "https://github.com/topoteretes/cognee",
-      "source_version": "8754cb17",
-      "content_hash": "d45757a5910a36fbe60128d867fe831deab3c0cdbcf28348005b21c7db06dc7b",
+      "source_version": "6608d434",
+      "content_hash": "5bbfe9a86f7c2366a73701ca4b6a85614d3beac89e3a2896388a1a3e92595a2e",
       "dossier_path": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "promoted_rules": [
@@ -275962,6 +275962,11 @@
           "number": 14496,
           "title": "Cap torch below 2.16 for GLiNER, release v1.6.15 (SDK-2164)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14733,
+          "title": "Preserve dlt staging and sync cursors on upgrade (SDK-999 follow-up",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275969,7 +275974,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:18:29.264Z",
+      "verified_at": "2026-12-18T05:08:34.661Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283133,8 +283138,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "7a6bfb1a",
-      "content_hash": "3876c289d1ea68a1c55c1c3e8f0b75a6e7158a166e677f3c91765ce51d1adf25",
+      "source_version": "87dd4e3b",
+      "content_hash": "ae7d88c1079a2d9e96349222121c6cfac119def107339e9ddb50af67cab6f798",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -283217,6 +283222,11 @@
           "number": 14432,
           "title": "prevent u16 overflow panics with very large inputs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14732,
+          "title": "send only the color that changed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283224,7 +283234,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T15:13:01.187Z",
+      "verified_at": "2026-12-18T05:08:22.589Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283266,10 +283276,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "7a6bfb1a",
-      "content_hash": "38ffc16d9ba566e428fc179b9fa8f17711e346ad59450a12e10b66cef9926ed4",
+      "source_version": "87dd4e3b",
+      "content_hash": "6b12daa4cf1bf71a849f842d9f2a5a86a74a0457678d43fe746b154fa1fc6095",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T15:13:02.253Z"
+      "persisted_at": "2026-12-18T05:08:23.688Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -283278,10 +283288,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "7a6bfb1a",
-      "content_hash": "d42f17c3aee64d4ee4ae33d5992f65d83718f226cd2b65b45c7fff51c5538587",
+      "source_version": "87dd4e3b",
+      "content_hash": "9b98c62a21e3d7da4644b88a5744bcb9b758536ffe678048acd882ddb7352e96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T15:13:02.616Z"
+      "persisted_at": "2026-12-18T05:08:24.047Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -283355,9 +283365,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "aac8a6ee7c5c31b6277ffe9585a5229ed5e5f279c04f971454c29eb0c71aea8e",
+      "content_hash": "c1344896cd9ffd335d951e605e715fd2e95712d8ae6de9d97673b31f24f15b55",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T15:13:21.376Z"
+      "persisted_at": "2026-12-18T05:08:44.120Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -283367,9 +283377,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "a62d714e8a8729f12a902fea46f80ebd4fe656f43641bbe9be1cdc122db40c47",
+      "content_hash": "c844934afae4b3d8fe8c3d9040f54434fa6aacad8d48e3aa15e52faaa5b48fbf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T15:13:21.666Z"
+      "persisted_at": "2026-12-18T05:08:44.406Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -317988,10 +317998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "repository": "topoteretes/cognee",
-      "source_version": "8754cb17",
-      "content_hash": "f98f78b1f2c22adf520d02005d6c76089ff8d9f17e4d6b5a4ad0fd53de702b47",
+      "source_version": "6608d434",
+      "content_hash": "0c3211693c81b623a6554fb2439ec20634d80a88dd77cd4237107e778ff94437",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T23:18:30.294Z"
+      "persisted_at": "2026-12-18T05:08:35.741Z"
     },
     "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona",
@@ -409712,7 +409722,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
       "source_version": "hf-amazon-fmr-ergo",
-      "content_hash": "12e4033a3de29fa80a5f4da34cebdaa1b6ae954ee14b09b96af69ca7e657abf3",
+      "content_hash": "05b2fb8b8ea0ebaece4771028a4baa85b4421b25bbce7d980274dd82502d3c3f",
       "dossier_path": "07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md",
       "promoted_rules": [],
@@ -409721,7 +409731,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:12:36.342Z",
+      "verified_at": "2026-12-18T05:08:19.189Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -409738,9 +409748,9 @@
       "title": "Research & Knowledge Intelligence: Amazon-FMR/Ergo Core Invariants",
       "repository": "Amazon-FMR/Ergo",
       "source_version": "hf-amazon-fmr-ergo",
-      "content_hash": "8cb6c9fcb4fd1cb57b31cb70a10b882fb3f431f9349448d57cb6633661c442d6",
+      "content_hash": "b33c7056ed3dac40c234fb14c1878d1f13ac9597097bfef7179b4802d7e470ef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:12:37.009Z"
+      "persisted_at": "2026-12-18T05:08:19.929Z"
     },
     "rule-11623": {
       "learning_id": "rule-11623",
@@ -409828,9 +409838,9 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-fmr-ergo-learnings Core Invariants",
       "repository": "hf-amazon-fmr-ergo-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad14f7bca6afa7de1b20df63ec1c085189d5fbe09540ab464a09c8e587970d13",
+      "content_hash": "d7e363e19424f401bb73572578132a8a1573dd68fa9272d2c7250a08afd8142c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:12:54.633Z"
+      "persisted_at": "2026-12-18T05:08:45.072Z"
     },
     "rule-11626": {
       "learning_id": "rule-11626",
@@ -527446,6 +527456,82 @@
       "content_hash": "146b3b329585690ab0a13862f62405f4ce6d3a6987c316078157411bf1096e9f",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T04:42:48.361Z"
+    },
+    "rule-14732": {
+      "learning_id": "rule-14732",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14732,
+      "title": "send only the color that changed",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "87dd4e3b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T05:08:22.589Z"
+    },
+    "candidate_directive-send-only-the-color-that-changed": {
+      "item_id": "candidate_directive-send-only-the-color-that-changed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2DA9-send-only-the-color-that-changed.md",
+      "title": "send only the color that changed",
+      "repository": "ratatui/ratatui",
+      "source_version": "87dd4e3b",
+      "content_hash": "03715ac5466a494e421f892e1ec5acab04854cf6be076061c75a1c103b615837",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-18T05:08:23.362Z"
+    },
+    "rule-14733": {
+      "learning_id": "rule-14733",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14733,
+      "title": "Preserve dlt staging and sync cursors on upgrade (SDK-999 follow-up",
+      "source_url": "https://github.com/topoteretes/cognee",
+      "source_version": "6608d434",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T05:08:34.661Z"
+    },
+    "candidate_directive-preserve-dlt-staging-and-sync-cursors-on-upgrade-sdk-999-follow-up": {
+      "item_id": "candidate_directive-preserve-dlt-staging-and-sync-cursors-on-upgrade-sdk-999-follow-up",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2ML0-preserve-dlt-staging-and-sync-cursors-on-upgrade-sdk-999-follow-up.md",
+      "title": "Preserve dlt staging and sync cursors on upgrade (SDK-999 follow-up",
+      "repository": "topoteretes/cognee",
+      "source_version": "6608d434",
+      "content_hash": "785f7b312183b8093f35b6f508d04957e3ffd83afd5e17d1a927b6166afec5df",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T05:08:35.413Z"
+    },
+    "candidate_directive-nuc-228-plural-descriptions": {
+      "item_id": "candidate_directive-nuc-228-plural-descriptions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2NTO-nuc-228-plural-descriptions.md",
+      "title": "NUC 228 Plural Descriptions",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "c698526a",
+      "content_hash": "addcc8a963d77028e684d902daed796dfc897b034f803138ab3a46c0f50485b6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T05:08:37.021Z"
+    },
+    "candidate_directive-crossterm-send-only-the-color-that-changed": {
+      "item_id": "candidate_directive-crossterm-send-only-the-color-that-changed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2T25-crossterm-send-only-the-color-that-changed.md",
+      "title": "crossterm): send only the color that changed",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db320110b73eee0989ae08ccc450f6a016311d11776be418df9f8216e4b50a92",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-18T05:08:43.806Z"
     }
   },
   "ai-builder-brain": {

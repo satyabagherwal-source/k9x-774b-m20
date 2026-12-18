@@ -19982,3 +19982,8 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `4c8d345d` | Multi-dimensional audit evidence | 2026-12-18T04:42:39.866Z |
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `75804be8` | Multi-dimensional audit evidence | 2026-12-18T04:42:43.076Z |
 | `learn-huggingface-ibm-granite-granite-docling-v2-500m` | `https://huggingface.co/ibm-granite/granite-docling-v2-500m` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-18T04:53:51.249Z |
+| `learn-huggingface-amazon-fmr-ergo` | `https://huggingface.co/Amazon-FMR/Ergo` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-18T05:08:19.566Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `87dd4e3b` | Multi-dimensional audit evidence | 2026-12-18T05:08:22.992Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `741e511b` | Multi-dimensional audit evidence | 2026-12-18T05:08:31.361Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `6608d434` | Multi-dimensional audit evidence | 2026-12-18T05:08:35.043Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c698526a` | Multi-dimensional audit evidence | 2026-12-18T05:08:36.534Z |

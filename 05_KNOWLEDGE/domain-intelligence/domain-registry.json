@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T04:54:06.721Z",
+  "last_updated": "2026-12-18T05:08:46.221Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -10453,8 +10453,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "86f7c77d2f0fee49f6fb4042f528ce2856428bb09833af07ce15ecd1fc3d0165",
-      "created_at": "2026-12-17T22:18:14.537Z"
+      "content_hash": "b02de79ec6523859a8eb70c5f9c8e10e66628217060891ab82fdc74fbda0a515",
+      "created_at": "2026-12-18T05:08:32.052Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -17426,8 +17426,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "affaa17fea7543b523ebf93ec5439cf2415884089a4cb6e4aedeee8226d3da5b",
-      "created_at": "2026-12-18T01:20:10.812Z"
+      "content_hash": "280baac4a5c2eab0202a5ca0eabdaba5e13fe760a0f68c127ec4d3953153efd1",
+      "created_at": "2026-12-18T05:08:37.336Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -25869,8 +25869,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "1fe57f96cc76c4738fe760a334b569edd2c359eb89b8624987f4535b7e913c30",
-      "created_at": "2026-12-15T20:24:48.169Z"
+      "content_hash": "1e2bddd86cca601900ab002de1811339345ad230d15ccc9a4d5f76ce09ae4bcd",
+      "created_at": "2026-12-18T05:08:46.221Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -27331,8 +27331,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "38ffc16d9ba566e428fc179b9fa8f17711e346ad59450a12e10b66cef9926ed4",
-      "created_at": "2026-12-16T15:13:02.253Z"
+      "content_hash": "6b12daa4cf1bf71a849f842d9f2a5a86a74a0457678d43fe746b154fa1fc6095",
+      "created_at": "2026-12-18T05:08:23.688Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -27340,8 +27340,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "aac8a6ee7c5c31b6277ffe9585a5229ed5e5f279c04f971454c29eb0c71aea8e",
-      "created_at": "2026-12-16T15:13:21.376Z"
+      "content_hash": "c1344896cd9ffd335d951e605e715fd2e95712d8ae6de9d97673b31f24f15b55",
+      "created_at": "2026-12-18T05:08:44.120Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -35573,8 +35573,8 @@
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "repository": "topoteretes/cognee",
-      "content_hash": "f98f78b1f2c22adf520d02005d6c76089ff8d9f17e4d6b5a4ad0fd53de702b47",
-      "created_at": "2026-12-16T23:18:30.294Z"
+      "content_hash": "0c3211693c81b623a6554fb2439ec20634d80a88dd77cd4237107e778ff94437",
+      "created_at": "2026-12-18T05:08:35.741Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants",
@@ -54563,8 +54563,8 @@
       "title": "Research & Knowledge Intelligence: Amazon-FMR/Ergo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-research-knowledge-intelligence-amazon-fmr-ergo-core-invarian.md",
       "repository": "Amazon-FMR/Ergo",
-      "content_hash": "8cb6c9fcb4fd1cb57b31cb70a10b882fb3f431f9349448d57cb6633661c442d6",
-      "created_at": "2026-12-10T07:12:37.009Z"
+      "content_hash": "b33c7056ed3dac40c234fb14c1878d1f13ac9597097bfef7179b4802d7e470ef",
+      "created_at": "2026-12-18T05:08:19.929Z"
     },
     "DOM-D-FC46EB35": {
       "record_id": "DOM-D-FC46EB35",
@@ -54614,8 +54614,8 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-fmr-ergo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-learnings-research-knowledge-intelligence-hf-amazon-fmr-ergo-.md",
       "repository": "hf-amazon-fmr-ergo-learnings",
-      "content_hash": "ad14f7bca6afa7de1b20df63ec1c085189d5fbe09540ab464a09c8e587970d13",
-      "created_at": "2026-12-10T07:12:54.633Z"
+      "content_hash": "d7e363e19424f401bb73572578132a8a1573dd68fa9272d2c7250a08afd8142c",
+      "created_at": "2026-12-18T05:08:45.072Z"
     },
     "DOM-H-91A47097": {
       "record_id": "DOM-H-91A47097",

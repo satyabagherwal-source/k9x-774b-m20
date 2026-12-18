@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T04:53:51.267Z",
+  "last_updated": "2026-12-18T05:08:36.642Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "60b845eb294eac47b16d5bf6fc7f77c8e9e8d37253d027cfac27975f51724f33",
-      "verified_at": "2026-12-17T22:18:13.605Z",
+      "content_hash": "d422ac15dd24fab99203514acec825f171dd9c81f49bbe4b581e47e665b44ea9",
+      "verified_at": "2026-12-18T05:08:31.371Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T22:18:13.605Z"
+      "last_updated": "2026-12-18T05:08:31.371Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3e1a68381e4266ee3d8a65261e24eb38e81742739ac0dd836d955bc3671537cb",
-      "verified_at": "2026-12-18T01:20:10.019Z",
+      "content_hash": "e17677d619f56f631ec0910e8c2c95f5e19f7f949c004be8e6f5ab406ee102a9",
+      "verified_at": "2026-12-18T05:08:36.641Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:20:10.019Z"
+      "last_updated": "2026-12-18T05:08:36.641Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "3876c289d1ea68a1c55c1c3e8f0b75a6e7158a166e677f3c91765ce51d1adf25",
-      "verified_at": "2026-12-16T15:13:01.569Z",
+      "content_hash": "ae7d88c1079a2d9e96349222121c6cfac119def107339e9ddb50af67cab6f798",
+      "verified_at": "2026-12-18T05:08:23.002Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T15:13:01.569Z"
+      "last_updated": "2026-12-18T05:08:23.002Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",
@@ -10266,14 +10266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topoteretes-cognee",
-      "content_hash": "d45757a5910a36fbe60128d867fe831deab3c0cdbcf28348005b21c7db06dc7b",
-      "verified_at": "2026-12-16T23:18:29.639Z",
+      "content_hash": "5bbfe9a86f7c2366a73701ca4b6a85614d3beac89e3a2896388a1a3e92595a2e",
+      "verified_at": "2026-12-18T05:08:35.052Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:18:29.639Z"
+      "last_updated": "2026-12-18T05:08:35.052Z"
     },
     "radix-ui/primitives": {
       "repository": "radix-ui/primitives",
@@ -20946,14 +20946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-amazon-fmr-ergo",
-      "content_hash": "12e4033a3de29fa80a5f4da34cebdaa1b6ae954ee14b09b96af69ca7e657abf3",
-      "verified_at": "2026-12-10T07:12:36.697Z",
+      "content_hash": "05b2fb8b8ea0ebaece4771028a4baa85b4421b25bbce7d980274dd82502d3c3f",
+      "verified_at": "2026-12-18T05:08:19.584Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:12:36.697Z"
+      "last_updated": "2026-12-18T05:08:19.584Z"
     },
     "gary23w/f-ck_data_brokers": {
       "repository": "gary23w/f-ck_data_brokers",

@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T04:53:51.255Z",
-  "total_cycles_completed": 18765,
-  "total_learnings_persisted": 18765,
-  "total_rules_promoted": 15941,
+  "last_updated": "2026-12-18T05:08:36.638Z",
+  "total_cycles_completed": 18770,
+  "total_learnings_persisted": 18770,
+  "total_rules_promoted": 15944,
   "history": [
-    {
-      "timestamp": "2026-12-17T14:33:13.514Z",
-      "repository": "briaai/RMBG-3.0",
-      "learningId": "learn-huggingface-briaai-rmbg-3-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T14:33:16.510Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T14:33:21.455Z",
-      "repository": "react/react-native-web",
-      "learningId": "learn-github-react-react-native-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T14:33:23.066Z",
-      "repository": "opentofu/opentofu",
-      "learningId": "learn-github-opentofu-opentofu",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T14:47:06.854Z",
-      "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-      "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T14:47:11.285Z",
       "repository": "oxc-project/oxc",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-18T04:53:51.255Z",
       "repository": "ibm-granite/granite-docling-v2-500m",
       "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:08:19.574Z",
+      "repository": "Amazon-FMR/Ergo",
+      "learningId": "learn-huggingface-amazon-fmr-ergo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:08:22.999Z",
+      "repository": "ratatui/ratatui",
+      "learningId": "learn-github-ratatui-ratatui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:08:31.368Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:08:35.049Z",
+      "repository": "topoteretes/cognee",
+      "learningId": "learn-github-topoteretes-cognee",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:08:36.638Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

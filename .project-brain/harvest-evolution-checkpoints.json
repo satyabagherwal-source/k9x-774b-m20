@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T04:54:07.520Z",
+  "last_updated": "2026-12-18T05:08:46.756Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T04:54:03.759Z",
@@ -148,7 +148,7 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-15T20:24:47.183Z",
+      "processed_at": "2026-12-18T05:08:45.454Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1778,7 +1778,7 @@
       "staged_for_review": 0
     },
     "ratatui-ratatui-learnings.md": {
-      "processed_at": "2026-12-16T15:13:18.643Z",
+      "processed_at": "2026-12-18T05:08:40.691Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4208,7 +4208,7 @@
       "staged_for_review": 0
     },
     "hf-amazon-fmr-ergo-learnings.md": {
-      "processed_at": "2026-12-10T07:12:54.277Z",
+      "processed_at": "2026-12-18T05:08:44.689Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11772,
+  "total_dossiers_evaluated": 11775,
   "total_canonical_promoted": 1051,
-  "total_staged_for_review": 8724
+  "total_staged_for_review": 8726
 }

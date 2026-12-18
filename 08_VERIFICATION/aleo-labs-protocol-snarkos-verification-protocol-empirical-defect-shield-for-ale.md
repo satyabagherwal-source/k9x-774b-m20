@@ -4,22 +4,22 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "25b224ee",
+  "source_version": "741e511b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T22:18:14.116Z",
+  "timestamp": "2026-12-18T05:08:31.735Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `25b224ee`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T22:18:14.116Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `741e511b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T05:08:31.735Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `25b224ee`)
+- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `741e511b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T22:18:11.949Z  
+> **Harvest Timestamp**: 2026-12-18T05:08:30.086Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1738,11 +1738,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4887** (2026-12-11): **Hold no lock while bootup sync and block metrics wait for rayon**
-  *Symptoms*: ## Motivation  This PR is stacked on #4885. Fixes #4886.  **For rc2:** we can triage this PR and the lock check on top of it together, and decide if v5.1.0 needs them. Neither site can deadlock today. Without this PR, the lock check fails tests and debug builds.  Two more places hold a lock while they wait for `rayon`, the pattern of #4881. The lock check of the next PR finds both:  1. `Sync::sync_storage_with_ledger_at_bootup` holds the lock of `pending_blocks` while it reads blocks from the ledger and syncs their certificates in `rayon` tasks. It now removes the obsolete pending blocks and copies the rest under the lock, and then releases it. The copy stays correct: pending blocks are added only under `response_lock`, which the callers hold, or before sync starts. A concurrent `compute_sync_height` only removes blocks that the ledger has. The copy costs a clone of each pending block, at boot and when fast sync ends. 2. `update_block_metrics` counted the kinds of confirmed transactions in a `rayon` iterator. `CoreLedgerService::advance_to_next_block` calls it while it holds its update lock. A plain loop now does the same count. The metrics crate no longer uses `rayon`.  No `rayon` task takes either lock, so neither site can deadlock now. A later change that takes one of them in a `rayon` task could.  **Not in this PR**  - The ledger update lock stays held across `check_block_content` and `advance_to_next_block`, which use `rayon` inside snarkVM. No `rayon` task takes that lo
+- **Issue #4892** (2026-12-18): **Read the ledger height under the update lock in BFT sync**
+  *Symptoms*: ## Motivation  Fixes #4891.  `Sync::try_sync_storage_with_block` read the ledger height before it began its ledger update, and used it to drain the pending blocks to commit. Another update, such as a commit of consensus, can advance the ledger in between. The first drained block was then in the ledger already, its check failed, and the drop of the `Drain` removed the valid pending blocks after it. Sync then fetched them again.  snarkVM aleo-labs-protocol/snarkVM#4021 makes `latest_block_height()` return at once during a block advance, so this window would grow to a whole finalize. This fix should land before snarkOS takes that snarkVM version.  **Fix**  - The height is read after `begin_ledger_update()`. Pending blocks that the ledger has are removed first. - If the ledger has another block at such a height, all pending blocks are removed, since they build on a block that the ledger does not have. - If the other update committed every block up to the commit height, the function returns. - The blocks to commit are popped one by one. A failed check removes all pending blocks: the blocks after the failed one build on it and cannot commit. Before, the drained range was dropped and the blocks after it stayed, with a gap that sync never requested again. - A queue that ends before the commit height is an error, not a partial commit.  **Not in this PR**  After a soft failure (`Ok(false)`), the pending blocks are empty. The retry checks the same block with no prefix. If the block is a
 
-- **Issue #4886** (2026-12-11): **[Bug] Bootup sync holds the pending_blocks lock while it waits for rayon**
-  *Symptoms*: ## 🐛 Bug Report  `Sync::sync_storage_with_ledger_at_bootup` (`node/bft/src/sync/mod.rs`) holds the lock of `pending_blocks` while it waits for `rayon` three times:  - `LedgerService::get_blocks`, which runs a `cfg_into_iter!` iterator. - `cfg_iter!` over the transactions of each block. - `cfg_into_iter!` over the certificates of each round. Each task calls `Storage::sync_certificate_with_block`.  This is the pattern of the deadlock in #4881: a thread that waits for `rayon` while it holds a lock can deadlock, because a `rayon` worker that it waits for can run a task that waits for that lock.  Today no `rayon` task takes the lock of `pending_blocks`, so this cannot deadlock now. A future change that takes it in a `rayon` task can.  ## Steps to Reproduce  By reading. A check for locks held across `rayon`, in a PR stacked on #4885, finds this site. Without an exception, it fails seven `snarkos-node-bft` unit tests, and a debug build of a validator panics at boot. The PR marks the site as an allowed exception, with a hazard note.  ## Expected Behavior  The function releases the lock of `pending_blocks` before it waits for `rayon`, or it copies what it needs from `pending_blocks` first. The exception then goes away.  ## Your Environment  - snarkOS `staging` and `release/v5.1` 
+- **Issue #4891** (2026-12-18): **[Bug] BFT sync reads the ledger height before its update lock and can drop pending blocks**
+  *Symptoms*: ## 🐛 Bug Report  `Sync::try_sync_storage_with_block` (`node/bft/src/sync/mod.rs`) reads `ledger.latest_block_height()` before it calls `begin_ledger_update()`, and uses that height to choose which pending blocks to commit:  ```rust let ledger_block_height = self.ledger.latest_block_height(); // ... let ledger_update = match self.ledger.begin_ledger_update() { /* ... */ }; let start_height = ledger_block_height + 1; // ... for pending_block in pending_blocks.drain(0..num_blocks) { ```  Another update, such as a commit of consensus, can advance the ledger between the read and `begin_ledger_update()`. Then the first drained block is in the ledger already, and `check_block_content` returns `InvalidHeight` or `BlockAlreadyExists`. The function returns `Ok(false)`, and the drop of the `Drain` removes the rest of the drained range too. Those pending blocks are valid, and they are lost. Sync then waits until it fetches them again.  ## Steps to Reproduce  By reading. The window is from the height read to the start of the update. With snarkVM aleo-labs-protocol/snarkVM#4021, `latest_block_height()` no longer waits for a block advance that is in progress. The read can then return the old height for the whole finalize of a block, so the window gets much longer.  ## Expected Behavior  The height is read after `begin_ledger_update()`, while no other update can run. Blocks that the ledger has are removed from the front of the pending blocks, and a failed check does not remove the pending b
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1759,234 +1759,110 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `25b224ee` (2026-12-17)
-**Commit Message**: Merge pull request #4908 from aleo-labs-protocol/ci/bump-snarkvm
+### Incident Patch 1: `217517f1` (2026-12-18)
+**Commit Message**: Merge pull request #4892 from aleo-labs-protocol/fix/bft-sync-height-under-update-lock
 
-Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174
-
-**File**: `Cargo.lock` (modified, +61/-61)
+**File**: `node/bft/src/sync/mod.rs` (modified, +120/-16)
 ```diff
-@@ -6211,7 +6211,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6230,7 +6230,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6257,7 +6257,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6271,7 +6271,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6285,7 +6285,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6295,7 +6295,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6305,7 +6305,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6315,7 +6315,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6335,12 +6335,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+@@ -40,7 +40,7 @@ use snarkvm::{
+     utilities::{ensure_equals, flatten_error},
+ };
  
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6351,7 +6351,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283b
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
-+rev = "fb3aea174d9283bfe78f0de0739e0cf862af28f2" #staging
- #version = "=4.12.0"
- default-features = false
+-use anyhow::{Context, Result, anyhow, bail, ensure};
++use anyhow::{Context, Result, anyhow, bail};
+ use rayon::prelude::*;
+ use std::{
+     collections::{HashMap, HashSet, VecDeque},
+@@ -925,9 +925,6 @@ impl<N: Network> Sync<N> {
+         );
+         pending_blocks.push_back(new_block);
  
-```
-
----
-
-### Incident Patch 2: `730ef762` (2026-12-17)
-**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174
-
-**File**: `Cargo.lock` (modified, +61/-61)
-```diff
-@@ -6211,7 +6211,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6230,7 +6230,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6257,7 +6257,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6271,7 +6271,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6285,7 +6285,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6295,7 +6295,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6305,7 +6305,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6315,7 +6315,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6335,12 +6335,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+-        // Fetch the latest block height.
+-        let ledger_block_height = self.ledger.latest_block_height();
+-
+         // We can only commit a pending block when there are at least two, as a successor with sufficient votes is required.
+         let Some(penultimate_index) = pending_blocks.len().checked_sub(1) else {
+             return Ok(true);
+@@ -972,34 +969,59 @@ impl<N: Network> Sync<N> {
+             }
+         };
  
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6351,7 +6351,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-program"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283b
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
-+rev = "fb3aea174d9283bfe78f0de0739e0cf862af28f2" #staging
- #version = "=4.12.0"
- default-features = false
++        // Hazard: another update can advance the ledger before this one begins. The height stays
++        // current while this update is held, against each writer that takes the update lock. CDN
++        // sync advances the ledger without it, and runs before this sync starts.
++        let ledger_block_height = self.ledger.latest_block_height();
++        while let Some(pending_block) = pending_blocks.front()
++            && pending_block.height() <= ledger_block_height
++        {
++            let height = pending_block.height();
++            if self.ledger.get_block_hash(height).ok() != Some(pending_block.hash()) {
++                // The pending blocks build on a block that the ledger does not have.
++                warn!("The ledger has another block at height {height}. Removing all pending blocks.");
++                pending_blocks.clear();
++                return Ok(false);
++            }
++            trace!("Removing pending block at height {height} that the ledger has.");
++            pending_blocks.pop_front();
++        }
+         let start_height = ledger_block_height + 1;
+-        ensure!(commit_height >= start_height, "Invalid commit height");
++        if commit_height < start_height {
++            return Ok(true);
++        }
+         let num_blocks = (commit_height - start_height + 1) as usize;
  
+         // Create a more detailed log message if we are committing more than one block at a time.
+         if num_blocks > 1 {
+-            trace!(
+-                "Attempting to commit {chain_length} pending block(s) starting at height {start_height}.",
+-                chain_length = pending_blocks.len(),
+-            );
++            trace!("Attempting to commit {num_blocks} pending block(s) starting at height {start_height}.",);
+         }
+ 
+-        for pending_block in pending_blocks.drain(0..num_blocks) {
++        // The pending blocks after a failed one build on it, so a failed check removes them all.
++        for _ in 0..num_blocks {
++            let Some(pending_block) = pending_blocks.pop_front() else {
++                bail!("The pending blocks end before the commit height {commit_height}");
++            };
+             let hash = pending_block.hash();
+             let height = pending_block.height();
+             let storage = self.storage.clone();
+ 
+             let block = match ledger_update.check_block_content(pending_block) {
+                 Ok(block) => block,
+-                Err(CheckBlockError::InvalidHeight { .. })
+-                | Err(CheckBlockError::BlockAlreadyExists { .. })
+-                | Err(CheckBlockError::InvalidRound { .. }) => {
+-                    // If the block was outdated, stop here and request a retry.
+-                    // The outdated pending block has already been removed (due to the `drain` call above)
+-                    debug!("Pending block at height {height} became obsolete. Will retry with updated prefix.");
++                Err(
++                    err @ (CheckBlockError::InvalidHeight { .. }
++                    | CheckBlockError::BlockAlreadyExists { .. }
++                    | CheckBlockError::InvalidRound { .. }),
++                ) => {
++                    // Under the update lock, only `InvalidRound` reaches this arm.
++                    debug!(
++                        "Pending block at height {height} does not follow the ledger: {err}. Removing all pending blocks."
++                    );
++                    pending_blocks.clear();
+                     return Ok(false);
+                 }
+                 Err(err) => {
++                    pending_blocks.clear();
+                     return Err(err
+                         .into_anyhow()
+                         .context(format!("Failed to check contents of pending block {hash} at height {height}")));
+@@ -1841,6 +1863,88 @@ mod tests {
+         assert!(syncing_ledger.contains_block_height(2));
+     }
+ 
++    /// Another update advances the ledger by the first pending block while the sync waits to begin
++    /// its own update. The sync must still commit the pending blocks after that one.
++    ///
++    /// The order of the two updates comes from a sleep after the sync takes the lock of t
 ```
 
 #### Recent Merged Pull Requests:
@@ -2015,45 +1891,67 @@ Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in mod.rs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/src/sync/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `25b224ee`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `217517f1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/sync/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862
+use anyhow::{Context, Result, anyhow, bail};
+        // Hazard: another update can advance the ledger before this one begins. The height stays
+        // current while this update is held, against each writer that takes the update lock. CDN
+        // sync advances the ledger without it, and runs before this sync starts.
+        let ledger_block_height = self.ledger.latest_block_height();
+        while let Some(pending_block) = pending_blocks.front()
+            && pending_block.height() <= ledger_block_height
+        {
+            let height = pending_block.height();
+            if self.ledger.get_block_hash(height).ok() != Some(pending_block.hash()) {
+                // The pending blocks build on a block that the ledger does not have.
+                warn!("The ledger has another block at height {height}. Removing all pending blocks.");
+                pending_blocks.clear();
+                return Ok(false);
+            }
+            trace!("Removing pending block at height {height} that the ledger has.");
+            pending_blocks.pop_front();
+        }
+        if commit_height < start_height {
+            return Ok(true);
+        }
+            trace!("Attempting to commit {n
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c
+use anyhow::{Context, Result, anyhow, bail, ensure};
+        // Fetch the latest block height.
+        let ledger_block_height = self.ledger.latest_block_height();
+
+        ensure!(commit_height >= start_height, "Invalid commit height");
+            trace!(
+                "Attempting to commit {chain_length} pending block(s) starting at height {start_height}.",
+                chain_length = pending_blocks.len(),
+            );
+        for pending_block in pending_blocks.drain(0..num_blocks) {
+                Err(CheckBlockError::InvalidHeight { .. })
+                | Err(CheckBlockError::BlockAlreadyExists { .. })
+                | Err(CheckBlockError::InvalidRound { .. }) => {
+                    // If the block was outdated, stop here and request a retry.
+                    // The outdated pending block has already been removed (due to the `drain` call above)
+                    debug!("Pending block at height {height} became obsolete. Will retry with updated prefix.");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `25b224ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `217517f1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

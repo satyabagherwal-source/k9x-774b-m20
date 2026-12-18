@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "25b224ee",
+    "sourceVersion": "741e511b",
     "license": "Apache-2.0",
-    "contentHash": "60b845eb294eac47b16d5bf6fc7f77c8e9e8d37253d027cfac27975f51724f33",
-    "lastHarvestedAt": "2026-12-17T22:18:13.591Z",
+    "contentHash": "d422ac15dd24fab99203514acec825f171dd9c81f49bbe4b581e47e665b44ea9",
+    "lastHarvestedAt": "2026-12-18T05:08:31.361Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "6c4d0280",
+    "sourceVersion": "c698526a",
     "license": "Apache-2.0",
-    "contentHash": "3e1a68381e4266ee3d8a65261e24eb38e81742739ac0dd836d955bc3671537cb",
-    "lastHarvestedAt": "2026-12-18T01:20:10.008Z",
+    "contentHash": "e17677d619f56f631ec0910e8c2c95f5e19f7f949c004be8e6f5ab406ee102a9",
+    "lastHarvestedAt": "2026-12-18T05:08:36.534Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "7a6bfb1a",
+    "sourceVersion": "87dd4e3b",
     "license": "MIT",
-    "contentHash": "3876c289d1ea68a1c55c1c3e8f0b75a6e7158a166e677f3c91765ce51d1adf25",
-    "lastHarvestedAt": "2026-12-16T15:13:01.560Z",
+    "contentHash": "ae7d88c1079a2d9e96349222121c6cfac119def107339e9ddb50af67cab6f798",
+    "lastHarvestedAt": "2026-12-18T05:08:22.992Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
@@ -6803,10 +6803,10 @@
     "repository": "topoteretes/cognee",
     "platform": "github",
     "sourceUrl": "https://github.com/topoteretes/cognee",
-    "sourceVersion": "8754cb17",
+    "sourceVersion": "6608d434",
     "license": "Apache-2.0",
-    "contentHash": "d45757a5910a36fbe60128d867fe831deab3c0cdbcf28348005b21c7db06dc7b",
-    "lastHarvestedAt": "2026-12-16T23:18:29.630Z",
+    "contentHash": "5bbfe9a86f7c2366a73701ca4b6a85614d3beac89e3a2896388a1a3e92595a2e",
+    "lastHarvestedAt": "2026-12-18T05:08:35.043Z",
     "learningId": "learn-github-topoteretes-cognee"
   },
   "radix-ui-primitives": {
@@ -13855,8 +13855,8 @@
     "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
     "sourceVersion": "hf-amazon-fmr-ergo",
     "license": "Open-Source",
-    "contentHash": "12e4033a3de29fa80a5f4da34cebdaa1b6ae954ee14b09b96af69ca7e657abf3",
-    "lastHarvestedAt": "2026-12-10T07:12:36.687Z",
+    "contentHash": "05b2fb8b8ea0ebaece4771028a4baa85b4421b25bbce7d980274dd82502d3c3f",
+    "lastHarvestedAt": "2026-12-18T05:08:19.566Z",
     "learningId": "learn-huggingface-amazon-fmr-ergo"
   },
   "gary23w-f-ck_data_brokers": {

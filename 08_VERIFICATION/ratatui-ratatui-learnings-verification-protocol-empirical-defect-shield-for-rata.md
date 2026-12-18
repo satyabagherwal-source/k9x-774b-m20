@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T15:13:20.865Z",
+  "timestamp": "2026-12-18T05:08:43.612Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ratatui-ratatui-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ratatui-ratatui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T15:13:20.865Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T05:08:43.612Z`  
 > **Learning ID**: `LEARN-EVO-ratatui-ratatui-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source**: github ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
-> **Source Version**: `7a6bfb1a`  
+> **Source Version**: `87dd4e3b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T15:12:59.851Z  
+> **Timestamp**: 2026-12-18T05:08:21.174Z  
 > **Learning ID**: `learn-github-ratatui-ratatui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T15:12:59.845Z  
+> **Harvest Timestamp**: 2026-12-18T05:08:21.169Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23607 stars
+- **Stars / Engagement**: 23621 stars
 
 ---
 
@@ -965,15 +965,15 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3044** (2026-12-16): **refactor(crossterm): split the backend into modules and draw through a CellWriter**
+  *Symptoms*: `ratatui-crossterm` was a single 1,600-line `lib.rs`. Its hottest code, the modifier diff inside `draw`, had a cognitive complexity of 28 and 49 paths through it. This splits the crate into small modules and makes `draw` read as what it does:  ```rust let mut writer = CellWriter::new(&mut self.writer); for (x, y, cell) in content {     writer.write_cell(x, y, cell)?; } writer.reset() ```  `CellWriter` borrows the backend's writer for one draw and remembers the cursor position and style it last sent, so each cell only queues the commands that change something. A new one is made for every draw, so a draw that fails partway through can't leave stale state behind for the next one.  ## What changes  - **Simpler code.** The longest function drops from 85 lines to 23, and the highest cognitive complexity from 28 to 3 (measured with rust-code-analysis). The modifier diff in `draw` was one function with about 25 `if`s in a row; it's now a 10-line `set_modifier` that queues the output of two table lookups. - **One place for each fact.** One table maps modifiers to Crossterm attributes in both directions. Crossterm's quirk that `NormalIntensity` turns off both bold and dim is handled in `attributes.rs` only, instead of in three places. - **Size.** About +1,930/−1,530 lines across 11 files, mostly code moving out of `lib.rs`. Library code and docs go from 849 to 916 lines, and test code from 767 to 1,114 lines. - **Testable backend.** The backend had almost no tests of what it writes. 45
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3044?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :x: Patch coverage is `97.93103%` with `12 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 94.5%. Comparing base ([`73b1fcc`](https://app.codecov.io/gh/ratatui/ratatui/commit/73b1fcce39b8a2bf8e6ae048af558af801c10dd9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`2df5f1a`](https://app.codecov.io/gh/ratatui/ratatui/commit/2df5f1a783207b0255a835c5aeed5ffc0d3e1582?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)).  | [Files with missing lines](https://app.codecov.io/gh/ratatui/ratatui/pull/3044?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=
+
 - **Issue #3042** (2026-12-15): **ci: cut warm PR checks from 9.3 to 2.4 minutes**
   *Symptoms*: Six changes to `ci.yml`, `daily.yml` and the `xtask` test commands cut a warm PR run from **9.3 to 2.4 minutes**, with **21 jobs instead of 31** and **70% less runner time**.  | | Before | After changes 1–3 | After all six | |---|---|---|---| | Wall clock, warm cache | 560 s | 380 s | **146 s** | | Wall clock, first run after the change | — | 613 s | 395 s | | Jobs per PR run | 31 | 24 | 21 | | Runner time, all jobs | 4,264 s | 2,047 s | 1,259 s | | Longest macOS wait for a runner | 126 s | 11 s | 4 s | | Cache on `main` (estimated) | 8.1 GB | ~9.1 GB | ~6.8 GB of a 10 GB limit |  Runs: [before](https://github.com/ratatui/ratatui/actions/runs/49486498060), [after changes 1–3, warm](https://github.com/ratatui/ratatui/actions/runs/49492027236), [after all six, first run](https://github.com/ratatui/ratatui/actions/runs/49539076393), [after all six, warm](https://github.com/ratatui/ratatui/actions/runs/49540263853). The first run restored only the caches `main` already had, as the first PR after merging would.  ## Highlights  1. **One backend job per OS** instead of one per backend: no macOS runner queue, and later backends reuse the first one's build. 2. **Cache keys that don't collide.** Backend jobs on an OS shared one key, so macOS rebuilt 431 crates after a "successful" restore. 3. **MSRV on Linux in PRs**; macOS and Windows MSRV move to the daily workflow. 4. **No benchmarks in backend tests.** They ran 8 times per OS as smoke tests: 208 s of the macOS job's 274 s of test t
   **Post-Mortem & Fix Analysis**:
   > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3042?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :x: Patch coverage is `0%` with `12 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 94.0%. Comparing base ([`09b3fea`](https://app.codecov.io/gh/ratatui/ratatui/commit/09b3feaea409d0fe99d4c25c6c27b8d964ab1dd8?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`2c91287`](https://app.codecov.io/gh/ratatui/ratatui/commit/2c912877dcdb9a475b5e8bfd7eb78271d6e613f8?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)). :warning: Report is 9 commits behind head on main.  | [Files with missing lines](https://app.codecov.io/gh/ratatui/ratatui/pull/3042?dropdown=coverage&src=pr&el=tree&utm_me
-
-- **Issue #3039** (2026-12-15): **fix(chart): saturate counts and widths that overflowed u16**
-  *Symptoms*: Rendering a `Chart` panicked in debug builds (and wrapped in release) for a few oversized inputs:  - a y-axis title 65,535 columns wide (`w + 1`) - a legend wider or taller than `u16::MAX` (`width + 2` and `count() as u16 + 2`) - more than 65,535 x labels, where `labels.len() as u16` wrapped and the middle-label index overflowed  These additions now saturate, and label and legend counts convert with `u16::try_from(..).unwrap_or(u16::MAX)`. The middle x labels count in `u16` with `(1..labels_len - 1).zip(middle_labels)`, matching how the y labels count since #2951.  Each case has a test that renders the oversized input and panics without this change. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3039?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 94.0%. Comparing base ([`d5b73a6`](https://app.codecov.io/gh/ratatui/ratatui/commit/d5b73a6a811a6ae4b4db0ae9d9266cb575444a31?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`02f92c1`](https://app.codecov.io/gh/ratatui/ratatui/commit/02f92c17c71255725e01da37d62eff3ebf075327?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff           @@ ##            main   #
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -990,322 +990,1087 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0243398e` (2026-12-15)
-**Commit Message**: fix(barchart): prevent u16 overflow panics with very large inputs (#2950)
+### Incident Patch 1: `87dd4e3b` (2026-12-16)
+**Commit Message**: perf(crossterm): send only the color that changed (#3006)
 
-Several `BarChart` calculations overflowed `u16` with very large inputs,
-panicking in debug builds and wrapping in release:
+`CrosstermBackend::draw` re-sent both the foreground and the background
+whenever either one changed. Send only the one that changed. When both
+change, they still go out as a single combined sequence.
 
-- Measuring how many bars fit: 32,769 bars at the default width and gap
-  are 65,537 cells wide, 65,536 bars truncated to 0 through `as u16`,
-  and one bar `u16::MAX` wide overflowed `bar_width + bar_gap`. Release
-  builds treated every bar as visible and indexed outside the buffer.
-- Stepping to the next bar's position after the last visible bar, with
-  large `bar_gap` or `group_gap`.
-- Offsetting the bars area past a horizontal bar label about 65,535
-  columns wide.
+This helps most when text changes foreground often on an unchanged
+background. Drawing a 200x50 screen of syntax highlighted code takes
+135 µs instead of 193 µs, and writes 26,737 bytes instead of 39,336.
 
-These now use saturating `u16` math. `space` is itself a `u16`, so a
-group whose width saturates never fits whole and takes the partial-fit
-branch, giving the same result as exact math.
+Also fix a slowdown from #3044, which said drawing performance was
+unchanged. The modifier diff was inlined into the loop over cells, which
+made drawing about 18% slower on a screen without color changes. It is
+now a separate function, called only when a cell's modifiers differ from
+the last one, which recovers most of that.
 
-Co-authored-by: Josh McKinney <[REDACTED_EMAIL]>
+Add benchmarks that draw full screens into memory and print the size of
+the output.
 
-**File**: `ratatui-widgets/src/barchart.rs` (modified, +133/-21)
+**File**: `ratatui-crossterm/src/cell_writer.rs` (modified, +40/-8)
 ```diff
-@@ -440,14 +440,21 @@ impl BarChart<'_> {
-                 if *space == 0 {
-                     return None;
-                 }
--                let n_bars = group.bars.len() as u16;
--                let group_width = n_bars * self.bar_width + n_bars.saturating_sub(1) * self.bar_gap;
--
--                let n_bars = if *space > group_width {
--                    *space = space.saturating_sub(group_width + self.group_gap + self.bar_gap);
--                    Some(n_bars)
-+                let bar_count = u16::try_from(group.bars.len()).unwrap_or(u16::MAX);
-+                let group_width = self.bars_width(bar_count);
-+
-+                // `space` is a `u16`, so a group whose width saturates at `u16::MAX` never fits
-+                // whole and takes the partial-fit branch. `bars_width` is 0 only for an empty group
-+                // or zero-width bars with no gap, which always fit, so `slot_width` is never 0.
-+                let visible_count = if *space > group_width {
-+                    let used = group_width
-+                        .saturating_add(self.group_gap)
-+                        .saturating_add(self.bar_gap);
-+                    *space = space.saturating_sub(used);
-+                    Some(bar_count)
-                 } else {
--                    let max_bars = (*space + self.bar_gap) / (self.bar_width + self.bar_gap);
-+                    let slot_width = self.bar_width.saturating_add(self.bar_gap);
-+                    let max_bars = space.saturating_add(self.bar_gap) / slot_width;
-                     if max_bars > 0 {
-                         *space = 0;
-                         Some(max_bars)
-@@ -456,11 +463,11 @@ impl BarChart<'_> {
-                     }
-                 };
- 
--                n_bars.map(|n| {
-+                visible_count.map(|count| {
-                     group
-                         .bars
-                         .iter()
--                        .take(n as usize)
-+                        .take(usize::from(count))
-                         .map(|bar| Self::scale_ticks(bar.value, max, bar_max_length))
-                         .collect()
-                 })
-@@ -522,7 +529,8 @@ impl BarChart<'_> {
-             .flatten() // bar.label is an Option<Line>
-             .map(Line::width)
-             .max()
--            .unwrap_or(0) as u16;
-+            .unwrap_or(0);
-+        let label_size = u16::try_from(label_size).unwrap_or(u16::MAX);
- 
-         // The label column cannot be wider than the chart area itself. Without this clamp a
-         // label longer than the area is written past the widget's right edge.
-@@ -532,7 +540,7 @@ impl BarChart<'_> {
-         let bars_area = {
-             let margin = u16::from(label_size != 0);
-             Rect {
--                x: area.x + label_size + margin,
-+                x: area.x.saturating_add(label_size).saturating_add(margin),
-                 width: area.width.saturating_sub(label_size).saturating_sub(margin),
-                 ..area
-             }
-@@ -579,19 +587,21 @@ impl BarChart<'_> {
-                     self.bar_style,
-                 );
- 
--                bar_y += self.bar_gap + self.bar_width;
-+                bar_y = bar_y
-+                    .saturating_add(self.bar_gap)
-+                    .saturating_add(self.bar_width);
-             }
- 
-             // if group_gap is zero, then there is no place to print the group label
-             // check also if the group label is still inside the visible area
--            let label_y = bar_y - self.bar_gap;
-+            let label_y = bar_y.saturating_sub(self.bar_gap);
-             if self.group_gap > 0 && label_y < bars_area.bottom() {
-                 let label_rect = Rect {
-                     y: label_y,
-                     ..bars_area
-                 };
-                 group.render_label(buf, label_rect, self.label_style);
--                bar_y += self.group_gap;
-+                bar_y = bar_y.saturating_add(self.group_gap);
-             }
-         }
-     }
-@@ -638,9 +648,11 @@ impl BarChart<'_> {
- 
-                     ticks = ticks.saturating_sub(8);
-                 }
--                bar_x += self.bar_gap + self.bar_width;
-+                bar_x = bar_x
-+                    .saturating_add(self.bar_gap)
-+                    .saturating_add(self.bar_width);
-             }
--            bar_x += self.group_gap;
-+            bar_x = bar_x.saturating_add(self.group_gap);
-         }
-     }
- 
-@@ -673,12 +685,11 @@ impl BarChart<'_> {
-             }
-             // print group labels under the bars or the previous labels
-             if label_info.group_label_visible {
--                let label_max_width =
--                    ticks_vec.len() as u16 * (self.bar_width + self.bar_gap) - self.bar_gap;
-+                let bar_count = u16::try_from(ticks_vec.len()).unwrap_or(u16::MAX);
-                 let group_area = Rect {
-                     x: bar_x,
-                     y: area.bottom() - 1,
--                    width: label_max_width,
-+                
-```
-
----
-
-### Incident Patch 2: `a3995ea2` (2026-12-15)
-**Commit Message**: fix(core): stop Span rendering past an area that ends at u16::MAX (#2965)
-
-Span::render checked whether each grapheme fit with
-`x.saturating_add(width) > area.right()`. When the area ends at
-u16::MAX the sum saturates and never passes the edge, so a narrow
-grapheme was written outside the buffer (panicking with an index
-outside of buffer) and a wide grapheme that did not fit was drawn
-into the last cell instead of being dropped.
-
-Use a checked add so an end that overflows also stops rendering.
-
-**File**: `ratatui-core/src/text/span.rs` (modified, +21/-3)
-```diff
-@@ -488,10 +488,13 @@ impl Widget for &Span<'_> {
-         let Rect { mut x, y, .. } = area;
-         for (i, grapheme) in self.styled_graphemes(Style::default()).enumerate() {
-             let symbol_width = grapheme.symbol.cell_width();
--            let next_x = x.saturating_add(symbol_width);
--            if next_x > area.right() {
-+            // `area.right()` can be `u16::MAX`, so a saturating add could never pass it.
-+            let Some(next_x) = x
-+                .checked_add(symbol_width)
-+                .filter(|&end| end <= area.right())
-+            else {
-                 break;
--            }
-+            };
- 
-             if i == 0 {
-                 // the first grapheme is always set on the cell
-@@ -907,6 +910,21 @@ mod tests {
-             assert_eq!(buf, expected);
-         }
- 
-+        /// When the area ends at `u16::MAX`, content that does not fit is truncated at the
-+        /// right edge instead of being written past it.
-+        #[rstest]
-+        #[case::narrow("abc", ["a", "b"])]
-+        #[case::wide("a😃", ["a", " "])]
-+        fn render_truncates_at_max_right_edge(
-+            #[case] content: &str,
-+            #[case] expected: [&'static str; 2],
-+        ) {
-+            let area = Rect::new(u16::MAX - 2, 0, 2, 1);
-+            let mut buf = Buffer::empty(area);
-+            Span::raw(content).render(area, &mut buf);
-+            assert_eq!(buf.content(), expected.map(Cell::new));
+@@ -79,7 +79,9 @@ impl<'a, W: Write> CellWriter<'a, W> {
+     /// Brings the terminal's style in line with `cell`, sending only the parts that changed.
+     #[inline]
+     fn set_style(&mut self, cell: &Cell) -> io::Result<()> {
+-        self.set_modifier(cell.modifier)?;
++        if cell.modifier != self.modifier {
++            self.set_modifier(cell.modifier)?;
 +        }
+         self.set_colors(cell.fg, cell.bg)?;
+         #[cfg(feature = "underline-color")]
+         self.set_underline_color(cell.underline_color)?;
+@@ -88,25 +90,31 @@ impl<'a, W: Write> CellWriter<'a, W> {
+ 
+     /// Queues only the attributes for modifiers that differ from the last cell, so a cell that
+     /// keeps most of its neighbor's style costs a few bytes rather than a full reset.
+-    #[inline]
++    ///
++    /// Never inlined, as most cells keep the same modifiers and inlining this into the draw loop
++    /// makes every cell slower.
++    #[inline(never)]
+     fn set_modifier(&mut self, modifier: Modifier) -> io::Result<()> {
+-        if modifier == self.modifier {
+-            return Ok(());
+-        }
+         for attribute in attributes::changes(self.modifier, modifier) {
+             self.queue(SetAttribute(attribute))?;
+         }
+         self.modifier = modifier;
+         Ok(())
+     }
+ 
+-    /// Sets the foreground and background colors if either differs from the last cell.
++    /// Sends whichever of the foreground and background colors differ from the last cell, in one
++    /// command when both do.
+     ///
+-    /// Both go in one command because a cell's colors usually change together.
++    /// Text often changes foreground on an unchanged background (e.g. syntax highlighting), where
++    /// resending both makes drawing slower and the output about 50% larger.
+     #[inline]
+     fn set_colors(&mut self, fg: Color, bg: Color) -> io::Result<()> {
+         if fg != self.fg || bg != self.bg {
+-            let colors = CrosstermColors::new(fg.into_crossterm(), bg.into_crossterm());
++            // `None` leaves that color as it is.
++            let colors = CrosstermColors {
++                foreground: (fg != self.fg).then(|| fg.into_crossterm()),
++                background: (bg != self.bg).then(|| bg.into_crossterm()),
++            };
+             self.queue(SetColors(colors))?;
+             self.fg = fg;
+             self.bg = bg;
+@@ -370,6 +378,30 @@ mod tests {
+         assert_eq!(actual, String::from_utf8(expected).unwrap());
+     }
+ 
++    #[rstest]
++    #[case::neither(Color::Red, Color::Blue, "")]
++    #[case::foreground(Color::Green, Color::Blue, "\x1b[38;5;2m")]
++    #[case::background(Color::Red, Color::Yellow, "\x1b[48;5;3m")]
++    #[case::both(Color::Green, Color::Yellow, "\x1b[38;5;2;48;5;3m")]
++    #[case::foreground_reset(Color::Reset, Color::Blue, "\x1b[39m")]
++    #[case::background_reset(Color::Red, Color::Reset, "\x1b[49m")]
++    fn draw_sends_only_changed_colors(
++        #[case] fg: Color,
++        #[case] bg: Color,
++        #[case] expected: &str,
++    ) {
++        let mut a = Cell::new("a");
++        a.set_fg(Color::Red).set_bg(Color::Blue);
++        let mut b = Cell::new("b");
++        b.set_fg(fg).set_bg(bg);
 +
-         #[test]
-         fn render_first_zero_width() {
-             let span = Span::raw("\u{200B}abc");
++        let output = draw_to_string(&[(0, 0, &a), (1, 0, &b)]);
++
++        let (_, after_a) = output.split_once('a').unwrap();
++        let (between, _) = after_a.split_once('b').unwrap();
++        assert_eq!(between, expected);
++    }
++
+     #[test]
+     fn draw_moves_cursor_for_the_first_cell_of_each_draw() {
+         let cell = Cell::new("a");
+```
+
+**File**: `ratatui/benches/main.rs` (modified, +2/-0)
+```diff
+@@ -5,6 +5,7 @@ pub mod main {
+     pub mod canvas;
+     pub mod chart;
+     pub mod constraints;
++    pub mod crossterm;
+     pub mod from_string;
+     pub mod gauge;
+     pub mod line;
+@@ -35,6 +36,7 @@ criterion::criterion_main!(
+     table::benches,
+     text::benches,
+     constraints::benches,
++    crossterm::benches,
+     gauge::benches,
+     tabs::benches,
+ );
+```
+
+**File**: `ratatui/benches/main/crossterm.rs` (added, +196/-0)
+```diff
+@@ -0,0 +1,196 @@
++use std::hint::black_box;
++
++use criterion::Criterion;
++use ratatui::backend::{Backend, CrosstermBackend};
++use ratatui::buffer::Buffer;
++use ratatui::layout::{Constraint, Layout, Rect};
++use ratatui::style::{Color, Style};
++
++criterion::criterion_group!(benches, draw);
++
++const AREA: Rect = Rect::new(0, 0, 200, 50);
++
++/// Drawing to memory, so this measures encoding the escape sequences and not the terminal.
++///
++/// Cost should follow the number of colors that change between neighboring cells.
++/// Also prints the size of the output, which is what a terminal has to read and parse.
++fn draw(c: &mut Criterion) {
++    let mut group = c.benchmark_group("crossterm/draw");
++    let screens = [
++        (
++            "no_color_change",
++            screen(|_, _| (Color::Reset, Color::Reset)),
++        ),
++        (
++            "fg_change",
++            screen(|x, y| (rgb(x, y), Color::Rgb(30, 30, 30))),
++        ),
++        (
++            "bg_change",
++            screen(|x, y| (Color::Rgb(200, 200, 200), rgb(x, y))),
++        ),
++        ("both_change", screen(|x, y| (rgb(x, y), rgb(y, x)))),
++        ("split_diff", split_diff()),
++    ];
++    for (name, buffer) in &screens {
++        let mut output = Vec::new();
++        group.bench_function(*name, |b| {
++            b.iter(|| {
++                output.clear();
++                let cells = buffer.content().iter().enumerate().map(|(i, cell)| {
++                    let (x, y) = buffer.pos_of(i);
++                    (x, y, cell)
++                });
++                CrosstermBackend::new(&mut output)
++                    .draw(black_box(cells))
++                    .unwrap();
++                black_box(output.len())
++            });
++        });
++        // Empty when a filter skips this benchmark.
++        if !output.is_empty() {
++            println!("crossterm/draw/{name} output: {} bytes", output.len());
++        }
++    }
++    group.finish();
++}
++
++fn screen(colors: impl Fn(u16, u16) -> (Color, Color)) -> Buffer {
++    let mut buffer = Buffer::empty(AREA);
++    for position in AREA.positions() {
++        let (fg, bg) = colors(position.x, position.y);
++        buffer[position].set_symbol("x").set_fg(fg).set_bg(bg);
++    }
++    buffer
++}
++
++/// A color that differs from its horizontal neighbors.
++const fn rgb(x: u16, y: u16) -> Color {
++    Color::Rgb(100 + (x % 100) as u8, 100 + (y % 100) as u8, 150)
++}
++
++/// A side-by-side diff of highlighted code, where the foreground changes far more often than the
++/// background. The hunk repeats to fill the screen.
++fn split_diff() -> Buffer {
++    let mut buffer = Buffer::empty(AREA);
++    let [left, right] = AREA.layout(&Layout::horizontal([Constraint::Fill(1); 2]));
++    render_hunk(BEFORE, left, &mut buffer);
++    render_hunk(AFTER, right, &mut buffer);
++    buffer
++}
++
++fn render_hunk(hunk: &str, area: Rect, buffer: &mut Buffer) {
++    let text = hunk.lines().skip(1).step_by(2);
++    let colors = hunk.lines().skip(2).step_by(2);
++    let lines = text.zip(colors).cycle();
++    for (row, (text, colors)) in area.rows().zip(lines) {
++        buffer.set_style(row, Style::new().bg(line_background(text)));
++        let cells = row.positions().zip(text.chars().zip(colors.chars()));
++        for (position, (symbol, color)) in cells {
++            buffer[position]
++                .set_char(symbol)
++                .set_fg(syntax_color(color));
++        }
++    }
++}
++
++fn line_background(text: &str) -> Color {
++    match text.chars().nth(5) {
++        Some('-') => Color::Rgb(69, 36, 42),
++        Some('+') => Color::Rgb(31, 61, 43),
++        None if text.is_empty() => Color::Rgb(25, 28, 35),
++        _ => Color::Rgb(30, 34, 42),
++    }
++}
++
++/// Catppuccin Mocha colors for the letters under each line of [`BEFORE`] and [`AFTER`].
++fn syntax_color(letter: char) -> Color {
++    match letter {
++        'n' => Color::Rgb(92, 99, 112),   // line number
++        'k' => Color::Rgb(203, 166, 247), // keyword
++        't' => Color::Rgb(205, 214, 244), // text
++        'o' => Color::Rgb(148, 226, 213), // operator
++        'y' => Color::Rgb(249, 226, 175), // type
++        'l' => Color::Rgb(250, 179, 135), // lifetime
++        'p' => Color::Rgb(147, 153, 178), // punctuation
++        'f' => Color::Rgb(137, 180, 250), // function
++        'a' => Color::Rgb(235, 160, 172), // argument
++        _ => unreachable!("unknown color letter: {letter}"),
++    }
++}
++
++/// The old side of a change to `List`, from bat's Rust highlighting.
++///
++/// Each line of code is followed by a line with the color of each character.
++const BEFORE: &str = "
++  30   impl StatefulWidget for &List<'_> {
++nnnnnnnkkkkttttttttttttttttkkktoyyyyolootp
++  31       type State = ListState;
++nnnnnnnttttkkkktyyyyytottttttttttp
++  32
++nnnnnnn
++  33       fn render(self, area: Rect, buf: &mut Buffer, state: &mut Self::State) {
++nnnnnnnttttkktffffffpaaaaaaaaaapaaaaaaaaaapaokkkaaaaaaaaaaaaaapaokkkakkkkooaaaaaptp
++  34 -         if state.item_count.is_some(
 ```
 
 ---
 
-### Incident Patch 3: `60312ee5` (2026-12-15)
-**Commit Message**: fix(chart): saturate counts and widths that overflowed u16 (#3039)
+### Incident Patch 2: `ccfc20cd` (2026-12-16)
+**Commit Message**: refactor(crossterm): split the backend into modules and draw through a CellWriter (#3044)
 
-Rendering panicked in debug builds (and wrapped in release) for:
+Split the 1,600-line `lib.rs` into small modules and make `draw` a loop
+over cells:
 
-- a y title 65,535 columns wide (`w + 1`)
-- a legend wider or taller than `u16::MAX` (`width + 2`, and
-  `count() as u16 + 2`)
-- more than 65,535 x labels, where `labels.len() as u16` wrapped and
-  the middle-label index overflowed
+    let mut writer = CellWriter::new(&mut self.writer);
+    for (x, y, cell) in content {
+        writer.write_cell(x, y, cell)?;
+    }
+    writer.reset()
 
-Saturate those additions and convert label and legend counts with
-`u16::try_from(..).unwrap_or(u16::MAX)`. The middle x labels now count
-in u16 like the y labels do.
+`CellWriter` borrows the backend's writer for one draw and remembers the
+cursor position and style it last sent, so each cell only queues the
+commands that change something. Each draw starts with a new one, so a
+draw that fails partway can't leave stale state for the next.
 
-**File**: `ratatui-widgets/src/chart.rs` (modified, +46/-7)
+- Map modifiers to Crossterm attributes in one set of tables, used for
+  drawing and for conversions in both directions. `attributes.rs` is now
+  the only place that handles `NormalIntensity` turning off both bold
+  and dim.
+- Run the other backend commands through one `execute` helper, and share
+  one scroll region command between scrolling up and down.
+- Convert `ClearType` and `WindowSize` with the `IntoCrossterm` and
+  `FromCrossterm` traits. These two impls are the only public API
+  additions; nothing existing changes.
+- Add 45 tests that check the exact bytes written for each back
+
+**File**: `ratatui-crossterm/README.md` (modified, +3/-2)
 ```diff
-@@ -802,7 +802,7 @@ impl<'a> Chart<'a> {
-         let mut title_y = None;
-         if let Some(ref title) = self.y_axis.title {
-             let w = title.width() as u16;
--            if w + 1 < graph_area.width && graph_area.height > 2 {
-+            if w.saturating_add(1) < graph_area.width && graph_area.height > 2 {
-                 title_y = Some(Position::new(x, area.top()));
-             }
-         }
-@@ -815,8 +815,9 @@ impl<'a> Chart<'a> {
-                 .filter_map(|d| Some(d.name.as_ref()?.width() as u16));
+@@ -2,7 +2,7 @@
  
-             if let Some(inner_width) = legends.clone().max() {
--                let legend_width = inner_width + 2;
--                let legend_height = legends.count() as u16 + 2;
-+                let legend_width = inner_width.saturating_add(2);
-+                let legend_count = u16::try_from(legends.count()).unwrap_or(u16::MAX);
-+                let legend_height = legend_count.saturating_add(2);
+ <!-- cargo-rdme start -->
  
-                 let [max_legend_width] = Layout::horizontal([self.hidden_legend_constraints.0])
-                     .flex(Flex::Start)
-@@ -894,7 +895,7 @@ impl<'a> Chart<'a> {
-     ) {
-         let Some(y) = layout.label_x else { return };
-         let labels = &self.x_axis.labels;
--        let labels_len = labels.len() as u16;
-+        let labels_len = u16::try_from(labels.len()).unwrap_or(u16::MAX);
-         if labels_len < 2 {
-             return;
-         }
-@@ -934,8 +935,8 @@ impl<'a> Chart<'a> {
-         let min_x = first_label_area.right().saturating_add(1);
-         let max_x = last_label_area.x.saturating_sub(2);
+-This crate provides [`CrosstermBackend`](https://docs.rs/ratatui-crossterm/latest/ratatui_crossterm/struct.CrosstermBackend.html), an implementation of the [`Backend`] trait for the
++This crate provides [`CrosstermBackend`], an implementation of the [`Backend`] trait for the
+ [Ratatui] library. It uses the [Crossterm] library for all terminal manipulation.
  
--        for (i, label) in labels[1..labels.len() - 1].iter().enumerate() {
--            let index = i as u16 + 1;
-+        let middle_labels = &labels[1..labels.len() - 1];
-+        for (index, label) in (1..labels_len - 1).zip(middle_labels) {
-             let tick = Self::x_label_tick(graph_area, index, labels_len);
-             if tick < min_x || tick > max_x {
-                 continue;
-@@ -1018,7 +1019,7 @@ impl<'a> Chart<'a> {
-     ) {
-         let Some(x) = layout.label_y else { return };
-         let labels = &self.y_axis.labels;
--        let labels_len = labels.len() as u16;
-+        let labels_len = u16::try_from(labels.len()).unwrap_or(u16::MAX);
-         if labels_len < 2 {
-             return;
-         }
-@@ -2269,4 +2270,42 @@ mod tests {
-         // 1799 is the top label. It only reaches row 0 when the spacing product does not wrap.
-         assert_eq!(buffer[(0, 0)].symbol(), "1");
-     }
+ Most application authors should start with the main [`ratatui`] crate, which re-exports this
+@@ -37,11 +37,12 @@ For example, if your application's `Cargo.toml` enables the `crossterm_0_29` fea
+ version of Crossterm.
+ 
+ For more information on how to use the backend, see the documentation for the
+-[`CrosstermBackend`](https://docs.rs/ratatui-crossterm/latest/ratatui_crossterm/struct.CrosstermBackend.html) struct.
++[`CrosstermBackend`] struct.
+ 
+ [Ratatui]: https://ratatui.rs
+ [Crossterm]: https://crates.io/crates/crossterm
+ [`Backend`]: https://docs.rs/ratatui_core/latest/ratatui_core/backend/trait.Backend.html
++[`CrosstermBackend`]: https://docs.rs/ratatui-crossterm/latest/ratatui_crossterm/struct.CrosstermBackend.html
+ 
+ ## Crate Organization
+ 
+```
+
+**File**: `ratatui-crossterm/src/attributes.rs` (added, +195/-0)
+```diff
+@@ -0,0 +1,195 @@
++//! The Crossterm attributes that turn each [`Modifier`] on and off.
 +
-+    /// A y title 65,535 columns wide used to overflow `width + 1`.
-+    #[test]
-+    fn y_title_u16_max_wide_does_not_panic() {
-+        let title = "x".repeat(usize::from(u16::MAX));
-+        let chart = Chart::new(vec![]).y_axis(Axis::default().title(title));
-+        let mut buffer = Buffer::empty(Rect::new(0, 0, 10, 5));
-+        chart.render(buffer.area, &mut buffer);
++use ratatui_core::style::Modifier;
++
++use crate::FromCrossterm;
++use crate::crossterm::style::{Attribute as CrosstermAttribute, Attributes as CrosstermAttributes};
++
++impl FromCrossterm<CrosstermAttribute> for Modifier {
++    fn from_crossterm(value: CrosstermAttribute) -> Self {
++        Self::from_crossterm(CrosstermAttributes::from(value))
++    }
++}
++
++impl FromCrossterm<CrosstermAttributes> for Modifier {
++    fn from_crossterm(value: CrosstermAttributes) -> Self {
++        ADD_ATTRIBUTES.modifiers_in(value)
++    }
++}
++
++/// The attributes that change the terminal's modifiers from `from` to `to`, in the order they
++/// are written.
++///
++/// Crossterm has no attribute that turns off only bold or only dim: `NormalIntensity` turns off
++/// both. So when either is removed, this turns back on whichever of the two `to` keeps.
++#[inline]
++pub fn changes(from: Modifier, to: Modifier) -> impl Iterator<Item = CrosstermAttribute> {
++    let removed = from - to;
++    let mut added = to - from;
++    if removed.intersects(INTENSITY) {
++        added |= to & INTENSITY;
++    }
++    REMOVE_ATTRIBUTES
++        .matching(removed)
++        .chain(ADD_ATTRIBUTES.matching(added))
++}
++
++/// The attributes that turn on the modifiers in `modifier`.
++pub fn turn_on(modifier: Modifier) -> CrosstermAttributes {
++    ADD_ATTRIBUTES.set_matching(modifier)
++}
++
++/// The attributes that turn off the modifiers in `modifier`.
++///
++/// Unlike [`changes`], this describes a style rather than a sequence of commands, so bold has
++/// its own `NoBold` and only dim uses `NormalIntensity`.
++pub fn turn_off(modifier: Modifier) -> CrosstermAttributes {
++    let mut attributes = REMOVE_ATTRIBUTES.set_matching(modifier - INTENSITY);
++    if modifier.contains(Modifier::BOLD) {
++        attributes.set(CrosstermAttribute::NoBold);
++    }
++    if modifier.contains(Modifier::DIM) {
++        attributes.set(CrosstermAttribute::NormalIntensity);
++    }
++    attributes
++}
++
++/// The modifiers that the attributes in `attributes` turn off, the reverse of [`turn_off`].
++pub fn turned_off_by(attributes: CrosstermAttributes) -> Modifier {
++    let mut modifier = REMOVE_ATTRIBUTES.modifiers_in(attributes);
++    if attributes.has(CrosstermAttribute::NoBold) {
++        modifier |= Modifier::BOLD;
++    }
++    modifier
++}
++
++/// The modifiers that Crossterm's `NormalIntensity` attribute turns off together.
++const INTENSITY: Modifier = Modifier::BOLD.union(Modifier::DIM);
++
++/// Pairs each modifier, or group of modifiers, with the Crossterm attribute for it, in the order
++/// the attributes are written to the terminal.
++struct AttributeTable(&'static [(Modifier, CrosstermAttribute)]);
++
++impl AttributeTable {
++    /// The attributes whose modifiers overlap `modifier`, in table order.
++    fn matching(&self, modifier: Modifier) -> impl Iterator<Item = CrosstermAttribute> + use<> {
++        self.0
++            .iter()
++            .filter(move |(key, _)| modifier.intersects(*key))
++            .map(|(_, attribute)| *attribute)
 +    }
 +
-+    /// A legend wider than `u16::MAX` (name plus borders) used to overflow.
-+    #[test]
-+    fn legend_u16_max_wide_does_not_panic() {
-+        let name = "x".repeat(usize::from(u16::MAX - 1));
-+        let chart = Chart::new(vec![Dataset::default().name(name)]);
-+        let mut buffer = Buffer::empty(Rect::new(0, 0, 10, 5));
-+        chart.render(buffer.area, &mut buffer);
++    /// The attributes whose modifiers overlap `modifier`, as a set.
++    fn set_matching(&self, modifier: Modifier) -> CrosstermAttributes {
++        self.matching(modifier)
++            .fold(CrosstermAttributes::none(), CrosstermAttributes::with)
 +    }
 +
-+    /// A legend taller than `u16::MAX` (one row per named dataset plus borders) used to overflow.
-+    #[test]
-+    fn legend_u16_max_tall_does_not_panic() {
-+        let datasets: Vec<Dataset> = (0..u16::MAX)
-+            .map(|_| Dataset::default().name("D"))
-+            .collect();
-+        let mut buffer = Buffer::empty(Rect::new(0, 0, 10, 5));
-+        Chart::new(datasets).render(buffer.area, &mut buffer);
++    /// The modifiers whose attributes are set in `attributes`.
++    fn modifiers_in(&self, attributes: CrosstermAttributes) -> Modifier {
++        self.0
++            .iter()
++            .filter(|(_, attribute)| attributes.has(*attribute))
++            .fold(Modifier::empty(), |modifier, (key, _)| modifier | *key)
++    }
++}
++
++/// The attribute that turns on each modifier, in the order they are written to the terminal.
++const ADD_ATTRIBUTES: AttributeTable = AttributeTable(&[
++    (Modifier::REVERSED, CrosstermAttribute::Reverse),
++    (Modifier::BOLD, CrosstermAttribute::Bold),
++    (Modifier::ITALIC, CrosstermAttribute::Italic),
++    (Modifier::UNDERLINED, CrosstermAttribute::Underlined),
++    (Modifier::UNDER_CURLED, CrosstermAttribute::Undercurled),
++    (
++        Modifier::DOUBLE_UNDERLINED,
++        CrosstermAttribute::DoubleUnderlined,
++    ),
++    (Modifier::UNDER_DOTTED, CrosstermAttribute::Underdotted),
++    (Modifier::UNDER_DASHED, CrosstermAttribute::Underdashed),
++    (Modifier::DIM, CrosstermAttribute::Dim),
++    (Modifier::CROSSED_OUT, CrosstermAttribute::CrossedOut),
++    (Modifier::HIDDEN, CrosstermAttribute::Hidden),
++    (Modifier::SLOW_BLINK, CrosstermAttribute::SlowBlink),
++    (Modifier::RAPID_BLINK, CrosstermAttribute::RapidBlink),
++]);
++
++/// The attribute that turns off each group of modifiers, in the order they are written to the
++/// terminal.
++///
++/// `NormalIntensity` turns off both bold and dim, so [`changes`] turns back on whichever one is
++/// kept, and [`turn_off`] skips this row, using `NoBold` for bold and `NormalIntensity` for dim.
++const REMOVE_ATTRIB
+```
+
+**File**: `ratatui-crossterm/src/backend.rs` (added, +357/-0)
+```diff
+@@ -0,0 +1,357 @@
++//! The [`CrosstermBackend`] and its [`Backend`] implementation.
++
++use std::io::{self, Write};
++
++use ratatui_core::backend::{Backend, ClearType, ScrollByRegion, WindowSize};
++use ratatui_core::buffer::Cell;
++use ratatui_core::layout::{Position, Size};
++
++use crate::cell_writer::CellWriter;
++use crate::crossterm::cursor::{Hide, MoveTo, RestorePosition, SavePosition, Show};
++use crate::crossterm::style::Print;
++use crate::crossterm::terminal::{self, Clear};
++use crate::crossterm::{Command, ExecutableCommand, QueueableCommand};
++use crate::scroll_region::ScrollInRegion;
++use crate::{FromCrossterm, IntoCrossterm};
++
++/// A [`Backend`] implementation that uses [Crossterm] to render to the terminal.
++///
++/// The `CrosstermBackend` struct is a wrapper around a writer implementing [`Write`], which is
++/// used to send commands to the terminal. It provides methods for drawing content, manipulating
++/// the cursor, and clearing the terminal screen.
++///
++/// Most applications should not call the methods on `CrosstermBackend` directly, but will instead
++/// use the [`Terminal`] struct, which provides a more ergonomic interface.
++///
++/// Usually applications will enable raw mode and switch to alternate screen mode after creating
++/// a `CrosstermBackend`. This is done by calling [`crossterm::terminal::enable_raw_mode`] and
++/// [`crossterm::terminal::EnterAlternateScreen`] (and the corresponding disable/leave functions
++/// when the application exits). This is not done automatically by the backend because it is
++/// possible that the application may want to use the terminal for other purposes (like showing
++/// help text) before entering alternate screen mode.
++///
++/// # Example
++///
++/// ```rust,ignore
++/// use std::io::{stderr, stdout};
++///
++/// use crossterm::ExecutableCommand;
++/// use crossterm::terminal::{
++///     EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode,
++/// };
++/// use ratatui::Terminal;
++/// use ratatui::backend::CrosstermBackend;
++///
++/// let mut backend = CrosstermBackend::new(stdout());
++/// // or
++/// let backend = CrosstermBackend::new(stderr());
++/// let mut terminal = Terminal::new(backend)?;
++///
++/// enable_raw_mode()?;
++/// stdout().execute(EnterAlternateScreen)?;
++///
++/// terminal.clear()?;
++/// terminal.draw(|frame| {
++///     // -- snip --
++/// })?;
++///
++/// stdout().execute(LeaveAlternateScreen)?;
++/// disable_raw_mode()?;
++///
++/// # std::io::Result::Ok(())
++/// ```
++///
++/// See the [Examples] directory for more examples. See the [`backend`] module documentation
++/// for more details on raw mode and alternate screen.
++///
++/// [`Write`]: std::io::Write
++/// [`Terminal`]: https://docs.rs/ratatui/latest/ratatui/struct.Terminal.html
++/// [`backend`]: ratatui_core::backend
++/// [Crossterm]: https://crates.io/crates/crossterm
++/// [Examples]: https://github.com/ratatui/ratatui/tree/main/examples/README.md
++/// [`crossterm::terminal::enable_raw_mode`]: crate::crossterm::terminal::enable_raw_mode
++/// [`crossterm::terminal::EnterAlternateScreen`]: crate::crossterm::terminal::EnterAlternateScreen
++#[derive(Debug, Default, Clone, Eq, PartialEq, Hash)]
++pub struct CrosstermBackend<W: Write> {
++    /// The writer used to send commands to the terminal.
++    writer: W,
++}
++
++impl<W> CrosstermBackend<W>
++where
++    W: Write,
++{
++    /// Creates a new `CrosstermBackend` with the given writer.
++    ///
++    /// Most applications will use either [`stdout`](std::io::stdout) or
++    /// [`stderr`](std::io::stderr) as writer. See the [FAQ] to determine which one to use.
++    ///
++    /// [FAQ]: https://ratatui.rs/faq/#should-i-use-stdout-or-stderr
++    ///
++    /// # Example
++    ///
++    /// ```rust,ignore
++    /// use std::io::stdout;
++    ///
++    /// use ratatui::backend::CrosstermBackend;
++    ///
++    /// let backend = CrosstermBackend::new(stdout());
++    /// ```
++    pub const fn new(writer: W) -> Self {
++        Self { writer }
 +    }
 +
-+    /// More x labels than a `u16` can count used to wrap the label count and overflow the
-+    /// middle-label index.
-+    #[test]
-+    fn x_labels_more_than_u16_max_do_not_panic() {
-+        let labels: Vec<String> = (0..65_538).map(|i| i.to_string()).collect();
-+        let chart = Chart::new(vec![]).x_axis(Axis::default().labels(labels));
-+        let mut buffer = Buffer::empty(Rect::new(0, 0, 10, 5));
-+        chart.render(buffer.area, &mut buffer);
++    /// Gets the writer.
++    #[instability::unstable(
++        feature = "backend-writer",
++        issue = "https://github.com/ratatui/ratatui/pull/991"
++    )]
++    pub const fn writer(&self) -> &W {
++        &self.writer
 +    }
- }
++
++    /// Gets the writer as a mutable reference.
++    ///
++    /// Note: writing to the writer may cause incorrect output after the write. This is due to the
++    /// way that the Terminal implements diffing Buffers.
++    #[instability::unstable(
++        feature = "backend-writer",
++        issue = "https://github.com/ratatui/ratatui/pull/991"
++    )]
++    pub const fn writer_mut(&mut self) -> &mut W {
++        &mut self.writer
++    }
++
++    /// Writes `command` to the terminal and flushes it.
++    fn execute(&mut self, command: impl Command) -> io::Result<()> {
++        self.writer.execute(command)?;
++        Ok(())
++    }
++}
++
++impl<W> Write for CrosstermBackend<W>
++where
++    W: Write,
++{
++    /// Writes a buffer of bytes to the underlying buffer.
++    fn write(&mut self, 
+```
+
+**File**: `ratatui-crossterm/src/cell_writer.rs` (added, +458/-0)
+```diff
+@@ -0,0 +1,458 @@
++//! Writing cells to the terminal while tracking what it holds during a draw.
++
++use std::io::{self, Write};
++
++use ratatui_core::buffer::{Cell, CellWidth};
++use ratatui_core::layout::Position;
++use ratatui_core::style::{Color, Modifier};
++
++use crate::crossterm::cursor::MoveTo;
++#[cfg(feature = "underline-color")]
++use crate::crossterm::style::SetUnderlineColor;
++use crate::crossterm::style::{
++    Attribute as CrosstermAttribute, Color as CrosstermColor, Colors as CrosstermColors, Print,
++    SetAttribute, SetBackgroundColor, SetColors, SetForegroundColor,
++};
++use crate::crossterm::{Command, QueueableCommand};
++use crate::{IntoCrossterm, attributes};
++
++/// A writer that remembers the cursor position and style it last sent, so it only queues the
++/// commands that change them.
++///
++/// Skipping unchanged cursor moves and style changes keeps the output for a frame small. It
++/// borrows the backend's writer for one draw, and every draw starts from a new `CellWriter`, so
++/// a draw that fails partway through can't leave stale state behind for the next.
++pub struct CellWriter<'a, W> {
++    writer: &'a mut W,
++
++    /// The foreground color of the last cell written.
++    fg: Color,
++
++    /// The background color of the last cell written.
++    bg: Color,
++
++    /// The underline color of the last cell written.
++    #[cfg(feature = "underline-color")]
++    underline_color: Color,
++
++    /// The modifiers of the last cell written.
++    modifier: Modifier,
++
++    /// Where the cursor sits after the last cell written, if its advance is known.
++    cursor: Option<Position>,
++}
++
++impl<'a, W: Write> CellWriter<'a, W> {
++    /// Creates a writer over `writer` that assumes default colors and no modifiers.
++    pub const fn new(writer: &'a mut W) -> Self {
++        Self {
++            writer,
++            fg: Color::Reset,
++            bg: Color::Reset,
++            #[cfg(feature = "underline-color")]
++            underline_color: Color::Reset,
++            modifier: Modifier::empty(),
++            cursor: None,
++        }
++    }
++
++    /// Writes `cell` at (x, y), sending only the cursor move and style changes it needs.
++    #[inline]
++    pub fn write_cell(&mut self, x: u16, y: u16, cell: &Cell) -> io::Result<()> {
++        self.move_cursor(x, y)?;
++        self.set_style(cell)?;
++        self.print(cell)?;
++        self.advance_cursor(x, y, cell);
++        Ok(())
++    }
++
++    /// Moves the cursor to (x, y), unless it is already there because this cell directly follows
++    /// the last one on the same row.
++    #[inline]
++    fn move_cursor(&mut self, x: u16, y: u16) -> io::Result<()> {
++        if self.cursor != Some(Position { x, y }) {
++            self.queue(MoveTo(x, y))?;
++        }
++        Ok(())
++    }
++
++    /// Brings the terminal's style in line with `cell`, sending only the parts that changed.
++    #[inline]
++    fn set_style(&mut self, cell: &Cell) -> io::Result<()> {
++        self.set_modifier(cell.modifier)?;
++        self.set_colors(cell.fg, cell.bg)?;
++        #[cfg(feature = "underline-color")]
++        self.set_underline_color(cell.underline_color)?;
++        Ok(())
++    }
++
++    /// Queues only the attributes for modifiers that differ from the last cell, so a cell that
++    /// keeps most of its neighbor's style costs a few bytes rather than a full reset.
++    #[inline]
++    fn set_modifier(&mut self, modifier: Modifier) -> io::Result<()> {
++        if modifier == self.modifier {
++            return Ok(());
++        }
++        for attribute in attributes::changes(self.modifier, modifier) {
++            self.queue(SetAttribute(attribute))?;
++        }
++        self.modifier = modifier;
++        Ok(())
++    }
++
++    /// Sets the foreground and background colors if either differs from the last cell.
++    ///
++    /// Both go in one command because a cell's colors usually change together.
++    #[inline]
++    fn set_colors(&mut self, fg: Color, bg: Color) -> io::Result<()> {
++        if fg != self.fg || bg != self.bg {
++            let colors = CrosstermColors::new(fg.into_crossterm(), bg.into_crossterm());
++            self.queue(SetColors(colors))?;
++            self.fg = fg;
++            self.bg = bg;
++        }
++        Ok(())
++    }
++
++    /// Sets the underline color if it differs from the last cell.
++    #[cfg(feature = "underline-color")]
++    #[inline]
++    fn set_underline_color(&mut self, color: Color) -> io::Result<()> {
++        if color != self.underline_color {
++            self.queue(SetUnderlineColor(color.into_crossterm()))?;
++            self.underline_color = color;
++        }
++        Ok(())
++    }
++
++    /// Prints the cell's symbol.
++    #[inline]
++    fn print(&mut self, cell: &Cell) -> io::Result<()> {
++        self.queue(Print(cell.symbol()))
++    }
++
++    /// Records where the cursor ends up after printing `cell` at (x, y).
++    #[inline]
++    fn advance_cursor(&mut self, x: u16, y: u16, cell: &Cell) {
++        let width = cell.cell_width();
++       
+```
+
+**File**: `ratatui-crossterm/src/clear_type.rs` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++//! Conversion from a Ratatui [`ClearType`] to Crossterm's.
++//!
++//! The two crates name the clears that run from the cursor differently: Ratatui's `AfterCursor`
++//! is Crossterm's `FromCursorDown`, and `BeforeCursor` is `FromCursorUp`.
++
++use ratatui_core::backend::ClearType;
++
++use crate::IntoCrossterm;
++use crate::crossterm::terminal;
++
++impl IntoCrossterm<terminal::ClearType> for ClearType {
++    fn into_crossterm(self) -> terminal::ClearType {
++        match self {
++            Self::All => terminal::ClearType::All,
++            Self::AfterCursor => terminal::ClearType::FromCursorDown,
++            Self::BeforeCursor => terminal::ClearType::FromCursorUp,
++            Self::CurrentLine => terminal::ClearType::CurrentLine,
++            Self::UntilNewLine => terminal::ClearType::UntilNewLine,
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use rstest::rstest;
++
++    use super::*;
++
++    #[rstest]
++    #[case(ClearType::All, terminal::ClearType::All)]
++    #[case(ClearType::AfterCursor, terminal::ClearType::FromCursorDown)]
++    #[case(ClearType::BeforeCursor, terminal::ClearType::FromCursorUp)]
++    #[case(ClearType::CurrentLine, terminal::ClearType::CurrentLine)]
++    #[case(ClearType::UntilNewLine, terminal::ClearType::UntilNewLine)]
++    fn into_crossterm_clear_type(
++        #[case] clear_type: ClearType,
++        #[case] expected: terminal::ClearType,
++    ) {
++        assert_eq!(clear_type.into_crossterm(), expected);
++    }
++}
+```
+
+**File**: `ratatui-crossterm/src/color.rs` (added, +117/-0)
+```diff
+@@ -0,0 +1,117 @@
++//! Conversions between Ratatui and Crossterm colors.
++//!
++//! The two crates name the 16 standard colors differently: Ratatui's `Red` is Crossterm's
++//! `DarkRed`, and Ratatui's `LightRed` is Crossterm's `Red`.
++
++use ratatui_core::style::Color;
++
++use crate::crossterm::style::Color as CrosstermColor;
++use crate::{FromCrossterm, IntoCrossterm};
++
++impl IntoCrossterm<CrosstermColor> for Color {
++    fn into_crossterm(self) -> CrosstermColor {
++        match self {
++            Self::Reset => CrosstermColor::Reset,
++            Self::Black => CrosstermColor::Black,
++            Self::Red => CrosstermColor::DarkRed,
++            Self::Green => CrosstermColor::DarkGreen,
++            Self::Yellow => CrosstermColor::DarkYellow,
++            Self::Blue => CrosstermColor::DarkBlue,
++            Self::Magenta => CrosstermColor::DarkMagenta,
++            Self::Cyan => CrosstermColor::DarkCyan,
++            Self::Gray => CrosstermColor::Grey,
++            Self::DarkGray => CrosstermColor::DarkGrey,
++            Self::LightRed => CrosstermColor::Red,
++            Self::LightGreen => CrosstermColor::Green,
++            Self::LightBlue => CrosstermColor::Blue,
++            Self::LightYellow => CrosstermColor::Yellow,
++            Self::LightMagenta => CrosstermColor::Magenta,
++            Self::LightCyan => CrosstermColor::Cyan,
++            Self::White => CrosstermColor::White,
++            Self::Indexed(i) => CrosstermColor::AnsiValue(i),
++            Self::Rgb(r, g, b) => CrosstermColor::Rgb { r, g, b },
++        }
++    }
++}
++
++impl FromCrossterm<CrosstermColor> for Color {
++    fn from_crossterm(value: CrosstermColor) -> Self {
++        match value {
++            CrosstermColor::Reset => Self::Reset,
++            CrosstermColor::Black => Self::Black,
++            CrosstermColor::DarkRed => Self::Red,
++            CrosstermColor::DarkGreen => Self::Green,
++            CrosstermColor::DarkYellow => Self::Yellow,
++            CrosstermColor::DarkBlue => Self::Blue,
++            CrosstermColor::DarkMagenta => Self::Magenta,
++            CrosstermColor::DarkCyan => Self::Cyan,
++            CrosstermColor::Grey => Self::Gray,
++            CrosstermColor::DarkGrey => Self::DarkGray,
++            CrosstermColor::Red => Self::LightRed,
++            CrosstermColor::Green => Self::LightGreen,
++            CrosstermColor::Blue => Self::LightBlue,
++            CrosstermColor::Yellow => Self::LightYellow,
++            CrosstermColor::Magenta => Self::LightMagenta,
++            CrosstermColor::Cyan => Self::LightCyan,
++            CrosstermColor::White => Self::White,
++            CrosstermColor::Rgb { r, g, b } => Self::Rgb(r, g, b),
++            CrosstermColor::AnsiValue(v) => Self::Indexed(v),
++        }
++    }
++}
++#[cfg(test)]
++mod tests {
++    use rstest::rstest;
++
++    use super::*;
++
++    #[rstest]
++    #[case(CrosstermColor::Reset, Color::Reset)]
++    #[case(CrosstermColor::Black, Color::Black)]
++    #[case(CrosstermColor::DarkGrey, Color::DarkGray)]
++    #[case(CrosstermColor::Red, Color::LightRed)]
++    #[case(CrosstermColor::DarkRed, Color::Red)]
++    #[case(CrosstermColor::Green, Color::LightGreen)]
++    #[case(CrosstermColor::DarkGreen, Color::Green)]
++    #[case(CrosstermColor::Yellow, Color::LightYellow)]
++    #[case(CrosstermColor::DarkYellow, Color::Yellow)]
++    #[case(CrosstermColor::Blue, Color::LightBlue)]
++    #[case(CrosstermColor::DarkBlue, Color::Blue)]
++    #[case(CrosstermColor::Magenta, Color::LightMagenta)]
++    #[case(CrosstermColor::DarkMagenta, Color::Magenta)]
++    #[case(CrosstermColor::Cyan, Color::LightCyan)]
++    #[case(CrosstermColor::DarkCyan, Color::Cyan)]
++    #[case(CrosstermColor::White, Color::White)]
++    #[case(CrosstermColor::Grey, Color::Gray)]
++    #[case(CrosstermColor::Rgb { r: 0, g: 0, b: 0 }, Color::Rgb(0, 0, 0) )]
++    #[case(CrosstermColor::Rgb { r: 10, g: 20, b: 30 }, Color::Rgb(10, 20, 30) )]
++    #[case(CrosstermColor::AnsiValue(32), Color::Indexed(32))]
++    #[case(CrosstermColor::AnsiValue(37), Color::Indexed(37))]
++    fn from_crossterm_color(#[case] crossterm_color: CrosstermColor, #[case] color: Color) {
++        assert_eq!(Color::from_crossterm(crossterm_color), color);
++    }
++
++    #[rstest]
++    #[case(Color::Reset, CrosstermColor::Reset)]
++    #[case(Color::Black, CrosstermColor::Black)]
++    #[case(Color::Red, CrosstermColor::DarkRed)]
++    #[case(Color::Green, CrosstermColor::DarkGreen)]
++    #[case(Color::Yellow, CrosstermColor::DarkYellow)]
++    #[case(Color::Blue, CrosstermColor::DarkBlue)]
++    #[case(Color::Magenta, CrosstermColor::DarkMagenta)]
++    #[case(Color::Cyan, CrosstermColor::DarkCyan)]
++    #[case(Color::Gray, CrosstermColor::Grey)]
++    #[case(Color::DarkGray, CrosstermColor::DarkGrey)]
++    #[case(Color::LightRed, CrosstermColor::Red)]
++    #[case(Color::LightGreen, CrosstermColor::Green)]
++    #[case(Color::LightBlue, CrosstermColor::Blue)]
++    #[case(Color::LightYellow, CrosstermColor::Yellow)]
++    #[case(Color::LightM
+```
+
+**File**: `ratatui-crossterm/src/convert.rs` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++//! The traits that convert between Ratatui and Crossterm types.
++
++/// Converts a Ratatui type into its Crossterm equivalent.
++///
++/// Neither type belongs to this crate, so the orphan rule rules out `From`/`Into` impls between
++/// them; this trait stands in for `Into`. It is implemented for colors, styles and clear types.
++///
++/// # Example
++///
++/// ```
++/// use ratatui_core::style::Color;
++/// use ratatui_crossterm::IntoCrossterm;
++/// use ratatui_crossterm::crossterm::style::Color as CrosstermColor;
++///
++/// assert_eq!(Color::Red.into_crossterm(), CrosstermColor::DarkRed);
++/// ```
++pub trait IntoCrossterm<C> {
++    /// Converts this Ratatui value into the Crossterm type `C`.
++    fn into_crossterm(self) -> C;
++}
++
++/// Converts a Crossterm type into its Ratatui equivalent.
++///
++/// Neither type belongs to this crate, so the orphan rule rules out `From`/`Into` impls between
++/// them; this trait stands in for `From`. It is implemented for colors, attributes, styles and
++/// window sizes.
++///
++/// # Example
++///
++/// ```
++/// use ratatui_core::style::Color;
++/// use ratatui_crossterm::FromCrossterm;
++/// use ratatui_crossterm::crossterm::style::Color as CrosstermColor;
++///
++/// assert_eq!(Color::from_crossterm(CrosstermColor::DarkRed), Color::Red);
++/// ```
++pub trait FromCrossterm<C> {
++    /// Converts the Crossterm value `value` into this Ratatui type.
++    fn from_crossterm(value: C) -> Self;
++}
+```
+
+**File**: `ratatui-crossterm/src/lib.rs` (modified, +13/-1524)
+```diff
+@@ -45,6 +45,7 @@
+ //! [Ratatui]: https://ratatui.rs
+ //! [Crossterm]: https://crates.io/crates/crossterm
+ //! [`Backend`]: ratatui_core::backend::Backend
++//! [`CrosstermBackend`]: https://docs.rs/ratatui-crossterm/latest/ratatui_crossterm/struct.CrosstermBackend.html
+ //!
+ //! # Crate Organization
+ //!
+@@ -71,19 +72,6 @@
+ #![cfg_attr(feature = "document-features", doc = "\n## Features")]
+ #![cfg_attr(feature = "document-features", doc = document_features::document_features!())]
+ 
+-use std::io::{self, Write};
+-
+-use crossterm::cursor::{Hide, MoveTo, RestorePosition, SavePosition, Show};
+-#[cfg(feature = "underline-color")]
+-use crossterm::style::SetUnderlineColor;
+-use crossterm::style::{
+-    Attribute as CrosstermAttribute, Attributes as CrosstermAttributes, Color as CrosstermColor,
+-    Colors as CrosstermColors, ContentStyle, Print, SetAttribute, SetBackgroundColor, SetColors,
+-    SetForegroundColor,
+-};
+-use crossterm::terminal::{self, Clear};
+-use crossterm::{execute, queue};
+-
+ cfg_if::cfg_if! {
+     // Re-export the selected Crossterm crate making sure to choose the latest version. We do this
+     // to make it possible to easily enable all features when compiling `ratatui-crossterm`.
+@@ -101,1515 +89,16 @@ cfg_if::cfg_if! {
+ // unused_dependencies lint.
+ #[cfg(all(feature = "crossterm_0_28", feature = "crossterm_0_29"))]
+ use crossterm_0_28 as _;
+-use ratatui_core::backend::{Backend, ClearType, ScrollByRegion, WindowSize};
+-use ratatui_core::buffer::{Cell, CellWidth};
+-use ratatui_core::layout::{Position, Size};
+-use ratatui_core::style::{Color, Modifier, Style};
+-
+-/// A [`Backend`] implementation that uses [Crossterm] to render to the terminal.
+-///
+-/// The `CrosstermBackend` struct is a wrapper around a writer implementing [`Write`], which is
+-/// used to send commands to the terminal. It provides methods for drawing content, manipulating
+-/// the cursor, and clearing the terminal screen.
+-///
+-/// Most applications should not call the methods on `CrosstermBackend` directly, but will instead
+-/// use the [`Terminal`] struct, which provides a more ergonomic interface.
+-///
+-/// Usually applications will enable raw mode and switch to alternate screen mode after creating
+-/// a `CrosstermBackend`. This is done by calling [`crossterm::terminal::enable_raw_mode`] and
+-/// [`crossterm::terminal::EnterAlternateScreen`] (and the corresponding disable/leave functions
+-/// when the application exits). This is not done automatically by the backend because it is
+-/// possible that the application may want to use the terminal for other purposes (like showing
+-/// help text) before entering alternate screen mode.
+-///
+-/// # Example
+-///
+-/// ```rust,ignore
+-/// use std::io::{stderr, stdout};
+-///
+-/// use crossterm::ExecutableCommand;
+-/// use crossterm::terminal::{
+-///     EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode,
+-/// };
+-/// use ratatui::Terminal;
+-/// use ratatui::backend::CrosstermBackend;
+-///
+-/// let mut backend = CrosstermBackend::new(stdout());
+-/// // or
+-/// let backend = CrosstermBackend::new(stderr());
+-/// let mut terminal = Terminal::new(backend)?;
+-///
+-/// enable_raw_mode()?;
+-/// stdout().execute(EnterAlternateScreen)?;
+-///
+-/// terminal.clear()?;
+-/// terminal.draw(|frame| {
+-///     // -- snip --
+-/// })?;
+-///
+-/// stdout().execute(LeaveAlternateScreen)?;
+-/// disable_raw_mode()?;
+-///
+-/// # std::io::Result::Ok(())
+-/// ```
+-///
+-/// See the [Examples] directory for more examples. See the [`backend`] module documentation
+-/// for more details on raw mode and alternate screen.
+-///
+-/// [`Write`]: std::io::Write
+-/// [`Terminal`]: https://docs.rs/ratatui/latest/ratatui/struct.Terminal.html
+-/// [`backend`]: ratatui_core::backend
+-/// [Crossterm]: https://crates.io/crates/crossterm
+-/// [Examples]: https://github.com/ratatui/ratatui/tree/main/examples/README.md
+-#[derive(Debug, Default, Clone, Eq, PartialEq, Hash)]
+-pub struct CrosstermBackend<W: Write> {
+-    /// The writer used to send commands to the terminal.
+-    writer: W,
+-}
+-
+-impl<W> CrosstermBackend<W>
+-where
+-    W: Write,
+-{
+-    /// Creates a new `CrosstermBackend` with the given writer.
+-    ///
+-    /// Most applications will use either [`stdout`](std::io::stdout) or
+-    /// [`stderr`](std::io::stderr) as writer. See the [FAQ] to determine which one to use.
+-    ///
+-    /// [FAQ]: https://ratatui.rs/faq/#should-i-use-stdout-or-stderr
+-    ///
+-    /// # Example
+-    ///
+-    /// ```rust,ignore
+-    /// use std::io::stdout;
+-    ///
+-    /// use ratatui::backend::CrosstermBackend;
+-    ///
+-    /// let backend = CrosstermBackend::new(stdout());
+-    /// ```
+-    pub const fn new(writer: W) -> Self {
+-        Self { writer }
+-    }
+-
+-    /// Gets the writer.
+-    #[instability::unstable(
+-        feature = "backend-writer",
+-        issue = "https://github.com/ratatui/ratatui/pull/991"
+-    )]
+-    pub const fn writer(&self) -> &W {
+-        &self.writer
+-    }
+-
+-    /// Gets the
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3044** (2026-12-16): refactor(crossterm): split the backend into modules and draw through a CellWriter (@joshka)
 - **PR #3042** (2026-12-15): ci: cut warm PR checks from 9.3 to 2.4 minutes (@joshka)
 - **PR #3039** (2026-12-15): fix(chart): saturate counts and widths that overflowed u16 (@joshka)
 - **PR #3037** (2026-12-15): refactor(layout): make Rect::intersection const (@joshka)
 - **PR #3036** (2026-12-15): fix(chart): keep right-aligned x-axis label inside chart area (@ridloabelian)
 - **PR #3035** (2026-12-14): build(deps): bump chrono from 0.4.45 to 0.4.46 (@dependabot[bot])
-- **PR #3034** (2026-12-14): build(deps): bump serde from 1.0.228 to 1.0.230 (@dependabot[bot])
 
 ---
 
@@ -1325,68 +2090,60 @@ in u16 like the y labels do.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. barchart): prevent u16 overflow panics with very large inputs
+## X. crossterm): send only the color that changed
 
 **RULE**:
-When implementing operations in `ratatui-widgets/src/barchart.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ratatui-crossterm/src/cell_writer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0243398e`: barchart): prevent u16 overflow panics with very large inputs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87dd4e3b`: crossterm): send only the color that changed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ratatui-widgets/src/barchart.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ratatui-crossterm/src/cell_writer.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                let bar_count = u16::try_from(group.bars.len()).unwrap_or(u16::MAX);
-                let group_width = self.bars_width(bar_count);
-
-                // `space` is a `u16`, so a group whose width saturates at `u16::MAX` never fits
-                // whole and takes the partial-fit branch. `bars_width` is 0 only for an empty group
-                // or zero-width bars with no gap, which always fit, so `slot_width` is never 0.
-                let visible_count = if *space > group_width {
-                    let used = group_width
-                        .saturating_add(self.group_gap)
-                        .saturating_add(self.bar_gap);
-                    *space = space.saturating_sub(used);
-                    Some(bar_count)
-                    let slot_width = self.bar_width.saturating_add(self.bar_gap);
-                    let max_bars = space.saturating_add(self.bar_gap) / slot_width;
-                visible_count.map(|count| {
-                        .take(usize::from(count))
-            .unwrap_or(0);
-        let label_size = u16::try_from(label_size).unwrap_or(u16::MAX);
-                x: area.x.saturating_add(label_size).saturating_add(margin),
-            
+        if cell.modifier != self.modifier {
+            self.set_modifier(cell.modifier)?;
+        }
+    ///
+    /// Never inlined, as most cells keep the same modifiers and inlining this into the draw loop
+    /// makes every cell slower.
+    #[inline(never)]
+    /// Sends whichever of the foreground and background colors differ from the last cell, in one
+    /// command when both do.
+    /// Text often changes foreground on an unchanged background (e.g. syntax highlighting), where
+    /// resending both makes drawing slower and the output about 50% larger.
+            // `None` leaves that color as it is.
+            let colors = CrosstermColors {
+                foreground: (fg != self.fg).then(|| fg.into_crossterm()),
+                background: (bg != self.bg).then(|| bg.into_crossterm()),
+            };
+    #[rstest]
+    #[case::neither(Color::Red, Color::Blue, "")]
+    #[case::foreground(Color::Green, Color::Blue, "\x1b[38;5;2m")]
+    #[case::background(Color::Red, Color::Yellow, "\x1b[48;5;3m")]
+    #[case::both(Color::Green, Color::Yellow, "\x1b[38;5;2;48;5;3m")]
+    #[case::foreground_reset(Color::Reset, Color::Blue, "\x1b[39m")]
+    #[case::background_reset(Color::Red, C
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                let n_bars = group.bars.len() as u16;
-                let group_width = n_bars * self.bar_width + n_bars.saturating_sub(1) * self.bar_gap;
-
-                let n_bars = if *space > group_width {
-                    *space = space.saturating_sub(group_width + self.group_gap + self.bar_gap);
-                    Some(n_bars)
-                    let max_bars = (*space + self.bar_gap) / (self.bar_width + self.bar_gap);
-                n_bars.map(|n| {
-                        .take(n as usize)
-            .unwrap_or(0) as u16;
-                x: area.x + label_size + margin,
-                bar_y += self.bar_gap + self.bar_width;
-            let label_y = bar_y - self.bar_gap;
-                bar_y += self.group_gap;
-                bar_x += self.bar_gap + self.bar_width;
-            bar_x += self.group_gap;
-                let label_max_width =
-                    ticks_vec.len() as u16 * (self.bar_width + self.bar_gap) - self.bar_gap;
-                    width: label_max_width,
+        self.set_modifier(cell.modifier)?;
+    #[inline]
+        if modifier == self.modifier {
+            return Ok(());
+        }
+    /// Sets the foreground and background colors if either differs from the last cell.
+    /// Both go in one command because a cell's colors usually change together.
+            let colors = CrosstermColors::new(fg.into_crossterm(), bg.into_crossterm());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0243398e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87dd4e3b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

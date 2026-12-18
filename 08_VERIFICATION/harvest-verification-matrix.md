@@ -19949,3 +19949,8 @@
 | `CYCLE-20261218-5AB8` | `2026-12-18T04:42:39.860Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14730` | Yes (`2160e85e...`) |
 | `CYCLE-20261218-5CSE` | `2026-12-18T04:42:43.070Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14731` | Yes (`465af93d...`) |
 | `CYCLE-20261218-JOCS` | `2026-12-18T04:53:51.244Z` | `ibm-granite/granite-docling-v2-500m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | Yes (`693d7fdf...`) |
+| `CYCLE-20261218-2ACO` | `2026-12-18T05:08:19.560Z` | `Amazon-FMR/Ergo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md` | Yes (`05b2fb8b...`) |
+| `CYCLE-20261218-2CZU` | `2026-12-18T05:08:22.986Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14732` | Yes (`ae7d88c1...`) |
+| `CYCLE-20261218-2JGB` | `2026-12-18T05:08:31.355Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`d422ac15...`) |
+| `CYCLE-20261218-2MAK` | `2026-12-18T05:08:35.036Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14733` | Yes (`5bbfe9a8...`) |
+| `CYCLE-20261218-2NFZ` | `2026-12-18T05:08:36.527Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`e17677d6...`) |
