@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T13:55:44.368Z",
-  "total_verified_learnings": 9355,
+  "last_updated": "2026-12-18T14:13:59.766Z",
+  "total_verified_learnings": 9356,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37829,
+  "total_items": 37837,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114950,10 +114950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "eff8ab02",
-      "content_hash": "c79ebb20091adb0d7d44bca7dc7bd361b36ced959575c46f983ba709f56600f7",
+      "source_version": "acd54cfe",
+      "content_hash": "75c87e5bb3bc6b6122b69fecd3ffa001525e7f20d80d875c219470d0e9cd127b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T23:06:30.025Z"
+      "persisted_at": "2026-12-18T14:13:35.911Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114962,10 +114962,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "eff8ab02",
-      "content_hash": "c9eb98c752360a27b83756378cd8fa2048a6b87ed65be3c9baa223f2b21d356e",
+      "source_version": "acd54cfe",
+      "content_hash": "9e8a50f500904f9cf07edb72c5f910f1afdc77fb767fa42b918c8e2595af59f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:06:30.370Z"
+      "persisted_at": "2026-12-18T14:13:36.344Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab70edac52eb171d2a297e13f14d4b7d4c4ef88bc85fdd10067d229dc605b5df",
+      "content_hash": "daa80a3d92ef516face9cde4c7b82fc99499df8f937cb8a73bc74a15e62467f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T23:06:43.183Z"
+      "persisted_at": "2026-12-18T14:13:55.278Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "99853449e689eb6f4b4793276363b9345a5ca18f631165e4ade2719ef40c600f",
+      "content_hash": "18b34c04f62acd8d04563541c69b2b1d941727a2661a21c080a8ab4745d70d6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:06:43.458Z"
+      "persisted_at": "2026-12-18T14:13:55.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -226862,8 +226862,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "e933a45f",
-      "content_hash": "3e6c19a1f79c4ccef81aa4b66e99de7b8b34fbc26fe4121111e4fc126f99ce95",
+      "source_version": "eb1b90dd",
+      "content_hash": "6c8bb1a30eb62eb6c5c132bb764f62ec9d935f213685b7496f93d6468d78fc3c",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -227001,6 +227001,11 @@
           "number": 14549,
           "title": "断点压缩存档失败后能重发，最近存档在路上时先用更早的记录",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14802,
+          "title": "按评审对齐 ToolExecutor 的结果读法，补停机落盘和调用权限检查",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227008,7 +227013,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T06:31:34.565Z",
+      "verified_at": "2026-12-18T14:13:47.731Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227050,10 +227055,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "e933a45f",
-      "content_hash": "52176ac574d9888183d3dfae8f22d5539f89239488840a5ede54ddd6dfcf1e28",
+      "source_version": "eb1b90dd",
+      "content_hash": "0b1de9de0ee8302c7d9c91f34abb7a66ec55d0ada5b0c4d50bdd67d5844fec76",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T06:31:35.595Z"
+      "persisted_at": "2026-12-18T14:13:49.119Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -227062,10 +227067,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "e933a45f",
-      "content_hash": "81085da41893acbc8859c018a799603e99f2effd0cd955139867350a4885d9a7",
+      "source_version": "eb1b90dd",
+      "content_hash": "967268bb04662fe4f413f1a6e1f445dc1bcdc01bdfbe5ca07701f766a80e5e47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:31:35.937Z"
+      "persisted_at": "2026-12-18T14:13:49.593Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -265038,8 +265043,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "eff8ab02",
-      "content_hash": "d7558f51c988615f97a9210eda5eecdcbd467951bd9577fbc6be1c44fb1617aa",
+      "source_version": "acd54cfe",
+      "content_hash": "3f9ae5c150cc1e15b2c2b37c31f0933d1d619a2d0bc3b3a24e48d83f3c89b9b8",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -265127,6 +265132,11 @@
           "number": 14493,
           "title": "keep frozen request extra headers when following redirects",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14800,
+          "title": "prevent numeric overflow across Actix crates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265134,7 +265144,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:06:29.036Z",
+      "verified_at": "2026-12-18T14:13:34.533Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271770,8 +271780,8 @@
       "slug": "prof18-feed-flow",
       "platform": "github",
       "source_url": "https://github.com/prof18/feed-flow",
-      "source_version": "3fa549eb",
-      "content_hash": "df7fbd6340fcd0939d7e39e662ea6c84c952745d300179c0aad9ed727f01de90",
+      "source_version": "a609219a",
+      "content_hash": "761d5d70d0cf4ccf4a4930814c7f8626d19e92eee296837b82ac596df32dd627",
       "dossier_path": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "promoted_rules": [
@@ -271819,6 +271829,11 @@
           "number": 14103,
           "title": "Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14801,
+          "title": "Fail in debug builds when the main thread takes the cloud sync lock",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271826,7 +271841,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T04:41:50.884Z",
+      "verified_at": "2026-12-18T14:13:38.771Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271868,10 +271883,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-technical-construction-intelligence-prof18-feed-flow-core-invar.md",
       "title": "Technical Construction Intelligence: prof18/feed-flow Core Invariants",
       "repository": "prof18/feed-flow",
-      "source_version": "3fa549eb",
-      "content_hash": "84a84e7b74787e203d624227ec0234a20ef8d1c2ec4869aea1c8d05141b55c4f",
+      "source_version": "a609219a",
+      "content_hash": "a88a2048198ee4f3e85f011d411dc594941d171b92b3b921681af2f8b0793925",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T04:41:51.919Z"
+      "persisted_at": "2026-12-18T14:13:40.127Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow",
@@ -271880,10 +271895,10 @@
       "relative_path": "08_VERIFICATION/prof18-feed-flow-verification-protocol-empirical-defect-shield-for-prof18-feed-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for prof18/feed-flow",
       "repository": "prof18/feed-flow",
-      "source_version": "3fa549eb",
-      "content_hash": "46e8cd9f9859b063f1cdeeabbbf0aaa23a8c12f472f5eedfb3bc42e30de10f0e",
+      "source_version": "a609219a",
+      "content_hash": "f51e08a7d3ddc461ee8793c53cf4197a537e02a5e3829ebd2e26c6af96dc8ed4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T04:41:52.263Z"
+      "persisted_at": "2026-12-18T14:13:40.623Z"
     },
     "rule-8696": {
       "learning_id": "rule-8696",
@@ -271971,9 +271986,9 @@
       "title": "Technical Construction Intelligence: prof18-feed-flow-learnings Core Invariants",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "09855e0ebd54071920e5cb8570a41d518b521e90a13529e4afd19774a4db901c",
+      "content_hash": "5c19c2e574738e173983a56e273c3e283f49078ca69edddaa6461e79135c943a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T04:42:03.934Z"
+      "persisted_at": "2026-12-18T14:13:59.322Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow-learnings",
@@ -271983,9 +271998,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prof18-feed-flow-learnings",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "73c1097d85c6fde301b612597e00c9f0efb6010ffb89a7741fce79d39f8b4bbe",
+      "content_hash": "21f55fef0cfb6e0dd0e801416c2a6ee74b9a2cf8741d65785b35311da0fc95e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T04:42:04.214Z"
+      "persisted_at": "2026-12-18T14:13:59.766Z"
     },
     "learn-github-crawlcove-robots-txt-tester": {
       "learning_id": "learn-github-crawlcove-robots-txt-tester",
@@ -459753,9 +459768,9 @@
       "title": "Research & Knowledge Intelligence: hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings Core Invariants",
       "repository": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "303f5a63499c96c68c732b25976e12536c73c331ac24e74f15ef24ceaeb1c82b",
+      "content_hash": "02c88b9ff11352b6e99534de1efc6b3ffe42bddfe18593a05412ad6476f5c079",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T10:21:43.264Z"
+      "persisted_at": "2026-12-18T14:13:56.954Z"
     },
     "rule-12919": {
       "learning_id": "rule-12919",
@@ -530516,6 +530531,123 @@
       "content_hash": "2c5622b9a609cbaf3a39137a5d5c563c2a0fa3bfb05fdbe8d439bfb46963398d",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T13:55:43.342Z"
+    },
+    "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora": {
+      "learning_id": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "slug": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "source_version": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+      "content_hash": "cc985a329aa161ad0b0f4fa42c0dd17b08142be5514764eb4f9a91c4360ea57b",
+      "dossier_path": "07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-18T14:13:31.758Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-core": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-research-knowledge-intelligence-l.md",
+      "title": "Research & Knowledge Intelligence: LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA Core Invariants",
+      "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "source_version": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+      "content_hash": "ea26629194693ec79e781614527b16ec6491f033949c5dc5721d05c54bbe5cb7",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-18T14:13:32.716Z"
+    },
+    "rule-14800": {
+      "learning_id": "rule-14800",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14800,
+      "title": "prevent numeric overflow across Actix crates",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "acd54cfe",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T14:13:34.533Z"
+    },
+    "candidate_directive-prevent-numeric-overflow-across-actix-crates": {
+      "item_id": "candidate_directive-prevent-numeric-overflow-across-actix-crates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JX1K-prevent-numeric-overflow-across-actix-crates.md",
+      "title": "prevent numeric overflow across Actix crates",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f5ffab63b41f74c0911a09d6ba963ba608e27a7d2a4b2055ce830eeaaa17b31c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T14:13:54.825Z"
+    },
+    "rule-14801": {
+      "learning_id": "rule-14801",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14801,
+      "title": "Fail in debug builds when the main thread takes the cloud sync lock",
+      "source_url": "https://github.com/prof18/feed-flow",
+      "source_version": "a609219a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T14:13:38.771Z"
+    },
+    "candidate_directive-fail-in-debug-builds-when-the-main-thread-takes-the-cloud-sync-lock": {
+      "item_id": "candidate_directive-fail-in-debug-builds-when-the-main-thread-takes-the-cloud-sync-lock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K03D-fail-in-debug-builds-when-the-main-thread-takes-the-cloud-sync-lock.md",
+      "title": "Fail in debug builds when the main thread takes the cloud sync lock",
+      "repository": "prof18-feed-flow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c09c50c16cbb80c811cbc731a81898e9316ebae05497bc6643c37856d6f977f8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T14:13:58.777Z"
+    },
+    "rule-14802": {
+      "learning_id": "rule-14802",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14802,
+      "title": "按评审对齐 ToolExecutor 的结果读法，补停机落盘和调用权限检查",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "eb1b90dd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T14:13:47.731Z"
+    },
+    "candidate_directive-toolexecutor": {
+      "item_id": "candidate_directive-toolexecutor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JS9Y-toolexecutor.md",
+      "title": "按评审对齐 ToolExecutor 的结果读法，补停机落盘和调用权限检查",
+      "repository": "lioensky/VCPToolBox",
+      "source_version": "eb1b90dd",
+      "content_hash": "1e05a9e653b69e147382b3626316f79fcb52737b7839a603551431b13737569b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T14:13:48.647Z"
     }
   },
   "ai-builder-brain": {

@@ -20076,3 +20076,7 @@ Every entry in this ledger must capture:
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `bc8f3cbc` | Multi-dimensional audit evidence | 2026-12-18T13:54:37.012Z |
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `96afb8bb` | Multi-dimensional audit evidence | 2026-12-18T13:54:44.660Z |
 | `learn-dom-h-d88eb7db` | `project://kucherenko-jscpd` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md` | 2026-12-18T13:55:32.022Z |
+| `learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora` | `https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA` | `hf-lpfchan` | Multi-dimensional audit evidence | 2026-12-18T14:13:32.265Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `acd54cfe` | Multi-dimensional audit evidence | 2026-12-18T14:13:35.024Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `a609219a` | Multi-dimensional audit evidence | 2026-12-18T14:13:39.268Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `eb1b90dd` | Multi-dimensional audit evidence | 2026-12-18T14:13:48.212Z |

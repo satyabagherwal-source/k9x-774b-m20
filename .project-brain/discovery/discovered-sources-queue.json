@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T13:55:38.558Z",
+  "updated_at": "2026-12-18T14:13:54.077Z",
   "stats": {
-    "total_discovered": 20065,
-    "approved_pending_harvest": 19086,
+    "total_discovered": 20068,
+    "approved_pending_harvest": 19089,
     "harvested_count": 0,
     "rejected_count": 979,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19053,
+      "COMMUNITY_AND_EXPERT": 19056,
       "OFFICIAL_DOCUMENTATION": 585,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -434607,6 +434607,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
         "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-59D0A453F2FD": {
+      "id": "SRC-59D0A453F2FD",
+      "url": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4581&amp%3Bpublished_at=1797599283&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a28942-be59-73e5-8ec5-7ceb9d6905b1&amp%3Bsignature=43d31ad86f467eb21a23466a14181b8f82efe4c3221e2e4c0c641a14edff2c08",
+      "title": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4581&amp%3Bpublished_at=1797599283&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a28942-be59-73e5-8ec5-7ceb9d6905b1&amp%3Bsignature=43d31ad86f467eb21a23466a14181b8f82efe4c3221e2e4c0c641a14edff2c08",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T14:13:53.339Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-05559C4CF0C5": {
+      "id": "SRC-05559C4CF0C5",
+      "url": "https://github.com/actix/actix-web/issues/3411",
+      "title": "https://github.com/actix/actix-web/issues/3411",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T14:13:53.589Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-2817EA4C34DC": {
+      "id": "SRC-2817EA4C34DC",
+      "url": "https://github.com/taiki-e/install-action/compare/v2.90.17...v2.91.1",
+      "title": "https://github.com/taiki-e/install-action/compare/v2.90.17...v2.91.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T14:13:54.077Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T13:54:44.674Z",
+  "last_updated": "2026-12-18T14:13:48.223Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "3e6c19a1f79c4ccef81aa4b66e99de7b8b34fbc26fe4121111e4fc126f99ce95",
-      "verified_at": "2026-12-17T06:31:34.945Z",
+      "content_hash": "6c8bb1a30eb62eb6c5c132bb764f62ec9d935f213685b7496f93d6468d78fc3c",
+      "verified_at": "2026-12-18T14:13:48.222Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:31:34.945Z"
+      "last_updated": "2026-12-18T14:13:48.222Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "d7558f51c988615f97a9210eda5eecdcbd467951bd9577fbc6be1c44fb1617aa",
-      "verified_at": "2026-12-16T23:06:29.404Z",
+      "content_hash": "3f9ae5c150cc1e15b2c2b37c31f0933d1d619a2d0bc3b3a24e48d83f3c89b9b8",
+      "verified_at": "2026-12-18T14:13:35.034Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:06:29.404Z"
+      "last_updated": "2026-12-18T14:13:35.034Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",
@@ -13041,14 +13041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "df7fbd6340fcd0939d7e39e662ea6c84c952745d300179c0aad9ed727f01de90",
-      "verified_at": "2026-12-15T04:41:51.269Z",
+      "content_hash": "761d5d70d0cf4ccf4a4930814c7f8626d19e92eee296837b82ac596df32dd627",
+      "verified_at": "2026-12-18T14:13:39.279Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T04:41:51.269Z"
+      "last_updated": "2026-12-18T14:13:39.279Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",
@@ -21891,14 +21891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
-      "content_hash": "72b321b315436c724274a7a7e7f367364fb88cb95d4663f9196b79db584b8702",
-      "verified_at": "2026-12-08T10:20:54.135Z",
+      "content_hash": "cc985a329aa161ad0b0f4fa42c0dd17b08142be5514764eb4f9a91c4360ea57b",
+      "verified_at": "2026-12-18T14:13:32.284Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T10:20:54.135Z"
+      "last_updated": "2026-12-18T14:13:32.284Z"
     },
     "CohereLabs/cohere-transcribe-2.0-nano": {
       "repository": "CohereLabs/cohere-transcribe-2.0-nano",

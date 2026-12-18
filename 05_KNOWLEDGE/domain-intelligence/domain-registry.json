@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T13:55:43.869Z",
+  "last_updated": "2026-12-18T14:13:59.322Z",
   "total_records": 4386,
   "domains": {
     "A": {
@@ -11902,8 +11902,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "c79ebb20091adb0d7d44bca7dc7bd361b36ced959575c46f983ba709f56600f7",
-      "created_at": "2026-12-16T23:06:30.025Z"
+      "content_hash": "75c87e5bb3bc6b6122b69fecd3ffa001525e7f20d80d875c219470d0e9cd127b",
+      "created_at": "2026-12-18T14:13:35.911Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -11971,8 +11971,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "ab70edac52eb171d2a297e13f14d4b7d4c4ef88bc85fdd10067d229dc605b5df",
-      "created_at": "2026-12-16T23:06:43.183Z"
+      "content_hash": "daa80a3d92ef516face9cde4c7b82fc99499df8f937cb8a73bc74a15e62467f9",
+      "created_at": "2026-12-18T14:13:55.278Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -14644,8 +14644,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "52176ac574d9888183d3dfae8f22d5539f89239488840a5ede54ddd6dfcf1e28",
-      "created_at": "2026-12-17T06:31:35.595Z"
+      "content_hash": "0b1de9de0ee8302c7d9c91f34abb7a66ec55d0ada5b0c4d50bdd67d5844fec76",
+      "created_at": "2026-12-18T14:13:49.119Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -25566,8 +25566,8 @@
       "title": "Technical Construction Intelligence: prof18/feed-flow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-technical-construction-intelligence-prof18-feed-flow-core-invar.md",
       "repository": "prof18/feed-flow",
-      "content_hash": "84a84e7b74787e203d624227ec0234a20ef8d1c2ec4869aea1c8d05141b55c4f",
-      "created_at": "2026-12-15T04:41:51.919Z"
+      "content_hash": "a88a2048198ee4f3e85f011d411dc594941d171b92b3b921681af2f8b0793925",
+      "created_at": "2026-12-18T14:13:40.127Z"
     },
     "DOM-H-78B796D1": {
       "record_id": "DOM-H-78B796D1",
@@ -25609,8 +25609,8 @@
       "title": "Technical Construction Intelligence: prof18-feed-flow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-learnings-technical-construction-intelligence-prof18-feed-flow-.md",
       "repository": "prof18-feed-flow-learnings",
-      "content_hash": "09855e0ebd54071920e5cb8570a41d518b521e90a13529e4afd19774a4db901c",
-      "created_at": "2026-12-15T04:42:03.934Z"
+      "content_hash": "5c19c2e574738e173983a56e273c3e283f49078ca69edddaa6461e79135c943a",
+      "created_at": "2026-12-18T14:13:59.322Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants",
@@ -63947,8 +63947,8 @@
       "title": "Research & Knowledge Intelligence: LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-research-knowledge-intelligence-l.md",
       "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
-      "content_hash": "36867bbd2aa611c80cfc14b22ac74a9070f440c15002a658df8fd809b7c5e808",
-      "created_at": "2026-12-08T10:20:54.460Z"
+      "content_hash": "ea26629194693ec79e781614527b16ec6491f033949c5dc5721d05c54bbe5cb7",
+      "created_at": "2026-12-18T14:13:32.716Z"
     },
     "DOM-D-995F7F45": {
       "record_id": "DOM-D-995F7F45",
@@ -63998,8 +63998,8 @@
       "title": "Research & Knowledge Intelligence: hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings-research-knowledge-inte.md",
       "repository": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings",
-      "content_hash": "303f5a63499c96c68c732b25976e12536c73c331ac24e74f15ef24ceaeb1c82b",
-      "created_at": "2026-12-08T10:21:43.264Z"
+      "content_hash": "02c88b9ff11352b6e99534de1efc6b3ffe42bddfe18593a05412ad6476f5c079",
+      "created_at": "2026-12-18T14:13:56.954Z"
     },
     "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-nano-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-nano-core-invar",

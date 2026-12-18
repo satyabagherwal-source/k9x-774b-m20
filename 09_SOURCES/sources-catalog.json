@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "e933a45f",
+    "sourceVersion": "eb1b90dd",
     "license": "NOASSERTION",
-    "contentHash": "3e6c19a1f79c4ccef81aa4b66e99de7b8b34fbc26fe4121111e4fc126f99ce95",
-    "lastHarvestedAt": "2026-12-17T06:31:34.936Z",
+    "contentHash": "6c8bb1a30eb62eb6c5c132bb764f62ec9d935f213685b7496f93d6468d78fc3c",
+    "lastHarvestedAt": "2026-12-18T14:13:48.212Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "eff8ab02",
+    "sourceVersion": "acd54cfe",
     "license": "Apache-2.0",
-    "contentHash": "d7558f51c988615f97a9210eda5eecdcbd467951bd9577fbc6be1c44fb1617aa",
-    "lastHarvestedAt": "2026-12-16T23:06:29.396Z",
+    "contentHash": "3f9ae5c150cc1e15b2c2b37c31f0933d1d619a2d0bc3b3a24e48d83f3c89b9b8",
+    "lastHarvestedAt": "2026-12-18T14:13:35.024Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "3fa549eb",
+    "sourceVersion": "a609219a",
     "license": "Apache-2.0",
-    "contentHash": "df7fbd6340fcd0939d7e39e662ea6c84c952745d300179c0aad9ed727f01de90",
-    "lastHarvestedAt": "2026-12-15T04:41:51.259Z",
+    "contentHash": "761d5d70d0cf4ccf4a4930814c7f8626d19e92eee296837b82ac596df32dd627",
+    "lastHarvestedAt": "2026-12-18T14:13:39.268Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {
@@ -14465,8 +14465,8 @@
     "sourceUrl": "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
     "sourceVersion": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
     "license": "Open-Source",
-    "contentHash": "72b321b315436c724274a7a7e7f367364fb88cb95d4663f9196b79db584b8702",
-    "lastHarvestedAt": "2026-12-08T10:20:54.126Z",
+    "contentHash": "cc985a329aa161ad0b0f4fa42c0dd17b08142be5514764eb4f9a91c4360ea57b",
+    "lastHarvestedAt": "2026-12-18T14:13:32.265Z",
     "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora"
   },
   "hf-coherelabs-cohere-transcribe-2.0-nano": {

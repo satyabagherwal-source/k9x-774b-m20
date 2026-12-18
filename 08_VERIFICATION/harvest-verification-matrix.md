@@ -20043,3 +20043,7 @@
 | `CYCLE-20261218-V3NV` | `2026-12-18T13:54:37.003Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14798` | Yes (`c1979098...`) |
 | `CYCLE-20261218-V9KC` | `2026-12-18T13:54:44.652Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14799` | Yes (`ec26cab2...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T13:55:32.022Z` | `kucherenko-jscpd` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D88EB7DB` [Domain H] | Yes (`97599cd7...`) |
+| `CYCLE-20261218-JFMR` | `2026-12-18T14:13:32.259Z` | `LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md` | Yes (`cc985a32...`) |
+| `CYCLE-20261218-JHRF` | `2026-12-18T14:13:35.019Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14800` | Yes (`3f9ae5c1...`) |
+| `CYCLE-20261218-JL1B` | `2026-12-18T14:13:39.263Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14801` | Yes (`761d5d70...`) |
+| `CYCLE-20261218-JRXR` | `2026-12-18T14:13:48.207Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14802` | Yes (`6c8bb1a3...`) |

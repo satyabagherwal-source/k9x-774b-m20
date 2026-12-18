@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T13:54:44.669Z",
-  "total_cycles_completed": 18846,
-  "total_learnings_persisted": 18846,
-  "total_rules_promoted": 16012,
+  "last_updated": "2026-12-18T14:13:48.219Z",
+  "total_cycles_completed": 18850,
+  "total_learnings_persisted": 18850,
+  "total_rules_promoted": 16015,
   "history": [
-    {
-      "timestamp": "2026-12-17T20:12:44.459Z",
-      "repository": "SimonSchubert/LinuxCommandLibrary",
-      "learningId": "learn-github-simonschubert-linuxcommandlibrary",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T20:12:48.518Z",
-      "repository": "zeromicro/go-zero",
-      "learningId": "learn-github-zeromicro-go-zero",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T20:24:50.004Z",
-      "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "learningId": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T20:24:52.915Z",
-      "repository": "TenStrip/10Eros-Max",
-      "learningId": "learn-huggingface-tenstrip-10eros-max",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T20:25:04.495Z",
       "repository": "goharbor/harbor",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-18T13:54:44.669Z",
       "repository": "octodns/octodns",
       "learningId": "learn-github-octodns-octodns",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T14:13:32.272Z",
+      "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+      "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T14:13:35.030Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T14:13:39.275Z",
+      "repository": "prof18/feed-flow",
+      "learningId": "learn-github-prof18-feed-flow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T14:13:48.219Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

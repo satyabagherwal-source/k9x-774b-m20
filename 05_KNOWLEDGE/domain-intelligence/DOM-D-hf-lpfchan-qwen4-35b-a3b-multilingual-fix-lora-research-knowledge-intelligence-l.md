@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
   "source_version": "hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T10:20:54.460Z",
+  "timestamp": "2026-12-18T14:13:32.716Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA) (Revision: `hf-lpfchan`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T10:20:54.460Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T14:13:32.716Z`  
 > **Learning ID**: `learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA](https://huggingface.co/LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T10:20:50.290Z  
+> **Harvest Timestamp**: 2026-12-18T14:13:31.110Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 5226 downloads | 153 likes
+- **Stars / Engagement**: 75572 downloads | 713 likes
 
 ---
 

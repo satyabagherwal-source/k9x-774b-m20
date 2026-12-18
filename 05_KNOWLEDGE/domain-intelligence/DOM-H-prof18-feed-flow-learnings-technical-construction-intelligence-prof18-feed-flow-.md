@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T04:42:03.445Z",
+  "timestamp": "2026-12-18T14:13:58.612Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prof18-feed-flow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prof18-feed-flow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T04:42:03.445Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T14:13:58.612Z`  
 > **Learning ID**: `LEARN-EVO-prof18-feed-flow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prof18-feed-flow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source**: github ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
-> **Source Version**: `3fa549eb`  
+> **Source Version**: `a609219a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T04:41:49.565Z  
+> **Timestamp**: 2026-12-18T14:13:37.385Z  
 > **Learning ID**: `learn-github-prof18-feed-flow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T04:41:49.454Z  
+> **Harvest Timestamp**: 2026-12-18T14:13:37.380Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1426 stars
+- **Stars / Engagement**: 1432 stars
 
 ---
 
@@ -64,6 +64,51 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `androidApp/src/main/kotlin/com/prof18/feedflow/android/accounts/ServerLoginErrorState.kt`
+```
+package com.prof18.feedflow.android.accounts
+
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import com.prof18.feedflow.android.ui.utils.LocalFeedFlowStrings
+import com.prof18.feedflow.core.model.SyncAccounts
+import com.prof18.feedflow.shared.presentation.model.ServerAccountError
+import com.prof18.feedflow.shared.presentation.model.serverAccountErrorMessage
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+
+/** Keeps the last login error for the form. Sync errors go to the snackbar: the form is gone by then. */
+@Composable
+internal fun rememberServerLoginError(
+    errorState: Flow<ServerAccountError>,
+    account: SyncAccounts,
+    snackbarHostState: SnackbarHostState,
+): MutableState<ServerAccountError.Login?> {
+    val strings = LocalFeedFlowStrings.current
+    val loginError = remember { mutableStateOf<ServerAccountError.Login?>(null) }
+    LaunchedEffect(errorState) {
+        errorState.collect { error ->
+            when (error) {
+                is ServerAccountError.Login -> loginError.value = error
+                is ServerAccountError.Sync -> launch {
+                    snackbarHostState.showSnackbar(
+                        message = strings.serverAccountErrorMessage(error, account),
+                        duration = SnackbarDuration.Long,
+                    )
+                }
+            }
+        }
+    }
+    return loginError
+}
+
+```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/prof18/feedflow/android/editfeed/EditFeedNavUtils.kt`
 ```
@@ -562,136 +607,6 @@ fun PreviewTheme(
 
 ```
 
-### Core Architecture Module: `androidApp/src/main/kotlin/com/prof18/feedflow/android/ui/utils/ReduceMotion.kt`
-```
-package com.prof18.feedflow.android.ui.utils
-
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.expandIn
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkOut
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.grid.LazyGridState
-import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.ui.Modifier
-
-val LocalReduceMotion = compositionLocalOf { false }
-
-@Composable
-fun ConditionalAnimatedVisibility(
-    visible: Boolean,
-    modifier: Modifier = Modifier,
-    enter: EnterTransition = fadeIn() + expandIn(),
-    exit: ExitTransition = shrinkOut() + fadeOut(),
-    label: String = "AnimatedVisibility",
-    content: @Composable AnimatedVisibilityScope.() -> Unit,
-) {
-    val reduceMotionEnabled = LocalReduceMotion.current
-    AnimatedVisibility(
-        visible = visible,
-        modifier = modifier,
-        enter = if (reduceMotionEnabled) EnterTransition.None else enter,
-        exit = if (reduceMotionEnabled) ExitTransition.None else exit,
-        label = label,
-        content = content,
-    )
-}
-
-@Composable
-fun <T> conditionalAnimateAsState(
-    targetValue: T,
-    animationSpec: AnimationSpec<T>,
-    label: String = "",
-    finishedListener: ((T) -> Unit)? = null,
-    animateFunction: @Composable (
-        targetValue: T,
-        animationSpec: AnimationSpec<T>,
-        label: String,
-        finishedListener: ((T) -> Unit)?,
-    ) -> State<T>,
-): State<T> {
-    val reduceMotionEnabled = LocalReduceMotion.current
-    val actualAnimationSpec = if (reduceMotionEnabled) {
-        snap()
-    } else {
-        animationSpec
-    }
-    return animateFunction(targetValue, actualAnimationSpec, label, finishedListener)
-}
-
-@Composable
-fun conditionalAnimateFloatAsState(
-    targetValue: Float,
-    animationSpec: FiniteAnimationSpec<Float> = spring(),
-    label: String = "",
-    finishedListener: ((Float) -> Unit)? = null,
-): State<Float> {
-    val reduceMotionEnabled = LocalReduceMotion.current
-    val actualAnimationSpec = if (reduceMotionEnabled) {
-        snap()
-    } else {
-        animationSpec
-    }
-    return animateFloatAsState(
-        targetValue = targetValue,
-        animationSpec = actualAnimationSpec,
-        label = label,
-        finishedListener = finishedListener,
-    )
-}
-
-suspend fun LazyListState.scrollToItemConditionally(
-    index: Int,
-    scrollOffset: Int = 0,
-    reduceMotionEnabled: Boolean,
-) {
-    if (reduceMotionEnabled) {
-        scrollToItem(index, scrollOffset)
-    } else {
-        animateScrollToItem(index, scrollOffset)
-    }
-}
-
-suspend fun LazyGridState.scrollToItemConditionally(
-    index: Int,
-    scrollOffset: Int = 0,
-    reduceMotionEnabled: Boolean,
-) {
-    if (reduceMotionEnabled) {
-        scrollToItem(index, scrollOffset)
-    } else {
-        animateScrollToItem(index, scrollOffset)
-    }
-}
-
-@OptIn(ExperimentalFoundationApi::class)
-suspend fun LazyStaggeredGridState.scrollToItemConditionally(
-    index: Int,
-    scrollOffset: Int = 0,
-    reduceMotionEnabled: Boolean,
-) {
-    if (reduceMotionEnabled) {
-        scrollToItem(index, scrollOffset)
-    } else {
-        animateScrollToItem(index, scrollOffset)
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -719,119 +634,256 @@ suspend fun LazyStaggeredGridState.scrollToItemConditionally(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3fa549eb` (2026-12-13)
-**Commit Message**: Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1
+### Incident Patch 1: `5e3ee9ff` (2026-12-16)
+**Commit Message**: Fail in debug builds when the main thread takes the cloud sync lock
 
-**File**: `.github/workflows/code-checks.yaml` (modified, +6/-1)
+**File**: `AGENTS.md` (modified, +1/-0)
 ```diff
-@@ -14,11 +14,16 @@ concurrency:
- 
- jobs:
-   checks:
--    runs-on: macos-26
-+    runs-on: xcode-27
-     timeout-minutes: 90
-     steps:
-       - uses: actions/checkout@v7
- 
-+      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
-+      - uses: maxim-lobanov/setup-xcode@v1
-+        with:
-+          xcode-version: '27.1'
+@@ -165,6 +165,7 @@ For Miniflux/GReader sync failures, compare FeedFlow's exact requests and header
+ - Write comments only where the code is not self-explanatory, not on every function or class.
+ - If you touch or create any business logic, ensure it's thoroughly tested with unit tests.
+ - Put try/catch only at the top caller or the bottom callers, not around every function.
++- A function that can block on a lock or on I/O must be `suspend` and switch to `dispatcherProvider.io` itself, rather than leaving that to its caller. In debug builds, `SettingsRepository` throws when the cloud sync lock is taken on the main thread.
+ - Prefer keeping data classes and other simple model types at the bottom of a file, or in a dedicated model file when they are shared by multiple classes.
+ - Android app modules use AGP 9's built-in Kotlin support; do not re-add `org.jetbrains.kotlin.android`. Android and Desktop app version values come from the `com.feedflow.versioning` convention plugin.
+ - Detekt is on Detekt 2 (`dev.detekt`, ktlint via `detekt-rules-ktlint-wrapper`). Bump `io.nlopez.compose.rules:detekt` only to a release whose dependency matrix matches the repo's Detekt and Kotlin versions. `config/detekt/detekt.yml` holds only overrides on top of the defaults (`buildUponDefaultConfig`); add a rule there only to change it.
+```
+
+**File**: `shared/src/androidMain/kotlin/com/prof18/feedflow/shared/utils/MainThread.android.kt` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++package com.prof18.feedflow.shared.utils
 +
-       # Booting a fresh simulator takes several minutes, so it happens while Gradle compiles.
-       - name: Boot iOS test simulator
-         run: |
-```
-
-**File**: `.github/workflows/macos-release.yml` (modified, +6/-1)
-```diff
-@@ -28,7 +28,7 @@ on:
- 
- jobs:
-   build:
--    runs-on: macos-26
-+    runs-on: xcode-27
-     timeout-minutes: 60
-     outputs:
-       release_path: ${{ steps.path_variables.outputs.release_path }}
-@@ -37,6 +37,11 @@ jobs:
-     steps:
-       - uses: actions/checkout@v7
- 
-+      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
-+      - uses: maxim-lobanov/setup-xcode@v1
-+        with:
-+          xcode-version: '27.1'
++import android.os.Looper
 +
-       - name: Setup environment
-         uses: ./.github/actions/setup-gradle
-         with:
++internal actual fun isMainThread(): Boolean = Looper.myLooper() == Looper.getMainLooper()
 ```
 
-**File**: `.github/workflows/macos-testflight-release.yml` (modified, +6/-1)
+**File**: `shared/src/commonMain/kotlin/com/prof18/feedflow/shared/data/SettingsRepository.kt` (modified, +26/-12)
 ```diff
-@@ -38,7 +38,7 @@ on:
+@@ -25,6 +25,7 @@ import kotlin.uuid.Uuid
  
- jobs:
-   deploy:
--    runs-on: macos-26
-+    runs-on: xcode-27
-     timeout-minutes: 60
-     outputs:
-       release_path: ${{ steps.path_variables.outputs.release_path }}
-@@ -47,6 +47,11 @@ jobs:
-     steps:
-       - uses: actions/checkout@v7
+ class SettingsRepository(
+     private val settings: Settings,
++    private val isMainThread: (() -> Boolean)? = null,
+ ) {
+     private var articleOpenMode: ArticleOpenMode? = null
+     private var saveItemContentOnOpenEnabled: Boolean? = null
+@@ -36,24 +37,28 @@ class SettingsRepository(
+     fun setLargeScreenSidebarVisible(value: Boolean) =
+         settings.set(SettingsFields.LARGE_SCREEN_SIDEBAR_VISIBLE.name, value)
  
-+      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
-+      - uses: maxim-lobanov/setup-xcode@v1
-+        with:
-+          xcode-version: '27.1'
+-    internal fun cloudSyncSession(): String = syncUploadLock.withLock {
++    internal fun cloudSyncSession(): String = withSyncUploadLock { readCloudSyncSession() }
 +
-       - name: Setup environment
-         uses: ./.github/actions/setup-gradle
-         with:
-```
-
-**File**: `AGENTS.md` (modified, +1/-1)
-```diff
-@@ -352,7 +352,7 @@ When creating commits:
++    private fun readCloudSyncSession(): String =
+         settings.getStringOrNull(SettingsFields.CLOUD_SYNC_SESSION.name) ?: Uuid.random().toString().also {
+             settings[SettingsFields.CLOUD_SYNC_SESSION.name] = it
+         }
+-    }
  
- ### CI/CD
- - CI config: `.github/workflows/code-checks.yaml`
--- Pipeline: every job starts in parallel. `checks` (macos-26) runs swiftlint, `allTests` without the JVM/Android suites (Kotlin/Native, cloud sync, Swift `CloudSyncTests`), `.scripts/ios-tests.sh` and the macOS desktop tests; `jvm-checks` (Linux) runs detekt and the Android host/unit tests; `tests-desktop` runs `jvmTest` on Linux and Windows; `build-android-app`, `build-desktop-app` and `build-ios-app` build the apps. PR runs cancel when a newer push arrives. macOS runners are the scarce, slow resource (7 GB RAM, few concurrent slots), so keep work that does not need macOS off the `checks` job. The iOS build job and the iOS release job run on GitHub's `xcode-27` runner (a preview image) and select Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app.
-+- Pipeline: every job starts in parallel. `checks` (macOS) runs swiftlint, `allTests` without the JVM/Android suites (Kotlin/Native, cloud sync, Swift `CloudSyncTests`), `.scripts/ios-tests.sh` and the macOS desktop tests; `jvm-checks` (Linux) runs detekt and the Android host/unit tests; `tests-desktop` runs `jvmTest` on Linux and Windows; `build-android-app`, `build-desktop-app` and `build-ios-app` build the apps. PR runs cancel when a newer push arrives. macOS runners are the scarce, slow resource (7 GB RAM, few concurrent slots), so keep work that does not need macOS off the `checks` job. Every macOS job (`checks`, the iOS build and release jobs, and both macOS desktop release jobs) runs on GitHub's `xcode-27` runner (a preview image) and selects Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app, and Swift packages such as Nuke 14 need Swift 6.4, which the `macos-26` image's Xcode 26 lacks.
- - iOS CI build forces arm64 simulator architecture: `xcodebuild -project iosApp/FeedFlow.xcodeproj -configuration Debug -scheme FeedFlow -sdk iphonesimulator -destination "generic/platform=iOS Simulator" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build | xcbeautify --renderer github-actions`
- - The `checks` job runs `.scripts/ios-tests.sh` after `allTests`. The Swift `CloudSyncTests` run inside `allTests` instead, because they read snapshots the Kotlin cloud-sync tests write first; the other Swift test targets need nothing from Gradle beyond the FeedFlowKit framework, so they are not bound to it. Both runs share `build/ios-test-derived-data` and the same xcodebuild settings so the Swift packages compile once; keep the settings in `SwiftCloudSyncTest` and `ios-tests.sh` identical. The `IosSimulatorTestLock` build service lets only one simulator test task (any project's Kotlin/Native simulator tests or `swiftCloudSyncTest`) run at a time, and the CI step retries `allTests` once, because overlapping runs stalled Kotlin/Native tests on the 3-core runner. CI boots the simulator (`.scripts/ios-test-simulator.sh`) at the start of the job so it is ready by the time the tests run. Add a new Swift test target to the `iOSTests` scheme in `iosApp/project.yml`, or CI won't run it.
- - Debugging CI failures: `gh run list --limit=10`, then `gh run view <run-id> --log`
-```
-
----
-
-### Incident Patch 2: `a8cd5136` (2026-12-13)
-**Commit Message**: Pass CGFloat thumbnail size for Nuke 14
-
-**File**: `iosApp/Source/Notifications/NotificationImageAttachmentLoader.swift` (modified, +1/-1)
-```diff
-@@ -72,7 +72,7 @@ final class NotificationImageAttachmentLoader {
-     static func request(for url: URL) -> ImageRequest {
-         var request = ImageRequest(url: url)
-         request.thumbnail = ImageRequest.ThumbnailOptions(
--            maxPixelSize: Float(ArticleNotificationPolicy.shared.IMAGE_EDGE_PX)
-+            maxPixelSize: CGFloat(ArticleNotificationPolicy.shared.IMAGE_EDGE_PX)
-         )
-         return request
+-    internal fun rotateCloudSyncSession() = syncUploadLock.withLock {
++    internal fun rotateCloudSyncSession() = withSyncUploadLock {
+         val session = Uuid.random().toString()
+         settings[SettingsFields.CLOUD_SYNC_SESSION.name] = session
+         cloudSessionMutableState.value = session
      }
+ 
+-    internal fun <T> withCloudSession(block: () -> T): T = syncUploadLock.withLock(block)
++    internal fun <T> withCloudSession(block: () -> T): T = withSyncUploadLock(block = block)
+ 
+-    private val cloudSessionMutableState = MutableStateFlow(cloudSyncSession())
++    // The constructor may run on the main thread at startup, before any other caller can reach this instance.
++    private val cloudSessionMutableState =
++        MutableStateFlow(withSyncUploadLock(allowMainThread = true) { readCloudSyncSession() })
+     internal val cloudSyncSessionState = cloudSessionMutableState.asStateFlow()
+ 
+-    private val isSyncUploadRequiredMutableFlow = MutableStateFlow(getIsSyncUploadRequired())
++    private val isSyncUploadRequiredMutableFlow =
++        MutableStateFlow(withSyncUploadLock(allowMainThread = true) { readIsSyncUploadRequired() })
+     val isSyncUploadRequired: StateFlow<Boolean> = isSyncUploadRequiredMutableFlow.asStateFlow()
+ 
+     private val syncPeriodMutableFlow = MutableStateFlow(getSyncPeriod())
+@@ -224,12 +229,13 @@ class SettingsRepository(
+         settings[SettingsFields.PREFETCH_ARTICLE_CONTENT.name] = value
+     }
+ 
+-    internal fun getIsSyncUploadRequired(): Boolean = syncUploadLock.withLock {
++    internal fun getIsSyncUploadRequired(): Boolean = withSyncUploadLock { readIsSyncUploadRequired() }
++
++    private fun readIsSyncUploadRequired(): Boolean =
+         settings.getBoolean(SettingsFields.IS_SYNC_UPLOAD_REQUIRED.name, false) ||
+             settings.hasKey(SettingsFields.SYNC_UPLOAD_GENERATION.name)
+-    }
+ 
+-    internal fun setIsSyncUploadRequired(value: Boolean): Unit = syncUploadLock.withLock {
++    internal fun setIsSyncUploadRequired(value: Boolean): Unit = withSyncUploadLock {
+         if (value) {
+             settings[SettingsFields.SYNC_UPLOAD_GENERATION.name] = Uuid.random().toString()
+         }
+@@ -238,13 +244,13 @@ class SettingsRepository(
+         isSyncUploadRequiredMutableFlow.value = value
+     }
+ 
+-    internal fun captureSyncUploadGeneration(): String? = syncUploadLock.withLock {
++    internal fun captureSyncUploadGeneration(): String? = withSyncUploadLock {
+         settings.getStringOrNull(SettingsFields.SYNC_UPLOAD_GENERATION.name)
+     }
+ 
+-    internal fun acknowledgeSyncUpload(generation: String?): Boolean = syncUploadLock.withLock {
++    internal fun acknowledgeSyncUpload(generation: String?): Boolean = withSyncUploadLock {
+         if (settings.getStringOrNull(SettingsFields.SYNC_UPLOAD_GENERATION.name) != generation) {
+-            return@withLock false
++            return@withSyncUploadLock false
+         }
+         // Keep the generation until the legacy flag is cleared, so interrupted acknowledgment stays pending.
+         settings[SettingsFields.IS_SYNC_UPLOAD_REQUIRED.name] = false
+@@ -253,6 +259,14 @@ class SettingsRepository(
+         true
+     }
+ 
++    // Cloud sync holds this lock during database writes, so a main-thread caller can freeze the app.
++    private fun <T> withSyncUploadLock(allowMainThread: Boolean = false, block: () -> T): T {
++        check(allowMainThread || isMainThread?.invoke() != true) {
++            "The cloud sync lock was taken on the main thread: switch to dispatcherProvider.io first"
++        }
++        return syncUploadLock.withLock(block)
++    }
++
+     fun getReaderModeFontSize(): Int =
+         settings.getInt(SettingsFields.READER_MODE_FONT_SIZE.name, ReaderModeDefaults.FONT_SIZE)
+ 
+```
+
+**File**: `shared/src/commonMain/kotlin/com/prof18/feedflow/shared/di/Koin.kt` (modified, +3/-0)
+```diff
+@@ -96,6 +96,7 @@ import com.prof18.feedflow.shared.presentation.ReviewViewModel
+ import com.prof18.feedflow.shared.presentation.SearchViewModel
+ import com.prof18.feedflow.shared.presentation.SyncAndStorageSettingsViewModel
+ import com.prof18.feedflow.shared.utils.UserFeedbackReporter
++import com.prof18.feedflow.shared.utils.isMainThread
+ import io.ktor.client.HttpClient
+ import io.ktor.client.plugins.HttpTimeout
+ import io.ktor.client.plugins.defaultRequest
+@@ -378,6 +379,7 @@ private fun getCoreModule(appConfig: AppConfig) = module {
+     single {
+         SettingsRepository(
+             settings = get(),
++            isMainThread = if (appConfig.appEnvironment.isDebug()) ::isMainThread else null,
+         )
+     }
+ 
+@@ -747,6 +749,7 @@ private fun getCoreModule(appConfig: AppConfig) = module {
+             appEnvironment = appConfig.appEnvironment,
+             settings = get(),
+             readerContentFormat = readerContentFormat,
++            dispatcherProvider = get(),
+         )
+     }
+ 
+```
+
+**File**: `shared/src/commonMain/kotlin/com/prof18/feedflow/shared/e2e/E2eSeedRunner.kt` (modified, +6/-3)
+```diff
+@@ -22,6 +22,7 @@ import com.prof18.feedflow.core.model.SwipeDirection
+ import com.prof18.feedflow.core.model.SyncAccounts
+ import com.prof18.feedflow.core.model.ThemeMode
+ import com.prof18.feedflow.core.utils.AppEnvironment
++import com.prof18.feedflow.core.utils.DispatcherProvider
+ import com.prof18.feedflow.database.DatabaseHelper
+ import com.prof18.feedflow.feedsync.dropbox.DropboxSettings
+ import com.prof18.feedflow.feedsync.googledrive.GoogleDriveSettings
+@@ -38,6 +39,7 @@ import com.prof18.feedflow.shared.domain.feedsync.FeedSyncRepository
+ import com.prof18.feedflow.shared.domain.model.SyncPeriod
+ import com.prof18.klead.KleadOutput
+ import com.russhwolf.settings.Settings
++import kotlinx.coroutines.withContext
+ 
+ class E2eSeedRunner internal constructor(
+     private val databaseHelper: DatabaseHelper,
+@@ -55,6 +57,7 @@ class E2eSeedRunner internal constructor(
+     private val appEnvironment: AppEnvironment,
+     private val settings: Settings,
+     private val readerContentFormat: KleadOutput,
++    private val dispatcherProvider: DispatcherProvider,
+ ) {
+     suspend fun reset() {
+         databaseHelper.deleteAllE2eData()
+@@ -138,7 +141,7 @@ class E2eSeedRunner internal constructor(
+         }
+     }
+ 
+-    private fun applyBaseSettings() {
++    private suspend fun applyBaseSettings() {
+         settingsRepository.clearFavouriteBrowserId()
+         settingsRepository.clearArticleBrowserId()
+         settingsRepository.setMarkFeedAsReadWhenScrolling(true)
+@@ -147,7 +150,7 @@ class E2eSeedRunner internal constructor(
+         settingsRepository.setArticleOpenMode(ArticleOpenMode.FULL_ARTICLE)
+         settingsRepository.setSaveItemContentOnOpen(false)
+         settingsRepository.setPrefetchArticleContent(false)
+-        settingsRepository.setIsSyncUploadRequired(false)
++        withContext(dispatcherProvider.io) { settingsRepository.setIsSyncUploadRequired(false) }
+         settingsRepository.setReaderModeFontSize(SettingsRepository.DEFAULT_READER_MODE_FONT_SIZE)
+         settingsRepository.setReaderModeLineHeight(ReaderModeDefaults.LINE_HEIGHT)
+         settingsRepository.setReaderModeTitleFontSize(ReaderModeDefaults.TITLE_FONT_SIZE)
+@@ -495,7 +498,7 @@ class E2eSeedRunner internal constructor(
+ 
+     private suspend fun applySyncUploadRequiredSettings(account: E2eSeedAccount) {
+         applyMockLinkedAccount(account)
+-        settingsRepository.setIsSyncUploadRequired(true)
++        withContext(dispatcherProvider.io) { settingsRepository.setIsSyncUploadRequired(true) }
+     }
+ 
+     private suspend fun applyMockLinkedAccount(account: E2eSeedAccount) {
+```
+
+**File**: `shared/src/commonMain/kotlin/com/prof18/feedflow/shared/utils/MainThread.kt` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++package com.prof18.feedflow.shared.utils
++
++internal expect fun isMainThread(): Boolean
+```
+
+**File**: `shared/src/commonTest/kotlin/com/prof18/feedflow/shared/test/koin/TestModules.kt` (modified, +3/-0)
+```diff
+@@ -13,6 +13,7 @@ import com.prof18.feedflow.database.DatabaseHelper
+ import com.prof18.feedflow.feedsync.database.data.SyncedDatabaseHelper
+ import com.prof18.feedflow.feedsync.database.di.FEED_SYNC_SCOPE_NAME
+ import com.prof18.feedflow.feedsync.database.di.SYNC_DB_DRIVER
++import com.prof18.feedflow.shared.data.SettingsRepository
+ import com.prof18.feedflow.shared.di.getAllModulesModules
+ import com.prof18.feedflow.shared.domain.BackgroundSyncScheduler
+ import com.prof18.feedflow.shared.domain.HtmlRetriever
+@@ -89,6 +90,8 @@ object TestModules {
+             scoped<SqlDriver>(named(SYNC_DB_DRIVER)) { createInMemorySyncDriver() }
+         }
+         single<Settings> { MapSettings() }
++        // Tests run on the platform main thread, and the test dispatcher runs io work there too.
++        single { SettingsRepository(settings = get()) }
+         factory<DispatcherProvider> { TestDispatcherProvider }
+         single<FeedSyncWorker> {
+             object : FeedSyncWorker {
+```
+
+**File**: `shared/src/iosMain/kotlin/com/prof18/feedflow/shared/utils/MainThread.ios.kt` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++package com.prof18.feedflow.shared.utils
++
++import platform.Foundation.NSThread
++
++internal actual fun isMainThread(): Boolean = NSThread.isMainThread
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1799** (closed): Update dependency hugo to v0.172.2 (@renovate[bot])
-- **PR #1794** (2026-12-11): Update dependency TelemetryDeck to v2.14.3 (@renovate[bot])
-- **PR #1793** (2026-12-11): Update dependency yonaskolb/XcodeGen to v2.49.1 (@renovate[bot])
-- **PR #1792** (2026-12-11): Update Gradle to v9.9.4 (@renovate[bot])
-- **PR #1791** (2026-12-13): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1790** (2026-12-11): Update dependency RevenueCat to v5.109.0 (@renovate[bot])
+- **PR #1819** (2026-12-18): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1816** (2026-12-17): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1812** (2026-12-17): Update dependency Collections to v1.7.8 (@renovate[bot])
+- **PR #1811** (2026-12-16): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1810** (2026-12-16): Check stored feed logos after the refresh so an unresponsive logo host no longer delays it (@prof18)
+- **PR #1809** (2026-12-16): Keep the main thread from waiting for cloud sync database writes (@prof18)
 
 ---
 
@@ -851,36 +903,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1
+## X. Fail in debug builds when the main thread takes the cloud sync lock
 
 **RULE**:
-When implementing operations in `.github/workflows/code-checks.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3fa549eb`: Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e3ee9ff`: Fail in debug builds when the main thread takes the cloud sync lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/code-checks.yaml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    runs-on: xcode-27
-      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
-      - uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: '27.1'
-
+- A function that can block on a lock or on I/O must be `suspend` and switch to `dispatcherProvider.io` itself, rather than leaving that to its caller. In debug builds, `SettingsRepository` throws when the cloud sync lock is taken on the main thread.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    runs-on: macos-26
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3fa549eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e3ee9ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

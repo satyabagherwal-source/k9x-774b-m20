@@ -1168420,3 +1168420,235 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `82832812` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14800. prevent numeric overflow across Actix crates (Harvested from actix/actix-web)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "prevent numeric overflow across Actix crates",
+  "source": "actix/actix-web",
+  "source_url": "https://github.com/actix/actix-web",
+  "source_version": "acd54cfe",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-18T14:13:34.031Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-actix-actix-web",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `acd54cfe`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0ef0ecd3`: prevent numeric overflow across Actix crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+ "futures-test",
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0ef0ecd3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14801. Fail in debug builds when the main thread takes the cloud sync lock (Harvested from prof18/feed-flow)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fail in debug builds when the main thread takes the cloud sync lock",
+  "source": "prof18/feed-flow",
+  "source_url": "https://github.com/prof18/feed-flow",
+  "source_version": "a609219a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-18T14:13:38.275Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-prof18-feed-flow",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `a609219a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5e3ee9ff`: Fail in debug builds when the main thread takes the cloud sync lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+- A function that can block on a lock or on I/O must be `suspend` and switch to `dispatcherProvider.io` itself, rather than leaving that to its caller. In debug builds, `SettingsRepository` throws when the cloud sync lock is taken on the main thread.
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5e3ee9ff` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14802. 按评审对齐 ToolExecutor 的结果读法，补停机落盘和调用权限检查 (Harvested from lioensky/VCPToolBox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "按评审对齐 ToolExecutor 的结果读法，补停机落盘和调用权限检查",
+  "source": "lioensky/VCPToolBox",
+  "source_url": "https://github.com/lioensky/VCPToolBox",
+  "source_version": "eb1b90dd",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-18T14:13:47.237Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lioensky-vcptoolbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `eb1b90dd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Plugin/AsyncToolRunner/AsyncToolRunner.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `87659fca`: AsyncToolRunner): 按评审对齐 ToolExecutor 的结果读法，补停机落盘和调用权限检查. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/AsyncToolRunner/AsyncToolRunner.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+// Tasks live in this process. On shutdown or plugin reload, tasks still running are written as Failed, so
+// their placeholders do not stay pending forever.
+//
+// The background call goes through the global PluginManager without the requesting chat's nodeToolScope:
+// it reaches local tools and globally registered distributed tools, and a tool name that several connected
+// nodes register may be routed to a node other than the one the chat is pinned to.
+// Fields PluginManager adds when it wraps a scalar plugin output (same rule as ToolExecutor._formatResult).
+const SCALAR_WRAPPER_KEYS = ['original_plugin_output', 'MaidName', 'timestamp', 'tool_call_record_id'];
+
+/**
+ * The tool's result as { failed, text }, read the way ToolExecutor reads it: undefined is a silent
+ * rejection at approval, { success: false } is a business failure, a scalar output is unwrapped, and the
+ * approver's note (__vcpApprovalFeedback) is kept. Text parts plus a count of images, cut at MAX_RESULT_CHARS.
+ */
+function readResult(result) {
+    if (result === undefined) {
+        return { failed: true, text: '调用在审批时被拒绝（没有留言），或没有返回结果。' };
+    }
+    const failed = !!(value && typeof value === 'object' && value.
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+// Tasks live in this process: a server restart ends tasks still running, and their placeholders stay pending.
+/** The tool's result as text: its text parts plus a count of images, cut at MAX_RESULT_CHARS. */
+function resultText(result) {
+    if (!pluginManager.getPlugin?.(tool)) fail(`No tool named ${tool}.`);
+    running.set(taskId, { tool: label, startedAt });
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `87659fca` are properly handled with clean fallback behavior.

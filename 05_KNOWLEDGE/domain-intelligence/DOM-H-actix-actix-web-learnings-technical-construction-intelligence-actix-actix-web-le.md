@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T23:06:42.705Z",
+  "timestamp": "2026-12-18T14:13:54.642Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-actix-actix-web-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [actix-actix-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T23:06:42.705Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T14:13:54.642Z`  
 > **Learning ID**: `LEARN-EVO-actix-actix-web-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actix-actix-web-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `eff8ab02`  
+> **Source Version**: `acd54cfe`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T23:06:27.753Z  
+> **Timestamp**: 2026-12-18T14:13:33.078Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:06:27.747Z  
+> **Harvest Timestamp**: 2026-12-18T14:13:33.072Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25040 stars
+- **Stars / Engagement**: 25041 stars
 
 ---
 
@@ -67,7 +67,7 @@ The following architectural invariants have been empirically discovered and reco
 
 ### Core Architecture Module: `actix-http/src/body/utils.rs`
 ```
-use std::{pin::pin, task::Poll};
+use std::{cmp, pin::pin, task::Poll};
 
 use actix_utils::future::poll_fn;
 use bytes::{Bytes, BytesMut};
@@ -99,7 +99,7 @@ use super::{BodySize, MessageBody};
 /// # });
 /// ```
 pub async fn to_bytes<B: MessageBody>(body: B) -> Result<Bytes, B::Error> {
-    to_bytes_limited(body, usize::MAX)
+    collect_body(body, None)
         .await
         .expect("Body should never yield more than usize::MAX bytes")
 }
@@ -140,16 +140,32 @@ pub async fn to_bytes_limited<B: MessageBody>(
     body: B,
     limit: usize,
 ) -> Result<Result<Bytes, B::Error>, BodyLimitExceeded> {
+    collect_body(body, Some(limit)).await
+}
+
+async fn collect_body<B: MessageBody>(
+    body: B,
+    limit: Option<usize>,
+) -> Result<Result<Bytes, B::Error>, BodyLimitExceeded> {
     /// Sensible default (32kB) for initial, bounded allocation when collecting body bytes.
     const INITIAL_ALLOC_BYTES: usize = 32 * 1024;
 
     let cap = match body.size() {
         BodySize::None | BodySize::Sized(0) => return Ok(Ok(Bytes::new())),
-        BodySize::Sized(size) if size as usize > limit => return Err(BodyLimitExceeded),
-        BodySize::Sized(size) => (size as usize).min(INITIAL_ALLOC_BYTES),
+        BodySize::Sized(size) => {
+            if limit.is_some_and(|limit| size > limit as u64) {
+                return Err(BodyLimitExceeded);
+            }
+
+            cmp::min(
+                usize::try_from(size).unwrap_or(usize::MAX),
+                INITIAL_ALLOC_BYTES,
+            )
+        }
         BodySize::Stream => INITIAL_ALLOC_BYTES,
     };
 
+    let limit = limit.unwrap_or(usize::MAX);
     let mut exceeded_limit = false;
     let mut buf = BytesMut::with_capacity(cap);
 
@@ -161,7 +177,7 @@ pub async fn to_bytes_limited<B: MessageBody>(
         match ready!(body.poll_next(cx)) {
             Some(Ok(bytes)) => {
                 // if limit is exceeded...
-                if buf.len() + bytes.len() > limit {
+                if bytes.len() > limit - buf.len() {
                     // ...set flag to true and break out of poll_fn
                     exceeded_limit = true;
                     return Poll::Ready(Ok(()));
@@ -233,6 +249,14 @@ mod tests {
             .is_err());
         assert!(to_bytes_limited(Bytes::from_static(b"12"), 2).await.is_ok());
         assert!(to_bytes_limited(Bytes::from_static(b"12"), 3).await.is_ok());
+    }
+
+    #[tokio::test(flavor = "local")]
+    async fn oversized_size_hint_respects_explicit_limits() {
+        let body = || SizedStream::new(1_u64 << 32, stream::empty().map(Ok::<_, Error>));
+
+        assert!(to_bytes_limited(body(), 1024).await.is_err());
+        assert!(to_bytes(body()).await.unwrap().is_empty());
     }
 
     #[tokio::test(flavor = "local")]
@@ -431,7 +455,7 @@ use crate::{error::ParseError, header::HTTP_VALUE};
 /// assert!(!is_token(b""));
 /// ```
 ///
-/// [RFC 9110 §5.6.2]: https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.2
+/// [RFC 9110 §5.6.2]: https://www.rfc-editor.org/info/rfc9110#section-5.6.2
 #[doc(alias = "tchar", alias = "is_http_token")]
 #[inline]
 pub fn is_token(value: &[u8]) -> bool {
@@ -462,8 +486,8 @@ pub fn is_token(value: &[u8]) -> bool {
 /// assert_eq!(parse_parameter_value("a b"), None);
 /// ```
 ///
-/// [token]: https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.2
-/// [quoted string]: https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.4
+/// [token]: https://www.rfc-editor.org/info/rfc9110#section-5.6.2
+/// [quoted string]: https://www.rfc-editor.org/info/rfc9110#section-5.6.4
 #[doc(
     alias = "parse_token_or_quoted_string",
     alias = "unquote",
@@ -728,7 +752,8 @@ mod tests {
             "",
             " token",
             "café",
-            r#""unterm
+            r#""unterminated"#,
+  
 ```
 
 ### Core Architecture Module: `actix-web/examples/worker-cpu-pin.rs`
@@ -1341,22 +1366,6 @@ impl Clone for Files {
 #[derive(Debug)]
 pub struct FilesDirs(Vec<PathBuf>);
 
-impl FilesDirs {
-    fn canonicalize(self) -> Vec<PathBuf> {
-        self.0
-            .into_iter()
-            .map(|orig_dir| match orig_dir.canonicalize() {
-                Ok(canon_dir) => canon_dir,
-                Err(_) => {
-                    log::error!("Specified path is not a directory: {:?}", orig_dir);
-                    // Preserve original path so requests don't fall back to CWD.
-                    orig_dir
-                }
-            })
-            .collect()
-    }
-}
-
 impl From<&Path> for FilesDirs {
     fn from(dir: &Path) -> Self {
         Self(vec![dir.into()])
@@ -1484,16 +1493,40 @@ impl Files {
     /// If the mount path is set as the root path `/`, services registered after this one will
     /// be inaccessible. Register more specific handlers and services first.
     ///
-    /// If a `serve_from` path cannot be canonicalized at startup, an error is logged and the
-    /// original path is preserved. Requests will return `404 Not Found` until the path exists.
+    /// If a non-empty path cannot be canonicalized at startup, `Files` logs an error and keeps
+    /// the original path. This allows the directory to be created after startup.
     ///
     /// `Files` utilizes the existing Tokio thread-pool for blocking filesystem operations.
     /// The number of running threads is adjusted over time as needed, up to a maximum of 512 times
     /// the number of server [workers](actix_web::HttpServer::workers), by default.
+    ///
+    /// # Panics
+    /// Panics if `serve_from` is an empty path or contains an empty path.
+    /// Use `"."` to serve the current working directory.
     pub fn new<T: Into<FilesDirs>>(mount_path: &str, serve_from: T) -> Files {
+        fn canonicalized(FilesDirs(roots): FilesDirs) -> Vec<PathBuf> {
+            roots
+                .into_iter()
+                .map(|orig_dir| {
+                    assert!(
+                        !orig_dir.as_os_str().is_empty(),
+                        "Files::new received an empty path in `serve_from`. \
+                         Use \".\" only if you intend to serve the current working directory."
+                    );
+
+                    orig_dir.canonicalize().unwrap_or_else(|_| {
+                        log::error!("Specified path is not a directory: {:?}", orig_dir);
+
+                        // The directory may be created after startup.
+                        orig_dir
+                    })
+                })
+                .collect()
+        }
+
         Files {
             mount_path: mount_path.trim_end_matches('/').to_owned(),
-            directories: serve_from.into().canonicalize(),
+            directories: canonicalized(serve_from.into()),
             index: None,
             show_index: false,
             redirect_to_slash: false,
@@ -1564,16 +1597,7 @@ impl Files {
     /// Sets whether to follow symbolic links.
     ///
     /// When disabled, a symbolic link in any path component below a configured root makes
-    /// that file or directory unavailable. This also applies to index files and precompressed
-    /// variants. Lookup continues in later roots as it would for a missing file.
-    /// Directory listings can still show link names.
-    ///
-    /// The service checks paths before opening them. Use serving directories that untrusted
-    /// processes cannot modify during a request.
-    ///
-    /// Defaults to `true`.
-    ///
-    //
+    
 ```
 
 
@@ -1582,14 +1606,14 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4558** (2026-12-16): **fix(web): match cache directive names case-insensitively**
-  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `CacheDirective` compared directive names case-sensitively, so `No-Store` parsed as `Extension("No-Store", None)` and `Max-Age=60` as `Extension("Max-Age", Some("60"))`. RFC 9111 §5.2 says directive names are compared case-insensitively.  Known names now match in any case. Extension names and arguments keep their original case. The new test fails without the fix.  Behavior change: code that looked for `Extension("No-Store", None)` now gets `NoStore`.  AI disclosure: I used an AI tool to find the bug and to write the fix, the test and this description. 
-
-- **Issue #4557** (2026-12-16): **chore: migrate examples from env_logger to tracing**
-  *Symptoms*: ## PR Type  Other  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [ ] A changelog entry has been made for the appropriate packages. - [ ] (Team) Label with affected crates and semver status.  ## Overview  Migrate examples, tests, and documentation from `env_logger` to `tracing-subscriber`. Configure `RUST_LOG` filtering with an `info` fallback and timestamp-free output, and remove `env_logger` from the workspace dependencies. Logging behavior remains compatible with the examples, including access log filtering.
+- **Issue #4581** (2026-12-18): **feat(awc): add `ConnectRequest::append_header()`**
+  *Symptoms*: ## PR Type  Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Middleware can now append a header to an HTTP or WebSocket request without matching on `ConnectRequest` or `RequestHeadType`.  ```rust req.append_header(("x-request-id", request_id))?; ```  For frozen requests, extra headers replace all values with the same name when sent. The first append copies the original values for that name unless a per-send override already exists. Subsequent appends preserve their order and leave the shared request unchanged.  Invalid headers return `HttpError` without changing the request. Both public enums keep their existing variants and fields.  Closes #2477  ## Validation  - All 103 tests passed with `cargo test --locked -p awc`, including four new tests. - `cargo semver-checks` passed all 196 applicable checks against `f44eae81` for a minor release. - Formatting passed. Workspace Clippy reported one existing warning in `actix-web`.
   **Post-Mortem & Fix Analysis**:
-  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> Example logs via tracing-subscriber, info default, no timestamps, access log shown <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4557&amp;published_at=1797384262&amp;repository=actix%2Factix-web&amp;run_id=01a27c71-581e-72e4-ac29-52b186f8d4fd&amp;signature=c5265174e82592e17044096e33bde82208a354b86a2481a261d195bd4e7fa6c6" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a27c71-581e-72e4-ac29-52b186f8d4fd: fi
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/9ece96c6fe83a20849b49b327fa3ac4a1bfa6538">9ece96c</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/migrate-env-logger-to-tracing">t3/migrate-env-logge...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/208a0019fb0dfe2cc1a1295c8bfa42458b4689b2">208a001</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  :information_source: Calculations represent line coverage. Results may change as calculations are updated.  
+  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> Middleware appends headers on HTTP, frozen and WebSocket requests <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4581&amp;published_at=1797599283&amp;repository=actix%2Factix-web&amp;run_id=01a28942-be59-73e5-8ec5-7ceb9d6905b1&amp;signature=43d31ad86f467eb21a23466a14181b8f82efe4c3221e2e4c0c641a14edff2c08" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a28942-be59-73e5-8ec5-7ceb9d6905b1: finished, conclusio
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/f44eae81fc22817b1c6baff1135832c4588b22fb">f44eae8</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:awc-append-header">awc-append-header</span> <a id="cc-sha-link" href="/actix/actix-web/commit/4285d9c5a882b0a0f378377248cd5624aad90b6a">4285d9c</a></th> <th scope="col">+/-</th> </tr> <tr> <td>89%</td> <td>89%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 4 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/f44eae81fc22817b1c6baff1135832c4588b22fb">f44eae8</a></th> <th scope="col"><span id="cc-branch-badge" title="
+
+- **Issue #4580** (2026-12-18): **fix(codegen): emit route method guards in declaration order**
+  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. (Internal comment only. The public API is unchanged.) - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `#[route]` emitted method guards in `HashSet` iteration order. For a route that declared `POST` followed by `GET`, repeated builds could put either method first in the generated `guard::Any(...).or(...)` chain.  Store the methods in a `Vec` and check for duplicates before appending each method. This preserves declaration order and keeps the existing error for duplicate standard and custom methods.  Closes #4149  ## Verification  I compiled a small downstream route 20 times with Rust 1.89.0 on macOS before and after the change. The original macro produced two different object files, one for each guard order. All 20 builds with the fix produced identical object files with `POST` first.  - `cargo test --locked --lib --tests -p=actix-web-codegen --all-features` passed on the default toolchain and Rust 1.89.0, including the MSRV-only compile tests on 1.89.0. - `cargo +nightly fmt -p actix-web-codegen -- --check` passed. - `just clippy --locked --quiet` passed with an unrelated warning in `actix-web/src/http/header/content_disposition.rs`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1606,268 +1630,897 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa86737e` (2026-12-16)
-**Commit Message**: fix(awc): keep frozen request extra headers when following redirects (#4440)
+### Incident Patch 1: `0ef0ecd3` (2026-12-17)
+**Commit Message**: fix: prevent numeric overflow across Actix crates (#4566)
 
-* fix(awc): keep frozen request extra headers when following redirects
+* fix: prevent numeric overflow across Actix crates
 
-* fix(awc): drop body and origin headers that no longer apply after a redirect
+- Handle large sizes and indices without overflow or truncation
+- Preserve correct routing, backpressure, and logging behavior
 
-When a redirect changes the method to GET the body is dropped, so the
-content headers describing it go too (RFC 9110 15.4), and Expect goes
-whenever no body is sent (RFC 9110 10.1.1). An explicit Host is removed
-on a cross-origin redirect, like Authorization and Cookie.
+* test(http): use noop_context in the payload backpressure test
 
-Signed-off-by: Ishan Shaurya Jaiswal <[REDACTED_EMAIL]>
+* test(web): import the stream module in logger tests
 
----------
+* test(web): import poll_fn alongside ready in logger tests
 
-Signed-off-by: Ishan Shaurya Jaiswal <[REDACTED_EMAIL]>
-Co-authored-by: no-hup <[REDACTED_EMAIL]>
+* fix: reject excessive resource and connection counts during configuration
 
-**File**: `awc/CHANGES.md` (modified, +4/-0)
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -74,6 +74,7 @@ dependencies = [
+  "flate2",
+  "foldhash",
+  "futures-core",
++ "futures-test",
+  "futures-util",
+  "h2",
+  "hashify",
+```
+
+**File**: `actix-files/CHANGES.md` (modified, +1/-0)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ ## Unreleased
+ 
++- Avoid overflow when generating an ETag for a file with the minimum signed Unix timestamp.
+ - Include `Allow: GET, HEAD` header on default `405 Method Not Allowed` responses from `Files`.
+ - Keep the query string when `Files` redirects a directory request to its trailing-slash form.
+ - Fix `Files` returning 500 instead of 404 for overly long paths and paths that use a file as a directory.
+```
+
+**File**: `actix-files/src/named.rs` (modified, +23/-11)
+```diff
+@@ -397,22 +397,18 @@ impl NamedFile {
+                 }
+             };
+ 
+-            // Don't panic for pre-epoch modification times. Encode the timestamp as seconds and
+-            // sub-second nanoseconds relative to the UNIX epoch, allowing negative values.
++            // ETags encode signed Unix seconds as 64-bit two's complement.
+             let (secs, nanos) = match mtime.duration_since(UNIX_EPOCH) {
+-                Ok(dur) => (dur.as_secs() as i64, dur.subsec_nanos()),
++                Ok(dur) => (dur.as_secs(), dur.subsec_nanos()),
+                 Err(err) => {
+                     let dur = err.duration();
++                    let secs = dur.as_secs().wrapping_neg();
+ 
+-                    // For timestamps before the epoch, represent the time as a negative seconds
+-                    // offset with positive nanoseconds (like POSIX timespec).
++                    // Borrow a second to keep the nanoseconds positive.
+                     if dur.subsec_nanos() == 0 {
+-                        (-(dur.as_secs() as i64), 0)
++                        (secs, 0)
+                     } else {
+-                        (
+-                            -(dur.as_secs() as i64) - 1,
+-                            1_000_000_000 - dur.subsec_nanos(),
+-                        )
++                        (secs.wrapping_sub(1), 1_000_000_000 - dur.subsec_nanos())
+                     }
+                 }
+             };
+@@ -421,7 +417,7 @@ impl NamedFile {
+                 "{:x}:{:x}:{:x}:{:x}",
+                 ino,
+                 self.md.len(),
+-                secs as u64,
++                secs,
+                 nanos
+             ))
+         })
+@@ -748,6 +744,22 @@ impl HttpServiceFactory for NamedFile {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn etag_handles_minimum_unix_timestamp() {
++        use std::time::Duration;
++
++        let Some(mtime) = UNIX_EPOCH.checked_sub(Duration::from_secs(1_u64 << 63)) else {
++            return;
++        };
++
++        let mut file = NamedFile::from_file(tempfile::tempfile().unwrap(), "file.txt").unwrap();
++        file.modified = Some(mtime);
++
++        let res = file.into_response(&actix_web::test::TestRequest::default().to_http_request());
++        let etag = res.headers().get(header::ETAG).unwrap().to_str().unwrap();
++        assert!(etag.ends_with(":8000000000000000:0\""));
++    }
++
+     #[test]
+     fn audio_files_use_inline_content_disposition() {
+         let (_ct, cd) = get_content_type_and_disposition(Path::new("sound.mp3")).unwrap();
+```
+
+**File**: `actix-http/CHANGES.md` (modified, +2/-0)
+```diff
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased
+ 
++- Reject oversized body size hints in `to_bytes_limited()` before polling the body on 32-bit targets.
++- Keep HTTP/1 payload backpressure accurate when queued chunks total more than `usize::MAX` bytes.
+ - Stop the HTTP date cache timer when a worker is idle. [#3411]
+ 
+ [#3411]: https://github.com/actix/actix-web/issues/3411
+```
+
+**File**: `actix-http/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -146,6 +146,7 @@ awc = { version = "3", default-features = false, features = ["openssl"] }
+ 
+ async-stream = "0.3"
+ divan = { package = "codspeed-divan-compat", version = "4" }
++futures-test = "0.3"
+ futures-util = { version = "0.3.17", default-features = false, features = ["alloc"] }
+ memchr = "2.4"
+ once_cell = "1.21"
+```
+
+**File**: `actix-http/src/body/utils.rs` (modified, +29/-5)
+```diff
+@@ -1,4 +1,4 @@
+-use std::{pin::pin, task::Poll};
++use std::{cmp, pin::pin, task::Poll};
+ 
+ use actix_utils::future::poll_fn;
+ use bytes::{Bytes, BytesMut};
+@@ -30,7 +30,7 @@ use super::{BodySize, MessageBody};
+ /// # });
+ /// ```
+ pub async fn to_bytes<B: MessageBody>(body: B) -> Result<Bytes, B::Error> {
+-    to_bytes_limited(body, usize::MAX)
++    collect_body(body, None)
+         .await
+         .expect("Body should never yield more than usize::MAX bytes")
+ }
+@@ -70,17 +70,33 @@ pub struct BodyLimitExceeded;
+ pub async fn to_bytes_limited<B: MessageBody>(
+     body: B,
+     limit: usize,
++) -> Result<Result<Bytes, B::Error>, BodyLimitExceeded> {
++    collect_body(body, Some(limit)).await
++}
++
++async fn collect_body<B: MessageBody>(
++    body: B,
++    limit: Option<usize>,
+ ) -> Result<Result<Bytes, B::Error>, BodyLimitExceeded> {
+     /// Sensible default (32kB) for initial, bounded allocation when collecting body bytes.
+     const INITIAL_ALLOC_BYTES: usize = 32 * 1024;
+ 
+     let cap = match body.size() {
+         BodySize::None | BodySize::Sized(0) => return Ok(Ok(Bytes::new())),
+-        BodySize::Sized(size) if size as usize > limit => return Err(BodyLimitExceeded),
+-        BodySize::Sized(size) => (size as usize).min(INITIAL_ALLOC_BYTES),
++        BodySize::Sized(size) => {
++            if limit.is_some_and(|limit| size > limit as u64) {
++                return Err(BodyLimitExceeded);
++            }
++
++            cmp::min(
++                usize::try_from(size).unwrap_or(usize::MAX),
++                INITIAL_ALLOC_BYTES,
++            )
++        }
+         BodySize::Stream => INITIAL_ALLOC_BYTES,
+     };
+ 
++    let limit = limit.unwrap_or(usize::MAX);
+     let mut exceeded_limit = false;
+     let mut buf = BytesMut::with_capacity(cap);
+ 
+@@ -92,7 +108,7 @@ pub async fn to_bytes_limited<B: MessageBody>(
+         match ready!(body.poll_next(cx)) {
+             Some(Ok(bytes)) => {
+                 // if limit is exceeded...
+-                if buf.len() + bytes.len() > limit {
++                if bytes.len() > limit - buf.len() {
+                     // ...set flag to true and break out of poll_fn
+                     exceeded_limit = true;
+                     return Poll::Ready(Ok(()));
+@@ -166,6 +182,14 @@ mod tests {
+         assert!(to_bytes_limited(Bytes::from_static(b"12"), 3).await.is_ok());
+     }
+ 
++    #[tokio::test(flavor = "local")]
++    async fn oversized_size_hint_respects_explicit_limits() {
++        let body = || SizedStream::new(1_u64 << 32, stream::empty().map(Ok::<_, Error>));
++
++        assert!(to_bytes_limited(body(), 1024).await.is_err());
++        assert!(to_bytes(body()).await.unwrap().is_empty());
++    }
++
+     #[tokio::test(flavor = "local")]
+     async fn to_bytes_limited_streams() {
+         // hinting a larger body fails
+```
+
+**File**: `actix-http/src/h1/payload.rs` (modified, +30/-12)
+```diff
+@@ -14,7 +14,7 @@ use futures_core::Stream;
+ use crate::error::PayloadError;
+ 
+ /// max buffer size 32k
+-pub(crate) const MAX_BUFFER_SIZE: usize = 32_768;
++pub(crate) const MAX_BUFFER_SIZE: u128 = 32_768;
+ 
+ #[derive(Debug, PartialEq, Eq)]
+ pub enum PayloadStatus {
+@@ -59,13 +59,13 @@ impl Payload {
+     /// Length of the data in this payload
+     #[cfg(test)]
+     pub fn len(&self) -> usize {
+-        self.inner.borrow().len()
++        usize::try_from(self.inner.borrow().len).unwrap_or(usize::MAX)
+     }
+ 
+     /// Is payload empty
+     #[cfg(test)]
+     pub fn is_empty(&self) -> bool {
+-        self.inner.borrow().len() == 0
++        self.inner.borrow().len == 0
+     }
+ 
+     /// Put unused data back to payload
+@@ -150,7 +150,8 @@ impl Drop for PayloadSender {
+ 
+ #[derive(Debug)]
+ struct Inner {
+-    len: usize,
++    // Shared chunks can represent more bytes than fit in the address space.
++    len: u128,
+     eof: bool,
+     err: Option<PayloadError>,
+     sender_closed: bool,
+@@ -231,23 +232,18 @@ impl Inner {
+ 
+     #[inline]
+     fn feed_data(&mut self, data: Bytes) {
+-        self.len += data.len();
++        self.len += data.len() as u128;
+         self.items.push_back(data);
+         self.need_read = self.len < MAX_BUFFER_SIZE;
+         self.wake();
+     }
+ 
+-    #[cfg(test)]
+-    fn len(&self) -> usize {
+-        self.len
+-    }
+-
+     fn poll_next(
+         mut self: Pin<&mut Self>,
+         cx: &Context<'_>,
+     ) -> Poll<Option<Result<Bytes, PayloadError>>> {
+         if let Some(data) = self.items.pop_front() {
+-            self.len -= data.len();
++            self.len -= data.len() as u128;
+             self.need_read = self.len < MAX_BUFFER_SIZE;
+ 
+             if self.need_read && !self.eof {
+@@ -268,7 +264,7 @@ impl Inner {
+     }
+ 
+     fn unread_data(&mut self, data: Bytes) {
+-        self.len += data.len();
++        self.len += data.len() as u128;
+         self.items.push_front(data);
+     }
+ }
+@@ -278,6 +274,7 @@ mod tests {
+     use std::{task::Poll, time::Duration};
+ 
+     use actix_utils::future::poll_fn;
++    use futures_test::task::noop_context;
+     use futures_util::{FutureExt, StreamExt};
+     use static_assertions::{assert_impl_all, assert_not_impl_any};
+     use tokio::{
+@@ -364,6 +361,27 @@ mod tests {
+         timeout(WAKE_TIMEOUT, handle).await.unwrap().unwrap();
+     }
+ 
++    #[tokio::test(flavor = "local")]
++    async fn backpressure_tracks_more_than_four_gibibytes() {
++        let (mut sender, mut payload) = Payload::create(false);
++        let chunk = Bytes::from(vec![0; 1 << 20]);
++        let mut cx = noop_context();
++
++        for _ in 0..4096 {
++            sender.feed_data(chunk.clone());
++        }
++        assert_eq!(sender.need_read(&mut cx), PayloadStatus::Pause);
++
++        payload.unread_data(chunk.clone());
++        for _ in 0..4096 {
++            payload.next().await.unwrap().unwrap();
++        }
++        assert_eq!(sender.need_read(&mut cx), PayloadStatus::Pause);
++
++        payload.next().await.unwrap().unwrap();
++        assert_eq!(sender.need_read(&mut cx), PayloadStatus::Read);
++    }
++
+     #[tokio::test(flavor = "local")]
+     async fn test_unread_data() {
+         let (_, mut payload) = Payload::create(false);
+```
+
+**File**: `actix-multipart-derive/CHANGES.md` (modified, +2/-0)
+```diff
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased
+ 
++- Check field size limits against the target's `usize` range without panicking on 32-bit build hosts.
++
+ ## 0.8.2
+ 
+ - Add the struct attribute `#[multipart(max_parts = 10)]` to limit the number of parts in a form.
+```
+
+---
+
+### Incident Patch 2: `caa98f2f` (2026-12-18)
+**Commit Message**: feat(web): let custom servers build AppConfig from the listener address (#4575)
+
+* feat(web): let custom servers build AppConfig from the listener address
+
+* docs(web): include parentheses in AppConfig method links
+
+* feat(web): mark AppConfig and its getters as must-use
+
+* docs(web): clarify AppConfig security and URL generation
+
+* chore(web): deprecate AppConfig::__priv_test_new()
+
+**File**: `actix-http/examples/actix-web.rs` (modified, +8/-6)
+```diff
+@@ -1,3 +1,5 @@
++use std::net::TcpListener;
++
+ use actix_http::HttpService;
+ use actix_server::Server;
+ use actix_service::map_config;
+@@ -10,16 +12,16 @@ async fn index() -> impl Responder {
+ 
+ #[tokio::main(flavor = "current_thread")]
+ async fn main() -> std::io::Result<()> {
++    let listener = TcpListener::bind("127.0.0.1:8080")?;
++    let local_addr = listener.local_addr()?;
++
+     Server::build()
+-        .bind("hello-world", "127.0.0.1:8080", || {
+-            // construct actix-web app
++        .listen("hello-world", listener, move || {
+             let app = App::new().service(index);
+ 
+             HttpService::build()
+-                // pass the app to service builder
+-                // map_config is used to map App's configuration to ServiceBuilder
+-                // h1 will configure server to only use HTTP/1.1
+-                .h1(map_config(app, |_| AppConfig::default()))
++                .local_addr(local_addr)
++                .h1(map_config(app, move |_| AppConfig::new(local_addr)))
+                 .tcp()
+         })?
+         .run()
+```
+
+**File**: `actix-test/src/lib.rs` (modified, +4/-0)
+```diff
+@@ -164,6 +164,10 @@ where
+                 .disable_signals()
+                 .system_exit();
+ 
++            #[allow(
++                deprecated,
++                reason = "support actix-web versions before AppConfig::new()"
++            )]
+             let app_config =
+                 move |_| AppConfig::__priv_test_new(tls, local_addr.to_string(), local_addr);
+ 
+```
+
+**File**: `actix-web/CHANGES.md` (modified, +4/-0)
 ```diff
 @@ -2,6 +2,10 @@
  
  ## Unreleased
  
-+- Keep the extra headers of a `FrozenClientRequest`, including the `Content-Type` set by `send_json()` and `send_form()`, when following a redirect.
-+- Remove `Content-Type`, `Content-Encoding`, `Content-Language` and `Content-Location` when a redirect changes the method to `GET`, and `Expect` when the redirected request has no body.
-+- Remove an explicit `Host` header when a redirect goes to another origin.
++- Add `dev::AppConfig::{new, with_secure, with_host}()` for custom servers.
++- Deprecate `dev::AppConfig::__priv_test_new()` in favor of `dev::AppConfig::new()`.
++- Mark `dev::AppConfig` and its getters as `#[must_use]`.
 +
- ## 3.11.2
+ ## 4.24.2
  
- - Report an incomplete body when the response stream closes unexpectedly.
+ - Add `HttpServer::{h2_max_header_list_size, h2_max_concurrent_streams}()` methods to limit HTTP/2 request header size and concurrent streams per connection.
 ```
 
-**File**: `awc/src/middleware/redirect.rs` (modified, +165/-7)
+**File**: `actix-web/src/config.rs` (modified, +73/-23)
 ```diff
-@@ -87,8 +87,22 @@ where
-                     RequestHeadType::Owned(ref head) => {
-                         (head.uri.clone(), head.method.clone(), head.headers.clone())
-                     }
--                    RequestHeadType::Rc(ref head, ..) => {
--                        (head.uri.clone(), head.method.clone(), head.headers.clone())
-+                    RequestHeadType::Rc(ref head, ref extra_headers) => {
-+                        let mut headers = head.headers.clone();
-+
-+                        // extra headers replace head headers of the same name, as they do when
-+                        // the request is sent
-+                        if let Some(extra_headers) = extra_headers {
-+                            for name in extra_headers.keys() {
-+                                headers.remove(name);
-+                            }
-+
-+                            for (name, value) in extra_headers.iter() {
-+                                headers.append(name.clone(), value.clone());
-+                            }
-+                        }
-+
-+                        (head.uri.clone(), head.method.clone(), headers)
-                     }
-                 };
- 
-@@ -186,12 +200,12 @@ where
-                         let connector = connector.take();
- 
-                         // reset method
-+                        let prev_method = method.take().unwrap();
-                         let method = if reuse_body {
--                            method.take().unwrap()
-+                            prev_method.clone()
-                         } else {
--                            let method = method.take().unwrap();
--                            match method {
--                                Method::GET | Method::HEAD => method,
-+                            match prev_method {
-+                                Method::GET | Method::HEAD => prev_method.clone(),
-                                 _ => Method::GET,
-                             }
-                         };
-@@ -215,6 +229,20 @@ where
- 
-                         let mut headers = headers.take().unwrap();
- 
-+                        // the body is not sent again, so drop the headers that describe it
-+                        // (RFC 9110 §15.4)
-+                        if method != prev_method {
-+                            headers.remove(header::CONTENT_TYPE);
-+                            headers.remove(header::CONTENT_ENCODING);
-+                            headers.remove(header::CONTENT_LANGUAGE);
-+                            headers.remove(header::CONTENT_LOCATION);
-+                        }
-+
-+                        // no 100 Continue to wait for without a body (RFC 9110 §10.1.1)
-+                        if !matches!(body_new, AnyBody::Bytes { ref body } if !body.is_empty()) {
-+                            headers.remove(header::EXPECT);
-+                        }
-+
-                         remove_sensitive_headers(&mut headers, &prev_uri, &next_uri);
- 
-                         // use a new request head.
-@@ -303,6 +331,9 @@ fn remove_sensitive_headers(headers: &mut header::HeaderMap, prev_uri: &Uri, nex
-         headers.remove(header::COOKIE);
-         headers.remove(header::AUTHORIZATION);
-         headers.remove(header::PROXY_AUTHORIZATION);
-+
-+        // an explicit Host would still name the previous origin
-+        headers.remove(header::HOST);
+@@ -229,7 +229,24 @@ impl AppService {
      }
  }
  
-@@ -697,6 +728,7 @@ mod tests {
-                 HeaderValue::from_str("value").unwrap(),
-             );
-             headers.insert(header::COOKIE, HeaderValue::from_str("value").unwrap());
-+            headers.insert(header::HOST, HeaderValue::from_str("value").unwrap());
-             headers
-         }
+-/// Application connection config.
++/// Connection settings for an application.
++///
++/// [`HttpServer`](crate::HttpServer) supplies these settings automatically. If you serve an
++/// [`App`](crate::App) with a custom server, create a separate configuration for each listener.
++///
++/// # Security
++///
++/// These settings describe the server's configuration. They do not enable TLS or enforce
++/// transport security.
++///
++/// Incorrect settings can cause generated URLs to use an insecure scheme or an unintended host.
++///
++/// The configured scheme and host are fallbacks. Request headers and the request URI can take
++/// precedence over these settings. See [`ConnectionInfo`](crate::dev::ConnectionInfo) for details.
++///
++/// When generating security-sensitive URLs, such as password reset links, use a trusted origin
++/// or validate the generated URL against one.
++#[must_use]
+ #[derive(Debug, Clone)]
+ pub struct AppConfig {
+     secure: bool,
+@@ -238,33 +255,75 @@ pub struct AppConfig {
+ }
  
-@@ -705,7 +737,7 @@ mod tests {
-         let next_uri = Uri::from_str("https://host/path2").unwrap();
-         let mut headers = gen_headers();
-         remove_sensitive_headers(&mut headers, &prev_uri, &next_uri);
--        assert_eq!(headers.len(), 4);
-+        assert_eq!(headers.len(), 5);
- 
-         // different schema
-         let prev_uri = Uri::from_str("http://host/").unwrap();
-@@ -735,4 +767,130 @@ mod tests {
-         remove_sensitive_headers(&mut headers, &prev_uri, &next_uri);
-         assert_eq!(headers.len(), 1);
+ impl AppConfig {
+-    pub(crate) fn new(secure: bool, host: String, addr: SocketAddr) -> Self {
++    /// Creates a configuration for a plain HTTP listener bound to `local_addr`.
++    ///
++    /// The host defaults to the listener's IP address and port. Use [`with_host()`](Self::with_host())
++    /// to supply a different host and [`with_secure()`](Self::with_secure()) for a TLS listener.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use actix_web::dev::AppConfig;
++    ///
++    /// let local_addr = "127.0.0.1:8443".parse().unwrap();
++    /// let config = AppConfig::new(local_addr);
++    ///
++    /// assert_eq!(config.local_addr(), local_addr);
++    /// assert_eq!(config.host(), "127.0.0.1:8443");
++    /// assert!(!config.secure());
++    ///
++    /// let config = config.with_secure(true).with_host("example.com");
++    ///
++    /// assert!(config.secure());
++    /// assert_eq!(config.host(), "example.com");
++    /// ```
++    pub fn new(local_addr: SocketAddr) -> Self {
++        Self::from_parts(false, local_addr.to_string(), local_addr)
++    }
++
++    /// Sets whether the listener uses TLS.
++    ///
++    /// This setting determines the fallback URL scheme when the request supplies none.
++    /// Configure TLS separately on the server.
++    pub fn with_secure(mut self, secure: bool) -> Self {
++        self.secure = secure;
++        self
++    }
++
++    /// Sets the fallback host for URL generation.
++    ///
++    /// Supply a hostname with an optional port, without a scheme or path.
++    /// See [`ConnectionInfo::host()`](crate::dev::ConnectionInfo::host()) for the order of precedence.
++    pub fn with_host(mut self, host: impl Into<String>) -> Self {
++        self.host = host.into();
++        self
++    }
++
++    pub(crate) fn from_parts(secure: bool, host: String, addr: SocketAddr) -> Self {
+         AppConfig { secure, host, addr }
      }
+ 
+     /// Needed in actix-test crate. Semver exempt.
+     #[doc(hidden)]
++    #[deprecated(note = "Use `AppConfig::new(addr).with_secure(secure).with_host(host)` instead.")]
+     pub fn __priv_test_new(secure: bool, host: String, addr: SocketAddr) -> Self {
+-        AppConfig::new(secure, host, addr)
++        Self::from_parts(secure, host, addr)
+     }
+ 
+-    /// Server host name.
+-    ///
+-    /// Host name is used by application router as a hostname for URL generation.
+-    /// Check [ConnectionInfo](super::dev::ConnectionInfo::host())
+-    /// documentation for more information.
+-    ///
+-    /// By default host name is set to a "localhost" value.
++    /// Returns the fallback host for URL generation.
++    #[must_use]
+     pub fn host(&self) -> &str {
+         &self.host
+     }
+ 
+-    /// Returns true if connection is secure (i.e., running over `https:`).
++    /// Returns whether the application is configured to use HTTPS.
++    #[must_use]
+     pub fn secure(&self) -> bool {
+         self.secure
+     }
+ 
+-    /// Returns the socket address of the local half of this TCP connection.
++    /// Returns the listener's local socket address.
++    #[must_use]
+     pub fn local_addr(&self) -> SocketAddr {
+         self.addr
+     }
+@@ -276,18 +335,9 @@ impl AppConfig {
+ }
+ 
+ impl Default for AppConfig {
+-    /// Returns the default AppConfig.
+-    /// Note: The included socket address is "127.0.0.1".
+-    ///
+-    /// 127.0.0.1: non-routable meta address that denotes an unknown, invalid or non-applicable target.
+-    /// If you need a service only accessed by itself, use a loopback address.
+-    /// A loopback address for IPv4 is any loopback address that begins with "127".
+-    /// Loopback addresses should be only used to test your application locally.
+-    /// The default configuration provides a loopback address.
+-    ///
+-    /// 0.0.0.0: if configured to use this special address, the application will listen to any IP address configured on the machine.
++    /// Defaults to plain HTTP with host `localhost:8080` and local address `1
+```
+
+**File**: `actix-web/src/server.rs` (modified, +9/-9)
+```diff
+@@ -782,7 +782,7 @@ where
+                         .map_err(|err| err.into().error_response());
+ 
+                     svc.finish(map_config(fac, move |_| {
+-                        AppConfig::new(false, host.clone(), addr)
++                        AppConfig::from_parts(false, host.clone(), addr)
+                     }))
+                     .tcp()
+                 })?;
+@@ -852,7 +852,7 @@ where
+                         .map_err(|err| err.into().error_response());
+ 
+                     svc.finish(map_config(fac, move |_| {
+-                        AppConfig::new(false, host.clone(), addr)
++                        AppConfig::from_parts(false, host.clone(), addr)
+                     }))
+                     .tcp_auto_h2c()
+                 })?;
+@@ -951,7 +951,7 @@ where
+                     };
+ 
+                     svc.finish(map_config(fac, move |_| {
+-                        AppConfig::new(true, host.clone(), addr)
++                        AppConfig::from_parts(true, host.clone(), addr)
+                     }))
+                     .rustls_with_config(config.clone(), acceptor_config)
+                 })?;
+@@ -1018,7 +1018,7 @@ where
+                     };
+ 
+                     svc.finish(map_config(fac, move |_| {
+-                        AppConfig::new(true, host.clone(), addr)
++                        AppConfig::from_parts(true, host.clone(), addr)
+                     }))
+                     .rustls_021_with_config(config.clone(), acceptor_config)
+                 })?;
+@@ -1101,7 +1101,7 @@ where
+                     };
+ 
+                     svc.finish(map_config(fac, move |_| {
+-                        AppConfig::new(true, host.clone(), addr)
++                        AppConfig::from_parts(true, host.clone(), addr)
+                     }))
+                     .rustls_0_22_with_config(config.clone(), acceptor_config)
+                 })?;
+@@ -1184,7 +1184,7 @@ where
+                     };
+ 
+                     svc.finish(map_config(fac, move |_| {
+-                        AppConfig::new(true, host.clone(), addr)
++                        AppConfig::from_parts(true, host.clone(), addr)
+                     }))
+                     .rustls_0_23_with_config(config.clone(), acceptor_config)
+                 })?;
+@@ -1270,7 +1270,7 @@ where
+                     };
+ 
+                     svc.finish(map_config(fac, move |_| {
+-                        AppConfig::new(true, host.clone(), addr)
++                        AppConfig::from_parts(true, host.clone(), addr)
+                     }))
+                     .openssl_with_config(acceptor.clone(), acceptor_config)
+                 })?;
+@@ -1304,7 +1304,7 @@ where
+             uds_path,
+             move || {
+                 let c = cfg.lock().unwrap();
+-                let config = AppConfig::new(
++                let config = AppConfig::from_parts(
+                     false,
+                     c.host.clone().unwrap_or_else(|| format!("{}", socket_addr)),
+                     socket_addr,
+@@ -1362,7 +1362,7 @@ where
+ 
+         self.builder = self.builder.listen_uds(name, lst, move || {
+             let c = cfg.lock().unwrap();
+-            let config = AppConfig::new(
++            let config = AppConfig::from_parts(
+                 false,
+                 c.host.clone().unwrap_or_else(|| format!("{}", socket_addr)),
+                 socket_addr,
+```
+
+**File**: `actix-web/tests/test_httpserver.rs` (modified, +27/-0)
+```diff
+@@ -14,10 +14,13 @@ use std::{
+     time::Duration,
+ };
+ 
++use actix_service::{IntoServiceFactory as _, ServiceFactory as _};
+ #[cfg(any(feature = "openssl", feature = "http2"))]
+ use actix_web::http::Version;
+ use actix_web::{
++    dev::AppConfig,
+     rt::{net::TcpStream, time::sleep},
++    test::{call_service, TestRequest},
+     web, App, HttpRequest, HttpResponse, HttpServer,
+ };
+ use bytes::Bytes;
+@@ -41,6 +44,30 @@ async fn read_http1_response_head(stream: &mut TcpStream) -> io::Result<Vec<u8>>
+     }
+ }
+ 
++#[tokio::test(flavor = "local")]
++async fn custom_server_url_generation() {
++    let local_addr = "127.0.0.1:8443".parse().unwrap();
++    let config = AppConfig::new(local_addr)
++        .with_secure(true)
++        .with_host("example.com");
 +
-+    #[tokio::test(flavor = "local")]
-+    async fn test_redirect_keeps_frozen_request_extra_headers() {
-+        let srv = actix_test::start(|| {
-+            async fn root() -> HttpResponse {
-+                HttpResponse::TemporaryRedirect()
-+                    .append_header(("location", "/test"))
-+                    .finish()
-+            }
++    let app = App::new()
++        .service(web::resource("/").name("home").to(HttpResponse::Ok))
++        .into_factory()
++        .new_service(config)
++        .await
++        .unwrap();
 +
-+            async fn test(req: HttpRequest, body: Bytes) -> HttpResponse {
-+                let header = |name| {
-+                    req.headers()
-+                        .get(name)
-+                        .map(|val| val.to_str().unwrap().to_owned())
-+                        .unwrap_or_default()
-+                };
++    let res = call_service(&app, TestRequest::get().to_request()).await;
++    let req = res.request();
 +
-+                HttpResponse::Ok().body(format!(
-+                    "{} {} {}",
-+                  
++    assert_eq!(req.app_config().local_addr(), local_addr);
++    assert_eq!(
++        req.url_for_static("home").unwrap().as_str(),
++        "https://example.com/"
++    );
++}
++
+ #[tokio::test(flavor = "local")]
+ async fn test_start() {
+     let addr = actix_test::unused_addr();
 ```
 
 ---
 
-### Incident Patch 2: `eff8ab02` (2026-12-16)
-**Commit Message**: fix(web): match cache directive names case-insensitively (#4558)
+### Incident Patch 3: `88732013` (2026-12-18)
+**Commit Message**: build(deps): bump taiki-e/install-action from 2.90.17 to 2.91.1 (#4555)
 
-* fix(web): match cache directive names case-insensitively
+Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.90.17 to 2.91.1.
+- [Release notes](https://github.com/taiki-e/install-action/releases)
+- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/taiki-e/install-action/compare/v2.90.17...v2.91.1)
 
-* perf(web): avoid allocating lowercase strings when matching cache directives
+---
+updated-dependencies:
+- dependency-name: taiki-e/install-action
+  dependency-version: 2.91.1
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
----------
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
-
-**File**: `actix-web/CHANGES.md` (modified, +1/-0)
+**File**: `.github/workflows/actions.lock` (modified, +10/-10)
 ```diff
-@@ -4,6 +4,7 @@
+@@ -9,28 +9,28 @@ workflows:
+         - 'actions/download-artifact@v8.0.2'
+         - 'actions/upload-artifact@v7.0.2'
+         - 'codspeedhq/action@v5.8.1'
+-        - 'taiki-e/install-action@v2.90.17'
++        - 'taiki-e/install-action@v2.91.1'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/ci-post-merge.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'ilammy/setup-nasm@v1.5.2'
+         - 'rui314/setup-mold@v1'
+-        - 'taiki-e/install-action@v2.90.17'
++        - 'taiki-e/install-action@v2.91.1'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/ci.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'ilammy/setup-nasm@v1.5.2'
+         - 'rui314/setup-mold@v1'
+-        - 'taiki-e/install-action@v2.90.17'
++        - 'taiki-e/install-action@v2.91.1'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/coverage.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+         - 'actions/upload-code-coverage@v1.4.4'
+-        - 'taiki-e/install-action@v2.90.17'
++        - 'taiki-e/install-action@v2.91.1'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/fuzz.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+-        - 'taiki-e/install-action@v2.90.17'
++        - 'taiki-e/install-action@v2.91.1'
+         - 'useblacksmith/checkout@v1.8.3'
+     '.github/workflows/labeler.yml':
+         - 'actions/labeler@v7.0.0'
+@@ -40,7 +40,7 @@ workflows:
+         - 'embarkstudios/cargo-deny-action@v2.1.5'
+         - 'giraffate/clippy-action@v1.0.1'
+         - 'taiki-e/cache-cargo-install-action@v3.0.8'
+-        - 'taiki-e/install-action@v2.90.17'
++        - 'taiki-e/install-action@v2.91.1'
+         - 'useblacksmith/checkout@v1.8.3'
+         - 'zizmorcore/zizmor-action@v0.9.2'
+     '.github/workflows/release.yml':
+@@ -51,7 +51,7 @@ workflows:
+         - 'release-plz/action@v0.5.149'
+     '.github/workflows/semver-checks.yml':
+         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+-        - 'taiki-e/install-action@v2.90.17'
++        - 'taiki-e/install-action@v2.91.1'
+         - 'useblacksmith/checkout@v1.8.3'
+ dependencies:
+     'actions-rust-lang/setup-rust-toolchain@v2.0.1':
+@@ -180,9 +180,9 @@ dependencies:
+         commit: 'sha1-43dc658ea8a4fa76c68a84c0acd17c34169b6e2a'
+         owner_id: 43724913
+         repo_id: 442947557
+-    'taiki-e/install-action@v2.90.17':
+-        ref: 'v2.90.17'
+-        commit: 'sha1-9f78f439ff4ba5688fff80825994fe9316579347'
++    'taiki-e/install-action@v2.91.1':
++        ref: 'v2.91.1'
++        commit: 'sha1-062d82859d20a0f57c83c675991076a8024f2d02'
+         owner_id: 43724913
+         repo_id: 442947557
+     'useblacksmith/checkout@v1.8.3':
+```
+
+**File**: `.github/workflows/bench.yml` (modified, +2/-2)
+```diff
+@@ -32,7 +32,7 @@ jobs:
+           cache: true
  
- - The `Range` and `ContentRange` typed headers now reject byte positions and complete lengths with a leading `+`.
- - Add `Logger::log_level_fn` and `Logger::error_log_level_fn` methods to select access-log and response-error log levels from the response status code.
-+- Match `CacheDirective` names case-insensitively when parsing. Directives such as `No-Store` and `Max-Age=60` were parsed as extensions.
+       - name: Install cargo-codspeed and cargo-ci-cache-clean
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: cargo-codspeed,cargo-ci-cache-clean
  
- ## 4.23.1
+@@ -77,7 +77,7 @@ jobs:
+           cache: false
+ 
+       - name: Install cargo-codspeed
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: cargo-codspeed
  
 ```
 
-**File**: `actix-web/src/http/header/cache_control.rs` (modified, +38/-12)
+**File**: `.github/workflows/ci-post-merge.yml` (modified, +2/-2)
 ```diff
-@@ -76,6 +76,23 @@ common_header! {
-             }
-         }
+@@ -57,7 +57,7 @@ jobs:
+           toolchain: ${{ matrix.version.version }}
  
-+        #[test]
-+        fn directive_names_are_case_insensitive() {
-+            for (raw, expected) in [
-+                ("No-Store", CacheDirective::NoStore),
-+                ("PRIVATE", CacheDirective::Private),
-+                ("Max-Age=60", CacheDirective::MaxAge(60)),
-+                ("S-MaxAge=\"60\"", CacheDirective::SMaxAge(60)),
-+                // extension names and arguments keep their original case
-+                (
-+                    "Community=UCI",
-+                    CacheDirective::Extension("Community".to_owned(), Some("UCI".to_owned())),
-+                ),
-+            ] {
-+                assert_eq!(raw.parse::<CacheDirective>(), Ok(expected), "{raw}");
-+            }
-+        }
-+
-         common_header_test!(no_headers, [b""; 0], None);
-         common_header_test!(empty_header, [b""; 1], None);
-         common_header_test!(bad_syntax, [b"foo="], None);
-@@ -183,27 +200,36 @@ impl str::FromStr for CacheDirective {
-     fn from_str(s: &str) -> Result<Self, Self::Err> {
-         use self::CacheDirective::*;
+       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
  
-+        // directive names are case-insensitive (RFC 9111 §5.2)
-         match s {
-             "" => Err(None),
+@@ -97,7 +97,7 @@ jobs:
+           cache-key: feature-powerset-${{ matrix.partition }}
  
--            "no-cache" => Ok(NoCache),
--            "no-store" => Ok(NoStore),
--            "no-transform" => Ok(NoTransform),
--            "only-if-cached" => Ok(OnlyIfCached),
--            "must-revalidate" => Ok(MustRevalidate),
--            "public" => Ok(Public),
--            "private" => Ok(Private),
--            "proxy-revalidate" => Ok(ProxyRevalidate),
-+            s if s.eq_ignore_ascii_case("no-cache") => Ok(NoCache),
-+            s if s.eq_ignore_ascii_case("no-store") => Ok(NoStore),
-+            s if s.eq_ignore_ascii_case("no-transform") => Ok(NoTransform),
-+            s if s.eq_ignore_ascii_case("only-if-cached") => Ok(OnlyIfCached),
-+            s if s.eq_ignore_ascii_case("must-revalidate") => Ok(MustRevalidate),
-+            s if s.eq_ignore_ascii_case("public") => Ok(Public),
-+            s if s.eq_ignore_ascii_case("private") => Ok(Private),
-+            s if s.eq_ignore_ascii_case("proxy-revalidate") => Ok(ProxyRevalidate),
+       - name: Install just, cargo-hack
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: just,cargo-hack
  
-             _ => match s.split_once('=') {
-                 Some((name, arg)) if header::is_token(name.as_bytes()) => {
-                     let arg = header::parse_parameter_value(arg).ok_or(None)?;
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+```diff
+@@ -63,7 +63,7 @@ jobs:
+           toolchain: ${{ env.TOOLCHAIN }}
  
-                     match name {
--                        "max-age" => arg.parse().map(MaxAge).map_err(Some),
--                        "max-stale" => arg.parse().map(MaxStale).map_err(Some),
--                        "min-fresh" => arg.parse().map(MinFresh).map_err(Some),
--                        "s-maxage" => arg.parse().map(SMaxAge).map_err(Some),
-+                        n if n.eq_ignore_ascii_case("max-age") => {
-+                            arg.parse().map(MaxAge).map_err(Some)
-+                        }
-+                        n if n.eq_ignore_ascii_case("max-stale") => {
-+                            arg.parse().map(MaxStale).map_err(Some)
-+                        }
-+                        n if n.eq_ignore_ascii_case("min-fresh") => {
-+                            arg.parse().map(MinFresh).map_err(Some)
-+                        }
-+                        n if n.eq_ignore_ascii_case("s-maxage") => {
-+                            arg.parse().map(SMaxAge).map_err(Some)
-+                        }
-                         _ => Ok(Extension(name.to_owned(), Some(arg.into_owned()))),
-                     }
-                 }
+       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
+ 
+@@ -138,7 +138,7 @@ jobs:
+           toolchain: nightly
+ 
+       - name: Install just
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: just
+ 
+```
+
+**File**: `.github/workflows/coverage.yml` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ jobs:
+           components: llvm-tools
+ 
+       - name: Install just, cargo-llvm-cov, cargo-nextest
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: just,cargo-llvm-cov,cargo-nextest
+ 
+```
+
+**File**: `.github/workflows/fuzz.yml` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ jobs:
+           cache-workspaces: actix-http/fuzz
+ 
+       - name: Install cargo-fuzz
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: cargo-fuzz
+ 
+```
+
+**File**: `.github/workflows/lint.yml` (modified, +1/-1)
+```diff
+@@ -143,7 +143,7 @@ jobs:
+           toolchain: ${{ vars.RUST_VERSION_EXTERNAL_TYPES }}
+ 
+       - name: Install just
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: just
+ 
+```
+
+**File**: `.github/workflows/semver-checks.yml` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ jobs:
+           toolchain: stable
+ 
+       - name: Install cargo-semver-checks
+-        uses: taiki-e/install-action@v2.90.17
++        uses: taiki-e/install-action@v2.91.1
+         with:
+           tool: cargo-semver-checks
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4558** (2026-12-16): fix(web): match cache directive names case-insensitively (@r14dd)
-- **PR #4557** (2026-12-16): chore: migrate examples from env_logger to tracing (@robjtede)
-- **PR #4551** (closed): build(deps): bump env_logger from 0.11.11 to 0.11.13 (@dependabot[bot])
-- **PR #4550** (2026-12-15): fix(files): return 404 for invalid path misses (@robjtede)
-- **PR #4549** (2026-12-15): fix(files): reject weak ETags in If-Range tests (@robjtede)
-- **PR #4548** (closed): feat(http): add named Charset variants and parse Shift_JIS (@Twiink)
+- **PR #4581** (2026-12-18): feat(awc): add `ConnectRequest::append_header()` (@robjtede)
+- **PR #4580** (2026-12-18): fix(codegen): emit route method guards in declaration order (@robjtede)
+- **PR #4579** (2026-12-18): fix(http): report incomplete HTTP/1 response heads at EOF (@robjtede)
+- **PR #4576** (2026-12-18): fix(awc): deprecate `ClientBuilder::no_default_headers()` (@robjtede)
+- **PR #4575** (2026-12-18): feat(web): let custom servers build AppConfig from the listener address (@robjtede)
+- **PR #4574** (2026-12-18): fix(actix-test): preserve the HTTPS scheme in generated URLs (@robjtede)
 
 ---
 
@@ -1887,24 +2540,21 @@ Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. awc): keep frozen request extra headers when following redirects
+## X. prevent numeric overflow across Actix crates
 
 **RULE**:
-When implementing operations in `awc/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fa86737e`: awc): keep frozen request extra headers when following redirects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ef0ecd3`: prevent numeric overflow across Actix crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `awc/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Keep the extra headers of a `FrozenClientRequest`, including the `Content-Type` set by `send_json()` and `send_form()`, when following a redirect.
-- Remove `Content-Type`, `Content-Encoding`, `Content-Language` and `Content-Location` when a redirect changes the method to `GET`, and `Expect` when the redirected request has no body.
-- Remove an explicit `Host` header when a redirect goes to another origin.
-
+ "futures-test",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1914,7 +2564,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fa86737e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ef0ecd3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
