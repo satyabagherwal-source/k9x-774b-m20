@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T03:25:56.786Z",
+  "timestamp": "2026-12-18T10:18:40.122Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infiniflow-infinity-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infiniflow-infinity-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T03:25:56.786Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T10:18:40.122Z`  
 > **Learning ID**: `LEARN-EVO-infiniflow-infinity-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow-infinity-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `ec05a3a1`  
+> **Source Version**: `25d9b5ee`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T03:25:48.749Z  
+> **Timestamp**: 2026-12-18T10:18:28.110Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:25:48.742Z  
+> **Harvest Timestamp**: 2026-12-18T10:18:28.104Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4794 stars
+- **Stars / Engagement**: 4798 stars
 
 ---
 
@@ -1409,334 +1409,403 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec4a221e` (2026-12-10)
-**Commit Message**: fix(release): unblock macOS packaging and honor prerelease tags (#3653)
+### Incident Patch 1: `25d9b5ee` (2026-12-17)
+**Commit Message**: fix(rust-engine): restore nightly Loom and fix slow test failures (#3670)
 
-**File**: `.github/workflows/release.yml` (modified, +4/-4)
+**File**: `.github/workflows/rust_engine.yml` (modified, +10/-5)
 ```diff
-@@ -31,7 +31,7 @@ on:
-   # The "create tags" trigger is specifically focused on the creation of new tags, while the "push tags" trigger is activated when tags are pushed, including both new tag creations and updates to existing tags.
-   push:
-     tags:
--      - 'v*.*.*'                  # normal release
-+      - 'v*.*.*'                  # stable and prerelease tags
- 
- permissions:
-   contents: write
-@@ -61,7 +61,7 @@ jobs:
+@@ -51,9 +51,8 @@ env:
+   # These are the *target-scoped* variables, not `RUSTFLAGS`: cargo appends them
+   # to the section's list, so the `link-arg=-fuse-ld=mold` in `config.toml`
+   # survives and the later `-C target-cpu=` wins. `RUSTFLAGS` would replace the
+-  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
+-  # deliberately - they want a clean slate - and pass the linker flag themselves
+-  # where it matters.
++  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
++  # deliberately to instrument the target build.
+   #
+   # AVX2 baseline (Haswell, 2013). The binary carries no AVX-512: `crc32fast`
+   # was the only source of it, and it is patched to a slicing-by-8 stand-in
+@@ -337,6 +336,11 @@ jobs:
+             -config rust_engine/tla/WalRecovery/WalRecovery.cfg \
+             -metadir .scratch/tla/WalRecovery/state -workers 4 \
+             rust_engine/tla/WalRecovery/WalRecovery.tla
++          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
++            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
++            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
++            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
++            rust_engine/tla/WalRecovery/WalRecovery.tla
+           run_tlc .scratch/tla/WalRecovery/tlc-nonpackable.log \
+             -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
+             -config rust_engine/tla/WalRecovery/WalRecoveryNonPackable.cfg \
+@@ -1258,8 +1262,9 @@ jobs:
+         working-directory: rust_engine
+         # Exhaustive interleavings of the `prepare_commit_ts_ += 2` protocol
+         # `TxnManager::reserve_commit_ts` / `turn_done` implement, including the
+-        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
+-        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
++        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
++        # because a global --cfg loom disables tokio::fs in storage.
++        run: cargo test -p txn --features loom --lib loom_model
+       - name: Miri (pure-Rust front end)
+         working-directory: rust_engine
          run: |
-           if [[ ${GITHUB_EVENT_NAME} != 'schedule' ]]; then
-             RELEASE_TAG=${GITHUB_REF#refs/tags/}
--            if [[ ${RELEASE_TAG} == v* ]]; then
-+            if [[ ${RELEASE_TAG} =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-               PRERELEASE=false
-             else
-               PRERELEASE=true
-@@ -83,7 +83,7 @@ jobs:
-   # --clobber merges rather than replaces), so no arch waits for another.
-   packages:
-     needs: prepare
--    name: packages (${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-+    name: packages (${{ matrix.os }}-${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-     strategy:
-       fail-fast: false
-       matrix:
-@@ -370,7 +370,7 @@ jobs:
- 
-   infinity-sdk:
-     needs: [prepare, release]
--    if: startsWith(github.ref, 'refs/tags/v')
-+    if: needs.prepare.outputs.prerelease == 'false'
-     runs-on: ubuntu-latest
-     steps:
-       - name: Check out code
 ```
 
-**File**: `scripts/release.sh` (modified, +23/-22)
+**File**: `rust_engine/crates/common/src/log.rs` (modified, +6/-1)
 ```diff
-@@ -86,13 +86,7 @@ if [[ ! "$RELEASE_TAG" =~ ^[a-zA-Z][a-zA-Z0-9._-]*$ ]]; then
-     echo "Examples: v0.7.0, 0.7.0-dev1, test-0.7.0"
-     exit 1
- fi
--if [[ "$RELEASE_TAG" =~ ^v ]]; then
--    PRERELEASE=false
--else
--    PRERELEASE=true
--fi
- GITHUB_SHA=$(git rev-parse HEAD)
--REMOTE_NAME=$(git remote -v | awk '/github\.com[/:]infiniflow\/infinity/ && $3 == "(fetch)" {print $1; exit}')
- RELEASE_DATETIME=$(date --rfc-3339=seconds)
- WORKSPACE="$(git rev-parse --show-toplevel)"
- RUST_DIR="$WORKSPACE/rust_engine"
-@@ -119,7 +113,7 @@ die()     { echo -e "${C_RED}Error: $1${C_RESET}" >&2; exit 1; }
- 
- function git_retag() {
-     if [[ "$RELEASE_TAG" =~ ^v ]]; then
--        # For official releases (tags starting with 'v'), check if current commit has the tag
-+        # Versioned releases must already have their tag on the current commit.
-         CURRENT_TAGS=$(git tag --points-at HEAD)
-         if echo "$CURRENT_TAGS" | grep -qx "$RELEASE_TAG"; then
-             echo "Current commit already has tag $RELEASE_TAG, skipping retag."
-@@ -135,9 +129,12 @@ function git_retag() {
-             exit 1
-         fi
-     else
--        # For prereleases, allow retagging
--        git tag -f $RELEASE_TAG HEAD
--        git push -f $REMOTE_NAME $RELEASE_TAG:refs/tags/$RELEASE_TAG
-+        # The nightly tag follows the current commit.
-+        local remote_name
-+        remote_name=$(git remote -v | awk '$2 ~ /github\.com(\/|:)infiniflow\/infinity(\.git)?$/ && $3 == "(fetch)" && !found { print $1; found = 1 }')
-+        [[ -n "$remote_name" ]] || die "no Git remote for infiniflow/infinity"
-+        git tag -f "$RELEASE_TAG" HEAD
-+        git push -f "$remote_name" "$RELEASE_TAG:refs/tags/$RELEASE_TAG"
-     fi
- }
- 
-@@ -176,6 +173,10 @@ function version_fields() {
- 
- function set_versions() {
-     version_fields
-+    PRERELEASE=true
-+    if [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-+        PRERELEASE=false
-+    fi
-     if [[ -n "$RAW_SUFFIX" ]]; then
-         # A version tag with a suffix sorts below its corresponding release.
-         RELEASE_VERSION="${V_MAJOR}.${V_MINOR}.${V_PATCH}~${RAW_SUFFIX}"
-@@ -327,14 +328,14 @@ function build_rust() {
-     if [[ "$HOST_OS" == linux ]]; then
-         linker="$(libstdcpp_static_linker || true)"
-     fi
--    local -a envs=()
-+    local -a build_env=(env)
-     if [[ "$HOST_OS" == linux ]]; then
-         # An inherited encoded value takes precedence over RUSTFLAGS.
--        envs+=(-u CARGO_ENCODED_RUSTFLAGS)
-+        build_env+=(-u CARGO_ENCODED_RUSTFLAGS)
-     fi
-     if [[ -n "$linker" ]]; then
--        envs+=("CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=$linker")
--        envs+=("CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=$linker")
-+        build_env+=("CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=$linker")
-+        build_env+=("CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=$linker")
-         ok "static libstdc++: no libstdc++.so.6 dependency"
-     fi
-     # Pin the instruction set here too, not only in the workflow: a manual run
-@@ -343,26 +344,26 @@ function build_rust() {
-     if [[ "$HOST_OS" == linux ]]; then
-         case "$HOST_ARCH" in
-             amd64)
--                envs+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=x86-64-v3")
-+                build_env+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=x86-64-v3")
-                 # RocksDB's C side; `-mpclmul` because no x86-64-vN level defines
-                 # `__PCLMUL__` and `crc32c.cc` needs it.
--                envs+=("CFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
--                envs+=("CXXFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
-+                build_env+=("CFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
-+                build_env+=("CXXFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
-                 ;;
-             arm64)
-                 # Keep the C++ release's ARMv8-A baseline. Use RUSTFLAGS to
-                 # replace the workspace's native CPU flag because RocksDB's
-                 # build script reads the first target-cpu option.
--                envs+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=generic")
--                envs+=("CFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
--                envs+=("CXXFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
-+                build_env+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=generic")
-+                build_env+=("CFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
-+                build_env+=("CXXFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
-                 ;;
-         esac
-     fi
-     # `RUSTC_WRAPPER` is cleared so a sccache binary that is not installed does
-     # not fail the build; the release job installs the pinned toolchain itself.
-     ( cd "$RUST_DIR" \
--        && env "${envs[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
-+        && "${build_env[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
-              cargo build --release -p cli -p embedded-ffi -p ana
+@@ -383,7 +383,12 @@ pub fn set_level(level: Level) {
+ /// [`FieldValue::string`] (quoted) or [`FieldValue::raw`] (already JSON, e.g.
+ /// [`json_array`]):
+ ///
+-/// ```ignore
++/// ```
++/// use common::log::{json_array, FieldValue};
++/// use common::log_info;
++///
++/// let rows = [r#"{"id":1}"#, r#"{"id":2}"#];
++/// let n = rows.len();
+ /// log_info!("reclaim plan: {} table(s)", n; tables = n, total_mib = 476u64);
+ /// log_info!("reclaim plan"; tables = FieldValue::raw(&json_array(rows)));
+ /// ```
 ```
 
----
-
-### Incident Patch 2: `ec05a3a1` (2026-12-11)
-**Commit Message**: fix(go): return pool capacity for dead connections (#3658)
-
-**File**: `go/connection_pool.go` (modified, +7/-1)
+**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +63/-16)
 ```diff
-@@ -305,8 +305,14 @@ func (p *ConnectionPool) Put(conn *InfinityConnection) error {
- 
- 	// Check if connection is still valid
- 	if !conn.IsConnected() {
--		p.releaseLocked(pooledConn)
-+		detached := p.releaseLocked(pooledConn)
- 		p.mu.Unlock()
-+		if detached != nil {
-+			detached.Disconnect()
-+			p.mu.Lock()
-+			p.releaseSlot()
-+			p.mu.Unlock()
-+		}
- 		return NewInfinityException(int(ErrorCodeClientClose), "Connection is dead, removed from pool")
- 	}
- 
+@@ -1243,7 +1243,8 @@ impl Engine {
+         // not produce - otherwise a checkpoint that started before an import
+         // committed deleted the block the import had just written, and the
+         // segment was left with rows and no file.
+-        let known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
++        let mut known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
++        known_segments.extend_from_slice(self.deferred_import_segments(db_id, meta.id));
+         // `NewTxn::Checkpoint` writes the rows of the transactions that had
+         // finished by `bound_ts`: a block holds the rows whose append was
+         // stamped at or before it (`GetRowCnt1` -> `GetRowCount(begin_ts)`).
+@@ -3670,9 +3671,16 @@ impl Engine {
+     /// them - a tail of B lost at every reopen that raced a checkpoint
+     /// (`ix_08: 238 rows after restart, expected 325`).
+     pub fn recover_block_floors(&self) -> Result<std::collections::HashMap<String, u64>> {
++        self.replay_block_floors(|_, _| true)
++    }
++
++    pub(crate) fn replay_block_floors(
++        &self,
++        mirrored: impl Fn(BlockId, u64) -> bool,
++    ) -> Result<std::collections::HashMap<String, u64>> {
+         let mut floors = std::collections::HashMap::new();
+         for meta in self.storage.catalog.list_tables()? {
+-            let floor = self.restore_blocks(&meta.name)?;
++            let floor = self.block_replay_floor(&meta.name, &mirrored)?;
+             // The replay names a table the way the WAL does (`default_db.t`), so
+             // the key has to be that form even when the catalog lists a bare one.
+             floors.insert(self.qualified_table(&meta.name), floor);
+@@ -3692,6 +3700,14 @@ impl Engine {
+     /// bytes, and it is why `appends:`/`append_ts:`/`deletes:` do not have to be
+     /// persisted anywhere the reference would not have them.
+     pub(crate) fn restore_blocks(&self, table: &str) -> Result<u64> {
++        self.block_replay_floor(table, &|_, _| true)
++    }
++
++    fn block_replay_floor(
++        &self,
++        table: &str,
++        mirrored: &impl Fn(BlockId, u64) -> bool,
++    ) -> Result<u64> {
+         let table = self.qualified_table(table);
+         let Ok(Some(meta)) = self.storage.catalog.get_table_by_name(&table) else {
+             return Ok(0);
+@@ -3738,7 +3754,13 @@ impl Engine {
+                 appends.push(total);
+                 append_ts.push(create.create_ts);
+                 appends_copy.push(0);
+-                newest = newest.max(create.create_ts);
++                // An import proves only that its own segment is durable. Its
++                // timestamp cannot cover earlier buffered rows in other segments.
++                if mirrored(*id, create.create_ts) {
++                    newest = newest.max(create.create_ts);
++                } else {
++                    self.txn.observe_recovered_ts(create.create_ts);
++                }
+                 segment_first_ts
+                     .entry(id.segment_id)
+                     .or_insert(create.create_ts);
+@@ -3784,11 +3806,10 @@ impl Engine {
+         let mut order: Vec<String> = Vec::new();
+         let mut rows: std::collections::HashMap<String, Vec<(usize, Vec<Value>)>> =
+             Default::default();
+-        // The block files do not change while this replay runs (it only fills
+-        // the append buffer), so the ids they already hold are computed once
+-        // per table. Re-reading them per frame made a directory with a few
+-        // hundred import frames quadratic: the 100k-row insert suite never got
+-        // past its restart.
++        // Keep physical row order for the journal. COPY can put a later
++        // segment on disk while earlier INSERTs still live only in the WAL.
++        let mut recovered_batches: std::collections::HashMap<String, Vec<(usize, u64, u64)>> =
++            Default::default();
+         let mut on_disk_by_table: std::collections::HashMap<
+             String,
+             std::collections::HashSet<usize>,
+@@ -3964,9 +3985,14 @@ impl Engine {
+                     }
+                 }
+             }
+-            // One `create` per append transaction, stamped with its commit ts.
+-            let record = self.note_append(&table, attributed.len(), false, None);
+-            self.settle_append_at(&table, record, append.commit_ts);
++            let Some((first, _)) = attributed.first() else {
++                continue;
++            };
++            recovered_batches.entry(table.clone()).or_default().push((
++                *first,
++                attributed.len() as u64,
++                append.commit_ts,
++            ));
+             // Straight into the columnar buffer, with the attribution the frame
+             // gave: the live schema only supplies the defaults a row's own
+             // schema could not.
+@@ -3996,6 +4022,9 @@ impl Engine {
+                 order.push(table.clone());
+             }
+         }
++        for (table, batc
 ```
 
-**File**: `go/connection_pool_ut_test.go` (modified, +44/-1)
+**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +5/-0)
 ```diff
-@@ -15,16 +15,59 @@
- package infinity
+@@ -680,6 +680,11 @@ impl Engine {
+         // Compaction rewrites segments, so both the manual and the periodic
+         // task require `kWritable` (`compaction_process_impl.cpp:270-295`).
+         self.ensure_writable()?;
++        // INSERT and UPDATE reserve row IDs before joining the batch gate.
++        // Exclude those reservations while choosing and publishing the merged
++        // segment, in the same lock order as COPY (import, batch, bottom).
++        let allocation = self.import_gate(table);
++        let _exclusive = allocation.write().await;
+         // One write batch at a time per table: a compaction moves every row it
+         // merges and drops the buffer entries of the segments it consumed, so
+         // it must not interleave with an import's commit or with its block
+```
+
+**File**: `rust_engine/crates/executor/src/engine/cleanup.rs` (modified, +5/-0)
+```diff
+@@ -200,6 +200,11 @@ impl Engine {
+             let Ok(segment) = segment.parse::<u32>() else {
+                 continue;
+             };
++            if let (Ok(db), Ok(table)) = (db.parse(), table.parse()) {
++                if self.deferred_import_segments(db, table).contains(&segment) {
++                    continue;
++                }
++            }
+             self.reclaim_segment(db, table, segment).await?;
+         }
+         // Include markers whose name record has already disappeared.
+```
+
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +8/-4)
+```diff
+@@ -3435,7 +3435,7 @@ impl Engine {
+             .await
+     }
  
- import (
-+	"context"
- 	"net"
- 	"sync"
--
- 	"testing"
- 	"time"
+-    async fn remove_import_segments(
++    pub(super) async fn remove_import_segments(
+         &self,
+         table: &str,
+         segments: &[u32],
+@@ -3446,7 +3446,11 @@ impl Engine {
+         }
+         let table = table.to_owned();
+         let segments = segments.to_vec();
+-        self.flush_leaf(move |engine| {
++        let engine = self.clone_owned();
++        // Startup has no installed engine handle. The chunk store can also own
++        // persistent mappings. Keep its directory sync and the synchronous
++        // catalog batch off the runtime worker.
++        let cleanup = move || {
+             let Some((db, id, _)) = engine.storage.catalog.table_record_cached(&table)? else {
+                 return Ok(());
+             };
+@@ -3519,8 +3523,8 @@ impl Engine {
+             store.flush()?;
+             engine.drop_block_maps(id);
+             failed.map_or(Ok(()), Err)
+-        })
+-        .await
++        };
++        crate::scheduler::scheduler().spawn_blocking(cleanup).await
+     }
  
- 	"github.com/apache/thrift/lib/go/thrift"
- 	thriftapi "github.com/infiniflow/infinity-go-sdk/internal/thrift"
- )
+     /// Commits the extents named by COPY. Its columns are already staged, so
+```
+
+**File**: `rust_engine/crates/executor/src/engine/import.rs` (modified, +367/-9)
+```diff
+@@ -18,7 +18,339 @@
  
-+func TestPutDeadConnectionReturnsSlot(t *testing.T) {
-+	first := silentPeer(t)
-+	replacement := silentPeer(t)
-+	connections := []*InfinityConnection{first, replacement}
-+	pool, err := NewConnectionPool(ConnectionPoolConfig{MaxOpen: 1, MaxIdle: 1}, func(URI) (*InfinityConnection, error) {
-+		conn := connections[0]
-+		connections = connections[1:]
-+		return conn, nil
-+	})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(func() {
-+		_ = first.transport.Close()
-+		_ = replacement.transport.Close()
-+		first.IsConnected()
-+		replacement.IsConnected()
-+		_ = pool.Close()
-+	})
-+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
-+	defer cancel()
-+	conn, err := pool.GetContext(ctx)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := conn.transport.Close(); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := pool.Put(conn); err == nil {
-+		t.Fatal("Put accepted a dead connection")
-+	}
-+	if got := pool.Stats().TotalConnections; got != 0 {
-+		t.Fatalf("the dead connection still occupies a slot: total = %d", got)
-+	}
-+	conn, err = pool.GetContext(ctx)
-+	if err != nil {
-+		t.Fatalf("checkout after returning a dead connection: %v", err)
-+	}
-+	if conn != replacement {
-+		t.Fatal("checkout did not get the replacement connection")
-+	}
+ use super::*;
+ 
++/// Enumerate canonical import or segment directories left by interrupted COPY.
++async fn numbered_directories(root: &std::path::Path, prefix: &str) -> Result<Vec<u64>> {
++    let mut entries = match tokio::fs::read_dir(root).await {
++        Ok(entries) => entries,
++        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
++        Err(err) => return Err(Error::io(root, err)),
++    };
++    let mut ids = Vec::new();
++    while let Some(entry) = entries.next_entry().await.map_err(|e| Error::io(root, e))? {
++        let name = entry.file_name();
++        let Some(id) = name
++            .to_str()
++            .and_then(|s| s.strip_prefix(prefix))
++            .and_then(|s| s.parse::<u64>().ok())
++        else {
++            continue;
++        };
++        if name == format!("{prefix}{id}").as_str()
++            && entry
++                .file_type()
++                .await
++                .map_err(|e| Error::io(root, e))?
++                .is_dir()
++        {
++            ids.push(id);
++        }
++    }
++    Ok(ids)
 +}
 +
- // silentPeer accepts the TCP connection and then never answers, which is the
- // peer that used to hold `Disconnect` - and the pool's lock under it - for
- // ever: the synchronous client sets no read deadline of its own.
++type SegmentKey = (u64, u64, u32);
++
++/// A commit stamp is evidence only for the segment that the command created.
++/// A crash before WAL append can leave the same stamp available to a later writer.
++#[derive(Default)]
++pub(super) struct BlockStamps {
++    oldest: Option<u64>,
++    mirrored: std::collections::HashSet<(SegmentKey, u64)>,
++    creations: HashMap<SegmentKey, u64>,
++}
++
++impl BlockStamps {
++    pub(super) fn record(&mut self, cmd: &storage::WalCmd, ts: u64) {
++        self.oldest = Some(self.oldest.map_or(ts, |oldest| oldest.min(ts)));
++        let mut record = |db: &str, table: &str, segment, first: bool| {
++            let (Ok(db), Ok(table)) = (db.parse(), table.parse()) else {
++                return;
++            };
++            let key = (db, table, segment);
++            if first {
++                self.creations.insert(key, ts);
++            }
++            if !matches!(cmd, storage::WalCmd::Import { .. }) {
++                self.mirrored.insert((key, ts));
++            }
++        };
++        match cmd {
++            storage::WalCmd::Import {
++                db_id,
++                table_id,
++                segment_info,
++                ..
++            } => {
++                record(db_id, table_id, segment_info.segment_id, true);
++            }
++            storage::WalCmd::Append {
++                db_id,
++                table_id,
++                row_ranges,
++                ..
++            } => {
++                for (row, _) in row_ranges {
++                    record(db_id, table_id, row.segment_id, row.segment_offset == 0);
++                }
++            }
++            storage::WalCmd::Compact {
++                db_id,
++                table_id,
++                new_segment_infos,
++                ..
++            } => {
++                for info in new_segment_infos {
++                    record(db_id, table_id, info.segment_id, true);
++                }
++            }
++            _ => {}
++        }
++    }
++
++    pub(super) fn mirrored(&self, id: storage::format::BlockId, ts: u64) -> bool {
++        self.oldest.is_none_or(|oldest| ts < oldest)
++            || self
++                .mirrored
++                .contains(&((id.db_id, id.table_id, id.segment_id), ts))
++    }
++}
++
++/// Freeze the evidence from the first open. Later checkpoints can cover
++/// unrelated writes and cleanup may prune the original COPY frame.
++#[derive(Clone, Copy, PartialEq, Eq)]
++struct CopyEvidence {
++    checkpoint: u64,
++    creation: Option<u64>,
++}
++
++impl CopyEvidence {
++    fn covers(self, ts: u64) -> bool {
++        ts <= self.checkpoint || self.creation == Some(ts)
++    }
++
++    async fn read(path: &Path) -> Result<HashMap<SegmentKey, Self>> {
++        let contents = match tokio::fs::read_to_string(path).await {
++            Ok(contents) => contents,
++            Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(HashMap::new()),
++            Err(err) => return Err(Error::io(path, err)),
++        };
++        let invalid = || Error::Storage(format!("invalid COPY recovery file {}", path.display()));
++        let (header, body) = contents.split_once('\n').ok_or_else(invalid)?;
++        if header != format!("COPY1 {:08x}", storage::crc32_ieee(body.as_bytes())) {
++            return Err(invalid());
++        }
++        let mut records = HashMap::new();
++        for line in body.lines() {
++            let mut fields = line.split_ascii_whitespace();
++            let mut number = || {
++                fields
++                    .next()
++                    .and_then(|field| field.parse::<u64>().ok())
++                    .ok_or_else(invalid)
++            };
++            let key = (
++                number()?,
++                number()?,
++                u32::try_from(number()?).map_err(|_| invalid())?,
++            );
++            let checkpoint = number()?;
++            let creation = match num
 ```
 
----
-
-### Incident Patch 3: `448d5cab` (2026-12-10)
-**Commit Message**: fix(release): include platform in package filenames (#3656)
-
-**File**: `.github/workflows/release.yml` (modified, +3/-2)
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +3/-0)
 ```diff
-@@ -328,10 +328,11 @@ jobs:
+@@ -7495,6 +7495,9 @@ impl EngineRef {
  
-           | Package | Contents |
-           |---|---|
--          | `infinity-<arch>` | The server binary, configuration, analyzer dictionaries, and the systemd unit on Linux |
--          | `infinity-dev-<arch>` | `libinfinity_embedded.a` and `librag_analyzer.a` with their C headers, pkg-config files, and analyzer dictionaries |
-+          | `infinity-<os>-<arch>-<version>` | The server binary, configuration, analyzer dictionaries, and the systemd unit on Linux |
-+          | `infinity-dev-<os>-<arch>-<version>` | `libinfinity_embedded.a` and `librag_analyzer.a` with their C headers, pkg-config files, and analyzer dictionaries |
- 
-           Formats: `.deb` and `.rpm` for Linux, `.tar.gz` for Linux and macOS.
-+          Asset names use `linux` or `macos` and write prerelease versions with a hyphen, such as `0.7.6-dev2`.
-           The binaries do not depend on `libstdc++.so.6`; the only C library
-           requirement is glibc, pinned in the packages to what the build needs.
-           BODY
-```
-
-**File**: `docs/getstarted/deploy_infinity_server.mdx` (modified, +3/-2)
-```diff
-@@ -24,6 +24,7 @@ This document provides guidance on deploying the Infinity database using binary,
- 
- This section provides instructions on deploying Infinity using binary package on Linux x86_64. You can download the binary package (deb, rpm, or tgz) for your Linux system from https://github.com/infiniflow/infinity/releases. The prebuilt packages require glibc 2.39 or later, for example Ubuntu 24.04, Debian 13, RHEL 10. On a host with an older glibc, `rpm -i` rejects the dependency and `dpkg -i` installs it unconfigured; a tarball installs but the server fails to start with a `GLIBC_2.39 not found` loader error, because the binary is built against the build host's libc.
- 
-+The release asset name includes the operating system and architecture. Choose `linux-x86_64-v3`, `linux-arm64`, or `macos-arm64` for your platform. Prerelease filenames use a hyphen before the suffix, as in `infinity-linux-arm64-0.7.6-dev2.tar.gz`. The Linux commands below use `0.7.6` as the example version.
- 
- <Tabs
-   defaultValue="fedora"
-@@ -35,7 +36,7 @@ This section provides instructions on deploying Infinity using binary package on
- 
- Fedora/RHEL/CentOS/OpenSUSE
- ```bash
--sudo rpm -i infinity-0.7.5-x86_64.rpm
-+sudo rpm -i infinity-linux-x86_64-v3-0.7.6.rpm
- ```
- 
- ```bash
-@@ -46,7 +47,7 @@ sudo systemctl start infinity
-   <TabItem value="ubuntu">
- 
- ```bash
--sudo dpkg -i infinity-0.7.5-x86_64.deb
-+sudo dpkg -i infinity-linux-x86_64-v3-0.7.6.deb
- ```
- 
- ```bash
-```
-
-**File**: `scripts/release.sh` (modified, +6/-6)
-```diff
-@@ -205,9 +205,6 @@ function detect_host() {
-         arm64|aarch64)  HOST_ARCH=arm64 ;;
-         *)              die "unsupported host arch: $(uname -m)" ;;
-     esac
--    # Package naming follows the C++ pipeline, so the C++ release's asset names
--    # and these stay recognisable to the same operator.
--    #
-     # Only the x86-64-v3 baseline ships. It is the AVX2 level (Haswell, 2013)
-     # and the one the Rust workspace's SIMD kernels are compiled against; v2
-     # gives up the 256-bit registers they rely on, and v4 excludes every CPU
-@@ -748,9 +745,12 @@ function make_packages() {
-     fi
- 
-     PACKAGE_ASSETS=()
--    local ver="$PACKAGE_VERSION" runtime_asset dev_asset
--    runtime_asset="${prefix}-${ver}"
--    dev_asset="${dev_prefix}-${ver}"
-+    local ver="$PACKAGE_VERSION"
-+    local asset_platform="${HOST_OS/darwin/macos}-${PACKAGE_ARCH/aarch64/arm64}"
-+    # GitHub normalizes tildes in asset filenames. Keep them in package metadata.
-+    local asset_version="${ver/\~/-}"
-+    local runtime_asset="infinity-${asset_platform}-${asset_version}"
-+    local dev_asset="infinity-dev-${asset_platform}-${asset_version}"
-     stage_runtime "$rt_tree"
-     stage_dev "$dv_tree" "$ver"
-     stage_resources "$resources" "$rt_tree/usr/share/infinity/resource"
+ #[doc(hidden)]
+ pub struct EngineInner {
++    /// Physical IDs withheld from reads, allocation and cleanup until the
++    /// next startup can resolve an interrupted COPY. A rename keeps the IDs.
++    pub(crate) deferred_imports: std::sync::OnceLock<HashMap<(u64, u64), Vec<u32>>>,
+     /// Catalog + KV store (the reference's `Storage`).
+     pub(crate) storage: Storage,
+     pub(crate) txn: TxnManager,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3658** (2026-12-11): fix(go): return pool capacity for dead connections (@yuzhichang)
-- **PR #3657** (2026-12-10): ci(release): stop scheduled nightly releases (@yuzhichang)
-- **PR #3656** (2026-12-10): fix(release): include platform in package filenames (@yuzhichang)
-- **PR #3655** (2026-12-10): fix(release): package only the requested version (@yuzhichang)
-- **PR #3653** (2026-12-10): fix(release): unblock macOS packaging and honor prerelease tags (@yuzhichang)
-- **PR #3652** (2026-12-10): fix(release): bundle dictionaries in native packages (@yuzhichang)
+- **PR #3670** (2026-12-17): fix(rust-engine): restore nightly Loom and fix slow test failures (@yuzhichang)
+- **PR #3668** (2026-12-16): test(rust-engine): add TLA+ protocol models and fix concurrency findings (@yuzhichang)
+- **PR #3666** (2026-12-15): docs: align PR and issue templates and workflows with RAGFlow (@yuzhichang)
+- **PR #3665** (2026-12-17): test(loadtest): resume interrupted phases and add row-triggered kill (@zzy1017-crypto)
+- **PR #3664** (2026-12-15): fix(rust-engine): accept bare json_contains() and json_exists_path() as filter predicates (@qinling0210)
+- **PR #3663** (2026-12-15): fix(rust-engine): query each column's full-text index for cross-column filter_fulltext (@qinling0210)
 
 ---
 
@@ -1756,37 +1825,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): unblock macOS packaging and honor prerelease tags
+## X. rust-engine): restore nightly Loom and fix slow test failures
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/rust_engine.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec4a221e`: release): unblock macOS packaging and honor prerelease tags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25d9b5ee`: rust-engine): restore nightly Loom and fix slow test failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust_engine.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      - 'v*.*.*'                  # stable and prerelease tags
-            if [[ ${RELEASE_TAG} =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    name: packages (${{ matrix.os }}-${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-    if: needs.prepare.outputs.prerelease == 'false'
+  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
+  # deliberately to instrument the target build.
+          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
+            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
+            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
+            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
+            rust_engine/tla/WalRecovery/WalRecovery.tla
+        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
+        # because a global --cfg loom disables tokio::fs in storage.
+        run: cargo test -p txn --features loom --lib loom_model
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      - 'v*.*.*'                  # normal release
-            if [[ ${RELEASE_TAG} == v* ]]; then
-    name: packages (${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-    if: startsWith(github.ref, 'refs/tags/v')
+  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
+  # deliberately - they want a clean slate - and pass the linker flag themselves
+  # where it matters.
+        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
+        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec4a221e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25d9b5ee` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -20013,3 +20013,6 @@
 | `CYCLE-20261218-KFPU` | `2026-12-18T10:02:22.482Z` | `black-forest-labs/flung-8b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md` | Yes (`41b2cae4...`) |
 | `CYCLE-20261218-KKI4` | `2026-12-18T10:02:28.684Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14776` | Yes (`54cd1efe...`) |
 | `CYCLE-20261218-KQ4Y` | `2026-12-18T10:02:35.986Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14777` | Yes (`adaee972...`) |
+| `CYCLE-20261218-4YBY` | `2026-12-18T10:18:19.726Z` | `strata-engine/Qwen4-35B-A3B-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md` | Yes (`c27215fa...`) |
+| `CYCLE-20261218-51G1` | `2026-12-18T10:18:23.761Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14778` | Yes (`8186ce89...`) |
+| `CYCLE-20261218-56HG` | `2026-12-18T10:18:30.292Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14780` | Yes (`bebd683c...`) |

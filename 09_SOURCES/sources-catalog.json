@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "518f4965",
+    "sourceVersion": "25d9b5ee",
     "license": "Apache-2.0",
-    "contentHash": "00762de74f8e74d30690152c4896616ebb95acb41d480d9c9f165dac8c92cb74",
-    "lastHarvestedAt": "2026-12-17T04:08:41.699Z",
+    "contentHash": "bebd683c40382cdc30bcad46bbfbc3c5d0ec8493350e81f2a185fc996419f559",
+    "lastHarvestedAt": "2026-12-18T10:18:30.299Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -8503,10 +8503,10 @@
     "repository": "rainbow-me/rainbow",
     "platform": "github",
     "sourceUrl": "https://github.com/rainbow-me/rainbow",
-    "sourceVersion": "b0b81dfe",
+    "sourceVersion": "66a1736d",
     "license": "GPL-3.0",
-    "contentHash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
-    "lastHarvestedAt": "2026-12-13T03:29:18.227Z",
+    "contentHash": "8186ce8983e8d46605b940986b4ed5e911c77f7bb370375974656d0cf4cefa88",
+    "lastHarvestedAt": "2026-12-18T10:18:23.768Z",
     "learningId": "learn-github-rainbow-me-rainbow"
   },
   "zoontek-react-native-permissions": {
@@ -14245,8 +14245,8 @@
     "sourceUrl": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
     "sourceVersion": "hf-strata-engine-qwen4-35b-a3b-strata",
     "license": "Open-Source",
-    "contentHash": "8e49316372bf6da091e83ec93df2488280a336b550d5aca2861443ffaf7e4032",
-    "lastHarvestedAt": "2026-12-10T05:52:22.742Z",
+    "contentHash": "c27215fa76fa8f91455034c12d3a372ed9115d376190049a54e0ae97239c8206",
+    "lastHarvestedAt": "2026-12-18T10:18:19.733Z",
     "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata"
   },
   "hf-obliteratus-qwen4-35b-a3b-obliterated": {

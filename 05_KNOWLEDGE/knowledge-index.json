@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T10:02:44.686Z",
+  "last_updated": "2026-12-18T10:18:41.321Z",
   "total_verified_learnings": 9354,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37762,
+  "total_items": 37768,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221913,8 +221913,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "518f4965",
-      "content_hash": "00762de74f8e74d30690152c4896616ebb95acb41d480d9c9f165dac8c92cb74",
+      "source_version": "25d9b5ee",
+      "content_hash": "bebd683c40382cdc30bcad46bbfbc3c5d0ec8493350e81f2a185fc996419f559",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -222052,6 +222052,11 @@
           "number": 14535,
           "title": "test(rust-engine): add TLA+ protocol models and fix concurrency findings",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14780,
+          "title": "restore nightly Loom and fix slow test failures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222059,7 +222064,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T04:08:41.329Z",
+      "verified_at": "2026-12-18T10:18:29.778Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222101,10 +222106,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "518f4965",
-      "content_hash": "a478a698ab1beeb90061e34183f5dd15e8d29e5317307d47387158a6112db6a2",
+      "source_version": "25d9b5ee",
+      "content_hash": "2d53bdcd3cdab3b06954295a2476c9565c0aca5e36a7a64cd8117e137a2a08b7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T04:08:42.369Z"
+      "persisted_at": "2026-12-18T10:18:31.251Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity",
@@ -222113,10 +222118,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "518f4965",
-      "content_hash": "1f847e3d1ddad722842598ca0d29db8d78726e0534a7a9a2dc82b3f83a63be54",
+      "source_version": "25d9b5ee",
+      "content_hash": "43058432cb6487a6d5ca8ed4ef6f8ff1acf660d2cc5162f47d83600d51fb2f2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:08:42.709Z"
+      "persisted_at": "2026-12-18T10:18:31.772Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -222359,9 +222364,9 @@
       "title": "Architecture Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "e239d12b261207fb18ac7c6a4ec575ad7174614debac9c120ac5a5813eb68446",
+      "content_hash": "0d459cad0763c8f8c06c68577dd96689683c775c7f538d0ba30ea5edc6840f18",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:25:57.294Z"
+      "persisted_at": "2026-12-18T10:18:40.870Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity-learnings",
@@ -222371,9 +222376,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "c18d8acf1ed6778440bf77939f2a47d0bc1a40b8550bd9182b989bce54543dff",
+      "content_hash": "2d0f02ab740bf7a64eef22f13f9a7ff7830d20995f1a5a1e8660f0968a460828",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:54:24.590Z"
+      "persisted_at": "2026-12-18T10:18:41.321Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -270003,8 +270008,8 @@
       "slug": "rainbow-me-rainbow",
       "platform": "github",
       "source_url": "https://github.com/rainbow-me/rainbow",
-      "source_version": "b0b81dfe",
-      "content_hash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
+      "source_version": "66a1736d",
+      "content_hash": "8186ce8983e8d46605b940986b4ed5e911c77f7bb370375974656d0cf4cefa88",
       "dossier_path": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "promoted_rules": [
@@ -270047,6 +270052,11 @@
           "number": 13786,
           "title": "link perp markets and spot tokens (Underlying Asset, Perp info, Spot Tra",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14778,
+          "title": "let wallets with a perps balance open positions without onchain funds (A",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270054,7 +270064,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T03:29:17.859Z",
+      "verified_at": "2026-12-18T10:18:23.276Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270096,10 +270106,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "repository": "rainbow-me/rainbow",
-      "source_version": "b0b81dfe",
-      "content_hash": "33e30bbe60cd8c2ea0d589cfc4b07817c5a5b96346a4735f223be8183e3a6989",
+      "source_version": "66a1736d",
+      "content_hash": "f30d78149838271b6a98567a90c430ffdfa2e0ad789ba80a8ca76b835d33a0eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T03:29:19.009Z"
+      "persisted_at": "2026-12-18T10:18:24.847Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow",
@@ -270108,10 +270118,10 @@
       "relative_path": "08_VERIFICATION/rainbow-me-rainbow-verification-protocol-empirical-defect-shield-for-rainbow-me-.md",
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me/rainbow",
       "repository": "rainbow-me/rainbow",
-      "source_version": "b0b81dfe",
-      "content_hash": "1fb46e60ac4f329aff020944245c0e11b2553bbca070e937fbe75af22d5399ef",
+      "source_version": "66a1736d",
+      "content_hash": "2d1296635ba3ab72f5be2fb553fc7d6cfe7e180335173afac7e1caba385d1ec7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:29:19.338Z"
+      "persisted_at": "2026-12-18T10:18:25.327Z"
     },
     "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store": {
       "item_id": "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store",
@@ -270133,9 +270143,9 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbbccea53932a7864fdc8c8a9575af77ef01ffa6d5844b040be4b2cee21edd84",
+      "content_hash": "e4ca5224af4d8098311e659c983d99bd28846aecffe6b2e95f7fa911ba253afe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T03:30:03.090Z"
+      "persisted_at": "2026-12-18T10:18:38.676Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings",
@@ -270145,9 +270155,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me-rainbow-learnings",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "04f7ce980e12c5d32a339e258cd2462b583fefcaee47c3532b9e3e986069ee82",
+      "content_hash": "d5d9ba1a7f4302401a4b79777d35639c056e46354067d3b4d3b08b66d118c025",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T03:30:03.557Z"
+      "persisted_at": "2026-12-18T10:18:39.116Z"
     },
     "rule-8678": {
       "learning_id": "rule-8678",
@@ -441236,7 +441246,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
       "source_version": "hf-strata-engine-qwen4-35b-a3b-strata",
-      "content_hash": "8e49316372bf6da091e83ec93df2488280a336b550d5aca2861443ffaf7e4032",
+      "content_hash": "c27215fa76fa8f91455034c12d3a372ed9115d376190049a54e0ae97239c8206",
       "dossier_path": "07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md",
       "promoted_rules": [],
@@ -441245,7 +441255,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:52:22.395Z",
+      "verified_at": "2026-12-18T10:18:19.100Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -441262,9 +441272,9 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Qwen4-35B-A3B-Strata Core Invariants",
       "repository": "strata-engine/Qwen4-35B-A3B-Strata",
       "source_version": "hf-strata-engine-qwen4-35b-a3b-strata",
-      "content_hash": "3e2006222aa682f2e1a9b203260045bb7c2e7ee88efc990dca40e46219f13f51",
+      "content_hash": "386d4a39c872a3ea04fd187c7c8905c08e840fe20f50ef70cf1d8b03720e804a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T05:52:23.060Z"
+      "persisted_at": "2026-12-18T10:18:20.227Z"
     },
     "rule-12447": {
       "learning_id": "rule-12447",
@@ -441300,9 +441310,9 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-qwen4-35b-a3b-strata-learnings Core Invariants",
       "repository": "hf-strata-engine-qwen4-35b-a3b-strata-learnings",
       "source_version": "HEAD",
-      "content_hash": "4cf21358547350f12838273d235b56876f7d26186a8c9c3294eb28737b7214b6",
+      "content_hash": "bcdefe27a06eb4b96d2cb48a99e7f7ddda8338dbecd4728bc95f21bfd0ecc2ea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T05:53:18.829Z"
+      "persisted_at": "2026-12-18T10:18:35.545Z"
     },
     "rule-12448": {
       "learning_id": "rule-12448",
@@ -529542,6 +529552,82 @@
       "content_hash": "b584890021205f675c66d691dd322a07517172d8e7a062552b2062add7d34ebf",
       "domain_letter": "M",
       "persisted_at": "2026-12-18T10:02:41.869Z"
+    },
+    "rule-14778": {
+      "learning_id": "rule-14778",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14778,
+      "title": "let wallets with a perps balance open positions without onchain funds (A",
+      "source_url": "https://github.com/rainbow-me/rainbow",
+      "source_version": "66a1736d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:18:23.276Z"
+    },
+    "candidate_directive-let-wallets-with-a-perps-balance-open-positions-without-onchain-funds-a": {
+      "item_id": "candidate_directive-let-wallets-with-a-perps-balance-open-positions-without-onchain-funds-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-51VD-let-wallets-with-a-perps-balance-open-positions-without-onchain-funds-a.md",
+      "title": "let wallets with a perps balance open positions without onchain funds (A",
+      "repository": "rainbow-me/rainbow",
+      "source_version": "66a1736d",
+      "content_hash": "c13c198f92c9024fb37b18088825c2ec7f02e60a848fcc23de710fabb930ced6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T10:18:24.315Z"
+    },
+    "rule-14780": {
+      "learning_id": "rule-14780",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14780,
+      "title": "restore nightly Loom and fix slow test failures",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "25d9b5ee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:18:29.778Z"
+    },
+    "candidate_directive-restore-nightly-loom-and-fix-slow-test-failures": {
+      "item_id": "candidate_directive-restore-nightly-loom-and-fix-slow-test-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-56UD-restore-nightly-loom-and-fix-slow-test-failures.md",
+      "title": "restore nightly Loom and fix slow test failures",
+      "repository": "infiniflow/infinity",
+      "source_version": "25d9b5ee",
+      "content_hash": "fd4ce79a19d538055488fb921bcc89bef988476d0e98531ec2a2ab12a55ba8a7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T10:18:30.759Z"
+    },
+    "candidate_directive-perps-let-wallets-with-a-perps-balance-open-positions-without-onchain-funds-a": {
+      "item_id": "candidate_directive-perps-let-wallets-with-a-perps-balance-open-positions-without-onchain-funds-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5CKN-perps-let-wallets-with-a-perps-balance-open-positions-without-onchain-funds-a.md",
+      "title": "perps): let wallets with a perps balance open positions without onchain funds (A",
+      "repository": "rainbow-me-rainbow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9cb9483cab9d7d26af8af96517d359051b88d6777267101088fe1049de2d73e9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T10:18:38.183Z"
+    },
+    "candidate_directive-rust-engine-restore-nightly-loom-and-fix-slow-test-failures": {
+      "item_id": "candidate_directive-rust-engine-restore-nightly-loom-and-fix-slow-test-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5E8I-rust-engine-restore-nightly-loom-and-fix-slow-test-failures.md",
+      "title": "rust-engine): restore nightly Loom and fix slow test failures",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e37c585bc7e43bd3db6b77b4c7ff019f906deead54adf7071a58c2e7fa500295",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T10:18:40.356Z"
     }
   },
   "ai-builder-brain": {

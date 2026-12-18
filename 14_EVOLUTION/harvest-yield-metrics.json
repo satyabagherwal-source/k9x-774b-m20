@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T10:02:35.998Z",
-  "total_cycles_completed": 18821,
-  "total_learnings_persisted": 18821,
-  "total_rules_promoted": 15989,
+  "last_updated": "2026-12-18T10:18:30.308Z",
+  "total_cycles_completed": 18824,
+  "total_learnings_persisted": 18824,
+  "total_rules_promoted": 15991,
   "history": [
-    {
-      "timestamp": "2026-12-17T18:30:18.197Z",
-      "repository": "trinodb/trino",
-      "learningId": "learn-github-trinodb-trino",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T18:42:33.369Z",
-      "repository": "unsloth/Inkling-2-Mini-GGUF",
-      "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T18:42:36.018Z",
-      "repository": "vercel-labs/agent-desktop",
-      "learningId": "learn-github-vercel-labs-agent-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T18:42:41.195Z",
       "repository": "msasikanth/twine",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T10:02:35.998Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T10:18:19.742Z",
+      "repository": "strata-engine/Qwen4-35B-A3B-Strata",
+      "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T10:18:23.777Z",
+      "repository": "rainbow-me/rainbow",
+      "learningId": "learn-github-rainbow-me-rainbow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T10:18:30.308Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -3,7 +3,7 @@
 > **Source Version**: `hf-strata-en`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T05:52:21.960Z  
+> **Timestamp**: 2026-12-18T10:18:18.493Z  
 > **Learning ID**: `learn-huggingface-strata-engine-qwen4-35b-a3b-strata`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T05:52:21.840Z  
+> **Harvest Timestamp**: 2026-12-18T10:18:14.166Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1178393 downloads | 769 likes
+- **Stars / Engagement**: 2238992 downloads | 1254 likes
 
 ---
 

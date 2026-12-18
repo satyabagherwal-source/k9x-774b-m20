@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
   "source_version": "hf-strata-engine-qwen4-35b-a3b-strata",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T05:52:23.059Z",
+  "timestamp": "2026-12-18T10:18:20.226Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) (Revision: `hf-strata-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T05:52:23.059Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T10:18:20.226Z`  
 > **Learning ID**: `learn-huggingface-strata-engine-qwen4-35b-a3b-strata`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T05:52:21.840Z  
+> **Harvest Timestamp**: 2026-12-18T10:18:14.166Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1178393 downloads | 769 likes
+- **Stars / Engagement**: 2238992 downloads | 1254 likes
 
 ---
 

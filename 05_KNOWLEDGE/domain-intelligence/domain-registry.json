@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T10:02:44.391Z",
+  "last_updated": "2026-12-18T10:18:40.870Z",
   "total_records": 4371,
   "domains": {
     "A": {
@@ -13657,8 +13657,8 @@
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "a478a698ab1beeb90061e34183f5dd15e8d29e5317307d47387158a6112db6a2",
-      "created_at": "2026-12-17T04:08:42.369Z"
+      "content_hash": "2d53bdcd3cdab3b06954295a2476c9565c0aca5e36a7a64cd8117e137a2a08b7",
+      "created_at": "2026-12-18T10:18:31.251Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian",
@@ -13675,8 +13675,8 @@
       "title": "Architecture Intelligence: infiniflow-infinity-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-learnings-architecture-intelligence-infiniflow-infinity-lear.md",
       "repository": "infiniflow-infinity-learnings",
-      "content_hash": "e239d12b261207fb18ac7c6a4ec575ad7174614debac9c120ac5a5813eb68446",
-      "created_at": "2026-12-11T03:25:57.294Z"
+      "content_hash": "0d459cad0763c8f8c06c68577dd96689683c775c7f538d0ba30ea5edc6840f18",
+      "created_at": "2026-12-18T10:18:40.870Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-learnings-cor": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-learnings-cor",
@@ -25275,8 +25275,8 @@
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "repository": "rainbow-me/rainbow",
-      "content_hash": "33e30bbe60cd8c2ea0d589cfc4b07817c5a5b96346a4735f223be8183e3a6989",
-      "created_at": "2026-12-13T03:29:19.009Z"
+      "content_hash": "f30d78149838271b6a98567a90c430ffdfa2e0ad789ba80a8ca76b835d33a0eb",
+      "created_at": "2026-12-18T10:18:24.847Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants",
@@ -25284,8 +25284,8 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-learnings-architecture-intelligence-rainbow-me-rainbow-learni.md",
       "repository": "rainbow-me-rainbow-learnings",
-      "content_hash": "fbbccea53932a7864fdc8c8a9575af77ef01ffa6d5844b040be4b2cee21edd84",
-      "created_at": "2026-12-13T03:30:03.090Z"
+      "content_hash": "e4ca5224af4d8098311e659c983d99bd28846aecffe6b2e95f7fa911ba253afe",
+      "created_at": "2026-12-18T10:18:38.676Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants",
@@ -60329,8 +60329,8 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Qwen4-35B-A3B-Strata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-qwen4-35b-a3b-strata-research-knowledge-intelligence-strata-eng.md",
       "repository": "strata-engine/Qwen4-35B-A3B-Strata",
-      "content_hash": "3e2006222aa682f2e1a9b203260045bb7c2e7ee88efc990dca40e46219f13f51",
-      "created_at": "2026-12-10T05:52:23.060Z"
+      "content_hash": "386d4a39c872a3ea04fd187c7c8905c08e840fe20f50ef70cf1d8b03720e804a",
+      "created_at": "2026-12-18T10:18:20.227Z"
     },
     "DOM-D-1463628E": {
       "record_id": "DOM-D-1463628E",
@@ -60380,8 +60380,8 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-qwen4-35b-a3b-strata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-qwen4-35b-a3b-strata-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-strata-engine-qwen4-35b-a3b-strata-learnings",
-      "content_hash": "4cf21358547350f12838273d235b56876f7d26186a8c9c3294eb28737b7214b6",
-      "created_at": "2026-12-10T05:53:18.829Z"
+      "content_hash": "bcdefe27a06eb4b96d2cb48a99e7f7ddda8338dbecd4728bc95f21bfd0ecc2ea",
+      "created_at": "2026-12-18T10:18:35.545Z"
     },
     "domain_intelligence-research-knowledge-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-invar",

@@ -20046,3 +20046,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flung-8b` | `https://huggingface.co/black-forest-labs/flung-8b` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-18T10:02:22.489Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `d5b54503` | Multi-dimensional audit evidence | 2026-12-18T10:02:28.690Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0aa53912` | Multi-dimensional audit evidence | 2026-12-18T10:02:35.992Z |
+| `learn-huggingface-strata-engine-qwen4-35b-a3b-strata` | `https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2026-12-18T10:18:19.733Z |
+| `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `66a1736d` | Multi-dimensional audit evidence | 2026-12-18T10:18:23.768Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `25d9b5ee` | Multi-dimensional audit evidence | 2026-12-18T10:18:30.299Z |

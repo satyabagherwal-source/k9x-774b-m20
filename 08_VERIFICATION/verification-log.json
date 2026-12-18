@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-YU2L",
-    "timestamp": "2026-12-16T17:10:08.061Z",
-    "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-    "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-    "contentHash": "d8b4efd9927cf09a8ce22b6ec86f48f4b1bc207be28be5f6435fee25027ac40d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-Z3N0",
-    "timestamp": "2026-12-16T17:10:20.460Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "889c74076077ef046733f200082e78d9ed3f8dcbfe097ed72adceaae51e6202c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-Z7S0",
-    "timestamp": "2026-12-16T17:10:25.824Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "483ee9f2b3f09cf2c9c386de848ceaa781d7d4ac112bef25588a764132d96a92",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-Z831",
     "timestamp": "2026-12-16T17:10:26.221Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "adaee9725dcecc2711c163745f26bf697129052677667394a33451c69498e500",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-4YBY",
+    "timestamp": "2026-12-18T10:18:19.726Z",
+    "repository": "strata-engine/Qwen4-35B-A3B-Strata",
+    "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
+    "contentHash": "c27215fa76fa8f91455034c12d3a372ed9115d376190049a54e0ae97239c8206",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-51G1",
+    "timestamp": "2026-12-18T10:18:23.761Z",
+    "repository": "rainbow-me/rainbow",
+    "learningId": "learn-github-rainbow-me-rainbow",
+    "contentHash": "8186ce8983e8d46605b940986b4ed5e911c77f7bb370375974656d0cf4cefa88",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-56HG",
+    "timestamp": "2026-12-18T10:18:30.292Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "bebd683c40382cdc30bcad46bbfbc3c5d0ec8493350e81f2a185fc996419f559",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

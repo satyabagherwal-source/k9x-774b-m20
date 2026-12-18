@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T10:02:44.942Z",
+  "last_updated": "2026-12-18T10:18:41.702Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T09:10:39.723Z",
@@ -1168,7 +1168,7 @@
       "staged_for_review": 1
     },
     "rainbow-me-rainbow-learnings.md": {
-      "processed_at": "2026-12-13T03:30:02.097Z",
+      "processed_at": "2026-12-18T10:18:36.068Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2228,7 +2228,7 @@
       "staged_for_review": 0
     },
     "infiniflow-infinity-learnings.md": {
-      "processed_at": "2026-12-15T22:54:23.416Z",
+      "processed_at": "2026-12-18T10:18:39.621Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4443,7 +4443,7 @@
       "staged_for_review": 1
     },
     "hf-strata-engine-qwen4-35b-a3b-strata-learnings.md": {
-      "processed_at": "2026-12-10T05:53:18.427Z",
+      "processed_at": "2026-12-18T10:18:34.992Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5043,7 +5043,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11835,
+  "total_dossiers_evaluated": 11838,
   "total_canonical_promoted": 1059,
-  "total_staged_for_review": 8761
+  "total_staged_for_review": 8763
 }

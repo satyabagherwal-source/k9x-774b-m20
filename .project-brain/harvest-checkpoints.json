@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T10:02:36.002Z",
+  "last_updated": "2026-12-18T10:18:30.313Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7563,17 +7563,17 @@
     "crossplane/crossplane": {
       "repository": "crossplane/crossplane",
       "pipeline_mode": "CLOUD_HARVEST",
-      "stage": "VERIFIED",
-      "status": "VERIFIED_LEARNING",
+      "stage": "PROMOTED",
+      "status": "FAILED_PERSISTENCE",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "156e4d3869fc604c626edd3515f64754006bd0bae73c8526d0e642ff47a37734",
-      "verified_at": "2026-12-17T06:31:28.164Z",
+      "content_hash": "130cf34447149bdfdf759a47366094ca1cbcb75d71565d47a52de99f3963259a",
+      "verified_at": null,
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
-      "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:31:28.164Z"
+      "knowledge_index_updated": false,
+      "last_updated": "2026-12-18T10:18:26.048Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "00762de74f8e74d30690152c4896616ebb95acb41d480d9c9f165dac8c92cb74",
-      "verified_at": "2026-12-17T04:08:41.708Z",
+      "content_hash": "bebd683c40382cdc30bcad46bbfbc3c5d0ec8493350e81f2a185fc996419f559",
+      "verified_at": "2026-12-18T10:18:30.312Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:08:41.708Z"
+      "last_updated": "2026-12-18T10:18:30.312Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -12801,14 +12801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rainbow-me-rainbow",
-      "content_hash": "e0f0abfa3e1f0cceb1ab8b8427c21736c79893ad6afb3d4e376e62bc88636d97",
-      "verified_at": "2026-12-13T03:29:18.238Z",
+      "content_hash": "8186ce8983e8d46605b940986b4ed5e911c77f7bb370375974656d0cf4cefa88",
+      "verified_at": "2026-12-18T10:18:23.781Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T03:29:18.238Z"
+      "last_updated": "2026-12-18T10:18:23.781Z"
     },
     "zoontek/react-native-permissions": {
       "repository": "zoontek/react-native-permissions",
@@ -21546,14 +21546,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
-      "content_hash": "8e49316372bf6da091e83ec93df2488280a336b550d5aca2861443ffaf7e4032",
-      "verified_at": "2026-12-10T05:52:22.751Z",
+      "content_hash": "c27215fa76fa8f91455034c12d3a372ed9115d376190049a54e0ae97239c8206",
+      "verified_at": "2026-12-18T10:18:19.755Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T05:52:22.751Z"
+      "last_updated": "2026-12-18T10:18:19.755Z"
     },
     "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED": {
       "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",

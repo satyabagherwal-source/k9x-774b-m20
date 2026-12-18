@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `518f4965`  
+> **Source Version**: `25d9b5ee`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T04:08:40.007Z  
+> **Timestamp**: 2026-12-18T10:18:28.110Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T04:08:40.001Z  
+> **Harvest Timestamp**: 2026-12-18T10:18:28.104Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1381,417 +1381,403 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `518f4965` (2026-12-16)
-**Commit Message**: test(rust-engine): add TLA+ protocol models and fix concurrency findings (#3668)
+### Incident Patch 1: `25d9b5ee` (2026-12-17)
+**Commit Message**: fix(rust-engine): restore nightly Loom and fix slow test failures (#3670)
 
-**File**: `.github/workflows/rust_engine.yml` (modified, +139/-0)
+**File**: `.github/workflows/rust_engine.yml` (modified, +10/-5)
 ```diff
-@@ -263,6 +263,144 @@ jobs:
-           manifest-path: rust_engine/Cargo.toml
-           command: check --allow advisories
- 
-+  tla:
-+    # Bounded TLA+ protocol models. Direct TLC invocations; no repository
-+    # wrapper scripts. Outputs stay in .scratch/tla/<spec>/.
-+    name: tla
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 15
-+    steps:
-+      - uses: actions/checkout@v6
-+      - uses: actions/setup-java@v4
-+        with:
-+          distribution: temurin
-+          java-version: '21'
-+      - name: Prepare TLA+ directories
-+        run: |
-+          mkdir -p .scratch/tlaplus .scratch/tla/tmp .scratch/tla/TxnCommit \
-+            .scratch/tla/CheckpointSchema .scratch/tla/WalRecovery \
-+            .scratch/tla/MvccConflict .scratch/tla/RowAllocator \
-+            .scratch/tla/MemIndexLifecycle
-+      - name: Cache tla2tools.jar
-+        uses: actions/cache@v4
-+        with:
-+          path: .scratch/tlaplus/tla2tools.jar
-+          key: ${{ runner.os }}-tla2tools-v1.8.0-b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7
-+      - name: Install tla2tools.jar
-+        timeout-minutes: 3
-+        run: |
-+          set -euo pipefail
-+          jar=.scratch/tlaplus/tla2tools.jar
-+          if [ ! -f "$jar" ]; then
-+            curl -fsSL --retry 3 -o "$jar" \
-+              https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
-+          fi
-+          echo "b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7  $jar" | sha256sum -c -
-+          sudo mkdir -p /opt/tlaplus
-+          sudo cp "$jar" /opt/tlaplus/tla2tools.jar
-+          sudo chmod 644 /opt/tlaplus/tla2tools.jar
-+      - name: TxnCommit
-+        timeout-minutes: 5
-+        run: |
-+          set -euo pipefail
-+          java -Djava.io.tmpdir="$PWD/.scratch/tla/tmp" -XX:+UseParallelGC -cp /opt/tlaplus/tla2tools.jar tlc2.TLC \
-+            -cleanup -teSpecOutDir .scratch/tla/TxnCommit \
-+            -config rust_engine/tla/TxnCommit/TxnCommit.cfg \
-+            -metadir .scratch/tla/TxnCommit/state -workers 4 \
-+            rust_engine/tla/TxnCommit/TxnCommit.tla 2>&1 | tee .scratch/tla/TxnCommit/tlc.log
-+          grep -q ", 0 states left on queue\." .scratch/tla/TxnCommit/tlc.log
-+          grep -q "The depth of the complete state graph search is" .scratch/tla/TxnCommit/tlc.log
-+      - name: CheckpointSchema
-+        timeout-minutes: 5
-+        run: |
-+          set -euo pipefail
-+          java -Djava.io.tmpdir="$PWD/.scratch/tla/tmp" -XX:+UseParallelGC -cp /opt/tlaplus/tla2tools.jar tlc2.TLC \
-+            -cleanup -teSpecOutDir .scratch/tla/CheckpointSchema \
-+            -config rust_engine/tla/CheckpointSchema/CheckpointSchema.cfg \
-+            -metadir .scratch/tla/CheckpointSchema/state -workers 4 \
-+            rust_engine/tla/CheckpointSchema/CheckpointSchema.tla 2>&1 | tee .scratch/tla/CheckpointSchema/tlc.log
-+          grep -q ", 0 states left on queue\." .scratch/tla/CheckpointSchema/tlc.log
-+          grep -q "The depth of the complete state graph search is" .scratch/tla/CheckpointSchema/tlc.log
-+      - name: WalRecovery
-+        timeout-minutes: 5
-+        run: |
-+          set -euo pipefail
-+          run_tlc() {
-+            local log="$1"
-+            shift
-+            java -Djava.io.tmpdir="$PWD/.scratch/tla/tmp" -XX:+UseParallelGC -cp /opt/tlaplus/tla2tools.jar tlc2.TLC "$@" 2>&1 | tee "$log"
-+            grep -q ", 0 states left on queue\." "$log"
-+            grep -q "The depth of the complete state graph search is" "$log"
-+          }
-+          run_tlc .scratch/tla/WalRecovery/tlc-main.log \
+@@ -51,9 +51,8 @@ env:
+   # These are the *target-scoped* variables, not `RUSTFLAGS`: cargo appends them
+   # to the section's list, so the `link-arg=-fuse-ld=mold` in `config.toml`
+   # survives and the later `-C target-cpu=` wins. `RUSTFLAGS` would replace the
+-  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
+-  # deliberately - they want a clean slate - and pass the linker flag themselves
+-  # where it matters.
++  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
++  # deliberately to instrument the target build.
+   #
+   # AVX2 baseline (Haswell, 2013). The binary carries no AVX-512: `crc32fast`
+   # was the only source of it, and it is patched to a slicing-by-8 stand-in
+@@ -337,6 +336,11 @@ jobs:
+             -config rust_engine/tla/WalRecovery/WalRecovery.cfg \
+             -metadir .scratch/tla/WalRecovery/state -workers 4 \
+             rust_engine/tla/WalRecovery/WalRecovery.tla
++          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
 +            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-+            -config rust_engine/tla/WalRecovery/WalRecovery.cfg \
-+            -metadir .scratch/tla/WalRecovery/state -workers 4 \
++            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
++            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
 +            rust_engine/tla/WalRecovery/WalRecovery.tla
-+          run_tlc .scratch/tla/WalRecovery/tlc-nonpackable.log \
-+            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-+            -config rust_engine/tla/WalRecovery/WalRecoveryNonPackable.cfg \
-+            -metadir .scratch/tla/WalRecovery/state-nonpackable -workers 4 \
-+            rust_engine/tla/WalRecovery/WalRecovery.tla
-+          run_tlc .scratch/tla/WalRecovery/tlc-mode0.log \
-+            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-+            -config rust_engine/tla/WalRecovery/WalRecoveryMode0.cfg \
-+            -metadir .scratch/tla/WalRecovery/state-mode0 -workers 4 \
-+            rust_engine/tla/WalRecovery/WalRecovery.tla
-+          run_tlc .scratch/tla/WalRecovery/tlc-mode2.log \
-+            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-+            -config rust_engine/tla/WalRecovery/WalRecoveryMode2.cfg \
-+            -metadir .scratch/tla/WalRecovery/state-mode2 -workers 4 \
-+            rust_engine/tla/WalRecovery/WalRecovery.tla
-+          run_tlc .scratch/tla/WalRecovery/tlc-after-reopen.log \
-+            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-+            -config rust_engine
+           run_tlc .scratch/tla/WalRecovery/tlc-nonpackable.log \
+             -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
+             -config rust_engine/tla/WalRecovery/WalRecoveryNonPackable.cfg \
+@@ -1258,8 +1262,9 @@ jobs:
+         working-directory: rust_engine
+         # Exhaustive interleavings of the `prepare_commit_ts_ += 2` protocol
+         # `TxnManager::reserve_commit_ts` / `turn_done` implement, including the
+-        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
+-        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
++        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
++        # because a global --cfg loom disables tokio::fs in storage.
++        run: cargo test -p txn --features loom --lib loom_model
+       - name: Miri (pure-Rust front end)
+         working-directory: rust_engine
+         run: |
 ```
 
-**File**: `rust_engine/Cargo.lock` (modified, +2/-0)
+**File**: `rust_engine/crates/common/src/log.rs` (modified, +6/-1)
 ```diff
-@@ -2180,6 +2180,7 @@ dependencies = [
-  "bytes",
-  "chrono",
-  "flate2",
-+ "futures",
-  "half",
-  "hashbrown 0.16.1",
-  "lz4_flex 0.11.6",
-@@ -2189,6 +2190,7 @@ dependencies = [
-  "seq-macro",
-  "snap",
-  "thrift",
-+ "tokio",
-  "twox-hash",
-  "zstd",
- ]
+@@ -383,7 +383,12 @@ pub fn set_level(level: Level) {
+ /// [`FieldValue::string`] (quoted) or [`FieldValue::raw`] (already JSON, e.g.
+ /// [`json_array`]):
+ ///
+-/// ```ignore
++/// ```
++/// use common::log::{json_array, FieldValue};
++/// use common::log_info;
++///
++/// let rows = [r#"{"id":1}"#, r#"{"id":2}"#];
++/// let n = rows.len();
+ /// log_info!("reclaim plan: {} table(s)", n; tables = n, total_mib = 476u64);
+ /// log_info!("reclaim plan"; tables = FieldValue::raw(&json_array(rows)));
+ /// ```
 ```
 
-**File**: `rust_engine/Cargo.toml` (modified, +1/-1)
+**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +63/-16)
 ```diff
-@@ -111,7 +111,7 @@ ctor = "0.4"
- arrow-array = "56"
- arrow-buffer = "56"
- arrow-schema = "56"
--parquet = { version = "56", default-features = false, features = ["arrow", "snap", "flate2-rust_backened", "zstd", "lz4", "brotli"] }
-+parquet = { version = "56", default-features = false, features = ["arrow", "async", "snap", "flate2-rust_backened", "zstd", "lz4", "brotli"] }
- hmac = "0.12"
- sha2 = "0.10"
- rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
-```
-
-**File**: `rust_engine/crates/cli/src/main.rs` (modified, +9/-30)
-```diff
-@@ -331,38 +331,17 @@ async fn serve_from_config(path: Option<&str>, maintenance: bool) -> common::Res
-     let serving_addr = server.local_addr()?;
-     println!("serving on {serving_addr}");
-     common::log_info!("serving on {serving_addr}");
--    // The Thrift front end is awaited **in place**: this future is the main
--    // task, so its accept loop and the other two front ends share the workers
--    // without a second entry into the runtime. `select!` rather than a bare
--    // `.await`: SIGTERM's default disposition kills the process before anything
--    // after the await could run, so the signal has to stop the accept loop for
--    // the shutdown below to be reachable at all.
-+    serve_until_shutdown(server, engine).await;
-+    Ok(())
-+}
-+
-+async fn serve_until_shutdown(server: server::Server, engine: Arc<Engine>) {
-     tokio::select! {
-         _ = server.serve() => {}
-         _ = shutdown_signal() => {}
-     }
--    // The embedded host's shutdown, which a server did not have
--    // (`docs/checkpoint.md` §5 item 6). Without it a stopped server's last
--    // writes stay in memory: the next open replays them from the WAL and
--    // rebuilds them into every index, and a table the periodic checkpoint never
--    // happened to seal carries the whole session's gap.
--    if engine.has_work_since_checkpoint().await {
--        engine.set_flush_dumps_mem_index(true);
--        if let Err(e) = engine.flush().await {
--            common::log_error!("shutdown: final checkpoint failed: {e}");
--        }
--    }
--    // The secondary tails, always: writing one reads no row, and sealing it is
--    // what lets the next open skip a scan of the whole table.
--    engine.dump_secondary_indexes().await;
--    // `WalManager::Cleanup` is the only path that removes a sealed segment, and
--    // normally the background trigger runs it. Stopping is the other moment it
--    // matters: without it the log keeps every segment it ever wrote.
--    if let Err(e) = engine.cleanup().await {
--        common::log_error!("shutdown: final cleanup failed: {e}");
--    }
-+    engine.shutdown().await;
-     common::log::flush();
--    Ok(())
- }
- 
- /// Resolves on SIGINT or SIGTERM, whichever arrives first.
-@@ -917,10 +896,10 @@ async fn run(args: &[String]) -> common::Result<()> {
-                 Err(e) => println!("pg disabled, cannot bind {pg_addr}: {e:?}"),
-             }
- 
--            let server = server::Server::bind_with_engine(&addr, engine)?;
-+            let server = server::Server::bind_with_engine(&addr, engine.clone())?;
-             println!("serving on {}", server.local_addr()?);
--            server.serve().await;
--            std::process::exit(0);
-+            serve_until_shutdown(server, engine).await;
-+            Ok(())
-         }
-         "bench" => {
-             let n: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(2000);
-```
-
-**File**: `rust_engine/crates/embedded-ffi/src/lib.rs` (modified, +3/-28)
-```diff
-@@ -133,8 +133,8 @@ fn boot(
-     // Unsealed memory (append buffers plus index tails) is reclaimed on two
-     // occasions, neither of which needs configuring: under memory pressure, and
-     // after a periodic checkpoint. This host runs **no trigger loop**, so it has
--    // neither during its lifetime - instead the shutdown below dumps before it
--    // stops (see `engine.set_flush_dumps_mem_index(true)` there). That is what
-+    // neither during its lifetime. Engine::shutdown drains admitted writes
-+    // and seals the remaining tails before the host stops. That is what
-     // keeps a multi-vector table from rebuilding its index from the rows on the
-     // next open: without a chunk there is nothing to map, and the previous
-     // version of this host kept ~3 GiB of vectors resident for a 62 k-unit table
-@@ -161,32 +161,7 @@ fn boot(
-                     _ = bound.serve() => {}
-                     _ = stop_rx => {}
-                 }
--                if engine.has_work_since_checkpoint().await {
--                    // Seal the tails the checkpoint leaves in memory, now that
--                    // they are bounded: this host sets a memory quota, so what
--                    // is left is at most one watermark (~64 MiB of vectors,
--                    // seconds to dump) instead of the whole table. Without the
--                    // seal the rows written since the last quota dump have no
--                    // chunk, and the next query rebuilds the multi-vector index
--                    // from the rows rather than mapping the chunks.
--                    engine.set_flush_dumps_mem_index(true);
--                    if let Err(e) = engine.flush().await {
--                        common::log_error!("embedded engine: final checkpoint failed: {e}");
--                    }
--                }
--                // The secondary tails, always: a dump is a key-to-rows map
--                // (no row is read to write it) and sealing it is what lets
--                // the next open skip a scan of the whole table.
--                engine.dump_secondary_indexes().await;
--                // `WalManager::Cleanup` is the only path that removes a
--                // sealed segment, and it is the background trigger that
--                // normally runs it. This host has none, so the stop does
--                // it: without that step the log keeps every segment it
--                // ever wrote, which is the disk half of the same
--                // problem the replay half had.
--                if let Err(e) = engine.cleanup().await {
--                    common::log_error!("embedded engine: final cleanup failed: {e}");
--                }
-+                engine.shutdown().await;
-             });
-             // The select drops `serve` mid-listen; the unix socket file is
-             // ours either way (the normal path removes it too).
-```
-
-**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +42/-12)
-```diff
-@@ -973,6 +973,8 @@ impl Engine {
-                 .schema_at(&table, bound_ts)?
-                 .unwrap_or_else(|| meta.clone())
-         };
-+        let repair_live_columns =
-+            meta.ids != encode_meta.ids && meta.ids.iter().any(|id| !encode_meta.ids.contains(id));
-         let types: Vec<i32> = encode_meta
-             .types
-             .iter()
-@@ -1581,6 +1583,13 @@ impl Engine {
-                     path: root.join(&block_dir),
-                     source: e,
-                 })?;
-+                // The sweep used the bound schema. An ADD that finished before
-+                // we took the gate may have lost its files, or this may be its
-+                // first block. Rebuild those defaults from the live schema and
-+                // the newly written version before releasing buffered rows.
-+                if repair_live_columns {
-+                    self.fill_missing_columns(&table, &meta, id, chunk.len())?;
-+                }
-                 // The files are the newest copy now: publish that to the mapping
-                 // cache. Dropping the mapping is not enough - a reader that
-                 // opened the directory while this write was in flight would
-@@ -4093,7 +4102,6 @@ impl Engine {
-         meta: &catalog::TableMeta,
-         id: BlockId,
-     ) -> Result<()> {
--        let root = self.blocks_root();
-         let Some(version) = self.read_block_version(id) else {
-             return Ok(());
-         };
-@@ -4102,6 +4110,17 @@ impl Engine {
-             .last()
-             .map(|c| c.cumulative_row_count as usize)
-             .unwrap_or(0);
-+        self.fill_missing_columns(table, meta, id, rows)
+@@ -1243,7 +1243,8 @@ impl Engine {
+         // not produce - otherwise a checkpoint that started before an import
+         // committed deleted the block the import had just written, and the
+         // segment was left with rows and no file.
+-        let known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
++        let mut known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
++        known_segments.extend_from_slice(self.deferred_import_segments(db_id, meta.id));
+         // `NewTxn::Checkpoint` writes the rows of the transactions that had
+         // finished by `bound_ts`: a block holds the rows whose append was
+         // stamped at or before it (`GetRowCnt1` -> `GetRowCount(begin_ts)`).
+@@ -3670,9 +3671,16 @@ impl Engine {
+     /// them - a tail of B lost at every reopen that raced a checkpoint
+     /// (`ix_08: 238 rows after restart, expected 325`).
+     pub fn recover_block_floors(&self) -> Result<std::collections::HashMap<String, u64>> {
++        self.replay_block_floors(|_, _| true)
 +    }
 +
-+    fn fill_missing_columns(
++    pub(crate) fn replay_block_floors(
++        &self,
++        mirrored: impl Fn(BlockId, u64) -> bool,
++    ) -> Result<std::collections::HashMap<String, u64>> {
+         let mut floors = std::collections::HashMap::new();
+         for meta in self.storage.catalog.list_tables()? {
+-            let floor = self.restore_blocks(&meta.name)?;
++            let floor = self.block_replay_floor(&meta.name, &mirrored)?;
+             // The replay names a table the way the WAL does (`default_db.t`), so
+             // the key has to be that form even when the catalog lists a bare one.
+             floors.insert(self.qualified_table(&meta.name), floor);
+@@ -3692,6 +3700,14 @@ impl Engine {
+     /// bytes, and it is why `appends:`/`append_ts:`/`deletes:` do not have to be
+     /// persisted anywhere the reference would not have them.
+     pub(crate) fn restore_blocks(&self, table: &str) -> Result<u64> {
++        self.block_replay_floor(table, &|_, _| true)
++    }
++
++    fn block_replay_floor(
 +        &self,
 +        table: &str,
-+        meta: &catalog::TableMeta,
-+        id: BlockId,
-+        rows: usize,
-+    ) -> Result<()> {
-+        let root = self.blocks_root();
-         if rows == 0 {
-             return Ok(());
-         }
-@@ -4139,7 +4158,7 @@ impl Engine {
-                     .ok_or_else(|| Error::Invalid(format!("no .col layout for column type '{t}'")))
-             })
-             .collect::<Result<_>>()?;
--        let defaults = self.table_defaults(table)?;
-+        let defaults = &meta.defaults;
-         let columns = self.encode_block_columns(
-             &missing
-                 .iter()
-@@ -4161,13 +4180,23 @@ impl Engine {
-             None,
-         )?;
-         self.drop_block_maps(meta.id);
--        for column in &columns {
--            storage::definition::format::write_block_column(&root, id, column).map_err(|e| {
--                Error::Io {
-+        for (column, &i) in columns.iter().zip(&missing) {
-+            let dir = storage::definition::format::write_block_column(&root, id, column).map_err(
-+                |e| Error::Io {
-                     path: root.clone(),
-                     source: e,
-+                },
-+            )?;
-+            // The reference opens the outline even when the default fits inline.
-+            if is_var_buffer_type(types[i]) && column.outline.is_empty() {
-+                let path = dir.join(storage::definition::format::column_outline_file(
-+                    column.column_id,
-+                ));
-+                if !path.exists() {
-+                    storage::definition::format::write_synced(&path, b"")
-+                        .map_err(|e| Error::io(&path, e))?;
-                 }
--            })?;
-+            }
-         }
-         Ok(())
-     }
-@@ -4387,12 +4416,10 @@ impl Engine {
-     /// (`new_txn_data_impl.cpp:1403`); the reference never deletes the marker,
-     /// only the file, and neither does this. The marker carries the column def
-     /// the block had, so the id of the file to remove is in its key.
--    pub(crate) fn reclaim_dropped_block_columns(&self) -> Result<usize> {
--        let store = self.storage.catalog.store();
-+    pub(crate) fn remove_dropped_columns(&self, page: Vec<(Vec<u8>, Vec<u8>)>) {
-         let root = self.blocks_root();
--        let mut removed = 0usize;
-         let mut touched: Vec<u64> = Vec::new();
--        for (k, _) in store.scan_prefix(b"drop|blk_col|")? {
-+        for (k, _) in page {
-             let key = String::from_utf8_lossy(&k).to_string();
-             let Some(rest) = key.strip_prefix("drop|blk_col|") else {
-                 continue;
-@@ -4424,7 +4451,6 @@ impl Engine {
-             ] {
-                 if dir.join(&name).exists() {
-                     let _ = storage::chunk_store::remove_file(dir.join(&name));
--                    removed += 1;
++        mirrored: &impl Fn(BlockId, u64) -> bool,
++    ) -> Result<u64> {
+         let table = self.qualified_table(table);
+         let Ok(Some(meta)) = self.storage.catalog.get_table_by_name(&table) else {
+             return Ok(0);
+@@ -3738,7 +3754,13 @@ impl Engine {
+                 appends.push(total);
+                 append_ts.push(create.create_ts);
+                 appends_copy.push(0);
+-                newest = newest.max(create.create_ts);
++                // An import proves only that its own segment is durable. Its
++                // timestamp cannot cover earlier buffered rows in other segments.
++                if mirrored(*id, create.create_ts) {
++                    newest = newest.max(create.create_ts);
++                } else {
++                    self.txn.observe_recovered_ts(create.create_ts);
++                }
+                 segment_first_ts
+                     .entry(id.segment_id)
+                     .or_insert(create.create_ts);
+@@ -3784,11 +3806,10 @@ impl Engine {
+         let mut order: Vec<String> = Vec::new();
+         let mut rows: std::collections::HashMap<String, Vec<(usize, Vec<Value>)>> =
+             Default::default();
+-        // The block files do not change while this replay runs (it only fills
+-        // the append buffer), so the ids they already hold are computed once
+-        // per table. Re-reading them per frame made a directory with a few
+-        // hundred import frames quadratic: the 100k-row insert suite never got
+-        // past its restart.
++        // Keep physical row order for the journal. COPY can put a later
++        // segment on disk while earlier INSERTs still live only in the WAL.
++        let mut recovered_batches: std::collections::HashMap<String, Vec<(usize, u64, u64)>> =
++            Default::default();
+         let mut on_disk_by_table: std::collections::HashMap<
+             String,
+             std::collections::HashSet<usize>,
+@@ -3964,9 +3985,14 @@ impl Engine {
+                     }
                  }
              }
-             if let Ok(table_id) = table.parse::<u64>() {
-@@ -4436,7 +4462,6 @@ impl Engine {
-         for table_id in touched {
-             self.drop_block_maps(table_id);
+-            // One `create` per append transaction, stamped with its commit ts.
+-            let record = self.note_append(&table, attributed.len(), false, None);
+-            self.settle_append_at(&table, record, append.commit_ts);
++            let Some((first, _)) = attributed.first() else {
++                continue;
++            };
++            recovered_batches.entry(table.clone()).or_default().push((
++                *first,
++                attributed.len() as u64,
++                append.commit_ts,
++            ));
+             // Straight into the columnar buffer, with the attribution the frame
+             // gave: the live schema only supplies the defaults a row's own
+             // schema could not.
+@@ -3996,6 +4022,9 @@ impl Engine {
+                 order.push(table.clone());
+             }
          }
--        Ok(removed)
++        for (table, batc
+```
+
+**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +5/-0)
+```diff
+@@ -680,6 +680,11 @@ impl Engine {
+         // Compaction rewrites segments, so both the manual and the periodic
+         // task require `kWritable` (`compaction_process_impl.cpp:270-295`).
+         self.ensure_writable()?;
++        // INSERT and UPDATE reserve row IDs before joining the batch gate.
++        // Exclude those reservations while choosing and publishing the merged
++        // segment, in the same lock order as COPY (import, batch, bottom).
++        let allocation = self.import_gate(table);
++        let _exclusive = allocation.write().await;
+         // One write batch at a time per table: a compaction moves every row it
+         // merges and drops the buffer entries of the segments it consumed, so
+         // it must not interleave with an import's commit or with its block
+```
+
+**File**: `rust_engine/crates/executor/src/engine/cleanup.rs` (modified, +5/-0)
+```diff
+@@ -200,6 +200,11 @@ impl Engine {
+             let Ok(segment) = segment.parse::<u32>() else {
+                 continue;
+             };
++            if let (Ok(db), Ok(table)) = (db.parse(), table.parse()) {
++                if self.deferred_import_segments(db, table).contains(&segment) {
++                    continue;
++                }
++            }
+             self.reclaim_segment(db, table, segment).await?;
+         }
+         // Include markers whose name record has already disappeared.
+```
+
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +8/-4)
+```diff
+@@ -3435,7 +3435,7 @@ impl Engine {
+             .await
      }
  
-     /// Whether `seq` names a row a delete may hide: a live slot of a visible
-@@ -7787,6 +7812,11 @@ impl Engine {
-     /// appends and updates on its table. A failed pass is rolled back; a lost
-     /// conflict
+-    async fn remove_import_segments(
++    pub(super) async fn remove_import_segments(
+         &self,
+         table: &str,
+         segments: &[u32],
+@@ -3446,7 +3446,11 @@ impl Engine {
+         }
+         let table = table.to_owned();
+         let segments = segments.to_vec();
+-        self.flush_leaf(move |engine| {
++        let engine = self.clone_owned();
++        // Startup has no installed engine handle. The chunk store can also own
++        // persistent mappings. Keep its directory sync and the synchronous
++        // catalog batch off the runtime worker.
++        let cleanup = move || {
+             let Some((db, id, _)) = engine.storage.catalog.table_record_cached(&table)? else {
+                 return Ok(());
+             };
+@@ -3519,8 +3523,8 @@ impl Engine {
+             store.flush()?;
+             engine.drop_block_maps(id);
+             failed.map_or(Ok(()), Err)
+-        })
+-        .await
++        };
++        crate::scheduler::scheduler().spawn_blocking(cleanup).await
+     }
+ 
+     /// Commits the extents named by COPY. Its columns are already staged, so
 ```
 
-**File**: `rust_engine/crates/executor/src/blocks/misc.rs` (modified, +4/-1)
+**File**: `rust_engine/crates/executor/src/engine/import.rs` (modified, +367/-9)
 ```diff
-@@ -2980,7 +2980,10 @@ mod tests {
+@@ -18,7 +18,339 @@
  
-     #[tokio::test]
-     async fn a_persisted_hnsw_index_answers_vector_search() {
--        let dir = tempfile::tempdir().unwrap();
-+        let root =
-+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch/hnsw-reopen");
-+        tokio::fs::create_dir_all(&root).await.unwrap();
-+        let dir = tempfile::tempdir_in(root).unwrap();
-         {
-             let e = Engine::open_async(dir.path(), Default::default())
-                 .await
+ use super::*;
+ 
++/// Enumerate canonical import or segment directories left by interrupted COPY.
++async fn numbered_directories(root: &std::path::Path, prefix: &str) -> Result<Vec<u64>> {
++    let mut entries = match tokio::fs::read_dir(root).await {
++        Ok(entries) => entries,
++        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
++        Err(err) => return Err(Error::io(root, err)),
++    };
++    let mut ids = Vec::new();
++    while let Some(entry) = entries.next_entry().await.map_err(|e| Error::io(root, e))? {
++        let name = entry.file_name();
++        let Some(id) = name
++            .to_str()
++            .and_then(|s| s.strip_prefix(prefix))
++            .and_then(|s| s.parse::<u64>().ok())
++        else {
++            continue;
++        };
++        if name == format!("{prefix}{id}").as_str()
++            && entry
++                .file_type()
++                .await
++                .map_err(|e| Error::io(root, e))?
++                .is_dir()
++        {
++            ids.push(id);
++        }
++    }
++    Ok(ids)
++}
++
++type SegmentKey = (u64, u64, u32);
++
++/// A commit stamp is evidence only for the segment that the command created.
++/// A crash before WAL append can leave the same stamp available to a later writer.
++#[derive(Default)]
++pub(super) struct BlockStamps {
++    oldest: Option<u64>,
++    mirrored: std::collections::HashSet<(SegmentKey, u64)>,
++    creations: HashMap<SegmentKey, u64>,
++}
++
++impl BlockStamps {
++    pub(super) fn record(&mut self, cmd: &storage::WalCmd, ts: u64) {
++        self.oldest = Some(self.oldest.map_or(ts, |oldest| oldest.min(ts)));
++        let mut record = |db: &str, table: &str, segment, first: bool| {
++            let (Ok(db), Ok(table)) = (db.parse(), table.parse()) else {
++                return;
++            };
++            let key = (db, table, segment);
++            if first {
++                self.creations.insert(key, ts);
++            }
++            if !matches!(cmd, storage::WalCmd::Import { .. }) {
++                self.mirrored.insert((key, ts));
++            }
++        };
++        match cmd {
++            storage::WalCmd::Import {
++                db_id,
++                table_id,
++                segment_info,
++                ..
++            } => {
++                record(db_id, table_id, segment_info.segment_id, true);
++            }
++            storage::WalCmd::Append {
++                db_id,
++                table_id,
++                row_ranges,
++                ..
++            } => {
++                for (row, _) in row_ranges {
++                    record(db_id, table_id, row.segment_id, row.segment_offset == 0);
++                }
++            }
++            storage::WalCmd::Compact {
++                db_id,
++                table_id,
++                new_segment_infos,
++                ..
++            } => {
++                for info in new_segment_infos {
++                    record(db_id, table_id, info.segment_id, true);
++                }
++            }
++            _ => {}
++        }
++    }
++
++    pub(super) fn mirrored(&self, id: storage::format::BlockId, ts: u64) -> bool {
++        self.oldest.is_none_or(|oldest| ts < oldest)
++            || self
++                .mirrored
++                .contains(&((id.db_id, id.table_id, id.segment_id), ts))
++    }
++}
++
++/// Freeze the evidence from the first open. Later checkpoints can cover
++/// unrelated writes and cleanup may prune the original COPY frame.
++#[derive(Clone, Copy, PartialEq, Eq)]
++struct CopyEvidence {
++    checkpoint: u64,
++    creation: Option<u64>,
++}
++
++impl CopyEvidence {
++    fn covers(self, ts: u64) -> bool {
++        ts <= self.checkpoint || self.creation == Some(ts)
++    }
++
++    async fn read(path: &Path) -> Result<HashMap<SegmentKey, Self>> {
++        let contents = match tokio::fs::read_to_string(path).await {
++            Ok(contents) => contents,
++            Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(HashMap::new()),
++            Err(err) => return Err(Error::io(path, err)),
++        };
++        let invalid = || Error::Storage(format!("invalid COPY recovery file {}", path.display()));
++        let (header, body) = contents.split_once('\n').ok_or_else(invalid)?;
++        if header != format!("COPY1 {:08x}", storage::crc32_ieee(body.as_bytes())) {
++            return Err(invalid());
++        }
++        let mut records = HashMap::new();
++        for line in body.lines() {
++            let mut fields = line.split_ascii_whitespace();
++            let mut number = || {
++                fields
++                    .next()
++                    .and_then(|field| field.parse::<u64>().ok())
++                    .ok_or_else(invalid)
++            };
++            let key = (
++                number()?,
++                number()?,
++                u32::try_from(number()?).map_err(|_| invalid())?,
++            );
++            let checkpoint = number()?;
++            let creation = match num
 ```
 
-**File**: `rust_engine/crates/executor/src/cleanup_internal_ut.rs` (modified, +5/-0)
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +3/-0)
 ```diff
-@@ -382,6 +382,11 @@ async fn test_cleanup_drop_column() {
-     e.execute("ALTER TABLE tb1 DROP COLUMN (col2);")
-         .await
-         .unwrap();
-+    e.cleanup().await.unwrap();
-+    assert!(
-+        dropped_column_files.iter().all(|path| path.exists()),
-+        "cleanup removed column files before the drop was checkpointed"
-+    );
-     e.flush().await.unwrap();
-     e.cleanup().await.unwrap();
+@@ -7495,6 +7495,9 @@ impl EngineRef {
  
+ #[doc(hidden)]
+ pub struct EngineInner {
++    /// Physical IDs withheld from reads, allocation and cleanup until the
++    /// next startup can resolve an interrupted COPY. A rename keeps the IDs.
++    pub(crate) deferred_imports: std::sync::OnceLock<HashMap<(u64, u64), Vec<u32>>>,
+     /// Catalog + KV store (the reference's `Storage`).
+     pub(crate) storage: Storage,
+     pub(crate) txn: TxnManager,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3670** (2026-12-17): fix(rust-engine): restore nightly Loom and fix slow test failures (@yuzhichang)
 - **PR #3668** (2026-12-16): test(rust-engine): add TLA+ protocol models and fix concurrency findings (@yuzhichang)
 - **PR #3666** (2026-12-15): docs: align PR and issue templates and workflows with RAGFlow (@yuzhichang)
+- **PR #3665** (2026-12-17): test(loadtest): resume interrupted phases and add row-triggered kill (@zzy1017-crypto)
 - **PR #3664** (2026-12-15): fix(rust-engine): accept bare json_contains() and json_exists_path() as filter predicates (@qinling0210)
 - **PR #3663** (2026-12-15): fix(rust-engine): query each column's full-text index for cross-column filter_fulltext (@qinling0210)
-- **PR #3661** (2026-12-15): fix(go-sdk): ignore parentheses inside string literals when grouping (@linkangjun)
-- **PR #3660** (2026-12-12): feat(rust): add PostgreSQL protocol compatibility for DBX (@yuzhichang)
 
 ---
 
@@ -1811,13 +1797,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(rust-engine): add TLA+ protocol models and fix concurrency findings
+## X. rust-engine): restore nightly Loom and fix slow test failures
 
 **RULE**:
 When implementing operations in `.github/workflows/rust_engine.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `518f4965`: test(rust-engine): add TLA+ protocol models and fix concurrency findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25d9b5ee`: rust-engine): restore nightly Loom and fix slow test failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust_engine.yml`.
@@ -1825,44 +1811,27 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  tla:
-    # Bounded TLA+ protocol models. Direct TLC invocations; no repository
-    # wrapper scripts. Outputs stay in .scratch/tla/<spec>/.
-    name: tla
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Prepare TLA+ directories
-        run: |
-          mkdir -p .scratch/tlaplus .scratch/tla/tmp .scratch/tla/TxnCommit \
-            .scratch/tla/CheckpointSchema .scratch/tla/WalRecovery \
-            .scratch/tla/MvccConflict .scratch/tla/RowAllocator \
-            .scratch/tla/MemIndexLifecycle
-      - name: Cache tla2tools.jar
-        uses: actions/cache@v4
-        with:
-          path: .scratch/tlaplus/tla2tools.jar
-          key: ${{ runner.os }}-tla2tools-v1.8.0-b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7
-      - name: Install tla2tools.jar
-        timeout-minutes: 3
-        run: |
-          set -euo pipefail
-          jar=.scratch/tlaplus/tla2tools.jar
-          if [ ! -f "$jar" ]; then
-            curl -fsSL --retry 3 -o "$jar" \
-              https://github.com/tlaplus/tlaplus/release
+  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
+  # deliberately to instrument the target build.
+          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
+            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
+            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
+            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
+            rust_engine/tla/WalRecovery/WalRecovery.tla
+        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
+        # because a global --cfg loom disables tokio::fs in storage.
+        run: cargo test -p txn --features loom --lib loom_model
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
+  # deliberately - they want a clean slate - and pass the linker flag themselves
+  # where it matters.
+        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
+        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `518f4965` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25d9b5ee` are properly handled with clean fallback behavior.

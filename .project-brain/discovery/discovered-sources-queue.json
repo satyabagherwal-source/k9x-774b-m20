@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T10:02:43.625Z",
+  "updated_at": "2026-12-18T10:18:37.581Z",
   "stats": {
-    "total_discovered": 20021,
-    "approved_pending_harvest": 19048,
+    "total_discovered": 20027,
+    "approved_pending_harvest": 19050,
     "harvested_count": 0,
-    "rejected_count": 973,
+    "rejected_count": 977,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19010,
+      "COMMUNITY_AND_EXPERT": 19016,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -433681,6 +433681,110 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-BFB1131F371C": {
+      "id": "SRC-BFB1131F371C",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fnormalize-token-ids%2F4852f6e3882f3ce563c157439597bd581c0d022d.app.zip&platform=ios&destination=simulator",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fnormalize-token-ids%2F4852f6e3882f3ce563c157439597bd581c0d022d.app.zip&platform=ios&destination=simulator",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T10:18:36.270Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-FDC156D97CCE": {
+      "id": "SRC-FDC156D97CCE",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fnormalize-token-ids%2F4852f6e3882f3ce563c157439597bd581c0d022d.ipa&platform=ios&destination=device",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fnormalize-token-ids%2F4852f6e3882f3ce563c157439597bd581c0d022d.ipa&platform=ios&destination=device",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T10:18:36.521Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-E74737D46F7E": {
+      "id": "SRC-E74737D46F7E",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fnormalize-token-ids%2F5bf25d42ea406d6278b3bce07172da2faadf5b94.app.zip&platform=ios&destination=simulator",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fnormalize-token-ids%2F5bf25d42ea406d6278b3bce07172da2faadf5b94.app.zip&platform=ios&destination=simulator",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T10:18:36.809Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-A244D39D5037": {
+      "id": "SRC-A244D39D5037",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fnormalize-token-ids%2F5bf25d42ea406d6278b3bce07172da2faadf5b94.ipa&platform=ios&destination=device",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fjin%2Fnormalize-token-ids%2F5bf25d42ea406d6278b3bce07172da2faadf5b94.ipa&platform=ios&destination=device",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T10:18:37.054Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-37C8D72860E8": {
+      "id": "SRC-37C8D72860E8",
+      "url": "https://github.com/user-attachments/assets/c0d98c6e-8e77-479e-a8a9-8802adcbe1d3",
+      "title": "https://github.com/user-attachments/assets/c0d98c6e-8e77-479e-a8a9-8802adcbe1d3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T10:18:37.325Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-91FAFED7CD76": {
+      "id": "SRC-91FAFED7CD76",
+      "url": "https://github.com/user-attachments/assets/a997731f-0c18-4cf4",
+      "title": "https://github.com/user-attachments/assets/a997731f-0c18-4cf4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T10:18:37.581Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
       }
     }
   }
