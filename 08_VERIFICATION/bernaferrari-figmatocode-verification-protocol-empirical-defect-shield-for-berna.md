@@ -4,22 +4,22 @@
 {
   "source_repository": "bernaferrari/FigmaToCode",
   "source_url": "https://github.com/bernaferrari/FigmaToCode",
-  "source_version": "b6284ebd",
+  "source_version": "d279a714",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-12T23:48:38.520Z",
+  "timestamp": "2026-12-18T05:41:59.618Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bernaferrari-figmatocode",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bernaferrari/FigmaToCode](https://github.com/bernaferrari/FigmaToCode) (Revision: `b6284ebd`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-12T23:48:38.520Z`  
+> **Provenance**: Harvested from [bernaferrari/FigmaToCode](https://github.com/bernaferrari/FigmaToCode) (Revision: `d279a714`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-18T05:41:59.618Z`  
 > **Learning ID**: `learn-github-bernaferrari-figmatocode`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `bernaferrari/FigmaToCode` (Commit: `b6284ebd`)
+- **Target Repository**: `bernaferrari/FigmaToCode` (Commit: `d279a714`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bernaferrari-figmatocode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bernaferrari/FigmaToCode](https://github.com/bernaferrari/FigmaToCode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T23:48:36.367Z  
+> **Harvest Timestamp**: 2026-12-18T05:41:57.789Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Generate responsive pages and apps on HTML, Tailwind, Flutter and SwiftUI.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5296 stars
+- **Stars / Engagement**: 5317 stars
 
 ---
 
@@ -80,6 +80,141 @@ export const renderAndAttachSVG = async (node: NormalizedNode) => {
   }
   return node;
 };
+
+```
+
+### Core Architecture Module: `packages/core/src/index.ts`
+```
+import { defaultPluginSettings } from "types/src/defaultSettings";
+import type { PluginSettings } from "types";
+import { renderSelection } from "backend/src/common/retrieveUI/convertToCode";
+import { readRest } from "backend/src/altNodes/rest";
+
+const formats = {
+  html: { framework: "HTML" },
+  react: { framework: "HTML", htmlGenerationMode: "jsx" },
+  svelte: { framework: "HTML", htmlGenerationMode: "svelte" },
+  "styled-components": {
+    framework: "HTML",
+    htmlGenerationMode: "styled-components",
+  },
+  tailwind: { framework: "Tailwind", tailwindGenerationMode: "html" },
+  "react-tailwind": { framework: "Tailwind" },
+  twig: { framework: "Tailwind", tailwindGenerationMode: "twig" },
+  flutter: { framework: "Flutter" },
+  swiftui: { framework: "SwiftUI" },
+  compose: { framework: "Compose" },
+} satisfies Record<string, Partial<PluginSettings>>;
+export type Target = keyof typeof formats;
+export const targets = Object.keys(formats) as Target[];
+export function inspect(input: unknown) {
+  return readRest(input).info;
+}
+export type Conversion = ReturnType<typeof inspect> & {
+  target: Target;
+  code: string;
+  textStyles: string;
+  files: { name: string; code: string }[];
+  project?:
+    | { kind: "compose" | "styled-components"; entry: string }
+    | {
+        kind: "flutter";
+        dependencies: { material: boolean; grid: boolean; launcher: boolean };
+      };
+};
+export async function convert(
+  input: unknown,
+  { target = "react-tailwind" }: { target?: Target } = {},
+): Promise<Conversion> {
+  if (!Object.hasOwn(formats, target))
+    throw Error("Choose a target from " + targets.join(", "));
+  const { nodes, info } = readRest(input);
+  const result = await renderSelection(nodes, {
+    ...defaultPluginSettings,
+    ...formats[target],
+    useColorVariables: false,
+    roundTailwindColors: false,
+    roundTailwindValues: false,
+  });
+  return {
+    target,
+    ...info,
+    ...result,
+    diagnostics: [...info.diagnostics, ...result.diagnostics],
+  };
+}
+
+export const capabilities = {
+  targets,
+  defaultTarget: "react-tailwind",
+  maxLayers: 4000,
+  maxDepth: 100,
+  maxRequestBytes: 2 * 1024 * 1024,
+  inputs: [
+    "REST node",
+    "node array",
+    "JSON_REST_V1 export",
+    "GET file nodes response",
+  ],
+  limitations: [
+    "Image fills use placeholders. Resolve imageRef using the Figma image fills endpoint.",
+    "Verify grid tracks, variable bindings, mixed text and vector geometry against the original.",
+  ],
+};
+
+export async function handleRequest(request: Request): Promise<Response> {
+  const respond = (body: unknown, status = 200) =>
+    Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  const path = new URL(request.url).pathname;
+  if (path === "/api/v1/capabilities" && request.method === "GET")
+    return respond(capabilities);
+  if (path !== "/api/v1/convert" && path !== "/api/v1/inspect")
+    return respond({ error: "Unknown route" }, 404);
+  if (request.method !== "POST") return respond({ error: "Use POST" }, 405);
+  if (
+    request.headers.get("content-type")?.split(";")[0].trim() !==
+    "application/json"
+  )
+    return respond({ error: "Send application/json" }, 415);
+  const reader = request.body?.getReader();
+  if (!reader) return respond({ error: "Missing body" }, 400);
+  try {
+    let bytes = 0,
+      text = "";
+    const decoder = new TextDecoder();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.length;
+      if (bytes > capabilities.maxRequestBytes) {
+        await reader.cancel();
+        return respond({ error: "Maximum 2 MiB" }, 413);
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    const body = JSON.parse(text + decoder.decode());
+    if (
+      !body?.nodes ||
+      (body.target !== undefined && !targets.includes(body.target))
+    )
+      return respond(
+        { error: "Supply nodes and a supported target", targets },
+        400,
+      );
+    const result = path.endsWith("inspect")
+      ? inspect(body.nodes)
+      : await convert(body.nodes, { target: body.target });
+    return respond(result);
+  } catch {
+    return respond(
+      {
+        error:
+          "Invalid selection. Send visible REST layers with absoluteBoundingBox, up to 4,000 layers and 100 levels.",
+      },
+      400,
+    );
+  }
+}
 
 ```
 
@@ -264,6 +399,52 @@ const EmptyState = () => {
 };
 
 export default EmptyState;
+
+```
+
+### Core Architecture Module: `packages/plugin-ui/src/components/renderCodeRows.tsx`
+```
+import type { SyntaxHighlighterProps } from "react-syntax-highlighter";
+
+type Renderer = NonNullable<SyntaxHighlighterProps["renderer"]>;
+type Token = Parameters<Renderer>[0]["rows"][number];
+
+// CSS uses RGBA, while Flutter and Compose emit 0xAARRGGBB.
+function colorValue(literal: string) {
+  return literal.startsWith("#")
+    ? literal
+    : "#" + literal.slice(4) + literal.slice(2, 4);
+}
+
+function renderToken(token: Token, index: number): React.ReactNode {
+  if (token.type === "text") {
+    const text = String(token.value ?? "");
+    if (!text.includes("#") && !text.includes("0x")) return text;
+    return text
+      .split(/(#(?:[a-f\d]{8}|[a-f\d]{6}|[a-f\d]{3,4})\b|\b0x[a-f\d]{8}\b)/i)
+      .map((part, i) =>
+        i % 2 === 0 ? (
+          part
+        ) : (
+          <span key={i} className="color-literal">
+            <span
+              aria-hidden="true"
+              className="color-chip"
+              style={{ backgroundColor: colorValue(part) }}
+            />
+            {part}
+          </span>
+        ),
+      );
+  }
+  return (
+    <span key={index} className={token.properties?.className?.join(" ")}>
+      {token.children?.map(renderToken)}
+    </span>
+  );
+}
+
+export const renderCodeRows: Renderer = ({ rows }) => rows.map(renderToken);
 
 ```
 
@@ -789,353 +970,6 @@ async function generateCodegen(
 
 ```
 
-### Core Architecture Module: `apps/plugin/plugin-src/downloadProject.ts`
-```
-import type { DownloadProjectFormat, PluginSettings } from "types";
-import {
-  convertToCode,
-  extractProjectImageNodeIds,
-  generateProjectZip,
-  renderSelection,
-  newProjectAssetPrefix,
-  replaceProjectImagePlaceholders,
-} from "backend";
-import { nodesToJSON } from "backend/src/altNodes/jsonNodeConversion";
-import { exportImageFillAsPNG } from "backend/src/common/images";
-import { responsiveSelection } from "backend/src/common/responsiveSelection";
-type ExportedProjectImage = {
-  name: string;
-  bytes: Uint8Array;
-  nodeId: string;
-};
-
-const allowedFormatsByFramework: Record<
-  PluginSettings["framework"],
-  DownloadProjectFormat[]
-> = {
-  Compose: ["compose"],
-  Flutter: ["flutter"],
-  HTML: ["html", "nextjs", "vite", "svelte", "styled-components"],
-  SwiftUI: ["swiftui"],
-  Tailwind: ["html", "nextjs", "vite", "twig"],
-};
-
-const toKebab = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-
-const getRootSelectionName = (selection: readonly SceneNode[]) => {
-  if (selection.length === 0) {
-    return "figma-export";
-  }
-
-  if (selection.length === 1) {
-    return toKebab(selection[0].name) || "figma-export";
-  }
-
-  return (
-    toKebab(selection[0].parent?.name ?? "figma-selection") || "figma-selection"
-  );
-};
-
-const createImageName = (nodeId: string, nodeName: string) => {
-  const cleanName = toKebab(nodeName);
-  const suffix = nodeId.replace(/[^a-z0-9]+/gi, "-").replace(/(^-|-$)/g, "");
-  return `${cleanName || "image"}-${suffix}.png`;
-};
-
-const isImageNode = (node: SceneNode): boolean => {
-  if ("fills" in node) {
-    const fills = node.fills;
-    if (fills && fills !== figma.mixed && Array.isArray(fills)) {
-      return fills.some((fill) => fill.type === "IMAGE");
-    }
-  }
-
-  return false;
-};
-
-const exportProjectImages = async (
-  selection: readonly SceneNode[],
-  requiredNodeIds: ReadonlySet<string>,
-): Promise<ExportedProjectImage[]> => {
-  const images: ExportedProjectImage[] = [];
-  const missingNodeIds = new Set(requiredNodeIds);
-
-  let rawAssetBytes = 0;
-  const visit = async (node: SceneNode) => {
-    if (!missingNodeIds.size || node.visible === false) {
-      return;
-    }
-
-    if (missingNodeIds.has(node.id)) {
-      if (!isImageNode(node) || !("exportAsync" in node)) {
-        throw new Error(
-          `Node ${node.name || node.id} cannot be exported as an image.`,
-        );
-      }
-
-      const bytes = await exportImageFillAsPNG(node);
-      rawAssetBytes += bytes.byteLength;
-      if (rawAssetBytes > 25 * 1024 * 1024) {
-        throw new Error(
-          `Images are too large (${Math.round(rawAssetBytes / 1024 / 1024)}MB). Try selecting fewer images or smaller components.`,
-        );
-      }
-      images.push({
-        bytes,
-        name: createImageName(node.id, node.name),
-        nodeId: node.id,
-      });
-      missingNodeIds.delete(node.id);
-    }
-
-    if ("children" in node) {
-      for (const child of node.children) {
-        await visit(child);
-      }
-    }
-  };
-
-  for (const node of selection) {
-    await visit(node);
-  }
-
-  if (missingNodeIds.size > 0) {
-    throw new Error(
-      `Could not find ${missingNodeIds.size} image layer${
-        missingNodeIds.size === 1 ? "" : "s"
-      } in the selected content.`,
-    );
-  }
-
-  return images;
-};
-
-const generateDownloadCode = async (
-  nodes: readonly SceneNode[],
-  format: DownloadProjectFormat,
-  pluginSettings: PluginSettings,
-  assetPrefix: string,
-) => {
-  const convertedSelection = await nodesToJSON(nodes, pluginSettings);
-
-  if (convertedSelection.length === 0) {
-    throw new Error("The selection contains no exportable layers.");
-  }
-  const webMode = format === "nextjs" || format === "vite" ? "jsx" : "html";
-  const settings: PluginSettings = {
-    ...pluginSettings,
-    embedImages: false,
-    imagePlaceholderMode: { assetPrefix },
-    flutterGenerationMode: "fullApp",
-    composeGenerationMode: "screen",
-    swiftUIGenerationMode: "preview",
-    tailwindGenerationMode: format === "twig" ? "twig" : webMode,
-    htmlGenerationMode:
-      format === "svelte" || format === "styled-components" ? format : webMode,
-  };
-  const { code, project } = await renderSelection(convertedSelection, settings);
-  if (!code.trim()) {
-    throw new Error("The selected layers produced no code for this format.");
-  }
-  const offlineHtml =
-    (format === "html" || format === "twig") &&
-    settings.framework === "Tailwind"
-      ? await convertToCode(convertedSelection, {
-          ...settings,
-          framework: "HTML",
-        })
-      : undefined;
-  return {
-    code,
-    project,
-    offlineHtml,
-    responsiveName: responsiveSelection(convertedSelection)?.name,
-  };
-};
-
-export const downloadProject = async (
-  format: DownloadProjectFormat,
-  pluginSettings: PluginSettings,
-) => {
-  if (
-    !Object.values(allowedFormatsByFramework).some((formats) =>
-      formats.includes(format),
-    )
-  ) {
-    throw new Error(`Invalid download format: ${format}.`);
-  }
-
-  if (!allowedFormatsByFramework[pluginSettings.framework].includes(format)) {
-    throw new Error(
-      `${format} export is not available for ${pluginSettings.framework}.`,
-    );
-  }
-
-  const selection = [...figma.currentPage.selection];
-  if (selection.length === 0) {
-    throw new Error("Please select at least one layer to export.");
-  }
-
-  const assetPrefix = newProjectAssetPrefix();
-  const {
-    code: rawCode,
-    offlineHtml,
-    responsiveName,
-    project,
-  } = await generateDownloadCode(
-    selection,
-    format,
-    pluginSettings,
-    assetPrefix,
-  );
-  const requiredImageNodeIds = extractProjectImageNodeIds(rawCode, assetPrefix);
-  if (offlineHtml) {
-    for (const nodeId of extractProjectImageNodeIds(offlineHtml, assetPrefix)) {
-      requiredImageNodeIds.add(nodeId);
-    }
-  }
-  const images = await exportProjectImages(selection, requiredImageNodeIds);
-  const code = replaceProjectImagePlaceholders(
-    rawCode,
-    images,
-    format,
-    assetPrefix,
-  );
-  const rootName =
-    (responsiveName && toKebab(responsiveName)) ||
-    getRootSelectionName(selection);
-  const zipData = generateProjectZip(
-    code,
-    pluginSettings.framework,
-    images,
-    format,
-    rootName,
-    {
-      ...pluginSettings,
-      offlineHtml:
-        offlineHtml &&
-        replaceProjectImagePlaceholders(
-          offlineHtml,
-          images,
-          format,
-          assetPrefix,
-        ),
-    },
-    project,
-  );
-
-  const maxMessageSizeBytes = 10 * 1024 * 1024;
-  if (zipData.byteLength > maxMessageSizeBytes) {
-    throw new Error(
-      `Project too large (${Math.round(zipData.byteLength / 1024 / 1024)}MB). Try selecting fewer images or smaller components.`,
-    );
-  }
-
-  const zip = zipData.buffer.slice(
-    zipData.byteOffset,
-    zipData.byteOffset + zipData.byteLength,
-  );
-
-  figma.ui.postMessage({
-    type: "project-zip",
-    zip,
-    format,
-    fileName: `${rootName}-${format}.zip`,
-  });
-};
-
-```
-
-### Core Architecture Module: `apps/plugin/plugin-src/settings.ts`
-```
-import type { PluginSettings } from "types";
-import { defaultPluginSettings } from "types/src/defaultSettings";
-
-type SavedSettings = Omit<PluginSettings, "imagePlaceholderMode">;
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-const isString = (value: unknown): value is string => typeof value === "string";
-const isBoolean = (value: unknown): value is boolean =>
-  typeof value === "boolean";
-
-function oneOf<const T extends string>(...options: T[]) {
-  return (value: unknown): value is T =>
-    options.some((option) => option === value);
-}
-
-function between(min: number, max: number) {
-  return (value: unknown): value is number =>
-    typeof value === "number" && value >= min && value <= max;
-}
-
-function isFontConfig(value: unknown): value is Record<string, string[]> {
-  return (
-    isRecord(value) &&
-    Object.values(value).every(
-      (fonts) => Array.isArray(fonts) && fonts.every(isString),
-    )
-  );
-}
-
-const validators = {
-  framework: oneOf("HTML", "Tailwind", "Flutter", "SwiftUI", "Compose"),
-  htmlGenerationMode: oneOf("html", "jsx", "svelte", "styled-components"),
-  tailwindGenerationMode: oneOf("html", "jsx", "twig"),
-  flutterGenerationMode: oneOf("snippet", "stateless", "fullApp"),
-  swiftUIGenerationMode: oneOf("snippet", "struct", "preview"),
-  composeGenerationMode: oneOf("snippet", "composable", "screen"),
-  showLayerNames: isBoolean,
-  embedImages: isBoolean,
-  embedVectors: isBoolean,
-  useColorVariables: isBoolean,
-  useTailwind4: isBoolean,
-  roundTailwindValues: isBoolean,
-  roundTailwindColors: isBoolean,
-  customTailwindPrefix: isString,
-  baseFontFamily: isString,
-  fontFamilyCustomConfig: isFontConfig,
-  baseFontSize: between(1, 100),
-  thresholdPercent: between(0, 50),
-} satisfies {
-  [K in keyof SavedSettings]-?: (value: unknown) => value is SavedSettings[K];
-};
-
-function isSettingKey(key: string): key is keyof typeof validators {
-  return Object.prototype.hasOwnProperty.call(validators, key);
-}
-
-export function updatePluginSetting(
-  settings: PluginSettings,
-  key: string,
-  value: unknown,
-) {
-  if (
-    !isSettingKey(key) ||
-    !validators[key](value) ||
-    Object.is(settings[key], value)
-  )
-    return settings;
-  return { ...settings, [key]: value };
-}
-
-export function readPluginSettings(input: unknown): PluginSettings {
-  return isRecord(input)
-    ? Object.entries(input).reduce(
-        (settings, [key, value]) => updatePluginSetting(settings, key, value),
-        { ...defaultPluginSettings },
-      )
-    : { ...defaultPluginSettings };
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1169,1233 +1003,342 @@ export function readPluginSettings(input: unknown): PluginSettings {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b667de3` (2026-12-02)
-**Commit Message**: Fix text alignment, clipping, and stroke export
+### Incident Patch 1: `d279a714` (2026-12-16)
+**Commit Message**: Add agent conversion tools and improve export fidelity
 
-**File**: `packages/backend/src/common/commonStroke.ts` (modified, +7/-0)
+Expose the shared converter through the SDK, CLI, MCP, and HTTP API. Add agent documentation and improve Tailwind spacing, transforms, gradients, and vector export.
+
+**File**: `AGENTS.md` (added, +7/-0)
 ```diff
-@@ -1,6 +1,13 @@
- import type { NormalizedNode } from "../normalizedNode";
- import { BorderSide } from "types";
- 
-+export function hasStrokeDashes(node: NormalizedNode): boolean {
-+  return (
-+    "dashPattern" in node &&
-+    (node.dashPattern?.some((length) => length > 0) ?? false)
-+  );
-+}
+@@ -0,0 +1,7 @@
++# Working on Figma to Code
 +
- export const commonStroke = (
-   node: NormalizedNode,
-   divideBy: number = 1,
-```
-
-**File**: `packages/backend/src/common/webText.ts` (modified, +9/-0)
-```diff
-@@ -2,6 +2,15 @@ export function textNeedsPreservedSpaces(characters: string) {
-   return / {2}|\t|^ | $/m.test(characters);
- }
- 
-+export function webTextAlignment(alignment: TextNode["textAlignHorizontal"]) {
-+  return {
-+    LEFT: "left",
-+    CENTER: "center",
-+    RIGHT: "right",
-+    JUSTIFIED: "justify",
-+  }[alignment];
-+}
++Use Node 24 and pnpm 11. Run pnpm install, then pnpm --filter @figma-to-code/core build before running the CLI from source. Run pnpm typecheck, pnpm test and pnpm lint after changes. Run pnpm build for plugin and website changes.
 +
- export function webTextTag(features: Record<string, boolean>) {
-   if (features.SUBS) return "sub";
-   if (features.SUPS) return "sup";
-```
-
-**File**: `packages/backend/src/compose/composeTextBuilder.ts` (modified, +2/-6)
-```diff
-@@ -105,12 +105,8 @@ function paragraphStyle(
-     styles.push(`lineHeight = ${numberToFixedString(height)}.sp`);
- 
-   // Text align
--  if (node.textAlignHorizontal !== "LEFT") {
--    const alignment = TEXT_ALIGN_MAP[node.textAlignHorizontal];
--    if (alignment) {
--      styles.push(`textAlign = TextAlign.${alignment}`);
--    }
--  }
-+  const alignment = TEXT_ALIGN_MAP[node.textAlignHorizontal];
-+  if (alignment) styles.push(`textAlign = TextAlign.${alignment}`);
- 
-   return styles;
- }
-```
-
-**File**: `packages/backend/src/conversion.test.ts` (modified, +163/-1)
-```diff
-@@ -870,7 +870,7 @@ it.each([
-   ["TRUNCATE", undefined, null, true],
-   ["TRUNCATE", "DISABLED", 3, false],
- ] as const)(
--  "exports Flutter ellipsis from %s/%s without inventing a line limit",
-+  "exports trailing ellipsis from %s/%s without inventing a line limit",
-   async (textAutoResize, textTruncation, maxLines, ellipsis) => {
-     const label = caption("A long caption");
-     const { document } = await label.exportAsync();
-@@ -892,6 +892,12 @@ it.each([
-     });
-     expect(dart.includes("overflow: TextOverflow.ellipsis")).toBe(ellipsis);
-     expect(dart).not.toContain("maxLines:");
-+    const swift = await convertToCode(nodes, {
-+      ...settings,
-+      framework: "SwiftUI",
-+    });
-+    expect(swift.includes(".truncationMode(.tail)")).toBe(ellipsis);
-+    expect(swift).not.toContain(".lineLimit(");
-   },
- );
- 
-@@ -1102,6 +1108,162 @@ it("keeps bottom-aligned mixed text inline and clamps the paragraph once", async
-   expect(tailwind.match(/line-clamp/g)).toHaveLength(1);
- });
- 
-+it("sizes auto-width web text to its longest line and keeps design width limits", async () => {
-+  const text = caption("A wide caption\nShort");
-+  const { document } = await text.exportAsync();
-+  const nodes = await nodesToJSON(
-+    asSelection({
-+      ...text,
-+      exportAsync: async () => ({
-+        document: {
-+          ...document,
-+          style: { ...style, textAutoResize: "WIDTH_AND_HEIGHT" },
-+          maxWidth: 96,
-+        },
-+      }),
-+    }),
-+    settings,
-+  );
-+  const html = await convertToCode(nodes, settings);
-+  expect(html).toContain("width: max-content; max-width: 96px");
-+  const preview = await generateHTMLPreview(nodes, settings);
-+  expect(preview.content).toContain("width: max-content; max-width: 96px");
-+  const tailwind = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "Tailwind",
-+    roundTailwindValues: false,
-+  });
-+  expect(tailwind).toContain("w-max max-w-24");
-+});
++Keep Figma host reads in the plugin adapter. The REST reader and shared generators must run without a global figma object. Preserve the plugin manifest's offline model. Keep the CLI, MCP and HTTP adapters on the same SDK contract. Test a shared fixture across targets when changing normalization, and update apps/web/public/agents when changing the interface.
 +
-+it.each(["snippet", "stateless", "fullApp"] as const)(
-+  "keeps mixed-size Flutter selections compact and aligned to the start in %s",
-+  async (flutterGenerationMode) => {
-+    const narrow = caption("Narrow");
-+    const { document } = await narrow.exportAsync();
-+    const nodes = await nodesToJSON(
-+      asSelection(caption("Wide")).concat(
-+        asSelection({
-+          ...liveLayer({
-+            ...document,
-+            id: "narrow",
-+            absoluteBoundingBox: { ...box, width: 48 },
-+          }),
-+          getStyledTextSegments: narrow.getStyledTextSegments,
-+        }),
-+      ),
-+      settings,
-+    );
-+    const code = await convertToCode(nodes, {
-+      ...settings,
-+      framework: "Flutter",
-+      flutterGenerationMode,
-+    });
-+    expect(code).toMatch(
-+      /Column\(\s*mainAxisSize: MainAxisSize.min,\s*crossAxisAlignment: CrossAxisAlignment.start,/,
-+    );
-+  },
-+);
++For using the converter in another project see apps/web/public/agents/guide.md.
+```
+
+**File**: `KNOWN_GAPS.md` (modified, +2/-1)
+```diff
+@@ -17,7 +17,7 @@
+ - **Arcs, rings, and borders.** Paint support still varies on editable outlines. Editable web and SwiftUI outlines preserve inside and outside alignment. Unequal rounded borders remain approximate in several targets.
+ - **Line endings and patterns.** HTML and Tailwind use Figma’s resolved stroke paths for line endings when available. Native exports and open vector paths still omit specialized endings. Web lines preserve linear gradients. Other gradient strokes can fall back to the first stop. Flutter preserves dash patterns on editable outlines. Some other non-solid strokes still use an approximate dash pattern.
+ - **Stacked paints.** Native exports can simplify multiple visible fills, strokes, and their blend modes.
+-- **Gradients.** SwiftUI supports linear, radial, and angular fills and strokes, with approximations for some handle transforms. Compose supports linear and radial gradients. Flutter approximates some elliptical radials. Diamond gradients remain absent or approximate across targets.
++- **Gradients.** SwiftUI supports linear, radial, and angular fills and strokes, with approximations for some handle transforms. Compose supports linear and radial gradients. Flutter maps the two radial handles into the paint bounds and draws a diamond fill as four clipped linear gradients. Degenerate diamond axes, gradient strokes and text remain limited. HTML approximates diamond gradients with CSS.
+ - **Effects.** Background blur, glass, noise, texture, shadow spread, and blend modes remain incomplete or target-dependent. SwiftUI lacks inner shadows and exact drop-shadow spread.
+ - **Specialized layers.** Text paths, embeds, media, FigJam objects, widgets, and presentation-specific nodes lack general-purpose exports.
+ - **SVG reuse.** Inline SVG definitions are isolated across layers of one export. Mounting the same generated component repeatedly can duplicate SVG IDs. Arbitrary SVG stylesheets also exceed the current ID rewrite.
+@@ -35,6 +35,7 @@
+ 
+ - **Image fidelity.** Crop, tiling, transforms, filters, and stacked image paints are not fully editable. Downloads can preserve the appearance using a raster fill.
+ - **Image permissions.** Raster fill export uses a temporary rectangle on the active Figma page, which requires write access. The design reference uses a bounded set of thumbnails and falls back to placeholders when preview exports are unavailable. Downloaded native projects carry local assets. Some copied snippets use placeholders.
++- **Tailwind spacing.** v4 accepts a positive `--spacing` in rem or px in Advanced Tailwind settings. Clear the field to use 0.25rem. Downloaded projects include the override. Snippets assume the receiving project uses the same theme. Values calculated at runtime and per-token overrides are unsupported. v3 keeps the fixed utility table. Exact utilities take priority even with rounding disabled.
+ - **Tailwind and Twig.** The offline preview uses inline CSS. The generated Tailwind page or Twig template loads a pinned browser compiler from a CDN. Symfony component tags require corresponding components registered in the receiving app.
+ - **Native setup.** The ZIP supplies an Xcode project and a checksum-pinned Gradle wrapper. Android still needs a JDK and SDK, Flutter needs platform setup, and physical iOS devices need signing.
+ - **Reproducible web installs.** Generated web starters do not include package lockfiles, so compatible dependency resolution can vary over time.
+```
+
+**File**: `README.md` (modified, +12/-0)
+```diff
+@@ -15,6 +15,18 @@
+   <a href="#how-conversion-works">Explore the source</a>
+ </p>
+ 
++## For AI agents and developers
 +
-+it("preserves left-aligned paragraphs when exported into a styled host", async () => {
-+  const nodes = await nodesToJSON(
-+    asSelection(caption("First line\nSecond")),
-+    settings,
-+  );
-+  const html = await convertToCode(nodes, settings);
-+  const tailwind = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "Tailwind",
-+  });
-+  const compose = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "Compose",
-+  });
-+  const flutter = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "Flutter",
-+  });
-+  const swift = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "SwiftUI",
-+  });
-+  expect(html).toContain("text-align: left");
-+  expect(tailwind).toContain("text-left");
-+  expect(compose).toContain("textAlign = TextAlign.Left");
-+  expect(flutter).toContain("textAlign: TextAlign.left");
-+  expect(swift).toContain(".multilineTextAlignment(.leading)");
-+});
++Choose **Copy for AI** to copy the current code, companion files, settings, palette and warnings. For offline conversion outside Figma, use **About → Copy Selection JSON** and save the result as a JSON file. Try the included sample from a checkout with Node 24 and pnpm 11.
 +
-+it.each([
-+  ["INSIDE", [8, 3], "border", "dashed"],
-+  ["CENTER", [8, 3], "outline", "dashed"],
-+  ["OUTSIDE", [0, 0], "outline", "solid"],
-+] as const)(
-+  "keeps a %s %j shape stroke %s %s in web exports",
-+  async (strokeAlign, dashPattern, property, lineStyle) => {
-+    const nodes = await nodesToJSON(
-+      asSelection(
-+        liveLayer({
-+          id: "stroke",
-+          name: "Stroke",
-+          type: "RECTANGLE",
-+          absoluteBoundingBox: box,
-+          strokes: [solid],
-+          strokeAlign,
-+          strokeWeight: 3,
-+          dashPattern,
-+        }),
-+      ),
-+      settings,
-+    );
-+    const html = await convertToCode(nodes, settings);
-+    expect(html).toContain(`${property}: 3px black ${lineStyle}`);
-+    for (const useTailwind4 of [true, false]) {
-+      const code = await convertToCode(nodes, {
-+        ...settings,
-+        framework: "Tailwind",
-+        useTailwind4,
-+        customTailwindPrefix: "tw-",
-+      });
-+      const dashedUtility = `${useTailwind4 ? "tw:" : "tw-"}${property}-dashed`;
-+      expect(code.includes(dashedUtility)).toBe(lineStyle === "dashed");
-+    }
-+  },
-+);
++```sh
++pnpm install
++pnpm --filter @figma-to-code/core build
++node packages/cli/src/cli.js convert apps/web/public/agents/sample.json --target react-tailwind --json
++```
 +
-+it.each([true, false])(
-+  "uses non-scrolling frame
++The [agent guide](apps/web/public/agents/guide.md) covers the SDK, CLI, MCP tools, self-hosted HTTP API and Figma links. See the [skill](apps/web/public/agents/figma-to-code/SKILL.md) and [JSON schemas](apps/web/public/agents/schema.json). Local JSON conversion works offline. Links require Figma access. HTTP sends your selection to the chosen server. REST exports use image placeholders and may differ from the plugin for text, variables, grids and vectors.
++
+ ## From selection to code
+ 
+ Select a frame, component, group, or individual layer. Copy the output into an existing app or download a starter project with the code and image assets.
 ```
 
-**File**: `packages/backend/src/flutter/flutterMain.ts` (modified, +11/-13)
+**File**: `apps/plugin/plugin-src/settings.ts` (modified, +2/-0)
 ```diff
-@@ -96,6 +96,14 @@ export const flutterMain = (
+@@ -1,3 +1,4 @@
++import { isTailwindSpacing } from "types/src/tailwindSpacing";
+ import type { PluginSettings } from "types";
+ import { defaultPluginSettings } from "types/src/defaultSettings";
  
-   const roots = flutterWidgetList(context, sceneNode);
-   const snippet = settings.flutterGenerationMode === "snippet";
-+  const selection =
-+    snippet && roots.length <= 1
-+      ? (roots[0] ?? "")
-+      : generateWidgetCode("Column", {
-+          mainAxisSize: "MainAxisSize.min",
-+          crossAxisAlignment: "CrossAxisAlignment.start",
-+          children: roots,
-+        });
-   const imports = [
-     context.usesLayerStack &&
-       (snippet
-@@ -115,24 +123,14 @@ export const flutterMain = (
-       if (helpers) helpers.push({ name: flowHelperName, code });
-       else notes.push(`/* Save as ${flowHelperName}:\n${code}\n*/`);
-     }
--    const expression =
--      roots.length > 1
--        ? generateWidgetCode("Column", {
--            mainAxisSize: "MainAxisSize.min",
--            children: roots,
--          })
--        : (roots[0] ?? "");
--    return [...notes, expression].join("\n");
-+    return [...notes, selection].join("\n");
-   }
- 
-   const name = stringToClassName(sceneNode[0]?.name || "Layer") + "FigmaView";
--  const result = generateWidgetCode("Column", {
--    children: roots,
--  });
-   const output =
-     settings.flutterGenerationMode === "fullApp"
--      ? getFullAppTemplate(name, result)
--      : getStatelessTemplate(name, result);
-+      ? getFullAppTemplate(name, selection)
-+      : getStatelessTemplate(name, selection);
-   return [
-     imports.join("\n"),
-     output,
+@@ -48,6 +49,7 @@ const validators = {
+   baseFontFamily: isString,
+   fontFamilyCustomConfig: isFontConfig,
+   baseFontSize: between(1, 100),
++  tailwindSpacing: isTailwindSpacing,
+   thresholdPercent: between(0, 50),
+ } satisfies {
+   [K in keyof SavedSettings]-?: (value: unknown) => value is SavedSettings[K];
 ```
 
-**File**: `packages/backend/src/flutter/flutterTextBuilder.ts` (modified, +1/-2)
+**File**: `apps/plugin/test/browser/figma-host.test.mjs` (modified, +49/-0)
 ```diff
-@@ -35,8 +35,7 @@ export class FlutterTextBuilder extends FlutterDefaultBuilder {
-     const basicTextStyle = {
-       maxLines: limit ?? "",
-       overflow: textUsesEllipsis(node) ? "TextOverflow.ellipsis" : "",
--      textAlign:
--        alignHorizontal !== "left" ? `TextAlign.${alignHorizontal}` : "",
-+      textAlign: `TextAlign.${alignHorizontal}`,
-     };
- 
-     const segments = this.getTextSegments(node);
-```
-
-**File**: `packages/backend/src/html/builderImpl/htmlBorderRadius.ts` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ export const htmlBorderRadius = (
-     "clipsContent" in node &&
-     node.clipsContent === true
-   ) {
--    comp.push(formatWithJSX("overflow", isJsx, "hidden"));
-+    comp.push(formatWithJSX("overflow", isJsx, "clip"));
-   }
- 
-   if (node.type === "ELLIPSE") {
-```
-
-**File**: `packages/backend/src/html/builderImpl/htmlSize.ts` (modified, +8/-11)
-```diff
-@@ -13,16 +13,11 @@ export const htmlSizePartial = (
-   preview: boolean,
- ): { width: string; height: string; constraints: string[] } => {
-   const size = nodeSize(node);
--  if (preview && node.parent === undefined) {
-+  const previewRoot = preview && node.parent === undefined;
-+  if (previewRoot && node.type !== "TEXT") {
-     return {
--      width:
--        node.type === "TEXT" && size.width === null
--          ? ""
--          : formatWithJSX("width", isJsx, "100%"),
--      height:
--        node.type === "TEXT" && size.height === null
--          ? ""
--          : formatWithJSX("height", isJsx, "100%"),
-+      width: formatWithJSX("width", isJsx, "100%"),
-+      height: formatWithJSX("height", isJsx, "100%"),
-       constraints: [],
-     };
-   }
-@@ -33,7 +28,9 @@ export const htmlSizePartial = (
- 
-   let w = "";
-   if (typeof size.width === "number") {
--    w = formatWithJSX("width", isJsx, size.width);
-+    w = formatWithJSX("width", isJsx, previewRoot ? "100%" : size.width);
-+  } else if (size.width === null && node.type === "TEXT") {
-+    w = formatWithJSX("width", isJsx, "max-content");
-   } else if (size.width === "fill" && fillsContainingBlock) {
-     w = formatWithJSX("width", isJsx, "100%");
-   } else if (size.width === "fill") {
-@@ -54,7 +51,7 @@ export const htmlSizePartial = (
- 
-   let h = "";
-   if (typeof size.height === "number") {
--    h = formatWithJSX("height", isJsx, size.height);
-+    h = formatWithJSX("height", isJsx, previewRoot ? "100%" : size.height);
-   } else if (size.height === "fill" && fillsContainingBlock) {
-     h = formatWithJSX("height", isJsx, "100%");
-   } else if (size.height === "fill") {
-```
-
----
-
-### Incident Patch 2: `d93963ef` (2026-12-02)
-**Commit Message**: Preserve zero-size layers and refine grid rendering
-
-**File**: `packages/backend/src/common/webGrid.ts` (modified, +2/-1)
-```diff
-@@ -11,10 +11,11 @@ function trackList(tracks: GridTrackSize[]) {
- }
- 
- const alignment = {
-+  // Fill items already get explicit 100% sizing. CSS normal would also stretch Hug items.
-+  AUTO: "start",
-   MIN: "start",
-   CENTER: "center",
-   MAX: "end",
--  AUTO: "normal",
- };
- 
- export function webGridStyles(node: NormalizedNode): Record<string, string> {
-```
-
-**File**: `packages/backend/src/compose/builderImpl/composeSize.ts` (modified, +2/-2)
-```diff
-@@ -32,12 +32,12 @@ export const composeSize = (node: NormalizedNode): string | null => {
-     ) {
-       modifiers.push("fillMaxWidth()");
-       if (flexColumns) modifiers.push(`width(${width}.dp)`);
--    } else if (!hugWidth && (node.width > 0 || flexColumns))
-+    } else if (!hugWidth && (node.width >= 0 || flexColumns))
-       modifiers.push(`width(${width}.dp)`);
-     if (node.layoutSizingVertical === "FILL") {
-       modifiers.push("fillMaxHeight()");
-       if (flexRows) modifiers.push(`height(${height}.dp)`);
--    } else if (!hugHeight && (node.height > 0 || flexRows))
-+    } else if (!hugHeight && (node.height >= 0 || flexRows))
-       modifiers.push(`height(${height}.dp)`);
- 
-     // Handle special cases for size constraints
-```
-
-**File**: `packages/backend/src/compose/composeLine.ts` (modified, +9/-4)
-```diff
-@@ -5,12 +5,17 @@ import { composePaint } from "./builderImpl/composeColor";
- import { composeSize } from "./builderImpl/composeSize";
- 
- export function composeLine(node: NormalizedNode<"LINE">): string {
--  const size = [composeSize(node), "height(0.dp)"].filter(Boolean).join(".");
-+  const modifier = [
-+    "Modifier",
-+    composeSize({ ...node, height: 0, layoutSizingVertical: "FIXED" }),
-+  ]
-+    .filter(Boolean)
-+    .join(".");
-   const stroke = retrieveTopFill(node.strokes);
-   const paint = stroke && composePaint(stroke);
-   const weight = node.strokeWeight;
--  if (!paint || typeof weight !== "number" || weight <= 0)
--    return `Spacer(modifier = Modifier.${size})`;
-+  if (!stroke || !paint || typeof weight !== "number" || weight <= 0)
-+    return `Spacer(modifier = ${modifier})`;
- 
-   const args = [
-     `${stroke.type === "SOLID" ? "color" : "brush"} = ${paint}`,
-@@ -30,7 +35,7 @@ export function composeLine(node: NormalizedNode<"LINE">): string {
-       `pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(${intervals}))`,
+@@ -136,6 +136,24 @@ test(
+       await colorChip.evaluate((node) => node.style.backgroundColor),
+       "rgb(255, 0, 0)",
      );
-   }
--  return `Spacer(modifier = Modifier.${size}.drawBehind {
-+  return `Spacer(modifier = ${modifier}.drawBehind {
-     drawLine(
-         ${args.join(",\n        ")}
-     )
++    const agentCopy = plugin.getByRole("button", {
++      name: "Copy for AI",
++      exact: true,
++    });
++    await agentCopy.evaluate(() => {
++      document.execCommand = () => {
++        document.body.dataset.agentExport = document.getSelection().toString();
++        return true;
++      };
++    });
++    await agentCopy.click();
++    const payload = JSON.parse(
++      await plugin.locator("body").getAttribute("data-agent-export"),
++    );
++    assert.ok(payload.code.length > 0);
++    assert.ok(Array.isArray(payload.diagnostics));
++    assert.ok(payload.settings.framework);
++    await agentCopy.waitFor();
+     const originalX = (await downloadButton.boundingBox()).x;
+     await codeCopy.evaluate(() => {
+       document.execCommand = () => true;
+@@ -412,6 +430,37 @@ test(
+       .getByText("Advanced Tailwind settings", { exact: true })
+       .click();
+     assert.equal(await v4.getAttribute("aria-pressed"), "true");
++    const spacing = plugin.getByLabel("Spacing Unit (--spacing)", {
++      exact: true,
++    });
++    assert.equal(await spacing.getAttribute("placeholder"), "0.25rem");
++    await spacing.fill("0rem");
++    assert.equal(await spacing.getAttribute("aria-invalid"), "true");
++    await spacing.fill("0.5rem");
++    await plugin.getByText(/gives 32px of padding/).waitFor();
++    await spacing.press("Enter");
++    const renderedCode = plugin.locator("pre code").first();
++    await renderedCode.filter({ hasText: "w-4 h-0.5" }).waitFor();
++    await downloadButton.click();
++    const customDownload = page.waitForEvent("download");
++    await plugin
++      .locator('[data-slot="popover-content"]')
++      .getByRole("button", { name: "HTML", exact: true })
++      .click();
++    const customFiles = unzipSync(
++      await readFile(await (await customDownload).path()),
++    );
++    const customPage = strFromU8(customFiles["accent/tailwind.html"]);
++    assert.match(customPage, /@theme \{ --spacing: 0\.5rem; \}/);
++    assert.match(customPage, /w-4 h-0\.5/);
++    await v3.click();
++    await spacing.waitFor({ state: "detached" });
++    await renderedCode.filter({ hasText: "w-8 h-1" }).waitFor();
++    await v4.click();
++    assert.equal(await spacing.inputValue(), "0.5rem");
++    await spacing.fill("");
++    await spacing.press("Enter");
++    await renderedCode.filter({ hasText: "w-8 h-1" }).waitFor();
+     await prefix.fill("tw3-");
+     assert.equal(await prefix.getAttribute("aria-invalid"), "true");
+     await v3.click();
 ```
 
-**File**: `packages/backend/src/compose/composeMain.ts` (modified, +1/-1)
+**File**: `apps/plugin/test/controller.test.mjs` (modified, +17/-0)
 ```diff
-@@ -239,7 +239,7 @@ function composeNode(context: RenderContext, node: NormalizedNode): string {
+@@ -192,6 +192,7 @@ test("rejects obsolete and out-of-range saved preferences and invalid changes",
+       getAsync: async () => ({
+         framework: "Old",
+         baseFontSize: -1,
++        tailwindSpacing: "0rem",
+         thresholdPercent: 90,
+         showLayerNames: true,
+       }),
+@@ -206,6 +207,7 @@ test("rejects obsolete and out-of-range saved preferences and invalid changes",
+   );
+   assert.equal(settings.framework, "HTML");
+   assert.equal(settings.baseFontSize, 16);
++  assert.equal(settings.tailwindSpacing, "");
+   assert.equal(settings.thresholdPercent, 15);
+   assert.equal(settings.showLayerNames, true);
+   await figma.ui.onmessage({
+@@ -220,6 +222,19 @@ test("rejects obsolete and out-of-range saved preferences and invalid changes",
+     value: "Compose",
+   });
+   assert.equal(writes[0].framework, "Compose");
++  const setSpacing = (value) =>
++    figma.ui.onmessage({
++      type: "pluginSettingWillChange",
++      key: "tailwindSpacing",
++      value,
++    });
++  for (const value of [0, null, "4em", "-1px", "0px", "1rem; color: red"])
++    await setSpacing(value);
++  assert.equal(writes.length, 1);
++  await setSpacing("0.375rem");
++  assert.equal(writes[1].tailwindSpacing, "0.375rem");
++  await setSpacing("");
++  assert.equal(writes[2].tailwindSpacing, "");
+ });
+ 
+ test("returns layer-specific Dev Mode diagnostics for unsupported selections", async () => {
+@@ -488,6 +503,7 @@ for (const useTailwind4 of [true, false]) {
+     async () => {
+       const generate = await startCodegen({
+         useTailwind4,
++        tailwindSpacing: "8px",
+         customTailwindPrefix: "tw-",
+       });
+       const blocks = await generate({
+@@ -498,6 +514,7 @@ for (const useTailwind4 of [true, false]) {
+         blocks[0].code,
+         useTailwind4 ? /className="tw:/ : /className="tw-/,
+       );
++      assert.match(blocks[0].code, useTailwind4 ? /tw:w-15 / : /tw-w-28 /);
+       assert.equal(blocks[1].title, "Tailwind Colors");
+       assert.match(blocks[1].code, /^FF0000;/);
+       assert.equal(blocks[2].title, "Text Styles");
+```
+
+**File**: `apps/plugin/test/ui.test.mjs` (modified, +6/-0)
+```diff
+@@ -111,3 +111,9 @@ test("the preview replaces placeholder image sources without rewriting design te
+   assert.equal(html.split(url).length - 1, 3);
+   assert.equal(html.match(/data:image\/svg\+xml,/g)?.length, 2);
+ });
++
++test("agent copy is offered alongside plain code for a completed export", () => {
++  const html = render({ code: "<div />" });
++  assert.match(html, /aria-label="Copy for AI"/);
++  assert.match(html, /aria-label="Copy to clipboard"/);
++});
+```
+
+**File**: `apps/web/app/MarketingShell.tsx` (modified, +10/-5)
+```diff
+@@ -33,11 +33,16 @@ const links = [
+ ];
+ 
+ function SiteLinks() {
+-  return links.map(([section, label]) => (
+-    <SectionLink key={section} section={section}>
+-      {label}
+-    </SectionLink>
+-  ));
++  return (
++    <>
++      {links.map(([section, label]) => (
++        <SectionLink key={section} section={section}>
++          {label}
++        </SectionLink>
++      ))}
++      <Link href="/docs/agents">For agents</Link>
++    </>
++  );
  }
  
- function composeContainer(node: NormalizedNode, children: string): string {
--  if ((node.width <= 0 || node.height <= 0) && !children)
-+  if ((node.width < 0 || node.height < 0) && !children)
-     return "// Invalid node dimensions";
-   let modifier = composeContainerModifier(node);
-   // Empty auto-layout frames are normalized as rectangles and can still hug their padding.
-```
-
-**File**: `packages/backend/src/conversion.test.ts` (modified, +208/-11)
-```diff
-@@ -1306,6 +1306,67 @@ it("reports zero preview bounds for an empty selection", async () => {
-   });
- });
- 
-+it("preserves a zero-height frame as the origin of its overhanging children", async () => {
-+  const children = [
-+    {
-+      id: "badge",
-+      name: "Badge",
-+      type: "RECTANGLE",
-+      absoluteBoundingBox: {
-+        x: box.x + 7,
-+        y: box.y - 5,
-+        width: 24,
-+        height: 16,
-+      },
-+      fills: [solid],
-+    },
-+    {
-+      id: "zero",
-+      name: "Zero Width",
-+      type: "RECTANGLE",
-+      absoluteBoundingBox: { x: box.x, y: box.y, width: 0, height: 12 },
-+    },
-+  ];
-+  const frame = {
-+    ...liveLayer({
-+      id: "anchor",
-+      name: "Anchor",
-+      type: "FRAME",
-+      layoutMode: "NONE",
-+      absoluteBoundingBox: { ...box, height: 0 },
-+      children,
-+    }),
-+    children: children.map(liveLayer),
-+  };
-+  const nodes = await nodesToJSON(asSelection(frame), settings);
-+  const html = await convertToCode(nodes, {
-+    ...settings,
-+    showLayerNames: true,
-+  });
-+  expect(html).toMatch(
-+    /data-layer="Anchor"[^>]*height: 0px[^>]*position: relative/,
-+  );
-+  expect(html).toMatch(
-+    /data-layer="Badge"[^>]*left: 7px; top: -5px; position: absolute/,
-+  );
-+  const styled = await convertToCode(nodes, {
-+    ...settings,
-+    htmlGenerationMode: "styled-components",
-+  });
-+  expect(styled).toMatch(
-+    /<StyledAnchor[^>]*>[\s\S]*<StyledBadge[\s\S]*<StyledZeroWidth[\s\S]*<\/StyledAnchor>/,
-+  );
-+  const compose = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "Compose",
-+  });
-+  expect(compose).toContain("Modifier.width(120.dp).height(0.dp)");
-+  expect(compose).toContain("absoluteOffset(x = 7.dp, y = -5.dp)");
-+  expect(compose).toContain(
-+    "Spacer(modifier = Modifier.width(0.dp).height(12.dp))",
-+  );
-+});
-+
- it("centers one painted stroke on a zero-height line", async () => {
-   const layer = liveLayer({
-     id: "rule",
-@@ -1337,6 +1398,49 @@ it("centers one painted stroke on a zero-height line", async () => {
-   expect(swift).toContain(
-     ".stroke(.black, style: StrokeStyle(lineWidth: 4, dash: [3, 2]))",
-   );
-+  const compose = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "Compose",
-+  });
-+  expect(compose).toContain("Modifier.width(120.dp).height(0.dp).drawBehind");
-+  expect(compose.match(/drawLine\(/g)).toHaveLength(1);
-+  expect(compose).toContain("strokeWidth = 4.dp.toPx()");
-+  expect(compose).toContain(
-+    "dashPathEffect(floatArrayOf(3.dp.toPx(), 2.dp.toPx()))",
-+  );
-+  const dart = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "Flutter",
-+  });
-+  expect(dart).toMatch(/width: 120,\s+height: 0,/);
-+  expect(dart).toMatch(/top: -2,\s+height: 4,\s+child: ColoredBox/);
-+  expect(dart.match(/ColoredBox\(/g)).toHaveLength(1);
-+  expect(dart).not.toContain("Border.all(");
-+});
-+
-+it("keeps Compose line opacity on its stroke and normalizes odd dash lists", async () => {
-+  const line = liveLayer({
-+    id: "dashed",
-+    type: "LINE",
-+    name: "Dashed",
-+    opacity: 0.5,
-+    absoluteBoundingBox: { ...box, height: 0 },
-+    strokes: [solid],
-+    strokeWeight: 2,
-+  });
-+  const nodes = await nodesToJSON(
-+    asSelection({ ...line, dashPattern: [3, 2, 1] }),
-+    settings,
-+  );
-+  const compose = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "Compose",
-+  });
-+  expect(compose).toContain("alpha = 0.5f");
-+  expect(compose).not.toContain("Modifier.alpha(");
-+  expect(compose).toContain(
-+    "floatArrayOf(3.dp.toPx(), 2.dp.toPx(), 1.dp.toPx(), 3.dp.toPx(), 2.dp.toPx(), 1.dp.toPx())",
-+  );
- });
- 
- describe("export precision", () => {
-@@ -2169,22 +2273,108 @@ it("allocates ordinary SwiftUI stack space to fill layers after its fixed siblin
-   expect(swift).toContain("minimum: 0, maximum: 35");
- });
- 
-+it("keeps hug-sized web grid items intrinsic with automatic alignment", async () => {
-+  const tile = {
-+    id: "tile",
-+    name: "Tile",
-+    type: "RECTANGLE",
-+    absoluteBoundingBox: { ...box, width: 24, height: 16 },
-+    fills: [solid],
-+  };
-+  const items = [
-+    {
-+      id: "hug",
-+      name: "Hug",
-+      type: "FRAME",
-+      absoluteBoundingBox: tile.absoluteBoundingBox,
-+      layoutMode: "HORIZONTAL",
-+      layoutSizingHorizontal: "HUG",
-+      layoutSizingVertical: "HUG",
-+      children: [tile],
-+    },
-+    {
-+      id: "fill",
-+      name: "Fill",
-+      type: "FRAME",
-+      absoluteBoundingBox: { ...box, x: box.x + 80, width: 40 },
-+      layoutMode: "HORIZONTAL",
-+      layoutSizingHorizontal: "FILL",
-+      layoutSizingVertical: "FILL",
-+      children: [
-+        {
-+          ...tile,
-+          id: "fill-tile",
-+          absoluteBoundingBox: { ...tile.absoluteBoundingBox, x: box.x + 80 },
-+        },
-+      ],
-+    },
-+  ];
-+  const frame = {
-+    ...liveLayer({
-+      id: "grid",
-+      name: "Grid",
-+      type: "FRAME",
-+      layoutMode: "GRID",
-+      absoluteBoundingBox: box,
-+      children: items,
-+    }),
-+    gridC
-```
-
-**File**: `packages/backend/src/flutter/flutterGrid.ts` (modified, +4/-2)
-```diff
-@@ -44,11 +44,13 @@ export function flutterGrid(
-   for (const [index, child] of layers.entries()) {
-     const cell = child.gridCell;
-     if (!cell) {
--      const widget = render({
-+      const overlay: NormalizedNode & { layoutPositioning: "ABSOLUTE" } = {
-         ...child,
-+        layoutPositioning: "ABSOLUTE",
-         x: child.x - (node.paddingLeft ?? 0),
-         y: child.y - (node.paddingTop ?? 0),
--      });
-+      };
-+      const widget = render(overlay);
-       if (!widget) continue;
-       if (index < firstCell) behind.push(widget);
-       else if (index > lastCell) above.push(widget);
-```
-
-**File**: `packages/backend/src/html/htmlMain.ts` (modified, +2/-2)
-```diff
-@@ -323,8 +323,8 @@ const htmlContainer = async (
-   additionalStyles: string[] = [],
-   settings: HtmlRenderContext,
- ): Promise<string> => {
--  // ignore the view when size is zero or less
--  if (node.width <= 0 || node.height <= 0) {
-+  // A zero-size layer can still position children or occupy a layout slot.
-+  if (node.width < 0 || node.height < 0) {
-     return children;
-   }
- 
+ function SiteHeader() {
 ```
 
 ---
 
-### Incident Patch 3: `8aaae5a1` (2026-12-02)
-**Commit Message**: Improve gradient and line rendering across native exports
+### Incident Patch 2: `9d8b0f58` (2026-12-13)
+**Commit Message**: Move version selection into advanced Tailwind settings
 
-**File**: `packages/backend/src/compose/builderImpl/composeColor.ts` (modified, +43/-8)
+**File**: `apps/plugin/test/browser/figma-host.test.mjs` (modified, +2/-1)
 ```diff
-@@ -1,23 +1,58 @@
- import type { Paint } from "../../api_types";
- import { rgbTo8hex } from "../../common/color";
--import { numberToFixedString } from "../../common/numToAutoFixed";
- 
- function colorLiteral(color: RGB, opacity: number): string {
-   return `Color(0x${rgbTo8hex(color, opacity).toUpperCase()})`;
- }
- 
-+const point = ({ x, y }: Vector) =>
-+  `Offset(size.width * ${x}f, size.height * ${y}f)`;
-+
- export function composePaint(fill: Paint): string | null {
-   const opacity = fill.opacity ?? 1;
-   if (fill.type === "SOLID") return colorLiteral(fill.color, opacity);
-   if (fill.type !== "GRADIENT_LINEAR" && fill.type !== "GRADIENT_RADIAL") {
-     return null;
-   }
- 
--  const stops = fill.gradientStops.map((stop) => {
--    const color = colorLiteral(stop.color, opacity * stop.color.a);
--    return `${numberToFixedString(stop.position)}f to ${color}`;
--  });
--  const gradient =
--    fill.type === "GRADIENT_LINEAR" ? "linearGradient" : "radialGradient";
--  return `Brush.${gradient}(${stops.join(", ")})`;
-+  const [start, end, cross] = fill.gradientHandlePositions;
-+  const colors = fill.gradientStops.map((stop) =>
-+    colorLiteral(stop.color, opacity * stop.color.a),
-+  );
-+  const stops = fill.gradientStops.map((stop) => `${stop.position}f`);
-+  if (fill.type === "GRADIENT_LINEAR") {
-+    return shaderBrush("LinearGradientShader", [
-+      `from = ${point(start)}`,
-+      `to = ${point(end)}`,
-+      `colors = listOf(${colors.join(", ")})`,
-+      `colorStops = listOf(${stops.join(", ")})`,
-+    ]);
-+  }
-+
-+  // Compose's native radial shader is circular. Use the larger axis in pixels.
-+  const center = point(start);
-+  const radius = [end, cross]
-+    .map((handle) => `(${point(handle)} - center).getDistance()`)
-+    .join(", ");
-+  return shaderBrush(
-+    "RadialGradientShader",
-+    [
-+      "center = center",
-+      `radius = maxOf(${radius}).coerceAtLeast(0.01f)`,
-+      `colors = listOf(${colors.join(", ")})`,
-+      `colorStops = listOf(${stops.join(", ")})`,
-+    ],
-+    `    val center = ${center}\n`,
-+  );
-+}
-+
-+// The brush also works for borders and receives their actual drawing size.
-+function shaderBrush(shader: string, args: string[], setup = "") {
-+  return `object : androidx.compose.ui.graphics.ShaderBrush() {
-+  override fun createShader(size: androidx.compose.ui.geometry.Size): androidx.compose.ui.graphics.Shader {
-+${setup}    return androidx.compose.ui.graphics.${shader}(
-+      ${args.join(",\n      ")}
-+    )
-+  }
-+}`;
- }
+@@ -406,11 +406,12 @@ test(
+     const version = plugin.getByRole("group", { name: "Version", exact: true });
+     const v3 = version.getByRole("button", { name: "v3" });
+     const v4 = version.getByRole("button", { name: "v4" });
+-    assert.equal(await v4.getAttribute("aria-pressed"), "true");
++    assert.equal(await version.isVisible(), false);
+     assert.equal(await prefix.isVisible(), false);
+     await plugin
+       .getByText("Advanced Tailwind settings", { exact: true })
+       .click();
++    assert.equal(await v4.getAttribute("aria-pressed"), "true");
+     await prefix.fill("tw3-");
+     assert.equal(await prefix.getAttribute("aria-invalid"), "true");
+     await v3.click();
 ```
 
-**File**: `packages/backend/src/compose/composeDefaultBuilder.ts` (modified, +2/-1)
+**File**: `apps/plugin/test/browser/website.test.mjs` (modified, +8/-0)
 ```diff
-@@ -45,7 +45,8 @@ export class ComposeDefaultBuilder {
-     if ("visible" in node) {
-       this.child = composeVisibility(node, this.child);
-     }
--    if ("opacity" in node) {
-+    // Draw zero-height lines with stroke alpha so a compositing layer cannot crop them.
-+    if (node.type !== "LINE" && "opacity" in node) {
-       this.child = composeOpacity(node, this.child);
-     }
-     return this;
-```
-
-**File**: `packages/backend/src/compose/composeLine.ts` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+import { numberToFixedString as num } from "../common/numToAutoFixed";
-+import { retrieveTopFill } from "../common/retrieveFill";
-+import type { NormalizedNode } from "../normalizedNode";
-+import { composePaint } from "./builderImpl/composeColor";
-+import { composeSize } from "./builderImpl/composeSize";
-+
-+export function composeLine(node: NormalizedNode<"LINE">): string {
-+  const size = [composeSize(node), "height(0.dp)"].filter(Boolean).join(".");
-+  const stroke = retrieveTopFill(node.strokes);
-+  const paint = stroke && composePaint(stroke);
-+  const weight = node.strokeWeight;
-+  if (!paint || typeof weight !== "number" || weight <= 0)
-+    return `Spacer(modifier = Modifier.${size})`;
-+
-+  const args = [
-+    `${stroke.type === "SOLID" ? "color" : "brush"} = ${paint}`,
-+    "start = Offset.Zero",
-+    "end = Offset(size.width, 0f)",
-+    `strokeWidth = ${num(weight)}.dp.toPx()`,
-+  ];
-+  if (node.opacity != null && node.opacity !== 1)
-+    args.push(`alpha = ${node.opacity}f`);
-+
-+  const dashes = node.dashPattern ?? [];
-+  if (dashes.some((length) => length > 0)) {
-+    // Android requires an even number of intervals.
-+    const even = dashes.length % 2 ? [...dashes, ...dashes] : dashes;
-+    const intervals = even.map((length) => `${length}.dp.toPx()`).join(", ");
-+    args.push(
-+      `pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(${intervals}))`,
+@@ -129,6 +129,14 @@ test(
+     assert.equal(await options.textContent(), enabledBefore);
+     await demo.getByRole("tab", { name: "Tailwind", exact: true }).click();
+     const version = demo.getByRole("group", { name: "Version" });
++    assert.equal(await version.isVisible(), false);
++    await demo.getByText("Advanced Tailwind settings", { exact: true }).click();
++    assert.equal(
++      await version
++        .getByRole("button", { name: "v4" })
++        .getAttribute("aria-pressed"),
++      "true",
 +    );
-+  }
-+  return `Spacer(modifier = Modifier.${size}.drawBehind {
-+    drawLine(
-+        ${args.join(",\n        ")}
-+    )
-+})`;
-+}
+     await version.getByRole("button", { name: "v3" }).click();
+     assert.ok(
+       await version.evaluate(
 ```
 
-**File**: `packages/backend/src/compose/composeMain.ts` (modified, +3/-1)
+**File**: `packages/plugin-ui/src/components/CodePanel.tsx` (modified, +0/-15)
 ```diff
-@@ -11,6 +11,7 @@ import {
-   withLayerScope,
- } from "./composeLayeredFlow";
- import { composeGrid } from "./composeGrid";
-+import { composeLine } from "./composeLine";
- import { composeLayout as layout } from "./composeLayout";
- import { composePadding } from "./builderImpl/composePadding";
- import { composeContainerModifier } from "./composeContainer";
-@@ -208,8 +209,9 @@ function composeNode(context: RenderContext, node: NormalizedNode): string {
-     case "ELLIPSE":
-     case "STAR":
-     case "POLYGON":
--    case "LINE":
-       return composeContainer(node, "");
-+    case "LINE":
-+      return composeLine(node);
-     case "GROUP":
-     case "SECTION":
-       return composeContainer(
-```
-
-**File**: `packages/backend/src/conversion.test.ts` (modified, +128/-1)
-```diff
-@@ -1126,7 +1126,7 @@ it("keeps a wide ellipse and its inside stroke within the design bounds", async
-   ).toContain("rounded-[50%]");
- });
- 
--it("keeps linear gradient handles, stop positions, and opacity in SwiftUI and Flutter", async () => {
-+it("keeps linear gradient handles, stop positions, and opacity in native exports", async () => {
-   const layer = liveLayer({
-     id: "gradient",
-     type: "RECTANGLE",
-@@ -1170,8 +1170,135 @@ it("keeps linear gradient handles, stop positions, and opacity in SwiftUI and Fl
-   expect(dart).toContain("end: Alignment(0.50, 1.20)");
-   expect(dart).toContain("stops: [0, 0.2345, 1]");
-   expect(dart).toContain("const Color(0x40FF0000)");
-+  const compose = await convertToCode(nodes, {
-+    ...settings,
-+    framework: "Compose",
-+  });
-+  expect(compose).toContain("LinearGradientShader(");
-+  expect(compose).toContain(
-+    "from = Offset(size.width * 0.25f, size.height * 0.5f)",
-+  );
-+  expect(compose).toContain(
-+    "to = Offset(size.width * 0.75f, size.height * 1.1f)",
-+  );
-+  expect(compose).toContain("colorStops = listOf(0f, 0.2345f, 1f)");
-+  expect(compose).toContain("Color(0x40FF0000)");
-+});
-+
-+it("keeps an off-center radial gradient and rotates an angular gradient once", async () => {
-+  const gradient = {
-+    opacity: 0.5,
-+    gradientHandlePositions: [
-+      { x: 0.25, y: 0.75 },
-+      { x: 0.25, y: 1.15 },
-+      { x: 0.05, y: 0.75 },
-+    ],
-+    gradientStops: [
-+      { position: 0, color: { r: 1, g: 0, b: 0, a: 0.5 } },
-+      { position: 0.1234, color: { r: 0, g: 1, b: 0, a: 1 } },
-+      { position: 1, color: { r: 0, g: 0, b: 1, a: 1 } },
-+    ],
-+  };
-+  const shape = (type: "GRADIENT_RADIAL" | "GRADIENT_ANGULAR") =>
-+    liveLayer({
-+      id: type,
-+      name: type,
-+      type: "RECTANGLE",
-+      absoluteBoundingBox: box,
-+      fills: [{ ...gradient, type }],
-+    });
-+  const radial = await nodesToJSON(
-+    asSelection(shape("GRADIENT_RADIAL")),
-+    settings,
-+  );
-+  const angular = await nodesToJSON(
-+    asSelection(shape("GRADIENT_ANGULAR")),
-+    settings,
-+  );
-+  const radialDart = await convertToCode(radial, {
-+    ...settings,
-+    framework: "Flutter",
-+  });
-+  expect(radialDart).toContain("RadialGradient(");
-+  expect(radialDart).toContain("center: Alignment(-0.50, 0.50)");
-+  expect(radialDart).toContain("stops: [0, 0.1234, 1]");
-+  expect(radialDart).toContain("const Color(0x40FF0000)");
-+  const sweepDart = await convertToCode(angular, {
-+    ...settings,
-+    framework: "Flutter",
-+  });
-+  expect(sweepDart).toContain("center: Alignment(-0.50, 0.50)");
-+  expect(sweepDart).toContain("startAngle: 1.5707963267948966");
-+  expect(sweepDart).toContain("endAngle: 7.853981633974483");
-+  expect(sweepDart).toContain("tileMode: TileMode.repeated");
-+  expect(sweepDart).toContain("stops: [0, 0.1234, 1]");
-+  expect(sweepDart).toContain("const Color(0x40FF0000)");
-+  expect(sweepDart).not.toContain("GradientRotation");
-+  const compose = await convertToCode(radial, {
-+    ...settings,
-+    framework: "Compose",
-+  });
-+  expect(compose).toContain("RadialGradientShader(");
-+  expect(compose).toContain(
-+    "val center = Offset(size.width * 0.25f, size.height * 0.75f)",
-+  );
-+  expect(compose).toContain(
-+    "Offset(size.width * 0.05f, size.height * 0.75f) - center",
-+  );
-+  expect(compose).toContain("colorStops = listOf(0f, 0.1234f, 1f)");
- });
- 
-+it.each([
-+  [false, false],
-+  [false, true],
-+  [true, false],
-+  [true, true],
-+] as const)(
-+  "keeps SwiftUI rounded backgrounds independent of child clipping (uneven=%s, clips=%s)",
-+  async (uneven, clipsContent) => {
-+    const child = {
-+      id: "overflow",
-+      name: "Overflow",
-+      type: "RECTANGLE",
-+      absoluteBoundingBox: { ...box, x: box.x + 106, width: 28 },
-+      fills: [{ ...solid, color: { r: 1, g: 0, b: 0 } }],
-+    };
-+    const doc = {
-+      id: "panel",
-+      name: "Rounded Panel",
-+      type: "FRAME",
-+      absoluteBoundingBox: box,
-+      children: [child],
-+      clipsContent,
-+      fills: [solid],
-+      strokes: [solid],
-+      strokeWeight: 4,
-+      strokeAlign: "OUTSIDE",
-+      ...(uneven
-+        ? { rectangleCornerRadii: [18, 0, 4, 10] }
-+        : { cornerRadius: 12 }),
-+    };
-+    const frame = { ...liveLayer(doc), children: [liveLayer(child)] };
-+    const nodes = await nodesToJSON(asSelection(frame), settings);
-+    const swift = await convertToCode(nodes, {
-+      ...settings,
-+      framework: "SwiftUI",
-+      swiftUIGenerationMode: "struct",
-+    });
-+    const shape = uneven
-+      ? "FigmaRoundedRectangle(topLeft: 18, topRight: 0, bottomRight: 4, bottomLeft: 10)"
-+      : "RoundedRectangle(cornerRadius: 12)";
-+    expect(swift).toContain(shape + ".fill(.black)");
-+    expect(swift).toContain(shape + "\n");
-+    expect(swift).toContain(".inset(by: -2)");
-+    expect(swift.includes(".clipShape(")).toBe(clipsContent);
-+    expect(
-+      swift.includes("struct FigmaRoundedRectangle: InsettableShape"),
-+    ).toBe(uneven);
-+ 
-```
-
-**File**: `packages/backend/src/flutter/builderImpl/flutterColor.ts` (modified, +32/-58)
-```diff
-@@ -132,51 +132,47 @@ export const flutterGradient = (fill: GradientPaint): string => {
-     case "GRADIENT_ANGULAR":
-       return flutterAngularGradient(fill);
-     default:
--      addWarning("Diamond dradients are not supported in Flutter");
-+      addWarning("Diamond gradients are not supported in Flutter");
-       return "";
-   }
- };
- 
--/**
-- * Generate a Flutter LinearGradient widget
-- * @param fill The linear gradient fill
-- * @returns LinearGradient widget code
-- */
--const flutterLinearGradient = (fill: GradientPaint): string => {
--  const [start, end] = fill.gradientHandlePositions;
-+function flutterGradientStops(fill: GradientPaint) {
-   const opacity = fill.opacity ?? 1;
-   const colors = fill.gradientStops.map((stop) =>
-     flutterColor(
-       stop.color,
-       stop.color.a * opacity,
--      (stop as any).variableColorName,
-+      "variableColorName" in stop && typeof stop.variableColorName === "string"
-+        ? stop.variableColorName
-+        : undefined,
-     ),
-   );
-+  return {
-+    colors: `[${colors.join(", ")}]`,
-+    stops: `[${fill.gradientStops.map((stop) => stop.position).join(", ")}]`,
-+  };
-+}
-+
-+const flutterLinearGradient = (fill: GradientPaint): string => {
-+  const [start, end] = fill.gradientHandlePositions;
-   return generateWidgetCode("LinearGradient", {
-     begin: figmaToFlutterAlignment(start.x, start.y),
-     end: figmaToFlutterAlignment(end.x, end.y),
--    colors: `[${colors.join(", ")}]`,
--    stops: `[${fill.gradientStops.map((stop) => stop.position).join(", ")}]`,
-+    ...flutterGradientStops(fill),
-   });
- };
- 
--/**
-- * Generate a Flutter RadialGradient widget
-- * @param fill The radial gradient fill
-- * @returns RadialGradient widget code
-- */
- const flutterRadialGradient = (fill: GradientPaint): string => {
--  const [center, h1, h2] = (fill as any).gradientHandlePositions;
--  const radius1 = Math.sqrt((h1.x - center.x) ** 2 + (h1.y - center.y) ** 2);
--  const radius2 = Math.sqrt((h2.x - center.x) ** 2 + (h2.y - center.y) ** 2);
--  const radius = Math.max(radius1, radius2);
--  const colors = fill.gradientStops
--    .map((d) => flutterColor(d.color, d.color.a, (d as any).variableColorName))
--    .join(", ");
-+  const [center, main, cross] = fill.gradientHandlePositions;
-+  const radius = Math.max(
-+    Math.hypot(main.x - center.x, main.y - center.y),
-+    Math.hypot(cross.x - center.x, cross.y - center.y),
-+  );
-   return generateWidgetCode("RadialGradient", {
--    center: `Alignment(${center.x.toFixed(2)}, ${center.y.toFixed(2)})`,
--    radius: radius.toFixed(2),
--    colors: `[${colors}]`,
-+    center: figmaToFlutterAlignment(center.x, center.y),
-+    radius,
-+    ...flutterGradientStops(fill),
-   });
- };
- 
-@@ -192,40 +188,18 @@ const figmaToFlutterAlignment = (x: number, y: number): string => {
-   return `Alignment(${numberToFixedString(alignmentX)}, ${numberToFixedString(alignmentY)})`;
- };
- 
--/**
-- * Generate a Flutter SweepGradient widget (for angular gradients)
-- * @param fill The angular gradient fill
-- * @returns SweepGradient widget code
-- */
- export const flutterAngularGradient = (fill: GradientPaint): string => {
--  // TODO This function is not 100% perfect but gets close. It is hard to get AngularGradient in Flutter.
--  const [center, _, startDirection] = fill.gradientHandlePositions;
--
--  // Center alignment
--  const centerAlignment = figmaToFlutterAlignment(center.x, center.y);
--
--  // Starting angle
--  const dx = startDirection.x - center.x;
--  const dy = startDirection.y - center.y;
--  const startAngle = -(90 * Math.PI) / 180 + Math.atan2(dy, dx);
--
--  // Generate colors and stops
--  const colors = fill.gradientStops
--    .map((stop) => flutterColor(stop.color, stop.color.a))
--    .join(", ");
--
--  const stops = fill.gradientStops
--    .map((stop) => numberToFixedString(stop.position))
--    .join(", ");
--
--  // Generate SweepGradient code
-+  const [center, start] = fill.gradientHandlePositions;
-+  // Both use a clockwise bearing from the positive x-axis. A GradientRotation
-+  // would also rotate an off-center gradient around the paint box's center.
-+  const startAngle = Math.atan2(start.y - center.y, start.x - center.x);
-   return generateWidgetCode("SweepGradient", {
--    center: centerAlignment,
--    startAngle: numberToFixedString(startAngle),
--    endAngle: numberToFixedString(startAngle + 2 * Math.PI),
--    colors: `[${colors}]`,
--    stops: `[${stops}]`,
--    transform: `GradientRotation(${numberToFixedString(startAngle)})`,
-+    center: figmaToFlutterAlignment(center.x, center.y),
-+    startAngle: String(startAngle),
-+    endAngle: String(startAngle + 2 * Math.PI),
-+    // Wrap the sector across the positive x-axis when its start is rotated.
-+    tileMode: "TileMode.repeated",
-+    ...flutterGradientStops(fill),
-   });
- };
+@@ -227,21 +227,6 @@ const CodePanel = (props: CodePanelProps) => {
+                 />
+               );
+             })}
+-            {settingsFramework === "Tailwind" && (
+-              <FrameworkTabs
+-                label="Version"
+-                options={[
+-                  { label: "v3", value: "3" },
+-                  { label: "v4", value: "4" },
+-                ]}
+-                selectedValue={
+-                  visibleSettings?.useTailwind4 === false ? "3" : "4"
+-                }
+-                onChange={(value) =>
+-                  onPreferenceChanged("useTailwind4", value === "4")
+-                }
+-              />
+-            )}
+           </div>
+         )}
  
 ```
 
-**File**: `packages/backend/src/flutter/flutterContainer.ts` (modified, +30/-3)
+**File**: `packages/plugin-ui/src/components/TailwindSettings.tsx` (modified, +12/-0)
 ```diff
-@@ -1,4 +1,5 @@
- import type { NormalizedNode } from "../normalizedNode";
-+import { addWarning } from "../common/commonConversionWarnings";
- import { flutterBorder, flutterStrokeAlign } from "./builderImpl/flutterBorder";
- import { flutterSize } from "./builderImpl/flutterSize";
- import { flutterPadding } from "./builderImpl/flutterPadding";
-@@ -26,7 +27,9 @@ export const flutterContainer = (
-     return child;
-   }
+@@ -1,5 +1,6 @@
+ import { PluginSettings } from "types";
+ import { prefixUtilities } from "types/src/tailwindPrefix";
++import FrameworkTabs from "./FrameworkTabs";
+ import FormField from "./CustomPrefixInput";
  
--  const stroke = commonStroke(node);
-+  const isLine = node.type === "LINE";
-+  const content = isLine ? flutterLine(node) : child;
-+  const stroke = isLine ? null : commonStroke(node);
-   const sides = stroke && !("all" in stroke) ? stroke : null;
-   const radius = generateBorderRadius(node);
-   // Flutter paints a square nonuniform Border inside its own bounds. Expand the
-@@ -62,11 +65,11 @@ export const flutterContainer = (
-       ? propBoxDecoration
-       : skipDefaultProperty(propBoxDecoration, "BoxDecoration()"),
-   };
--  let result = child || "const SizedBox.shrink()";
-+  let result = content || "const SizedBox.shrink()";
-   if (Object.values(properties).some(Boolean)) {
-     result = generateWidgetCode("Container", {
-       ...properties,
--      child,
-+      child: content,
-     });
-   }
-   if (Object.keys(constraints).length) {
-@@ -103,6 +106,30 @@ export const flutterContainer = (
-   return result;
- };
- 
-+function flutterLine(node: NormalizedNode<"LINE">): string {
-+  const color = flutterColorFromFills(node, "strokes");
-+  const weight = node.strokeWeight;
-+  if (!color || typeof weight !== "number" || weight <= 0) return "";
-+  if (node.dashPattern?.some((length) => length > 0))
-+    addWarning("Flutter exports dashed lines as solid strokes");
-+
-+  // A positioned strip paints once around the line axis without changing layout.
-+  return generateWidgetCode("Stack", {
-+    fit: "StackFit.passthrough",
-+    clipBehavior: "Clip.none",
-+    children: [
-+      "const SizedBox.shrink()",
-+      generateWidgetCode("Positioned", {
-+        left: 0,
-+        right: 0,
-+        top: -weight / 2,
-+        height: weight,
-+        child: generateWidgetCode("ColoredBox", { color }),
-+      }),
-+    ],
-+  });
-+}
-+
- const getDecoration = (
-   node: NormalizedNode,
-   imagePlaceholderMode: "remote" | "asset",
-```
-
-**File**: `packages/backend/src/swiftui/builderImpl/swiftuiBorder.ts` (modified, +5/-66)
-```diff
-@@ -1,6 +1,5 @@
- import type { NormalizedNode } from "../../normalizedNode";
- import { commonStroke } from "./../../common/commonStroke";
--import { getCommonRadius } from "../../common/commonRadius";
- import { numberToFixedString } from "../../common/numToAutoFixed";
- import { swiftUISolidColor } from "./swiftuiColor";
- import { SwiftUIElement } from "./swiftuiParser";
-@@ -25,7 +24,10 @@ const swiftUIStroke = (node: NormalizedNode): number => {
- };
- 
- /** Paint strokes in overlays so they do not change the layer’s measured size. */
--export const swiftuiBorder = (node: NormalizedNode): string[] | null => {
-+export const swiftuiBorder = (
-+  node: NormalizedNode,
-+  shape: string,
-+): string[] | null => {
-   if (!("strokes" in node) || !node.strokes || node.strokes.length === 0) {
-     return null;
-   }
-@@ -55,27 +57,14 @@ export const swiftuiBorder = (node: NormalizedNode): string[] | null => {
-       ];
-     }
-     return [
--      new SwiftUIElement(getViewType(node))
-+      new SwiftUIElement(shape)
-         .addModifier(strokeInset(node, width))
-         .addModifier(modifier)
-         .toString(),
-     ];
-   });
- };
- 
--const getViewType = (node: NormalizedNode): string => {
--  if (node.type === "ELLIPSE") {
--    return "Ellipse()";
--  }
--
--  const corner = swiftuiCornerRadius(node);
--  if (corner) {
--    return `RoundedRectangle(cornerRadius: ${corner})`;
--  } else {
--    return "Rectangle()";
--  }
--};
--
- const strokeInset = (
-   node: NormalizedNode,
-   width: number,
-@@ -89,53 +78,3 @@ const strokeInset = (
-       return ["inset", null];
-   }
- };
--
--/**
-- * Produce a Rectangle with border radius.
-- * The reason this was extracted into its own method is for reusability in [swiftuiBorder],
-- * where a RoundedRectangle is needed again to be part of the overlay.
-- *
-- * @param node with cornerRadius and topLeftRadius properties.
-- * @returns a string with RoundedRectangle, if node has a corner larger than zero; else "".
-- */
--export const swiftuiCornerRadius = (node: NormalizedNode): string => {
--  const radius = getCommonRadius(node);
--  if ("all" in radius) {
--    if (radius.all > 0) {
--      return numberToFixedString(radius.all);
--    } else {
--      return "";
--    }
--  }
--
--  // SwiftUI doesn't support individual corner radius, so get the largest one
--  const maxBorder = Math.max(
--    radius.topLeft,
--    radius.topRight,
--    radius.bottomLeft,
--    radius.bottomRight,
--  );
--
--  if (maxBorder > 0) {
--    return numberToFixedString(maxBorder);
--  }
--
--  return "";
--};
--
--/**
-- * Produce a Rectangle with border radius.
-- * The reason this was extracted into its own method is for reusability in [swiftuiBorder],
-- * where a RoundedRectangle is needed again to be part of the overlay.
-- *
-- * @param node with cornerRadius and topLeftRadius properties.
-- * @returns a string with RoundedRectangle, if node has a corner larger than zero; else "".
-- */
--export const swiftuiRoundedRectangle = (node: NormalizedNode): string => {
--  const corner = swiftuiCornerRadius(node);
--  if (corner) {
--    return `RoundedRectangle(cornerRadius: ${corner})`;
--  }
--
--  return "";
--};
+ interface TailwindSettingsProps {
+@@ -52,6 +53,17 @@ export const TailwindSettings: React.FC<TailwindSettingsProps> = ({
+         Advanced Tailwind settings
+       </summary>
+       <div className="space-y-4 pt-2">
++        <FrameworkTabs
++          label="Version"
++          options={[
++            { label: "v3", value: "3" },
++            { label: "v4", value: "4" },
++          ]}
++          selectedValue={settings.useTailwind4 === false ? "3" : "4"}
++          onChange={(value) =>
++            onPreferenceChanged("useTailwind4", value === "4")
++          }
++        />
+         {/* Class name prefix setting */}
+         <div className="mb-3">
+           <FormField
 ```
 
 #### Recent Merged Pull Requests:
@@ -2424,27 +1367,27 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. text alignment, clipping, and stroke export
+## X. Add agent conversion tools and improve export fidelity
 
 **RULE**:
-When implementing operations in `packages/backend/src/common/commonStroke.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bernaferrari/FigmaToCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bernaferrari/FigmaToCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b667de3`: text alignment, clipping, and stroke export. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d279a714`: Add agent conversion tools and improve export fidelity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/backend/src/common/commonStroke.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-export function hasStrokeDashes(node: NormalizedNode): boolean {
-  return (
-    "dashPattern" in node &&
-    (node.dashPattern?.some((length) => length > 0) ?? false)
-  );
-}
+# Working on Figma to Code
 
+Use Node 24 and pnpm 11. Run pnpm install, then pnpm --filter @figma-to-code/core build before running the CLI from source. Run pnpm typecheck, pnpm test and pnpm lint after changes. Run pnpm build for plugin and website changes.
+
+Keep Figma host reads in the plugin adapter. The REST reader and shared generators must run without a global figma object. Preserve the plugin manifest's offline model. Keep the CLI, MCP and HTTP adapters on the same SDK contract. Test a shared fixture across targets when changing normalization, and update apps/web/public/agents when changing the interface.
+
+For using the converter in another project see apps/web/public/agents/guide.md.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2454,7 +1397,7 @@ export function hasStrokeDashes(node: NormalizedNode): boolean {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b667de3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d279a714` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

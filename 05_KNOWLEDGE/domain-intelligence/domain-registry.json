@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T05:31:28.316Z",
+  "last_updated": "2026-12-18T05:42:07.631Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -32306,8 +32306,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "a46f6916a5b4345a96f4a24704778b11dde39920a5be1ee28c814716fcdcf92a",
-      "created_at": "2026-12-16T16:08:35.235Z"
+      "content_hash": "c48459de15abb66bbd000dd11dfeb9c061b1420713ff8df36e19315c902d9eb4",
+      "created_at": "2026-12-18T05:41:54.756Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -32324,8 +32324,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "8cfd5feee8bcb9ba76e91169ff01a2e74a4545c16324a19c17999925c916c2af",
-      "created_at": "2026-12-16T16:08:54.297Z"
+      "content_hash": "4869dec4dfa08bdb074bb6875f24d27ed16212c5e4309df561c4f10e1d790b2f",
+      "created_at": "2026-12-18T05:42:05.125Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -54962,8 +54962,8 @@
       "title": "Research & Knowledge Intelligence: oracomputing/Inkling-2-Mini-Ora-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-inkling-2-mini-ora-gguf-research-knowledge-intelligence-oracompu.md",
       "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
-      "content_hash": "b48f86de645a30691bfeab1186723634dba47698b131d693d945a8c0596bb9db",
-      "created_at": "2026-12-11T03:39:06.642Z"
+      "content_hash": "e9eeb04d602be423ae7fb2d5ecd2c7e552c8cd9d90e65fe7c06445e598353673",
+      "created_at": "2026-12-18T05:41:51.609Z"
     },
     "DOM-D-0C2C90F0": {
       "record_id": "DOM-D-0C2C90F0",
@@ -55013,8 +55013,8 @@
       "title": "Research & Knowledge Intelligence: hf-oracomputing-inkling-2-mini-ora-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-inkling-2-mini-ora-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-oracomputing-inkling-2-mini-ora-gguf-learnings",
-      "content_hash": "f59260346c95ea122c9c31d505d5bedb86675c21fcc5dfd2293a463d787279cc",
-      "created_at": "2026-12-11T03:39:24.199Z"
+      "content_hash": "3a9e199a3d71c453d8fb9f96a1e223b154cb07cd6707efe155b003272fb11d35",
+      "created_at": "2026-12-18T05:42:06.047Z"
     },
     "DOM-D-FB0E7299": {
       "record_id": "DOM-D-FB0E7299",
@@ -70266,8 +70266,8 @@
       "title": "Technical Construction Intelligence: bernaferrari/FigmaToCode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bernaferrari-figmatocode-technical-construction-intelligence-bernaferrari-figmat.md",
       "repository": "bernaferrari/FigmaToCode",
-      "content_hash": "40ace4269a4b0391f6337faa8236307d9aa57a76ba609057222672cd5469880c",
-      "created_at": "2026-12-12T23:48:38.890Z"
+      "content_hash": "dd352ed6e710218484162d03ca4a8bc01c75cee60c6e7b4f1ec9439d5e6a5bb0",
+      "created_at": "2026-12-18T05:41:59.948Z"
     },
     "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bernaferrari-figmatocode-learnings-core-inva",
@@ -70275,8 +70275,8 @@
       "title": "Technical Construction Intelligence: bernaferrari-figmatocode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bernaferrari-figmatocode-learnings-technical-construction-intelligence-bernaferr.md",
       "repository": "bernaferrari-figmatocode-learnings",
-      "content_hash": "b312fd16b17cf2684daf60c59fd49aa97bd85168191311b1d9314bb997f0d940",
-      "created_at": "2026-12-12T23:48:47.374Z"
+      "content_hash": "deb0acfa8c96ca2f783501210e1fff1d044b3246d118160832ff4517740e3fa8",
+      "created_at": "2026-12-18T05:42:07.631Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-core-invariants",

@@ -19991,3 +19991,6 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `517fc665` | Multi-dimensional audit evidence | 2026-12-18T05:20:35.479Z |
 | `learn-huggingface-ekam-libra-tts` | `https://huggingface.co/Ekam/Libra-TTS` | `hf-ekam-li` | Multi-dimensional audit evidence | 2026-12-18T05:31:06.308Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `edbde32c` | Multi-dimensional audit evidence | 2026-12-18T05:31:21.233Z |
+| `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf` | `https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2026-12-18T05:41:51.256Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `f0633d82` | Multi-dimensional audit evidence | 2026-12-18T05:41:54.144Z |
+| `learn-github-bernaferrari-figmatocode` | `https://github.com/bernaferrari/FigmaToCode` | `d279a714` | Multi-dimensional audit evidence | 2026-12-18T05:41:59.270Z |

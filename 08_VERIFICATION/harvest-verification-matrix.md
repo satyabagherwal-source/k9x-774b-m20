@@ -19958,3 +19958,6 @@
 | `CYCLE-20261218-I26P` | `2026-12-18T05:20:35.473Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14734` | Yes (`594bf1ce...`) |
 | `CYCLE-20261218-VKXR` | `2026-12-18T05:31:06.303Z` | `Ekam/Libra-TTS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md` | Yes (`8006f1e8...`) |
 | `CYCLE-20261218-VWGD` | `2026-12-18T05:31:21.229Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14735` | Yes (`df542057...`) |
+| `CYCLE-20261218-9EL0` | `2026-12-18T05:41:51.252Z` | `oracomputing/Inkling-2-Mini-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | Yes (`5aae5612...`) |
+| `CYCLE-20261218-9GT7` | `2026-12-18T05:41:54.139Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14736` | Yes (`fbc51f80...`) |
+| `CYCLE-20261218-9KRM` | `2026-12-18T05:41:59.266Z` | `bernaferrari/FigmaToCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14737` | Yes (`ec025263...`) |

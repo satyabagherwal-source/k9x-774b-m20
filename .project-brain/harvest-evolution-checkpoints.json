@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T05:31:28.818Z",
+  "last_updated": "2026-12-18T05:42:08.108Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T05:31:27.423Z",
@@ -568,7 +568,7 @@
       "staged_for_review": 1
     },
     "orange-opensource-hurl-learnings.md": {
-      "processed_at": "2026-12-16T16:08:52.616Z",
+      "processed_at": "2026-12-18T05:42:03.280Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4228,7 +4228,7 @@
       "staged_for_review": 0
     },
     "hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md": {
-      "processed_at": "2026-12-11T03:39:23.698Z",
+      "processed_at": "2026-12-18T05:42:05.677Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4818,7 +4818,7 @@
       "staged_for_review": 0
     },
     "bernaferrari-figmatocode-learnings.md": {
-      "processed_at": "2026-12-12T23:48:45.455Z",
+      "processed_at": "2026-12-18T05:42:06.512Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11781,
+  "total_dossiers_evaluated": 11784,
   "total_canonical_promoted": 1051,
-  "total_staged_for_review": 8730
+  "total_staged_for_review": 8732
 }

@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "e761e718",
+    "sourceVersion": "f0633d82",
     "license": "Apache-2.0",
-    "contentHash": "74b8b22fa2ef6797af12705a2d04556d121ecc4c1cdaef887329f5f951099bdb",
-    "lastHarvestedAt": "2026-12-16T16:08:34.527Z",
+    "contentHash": "fbc51f801a381a0423444d77b9592963c8931beb4211fe48e467a96384c22a9b",
+    "lastHarvestedAt": "2026-12-18T05:41:54.144Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -8243,10 +8243,10 @@
     "repository": "bernaferrari/FigmaToCode",
     "platform": "github",
     "sourceUrl": "https://github.com/bernaferrari/FigmaToCode",
-    "sourceVersion": "b6284ebd",
+    "sourceVersion": "d279a714",
     "license": "GPL-3.0",
-    "contentHash": "a72773e4e43fa50a1d2284f76653d6de0cf7f2ce6d0d7914b64a972b8b8d13cc",
-    "lastHarvestedAt": "2026-12-12T23:48:38.108Z",
+    "contentHash": "ec025263c6b99ac136b0a5fbe4ce8b97bdaa4cf18c2e0d7cca5d4f72f5b810ef",
+    "lastHarvestedAt": "2026-12-18T05:41:59.270Z",
     "learningId": "learn-github-bernaferrari-figmatocode"
   },
   "buresdv-cork": {
@@ -13905,8 +13905,8 @@
     "sourceUrl": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF",
     "sourceVersion": "hf-oracomputing-inkling-2-mini-ora-gguf",
     "license": "Open-Source",
-    "contentHash": "f7c64db1e6c383d197df32faba29df900e0878271d72df0308b993e514db11f2",
-    "lastHarvestedAt": "2026-12-11T03:39:06.205Z",
+    "contentHash": "5aae56126a88f5c8e1fe8a266d37362bbf76c9acfadd9ef79e1ba7fbac0f1bad",
+    "lastHarvestedAt": "2026-12-18T05:41:51.256Z",
     "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf"
   },
   "erkamyaman-unslop-anything": {

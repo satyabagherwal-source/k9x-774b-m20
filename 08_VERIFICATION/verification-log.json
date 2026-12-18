@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-T5HJ",
-    "timestamp": "2026-12-16T12:25:46.759Z",
-    "repository": "Nanbeige/Nanbeige4.3-33B",
-    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-    "contentHash": "715a59f77a080de3f819cee05957b9b00b0342b1388909e0e0861fbe4dc761f5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-OZPW",
-    "timestamp": "2026-12-16T12:50:32.276Z",
-    "repository": "briaai/Fibo-2.0-dev",
-    "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
-    "contentHash": "117fac8dbb7c736eaaae2bd6988b5389a9b93bbd9c08957953e98aaf5c59c893",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-P6TM",
-    "timestamp": "2026-12-16T12:50:41.482Z",
-    "repository": "expo/expo",
-    "learningId": "learn-github-expo-expo",
-    "contentHash": "8762bfda1fc7bd6cfea686ef58db2c1d25161c9fc84e7b5293c462e4e03608a0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-PCUV",
     "timestamp": "2026-12-16T12:50:49.303Z",
     "repository": "yugabyte/yugabyte-db",
@@ -7490,6 +7445,51 @@
     "repository": "weaviate/weaviate",
     "learningId": "learn-github-weaviate-weaviate",
     "contentHash": "df54205734cacd0753d8e7b74de83deb71ec6670d48a02b4938ed3b5bdf28f73",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-9EL0",
+    "timestamp": "2026-12-18T05:41:51.252Z",
+    "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
+    "contentHash": "5aae56126a88f5c8e1fe8a266d37362bbf76c9acfadd9ef79e1ba7fbac0f1bad",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-9GT7",
+    "timestamp": "2026-12-18T05:41:54.139Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "fbc51f801a381a0423444d77b9592963c8931beb4211fe48e467a96384c22a9b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-9KRM",
+    "timestamp": "2026-12-18T05:41:59.266Z",
+    "repository": "bernaferrari/FigmaToCode",
+    "learningId": "learn-github-bernaferrari-figmatocode",
+    "contentHash": "ec025263c6b99ac136b0a5fbe4ce8b97bdaa4cf18c2e0d7cca5d4f72f5b810ef",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

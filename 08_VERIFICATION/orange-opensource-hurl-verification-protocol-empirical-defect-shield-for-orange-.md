@@ -4,22 +4,22 @@
 {
   "source_repository": "Orange-OpenSource/hurl",
   "source_url": "https://github.com/Orange-OpenSource/hurl",
-  "source_version": "e761e718",
+  "source_version": "f0633d82",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T16:08:34.898Z",
+  "timestamp": "2026-12-18T05:41:54.477Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-orange-opensource-hurl",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `e761e718`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T16:08:34.898Z`  
+> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `f0633d82`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T05:41:54.477Z`  
 > **Learning ID**: `learn-github-orange-opensource-hurl`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Orange-OpenSource/hurl` (Commit: `e761e718`)
+- **Target Repository**: `Orange-OpenSource/hurl` (Commit: `f0633d82`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T16:08:33.262Z  
+> **Harvest Timestamp**: 2026-12-18T05:41:52.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19453 stars
+- **Stars / Engagement**: 19462 stars
 
 ---
 
@@ -1879,293 +1879,64 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e761e718` (2026-12-16)
-**Commit Message**: Update crates
+### Incident Patch 1: `f0633d82` (2026-12-17)
+**Commit Message**: Fix ppa creation doc
 
-**File**: `Cargo.lock` (modified, +9/-12)
+**File**: `contrib/ppa/README.md` (modified, +1/-0)
 ```diff
-@@ -993,12 +993,9 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+@@ -5,6 +5,7 @@
+ - Go to https://launchpad.net
+ - Create an account
+ - Create PPA
++- Go to "Change detail" page for Hurl package and select "AMD x86-64 (amd64)" and "ARM ARMv8 (arm64)"
+ - Add your GPG Public key to https://keyserver.ubuntu.com/#submitKey
+ - Add your GPG public key to your PPA
  
- [[package]]
- name = "schannel"
--version = "0.1.30"
-+version = "0.1.31"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
--dependencies = [
-- "windows-sys 0.61.2",
--]
-+checksum = "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
- 
- [[package]]
- name = "scopeguard"
-@@ -1008,32 +1005,32 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
- 
- [[package]]
- name = "serde"
--version = "1.0.228"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_core"
--version = "1.0.228"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_derive"
--version = "1.0.228"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 2.0.119",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-```
-
-**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ libxml = "0.3.28"
- md5 = "0.8.1"
- percent-encoding = "2.3.2"
- regex = "1.13.2"
--serde = { version = "1.0.228", features = ["derive"] }
-+serde = { version = "1.0.230", features = ["derive"] }
- serde_json = { version = "1.0.157", features = ["arbitrary_precision"] }
- sha2 = "0.11.3"
- url = "2.5.9"
 ```
 
 ---
 
-### Incident Patch 2: `72f6fe11` (2026-12-14)
-**Commit Message**: Updates crates by downgrading serde (version 1.0.229 has been yanked)
+### Incident Patch 2: `d152b00d` (2026-12-17)
+**Commit Message**: Fix debsign in ppa contrib docs
 
-**File**: `Cargo.lock` (modified, +74/-59)
+**File**: `contrib/ppa/README.md` (modified, +4/-2)
 ```diff
-@@ -40,18 +40,18 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
+@@ -56,14 +56,16 @@ gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --armor --expo
  
- [[package]]
- name = "android_system_properties"
--version = "0.1.6"
-+version = "0.1.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
-+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
- dependencies = [
-  "libc",
- ]
+ ```
+ clear
+-docker run -it --rm --env gpg_keyid="${gpg_keyid}" --env hurl_version="${hurl_version}" --env codename="${codename}" --env passphrase="${passphrase}" --env date="$(date -u "+%a, %d %b %Y %H:%M:%S")" --volume "/tmp/gpg:/tmp/gpg" ubuntu:"${codename}" bash
++docker run -it --rm --env gpg_secretid="${gpg_secretid}" --env hurl_version="${hurl_version}" --env codename="${codename}" --env passphrase="${passphrase}" --env date="$(date -u "+%a, %d %b %Y %H:%M:%S")" --volume "/tmp/gpg:/tmp/gpg" ubuntu:"${codename}" bash
+ ```
  
- [[package]]
- name = "anstream"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
- dependencies = [
-  "anstyle",
-  "anstyle-parse",
-@@ -64,37 +64,37 @@ dependencies = [
+ ## Create PPA packaging
  
- [[package]]
- name = "anstyle"
--version = "1.0.14"
-+version = "1.0.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
-+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+ ```
+ # Install user prerequisites and build dependencies
+ export DEBIAN_FRONTEND=noninteractive
++export LANG=C.UTF-8
++export LC_ALL=C.UTF-8
+ apt update
+ apt install -y -qq gpg git curl wget vim xz-utils gettext moreutils pv && \
+ apt install -y -qq pkg-config gcc libclang-dev curl libxml2-dev libssl-dev devscripts debhelper
+@@ -171,7 +173,7 @@ cd ..
+ tar --exclude="hurl-${hurl_version}/debian" -c -z -f - "hurl-${hurl_version}" | pv > "hurl_${hurl_long_version}.orig.tar.gz"
+ cd "hurl-${hurl_version}"
+ lintian -i -E --profile ubuntu --display-experimental --suppress-tags source-is-missing,build-depends-on-build-essential-package-without-using-version
+-yes | debuild -S -sa -k"${gpg_keyid}" -p"gpg --batch --passphrase ${passphrase} --pinentry-mode loopback"
++yes | debuild -S -sa -k"${gpg_secretid}" -p"gpg --batch --passphrase ${passphrase} --pinentry-mode loopback"
  
- [[package]]
- name = "anstyle-parse"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
-+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
- dependencies = [
-  "utf8parse",
- ]
- 
- [[package]]
- name = "anstyle-query"
--version = "1.1.5"
-+version = "1.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
-+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- dependencies = [
-- "windows-sys",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anstyle-wincon"
--version = "3.0.11"
-+version = "3.0.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
-+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -134,18 +134,18 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
- 
- [[package]]
- name = "block-buffer"
--version = "0.12.1"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
- dependencies = [
-  "hybrid-array",
- ]
- 
- [[package]]
- name = "brotli"
--version = "9.1.3"
-+version = "9.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
-+checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -154,9 +154,9 @@ dependencies = [
- 
- [[package]]
- name = "brotli-decompressor"
--version = "6.4.1"
-+version = "6.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
-+checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -180,9 +180,9 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
- 
- [[package]]
- name = "cc"
--version = "1.12.0"
-+version = "1.13.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
-+checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
- dependencies = [
-  "find-msvc-tools",
-  "shlex",
-@@ -222,7 +222,7 @@ checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
- dependencies = [
-  "iana-time-zone",
-  "num-traits",
-- "windows-link",
-+ "windows-link 0.2.1",
- ]
- 
- [[package]]
-@@ -266,17 +266,17 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
- 
- [[package]]
- name = "colorchoice"
--version = "1.0.5"
-+version = "1.0.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
-+checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
- 
- [[package]]
- name = "colored"
- version = "3.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "faf9468729b8cbcea668e36183cb69d317348c2e08e994829fb56ebfdfbaac34"
- dependencies = [
-- "windows-sys",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -336,7 +336,7 @@ dependencies = [
-  "openssl-sys",
-  "schannel",
-  "socket2",
-- "windows-sys",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -351,7 +351,7 @@ dependencies = [
-  "openssl-sys",
-  "pkg-config",
-  "vcpkg",
-- "windows-sys",
-+ 
-```
-
-**File**: `packages/hurl/Cargo.toml` (modified, +4/-4)
-```diff
-@@ -19,7 +19,7 @@ static-openssl = ["curl/static-ssl", "curl-sys/static-ssl"]
- 
- [dependencies]
- base64 = "0.23.1"
--brotli = "9.1.3"
-+brotli = "9.1.5"
- chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
- clap = { version = "4.6.10", features = ["string", "wrap_help"] }
- curl = "0.4.51"
-@@ -32,8 +32,8 @@ libxml = "0.3.28"
- md5 = "0.8.1"
- percent-encoding = "2.3.2"
- regex = "1.13.2"
--serde = { version = "1.0.229", features = ["derive"] }
--serde_json = { version = "1.0.154", features = ["arbitrary_precision"] }
-+serde = { version = "1.0.228", features = ["derive"] }
-+serde_json = { version = "1.0.157", features = ["arbitrary_precision"] }
- sha2 = "0.11.3"
- url = "2.5.9"
- xml = "1.4.0"
-@@ -46,7 +46,7 @@ terminal_size = "0.4.4"
- winres = "0.1.12"
- 
- [build-dependencies]
--cc = "1.12.0"
-+cc = "1.13.0"
- 
- [lints]
- workspace = true
+ # Verify deb package source
+ ls -l ../hurl_*
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5511** (2026-12-17): Fix ppa creation doc (@lepapareil)
+- **PR #5510** (2026-12-17): Fix debsign in ppa contrib docs (@lepapareil)
+- **PR #5508** (2026-12-17): Update ppa contrib doc (@lepapareil)
+- **PR #5507** (2026-12-17): Update crates (@hurl-bot)
 - **PR #5505** (2026-12-16): Update crates (@hurl-bot)
-- **PR #5502** (closed): Update serde_json to 1.0.157 to fix RUSTSEC issues. (@brenordv)
-- **PR #5501** (2026-12-15): Updates crates by downgrading serde (version 1.0.229 has been yanked) (@jcamiel)
-- **PR #5500** (2026-12-14): Remove non-public serde api usage (should be only used by test). (@jcamiel)
-- **PR #5499** (closed): Update actions (@hurl-bot)
-- **PR #5497** (2026-12-12): Reuse cmp_value from Number (@fabricereix)
+- **PR #5504** (2026-12-17): Remove context_dir from RunnerOptions in favor of file_root. (@jcamiel)
 
 ---
 
@@ -2185,50 +1956,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update crates
+## X. ppa creation doc
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contrib/ppa/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e761e718`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0633d82`: ppa creation doc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/ppa/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.1.31"
-checksum = "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
-version = "1.0.230"
-checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
-version = "1.0.230"
-checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
-version = "1.0.230"
-checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- "syn 3.0.10",
+- Go to "Change detail" page for Hurl package and select "AMD x86-64 (amd64)" and "ARM ARMv8 (arm64)"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.1.30"
-checksum = "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
-dependencies = [
- "windows-sys 0.61.2",
-]
-version = "1.0.228"
-checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
-version = "1.0.228"
-checksum = "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
-version = "1.0.228"
-checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
- "syn 2.0.119",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e761e718` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0633d82` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

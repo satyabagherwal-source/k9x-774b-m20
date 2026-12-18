@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T05:31:25.049Z",
-    "lastVerified": "2026-12-18T05:31:25.049Z",
+    "lastChecked": "2026-12-18T05:42:03.092Z",
+    "lastVerified": "2026-12-18T05:42:03.092Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T04:54:02.759Z",
+    "lastChecked": "2026-12-18T05:42:02.889Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T04:54:02.759Z"
+    "lastVerified": "2026-12-18T05:42:02.889Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -299,8 +299,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-17T22:57:33.266Z",
-    "lastVerified": "2026-12-17T22:57:33.266Z",
+    "lastChecked": "2026-12-18T05:41:57.980Z",
+    "lastVerified": "2026-12-18T05:41:57.980Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -1015,9 +1015,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-16T23:57:27.206Z",
+    "lastChecked": "2026-12-18T05:42:00.685Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-16T23:57:27.206Z"
+    "lastVerified": "2026-12-18T05:42:00.685Z"
   },
   "sharkdp-bat": {
     "name": "bat",
@@ -2723,14 +2723,14 @@
     "officialUrl": "https://github.com/Orange-OpenSource/hurl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T16:08:33.262Z",
-    "lastVerified": "2026-12-16T16:08:33.262Z",
+    "lastChecked": "2026-12-18T05:41:52.598Z",
+    "lastVerified": "2026-12-18T05:41:52.598Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-orange-opensource-hurl",
-    "contentHash": "74b8b22fa2ef6797af12705a2d04556d121ecc4c1cdaef887329f5f951099bdb",
+    "contentHash": "fbc51f801a381a0423444d77b9592963c8931beb4211fe48e467a96384c22a9b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4085,9 +4085,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-17T02:35:13.206Z",
+    "lastChecked": "2026-12-18T05:41:55.533Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-17T02:35:13.206Z"
+    "lastVerified": "2026-12-18T05:41:55.533Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -9597,11 +9597,21 @@
     "lastVerified": "2026-12-14T22:41:36.462Z"
   },
   "bernaferrari-figmatocode": {
-    "name": "FigmaToCode",
+    "name": "bernaferrari/FigmaToCode",
     "officialUrl": "https://github.com/bernaferrari/FigmaToCode",
-    "lastChecked": "2026-12-14T22:41:38.932Z",
-    "revisionIdentifier": "b6284ebd",
-    "lastVerified": "2026-12-14T22:41:38.932Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-18T05:41:57.789Z",
+    "lastVerified": "2026-12-18T05:41:57.789Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-bernaferrari-figmatocode",
+    "contentHash": "ec025263c6b99ac136b0a5fbe4ce8b97bdaa4cf18c2e0d7cca5d4f72f5b810ef",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lokoe-mehdi-scouter": {
     "name": "scouter",
@@ -15871,6 +15881,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ekam-libra-tts",
     "contentHash": "8006f1e8018274f99727cf8308597f6ca785533436024d017887f1cc66d3d413",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-oracomputing-inkling-2-mini-ora-gguf": {
+    "name": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "officialUrl": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T05:41:50.360Z",
+    "lastVerified": "2026-12-18T05:41:50.360Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
+    "contentHash": "5aae56126a88f5c8e1fe8a266d37362bbf76c9acfadd9ef79e1ba7fbac0f1bad",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

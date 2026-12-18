@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T05:31:27.997Z",
+  "last_updated": "2026-12-18T05:42:07.279Z",
   "directives": [
     {
       "id": "CD-001",
@@ -163110,6 +163110,46 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F0FDE3-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-9OZU",
+      "directive_title": "ppa creation doc",
+      "source_repo": "orange-opensource-hurl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9OZU-ppa-creation-doc.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9QY6",
+      "directive_title": "Add agent conversion tools and improve export fidelity",
+      "source_repo": "bernaferrari-figmatocode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9QY6-add-agent-conversion-tools-and-improve-export-fidelity.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E0BD8F",
+      "directive_title": "ppa creation doc",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "orange-opensource-hurl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E0BD8F-ppa-creation-doc.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-FE547B",
+      "directive_title": "Add agent conversion tools and improve export fidelity",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bernaferrari-figmatocode",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FE547B-add-agent-conversion-tools-and-improve-e.md",
       "staged_date": "2026-12-18"
     }
   ]
