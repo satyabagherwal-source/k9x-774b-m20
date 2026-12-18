@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T02:56:13.650Z",
+  "updated_at": "2026-12-18T06:20:53.531Z",
   "statistics": {
-    "total_nodes": 1064,
-    "total_edges": 379,
+    "total_nodes": 1065,
+    "total_edges": 380,
     "domain_distribution": {
-      "D": 521,
+      "D": 522,
       "M": 1,
       "H": 282,
       "J": 33,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 366,
+      "CONSTRAINED_BY_ARCHITECTURE": 367,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -23715,6 +23715,29 @@
       ],
       "created_at": "2026-12-18T02:56:13.650Z",
       "updated_at": "2026-12-18T02:56:13.650Z"
+    },
+    "DOM-D-20337977": {
+      "id": "DOM-D-20337977",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): apple/FLiTo",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-apple-flito-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ap -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-apple-flito-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ap",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-apple-flito/hf-apple-flito-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T06:20:19.761Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-apple-flito)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-18T06:20:53.531Z",
+      "updated_at": "2026-12-18T06:20:53.531Z"
     }
   },
   "edges": [
@@ -27507,6 +27530,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-FE3E60C6 [L] with Domain G",
       "created_at": "2026-12-17T16:32:43.556Z"
+    },
+    {
+      "id": "EDGE-20422E7FA0D3",
+      "sourceId": "DOM-D-20337977",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-20337977 [D] with Domain M",
+      "created_at": "2026-12-18T06:20:53.531Z"
     }
   ]
 }

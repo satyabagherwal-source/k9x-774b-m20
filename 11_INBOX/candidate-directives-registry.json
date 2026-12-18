@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T06:05:37.148Z",
+  "last_updated": "2026-12-18T06:20:58.002Z",
   "directives": [
     {
       "id": "CD-001",
@@ -163219,6 +163219,26 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-52CECC-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-NPCH",
+      "directive_title": "Merge 'core/vdbe: lower the visibility of items in builder, insn and mod' from M",
+      "source_repo": "tursodatabase-turso-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NPCH-merge-core-vdbe-lower-the-visibility-of-items-in-builder-insn-and-mod-from-m.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-19A425",
+      "directive_title": "Merge 'core/vdbe: lower the visibility of items in builder, insn and mod' from M",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tursodatabase-turso",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-19A425-merge-core-vdbe-lower-the-visibility-of-.md",
       "staged_date": "2026-12-18"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T06:05:37.507Z",
-  "total_records": 4347,
+  "last_updated": "2026-12-18T06:20:58.437Z",
+  "total_records": 4350,
   "domains": {
     "A": {
       "total": 47,
@@ -124,7 +124,7 @@
       ]
     },
     "D": {
-      "total": 1417,
+      "total": 1420,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1542,7 +1542,10 @@
         "DOM-D-FA0FADDF",
         "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-flash-422b-a24b-preview-l",
         "DOM-D-540CBB4B",
-        "DOM-D-8B027418"
+        "DOM-D-8B027418",
+        "domain_intelligence-research-knowledge-intelligence-apple-flito-core-invariants",
+        "DOM-D-20337977",
+        "domain_intelligence-research-knowledge-intelligence-hf-apple-flito-learnings-core-invariants"
       ]
     },
     "E": {
@@ -10556,10 +10559,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "16da29d831065b4b60f2ff420566896e1fb89716eb9d3daa41b6edcce13e0407",
-      "created_at": "2026-12-17T23:59:16.816Z"
+      "content_hash": "319aebc4a5e7c0f9a050e8ed80701eb6ecc9f34b7bf7602da9797dbe9ca183ce",
+      "created_at": "2026-12-18T06:20:16.271Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -26509,8 +26512,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "d95e69af7e8a193d044aa277a98ee21deb6b7e9fb4f6281b990d2c46798486ed",
-      "created_at": "2026-12-17T00:39:20.794Z"
+      "content_hash": "e4072d3862c3e5362c40e3db079c7b14b274927028b0f9162fc585a72952531b",
+      "created_at": "2026-12-18T06:20:58.437Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -55803,8 +55806,8 @@
       "title": "Research & Knowledge Intelligence: LumineResearch/Lumine2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-research-knowledge-intelligence-lumineresearch-lumine2.md",
       "repository": "LumineResearch/Lumine2",
-      "content_hash": "a11fe5a7a47cdbe96104c111206e7eff97a46861e07292efd754163bb6b20533",
-      "created_at": "2026-12-06T23:44:01.389Z"
+      "content_hash": "090035db34c9bc51f65ae069a2843e81e5cb0a6b9fcefc7dcc9eb07718bcee8e",
+      "created_at": "2026-12-18T06:20:00.776Z"
     },
     "DOM-D-886E13F0": {
       "record_id": "DOM-D-886E13F0",
@@ -55854,8 +55857,8 @@
       "title": "Research & Knowledge Intelligence: hf-lumineresearch-lumine2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lumineresearch-lumine2-learnings-research-knowledge-intelligence-hf-lumineres.md",
       "repository": "hf-lumineresearch-lumine2-learnings",
-      "content_hash": "b6647b6ab8a1a28769f7d245112896da2af88445f029dc8d520b8150013c5ce9",
-      "created_at": "2026-12-06T23:44:14.163Z"
+      "content_hash": "1765104ab855a2a92cfec46c4aa1b4944be458994cc5bd314c8df2b6a367d692",
+      "created_at": "2026-12-18T06:20:56.818Z"
     },
     "DOM-H-6B831FB8": {
       "record_id": "DOM-H-6B831FB8",
@@ -77697,6 +77700,66 @@
       "repository": "igorescodro-alkaa-learnings",
       "content_hash": "899ac2c6211baeee9cbbde8b37446eba46a224a6821429b8d9924f5acbecfba2",
       "created_at": "2026-12-18T03:50:01.878Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-apple-flito-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-apple-flito-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: apple/FLiTo Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-flito-research-knowledge-intelligence-apple-flito-core-invariants.md",
+      "repository": "apple/FLiTo",
+      "content_hash": "fd671f9956e49ac4e3ac8063ca18a7487bd2af0f96854609289748a150dae2ce",
+      "created_at": "2026-12-18T06:19:57.982Z"
+    },
+    "DOM-D-20337977": {
+      "record_id": "DOM-D-20337977",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): apple/FLiTo",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-apple-flito-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/apple/FLiTo](https://huggingface.co/apple/FLiTo))  \n> **Source Version**: `hf-apple-fli`  \n> **License**: Open-Source  \n> **Synthesized By**: zero-clone-structura",
+      "content_hash": "b475c789cf0b350948d7fcae4ba92c47b081c4ab8215574e0a336166262b70d2",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-apple-flito-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ap -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-apple-flito-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ap",
+      "provenance": {
+        "source_uri": "project://hf-apple-flito/hf-apple-flito-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T06:20:19.761Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-apple-flito)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-apple-flito"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T06:20:53.450Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-apple-flito-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-flito-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-apple-flito-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-flito-learnings-research-knowledge-intelligence-hf-apple-flito-learning.md",
+      "repository": "hf-apple-flito-learnings",
+      "content_hash": "4d9ec08c2eb76195cdfc82dd6e7d0a71aedb832baffceff7e69819ffb047e289",
+      "created_at": "2026-12-18T06:20:54.299Z"
     }
   }
 }

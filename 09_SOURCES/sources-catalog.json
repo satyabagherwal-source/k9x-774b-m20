@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "f8aee608",
+    "sourceVersion": "40a3c595",
     "license": "MIT",
-    "contentHash": "35c07b36e8ab854712ccb75971d178e979e18ba73775504ea2dfc442e0ab0ef2",
-    "lastHarvestedAt": "2026-12-17T00:39:12.670Z",
+    "contentHash": "2bca206d7d44cc4974731005f5d6eb60a69d9399e0207166e225008b156532d0",
+    "lastHarvestedAt": "2026-12-18T06:20:15.367Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -13965,8 +13965,8 @@
     "sourceUrl": "https://huggingface.co/LumineResearch/Lumine2",
     "sourceVersion": "hf-lumineresearch-lumine2",
     "license": "Open-Source",
-    "contentHash": "40630dbf8989b72d8a88859e38e2f377ae6df04f70e718c81e8a38bbee9a3248",
-    "lastHarvestedAt": "2026-12-06T23:44:01.111Z",
+    "contentHash": "5576beebceabad57e5aa47a97981f1df36d654eeeae754d51ce5c4ff7500cba2",
+    "lastHarvestedAt": "2026-12-18T06:20:00.351Z",
     "learningId": "learn-huggingface-lumineresearch-lumine2"
   },
   "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills": {
@@ -15038,5 +15038,15 @@
     "contentHash": "aa3bf917db2ca608b002a96a18cab77510fc439d2202757faa0349e31c5159dc",
     "lastHarvestedAt": "2026-12-17T20:24:49.995Z",
     "learningId": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview"
+  },
+  "hf-apple-flito": {
+    "repository": "apple/FLiTo",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/apple/FLiTo",
+    "sourceVersion": "hf-apple-flito",
+    "license": "Open-Source",
+    "contentHash": "1965cc438d5de4431ecf57bb5fe63f60ba77fdb27ea552f2d1b62ec643d1d69e",
+    "lastHarvestedAt": "2026-12-18T06:19:57.552Z",
+    "learningId": "learn-huggingface-apple-flito"
   }
 }

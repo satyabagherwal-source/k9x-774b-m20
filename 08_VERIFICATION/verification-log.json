@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-QJYF",
-    "timestamp": "2026-12-16T13:19:44.775Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a9b724fc686d95075bff8f7b808e326e9e1846ab7940c609d03408f53f3b9dde",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-AFM6",
-    "timestamp": "2026-12-16T13:35:12.270Z",
-    "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-    "contentHash": "c984f72e84b0a6eabbf66894e660f2b43bd1695c4256b8aec94297f2c9bcdbb7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-ALH4",
-    "timestamp": "2026-12-16T13:35:19.864Z",
-    "repository": "react-hook-form/react-hook-form",
-    "learningId": "learn-github-react-hook-form-react-hook-form",
-    "contentHash": "c940f46435170f466f8d4957a95d19ff2dc62a5d3ab196343dca5d6f75be6095",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-AMWY",
     "timestamp": "2026-12-16T13:35:21.730Z",
     "repository": "actions/actions-runner-controller",
@@ -7490,6 +7445,51 @@
     "repository": "clockworklabs/SpacetimeDB",
     "learningId": "learn-github-clockworklabs-spacetimedb",
     "contentHash": "8b828959d8b004d30ca599b5a94abac726ef1830b58281c6436681b4777f8200",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-MEP6",
+    "timestamp": "2026-12-18T06:19:57.546Z",
+    "repository": "apple/FLiTo",
+    "learningId": "learn-huggingface-apple-flito",
+    "contentHash": "1965cc438d5de4431ecf57bb5fe63f60ba77fdb27ea552f2d1b62ec643d1d69e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-MGUY",
+    "timestamp": "2026-12-18T06:20:00.346Z",
+    "repository": "LumineResearch/Lumine2",
+    "learningId": "learn-huggingface-lumineresearch-lumine2",
+    "contentHash": "5576beebceabad57e5aa47a97981f1df36d654eeeae754d51ce5c4ff7500cba2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-MSG2",
+    "timestamp": "2026-12-18T06:20:15.362Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "2bca206d7d44cc4974731005f5d6eb60a69d9399e0207166e225008b156532d0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

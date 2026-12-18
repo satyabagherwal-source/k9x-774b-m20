@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T05:53:12.236Z",
+  "updated_at": "2026-12-18T06:20:53.632Z",
   "stats": {
-    "total_discovered": 19946,
-    "approved_pending_harvest": 18974,
+    "total_discovered": 19947,
+    "approved_pending_harvest": 18975,
     "harvested_count": 0,
     "rejected_count": 972,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18935,
+      "COMMUNITY_AND_EXPERT": 18936,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -432038,6 +432038,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
         "fileName": "agent-field-agentfield-learnings.md"
+      }
+    },
+    "SRC-3505A9F189F9": {
+      "id": "SRC-3505A9F189F9",
+      "url": "https://huggingface.co/apple/FLiTo",
+      "title": "https://huggingface.co/apple/FLiTo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T06:20:53.632Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-apple-flito-learnings.md",
+        "fileName": "hf-apple-flito-learnings.md"
       }
     }
   }

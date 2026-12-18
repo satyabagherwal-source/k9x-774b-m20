@@ -19966,3 +19966,7 @@
 | `CYCLE-20261218-NW1B` | `2026-12-18T05:53:07.055Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14739` | Yes (`71aa7a2e...`) |
 | `CYCLE-20261218-3H4V` | `2026-12-18T06:05:14.239Z` | `caveman-so/caveling-2-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md` | Yes (`045636f2...`) |
 | `CYCLE-20261218-3SHE` | `2026-12-18T06:05:28.946Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14740` | Yes (`8b828959...`) |
+| `CYCLE-20261218-MEP6` | `2026-12-18T06:19:57.546Z` | `apple/FLiTo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-flito-learnings.md` | Yes (`1965cc43...`) |
+| `CYCLE-20261218-MGUY` | `2026-12-18T06:20:00.346Z` | `LumineResearch/Lumine2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lumineresearch-lumine2-learnings.md` | Yes (`5576beeb...`) |
+| `CYCLE-20261218-MSG2` | `2026-12-18T06:20:15.362Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14741` | Yes (`2bca206d...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T06:20:53.536Z` | `hf-apple-flito` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-20337977` [Domain D] | Yes (`b475c789...`) |

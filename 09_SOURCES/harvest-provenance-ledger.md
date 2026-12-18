@@ -19999,3 +19999,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4364e667` | Multi-dimensional audit evidence | 2026-12-18T05:53:07.060Z |
 | `learn-huggingface-caveman-so-caveling-2-mini` | `https://huggingface.co/caveman-so/caveling-2-mini` | `hf-caveman` | Multi-dimensional audit evidence | 2026-12-18T06:05:14.247Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `37235553` | Multi-dimensional audit evidence | 2026-12-18T06:05:28.954Z |
+| `learn-huggingface-apple-flito` | `https://huggingface.co/apple/FLiTo` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-12-18T06:19:57.552Z |
+| `learn-huggingface-lumineresearch-lumine2` | `https://huggingface.co/LumineResearch/Lumine2` | `hf-luminer` | Multi-dimensional audit evidence | 2026-12-18T06:20:00.351Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `40a3c595` | Multi-dimensional audit evidence | 2026-12-18T06:20:15.367Z |
+| `learn-dom-d-20337977` | `project://hf-apple-flito` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-apple-flito-learnings.md` | 2026-12-18T06:20:53.536Z |

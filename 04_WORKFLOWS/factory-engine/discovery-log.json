@@ -24397,5 +24397,17 @@
     "downloads": 0,
     "qualityScore": 1920,
     "discoveredAt": "2026-12-17T20:22:34.497Z"
+  },
+  {
+    "name": "apple/FLiTo",
+    "fullName": "apple/FLiTo",
+    "url": "https://huggingface.co/apple/FLiTo",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: apple/FLiTo (211 likes, 0 downloads)",
+    "likes": 211,
+    "downloads": 0,
+    "qualityScore": 2110,
+    "discoveredAt": "2026-12-18T06:17:42.412Z"
   }
 ]

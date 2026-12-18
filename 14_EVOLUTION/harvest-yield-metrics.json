@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T06:05:28.961Z",
-  "total_cycles_completed": 18782,
-  "total_learnings_persisted": 18782,
-  "total_rules_promoted": 15951,
+  "last_updated": "2026-12-18T06:20:15.374Z",
+  "total_cycles_completed": 18785,
+  "total_learnings_persisted": 18785,
+  "total_rules_promoted": 15952,
   "history": [
-    {
-      "timestamp": "2026-12-17T15:58:26.047Z",
-      "repository": "RadixArk/DaisyRose-27B",
-      "learningId": "learn-huggingface-radixark-daisyrose-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T15:58:29.686Z",
-      "repository": "oven-sh/bun",
-      "learningId": "learn-github-oven-sh-bun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T16:16:22.857Z",
-      "repository": "thejagstudio/tessera-small",
-      "learningId": "learn-huggingface-thejagstudio-tessera-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T16:16:25.907Z",
       "repository": "astral-sh/uv",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T06:05:28.961Z",
       "repository": "clockworklabs/SpacetimeDB",
       "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:19:57.559Z",
+      "repository": "apple/FLiTo",
+      "learningId": "learn-huggingface-apple-flito",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:20:00.358Z",
+      "repository": "LumineResearch/Lumine2",
+      "learningId": "learn-huggingface-lumineresearch-lumine2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T06:20:15.374Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

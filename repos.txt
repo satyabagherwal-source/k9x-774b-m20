@@ -6028,3 +6028,7 @@ https://github.com/kubai087/kubai-icons
 # --- Automatically Discovered by AI Scout Engine [2026-12-17T20:24:42.950Z] ---
 # [HUGGINGFACE-AI-MODELS] mistralai/NemoChonk-Flash-422B-A24B-Preview (1920 score) - Verified Hugging Face Model: mistralai/NemoChonk-Flash-422B-A24B-Preview (192 li
 https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-18T06:19:50.430Z] ---
+# [HUGGINGFACE-AI-MODELS] apple/FLiTo (2110 score) - Verified Hugging Face Model: apple/FLiTo (211 likes, 0 downloads)
+https://huggingface.co/apple/FLiTo
