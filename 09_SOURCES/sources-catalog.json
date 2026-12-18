@@ -285,8 +285,8 @@
     "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
     "sourceVersion": "hf-stabilityai-stable-diffusion-xl-base-1.0",
     "license": "Open-Source",
-    "contentHash": "b5fc88ebfd795149d95f7ffe7ea95faf79baad322b8b5d34a362ca39ddfeef87",
-    "lastHarvestedAt": "2026-12-13T08:55:25.403Z",
+    "contentHash": "ed9e10bbdda9d51d23e40ba8693ba5d058f076dd480485316e8f7e1eec1b59f6",
+    "lastHarvestedAt": "2026-12-18T21:32:18.116Z",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0"
   },
   "hf-meta-llama-llama-3.1-8b-instruct": {
@@ -9213,10 +9213,10 @@
     "repository": "RevenueCat/purchases-ios",
     "platform": "github",
     "sourceUrl": "https://github.com/RevenueCat/purchases-ios",
-    "sourceVersion": "2f856106",
+    "sourceVersion": "fc1cb6fb",
     "license": "MIT",
-    "contentHash": "24991bce256ba638cebf563650d884f4e8260294582adeb0f263433480d78b59",
-    "lastHarvestedAt": "2026-12-15T11:59:53.879Z",
+    "contentHash": "290976a15716b00cffa4c276c9f7d1a6cee88edad8fc720ac23b89d77f72d3d2",
+    "lastHarvestedAt": "2026-12-18T21:32:26.172Z",
     "learningId": "learn-github-revenuecat-purchases-ios"
   },
   "hf-reflection-beam-1.0-501b-a23b": {

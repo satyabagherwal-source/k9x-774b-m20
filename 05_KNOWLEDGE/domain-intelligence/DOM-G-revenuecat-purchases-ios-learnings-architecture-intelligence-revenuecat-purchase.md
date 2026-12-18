@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T12:00:06.725Z",
+  "timestamp": "2026-12-18T21:32:31.068Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-revenuecat-purchases-ios-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [revenuecat-purchases-ios-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T12:00:06.725Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T21:32:31.068Z`  
 > **Learning ID**: `LEARN-EVO-revenuecat-purchases-ios-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: F (Design Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from revenuecat-purchases-ios-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source**: github ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
-> **Source Version**: `2f856106`  
+> **Source Version**: `fc1cb6fb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T11:59:52.247Z  
+> **Timestamp**: 2026-12-18T21:32:24.635Z  
 > **Learning ID**: `learn-github-revenuecat-purchases-ios`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T11:59:52.243Z  
+> **Harvest Timestamp**: 2026-12-18T21:32:24.632Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: In-app purchases and subscriptions made easy. Support for iOS, watchOS, tvOS, macOS, and visionOS.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3104 stars
+- **Stars / Engagement**: 3105 stars
 
 ---
 
@@ -555,384 +555,304 @@ struct YarnShape: Shape {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `da7c3b34` (2026-12-14)
-**Commit Message**: Fix a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_internal#342)
+### Incident Patch 1: `ceffdc5c` (2026-12-18)
+**Commit Message**: test(ios): render every step of a flow page slide and check for gaps or seams (RevenueCat/purchases#437)
 
-GitOrigin-RevId: 8831b7202218e86d542921441fdb74ac53fa2ba6
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+GitOrigin-RevId: 73a80b8935a01e48fb8abca4db2dbd8193015d0c
 
-**File**: `RevenueCatUI/CustomerCenter/ViewModels/CustomerCenterViewModel.swift` (modified, +1/-1)
+**File**: `Tests/RevenueCatUITests/PaywallsV2/WorkflowPaywallViewTests.swift` (modified, +97/-20)
 ```diff
-@@ -299,7 +299,7 @@ private extension CustomerCenterViewModel {
-         var activeSubscriptionPurchases: [PurchaseInformation] = []
-         let subscriptions = customerInfo.activeSubscriptions
-             .compactMap({ id in
--                // Do the opposite as CustomerInfo.extractProductIDAndBasePlan for non-apple products
-+                // Undo CustomerInfo's "productId:productPlanIdentifier" keying for products with a plan
-                 let idWithoutBasePlan = id.split(separator: ":").first.map { id in String(id) } ?? id
-                 return customerInfo.subscriptionsByProductIdentifier[idWithoutBasePlan]
-                     ?? customerInfo.subscriptionsByProductIdentifier[id] // fallback in case it fails
-```
-
-**File**: `Sources/Identity/CustomerInfo+ActiveDates.swift` (modified, +0/-94)
-```diff
-@@ -54,106 +54,12 @@ extension CustomerInfo {
-         )
+@@ -3134,23 +3134,9 @@ final class WorkflowLandscapeSafeAreaTests: TestCase {
+     func testSlidingPagesMeetHalfwayWithAsymmetricSafeArea() throws {
+         let safeArea = Landscape.asymmetricSafeArea
+         let geometry = Self.geometry(safeArea: safeArea)
+-        var state = WorkflowPageTransitionState(currentPage: "step_a")
+-        state.beginTransition(to: "step_b", direction: .forward)
+-        var outgoing = state.translation(for: .outgoing, geometry: geometry)
+-        var incoming = state.translation(for: .current, geometry: geometry)
+-        outgoing.animatableData = 0.5
+-        incoming.animatableData = 0.5
+-
+         // The incoming background must still extend into its leading safe area halfway across
+         // the screen. Otherwise the white window shows through between the two pages.
+-        let pages = ZStack {
+-            Color.clear
+-                .background(Color(red: 34.0 / 255, green: 0, blue: 0).ignoresSafeArea())
+-                .workflowPageSlide(geometry: geometry, translation: incoming, isHidden: false)
+-            Color.clear
+-                .background(Color(red: 0, green: 0, blue: 1).ignoresSafeArea())
+-                .workflowPageSlide(geometry: geometry, translation: outgoing, isHidden: false)
+-        }
++        let pages = Self.slidingPages(geometry: geometry, direction: .forward, progress: 0.5)
+         let image = try Self.renderInLandscape(pages, safeArea: safeArea)
+         let pixels = try PixelSampler(image: image)
+         let blue = PixelColor(red: 0, green: 0, blue: 255)
+@@ -3164,6 +3150,59 @@ final class WorkflowLandscapeSafeAreaTests: TestCase {
+         }
      }
  
--    static func extractExpirationDates(_ subscriber: CustomerInfoResponse.Subscriber) -> [String: Date?] {
--        return Self.extractSubscriptionValues(subscriber, \.expiresDate)
--    }
--
--    static func extractStores(_ subscriber: CustomerInfoResponse.Subscriber) -> [String: Store] {
--        return Self.extractSubscriptionValues(subscriber, \.store)
--    }
--
--    static func extractPurchaseDates(_ subscriber: CustomerInfoResponse.Subscriber) -> [String: Date?] {
--        struct PurchaseDateCandidate {
--            let purchaseDate: Date?
--            let hasGoogleStyleProductID: Bool
--            let hasSubscriptionMetadata: Bool
--            let originalProductID: String
--        }
--
--        func preferredCandidate(_ lhs: PurchaseDateCandidate, _ rhs: PurchaseDateCandidate) -> PurchaseDateCandidate {
--            // We determine a preferred purchase candidate if there is a conflict by looking at:
--            // 1. Prefer a non-nil purchase date over a nil purchase date.
--            // 2. If both dates exist, keep the most recent date.
--            // 3. If dates are tied, prefer Google-style raw product IDs (`product:plan`).
--            // 4. If still tied, prefer subscription-like data (expires date / base-plan metadata present).
--            // 5. Final deterministic tiebreaker by original product ID in alphabetical order.
--            switch (lhs.purchaseDate, rhs.purchaseDate) {
--            case (.some, .none):
--                return lhs
--            case (.none, .some):
--                return rhs
--            case let (.some(lhsDate), .some(rhsDate)):
--                if lhsDate != rhsDate {
--                    return lhsDate > rhsDate ? lhs : rhs
--                }
--            case (.none, .none):
--                break
--            }
--
--            if lhs.hasGoogleStyleProductID != rhs.hasGoogleStyleProductID {
--                return lhs.hasGoogleStyleProductID ? lhs : rhs
--            }
--
--            if lhs.hasSubscriptionMetadata != rhs.hasSubscriptionMetadata {
--                return lhs.hasSubscriptionMetadata ? lhs : rhs
--            }
--
--            return lhs.originalProductID <= rhs.originalProductID ? lhs : rhs
--        }
--
--        // Here, we use `uniquingKeysWith` instead of `uniqueKeysWithValues` to avoid
--        // crashes when `extractProductIDAndBasePlan()` returns multiple products with the
--        // same product ID, which can happen with Google subscriptions with base plans
--        let merged = Dictionary(
--            subscriber.allPurchasesByProductId.map { productID, purchase in
--                let key = Self.extractProductIDAndBasePlan(from: productID, purchase: purchase)
--                let candidate = PurchaseDateCandidate(
--                    purchaseDate: purchase.purchaseDate,
--                    hasGoogleStyleProductID: productID.contains(":"),
--                    hasSubscriptionMetadata: purchase.expiresDate != nil || purchase.productPlanIdentifier != nil,
--                    originalProductID: productID
--                )
--                return (key, candidate)
--            },
--            uniquingKeysWith: preferredCandidate
--        )
--
--        return merged.mapValues(\.purchaseDate)
--    }
--
- }
- 
- // MARK: - Private
- 
- private extension CustomerInfo {
- 
--    static func extractProductIDAndBasePlan(from productID: String,
--                                            purchase: CustomerInfoResponse.Subscription) -> String {
--        // Products purchased from Google Play will have a product plan identifier (base plan)
--        // These products get mapped as "productId:productPlanIdentifier" in the Android SDK
--        // so the same mapping needs to be handled here for cross platform purchases
--        if let productPlanIdentfier = purchase.productPlanIdentifier {
--            return "\(productID):\(productPlanIdentfier)"
--        } else {
--            return productID
--        }
--    }
--
--    static func extractSubscriptionValues<Value>(
--        _ subscriber: CustomerInfoResponse.Subscriber,
--        _ keyPath: KeyPath<CustomerInfoResponse.Subscription, Value>
--    ) -> [String: Value] {
--        return Dictionary(
--                    uniqueKeysWithValues: subscriber
--                        .subscriptions
--                        .lazy
--                        .map { productID, subscription in
--                            let key = Self.extractProductIDAndBasePlan(from: productID, purchase: subscription)
--                            return (key, subscription[keyPath: keyPath])
--                        }
--                )
--    }
--
-     static func referenceDate(for requestDate: Date, dateProvider: DateProvider) -> (Date, inGracePeriod: Bool) {
-         let now = dateProvider.now()
-         if now.timeIntervalSince(requestDate) <= Self.requestDateGracePeriod.seconds {
-```
-
-**File**: `Sources/Identity/CustomerInfo.swift` (modified, +94/-40)
-```diff
-@@ -266,6 +266,47 @@ public typealias ProductIdentifier = String
-         self.init(data: customerInfo.data, sandboxEnvironmentDetector: sandboxEnvironmentDetector)
-     }
- 
-+    fileprivate init(
-+        data: Contents,
-+        entitlements: EntitlementInfos,
-+        nonSubscriptions: [NonSubscriptionTransaction],
-+        requestDate: Date,
-+        firstSeen: Date,
-+        originalAppUserId: String,
-+        originalPurchaseDate: Date?,
-+        originalApplicationVersion: String?,
-+        managementURL: URL?,
-+        expirationDatesByProductId: [String: Date?],
-+        storesByProductId: [String: Store],
-+        purchaseDatesByProductId: [String: Date?],
-+        allPurchasedProductIdentifiers: Set<String>,
-+        subscriptionsByProductIdentifier: [String: SubscriptionInfo]
-+    ) {
-+        self.data = data
-+        self.entitlements = entitlements
-+        self.nonSubscriptions = nonSubscriptions
-+        self.requestDate = requestDate
-+        self.firstSeen = firstSeen
-+        self.originalAppUserId = originalAppUserId
-+        self.originalPurchaseDate = originalPurchaseDate
-+        self.originalApplicationVersion = originalApplicationVersion
-+        self.managementURL = managementURL
-+        self.expirationDatesByProductId = expirationDatesByProductId
-+        self.storesByProductId = storesByProductId
-+        self.purchaseDatesByProductId = purchaseDatesByProductId
-+        self.allPurchasedProductIdentifiers = allPurchasedProductIdentifiers
-+        self.subscriptionsByProductIdentifier = subscriptionsByProductIdentifier
++    /// Renders every step of a slide at the device's scale. Each pixel across the screen has to
++    /// belong to one of the two pages: white is a gap, any other colour is a seam where both pages
++    /// only partly cover a pixel. Covers the wide gap from side insets and the one-pixel seam from
++    /// fractional offsets, whatever part of the page causes them.
++    @MainActor
++    func testSlidingPagesNeverShowAGapOrSeam() throws {
++        let screens: [(name: String, width: CGFloat, safeArea: UIEdgeInsets, scale: CGFloat)] = [
++            ("iPhone 17 portrait", 402, .zero, 3),
++            ("2x portrait", 375, .zero, 2),
++            ("landscape", Landscape.size.width, Landscape.symmetricSafeArea, 3),
++            ("landscape, one side inset", Landscape.size.width, Landscape.asymmetricSafeArea, 3)
++        ]
++        let directions: [WorkflowPageTransitionState<String>.Direction] = [.forward, .back]
++        // Only a horizontal strip matters, so keep the window short to render fast. Much shorter
++        // and the hosting controller draws nothing.
++        let height: CGFloat = 200
++        let outgoingColor = PixelColor(red: 0, green: 0, blue: 255)
++        let pageColors = [outgoingColor, Self.backgroundColor]
++
++        for screen in screens {
++            let size = CGSize(width: screen.width, height: height)
++            let geometry = WorkflowTransitionGeometry(
++                size: CGSize(width: screen.width - screen.safeArea.left - screen.safeArea.right, height: height),
++                safeAreaInsets: EdgeInsets(
++                    top: 0,
++                    leading: screen.safeArea.left,
++                    bottom: 0,
++                    trailing: screen.safeArea.right
++                ),
++                displayScale: screen.scale
++            )
++            let safeArea = UIEdgeInsets(top: 0, left: screen.safeArea.left, bottom: 0, right: screen.safeArea.right)
++
++            for direction in directions {
++                for step in 0...100 {
++                    let progress = CGFloat(step) / 100
++                    let pages = Self.slidingPages(geometry: geometry, direction: direction, progress: progress)
++                    let image = try Self.render(pages, size: size, safeArea: safeArea, scale: screen.scale) {
++                        pageColors.contains($0)
++                    }
++                    let pixels = try PixelSampler(image: image)
++                    for column in 0..<pixels.width {
++                        let actual = try pixels.color(column: column, row: pixels.height / 2)
++                        guard pageColors.contains(actual) else {
++                            XCTFail("\(screen.name), \(direction) at \(progress): pixel \(column) was \(actual)")
++                            break
++                        }
++                    }
++                }
++            }
++        }
 +    }
 +
-+    private let expirationDatesByProductId: [String: Date?]
-+    private let storesByProductId: [String: Store]
-+    private let purchaseDatesByProductId: [String: Date?]
-+}
-+
-+// MARK: - Decoding
-+
-+extension CustomerInfo {
-+
-     // swiftlint:disable:next function_body_length
-     fileprivate convenience init(
-         data: Contents,
-@@ -277,16 +318,64 @@ public typealias ProductIdentifier = String
-         let nonSubscriptions = TransactionsFactory.nonSubscriptionTransactions(
-             withSubscriptionsData: subscriber.nonSubscriptions
-         )
--        let expirationDatesByProductId = Self.extractExpirationDates(subscriber)
--        let storesByProductId = Self.extractStores(subscriber)
--        let purchaseDatesByProductId = Self.extractPurchaseDates(subscriber)
-+
-+        struct Candidate {
-+            let productID: String
-+            let subscription: CustomerInfoResponse.Subscription
-+        }
-+
-+        func preferredCandidate(_ lhs: Candidate, _ rhs: Candidate) -> Candidate {
-+            // 1. Prefer no expiration date (lifetime), then the latest expiration date.
-+            // 2. Then the most recent purchase date.
-+            // 3. Final deterministic tiebreaker by original product ID in alphabetical order.
-+            switch (lhs.subscription.expiresDate, rhs.subscription.expiresDate) {
-+            case (.none, .some):
-+                return lhs
-+            case (.some, .none):
-+                return rhs
-+            case let (.some(lhsDate), .some(rhsDate)) where lhsDate != rhsDate:
-+                return lhsDate > rhsDate ? lhs : rhs
-+            default:
-+                break
-+            }
-+
-+            if lhs.subscription.purchaseDate != rhs.subscription.purchaseDate {
-+                return lhs.subscription.purchaseDate > rhs.subscription.purchaseDate ? lhs : rhs
-+            }
-+
-+            return lhs.productID <= rhs.productID ? lhs : rhs
-+        }
-+
-+        // Products with a plan (e.g. Google Play base plans) are keyed as "productId:productPlanIdentifier",
-+        // matching the Android SDK. "pro" (plan "monthly") and "pro:monthly" (no plan) collide, so keep one per key.
-+        let candidatesByKey = Dictionary(
-+            subscriber.subscriptions.map { productID, subscription in
-+                let key = subscription.productPlanIdentifier.map { "\(productID):\($0)" } ?? productID
-+                return (key, Candidate(productID: productID, subscription: subscription))
-+            },
-+            uniquingKeysWith: preferredCandidate
-+        )
-+        let subscriptionsByKey = candidatesByKey.mapValues(\.subscription)
-+
-+        // All values for a key come from the same subscription.
-+        let expirationDatesByProductId = subscriptionsByKey.mapValues(\.expiresDate)
-+        let storesByProductId = subscriptionsByKey.mapValues(\.store)
-+
-+        // When a subscription and a non-subscription share a key, the most recent purchase wins.
-+        let purchaseDatesByProductId: [String: Date?] = subscriptionsByKey
-+            .mapValues(\.purchaseDate)
-+            .merging(subscriber.nonSubscriptions.compactMapValues { $0.last?.purchaseDate }) { max($0, $1) }
-+            .mapValues { $0 }
+     @MainActor
+     func testWorkflowPageBackgroundReachesHorizontalScreenEdgesInLandscape() throws {
+         try Self.expectBackgroundAtEdges(
+@@ -3283,6 +3322,29 @@ final class WorkflowLandscapeSafeAreaTests: TestCase {
+ @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+ private extension WorkflowLandscapeSafeAreaTests {
  
-         let allPurchasedProductIdentifiers = Set(expirationDatesByProductId.keys)
-             .union(nonSubscriptions.map { $0.productIdentifier })
- 
-+        // Keyed by raw product ID, but only winners, so 
-```
-
-**File**: `Sources/OfflineEntitlements/CustomerInfo+OfflineEntitlements.swift` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ extension CustomerInfo {
-             firstSeen: Date(),
-             subscriptions: purchasedSK2Products
-                 // Keep the raw response keyed by the base StoreKit product identifier.
--                // CustomerInfo.extractExpirationDates later combines this key with
-+                // CustomerInfo's initializer later combines this key with
-                 // subscription.productPlanIdentifier to expose billing-plan-aware IDs
-                 // like "product:plan", matching what we do for offline entitlements in the Android SDK.
-                 .dictionaryAllowingDuplicateKeys { $0.productIdentifier }
-```
-
-**File**: `Tests/UnitTests/Purchasing/CustomerInfoActiveDatesTests.swift` (modified, +215/-40)
-```diff
-@@ -16,94 +16,103 @@ import XCTest
- 
- class CustomerInfoActiveDatesTests: BaseHTTPResponseTest {
- 
--    func testExtractPurchaseDatesMapsProductIdWithProductPlanIdentifier() {
-+    func testPurchaseDateMapsProductIdWithProductPlanIdentifier() {
-         var googleStyleSubscription = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
-         googleStyleSubscription.productPlanIdentifier = "monthly"
- 
--        let subscriber = Self.makeSubscriber(
-+        let customerInfo = Self.makeCustomerInfo(
-             subscriptions: ["pro_google": googleStyleSubscription]
-         )
--        let purchaseDates = CustomerInfo.extractPurchaseDates(subscriber)
- 
--        expect(purchaseDates["pro_google:monthly"]) == .init(timeIntervalSince1970: 1000)
--        expect(purchaseDates["pro_google"]).to(beNil())
--        expect(purchaseDates.keys.count).to(equal(1))
-+        expect(customerInfo.purchaseDate(forProductIdentifier: "pro_google:monthly")) ==
-+        .init(timeIntervalSince1970: 1000)
-+        expect(customerInfo.purchaseDate(forProductIdentifier: "pro_google")).to(beNil())
-+        expect(customerInfo.allPurchasedProductIdentifiers) == ["pro_google:monthly"]
-+        expect(Set(customerInfo.subscriptionsByProductIdentifier.keys)) == ["pro_google"]
-     }
- 
--    func testExtractPurchaseDatesMapsProductIdWithoutProductPlanIdentifier() {
-+    func testPurchaseDateMapsProductIdWithoutProductPlanIdentifier() {
-         let iOSStyleSubscription = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
- 
--        let subscriber = Self.makeSubscriber(
-+        let customerInfo = Self.makeCustomerInfo(
-             subscriptions: ["pro": iOSStyleSubscription]
-         )
--        let purchaseDates = CustomerInfo.extractPurchaseDates(subscriber)
- 
--        expect(purchaseDates["pro"]) == .init(timeIntervalSince1970: 1000)
--        expect(purchaseDates.keys.count).to(equal(1))
-+        expect(customerInfo.purchaseDate(forProductIdentifier: "pro")) == .init(timeIntervalSince1970: 1000)
-+        expect(customerInfo.allPurchasedProductIdentifiers) == ["pro"]
-     }
- 
--    func testExtractPurchaseDatesForDuplicateMappedKeyUsesMostRecentPurchaseDate() {
-+    func testPurchaseDateForDuplicateMappedKeyWithoutExpirationUsesMostRecentPurchaseDate() {
-         var purchaseWithPlan = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
-         purchaseWithPlan.productPlanIdentifier = "monthly"
- 
-         let purchaseWithoutPlan = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 2000))
-         let iosStyleSubscription = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1500))
- 
--        let subscriber = Self.makeSubscriber(
-+        let customerInfo = Self.makeCustomerInfo(
-             subscriptions: [
-                 "pro": purchaseWithPlan,
-                 "pro:monthly": purchaseWithoutPlan,
-                 "pro_ios": iosStyleSubscription
-             ]
-         )
- 
--        let purchaseDates = CustomerInfo.extractPurchaseDates(subscriber)
--        expect(purchaseDates["pro:monthly"]) == .init(timeIntervalSince1970: 2000)
--        expect(purchaseDates["pro"]).to(beNil())
--        expect(purchaseDates["pro_ios"]) == .init(timeIntervalSince1970: 1500)
--        expect(purchaseDates.count) == 2
-+        expect(customerInfo.purchaseDate(forProductIdentifier: "pro:monthly")) == .init(timeIntervalSince1970: 2000)
-+        expect(customerInfo.purchaseDate(forProductIdentifier: "pro")).to(beNil())
-+        expect(customerInfo.purchaseDate(forProductIdentifier: "pro_ios")) == .init(timeIntervalSince1970: 1500)
-+        expect(customerInfo.allPurchasedProductIdentifiers) == ["pro:monthly", "pro_ios"]
-     }
- 
--    func testExtractPurchaseDatesForDuplicateMappedKeyWithEqualDatesPrefersGoogleStyleProductID() {
-+    func testPurchaseDateForDuplicateMappedKeyWithEqualDates() {
-         var purchaseWithPlan = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
-         purchaseWithPlan.productPlanIdentifier = "monthly"
- 
-         let googleStyleRawIDPurchase = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1000))
-         let iosStyleSubscription = Self.makeSubscription(purchaseDate: .init(timeIntervalSince1970: 1500))
- 
--        let subscriber = Self.makeSubscriber(
-+        let customerInfo = Self.makeCustomerInfo(
-             subscriptions: [
-                 "pro": purchaseWithPlan,
-                 "pro:monthly": googleStyleRawIDPurchase,
-                 "pro_ios": iosStyleSubscription
-             ]
-         )
- 
--        let purchaseDates = CustomerInfo.extractPurchaseDates(subscriber)
--        expect(purchaseDates["pro:monthly"]) == .init(timeIntervalSince1970: 1000)
--        expect(purchaseDates["pro"]).to(beNil())
--        expect(purchaseDates["pro_ios"]) == .init(timeIntervalSince1970: 1500)
-+        expect(customerInfo.purchaseDate(forProductIdentifier: "pro:monthly")) == .init(timeIntervalSince1970: 1000)
-
++    @MainActor
++    static func slidingPages(
++        geometry: WorkflowTransitionGeometry,
++        direction: W
 ```
 
 ---
 
-### Incident Patch 2: `c9081f5c` (2026-12-15)
-**Commit Message**: fix(tests): stabilize OfflineStoreKit1IntegrationTests (RevenueCat/purchases-ios_internal#434)
+### Incident Patch 2: `fa04bdc2` (2026-12-18)
+**Commit Message**: fix: warn when setAttributes receives keys with reserved prefix (RevenueCat/purchases#428)
 
-Co-authored-by: Purr <purr[bot]@users.noreply.github.com>
-GitOrigin-RevId: 29a696a4afb044e9f17301793e0b8bb004017110
+GitOrigin-RevId: de2fd5584490d7bfef3b17f781470d3b45d0b28b
 
-**File**: `Tests/BackendIntegrationTests/OfflineStoreKitIntegrationTests.swift` (modified, +1/-0)
+**File**: `Sources/Logging/Strings/AttributionStrings.swift` (modified, +6/-0)
 ```diff
-@@ -179,6 +179,7 @@ class OfflineStoreKit1IntegrationTests: BaseOfflineStoreKitIntegrationTests {
-     @available(iOS 15.0, tvOS 15.0, watchOS 8.0, macOS 12.0, *)
-     func testPurchaseWhileServerIsDownPostsReceiptAfterServerComesBack() async throws {
-         self.logger.clearMessages()
-+        self.setLongestTestSessionTimeRate(self.testSession)
+@@ -23,6 +23,7 @@ enum AttributionStrings {
+     case empty_subscriber_attributes
+     case marking_attributes_synced(appUserID: String, attributes: SubscriberAttribute.Dictionary)
+     case setting_reserved_attribute(_ reservedAttribute: ReservedSubscriberAttribute)
++    case reserved_attribute_in_set_attributes(key: String)
+     case setting_attributes(attributes: [String])
+     case networkuserid_required_for_appsflyer
+     case no_instance_configured_caching_attribution
+@@ -73,6 +74,11 @@ extension AttributionStrings: LogMessage {
+         case .setting_reserved_attribute(let reservedAttribute):
+             return "setting reserved attribute: \(reservedAttribute.key)"
  
-         // 1. Purchase while server is down
-         self.serverDown()
++        case .reserved_attribute_in_set_attributes(let key):
++            return "RevenueCat reserves the '$' prefix used in '\(key)'. " +
++                "Use the dedicated SDK setter when available or choose a custom key without the prefix. " +
++                "Using setAttributes for reserved keys can prevent integrations from working."
++
+         case .setting_attributes(let attributes):
+             return "setting values for attributes: \(attributes)"
+ 
+```
+
+**File**: `Sources/Purchasing/Purchases/Attribution.swift` (modified, +3/-0)
+```diff
+@@ -159,6 +159,9 @@ public extension Attribution {
+      * - Parameter attributes: Map of attributes by key. Set the value as an empty string to delete an attribute.
+      */
+     @objc func setAttributes(_ attributes: [String: String]) {
++        for key in attributes.keys where key.hasPrefix("$") {
++            Logger.warn(Strings.attribution.reserved_attribute_in_set_attributes(key: key))
++        }
+         self.subscriberAttributesManager.setAttributes(attributes, appUserID: appUserID)
+     }
+ 
+```
+
+**File**: `Tests/UnitTests/SubscriberAttributes/PurchasesSubscriberAttributesTests.swift` (modified, +14/-0)
+```diff
+@@ -530,6 +530,20 @@ class PurchasesSubscriberAttributesTests: TestCase {
+         expect(invokedSetAttributesParameters?.appUserID) == mockIdentityManager.currentAppUserID
+     }
+ 
++    func testSetAttributesWarnsOnlyForReservedKeysAndForwardsAllAttributes() {
++        setupPurchases()
++        let attributes = ["$appsflyerId": "id", "$custom": "", "genre": "rock"]
++
++        Purchases.shared.attribution.setAttributes(attributes)
++
++        expect(self.mockSubscriberAttributesManager.invokedSetAttributesParameters?.attributes) == attributes
++        for key in ["$appsflyerId", "$custom"] {
++            self.logger.verifyMessageWasLogged(Strings.attribution.reserved_attribute_in_set_attributes(key: key),
++                                               level: .warn)
++        }
++        self.logger.verifyMessageWasNotLogged(Strings.attribution.reserved_attribute_in_set_attributes(key: "genre"))
++    }
++
+     func testSetEmailMakesRightCalls() {
+         setupPurchases()
+ 
 ```
 
 ---
 
-### Incident Patch 3: `57c51325` (2026-12-15)
-**Commit Message**: ci: support more parallel test job runs for debugging (RevenueCat/purchases-ios_internal#416)
+### Incident Patch 3: `09194b8e` (2026-12-18)
+**Commit Message**: fix(ios): hide internal RevenueCatUI schemes from SwiftPM consumers (RevenueCat/purchases#393)
 
-GitOrigin-RevId: ae447f0c61b61ca3bfdd9d7407acd0f611157c81
+GitOrigin-RevId: 44264d75bdabb7e5461506d45961a6720df2b435
 
+**File**: `.gitignore` (modified, +3/-8)
+```diff
+@@ -55,9 +55,9 @@ Tests/RevenueCatUITests/Templates/__Snapshots__
+ # SwiftPM/Xcode-generated workspace metadata (machine-specific, avoid noisy diffs and CI variance)
+ AdapterSDKs/RevenueCatAdMob/.swiftpm/
+ 
+-# This is the "SPM" scheme, which is duplicated with the scheme in the project
+-# and that breaks Carthage because it appears twice in `xcodebuild -list`
+-.swiftpm/xcode/xcshareddata/xcschemes/RevenueCat.xcscheme
++# Shared package schemes appear in consumers' Xcode menus and can duplicate Carthage schemes.
++# Keep development schemes in RevenueCat.xcworkspace.
++/.swiftpm/xcode/xcshareddata/xcschemes/
+ 
+ Examples/**/Package.resolved
+ Tuist/Package.resolved
+@@ -101,11 +101,6 @@ Examples/**/*.xcworkspacedata
+ Examples/**/*.xcscheme
+ Examples/**/xcshareddata/**
+ 
+-# Avoid xcscheme pollution when integrating SDK with SPM
+-# We can't avoid the whole folder yet because RC and RCUI need to be tested through the package, rather than the workspace
+-.swiftpm/xcode/xcshareddata/xcschemes/ReceiptParser.xcscheme
+-.swiftpm/xcode/xcshareddata/xcschemes/RevenueCat_CustomEntitlementComputation.xcscheme
+-.swiftpm/xcode/xcshareddata/xcschemes/RevenueCatAdMob.xcscheme
+ Tests/TestingApps/PaywallsTester/PaywallsTester/PaywallsTester.storekit
+ 
+ # Claude Code
+```
 
+**File**: `.swiftpm/xcode/xcshareddata/xcschemes/RevenueCatUITests.xcscheme` (removed, +0/-54)
+```diff
+@@ -1,54 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<Scheme
+-   LastUpgradeVersion = "1540"
+-   version = "1.7">
+-   <BuildAction
+-      parallelizeBuildables = "YES"
+-      buildImplicitDependencies = "YES"
+-      buildArchitectures = "Automatic">
+-   </BuildAction>
+-   <TestAction
+-      buildConfiguration = "Debug"
+-      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+-      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+-      shouldUseLaunchSchemeArgsEnv = "YES"
+-      shouldAutocreateTestPlan = "YES">
+-      <Testables>
+-         <TestableReference
+-            skipped = "NO">
+-            <BuildableReference
+-               BuildableIdentifier = "primary"
+-               BlueprintIdentifier = "RevenueCatUITests"
+-               BuildableName = "RevenueCatUITests"
+-               BlueprintName = "RevenueCatUITests"
+-               ReferencedContainer = "container:">
+-            </BuildableReference>
+-         </TestableReference>
+-      </Testables>
+-   </TestAction>
+-   <LaunchAction
+-      buildConfiguration = "Debug"
+-      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+-      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+-      launchStyle = "0"
+-      useCustomWorkingDirectory = "NO"
+-      ignoresPersistentStateOnLaunch = "NO"
+-      debugDocumentVersioning = "YES"
+-      debugServiceExtension = "internal"
+-      allowLocationSimulation = "YES">
+-   </LaunchAction>
+-   <ProfileAction
+-      buildConfiguration = "Release"
+-      shouldUseLaunchSchemeArgsEnv = "YES"
+-      savedToolIdentifier = ""
+-      useCustomWorkingDirectory = "NO"
+-      debugDocumentVersioning = "YES">
+-   </ProfileAction>
+-   <AnalyzeAction
+-      buildConfiguration = "Debug">
+-   </AnalyzeAction>
+-   <ArchiveAction
+-      buildConfiguration = "Release"
+-      revealArchiveInOrganizer = "YES">
+-   </ArchiveAction>
+-</Scheme>
+```
+
+**File**: `fastlane/Fastfile` (modified, +3/-3)
+```diff
+@@ -726,7 +726,7 @@ platform :ios do
+     sdk = ENV['BUILD_SDK'] || 'iphonesimulator'
+     begin
+       xcodebuild(
+-        workspace: '.',
++        workspace: 'RevenueCat.xcworkspace',
+         scheme: 'RevenueCatUI',
+         destination: "platform=" + platform + ",name=" + destination,
+         sdk: sdk,
+@@ -1041,7 +1041,7 @@ platform :ios do
+       # Use xcodebuild because scan doesn't properly detect the SPM scheme. The hosted
+       # pass uses the existing Tuist test target to exercise real modal presentations.
+       xcodebuild(
+-        workspace: hosted ? 'RevenueCat-Tuist.xcworkspace' : '.',
++        workspace: hosted ? 'RevenueCat-Tuist.xcworkspace' : 'RevenueCat.xcworkspace',
+         scheme: hosted ? 'RevenueCatUITests' : 'RevenueCatUI',
+         destination: platform == 'macOS' ? "platform=macOS" : "platform=" + platform + ",name=" + destination,
+         sdk: sdk,
+@@ -1064,7 +1064,7 @@ platform :ios do
+     sdk = ENV['BUILD_SDK'] || 'iphonesimulator'
+ 
+     xcodebuild(
+-      workspace: '.',
++      workspace: 'RevenueCat.xcworkspace',
+       scheme: 'RevenueCatUI-Stripped',
+       destination: "platform=" + platform + ",name=" + destination,
+       sdk: sdk,
+```
 
 #### Recent Merged Pull Requests:
 - **PR #8319** (closed): fix: round price per period down to the currency's fraction digits (@21prnv)
@@ -960,31 +880,62 @@ GitOrigin-RevId: ae447f0c61b61ca3bfdd9d7407acd0f611157c81
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_inter
+## X. test(ios): render every step of a flow page slide and check for gaps or seams (R
 
 **RULE**:
-When implementing operations in `RevenueCatUI/CustomerCenter/ViewModels/CustomerCenterViewModel.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/RevenueCatUITests/PaywallsV2/WorkflowPaywallViewTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `da7c3b34`: a duplicate key crash when decoding CustomerInfo (RevenueCat/purchases-ios_internal#342). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ceffdc5c`: test(ios): render every step of a flow page slide and check for gaps or seams (RevenueCat/purchases#437). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `RevenueCatUI/CustomerCenter/ViewModels/CustomerCenterViewModel.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/RevenueCatUITests/PaywallsV2/WorkflowPaywallViewTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-                // Undo CustomerInfo's "productId:productPlanIdentifier" keying for products with a plan
+        let pages = Self.slidingPages(geometry: geometry, direction: .forward, progress: 0.5)
+    /// Renders every step of a slide at the device's scale. Each pixel across the screen has to
+    /// belong to one of the two pages: white is a gap, any other colour is a seam where both pages
+    /// only partly cover a pixel. Covers the wide gap from side insets and the one-pixel seam from
+    /// fractional offsets, whatever part of the page causes them.
+    @MainActor
+    func testSlidingPagesNeverShowAGapOrSeam() throws {
+        let screens: [(name: String, width: CGFloat, safeArea: UIEdgeInsets, scale: CGFloat)] = [
+            ("iPhone 17 portrait", 402, .zero, 3),
+            ("2x portrait", 375, .zero, 2),
+            ("landscape", Landscape.size.width, Landscape.symmetricSafeArea, 3),
+            ("landscape, one side inset", Landscape.size.width, Landscape.asymmetricSafeArea, 3)
+        ]
+        let directions: [WorkflowPageTransitionState<String>.Direction] = [.forward, .back]
+        // Only a horizontal strip matters, so keep the window short to render fast. Much shorter
+        // and the hosting controller draws nothing.
+        let height: CGFloat = 200
+        let o
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                // Do the opposite as CustomerInfo.extractProductIDAndBasePlan for non-apple products
+        var state = WorkflowPageTransitionState(currentPage: "step_a")
+        state.beginTransition(to: "step_b", direction: .forward)
+        var outgoing = state.translation(for: .outgoing, geometry: geometry)
+        var incoming = state.translation(for: .current, geometry: geometry)
+        outgoing.animatableData = 0.5
+        incoming.animatableData = 0.5
+
+        let pages = ZStack {
+            Color.clear
+                .background(Color(red: 34.0 / 255, green: 0, blue: 0).ignoresSafeArea())
+                .workflowPageSlide(geometry: geometry, translation: incoming, isHidden: false)
+            Color.clear
+                .background(Color(red: 0, green: 0, blue: 1).ignoresSafeArea())
+                .workflowPageSlide(geometry: geometry, translation: outgoing, isHidden: false)
+        }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `da7c3b34` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ceffdc5c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

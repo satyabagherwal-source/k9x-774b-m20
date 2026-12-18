@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T21:20:43.617Z",
+  "last_updated": "2026-12-18T21:32:33.046Z",
   "total_records": 4405,
   "domains": {
     "A": {
@@ -17196,8 +17196,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "963a5d28fbdda48032bd2536ec214ae229b264d58cf33ac88c7cb80e7af8dd09",
-      "created_at": "2026-12-18T13:03:36.976Z"
+      "content_hash": "279017c1ceb8209e44b85a7eb85aed7fca728f602fd44549d43d2b6d69604379",
+      "created_at": "2026-12-18T21:32:33.046Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26290,8 +26290,8 @@
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "repository": "RevenueCat/purchases-ios",
-      "content_hash": "4369013541ca1b7977e67898f4bdb4b2c7aaeeb2902f6d3b4dae042026c56e60",
-      "created_at": "2026-12-15T11:59:54.590Z"
+      "content_hash": "6aa51ff0fc3b76f6de3ea9c8b2926a23eb0348933c0631d45d76fc85091eba3e",
+      "created_at": "2026-12-18T21:32:26.817Z"
     },
     "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants",
@@ -26308,8 +26308,8 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-learnings-architecture-intelligence-revenuecat-purchase.md",
       "repository": "revenuecat-purchases-ios-learnings",
-      "content_hash": "92ada1aa5d605c8ae0c1ed3f627a1385d0f2624619f46309e62e10d0da11f5bc",
-      "created_at": "2026-12-15T12:00:07.196Z"
+      "content_hash": "4bee211a15f6d514f66cc71db5e30376235f8ca5a5324fa0ba92da48f47197db",
+      "created_at": "2026-12-18T21:32:31.470Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -33315,8 +33315,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-xl-base-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-research-knowledge-intelligence-stab.md",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-      "content_hash": "870119f02a0e94b096423cf9d0b485a32fa1c69b23f6f9f6d41067fe0a468eb5",
-      "created_at": "2026-12-11T14:50:00.193Z"
+      "content_hash": "51fa84f57330e22e33c0d18943b70a3b5ca4b0c7a539b4ea04a58eee282237e8",
+      "created_at": "2026-12-18T21:32:18.448Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants",
@@ -33342,8 +33342,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-xl-base-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-learnings-research-knowledge-intelli.md",
       "repository": "hf-stabilityai-stable-diffusion-xl-base-1.0-learnings",
-      "content_hash": "c91b46b48d28f726dc75af42e98dcf087e2b2ca83c0593e0b3b3ef96131fecfd",
-      "created_at": "2026-12-11T14:50:18.441Z"
+      "content_hash": "f0c9e4e3c80cdcc660c5066d26bd5d638226afce15fe4d3dd064a1720b10caf8",
+      "created_at": "2026-12-18T21:32:30.411Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants",

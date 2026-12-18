@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-2O8U",
-    "timestamp": "2026-12-17T01:09:00.606Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "72956ed5bb4106a5643e0eab8e71777100382c40138aa877a4618bd00c7a04da",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-2RLY",
-    "timestamp": "2026-12-17T01:09:04.966Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "a569af164c80e7f29f26dd192715f57359fb6bfc71b98a26df093a722cefe5e6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-JUPE",
     "timestamp": "2026-12-17T01:22:22.130Z",
     "repository": "nativewind/nativewind",
@@ -7490,6 +7460,36 @@
     "repository": "microsoft/Security-101",
     "learningId": "learn-github-microsoft-security-101",
     "contentHash": "8dba188f22e55b8ff9748937781f93a6145654d2cfc4a76c11e5c3cca58b92d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-7OSG",
+    "timestamp": "2026-12-18T21:32:18.112Z",
+    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "ed9e10bbdda9d51d23e40ba8693ba5d058f076dd480485316e8f7e1eec1b59f6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-7V07",
+    "timestamp": "2026-12-18T21:32:26.167Z",
+    "repository": "RevenueCat/purchases-ios",
+    "learningId": "learn-github-revenuecat-purchases-ios",
+    "contentHash": "290976a15716b00cffa4c276c9f7d1a6cee88edad8fc720ac23b89d77f72d3d2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

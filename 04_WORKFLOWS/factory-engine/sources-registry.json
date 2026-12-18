@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T21:20:39.334Z",
-    "lastVerified": "2026-12-18T21:20:39.334Z",
+    "lastChecked": "2026-12-18T21:32:29.872Z",
+    "lastVerified": "2026-12-18T21:32:29.872Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -240,9 +240,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T20:35:31.024Z",
+    "lastChecked": "2026-12-18T21:32:29.606Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T20:35:31.024Z"
+    "lastVerified": "2026-12-18T21:32:29.606Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -307,8 +307,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-18T13:54:39.678Z",
-    "lastVerified": "2026-12-18T13:54:39.678Z",
+    "lastChecked": "2026-12-18T21:32:24.561Z",
+    "lastVerified": "2026-12-18T21:32:24.561Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -473,8 +473,8 @@
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T17:40:34.404Z",
-    "lastVerified": "2026-12-17T17:40:34.404Z",
+    "lastChecked": "2026-12-18T21:32:22.048Z",
+    "lastVerified": "2026-12-18T21:32:22.048Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -956,13 +956,13 @@
     "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T08:53:45.846Z",
-    "lastVerified": "2026-12-13T08:53:45.846Z",
+    "lastChecked": "2026-12-18T21:32:17.194Z",
+    "lastVerified": "2026-12-18T21:32:17.194Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "b5fc88ebfd795149d95f7ffe7ea95faf79baad322b8b5d34a362ca39ddfeef87",
-    "promotedRulesCount": 3,
+    "contentHash": "ed9e10bbdda9d51d23e40ba8693ba5d058f076dd480485316e8f7e1eec1b59f6",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -4893,9 +4893,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-17T14:47:15.472Z",
+    "lastChecked": "2026-12-18T21:32:27.300Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-17T14:47:15.472Z"
+    "lastVerified": "2026-12-18T21:32:27.300Z"
   },
   "tokio-rs-console": {
     "name": "console",
@@ -6091,9 +6091,9 @@
   "ataraxy-labs-sem": {
     "name": "sem",
     "officialUrl": "https://github.com/Ataraxy-Labs/sem",
-    "lastChecked": "2026-12-17T04:59:02.016Z",
+    "lastChecked": "2026-12-18T21:32:14.533Z",
     "revisionIdentifier": "099315b0",
-    "lastVerified": "2026-12-17T04:59:02.016Z"
+    "lastVerified": "2026-12-18T21:32:14.533Z"
   },
   "hf-openai-community-gpt2": {
     "name": "openai-community/gpt2",
@@ -10703,14 +10703,14 @@
     "officialUrl": "https://github.com/RevenueCat/purchases-ios",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-15T11:59:52.243Z",
-    "lastVerified": "2026-12-15T11:59:52.243Z",
+    "lastChecked": "2026-12-18T21:32:24.632Z",
+    "lastVerified": "2026-12-18T21:32:24.632Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-revenuecat-purchases-ios",
-    "contentHash": "24991bce256ba638cebf563650d884f4e8260294582adeb0f263433480d78b59",
+    "contentHash": "290976a15716b00cffa4c276c9f7d1a6cee88edad8fc720ac23b89d77f72d3d2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

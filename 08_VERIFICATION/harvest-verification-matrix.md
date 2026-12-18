@@ -20133,3 +20133,5 @@
 | `CYCLE-20261218-SD94` | `2026-12-18T21:20:23.320Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`7882c3dc...`) |
 | `CYCLE-20261218-SK97` | `2026-12-18T21:20:32.395Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14845` | Yes (`2772a33c...`) |
 | `CYCLE-20261218-SMQ8` | `2026-12-18T21:20:35.600Z` | `microsoft/Security-101` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14846` | Yes (`8dba188f...`) |
+| `CYCLE-20261218-7OSG` | `2026-12-18T21:32:18.112Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`ed9e10bb...`) |
+| `CYCLE-20261218-7V07` | `2026-12-18T21:32:26.167Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14847` | Yes (`290976a1...`) |

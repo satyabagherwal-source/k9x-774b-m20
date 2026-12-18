@@ -20166,3 +20166,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-18T21:20:23.326Z |
 | `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `97bd66e4` | Multi-dimensional audit evidence | 2026-12-18T21:20:32.401Z |
 | `learn-github-microsoft-security-101` | `https://github.com/microsoft/Security-101` | `a197597e` | Multi-dimensional audit evidence | 2026-12-18T21:20:35.606Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-18T21:32:18.116Z |
+| `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `fc1cb6fb` | Multi-dimensional audit evidence | 2026-12-18T21:32:26.172Z |

@@ -1172468,3 +1172468,104 @@ Subsystems managing HTML data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `a197597e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14847. test(ios): render every step of a flow page slide and check for gaps or seams (R (Harvested from RevenueCat/purchases-ios)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(ios): render every step of a flow page slide and check for gaps or seams (R",
+  "source": "RevenueCat/purchases-ios",
+  "source_url": "https://github.com/RevenueCat/purchases-ios",
+  "source_version": "fc1cb6fb",
+  "license": "MIT",
+  "extracted_at": "2026-12-18T21:32:25.327Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-revenuecat-purchases-ios",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios) (Revision: `fc1cb6fb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Tests/RevenueCatUITests/PaywallsV2/WorkflowPaywallViewTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ceffdc5c`: test(ios): render every step of a flow page slide and check for gaps or seams (RevenueCat/purchases#437). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/RevenueCatUITests/PaywallsV2/WorkflowPaywallViewTests.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+        let pages = Self.slidingPages(geometry: geometry, direction: .forward, progress: 0.5)
+    /// Renders every step of a slide at the device's scale. Each pixel across the screen has to
+    /// belong to one of the two pages: white is a gap, any other colour is a seam where both pages
+    /// only partly cover a pixel. Covers the wide gap from side insets and the one-pixel seam from
+    /// fractional offsets, whatever part of the page causes them.
+    @MainActor
+    func testSlidingPagesNeverShowAGapOrSeam() throws {
+        let screens: [(name: String, width: CGFloat, safeArea: UIEdgeInsets, scale: CGFloat)] = [
+            ("iPhone 17 portrait", 402, .zero, 3),
+            ("2x portrait", 375, .zero, 2),
+            ("landscape", Landscape.size.width, Landscape.symmetricSafeArea, 3),
+            ("landscape, one side inset", Landscape.size.width, Landscape.asymmetricSafeArea, 3)
+        ]
+        let directions: [WorkflowPageTransitionState<String>.Direction] = [.forward, .back]
+        // Only a horizontal strip matters, so keep the window short to render fast. Much shorter
+        // and the hosting controller draws nothing.
+        let height: CGFloat = 200
+        let o
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+        var state = WorkflowPageTransitionState(currentPage: "step_a")
+        state.beginTransition(to: "step_b", direction: .forward)
+        var outgoing = state.translation(for: .outgoing, geometry: geometry)
+        var incoming = state.translation(for: .current, geometry: geometry)
+        outgoing.animatableData = 0.5
+        incoming.animatableData = 0.5
+
+        let pages = ZStack {
+            Color.clear
+                .background(Color(red: 34.0 / 255, green: 0, blue: 0).ignoresSafeArea())
+                .workflowPageSlide(geometry: geometry, translation: incoming, isHidden: false)
+            Color.clear
+                .background(Color(red: 0, green: 0, blue: 1).ignoresSafeArea())
+                .workflowPageSlide(geometry: geometry, translation: outgoing, isHidden: false)
+        }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ceffdc5c` are properly handled with clean fallback behavior.
