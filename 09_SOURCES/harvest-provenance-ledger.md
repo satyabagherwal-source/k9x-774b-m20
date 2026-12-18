@@ -20116,3 +20116,6 @@ Every entry in this ledger must capture:
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `3acfb66c` | Multi-dimensional audit evidence | 2026-12-18T17:40:20.541Z |
 | `learn-huggingface-ukisai-swift-qwen4-35b-a3b` | `https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-18T17:43:24.177Z |
 | `learn-dom-h-b2202e85` | `project://hf-ukisai-swift-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md` | 2026-12-18T17:44:09.549Z |
+| `learn-huggingface-thinkingmachines-inkling-2-mini-base` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-18T18:05:08.905Z |
+| `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `69f8d9ea` | Multi-dimensional audit evidence | 2026-12-18T18:05:19.791Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `b5c9ce30` | Multi-dimensional audit evidence | 2026-12-18T18:05:22.033Z |

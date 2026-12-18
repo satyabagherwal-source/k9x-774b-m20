@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-LLKT",
-    "timestamp": "2026-12-16T21:11:47.069Z",
-    "repository": "SulphurAI/Sulphur-3",
-    "learningId": "learn-huggingface-fusioncow-sulphur-3",
-    "contentHash": "dc7079d640538760519698ea4e55c90d27bf0501466b0f755435b09f8814c831",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-LX2A",
-    "timestamp": "2026-12-16T21:12:01.954Z",
-    "repository": "ShayanAbbas1/dbdelve",
-    "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "3df8fb2bcdf79ffdee11c5b61f49979a6c8c023843361faf7e81961de6716c46",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-YTQA",
-    "timestamp": "2026-12-16T21:22:04.162Z",
-    "repository": "xiaomi-research/Xiaomi-OCR-0",
-    "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-    "contentHash": "59ca609a7497b70ec0f48f8a2d1f788034f5c7008ecfd39d9592609fb59a4bb1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-ZCFM",
     "timestamp": "2026-12-16T21:22:28.402Z",
     "repository": "StarRocks/starrocks",
@@ -7492,6 +7447,51 @@
     "contentHash": "97a0f14541ad42c1cfb3c79d14df26495e15d6e11b52eff02ea0491d0309e0ca",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TACJ",
+    "timestamp": "2026-12-18T18:05:08.899Z",
+    "repository": "thinkingmachines/Inkling-2-Mini-Base",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
+    "contentHash": "dc18afa334c855f8375a3f81b1b612f8fa4b5b7b6429e9ea5cd506c6144388c1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TIQX",
+    "timestamp": "2026-12-18T18:05:19.785Z",
+    "repository": "kubeshark/kubeshark",
+    "learningId": "learn-github-kubeshark-kubeshark",
+    "contentHash": "ffaca4be9056b73df048cc8d379240e0f64c234f7340f1e541ba71776f68637e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TKH7",
+    "timestamp": "2026-12-18T18:05:22.027Z",
+    "repository": "RustCrypto/hashes",
+    "learningId": "learn-github-rustcrypto-hashes",
+    "contentHash": "75a054ff94818ecf79e1c51570310c2992018988707aaf8f7b5e97208624659e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

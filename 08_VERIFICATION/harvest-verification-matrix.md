@@ -20083,3 +20083,6 @@
 | `CYCLE-20261218-XDX3` | `2026-12-18T17:40:20.535Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14816` | Yes (`a73da356...`) |
 | `CYCLE-20261218-1BM3` | `2026-12-18T17:43:24.171Z` | `ukisai/Swift-Qwen4-35B-A3B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14817, Rule 14818, Rule 14819` | Yes (`97a0f145...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T17:44:09.549Z` | `hf-ukisai-swift-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B2202E85` [Domain H] | Yes (`31592c19...`) |
+| `CYCLE-20261218-TACJ` | `2026-12-18T18:05:08.899Z` | `thinkingmachines/Inkling-2-Mini-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md` | Yes (`dc18afa3...`) |
+| `CYCLE-20261218-TIQX` | `2026-12-18T18:05:19.785Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14820` | Yes (`ffaca4be...`) |
+| `CYCLE-20261218-TKH7` | `2026-12-18T18:05:22.027Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14821` | Yes (`75a054ff...`) |

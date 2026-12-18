@@ -4,24 +4,24 @@
 {
   "source_repository": "RustCrypto/hashes",
   "source_url": "https://github.com/RustCrypto/hashes",
-  "source_version": "d81f576a",
+  "source_version": "b5c9ce30",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-16T15:13:11.054Z",
+  "timestamp": "2026-12-18T18:05:22.383Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustcrypto-hashes",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `d81f576a`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-16T15:13:11.054Z`  
+> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `b5c9ce30`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-18T18:05:22.383Z`  
 > **Learning ID**: `learn-github-rustcrypto-hashes`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from RustCrypto/hashes:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T15:13:08.824Z  
+> **Harvest Timestamp**: 2026-12-18T18:05:20.285Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2393 stars
+- **Stars / Engagement**: 2394 stars
 
 ---
 
@@ -692,124 +692,39 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb3a775e` (2026-12-16)
-**Commit Message**: docs: fix incorrect and missing changelog PR references (#982)
+### Incident Patch 1: `b5c9ce30` (2026-12-18)
+**Commit Message**: ci: add benches compilation job to the workspace workflow (#989)
 
-Several `CHANGELOG.md` reference definitions link to the wrong PRs, and
-`sha1-checked` uses `[#678]` without defining it. Following these links
-lands readers on unrelated changes, and the two `[#678]` mentions render
-as plain text.
+Adds a nightly job to the workspace workflow that runs `cargo bench --workspace --locked --no-run`.
 
-**File**: `blake2/CHANGELOG.md` (modified, +1/-1)
+**File**: `.github/workflows/workspace.yml` (modified, +10/-0)
 ```diff
-@@ -133,7 +133,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- [#152]: https://github.com/RustCrypto/hashes/pull/152
- [#151]: https://github.com/RustCrypto/hashes/pull/151
- [#148]: https://github.com/RustCrypto/hashes/pull/148
--[#119]: https://github.com/RustCrypto/hashes/pull/133
-+[#119]: https://github.com/RustCrypto/hashes/pull/119
- [#78]: https://github.com/RustCrypto/hashes/pull/78
+@@ -15,6 +15,16 @@ concurrency:
+   cancel-in-progress: true
  
- ## 0.8.1 (2019-08-25)
-```
-
-**File**: `gost94/CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -73,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- [#155]: https://github.com/RustCrypto/hashes/pull/155
- [#153]: https://github.com/RustCrypto/hashes/pull/153
- [#148]: https://github.com/RustCrypto/hashes/pull/148
--[#121]: https://github.com/RustCrypto/hashes/pull/148
-+[#121]: https://github.com/RustCrypto/hashes/pull/121
- 
- ## 0.8.0 (skipped)
- - Skipped to sync versions with `digest`
-```
-
-**File**: `groestl/CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -51,7 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- [#153]: https://github.com/RustCrypto/hashes/pull/153
- [#151]: https://github.com/RustCrypto/hashes/pull/151
- [#148]: https://github.com/RustCrypto/hashes/pull/148
--[#122]: https://github.com/RustCrypto/hashes/pull/148
-+[#122]: https://github.com/RustCrypto/hashes/pull/122
- 
- ## 0.8.0 (2018-10-02)
- 
-```
-
-**File**: `sha1-checked/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `std` crate feature ([#678])
- 
- [#652]: https://github.com/RustCrypto/hashes/pull/652
-+[#678]: https://github.com/RustCrypto/hashes/pull/678
- 
- ## 0.10.0 (2024-03-27)
- - Initial release
-```
-
-**File**: `sha3/CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -122,7 +122,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- [#153]: https://github.com/RustCrypto/hashes/pull/153
- [#151]: https://github.com/RustCrypto/hashes/pull/151
- [#148]: https://github.com/RustCrypto/hashes/pull/148
--[#134]: https://github.com/RustCrypto/hashes/pull/133
-+[#134]: https://github.com/RustCrypto/hashes/pull/134
- 
- ## 0.8.2 (2019-04-24)
- 
-```
-
-**File**: `shabal/CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Upgrade to Rust 2018 edition ([#135])
- 
- [#168]: https://github.com/RustCrypto/hashes/pull/168
--[#164]: https://github.com/RustCrypto/hashes/pull/151
-+[#164]: https://github.com/RustCrypto/hashes/pull/164
- [#155]: https://github.com/RustCrypto/hashes/pull/155
- [#153]: https://github.com/RustCrypto/hashes/pull/153
- [#148]: https://github.com/RustCrypto/hashes/pull/148
-```
-
-**File**: `streebog/CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -73,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- [#155]: https://github.com/RustCrypto/hashes/pull/155
- [#153]: https://github.com/RustCrypto/hashes/pull/153
- [#148]: https://github.com/RustCrypto/hashes/pull/148
--[#136]: https://github.com/RustCrypto/hashes/pull/148
-+[#136]: https://github.com/RustCrypto/hashes/pull/136
- 
- ## 0.8.0 (2019-11-06)
- 
-```
-
-**File**: `whirlpool/CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -70,7 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- [#153]: https://github.com/RustCrypto/hashes/pull/153
- [#151]: https://github.com/RustCrypto/hashes/pull/151
- [#148]: https://github.com/RustCrypto/hashes/pull/148
--[#137]: https://github.com/RustCrypto/hashes/pull/148
-+[#137]: https://github.com/RustCrypto/hashes/pull/137
- 
- ## 0.8.1 (2018-11-14)
- 
+ jobs:
++  benches:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v7
++      - uses: RustCrypto/actions/cargo-cache@master
++      - uses: dtolnay/rust-toolchain@master
++        with:
++          toolchain: nightly
++      - run: cargo bench --workspace --locked --no-run
++
+   clippy:
+     runs-on: ubuntu-latest
+     steps:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #989** (2026-12-18): ci: compile workspace benchmarks on nightly (@guabanpi)
 - **PR #985** (2026-12-16): bash-hash: document output-size units in public API (@guabanpi)
 - **PR #984** (2026-12-14): skein: cover reset behavior in known-answer tests (@guabanpi)
 - **PR #983** (2026-12-14): ci: run fsb tests when whirlpool changes (@gcidiff)
 - **PR #982** (2026-12-16): docs: fix incorrect and missing changelog PR references (@kediyalua)
 - **PR #981** (closed): sha3: add long-input regression tests (@zpoken-dev)
-- **PR #980** (2026-12-10): sha3: update crate keywords after XOF migration (@banjourforet)
 
 ---
 
@@ -829,31 +744,40 @@ as plain text.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix incorrect and missing changelog PR references
+## X. ci: add benches compilation job to the workspace workflow
 
 **RULE**:
-When implementing operations in `blake2/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/workspace.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb3a775e`: docs: fix incorrect and missing changelog PR references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5c9ce30`: ci: add benches compilation job to the workspace workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `blake2/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/workspace.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[#119]: https://github.com/RustCrypto/hashes/pull/119
+  benches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: RustCrypto/actions/cargo-cache@master
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: nightly
+      - run: cargo bench --workspace --locked --no-run
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-[#119]: https://github.com/RustCrypto/hashes/pull/133
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb3a775e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5c9ce30` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

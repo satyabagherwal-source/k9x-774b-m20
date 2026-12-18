@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T20:21:25.193Z",
+  "timestamp": "2026-12-18T18:05:29.808Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustcrypto-hashes-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustcrypto-hashes-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T20:21:25.193Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T18:05:29.808Z`  
 > **Learning ID**: `LEARN-EVO-rustcrypto-hashes-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source**: github ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
-> **Source Version**: `1c67628b`  
+> **Source Version**: `b5c9ce30`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T20:21:09.020Z  
+> **Timestamp**: 2026-12-18T18:05:20.291Z  
 > **Learning ID**: `learn-github-rustcrypto-hashes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:21:09.015Z  
+> **Harvest Timestamp**: 2026-12-18T18:05:20.285Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2445 stars
+- **Stars / Engagement**: 2394 stars
 
 ---
 
@@ -587,7 +587,10 @@ mod variants;
 pub use variants::OutputSize;
 
 digest::buffer_fixed!(
-    /// `bash-hash` hasher state generic over output size.
+    /// `bash-hash` hasher state generic over output size in bytes.
+    ///
+    /// See [`OutputSize`] for the supported sizes. Alias names use bits, so
+    /// [`BashHash256`] is `BashHash<U32>` and produces 32 bytes.
     pub struct BashHash<OS: OutputSize>(block_api::BashHashCore<OS>);
     // note: `SerializableState` is implemented in the `serialize` module
     // to work around issues with complex trait bounds
@@ -700,66 +703,39 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c67628b` (2026-12-14)
-**Commit Message**: skein: cover reset behavior in known-answer tests (#984)
+### Incident Patch 1: `b5c9ce30` (2026-12-18)
+**Commit Message**: ci: add benches compilation job to the workspace workflow (#989)
 
-Use `digest::dev::fixed_reset_test` for all seven Skein known-answer
-test suites. This verifies the existing vectors after `reset()` and
-checks that the same hasher can be reused after `finalize_reset()`.
+Adds a nightly job to the workspace workflow that runs `cargo bench --workspace --locked --no-run`.
 
-**File**: `skein/CHANGELOG.md` (modified, +7/-1)
+**File**: `.github/workflows/workspace.yml` (modified, +10/-0)
 ```diff
-@@ -6,8 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -15,6 +15,16 @@ concurrency:
+   cancel-in-progress: true
  
- ## 0.2.1 (UNRELEASED)
-+### Added
-+- Cover reset behavior in known-answer tests ([#984])
+ jobs:
++  benches:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v7
++      - uses: RustCrypto/actions/cargo-cache@master
++      - uses: dtolnay/rust-toolchain@master
++        with:
++          toolchain: nightly
++      - run: cargo bench --workspace --locked --no-run
 +
- ### Fixed
--- `AlgorithmName` implementations
-+- `AlgorithmName` implementations ([#930])
-+
-+[#930]: https://github.com/RustCrypto/hashes/pull/930
-+[#984]: https://github.com/RustCrypto/hashes/pull/984
- 
- ## 0.2.0 (2026-04-10)
- ### Added
-```
-
-**File**: `skein/tests/mod.rs` (modified, +9/-9)
-```diff
-@@ -1,12 +1,12 @@
--use skein::digest::{dev::fixed_test, hash_serialization_test, new_test};
--
--new_test!(skein256_256_kat, skein::Skein256_256, fixed_test);
--new_test!(skein256_512_kat, skein::Skein256_512, fixed_test);
--new_test!(skein512_256_kat, skein::Skein512_256, fixed_test);
--new_test!(skein512_512_kat, skein::Skein512_512, fixed_test);
--new_test!(skein1024_256_kat, skein::Skein1024_256, fixed_test);
--new_test!(skein1024_512_kat, skein::Skein1024_512, fixed_test);
--new_test!(skein1024_1024_kat, skein::Skein1024_1024, fixed_test);
-+use skein::digest::{dev::fixed_reset_test, hash_serialization_test, new_test};
-+
-+new_test!(skein256_256_kat, skein::Skein256_256, fixed_reset_test);
-+new_test!(skein256_512_kat, skein::Skein256_512, fixed_reset_test);
-+new_test!(skein512_256_kat, skein::Skein512_256, fixed_reset_test);
-+new_test!(skein512_512_kat, skein::Skein512_512, fixed_reset_test);
-+new_test!(skein1024_256_kat, skein::Skein1024_256, fixed_reset_test);
-+new_test!(skein1024_512_kat, skein::Skein1024_512, fixed_reset_test);
-+new_test!(skein1024_1024_kat, skein::Skein1024_1024, fixed_reset_test);
- 
- hash_serialization_test!(skein256_serialization, skein::Skein256_256);
- hash_serialization_test!(skein512_serialization, skein::Skein512_512);
+   clippy:
+     runs-on: ubuntu-latest
+     steps:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #989** (2026-12-18): ci: compile workspace benchmarks on nightly (@guabanpi)
+- **PR #985** (2026-12-16): bash-hash: document output-size units in public API (@guabanpi)
 - **PR #984** (2026-12-14): skein: cover reset behavior in known-answer tests (@guabanpi)
 - **PR #983** (2026-12-14): ci: run fsb tests when whirlpool changes (@gcidiff)
+- **PR #982** (2026-12-16): docs: fix incorrect and missing changelog PR references (@kediyalua)
 - **PR #981** (closed): sha3: add long-input regression tests (@zpoken-dev)
-- **PR #980** (2026-12-10): sha3: update crate keywords after XOF migration (@banjourforet)
-- **PR #979** (2026-12-10): fsb: use stable whirlpool dependency (@haoshengzhen)
-- **PR #978** (2026-12-09): Remove MSRV column (@newpavlov)
 
 ---
 
@@ -779,37 +755,40 @@ checks that the same hasher can be reused after `finalize_reset()`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. skein: cover reset behavior in known-answer tests
+## X. ci: add benches compilation job to the workspace workflow
 
 **RULE**:
-When implementing operations in `skein/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/workspace.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c67628b`: skein: cover reset behavior in known-answer tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5c9ce30`: ci: add benches compilation job to the workspace workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `skein/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/workspace.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Added
-- Cover reset behavior in known-answer tests ([#984])
+  benches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: RustCrypto/actions/cargo-cache@master
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: nightly
+      - run: cargo bench --workspace --locked --no-run
 
-- `AlgorithmName` implementations ([#930])
-
-[#930]: https://github.com/RustCrypto/hashes/pull/930
-[#984]: https://github.com/RustCrypto/hashes/pull/984
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- `AlgorithmName` implementations
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c67628b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5c9ce30` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

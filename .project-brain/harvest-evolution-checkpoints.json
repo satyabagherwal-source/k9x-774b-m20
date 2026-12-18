@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T17:44:17.710Z",
+  "last_updated": "2026-12-18T18:05:30.840Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T16:01:23.527Z",
@@ -3448,7 +3448,7 @@
       "staged_for_review": 0
     },
     "rustcrypto-hashes-learnings.md": {
-      "processed_at": "2026-12-14T20:21:24.034Z",
+      "processed_at": "2026-12-18T18:05:29.176Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4783,8 +4783,8 @@
       "staged_for_review": 1
     },
     "hf-thinkingmachines-inkling-2-mini-base-learnings.md": {
-      "processed_at": "2026-12-12T18:12:09.595Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-18T18:05:26.019Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "shayanabbas1-dbdelve-learnings.md": {
@@ -4933,7 +4933,7 @@
       "staged_for_review": 1
     },
     "kubeshark-kubeshark-learnings.md": {
-      "processed_at": "2026-12-17T13:47:18.153Z",
+      "processed_at": "2026-12-18T18:05:26.755Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5053,7 +5053,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11907,
+  "total_dossiers_evaluated": 11910,
   "total_canonical_promoted": 1069,
-  "total_staged_for_review": 8805
+  "total_staged_for_review": 8807
 }

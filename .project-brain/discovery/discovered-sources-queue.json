@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T17:22:06.110Z",
+  "updated_at": "2026-12-18T18:05:27.858Z",
   "stats": {
-    "total_discovered": 20102,
-    "approved_pending_harvest": 19123,
+    "total_discovered": 20109,
+    "approved_pending_harvest": 19129,
     "harvested_count": 0,
-    "rejected_count": 979,
+    "rejected_count": 980,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19090,
+      "COMMUNITY_AND_EXPERT": 19097,
       "OFFICIAL_DOCUMENTATION": 585,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -435421,6 +435421,153 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
         "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-2E31A9B609AF": {
+      "id": "SRC-2E31A9B609AF",
+      "url": "https://kubeshark.com/install",
+      "title": "https://kubeshark.com/install",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T18:05:26.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-A4BDDA0048C0": {
+      "id": "SRC-A4BDDA0048C0",
+      "url": "https://github.com/golang/go/wiki/CodeReviewComments",
+      "title": "https://github.com/golang/go/wiki/CodeReviewComments",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T18:05:27.099Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-0A065509C915": {
+      "id": "SRC-0A065509C915",
+      "url": "https://google.github.io/styleguide/jsoncstyleguide.xml",
+      "title": "https://google.github.io/styleguide/jsoncstyleguide.xml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T18:05:27.255Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-7AAEFC319E29": {
+      "id": "SRC-7AAEFC319E29",
+      "url": "https://google.github.io/styleguide/jsoncguide.html",
+      "title": "https://google.github.io/styleguide/jsoncguide.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T18:05:27.406Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-927594515069": {
+      "id": "SRC-927594515069",
+      "url": "https://github.com/kubernetes-sigs/aws-efs-csi-driver/blob/master/examples/kubernetes/access_points/README.md",
+      "title": "https://github.com/kubernetes-sigs/aws-efs-csi-driver/blob/master/examples/kubernetes/access_points/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T18:05:27.550Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-2BC65CE03A05": {
+      "id": "SRC-2BC65CE03A05",
+      "url": "https://github.com/kubernetes-sigs/aws-efs-csi-driver/blob/master/examples/kubernetes/efs/access_points/README.md",
+      "title": "https://github.com/kubernetes-sigs/aws-efs-csi-driver/blob/master/examples/kubernetes/efs/access_points/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T18:05:27.704Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-ED53969CD45C": {
+      "id": "SRC-ED53969CD45C",
+      "url": "https://raw.githubusercontent.com/kubeshark/kubeshark/master/install.sh",
+      "title": "https://raw.githubusercontent.com/kubeshark/kubeshark/master/install.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T18:05:27.858Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
       }
     }
   }

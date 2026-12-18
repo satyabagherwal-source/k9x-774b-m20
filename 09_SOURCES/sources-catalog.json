@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "d81f576a",
+    "sourceVersion": "b5c9ce30",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "53fa84480de992746b1b7209df95acb219a99aecd0918127a2202b988adcfa91",
-    "lastHarvestedAt": "2026-12-16T15:13:10.711Z",
+    "contentHash": "75a054ff94818ecf79e1c51570310c2992018988707aaf8f7b5e97208624659e",
+    "lastHarvestedAt": "2026-12-18T18:05:22.033Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -6163,10 +6163,10 @@
     "repository": "kubeshark/kubeshark",
     "platform": "github",
     "sourceUrl": "https://github.com/kubeshark/kubeshark",
-    "sourceVersion": "ff69f27d",
+    "sourceVersion": "69f8d9ea",
     "license": "Apache-2.0",
-    "contentHash": "85227994afc7aaa20b3814c03096e7db11b9b139ed337e6d30fe1eba0b4ea944",
-    "lastHarvestedAt": "2026-12-17T13:47:08.658Z",
+    "contentHash": "ffaca4be9056b73df048cc8d379240e0f64c234f7340f1e541ba71776f68637e",
+    "lastHarvestedAt": "2026-12-18T18:05:19.791Z",
     "learningId": "learn-github-kubeshark-kubeshark"
   },
   "duckdb-duckdb": {
@@ -14765,8 +14765,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
     "sourceVersion": "hf-thinkingmachines-inkling-2-mini-base",
     "license": "Open-Source",
-    "contentHash": "43addc20155afd64473d0382cd409d20949e5c6a076568b018897adfbad40ccc",
-    "lastHarvestedAt": "2026-12-12T18:11:10.295Z",
+    "contentHash": "dc18afa334c855f8375a3f81b1b612f8fa4b5b7b6429e9ea5cd506c6144388c1",
+    "lastHarvestedAt": "2026-12-18T18:05:08.905Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base"
   },
   "shayanabbas1-dbdelve": {

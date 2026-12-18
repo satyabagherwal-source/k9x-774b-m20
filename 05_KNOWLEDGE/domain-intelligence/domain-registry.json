@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T17:44:16.914Z",
-  "total_records": 4397,
+  "last_updated": "2026-12-18T18:05:30.294Z",
+  "total_records": 4399,
   "domains": {
     "A": {
       "total": 49,
@@ -2457,7 +2457,7 @@
       ]
     },
     "H": {
-      "total": 1186,
+      "total": 1188,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3644,7 +3644,9 @@
         "DOM-H-D23749F1",
         "DOM-H-D88EB7DB",
         "DOM-H-E404788F",
-        "DOM-H-B2202E85"
+        "DOM-H-B2202E85",
+        "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant"
       ]
     },
     "I": {
@@ -33961,8 +33963,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "d8d7c155d96610b7e7baea694b78268ad0a7b9896a3bb19d9d220df2c7458f56",
-      "created_at": "2026-12-16T15:13:11.370Z"
+      "content_hash": "c00a30229155eaca143ba8ee9b332dc654db69e66037946a24d29007dae7d435",
+      "created_at": "2026-12-18T18:05:22.681Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -33970,8 +33972,8 @@
       "title": "Architecture Intelligence: rustcrypto-hashes-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-learnings-architecture-intelligence-rustcrypto-hashes-learning.md",
       "repository": "rustcrypto-hashes-learnings",
-      "content_hash": "d88ff730ce9d074dd5ad7f6cc5bf1c097dcae5e8849fb660a386fd8c487961c6",
-      "created_at": "2026-12-14T20:21:25.699Z"
+      "content_hash": "2f8ead042e83c3869e3f9cb70948c7d6d053fb90df81e78b0d2c47037fc06718",
+      "created_at": "2026-12-18T18:05:30.294Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-",
@@ -69838,8 +69840,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Mini-Base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-base-research-knowledge-intelligence-thinking.md",
       "repository": "thinkingmachines/Inkling-2-Mini-Base",
-      "content_hash": "72f90f2a53383b0b9e48eb31298c7ede53d752dc93f0edf90f40b6c8f5aabd47",
-      "created_at": "2026-12-12T18:11:10.772Z"
+      "content_hash": "aaafe3a0d36fbb587562adb2de02bf07ea6cbf5547902f988cf578b30205bf05",
+      "created_at": "2026-12-18T18:05:09.271Z"
     },
     "DOM-D-0D18A0FB": {
       "record_id": "DOM-D-0D18A0FB",
@@ -69889,8 +69891,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-mini-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-base-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-thinkingmachines-inkling-2-mini-base-learnings",
-      "content_hash": "50f2a4404208eef61e619e9a628f1f4df16c77e196498a7f94855689f5328aae",
-      "created_at": "2026-12-12T18:12:11.629Z"
+      "content_hash": "9cb2c234c5b5af6b04844febf994d0cb0fed18893980372bdce884d316090a6a",
+      "created_at": "2026-12-18T18:05:26.429Z"
     },
     "domain_intelligence-architecture-intelligence-shayanabbas1-dbdelve-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shayanabbas1-dbdelve-core-invariants",
@@ -78717,6 +78719,24 @@
       "repository": "open-policy-agent-opa-learnings",
       "content_hash": "687843a1ffbaf4f3300ed02e430f5604559b1d9f546b06861c022ebfe5d47d51",
       "created_at": "2026-12-18T17:44:14.218Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kubeshark/kubeshark Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-technical-construction-intelligence-kubeshark-kubeshark-core.md",
+      "repository": "kubeshark/kubeshark",
+      "content_hash": "d2e7bfa261f031ce02ca134e3220422fa4ec4c8b897360c3910af1ea6f0e5b37",
+      "created_at": "2026-12-18T18:05:20.503Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kubeshark-kubeshark-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubeshark-kubeshark-learnings-technical-construction-intelligence-kubeshark-kube.md",
+      "repository": "kubeshark-kubeshark-learnings",
+      "content_hash": "47e1e7b217a930e3e585601e729d445bd18d1d7d1b7bd0d2480dfa0af06834bd",
+      "created_at": "2026-12-18T18:05:28.586Z"
     }
   }
 }
