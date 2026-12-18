@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T14:29:26.610Z",
-    "lastVerified": "2026-12-18T14:29:26.610Z",
+    "lastChecked": "2026-12-18T14:57:12.333Z",
+    "lastVerified": "2026-12-18T14:57:12.333Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T13:39:43.360Z",
-    "lastVerified": "2026-12-18T13:39:43.360Z",
+    "lastChecked": "2026-12-18T14:57:12.315Z",
+    "lastVerified": "2026-12-18T14:57:12.315Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -565,8 +565,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T06:20:06.109Z",
-    "lastVerified": "2026-12-18T06:20:06.109Z",
+    "lastChecked": "2026-12-18T14:57:07.210Z",
+    "lastVerified": "2026-12-18T14:57:07.210Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -3320,9 +3320,9 @@
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
     "officialUrl": "https://github.com/vasu-devs/JustHireMe",
-    "lastChecked": "2026-12-17T06:56:55.645Z",
+    "lastChecked": "2026-12-18T14:57:09.635Z",
     "revisionIdentifier": "dfa993c9",
-    "lastVerified": "2026-12-17T06:56:55.645Z"
+    "lastVerified": "2026-12-18T14:57:09.635Z"
   },
   "kuberwastaken-claurst": {
     "name": "claurst",
@@ -4394,9 +4394,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-16T23:18:11.317Z",
+    "lastChecked": "2026-12-18T14:56:57.231Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-16T23:18:11.317Z"
+    "lastVerified": "2026-12-18T14:56:57.231Z"
   },
   "hf-minimaxai-minimax-h3": {
     "name": "MiniMaxAI/MiniMax-H3",
@@ -6099,9 +6099,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-17T10:27:49.939Z",
+    "lastChecked": "2026-12-18T14:57:04.719Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-17T10:27:49.939Z"
+    "lastVerified": "2026-12-18T14:57:04.719Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -10173,9 +10173,9 @@
   "badoo-reaktive": {
     "name": "Reaktive",
     "officialUrl": "https://github.com/badoo/Reaktive",
-    "lastChecked": "2026-12-15T05:09:29.598Z",
+    "lastChecked": "2026-12-18T14:57:02.631Z",
     "revisionIdentifier": "9d6cb630",
-    "lastVerified": "2026-12-15T05:09:29.598Z"
+    "lastVerified": "2026-12-18T14:57:02.631Z"
   },
   "ugolbck-seofordev": {
     "name": "seofordev",
@@ -16525,6 +16525,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
     "contentHash": "47b8b218dc34d0decbe77653f7cda35e88553ec0931a072aea23fc77b45b84e5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-jesdga-qwen4-35b-a3b-basalt": {
+    "name": "jesdga/Qwen4-35B-A3B-Basalt",
+    "officialUrl": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T14:56:59.801Z",
+    "lastVerified": "2026-12-18T14:56:59.801Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
+    "contentHash": "8776f42392388ea550eb9bfcaab0c12e19b10d750d18d73d7e1889effb1158c0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

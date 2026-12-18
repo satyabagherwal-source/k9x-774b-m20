@@ -20050,3 +20050,4 @@
 | `CYCLE-20261218-3L5V` | `2026-12-18T14:29:12.547Z` | `nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md` | Yes (`50042155...`) |
 | `CYCLE-20261218-3N5T` | `2026-12-18T14:29:15.137Z` | `CohereLabs/cohere-transcribe-2.0-nano` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md` | Yes (`47b8b218...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T14:29:56.755Z` | `hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3F68AB97` [Domain D] | Yes (`0e915af8...`) |
+| `CYCLE-20261218-3CJZ` | `2026-12-18T14:57:01.007Z` | `jesdga/Qwen4-35B-A3B-Basalt` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md` | Yes (`8776f423...`) |

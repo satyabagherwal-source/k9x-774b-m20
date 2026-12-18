@@ -20083,3 +20083,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-18T14:29:12.553Z |
 | `learn-huggingface-coherelabs-cohere-transcribe-2-0-nano` | `https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano` | `hf-coherel` | Multi-dimensional audit evidence | 2026-12-18T14:29:15.143Z |
 | `learn-dom-d-3f68ab97` | `project://hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md` | 2026-12-18T14:29:56.755Z |
+| `learn-huggingface-jesdga-qwen4-35b-a3b-basalt` | `https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2026-12-18T14:57:01.013Z |

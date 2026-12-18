@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
   "source_version": "hf-jesdga-qwen4-35b-a3b-basalt",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T06:48:55.264Z",
+  "timestamp": "2026-12-18T14:57:01.518Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jesdga/Qwen4-35B-A3B-Basalt](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt) (Revision: `hf-jesdga-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T06:48:55.264Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T14:57:01.518Z`  
 > **Learning ID**: `learn-huggingface-jesdga-qwen4-35b-a3b-basalt`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:48:53.758Z  
+> **Harvest Timestamp**: 2026-12-18T14:56:59.801Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2322382 downloads | 395 likes
+- **Stars / Engagement**: 4676942 downloads | 959 likes
 
 ---
 

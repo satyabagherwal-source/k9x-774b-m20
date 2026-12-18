@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-QZLH",
-    "timestamp": "2026-12-16T18:56:00.437Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "9d833a782ff89af17b2153f4867fdb5c57c3b2feb9f1db60192cf46444165deb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-R0OO",
     "timestamp": "2026-12-16T18:56:01.848Z",
     "repository": "microsoft/agent-governance-toolkit",
@@ -7490,6 +7475,21 @@
     "repository": "CohereLabs/cohere-transcribe-2.0-nano",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
     "contentHash": "47b8b218dc34d0decbe77653f7cda35e88553ec0931a072aea23fc77b45b84e5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-3CJZ",
+    "timestamp": "2026-12-18T14:57:01.007Z",
+    "repository": "jesdga/Qwen4-35B-A3B-Basalt",
+    "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
+    "contentHash": "8776f42392388ea550eb9bfcaab0c12e19b10d750d18d73d7e1889effb1158c0",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

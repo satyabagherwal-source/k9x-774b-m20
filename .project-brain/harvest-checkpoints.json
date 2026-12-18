@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T14:29:15.161Z",
+  "last_updated": "2026-12-18T14:57:01.035Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -21951,14 +21951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
-      "content_hash": "e2886326d99356d36c31f9ccaa8fa80fe0d50d26984a9b307fc1094bda5eceec",
-      "verified_at": "2026-12-09T06:48:54.831Z",
+      "content_hash": "8776f42392388ea550eb9bfcaab0c12e19b10d750d18d73d7e1889effb1158c0",
+      "verified_at": "2026-12-18T14:57:01.034Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:48:54.831Z"
+      "last_updated": "2026-12-18T14:57:01.034Z"
     },
     "mengangs/ipadn": {
       "repository": "mengangs/ipadn",
