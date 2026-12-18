@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T15:32:16.317Z",
-  "total_records": 4389,
+  "last_updated": "2026-12-18T15:45:52.918Z",
+  "total_records": 4390,
   "domains": {
     "A": {
       "total": 49,
@@ -126,7 +126,7 @@
       ]
     },
     "D": {
-      "total": 1428,
+      "total": 1429,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1555,7 +1555,8 @@
         "domain_intelligence-research-knowledge-intelligence-crate-crate-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-cor",
         "DOM-D-3F68AB97",
-        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-"
+        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-",
+        "DOM-D-79D6066F"
       ]
     },
     "E": {
@@ -12202,8 +12203,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "bbab08483242de3de39208a032d3e40fc5a4a940c4f9d92096af9cf652c6ff03",
-      "created_at": "2026-12-16T23:57:23.013Z"
+      "content_hash": "7afe367031c556190bfb094cdff71ef4d81fc8639a64ab4a2119309e4d327897",
+      "created_at": "2026-12-18T15:45:03.916Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -12247,8 +12248,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "a0e0ec463d696443bb0990999aedae73fbeeed40c073e7cbdb3bc7aeacaa7938",
-      "created_at": "2026-12-16T23:57:37.139Z"
+      "content_hash": "8133db6625526e81626c3526985b3d463b0952a9894b6be1e59f7e8856d1660f",
+      "created_at": "2026-12-18T15:45:21.474Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -22716,8 +22717,8 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-learnings-content-information-intelligence-gravitl-netmaker-lea.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "9936597d20729c0fe27265e215dd17631f01f006b30105248243b3e276787a12",
-      "created_at": "2026-12-18T06:55:02.738Z"
+      "content_hash": "720138812ebea38bbcaefa10d4e9e9466f383c63a47bf6b1a815fe8f8154215b",
+      "created_at": "2026-12-18T15:45:52.918Z"
     },
     "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants",
@@ -23959,8 +23960,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "86ef1f13cf10278ea57f1f220e494754df598ecdd5b5da1c247bc6cb569b4f22",
-      "created_at": "2026-12-16T02:18:07.161Z"
+      "content_hash": "0b0e739f9d2f21fcc9c9b2430d0d10feeb77898ed0ef1b6985dd08f51fcf31c9",
+      "created_at": "2026-12-18T15:45:17.415Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -29844,8 +29845,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "18ed4c34cd2ad670f0acfd68490a98fd17bbaa123bd274139e805efc217532ad",
-      "created_at": "2026-12-18T06:54:02.065Z"
+      "content_hash": "24948b2633d3e1c8cb4e4dc61c70f4d7d30824f3ff595390446c6dbc38767692",
+      "created_at": "2026-12-18T15:45:13.444Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",
@@ -65855,8 +65856,8 @@
       "title": "Research & Knowledge Intelligence: weightspacelabs/theta-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-weightspacelabs-theta-3b-research-knowledge-intelligence-weightspacelabs-thet.md",
       "repository": "weightspacelabs/theta-3B",
-      "content_hash": "ec508df9dd6d7f9c85fab494c480d9d7d8677e7346886bcad04b857959eeeca4",
-      "created_at": "2026-12-09T16:26:41.910Z"
+      "content_hash": "3ed237a026599dccdc353c71a05d1f238430af7bfb14d4c98da28d78b351ce9e",
+      "created_at": "2026-12-18T15:45:00.630Z"
     },
     "DOM-D-B95950F9": {
       "record_id": "DOM-D-B95950F9",
@@ -65906,8 +65907,8 @@
       "title": "Research & Knowledge Intelligence: hf-weightspacelabs-theta-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-weightspacelabs-theta-3b-learnings-research-knowledge-intelligence-hf-weights.md",
       "repository": "hf-weightspacelabs-theta-3b-learnings",
-      "content_hash": "12f039cd10ae2528bd75c39f90eed5ab380db6e02b13c4c7e210ecf33ef0f3ee",
-      "created_at": "2026-12-09T16:27:40.364Z"
+      "content_hash": "614b0c75fbc37c217f95500e29407fcf081424c61373f1df1bcf5ec2513614e9",
+      "created_at": "2026-12-18T15:45:22.519Z"
     },
     "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants",
@@ -78521,6 +78522,48 @@
       "repository": "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings",
       "content_hash": "24efa5354c172dde79488274c632d6c551644aa4a7cc54e5c50b65f84bdab4f1",
       "created_at": "2026-12-18T14:29:57.380Z"
+    },
+    "DOM-D-79D6066F": {
+      "record_id": "DOM-D-79D6066F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): gravitl/netmaker",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  \n> **Source Version**: `23163c07`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-syn",
+      "content_hash": "95aa61d941104ab057b92ed602a3145a28fd2e5d1a85262802cc895afba52cdf",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n",
+      "provenance": {
+        "source_uri": "project://gravitl-netmaker/gravitl-netmaker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T15:45:22.829Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (gravitl-netmaker)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of gravitl-netmaker"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T15:45:51.416Z"
     }
   }
 }

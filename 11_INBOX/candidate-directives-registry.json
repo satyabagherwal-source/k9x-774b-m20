@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T15:32:15.992Z",
+  "last_updated": "2026-12-18T15:45:21.143Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1632,11 +1632,11 @@
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base"
     },
     {
-      "id": "CD-2UOO",
+      "id": "CD-TIBA",
       "directive_title": "Empirical Invariant Guard in mod.rs",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "embassy-rs-embassy-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-2UOO-empirical-invariant-guard-in-mod-rs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TIBA-empirical-invariant-guard-in-mod-rs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -164471,6 +164471,26 @@
       "source_repo": "juullabs-kable",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7E5D4A-replace-unzip-with-jar-xf-in-assemble-ru.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-TF68",
+      "directive_title": "reject out-of-range PITR timestamps before conversion",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "ece48ea4",
+      "staged_file": "11_INBOX/candidate-directives/CD-TF68-reject-out-of-range-pitr-timestamps-before-conversion.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-FB0DE2",
+      "directive_title": "Empirical Invariant Guard in mod.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "embassy-rs-embassy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FB0DE2-empirical-invariant-guard-in-mod-rs.md",
       "staged_date": "2026-12-18"
     }
   ]

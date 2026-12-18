@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "dbeb19c1",
+    "sourceVersion": "ece48ea4",
     "license": "Apache-2.0",
-    "contentHash": "9fda26950c0b56f1400378c984b3f83932e1511dc81cec1e114bdec05941d5fe",
-    "lastHarvestedAt": "2026-12-17T07:34:34.534Z",
+    "contentHash": "028095c5b596310098e117f1f600136aafdd292549628369e2dad8ab2af90a3d",
+    "lastHarvestedAt": "2026-12-18T15:45:16.700Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "d10b8ca1",
+    "sourceVersion": "23163c07",
     "license": "NOASSERTION",
-    "contentHash": "a6a4ec429105d08324af686c012fe9628fde2c376e05280959430c3d8bb9444c",
-    "lastHarvestedAt": "2026-12-18T06:54:01.725Z",
+    "contentHash": "678dcf1bc504a2d3b0a10ca4d32d74f598ed0825272fb3c89f00132cbef6a94c",
+    "lastHarvestedAt": "2026-12-18T15:45:13.050Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "e50e85ff",
+    "sourceVersion": "251511c3",
     "license": "Apache-2.0",
-    "contentHash": "baaea78f2943474aef8480219f82375d48bb5a76f6770b16e36210f0cebbe72f",
-    "lastHarvestedAt": "2026-12-16T23:57:21.841Z",
+    "contentHash": "f3aaa346b8e5eff727d5fd253dfd0e0c6e78d14c860229f047e260356d1edba6",
+    "lastHarvestedAt": "2026-12-18T15:45:03.228Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -14555,8 +14555,8 @@
     "sourceUrl": "https://huggingface.co/weightspacelabs/theta-3B",
     "sourceVersion": "hf-weightspacelabs-theta-3b",
     "license": "Open-Source",
-    "contentHash": "c7a51d0abffc78c9756c29c0e3c24a56d5f0a6e9b716913cd49372f78dec3dca",
-    "lastHarvestedAt": "2026-12-09T16:26:41.491Z",
+    "contentHash": "3c5b3f7a524ea679eae8d38a2df26fbf17a5b3c42d3bea06ee5bc91d5abdfd4a",
+    "lastHarvestedAt": "2026-12-18T15:45:00.272Z",
     "learningId": "learn-huggingface-weightspacelabs-theta-3b"
   },
   "hf-ideogram-ai-ideogram-4.6-dev": {

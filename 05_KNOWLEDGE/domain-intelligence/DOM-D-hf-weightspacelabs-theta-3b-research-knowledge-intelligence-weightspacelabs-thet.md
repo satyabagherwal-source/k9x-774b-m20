@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/weightspacelabs/theta-3B",
   "source_version": "hf-weightspacelabs-theta-3b",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T16:26:41.909Z",
+  "timestamp": "2026-12-18T15:45:00.629Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-weightspacelabs-theta-3b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weightspacelabs/theta-3B](https://huggingface.co/weightspacelabs/theta-3B) (Revision: `hf-weights`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T16:26:41.909Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T15:45:00.629Z`  
 > **Learning ID**: `learn-huggingface-weightspacelabs-theta-3b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/weightspacelabs/theta-3B](https://huggingface.co/weightspacelabs/theta-3B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T16:26:40.435Z  
+> **Harvest Timestamp**: 2026-12-18T15:44:59.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: other
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 152 likes
+- **Stars / Engagement**: 4975 downloads | 572 likes
 
 ---
 

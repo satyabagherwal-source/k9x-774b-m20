@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T15:32:08.555Z",
-  "total_cycles_completed": 18859,
-  "total_learnings_persisted": 18859,
-  "total_rules_promoted": 16019,
+  "last_updated": "2026-12-18T15:45:16.706Z",
+  "total_cycles_completed": 18863,
+  "total_learnings_persisted": 18863,
+  "total_rules_promoted": 16021,
   "history": [
-    {
-      "timestamp": "2026-12-17T20:53:16.702Z",
-      "repository": "sigstore/cosign",
-      "learningId": "learn-github-sigstore-cosign",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T20:53:21.229Z",
-      "repository": "ytsaurus/ytsaurus",
-      "learningId": "learn-github-ytsaurus-ytsaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T21:07:08.512Z",
-      "repository": "llamaindex/OCRia-nano",
-      "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T21:07:21.699Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T21:07:21.955Z",
       "repository": "apache/incubator-pegasus",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-18T15:32:08.555Z",
       "repository": "neuron-core/neuron-ai",
       "learningId": "learn-github-neuron-core-neuron-ai",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:45:00.278Z",
+      "repository": "weightspacelabs/theta-3B",
+      "learningId": "learn-huggingface-weightspacelabs-theta-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:45:03.233Z",
+      "repository": "embassy-rs/embassy",
+      "learningId": "learn-github-embassy-rs-embassy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:45:13.056Z",
+      "repository": "gravitl/netmaker",
+      "learningId": "learn-github-gravitl-netmaker",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:45:16.706Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

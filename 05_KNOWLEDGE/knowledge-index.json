@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T15:32:16.576Z",
+  "last_updated": "2026-12-18T15:45:52.918Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37850,
+  "total_items": 37852,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213526,8 +213526,8 @@
       "slug": "embassy-rs-embassy",
       "platform": "github",
       "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "e50e85ff",
-      "content_hash": "baaea78f2943474aef8480219f82375d48bb5a76f6770b16e36210f0cebbe72f",
+      "source_version": "251511c3",
+      "content_hash": "f3aaa346b8e5eff727d5fd253dfd0e0c6e78d14c860229f047e260356d1edba6",
       "dossier_path": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "promoted_rules": [
@@ -213657,7 +213657,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:57:21.364Z",
+      "verified_at": "2026-12-18T15:45:02.854Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213671,26 +213671,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7938,
       "title": "Empirical Invariant Guard in mod.rs",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "741e511b",
+      "source_url": "https://github.com/embassy-rs/embassy",
+      "source_version": "251511c3",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T05:08:30.970Z"
+      "verified_at": "2026-12-18T15:45:02.854Z"
     },
     "candidate_directive-empirical-invariant-guard-in-mod-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-mod-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2UOO-empirical-invariant-guard-in-mod-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TIBA-empirical-invariant-guard-in-mod-rs.md",
       "title": "Empirical Invariant Guard in mod.rs",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0251413d83ed7b12dbeb9a6f76c26f9f76429287bd84d5f13c9e12f6553be0f",
+      "content_hash": "de409627cb749a7ad4d247f910c7a1233942f84d1cdd46d32ebe592470b59a5c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T05:08:45.912Z"
+      "persisted_at": "2026-12-18T15:45:21.143Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants",
@@ -213699,10 +213699,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "repository": "embassy-rs/embassy",
-      "source_version": "e50e85ff",
-      "content_hash": "bbab08483242de3de39208a032d3e40fc5a4a940c4f9d92096af9cf652c6ff03",
+      "source_version": "251511c3",
+      "content_hash": "7afe367031c556190bfb094cdff71ef4d81fc8639a64ab4a2119309e4d327897",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T23:57:23.013Z"
+      "persisted_at": "2026-12-18T15:45:03.916Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy",
@@ -213711,10 +213711,10 @@
       "relative_path": "08_VERIFICATION/embassy-rs-embassy-verification-protocol-empirical-defect-shield-for-embassy-rs-.md",
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs/embassy",
       "repository": "embassy-rs/embassy",
-      "source_version": "e50e85ff",
-      "content_hash": "7b6048a6290006ae6d84daafa441153dc462c9c274680624ee3d945024852847",
+      "source_version": "251511c3",
+      "content_hash": "261435623382f8bae7bcbe0290c65f5dbaef0474e647be51ba5b0bf354c287ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:57:23.499Z"
+      "persisted_at": "2026-12-18T15:45:04.233Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
@@ -214759,9 +214759,9 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0e0ec463d696443bb0990999aedae73fbeeed40c073e7cbdb3bc7aeacaa7938",
+      "content_hash": "8133db6625526e81626c3526985b3d463b0952a9894b6be1e59f7e8856d1660f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T23:57:37.139Z"
+      "persisted_at": "2026-12-18T15:45:21.474Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings",
@@ -214771,9 +214771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs-embassy-learnings",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a96aeb09188932853b9258ba582e6e0052569e049c1e1f5df4f2ba24500dedd",
+      "content_hash": "6d3039156768e17e15384aa23ddd5d7ebe33a199218659f07409e1ce0adf35e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:57:37.514Z"
+      "persisted_at": "2026-12-18T15:45:21.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l",
@@ -228622,8 +228622,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "dbeb19c1",
-      "content_hash": "9fda26950c0b56f1400378c984b3f83932e1511dc81cec1e114bdec05941d5fe",
+      "source_version": "ece48ea4",
+      "content_hash": "028095c5b596310098e117f1f600136aafdd292549628369e2dad8ab2af90a3d",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -228776,6 +228776,11 @@
           "number": 14553,
           "title": "preserve sparse and non-monotonic seqnums in stats and backup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14807,
+          "title": "reject out-of-range PITR timestamps before conversion",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228783,7 +228788,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T07:34:34.204Z",
+      "verified_at": "2026-12-18T15:45:16.309Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228837,10 +228842,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "dbeb19c1",
-      "content_hash": "fc0350f4648b0258261250d1e4d6d38c4b27418a747cb72047f1cd66b546afb9",
+      "source_version": "ece48ea4",
+      "content_hash": "fce07b7e5094da274a37c74a90a28b4cfebca39ab60613bb946cc79823f58833",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T07:34:35.461Z"
+      "persisted_at": "2026-12-18T15:45:17.672Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -260349,8 +260354,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "d10b8ca1",
-      "content_hash": "a6a4ec429105d08324af686c012fe9628fde2c376e05280959430c3d8bb9444c",
+      "source_version": "23163c07",
+      "content_hash": "678dcf1bc504a2d3b0a10ca4d32d74f598ed0825272fb3c89f00132cbef6a94c",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -260440,7 +260445,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T06:54:01.407Z",
+      "verified_at": "2026-12-18T15:45:12.717Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260555,9 +260560,9 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "9936597d20729c0fe27265e215dd17631f01f006b30105248243b3e276787a12",
+      "content_hash": "720138812ebea38bbcaefa10d4e9e9466f383c63a47bf6b1a815fe8f8154215b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T06:55:02.738Z"
+      "persisted_at": "2026-12-18T15:45:52.918Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings",
@@ -265222,10 +265227,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "4d320227",
-      "content_hash": "86ef1f13cf10278ea57f1f220e494754df598ecdd5b5da1c247bc6cb569b4f22",
+      "source_version": "ece48ea4",
+      "content_hash": "0b0e739f9d2f21fcc9c9b2430d0d10feeb77898ed0ef1b6985dd08f51fcf31c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:18:07.161Z"
+      "persisted_at": "2026-12-18T15:45:17.415Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -294864,10 +294869,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "d10b8ca1",
-      "content_hash": "18ed4c34cd2ad670f0acfd68490a98fd17bbaa123bd274139e805efc217532ad",
+      "source_version": "23163c07",
+      "content_hash": "24948b2633d3e1c8cb4e4dc61c70f4d7d30824f3ff595390446c6dbc38767692",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T06:54:02.065Z"
+      "persisted_at": "2026-12-18T15:45:13.444Z"
     },
     "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes": {
       "item_id": "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes",
@@ -469246,7 +469251,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/weightspacelabs/theta-3B",
       "source_version": "hf-weightspacelabs-theta-3b",
-      "content_hash": "c7a51d0abffc78c9756c29c0e3c24a56d5f0a6e9b716913cd49372f78dec3dca",
+      "content_hash": "3c5b3f7a524ea679eae8d38a2df26fbf17a5b3c42d3bea06ee5bc91d5abdfd4a",
       "dossier_path": "07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md",
       "promoted_rules": [],
@@ -469255,7 +469260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T16:26:41.065Z",
+      "verified_at": "2026-12-18T15:44:59.942Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -469272,9 +469277,9 @@
       "title": "Research & Knowledge Intelligence: weightspacelabs/theta-3B Core Invariants",
       "repository": "weightspacelabs/theta-3B",
       "source_version": "hf-weightspacelabs-theta-3b",
-      "content_hash": "ec508df9dd6d7f9c85fab494c480d9d7d8677e7346886bcad04b857959eeeca4",
+      "content_hash": "3ed237a026599dccdc353c71a05d1f238430af7bfb14d4c98da28d78b351ce9e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T16:26:41.910Z"
+      "persisted_at": "2026-12-18T15:45:00.630Z"
     },
     "rule-13183": {
       "learning_id": "rule-13183",
@@ -469310,9 +469315,9 @@
       "title": "Research & Knowledge Intelligence: hf-weightspacelabs-theta-3b-learnings Core Invariants",
       "repository": "hf-weightspacelabs-theta-3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "12f039cd10ae2528bd75c39f90eed5ab380db6e02b13c4c7e210ecf33ef0f3ee",
+      "content_hash": "614b0c75fbc37c217f95500e29407fcf081424c61373f1df1bcf5ec2513614e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T16:27:40.364Z"
+      "persisted_at": "2026-12-18T15:45:22.519Z"
     },
     "rule-13184": {
       "learning_id": "rule-13184",
@@ -530847,6 +530852,32 @@
       "content_hash": "56cd1835c742258aca9dbbabafd547acda06925f0a501bc7b4b769e1c12c7bb2",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T15:32:13.434Z"
+    },
+    "rule-14807": {
+      "learning_id": "rule-14807",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14807,
+      "title": "reject out-of-range PITR timestamps before conversion",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "ece48ea4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T15:45:16.309Z"
+    },
+    "candidate_directive-reject-out-of-range-pitr-timestamps-before-conversion": {
+      "item_id": "candidate_directive-reject-out-of-range-pitr-timestamps-before-conversion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TF68-reject-out-of-range-pitr-timestamps-before-conversion.md",
+      "title": "reject out-of-range PITR timestamps before conversion",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "ece48ea4",
+      "content_hash": "64a49fa82ebf656b753beb464b4b7a3675e49e904dcd53437de9748bb8c27fba",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T15:45:17.074Z"
     }
   },
   "ai-builder-brain": {

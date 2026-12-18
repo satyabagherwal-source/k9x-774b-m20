@@ -20090,3 +20090,8 @@ Every entry in this ledger must capture:
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `6f21906c` | Multi-dimensional audit evidence | 2026-12-18T15:31:55.504Z |
 | `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `2c863aa5` | Multi-dimensional audit evidence | 2026-12-18T15:32:00.189Z |
 | `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `0d6a0201` | Multi-dimensional audit evidence | 2026-12-18T15:32:08.549Z |
+| `learn-huggingface-weightspacelabs-theta-3b` | `https://huggingface.co/weightspacelabs/theta-3B` | `hf-weights` | Multi-dimensional audit evidence | 2026-12-18T15:45:00.272Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `251511c3` | Multi-dimensional audit evidence | 2026-12-18T15:45:03.228Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `23163c07` | Multi-dimensional audit evidence | 2026-12-18T15:45:13.050Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `ece48ea4` | Multi-dimensional audit evidence | 2026-12-18T15:45:16.700Z |
+| `learn-dom-d-79d6066f` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-18T15:45:51.481Z |

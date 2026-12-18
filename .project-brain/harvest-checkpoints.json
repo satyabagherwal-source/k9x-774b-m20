@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T15:32:08.559Z",
+  "last_updated": "2026-12-18T15:45:16.709Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "9fda26950c0b56f1400378c984b3f83932e1511dc81cec1e114bdec05941d5fe",
-      "verified_at": "2026-12-17T07:34:34.540Z",
+      "content_hash": "028095c5b596310098e117f1f600136aafdd292549628369e2dad8ab2af90a3d",
+      "verified_at": "2026-12-18T15:45:16.708Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T07:34:34.540Z"
+      "last_updated": "2026-12-18T15:45:16.708Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "a6a4ec429105d08324af686c012fe9628fde2c376e05280959430c3d8bb9444c",
-      "verified_at": "2026-12-18T06:54:01.740Z",
+      "content_hash": "678dcf1bc504a2d3b0a10ca4d32d74f598ed0825272fb3c89f00132cbef6a94c",
+      "verified_at": "2026-12-18T15:45:13.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T06:54:01.740Z"
+      "last_updated": "2026-12-18T15:45:13.067Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "baaea78f2943474aef8480219f82375d48bb5a76f6770b16e36210f0cebbe72f",
-      "verified_at": "2026-12-16T23:57:21.853Z",
+      "content_hash": "f3aaa346b8e5eff727d5fd253dfd0e0c6e78d14c860229f047e260356d1edba6",
+      "verified_at": "2026-12-18T15:45:03.236Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:57:21.853Z"
+      "last_updated": "2026-12-18T15:45:03.236Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",
@@ -22041,14 +22041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-weightspacelabs-theta-3b",
-      "content_hash": "c7a51d0abffc78c9756c29c0e3c24a56d5f0a6e9b716913cd49372f78dec3dca",
-      "verified_at": "2026-12-09T16:26:41.503Z",
+      "content_hash": "3c5b3f7a524ea679eae8d38a2df26fbf17a5b3c42d3bea06ee5bc91d5abdfd4a",
+      "verified_at": "2026-12-18T15:45:00.289Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:26:41.503Z"
+      "last_updated": "2026-12-18T15:45:00.289Z"
     },
     "ideogram-ai/Ideogram-4.6-dev": {
       "repository": "ideogram-ai/Ideogram-4.6-dev",

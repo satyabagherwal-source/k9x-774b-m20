@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
-> **Source Version**: `d10b8ca1`  
+> **Source Version**: `23163c07`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T06:54:01.010Z  
+> **Timestamp**: 2026-12-18T15:45:12.267Z  
 > **Learning ID**: `learn-github-gravitl-netmaker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:54:01.007Z  
+> **Harvest Timestamp**: 2026-12-18T15:45:12.262Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11914 stars
+- **Stars / Engagement**: 11915 stars
 
 ---
 
@@ -1009,263 +1009,352 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e066b7d` (2026-12-18)
-**Commit Message**: Fix: Host Register Blocking (#4299)
+### Incident Patch 1: `23163c07` (2026-12-18)
+**Commit Message**: Secfixes v1.8.0 (#4300)
 
-* fix(go): remove host zombie checks;
+* fix(go): only allow admins/superadmins to create users; ensure username in url matches username in body;
 
-* fix(go): start tenant zombie management for new tenants;
+* fix(go): allow only superadmin/admins to update auditor's account status;
 
-* fix(go): stop worker when tenant is deleted; skip channel close to prevent panic;
+* fix(go): replace strings.Contains check with map of self service routes;
 
-**File**: `logic/hosts.go` (modified, +0/-1)
+* fix(go): trust only the key the route declares;
+
+* fix(go): ensure network in query param matches resource network and api key has access;
+
+* fix(go): remove get logs endpoint;
+
+* fix(go): mask extclient private key in network graph api response;
+
+* fix(go): verify host identity on register;
+
+* fix(go): prevent setting host owner in VerifyDeviceHostAccess check;
+
+* fix(go): check for extclient access in bulk extclient apis;
+
+**File**: `cli/cmd/logs.go` (removed, +0/-22)
 ```diff
-@@ -187,7 +187,6 @@ func CreateHost(ctx context.Context, h *schema.Host) error {
- 	}
- 	h.ManageSSH = GetServerSettings(ctx).ManageSSH
- 
--	checkForZombieHosts(ctx, h)
- 	return h.Upsert(ctx)
- }
- 
-```
-
-**File**: `logic/zombie.go` (modified, +44/-68)
-```diff
-@@ -19,24 +19,20 @@ const (
- 	ZOMBIE_TIMEOUT = 6
- 	// ZOMBIE_DELETE_TIME - timeout in minutes for zombie node deletion
- 	ZOMBIE_DELETE_TIME = 10
-+	// ZOMBIE_TENANT_CHECK_INTERVAL - interval in hours for picking up new and deleted tenants
-+	ZOMBIE_TENANT_CHECK_INTERVAL = 1
- )
- 
- var (
--	// zombieChans and hostZombieChans map tenant ID -> that tenant's zombie-candidate channel.
--	zombieChans     sync.Map
--	hostZombieChans sync.Map
-+	// zombieChans maps tenant ID -> that tenant's zombie-candidate channel.
-+	zombieChans sync.Map
- )
- 
- func zombieChan(tenantID string) chan uuid.UUID {
- 	ch, _ := zombieChans.LoadOrStore(tenantID, make(chan uuid.UUID, 10))
- 	return ch.(chan uuid.UUID)
- }
- 
--func hostZombieChan(tenantID string) chan uuid.UUID {
--	ch, _ := hostZombieChans.LoadOrStore(tenantID, make(chan uuid.UUID, 10))
--	return ch.(chan uuid.UUID)
+@@ -1,22 +0,0 @@
+-package cmd
+-
+-import (
+-	"fmt"
+-
+-	"github.com/gravitl/netmaker/cli/functions"
+-	"github.com/spf13/cobra"
+-)
+-
+-var getLogsCmd = &cobra.Command{
+-	Use:   "logs",
+-	Args:  cobra.NoArgs,
+-	Short: "Retrieve server logs",
+-	Long:  `Retrieve server logs`,
+-	Run: func(cmd *cobra.Command, args []string) {
+-		fmt.Println(functions.GetLogs())
+-	},
 -}
 -
- // CheckZombies - checks if new node has same hostid as existing node
- // if so, existing node is added to zombie node quarantine list
- // also cleans up nodes past their expiration date
-@@ -59,58 +55,59 @@ func CheckZombies(ctx context.Context, _node *schema.Node) {
- 	}
- }
- 
--// checkForZombieHosts - checks if new host has the same macAddress as an existing host
--// if true, existing host is added to host zombie collection
--func checkForZombieHosts(ctx context.Context, h *schema.Host) {
--	hosts, err := (&schema.Host{}).ListAll(db.WithContext(ctx))
--	if err != nil {
--		logger.Log(3, "error retrieving all hosts", err.Error())
--	}
--	hostZombies := hostZombieChan(scope.ID(ctx))
--	for _, existing := range hosts {
--		if existing.ID == h.ID {
--			//probably an unnecessary check as new host should not be in database yet, but just in case
--			//skip self
--			continue
-+// ManageZombies - runs a zombie-management worker for each tenant. Every hour it starts
-+// workers for new tenants and stops those of deleted ones.
-+func ManageZombies(ctx context.Context) {
-+	logger.Log(2, "Zombie management started")
-+	// tenant ID -> cancel func of that tenant's worker
-+	workers := make(map[string]context.CancelFunc)
-+	syncWorkers := func() {
-+		tenants, err := (&schema.Tenant{}).List(db.WithContext(ctx))
-+		if err != nil {
-+			logger.Log(1, "failed to list tenants for zombie management", err.Error())
-+			return
- 		}
--		if existing.MacAddress.String() == h.MacAddress.String() {
--			//add to hostZombies
--			hostZombies <- existing.ID
--			//add all nodes belonging to host to zombile list
--			for _, node := range existing.Nodes {
--				id, err := uuid.Parse(node)
--				if err != nil {
--					logger.Log(3, "error parsing uuid from host.Nodes", err.Error())
--					continue
--				}
--				hostZombies <- id
-+		current := make(map[string]struct{}, len(tenants))
-+		for _, tenant := range tenants {
-+			current[tenant.ID] = struct{}{}
-+			if _, ok := workers[tenant.ID]; ok {
-+				continue
-+			}
-+			workerCtx, cancel := context.WithCancel(db.WithContext(ctx))
-+			workers[tenant.ID] = cancel
-+			go manageTenantZombies(scope.WithContext(workerCtx, scope.TenantScope, tenant.ID))
-+		}
-+		for tenantID, cancel := range workers {
-+			if _, ok := current[tenantID]; !ok {
-+				logger.Log(1, "stopping zombie management for deleted tenant", tenantID)
-+				cancel()
-+				delete(workers, tenantID)
-+				zombieChans.Delete(tenantID)
- 			}
- 		}
- 	}
+-func init() {
+-	rootCmd.AddCommand(getLogsCmd)
 -}
+```
+
+**File**: `cli/functions/server.go` (modified, +0/-5)
+```diff
+@@ -7,11 +7,6 @@ import (
+ 	"github.com/gravitl/netmaker/models"
+ )
  
--// ManageZombies - lists tenants and starts a per-tenant zombie-management worker for each.
--func ManageZombies(ctx context.Context) {
--	logger.Log(2, "Zombie management started")
--	tenants, err := (&schema.Tenant{}).List(db.WithContext(ctx))
--	if err != nil {
--		logger.Log(1, "failed to list tenants for zombie management", err.Error())
--	}
--	for _, tenant := range tenants {
--		tenantCtx := scope.WithContext(db.WithContext(ctx), scope.TenantScope, tenant.ID)
--		go manageTenantZombies(tenantCtx)
-+	syncWorkers()
-+	ticker := time.NewTicker(time.Hour * ZOMBIE_TENANT_CHECK_INTERVAL)
-+	defer ticker.Stop()
-+	for {
-+		select {
-+		case <-ctx.Done():
-+			// DeleteNodesCh is left open: other goroutines may still be sending on it,
-+			// and a send on a closed channel panics.
-+			return
-+		case <-ticker.C:
-+			syncWorkers()
-+		}
+-// GetLogs - fetch Netmaker server logs
+-func GetLogs() string {
+-	return get("/api/logs")
+-}
+-
+ // GetServerInfo - fetch minimal server info
+ func GetServerInfo() *models.ServerConfig {
+ 	return request[models.ServerConfig](http.MethodGet, "/api/server/getserverinfo", nil)
+```
+
+**File**: `controllers/acls.go` (modified, +4/-4)
+```diff
+@@ -279,7 +279,7 @@ func getEgressAcls(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
  	}
--	<-ctx.Done()
--	close(DeleteNodesCh)
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), e.Network, schema.APIKeyPermissionRead); err != nil {
++	if err := logic.EnforceRequestNetworkInTenant(r, e.TenantID, e.Network); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+@@ -313,7 +313,7 @@ func createAcl(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
+ 	}
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), string(req.NetworkID), schema.APIKeyPermissionModify); err != nil {
++	if err := logic.EnforceRequestNetwork(r, req.NetworkID.String()); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+@@ -411,7 +411,7 @@ func updateAcl(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
+ 	}
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), string(acl.NetworkID), schema.APIKeyPermissionModify); err != nil {
++	if err := logic.EnforceRequestNetwork(r, acl.NetworkID.String()); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+@@ -512,7 +512,7 @@ func deleteAcl(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
+ 	}
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), string(acl.NetworkID), schema.APIKeyPermissionModify); err != nil {
++	if err := logic.EnforceRequestNetwork(r, acl.NetworkID.String()); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+```
+
+**File**: `controllers/controller.go` (modified, +0/-1)
+```diff
+@@ -38,7 +38,6 @@ var HttpHandlers = []interface{}{
+ 	serverHandlers,
+ 	extClientHandlers,
+ 	ipHandlers,
+-	loggerHandlers,
+ 	hostHandlers,
+ 	enrollmentKeyHandlers,
+ 	apiKeyHandlers,
+```
+
+**File**: `controllers/device.go` (modified, +2/-0)
+```diff
+@@ -77,6 +77,8 @@ func registerDevice(w http.ResponseWriter, r *http.Request) {
+ 	if err != nil {
+ 		errType := logic.Internal
+ 		switch {
++		case strings.HasPrefix(err.Error(), "error verifying host's identity"):
++			errType = logic.UnAuthorized
+ 		case err.Error() == "host does not belong to user",
+ 			err.Error() == "host already registered to another user",
+ 			err.Error() == "host already registered to another tenant":
+```
+
+**File**: `controllers/dns.go` (modified, +3/-3)
+```diff
+@@ -88,7 +88,7 @@ func createNs(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
+ 	}
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), req.NetworkID, schema.APIKeyPermissionModify); err != nil {
++	if err := logic.EnforceRequestNetwork(r, req.NetworkID); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+@@ -318,7 +318,7 @@ func updateNs(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("network mismatch"), "badrequest"))
+ 		return
+ 	}
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), ns.NetworkID, schema.APIKeyPermissionModify); err != nil {
++	if err := logic.EnforceRequestNetworkInTenant(r, ns.TenantID, ns.NetworkID); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+@@ -432,7 +432,7 @@ func deleteNs(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.BadReq))
+ 		return
+ 	}
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), ns.NetworkID, schema.APIKeyPermissionModify); err != nil {
++	if err := logic.EnforceRequestNetworkInTenant(r, ns.TenantID, ns.NetworkID); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+```
+
+**File**: `controllers/egress.go` (modified, +3/-3)
+```diff
+@@ -133,7 +133,7 @@ func createEgress(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
+ 	}
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), req.Network, schema.APIKeyPermissionModify); err != nil {
++	if err := logic.EnforceRequestNetwork(r, req.Network); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+@@ -488,7 +488,7 @@ func updateEgress(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("network mismatch"), "badrequest"))
+ 		return
+ 	}
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), e.Network, schema.APIKeyPermissionModify); err != nil {
++	if err := logic.EnforceRequestNetworkInTenant(r, e.TenantID, e.Network); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+@@ -708,7 +708,7 @@ func deleteEgress(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.BadReq))
+ 		return
+ 	}
+-	if err := logic.EnforceAPIKeyNetworkIfPresent(r.Context(), e.Network, schema.APIKeyPermissionModify); err != nil {
++	if err := logic.EnforceRequestNetworkInTenant(r, e.TenantID, e.Network); err != nil {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Forbidden))
+ 		return
+ 	}
+```
+
+**File**: `controllers/ext_client.go` (modified, +46/-13)
+```diff
+@@ -139,6 +139,28 @@ func onlyOwnExtClients(r *http.Request, network string) bool {
+ 	return user.PlatformRoleID != schema.PlatformUser || !logic.IsNetworkAdmin(r.Context(), user, network)
  }
  
- // manageTenantZombies - goroutine which adds/removes/deletes nodes from a single tenant's
- // zombie node quarantine list.
- func manageTenantZombies(ctx context.Context) {
- 	tenantID := scope.ID(ctx)
- 	zombieCh := zombieChan(tenantID)
--	hostZombieCh := hostZombieChan(tenantID)
--	var zombies, hostZombies []uuid.UUID
-+	var zombies []uuid.UUID
++var errBulkExtClientAccessDenied = errors.New("access denied")
++
++func checkBulkExtClientOwnership(r *http.Request, network string, clientIDs []string) ([]models.ExtClient, error) {
++	extclients, err := logic.GetNetworkExtClientsByIDs(r.Context(), network, clientIDs)
++	if err != nil {
++		return nil, err
++	}
++	if len(extclients) < len(clientIDs) {
++		slog.Warn("bulk extclient: some clients not found", "network", network, "requested", len(clientIDs), "found", len(extclients))
++	}
++
++	if onlyOwnExtClients(r, network) {
++		username := r.Header.Get("user")
++		for _, extclient := range extclients {
++			if !logic.IsUserAllowedAccessToExtClient(username, extclient) {
++				return nil, errBulkExtClientAccessDenied
++			}
++		}
++	}
++	return extclients, nil
++}
++
+ // @Summary     Get a paginated list of config files associated with network
+ // @Router      /api/v1/extclients/{network} [get]
+ // @Tags        Config Files
+@@ -1581,20 +1603,25 @@ func bulkDeleteExtClients(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(fmt.Errorf("network %s not found", network), logic.BadReq))
+ 		return
+ 	}
++	extclients, err := checkBulkExtClientOwnership(r, network, req.IDs)
++	if err != nil {
++		errType := logic.Internal
++		if errors.Is(err, errBulkExtClientAccessDenied) {
++			errType = logic.Forbidden
++		}
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, errType))
++		return
++	}
+ 	user := r.Header.Get("user")
+ 	logic.ReturnAcceptedResponse(w, r, fmt.Sprintf("bulk delete of %d ext client(s) accepted", len(req.IDs)))
  
- 	go initializeZombies(ctx)
- 	go checkPendingRemovalNodes(ctx)
-@@ -124,8 +121,6 @@ func manageTenantZombies(ctx context.Context) {
- 			return
- 		case id := <-zombieCh:
- 			zombies = append(zombies, id)
--		case id := <-hostZombieCh:
--			hostZombies = append(hostZombies, id)
- 		case <-ticker.C: // run this check 4 times a day
- 			logger.Log(3, "checking for zombie nodes", "tenant", tenantID)
- 			cleanupOrphanedNodes(ctx)
-@@ -151,25 +146,6 @@ func manageTenantZombies(ctx context
+ 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
+ 	go func(ctx context.Context) {
+ 		deleted := 0
+ 		gwDeletedClients := make(map[string][]models.ExtClient)
+-		for _, clientID := range req.IDs {
+-			extclient, err := logic.GetExtClient(ctx, clientID, network)
+-			if err != nil {
+-				slog.Error("bulk extclient delete: client not found", "client_id", clientID, "network", network, "error", err)
+-				continue
+-			}
+-			if err = logic.DeleteExtClient(ctx, extclient); err != nil {
++		for _, extclient := range extclients {
++			clientID := extclient.ClientID
++			if err := logic.DeleteExtClient(ctx, extclient); err != nil {
+ 				slog.Error("bulk extclient delete: failed to delete", "client_id", clientID, "error", err)
+ 				continue
+ 			}
+@@ -1740,6 +1767,16 @@ func bulkUpdateExtClientStatus(w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
+ 
++	extclients, err := checkBulkExtClientOwnership(r, network, req.IDs)
++	if err != nil {
++		errType := logic.Internal
++		if errors.Is(err, errBulkExtClientAccessDenied) {
++			errType = logic.Forbidden
++		}
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, errType))
++		return
++	}
++
+ 	eventAction := schema.Connect
+ 	if !req.Enabled {
+ 		eventAction = schema.Disconnect
+@@ -1750,12 +1787,8 @@ func bulkUpdateExtClientStatus(w http.ResponseWriter, r *http.Request) {
+ 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
+ 	go func(ctx context.Context) {
+ 		updated := 0
+-		for _, clientID := range req.IDs {
+-			client, err := logic.GetExtClient(ctx, clientID, network)
+-			if err != nil {
+-				slog.Error("bulk extclient status: client not found", "client_id", clientID, "error", err)
+-				continue
+-			}
++		for _, client := range extclients {
++			clientID := client.ClientID
+ 			if client.Enabled == req.Enabled {
+ 				continue
+ 			}
 ```
 
 ---
 
-### Incident Patch 2: `8a943658` (2026-12-17)
-**Commit Message**: Enhance security policy with detailed reporting and guidelines
+### Incident Patch 2: `6447135a` (2026-12-18)
+**Commit Message**: build(deps): bump dawidd6/action-download-artifact from 27 to 28 (#4220)
 
-Expanded the security policy to include detailed reporting guidelines, vulnerability assessment processes, and responsible disclosure expectations.
-
-**File**: `SECURITY.md` (modified, +56/-5)
-```diff
-@@ -1,12 +1,63 @@
- # Security Policy
- 
--Netmaker is reliant on secure networking. If you find a vulnerability or bug please report it.
--Depending on complexity or severity, the Gravitl team may compensate (aka. bug bounty) the reporter. 
--However, there is no official bug bounty program up yet for the Netmaker project.
-+Netmaker takes the security of its products and services seriously and welcomes responsible vulnerability disclosures from the security community.
- 
- ## Supported Versions
--- We currently are only able to support work on the latest version(s)
-+
-+Security and maintenance fixes are generally provided for the latest supported releases of Netmaker.
-+
-+Netmaker may deliver security and maintenance fixes to existing release branches and container images without incrementing the product version.
-+
-+Individual component builds may be identified by their build revision, Git commit SHA, or container image digest.
-+
-+Security researchers should validate their findings against the latest patched build and corresponding supported release branch. Reports based on an original release tag may reference issues that have already been addressed.
-+
-+Customers are encouraged to keep their deployments updated with the latest patched builds of supported releases.
- 
- ## Reporting a Vulnerability
- 
--Security vulnerabilities may be reported to `security@netmaker.io`. Netmaker maintains a coordinated vulnerability disclosure process and reviews all reports in accordance with our [Vulnerability Disclosure Policy](https://www.netmaker.io/cybersecurity-incident-disclosure-policy).
-+Security vulnerabilities should be reported to [security@netmaker.io](mailto\:security@netmaker.io).
-+
-+Reports should include:
-+
-+- Affected product, version, and component.
-+- Affected build revision or Git commit, where available.
-+- A clear description of the vulnerability.
-+- Reproducible steps or a proof of concept.
-+- Demonstrated security impact and exploitation prerequisites.
-+
-+Reports based solely on automated scanning or theoretical findings without sufficient supporting evidence may be deprioritised.
-+
-+Please avoid submitting multiple reports for the same underlying vulnerability.
-+
-+## Vulnerability Assessment and Remediation
-+
-+Netmaker assesses and prioritises reported vulnerabilities based on severity, exploitability, affected components, and potential impact.
-+
-+Confirmed vulnerabilities are addressed through our internal vulnerability management process. Security fixes may be delivered through component-specific patches or subsequent product releases.
-+
-+Reports concerning previously resolved vulnerabilities may be classified as duplicates.
-+
-+Due to the volume of submissions, Netmaker does not guarantee individual responses, ongoing status updates, or specific remediation timelines for every report. We may contact reporters when additional information is required.
-+
-+Security advisories will be published where appropriate, identifying affected versions, fixed builds, and recommended remediation steps.
-+
-+## Responsible Disclosure
-+
-+Researchers are expected to:
-+
-+- Conduct testing only within authorised environments.
-+- Avoid accessing, modifying, or exposing customer data.
-+- Avoid disrupting Netmaker services, infrastructure, or other users.
-+- Avoid destructive testing, unsolicited bulk communications, and abuse of production services.
-+- Provide Netmaker a reasonable opportunity to investigate and remediate reported vulnerabilities before public disclosure.
-+
-+## Bug Bounty
-+
-+Netmaker does not currently operate a formal bug bounty program. Submission of a vulnerability report does not establish any entitlement to financial compensation.
-+
-+## Cybersecurity Incidents
-+
-+Cybersecurity incidents affecting Netmaker services or customer data are handled separately under our [Cybersecurity Incident Disclosure Policy](https://www.netmaker.io/cybersecurity-incident-disclosure-policy).
-+
-+Nothing in this policy limits Netmaker's applicable legal, regulatory, or contractual obligations.
-```
-
----
-
-### Incident Patch 3: `e706dd73` (2026-12-18)
-**Commit Message**: build(deps): bump google.golang.org/api from 0.278.0 to 0.317.0 (#4276)
-
-Bumps [google.golang.org/api](https://github.com/googleapis/google-api-go-client) from 0.278.0 to 0.317.0.
-- [Release notes](https://github.com/googleapis/google-api-go-client/releases)
-- [Changelog](https://github.com/googleapis/google-api-go-client/blob/main/CHANGES.md)
-- [Commits](https://github.com/googleapis/google-api-go-client/compare/v0.278.0...v0.317.0)
+Bumps [dawidd6/action-download-artifact](https://github.com/dawidd6/action-download-artifact) from 27 to 28.
+- [Release notes](https://github.com/dawidd6/action-download-artifact/releases)
+- [Commits](https://github.com/dawidd6/action-download-artifact/compare/v27...v28)
 
 ---
 updated-dependencies:
-- dependency-name: google.golang.org/api
-  dependency-version: 0.317.0
+- dependency-name: dawidd6/action-download-artifact
+  dependency-version: '28'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/deletedroplets.yml` (modified, +2/-2)
+```diff
+@@ -12,7 +12,7 @@ jobs:
+     if: ${{ github.event.workflow_run.conclusion == 'success' }}
+     steps:
+       - name: get logs
+-        uses: dawidd6/action-download-artifact@v27
++        uses: dawidd6/action-download-artifact@v28
+         with:
+           run_id: ${{ github.event.workflow_run.id}}
+           if_no_artifact_found: warn
+@@ -75,7 +75,7 @@ jobs:
+     if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+     steps:
+       - name: get logs
+-        uses: dawidd6/action-download-artifact@v27
++        uses: dawidd6/action-download-artifact@v28
+         with:
+           run_id: ${{ github.event.workflow_run.id}}
+           if_no_artifact_found: warn
+```
+
+---
+
+### Incident Patch 3: `a1b737d4` (2026-12-18)
+**Commit Message**: build(deps): bump docker/login-action from 4.6.0 to 4.8.0 (#4234)
+
+Bumps [docker/login-action](https://github.com/docker/login-action) from 4.6.0 to 4.8.0.
+- [Release notes](https://github.com/docker/login-action/releases)
+- [Commits](https://github.com/docker/login-action/compare/v4.6.0...v4.8.0)
+
+---
+updated-dependencies:
+- dependency-name: docker/login-action
+  dependency-version: 4.8.0
   dependency-type: direct:production
   update-type: version-update:semver-minor
 ...
@@ -1273,154 +1362,48 @@ updated-dependencies:
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `go.mod` (modified, +20/-19)
+**File**: `.github/workflows/docker-builder.yml` (modified, +1/-1)
 ```diff
-@@ -14,11 +14,11 @@ require (
- 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
- 	github.com/stretchr/testify v1.12.1
- 	go.uber.org/automaxprocs v1.6.0
--	golang.org/x/crypto v0.57.0
--	golang.org/x/net v0.58.0 // indirect
--	golang.org/x/oauth2 v0.37.0
--	golang.org/x/sys v0.48.0 // indirect
--	golang.org/x/text v0.42.0 // indirect
-+	golang.org/x/crypto v0.59.0
-+	golang.org/x/net v0.63.0 // indirect
-+	golang.org/x/oauth2 v0.38.0
-+	golang.org/x/sys v0.50.0 // indirect
-+	golang.org/x/text v0.44.0 // indirect
- 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20221104135756-97bc4ad4a1cb
- 	gopkg.in/yaml.v3 v3.0.1
- )
-@@ -48,9 +48,9 @@ require (
- 	github.com/pquerna/otp v1.5.0
- 	github.com/sams96/rgeo v1.3.0
- 	github.com/spf13/cobra v1.10.2
--	golang.org/x/time v0.15.0
--	google.golang.org/api v0.278.0
--	google.golang.org/grpc v1.84.0
-+	golang.org/x/time v0.16.0
-+	google.golang.org/api v0.317.0
-+	google.golang.org/grpc v1.85.0
- 	google.golang.org/protobuf v1.36.12
- 	gopkg.in/mail.v2 v2.3.1
- 	gorm.io/datatypes v1.2.7
-@@ -62,9 +62,9 @@ require (
- require github.com/hashicorp/go-cleanhttp v0.5.2 // indirect
- 
- require (
--	cloud.google.com/go/auth v0.20.0 // indirect
--	cloud.google.com/go/auth/oauth2adapt v0.2.8 // indirect
--	cloud.google.com/go/compute/metadata v0.9.0 // indirect
-+	cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a // indirect
-+	cloud.google.com/go/auth/oauth2adapt v0.3.1 // indirect
-+	cloud.google.com/go/compute/metadata v0.10.0 // indirect
- 	github.com/ClickHouse/ch-go v0.74.0 // indirect
- 	github.com/andybalholm/brotli v1.2.6 // indirect
- 	github.com/boombuler/barcode v1.0.1-0.20190219062509-6c824513bacc // indirect
-@@ -78,9 +78,9 @@ require (
- 	github.com/go-sql-driver/mysql v1.8.1 // indirect
- 	github.com/goccy/go-json v0.10.6 // indirect
- 	github.com/golang/geo v0.0.0-20230421003525-6adc56603217 // indirect
--	github.com/google/s2a-go v0.1.9 // indirect
--	github.com/googleapis/enterprise-certificate-proxy v0.3.15 // indirect
--	github.com/googleapis/gax-go/v2 v2.22.0 // indirect
-+	github.com/google/s2a-go v0.1.11 // indirect
-+	github.com/googleapis/enterprise-certificate-proxy v0.3.25 // indirect
-+	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
- 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
- 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
- 	github.com/jackc/pgpassfile v1.0.0 // indirect
-@@ -99,11 +99,12 @@ require (
- 	github.com/twpayne/go-geom v1.6.0 // indirect
- 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0 // indirect
--	go.opentelemetry.io/otel v1.46.0 // indirect
--	go.opentelemetry.io/otel/metric v1.46.0 // indirect
--	go.opentelemetry.io/otel/trace v1.46.0 // indirect
-+	go.opentelemetry.io/otel v1.47.0 // indirect
-+	go.opentelemetry.io/otel/log v1.47.0 // indirect
-+	go.opentelemetry.io/otel/metric v1.47.0 // indirect
-+	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
--	google.golang.org/genproto/googleapis/rpc v0.0.0-20260706201446-f0a921348800 // indirect
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261118221215-c8830f628b3f // indirect
- 	gopkg.in/alexcesaro/quotedprintable.v3 v3.0.0-20150716171945-2caba252f4dc // indirect
- 	gorm.io/driver/mysql v1.5.6 // indirect
- )
-@@ -115,5 +116,5 @@ require (
- 	github.com/hashicorp/go-version v1.9.0
- 	github.com/leodido/go-urn v1.5.0 // indirect
- 	github.com/mattn/go-runewidth v0.0.16 // indirect
--	golang.org/x/sync v0.23.0 // indirect
-+	golang.org/x/sync v0.25.0 // indirect
- )
+@@ -16,7 +16,7 @@ jobs:
+     - name: SetUp Buildx
+       uses: docker/setup-buildx-action@v4
+     - name: Login to Dockerhub
+-      uses: docker/login-action@v4.6.0
++      uses: docker/login-action@v4.8.0
+       with:
+           username: ${{ secrets.DOCKERHUB_USERNAME }}
+           password: ${{ secrets.DOCKERHUB_TOKEN }}
 ```
 
-**File**: `go.sum` (modified, +48/-46)
+**File**: `.github/workflows/publish-docker.yml` (modified, +2/-2)
 ```diff
-@@ -1,9 +1,9 @@
--cloud.google.com/go/auth v0.20.0 h1:kXTssoVb4azsVDoUiF8KvxAqrsQcQtB53DcSgta74CA=
--cloud.google.com/go/auth v0.20.0/go.mod h1:942/yi/itH1SsmpyrbnTMDgGfdy2BUqIKyd0cyYLc5Q=
--cloud.google.com/go/auth/oauth2adapt v0.2.8 h1:keo8NaayQZ6wimpNSmW5OPc283g65QNIiLpZnkHRbnc=
--cloud.google.com/go/auth/oauth2adapt v0.2.8/go.mod h1:XQ9y31RkqZCcwJWNSx2Xvric3RrU88hAYYbjDWYDL+c=
--cloud.google.com/go/compute/metadata v0.9.0 h1:pDUj4QMoPejqq20dK0Pg2N4yG9zIkYGdBtwLoEkH9Zs=
--cloud.google.com/go/compute/metadata v0.9.0/go.mod h1:E0bWwX5wTnLPedCKqk3pJmVgCBSM6qQI1yTBdEb3C10=
-+cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a h1:jW1ZLFy9oa5ai8LOI40z6s+DL1cO/L1KSm9hVGnibn8=
-+cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a/go.mod h1:1dmBXa9xfBvBr39ZnDUDkaaA91ccq9CcqENDgJA4d7c=
-+cloud.google.com/go/auth/oauth2adapt v0.3.1 h1:BKLDdbWS7pafd820dsyFDF6fPEzIGqr7ny6hbTzCCgE=
-+cloud.google.com/go/auth/oauth2adapt v0.3.1/go.mod h1:B1nM4FJDxoDqAt3PXFG4IflUoQ5kvWAOOM3R+5wAszg=
-+cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwSA7Ej6LAvvtY=
-+cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
- filippo.io/edwards25519 v1.2.0 h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=
- filippo.io/edwards25519 v1.2.0/go.mod h1:xzAOLCNug/yB62zG1bQ8uziwrIqIuxhctzJT18Q77mc=
- github.com/ClickHouse/ch-go v0.74.0 h1:uYs2m4wIt0ZHSM1E72rg0maCfzhR2V3xWb/vZEgpeWE=
-@@ -79,14 +79,14 @@ github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek
- github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
- github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
- github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
--github.com/google/s2a-go v0.1.9 h1:LGD7gtMgezd8a/Xak7mEWL0PjoTQFvpRudN895yqKW0=
--github.com/google/s2a-go v0.1.9/go.mod h1:YA0Ei2ZQL3acow2O62kdp9UlnvMmU7kA6Eutn0dXayM=
-+github.com/google/s2a-go v0.1.11 h1:7v1V1TraNGP63WptsAkNqr2w8jgm4vM6A6qx6Lsw9iM=
-+github.com/google/s2a-go v0.1.11/go.mod h1:pz4tyvwXvJLLbyrkh6FW1eS2zPUXMaTmyNhYtyP2tNw=
- github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
- github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
--github.com/googleapis/enterprise-certificate-proxy v0.3.15 h1:xolVQTEXusUcAA5UgtyRLjelpFFHWlPQ4XfWGc7MBas=
--github.com/googleapis/enterprise-certificate-proxy v0.3.15/go.mod h1:vqVt9yG9480NtzREnTlmGSBmFrA+bzb0yl0TxoBQXOg=
--github.com/googleapis/gax-go/v2 v2.22.0 h1:PjIWBpgGIVKGoCXuiCoP64altEJCj3/Ei+kSU5vlZD4=
--github.com/googleapis/gax-go/v2 v2.22.0/go.mod h1:irWBbALSr0Sk3qlqb9SyJ1h68WjgeFuiOzI4Rqw5+aY=
-+github.com/googleapis/enterprise-certificate-proxy v0.3.25 h1:n/6K8rCcoQQjGZ+o5irYrdwAFZIclQMXq0yeJyK2FaI=
-+github.com/googleapis/enterprise-certificate-proxy v0.3.25/go.mod h1:hEjCmnoakQzv5ImLUp6alkY7XgLlNoAxwTXmhHHNIsI=
-+github.com/googleapis/gax-go/v2 v2.27.0 h1:qe2iQOUzxb3fd6x6ewpIEixPQhJ+0Ihc/RRZhKA/2g0=
-+github.com/googleapis/gax-go/v2 v2.27.0/go.mod h1:RofiqDw3ehcG4L0H1zO3D2Itpwd3/uS/7wdmbNDF1DE=
- github.com/goombaio/namegenerator v0.0.0-20181006234301-989e774b106e h1:XmA6L9IPRdUr28a+SK/oMchGgQy159wvzXA5tJ7l+40=
- github.com/goombaio/namegenerator v0.0.0-20181006234301-989e774b106e/go.mod h1:AFIo+02s+12CEg8Gzz9kzhCbmbq6JcKNrhHffCGA9z4=
- github.com/gorilla/handlers v1.5.2 h1:cLTUSsNkgcwhgRqvCNmdbRWG0A3N4F+M2nWKdScwyEE=
-@@ -188,51 +188,53 @@ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.6
- go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.67.0/go.mod h1:NoUCKYWK+3ecatC4HjkRktREheMeEtrXoQxrqYFeHSc=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0 h1:8tvICD4vSTOOsNrsI4Ljf6C+6UKvpTEH5XY3JMoyPoo=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0/go.mod h1:z9+yiacE0IHRqM4qFfkbt/JYlmYXgss8GY/jXoNuPJI=
--go.opentelemetry.io/otel v1.46.0 h1:FHt5/CDyVxi/8IM1CH7VE/rRgq3kLHa2mSTVMO8AWyc=
--go.opentelemetry.io/otel v1.46.0/go.mod h1:Gj3SEScelsNC45tp4nSxRYlS+f5iez7W8XPMCt905kE=
--go.opentelemetry.io/otel/metric v1.46.0 h1:yBnkXvgV7AXFILZc5K6IZe/CBFF3OS7BJ8ov6/lj0K8=
--go.opentelemetry.io/otel/metric v1.46.0/go.mod h1:iPmdWqifKUdzziPkvvzIJXITl56fQx2mGM/DHLB3/2o=
--go.opentelemetry.io/otel/sdk v1.44.0 h1:nHYwb9lK+fJPU/dnT6s7W7Z8itMWyqrnVfbheVYrZ58=
--go.opentelemetry.io/otel/sdk v1.44.0/go.mod h1:Osuydd3Se74nqjAKxid74N5eC+jfEqfTegHRnq58oK0=
--go.opentelemetry.io/otel/sdk/metric v1.44.0 h1:3LlKgI+VjbVsjNRFZJZAJ30WjXC5VkNRks6si09iEfI=
--go.opentelemetry.io/otel/sdk/metric v1.44.0/go.mod h1:5B5pMARnXxKhltooO4xUuCBorl65a4EpnTalObqOigA=
--go.opentelemetry.io/otel/trace v1.46.0 h1:OULy7ccdJnZtJ0UDYFOIGaCmiWzJ8Vi2G/Rsu60qs1c=
--go.opentelemetry.io/otel/trace v1.46.0/go.mod h1:J7GAXweO77XSFkB/rmAqk9D6ihszhFjLU+d9WuUxDLI=
-+go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
-+go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJ
+@@ -38,7 +38,7 @@ jobs:
+         uses: docker/setup-buildx-action@v4
+       -
+         name: Login to DockerHub
+-        uses: docker/login-action@v4.6.0
++        uses: docker/login-action@v4.8.0
+         with:
+           username: ${{ secrets.DOCKERHUB_USERNAME }}
+           password: ${{ secrets.DOCKERHUB_TOKEN }}
+@@ -78,7 +78,7 @@ jobs:
+         uses: docker/setup-buildx-action@v4
+       - 
+         name: Login to DockerHub
+-        uses: docker/login-action@v4.6.0
++        uses: docker/login-action@v4.8.0
+         with:
+           username: ${{ secrets.DOCKERHUB_USERNAME }}
+           password: ${{ secrets.DOCKERHUB_TOKEN }}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4304** (2026-12-18): Master (@abhishek9686)
 - **PR #4303** (2026-12-17): NM-438: Enhance security policy with detailed reporting and guidelines (@abhishek9686)
 - **PR #4301** (2026-12-17): NM-438: Enhance security policy with detailed reporting and guidelines (@abhishek9686)
+- **PR #4300** (2026-12-18): Secfixes v1.8.0 (@VishalDalwadi)
 - **PR #4299** (2026-12-18): Fix: Host Register Blocking (@VishalDalwadi)
 - **PR #4298** (2026-12-15): Master (@abhishek9686)
-- **PR #4297** (2026-12-15): Release v1.8.0 (@abhishek9686)
 
 ---
 

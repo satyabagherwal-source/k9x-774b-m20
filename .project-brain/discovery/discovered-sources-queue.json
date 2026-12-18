@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T15:32:13.004Z",
+  "updated_at": "2026-12-18T15:45:52.431Z",
   "stats": {
-    "total_discovered": 20085,
-    "approved_pending_harvest": 19106,
+    "total_discovered": 20089,
+    "approved_pending_harvest": 19110,
     "harvested_count": 0,
     "rejected_count": 979,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19073,
+      "COMMUNITY_AND_EXPERT": 19077,
       "OFFICIAL_DOCUMENTATION": 585,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -435047,6 +435047,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
         "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-10845A0A9963": {
+      "id": "SRC-10845A0A9963",
+      "url": "https://github.com/dawidd6/action-download-artifact",
+      "title": "https://github.com/dawidd6/action-download-artifact",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T15:45:51.684Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
+      }
+    },
+    "SRC-AA16FE427E73": {
+      "id": "SRC-AA16FE427E73",
+      "url": "https://github.com/dawidd6/action-download-artifact/releases",
+      "title": "https://github.com/dawidd6/action-download-artifact/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T15:45:51.891Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
+      }
+    },
+    "SRC-9D8AE574720D": {
+      "id": "SRC-9D8AE574720D",
+      "url": "https://github.com/dawidd6/action-download-artifact/compare/v27...v28",
+      "title": "https://github.com/dawidd6/action-download-artifact/compare/v27...v28",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T15:45:52.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
+      }
+    },
+    "SRC-664BF483DB16": {
+      "id": "SRC-664BF483DB16",
+      "url": "https://github.com/docker/login-action/compare/v4.6.0...v4.8.0",
+      "title": "https://github.com/docker/login-action/compare/v4.6.0...v4.8.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T15:45:52.431Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
+        "fileName": "gravitl-netmaker-learnings.md"
       }
     }
   }

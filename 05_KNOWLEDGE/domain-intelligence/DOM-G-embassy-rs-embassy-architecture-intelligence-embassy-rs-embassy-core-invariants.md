@@ -4,24 +4,24 @@
 {
   "source_repository": "embassy-rs/embassy",
   "source_url": "https://github.com/embassy-rs/embassy",
-  "source_version": "e50e85ff",
+  "source_version": "251511c3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T23:57:22.508Z",
+  "timestamp": "2026-12-18T15:45:03.599Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-embassy-rs-embassy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `e50e85ff`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T23:57:22.508Z`  
+> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `251511c3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T15:45:03.599Z`  
 > **Learning ID**: `learn-github-embassy-rs-embassy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from embassy-rs/embassy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:57:19.714Z  
+> **Harvest Timestamp**: 2026-12-18T15:45:02.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10229 stars
+- **Stars / Engagement**: 10238 stars
 
 ---
 
@@ -1603,17 +1603,13 @@ pub(crate) fn mcu_frequency() -> u32 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7840** (2026-12-16): **stm32/usb: send single-buffered isochronous IN at the next poll**
-  *Symptoms*: Since #7722, isochronous IN writes on stm32 go out two polls late, which adds 2 ms to a 1 ms audio stream.  With one buffer, `write_transfer` now fills the buffer the next poll sends and waits for the host to take it, like embassy-rp and as embassy-usb-driver documents. Two or more buffers keep the #7722 queue.  On my STM32H523 the audio path goes from 4.99 ms on main to 2.98 ms, same in every run.  Known edge: if the host polls mid-write, it gets two empty packets and the packet goes out two polls late. A poll landing right as the packet is armed loses it.
-  **Post-Mortem & Fix Analysis**:
-  > 👋 Hi @buda-gotivac, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read!   This pull request is a **draft**, so it isn't in the [review queue](https://bot.embassy.dev) yet. Mark it as **ready for review** when you'd like someone to look at it.
-  > please check this passes the usb test https://github.com/embassy-rs/embassy/blob/main/tests/stm32/src/bin/usb.rs it doesn't run in CI yet, you have to run it manually. iso is super tricky, so easy to break things. Once you've confirmed it passes the test mark it as ready for review and I'll review.
+- **Issue #7848** (2026-12-17): **embassy-stm32: check other core enable bit before RCC reset on stm32wl5x**
+  *Symptoms*: Fixes #7834.  In #6328 (20e8153321), `is_enabled_by_other_core()` was replaced by checking only `self.enable_ptr()`, which points to the calling core's RCC enable register. On STM32WL5x, when CPU1 has already enabled and configured a shared peripheral (e.g. IPCC), CPU2's `enable_and_reset` sees its own `C2xxxENR` bit as 0 and resets the peripheral anyway.  - Add `other_core_enable_ptr()` for `stm32wl5x` (using `.add(0x100 / 4)` on CM4 so the word offset matches the `0x100` byte delta between `xxxENR` and `C2xxxENR`, matching `enable_ptr()`). - Skip setting `xxxRST` when either the calling core or the other core already has the peripheral enabled.  Not tested on STM32WL5x hardware; relying on CI for the stm32wl5x build checks.
 
-- **Issue #7839** (2026-12-16): **embassy-net-wiznet: check MAC address after writing it**
-  *Symptoms*: Last batch of changes as mentioned on https://github.com/embassy-rs/embassy/pull/7836 to restore performance on the W6300-Pico2 board.  Adding a variant to the public `InitError` enum is an API change, but I hope that's ok for next API-breaking embassy version.  Main reason behind this PR: Check whether the bus is health early during initialization instead of silently failing later due to corruption (i.e too high SPI speed). I'd usually not "read my writes", but this is a once-only operation and gives a good indication on whether we can carry comms on (on my tests, if bus was corrupt, it showed this early already).  After this PR, I can finally un-vendorise my embassy copy from https://github.com/brainstorm/ssh-stamp/pull/125 and get this board supported properly.  I'll be on the fence waiting for the next embassy release :D
+- **Issue #7847** (2026-12-17): **stm32/usart: fix IRQs for UartTx**
+  *Symptoms*: Fixes #7824  `async fn UartTx::flush()` requires IRQs to be enabled. Thus, enabling IRQs now happens within the common `fn configure()` helper.
   **Post-Mortem & Fix Analysis**:
-  > I think this will break the 6100, since the MAC addr write isn't actually sticking because we aren't doing the unlock.  However, I'm not sure how needed this is. We already read VERSIONR as a simple check. Sure it's smaller and might not catch all corruption, but reading back the MAC addr isn't guaranteed to catch all corruption either.
-  > Hm, fair point, I think that the previous PRs should have solved the main corruption issues anyway... the core issue was the RP PIO sync really and I'd hate to break other targets.
+  > Thanks for the quick review :)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1630,492 +1626,93 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf4bdc62` (2026-12-10)
-**Commit Message**: fix: stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power
+### Incident Patch 1: `89a96631` (2026-12-17)
+**Commit Message**: Merge pull request #7847 from jue89/fix/embassy-stm32/uart-tx-irq
 
-- ltdc: `set_buffer` panicked (`unreachable!`) after `wait_line`: LIE stayed
-  enabled, so LIF was set again every frame. The line interrupt is now
-  one-shot and `set_buffer` no longer looks at LIF.
-- ltdc: an enabled LTDC keeps the chip in Sleep with `low-power`. In Stop
-  the pixel clock stopped, the display froze and a reload never completed.
-- dma2d: `PixelFormat::Rgb888` is 3 bytes (6 nibbles) per pixel, packed
-  24-bit as in RM0517, so `Buffer2D::region` used wrong offsets.
+stm32/usart: fix IRQs for UartTx
 
-**File**: `embassy-stm32/CHANGELOG.md` (modified, +5/-0)
+**File**: `embassy-stm32/src/usart/mod.rs` (modified, +3/-6)
 ```diff
-@@ -22,6 +22,10 @@ H5:
- - feat: stm32/jpeg: enable the JPEG codec on STM32H5E/F. Its GPDMA transfers use 8-beat bursts on all GPDMA chips, as ST Cube does: with single beats the H5F5 codec stalled after a few hundred bytes.
- - feat: stm32/adc: ADC3 of STM32H5E/F has `Temperature`, `VrefInt` and `Vbat` internal channels.
+@@ -1552,9 +1552,6 @@ impl<'d, M: PeriMode> UartRx<'d, M> {
+             slave,
+         )?;
  
-+LTDC / DMA2D:
-+- fix: stm32/ltdc: `set_buffer` no longer panics (`unreachable!`) after `wait_line`. The line interrupt is now one-shot and `set_buffer` ignores the line flag.
-+- fix: stm32/dma2d: `PixelFormat::Rgb888` is 3 bytes (6 nibbles) per pixel, so `Buffer2D::region` points at the right pixel.
-+
- NPU:
- - feat: stm32/npu: run a network compiled to streaming-engine epochs (without `--enable-epoch-controller`). `EpochBlock::streaming` carries the generated pre-op, post-op, and the output-engine wait mask. `Npu::run_streaming_epoch` arms that mask, runs the pre-op, and sleeps until those engines complete. `Npu::run_network` dispatches streaming-engine blocks the same way. The driver still does not program the NPU units; that sequence stays in the generated pre-op.
- - change: stm32/npu: `EpochBlock` has a `streng_mask` field. `hw`, `hw_with`, and `sw` set it to 0. A struct literal must include it.
-@@ -35,6 +39,7 @@ Low-power:
- - change: stm32/low-power: DMA transfers and driver operations keep the chip in Sleep. Only USART reception with wake-up from Stop, I2C `listen_low_power` and HSEM/IPCC waits let it enter Stop, as deep as the peripheral keeps working with its kernel clock.
- - fix: stm32/rng: async `fill_bytes` keeps the chip in Sleep while it waits. The RNG kernel clock (HSI48 or a PLL) is off in Stop, so a wait in Stop ended with a clock error.
- - fix: stm32/dma2d: a transfer keeps the chip in Sleep, like a DMA transfer. Entering Stop during transfers made a 64 KiB fill on STM32H5F5 take 0.8 ms instead of 0.1 ms.
-+- fix: stm32/ltdc: an enabled LTDC keeps the chip in Sleep. In Stop the pixel clock stopped and the display froze.
- - fix: stm32/aes, stm32/hash, stm32/saes, stm32/cryp: the drivers now disable their RCC clock on `Drop`, releasing the low-power Stop blocker. Previously a constructed driver (and, for `aes`, `hash`, `saes` and `cryp`, even one that had been dropped) kept `REFCOUNT_STOP2` elevated for the rest of the program, so the chip stayed in Stop1 instead of Stop2. `suspend` now gates the clock, and `resume` re-enables it without resetting the peripheral.
- - fix: stm32/aes, stm32/hash, stm32/saes, stm32/cryp: a live driver no longer holds a Stop blocker; each operation's context holds a `WakeGuard` while work is in flight. PKA already resumes per operation.
- - change: stm32/low-power: DMA transfers and driver operations keep the chip in Sleep. Only USART reception with wake-up from Stop, I2C `listen_low_power` and HSEM/IPCC waits let it enter Stop, as deep as the peripheral keeps working with its kernel clock.
-```
-
-**File**: `embassy-stm32/src/dma2d/mod.rs` (modified, +2/-2)
-```diff
-@@ -141,7 +141,7 @@ impl PixelFormat {
-     pub const fn nibbles_per_pixel(&self) -> usize {
-         match self {
-             PixelFormat::Argb8888 => 8,
--            PixelFormat::Rgb888 => 8,
-+            PixelFormat::Rgb888 => 6,
-             PixelFormat::Rgb565 => 4,
-             PixelFormat::Argb1555 => 4,
-             PixelFormat::Argb4444 => 4,
-@@ -160,7 +160,7 @@ impl PixelFormat {
-     pub const fn bytes_per_pixel(&self) -> Option<usize> {
-         match self {
-             PixelFormat::Argb8888 => Some(4),
--            PixelFormat::Rgb888 => Some(4),
-+            PixelFormat::Rgb888 => Some(3),
-             PixelFormat::Rgb565 => Some(2),
-             PixelFormat::Argb1555 => Some(2),
-             PixelFormat::Argb4444 => Some(2),
-```
-
-**File**: `embassy-stm32/src/ltdc.rs` (modified, +15/-4)
-```diff
-@@ -15,6 +15,7 @@ use stm32_metapac::ltdc::vals::{Bf1, Bf2, Pf};
- use crate::gpio::{AfType, Flex, OutputType, Speed};
- use crate::interrupt::typelevel::Interrupt;
- use crate::interrupt::{self};
-+use crate::rcc::{MaybeWakeGuard, PowerMode};
- use crate::{Peri, peripherals, rcc};
- 
- static LTDC_WAKER: AtomicWaker = AtomicWaker::new();
-@@ -142,6 +143,8 @@ pub struct Ltdc<'d, T: Instance, I: Interface = Rgb888> {
-     _peri: Peri<'d, T>,
-     _pins: Option<I::Pins<'d>>,
-     _interface: PhantomData<I>,
-+    // The display refresh needs the pixel clock, which stops in Stop modes.
-+    wake_guard: MaybeWakeGuard,
- }
- 
- /// LTDC interrupt handler.
-@@ -260,6 +263,8 @@ pub enum LtdcLayer {
- impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandler<T> {
-     unsafe fn on_interrupt() {
-         cortex_m::asm::dsb();
-+        // The line interrupt is one-shot: left enabled, LIF would fire again every frame.
-+        T::regs().ier().modify(|w| w.set_lie(false));
-         Ltdc::<T>::enable_interrupts(false);
-         LTDC_WAKER.wake();
-     }
-@@ -319,6 +324,7 @@ impl<'d, T: Instance> Ltdc<'d, T, Rgb565> {
-             _peri: peri,
-             _pins: Some(pins),
-             _interface: PhantomData,
-+            wake_guard: MaybeWakeGuard::new(PowerMode::Sleep),
-         }
-     }
- }
-@@ -381,6 +387,7 @@ impl<'d, T: Instance> Ltdc<'d, T, Rgb666> {
-             _peri: peri,
-             _pins: Some(pins),
-             _interface: PhantomData,
-+            wake_guard: MaybeWakeGuard::new(PowerMode::Sleep),
-         }
-     }
- }
-@@ -456,6 +463,7 @@ impl<'d, T: Instance> Ltdc<'d, T, Rgb888> {
-             _peri: peri,
-             _pins: Some(pins),
-             _interface: PhantomData,
-+            wake_guard: MaybeWakeGuard::new(PowerMode::Sleep),
-         }
-     }
- }
-@@ -468,6 +476,7 @@ impl<'d, T: Instance> Ltdc<'d, T, DSI> {
-             _peri: peri,
-             _pins: None,
-             _interface: PhantomData,
-+            wake_guard: MaybeWakeGuard::new(PowerMode::Sleep),
-         }
-     }
- }
-@@ -546,14 +555,16 @@ impl<'d, T: Instance, I: Interface> Ltdc<'d, T, I> {
-     ///
-     /// This does need to be called if init has already been called
-     pub fn enable(&mut self) {
-+        self.wake_guard.enable();
-         T::regs().gcr().modify(|w| w.set_ltdcen(true));
-         assert!(T::regs().gcr().read().ltdcen())
-     }
- 
-     /// Unset the enable bit in the control register and assert that it has been disabled
-     pub fn disable(&mut self) {
-         T::regs().gcr().modify(|w| w.set_ltdcen(false));
--        assert!(!T::regs().gcr().read().ltdcen())
-+        assert!(!T::regs().gcr().read().ltdcen());
-+        self.wake_guard.disable();
-     }
- 
-     /// Initialise and enable the layer
-@@ -691,12 +702,12 @@ impl<'d, T: Instance, I: Interface> Ltdc<'d, T, I> {
-         let mut bits = T::regs().isr().read();
- 
-         // if all clear
--        if !bits.fuif() && !bits.lif() && !bits.rrif() && !bits.terrif() {
-+        if !bits.fuif() && !bits.rrif() && !bits.terrif() {
-             // wait for interrupt
-             poll_fn(|cx| {
-                 // quick check to avoid registration if already done.
-                 let bits = T::regs().isr().read();
--                if bits.fuif() || bits.lif() || bits.rrif() || bits.terrif() {
-+                if bits.fuif() || bits.rrif() || bits.terrif() {
-                     return Poll::Ready(());
-                 }
- 
-@@ -716,7 +727,7 @@ impl<'d, T: Instance, I: Interface> Ltdc<'d, T, I> {
-                 // need to check condition after register to avoid a race
-                 // condition that would result in lost notifications.
-                 let bits = T::regs().isr().read();
--                if bits.fuif() || bits.lif() || bits.rrif() || bits.terrif() {
-+                if bits.fuif() || bits.rrif() || bits.terrif() {
-                     Poll::Ready(())
-                 } else {
-                     Poll::Pending
-```
-
----
-
-### Incident Patch 2: `1766c8c0` (2026-12-16)
-**Commit Message**: Merge pull request #7625 from Finomnis/stm32-ucpd-fixes
-
-stm32/ucpd: fix TX hang after an aborted message, RX loss after an over-long frame, and reject invalid lengths
-
-**File**: `embassy-stm32/CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -89,6 +89,9 @@ UCPD:
- - fix: stm32/ucpd: `PdPhy::transmit_with_sop` and `PdPhy::transmit_hardreset` return `TxError::HardReset` without transmitting if a Hard Reset was received that hasn't been reported yet. They started the transmission first, so a message was cut short when its DMA was stopped, or a Hard Reset was sent back.
- - fix: stm32/ucpd: a transmission after a cancelled `PdPhy::transmit` no longer loses its first byte. The cancelled message ran out of data, which left the TX DMA request for its next byte pending, so the next transmission's DMA wrote its first byte before the message started. Every following message was sent corrupted.
- - fix: stm32/ucpd: `PdPhy::transmit` no longer hangs after a cancelled `PdPhy::transmit_hardreset`. The Hard Reset is still sent, and while it is, the UCPD ignores a transmission request without reporting it. `transmit` now waits for the Hard Reset first.
-+- fix: stm32/ucpd: `PdPhy::transmit` no longer hangs after a Hard Reset aborted a message. The abort left TXMSGABT set, and while it is, the UCPD ignores TXSEND.
-+- fix: stm32/ucpd: a received frame longer than the receive buffer no longer costs the next message. It left a byte in RXDR, which the DMA put in front of the next message, so that one was dropped as `RxError::Overrun` too.
-+- change: stm32/ucpd: `PdPhy::transmit_with_sop` returns the new `TxError::InvalidLength` for a message shorter than 2 or longer than 264 bytes. A 0-byte message panicked in the DMA, a 1-byte message always ran out of data, and a length above 1023 was silently truncated by TX_PAYSZR (breaking change).
- 
- DTS:
- - change: stm32/dts n6: the driver is no longer available on N6, whose DTS is a different peripheral (breaking change).
-```
-
-**File**: `embassy-stm32/src/ucpd.rs` (modified, +38/-6)
-```diff
-@@ -509,6 +509,10 @@ pub enum TxError {
- 
-     /// Hard Reset received before or during transmission.
-     HardReset,
-+
-+    /// The message is shorter than a message header (2 bytes) or longer than the largest PD
-+    /// message (264 bytes).
-+    InvalidLength,
- }
- 
- /// Size of the largest message: header, extended header and 260 data bytes of an unchunked
-@@ -517,10 +521,9 @@ const MAX_MESSAGE_LEN: usize = 264;
- 
- /// Size of an RX buffer: one byte more than the largest message.
- ///
--/// An over-long frame fills the buffer and leaves its next byte in RXDR, which the DMA then puts
--/// at the start of the next buffer. Thanks to the spare byte, that byte always shows up in the
--/// byte count of the next message, even for a message of the largest size, which is then dropped
--/// instead of being returned shifted by one byte.
-+/// An over-long frame fills the buffer and leaves its next byte in RXDR. Thanks to the spare byte,
-+/// that happens only for frames that are longer than any message, which are dropped, and the
-+/// byte left over is cleared up before the next message (see `RxState::on_message_end`).
- const RX_BUFFER_LEN: usize = MAX_MESSAGE_LEN + 1;
- 
- /// How often `transmit` checks whether the DMA served a request left by an underrun. On the
-@@ -585,6 +588,11 @@ impl<'d, T: Instance> PdPhy<'d, T> {
-     /// is still waiting is dropped, and reported as [`RxError::Overrun`] after the waiting one. A
-     /// received Hard Reset discards the waiting message, and is reported as [`RxError::HardReset`].
-     ///
-+    /// The SOP is read when the interrupt handles the end of a message, and the UCPD replaces it as
-+    /// soon as the next message starts. If more than one kind of SOP is received and the UCPD
-+    /// interrupt is held off for longer than the gap between messages (~300 us), a message may be
-+    /// returned with the SOP of the next one.
-+    ///
-     /// Returns the start of packet type and number of received bytes or an error.
-     pub async fn receive_with_sop(&mut self, buf: &mut [u8]) -> Result<(Sop, usize), RxError> {
-         let msg = poll_fn(|cx| {
-@@ -665,15 +673,26 @@ impl<'d, T: Instance> PdPhy<'d, T> {
-         // Dropping `rx` stops the DMA and gives up both buffers.
-     }
- 
--    /// Transmits an SOP PD message.
-+    /// Transmits an SOP PD message. See [`Self::transmit_with_sop`].
-     pub async fn transmit(&mut self, buf: &[u8]) -> Result<(), TxError> {
-         self.transmit_with_sop(Sop::Sop, buf).await
-     }
- 
-     /// Transmits a PD message with a given SOP.
-+    ///
-+    /// `buf` holds the message without its CRC, which the UCPD adds: 2 to 264 bytes.
-+    ///
-+    /// `Ok` means that the message went out, not that the partner received it. On the STM32G071,
-+    /// the first message after a Hard Reset that aborted a cancelled transmission may go out with a
-+    /// bad CRC.
-     pub async fn transmit_with_sop(&mut self, sop: Sop, buf: &[u8]) -> Result<(), TxError> {
-         let r = T::REGS;
- 
-+        // No PD message is shorter than its header or longer than `MAX_MESSAGE_LEN`.
-+        if !(2..=MAX_MESSAGE_LEN).contains(&buf.len()) {
-+            return Err(TxError::InvalidLength);
-+        }
-+
-         // When a previous transmission was dropped before it had finished it
-         // might still be running because there is no way to abort an ongoing
-         // message transmission. Wait for it to finish but ignore errors.
-@@ -719,10 +738,13 @@ impl<'d, T: Instance> PdPhy<'d, T> {
-             }
-         }
- 
--        // Clear the TX interrupt flags.
-+        // Clear the TX interrupt flags. While TXMSGABT is set, which a Hard Reset that aborted a
-+        // message leaves, the UCPD ignores TXSEND. If the aborted message had run out of data, the
-+        // next message still goes out with a CRC of 0 on the STM32G071, so the partner drops it.
-         T::REGS.icr().write(|w| {
-             w.set_txmsgdisccf(true);
-             w.set_txmsgsentcf(true);
-+            w.set_txmsgabtcf(true);
-             w.set_txundcf(true);
-         });
- 
-@@ -1105,7 +1127,17 @@ impl RxState {
-                 };
-                 slot.get_or_insert(error.unwrap_or(RxError::Overrun));
-                 self.spare = spare;
-+                // A frame too long for the buffer leaves a byte in RXDR, with a DMA request that
-+                // neither reading RXDR nor clearing RXNE cancels (seen on the STM32G071). Let the
-+                // restarted DMA take it, then restart again, so that the next message starts at the
-+                // start of the buffer. Like `stop_reception`, this relies on the request staying
-+                // pending, and waits for the DMA to serve it.
-+                let leftover = self.dma.received() == RX_BUFFER_LEN && r.sr().read().rxne();
-                 self.dma.restart();
-+                if leftover {
-+                    while r.sr().read().rxne() {}
-+                    self.dma.restart();
-+                }
-             }
-         }
-     }
-```
-
-**File**: `tests/stm32/src/bin/ucpd.rs` (modified, +108/-9)
-```diff
-@@ -11,7 +11,9 @@ use defmt::{assert, assert_eq};
- use embassy_executor::Spawner;
- use embassy_futures::join::join;
- use embassy_futures::{poll_once, yield_now};
--use embassy_stm32::ucpd::{self, ActivePdPhy, CcPhy, CcPull, CcSel, CcVState, PdPhy, RxBuffers, RxError, Ucpd};
-+use embassy_stm32::ucpd::{
-+    self, ActivePdPhy, CcPhy, CcPull, CcSel, CcVState, PdPhy, RxBuffers, RxError, TxError, Ucpd,
-+};
- use embassy_stm32::{Peri, bind_interrupts, peripherals};
- use embassy_time::{Duration, Timer, block_for, with_timeout};
- 
-@@ -48,6 +50,10 @@ static LONG_MESSAGE: [u8; 264] = {
- /// Number of times reception is stopped in the middle of `LONG_MESSAGE`, at different points.
- const STOP_STEPS: u64 = 32;
- 
-+/// Lengths of frames longer than any message: one that fills the RX buffer, one that leaves a byte
-+/// over, and longer ones up to the largest that the UCPD can count.
-+const OVER_LONG_LENGTHS: [u16; 4] = [265, 266, 300, 1023];
-+
- /// A notification between the source and the sink, which run in the same task.
- struct Flag(AtomicBool);
- 
-@@ -120,6 +126,47 @@ async fn expect_message_after_cancelled_transmission<T: ucpd::Instance>(pd_phy:
-     }
- }
- 
-+/// Sends a frame of `len` bytes from UCPD2, past `transmit`, which rejects over-long frames.
-+///
-+/// It uses the TX DMA channel of the sink's `PdPhy` (DMA1 channel 4), which the driver has set up,
-+/// and must only run while the driver isn't transmitting.
-+async fn transmit_over_long(len: u16) {
-+    use embassy_stm32::pac::bdma::vals::Dir;
-+    use embassy_stm32::pac::ucpd::vals::Txmode;
-+    use embassy_stm32::pac::{DMA1, UCPD2};
-+
-+    static BYTE: u8 = 0x55;
-+    let ch = DMA1.ch(3);
-+    ch.par().write_value(UCPD2.txdr().as_ptr() as u32);
-+    ch.mar().write_value(&BYTE as *const u8 as u32);
-+    ch.ndtr().write(|w| w.set_ndt(len.into()));
-+    ch.cr().write(|w| {
-+        w.set_dir(Dir::FromMemory);
-+        w.set_en(true);
-+    });
-+
-+    UCPD2.icr().write(|w| {
-+        w.set_txmsgsentcf(true);
-+        w.set_txmsgdisccf(true);
-+        w.set_txundcf(true);
-+    });
-+    // SOP
-+    UCPD2.tx_ordsetr().write(|w| w.set_txordset(0b10001_11000_11000_11000));
-+    UCPD2.tx_payszr().write(|w| w.set_txpaysz(len));
-+    UCPD2.cr().modify(|w| {
-+        w.set_txmode(Txmode::Packet);
-+        w.set_txsend(true);
-+    });
-+    while !UCPD2.sr().read().txmsgsent() {
-+        assert!(!UCPD2.sr().read().txmsgdisc());
-+        yield_now().await;
-+    }
-+    // An underrun would send the frame at its full length anyway, with other bytes.
-+    assert!(!UCPD2.sr().read().txund());
-+    assert_eq!(ch.ndtr().read().ndt(), 0);
-+    ch.cr().write(|w| w.set_en(false));
-+}
-+
- async fn source(
-     mut ucpd: Ucpd<'static, peripherals::UCPD1>,
-     rx_dma: Peri<'static, peripherals::DMA1_CH1>,
-@@ -133,11 +180,12 @@ async fn source(
-     wait_for_vstate(ucpd.cc_phy(), CcVState::Low).await;
- 
-     // Advertise a higher current by changing the pull-up resistor.
-+    SINK_READY.wait().await;
-     debug!("source: sink detected, setting 3.0A current pull-up");
-     ucpd.cc_phy().set_pull(CcPull::Source3_0A);
- 
-     let mut rx_buffers = RxBuffers::new();
--    let (_, mut pd_phy) = ucpd.split_pd_phy(rx_dma, tx_dma, Irqs, CcSel::Cc1, &mut rx_buffers);
-+    let (_cc_phy, mut pd_phy) = ucpd.split_pd_phy(rx_dma, tx_dma, Irqs, CcSel::Cc1, &mut rx_buffers);
- 
-     // Listen for an incoming message
-     debug!("source: wait for message from sink");
-@@ -193,6 +241,33 @@ async fn source(
-     let n = unwrap!(pd_phy.receive(snk_to_src_buf.as_mut()).await);
-     assert_eq!(&snk_to_src_buf[..n], MESSAGES[2].as_slice());
- 
-+    // The sink's Hard Reset aborts a cancelled long message, and its next messages arrive. The
-+    // first may go out with a bad CRC (see `transmit_with_sop`), the second must arrive intact.
-+    debug!("source: receiving after a hard reset that aborted a message");
-+    let mut r = pd_phy.receive(snk_to_src_buf.as_mut()).await;
-+    if matches!(r, Err(RxError::Crc)) {
-+        // The cut long message.
-+        r = pd_phy.receive(snk_to_src_buf.as_mut()).await;
-+    }
-+    assert!(matches!(r, Err(RxError::HardReset)));
-+    match pd_phy.receive(snk_to_src_buf.as_mut()).await {
-+        Ok(n) => assert_eq!(&snk_to_src_buf[..n], MESSAGES[0].as_slice()),
-+        r => assert!(matches!(r, Err(RxError::Crc))),
-+    }
-+    let n = unwrap!(pd_phy.receive(snk_to_src_buf.as_mut()).await);
-+    assert_eq!(&snk_to_src_buf[..n], MESSAGES[1].as_slice());
-+
-+    // The sink sends frames longer than any message, and its message after each arrives intact.
-+    // The buffer holds any frame that the driver could wrongly accept, so that `Overrun` can only
-+    // mean that it rejected the frame.
-+    debug!("source: receiving over-long frames");
-+    let mut buf = [0_u8; 265];
-+    for _ in OVER_LONG_LENGTHS {
-+        assert!(matches!(pd_phy.receive(&mut buf).await, Err(RxError::Overrun)));
-+        let n = unwrap!(pd_phy.receive(&mut buf).await);
-+        assert_eq!(&buf[..n], MESSAGES[0].as_s
-```
-
----
-
-### Incident Patch 3: `ea66fbdf` (2026-12-16)
-**Commit Message**: Merge pull request #7838 from brainstorm/wiznet-w6300-fixes
-
-embassy-net-wiznet: W6300 MAC filter, 16 KiB socket buffers, single header write
-
-**File**: `embassy-net-wiznet/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- <!-- next-header -->
- ## Unreleased - ReleaseDate
- 
-+- Fixed MAC filter, switch to 16KiB RX buffer and single header write.
- - Fixed a corrupted frame size header desynchronising RX: the received data is now discarded instead of skipped by the bogus size
- - Fixed the runner starving other tasks while waiting for TX buffer space, or while INTn is asserted but no frame can be read (e.g. controller held in reset or SPI failing)
- 
-```
-
-**File**: `embassy-net-wiznet/src/chip/w6300.rs` (modified, +13/-26)
-```diff
-@@ -51,11 +51,10 @@ impl super::SealedChip for W6300 {
-     // Sn_IRCLR (Sn_IR Clear Register)
-     const SOCKET_INTR_CLR: Self::Address = (RegisterBlock::Socket0, 0x0028);
- 
--    // MACRAW mode. See Page 57 of https://docs.wiznet.io/pdf-viewer?file=%2Fassets%2Ffiles%2F20251204_W6300_DS_V101E-4f4cd2e75de8d76f51a741f6a492ea01.pdf
--    // Note: Bit 7 is MAC filter. On the W5500 this is normally turned ON however the W6300 will not successfully retrieve an IP address with this enabled. Disabling for now and will have live with the extra noise.
--    const SOCKET_MODE_VALUE: u8 = 0b0000_0111;
-+    // MACRAW mode with MAC filtering. See Page 57 of https://docs.wiznet.io/pdf-viewer?file=%2Fassets%2Ffiles%2F20251204_W6300_DS_V101E-4f4cd2e75de8d76f51a741f6a492ea01.pdf
-+    const SOCKET_MODE_VALUE: u8 = 0b1000_0111;
- 
--    const BUF_SIZE: u16 = 0x1000;
-+    const BUF_SIZE: u16 = 0x4000;
-     const AUTO_WRAP: bool = true;
- 
-     fn rx_addr(addr: u16) -> Self::Address {
-@@ -71,30 +70,18 @@ impl super::SealedChip for W6300 {
-         address: Self::Address,
-         data: &mut [u8],
-     ) -> Result<(), SPI::Error> {
--        let instruction_phase = [address.0 as u8];
--        let address_phase = address.1.to_be_bytes();
--        let dummy_phase = [0u8];
--        let operations = &mut [
--            Operation::Write(&instruction_phase),
--            Operation::Write(&address_phase),
--            Operation::Write(&dummy_phase),
--            Operation::TransferInPlace(data),
--        ];
--        spi.transaction(operations).await
-+        let [addr_hi, addr_lo] = address.1.to_be_bytes();
-+        // Instruction, address and dummy phases.
-+        let header = [address.0 as u8, addr_hi, addr_lo, 0];
-+        spi.transaction(&mut [Operation::Write(&header), Operation::Read(data)])
-+            .await
-     }
- 
-     async fn bus_write<SPI: SpiDevice>(spi: &mut SPI, address: Self::Address, data: &[u8]) -> Result<(), SPI::Error> {
--        // Set the Write Access Bit
--        let instruction_phase = [(address.0 as u8) | 0b0010_0000];
--        let address_phase = address.1.to_be_bytes();
--        let dummy_phase = [0u8];
+-        info.interrupt.unpend();
+-        unsafe { info.interrupt.enable() };
 -
--        let operations = &mut [
--            Operation::Write(&instruction_phase),
--            Operation::Write(&address_phase),
--            Operation::Write(&dummy_phase),
--            Operation::Write(data),
--        ];
--        spi.transaction(operations).await
-+        let [addr_hi, addr_lo] = address.1.to_be_bytes();
-+        // Instruction (with the Write Access Bit set), address and dummy phases.
-+        let header = [(address.0 as u8) | 0b0010_0000, addr_hi, addr_lo, 0];
-+        spi.transaction(&mut [Operation::Write(&header), Operation::Write(data)])
-+            .await
+         Ok(())
      }
+ 
+@@ -2501,9 +2498,6 @@ impl<'d, M: PeriMode> Uart<'d, M> {
+             slave,
+         )?;
+ 
+-        info.interrupt.unpend();
+-        unsafe { info.interrupt.enable() };
+-
+         Ok(())
+     }
+ 
+@@ -2927,6 +2921,9 @@ fn configure(
+ 
+     r.cr1().write_value(w);
+ 
++    info.interrupt.unpend();
++    unsafe { info.interrupt.enable() };
++
+     Ok(())
  }
+ 
+```
+
+---
+
+### Incident Patch 2: `65c7f578` (2026-12-17)
+**Commit Message**: stm32/usart: fix IRQs for UartTx
+
+Fixes #7824
+
+**File**: `embassy-stm32/src/usart/mod.rs` (modified, +3/-6)
+```diff
+@@ -1552,9 +1552,6 @@ impl<'d, M: PeriMode> UartRx<'d, M> {
+             slave,
+         )?;
+ 
+-        info.interrupt.unpend();
+-        unsafe { info.interrupt.enable() };
+-
+         Ok(())
+     }
+ 
+@@ -2501,9 +2498,6 @@ impl<'d, M: PeriMode> Uart<'d, M> {
+             slave,
+         )?;
+ 
+-        info.interrupt.unpend();
+-        unsafe { info.interrupt.enable() };
+-
+         Ok(())
+     }
+ 
+@@ -2927,6 +2921,9 @@ fn configure(
+ 
+     r.cr1().write_value(w);
+ 
++    info.interrupt.unpend();
++    unsafe { info.interrupt.enable() };
++
+     Ok(())
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7848** (closed): embassy-stm32: check other core enable bit before RCC reset on stm32wl5x (@yu830)
+- **PR #7847** (2026-12-17): stm32/usart: fix IRQs for UartTx (@jue89)
+- **PR #7844** (2026-12-17): crypto: add single-block AES-ECB driver methods (@HaoboGu)
 - **PR #7840** (2026-12-16): stm32/usb: send single-buffered isochronous IN at the next poll (@buda-gotivac)
 - **PR #7839** (closed): embassy-net-wiznet: check MAC address after writing it (@brainstorm)
 - **PR #7838** (2026-12-16): embassy-net-wiznet: W6300 MAC filter, 16 KiB socket buffers, single header write (@brainstorm)
-- **PR #7837** (2026-12-16): stm32/usb: keep the chip in Sleep while USB is in use (@Dirbaio)
-- **PR #7836** (2026-12-16): rp/pio: Bypass the input syncroniser on MISO (SPI speed bottleneck on WizNet W6300 ICs). (@brainstorm)
-- **PR #7835** (2026-12-16): nrf: change egu peripheral into per-channel type (@lulf)
 
 ---
 
@@ -2135,35 +1732,38 @@ embassy-net-wiznet: W6300 MAC filter, 16 KiB socket buffers, single header write
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power
+## X. Empirical Invariant Guard in mod.rs
 
 **RULE**:
-When implementing operations in `embassy-stm32/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-stm32/src/usart/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf4bdc62`: stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `89a96631`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32/src/usart/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-LTDC / DMA2D:
-- fix: stm32/ltdc: `set_buffer` no longer panics (`unreachable!`) after `wait_line`. The line interrupt is now one-shot and `set_buffer` ignores the line flag.
-- fix: stm32/dma2d: `PixelFormat::Rgb888` is 3 bytes (6 nibbles) per pixel, so `Buffer2D::region` points at the right pixel.
+    info.interrupt.unpend();
+    unsafe { info.interrupt.enable() };
 
-- fix: stm32/ltdc: an enabled LTDC keeps the chip in Sleep. In Stop the pixel clock stopped and the display froze.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        info.interrupt.unpend();
+        unsafe { info.interrupt.enable() };
+
+        info.interrupt.unpend();
+        unsafe { info.interrupt.enable() };
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf4bdc62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `89a96631` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -20057,3 +20057,8 @@
 | `CYCLE-20261218-C8OB` | `2026-12-18T15:31:55.499Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14804` | Yes (`ccd149ed...`) |
 | `CYCLE-20261218-CCAH` | `2026-12-18T15:32:00.185Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14805` | Yes (`527bf011...`) |
 | `CYCLE-20261218-CIQP` | `2026-12-18T15:32:08.545Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14806` | Yes (`6c3bed49...`) |
+| `CYCLE-20261218-T27G` | `2026-12-18T15:45:00.268Z` | `weightspacelabs/theta-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md` | Yes (`3c5b3f7a...`) |
+| `CYCLE-20261218-T4HK` | `2026-12-18T15:45:03.224Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`f3aaa346...`) |
+| `CYCLE-20261218-TC2D` | `2026-12-18T15:45:13.045Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | Yes (`678dcf1b...`) |
+| `CYCLE-20261218-TEVS` | `2026-12-18T15:45:16.696Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14807` | Yes (`028095c5...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T15:45:51.481Z` | `gravitl-netmaker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-79D6066F` [Domain D] | Yes (`95aa61d9...`) |
