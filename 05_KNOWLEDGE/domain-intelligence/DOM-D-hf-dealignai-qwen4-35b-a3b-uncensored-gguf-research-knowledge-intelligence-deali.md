@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
   "source_version": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T12:43:22.230Z",
+  "timestamp": "2026-12-18T12:26:21.307Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF) (Revision: `hf-dealign`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T12:43:22.230Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T12:26:21.307Z`  
 > **Learning ID**: `learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:43:21.092Z  
+> **Harvest Timestamp**: 2026-12-18T12:26:19.974Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 167622 downloads | 198 likes
+- **Stars / Engagement**: 2414235 downloads | 622 likes
 
 ---
 

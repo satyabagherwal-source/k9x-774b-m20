@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-5UUA",
-    "timestamp": "2026-12-16T17:43:35.266Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "a074640c56e504f9dd928af51a6b87131b2f403335f5548c83460766f4154e6d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-SDYU",
-    "timestamp": "2026-12-16T18:01:06.486Z",
-    "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-    "learningId": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
-    "contentHash": "671b1ea3d7fd977a5d065d72da188dcec873f7ce4cfe3d8f8d1ccae31b1f5fc8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-SFY0",
     "timestamp": "2026-12-16T18:01:09.048Z",
     "repository": "LiconStudio/Minimax-H3-VBVR",
@@ -7490,6 +7460,36 @@
     "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
     "contentHash": "cb63f908bfec0b47df032a41934faebd5303f77a726bee4225bd1c24061a30d4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-PL6X",
+    "timestamp": "2026-12-18T12:26:20.937Z",
+    "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
+    "contentHash": "1532ac9e51606e192b069a08145666e3ecdb655ae1ac4ab162c2820a57938677",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-PVLB",
+    "timestamp": "2026-12-18T12:26:34.415Z",
+    "repository": "pinecone-io/examples",
+    "learningId": "learn-github-pinecone-io-examples",
+    "contentHash": "576e0727a4aeac074b4444f2c2d2520e551901532f0d5252b98ace128b6e4058",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

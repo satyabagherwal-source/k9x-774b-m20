@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T12:11:46.459Z",
-  "total_cycles_completed": 18835,
-  "total_learnings_persisted": 18835,
+  "last_updated": "2026-12-18T12:26:34.521Z",
+  "total_cycles_completed": 18837,
+  "total_learnings_persisted": 18837,
   "total_rules_promoted": 16004,
   "history": [
-    {
-      "timestamp": "2026-12-17T19:30:18.050Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T19:45:55.264Z",
-      "repository": "Lakonik/pi-H3",
-      "learningId": "learn-huggingface-lakonik-pi-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T19:46:01.776Z",
       "repository": "pointfreeco/swift-composable-architecture",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T12:11:46.459Z",
       "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
       "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T12:26:20.952Z",
+      "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+      "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T12:26:34.521Z",
+      "repository": "pinecone-io/examples",
+      "learningId": "learn-github-pinecone-io-examples",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T12:11:57.768Z",
-    "lastVerified": "2026-12-18T12:11:57.768Z",
+    "lastChecked": "2026-12-18T12:26:38.281Z",
+    "lastVerified": "2026-12-18T12:26:38.281Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T11:04:48.711Z",
+    "lastChecked": "2026-12-18T12:26:32.431Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T11:04:48.711Z"
+    "lastVerified": "2026-12-18T12:26:32.431Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2252,8 +2252,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-18T04:53:57.761Z",
-    "lastVerified": "2026-12-18T04:53:57.761Z",
+    "lastChecked": "2026-12-18T12:26:27.419Z",
+    "lastVerified": "2026-12-18T12:26:27.419Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2900,11 +2900,21 @@
     "lastVerified": "2026-12-18T00:50:19.321Z"
   },
   "pinecone-io-examples": {
-    "name": "examples",
+    "name": "pinecone-io/examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-17T05:26:43.725Z",
-    "revisionIdentifier": "db002421",
-    "lastVerified": "2026-12-17T05:26:43.725Z"
+    "sourceType": "github",
+    "technology": "Jupyter Notebook",
+    "lastChecked": "2026-12-18T12:26:33.528Z",
+    "lastVerified": "2026-12-18T12:26:33.528Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pinecone-io-examples",
+    "contentHash": "576e0727a4aeac074b4444f2c2d2520e551901532f0d5252b98ace128b6e4058",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clementtsang-bottom": {
     "name": "ClementTsang/bottom",
@@ -3987,12 +3997,12 @@
     "lastVerified": "2026-12-17T10:27:54.860Z"
   },
   "wasm-bindgen-wasm-pack": {
-    "name": "wasm-bindgen/wasm-pack",
+    "name": "wasm-pack",
     "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T22:03:37.403Z",
-    "lastVerified": "2026-12-16T22:03:37.403Z",
+    "lastChecked": "2026-12-18T12:26:17.434Z",
+    "lastVerified": "2026-12-18T12:26:17.434Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wasm-bindgen-wasm-pack",
@@ -4001,7 +4011,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2071114c"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
     "name": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -5610,8 +5621,8 @@
     "officialUrl": "https://github.com/goss-org/goss",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T07:49:36.837Z",
-    "lastVerified": "2026-12-17T07:49:36.837Z",
+    "lastChecked": "2026-12-18T12:26:24.912Z",
+    "lastVerified": "2026-12-18T12:26:24.912Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goss-org-goss",
@@ -10026,9 +10037,9 @@
   "android-kotlin-multiplatform-samples": {
     "name": "kotlin-multiplatform-samples",
     "officialUrl": "https://github.com/android/kotlin-multiplatform-samples",
-    "lastChecked": "2026-12-15T03:36:17.595Z",
+    "lastChecked": "2026-12-18T12:26:22.583Z",
     "revisionIdentifier": "6c1890ea",
-    "lastVerified": "2026-12-15T03:36:17.595Z"
+    "lastVerified": "2026-12-18T12:26:22.583Z"
   },
   "crawlcove-crawlcove-robots-txt-tester": {
     "name": "crawlcove-robots-txt-tester",
@@ -16368,6 +16379,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
     "contentHash": "cb63f908bfec0b47df032a41934faebd5303f77a726bee4225bd1c24061a30d4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-dealignai-qwen4-35b-a3b-uncensored-gguf": {
+    "name": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "officialUrl": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T12:26:19.974Z",
+    "lastVerified": "2026-12-18T12:26:19.974Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
+    "contentHash": "1532ac9e51606e192b069a08145666e3ecdb655ae1ac4ab162c2820a57938677",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

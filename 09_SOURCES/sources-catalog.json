@@ -2583,10 +2583,10 @@
     "repository": "pinecone-io/examples",
     "platform": "github",
     "sourceUrl": "https://github.com/pinecone-io/examples",
-    "sourceVersion": "db002421",
+    "sourceVersion": "4c993412",
     "license": "MIT",
-    "contentHash": "b343628b520189526e8e0fd34827af945379732376745136d6946cfbe56e015d",
-    "lastHarvestedAt": "2026-10-18T21:45:56.799Z",
+    "contentHash": "576e0727a4aeac074b4444f2c2d2520e551901532f0d5252b98ace128b6e4058",
+    "lastHarvestedAt": "2026-12-18T12:26:34.421Z",
     "learningId": "learn-github-pinecone-io-examples"
   },
   "davidhdev-react-bits": {
@@ -14355,8 +14355,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
     "sourceVersion": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "c223c1fee196e8f3e6a5486c04bcc44b27e7d8b79e94a561e7d8a47f436e512f",
-    "lastHarvestedAt": "2026-12-07T12:43:21.935Z",
+    "contentHash": "1532ac9e51606e192b069a08145666e3ecdb655ae1ac4ab162c2820a57938677",
+    "lastHarvestedAt": "2026-12-18T12:26:20.944Z",
     "learningId": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf"
   },
   "apache-eventmesh": {

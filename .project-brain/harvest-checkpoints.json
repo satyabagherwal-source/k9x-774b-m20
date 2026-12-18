@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T12:11:46.473Z",
+  "last_updated": "2026-12-18T12:26:34.525Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4011,14 +4011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pinecone-io-examples",
-      "content_hash": "b343628b520189526e8e0fd34827af945379732376745136d6946cfbe56e015d",
-      "verified_at": "2026-10-18T21:45:56.802Z",
+      "content_hash": "576e0727a4aeac074b4444f2c2d2520e551901532f0d5252b98ace128b6e4058",
+      "verified_at": "2026-12-18T12:26:34.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-18T21:45:56.802Z"
+      "last_updated": "2026-12-18T12:26:34.524Z"
     },
     "DavidHDev/react-bits": {
       "repository": "DavidHDev/react-bits",
@@ -21726,14 +21726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf",
-      "content_hash": "c223c1fee196e8f3e6a5486c04bcc44b27e7d8b79e94a561e7d8a47f436e512f",
-      "verified_at": "2026-12-07T12:43:21.944Z",
+      "content_hash": "1532ac9e51606e192b069a08145666e3ecdb655ae1ac4ab162c2820a57938677",
+      "verified_at": "2026-12-18T12:26:20.962Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:43:21.944Z"
+      "last_updated": "2026-12-18T12:26:20.962Z"
     },
     "apache/eventmesh": {
       "repository": "apache/eventmesh",

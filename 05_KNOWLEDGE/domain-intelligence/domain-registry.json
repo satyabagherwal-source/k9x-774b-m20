@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T12:12:02.529Z",
-  "total_records": 4380,
+  "last_updated": "2026-12-18T12:26:43.023Z",
+  "total_records": 4382,
   "domains": {
     "A": {
       "total": 49,
@@ -3900,7 +3900,7 @@
       ]
     },
     "J": {
-      "total": 92,
+      "total": 94,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3993,7 +3993,9 @@
         "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-learnings-core-invariants",
         "DOM-J-9B235A89",
         "DOM-J-E6D96751",
-        "DOM-J-9E511092"
+        "DOM-J-9E511092",
+        "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-learnings-core-invariants"
       ]
     },
     "K": {
@@ -13771,8 +13773,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "cea3a52ae7718d6f511cd03e2b97c972cfa623029366684d62a566e4bf053da6",
-      "created_at": "2026-12-18T12:12:02.529Z"
+      "content_hash": "0e490d2636e89d627ea32e56193fd7bb70ddf89f8272a4c24918165cda319995",
+      "created_at": "2026-12-18T12:26:43.023Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -62854,8 +62856,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-research-knowledge-intelligence-deali.md",
       "repository": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
-      "content_hash": "de64783cbd64520bd8a4db12d2363b1dfb66e826f6fae967b2252f3a2d952a83",
-      "created_at": "2026-12-07T12:43:22.231Z"
+      "content_hash": "98c7b53c531c2db9b7ced1a66bc85848dc1bd6a22ac57962a12dceae350e0c04",
+      "created_at": "2026-12-18T12:26:21.308Z"
     },
     "DOM-D-762A77CD": {
       "record_id": "DOM-D-762A77CD",
@@ -62905,8 +62907,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings",
-      "content_hash": "e0ef7c7a8abf3afec611c7175d65a33c6782e1a634dd53d9a18526498f6b0aa2",
-      "created_at": "2026-12-07T12:44:10.837Z"
+      "content_hash": "8bf66343cf13ec2fdbd7a13f6173b15e8f7c8e807f768174b7c10952ac95efe7",
+      "created_at": "2026-12-18T12:26:38.925Z"
     },
     "DOM-K-ABBCA2E5": {
       "record_id": "DOM-K-ABBCA2E5",
@@ -78334,6 +78336,24 @@
       "repository": "crate-crate-learnings",
       "content_hash": "c7b83462f142ff567981721529dfd1e99e4bcbf071580f63606cb806799681e9",
       "created_at": "2026-12-18T11:09:37.117Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: pinecone-io/examples Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-pinecone-io-examples-search-distribution-intelligence-pinecone-io-examples-core-.md",
+      "repository": "pinecone-io/examples",
+      "content_hash": "32bad9172f3669074bab47c6ece658422bc7946483936f0d2c2db4a3f617e0f7",
+      "created_at": "2026-12-18T12:26:35.206Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-learnings-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-learnings-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: pinecone-io-examples-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-pinecone-io-examples-learnings-search-distribution-intelligence-pinecone-io-exam.md",
+      "repository": "pinecone-io-examples-learnings",
+      "content_hash": "56c47325890d585ce0021f22069158cc62e906d5268b7c085172ab6e1b8c0e77",
+      "created_at": "2026-12-18T12:26:41.467Z"
     }
   }
 }

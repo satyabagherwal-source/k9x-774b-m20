@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T11:50:30.584Z",
+  "updated_at": "2026-12-18T12:26:40.722Z",
   "stats": {
-    "total_discovered": 20036,
-    "approved_pending_harvest": 19057,
+    "total_discovered": 20045,
+    "approved_pending_harvest": 19066,
     "harvested_count": 0,
     "rejected_count": 979,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19025,
-      "OFFICIAL_DOCUMENTATION": 584,
+      "COMMUNITY_AND_EXPERT": 19033,
+      "OFFICIAL_DOCUMENTATION": 585,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
       "SECURITY_ADVISORIES": 154,
@@ -433969,6 +433969,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
         "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-978BBA6F6389": {
+      "id": "SRC-978BBA6F6389",
+      "url": "https://github.com/pinecone-io/examples",
+      "title": "https://github.com/pinecone-io/examples",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T12:26:39.348Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
+      }
+    },
+    "SRC-2684DB4839E3": {
+      "id": "SRC-2684DB4839E3",
+      "url": "https://app.pinecone.io/",
+      "title": "https://app.pinecone.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T12:26:39.503Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
+      }
+    },
+    "SRC-B56B0379D6FE": {
+      "id": "SRC-B56B0379D6FE",
+      "url": "https://www.pinecone.io/learn/product-search",
+      "title": "https://www.pinecone.io/learn/product-search",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T12:26:39.674Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
+      }
+    },
+    "SRC-BBF18C20DD68": {
+      "id": "SRC-BBF18C20DD68",
+      "url": "https://www.pinecone.io/learn/series/image-search/zero-shot-object-detection-clip",
+      "title": "https://www.pinecone.io/learn/series/image-search/zero-shot-object-detection-clip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T12:26:39.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
+      }
+    },
+    "SRC-72F475FA64EA": {
+      "id": "SRC-72F475FA64EA",
+      "url": "https://colab.research.google.com/drive/1Js1aame9wOYSkiOz0Fi14aemLSeycR1R?usp=sharing",
+      "title": "https://colab.research.google.com/drive/1Js1aame9wOYSkiOz0Fi14aemLSeycR1R?usp=sharing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T12:26:40.014Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
+      }
+    },
+    "SRC-47D109981344": {
+      "id": "SRC-47D109981344",
+      "url": "https://github.com/pinecone-io/examples/blob/master/learn/generation/langchain/handbook/05-langchain-retrieval-augmentation.ipynb",
+      "title": "https://github.com/pinecone-io/examples/blob/master/learn/generation/langchain/handbook/05-langchain-retrieval-augmentation.ipynb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T12:26:40.211Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
+      }
+    },
+    "SRC-DBDEE83A7A76": {
+      "id": "SRC-DBDEE83A7A76",
+      "url": "https://github.com/pinecone-io/marketing-site/pull/1122",
+      "title": "https://github.com/pinecone-io/marketing-site/pull/1122",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T12:26:40.374Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
+      }
+    },
+    "SRC-55AFD6F41369": {
+      "id": "SRC-55AFD6F41369",
+      "url": "https://github.com/amazon-science/esci-data",
+      "title": "https://github.com/amazon-science/esci-data",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T12:26:40.540Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
+      }
+    },
+    "SRC-A1706E095458": {
+      "id": "SRC-A1706E095458",
+      "url": "https://docs.pinecone.io/reference/api/database-limits/rate-limits",
+      "title": "https://docs.pinecone.io/reference/api/database-limits/rate-limits",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T12:26:40.722Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
       }
     }
   }
