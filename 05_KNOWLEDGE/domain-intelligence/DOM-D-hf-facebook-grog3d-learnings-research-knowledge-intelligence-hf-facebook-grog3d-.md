@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T23:04:45.208Z",
+  "timestamp": "2026-12-18T18:37:56.197Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-facebook-grog3d-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-facebook-grog3d-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T23:04:45.208Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T18:37:56.197Z`  
 > **Learning ID**: `LEARN-EVO-hf-facebook-grog3d-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-facebook-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T23:04:06.443Z  
+> **Timestamp**: 2026-12-18T18:37:34.389Z  
 > **Learning ID**: `learn-huggingface-facebook-grog3d`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/facebook/grog3d](https://huggingface.co/facebook/grog3d))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T23:04:06.274Z  
+> **Harvest Timestamp**: 2026-12-18T18:37:34.246Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-3d
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 475 downloads | 240 likes
+- **Stars / Engagement**: 1041 downloads | 483 likes
 
 ---
 

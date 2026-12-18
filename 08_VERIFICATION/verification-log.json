@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-ZFUV",
-    "timestamp": "2026-12-16T21:50:32.455Z",
-    "repository": "kgateway-dev/kgateway",
-    "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "97386bf560e96e0f41315c2312fbbaaf0245d9d90465dd76d70564d42c000ff3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-ZJC0",
-    "timestamp": "2026-12-16T21:50:36.960Z",
-    "repository": "meilisearch/meilisearch",
-    "learningId": "learn-github-meilisearch-meilisearch",
-    "contentHash": "fb04b1a8be43dfcce92a7b2ed122f879d04c90f3f1de55727712b20fa993f5f0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-G8DZ",
-    "timestamp": "2026-12-16T22:03:35.927Z",
-    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-    "contentHash": "33871397b2eb09270b03ebd227a53cd7fcbfff872311949f73a37f5da0f56794",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-GA8Z",
     "timestamp": "2026-12-16T22:03:38.339Z",
     "repository": "wasm-bindgen/wasm-pack",
@@ -7490,6 +7445,51 @@
     "repository": "pixeltable/pixeltable",
     "learningId": "learn-github-pixeltable-pixeltable",
     "contentHash": "0c8d15cd85dfab257c128e975854c26c7bf1d324546bbde2db4c1df282f31935",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-Z0D1",
+    "timestamp": "2026-12-18T18:37:35.509Z",
+    "repository": "facebook/grog3d",
+    "learningId": "learn-huggingface-facebook-grog3d",
+    "contentHash": "23f43af5f85bc668e6a7c7f0eacdba77df8046869987d61b93e8101b96507c54",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-Z6YY",
+    "timestamp": "2026-12-18T18:37:44.074Z",
+    "repository": "opentofu/opentofu",
+    "learningId": "learn-github-opentofu-opentofu",
+    "contentHash": "6d05905d25ccfc6a266395cc3f6ee8be0b64ab775074e62d104d717d01f09862",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-ZCHQ",
+    "timestamp": "2026-12-18T18:37:51.230Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "15dc2bcb72b6071ae42c39897cdf9f5ba421a888427a85c250af54369d2aded6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

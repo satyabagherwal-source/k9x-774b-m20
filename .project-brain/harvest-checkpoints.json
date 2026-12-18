@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T18:19:45.421Z",
+  "last_updated": "2026-12-18T18:37:51.250Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "437f47a43daa31dcb1814c7cf8f13305a69aaa3c9ae51317d2c6bfbe6234d73f",
-      "verified_at": "2026-12-17T11:04:06.651Z",
+      "content_hash": "15dc2bcb72b6071ae42c39897cdf9f5ba421a888427a85c250af54369d2aded6",
+      "verified_at": "2026-12-18T18:37:51.249Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T11:04:06.651Z"
+      "last_updated": "2026-12-18T18:37:51.249Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "a87d5eb3326176d69bbc7e2bd382cb93dc2b2b1ca3014121faef38b4709053d7",
-      "verified_at": "2026-12-17T14:33:23.069Z",
+      "content_hash": "6d05905d25ccfc6a266395cc3f6ee8be0b64ab775074e62d104d717d01f09862",
+      "verified_at": "2026-12-18T18:37:44.277Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T14:33:23.069Z"
+      "last_updated": "2026-12-18T18:37:44.277Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -22401,14 +22401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-grog3d",
-      "content_hash": "4db6936d40fe26142a846294d8716d199b9644aad15a004ed7ee3a353daf1945",
-      "verified_at": "2026-12-12T23:04:07.153Z",
+      "content_hash": "23f43af5f85bc668e6a7c7f0eacdba77df8046869987d61b93e8101b96507c54",
+      "verified_at": "2026-12-18T18:37:35.539Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T23:04:07.153Z"
+      "last_updated": "2026-12-18T18:37:35.539Z"
     },
     "BILGEM-AI/Bilge-9B-base": {
       "repository": "BILGEM-AI/Bilge-9B-base",

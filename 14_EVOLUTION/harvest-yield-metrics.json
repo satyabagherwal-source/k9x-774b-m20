@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:19:45.418Z",
-  "total_cycles_completed": 18888,
-  "total_learnings_persisted": 18888,
-  "total_rules_promoted": 16040,
+  "last_updated": "2026-12-18T18:37:51.245Z",
+  "total_cycles_completed": 18891,
+  "total_learnings_persisted": 18891,
+  "total_rules_promoted": 16041,
   "history": [
-    {
-      "timestamp": "2026-12-17T22:57:29.269Z",
-      "repository": "lapce/lapce",
-      "learningId": "learn-github-lapce-lapce",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T22:57:32.995Z",
-      "repository": "ParthJadhav/app-store-screenshots",
-      "learningId": "learn-github-parthjadhav-app-store-screenshots",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T22:57:41.235Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T22:58:51.750Z",
       "repository": "inclusionAI/LingSante-3.1-air-VL",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T18:19:45.418Z",
       "repository": "pixeltable/pixeltable",
       "learningId": "learn-github-pixeltable-pixeltable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:37:35.526Z",
+      "repository": "facebook/grog3d",
+      "learningId": "learn-huggingface-facebook-grog3d",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:37:44.270Z",
+      "repository": "opentofu/opentofu",
+      "learningId": "learn-github-opentofu-opentofu",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:37:51.245Z",
+      "repository": "risingwavelabs/risingwave",
+      "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

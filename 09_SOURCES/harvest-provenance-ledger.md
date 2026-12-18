@@ -20123,3 +20123,6 @@ Every entry in this ledger must capture:
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `42786cc8` | Multi-dimensional audit evidence | 2026-12-18T18:19:33.243Z |
 | `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `6d41dfc9` | Multi-dimensional audit evidence | 2026-12-18T18:19:42.918Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `4363d67d` | Multi-dimensional audit evidence | 2026-12-18T18:19:45.412Z |
+| `learn-huggingface-facebook-grog3d` | `https://huggingface.co/facebook/grog3d` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-18T18:37:35.517Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `1e91994b` | Multi-dimensional audit evidence | 2026-12-18T18:37:44.081Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `79e29154` | Multi-dimensional audit evidence | 2026-12-18T18:37:51.237Z |

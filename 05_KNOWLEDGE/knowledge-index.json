@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T18:19:56.356Z",
+  "last_updated": "2026-12-18T18:38:01.937Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37898,
+  "total_items": 37903,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216963,8 +216963,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "c621f44b",
-      "content_hash": "a87d5eb3326176d69bbc7e2bd382cb93dc2b2b1ca3014121faef38b4709053d7",
+      "source_version": "1e91994b",
+      "content_hash": "6d05905d25ccfc6a266395cc3f6ee8be0b64ab775074e62d104d717d01f09862",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -217089,7 +217089,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T14:33:22.733Z",
+      "verified_at": "2026-12-18T18:37:43.495Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217131,10 +217131,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "c621f44b",
-      "content_hash": "976ed641728714d316b3c85bde512ab8431998ac20e3a45bbcf941bdede1a6fc",
+      "source_version": "1e91994b",
+      "content_hash": "414fbe5887fa4e78c35867e0f5c15647b09e333dcd066f509333f30fee6399e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T14:33:23.702Z"
+      "persisted_at": "2026-12-18T18:37:45.251Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -217143,10 +217143,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "c621f44b",
-      "content_hash": "65189b167339bf344495a0b19f1caac8fdd4f22ccec8e56f2afe2066a91ae4c4",
+      "source_version": "1e91994b",
+      "content_hash": "498dbc12e4030a5a61f6aafddd28009314ee992e2a15a518c8db4bc0cf5dfcd6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T14:33:24.023Z"
+      "persisted_at": "2026-12-18T18:37:45.693Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -233077,8 +233077,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "42c6c5f4",
-      "content_hash": "437f47a43daa31dcb1814c7cf8f13305a69aaa3c9ae51317d2c6bfbe6234d73f",
+      "source_version": "79e29154",
+      "content_hash": "15dc2bcb72b6071ae42c39897cdf9f5ba421a888427a85c250af54369d2aded6",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -233221,6 +233221,11 @@
           "number": 14588,
           "title": "use the Kafka EOF offset for split progress",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14825,
+          "title": "compare the stored value when the JNI OnceLocks are already set",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233228,7 +233233,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T11:04:06.130Z",
+      "verified_at": "2026-12-18T18:37:50.727Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233282,10 +233287,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "42c6c5f4",
-      "content_hash": "87d8102a6f4781344f49ab812ef78814d24b11bf9e4037d371e111a97e960b60",
+      "source_version": "79e29154",
+      "content_hash": "2862aaa95d42f536e54c286c25721693ba36676b9f6119ffd603e5c82e278bbf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:04:07.781Z"
+      "persisted_at": "2026-12-18T18:37:52.648Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -233343,9 +233348,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs-risingwave-learnings",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f2277bb11be36071984368f235d257ade0c6fb512d0d76be1e3336abbc31196",
+      "content_hash": "bbda25e9ef8dd3bb5ad63a02d46e607a57885a9c1cbea61333736de7ca8f1bfc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:04:16.805Z"
+      "persisted_at": "2026-12-18T18:38:01.937Z"
     },
     "learn-github-zvec-ai-zvec-grep": {
       "learning_id": "learn-github-zvec-ai-zvec-grep",
@@ -296897,9 +296902,9 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "fde5a6c2b6a24f1049a53116cfae3febeaa310f8e18e54b55a9b3d27f9b1d514",
+      "content_hash": "6fd1250ba97ea678b286f0829ce945d0ba326083c81a5034387c66dc3e972509",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:36:17.596Z"
+      "persisted_at": "2026-12-18T18:37:59.119Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings",
@@ -296909,9 +296914,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for opentofu-opentofu-learnings",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "91a44560eb378a160b05745d8475ce3f8463314fda0674f5f788c18e07257ede",
+      "content_hash": "c90f735a7fdc7f718630ce43fcffd91ad6a2e0d0fa3ec2f8ea31e6ce8606ff3a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:36:17.854Z"
+      "persisted_at": "2026-12-18T18:37:59.573Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
@@ -322714,10 +322719,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "753962f5",
-      "content_hash": "e2dcce35aab78296c17f61569c5fbe6b7723b4ee8221ac2ba5c523b012c8ff05",
+      "source_version": "79e29154",
+      "content_hash": "c0c19da8591af36e6d66d319b8f7e81d878e218364ea0edb56b349397ba88ac4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:44:27.204Z"
+      "persisted_at": "2026-12-18T18:37:52.174Z"
     },
     "rule-9478": {
       "learning_id": "rule-9478",
@@ -322829,9 +322834,9 @@
       "title": "Quality & Verification Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "16eb18abd1315f3c83d9a2405fd5a72392adbb1d1e964eb2aeec347e75695822",
+      "content_hash": "815b4eae28c0c71618d614abc9b6b876cae1d6599fd1a978ead6eca6bf75c057",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:45:00.498Z"
+      "persisted_at": "2026-12-18T18:38:01.477Z"
     },
     "rule-9481": {
       "learning_id": "rule-9481",
@@ -491881,7 +491886,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/grog3d",
       "source_version": "hf-facebook-grog3d",
-      "content_hash": "4db6936d40fe26142a846294d8716d199b9644aad15a004ed7ee3a353daf1945",
+      "content_hash": "23f43af5f85bc668e6a7c7f0eacdba77df8046869987d61b93e8101b96507c54",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md",
       "promoted_rules": [],
@@ -491890,7 +491895,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T23:04:06.790Z",
+      "verified_at": "2026-12-18T18:37:34.984Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -491907,9 +491912,9 @@
       "title": "Research & Knowledge Intelligence: facebook/grog3d Core Invariants",
       "repository": "facebook/grog3d",
       "source_version": "hf-facebook-grog3d",
-      "content_hash": "9ff6dcde00831724a082fb0e2e73a4ccdf6153477aedc8efa9ac4b30e5d27f08",
+      "content_hash": "722b7515f32aa7d40ffa0a92f6877f27d3fd18a7759705a3b3e6ec2479f080af",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T23:04:07.438Z"
+      "persisted_at": "2026-12-18T18:37:35.972Z"
     },
     "rule-13767": {
       "learning_id": "rule-13767",
@@ -491945,9 +491950,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-grog3d-learnings Core Invariants",
       "repository": "hf-facebook-grog3d-learnings",
       "source_version": "HEAD",
-      "content_hash": "8baf9cff97b4fdf5775e0feca88c886496b40c2ccfa1b3ca24d8596e5287c95e",
+      "content_hash": "f62ab953d981f12a6acb4e1e3b57c211d71b40a7255a90db297172e72d8853ee",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T23:04:45.343Z"
+      "persisted_at": "2026-12-18T18:37:56.406Z"
     },
     "candidate_directive-server-serve-sep-2640-skills": {
       "item_id": "candidate_directive-server-serve-sep-2640-skills",
@@ -531543,6 +531548,68 @@
       "content_hash": "bec33677aba2576308f9bbea0b3fd98207ae47a8b5f5d7f52d3d1145f7f77a51",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T18:19:50.409Z"
+    },
+    "candidate_directive-add-stackit-kms-external-key-provider-documentation": {
+      "item_id": "candidate_directive-add-stackit-kms-external-key-provider-documentation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z7HC-add-stackit-kms-external-key-provider-documentation.md",
+      "title": "add STACKIT KMS external key provider documentation",
+      "repository": "opentofu/opentofu",
+      "source_version": "1e91994b",
+      "content_hash": "d3b924ca84cc06faa1e74f1aa4e405d90d8920ad0d90e52c52f164e410f22a5f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-18T18:37:44.737Z"
+    },
+    "rule-14825": {
+      "learning_id": "rule-14825",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14825,
+      "title": "compare the stored value when the JNI OnceLocks are already set",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "79e29154",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T18:37:50.727Z"
+    },
+    "candidate_directive-compare-the-stored-value-when-the-jni-oncelocks-are-already-set": {
+      "item_id": "candidate_directive-compare-the-stored-value-when-the-jni-oncelocks-are-already-set",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZCUM-compare-the-stored-value-when-the-jni-oncelocks-are-already-set.md",
+      "title": "compare the stored value when the JNI OnceLocks are already set",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "79e29154",
+      "content_hash": "323475c4d6f0ef02fc320e5c47eb23a1f1977deff538656ad7e1ba8b2ab88c50",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T18:37:51.695Z"
+    },
+    "candidate_directive-docs-add-stackit-kms-external-key-provider-documentation": {
+      "item_id": "candidate_directive-docs-add-stackit-kms-external-key-provider-documentation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZI7V-docs-add-stackit-kms-external-key-provider-documentation.md",
+      "title": "docs: add STACKIT KMS external key provider documentation",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d09ccd76dfa36382f5b722174872bee516ac1813426b6ff76600a5e3ebb3c6b3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-18T18:37:58.652Z"
+    },
+    "candidate_directive-compute-compare-the-stored-value-when-the-jni-oncelocks-are-already-set": {
+      "item_id": "candidate_directive-compute-compare-the-stored-value-when-the-jni-oncelocks-are-already-set",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZK0G-compute-compare-the-stored-value-when-the-jni-oncelocks-are-already-set.md",
+      "title": "compute): compare the stored value when the JNI OnceLocks are already set",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "93284428744f07e6d672d399d0b4372a08492b1c10e70cd0d2bb2155c45401dc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T18:38:00.976Z"
     }
   },
   "ai-builder-brain": {

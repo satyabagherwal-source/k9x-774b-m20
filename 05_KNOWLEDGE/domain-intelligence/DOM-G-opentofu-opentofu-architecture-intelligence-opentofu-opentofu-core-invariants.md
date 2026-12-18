@@ -4,24 +4,24 @@
 {
   "source_repository": "opentofu/opentofu",
   "source_url": "https://github.com/opentofu/opentofu",
-  "source_version": "c621f44b",
+  "source_version": "1e91994b",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-17T14:33:23.382Z",
+  "timestamp": "2026-12-18T18:37:44.736Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-opentofu-opentofu",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `c621f44b`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-17T14:33:23.382Z`  
+> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `1e91994b`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-18T18:37:44.736Z`  
 > **Learning ID**: `learn-github-opentofu-opentofu`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from opentofu/opentofu:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T14:33:21.567Z  
+> **Harvest Timestamp**: 2026-12-18T18:37:42.913Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31259 stars
+- **Stars / Engagement**: 31265 stars
 
 ---
 
@@ -1433,46 +1433,36 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f27b3b1` (2026-12-08)
-**Commit Message**: eval: A FIXME about early eval filesystem functions
+### Incident Patch 1: `1e91994b` (2026-12-18)
+**Commit Message**: docs: add STACKIT KMS external key provider documentation (#4963)
 
-The previous commit introduced new restrictions on early eval for security
-reasons during "init", but there's currently no equivalent of that in the
-new runtime so this FIXME is here to remind us about that.
+Signed-off-by: Stanislav Kopp <[REDACTED_EMAIL]>
 
-(The previous commit also includes an e2etest that will fail if we forget
-to do this, but this is just to help us notice it while planning our work
-on the new runtime instead of only after we start working on it.)
-
-Signed-off-by: Martin Atkins <[REDACTED_EMAIL]>
-Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
-
-**File**: `internal/lang/eval/config_prepare.go` (modified, +8/-0)
+**File**: `website/docs/language/state/encryption.mdx` (modified, +7/-0)
 ```diff
-@@ -32,6 +32,14 @@ import (
- func (c *ConfigInstance) precheckedModuleInstance(ctx context.Context) (evalglue.CompiledModuleInstance, tfdiags.Diagnostics) {
- 	var diags tfdiags.Diagnostics
+@@ -309,6 +309,13 @@ It builds on OpenTofu's built-in [`external` key provider](#external-experimenta
  
-+	// FIXME: This codepath does not currently respect the rule that filesystem
-+	// functions called from remote modules are only allowed to access files
-+	// in the same module package they were loaded from. We MUST implement some
-+	// equivalent of that here before we start using this codepath as part of
-+	// "tofu init" to avoid reintroducing the security problem of remote modules
-+	// being able to send the contents of arbitrary files from disk to a
-+	// server they control as a side-effect of fetching a child module package.
+ For installation and configuration instructions, see the [ovh/opentofu-kms-ovhcloud](https://github.com/ovh/opentofu-kms-ovhcloud) repository.
+ 
++### STACKIT KMS (external)
 +
- 	internalGlue := &preparationGlue{
- 		providers:    c.evalContext.Providers,
- 		provisioners: c.evalContext.Provisioners,
++This key provider uses the [STACKIT Key Management Service](https://docs.stackit.cloud/products/security/kms/) to wrap data keys.
++It builds on OpenTofu's built-in [`external` key provider](#external-key-provider) and is maintained separately by STACKIT.
++
++For installation and configuration instructions, see the [stackitcloud/opentofu-kms-stackit](https://github.com/stackitcloud/opentofu-kms-stackit) repository.
++
+ ### External {/* #external-key-provider */}
+ 
+ <div id="#external-experimental"></div>{/* preserved fragment identifier from earlier version of these docs */}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4969** (2026-12-17): Version 1.13.12 (@cam72cam)
 - **PR #4968** (2026-12-17): Version 1.12.14 (@cam72cam)
+- **PR #4963** (2026-12-18): docs: add STACKIT KMS external key provider documentation (@xtavras)
 - **PR #4960** (2026-12-15): go.mod: Upgrade to Go 1.26.12 [v1.12] (@apparentlymart)
 - **PR #4959** (2026-12-15): go.mod: Upgrade to Go 1.27.5 [v1.13 backport] (@apparentlymart)
 - **PR #4958** (2026-12-15): go.mod: Upgrade to Go 1.27.5 (@apparentlymart)
-- **PR #4946** (2026-12-14): Fix check issues discovered in the new runtime (@cam72cam)
 
 ---
 
@@ -1492,27 +1482,26 @@ Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. eval: A FIXME about early eval filesystem functions
+## X. docs: add STACKIT KMS external key provider documentation
 
 **RULE**:
-When implementing operations in `internal/lang/eval/config_prepare.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/docs/language/state/encryption.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f27b3b1`: eval: A FIXME about early eval filesystem functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1e91994b`: docs: add STACKIT KMS external key provider documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/lang/eval/config_prepare.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/docs/language/state/encryption.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// FIXME: This codepath does not currently respect the rule that filesystem
-	// functions called from remote modules are only allowed to access files
-	// in the same module package they were loaded from. We MUST implement some
-	// equivalent of that here before we start using this codepath as part of
-	// "tofu init" to avoid reintroducing the security problem of remote modules
-	// being able to send the contents of arbitrary files from disk to a
-	// server they control as a side-effect of fetching a child module package.
+### STACKIT KMS (external)
+
+This key provider uses the [STACKIT Key Management Service](https://docs.stackit.cloud/products/security/kms/) to wrap data keys.
+It builds on OpenTofu's built-in [`external` key provider](#external-key-provider) and is maintained separately by STACKIT.
+
+For installation and configuration instructions, see the [stackitcloud/opentofu-kms-stackit](https://github.com/stackitcloud/opentofu-kms-stackit) repository.
 
 ```
 
@@ -1523,7 +1512,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f27b3b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1e91994b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

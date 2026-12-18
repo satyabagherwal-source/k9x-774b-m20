@@ -20090,3 +20090,6 @@
 | `CYCLE-20261218-BT9Y` | `2026-12-18T18:19:33.238Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14822` | Yes (`47c7526a...`) |
 | `CYCLE-20261218-C0QP` | `2026-12-18T18:19:42.913Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14823` | Yes (`9ad361ca...`) |
 | `CYCLE-20261218-C2O0` | `2026-12-18T18:19:45.408Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14824` | Yes (`0c8d15cd...`) |
+| `CYCLE-20261218-Z0D1` | `2026-12-18T18:37:35.509Z` | `facebook/grog3d` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md` | Yes (`23f43af5...`) |
+| `CYCLE-20261218-Z6YY` | `2026-12-18T18:37:44.074Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md` | Yes (`6d05905d...`) |
+| `CYCLE-20261218-ZCHQ` | `2026-12-18T18:37:51.230Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14825` | Yes (`15dc2bcb...`) |

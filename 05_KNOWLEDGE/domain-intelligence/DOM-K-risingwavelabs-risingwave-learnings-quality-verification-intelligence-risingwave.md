@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T23:44:58.819Z",
+  "timestamp": "2026-12-18T18:38:00.777Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-risingwavelabs-risingwave-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [risingwavelabs-risingwave-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T23:44:58.819Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T18:38:00.777Z`  
 > **Learning ID**: `LEARN-EVO-risingwavelabs-risingwave-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from risingwavelabs-risingwave-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `753962f5`  
+> **Source Version**: `79e29154`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T23:44:25.032Z  
+> **Timestamp**: 2026-12-18T18:37:49.106Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T23:44:24.894Z  
+> **Harvest Timestamp**: 2026-12-18T18:37:49.099Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9460 stars
+- **Stars / Engagement**: 9466 stars
 
 ---
 
@@ -1104,696 +1104,477 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `63431962` (2026-12-14)
-**Commit Message**: fix(test): unblock Pub/Sub test data setup by pinning pin-project-lite (#28427)
+### Incident Patch 1: `0ca2ebea` (2026-12-17)
+**Commit Message**: fix(compute): compare the stored value when the JNI OnceLocks are already set (#28511)
 
-**File**: `e2e_test/source_inline/pubsub/prepare-data.rs` (modified, +8/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/compute/src/server.rs` (modified, +10/-12)
 ```diff
-@@ -13,6 +13,14 @@ tokio = { version = "0.2", package = "madsim-tokio", features = [
-     "signal",
-     "fs",
- ] }
-+
-+# When pin-project-lite releases a new version, every older 0.2.x is yanked while
-+# the new one is still newer than `registry.global-min-publish-age`. The workspace
-+# keeps a yanked version through its Cargo.lock; this script has no lockfile, so it
-+# patches to a git source, which is subject to neither check. The rev is v0.2.16,
-+# the version in the workspace Cargo.lock; a test script need not follow newer ones.
-+[patch.crates-io]
-+pin-project-lite = { git = "https://github.com/taiki-e/pin-project-lite", rev = "cca1e8ae094ceff53e74abbfec8c9f2221ebd202" }
- ---
+@@ -217,21 +217,19 @@ pub async fn compute_node_serve(
+     };
+     // Store the state_store_url in a static OnceLock for later use in JNI crate
+     // Check the return value and if the variable is set, assert that the value is the same.
+-    if let Err(existing_url) = STATE_STORE_URL.set(state_store_url.into()) {
+-        assert!(
+-            existing_url == state_store_url,
+-            "STATE_STORE_URL already set with different value"
+-        );
+-    }
++    let stored_url = STATE_STORE_URL.get_or_init(|| state_store_url.into());
++    assert!(
++        stored_url == &state_store_url,
++        "STATE_STORE_URL already set with different value"
++    );
  
- use google_cloud_googleapis::pubsub::v1::PubsubMessage;
+     // Store the data_directory in a static OnceLock for later use in JNI crate
+     // To be extra safe, check the return value and if the variable is set, assert that the value is the same
+-    if let Err(existing_dir) = DATA_DIRECTORY.set(data_directory.to_owned()) {
+-        assert_eq!(
+-            existing_dir, data_directory,
+-            "DATA_DIRECTORY already set with different value"
+-        );
+-    }
++    let stored_dir = DATA_DIRECTORY.get_or_init(|| data_directory.to_owned());
++    assert_eq!(
++        stored_dir, data_directory,
++        "DATA_DIRECTORY already set with different value"
++    );
+     LicenseManager::get().refresh(system_params.license_key());
+     let state_store = Box::pin(StateStoreImpl::new(
+         state_store_url,
 ```
 
 ---
 
-### Incident Patch 2: `753962f5` (2026-12-14)
-**Commit Message**: test(cdc): connect the Oracle discovery timeout test to a single address (#28418)
+### Incident Patch 2: `d5b54b51` (2026-12-17)
+**Commit Message**: fix(sink): precheck Iceberg schema changes before barriers (#28327)
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `java/connector-node/risingwave-source-cdc-test/src/test/java/com/risingwave/connector/source/oracle/OracleExternalTableTest.java` (modified, +2/-0)
+**File**: `src/connector/src/sink/elasticsearch_opensearch/elasticsearch.rs` (modified, +1/-0)
 ```diff
-@@ -22,6 +22,7 @@
- import static org.junit.Assert.assertTrue;
- import static org.junit.Assert.fail;
+@@ -65,6 +65,7 @@ impl TryFrom<SinkParam> for ElasticSearchSink {
+ impl Sink for ElasticSearchSink {
+     type LogSinker = AsyncTruncateLogSinkerOf<ElasticSearchOpenSearchSinkWriter>;
  
-+import com.risingwave.connector.source.common.DbzConnectorConfig;
- import com.risingwave.connector.source.common.JniOracleExternalTable;
- import com.risingwave.proto.ConnectorServiceProto;
- import com.risingwave.proto.Data;
-@@ -122,6 +123,7 @@ public void discoveryFailsWhenOracleStopsAnswering() throws Exception {
-         var properties =
-                 ConnectorServiceProto.OracleConnectionProperties.newBuilder()
-                         .putAllProperties(oracle.sourceProperties("DISCOVER_SOURCE"))
-+                        .putProperties(DbzConnectorConfig.HOST, "127.0.0.1")
-                         .build()
-                         .toByteArray();
-         JniOracleExternalTable.discover(properties);
++    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
+     const SINK_NAME: &'static str = ES_SINK;
+ 
+     fn validate_unknown_fields(&self) -> Result<()> {
+```
+
+**File**: `src/connector/src/sink/iceberg/commit.rs` (modified, +640/-42)
+```diff
+@@ -12,15 +12,15 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-use std::collections::HashMap;
++use std::collections::{HashMap, HashSet};
+ use std::sync::Arc;
+ use std::time::Duration;
+ 
+ use anyhow::{Context, anyhow};
+ use async_trait::async_trait;
+ use iceberg::Catalog;
+ use iceberg::arrow::schema_to_arrow_schema;
+-use iceberg::spec::{DataFile, Operation, SerializedDataFile, TableMetadata};
++use iceberg::spec::{DataFile, NestedField, Operation, SerializedDataFile, TableMetadata, Type};
+ use iceberg::table::Table;
+ use iceberg::transaction::{AddColumn, ApplyTransactionAction, FastAppendAction, Transaction};
+ use itertools::Itertools;
+@@ -29,7 +29,7 @@ use risingwave_common::array::arrow::arrow_schema_iceberg::{
+ };
+ use risingwave_common::array::arrow::{IcebergArrowConvert, IcebergCreateTableArrowConvert};
+ use risingwave_common::bail;
+-use risingwave_common::catalog::{Field, RISINGWAVE_ICEBERG_COMMIT_EPOCH};
++use risingwave_common::catalog::{Field, RISINGWAVE_ICEBERG_COMMIT_EPOCH, Schema as RwSchema};
+ use risingwave_common::error::IcebergError;
+ use risingwave_pb::connector_service::SinkMetadata;
+ use risingwave_pb::connector_service::sink_metadata::Metadata::Serialized;
+@@ -42,6 +42,7 @@ use tokio::sync::mpsc::UnboundedSender;
+ use tracing::warn;
+ 
+ use super::commit_retry::{self, CommitError, CommitRetryLogContext};
++use super::create_table::{try_matches_arrow_schema, validate_order_key_columns};
+ use super::{GLOBAL_SINK_METRICS, IcebergConfig, SinkError, commit_branch, resolve_partition_type};
+ use crate::connector_common::{IcebergCommittedSnapshot, IcebergSinkCompactionUpdate};
+ use crate::sink::catalog::SinkId;
+@@ -239,6 +240,24 @@ fn schema_contains_same_fields(current: &ArrowFields, expected: &[ArrowField]) -
+     })
+ }
+ 
++/// Dropping a container also removes every field nested inside it.
++fn collect_field_ids(field: &NestedField, ids: &mut HashSet<i32>) {
++    ids.insert(field.id);
++    match field.field_type.as_ref() {
++        Type::Primitive(_) | Type::Variant(_) => {}
++        Type::Struct(struct_type) => {
++            for child in struct_type.fields() {
++                collect_field_ids(child, ids);
++            }
++        }
++        Type::List(list) => collect_field_ids(&list.element_field, ids),
++        Type::Map(map) => {
++            collect_field_ids(&map.key_field, ids);
++            collect_field_ids(&map.value_field, ids);
++        }
++    }
++}
++
+ pub struct IcebergSinkCommitter {
+     pub(super) catalog: Arc<dyn Catalog>,
+     pub(super) table: Table,
+@@ -307,6 +326,10 @@ impl IcebergSinkCommitter {
+ 
+ #[async_trait]
+ impl SinglePhaseCommitCoordinator for IcebergSinkCommitter {
++    async fn check_schema_change(&mut self, schema_change: &PbSinkSchemaChange) -> Result<()> {
++        self.check_schema_change_impl(schema_change).await
++    }
++
+     async fn init(&mut self) -> Result<()> {
+         tracing::info!(
+             iceberg_component = "sink_committer",
+@@ -384,6 +407,10 @@ impl SinglePhaseCommitCoordinator for IcebergSinkCommitter {
+ 
+ #[async_trait]
+ impl TwoPhaseCommitCoordinator for IcebergSinkCommitter {
++    async fn check_schema_change(&mut self, schema_change: &PbSinkSchemaChange) -> Result<()> {
++        self.check_schema_change_impl(schema_change).await
++    }
++
+     async fn init(&mut self) -> Result<()> {
+         tracing::info!(
+             iceberg_component = "sink_committer",
+@@ -401,7 +428,7 @@ impl TwoPhaseCommitCoordinator for IcebergSinkCommitter {
+         &mut self,
+         epoch: u64,
+         metadata: Vec<SinkMetadata>,
+-        _schema_change: Option<PbSinkSchemaChange>,
++        schema_change: Option<PbSinkSchemaChange>,
+     ) -> Result<Option<Vec<u8>>> {
+         tracing::debug!(
+             iceberg_component = "sink_committer",
+@@ -414,6 +441,12 @@ impl TwoPhaseCommitCoordinator for IcebergSinkCommitter {
+             "iceberg_sink_pre_commit_started",
+         );
+ 
++        // Writers are waiting for this barrier. Validate even schema-only epochs, but
++        // do not issue another catalog request before acknowledging the writers.
++        if let Some(schema_change) = &schema_change {
++            self.validate_schema_change(schema_change)?;
++        }
++
+         let (write_results, snapshot_id) = match self.pre_commit_inner(epoch, metadata)? {
+             Some((write_results, snapshot_id)) => (write_results, snapshot_id),
+             None => {
+@@ -811,20 +844,20 @@ impl IcebergSinkCommitter {
+         Ok(())
+     }
+ 
+-    /// During pre-commit metadata, we record the `snapshot_id` corresponding to each batch of files.
+-    /// Therefore, the logic for checking whether all files in this batch are present in Iceberg
+-    /// has been changed to verifying if their corresponding `snapshot_id` exists in Iceberg.
+-    async fn is_snapshot_id_in_iceberg(&self, snapshot_id: i64) -> Result<bool> {
+-        let table = self
++    async fn refresh_table(&mut self) -> Result<()> {
++ 
+```
+
+**File**: `src/connector/src/sink/iceberg/commit_retry.rs` (modified, +16/-2)
+```diff
+@@ -278,7 +278,7 @@ where
+ }
+ 
+ #[cfg(all(test, not(madsim)))]
+-mod tests {
++pub(super) mod tests {
+     use std::collections::HashMap;
+     use std::sync::atomic::{AtomicUsize, Ordering};
+ 
+@@ -328,12 +328,23 @@ mod tests {
+     struct CountingCatalog {
+         table: Table,
+         loads: AtomicUsize,
++        stall_after_first_load: bool,
++    }
++
++    pub fn stall_after_first_load(table: Table) -> Arc<dyn Catalog> {
++        Arc::new(CountingCatalog {
++            table,
++            loads: AtomicUsize::new(0),
++            stall_after_first_load: true,
++        })
+     }
+ 
+     #[async_trait]
+     impl Catalog for CountingCatalog {
+         async fn load_table(&self, _table: &TableIdent) -> iceberg::Result<Table> {
+-            self.loads.fetch_add(1, Ordering::SeqCst);
++            if self.loads.fetch_add(1, Ordering::SeqCst) > 0 && self.stall_after_first_load {
++                std::future::pending::<()>().await;
++            }
+             Ok(self.table.clone())
+         }
+ 
+@@ -427,6 +438,7 @@ mod tests {
+         let catalog = Arc::new(CountingCatalog {
+             table: table.clone(),
+             loads: AtomicUsize::new(0),
++            stall_after_first_load: false,
+         });
+         let attempts = AtomicUsize::new(0);
+ 
+@@ -468,6 +480,7 @@ mod tests {
+         let catalog = Arc::new(CountingCatalog {
+             table: table.clone(),
+             loads: AtomicUsize::new(0),
++            stall_after_first_load: false,
+         });
+ 
+         let error = run_with_retry_from_table(
+@@ -494,6 +507,7 @@ mod tests {
+         let catalog = Arc::new(CountingCatalog {
+             table: table.clone(),
+             loads: AtomicUsize::new(0),
++            stall_after_first_load: false,
+         });
+         let attempts = AtomicUsize::new(0);
+ 
+```
+
+**File**: `src/connector/src/sink/mod.rs` (modified, +19/-0)
+```diff
+@@ -825,6 +825,9 @@ fn is_sink_support_commit_checkpoint_interval(sink_name: &str) -> bool {
+ pub trait Sink: TryFrom<SinkParam, Error = SinkError> {
+     const SINK_NAME: &'static str;
+ 
++    /// Whether auto schema changes must be checked by the running coordinator before scheduling.
++    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = true;
++
+     type LogSinker: LogSinker;
+ 
+     /// Return whether this sink uses exactly-once commit state for the loaded properties.
+@@ -980,6 +983,14 @@ pub trait SinglePhaseCommitCoordinator {
+     /// Initialize the sink committer coordinator.
+     async fn init(&mut self) -> Result<()>;
+ 
++    /// Check a proposed schema change without modifying external resources or commit state.
++    async fn check_schema_change(&mut self, _schema_change: &PbSinkSchemaChange) -> Result<()> {
++        Err(SinkError::Coordinator(anyhow!(
++            "Schema change precheck is not implemented for {}",
++            std::any::type_name::<Self>()
++        )))
++    }
++
+     /// Commit data directly using single-phase strategy.
+     async fn commit_data(&mut self, epoch: u64, metadata: Vec<SinkMetadata>) -> Result<()>;
+ 
+@@ -1002,6 +1013,14 @@ pub trait TwoPhaseCommitCoordinator {
+     /// Initialize the sink committer coordinator.
+     async fn init(&mut self) -> Result<()>;
+ 
++    /// Check a proposed schema change without modifying external resources or commit state.
++    async fn check_schema_change(&mut self, _schema_change: &PbSinkSchemaChange) -> Result<()> {
++        Err(SinkError::Coordinator(anyhow!(
++            "Schema change precheck is not implemented for {}",
++            std::any::type_name::<Self>()
++        )))
++    }
++
+     /// Return serialized commit metadata to be passed to `commit`.
+     async fn pre_commit(
+         &mut self,
+```
+
+**File**: `src/connector/src/sink/snowflake_redshift/redshift.rs` (modified, +2/-0)
+```diff
+@@ -201,6 +201,8 @@ impl TryFrom<SinkParam> for RedshiftSink {
+ impl Sink for RedshiftSink {
+     type LogSinker = CoordinatedLogSinker<RedShiftSinkWriter>;
+ 
++    // Enabled when the coordinator schema precheck is implemented.
++    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
+     const SINK_NAME: &'static str = REDSHIFT_SINK;
+ 
+     crate::impl_validate_sink_unknown_fields!();
+```
+
+**File**: `src/connector/src/sink/snowflake_redshift/snowflake.rs` (modified, +2/-0)
+```diff
+@@ -497,6 +497,8 @@ impl TryFrom<SinkParam> for SnowflakeV2Sink {
+ impl Sink for SnowflakeV2Sink {
+     type LogSinker = CoordinatedLogSinker<SnowflakeSinkWriter>;
+ 
++    // Enabled when the coordinator schema precheck is implemented.
++    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
+     const SINK_NAME: &'static str = SNOWFLAKE_SINK_V2;
+ 
+     crate::impl_validate_sink_unknown_fields!();
+```
+
+**File**: `src/connector/src/sink/test_sink.rs` (modified, +1/-0)
+```diff
+@@ -57,6 +57,7 @@ impl TryFrom<SinkParam> for TestSink {
+ impl Sink for TestSink {
+     type LogSinker = BoxLogSinker;
+ 
++    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
+     const SINK_NAME: &'static str = "test";
+ 
+     fn support_schema_change() -> bool {
+```
+
+**File**: `src/connector/src/sink/trivial.rs` (modified, +1/-0)
+```diff
+@@ -80,6 +80,7 @@ impl<T: TrivialSinkType> TryFrom<SinkParam> for TrivialSink<T> {
+ impl<T: TrivialSinkType> Sink for TrivialSink<T> {
+     type LogSinker = Self;
+ 
++    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
+     const SINK_NAME: &'static str = T::SINK_NAME;
+ 
+     /// Enable sink decoupling for sink-into-table.
 ```
 
 ---
 
-### Incident Patch 3: `a33c1a17` (2026-12-14)
-**Commit Message**: fix(optimizer): enforce execution placement in local batch plans (#28324)
+### Incident Patch 3: `260ef2bf` (2026-12-18)
+**Commit Message**: fix(cdc): preserve literal values during template substitution (#28080)
 
-**File**: `e2e_test/batch/frontend_context.slt` (added, +362/-0)
+**File**: `java/connector-node/risingwave-connector-service/src/main/java/com/risingwave/connector/source/common/DbzConnectorConfig.java` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,362 @@
-+# Frontend runtime context must be available even when input comes from compute.
-+statement ok
-+SET batch_expr_strict_mode = true;
-+
-+statement ok
-+CREATE TABLE frontend_context_ids (uid int, relname varchar);
-+
-+# root has the stable built-in user ID 1; avoid INSERT SELECT from a system catalog.
-+statement ok
-+INSERT INTO frontend_context_ids VALUES (1, 'frontend_context_ids');
-+
-+statement ok
-+FLUSH;
-+
-+statement ok
-+SET query_mode = auto;
-+
-+# A literal array does not make an impure lambda eligible for constant folding.
-+query T
-+SELECT array_transform(ARRAY[1], |id| pg_get_userbyid(1));
-+----
-+{root}
-+
-+query T
-+SELECT pg_get_userbyid(uid) FROM frontend_context_ids;
-+----
-+root
-+
-+query I
-+SELECT uid FROM frontend_context_ids WHERE pg_get_userbyid(uid) = 'root';
-+----
-+1
-+
-+query T
-+SELECT upper(pg_get_userbyid(uid)) FROM frontend_context_ids ORDER BY uid;
-+----
-+ROOT
-+
-+query T
-+SELECT array_transform(ARRAY[uid], |id| pg_get_userbyid(id)) FROM frontend_context_ids;
-+----
-+{root}
-+
-+query I
-+SELECT uid FROM frontend_context_ids
-+WHERE (array_transform(ARRAY[uid], |id| pg_get_userbyid(id)))[1] = 'root';
-+----
-+1
-+
-+# Do not extract the invalid call from its unselected CASE branch.
-+query T
-+SELECT CASE WHEN uid > 0 THEN pg_get_userbyid(uid) ELSE pg_get_userbyid(-1) END
-+FROM frontend_context_ids;
-+----
-+root
-+
-+query T
-+SELECT coalesce(pg_get_userbyid(uid), pg_get_userbyid(-1)) FROM frontend_context_ids;
-+----
-+root
-+
-+query T
-+SELECT unnest(ARRAY[pg_get_userbyid(uid)]) FROM frontend_context_ids;
-+----
-+root
-+
-+query I
-+SELECT count(pg_get_userbyid(uid)) FROM frontend_context_ids;
-+----
-+1
-+
-+# Resolve a row-dependent relation name using catalog, auth, and search-path context.
-+query TTT
-+SELECT pg_table_is_visible(relname::regclass),
-+       has_table_privilege(uid, relname::regclass, 'SELECT'),
-+       pg_relation_size(relname::regclass) >= 0
-+FROM frontend_context_ids;
-+----
-+t t t
-+
-+# Exercise async META_CLIENT context alongside the synchronous user reader.
-+query ITT
-+SELECT uid, pg_is_in_recovery() IS NOT NULL, rw_recovery_status() IS NOT NULL
-+FROM frontend_context_ids;
-+----
-+1 t t
-+
-+# Keep the async function and its unselected error branch in the same CASE.
-+query T
-+SELECT CASE WHEN uid > 0 THEN pg_is_in_recovery() IS NOT NULL
-+            ELSE pg_get_userbyid(-1) IS NOT NULL END
-+FROM frontend_context_ids;
-+----
-+t
-+
-+# Explicit distributed mode must also be overridden for standalone calls.
-+query TT
-+SELECT pg_get_userbyid(1), pg_is_in_recovery() IS NOT NULL;
-+----
-+root t
-+
-+statement ok
-+SET query_mode = local;
-+
-+query T
-+SELECT pg_get_userbyid(uid) FROM frontend_context_ids;
-+----
-+root
-+
-+query I
-+SELECT uid FROM frontend_context_ids WHERE pg_get_userbyid(uid) = 'root';
-+----
-+1
-+
-+query T
-+SELECT upper(pg_get_userbyid(uid)) FROM frontend_context_ids ORDER BY uid;
-+----
-+ROOT
-+
-+query T
-+SELECT array_transform(ARRAY[uid], |id| pg_get_userbyid(id)) FROM frontend_context_ids;
-+----
-+{root}
-+
-+query I
-+SELECT uid FROM frontend_context_ids
-+WHERE (array_transform(ARRAY[uid], |id| pg_get_userbyid(id)))[1] = 'root';
-+----
-+1
-+
-+# Do not extract the invalid call from its unselected CASE branch.
-+query T
-+SELECT CASE WHEN uid > 0 THEN pg_get_userbyid(uid) ELSE pg_get_userbyid(-1) END
-+FROM frontend_context_ids;
-+----
-+root
-+
-+query T
-+SELECT coalesce(pg_get_userbyid(uid), pg_get_userbyid(-1)) FROM frontend_context_ids;
-+----
-+root
-+
-+query T
-+SELECT unnest(ARRAY[pg_get_userbyid(uid)]) FROM frontend_context_ids;
-+----
-+root
-+
-+query I
-+SELECT count(pg_get_userbyid(uid)) FROM frontend_context_ids;
-+----
-+1
-+
-+# Resolve a row-dependent relation name using catalog, auth, and search-path context.
-+query TTT
-+SELECT pg_table_is_visible(relname::regclass),
-+       has_table_privilege(uid, relname::regclass, 'SELECT'),
-+       pg_relation_size(relname::regclass) >= 0
-+FROM frontend_context_ids;
-+----
-+t t t
-+
-+# Exercise async META_CLIENT context alongside the synchronous user reader.
-+query ITT
-+SELECT uid, pg_is_in_recovery() IS NOT NULL, rw_recovery_status() IS NOT NULL
-+FROM frontend_context_ids;
-+----
-+1 t t
-+
-+# Keep the async function and its unselected error branch in the same CASE.
-+query T
-+SELECT CASE WHEN uid > 0 THEN pg_is_in_recovery() IS NOT NULL
-+            ELSE pg_get_userbyid(-1) IS NOT NULL END
-+FROM frontend_context_ids;
-+----
-+t
-+
-+# Explicit distributed mode must also be overridden for standalone calls.
-+query TT
-+SELECT pg_get_userbyid(1), pg_is_in_recovery() IS NOT NULL;
-+----
-+root t
-+
-+statement ok
-+SET query_mode = distributed;
-+
-+query T
-+SELECT pg_get_userbyid(uid) FROM frontend_context_ids;
-+----
-+root
-+
-+query I
-+SELECT uid FROM frontend_context_ids WHERE pg_get_userbyid(uid) = 'root';
-+----
-+1
-+
-+query T
-+SELECT upper(pg_get_userbyid(uid)) FROM frontend_context_ids ORDER BY uid;
-+----
-+ROOT
-+
-+query T
-+SELECT array_transform(ARRAY[uid], |id| pg_get_userbyid(id)) FROM frontend_context_ids;
-+----
-+{root}
-+
-+query I
-+SELECT uid FROM frontend_context_ids
-```
-
-**File**: `e2e_test/ddl/rw_warmup.slt` (modified, +55/-0)
-```diff
-@@ -8,6 +8,10 @@ CREATE TABLE warmup_test (v int);
- statement ok
- INSERT INTO warmup_test VALUES (1), (2);
+@@ -117,6 +117,8 @@ protected DbzConnectorConfig(GetEventStreamRequest request) {
+         var substitutionProps = new HashMap<>(userProps);
+         substitutionProps.put("source.id", Long.toString(sourceId));
+         this.substitutor = new StringSubstitutor(substitutionProps);
++        // User values, including resolved secrets, are literal text, not templates.
++        this.substitutor.setDisableSubstitutionInValues(true);
  
-+# Persist the rows before recovery tests can kill compute nodes during CREATE INDEX.
-+statement ok
-+FLUSH;
-+
- statement ok
- CREATE INDEX warmup_idx ON warmup_test(v);
+         var dbzProps = loadPropertiesTemplate(DBZ_CONFIG_FILE);
+         customizeDebeziumProperties(dbzProps);
+```
+
+**File**: `java/connector-node/risingwave-connector-service/src/test/java/com/risingwave/connector/source/common/DbzConnectorConfigTest.java` (modified, +103/-0)
+```diff
+@@ -52,6 +52,109 @@ private static DbzConnectorConfig postgresConfig(long sourceId) {
+                 Map.of("cdc.source.wait.streaming.start.timeout", "3600"));
+     }
  
-@@ -48,6 +52,57 @@ SELECT rw_warmup(0);
- query error table id not found
- SELECT rw_warmup(2147483647);
- 
-+# An ordinary table scan must not send rw_warmup to compute, even in explicit
-+# distributed mode. Reaching the meta client's missing-table error proves that
-+# both frontend authentication context and META_CLIENT were available.
-+statement ok
-+CREATE TABLE warmup_requests (table_id int);
++    @Test
++    public void preservesLiteralCredentialsAcrossRelationalConnectors() {
++        for (var sourceType :
++                new SourceType[] {
++                    SourceType.MYSQL,
++                    SourceType.MARIADB,
++                    SourceType.POSTGRES,
++                    SourceType.SQL_SERVER,
++                    SourceType.ORACLE
++                }) {
++            for (var value :
++                    new String[] {
++                        "Example+&%2B Pass9!",
++                        "Example${username}9!",
++                        "Example${password}9!",
++                        "Example${source.id}9!",
++                        "Example${missing:-fallback}9!",
++                        "Example$${username}9!",
++                        "Example${missing}9!"
++                    }) {
++                assertLiteralCredentials(sourceType, "audit_user", value);
++                assertLiteralCredentials(sourceType, value, "audit_password");
++            }
++        }
++    }
 +
-+statement ok
-+INSERT INTO warmup_requests VALUES (2147483647);
++    private static void assertLiteralCredentials(
++            SourceType sourceType, String username, String password) {
++        // Secret-backed credentials also arrive as resolved strings in the request.
++        var config =
++                createConfig(
++                        sourceType,
++                        123,
++                        Map.of(
++                                "username", username,
++                                "password", password,
++                                "heartbeat.table.name", "TEST.RW_HEARTBEAT"));
++        var props = config.getResolvedDebeziumProps();
++        assertEquals(sourceType.name(), username, config.getUser());
++        assertEquals(sourceType.name(), password, config.getPassword());
++        assertEquals(sourceType.name(), username, props.getProperty("database.user"));
++        assertEquals(sourceType.name(), password, props.getProperty("database.password"));
++    }
 +
-+statement ok
-+FLUSH;
++    @Test
++    public void preservesLiteralMongoDbConnectionString() {
++        for (var password :
++                new String[] {
++                    "Example${source.id}9!",
++                    "Example$${source.id}9!",
++                    "Example${mongodb.url}9!",
++                    "Example%24%7Bsource.id%7D9!"
++                }) {
++            var url = "mongodb://audit_user:" + password + "@localhost:27017/test";
++            var config =
++                    createConfig(
++                            SourceType.MONGODB,
++                            123,
++                            Map.of("mongodb.url", url, "collection.name", "test.users"));
 +
-+statement ok
-+SET query_mode = auto;
++            assertEquals(
++                    url,
++                    config.getResolvedDebeziumProps().getProperty("mongodb.connection.string"));
++        }
++    }
 +
-+query error table id not found
-+SELECT rw_warmup(table_id) FROM warmup_requests;
++    @Test
++    public void resolvesTemplatePlaceholdersAndDefaultsAcrossConnectors() {
++        for (var sourceType :
++                new SourceType[] {
++                    SourceType.MYSQL,
++                    SourceType.MARIADB,
++                    SourceType.POSTGRES,
++                    SourceType.SQL_SERVER,
++                    SourceType.ORACLE,
++                    SourceType.MONGODB
++                }) {
++            var userProps = new HashMap<String, String>();
++            userProps.put("heartbeat.table.name", "TEST.RW_HEARTBEAT");
++            userProps.put("mongodb.url", "mongodb://localhost:27017/test");
++            userProps.put("collection.name", "test.users");
++            var props = createConfig(sourceType, 123, userProps).getResolvedDebeziumProps();
 +
-+statement ok
-+SET query_mode = local;
++            assertEquals("RW_CDC_123", props.getProperty("topic.prefix"));
++            assertEquals("1024", props.getProperty("max.batch.size"));
++            // RisingWave handles Oracle backfill, so Debezium skips the data snapshot.
++            var snapshotMode = sourceType == SourceType.ORACLE ? "no_data" : "initial";
++            assertEquals(sourceType.name(), snapshotMode, props.getProperty("snapshot.mode"));
++            assertEquals("60000", props.getProperty("heartbeat.interval.ms"));
 +
-+query error table id not found
-+SELECT rw_warmup(table_id) FROM warmup_requests;
++            userProps.put("debezium.max.batch.size", "512");
++            userProps.put("debezium.snapshot.mode", "no_data");
++            userProps.put("debezium.heartbeat.interval.ms", "30000");
++            userProps.put("debezium.topic.heartbeat.prefix", "literal_${source.id}");
++            props = createConfig(sourceType, 123, userProps).getResolvedDebeziumProps();
 +
-+statement ok
-+SET query_mode = distributed;
++            assertEquals("512", props.getProperty("max.batch.size"));
++            assertEquals("no_data", props.getProperty("snapshot.mode"));
++            assertEquals("30000", props.getProperty("heartbeat.interval.ms"));
++            assertEquals("literal_${source.id}", props.getProperty("topic.heartbeat.prefix"));
++        }
++    }
 +
-+query error table id not found
-+SELECT rw_warmup(table_id) FROM warmup_requests;
-+
-+query error table id not found
-+SELECT table_id FROM warmup_requests WHERE rw_warmup(table_id) > 0;
-+
-+query error table id not found
-+SELECT array_transform(ARRAY[table_id], |id| rw_warmup(2147483647)) FROM warmup_requests;
-+
-+query error table id not found
-+SELECT rw_warmup(2147483647);
-+
-+# Preserve lazy evaluation instead of extracting the unselected warmup call.
-+query I
-+SELECT CASE WHEN table_id > 0 THEN 7 ELSE rw_warmup(-1) END FROM warmup_requests;
-+----
-+7
-+
-+statement ok
-+SET query_mode = auto;
-+
-+statement ok
-+DROP TABLE warmup_requests;
-+
- # Planning a lambda must not execute its volatile body, even with constant array input.
- # Use a literal argument to keep the separate lambda-reference display bug out of this regression.
- statement ok
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/input/frontend_context.yaml` (added, +341/-0)
-```diff
-@@ -0,0 +1,341 @@
-+- name: gather below frontend projection
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT pg_get_userbyid(uid) FROM frontend_ids;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: gather below frontend filter
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT uid FROM frontend_ids WHERE pg_get_userbyid(uid) = 'root';
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: nested frontend expression preserves ordering
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int PRIMARY KEY);
-+    SELECT upper(pg_get_userbyid(uid)) FROM frontend_ids ORDER BY uid;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: frontend function in projection lambda
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT array_transform(ARRAY[uid], |id| pg_get_userbyid(id)) FROM frontend_ids;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: frontend function in filter lambda
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT uid FROM frontend_ids WHERE (array_transform(ARRAY[uid], |id| pg_get_userbyid(id)))[1] = 'root';
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: conditional expression remains above exchange
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT CASE WHEN uid > 0 THEN pg_get_userbyid(uid) ELSE NULL END FROM frontend_ids;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: project set argument needs frontend context
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT unnest(ARRAY[pg_get_userbyid(uid)]) FROM frontend_ids;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: frontend recovery functions
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT uid, pg_is_in_recovery(), rw_recovery_status(), rw_cluster_id() FROM frontend_ids;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: aggregate frontend expression
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT count(pg_get_userbyid(uid)) FROM frontend_ids;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: frontend context in join predicate
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT a.uid FROM frontend_ids a JOIN frontend_ids b ON pg_get_userbyid(a.uid) = pg_get_userbyid(b.uid);
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: frontend context in one union input
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT pg_get_userbyid(uid) FROM frontend_ids UNION ALL SELECT uid::varchar FROM frontend_ids;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: ordinary arithmetic still runs on compute
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT uid + 1 FROM frontend_ids;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: pure frontend helper still runs on compute
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT rw_epoch_to_ts(uid::bigint) FROM frontend_ids;
-+  expected_outputs:
-+    - batch_local_plan
-+
-+- name: frontend context overrides auto session mode
-+  sql: |
-+    SET query_mode = auto;
-+    CREATE TABLE frontend_ids (uid int);
-+    EXPLAIN SELECT pg_get_userbyid(uid) FROM frontend_ids;
-+  expected_outputs:
-+    - explain_output
-+
-+- name: standalone frontend context in auto mode
-+  sql: |
-+    SET query_mode = auto;
-+    EXPLAIN SELECT pg_is_in_recovery();
-+  expected_outputs:
-+    - explain_output
-+
-+- name: frontend context overrides local session mode
-+  sql: |
-+    SET query_mode = local;
-+    CREATE TABLE frontend_ids (uid int);
-+    EXPLAIN SELECT pg_get_userbyid(uid) FROM frontend_ids;
-+  expected_outputs:
-+    - explain_output
-+
-+- name: standalone frontend context in local mode
-+  sql: |
-+    SET query_mode = local;
-+    EXPLAIN SELECT pg_is_in_recovery();
-+  expected_outputs:
-+    - explain_output
-+
-+- name: frontend context overrides distributed session mode
-+  sql: |
-+    SET query_mode = distributed;
-+    CREATE TABLE frontend_ids (uid int);
-+    EXPLAIN SELECT pg_get_userbyid(uid) FROM frontend_ids;
-+  expected_outputs:
-+    - explain_output
-+
-+- name: standalone frontend context in distributed mode
-+  sql: |
-+    SET query_mode = distributed;
-+    EXPLAIN SELECT pg_is_in_recovery();
-+  expected_outputs:
-+    - explain_output
-+
-+- name: frontend context conflicts with mandatory distributed insert select
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    EXPLAIN INSERT INTO frontend_ids SELECT uid FROM frontend_ids WHERE pg_is_in_recovery();
-+  expected_outputs:
-+    - planner_error
-+
-+- name: frontend context conflicts with mandatory distributed update
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    EXPLAIN UPDATE frontend_ids SET uid = uid WHERE pg_is_in_recovery();
-+  expected_outputs:
-+    - planner_error
-+
-+- name: frontend context conflicts with mandatory distributed delete
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    EXPLAIN DELETE FROM frontend_ids WHERE pg_is_in_recovery();
-+  expected_outputs:
-+    - planner_error
-+
-+- name: literal lambda with frontend context is evaluated at ru
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/input/index_selection.yaml` (modified, +3/-2)
-```diff
-@@ -199,15 +199,16 @@
-     delete from t1 where b = 2;
-   expected_outputs:
-   - batch_plan
--  - batch_local_plan
-+  # Local lookup joins cannot feed a compute write; SQL execution uses distributed mode.
-+  - batch_error
- - sql: |
-     create table t1 (a int, b numeric, c bigint);
-     create index idx1 on t1(a) include(a);
-     create index idx2 on t1(b, a) include(a, b);
-     create index idx3 on t1(c) include(c);
-     update t1 set c = 3 where a = 1 and b = 2;
-   expected_outputs:
--  - batch_local_plan
-+  - batch_error
-   - batch_plan
- - sql: |
-     create table t1 (a int, b numeric, c bigint, p int);
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/batch_dist_agg.yaml` (modified, +2/-2)
-```diff
-@@ -17,7 +17,7 @@
-   batch_local_plan: |-
-     BatchSimpleAgg { aggs: [max(s.v)] }
-     └─BatchExchange { order: [], dist: Single }
--      └─BatchScan { table: s, columns: [s.v], distribution: SomeShard }
-+      └─BatchScan { table: s, columns: [s.v], distribution: Single }
- - id: extreme_on_T
-   before:
-   - create_tables
-@@ -165,4 +165,4 @@
-     BatchProject { exprs: [max(s.v)] }
-     └─BatchHashAgg { group_key: [s.k], aggs: [max(s.v)] }
-       └─BatchExchange { order: [], dist: Single }
--        └─BatchScan { table: s, columns: [s.k, s.v], distribution: SomeShard }
-+        └─BatchScan { table: s, columns: [s.k, s.v], distribution: Single }
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/batch_seq_scan.yaml` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@
-   batch_local_plan: |-
-     BatchNestedLoopJoin { type: Inner, predicate: true, output: all }
-     ├─BatchExchange { order: [], dist: Single }
--    │ └─BatchScan { table: v, columns: [v.cnt], distribution: SomeShard }
-+    │ └─BatchScan { table: v, columns: [v.cnt], distribution: Single }
-     └─BatchSimpleAgg { aggs: [count] }
-       └─BatchExchange { order: [], dist: Single }
-         └─BatchScan { table: t, columns: [], distribution: SomeShard }
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/frontend_context.yaml` (added, +396/-0)
-```diff
-@@ -0,0 +1,396 @@
-+# This file is automatically generated. See `src/frontend/planner_test/README.md` for more information.
-+- name: gather below frontend projection
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT pg_get_userbyid(uid) FROM frontend_ids;
-+  batch_local_plan: |-
-+    BatchProject { exprs: [PgGetUserbyid(frontend_ids.uid) as $expr1] }
-+    └─BatchExchange { order: [], dist: Single }
-+      └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: SomeShard }
-+- name: gather below frontend filter
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT uid FROM frontend_ids WHERE pg_get_userbyid(uid) = 'root';
-+  batch_local_plan: |-
-+    BatchFilter { predicate: (PgGetUserbyid(frontend_ids.uid) = 'root':Varchar) }
-+    └─BatchExchange { order: [], dist: Single }
-+      └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: SomeShard }
-+- name: nested frontend expression preserves ordering
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int PRIMARY KEY);
-+    SELECT upper(pg_get_userbyid(uid)) FROM frontend_ids ORDER BY uid;
-+  batch_local_plan: |-
-+    BatchProject { exprs: [$expr1] }
-+    └─BatchProject { exprs: [Upper(PgGetUserbyid(frontend_ids.uid)) as $expr1, frontend_ids.uid] }
-+      └─BatchExchange { order: [frontend_ids.uid ASC], dist: Single }
-+        └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: UpstreamHashShard(frontend_ids.uid) }
-+- name: frontend function in projection lambda
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT array_transform(ARRAY[uid], |id| pg_get_userbyid(id)) FROM frontend_ids;
-+  batch_local_plan: |-
-+    BatchProject { exprs: [ArrayTransform(Array(frontend_ids.uid), PgGetUserbyid(frontend_ids.uid)) as $expr1] }
-+    └─BatchExchange { order: [], dist: Single }
-+      └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: SomeShard }
-+- name: frontend function in filter lambda
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT uid FROM frontend_ids WHERE (array_transform(ARRAY[uid], |id| pg_get_userbyid(id)))[1] = 'root';
-+  batch_local_plan: |-
-+    BatchFilter { predicate: (ArrayAccess(ArrayTransform(Array(frontend_ids.uid), PgGetUserbyid(frontend_ids.uid)), 1:Int32) = 'root':Varchar) }
-+    └─BatchExchange { order: [], dist: Single }
-+      └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: SomeShard }
-+- name: conditional expression remains above exchange
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT CASE WHEN uid > 0 THEN pg_get_userbyid(uid) ELSE NULL END FROM frontend_ids;
-+  batch_local_plan: |-
-+    BatchProject { exprs: [Case((frontend_ids.uid > 0:Int32), PgGetUserbyid(frontend_ids.uid), null:Varchar) as $expr1] }
-+    └─BatchExchange { order: [], dist: Single }
-+      └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: SomeShard }
-+- name: project set argument needs frontend context
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT unnest(ARRAY[pg_get_userbyid(uid)]) FROM frontend_ids;
-+  batch_local_plan: |-
-+    BatchProject { exprs: [Unnest(Array(PgGetUserbyid($0)))] }
-+    └─BatchProjectSet { select_list: [Unnest(Array(PgGetUserbyid($0)))] }
-+      └─BatchExchange { order: [], dist: Single }
-+        └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: SomeShard }
-+- name: frontend recovery functions
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT uid, pg_is_in_recovery(), rw_recovery_status(), rw_cluster_id() FROM frontend_ids;
-+  batch_local_plan: |-
-+    BatchProject { exprs: [frontend_ids.uid, PgIsInRecovery as $expr1, RwRecoveryStatus as $expr2, RwClusterId as $expr3] }
-+    └─BatchExchange { order: [], dist: Single }
-+      └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: SomeShard }
-+- name: aggregate frontend expression
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT count(pg_get_userbyid(uid)) FROM frontend_ids;
-+  batch_local_plan: |-
-+    BatchSimpleAgg { aggs: [count($expr1)] }
-+    └─BatchProject { exprs: [PgGetUserbyid(frontend_ids.uid) as $expr1] }
-+      └─BatchExchange { order: [], dist: Single }
-+        └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: SomeShard }
-+- name: frontend context in join predicate
-+  sql: |
-+    CREATE TABLE frontend_ids (uid int);
-+    SELECT a.uid FROM frontend_ids a JOIN frontend_ids b ON pg_get_userbyid(a.uid) = pg_get_userbyid(b.uid);
-+  batch_local_plan: |-
-+    BatchHashJoin { type: Inner, predicate: $expr1 = $expr2, output: [frontend_ids.uid] }
-+    ├─BatchProject { exprs: [frontend_ids.uid, PgGetUserbyid(frontend_ids.uid) as $expr1] }
-+    │ └─BatchExchange { order: [], dist: Single }
-+    │   └─BatchScan { table: frontend_ids, columns: [frontend_ids.uid], distribution: SomeShard }
-+    └─BatchProject { exprs: [PgGetUserbyid(frontend_ids.uid) as $expr2] 
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/index_selection.yaml` (modified, +6/-11)
-```diff
-@@ -294,11 +294,9 @@
-         └─BatchLookupJoin { type: Inner, predicate: idx2.t1._row_id IS NOT DISTINCT FROM t1._row_id, output: [t1.a, t1.b, t1.c, t1._row_id], lookup table: t1 }
-           └─BatchExchange { order: [], dist: UpstreamHashShard(idx2.t1._row_id) }
-             └─BatchScan { table: idx2, columns: [idx2.t1._row_id], scan_ranges: [idx2.b = Decimal(Normalized(2))], distribution: SomeShard }
--  batch_local_plan: |-
--    BatchDelete { table: t1 }
--    └─BatchLookupJoin { type: Inner, predicate: idx2.t1._row_id IS NOT DISTINCT FROM t1._row_id, output: [t1.a, t1.b, t1.c, t1._row_id], lookup table: t1 }
--      └─BatchExchange { order: [], dist: Single }
--        └─BatchScan { table: idx2, columns: [idx2.t1._row_id], scan_ranges: [idx2.b = Decimal(Normalized(2))], distribution: SomeShard }
-+  batch_error: |-
-+    Not supported: frontend-only operators cannot execute inside a compute-only operator
-+    HINT: Use frontend-context functions in the result of a SELECT query.
- - sql: |
-     create table t1 (a int, b numeric, c bigint);
-     create index idx1 on t1(a) include(a);
-@@ -313,12 +311,9 @@
-           └─BatchLookupJoin { type: Inner, predicate: idx2.t1._row_id IS NOT DISTINCT FROM t1._row_id, output: [t1.a, t1.b, t1.c, t1._row_id, t1._rw_timestamp, t1._rw_vnode], lookup table: t1 }
-             └─BatchExchange { order: [], dist: UpstreamHashShard(idx2.t1._row_id) }
-               └─BatchScan { table: idx2, columns: [idx2.t1._row_id], scan_ranges: [idx2.b = Decimal(Normalized(2)) AND idx2.a = Int32(1)], distribution: SomeShard }
--  batch_local_plan: |-
--    BatchUpdate { table: t1, exprs: [$0, $1, $6, $3] }
--    └─BatchProject { exprs: [t1.a, t1.b, t1.c, t1._row_id, t1._rw_timestamp, t1._rw_vnode, 3:Int64] }
--      └─BatchLookupJoin { type: Inner, predicate: idx2.t1._row_id IS NOT DISTINCT FROM t1._row_id, output: [t1.a, t1.b, t1.c, t1._row_id, t1._rw_timestamp, t1._rw_vnode], lookup table: t1 }
--        └─BatchExchange { order: [], dist: Single }
--          └─BatchScan { table: idx2, columns: [idx2.t1._row_id], scan_ranges: [idx2.b = Decimal(Normalized(2)) AND idx2.a = Int32(1)], distribution: SomeShard }
-+  batch_error: |-
-+    Not supported: frontend-only operators cannot execute inside a compute-only operator
-+    HINT: Use frontend-context functions in the result of a SELECT query.
- - sql: |
-     create table t1 (a int, b numeric, c bigint, p int);
-     create materialized view v as select count(*) as cnt, p from t1 group by p;
+     @Test
+     publi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28436** (2026-12-14): chore(storage): finalize Hummock scope for the 3.2 release (@Li0k)
-- **PR #28433** (2026-12-14): fix(test): unblock Pub/Sub test data setup by pinning pin-project-lite (#28427) (@risingwave-ci)
-- **PR #28427** (2026-12-14): fix(test): unblock Pub/Sub test data setup by pinning pin-project-lite (@maybe-vibe)
-- **PR #28421** (closed): fix(test): lock Pub/Sub test helper dependencies on release-3.2 (@cyliu0)
-- **PR #28420** (2026-12-14): cherry-pick ci: extend Iceberg release E2E timeout to 25 minutes (#28411) to release-3.2 (@cyliu0)
-- **PR #28419** (2026-12-14): fix(meta): backport secret resolution for ALTER SINK validation (@zwang28)
+- **PR #28511** (2026-12-17): fix(compute): compare the stored value when the JNI OnceLocks are already set (@anlowee)
+- **PR #28496** (2026-12-17): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@anlowee)
+- **PR #28495** (2026-12-17): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@anlowee)
+- **PR #28484** (2026-12-17): cherry-pick feat(iceberg): include pending rows in batch reads (#26840, #27530) to release-3.1 (@silver-ymz)
+- **PR #28482** (2026-12-16): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@risingwave-ci)
+- **PR #28479** (closed): feat(source): add optional primary heartbeats for idle PostgreSQL CDC (@zwang28)
 
 ---
 
@@ -1813,38 +1594,51 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test): unblock Pub/Sub test data setup by pinning pin-project-lite
+## X. compute): compare the stored value when the JNI OnceLocks are already set
 
 **RULE**:
-When implementing operations in `e2e_test/source_inline/pubsub/prepare-data.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/compute/src/server.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `63431962`: test): unblock Pub/Sub test data setup by pinning pin-project-lite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ca2ebea`: compute): compare the stored value when the JNI OnceLocks are already set. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/pubsub/prepare-data.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/compute/src/server.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-# When pin-project-lite releases a new version, every older 0.2.x is yanked while
-# the new one is still newer than `registry.global-min-publish-age`. The workspace
-# keeps a yanked version through its Cargo.lock; this script has no lockfile, so it
-# patches to a git source, which is subject to neither check. The rev is v0.2.16,
-# the version in the workspace Cargo.lock; a test script need not follow newer ones.
-[patch.crates-io]
-pin-project-lite = { git = "https://github.com/taiki-e/pin-project-lite", rev = "cca1e8ae094ceff53e74abbfec8c9f2221ebd202" }
+    let stored_url = STATE_STORE_URL.get_or_init(|| state_store_url.into());
+    assert!(
+        stored_url == &state_store_url,
+        "STATE_STORE_URL already set with different value"
+    );
+    let stored_dir = DATA_DIRECTORY.get_or_init(|| data_directory.to_owned());
+    assert_eq!(
+        stored_dir, data_directory,
+        "DATA_DIRECTORY already set with different value"
+    );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    if let Err(existing_url) = STATE_STORE_URL.set(state_store_url.into()) {
+        assert!(
+            existing_url == state_store_url,
+            "STATE_STORE_URL already set with different value"
+        );
+    }
+    if let Err(existing_dir) = DATA_DIRECTORY.set(data_directory.to_owned()) {
+        assert_eq!(
+            existing_dir, data_directory,
+            "DATA_DIRECTORY already set with different value"
+        );
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `63431962` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ca2ebea` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

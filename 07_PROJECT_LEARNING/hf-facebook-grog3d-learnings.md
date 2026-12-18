@@ -3,7 +3,7 @@
 > **Source Version**: `hf-facebook-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T23:04:06.443Z  
+> **Timestamp**: 2026-12-18T18:37:34.389Z  
 > **Learning ID**: `learn-huggingface-facebook-grog3d`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/facebook/grog3d](https://huggingface.co/facebook/grog3d))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T23:04:06.274Z  
+> **Harvest Timestamp**: 2026-12-18T18:37:34.246Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-to-3d
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 475 downloads | 240 likes
+- **Stars / Engagement**: 1041 downloads | 483 likes
 
 ---
 

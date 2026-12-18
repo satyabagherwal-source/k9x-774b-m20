@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T18:19:49.707Z",
-    "lastVerified": "2026-12-18T18:19:49.707Z",
+    "lastChecked": "2026-12-18T18:37:55.579Z",
+    "lastVerified": "2026-12-18T18:37:55.579Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T17:22:04.438Z",
+    "lastChecked": "2026-12-18T18:37:46.791Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T17:22:04.438Z"
+    "lastVerified": "2026-12-18T18:37:46.791Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1587,9 +1587,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-18T09:42:41.535Z",
+    "lastChecked": "2026-12-18T18:37:41.627Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-18T09:42:41.535Z"
+    "lastVerified": "2026-12-18T18:37:41.627Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4116,14 +4116,14 @@
     "officialUrl": "https://github.com/risingwavelabs/risingwave",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T11:04:04.764Z",
-    "lastVerified": "2026-12-17T11:04:04.764Z",
+    "lastChecked": "2026-12-18T18:37:49.099Z",
+    "lastVerified": "2026-12-18T18:37:49.099Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "437f47a43daa31dcb1814c7cf8f13305a69aaa3c9ae51317d2c6bfbe6234d73f",
+    "contentHash": "15dc2bcb72b6071ae42c39897cdf9f5ba421a888427a85c250af54369d2aded6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5278,9 +5278,9 @@
   "mlua-rs-mlua": {
     "name": "mlua",
     "officialUrl": "https://github.com/mlua-rs/mlua",
-    "lastChecked": "2026-12-17T02:18:23.090Z",
+    "lastChecked": "2026-12-18T18:37:31.618Z",
     "revisionIdentifier": "cbd45a79",
-    "lastVerified": "2026-12-17T02:18:23.090Z"
+    "lastVerified": "2026-12-18T18:37:31.618Z"
   },
   "hf-baidu-unlimited-ocr": {
     "name": "baidu/Unlimited-OCR",
@@ -6936,14 +6936,14 @@
     "officialUrl": "https://github.com/opentofu/opentofu",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T14:33:21.567Z",
-    "lastVerified": "2026-12-17T14:33:21.567Z",
+    "lastChecked": "2026-12-18T18:37:42.913Z",
+    "lastVerified": "2026-12-18T18:37:42.913Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "a87d5eb3326176d69bbc7e2bd382cb93dc2b2b1ca3014121faef38b4709053d7",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "6d05905d25ccfc6a266395cc3f6ee8be0b64ab775074e62d104d717d01f09862",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10446,9 +10446,9 @@
   "damascenorafael-reminders-menubar": {
     "name": "reminders-menubar",
     "officialUrl": "https://github.com/DamascenoRafael/reminders-menubar",
-    "lastChecked": "2026-12-15T07:49:01.001Z",
+    "lastChecked": "2026-12-18T18:37:37.003Z",
     "revisionIdentifier": "f5330cb5",
-    "lastVerified": "2026-12-15T07:49:01.001Z"
+    "lastVerified": "2026-12-18T18:37:37.003Z"
   },
   "scrapy-plugins-scrapy-playwright": {
     "name": "scrapy-plugins/scrapy-playwright",
@@ -16787,6 +16787,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
     "contentHash": "5dfaa2b65ce9674cc956cbcc4df2d7c420dfb8d7cf9d5c0b1e430c6aa3c77ba2",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-facebook-grog3d": {
+    "name": "facebook/grog3d",
+    "officialUrl": "https://huggingface.co/facebook/grog3d",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T18:37:34.246Z",
+    "lastVerified": "2026-12-18T18:37:34.246Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebook-grog3d",
+    "contentHash": "23f43af5f85bc668e6a7c7f0eacdba77df8046869987d61b93e8101b96507c54",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

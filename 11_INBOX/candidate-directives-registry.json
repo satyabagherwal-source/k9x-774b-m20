@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:19:55.803Z",
+  "last_updated": "2026-12-18T18:38:00.976Z",
   "directives": [
     {
       "id": "CD-001",
@@ -164851,6 +164851,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-650E57-build-deps-dev-bump-babel-runtime-from-8.md",
       "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-Z7HC",
+      "directive_title": "add STACKIT KMS external key provider documentation",
+      "source_repo": "opentofu/opentofu",
+      "source_commit": "1e91994b",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z7HC-add-stackit-kms-external-key-provider-documentation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-ZCUM",
+      "directive_title": "compare the stored value when the JNI OnceLocks are already set",
+      "source_repo": "risingwavelabs/risingwave",
+      "source_commit": "79e29154",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZCUM-compare-the-stored-value-when-the-jni-oncelocks-are-already-set.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ZI7V",
+      "directive_title": "docs: add STACKIT KMS external key provider documentation",
+      "source_repo": "opentofu-opentofu-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZI7V-docs-add-stackit-kms-external-key-provider-documentation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-ZK0G",
+      "directive_title": "compute): compare the stored value when the JNI OnceLocks are already set",
+      "source_repo": "risingwavelabs-risingwave-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZK0G-compute-compare-the-stored-value-when-the-jni-oncelocks-are-already-set.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
     }
   ]
 }

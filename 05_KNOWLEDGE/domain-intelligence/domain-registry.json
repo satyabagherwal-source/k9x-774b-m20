@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T18:19:56.103Z",
+  "last_updated": "2026-12-18T18:38:01.477Z",
   "total_records": 4399,
   "domains": {
     "A": {
@@ -12710,8 +12710,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "976ed641728714d316b3c85bde512ab8431998ac20e3a45bbcf941bdede1a6fc",
-      "created_at": "2026-12-17T14:33:23.702Z"
+      "content_hash": "414fbe5887fa4e78c35867e0f5c15647b09e333dcd066f509333f30fee6399e2",
+      "created_at": "2026-12-18T18:37:45.251Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -30316,8 +30316,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "fde5a6c2b6a24f1049a53116cfae3febeaa310f8e18e54b55a9b3d27f9b1d514",
-      "created_at": "2026-12-15T06:36:17.596Z"
+      "content_hash": "6fd1250ba97ea678b286f0829ce945d0ba326083c81a5034387c66dc3e972509",
+      "created_at": "2026-12-18T18:37:59.119Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",
@@ -36609,8 +36609,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "e2dcce35aab78296c17f61569c5fbe6b7723b4ee8221ac2ba5c523b012c8ff05",
-      "created_at": "2026-12-14T23:44:27.204Z"
+      "content_hash": "c0c19da8591af36e6d66d319b8f7e81d878e218364ea0edb56b349397ba88ac4",
+      "created_at": "2026-12-18T18:37:52.174Z"
     },
     "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar",
@@ -36618,8 +36618,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-learnings-quality-verification-intelligence-risingwave.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "16eb18abd1315f3c83d9a2405fd5a72392adbb1d1e964eb2aeec347e75695822",
-      "created_at": "2026-12-14T23:45:00.498Z"
+      "content_hash": "815b4eae28c0c71618d614abc9b6b876cae1d6599fd1a978ead6eca6bf75c057",
+      "created_at": "2026-12-18T18:38:01.477Z"
     },
     "DOM-H-52039FE3": {
       "record_id": "DOM-H-52039FE3",
@@ -70224,8 +70224,8 @@
       "title": "Research & Knowledge Intelligence: facebook/grog3d Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-grog3d-research-knowledge-intelligence-facebook-grog3d-core-invarian.md",
       "repository": "facebook/grog3d",
-      "content_hash": "9ff6dcde00831724a082fb0e2e73a4ccdf6153477aedc8efa9ac4b30e5d27f08",
-      "created_at": "2026-12-12T23:04:07.438Z"
+      "content_hash": "722b7515f32aa7d40ffa0a92f6877f27d3fd18a7759705a3b3e6ec2479f080af",
+      "created_at": "2026-12-18T18:37:35.972Z"
     },
     "DOM-D-0EEB89B7": {
       "record_id": "DOM-D-0EEB89B7",
@@ -70275,8 +70275,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-grog3d-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-grog3d-learnings-research-knowledge-intelligence-hf-facebook-grog3d-.md",
       "repository": "hf-facebook-grog3d-learnings",
-      "content_hash": "8baf9cff97b4fdf5775e0feca88c886496b40c2ccfa1b3ca24d8596e5287c95e",
-      "created_at": "2026-12-12T23:04:45.343Z"
+      "content_hash": "f62ab953d981f12a6acb4e1e3b57c211d71b40a7255a90db297172e72d8853ee",
+      "created_at": "2026-12-18T18:37:56.406Z"
     },
     "DOM-K-AC3C0E39": {
       "record_id": "DOM-K-AC3C0E39",
