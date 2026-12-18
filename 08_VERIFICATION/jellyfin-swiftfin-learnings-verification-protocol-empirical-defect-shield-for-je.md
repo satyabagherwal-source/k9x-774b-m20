@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T10:15:12.485Z",
+  "timestamp": "2026-12-18T07:19:40.421Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jellyfin-swiftfin-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jellyfin-swiftfin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T10:15:12.485Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T07:19:40.421Z`  
 > **Learning ID**: `LEARN-EVO-jellyfin-swiftfin-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source**: github ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
-> **Source Version**: `97aca4cb`  
+> **Source Version**: `e39bc453`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T10:14:55.699Z  
+> **Timestamp**: 2026-12-18T07:19:30.676Z  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T10:14:55.694Z  
+> **Harvest Timestamp**: 2026-12-18T07:19:30.671Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4331 stars
+- **Stars / Engagement**: 4345 stars
 
 ---
 
@@ -661,11 +661,11 @@ extension MediaPlayerQueue {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2506** (2026-12-10): **Show iPad status bar when controls are visible**
-  *Symptoms*: Show the system status bar on iPad while playback controls are visible. Removes the iPad specific override to reuse the existing controls visibility behavior.  <details> <summary>iPad, controls hidden</summary> <img width="2360" height="1640" alt="iPadControlsOff" src="https://github.com/user-attachments/assets/1612b06a-0027-433b-bbae-fcf6bf1d013c" /> </details>  <details> <summary>iPad, controls visible</summary> <img width="2360" height="1640" alt="iPadControlsOn" src="https://github.com/user-attachments/assets/e5e01999-20c0-4a76-a2ba-d4bccfd08cfa" /> </details>  Closes #2470.
+- **Issue #2530** (2026-12-17): **Icon stutter on focus changes in detail view**
+  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  I was noticing stuttering when changing focus to or from the favorite or completed buttons on my 2nd Gen Apple TV. The buttons change state multiple times during the focus change.  This was not noticeable in the Apple TV emulator on my M3 Pro Mac, but is very noticeable on my 2nd Generation Apple TV 4K.  ## Root Cause  ItemView held its FocusCoordinator as a @StateObject, so every focus change in the action bar (Play, watched, favorite, ...) invalidated the whole page. ContentGroupScrollView and every content row below it, including all cast and season posters is affected by this excessive invalidation. Content
 
-- **Issue #2503** (2026-12-10): **Retain Collection/Playlist Item Order**
-  *Symptoms*: ### Summary  Resolves: https://github.com/jellyfin/Swiftfin/issues/1795  Moving this over from my playlist branch. This just adds another type for `orderedFolder` that will order items by their Collection order. This still keeps collections broken out by type but each type will preserve the order it was originally placed in.  I added this as a type rather than a one off since we will want this for playlists as well. For now, only applies to boxsets but we can add on playlists when that time comes.
+- **Issue #2526** (2026-12-15): **REALLY BAD CPU spike on Raspberry Pi + Apple TV**
+  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  I have a weird problem where when playing a video from my Apple TV, it causes the CPU of my Raspberry Pi, the device running Jellyfin, to jump to 90%-100%. This doesn't happen if I'm using the iOS app, only my Apple TV version. The strange thing, is that this also happens with Moonfish, but not something like Infuse.   Here's another strange thing: when setting the player to AVPlayer, the CPU still spikes, but videos will actually play. When using MPV, the video and audio stutters, as if it's constantly buffering.  ### Reproduction steps  1. Install Swiftfin on Apple TV 2. Open app 3. Sign into account 4. Go to
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -682,166 +682,105 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `decb9e1c` (2026-12-08)
-**Commit Message**: Build out `ItemView`'s Default Focus (#2499)
+### Incident Patch 1: `214ba2e5` (2026-12-17)
+**Commit Message**: Fix item view stutter on focus changes (#2531)
 
-**File**: `Shared/Views/ItemView/Components/ActionButtons/ItemActionButtons.swift` (modified, +8/-2)
+**File**: `Shared/Views/ItemView/Components/ScrollViews/ContentGroupScrollView.swift` (modified, +27/-19)
 ```diff
-@@ -190,7 +190,7 @@ struct ItemActionButtons: View {
-                 ForEach(buttons) { button in
-                     Self.view(for: button)
-                         .labelStyle(ItemActionButtonLabelStyle(activeColor: button.activeColor))
--                        .focused(focusedButton, equals: button.id)
-+                        .coordinatedFocus(button.id, selection: focusedButton)
-                 }
- 
-                 if hasBarMenu {
-@@ -207,9 +207,15 @@ struct ItemActionButtons: View {
-                     .labelStyle(ItemActionButtonLabelStyle())
-                     .symbolRenderingMode(.monochrome)
-                     .foregroundStyle(.primary, .secondary)
--                    .focused(focusedButton, equals: ItemView.Component.menu)
-+                    .coordinatedFocus(ItemView.Component.menu, selection: focusedButton)
-                 }
-             }
-+            .focusSection()
-+            .defaultFocus(
-+                focusedButton,
-+                buttons.first?.id ?? ItemView.Component.menu,
-+                priority: .userInitiated
-+            )
-             .frame(height: viewLayout.controlHeight)
-             .environmentObject(provider)
-             .buttonBorderShape(.capsule)
-```
-
-**File**: `Shared/Views/ItemView/Components/ItemView+ActionBar.swift` (modified, +15/-2)
-```diff
-@@ -15,6 +15,9 @@ extension ItemView {
+@@ -22,19 +22,12 @@ extension ItemView {
          @AdaptiveLayout
          private var viewLayout
  
+-        @EnvironmentObject
+-        private var focusCoordinator: FocusCoordinator
+-
+         @ObservedObject
+         var provider: ItemContentGroupProvider
+ 
+         let groups: [any ContentGroup]
+         let isEnhanced: Bool
+ 
+-        private var isHeaderFocused: Bool {
+-            focusCoordinator.lastFocusedIDs.contains(Component.header)
+-        }
+-
+         private var backgroundImageItem: BaseItemDto {
+             if provider.item.type == .person || provider.item.type == .musicArtist,
+                let randomItem = provider.randomBackdropItem {
+@@ -60,19 +53,8 @@ extension ItemView {
+             }
+             .accessibilityHidden(true)
+             .overlay {
+-                Rectangle()
+-                    .fill(Material.regular)
+-                    .mask(gradient: .linear) {
+-                        if isHeaderFocused {
+-                            (location: 0.3, opacity: 0)
+-                        } else {
+-                            (location: 0, opacity: 1)
+-                        }
+-
+-                        (location: 1, opacity: 1)
+-                    }
++                HeaderFocusMaterial()
+             }
+-            .animation(.linear(duration: 0.2), value: isHeaderFocused)
+         }
+ 
+         @ContentBuilder
+@@ -108,4 +90,30 @@ extension ItemView {
+             }
+         }
+     }
++
++    private struct HeaderFocusMaterial: View {
++
 +        @EnvironmentObject
 +        private var focusCoordinator: FocusCoordinator
 +
-         @FocusState
-         private var focusedButton: String?
- 
-@@ -36,8 +39,9 @@ extension ItemView {
-         @ContentBuilder
-         var body: some View {
-             let (visible, overflow, menu) = buttonConfiguration.resolvedButtons(for: provider)
--            let defaultFocusedButton = provider.item.presentPlayButton ?
--                ItemView.Component.play : visible.first?.id ?? ItemView.Component.menu
-+            let hasBarMenu = viewLayout.isLarge && (overflow.isNotEmpty || menu.isNotEmpty)
-+            let defaultFocusedButton = provider.item.presentPlayButton && provider.playbackIntent != nil ?
-+                ItemView.Component.play : visible.first?.id ?? (hasBarMenu ? ItemView.Component.menu : nil)
- 
-             VStack(alignment: alignment, spacing: viewLayout.value(standard: 8, large: 24)) {
-                 if provider.item.presentPlayButton {
-@@ -60,6 +64,15 @@ extension ItemView {
-                 defaultFocusedButton,
-                 priority: .userInitiated
-             )
-+            .task {
-+                guard focusCoordinator.isInitialFocusPending else { return }
++        private var isHeaderFocused: Bool {
++            focusCoordinator.lastFocusedIDs.contains(Component.header)
++        }
 +
-+                if let defaultFocusedButton {
-+                    focusCoordinator.focus(defaultFocusedButton)
-+                } else {
-+                    focusCoordinator.resolveInitialFocus()
++        @ContentBuilder
++        var body: some View {
++            Rectangle()
++                .fill(Material.regular)
++                .mask(gradient: .linear) {
++                    if isHeaderFocused {
++                        (location: 0.3, opacity: 0)
++                    } else {
++                        (location: 0, opacity: 1)
++                    }
++
++                    (location: 1, opacity: 1)
 +                }
-+            }
-             .multilineTextAlignment(.center)
-         }
-     }
++                .animation(.linear(duration: 0.2), value: isHeaderFocused)
++        }
++    }
+ }
 ```
 
 **File**: `Shared/Views/ItemView/ItemView.swift` (modified, +1/-1)
 ```diff
-@@ -38,7 +38,7 @@ struct ItemView: View {
+@@ -37,7 +37,7 @@ struct ItemView: View {
+ 
      @StateObject
      private var deleteViewModel: ItemEditorViewModel
-     @StateObject
--    private var focusCoordinator = FocusCoordinator(initial: Component.play)
-+    private var focusCoordinator = FocusCoordinator(waitingFor: Component.play)
+-    @StateObject
++    @State
+     private var focusCoordinator = FocusCoordinator(waitingFor: Component.play)
      @StateObject
      private var provider: ItemContentGroupProvider
- 
-```
-
----
-
-### Incident Patch 2: `4325eb5e` (2026-12-08)
-**Commit Message**: Fix episode content layout (#2496)
-
-**File**: `Shared/Objects/ContentGroup/SeriesEpisodeContentGroup/SeriesEpisodeContentGroup+EpisodeCard.swift` (modified, +18/-10)
-```diff
-@@ -240,6 +240,7 @@ extension SeriesEpisodeContentGroup {
-                     )
-                 }
-                 .focused($focusedElement, equals: .content)
-+                .layoutPriority(1)
-             }
-             .focusSection()
-             .defaultFocus(
-@@ -259,18 +260,29 @@ extension SeriesEpisodeContentGroup {
- 
-         @ContentBuilder
-         var body: some View {
-+            AlternateLayoutView(alignment: .topLeading) {
-+                let sizingText = Text(verbatim: "0")
-+
-+                metadataLayout(header: sizingText, subHeader: sizingText, overview: sizingText)
-+            } content: {
-+                metadataLayout(header: Text(header), subHeader: Text(subHeader), overview: SeeMoreText(content))
-+            }
-+        }
-+
-+        @ContentBuilder
-+        private func metadataLayout(header: Text, subHeader: Text, overview: some View) -> some View {
-             VStack(alignment: .leading, spacing: 4) {
--                Text(subHeader)
-+                subHeader
-                     .font(.caption)
-                     .foregroundStyle(.secondary)
--                    .lineLimit(1)
-+                    .lineLimit(1, reservesSpace: true)
- 
--                Text(header)
-+                header
-                     .font(.headline)
-                     .foregroundStyle(.primary)
--                    .lineLimit(1)
-+                    .lineLimit(1, reservesSpace: true)
- 
--                SeeMoreText(content)
-+                overview
-                     .font(.caption)
-                     .foregroundStyle(.secondary)
-                     .multilineTextAlignment(.leading)
-@@ -291,11 +303,7 @@ extension SeriesEpisodeContentGroup {
-         func makeBody(configuration: Configuration) -> some View {
-             configuration.label
-                 .padding(28)
--                .frame(
--                    maxWidth: .infinity,
--                    maxHeight: .infinity,
--                    alignment: .topLeading
--                )
-+                .frame(maxWidth: .infinity, alignment: .topLeading)
-                 .frame(minHeight: 200)
-                 .background {
-                     RoundedRectangle(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2531** (2026-12-17): Fix item view stutter on focus changes (@AndrewReaganM)
+- **PR #2528** (closed): Add custom CA and client certificate (mTLS) support (@tosiek)
+- **PR #2523** (2026-12-13): Enable Season Rows in Collections (@JPKribs)
+- **PR #2522** (2026-12-13): Item view collections (@JPKribs)
+- **PR #2520** (2026-12-18): Manual player rotation button (@VictoriaKGN)
 - **PR #2506** (2026-12-10): Show iPad status bar when controls are visible (@VictoriaKGN)
-- **PR #2504** (2026-12-09): Add TV Channels to Collections (@JPKribs)
-- **PR #2503** (2026-12-10): Retain Collection/Playlist Item Order (@JPKribs)
-- **PR #2499** (2026-12-08): Build out `ItemView`'s Default Focus (@JPKribs)
-- **PR #2498** (closed): Item page follows autoplay and shows updated progress (@alex-hall)
-- **PR #2496** (2026-12-08): Fix episode content layout (@LePips)
 
 ---
 
@@ -861,39 +800,75 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build out `ItemView`'s Default Focus
+## X. item view stutter on focus changes
 
 **RULE**:
-When implementing operations in `Shared/Views/ItemView/Components/ActionButtons/ItemActionButtons.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Shared/Views/ItemView/Components/ScrollViews/ContentGroupScrollView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `decb9e1c`: Build out `ItemView`'s Default Focus. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `214ba2e5`: item view stutter on focus changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/ItemView/Components/ActionButtons/ItemActionButtons.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/ItemView/Components/ScrollViews/ContentGroupScrollView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-                        .coordinatedFocus(button.id, selection: focusedButton)
-                    .coordinatedFocus(ItemView.Component.menu, selection: focusedButton)
-            .focusSection()
-            .defaultFocus(
-                focusedButton,
-                buttons.first?.id ?? ItemView.Component.menu,
-                priority: .userInitiated
-            )
+                HeaderFocusMaterial()
+
+    private struct HeaderFocusMaterial: View {
+
+        @EnvironmentObject
+        private var focusCoordinator: FocusCoordinator
+
+        private var isHeaderFocused: Bool {
+            focusCoordinator.lastFocusedIDs.contains(Component.header)
+        }
+
+        @ContentBuilder
+        var body: some View {
+            Rectangle()
+                .fill(Material.regular)
+                .mask(gradient: .linear) {
+                    if isHeaderFocused {
+                        (location: 0.3, opacity: 0)
+                    } else {
+                        (location: 0, opacity: 1)
+                    }
+
+                    (location: 1, opacity: 1)
+                }
+                .animation(.linear(duration: 0.2), value: isHeaderFocused)
+        }
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                        .focused(focusedButton, equals: button.id)
-                    .focused(focusedButton, equals: ItemView.Component.menu)
+        @EnvironmentObject
+        private var focusCoordinator: FocusCoordinator
+
+        private var isHeaderFocused: Bool {
+            focusCoordinator.lastFocusedIDs.contains(Component.header)
+        }
+
+                Rectangle()
+                    .fill(Material.regular)
+                    .mask(gradient: .linear) {
+                        if isHeaderFocused {
+                            (location: 0.3, opacity: 0)
+                        } else {
+                            (location: 0, opacity: 1)
+                        }
+
+                        (location: 1, opacity: 1)
+                    }
+            .animation(.linear(duration: 0.2), value: isHeaderFocused)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `decb9e1c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `214ba2e5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

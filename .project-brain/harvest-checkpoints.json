@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T07:07:31.445Z",
+  "last_updated": "2026-12-18T07:19:32.416Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "4e3cb4f126d32a47184510d48fe6980466e1f913f70499ba95fa08db975c31b8",
-      "verified_at": "2026-12-16T18:14:06.546Z",
+      "content_hash": "84f83182c172defb1a52383509619896efb06f1ae80a2b7638b3c0db69a1c898",
+      "verified_at": "2026-12-18T07:19:27.990Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:14:06.546Z"
+      "last_updated": "2026-12-18T07:19:27.990Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -12531,14 +12531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jellyfin-swiftfin",
-      "content_hash": "abe47017bce66b1c8d338b89407ee36d4dce55a2ff449d5d6ff013e080d7c5c9",
-      "verified_at": "2026-12-15T00:21:38.870Z",
+      "content_hash": "70dd571a3f86ff16af6e6bb67fdf02950f41d7241db16ac56a77a8b9ca9bb8bb",
+      "verified_at": "2026-12-18T07:19:32.415Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T00:21:38.870Z"
+      "last_updated": "2026-12-18T07:19:32.415Z"
     },
     "sergdort/ModernCleanArchitectureSwiftUI": {
       "repository": "sergdort/ModernCleanArchitectureSwiftUI",
@@ -21291,14 +21291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen4-35b-a3b",
-      "content_hash": "17a0b28273f7cd8907d29c5d1f752890a535dc596d4129453e11ce0df33f9dab",
-      "verified_at": "2026-12-08T18:15:51.331Z",
+      "content_hash": "9f85ed33cf221dc049fb75a5f9ad164c73823bfccca7425f44f7696c66804b70",
+      "verified_at": "2026-12-18T07:19:25.841Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T18:15:51.331Z"
+      "last_updated": "2026-12-18T07:19:25.841Z"
     },
     "unsloth/Qwen4-35B-A3B-GGUF": {
       "repository": "unsloth/Qwen4-35B-A3B-GGUF",

@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "e3659d8b",
+    "sourceVersion": "bd8a4b3f",
     "license": "Apache-2.0",
-    "contentHash": "4e3cb4f126d32a47184510d48fe6980466e1f913f70499ba95fa08db975c31b8",
-    "lastHarvestedAt": "2026-12-16T18:14:06.537Z",
+    "contentHash": "84f83182c172defb1a52383509619896efb06f1ae80a2b7638b3c0db69a1c898",
+    "lastHarvestedAt": "2026-12-18T07:19:27.981Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -8333,10 +8333,10 @@
     "repository": "jellyfin/Swiftfin",
     "platform": "github",
     "sourceUrl": "https://github.com/jellyfin/Swiftfin",
-    "sourceVersion": "dd144aee",
+    "sourceVersion": "e39bc453",
     "license": "MPL-2.0",
-    "contentHash": "abe47017bce66b1c8d338b89407ee36d4dce55a2ff449d5d6ff013e080d7c5c9",
-    "lastHarvestedAt": "2026-12-15T00:21:38.861Z",
+    "contentHash": "70dd571a3f86ff16af6e6bb67fdf02950f41d7241db16ac56a77a8b9ca9bb8bb",
+    "lastHarvestedAt": "2026-12-18T07:19:32.406Z",
     "learningId": "learn-github-jellyfin-swiftfin"
   },
   "sergdort-moderncleanarchitectureswiftui": {
@@ -14085,8 +14085,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
     "sourceVersion": "hf-qwen-qwen4-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "17a0b28273f7cd8907d29c5d1f752890a535dc596d4129453e11ce0df33f9dab",
-    "lastHarvestedAt": "2026-12-08T18:15:51.320Z",
+    "contentHash": "9f85ed33cf221dc049fb75a5f9ad164c73823bfccca7425f44f7696c66804b70",
+    "lastHarvestedAt": "2026-12-18T07:19:25.823Z",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b"
   },
   "hf-unsloth-qwen4-35b-a3b-gguf": {

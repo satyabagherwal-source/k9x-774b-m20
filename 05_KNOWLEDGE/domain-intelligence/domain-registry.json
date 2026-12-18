@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T07:07:52.298Z",
+  "last_updated": "2026-12-18T07:19:40.897Z",
   "total_records": 4354,
   "domains": {
     "A": {
@@ -22744,8 +22744,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "1a7a699f5acff6810111e375e8998f9e7dae6ac6e177ae61049ab1888d0da172",
-      "created_at": "2026-12-16T18:14:07.212Z"
+      "content_hash": "589d6de2f4237db95606423062d6aed577cfd6c54d89daf34cbbd07f03fb4c9f",
+      "created_at": "2026-12-18T07:19:28.655Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -22762,8 +22762,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "24a523166243b2d14cf60ed9470bdbfa103d2952906788b3ad1bf84f9b93c425",
-      "created_at": "2026-12-16T18:14:26.462Z"
+      "content_hash": "8f69b755d7dbc07d52ca14a153947e884af7c9452d03c0955a93fdfeeb7252ac",
+      "created_at": "2026-12-18T07:19:38.504Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -57498,8 +57498,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen4-35B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-research-knowledge-intelligence-qwen-qwen4-35b-a3b-core-in.md",
       "repository": "Qwen/Qwen4-35B-A3B",
-      "content_hash": "5d8a4fea9f8bcf61df4a2f78ea3a55fe887970a920dab68207ce2013602a59e7",
-      "created_at": "2026-12-08T18:15:51.671Z"
+      "content_hash": "596301e0b80092278aa4d4e1e2893d36bbda103c8e6fcfcc0acdf1bd06835228",
+      "created_at": "2026-12-18T07:19:26.192Z"
     },
     "DOM-D-D09928D3": {
       "record_id": "DOM-D-D09928D3",
@@ -57549,8 +57549,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen4-35b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-learnings-research-knowledge-intelligence-hf-qwen-qwen4-35.md",
       "repository": "hf-qwen-qwen4-35b-a3b-learnings",
-      "content_hash": "682c401cde59b95d87ee538c03f351d375389e054c3db90e13180559d4555fd3",
-      "created_at": "2026-12-08T18:16:06.736Z"
+      "content_hash": "e7edeadb709ecd85f1391b56cfa230e704bdae42a07d8eb55c7e83573168e866",
+      "created_at": "2026-12-18T07:19:39.458Z"
     },
     "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-core-invar",
@@ -67666,8 +67666,8 @@
       "title": "Architecture Intelligence: jellyfin/Swiftfin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jellyfin-swiftfin-architecture-intelligence-jellyfin-swiftfin-core-invariants.md",
       "repository": "jellyfin/Swiftfin",
-      "content_hash": "bcc8c6119d436a0f8f9c4b0175b4943df623a750f3d7c4a11524c3363cefe0e8",
-      "created_at": "2026-12-11T10:14:57.936Z"
+      "content_hash": "cba406df18e76d69fd112e99d9a9c2db445accb38d0542bafe102b0a5782bc34",
+      "created_at": "2026-12-18T07:19:33.064Z"
     },
     "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants",
@@ -67675,8 +67675,8 @@
       "title": "Architecture Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jellyfin-swiftfin-learnings-architecture-intelligence-jellyfin-swiftfin-learning.md",
       "repository": "jellyfin-swiftfin-learnings",
-      "content_hash": "87ff4c9fcd7246df93eddf165c9c969a6479801bbb7d9c2944aeb020b3066589",
-      "created_at": "2026-12-11T10:15:12.945Z"
+      "content_hash": "50eef229f3e279682eb99d0f4283e83cf60da4500d5176ac6f093e4298fac726",
+      "created_at": "2026-12-18T07:19:40.897Z"
     },
     "DOM-H-F8D1EDC7": {
       "record_id": "DOM-H-F8D1EDC7",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T07:07:52.978Z",
+  "last_updated": "2026-12-18T07:19:41.451Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T07:07:51.179Z",
@@ -643,7 +643,7 @@
       "staged_for_review": 0
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-16T18:14:25.177Z",
+      "processed_at": "2026-12-18T07:19:37.597Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1068,9 +1068,9 @@
       "staged_for_review": 1
     },
     "jellyfin-swiftfin-learnings.md": {
-      "processed_at": "2026-12-15T00:22:27.392Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-18T07:19:39.841Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "bridgecrewio-checkov-learnings.md": {
       "processed_at": "2026-12-13T23:47:30.673Z",
@@ -4348,7 +4348,7 @@
       "staged_for_review": 0
     },
     "hf-qwen-qwen4-35b-a3b-learnings.md": {
-      "processed_at": "2026-12-08T18:16:06.334Z",
+      "processed_at": "2026-12-18T07:19:39.082Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5033,7 +5033,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11805,
+  "total_dossiers_evaluated": 11808,
   "total_canonical_promoted": 1054,
-  "total_staged_for_review": 8743
+  "total_staged_for_review": 8745
 }

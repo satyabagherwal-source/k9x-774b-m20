@@ -20015,3 +20015,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-fb4cedc1` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-18T06:55:01.358Z |
 | `learn-github-fossasia-arnstack` | `https://github.com/fossasia/arnstack` | `b503ce98` | Multi-dimensional audit evidence | 2026-12-18T07:07:27.511Z |
 | `learn-huggingface-google-medgemma-2-26b-a4b-it` | `https://huggingface.co/google/medgemma-2-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-18T07:07:31.426Z |
+| `learn-huggingface-qwen-qwen4-35b-a3b` | `https://huggingface.co/Qwen/Qwen4-35B-A3B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-18T07:19:25.823Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `bd8a4b3f` | Multi-dimensional audit evidence | 2026-12-18T07:19:27.981Z |
+| `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `e39bc453` | Multi-dimensional audit evidence | 2026-12-18T07:19:32.406Z |

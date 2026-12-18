@@ -19982,3 +19982,6 @@
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T06:55:01.358Z` | `gravitl-netmaker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FB4CEDC1` [Domain D] | Yes (`ddfde0f9...`) |
 | `CYCLE-20261218-BHQP` | `2026-12-18T07:07:27.505Z` | `fossasia/arnstack` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`e6e5d5ef...`) |
 | `CYCLE-20261218-BKRH` | `2026-12-18T07:07:31.421Z` | `google/medgemma-2-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md` | Yes (`373ed6e7...`) |
+| `CYCLE-20261218-QVZT` | `2026-12-18T07:19:25.817Z` | `Qwen/Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md` | Yes (`9f85ed33...`) |
+| `CYCLE-20261218-QXNR` | `2026-12-18T07:19:27.975Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14745` | Yes (`84f83182...`) |
+| `CYCLE-20261218-R12O` | `2026-12-18T07:19:32.400Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14746` | Yes (`70dd571a...`) |

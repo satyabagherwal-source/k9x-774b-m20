@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T07:07:31.433Z",
-  "total_cycles_completed": 18795,
-  "total_learnings_persisted": 18795,
-  "total_rules_promoted": 15956,
+  "last_updated": "2026-12-18T07:19:32.413Z",
+  "total_cycles_completed": 18798,
+  "total_learnings_persisted": 18798,
+  "total_rules_promoted": 15958,
   "history": [
-    {
-      "timestamp": "2026-12-17T16:58:31.170Z",
-      "repository": "NativeScript/NativeScript",
-      "learningId": "learn-github-nativescript-nativescript",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T16:58:37.457Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T17:09:25.437Z",
-      "repository": "microsoft/Aion-1.0-Instruct-2.3B",
-      "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T17:09:29.679Z",
       "repository": "meta/folly",
@@ -1403,6 +1382,27 @@
       "repository": "google/medgemma-2-26B-A4B-it",
       "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T07:19:25.831Z",
+      "repository": "Qwen/Qwen4-35B-A3B",
+      "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T07:19:27.988Z",
+      "repository": "GitoxideLabs/gitoxide",
+      "learningId": "learn-github-gitoxidelabs-gitoxide",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T07:19:32.413Z",
+      "repository": "jellyfin/Swiftfin",
+      "learningId": "learn-github-jellyfin-swiftfin",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

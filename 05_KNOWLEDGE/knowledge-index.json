@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T07:07:52.699Z",
+  "last_updated": "2026-12-18T07:19:41.210Z",
   "total_verified_learnings": 9352,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37661,
+  "total_items": 37666,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -261048,8 +261048,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "e3659d8b",
-      "content_hash": "4e3cb4f126d32a47184510d48fe6980466e1f913f70499ba95fa08db975c31b8",
+      "source_version": "bd8a4b3f",
+      "content_hash": "84f83182c172defb1a52383509619896efb06f1ae80a2b7638b3c0db69a1c898",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -261197,6 +261197,11 @@
           "number": 14461,
           "title": "declare Rust 1.95 as the minimum supported version",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14745,
+          "title": "allow Sirocco writers during thread shutdown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261204,7 +261209,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:14:06.178Z",
+      "verified_at": "2026-12-18T07:19:27.599Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261246,10 +261251,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "e3659d8b",
-      "content_hash": "1a7a699f5acff6810111e375e8998f9e7dae6ac6e177ae61049ab1888d0da172",
+      "source_version": "bd8a4b3f",
+      "content_hash": "589d6de2f4237db95606423062d6aed577cfd6c54d89daf34cbbd07f03fb4c9f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T18:14:07.212Z"
+      "persisted_at": "2026-12-18T07:19:28.655Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -261258,10 +261263,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "e3659d8b",
-      "content_hash": "8f0f58a3313cf430d0d72675bc4543c1fa0e1da2d3c9477f03972f1c9a698a97",
+      "source_version": "bd8a4b3f",
+      "content_hash": "95fd4cdd2cc44603644fd477e5100c68538b772adf772970c5291705195ce37d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:14:07.561Z"
+      "persisted_at": "2026-12-18T07:19:28.999Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -261443,9 +261448,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "24a523166243b2d14cf60ed9470bdbfa103d2952906788b3ad1bf84f9b93c425",
+      "content_hash": "8f69b755d7dbc07d52ca14a153947e884af7c9452d03c0955a93fdfeeb7252ac",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T18:14:26.462Z"
+      "persisted_at": "2026-12-18T07:19:38.504Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -261455,9 +261460,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "cdf437573ca5d7c5f0908784edb6b7010ec352d44cc63745571dd586cc1a408c",
+      "content_hash": "338de7391caac40aaed7044f43c448afb6671947db2419f8028618c216589c9f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:14:26.749Z"
+      "persisted_at": "2026-12-18T07:19:38.798Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -268108,8 +268113,8 @@
       "slug": "jellyfin-swiftfin",
       "platform": "github",
       "source_url": "https://github.com/jellyfin/Swiftfin",
-      "source_version": "dd144aee",
-      "content_hash": "abe47017bce66b1c8d338b89407ee36d4dce55a2ff449d5d6ff013e080d7c5c9",
+      "source_version": "e39bc453",
+      "content_hash": "70dd571a3f86ff16af6e6bb67fdf02950f41d7241db16ac56a77a8b9ca9bb8bb",
       "dossier_path": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "promoted_rules": [
@@ -268152,6 +268157,11 @@
           "number": 13471,
           "title": "Build out `ItemView`'s Default Focus",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14746,
+          "title": "item view stutter on focus changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268159,7 +268169,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T00:21:38.455Z",
+      "verified_at": "2026-12-18T07:19:32.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268213,10 +268223,10 @@
       "relative_path": "08_VERIFICATION/jellyfin-swiftfin-verification-protocol-empirical-defect-shield-for-jellyfin-swi.md",
       "title": "Verification Protocol: Empirical Defect Shield for jellyfin/Swiftfin",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "97aca4cb",
-      "content_hash": "7a98dfb6c48aa27d06421fc755cd4f11bab12dd48d32239db244cd94c94a0f37",
+      "source_version": "e39bc453",
+      "content_hash": "1b8368d70b7a0119e42a2ea8809990772d090192c6a6a5b707db45a24d599df5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:14:58.217Z"
+      "persisted_at": "2026-12-18T07:19:33.398Z"
     },
     "rule-8664": {
       "learning_id": "rule-8664",
@@ -268276,9 +268286,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jellyfin-swiftfin-learnings",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa9055a1bd93f50f0c12ea1af1e1d80f58dca78f33229efb6a8911c137085169",
+      "content_hash": "18632c9f13678dd8ec87e3d0ca90eaaffbdd6ac57792fc4f4cef83e76295c357",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:15:13.210Z"
+      "persisted_at": "2026-12-18T07:19:41.210Z"
     },
     "learn-github-ataraxy-labs-sem": {
       "learning_id": "learn-github-ataraxy-labs-sem",
@@ -429501,7 +429511,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "source_version": "hf-qwen-qwen4-35b-a3b",
-      "content_hash": "17a0b28273f7cd8907d29c5d1f752890a535dc596d4129453e11ce0df33f9dab",
+      "content_hash": "9f85ed33cf221dc049fb75a5f9ad164c73823bfccca7425f44f7696c66804b70",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md",
       "promoted_rules": [],
@@ -429510,7 +429520,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T18:15:50.877Z",
+      "verified_at": "2026-12-18T07:19:25.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -429527,9 +429537,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen4-35B-A3B Core Invariants",
       "repository": "Qwen/Qwen4-35B-A3B",
       "source_version": "hf-qwen-qwen4-35b-a3b",
-      "content_hash": "5d8a4fea9f8bcf61df4a2f78ea3a55fe887970a920dab68207ce2013602a59e7",
+      "content_hash": "596301e0b80092278aa4d4e1e2893d36bbda103c8e6fcfcc0acdf1bd06835228",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T18:15:51.671Z"
+      "persisted_at": "2026-12-18T07:19:26.192Z"
     },
     "rule-12155": {
       "learning_id": "rule-12155",
@@ -429591,9 +429601,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen4-35b-a3b-learnings Core Invariants",
       "repository": "hf-qwen-qwen4-35b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "682c401cde59b95d87ee538c03f351d375389e054c3db90e13180559d4555fd3",
+      "content_hash": "e7edeadb709ecd85f1391b56cfa230e704bdae42a07d8eb55c7e83573168e866",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T18:16:06.736Z"
+      "persisted_at": "2026-12-18T07:19:39.458Z"
     },
     "learn-github-dylanvann-react-native-fast-image": {
       "learning_id": "learn-github-dylanvann-react-native-fast-image",
@@ -479890,10 +479900,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jellyfin-swiftfin-architecture-intelligence-jellyfin-swiftfin-core-invariants.md",
       "title": "Architecture Intelligence: jellyfin/Swiftfin Core Invariants",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "97aca4cb",
-      "content_hash": "bcc8c6119d436a0f8f9c4b0175b4943df623a750f3d7c4a11524c3363cefe0e8",
+      "source_version": "e39bc453",
+      "content_hash": "cba406df18e76d69fd112e99d9a9c2db445accb38d0542bafe102b0a5782bc34",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T10:14:57.936Z"
+      "persisted_at": "2026-12-18T07:19:33.064Z"
     },
     "rule-13472": {
       "learning_id": "rule-13472",
@@ -479941,9 +479951,9 @@
       "title": "Architecture Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "87ff4c9fcd7246df93eddf165c9c969a6479801bbb7d9c2944aeb020b3066589",
+      "content_hash": "50eef229f3e279682eb99d0f4283e83cf60da4500d5176ac6f093e4298fac726",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T10:15:12.945Z"
+      "persisted_at": "2026-12-18T07:19:40.897Z"
     },
     "rule-13473": {
       "learning_id": "rule-13473",
@@ -528065,6 +528075,70 @@
       "content_hash": "aece1c5004c83bf8ce729af5bdeb81724304bb35e3b40c7c3ee561129bea397d",
       "domain_letter": "K",
       "persisted_at": "2026-12-18T07:07:49.878Z"
+    },
+    "rule-14745": {
+      "learning_id": "rule-14745",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14745,
+      "title": "allow Sirocco writers during thread shutdown",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "bd8a4b3f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T07:19:27.599Z"
+    },
+    "candidate_directive-allow-sirocco-writers-during-thread-shutdown": {
+      "item_id": "candidate_directive-allow-sirocco-writers-during-thread-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QXXW-allow-sirocco-writers-during-thread-shutdown.md",
+      "title": "allow Sirocco writers during thread shutdown",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "bd8a4b3f",
+      "content_hash": "0dd82e1e79c584a19b0496f8244a3ed9d70158c7f56237f86a8353de6314473f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T07:19:28.342Z"
+    },
+    "rule-14746": {
+      "learning_id": "rule-14746",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14746,
+      "title": "item view stutter on focus changes",
+      "source_url": "https://github.com/jellyfin/Swiftfin",
+      "source_version": "e39bc453",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T07:19:32.034Z"
+    },
+    "candidate_directive-item-view-stutter-on-focus-changes": {
+      "item_id": "candidate_directive-item-view-stutter-on-focus-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R7EB-item-view-stutter-on-focus-changes.md",
+      "title": "item view stutter on focus changes",
+      "repository": "jellyfin-swiftfin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "840344abfafb07573a71dad5713d3b0d7b9e59fb0122551bea750e1ec918df2a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T07:19:40.595Z"
+    },
+    "candidate_directive-gix-zlib-allow-sirocco-writers-during-thread-shutdown": {
+      "item_id": "candidate_directive-gix-zlib-allow-sirocco-writers-during-thread-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R5JG-gix-zlib-allow-sirocco-writers-during-thread-shutdown.md",
+      "title": "gix-zlib): allow Sirocco writers during thread shutdown",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5237eeb366fc128aadc46a50199f5bc754282a40531fa73ceb8c4d07cf75b2da",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T07:19:38.189Z"
     }
   },
   "ai-builder-brain": {

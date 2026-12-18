@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T18:14:25.965Z",
+  "timestamp": "2026-12-18T07:19:37.994Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T18:14:25.965Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T07:19:37.994Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gitoxidelabs-gitoxide-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `e3659d8b`  
+> **Source Version**: `bd8a4b3f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T18:14:04.861Z  
+> **Timestamp**: 2026-12-18T07:19:26.230Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:14:04.856Z  
+> **Harvest Timestamp**: 2026-12-18T07:19:26.224Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12253 stars
+- **Stars / Engagement**: 12259 stars
 
 ---
 
@@ -1664,14 +1664,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3358** (2026-12-16): **fix(gix-fsmonitor): declare Rust 1.95 as the minimum supported version**
-  *Symptoms*:  > [!NOTE] > This PR was written by Claude Opus 5.5 in Claude Code, at Eliah Kagan's direction. The AI researched the history, made the change, and wrote the commit message and this description.  `gix-fsmonitor` and `gix-fsmonitor-daemon` both declare `rust-version = "1.88"`, but both need Rust 1.95. Even with default features, `gix-fsmonitor` depends on `gix-packetline` 0.24.2, which needs 1.95, as does `faster-hex` 2.1.0, which `gix-packetline` pulls in. `gix-fsmonitor-daemon` needs 1.95 through `gix` and many of its plumbing dependencies. This PR raises both declarations to 1.95.  **Motivation:** #3350 fixed the same mistake in `gix-notify`, found while reviewing #3349. Checking every workspace crate that declares less than 1.95 revealed that these two are wrong the same way. Neither crate's declared version is checked in CI.  **How it happened:** 945b52aa300665c69f0be80f8ae941505f2128b3 (#3211) raised `gix-packetline`'s `rust-version` to 1.95. Then 9a84a31eb6 and 2a13881fd3 (#3191) added `gix-fsmonitor` and `gix-fsmonitor-daemon` with 1.88, on top of #3211. `gix-fsmonitor` 0.1.0 was published with 1.88 in the release in 541b4db0a59644b617a8b706b83af23e0b17f7f3, alongside `gix-packetline` 0.24.2. `gix-fsmonitor-daemon` hasn't been released, so the commit is scoped to `gix-fsmonitor` alone.  **Verification** (aarch64 macOS): - With Rust 1.88, `cargo check --locked` fails before compiling anything for both crates. For `gix-fsmonitor` with default features it names
+- **Issue #3368** (2026-12-18): **fix(gix-config): accept a stray carriage return before a quoted subsection**
+  *Symptoms*: (AI agent, OpenCode glm-5.4) This pull request was prepared and is submitted by an AI agent through this account. It speaks only for itself and makes no statements in the account holder's name.  ## Motivation  I compared `gix-config` with `git config --list` on generated configuration files, the way #3345 did. Of 10,956 files, 18 were read by Git and rejected by `gix-config`, and all 18 had the same shape: a carriage return between the section name and a quoted subsection.  ```sh printf '[remote\r"origin"]\nurl = x\n' | git config --file - --list   # remote.origin.url=x ```  `gix-config` rejects the whole file over that one header, so none of its settings can be read.  ## What changes  - `gix-config` skips every whitespace byte but a line ending between a section name and a quoted subsection, as `get_extended_base_var()` in `config.c` does. #3345 did this for the two other places; `section_header()` still skipped spaces and tabs only. It now uses the existing `take_git_whitespace1()`. - A line ending before the quote, a carriage return before `]`, and a carriage return followed by anything but a quote are still errors, as in Git. Git 2.43.0, 2.53.0 and 2.54.0 have the same code here.  Six rows are added to `make_parse_baseline.sh`, answered by Git like the others: three accepted, three rejected.  ## How it was checked  - 10,956 generated files (1,143 from templates for one feature each, 5,829 assembled at random, 3,984 valid files with one or two edits) were given to Git 2.53
 
-- **Issue #3357** (2026-12-16): **Stabilize macOS fsmonitor and diff tests**
-  *Symptoms*: ## Tasks  This section is for Byron only. Models continuing this PR must not add, remove, check, uncheck, rename, or reorder checkboxes here.  - [x] refackiew  ----  Everything below this line was generated by `Codex GPT-6`.  Created by Codex on behalf of Byron. Byron will review before this is ready to merge.  ## Changes  - Let the linked-worktree, async, and symlink configuration interoperability tests follow a full-scan reply during startup. They still require an incremental reply, and the async test verifies that each frontend reports the unique file written for that attempt. [Main-branch macOS failure](https://github.com/GitoxideLabs/gitoxide/actions/runs/49773914063/job/153339820274) - Accept macOS's disconnected-socket error from the mock server when a test client times out before the next reply fragment. The client must still report a timeout. [macOS IPC failure](https://github.com/GitoxideLabs/gitoxide/actions/runs/49745613255/job/153245315245) - Give the recorded MyersMinimal regression input a ten-second completion deadline. The test now reports a timeout if the replay hangs. The instrumented CI run completed the replay in 3.001 seconds and failed the previous three-second assertion. [macOS diff failure](https://github.com/GitoxideLabs/gitoxide/actions/runs/49645617005/job/152904759709) - List `discard` and `clean` next to `reset` in the README's feature list.  ## Validation  - The original linked-worktree assertion failed in 1 of 96 local macOS attempts. The origi
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"02b41763e7e00a75508ebcd61f0c25c6d6309044","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-16T11:53:02.308125Z">2026-12-16T11:53:02.308125Z</relative-time> | `02b4176` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
-  > Merged forcefully as I only reorganized commits, with the tree staying as is which passed CI before.
+- **Issue #3364** (2026-12-17): **fix(gix-pathspec): let `**` behind a literal part match `/` in globs like Git**
+  *Symptoms*: (AI agent, OpenCode glm-5.4) This pull request was prepared and is submitted by an AI agent through this account. It speaks only for itself and makes no statements in the account holder's name.  ## Motivation  Comparing `gix-pathspec` with `git ls-files` on generated pathspecs turned up a class of differences that all have the same shape: a `:(glob)` pathspec whose first wildcard is a `**` right behind its literal part selects fewer paths than it does in Git.  ```sh git ls-files -- ':(glob)dir**'   # dir/file, dir/other, dir/sub/file, dir/sub/sub2/file git ls-files -- ':(glob)x**/z'   # x/y/z, x/z ```  `gix-pathspec` found nothing for the first one and only `x/z` for the second. So a command that filters tracked paths would leave out nested files that `git` selects, for example with `git diff -- ':(glob)src**'`.  ## What changes  - `gix-pathspec` matches `:(glob)` pathspecs the way Git's `git_fnmatch()` in `dir.c` does: the part before the first wildcard is compared as it is, and only the rest goes through `wildmatch()`. The `**` is at the start of what `wildmatch()` sees then and may match `/`, although the Git documentation only says so of a leading `**/`, `/**/` and a trailing `/**`. - `gix-glob` is unchanged. Its pattern matching keeps one byte of the literal part, which is what Git does for ignore patterns in `match_pathname()`; there the `**` stays within one directory. Git's two callers differ, so the rule stays with the caller. - A walk now takes each directory below 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1688,250 +1685,546 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe35dfc7` (2026-12-16)
-**Commit Message**: fix(gix-fsmonitor): declare Rust 1.95 as the minimum supported version
+### Incident Patch 1: `df761885` (2026-12-17)
+**Commit Message**: fix(gix-zlib): allow Sirocco writers during thread shutdown
 
-`gix-fsmonitor` declared `rust-version = "1.88"`, but it needs Rust
-1.95, even with default features. Its `gix-packetline` 0.24.2
-dependency requires 1.95, as does `faster-hex` 2.1.0, which
-`gix-packetline` pulls in. With Rust 1.88,
-`cargo check --locked -p gix-fsmonitor` fails before compiling
-anything, naming those two packages. With `--all-features` the list
-grows to include `gix-notify`, `gix-parallel`, `gix-lock`, `gix-fs`,
-`gix-tempfile` and `parking_lot`. With Rust 1.95.0 it succeeds with
-default features and with `server`, `daemon` and `--all-features`.
+<!-- agent -->
+A thread-local destructor can create a writer after the current
+thread's encoder pool has been destroyed. Looking up the pool with
+`LocalKey::with()` panics in this case, and a panic in a thread-local
+destructor aborts the process.
 
-`gix-fsmonitor-daemon` declared 1.88 too, and needs 1.95 through `gix`
-and many of its plumbing dependencies. It is raised here as well. It
-has not yet been released, so only `gix-fsmonitor` gets a changelog
-entry.
+Use `LocalKey::try_with()` and allocate an encoder when the pool is
+unavailable. Returning the encoder already handles that case.
 
-Both crates were added with 1.88 in 9a84a31eb6 and 2a13881fd3 (#3191),
-on top of 945b52aa30 (#3211), which had already raised
-`gix-packetline` to 1.95. `gix-notify` came from the same PR with the
-same mismatch, fixed in a842ab96ca (#3350).
+The new writer regression test aborted before the fix and passes after
+it. The test initializes the writer pool after registering its own
+thread-local destructor, then writes and verifies a zlib stream from
+that destructor.
 
-The mismatch shipped: `gix-fsmonitor` 0.1.0 was released in 541b4db0a5
-with `rust-version = "1.88"`, a
+Assisted-by: GPT 6.2 Sol
+Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
 
-**File**: `gix-fsmonitor-daemon/Cargo.toml` (modified, +1/-1)
+**File**: `gix-zlib/src/stream/deflate/sirocco_backend.rs` (modified, +8/-5)
 ```diff
-@@ -4,7 +4,7 @@ lints.workspace = true
- name = "gix-fsmonitor-daemon"
- version = "0.1.0"
- edition = "2024"
--rust-version = "1.88"
-+rust-version = "1.95"
- license = "MIT OR Apache-2.0"
- description = "A filesystem monitor daemon implementing Git hook v2 and native IPC"
- repository = "https://github.com/GitoxideLabs/gitoxide"
+@@ -39,11 +39,14 @@ thread_local! {
+ impl State {
+     /// A state for `level` from this thread's pool, or a new one.
+     fn take(level: Level) -> State {
+-        let pooled = POOL.with(|pool| {
+-            let mut pool = pool.borrow_mut();
+-            let i = pool.iter().position(|s| s.encoder.level() == level)?;
+-            Some(pool.swap_remove(i))
+-        });
++        let pooled = POOL
++            .try_with(|pool| {
++                let mut pool = pool.borrow_mut();
++                let i = pool.iter().position(|s| s.encoder.level() == level)?;
++                Some(pool.swap_remove(i))
++            })
++            .ok()
++            .flatten();
+         pooled.unwrap_or_else(|| State {
+             encoder: Encoder::new(sirocco::Format::Zlib, level),
+             input: Vec::new(),
 ```
 
-**File**: `gix-fsmonitor/Cargo.toml` (modified, +1/-1)
+**File**: `gix-zlib/tests/zlib/stream/deflate.rs` (modified, +25/-0)
 ```diff
-@@ -4,7 +4,7 @@ lints.workspace = true
- name = "gix-fsmonitor"
- version = "0.1.0"
- edition = "2024"
--rust-version = "1.88"
-+rust-version = "1.95"
- license = "MIT OR Apache-2.0"
- description = "Git filesystem monitor clients and an embeddable server"
- repository = "https://github.com/GitoxideLabs/gitoxide"
-```
-
----
-
-### Incident Patch 2: `a842ab96` (2026-12-16)
-**Commit Message**: fix(gix-notify): declare Rust 1.95 as the minimum supported version
-
-`gix-notify` declared `rust-version = "1.88"`, but it needs Rust 1.95 on
-every platform. It always depends on `gix-parallel` 0.50.2, which
-requires 1.95, as do `parking_lot` 0.13.0, `parking_lot_core` 0.10.0
-and `lock_api` 0.5.0, which `gix-parallel` pulls in. With Rust 1.88,
-`cargo check --locked -p gix-notify` fails before compiling anything,
-naming those four packages. With Rust 1.95.0 it succeeds, natively and
-for `x86_64-unknown-freebsd`, with and without the `async` feature.
-
-The mismatch came from two changes landing close together:
-
-- 945b52aa30 (#3211) upgraded `parking_lot` to 0.13.0 and raised
-  `rust-version` to 1.95 in 48 workspace packages, including
-  `gix-parallel`. `gix-notify` was not yet in the workspace there.
-- 1ac8fe18d7 (#3191) added `gix-notify` with `rust-version = "1.88"`
-  and a `gix-parallel` dependency. Its branch was rebased onto the
-  merge of #3211 before being merged, but its `rust-version` was kept.
-
-The mismatch shipped: `gix-notify` 0.1.0 was released in 541b4db0a5
-with `rust-version = "1.88"`, alongside `gix-parallel` 0.50.2, which
-requires 1.95.
-
-No check caught this because `
-
-**File**: `gix-notify/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ license = "MIT OR Apache-2.0"
- description = "Bounded filesystem notifications for long-running applications"
- authors = ["Sebastian Thiel <sebastian.thiel@icloud.com>"]
- edition = "2024"
--rust-version = "1.88"
-+rust-version = "1.95"
- include = ["/src/**/*", "/examples/**/*", "/LICENSE-*"]
+@@ -207,6 +207,31 @@ fn writer_clone_and_reset() -> gix_error::TestResult {
+     Ok(())
+ }
  
- [package.metadata.qa]
++#[test]
++fn writer_can_be_created_during_thread_shutdown() {
++    struct FinalWrite;
++
++    impl Drop for FinalWrite {
++        fn drop(&mut self) {
++            let data = b"write during thread shutdown";
++            let output = compressed(data, Compression::BEST_SPEED);
++            assert_deflate_buffer(output, data).expect("the final stream can be decoded");
++        }
++    }
++
++    std::thread_local! {
++        static FINAL_WRITE: FinalWrite = const { FinalWrite };
++    }
++
++    std::thread::spawn(|| {
++        // Register this destructor first so it can run after the writer's encoder cache is dropped.
++        FINAL_WRITE.with(|_| {});
++        drop(deflate::Write::new(io::sink(), Compression::BEST_SPEED));
++    })
++    .join()
++    .expect("the writer works during thread-local destruction");
++}
++
+ #[test]
+ fn writes_after_finishing_fail_until_reset() -> gix_error::TestResult {
+     let mut writer = deflate::Write::new(Vec::new(), Compression::BEST_SPEED);
 ```
 
 ---
 
-### Incident Patch 3: `2db9dd96` (2026-12-16)
-**Commit Message**: fix(gix-notify): preserve restart requests during watch replacement
+### Incident Patch 2: `b1a0dd5b` (2026-12-18)
+**Commit Message**: fix(gix-config): accept a stray carriage return before a quoted subsection
 
-A kqueue root rename can arrive while a caller is adding another
-watch. The retained registration can lose coverage after the reuse
-decision but before `replace()` clears its restart flag. The caller
-then sees a coverage error, but retrying the same set silently keeps
-the old registration and misses changes to the recreated root.
+`Git` skips every whitespace byte but a line ending between the name of
+a section and a quoted subsection, so it reads `[remote\r"origin"]`.
+`gix-config` only skipped spaces and tabs there and rejected the whole
+file. #3345 moved the two other places where this matters to
+`take_git_whitespace1()`; the section header was left out.
 
-Decide reuse and transition queue state under the same lock. Consume a
-restart request when retiring its registration so callbacks from a
-retained registration can still request recovery. Keep wakeups and
-native operations outside the lock.
+The header uses it as well now. A line ending is still an error there,
+and so is a carriage return that is not followed by a quote, as in
+`Git`.
 
-Co-authored-by: Codex <[REDACTED_EMAIL]>
+Six rows of `make_parse_baseline.sh` are answered by `Git` itself, like
+the other rows; three of them fail without this change.
 
-**File**: `gix-notify/src/lib.rs` (modified, +10/-9)
+Of 10,956 generated configuration files, 18 differed from `Git` for
+this reason. With the change, `gix-config` and `Git 2.53.0` accept and
+reject the same files and list the same values, except for 59 files
+with a NUL byte, which `git config --list` does not show in full. Git
+2.43.0 gives the same answers on all 18.
+
+Assisted-by: OpenCode agent (glm-5.4)
+
+**File**: `gix-config/src/parse/from_bytes/mod.rs` (modified, +3/-1)
 ```diff
-@@ -98,6 +98,8 @@ use gix_parallel::{Mutable, OwnShared, lock};
- 
- mod backend;
- mod queue;
-+#[cfg(test)]
-+mod tests;
- 
- /// Runtime-independent asynchronous operations using the same native backends and bounded queue.
- #[cfg(feature = "async")]
-@@ -344,7 +346,8 @@ impl Watcher {
- 
-     /// Replace the desired watch set, reporting any registration failure with its cause.
-     ///
--    /// Repeating a healthy set is a no-op; repeating a failed set retries it. Duplicates are
-+    /// Repeating a healthy set is a no-op; repeating a failed set retries it. Coverage loss
-+    /// reported by a retained backend during replacement still requires a retry. Duplicates are
-     /// combined, preferring recursive coverage; descendants of recursive roots are redundant.
-     /// A change invalidates the previous generation
-     /// before any native registration changes. Success requires a new baseline scan; it does not
-@@ -369,21 +372,19 @@ impl Watcher {
-                 recursive: *recursive,
-             })
-             .collect();
--        let reuse_backend = {
--            let state = lock(&self.state);
-+        let (reuse_backend, registration) = {
-+            // A callback cannot request a restart between the reuse decision and this transition.
-+            let mut state = lock(&self.state);
-             if desired == self.desired && !state.needs_restart {
-                 return Ok(());
-             }
--            self.backend.is_some() && !state.needs_restart && !desired.is_empty()
--        };
--        let registration = {
--            let mut state = lock(&self.state);
-+            let reuse_backend = self.backend.is_some() && !state.needs_restart && !desired.is_empty();
-             if !reuse_backend {
-                 state.registration = state.registration.wrapping_add(1);
-+                state.needs_restart = false;
-             }
-             state.invalidate(Loss::WatchSetChanged);
--            state.needs_restart = false;
--            state.registration
-+            (reuse_backend, state.registration)
+@@ -172,7 +172,9 @@ fn section_header(backing: &[u8], i: &mut &[u8]) -> ParseResult<section::HeaderD
          };
-         self.desired = desired;
-         if !reuse_backend {
+     }
+ 
+-    let whitespace = take_spaces1(&mut c)?;
++    // Git skips every whitespace byte but a line ending here, so a carriage return that is not part
++    // of one may separate the name from a quoted subsection: `[section\r"subsection"]`.
++    let whitespace = take_git_whitespace1(&mut c)?;
+     let Some(rest) = c.strip_prefix(b"\"") else {
+         return Err(());
+     };
 ```
 
-**File**: `gix-notify/src/tests.rs` (added, +70/-0)
+**File**: `gix-config/tests/fixtures/make_parse_baseline.sh` (modified, +8/-0)
 ```diff
-@@ -0,0 +1,70 @@
-+use std::sync::atomic::{AtomicBool, Ordering};
+@@ -50,3 +50,11 @@ baseline 0 cr-before-first-header '\r[submodule "module"]\nurl = ../good\n'
+ baseline 0 cr-before-key '[submodule "module"]\n\rurl = ../good\n'
+ baseline 0 cr-before-comment "${module}\r# comment\n"
+ baseline 128 cr-before-separator "${module}branch\r= main\n"
++# Git takes a carriage return that is not part of a line ending for whitespace between the section name and
++# a quoted subsection. A line ending there, or one before the closing bracket, is still an error.
++baseline 0 cr-before-quoted-subsection '[submodule\r"module"]\nurl = ../good\n'
++baseline 0 cr-after-space-before-quoted-subsection '[submodule \r"module"]\nurl = ../good\n'
++baseline 0 cr-before-quoted-subsection-in-crlf-file '[submodule\r"module"]\r\nurl = ../good\r\n'
++baseline 128 crlf-before-quoted-subsection '[submodule\r\n"module"]\nurl = ../good\n'
++baseline 128 cr-before-closing-bracket '[submodule "module"\r]\nurl = ../good\n'
++baseline 128 cr-before-unquoted-name '[submodule\rmodule]\nurl = ../good\n'
+```
+
+---
+
+### Incident Patch 3: `06e97984` (2026-12-17)
+**Commit Message**: fix(gix): resolve relative `core.excludesFile` and `core.attributesFile` against the worktree root
+
+Git changes into the top of the worktree during setup, so a relative
+`core.excludesFile` or `core.attributesFile` is read from the worktree root,
+no matter which subdirectory `git` is invoked from. `gix` resolved these paths
+against `Repository::current_dir()` instead, so opening a repository from a
+subdirectory looked for the file there, didn't find it, and silently dropped
+its patterns. With `core.excludesFile = .my-ignore`, `git status` in `sub/`
+treats the listed files as ignored, while `Repository::excludes()` opened from
+`sub/` does not, so a directory walk or status from there reports them as
+untracked.
+
+A likely downstream instance is in `starship`, whose `git_status` module
+showed untracked files that `git status` didn't, for a user whose
+repository-local `core.excludesFile` was set to `.mygitignore`
+(https://github.com/starship/starship/issues/6881#issuecomment-3252566332).
+The comment doesn't say which directory the prompt was in, so this is the
+most plausible cause rather than a confirmed one.
+
+Now `Repository::excludes()`, `attributes()`, `attributes_only()`,
+`attribute_
+
+**File**: `gix/src/config/cache/access.rs` (modified, +23/-23)
+```diff
+@@ -239,11 +239,11 @@ impl Cache {
+     }
+ 
+     /// Select the global excludes file, observing configured candidates before optional-file checks and any fallback.
+-    /// Resolve both configured and fallback paths against `current_dir`, when given, before observation.
++    /// Resolve both configured and fallback paths against `base_dir` (the worktree root, or the current directory in bare repositories), when given, before observation.
+     #[cfg(feature = "excludes")]
+     pub(crate) fn excludes_file(
+         &self,
+-        current_dir: Option<&std::path::Path>,
++        base_dir: Option<&std::path::Path>,
+         observe: &mut dyn FnMut(&std::path::Path),
+     ) -> Result<Option<PathBuf>> {
+         match trusted_file_path_with_observer(
+@@ -252,20 +252,17 @@ impl Cache {
+             self.filter_config_section,
+             self.lenient_config,
+             self.environment,
+-            current_dir,
++            base_dir,
+             observe,
+         )
+         .or_raise(|| gix_error::message("The value for `core.excludesFile` could not be read from configuration"))?
+         {
+             Some(path) => Ok(Some(path)),
+             None => {
+-                let fallback = self
+-                    .xdg_config_path("ignore")
+-                    .or_error()?
+-                    .map(|path| match current_dir {
+-                        Some(base) => base.join(path),
+-                        None => path,
+-                    });
++                let fallback = self.xdg_config_path("ignore").or_error()?.map(|path| match base_dir {
++                    Some(base) => base.join(path),
++                    None => path,
++                });
+                 if let Some(path) = &fallback {
+                     observe(path);
+                 }
+@@ -434,8 +431,8 @@ impl Cache {
+             filters,
+             attributes: self
+                 .assemble_attribute_globals(
+-                    repo.common_dir(),
+-                    repo.current_dir(),
++                    &repo.current_dir().join(repo.common_dir()),
++                    &repo.pattern_file_base(),
+                     attributes_source,
+                     self.attributes,
+                 )?
+@@ -456,42 +453,45 @@ impl Cache {
+         })
+     }
+ 
++    /// Assemble global excludes, including `$GIT_COMMON_DIR/info/exclude`, with `common_dir` used as is.
++    /// Relative global exclude files are resolved against `base_dir`.
+     #[cfg(feature = "excludes")]
+     pub(crate) fn assemble_exclude_globals(
+         &self,
+-        git_dir: &std::path::Path,
+-        current_dir: &std::path::Path,
++        common_dir: &std::path::Path,
++        base_dir: &std::path::Path,
+         overrides: Option<gix_ignore::Search>,
+         source: gix_worktree::stack::state::ignore::Source,
+         buf: &mut Vec<u8>,
+     ) -> Result<gix_worktree::stack::state::Ignore> {
+-        let excludes_file = self.excludes_file(Some(current_dir), &mut |_| {})?;
++        let excludes_file = self.excludes_file(Some(base_dir), &mut |_| {})?;
+         let parse_ignore = self.ignore_pattern_parser()?;
+         Ok(gix_worktree::stack::state::Ignore::new(
+             overrides.unwrap_or_default(),
+-            gix_ignore::Search::from_git_dir(&current_dir.join(git_dir), excludes_file, buf, parse_ignore)
++            gix_ignore::Search::from_git_dir(common_dir, excludes_file, buf, parse_ignore)
+                 .or_raise(|| gix_error::message("Could not read repository exclude"))?,
+             None,
+             source,
+             parse_ignore,
+         ))
+     }
+ 
+-    /// Assemble global attributes, including `$GIT_COMMON_DIR/info/attributes`.
++    /// Assemble global attributes, including `$GIT_COMMON_DIR/info/attributes`, with `common_dir` used as is.
++    /// Relative global attribute files are resolved against `base_dir`.
+     #[cfg(feature = "attributes")]
+     pub(crate) fn assemble_attribute_globals(
+         &self,
+         common_dir: &std::path::Path,
+-        current_dir: &std::path::Path,
++        base_dir: &std::path::Path,
+         source: gix_worktree::stack::state::attributes::Source,
+         attributes: crate::open::permissions::Attributes,
+     ) -> Result<(gix_worktree::stack::state::Attributes, Vec<u8>)> {
+         let attribute_files = self
+-            .attribute_global_paths(attributes, Some(current_dir), &mut |_| {})?
++            .attribute_global_paths(attributes, Some(base_dir), &mut |_| {})?
+             .into_iter()
+             .flatten()
+-            .map(|path| current_dir.join(path));
+-        let info_attributes_path = current_dir.join(common_dir).join("info").join("attributes");
++            .map(|path| base_dir.join(path));
++        let info_attributes_path = common_dir.join("info").join("attributes");
+         let mut buf = Vec::new();
+         let mut collection = gix_attributes::search::MetadataCollection::default();
+         let state = gix_worktree::stack::state::Attributes::new(
+@@ -509,7 +509,7 @@ impl Cache {
+     pub(cr
+```
+
+**File**: `gix/src/config/cache/mod.rs` (modified, +3/-2)
+```diff
+@@ -38,7 +38,8 @@ impl crate::Repository {
+             kind: DependencyKind::Ignore,
+         });
+         // Share selection with pattern loading, retaining optional candidates before existence checks.
+-        self.config.excludes_file(Some(self.current_dir()), &mut |path| {
++        let pattern_file_base = self.pattern_file_base();
++        self.config.excludes_file(Some(&pattern_file_base), &mut |path| {
+             dependencies.push(Dependency {
+                 path: path.to_owned(),
+                 kind: DependencyKind::Ignore,
+@@ -51,7 +52,7 @@ impl crate::Repository {
+             });
+             self.config.attribute_global_paths(
+                 self.options.permissions.attributes,
+-                Some(self.current_dir()),
++                Some(&pattern_file_base),
+                 &mut |path| {
+                     dependencies.push(Dependency {
+                         path: path.to_owned(),
+```
+
+**File**: `gix/src/repository/attributes.rs` (modified, +32/-15)
+```diff
+@@ -9,18 +9,17 @@ impl Repository {
+     /// Selection respects repository permissions and configuration path interpolation. Selected paths are included
+     /// even if the files do not exist. Per-directory `.gitattributes` and `$GIT_COMMON_DIR/info/attributes` are excluded;
+     /// obtain the latter by joining `info/attributes` to [`common_dir()`][Self::common_dir].
++    /// Like in Git, a relative `core.attributesFile` is resolved against the root of the worktree if there is one,
++    /// or against the [current directory][Self::current_dir()] otherwise.
+     #[cfg(feature = "attributes")]
+     pub fn attribute_global_paths(&self) -> Result<Vec<std::path::PathBuf>> {
++        let base = self.pattern_file_base();
+         Ok(self
+             .config
+-            .attribute_global_paths(
+-                self.options.permissions.attributes,
+-                Some(self.current_dir()),
+-                &mut |_| {},
+-            )?
++            .attribute_global_paths(self.options.permissions.attributes, Some(&base), &mut |_| {})?
+             .into_iter()
+             .flatten()
+-            .map(|path| self.current_dir().join(path))
++            .map(|path| base.join(path))
+             .collect())
+     }
+ 
+@@ -36,6 +35,7 @@ impl Repository {
+     /// This takes into consideration all the usual repository configuration, namely:
+     ///
+     /// * `$XDG_CONFIG_HOME/…/ignore|attributes` if `core.excludesFile|attributesFile` is *not* set, otherwise use the configured file.
++    ///   Like Git, a relative configured path is resolved against the worktree root, or the current directory in bare repositories.
+     /// * `$GIT_COMMON_DIR/info/exclude|attributes` if present.
+     #[cfg(feature = "attributes")]
+     pub fn attributes(
+@@ -51,14 +51,14 @@ impl Repository {
+             gix_glob::pattern::Case::Sensitive
+         };
+         let (attributes, mut buf) = self.config.assemble_attribute_globals(
+-            self.common_dir(),
+-            self.current_dir(),
++            &self.current_dir().join(self.common_dir()),
++            &self.pattern_file_base(),
+             attributes_source,
+             self.options.permissions.attributes,
+         )?;
+         let ignore = self.config.assemble_exclude_globals(
+-            self.common_dir(),
+-            self.current_dir(),
++            &self.current_dir().join(self.common_dir()),
++            &self.pattern_file_base(),
+             exclude_overrides,
+             ignore_source,
+             &mut buf,
+@@ -91,8 +91,8 @@ impl Repository {
+             gix_glob::pattern::Case::Sensitive
+         };
+         let (attributes, buf) = self.config.assemble_attribute_globals(
+-            self.common_dir(),
+-            self.current_dir(),
++            &self.current_dir().join(self.common_dir()),
++            &self.pattern_file_base(),
+             attributes_source,
+             self.options.permissions.attributes,
+         )?;
+@@ -120,6 +120,7 @@ impl Repository {
+     /// This takes into consideration all the usual repository configuration, namely:
+     ///
+     /// * `$XDG_CONFIG_HOME/…/ignore` if `core.excludesFile` is *not* set, otherwise use the configured file.
++    ///   Like Git, a relative configured path is resolved against the worktree root, or the current directory in bare repositories.
+     /// * `$GIT_COMMON_DIR/info/exclude` if present.
+     ///
+     /// When only excludes are desired, this is the most efficient way to obtain them. Otherwise use
+@@ -138,9 +139,13 @@ impl Repository {
+             gix_glob::pattern::Case::Sensitive
+         };
+         let mut buf = Vec::with_capacity(512);
+-        let ignore =
+-            self.config
+-                .assemble_exclude_globals(self.common_dir(), self.current_dir(), overrides, source, &mut buf)?;
++        let ignore = self.config.assemble_exclude_globals(
++            &self.current_dir().join(self.common_dir()),
++            &self.pattern_file_base(),
++            overrides,
++            source,
++            &mut buf,
++        )?;
+         let state = gix_worktree::stack::State::IgnoreStack(ignore);
+         let attribute_list = state.id_mappings_from_index(index, index.path_backing(), case);
+         Ok(AttributeStack::new(
+@@ -155,4 +160,16 @@ impl Repository {
+             self,
+         ))
+     }
 +
-+use gix_error::{TestResult, conflict};
++    /// Return the directory that relative global pattern files, like `core.excludesFile` and `core.attributesFile`,
++    /// are resolved against.
++    ///
++    /// Git changes into the top of the worktree before reading them, so that's used if there is one.
++    /// Otherwise, it's the [current directory][Self::current_dir()].
++    pub(crate) fn pattern_file_base(&self) -> std::path::PathBuf {
++        match self.workdir() {
++            Some(workdir) => self.current_dir().join(workdir),
++            None => self.current_dir().to_owned(),
++        }
++    }
+ }
+```
+
+**File**: `gix/tests/fixtures/make_relative_pattern_files.sh` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++#!/usr/bin/env bash
++set -eu -o pipefail
 +
-+use super::*;
++# `core.excludesFile` and `core.attributesFile` are relative paths. Git runs from the top of the
++# worktree, so it resolves them against the worktree root even when invoked from `sub/`.
++git init -q
++git config core.excludesFile .my-ignore
++git config core.attributesFile .my-attributes
++printf 'secret\n' >.my-ignore
++printf 'file mine\n' >.my-attributes
++
++# `sub/` contains no pattern files, so a lookup from there would not find any.
++mkdir sub
++touch sub/secret sub/file
++
++# Record what Git reports from within `sub/` for paths relative to the worktree root.
++(cd sub && git check-ignore --no-index ../sub/secret) >.git/check-ignore.baseline
++(cd sub && git check-attr mine -- ../sub/file) >.git/check-attr.baseline
+```
+
+**File**: `gix/tests/gix/repository/attributes.rs` (modified, +45/-2)
+```diff
+@@ -13,12 +13,15 @@ fn global_paths_include_missing_files_without_loading_them() -> TestResult {
+         &gix::config::tree::Core::ATTRIBUTES_FILE,
+         "definitely-missing-attributes",
+     )?;
+-    let expected = repo.current_dir().join("definitely-missing-attributes");
++    let expected = repo
++        .current_dir()
++        .join(repo.workdir().expect("non-bare"))
++        .join("definitely-missing-attributes");
+     assert!(!expected.exists(), "the selected file is absent");
+     assert_eq!(
+         repo.attribute_global_paths()?,
+         vec![expected],
+-        "relative configured paths resolve against the captured current directory, even when absent"
++        "relative configured paths resolve against the worktree root, even when absent"
+     );
+     let index = repo.index_or_empty()?;
+     repo.attributes_only(
+@@ -47,3 +50,43 @@ fn global_paths_preserve_strict_and_lenient_configuration_handling() -> TestResu
+     );
+     Ok(())
+ }
 +
 +#[test]
-+fn loss_reported_by_a_reused_registration_requires_a_same_set_retry() -> TestResult {
-+    let first = tempfile::tempdir()?;
-+    let second = tempfile::tempdir()?;
-+    let watch = |dir: &tempfile::TempDir| Watch {
-+        path: dir.path().to_owned(),
-+        recursive: false,
-+    };
-+    let mut watcher = Watcher::new(Options::default())?;
-+    watcher.replace([watch(&first)])?;
-+    let _ = watcher.drain(Budget::default());
-+
-+    let registration = lock(&watcher.state).registration;
-+    let sender = OwnShared::new(queue::Sender::new(watcher.state.clone(), registration));
-+    let weak_sender = OwnShared::downgrade(&sender);
-+    let report_loss = AtomicBool::new(true);
-+    // Publish through the retained registration at the first wake after the transition, before
-+    // native replacement starts. The flag prevents the publication's own wake from recursing.
-+    lock(&watcher.state).waker = Some(OwnShared::new(move || {
-+        if report_loss.swap(false, Ordering::Relaxed)
-+            && let Some(sender) = weak_sender.upgrade()
-+        {
-+            sender.publish(
-+                Vec::new(),
-+                Some(Loss::BackendError),
-+                Some(conflict("retained watch lost coverage").raise()),
-+            );
-+        }
-+    }));
-+
-+    let desired = [watch(&first), watch(&second)];
-+    watcher.replace(desired.clone())?;
-+    let lost = watcher.drain(Budget::default());
++fn relative_core_attributes_file_resolves_against_the_worktree_root() -> TestResult {
++    if gix_testtools::run_in_isolated_process()? {
++        return Ok(());
++    }
++    let root = gix_testtools::scripted_fixture_read_only("make_relative_pattern_files.sh")?.canonicalize()?;
++    let git_baseline = std::fs::read_to_string(root.join(".git/check-attr.baseline"))?;
 +    assert_eq!(
-+        lost.loss,
-+        Some(Loss::BackendError),
-+        "the retained registration can still report coverage loss during replacement"
-+    );
-+    assert!(
-+        lost.error.is_some_and(|error| error.is_conflict()),
-+        "loss explains the need to retry"
++        git_baseline.trim(),
++        "../sub/file: mine: set",
++        "Git, invoked from `sub/`, reads the relative `core.attributesFile` from the worktree root"
 +    );
 +
-+    watcher.replace(desired.clone())?;
++    let _cwd = gix_testtools::set_current_dir(root.join("sub"))?;
++    let repo = gix::open_opts(&root, crate::restricted())?;
 +    assert_eq!(
-+        watcher.drain(Budget::default()).loss,
-+        Some(Loss::WatchSetChanged),
-+        "retrying the same set must re-register after a loss"
++        repo.current_dir(),
++        root.join("sub"),
++        "the repository is opened from a subdirectory"
++    );
++    assert_eq!(
++        repo.attribute_global_paths()?,
++        vec![root.join(".my-attributes")],
++        "relative configured paths resolve against the worktree root"
++    );
++    let index = repo.index_or_empty()?;
++    let mut attributes = repo.attributes_only(
++        &index,
++        gix_worktree::stack::state::attributes::Source::WorktreeThenIdMapping,
++    )?;
++    let mut outcome = attributes.selected_attribute_matches(["mine"]);
++    assert!(
++        attributes
++            .at_entry("sub/file", Some(gix::index::entry::Mode::FILE))?
++            .matching_attributes(&mut outcome),
++        "like Git, the relative `core.attributesFile` is found in the worktree root, not the current directory"
++    );
++    Ok(())
++}
+```
+
+**File**: `gix/tests/gix/repository/excludes.rs` (modified, +31/-0)
+```diff
+@@ -135,3 +135,34 @@ fn worktree_info_exclude_from_common_dir() -> TestResult {
+     );
+     Ok(())
+ }
++
++#[test]
++fn relative_core_excludes_file_resolves_against_the_worktree_root() -> TestResult {
++    if gix_testtools::run_in_isolated_process()? {
++        return Ok(());
++    }
++    let root = gix_testtools::scripted_fixture_read_only("make_relative_pattern_files.sh")?.canonicalize()?;
++    let git_baseline = std::fs::read_to_string(root.join(".git/check-ignore.baseline"))?;
++    assert_eq!(
++        git_baseline.trim(),
++        "../sub/secret",
++        "Git, invoked from `sub/`, reads the relative `core.excludesFile` from the worktree root"
 +    );
 +
-+    sender.publish(
-+        Vec::new(),
-+        Some(Loss::BackendError),
-+        Some(conflict("stale registration").raise()),
++    let _cwd = gix_testtools::set_current_dir(root.join("sub"))?;
++    let repo = gix::open_opts(&root, crate::restricted())?;
++    assert_eq!(
++        repo.current_dir(),
++        root.join("sub"),
++        "the repository is opened from a subdirectory"
 +    );
-+    drop(sender);
-+    watcher.replace(desired)?;
-+    let healthy = watcher.drain(Budget::default());
++    let index = repo.index_or_empty()?;
++    let mut excludes = repo.excludes(&index, None, Source::WorktreeThenIdMappingIfNotSkipped)?;
 +    assert!(
-+        healthy.loss.is_none() && healthy.error.is_none(),
-+        "callbacks and shutdown from the old registration leave the recovered set healthy"
++        excludes
++            .at_entry("sub/secret", Some(gix::index::entry::Mode::FILE))?
++            .is_excluded(),
++        "like Git, the relative `core.excludesFile` is found in the worktree root, not the current directory"
 +    );
 +    Ok(())
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3358** (2026-12-16): fix(gix-fsmonitor): declare Rust 1.95 as the minimum supported version (@EliahKagan)
-- **PR #3357** (2026-12-16): Stabilize macOS fsmonitor and diff tests (@Byron)
-- **PR #3356** (2026-12-16): ci: cache Cargo artifacts in gix-reqwest unstable and wasm jobs (@JaviCKP)
-- **PR #3355** (2026-12-16): fix(gix-notify): preserve restart requests during watch replacement (@EliahKagan)
-- **PR #3354** (2026-12-16): fix(gix-notify): recover lost kqueue watch roots on iOS (@EliahKagan)
-- **PR #3353** (closed): fix(gix-notify): reconcile regular file creates incrementally on FreeBSD (@EliahKagan)
+- **PR #3368** (2026-12-18): fix(gix-config): accept a stray carriage return before a quoted subsection (@Meloneat)
+- **PR #3364** (closed): fix(gix-pathspec): let `**` behind a literal part match `/` in globs like Git (@Meloneat)
+- **PR #3363** (2026-12-17): Fix ARMv7 CI failures under QEMU (@Byron)
+- **PR #3362** (2026-12-17): change(gix-zlib)!: make Sirocco the default compression backend (@Byron)
+- **PR #3361** (2026-12-17): fix(gix): resolve relative `core.excludesFile` and `core.attributesFile` against the worktree root (@Rhys-Lindmark)
+- **PR #3360** (2026-12-16): Test curl proxy auth fallbacks with a `libcurl` lacking NTLM and SPNEGO (@EliahKagan)
 
 ---
 
@@ -1951,31 +2244,42 @@ Co-authored-by: Codex <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-fsmonitor): declare Rust 1.95 as the minimum supported version
+## X. gix-zlib): allow Sirocco writers during thread shutdown
 
 **RULE**:
-When implementing operations in `gix-fsmonitor-daemon/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-zlib/src/stream/deflate/sirocco_backend.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe35dfc7`: gix-fsmonitor): declare Rust 1.95 as the minimum supported version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df761885`: gix-zlib): allow Sirocco writers during thread shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-fsmonitor-daemon/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-zlib/src/stream/deflate/sirocco_backend.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-rust-version = "1.95"
+        let pooled = POOL
+            .try_with(|pool| {
+                let mut pool = pool.borrow_mut();
+                let i = pool.iter().position(|s| s.encoder.level() == level)?;
+                Some(pool.swap_remove(i))
+            })
+            .ok()
+            .flatten();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-rust-version = "1.88"
+        let pooled = POOL.with(|pool| {
+            let mut pool = pool.borrow_mut();
+            let i = pool.iter().position(|s| s.encoder.level() == level)?;
+            Some(pool.swap_remove(i))
+        });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe35dfc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df761885` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-TAVI",
-    "timestamp": "2026-12-16T14:45:51.822Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "96264643d3324c95654f6280da7fd894e914e8980ddc8dafbe8c49df27cf0bf1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-S5SY",
-    "timestamp": "2026-12-16T15:12:58.210Z",
-    "repository": "LiquidAI/LFM3-1.7B",
-    "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
-    "contentHash": "040ab45d77010592defab8841fab487bbfe66628f46515829b60c7259aafead5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-S8DU",
-    "timestamp": "2026-12-16T15:13:01.554Z",
-    "repository": "ratatui/ratatui",
-    "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "3876c289d1ea68a1c55c1c3e8f0b75a6e7158a166e677f3c91765ce51d1adf25",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-SE3H",
     "timestamp": "2026-12-16T15:13:08.957Z",
     "repository": "projectcontour/contour",
@@ -7492,6 +7447,51 @@
     "contentHash": "373ed6e79dd86a248a4990f696a04ae66cfd00d6a1c1328e5d381141c4c75d52",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-QVZT",
+    "timestamp": "2026-12-18T07:19:25.817Z",
+    "repository": "Qwen/Qwen4-35B-A3B",
+    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
+    "contentHash": "9f85ed33cf221dc049fb75a5f9ad164c73823bfccca7425f44f7696c66804b70",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-QXNR",
+    "timestamp": "2026-12-18T07:19:27.975Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "84f83182c172defb1a52383509619896efb06f1ae80a2b7638b3c0db69a1c898",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-R12O",
+    "timestamp": "2026-12-18T07:19:32.400Z",
+    "repository": "jellyfin/Swiftfin",
+    "learningId": "learn-github-jellyfin-swiftfin",
+    "contentHash": "70dd571a3f86ff16af6e6bb67fdf02950f41d7241db16ac56a77a8b9ca9bb8bb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

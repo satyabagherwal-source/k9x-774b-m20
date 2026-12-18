@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T07:07:42.481Z",
-    "lastVerified": "2026-12-18T07:07:42.481Z",
+    "lastChecked": "2026-12-18T07:19:37.353Z",
+    "lastVerified": "2026-12-18T07:19:37.353Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T06:33:03.268Z",
+    "lastChecked": "2026-12-18T07:19:37.344Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T06:33:03.268Z"
+    "lastVerified": "2026-12-18T07:19:37.344Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -914,9 +914,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-18T00:50:21.770Z",
+    "lastChecked": "2026-12-18T07:19:32.327Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-18T00:50:21.770Z"
+    "lastVerified": "2026-12-18T07:19:32.327Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1679,9 +1679,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-17T01:49:21.683Z",
+    "lastChecked": "2026-12-18T07:19:35.009Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-17T01:49:21.683Z"
+    "lastVerified": "2026-12-18T07:19:35.009Z"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
@@ -3086,14 +3086,14 @@
     "officialUrl": "https://github.com/GitoxideLabs/gitoxide",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T18:14:04.856Z",
-    "lastVerified": "2026-12-16T18:14:04.856Z",
+    "lastChecked": "2026-12-18T07:19:26.224Z",
+    "lastVerified": "2026-12-18T07:19:26.224Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "4e3cb4f126d32a47184510d48fe6980466e1f913f70499ba95fa08db975c31b8",
+    "contentHash": "84f83182c172defb1a52383509619896efb06f1ae80a2b7638b3c0db69a1c898",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4599,8 +4599,8 @@
     "officialUrl": "https://github.com/nitrictech/nitric",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T04:18:47.231Z",
-    "lastVerified": "2026-12-17T04:18:47.231Z",
+    "lastChecked": "2026-12-18T07:19:30.012Z",
+    "lastVerified": "2026-12-18T07:19:30.012Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nitrictech-nitric",
@@ -9733,14 +9733,14 @@
     "officialUrl": "https://github.com/jellyfin/Swiftfin",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-15T00:21:37.905Z",
-    "lastVerified": "2026-12-15T00:21:37.905Z",
+    "lastChecked": "2026-12-18T07:19:30.671Z",
+    "lastVerified": "2026-12-18T07:19:30.671Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-jellyfin-swiftfin",
-    "contentHash": "abe47017bce66b1c8d338b89407ee36d4dce55a2ff449d5d6ff013e080d7c5c9",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "70dd571a3f86ff16af6e6bb67fdf02950f41d7241db16ac56a77a8b9ca9bb8bb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16051,6 +16051,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it",
     "contentHash": "373ed6e79dd86a248a4990f696a04ae66cfd00d6a1c1328e5d381141c4c75d52",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen4-35b-a3b": {
+    "name": "Qwen/Qwen4-35B-A3B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T07:19:24.861Z",
+    "lastVerified": "2026-12-18T07:19:24.861Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
+    "contentHash": "9f85ed33cf221dc049fb75a5f9ad164c73823bfccca7425f44f7696c66804b70",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T07:07:47.956Z",
+  "updated_at": "2026-12-18T07:19:37.728Z",
   "stats": {
-    "total_discovered": 19985,
-    "approved_pending_harvest": 19013,
+    "total_discovered": 19986,
+    "approved_pending_harvest": 19014,
     "harvested_count": 0,
     "rejected_count": 972,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18974,
+      "COMMUNITY_AND_EXPERT": 18975,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -432896,6 +432896,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
         "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-D9FB29B715CB": {
+      "id": "SRC-D9FB29B715CB",
+      "url": "https://github.com/starship/starship/issues/6881",
+      "title": "https://github.com/starship/starship/issues/6881",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:19:37.728Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
       }
     }
   }
