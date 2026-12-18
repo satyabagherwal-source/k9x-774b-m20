@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-9S41",
-    "timestamp": "2026-12-16T22:54:34.129Z",
-    "repository": "microsoft/Mage-VL-Cowork",
-    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
-    "contentHash": "24e3940cfa64460c37e8fbc7a157f17f6a5fe9fc624f44bc2a15b78954af4538",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-9TP0",
-    "timestamp": "2026-12-16T22:54:36.180Z",
-    "repository": "kucherenko/jscpd",
-    "learningId": "learn-github-kucherenko-jscpd",
-    "contentHash": "9f0da9006a37bca5fb2d8be1044dd311ccc1ee8fce7964b80110c2c3569a478e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-9Y4B",
-    "timestamp": "2026-12-16T22:54:41.915Z",
-    "repository": "aws-amplify/amplify-js",
-    "learningId": "learn-github-aws-amplify-amplify-js",
-    "contentHash": "07691fb3db359134236906fb6454818fc5fb2e670c07e52751ecba45c250a51a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-P0VW",
-    "timestamp": "2026-12-16T23:06:25.340Z",
-    "repository": "Qwen/Qwen3-Embedding-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-    "contentHash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-P40F",
-    "timestamp": "2026-12-16T23:06:29.391Z",
-    "repository": "actix/actix-web",
-    "learningId": "learn-github-actix-actix-web",
-    "contentHash": "d7558f51c988615f97a9210eda5eecdcbd467951bd9577fbc6be1c44fb1617aa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-PA99",
     "timestamp": "2026-12-16T23:06:37.485Z",
     "repository": "sigstore/cosign",
@@ -7492,6 +7417,81 @@
     "contentHash": "1330eae162f26967e6d3f98076fb0ba94e2520b2a0e95d973568a3dc6a9d3796",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-SMZD",
+    "timestamp": "2026-12-18T19:28:37.465Z",
+    "repository": "Edge0/Audio8-ASR-Infinite",
+    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+    "contentHash": "718cf7856d8c9a8f4c989d20b93abe3032450f34402fec7762fb2de01b9a1477",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-SPA5",
+    "timestamp": "2026-12-18T19:28:40.445Z",
+    "repository": "Xudong-Huang/may",
+    "learningId": "learn-github-xudong-huang-may",
+    "contentHash": "c17274dc3e4f9df5993398c9e8fef3c62ed064b11819feb442cf87bc6a1e02f5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-SVQ5",
+    "timestamp": "2026-12-18T19:28:48.797Z",
+    "repository": "k3s-io/k3s",
+    "learningId": "learn-github-k3s-io-k3s",
+    "contentHash": "ab1b4b824aef694dd840e4cedf6d6b9d0986af8f7e9aca0c28cbfa4e3b4c2463",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-SW49",
+    "timestamp": "2026-12-18T19:28:49.305Z",
+    "repository": "sigstore/cosign",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "e24216c619830bd592cc1a97fa4d458b66bd6c027945ad8bc1e7afdf47283359",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-SZZQ",
+    "timestamp": "2026-12-18T19:28:54.326Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "4b41ed2b9b538b5b4734d4478915f1028b6e9f5a23635115afa69628ed85ac76",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

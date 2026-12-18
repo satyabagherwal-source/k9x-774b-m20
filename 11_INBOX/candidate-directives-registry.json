@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T19:13:08.644Z",
+  "last_updated": "2026-12-18T19:29:03.194Z",
   "directives": [
     {
       "id": "CD-001",
@@ -164999,6 +164999,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-SPMH",
+      "directive_title": "support regular file offsets in CoIo and fix io waiter race",
+      "source_repo": "Xudong-Huang/may",
+      "source_commit": "cac328cf",
+      "staged_file": "11_INBOX/candidate-directives/CD-SPMH-support-regular-file-offsets-in-coio-and-fix-io-waiter-race.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-T6U2",
+      "directive_title": "Expect 401 for anonymous registry access",
+      "source_repo": "k3s-io-k3s-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T6U2-expect-401-for-anonymous-registry-access.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-T0BM",
+      "directive_title": "Reduce noise in memory measurements",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "b0b797fd",
+      "staged_file": "11_INBOX/candidate-directives/CD-T0BM-reduce-noise-in-memory-measurements.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-T4CH",
+      "directive_title": "windows): support regular file offsets in CoIo and fix io waiter race",
+      "source_repo": "xudong-huang-may-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T4CH-windows-support-regular-file-offsets-in-coio-and-fix-io-waiter-race.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-86552F",
+      "directive_title": "Expect 401 for anonymous registry access",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "k3s-io-k3s",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-86552F-expect-401-for-anonymous-registry-access.md",
+      "staged_date": "2026-12-18"
     }
   ]
 }

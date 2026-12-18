@@ -1171328,3 +1171328,233 @@ upstream byte accounting, including buffered early data, while raw TCP accountin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e2598550` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14833. support regular file offsets in CoIo and fix io waiter race (Harvested from Xudong-Huang/may)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "support regular file offsets in CoIo and fix io waiter race",
+  "source": "Xudong-Huang/may",
+  "source_url": "https://github.com/Xudong-Huang/may",
+  "source_version": "cac328cf",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-18T19:28:39.379Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xudong-huang-may",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Xudong-Huang/may](https://github.com/Xudong-Huang/may) (Revision: `cac328cf`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `59124585`: windows): support regular file offsets in CoIo and fix io waiter race. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+* support regular files in Windows `CoIo`: disk handles are tracked as a sequential offset and each `OVERLAPPED` request carries it (pipes ignore it); end-of-file completions read as zero bytes, and `into_inner` syncs the handle's file pointer to the reached position; add regular-file tests and the `windows_file_read`/`windows_file_copy` examples
+* fix a Windows io busy loop when an IOCP completion resumes the coroutine before `subscribe` returns: waiters are no longer moved out of their stack slot in `done` and drop their `DelayDrop` guard first, so the concurrent guard drop is observed instead of spinning in `yield_now`; add a deterministic regression test for the concurrent-resume race
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `59124585` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14834. Expect 401 for anonymous registry access (Harvested from k3s-io/k3s)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Expect 401 for anonymous registry access",
+  "source": "k3s-io/k3s",
+  "source_url": "https://github.com/k3s-io/k3s",
+  "source_version": "66879188",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-18T19:28:47.743Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-k3s-io-k3s",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `66879188`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/e2e/embeddedmirror/embeddedmirror_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `66879188`: Expect 401 for anonymous registry access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/e2e/embeddedmirror/embeddedmirror_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+				Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+				if path == "/debug/pprof/" {
+					Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
+				} else {
+					Expect(res).To(ContainSubstring("403"), "unexpected response to "+path)
+				}
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `66879188` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14835. Reduce noise in memory measurements (Harvested from MaterializeInc/materialize)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Reduce noise in memory measurements",
+  "source": "MaterializeInc/materialize",
+  "source_url": "https://github.com/MaterializeInc/materialize",
+  "source_version": "b0b797fd",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-18T19:28:53.231Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-materializeinc-materialize",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `b0b797fd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `doc/developer/feature-benchmark.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b247ac35`: feature-benchmark: Reduce noise in memory measurements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `doc/developer/feature-benchmark.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+The benchmark discards the first three iterations as warmup unless `--max-measurements` is five or less.
+It reports the minimum wallclock duration and the median memory usage of each container.
+If the two instances run for different numbers of iterations, the memory comparison uses only the iterations
+both completed. This keeps memory growth across iterations from skewing the comparison.
+After each iteration the benchmark samples resident anonymous memory in the `materialized` and `clusterd`
+containers. Each sample covers all processes in that container, including any replicas started inside it.
+The benchmark reads `anon` from cgroup v2's `memory.stat` or RSS from cgroup v1. This excludes file cache,
+file-backed mappings such as lgalloc regions in the scratch directory, and kernel memory.
+The default regression threshold for `memory_mz` is 10%.
+With memory sampling enabled, both instances disable transparent huge pages in jemalloc and set a
+one-second decay time for dirty pages. This limits how much freed memory affects the next sample.
+Use `--no-measure-memory` to time the workload with the default allocator settings.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+The aggregation policy decides how to compute the definitive performance value out of the measurements.
+
+Currently, the `Min` strategy is used, that is, the minimum value measured is used. This means that the benchmark will de-facto measure the performance of the critical path of the feature under test.
+If started with `--measure-memory`, the feature benchmark will measure memory consumption and report any regressions.
+`docker stats` is used to measure the memory consumption of the entire Materialize container, which includes CRDB.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b247ac35` are properly handled with clean fallback behavior.

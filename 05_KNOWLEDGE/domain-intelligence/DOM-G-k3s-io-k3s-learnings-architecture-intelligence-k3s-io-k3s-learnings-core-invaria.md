@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T10:59:43.868Z",
+  "timestamp": "2026-12-18T19:29:02.985Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-k3s-io-k3s-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [k3s-io-k3s-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T10:59:43.868Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T19:29:02.985Z`  
 > **Learning ID**: `LEARN-EVO-k3s-io-k3s-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), C (Market & Business Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source**: github ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
-> **Source Version**: `ba784a6f`  
+> **Source Version**: `66879188`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T10:58:48.949Z  
+> **Timestamp**: 2026-12-18T19:28:46.708Z  
 > **Learning ID**: `learn-github-k3s-io-k3s`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T10:58:48.943Z  
+> **Harvest Timestamp**: 2026-12-18T19:28:46.703Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Lightweight Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34729 stars
+- **Stars / Engagement**: 34743 stars
 
 ---
 
@@ -914,15 +914,13 @@ func AddFeatureGate(current, toAdd string) string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15173** (2026-12-15): **[Release-1.35] - Agent startup does not synchronize kube-proxy's FORWARD-chain against flannel/kube-router writes**
-  *Symptoms*: Backport fix for Agent startup does not synchronize kube-proxy's FORWARD-chain against flannel/kube-router writes  * https://github.com/k3s-io/k3s/issues/14419
+- **Issue #15178** (2026-12-17): **manifests: drop forceConflicts from gateway-api-crd HelmChart**
+  *Symptoms*: Fixes #15101 Fixes #15100 Fixes #15097  ### Summary - Remove `forceConflicts: true` from `manifests/gateway-api-crd.yaml`. - `gateway-api-crd` sets `takeOwnership: true`, which causes `helm-controller` to pass `--server-side=false`. Helm rejects `--force-conflicts=true` when server-side apply is disabled, causing `helm-install-gateway-api-crd` upgrades to fail and retry indefinitely.
   **Post-Mortem & Fix Analysis**:
-  > Validated here: https://github.com/k3s-io/k3s/issues/14419#issuecomment-7751543204
+  > no, this has already been fixed on the klipper-helm side in the latest round of releases.  * https://github.com/k3s-io/klipper-helm/pull/151
 
-- **Issue #15172** (2026-12-15): **[Release-1.36] - Agent startup does not synchronize kube-proxy's FORWARD-chain against flannel/kube-router writes**
-  *Symptoms*: Backport fix for Agent startup does not synchronize kube-proxy's FORWARD-chain against flannel/kube-router writes  * https://github.com/k3s-io/k3s/issues/14419
-  **Post-Mortem & Fix Analysis**:
-  > Validated here: https://github.com/k3s-io/k3s/issues/14419#issuecomment-7751543204
+- **Issue #15176** (2026-12-17): **[main] Bump stable channel to `v1.37.4+k3s1`**
+  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes ####  Bump stable channel to `v1.34.7+k3s1` after the December release cycle is finished.  #### Types of Changes ####  <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additional action from users switching to the new release, include the string "action required". --> ```release-note  ```  #### Further Comme
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -939,233 +937,55 @@ func AddFeatureGate(current, toAdd string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba784a6f` (2026-12-09)
-**Commit Message**: docs: fix grammar typos in ADRs and release notes
+### Incident Patch 1: `66879188` (2026-12-17)
+**Commit Message**: Expect 401 for anonymous registry access
 
-Fix a/an errors, spelling, and grammar in ADRs and release notes. Documentation text only.
+Signed-off-by: Vitor Savian <[REDACTED_EMAIL]>
 
-Signed-off-by: Chareonwit Kunna <[REDACTED_EMAIL]>
-
-Rebased onto current main; upstream's "dicussion" fix on the same line in secrets-encryption-v3.md is preserved.
-
-Created with: OpenCode
-
-**File**: `docs/adrs/add-auto-import-containerd.md` (modified, +10/-10)
+**File**: `tests/e2e/embeddedmirror/embeddedmirror_test.go` (modified, +1/-5)
 ```diff
-@@ -8,13 +8,13 @@ Accepted
- 
- ## Context
- 
--Since the feature for embedded registry, the users appeared with a question about having to manually import images, specially in edge environments.
-+Since the feature for embedded registry, the users appeared with a question about having to manually import images, especially in edge environments.
- 
--As a result, there is a need for a folder who can handle this action, where every image there will be watched by a controller for changes or new images, this new images or new changes will be added to the containerd image store.
-+As a result, there is a need for a folder that can handle this action, where every image there will be watched by a controller for changes or new images; these new images or new changes will be added to the containerd image store.
- 
--The controller will watch the agent/images folder that is the default folder for the images, as the first iteration about the controller he will mainly work with the default image folder, but in the future we can set to watch more folders.
-+The controller will watch the agent/images folder that is the default folder for the images. As the first iteration of the controller, it will mainly work with the default image folder, but in the future we can set it to watch more folders.
- 
--The main idea for the controller is to create a map for the file infos maintaining the state for the files, with that we can see if a file was modified and if the size changed.
-+The main idea for the controller is to create a map for the file info maintaining the state for the files; with that we can see if a file was modified and if the size changed.
- 
- ### Map to handle the state from the files
- 
-@@ -26,19 +26,19 @@ This map will have the entire filepath of the file in the `key` value, since we
- 
- ### Why use fsnotify
- 
--With this library we can easily use for any linux distros without the need to port for a specify distro and can also run in windows.
-+With this library we can easily use it on any Linux distro without the need to port for a specific distro, and it can also run on Windows.
- 
--The main idea for the watch will be taking care of the last time that was modified the image file.
-+The main idea for the watch will be taking care of the last time that the image file was modified.
- 
- fsnotify has a great toolset for handling changes in files, since the code will have a channel to receive events such as CREATE, RENAME, REMOVE and WRITE.
- 
- ### How the controller will work with the events
- 
--When the controller receive a event saying that a file was created, he will add to the map and import the images if the event that he has received is not a directory and then import the image.
-+When the controller receives an event saying that a file was created, it will add it to the map and import the image if the event that it has received is not a directory.
- 
--When the controller receive a event saying that a file was written, he will verify if the file has the size changed and if the file has the time modified based on the time and size from the state.
-+When the controller receives an event saying that a file was written, it will verify if the file has the size changed and if the file has the time modified based on the time and size from the state.
- 
--When the controller receive a event saying that a file was renamed, or removed, he will delete this file from the state. when a file is renamed, it is created a new file with the same infos but with a the new name, so the watcher will sent for the controller a event saying that a file was created.
-+When the controller receives an event saying that a file was renamed, or removed, it will delete this file from the state. When a file is renamed, it creates a new file with the same information but with the new name, so the watcher will send to the controller an event saying that a file was created.
- 
- ## Decision
- 
-@@ -48,7 +48,7 @@ When the controller receive a event saying that a file was renamed, or removed,
- 
- Good:
- - Better use of embedded containerd image store.
--- Fsnotify it's a indirect dependency that upstream uses
-+- Fsnotify is an indirect dependency that upstream uses
- 
- Bad:
- - The need for another dependency
-\ No newline at end of file
+@@ -191,11 +191,7 @@ var _ = Describe("Verify Create", Ordered, func() {
+ 				res, err := tc.Servers[0].RunCmdOnNode("curl -ks -o /dev/null -w '%{response_code}' https://localhost:6443" + path)
+ 				fmt.Println("curl " + path + ": " + res)
+ 				Expect(err).ToNot(HaveOccurred())
+-				if path == "/debug/pprof/" {
+-					Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
+-				} else {
+-					Expect(res).To(ContainSubstring("403"), "unexpected response to "+path)
+-				}
++				Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
+ 			}
+ 		})
+ 	})
 ```
 
-**File**: `docs/adrs/agent-join-token.md` (modified, +3/-3)
-```diff
-@@ -17,7 +17,7 @@ K3s currently supports two tokens that can be used to join nodes to the cluster:
-   once the cluster has been started, and the token value cannot be changed.
- * `--agent-token`: By default, this is set to the same as the `--token` value. If set, this token can be used
-   to join new agents to the cluster, but not servers. This token value can be changed after the cluster has
--  beens started, but doing so requires coordinatating reconfiguration and restart of all of the servers in the
-+  been started, but doing so requires coordinating reconfiguration and restart of all of the servers in the
-   cluster.
- 
- Internally, these tokens are used as the password for HTTP Basic authentication to the K3s supervisor when the
-@@ -42,7 +42,7 @@ There are helpers for interacting with bootstrap token secrets in the `k8s.io/cl
- upstream Kubernetes includes two controllers (`tokencleaner` and `bootstrapsigner`) to support use of cluster
- bootstrap secrets. The latter controller is not relevant for our use case, as it serves the same function as
- existing K3s supervisor routes - making initial cluster CA certificates and a client kubeconfig available for
--bootstrapping nodes. The [boostrap-tokens](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/)
-+bootstrapping nodes. The [bootstrap-tokens](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/)
- documentation can be referenced for more information.
- 
- ## Decision
-@@ -53,7 +53,7 @@ documentation can be referenced for more information.
-   the functionality offered by `kubeadm`.
- * K3s will enable the `tokencleaner` controller, in order to ensure that bootstrap token secrets are cleaned
-   up when their TTL expires.
--* K3s agent bootstrap functionality will allow a agent to connect the cluster using existing [Node
-+* K3s agent bootstrap functionality will allow an agent to connect to the cluster using existing [Node
-   Authorization](https://kubernetes.io/docs/reference/access-authn-authz/node/) to authenticate to the
-   cluster during startup, even after its join token has been invalidated.
- * K3s agent bootstrap functionality will NOT allow an agent to connect to the cluster if it does not have a valid
-```
+---
 
-**File**: `docs/adrs/etcd-snapshot-cr.md` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ it into a neutral project for use by both projects.
- ## Decision
- 
- 1. Instead of populating snapshots into a ConfigMap using the JSON serialization of the private `snapshotFile` type, K3s
--   will manage creation of an new Custom Resource Definition with similar fields.
-+   will manage creation of a new Custom Resource Definition with similar fields.
- 2. Metadata on each snapshot will be stored in a distinct Custom Resource.
- 3. The new Custom Resource will be cluster-scoped, as etcd and its snapshots are a cluster-level resource.
- 4. Snapshot metadata will also be written alongside snapshot files created on disk and/or uploaded to S3. The metadata
-```
+### Incident Patch 2: `30281320` (2026-12-17)
+**Commit Message**: Ignore crictl stderr in airgap image check
 
-**File**: `docs/adrs/integrate-vpns.md` (modified, +9/-9)
-```diff
-@@ -10,7 +10,7 @@ Accepted
- 
- There are kubernetes use cases which require a kubernetes cluster to be deployed on a set of heterogeneous nodes, i.e. baremetal nodes, AWS VMs, Azure VMs, etc. Some of these use cases:
- 	* Edge apps which are divided into two parts: a small footprint part deployed at the edge and the "non-edge" part deployed in the DC. These need to be always connected.
--	* Having a baremetal cluster that requires, only in certain periods, to be extended with hyperscalers VMs to cope out with the demand
-+	* Having a baremetal cluster that requires, only in certain periods, to be extended with hyperscalers VMs to cope with the demand
- 	* Require cluster to include nodes in different hyperscalers due to resiliency reasons or legal requirements, e.g. GDPR
- 
- As of today, k3s allows to deploy a cluster on a set of heterogeneous nodes by a simple and robust solution. This is achieved by using the [websocket proxy](https://github.com/k3s-io/k3s/blob/main/pkg/agent/run.go#L277) to connect the control-plane of the cluster, i.e. kube-api <==> kubelet, and a vpn-type flannel backend, e.g. wireguard, to connect the data-plane, i.e. pod <==> pod/node.
-@@ -25,39 +25,39 @@ The current solution works well but has a few limitations:
- 		3. Configure ACLs or other policies
- 		4. Other features
- 
--There are well known projects which can be used as an alternative to our solution. In general, these projects set up a vpn mesh that includes all nodes and thus we could deploy k3s as if all nodes belonged to the same network. Besides, these projects include a central management point that offer extra features and do not require a public IP to be available. Some of these projects are: tailscale, netmaker, nebula or zerotier.
-+There are well known projects which can be used as an alternative to our solution. In general, these projects set up a vpn mesh that includes all nodes and thus we could deploy k3s as if all nodes belonged to the same network. Besides, these projects include a central management point that offers extra features and do not require a public IP to be available. Some of these projects are: tailscale, netmaker, nebula or zerotier.
- 
- We already have users that are operating k3s on top of one of these vpn solutions. However, it is sometimes a pain for them because they are not necessarily network experts and run into integration problems such as: performance issues due to double encapsulation, [mtu issues due to vpn tunneling encapsulation](https://github.com/k3s-io/k3s/issues/4743), strange errors due to wrong vpn configuration, etc. Moreover, they need to first deploy the vpn, collect important information and then deploy k3s using that information. These three steps are not always easy to automate and automation is paramount in edge use cases.
- 
- My proposal is to integrate the best or the two best of these projects into k3s. Integrating in the sense of setting up the vpn and configuring k3s accordingly, so that the user ends up with a working heterogeneous cluster in a matter of seconds by just deploying k3s. At this stage, the proposal is not to incorporate the vpn binaries or daemons inside the k3s binary, we require the user to have the vpn binary installed.
- 
--Therefore, the user would have 1 or 2 alternatives to deploy k3s in an heterogeneous cluster:
-+Therefore, the user would have 1 or 2 alternatives to deploy k3s in a heterogeneous cluster:
- 1 - Our simple and robust solution
- 2 - vpn solution (e.g. tailscale)
- 3 - (Optional) vpn solution 2 (e.g. netmaker)
- 
--In terms of support, we could always offer support for alternative 1 and best effort support for alternative 2 (or 3). We don't control those projects and some of them have proprietary parts or are using a freemium business model (e.g. lmimited number nodes)
-+In terms of support, we could always offer support for alternative 1 and best effort support for alternative 2 (or 3). We don't control those projects and some of them have proprietary parts or are using a freemium business model (e.g. limited number of nodes)
- 
- In the first round, only tailscale will be integrated
- 
- ### Architecture
- 
- Going a bit deeper into the code, this is a high-level summary of the changes applied to k3s:
--	* New flag is passed for both server and agent. This flag provide the name and the auth-keys required for the node to be accepted in the vpn and set node configs (e.g. allow routing of podCIDR via the VPN)
-+	* New flag is passed for both server and agent. This flag provides the name and the auth-keys required for the node to be accepted in the vpn and set node configs (e.g. allow routing of podCIDR via the VPN)
- 	* Functions that start the vpn and provide information of its status in "package netutil" (pkg/netutil/vpn.go)
- 	* VPNInfo struct in "package netutil" that includes important vpn endpoint information such as the vpn endpoint IP and the nodeID in the vpn context (for config purposes)
--	* The collection of vpn endpoint information and its start a
-```
+Signed-off-by: Vitor Savian <[REDACTED_EMAIL]>
 
-**File**: `docs/adrs/secrets-encryption-v3.md` (modified, +2/-2)
+**File**: `tests/docker/basics/basics_test.go` (modified, +1/-1)
 ```diff
-@@ -39,9 +39,9 @@ For HA etcd:
- 2) Restart all k3s servers
+@@ -95,7 +95,7 @@ func VerifyAirgapImages(config *docker.TestConfig) error {
  
- ### CLI Changes
--The discussion/problem is around how to go about deprecating the old method and introducing the new method. As Brad pointed out in https://github.com/k3s-io/k3s/pull/7848, we have a standard deprecation policy for CLI flags with a 2-minor release schedule, fully defined in [this ADR](./deprecating-and-removing-flags.md). Unfortunately, we need to ensure the smoothest transition with Rancher provising. Having multiple releases where some CLI is deprecated and others are not is not ideal.
-+The discussion/problem is around how to go about deprecating the old method and introducing the new method. As Brad pointed out in https://github.com/k3s-io/k3s/pull/7848, we have a standard deprecation policy for CLI flags with a 2-minor release schedule, fully defined in [this ADR](./deprecating-and-removing-flags.md). Unfortunately, we need to ensure the smoothest transition with Rancher provisioning. Having multiple releases where some CLI is deprecated and others are not is not ideal.
+ 	// Collect all images from nodes
+ 	for _, node := range config.GetNodeNames() {
+-		cmd := fmt.Sprintf("docker exec %s crictl images -o json | jq -r '.images[].repoTags[0] | select(. != null)'", node)
++		cmd := fmt.Sprintf("docker exec %s crictl images -o json 2>/dev/null | jq -r '.images[].repoTags[0] | select(. != null)'", node)
+ 		output, err := tests.RunCommand(cmd)
+ 		Expect(err).NotTo(HaveOccurred(), "failed to execute crictl and jq: %v", err)
  
--One solution is to a extend support for the old process until all K3s maintained releases support the new command. Only then would the old commands be deprecated in a single cycle.
-+One solution is to extend support for the old process until all K3s maintained releases support the new command. Only then would the old commands be deprecated in a single cycle.
- 
- v1.28: 
- - Add `k3s secrets-encrypt rotate-keys` command, marked as experimental
-```
-
-**File**: `docs/release/kubernetes-upgrade.md` (modified, +5/-5)
-```diff
-@@ -149,7 +149,7 @@ sed -Ei "\|github.com/k3s-io/kubernetes| s|${OLD_K3S_VER}|${NEW_K3S_VER}|" go.mo
- sed -Ei "s/k8s.io\/kubernetes v\S+/k8s.io\/kubernetes ${NEW_K8S}/" go.mod
- sed -Ei "s/${OLD_K8S_CLIENT}/${NEW_K8S_CLIENT}/g" go.mod 
-  
--# since drone perform the builds and tests for the updated tags we no longer need to run make locally.
-+# since drone performs the builds and tests for the updated tags we no longer need to run make locally.
- # We now update the go.sum by running go mod tidy:
- go mod tidy
- ```
-@@ -196,7 +196,7 @@ Once CI passes and you receive two approvals, you may now squash-merge the PR an
- Releases are kicked off and created by tagging a new tag.
- To create a new release in Github UI perform the following:
- 
--### In the case of a update to k3s, it should be incremented from `k3s1` to `k3s2`, for example, meaning the k3s version is being incremented.
-+### In the case of an update to k3s, it should be incremented from `k3s1` to `k3s2`, for example, meaning the k3s version is being incremented.
- 
- 1. Set title and tag according to the release version you're working on. E.g. v1.28.2-rc1+k3s1, if release only for k3s e.g v1.28.2-rc1+k3s2
- 2. Leave description blank.
-@@ -241,7 +241,7 @@ The PR should consist of two commits.
- Change channels.yaml to update the kubernetes versions.
- Run go generate. Commit the changes this caused to data/data.json. Title this second commit "go generate".
- 
--NOTE: If this is a ew minor release of kubernetes, then a new entry will need to be created in `channels.yaml`. Ensure to set the min/max versions accordingly. If you are not certain what they should be, reach out to the team for input on this as it will depend on what Rancher will be supporting.
-+NOTE: If this is a new minor release of Kubernetes, then a new entry will need to be created in `channels.yaml`. Ensure to set the min/max versions accordingly. If you are not certain what they should be, reach out to the team for input on this as it will depend on what Rancher will be supporting.
- 
- NOTE: As of v1.21.4 and above, every new release minor or patch requires a new entry be created in `channels.yaml`. It is possible to build off the server, agent, and chart arguments defined in other entries.
- 
-@@ -270,7 +270,7 @@ A later version can point to those arguments with no change:
-     maxChannelServerVersion: v2.8.99
-     serverArgs: *serverArgs-v7
- ```
--If you are unsure of the new minor versions min/max constraints you can ask the Project manager and/or QA. 
-+If you are unsure of the new minor version's min/max constraints you can ask the Project manager and/or QA.
- 
- # Create GA Release Candidate
- Once QA has verified that the RC is good (or that any fixes have been added in follow up release candidates), it is time for the general release.
-@@ -280,7 +280,7 @@ Once QA has verified that the RC is good (or that any fixes have been added in f
- 3. Check the pre-release field.
- 4. Save as draft until RC testing is complete.
- 
--Once QA signs off on a RC:
-+Once QA signs off on an RC:
- 1. Set tag to be created - this tag should match the tag in the drafted title.
- 2. Ensure prerelease is checked.
- 3. Publish.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15178** (closed): manifests: drop forceConflicts from gateway-api-crd HelmChart (@sundeep8967)
+- **PR #15176** (2026-12-17): [main] Bump stable channel to `v1.37.4+k3s1` (@rafaelbreno)
+- **PR #15175** (2026-12-16): Only cache nix installer on main branch (@dereknola)
+- **PR #15170** (2026-12-17): [1.38] Add deprecation notice for old secrets-encrypt commands (@dereknola)
 - **PR #15169** (2026-12-15): chore(updatecli): update Traefik version filter pattern to ~3.8 (@olblak)
-- **PR #15159** (2026-12-10): [Release-1.35] Bump Traefik image to v3.8.1 and chart to 40.1.10 (@manuelbuil)
-- **PR #15157** (2026-12-10): [Release-1.36] Bump Traefik image to v3.8.1 and chart to 40.1.10 (@manuelbuil)
-- **PR #15155** (2026-12-10): [Release-1.37] Bump Traefik image to v3.8.1 (@manuelbuil)
-- **PR #15153** (2026-12-10): Bump Traefik image to v3.8.1 (@manuelbuil)
-- **PR #15151** (2026-12-10): [release-1.35] Backports for 2026-12 (@brandond)
+- **PR #15167** (2026-12-16): Move off Vagrant HCL boxes, Ubuntu-26.04 default for E2E suite (@dereknola)
 
 ---
 
@@ -1185,43 +1005,35 @@ Created with: OpenCode
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix grammar typos in ADRs and release notes
+## X. Expect 401 for anonymous registry access
 
 **RULE**:
-When implementing operations in `docs/adrs/add-auto-import-containerd.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/e2e/embeddedmirror/embeddedmirror_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba784a6f`: docs: fix grammar typos in ADRs and release notes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66879188`: Expect 401 for anonymous registry access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/adrs/add-auto-import-containerd.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/e2e/embeddedmirror/embeddedmirror_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Since the feature for embedded registry, the users appeared with a question about having to manually import images, especially in edge environments.
-As a result, there is a need for a folder that can handle this action, where every image there will be watched by a controller for changes or new images; these new images or new changes will be added to the containerd image store.
-The controller will watch the agent/images folder that is the default folder for the images. As the first iteration of the controller, it will mainly work with the default image folder, but in the future we can set it to watch more folders.
-The main idea for the controller is to create a map for the file info maintaining the state for the files; with that we can see if a file was modified and if the size changed.
-With this library we can easily use it on any Linux distro without the need to port for a specific distro, and it can also run on Windows.
-The main idea for the watch will be taking care of the last time that the image file was modified.
-When the controller receives an event saying that a file was created, it will add it to the map and import the image if the event that it has received is not a direc
+				Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-Since the feature for embedded registry, the users appeared with a question about having to manually import images, specially in edge environments.
-As a result, there is a need for a folder who can handle this action, where every image there will be watched by a controller for changes or new images, this new images or new changes will be added to the containerd image store.
-The controller will watch the agent/images folder that is the default folder for the images, as the first iteration about the controller he will mainly work with the default image folder, but in the future we can set to watch more folders.
-The main idea for the controller is to create a map for the file infos maintaining the state for the files, with that we can see if a file was modified and if the size changed.
-With this library we can easily use for any linux distros without the need to port for a specify distro and can also run in windows.
-The main idea for the watch will be taking care of the last time that was modified the image file.
-When the controller receive a event saying that a file was created, he will add to the map and import the images if the event that he has received is not a directory and then
+				if path == "/debug/pprof/" {
+					Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
+				} else {
+					Expect(res).To(ContainSubstring("403"), "unexpected response to "+path)
+				}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba784a6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66879188` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

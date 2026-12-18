@@ -125,8 +125,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
     "sourceVersion": "hf-edge0-audio8-asr-infinite",
     "license": "Open-Source",
-    "contentHash": "5aec44a95cbedde47f9783b3d6276ad32cedf7bd30befebb00e96fec3f8318d4",
-    "lastHarvestedAt": "2026-12-13T06:57:42.570Z",
+    "contentHash": "718cf7856d8c9a8f4c989d20b93abe3032450f34402fec7762fb2de01b9a1477",
+    "lastHarvestedAt": "2026-12-18T19:28:37.473Z",
     "learningId": "learn-huggingface-edge0-audio8-asr-infinite"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "c7ceaa8c",
+    "sourceVersion": "b20c2163",
     "license": "Apache-2.0",
-    "contentHash": "346af2c0f9718846fdcecdd1ebe4b49eb0906263534430be017038d6366e6dbd",
-    "lastHarvestedAt": "2026-12-17T20:53:16.694Z",
+    "contentHash": "e24216c619830bd592cc1a97fa4d458b66bd6c027945ad8bc1e7afdf47283359",
+    "lastHarvestedAt": "2026-12-18T19:28:49.313Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "659d9148",
+    "sourceVersion": "b0b797fd",
     "license": "NOASSERTION",
-    "contentHash": "b84ca5e11cfdc083a3fafd400da4f287723007ccbd911b0e23eaa015ea618bf7",
-    "lastHarvestedAt": "2026-12-17T11:58:40.208Z",
+    "contentHash": "4b41ed2b9b538b5b4734d4478915f1028b6e9f5a23635115afa69628ed85ac76",
+    "lastHarvestedAt": "2026-12-18T19:28:54.334Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -5893,10 +5893,10 @@
     "repository": "Xudong-Huang/may",
     "platform": "github",
     "sourceUrl": "https://github.com/Xudong-Huang/may",
-    "sourceVersion": "a92acb17",
+    "sourceVersion": "cac328cf",
     "license": "Apache-2.0",
-    "contentHash": "89f5e3704df27cbed4b9b53a91e3d60fd41e6220a12754d0b1d82ca77cbbf032",
-    "lastHarvestedAt": "2026-12-17T03:05:25.846Z",
+    "contentHash": "c17274dc3e4f9df5993398c9e8fef3c62ed064b11819feb442cf87bc6a1e02f5",
+    "lastHarvestedAt": "2026-12-18T19:28:40.454Z",
     "learningId": "learn-github-xudong-huang-may"
   },
   "rcbyr-keen-slider": {
@@ -6313,10 +6313,10 @@
     "repository": "k3s-io/k3s",
     "platform": "github",
     "sourceUrl": "https://github.com/k3s-io/k3s",
-    "sourceVersion": "5ef734f1",
+    "sourceVersion": "66879188",
     "license": "Apache-2.0",
-    "contentHash": "fd571d47cdafe6da79ccc8ee9096be7a8b35f00d3a3a748012e87697a6238616",
-    "lastHarvestedAt": "2026-12-17T15:27:22.197Z",
+    "contentHash": "ab1b4b824aef694dd840e4cedf6d6b9d0986af8f7e9aca0c28cbfa4e3b4c2463",
+    "lastHarvestedAt": "2026-12-18T19:28:48.805Z",
     "learningId": "learn-github-k3s-io-k3s"
   },
   "open-source-legal-opencontracts": {

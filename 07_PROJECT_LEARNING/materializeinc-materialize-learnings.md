@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `659d9148`  
+> **Source Version**: `b0b797fd`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T11:58:38.481Z  
+> **Timestamp**: 2026-12-18T19:28:52.231Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T11:58:38.475Z  
+> **Harvest Timestamp**: 2026-12-18T19:28:52.225Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6426 stars
+- **Stars / Engagement**: 6425 stars
 
 ---
 
@@ -1081,11 +1081,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41693** (2026-12-17): **tests: Reenable disabled tests**
-  *Symptoms*: Noticed in https://buildkite.com/materialize/nightly/builds/19570#01a28168-358f-466c-a725-6756f4ba30f0, I closed many fixed issues yesterday
+- **Issue #41732** (2026-12-18): **dbt-materialize: test deployment schema tags**
+  *Symptoms*: Check that schema comments include the commit SHA when available and omit it when Git returns no SHA.
 
-- **Issue #41691** (2026-12-17): **ci: Bump alloydb testdrive to larger agent**
-  *Symptoms*: Was running low on memory, causing a test flake in https://buildkite.com/materialize/nightly/builds/19569#01a28147-1b6c-4672-b926-ee8b7792e838
+- **Issue #41731** (2026-12-18): **mcp: test request content types**
+  *Symptoms*: Cover JSON with a charset, application types ending in +json, and invalid content types.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1102,466 +1102,690 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dbd384e0` (2026-12-17)
-**Commit Message**: persist: Don't panic when a shard is finalized under an in-flight write (#41681)
+### Incident Patch 1: `b247ac35` (2026-12-17)
+**Commit Message**: feature-benchmark: Reduce noise in memory measurements (#41627)
 
-Dropping a collection finalizes its shard. A process that was still
-writing to the shard then panicked in one of three places:
+Compare median anonymous memory over matching iterations. Use base pages
+and a one-second decay in jemalloc when sampling memory.
 
-* A `compare_and_append` that retries an indeterminate error panicked
-with "cannot distinguish compare_and_append success or failure". The
-tombstone has forgotten every writer, so the retry cannot tell whether
-an earlier attempt committed. It now reports the upper mismatch, since
-nobody can read a tombstoned shard either way.
-* The append-only write task, which serves webhook sources, panicked
-with "cannot append data to closed collection" on that upper mismatch.
-It now fails the appends of that batch with `ShuttingDown`, which a
-webhook request sees as HTTP 503. The retried append above can have
-committed before the drop, so the error does not claim that nothing was
-written.
-* A read of a table panicked with "txns shard should not be closed" when
-the empty `compare_and_append` that unblocks it found the data shard
-closed. The cached upper it checks beforehand can lag behind the
-finalization. A closed shard unblocks all reads, so it now returns.
+[Nightly 19475](https://buildkite.com/materialize/nightly/builds/19475)
+ran identical binaries on both sides. Across 92 scenarios memory_mz
+differed by 0.9% at the median and 8.3% at most (Update), so lower its
+threshold from 20% to 10%.
 
-This doesn't really fix the r
+Memory sampling is on by default, so the nightly also times every
+scenario with these allocator settings. Both sides use them, but
+absolute wallclock shifts at framework version 1.6.0, by 8% to 10% for
+Insert, MinMaxMaintained and SubscribeParallelKafka.
+`--no-measure-memory` times with the default allocator.
 
-**File**: `src/persist-client/src/internal/machine.rs` (modified, +6/-0)
+Closes: [QAR-227](https://linear.app/materializeinc/issue/QAR-227)
+
+**File**: `doc/developer/feature-benchmark.md` (modified, +12/-5)
 ```diff
-@@ -622,6 +622,12 @@ where
-                         // loop).
-                         return CompareAndAppendRes::UpperMismatch(seqno, shard_upper);
-                     }
-+                    if self.applier.is_tombstone() {
-+                        // A tombstone has forgotten every writer, so a previous
-+                        // attempt can no longer be told apart from one that
-+                        // didn't commit. Nobody can read the shard either way.
-+                        return CompareAndAppendRes::UpperMismatch(seqno, shard_upper);
-+                    }
-                     // This is the bad case. We can't distinguish if some
-                     // previous attempt that got an Indeterminate error
-                     // succeeded or not. This should be sufficiently rare in
-```
-
-**File**: `src/persist-client/src/internal/state.rs` (modified, +3/-4)
-```diff
-@@ -1806,10 +1806,9 @@ where
-             assert_eq!(self.trace.upper(), &Antichain::new());
-             return Break(CompareAndAppendBreak::Upper {
-                 shard_upper: Antichain::new(),
--                // This writer might have been registered before the shard upper
--                // was advanced, which would make this pessimistic in the
--                // Indeterminate handling of compare_and_append at the machine
--                // level, but that's fine.
-+                // This writer's state is gone, so this upper is a placeholder.
-+                // The Indeterminate handling of compare_and_append at the
-+                // machine level checks for the tombstone itself.
-                 writer_upper: Antichain::new(),
-             });
-         }
-```
-
-**File**: `src/persist-client/src/write.rs` (modified, +6/-0)
-```diff
-@@ -380,6 +380,8 @@ where
-     ///
-     /// The innermost `Result` is `Ok` if the updates were successfully written.
-     /// If not, an `Upper` err containing the current global upper is returned.
-+    /// See [Self::compare_and_append_batch] for the exception on a finalized
-+    /// shard.
-     ///
-     /// In contrast to [Self::append], this linearizes mutations from all
-     /// writers. It's intended for use as an atomic primitive for timestamp
-@@ -520,6 +522,10 @@ where
-     /// The innermost `Result` is `Ok` if the batch was successfully written. If
-     /// not, an `Upper` err containing the current global upper is returned.
-     ///
-+    /// NOTE: An `Upper` err with the empty antichain can also be returned for
-+    /// a batch that was written, if the shard is finalized before persist
-+    /// learns the outcome of the write. Nothing can read the shard by then.
-+    ///
-     /// In contrast to [Self::append_batch], this linearizes mutations from all
-     /// writers. It's intended for use as an atomic primitive for timestamp
-     /// bindings, SQL tables, etc.
-```
-
-**File**: `src/persist-client/tests/machine/caa_idempotent` (modified, +36/-0)
-```diff
-@@ -104,3 +104,39 @@ v6 [5]
- compare-and-append input=b0w1 writer_id=w11111111-1111-1111-1111-111111111111 token=i77777777-7777-7777-7777-777777777777
- ----
- error: Upper(Antichain { elements: [5] })
-+
-+# Case 4: A compare_and_append receives an indeterminate error and the shard is
-+# finalized before the retry. The tombstone has forgotten every writer, so the
-+# retry cannot tell whether the first attempt committed. Nobody can read the
-+# shard either way, so the retry reports the upper mismatch.
-+
-+# Imagine the first attempt getting an indeterminate error here.
-+
-+write-batch output=b5w1 lower=5 upper=6
-+w1 5 1
-+----
-+parts=1 len=1
-+
-+write-batch output=b5w2 lower=5 upper=()
-+----
-+parts=0 len=0
-+
-+compare-and-append input=b5w2 writer_id=w22222222-2222-2222-2222-222222222222
-+----
-+v7 []
-+
-+register-critical-reader reader_id=c22222222-2222-2222-2222-222222222222
-+----
-+v8 [0]
-+
-+compare-and-downgrade-since expect_opaque=0 opaque=0 since=() reader_id=c22222222-2222-2222-2222-222222222222
-+----
-+v9 0 []
-+
-+finalize
-+----
-+v15 ok
-+
-+compare-and-append input=b5w1 writer_id=w11111111-1111-1111-1111-111111111111 token=i88888888-8888-8888-8888-888888888888 prev_indeterminate=timeout
-+----
-+error: Upper(Antichain { elements: [] })
-```
-
-**File**: `src/storage-controller/src/collection_mgmt.rs` (modified, +28/-15)
-```diff
-@@ -178,7 +178,7 @@ pub struct CollectionManager {
- /// - Providing an API to append values to a registered set of collections.
- ///   For this usecase:
- ///     - The `CollectionManager` expects to be the only writer.
--///     - Appending to a closed collection panics
-+///     - Appending to a closed collection returns an error
- /// - Automatically advancing the timestamp of managed collections every
- ///   second. For this usecase:
- ///     - The `CollectionManager` handles contention by permitting and ignoring errors.
-@@ -1381,8 +1381,18 @@ impl AppendOnlyWriteTask {
-                     // Append updates to persist!
-                     let at_least = Timestamp::from((self.now)());
+@@ -131,9 +131,10 @@ To limit the maximum number of measurements at the expense of accuracy, use the
  
--                    if !all_rows.is_empty() {
--                        monotonic_append(&mut self.write_handle, all_rows, at_least).await;
-+                    if !all_rows.is_empty()
-+                        && !monotonic_append(&mut self.write_handle, all_rows, at_least).await
-+                    {
-+                        // The collection was dropped during the append. This is
-+                        // not `IdentifierInvalid`, which tells the client that
-+                        // nothing was written: persist also reports a retried
-+                        // append as failed when its first attempt committed
-+                        // before the shard was finalized.
-+                        notify_listeners(responders, || {
-+                            Err(StorageError::ShuttingDown("collection manager"))
-+                        });
-+                        continue;
-                     }
-                     // Notify all of our listeners.
-                     notify_listeners(responders, || Ok(()));
-@@ -1770,23 +1780,18 @@ async fn add_updates_yielding(
-     }
- }
+ ## Aggregation policy
  
-+/// Appends `updates` at a timestamp of at least `at_least`. Returns `false` if
-+/// the collection is closed.
- async fn monotonic_append(
-     write_handle: &mut WriteHandle<SourceData, (), Timestamp, StorageDiff>,
-     updates: Vec<TimestamplessUpdate>,
-     at_least: Timestamp,
--) {
-+) -> bool {
-     let mut expected_upper = write_handle.shared_upper();
-     loop {
--        if updates.is_empty() && expected_upper.is_empty() {
--            // Ignore timestamp advancement for
--            // closed collections. TODO? Make this a
--            // correctable error
--            return;
--        }
+-The aggregation policy decides how to compute the definitive performance value out of the measurements.
 -
--        let upper = expected_upper
--            .into_option()
--            .expect("cannot append data to closed collection");
-+        let Some(upper) = expected_upper.into_option() else {
-+            return false;
-+        };
+-Currently, the `Min` strategy is used, that is, the minimum value measured is used. This means that the benchmark will de-facto measure the performance of the critical path of the feature under test.
++The benchmark discards the first three iterations as warmup unless `--max-measurements` is five or less.
++It reports the minimum wallclock duration and the median memory usage of each container.
++If the two instances run for different numbers of iterations, the memory comparison uses only the iterations
++both completed. This keeps memory growth across iterations from skewing the comparison.
  
-         let lower = std::cmp::max(upper, at_least);
-         let new_upper = lower.step_forward();
-@@ -1814,7 +1819,7 @@ async fn monotonic_append(
-             .await
-             .expect("valid usage");
-         match res {
--            Ok(()) => return,
-+            Ok(()) => return true,
-             Err(err) => {
-                 // The batch was built for the stale upper.
-                 batch.delete().await;
-@@ -2236,6 +2241,14 @@ mod tests {
-                 "unexpected contents at time {as_of}"
-             );
-         }
+ ## Failure criteria
+ 
+@@ -150,9 +151,15 @@ output until reliably reproduced locally.
+ 
+ # Measuring memory consumption
+ 
+-If started with `--measure-memory`, the feature benchmark will measure memory consumption and report any regressions.
++After each iteration the benchmark samples resident anonymous memory in the `materialized` and `clusterd`
++containers. Each sample covers all processes in that container, including any replicas started inside it.
++The benchmark reads `anon` from cgroup v2's `memory.stat` or RSS from cgroup v1. This excludes file cache,
++file-backed mappings such as lgalloc regions in the scratch directory, and kernel memory.
++The default regression threshold for `memory_mz` is 10%.
+ 
+-`docker stats` is used to measure the memory consumption of the entire Materialize container, which includes CRDB.
++With memory sampling enabled, both instances disable transparent huge pages in jemalloc and set a
++one-second decay time for dirty pages. This limits how much freed memory affects the next sample.
++Use `--no-measure-memory` to time the workload with the default allocator settings.
+ 
+ # Troubleshooting
+ 
+```
+
+**File**: `misc/python/materialize/feature_benchmark/aggregation.py` (modified, +11/-3)
+```diff
+@@ -15,23 +15,26 @@
+ 
+ from materialize.feature_benchmark.measurement import (
+     Measurement,
+-    MeasurementType,
+     MeasurementUnit,
+ )
+ 
+ 
+ class Aggregation:
+     def __init__(self) -> None:
+-        self.measurement_type: MeasurementType | None = None
+         self._data: list[float] = []
+         self._unit: MeasurementUnit = MeasurementUnit.UNKNOWN
+ 
+     def append_measurement(self, measurement: Measurement) -> None:
+         assert measurement.unit != MeasurementUnit.UNKNOWN, "Unknown unit"
+-        self.measurement_type = measurement.type
+         self._unit = measurement.unit
+         self._data.append(measurement.value)
+ 
++    def match_sample_count(self, other: "Aggregation") -> None:
++        """Discard trailing measurements from the longer series."""
++        count = min(len(self._data), len(other._data))
++        del self._data[count:]
++        del other._data[count:]
 +
-+        // The second client closes the shard, as dropping the collection
-+        // does. `write1` still caches an open upper.
-+        write2.advance_upper(&Antichain::new()).await;
-+        assert!(
-+            !monotonic_append(&mut write1, updates(0..5), Timestamp::from(0)).await,
-+            "append to a closed collection must be rejected",
-+        );
+     def aggregate(self) -> Any:
+         if len(self._data) == 0:
+             return None
+@@ -53,6 +56,11 @@ def func(self) -> Callable:
+         return min
+ 
+ 
++class MedianAggregation(Aggregation):
++    def func(self) -> Callable:
++        return statistics.median
++
++
+ class MeanAggregation(Aggregation):
+     def func(self) -> Callable:
+         return np.mean
+```
+
+**File**: `misc/python/materialize/feature_benchmark/benchmark.py` (modified, +28/-67)
+```diff
+@@ -10,7 +10,11 @@
+ import copy
+ import time
+ 
+-from materialize.feature_benchmark.aggregation import Aggregation
++from materialize.feature_benchmark.aggregation import (
++    Aggregation,
++    MedianAggregation,
++    MinAggregation,
++)
+ from materialize.feature_benchmark.executor import Executor
+ from materialize.feature_benchmark.filter import Filter
+ from materialize.feature_benchmark.measurement import (
+@@ -34,7 +38,6 @@ def __init__(
+         executor: Executor,
+         filter: Filter,
+         termination_conditions: list[TerminationCondition],
+-        aggregation_class: type[Aggregation],
+         default_size: int,
+         seed: int,
+         scale: str | None = None,
+@@ -45,26 +48,19 @@ def __init__(
+         self._mz_version = mz_version
+         self._scenario_cls = scenario_cls
+         self._executor = executor
+-        self._filter = filter
+         self._termination_conditions = termination_conditions
+-        self._performance_aggregation = aggregation_class()
+         self._default_size = default_size
+         self._seed = seed
+         self._measure_memory = measure_memory
+ 
+-        # Always create the memory aggregations so run() can return them and
+-        # run_measurement can reference them unconditionally; whether they are
+-        # populated is gated by self._measure_memory.
+-        self._memory_mz_aggregation = aggregation_class()
+-        self._memory_clusterd_aggregation = aggregation_class()
++        self._aggregations: dict[MeasurementType, Aggregation] = {
++            MeasurementType.WALLCLOCK: MinAggregation(),
++            MeasurementType.MEMORY_MZ: MedianAggregation(),
++            MeasurementType.MEMORY_CLUSTERD: MedianAggregation(),
++        }
+ 
+-        # Each measurement stream gets its own filter so the warmup discard
+-        # counter is not shared. self._filter is the performance stream; a
+-        # single shared FilterFirst(3) would spend all three discards on the
+-        # first iteration (wallclock + both memory measurements), dropping only
+-        # one warmup iteration instead of three.
+-        self._memory_mz_filter = copy.deepcopy(filter)
+-        self._memory_clusterd_filter = copy.deepcopy(filter)
++        # Each metric needs its own warmup counter.
++        self._filters = {kind: copy.deepcopy(filter) for kind in self._aggregations}
+ 
+     def create_scenario_instance(self) -> Scenario:
+         scale = self._scenario_cls.SCALE
+@@ -88,7 +84,7 @@ def create_scenario_instance(self) -> Scenario:
+             seed=self._seed,
+         )
+ 
+-    def run(self) -> list[Aggregation]:
++    def run(self) -> dict[MeasurementType, Aggregation]:
+         scenario = self.create_scenario_instance()
+ 
+         print(
+@@ -115,11 +111,7 @@ def run(self) -> list[Aggregation]:
+                     f"Scenario {scenario.name()}, scale = {scenario.scale()}, N = {scenario.n()} took {duration:.0f}s to run"
+                 )
+ 
+-                return [
+-                    self._performance_aggregation,
+-                    self._memory_mz_aggregation,
+-                    self._memory_clusterd_aggregation,
+-                ]
++                return self._aggregations
+ 
+             i = i + 1
+ 
+@@ -186,24 +178,24 @@ def run_measurement(self, scenario: Scenario, i: int) -> Measurement:
+             notes=f"Unit: {timestamps[0].unit}",
+         )
+ 
+-        self._collect_performance_measurement(i, performance_measurement)
+-
++        self._record(i, performance_measurement)
+         if self._measure_memory:
+-            self._collect_memory_measurement(
+-                i,
+-                MeasurementType.MEMORY_MZ,
+-                self._memory_mz_aggregation,
+-                self._memory_mz_filter,
+-            )
+-            self._collect_memory_measurement(
+-                i,
+-                MeasurementType.MEMORY_CLUSTERD,
+-                self._memory_clusterd_aggregation,
+-                self._memory_clusterd_filter,
+-            )
++            for kind, size in (
++                (MeasurementType.MEMORY_MZ, self._executor.DockerMemMz()),
++                (MeasurementType.MEMORY_CLUSTERD, self._executor.DockerMemClusterd()),
++            ):
++                if size > 0:
++                    self._record(
++                        i, Measurement(kind, size / 2**20, MeasurementUnit.MEGABYTE)
++                    )
+ 
+         return performance_measurement
+ 
++    def _record(self, i: int, measurement: Measurement) -> None:
++        if not self._filters[measurement.type].filter(measurement):
++            print(f"{i} {measurement}")
++            self._aggregations[measurement.type].append_measurement(measurement)
++
+     def _validate_measurement_timestamps(
+         self, scenario_name: str, timestamps: list[WallclockDuration]
+     ) -> None:
+@@ -216,34 +208,3 @@ def _validate_measurement_timestamps(
+         assert timestamps[1].is_equal_or_after(
+             timestamps[0]
+         ), f"Second timestamp reported not greater than first: scenario: {scenario_name}, tim
+```
+
+**File**: `misc/python/materialize/feature_benchmark/scenario.py` (modified, +1/-3)
+```diff
+@@ -24,9 +24,7 @@ class RootScenario:
+     MAX_SCALE: float | None = None  # Cap scale to this value when set
+     RELATIVE_THRESHOLD: dict[MeasurementType, float] = {
+         MeasurementType.WALLCLOCK: 0.10,
+-        # Increased the other measurements since they are easy to regress now
+-        # that we take the run with the minimum wallclock time:
+-        MeasurementType.MEMORY_MZ: 0.20,
++        MeasurementType.MEMORY_MZ: 0.10,
+         MeasurementType.MEMORY_CLUSTERD: 0.50,
      }
  
-     /// The yields are what keep a large append from blocking a Tokio worker
 ```
 
-**File**: `src/txn-wal/src/txn_read.rs` (modified, +18/-11)
+**File**: `misc/python/materialize/feature_benchmark/scenarios/benchmark_main.py` (modified, +3/-6)
 ```diff
-@@ -22,6 +22,7 @@ use mz_ore::instrument;
- use mz_ore::task::AbortOnDropHandle;
- use mz_persist_client::cfg::USE_CRITICAL_SINCE_TXN;
- use mz_persist_client::critical::SinceHandle;
-+use mz_persist_client::error::UpperMismatch;
- use mz_persist_client::read::{Cursor, LazyPartStats, ListenEvent, ReadHandle, Since, Subscribe};
- use mz_persist_client::stats::{SnapshotPartsStats, SnapshotStats};
- use mz_persist_client::write::WriteHandle;
-@@ -113,14 +114,15 @@ impl<T: Timestamp + Lattice + TotalOrder + Codec64 + Sync> DataSnapshot<T> {
-                 assert!(latest_write < &data_upper);
-             }
-             assert!(self.as_of < self.empty_to);
--            let res = crate::small_caa(
--                || format!("data {:.9} unblock reads", self.data_id.to_string()),
--                &mut data_write,
--                &[],
--                data_upper.clone(),
--                self.empty_to.clone(),
--            )
--            .await;
-+            let empty: &[((&K, &V), &T, D)] = &[];
-+            let res = data_write
-+                .compare_and_append(
-+                    empty,
-+                    Antichain::from_elem(data_upper.clone()),
-+                    Antichain::from_elem(self.empty_to.clone()),
+@@ -1800,8 +1800,7 @@ class ManyKafkaSourcesOnSameCluster(Scenario):
+     FIXED_SCALE = True
+     # clusterd memory keeps growing and is only lazily collected, so not useful
+     RELATIVE_THRESHOLD: dict[MeasurementType, float] = {
+-        MeasurementType.WALLCLOCK: 0.10,
+-        MeasurementType.MEMORY_MZ: 0.20,
++        **Scenario.RELATIVE_THRESHOLD,
+         MeasurementType.MEMORY_CLUSTERD: 100.0,
+     }
+ 
+@@ -2287,8 +2286,7 @@ class SqlServerInitialLoad(SqlServerCdc):
+     FIXED_SCALE = True  # TODO: Remove when database-issues#7556 is fixed
+     # clusterd memory keeps growing and is only lazily collected, so not useful
+     RELATIVE_THRESHOLD: dict[MeasurementType, float] = {
+-        MeasurementType.WALLCLOCK: 0.10,
+-        MeasurementType.MEMORY_MZ: 0.20,
++        **Scenario.RELATIVE_THRESHOLD,
+         MeasurementType.MEMORY_CLUSTERD: 100.0,
+     }
+ 
+@@ -2495,9 +2493,8 @@ class StartupLoaded(Scenario):
+     # minimum swing by 30%+ for identical binaries, so a 10% wallclock
+     # threshold mostly detects noise (nightly 17404).
+     RELATIVE_THRESHOLD: dict[MeasurementType, float] = {
++        **Scenario.RELATIVE_THRESHOLD,
+         MeasurementType.WALLCLOCK: 0.30,
+-        MeasurementType.MEMORY_MZ: 0.20,
+-        MeasurementType.MEMORY_CLUSTERD: 0.50,
+     }
+ 
+     def shared(self) -> Action:
+```
+
+**File**: `misc/python/materialize/feature_benchmark/scenarios/optbench.py` (modified, +1/-2)
+```diff
+@@ -110,9 +110,8 @@ class OptbenchTPCH(Scenario):
+ 
+     QUERY = 1
+     RELATIVE_THRESHOLD: dict[MeasurementType, float] = {
++        **Scenario.RELATIVE_THRESHOLD,
+         MeasurementType.WALLCLOCK: 0.30,  # increased because it's easy to regress
+-        MeasurementType.MEMORY_MZ: 0.20,
+-        MeasurementType.MEMORY_CLUSTERD: 0.50,
+     }
+ 
+     def init(self) -> list[Action]:
+```
+
+**File**: `misc/python/materialize/mzcompose/composition.py` (modified, +16/-13)
+```diff
+@@ -1634,33 +1634,36 @@ def container_id(self, service: str) -> str | None:
+         return str(output_list[0])
+ 
+     def mem(self, service: str) -> int:
+-        """Return memory usage in bytes for the given service's container.
++        """Return resident anonymous memory in bytes for all processes in the container.
+ 
+-        Uses ``docker exec`` to read the cgroup memory file from inside the
+-        container, where the path is always predictable regardless of the
+-        host's cgroup driver or directory layout.
++        This excludes file cache and kernel memory, which can vary between
++        benchmark runs even when the processes allocate the same amount.
+         """
+         container_id = self.container_id(service)
+         assert container_id is not None
+ 
+-        # Inside the container the cgroup root is always at /sys/fs/cgroup.
+-        # Try v2 first, then v1.
+-        for path in (
+-            "/sys/fs/cgroup/memory.current",
+-            "/sys/fs/cgroup/memory/memory.usage_in_bytes",
++        # On cgroup v1, prefer total_rss to include child cgroups as v2 does.
++        for path, keys in (
++            ("/sys/fs/cgroup/memory.stat", ("anon",)),
++            ("/sys/fs/cgroup/memory/memory.stat", ("total_rss", "rss")),
+         ):
+             try:
+                 out = subprocess.check_output(
+                     ["docker", "exec", container_id, "cat", path],
+                     text=True,
+                     stderr=subprocess.DEVNULL,
+-                ).strip()
+-                return int(out)
+-            except (subprocess.CalledProcessError, ValueError):
 +                )
-+                .await
-+                .expect("usage was valid");
-             match res {
-                 Ok(()) => {
-                     // Persist registers writers on the first write, so politely
-@@ -129,9 +131,14 @@ impl<T: Timestamp + Lattice + TotalOrder + Codec64 + Sync> DataSnapshot<T> {
-                     data_write.expire().await;
-                     break;
-                 }
--                Err(new_data_upper) => {
--                    data_upper = new_data_upper;
--                    continue;
-+                Err(UpperMismatch { current, .. }) => {
-+                    // NOTE: The shard can be finalized after the check above,
-+                    // which reads a cached upper. That also unblocks all
-+                    // possible reads.
-+                    let Some(current) = current.into_option() else {
-+                        return;
-+                    };
-+                    data_upper = current;
-                 }
-             }
-         }
-```
-
----
-
-### Incident Patch 2: `e961d176` (2026-12-16)
-**Commit Message**: skills: run sqllogictest with a per-worktree --prefix (#41545)
-
-### Motivation
-
-Several agents often work in parallel worktrees on one machine, and all
-of them run sqllogictest against the same local CockroachDB. Each run
-keeps persist's consensus state and its timestamp oracle in schemas
-named after `--prefix`, and drops and recreates the oracle's schema at
-startup. Every run uses the default prefix, `sqllogictest`, so
-concurrent runs share that state, and one run's queries can hang or fail
-because of another's. This was observed while one session's run of a new
-file hung on its first `SELECT` while another worktree's run was in
-progress. With its own prefix, the same file ran to completion.
-
-### Description
-
-The mz-test skill now runs sqllogictest with a prefix derived from the
-worktree's directory name, explains why, and notes that the prefix must
-be a valid unquoted identifier.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.agents/skills/mz-test/SKILL.md` (modified, +11/-1)
-```diff
-@@ -79,9 +79,19 @@ Use a bash timeout of at least 600000ms (10 min) for test commands.
- Run sqllogictest files with:
++            except subprocess.CalledProcessError:
+                 continue
  
- ```
--bin/sqllogictest -- PATH [PATH ...]
-+bin/sqllogictest -- --prefix "slt_$(basename "$PWD" | tr -c '[:alnum:]\n' _)" PATH [PATH ...]
- ```
- 
-+Always pass a `--prefix` that is unique to the worktree, as above. Every run
-+keeps persist's consensus state and its timestamp oracle in the shared local
-+CockroachDB, in schemas named after the prefix, and drops and recreates the
-+oracle's schema at startup (`src/sqllogictest/src/runner.rs`). Concurrent runs
-+with the same prefix, which is `sqllogictest` by default, share that state, and
-+a query can then hang or fail without the change being at fault. Agents in
-+other worktrees may be running sqllogictest at the same time. The prefix
-+becomes part of unquoted schema names, so keep it to letters, digits, and
-+underscores. The other commands below leave the prefix out for brevity.
++            stats = dict(line.split() for line in out.splitlines())
++            for key in keys:
++                if key in stats:
++                    return int(stats[key])
++            raise ValueError(f"Missing anonymous memory in {path} for {service}")
 +
- `PATH` is relative to the repo root, usually a file in `test/sqllogictest/`.
- sqllogictest accepts a list of files, not just one, and runs them in order.
- Prefer batching files into one invocation: each invocation bootstraps a fresh
-```
-
----
-
-### Incident Patch 3: `5ef636df` (2026-12-16)
-**Commit Message**: compute: Fix panic when dropping MV before its dataflow is created (#41669)
-
-Caused by #29559
-Closes: [CPU-369](https://linear.app/materializeinc/issue/CPU-369)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -7012,6 +7012,7 @@ dependencies = [
-  "chrono",
-  "derivative",
-  "differential-dataflow",
-+ "fail",
-  "futures",
-  "mz-build-info",
-  "mz-cluster-client",
-```
-
-**File**: `src/compute-client/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -15,6 +15,7 @@ bytesize.workspace = true
- chrono.workspace = true
- derivative.workspace = true
- differential-dataflow.workspace = true
-+fail.workspace = true
- mz-build-info = { path = "../build-info" }
- mz-cluster-client = { path = "../cluster-client" }
- mz-compute-types = { path = "../compute-types" }
-```
-
-**File**: `src/compute-client/src/controller.rs` (modified, +8/-3)
-```diff
-@@ -968,10 +968,14 @@ impl ComputeController {
-         }
+         raise FileNotFoundError(
+-            f"Could not read cgroup memory usage from container {container_id}"
++            f"Could not read cgroup memory.stat from container {container_id}"
+         )
  
-         // Validation: storage sink collections
-+        // Resolve the sink metadata early to prevent race conditions
-+        let mut sink_metadata = BTreeMap::new();
-         for id in dataflow.persist_sink_ids() {
--            if self.storage_collections.check_exists(id).is_err() {
--                return Err(CollectionMissing(id));
--            }
-+            let metadata = self
-+                .storage_collections
-+                .collection_metadata(id)
-+                .map_err(|_| CollectionMissing(id))?;
-+            sink_metadata.insert(id, metadata);
-         }
-         let time_dependence = self
-             .determine_time_dependence(instance_id, &dataflow, &used_imports)
-@@ -999,6 +1003,7 @@ impl ComputeController {
-                 dataflow,
-                 import_read_holds,
-                 shared_collection_state,
-+                sink_metadata,
-                 target_replica,
-             )
-             .expect("validated")
+     def testdrive(
 ```
 
-**File**: `src/compute-client/src/controller/instance.rs` (modified, +5/-5)
+**File**: `misc/python/materialize/test_benchmark_reruns.py` (modified, +47/-9)
 ```diff
-@@ -39,6 +39,7 @@ use mz_repr::adt::timestamp::CheckedTimestamp;
- use mz_repr::refresh_schedule::RefreshSchedule;
- use mz_repr::{Datum, Diff, GlobalId, RelationDesc, Row, Timestamp};
- use mz_storage_client::controller::{IntrospectionType, WallclockLag, WallclockLagHistogramPeriod};
-+use mz_storage_types::controller::CollectionMetadata;
- use mz_storage_types::read_holds::{self, ReadHold};
- use mz_storage_types::read_policy::ReadPolicy;
- use thiserror::Error;
-@@ -1428,10 +1429,13 @@ impl Instance {
-         dataflow: LirDataflowDescription,
-         import_read_holds: Vec<ReadHold>,
-         mut shared_collection_state: BTreeMap<GlobalId, SharedCollectionState>,
-+        mut sink_metadata: BTreeMap<GlobalId, CollectionMetadata>,
-         target_replica: Option<ReplicaId>,
-     ) -> Result<(), DataflowCreationError> {
-         use DataflowCreationError::*;
+@@ -15,7 +15,11 @@
+ import pytest
  
-+        fail::fail_point!("compute_instance_create_dataflow");
-+
-         // Validate that the target replica, if specified, exists.
-         // A targeted dataflow is only installed on a single replica; if that
-         // replica doesn't exist, we can't create the dataflow.
-@@ -1561,11 +1565,7 @@ impl Instance {
-         for (id, se) in dataflow.sink_exports {
-             let connection = match se.connection {
-                 ComputeSinkConnection::MaterializedView(conn) => {
--                    let metadata = self
--                        .storage_collections
--                        .collection_metadata(id)
--                        .map_err(|_| CollectionMissing(id))?
--                        .clone();
-+                    let metadata = sink_metadata.remove(&id).ok_or(CollectionMissing(id))?;
-                     let conn = MaterializedViewSinkConnection {
-                         value_desc: conn.value_desc,
-                         storage_metadata: metadata,
-```
-
-**File**: `test/cluster/mzcompose.py` (modified, +21/-0)
-```diff
-@@ -9552,3 +9552,24 @@ def await_scheduled_replicas(expected: int) -> None:
-         f"by {growth:.2f}x (ceiling {ceiling}x), so the reads did not stay "
-         "bounded per reconciliation phase"
+ from materialize import MZ_ROOT
+-from materialize.feature_benchmark.measurement import MeasurementType, MeasurementUnit
++from materialize.feature_benchmark.measurement import (
++    Measurement,
++    MeasurementType,
++    MeasurementUnit,
++)
+ from materialize.mzcompose import loader
+ 
+ 
+@@ -51,11 +55,8 @@ def test_parallel_retry_keeps_current_guarantees(monkeypatch, load_benchmark):
+     ]
+ 
+ 
+-def test_feature_retry_runs_shared_setup_on_baseline(monkeypatch, load_benchmark):
+-    runner = load_benchmark("feature-benchmark")
+-    composition = MagicMock()
+-    composition.query_mz_version.return_value = "v26.1.0"
+-    args = argparse.Namespace(
++def feature_args(*, measure_memory: bool) -> argparse.Namespace:
++    return argparse.Namespace(
+         this_size=1,
+         other_size=2,
+         this_tag=None,
+@@ -65,11 +66,17 @@ def test_feature_retry_runs_shared_setup_on_baseline(monkeypatch, load_benchmark
+         this_balancerd=False,
+         other_balancerd=False,
+         scale=None,
+-        measure_memory=False,
++        measure_memory=measure_memory,
+         skip_other=False,
+         azurite=False,
+         max_measurements=2,
      )
 +
 +
-+def workflow_test_drop_mv_before_instance_creates_dataflow(c: Composition) -> None:
-+    """Dropping a materialized view after the compute controller queued its
-+    dataflow, but before the instance task created it, must not crash
-+    environmentd."""
-+    c.up("materialized")
-+    with c.sql_cursor() as cur:
-+        cur.execute("CREATE TABLE t (a int)")
-+        cur.execute("CREATE DEFAULT INDEX ON t")
++def test_feature_retry_runs_shared_setup_on_baseline(monkeypatch, load_benchmark):
++    runner = load_benchmark("feature-benchmark")
++    composition = MagicMock()
++    composition.query_mz_version.return_value = "v26.1.0"
+     events = []
+ 
+     def measure(benchmark):
+@@ -81,13 +88,44 @@ def measure(benchmark):
+         result = Mock(measurement_type=MeasurementType.WALLCLOCK)
+         result.aggregate.return_value = size
+         result.unit.return_value = MeasurementUnit.SECONDS
+-        return [result]
++        return {result.measurement_type: result}
+ 
+     monkeypatch.setattr(runner, "start_overridden_mz_clusterd_and_cockroach", Mock())
+     monkeypatch.setattr(runner.Benchmark, "run", measure)
+     result = runner.run_one_scenario(
+-        composition, runner.Scenario, args, first_run=False, other_first=True
++        composition,
++        runner.Scenario,
++        feature_args(measure_memory=False),
++        first_run=False,
++        other_first=True,
+     )
+     assert events == [("setup", 2), ("measure", 2), ("measure", 1)]
+     [metric] = result.metrics
+     assert (metric.this(), metric.other()) == (1, 2)
 +
-+        # The instance task parks on the view's queued `create_dataflow` while
-+        # the DROP removes the view's storage collection.
-+        cur.execute("SET unsafe_failpoints = 'compute_instance_create_dataflow=pause'")
-+        cur.execute("CREATE MATERIALIZED VIEW mv AS SELECT 1")
-+        cur.execute("DROP MATERIALIZED VIEW mv")
-+        cur.execute("SET unsafe_failpoints = 'compute_instance_create_dataflow=off'")
 +
-+        # The peek queues on the instance task behind that `create_dataflow`.
-+        cur.execute("SELECT * FROM t")
-+        assert cur.fetchall() == []
++def test_feature_memory_compares_shared_iterations(monkeypatch, load_benchmark):
++    runner = load_benchmark("feature-benchmark")
++    composition = MagicMock()
++    composition.query_mz_version.return_value = "v26.1.0"
++    # The candidate runs one iteration more than the baseline.
++    series = {1: [5, 7, 1], 2: [5, 7]}
++
++    def measure(benchmark):
++        for kind, aggregation in benchmark._aggregations.items():
++            for value in series[benchmark._default_size]:
++                aggregation.append_measurement(
++                    Measurement(kind, value, MeasurementUnit.COUNT)
++                )
++        return benchmark._aggregations
++
++    monkeypatch.setattr(runner, "start_overridden_mz_clusterd_and_cockroach", Mock())
++    monkeypatch.setattr(runner.Benchmark, "run", measure)
++    result = runner.run_one_scenario(
++        composition, runner.Scenario, feature_args(measure_memory=True), first_run=False
++    )
++    assert {m.measurement_type: (m.this(), m.other()) for m in result.metrics} == {
++        MeasurementType.WALLCLOCK: (1, 5),
++        MeasurementType.MEMORY_MZ: (6, 6),
++        MeasurementType.MEMORY_CLUSTERD: (6, 6),
++    }
+```
+
+---
+
+### Incident Patch 2: `41925a81` (2026-12-17)
+**Commit Message**: console: handle NULL arrays and isolate dropdown SQL shell errors (#41689)
+
+PR #41486 introduced the dropdown SQL shell without an error boundary. A
+result that failed to render could unmount the entire Console and
+disconnect the shared WebSocket, interrupting open transactions.
+
+The SQL WebSocket returns a JSON null for SELECT NULL::timestamp[].
+Passing it to the array formatter throws while rendering the result. Use
+the default null formatting for all column types so the shell
+distinguishes a NULL array from an empty array or a NULL element.
+
+Give the dropdown its own error boundary. If a result fails to render,
+the page and shared WebSocket stay mounted and the user can retry or
+close the panel. Reset the boundary with the shell on region changes.
+
+Cover all three specialized array types and verify that retrying a
+render failure preserves the surrounding page.
+
+Closes: [QAR-353](https://linear.app/materializeinc/issue/QAR-353)
+
+**File**: `console/src/platform/shell/QuakeConsole.test.tsx` (modified, +37/-1)
+```diff
+@@ -9,13 +9,16 @@
+ 
+ import { fireEvent, screen, waitFor } from "@testing-library/react";
+ import React from "react";
++import { onTestFinished } from "vitest";
+ 
++import { AppErrorBoundary } from "~/components/AppErrorBoundary";
+ import { renderComponent } from "~/test/utils";
+ 
+ import QuakeConsole from "./QuakeConsole";
++import Shell from "./Shell";
+ 
+ vi.mock("./Shell", () => ({
+-  default: () => <textarea data-testid="shell-stub" />,
++  default: vi.fn(() => <textarea data-testid="shell-stub" />),
+ }));
+ 
+ const pressHotkey = () =>
+@@ -58,6 +61,39 @@ describe("QuakeConsole", () => {
+     );
+   });
+ 
++  it("keeps the page mounted when the shell fails to render", async () => {
++    await renderComponent(
++      <AppErrorBoundary>
++        <main>Clusters</main>
++        <QuakeConsole />
++      </AppErrorBoundary>,
++    );
++    const page = screen.getByRole("main");
++
++    const error = new Error("Failed to render a result");
++    const ignoreExpectedError = (event: ErrorEvent) => {
++      if (event.error === error) event.preventDefault();
++    };
++    window.addEventListener("error", ignoreExpectedError);
++    onTestFinished(() =>
++      window.removeEventListener("error", ignoreExpectedError),
++    );
++
++    await vi.mocked(Shell).withImplementation(
++      () => {
++        throw error;
++      },
++      async () => {
++        pressHotkey();
++        await screen.findByText(error.message);
++      },
++    );
++
++    expect(page).toBeInTheDocument();
++    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
++    expect(await screen.findByTestId("shell-stub")).toBeVisible();
++  });
++
+   it("focuses the page's prompt on the Shell page", async () => {
+     await renderComponent(
+       <>
+```
+
+**File**: `console/src/platform/shell/QuakeConsole.tsx` (modified, +8/-5)
+```diff
+@@ -12,6 +12,7 @@ import { useAtom } from "jotai";
+ import React, { useCallback, useEffect, useRef, useState } from "react";
+ import { useMatch } from "react-router-dom";
+ 
++import { AppErrorBoundary } from "~/components/AppErrorBoundary";
+ import { CodeMirrorProvider } from "~/components/CommandBlock";
+ import pixelMark from "~/img/materialize-mark-8bit.png";
+ import { QUAKE_CONSOLE_Z_INDEX } from "~/layouts/zIndex";
+@@ -137,11 +138,13 @@ const QuakeConsole = () => {
+           />
+           <Flex flex="1" minHeight="0" position="relative">
+             {/* Remount when the region changes to clear any local state */}
+-            <ShellVirtualizedListProvider key={currentRegionId}>
+-              <CodeMirrorProvider>
+-                <Shell variant="dropdown" />
+-              </CodeMirrorProvider>
+-            </ShellVirtualizedListProvider>
++            <AppErrorBoundary key={currentRegionId}>
++              <ShellVirtualizedListProvider>
++                <CodeMirrorProvider>
++                  <Shell variant="dropdown" />
++                </CodeMirrorProvider>
++              </ShellVirtualizedListProvider>
++            </AppErrorBoundary>
+           </Flex>
+           <Flex
+             position="relative"
+```
+
+**File**: `console/src/platform/shell/formatRows.test.ts` (modified, +14/-0)
+```diff
+@@ -8,6 +8,7 @@
+ // by the Apache License, Version 2.0.
+ 
+ import { MzDataType } from "~/api/materialize/types";
++import { buildColumn } from "~/api/mocks/buildSqlQueryHandler";
+ 
+ import formatRows from "./formatRows";
+ 
+@@ -229,6 +230,19 @@ describe("formatRows", () => {
+   });
+ 
+   describe("arrays", () => {
++    it.each(["_timestamp", "_timestamptz", "_jsonb"] as const)(
++      "distinguishes a null %s from an empty array and a null element",
++      (type) => {
++        const column = buildColumn({ type_oid: MzDataType[type] });
++
++        expect(formatRows([column], [[null], [[]], [[null]]])).toEqual([
++          ["null"],
++          ["{}"],
++          ["{null}"],
++        ]);
++      },
++    );
++
+     it("should format string arrays with weird characters correctly", () => {
+       const columns = [
+         {
+```
+
+**File**: `console/src/platform/shell/formatRows.ts` (modified, +1/-1)
+```diff
+@@ -120,7 +120,7 @@ export default function formatRows(cols: Column[], rows: unknown[][]) {
+     return row.map((cell, idx) => {
+       const colType = cols[idx].type_oid;
+       const formatFn = MZ_DATA_TYPE_TO_FORMAT_FN.get(colType);
+-      if (formatFn) {
++      if (formatFn && cell !== null) {
+         return formatFn(cell);
+       }
+       return formatCellDefault(cell);
+```
+
+---
+
+### Incident Patch 3: `5cb77853` (2026-12-18)
+**Commit Message**: test: Extend initial count timeouts for large-scale ingestion (#41724)
+
+Caused by #41636. Testdrive now cancels queries before the initial
+ingestion can finish with the default timeout.
+
+Seen in
+https://buildkite.com/materialize/release-qualification/builds/1473
+
+Test run:
+https://buildkite.com/materialize/release-qualification/builds/1476
+
+**File**: `test/mysql-cdc/mzcompose.py` (modified, +1/-0)
+```diff
+@@ -381,6 +381,7 @@ def make_inserts(c: Composition, start: int, batch_num: int):
+             > CREATE SOURCE s1
+                 FROM MYSQL CONNECTION mysql_conn;
+             > CREATE TABLE products FROM SOURCE s1 (REFERENCE public.products);
++            $ set-sql-timeout duration=75m
+             > SELECT COUNT(*) FROM products;
+             {num_rows}
+             """),
+```
+
+**File**: `test/pg-cdc/mzcompose.py` (modified, +1/-0)
+```diff
+@@ -770,6 +770,7 @@ def make_inserts(c: Composition, start: int, batch_num: int):
+             > CREATE SOURCE s1
+               FROM POSTGRES CONNECTION pg (PUBLICATION 'mz_source')
+             > CREATE TABLE products FROM SOURCE s1 (REFERENCE products);
++            $ set-sql-timeout duration=10m
+             > SELECT COUNT(*) FROM products;
+             {num_rows}
+             """),
+```
+
+**File**: `test/pubsub-disruption/mzcompose.py` (modified, +1/-1)
+```diff
+@@ -156,7 +156,7 @@ def workflow_default(c: Composition, parser: WorkflowArgumentParser) -> None:
+         disruption.fixage(c)
+ 
+         c.testdrive(input=SCHEMA + dedent("""
+-                $ set-sql-timeout duration=120s
++                $ set-sql-timeout duration=5m
+                 > UPDATE t1 SET f2 = 4;
+                 $ kafka-ingest format=avro key-format=avro topic=pubsub-disruption schema=${schema} key-schema=${keyschema} start-iteration=1 repeat=1000000
+                 {"f1": ${kafka-ingest.iteration}} {"f2": 4}
+```
+
+**File**: `test/sql-server-cdc/mzcompose.py` (modified, +1/-0)
+```diff
+@@ -456,6 +456,7 @@ def make_inserts(c: Composition, start: int, batch_num: int):
+                 > CREATE SOURCE s1
+                   FROM SQL SERVER CONNECTION mssql_connection;
+                 > CREATE TABLE products FROM SOURCE s1 (REFERENCE products);
++                $ set-sql-timeout duration=30m
+                 > SELECT COUNT(*) FROM products;
+                 {num_rows}
+                 """),
+```
+
+**File**: `test/upsert/mzcompose.py` (modified, +1/-0)
+```diff
+@@ -739,6 +739,7 @@ def make_inserts(c: Composition, start: int, batch_num: int):
+                       KEY FORMAT TEXT VALUE FORMAT TEXT
+                       ENVELOPE UPSERT;
+ 
++                    $ set-sql-timeout duration=30m
+                     > SELECT COUNT(*) FROM s1_tbl;
+                     {batch_size}
+                     """),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41693** (2026-12-17): tests: Reenable disabled tests (@def-)
-- **PR #41691** (2026-12-17): ci: Bump alloydb testdrive to larger agent (@def-)
-- **PR #41690** (2026-12-17): release: mark v26.55 as released (@materialize-bot)
-- **PR #41681** (2026-12-17): persist: Don't panic when a shard is finalized under an in-flight write (@def-)
-- **PR #41672** (2026-12-16): storage: validate the Postgres timeline ID with IDENTIFY_SYSTEM (@peterdukelarsen)
-- **PR #41670** (2026-12-15): ci: Retry up to 4 times automatically (@def-)
+- **PR #41732** (2026-12-18): dbt-materialize: test deployment schema tags (@bobbyiliev)
+- **PR #41731** (2026-12-18): mcp: test request content types (@bobbyiliev)
+- **PR #41730** (2026-12-18): mcp: test response size boundaries (@bobbyiliev)
+- **PR #41729** (2026-12-18): dbt-materialize: test deployment cluster names (@bobbyiliev)
+- **PR #41728** (closed): DNM: Test PR for the debug_assert_side_effects LLM check (@def-)
+- **PR #41727** (2026-12-18): ci: Fix Antithesis results showing up as unknown error (@def-)
 
 ---
 
@@ -1581,33 +1805,43 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. persist: Don't panic when a shard is finalized under an in-flight write
+## X. feature-benchmark: Reduce noise in memory measurements
 
 **RULE**:
-When implementing operations in `src/persist-client/src/internal/machine.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `doc/developer/feature-benchmark.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dbd384e0`: persist: Don't panic when a shard is finalized under an in-flight write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b247ac35`: feature-benchmark: Reduce noise in memory measurements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/persist-client/src/internal/machine.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `doc/developer/feature-benchmark.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    if self.applier.is_tombstone() {
-                        // A tombstone has forgotten every writer, so a previous
-                        // attempt can no longer be told apart from one that
-                        // didn't commit. Nobody can read the shard either way.
-                        return CompareAndAppendRes::UpperMismatch(seqno, shard_upper);
-                    }
+The benchmark discards the first three iterations as warmup unless `--max-measurements` is five or less.
+It reports the minimum wallclock duration and the median memory usage of each container.
+If the two instances run for different numbers of iterations, the memory comparison uses only the iterations
+both completed. This keeps memory growth across iterations from skewing the comparison.
+After each iteration the benchmark samples resident anonymous memory in the `materialized` and `clusterd`
+containers. Each sample covers all processes in that container, including any replicas started inside it.
+The benchmark reads `anon` from cgroup v2's `memory.stat` or RSS from cgroup v1. This excludes file cache,
+file-backed mappings such as lgalloc regions in the scratch directory, and kernel memory.
+The default regression threshold for `memory_mz` is 10%.
+With memory sampling enabled, both instances disable transparent huge pages in jemalloc and set a
+one-second decay time for dirty pages. This limits how much freed memory affects the next sample.
+Use `--no-measure-memory` to time the workload with the default allocator settings.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The aggregation policy decides how to compute the definitive performance value out of the measurements.
+
+Currently, the `Min` strategy is used, that is, the minimum value measured is used. This means that the benchmark will de-facto measure the performance of the critical path of the feature under test.
+If started with `--measure-memory`, the feature benchmark will measure memory consumption and report any regressions.
+`docker stats` is used to measure the memory consumption of the entire Materialize container, which includes CRDB.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dbd384e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b247ac35` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T19:13:09.464Z",
+  "last_updated": "2026-12-18T19:29:03.957Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37924,
+  "total_items": 37930,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218997,10 +218997,10 @@
       "relative_path": "08_VERIFICATION/k3s-io-k3s-verification-protocol-empirical-defect-shield-for-k3s-io-k3s.md",
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io/k3s",
       "repository": "k3s-io/k3s",
-      "source_version": "5ef734f1",
-      "content_hash": "6eba9fa59df4c3c4a60f6ed2e6a1f70b0a85e2eb0fdc4f33c8d0e1dc8b4de894",
+      "source_version": "66879188",
+      "content_hash": "d60554437ac122e563a3f64f38bcadba70749e8a145b012d16d0a773a2cb7939",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:27:23.448Z"
+      "persisted_at": "2026-12-18T19:28:50.203Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-",
@@ -219070,9 +219070,9 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcf6720342c23482133bf78f4830342681607e480fe78caff06b107ff2ee4372",
+      "content_hash": "ba8c755971ac3dbd2389a00206c8ceccb2b4bc630fb2d0aa478cea8d384486f7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T10:59:44.519Z"
+      "persisted_at": "2026-12-18T19:29:03.609Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings",
@@ -219082,9 +219082,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io-k3s-learnings",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "81b32b241f1d7fe53475f87c9f67bbfc5bb4632e0b60dcf65672ada27fafbcc2",
+      "content_hash": "636196d7fd2da856efa10b254800d8fcd63673fa1bb7f5b23669a1c52e5e308a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:27:35.007Z"
+      "persisted_at": "2026-12-18T19:29:03.957Z"
     },
     "learn-huggingface-baai-bge-m3": {
       "learning_id": "learn-huggingface-baai-bge-m3",
@@ -220956,8 +220956,8 @@
       "slug": "xudong-huang-may",
       "platform": "github",
       "source_url": "https://github.com/Xudong-Huang/may",
-      "source_version": "a92acb17",
-      "content_hash": "89f5e3704df27cbed4b9b53a91e3d60fd41e6220a12754d0b1d82ca77cbbf032",
+      "source_version": "cac328cf",
+      "content_hash": "c17274dc3e4f9df5993398c9e8fef3c62ed064b11819feb442cf87bc6a1e02f5",
       "dossier_path": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "promoted_rules": [
@@ -221005,6 +221005,11 @@
           "number": 14522,
           "title": ":pencil: enable only unix stack overflow test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14833,
+          "title": "support regular file offsets in CoIo and fix io waiter race",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221012,7 +221017,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T03:05:25.315Z",
+      "verified_at": "2026-12-18T19:28:39.943Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221066,10 +221071,10 @@
       "relative_path": "08_VERIFICATION/xudong-huang-may-verification-protocol-empirical-defect-shield-for-xudong-huang-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Xudong-Huang/may",
       "repository": "Xudong-Huang/may",
-      "source_version": "a92acb17",
-      "content_hash": "f7c63e9106d8a5d3ec22dcf44a8ddd9a3020a8dda59d609c2df92c6f4646beba",
+      "source_version": "cac328cf",
+      "content_hash": "fc298f330395eced09c16105a5b9667defa30cc4dc9990bc9a502dceb53ff8c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:05:27.197Z"
+      "persisted_at": "2026-12-18T19:28:41.745Z"
     },
     "learn-github-faridsafi-react-native-gifted-chat": {
       "learning_id": "learn-github-faridsafi-react-native-gifted-chat",
@@ -221427,9 +221432,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xudong-huang-may-learnings",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "2becc8ad8b85ed6199708265268b42f80fe853bf3b38b995ae7783186254960b",
+      "content_hash": "e19f6e2a2900ed8d4209f33bf8e7e7b4902dc16295a5448cbebc2731d2a82c77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:05:35.852Z"
+      "persisted_at": "2026-12-18T19:29:00.725Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants",
@@ -234358,8 +234363,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "659d9148",
-      "content_hash": "b84ca5e11cfdc083a3fafd400da4f287723007ccbd911b0e23eaa015ea618bf7",
+      "source_version": "b0b797fd",
+      "content_hash": "4b41ed2b9b538b5b4734d4478915f1028b6e9f5a23635115afa69628ed85ac76",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -234527,6 +234532,11 @@
           "number": 14595,
           "title": "Don't panic when a shard is finalized under an in-flight write",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14835,
+          "title": "Reduce noise in memory measurements",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234534,7 +234544,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T11:58:39.841Z",
+      "verified_at": "2026-12-18T19:28:53.847Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234588,10 +234598,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "659d9148",
-      "content_hash": "442e38c31004cf6a8ced2b0176d049a4a80a711baff0cf5f6337122a2e45767f",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:58:41.221Z"
+      "source_version": "b0b797fd",
+      "content_hash": "175be431e0ff1d168d048577ed26d52f73293dc7356a7159369809cb2750380c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T19:28:55.588Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -234600,10 +234610,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "659d9148",
-      "content_hash": "43899763c251754c9b6f7a25622f3afacdb06e71169140d8617b73d50525fc58",
+      "source_version": "b0b797fd",
+      "content_hash": "dbb8105cbb57a6040193dade8026972f5d49a555704592f1598e648058f6d6a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:58:41.473Z"
+      "persisted_at": "2026-12-18T19:28:55.901Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -281962,8 +281972,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "b42b4b4a",
-      "content_hash": "263f427b9ed74d12d915b56e347ba2b769ac24bc1bbe6b78016c0febff65f47e",
+      "source_version": "b20c2163",
+      "content_hash": "e24216c619830bd592cc1a97fa4d458b66bd6c027945ad8bc1e7afdf47283359",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -282098,7 +282108,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:06:37.106Z",
+      "verified_at": "2026-12-18T19:28:48.856Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282140,10 +282150,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "c7ceaa8c",
-      "content_hash": "8cfbbc3b04dd89484e7fc128984b4c16ff22c00a1a658bd0056501135b8e029d",
+      "source_version": "b20c2163",
+      "content_hash": "de040303fecbbf5fddb24dd76b1707f43d6b0618679a7682216d573b071813da",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T20:53:17.556Z"
+      "persisted_at": "2026-12-18T19:28:49.793Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -301125,7 +301135,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "5aec44a95cbedde47f9783b3d6276ad32cedf7bd30befebb00e96fec3f8318d4",
+      "content_hash": "718cf7856d8c9a8f4c989d20b93abe3032450f34402fec7762fb2de01b9a1477",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "promoted_rules": [
@@ -301150,7 +301160,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T06:57:42.185Z",
+      "verified_at": "2026-12-18T19:28:36.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301167,9 +301177,9 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "repository": "Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "621f0f6251a5830694c5b2915e2e9c0415b2cb47e4eba5066f6d9c9ee156f5fa",
+      "content_hash": "7518103f5ba3cac13f8a2e815f5b3c8ddfc95802eceb1a4761fc31b716477d55",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T06:57:42.922Z"
+      "persisted_at": "2026-12-18T19:28:37.897Z"
     },
     "rule-9057": {
       "learning_id": "rule-9057",
@@ -301269,9 +301279,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
       "source_version": "HEAD",
-      "content_hash": "692d8246b6a577d2762b5494313c77ef495d27dde6f7701c2623d029d01c441b",
+      "content_hash": "4bd394a8d891e1a8b2dcdc1c7c3dc99a70a31cc682c61311cc27c4ba0014f3ba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T06:57:54.537Z"
+      "persisted_at": "2026-12-18T19:29:01.513Z"
     },
     "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf": {
       "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
@@ -334113,10 +334123,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-materializeinc-materialize-technical-construction-intelligence-materializeinc-ma.md",
       "title": "Technical Construction Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ed9fa610",
-      "content_hash": "335148da372243f0efc9b7f4bc341ea88a114c68059e1e9b5612e106b8d3350d",
+      "source_version": "b0b797fd",
+      "content_hash": "32d6b5755efc9da05c68160abee1b8c8cf5ede651a8144424c6fd80505a8ef69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T01:13:31.176Z"
+      "persisted_at": "2026-12-18T19:28:55.188Z"
     },
     "candidate_directive-deps-update-dependency-faker-js-faker-to-v10-security": {
       "item_id": "candidate_directive-deps-update-dependency-faker-js-faker-to-v10-security",
@@ -420710,10 +420720,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xudong-huang-may-quality-verification-intelligence-xudong-huang-may-core-invaria.md",
       "title": "Quality & Verification Intelligence: Xudong-Huang/may Core Invariants",
       "repository": "Xudong-Huang/may",
-      "source_version": "c0aeba74",
-      "content_hash": "567cd3af79fa74ab17978f38cdebd9384154b3416e21052d61ac190124159599",
+      "source_version": "cac328cf",
+      "content_hash": "67b30519e0772dea002e327d17c02585876694be590485ca83469d81bf6470da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:32:50.105Z"
+      "persisted_at": "2026-12-18T19:28:41.328Z"
     },
     "candidate_directive-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve": {
       "item_id": "candidate_directive-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve",
@@ -420773,9 +420783,9 @@
       "title": "Quality & Verification Intelligence: xudong-huang-may-learnings Core Invariants",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "266e592d961a1a432f772b926981f39a6f11c7b1b022fc9b7ad35ff51cf09645",
+      "content_hash": "1097ac62bc109eb0bd6febc30f55bd916d7589cbe41851e5a57885a23414d9b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:33:08.426Z"
+      "persisted_at": "2026-12-18T19:29:00.390Z"
     },
     "candidate_directive-tools-signnow-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve": {
       "item_id": "candidate_directive-tools-signnow-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve",
@@ -531912,6 +531922,82 @@
       "content_hash": "4d12783fa589cd9037fba1b6abbc85981fd745731c95a7b1e42277956872b444",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T19:13:08.644Z"
+    },
+    "rule-14833": {
+      "learning_id": "rule-14833",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14833,
+      "title": "support regular file offsets in CoIo and fix io waiter race",
+      "source_url": "https://github.com/Xudong-Huang/may",
+      "source_version": "cac328cf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T19:28:39.943Z"
+    },
+    "candidate_directive-support-regular-file-offsets-in-coio-and-fix-io-waiter-race": {
+      "item_id": "candidate_directive-support-regular-file-offsets-in-coio-and-fix-io-waiter-race",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SPMH-support-regular-file-offsets-in-coio-and-fix-io-waiter-race.md",
+      "title": "support regular file offsets in CoIo and fix io waiter race",
+      "repository": "Xudong-Huang/may",
+      "source_version": "cac328cf",
+      "content_hash": "265263f8e467236ba8ae33f28881a422207323556cae5164bdb682563f1e5a02",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T19:28:40.890Z"
+    },
+    "candidate_directive-expect-401-for-anonymous-registry-access": {
+      "item_id": "candidate_directive-expect-401-for-anonymous-registry-access",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T6U2-expect-401-for-anonymous-registry-access.md",
+      "title": "Expect 401 for anonymous registry access",
+      "repository": "k3s-io-k3s-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c3d8a9a0a9094709a577f4ea6acc3581ce3535e56dd555d64a70f656a97de5a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T19:29:03.194Z"
+    },
+    "rule-14835": {
+      "learning_id": "rule-14835",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14835,
+      "title": "Reduce noise in memory measurements",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "b0b797fd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T19:28:53.847Z"
+    },
+    "candidate_directive-reduce-noise-in-memory-measurements": {
+      "item_id": "candidate_directive-reduce-noise-in-memory-measurements",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T0BM-reduce-noise-in-memory-measurements.md",
+      "title": "Reduce noise in memory measurements",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "b0b797fd",
+      "content_hash": "915af07a83ccf26915760cfdfa62590661f38c6bab78635c91e607b7b0e427b2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T19:28:54.755Z"
+    },
+    "candidate_directive-windows-support-regular-file-offsets-in-coio-and-fix-io-waiter-race": {
+      "item_id": "candidate_directive-windows-support-regular-file-offsets-in-coio-and-fix-io-waiter-race",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T4CH-windows-support-regular-file-offsets-in-coio-and-fix-io-waiter-race.md",
+      "title": "windows): support regular file offsets in CoIo and fix io waiter race",
+      "repository": "xudong-huang-may-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5fd248de5e7f082de53cb10a485e569f9955f0d7eaf33dea6330455e97bba5e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T19:28:59.970Z"
     }
   },
   "ai-builder-brain": {

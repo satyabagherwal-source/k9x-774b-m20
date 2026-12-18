@@ -20134,3 +20134,8 @@ Every entry in this ledger must capture:
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `fe7f0e06` | Multi-dimensional audit evidence | 2026-12-18T19:12:50.116Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `04e8114e` | Multi-dimensional audit evidence | 2026-12-18T19:12:59.181Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `de9af10f` | Multi-dimensional audit evidence | 2026-12-18T19:12:59.754Z |
+| `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-18T19:28:37.473Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `cac328cf` | Multi-dimensional audit evidence | 2026-12-18T19:28:40.454Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `66879188` | Multi-dimensional audit evidence | 2026-12-18T19:28:48.805Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `b20c2163` | Multi-dimensional audit evidence | 2026-12-18T19:28:49.313Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `b0b797fd` | Multi-dimensional audit evidence | 2026-12-18T19:28:54.334Z |

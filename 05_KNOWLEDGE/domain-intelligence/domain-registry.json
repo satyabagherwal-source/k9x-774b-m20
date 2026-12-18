@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T19:13:09.078Z",
+  "last_updated": "2026-12-18T19:29:03.609Z",
   "total_records": 4402,
   "domains": {
     "A": {
@@ -13112,8 +13112,8 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-learnings-architecture-intelligence-k3s-io-k3s-learnings-core-invaria.md",
       "repository": "k3s-io-k3s-learnings",
-      "content_hash": "fcf6720342c23482133bf78f4830342681607e480fe78caff06b107ff2ee4372",
-      "created_at": "2026-12-16T10:59:44.519Z"
+      "content_hash": "ba8c755971ac3dbd2389a00206c8ceccb2b4bc630fb2d0aa478cea8d384486f7",
+      "created_at": "2026-12-18T19:29:03.609Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants",
@@ -27188,8 +27188,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "8cfbbc3b04dd89484e7fc128984b4c16ff22c00a1a658bd0056501135b8e029d",
-      "created_at": "2026-12-17T20:53:17.556Z"
+      "content_hash": "de040303fecbbf5fddb24dd76b1707f43d6b0618679a7682216d573b071813da",
+      "created_at": "2026-12-18T19:28:49.793Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -31115,8 +31115,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-research-knowledge-intelligence-edge0-audio8-asr-in.md",
       "repository": "Edge0/Audio8-ASR-Infinite",
-      "content_hash": "621f0f6251a5830694c5b2915e2e9c0415b2cb47e4eba5066f6d9c9ee156f5fa",
-      "created_at": "2026-12-13T06:57:42.922Z"
+      "content_hash": "7518103f5ba3cac13f8a2e815f5b3c8ddfc95802eceb1a4761fc31b716477d55",
+      "created_at": "2026-12-18T19:28:37.897Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva",
@@ -31124,8 +31124,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-learnings-research-knowledge-intelligence-hf-edge0-.md",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
-      "content_hash": "692d8246b6a577d2762b5494313c77ef495d27dde6f7701c2623d029d01c441b",
-      "created_at": "2026-12-13T06:57:54.537Z"
+      "content_hash": "4bd394a8d891e1a8b2dcdc1c7c3dc99a70a31cc682c61311cc27c4ba0014f3ba",
+      "created_at": "2026-12-18T19:29:01.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear",
@@ -39514,8 +39514,8 @@
       "title": "Technical Construction Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-materializeinc-materialize-technical-construction-intelligence-materializeinc-ma.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "335148da372243f0efc9b7f4bc341ea88a114c68059e1e9b5612e106b8d3350d",
-      "created_at": "2026-12-13T01:13:31.176Z"
+      "content_hash": "32d6b5755efc9da05c68160abee1b8c8cf5ede651a8144424c6fd80505a8ef69",
+      "created_at": "2026-12-18T19:28:55.188Z"
     },
     "domain_intelligence-technical-construction-intelligence-materializeinc-materialize-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-materializeinc-materialize-learnings-core-in",
@@ -56251,8 +56251,8 @@
       "title": "Quality & Verification Intelligence: Xudong-Huang/may Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xudong-huang-may-quality-verification-intelligence-xudong-huang-may-core-invaria.md",
       "repository": "Xudong-Huang/may",
-      "content_hash": "567cd3af79fa74ab17978f38cdebd9384154b3416e21052d61ac190124159599",
-      "created_at": "2026-12-03T03:32:50.105Z"
+      "content_hash": "67b30519e0772dea002e327d17c02585876694be590485ca83469d81bf6470da",
+      "created_at": "2026-12-18T19:28:41.328Z"
     },
     "domain_intelligence-quality-verification-intelligence-xudong-huang-may-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xudong-huang-may-learnings-core-invariants",
@@ -56260,8 +56260,8 @@
       "title": "Quality & Verification Intelligence: xudong-huang-may-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xudong-huang-may-learnings-quality-verification-intelligence-xudong-huang-may-le.md",
       "repository": "xudong-huang-may-learnings",
-      "content_hash": "266e592d961a1a432f772b926981f39a6f11c7b1b022fc9b7ad35ff51cf09645",
-      "created_at": "2026-12-03T03:33:08.426Z"
+      "content_hash": "1097ac62bc109eb0bd6febc30f55bd916d7589cbe41851e5a57885a23414d9b1",
+      "created_at": "2026-12-18T19:29:00.390Z"
     },
     "DOM-D-00DDA49A": {
       "record_id": "DOM-D-00DDA49A",

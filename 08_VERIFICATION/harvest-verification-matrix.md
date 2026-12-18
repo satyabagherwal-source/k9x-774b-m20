@@ -20101,3 +20101,8 @@
 | `CYCLE-20261218-8BZX` | `2026-12-18T19:12:50.109Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14831` | Yes (`32f92e6e...`) |
 | `CYCLE-20261218-8IZR` | `2026-12-18T19:12:59.175Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14832` | Yes (`b5bc013b...`) |
 | `CYCLE-20261218-8JFN` | `2026-12-18T19:12:59.747Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md` | Yes (`1330eae1...`) |
+| `CYCLE-20261218-SMZD` | `2026-12-18T19:28:37.465Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`718cf785...`) |
+| `CYCLE-20261218-SPA5` | `2026-12-18T19:28:40.445Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14833` | Yes (`c17274dc...`) |
+| `CYCLE-20261218-SVQ5` | `2026-12-18T19:28:48.797Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14834` | Yes (`ab1b4b82...`) |
+| `CYCLE-20261218-SW49` | `2026-12-18T19:28:49.305Z` | `sigstore/cosign` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/sigstore-cosign-learnings.md` | Yes (`e24216c6...`) |
+| `CYCLE-20261218-SZZQ` | `2026-12-18T19:28:54.326Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14835` | Yes (`4b41ed2b...`) |

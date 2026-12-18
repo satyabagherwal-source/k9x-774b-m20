@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T19:12:59.778Z",
+  "last_updated": "2026-12-18T19:28:54.346Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -52,14 +52,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-edge0-audio8-asr-infinite",
-      "content_hash": "5aec44a95cbedde47f9783b3d6276ad32cedf7bd30befebb00e96fec3f8318d4",
-      "verified_at": "2026-12-13T06:57:42.578Z",
+      "content_hash": "718cf7856d8c9a8f4c989d20b93abe3032450f34402fec7762fb2de01b9a1477",
+      "verified_at": "2026-12-18T19:28:37.495Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T06:57:42.578Z"
+      "last_updated": "2026-12-18T19:28:37.495Z"
     },
     "abenzerps/Qwen-Image-2.1-Uncensored-GGUF": {
       "repository": "abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "346af2c0f9718846fdcecdd1ebe4b49eb0906263534430be017038d6366e6dbd",
-      "verified_at": "2026-12-17T20:53:16.705Z",
+      "content_hash": "e24216c619830bd592cc1a97fa4d458b66bd6c027945ad8bc1e7afdf47283359",
+      "verified_at": "2026-12-18T19:28:49.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:53:16.705Z"
+      "last_updated": "2026-12-18T19:28:49.336Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "b84ca5e11cfdc083a3fafd400da4f287723007ccbd911b0e23eaa015ea618bf7",
-      "verified_at": "2026-12-17T11:58:40.217Z",
+      "content_hash": "4b41ed2b9b538b5b4734d4478915f1028b6e9f5a23635115afa69628ed85ac76",
+      "verified_at": "2026-12-18T19:28:54.345Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T11:58:40.217Z"
+      "last_updated": "2026-12-18T19:28:54.345Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -8961,14 +8961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xudong-huang-may",
-      "content_hash": "89f5e3704df27cbed4b9b53a91e3d60fd41e6220a12754d0b1d82ca77cbbf032",
-      "verified_at": "2026-12-17T03:05:25.856Z",
+      "content_hash": "c17274dc3e4f9df5993398c9e8fef3c62ed064b11819feb442cf87bc6a1e02f5",
+      "verified_at": "2026-12-18T19:28:40.466Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:05:25.856Z"
+      "last_updated": "2026-12-18T19:28:40.466Z"
     },
     "rcbyr/keen-slider": {
       "repository": "rcbyr/keen-slider",
@@ -9591,14 +9591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-k3s-io-k3s",
-      "content_hash": "fd571d47cdafe6da79ccc8ee9096be7a8b35f00d3a3a748012e87697a6238616",
-      "verified_at": "2026-12-17T15:27:22.208Z",
+      "content_hash": "ab1b4b824aef694dd840e4cedf6d6b9d0986af8f7e9aca0c28cbfa4e3b4c2463",
+      "verified_at": "2026-12-18T19:28:48.817Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T15:27:22.208Z"
+      "last_updated": "2026-12-18T19:28:48.817Z"
     },
     "Ataraxy-Labs/sem": {
       "repository": "Ataraxy-Labs/sem",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source**: github ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
-> **Source Version**: `a92acb17`  
+> **Source Version**: `cac328cf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T03:05:23.847Z  
+> **Timestamp**: 2026-12-18T19:28:38.354Z  
 > **Learning ID**: `learn-github-xudong-huang-may`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T03:05:23.840Z  
+> **Harvest Timestamp**: 2026-12-18T19:28:38.346Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2065,97 +2065,1034 @@ impl<T> Queue<T> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `73f7afaa` (2026-12-16)
-**Commit Message**: :pencil: enable only unix stack overflow test
+### Incident Patch 1: `59124585` (2026-12-17)
+**Commit Message**: feat(windows): support regular file offsets in CoIo and fix io waiter race
 
-**File**: `tests/stack_overflow.rs` (modified, +1/-1)
+* track the sequential offset of disk handles in Windows CoIo and pass it
+  through OVERLAPPED for each ReadFile/WriteFile request; treat EOF
+  completions as zero-byte reads and sync the handle file pointer in
+  into_inner
+* add regular-file CoIo tests and the windows_file_read/windows_file_copy
+  examples
+* keep Windows io waiters in their stack slot across done() and drop the
+  DelayDrop guard first so a concurrent subscribe guard drop is observed
+  instead of spinning in yield_now; add a deterministic regression test
+* add a TODO note about using the generator overflowed flag later
+
+**File**: `CHANGES.md` (modified, +2/-0)
 ```diff
-@@ -9,7 +9,7 @@
- //! `MAY_TEST_STACK_OVERFLOW_CHILD` set.
+@@ -1,5 +1,7 @@
+ ## Unreleased
  
- // TODO: remove once generator 0.8.16 released, it fixes the stack overflow detection issue
--// #![cfg(unix)]
-+#![cfg(unix)]
- 
- use std::process::Command;
- 
++* support regular files in Windows `CoIo`: disk handles are tracked as a sequential offset and each `OVERLAPPED` request carries it (pipes ignore it); end-of-file completions read as zero bytes, and `into_inner` syncs the handle's file pointer to the reached position; add regular-file tests and the `windows_file_read`/`windows_file_copy` examples
++* fix a Windows io busy loop when an IOCP completion resumes the coroutine before `subscribe` returns: waiters are no longer moved out of their stack slot in `done` and drop their `DelayDrop` guard first, so the concurrent guard drop is observed instead of spinning in `yield_now`; add a deterministic regression test for the concurrent-resume race
+ * fold the panic payload slot into `Join`, removing the extra `Arc<AtomicOption<...>>` allocation per spawned coroutine (internal cleanup, no API change)
+ * make the `JoinHandle` constructor a crate-private `JoinHandle::new` instead of a free `make_join_handle` function (internal cleanup, no API change)
+ * make `JoinHandle` `Send + Sync` regardless of the result type `T`, matching `std::thread::JoinHandle`; every spawn API still requires `T: Send`
 ```
 
----
-
-### Incident Patch 2: `f1fcf368` (2026-12-16)
-**Commit Message**: build: remove legacy travis and appveyor badges
-
-**File**: `Cargo.toml` (modified, +0/-6)
+**File**: `README.md` (modified, +10/-0)
 ```diff
-@@ -14,8 +14,6 @@ categories = ["concurrency"]
- build = "build.rs"
- exclude = [
-     ".gitignore",
--    ".travis.yml",
--    "appveyor.yml",
-     "benches/**/*",
-     "docs/**/*",
- ]
-@@ -25,10 +23,6 @@ exclude = [
- # API (e.g. Config::set_io_uring_ring_entries) should appear on docs.rs.
- features = ["io_uring"]
+@@ -104,6 +104,12 @@ ignore `O_NONBLOCK`, so their reads and writes are always submitted as
+ worker thread instead of blocking it. See [parallel file
+ reads][uring_file_read] and [parallel file copy][uring_file_copy].
  
--[badges]
--travis-ci = { repository = "Xudong-Huang/may" }
--appveyor = { repository = "Xudong-Huang/may", service = "github" }
--
- [dependencies]
- log = "0.4"
- num_cpus = "1"
++On Windows, `CoIo` can wrap regular files opened with `FILE_FLAG_OVERLAPPED`
++(for example via `std::os::windows::fs::OpenOptionsExt::custom_flags`); `CoIo`
++tracks the sequential file offset and supplies it in each overlapped request.
++See [parallel file reads on Windows][windows_file_read] and [parallel file copy
++on Windows][windows_file_copy].
++
+ ----------
+ 
+ ## More examples
+@@ -120,6 +126,8 @@ reads][uring_file_read] and [parallel file copy][uring_file_copy].
+ * [WebSockets][websocket]
+ * [Parallel file reads with io_uring][uring_file_read]
+ * [Parallel file copy with io_uring][uring_file_copy]
++* [Parallel file reads with CoIo on Windows][windows_file_read]
++* [Parallel file copy with CoIo on Windows][windows_file_copy]
+ 
+ 
+ ----------
+@@ -173,6 +181,8 @@ May is licensed under either of the following, at your option:
+ [websocket]:examples/websocket.rs
+ [uring_file_read]:examples/uring_file_read.rs
+ [uring_file_copy]:examples/uring_file_copy.rs
++[windows_file_read]:examples/windows_file_read.rs
++[windows_file_copy]:examples/windows_file_copy.rs
+ [cls]:docs/CLS_instead_of_TLS.md
+ [go]:https://tour.golang.org/concurrency/1
+ [tokio]:https://github.com/tokio-rs/tokio/blob/master/examples/echo.rs
 ```
 
----
-
-### Incident Patch 3: `fa0985e2` (2026-12-15)
-**Commit Message**: build: replace cfg-if with std cfg_select
-
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `examples/windows_file_copy.rs` (added, +258/-0)
 ```diff
-@@ -2,6 +2,7 @@
- name = "may"
- version = "0.3.53"
- edition = "2021"
-+rust-version = "1.95"
- authors = ["Xudong Huang <huangxu008@hotmail.com>"]
- license = "MIT/Apache-2.0"
- repository = "https://github.com/Xudong-Huang/may.git"
-@@ -30,7 +31,6 @@ appveyor = { repository = "Xudong-Huang/may", service = "github" }
- 
- [dependencies]
- log = "0.4"
--cfg-if = "1"
- num_cpus = "1"
- smallvec = "1"
- generator = "0.8.12"
-```
-
-**File**: `src/scheduler.rs` (modified, +6/-4)
-```diff
-@@ -19,12 +19,14 @@ use crate::timeout_list;
- use crate::yield_now::set_co_para;
- use may_queue::mpsc::Queue;
- 
--cfg_if::cfg_if! {
--    if #[cfg(feature = "crossbeam_queue_steal")] {
-+cfg_select! {
-+    feature = "crossbeam_queue_steal" => {
-         use crate::crossbeam_queue_shim::{self as spmc, Local, Steal};
--    } else if #[cfg(feature = "work_steal")] {
+@@ -0,0 +1,258 @@
++//! Copy a regular file in parallel through `CoIo` on Windows.
++//!
++//! Each job coroutine owns one source `File` and one destination `File`, and
++//! moves one segment of the file. The handles are opened with
++//! `FILE_FLAG_OVERLAPPED`; `CoIo` submits their reads and writes as
++//! overlapping `ReadFile`/`WriteFile` requests on an I/O completion port, so a
++//! job waiting on storage yields instead of blocking its worker thread.
++//!
++//! Run it with:
++//!
++//! ```text
++//! cargo run --release --example windows_file_copy -- [options] [<src>] [<dst>]
++//! ```
++//!
++//! With no arguments a large temporary source file is generated and copied to
++//! a temporary destination, and the copy throughput is printed.
++//!
++//! Each job opens its own file handles and seeks them to the segment start;
++//! `CoIo` reads the initial file position from the handle and tracks the
++//! per-request offset in `OVERLAPPED`.
++
++#[cfg(windows)]
++#[macro_use]
++extern crate may;
++
++#[cfg(windows)]
++extern crate docopt;
++#[cfg(windows)]
++#[macro_use]
++extern crate serde_derive;
++
++#[cfg(windows)]
++mod example {
++    use std::fs::{File, OpenOptions};
++    use std::io::{self, Read, Seek, SeekFrom, Write};
++    use std::os::windows::fs::OpenOptionsExt;
++    use std::path::{Path, PathBuf};
++    use std::time::Instant;
++
++    use docopt::Docopt;
++    use may::coroutine;
++    use may::io::CoIo;
++    use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OVERLAPPED;
++
++    const VERSION: &str = "0.1.0";
++
++    const USAGE: &str = "
++    Copy a regular file in parallel through CoIo on Windows.
++
++    Usage:
++      windows_file_copy [-t <threads>] [-j <jobs>] [-c <chunk>] [-s <size>] [<src>] [<dst>]
++      windows_file_copy (-h | --help)
++      windows_file_copy (-v | --version)
++
++    Options:
++      -h --help       Show this screen.
++      -v --version    Show version.
++      -t <threads>    worker threads [default: 4].
++      -j <jobs>       concurrent copy coroutines [default: 8].
++      -c <chunk>      bytes per CoIo read in KiB [default: 64].
++      -s <size>       size of the generated source file in MiB when <src> is omitted [default: 256].
++    ";
++
++    #[derive(Debug, Deserialize)]
++    struct Args {
++        flag_t: usize,
++        flag_j: usize,
++        flag_c: usize,
++        flag_s: usize,
++        flag_v: bool,
++        arg_src: Option<String>,
++        arg_dst: Option<String>,
 +    }
-+    feature = "work_steal" => {
-         use may_queue::spmc::{self, Local, Steal};
--    } else {
++
++    /// Open `path` with `FILE_FLAG_OVERLAPPED` so `CoIo` can register it with
++    /// the I/O completion port.
++    fn open_overlapped(path: &Path, read: bool, write: bool) -> io::Result<File> {
++        OpenOptions::new()
++            .read(read)
++            .write(write)
++            .custom_flags(FILE_FLAG_OVERLAPPED)
++            .open(path)
 +    }
-+    _ => {
-         use may_queue::spsc::Queue as Local;
++
++    /// Create a file of `size` bytes so the example can run without input.
++    fn generate_file(path: &Path, size: u64) -> io::Result<()> {
++        let mut file = File::create(path)?;
++        let block = vec![0x5au8; 1024 * 1024];
++        let mut left = size;
++        while left > 0 {
++            let n = left.min(block.len() as u64) as usize;
++            file.write_all(&block[..n])?;
++            left -= n as u64;
++        }
++        file.sync_all()
++    }
++
++    fn copy_segment(
++        mut src: CoIo<File>,
++        mut dst: CoIo<File>,
++        len: u64,
++        chunk: usize,
++    ) -> io::Result<u64> {
++        let mut buf = vec![0u8; chunk];
++        let mut copied = 0u64;
++        while copied < len {
++            let want = (len - copied).min(chunk as u64) as usize;
++            let n = src.read(&mut buf[..want])?;
++            if n == 0 {
++                return Err(io::Error::new(
++                    io::ErrorKind::UnexpectedEof,
++                    "source ended before the segment was copied",
++                ));
++            }
++            dst.write_all(&buf[..n])?;
++            copied += n as u64;
++        }
++        Ok(copied)
++    }
++
++    pub fn main() -> io::Result<()> {
++        let args: Args = Docopt::new(USAGE)
++            .and_then(|d| d.deserialize())
++            .unwrap_or_else(|e| e.exit());
++
++        if args.flag_v {
++            println!("windows_file_copy: {VERSION}");
++            return Ok(());
++        }
++
++        may::config().set_workers(args.flag_t.max(1));
++
++        let temp_src = if args.arg_src.is_none() {
++            let file = tempfile::Builder::new()
++                .prefix("may-win-copy-src-")
++                .suffix(".bin")
++                .tempfile()?;
++            generate_file(file.path(), args.flag_s as u64 * 1024 * 1024)?;
++            Some(file)
++        } else {
++            None
++        };
++        let src = match &temp_src {
++            Some(file) => file.path().to_path_buf(),
++            None => PathBuf::from(args.arg_src.as_deref().unwrap()),
++        };
++
++        let temp_dst = if args.arg_dst.is_none() {
++            Some(
++                tempfile::Builder::new()
++                    .prefi
+```
+
+**File**: `examples/windows_file_read.rs` (added, +223/-0)
+```diff
+@@ -0,0 +1,223 @@
++//! Read a regular file in parallel through `CoIo` on Windows.
++//!
++//! Each reader coroutine owns its own `File` and `CoIo` and reads one segment
++//! of the file. The handle is opened with `FILE_FLAG_OVERLAPPED`; `CoIo`
++//! submits each read as an overlapping `ReadFile` request on an I/O completion
++//! port, so a reader waiting on storage yields its worker thread instead of
++//! blocking it. Several readers can therefore keep several device requests in
++//! flight at the same time.
++//!
++//! Run it with:
++//!
++//! ```text
++//! cargo run --release --example windows_file_read -- [options] [path]
++//! ```
++//!
++//! Without a path, a temporary file is generated so the example is
++//! self-contained. Generated data is served from the page cache, so pass a
++//! real (preferably cold) file to measure storage throughput.
++
++#[cfg(windows)]
++#[macro_use]
++extern crate may;
++
++#[cfg(windows)]
++extern crate docopt;
++#[cfg(windows)]
++#[macro_use]
++extern crate serde_derive;
++
++#[cfg(windows)]
++mod example {
++    use std::fs::{File, OpenOptions};
++    use std::io::{self, Read, Seek, SeekFrom, Write};
++    use std::os::windows::fs::OpenOptionsExt;
++    use std::path::{Path, PathBuf};
++    use std::time::Instant;
++
++    use docopt::Docopt;
++    use may::coroutine;
++    use may::io::CoIo;
++    use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OVERLAPPED;
++
++    const VERSION: &str = "0.1.0";
++
++    const USAGE: &str = "
++    Read a regular file in parallel through CoIo on Windows.
++
++    Usage:
++      windows_file_read [-t <threads>] [-j <readers>] [-c <chunk>] [-s <size>] [<path>]
++      windows_file_read (-h | --help)
++      windows_file_read (-v | --version)
++
++    Options:
++      -h --help       Show this screen.
++      -v --version    Show version.
++      -t <threads>    worker threads [default: 4].
++      -j <readers>    concurrent reader coroutines [default: 16].
++      -c <chunk>      bytes per CoIo read in KiB [default: 64].
++      -s <size>       size of the generated file in MiB when <path> is omitted [default: 256].
++    ";
++
++    #[derive(Debug, Deserialize)]
++    struct Args {
++        flag_t: usize,
++        flag_j: usize,
++        flag_c: usize,
++        flag_s: usize,
++        flag_v: bool,
++        arg_path: Option<String>,
++    }
++
++    /// Open `path` with `FILE_FLAG_OVERLAPPED` so `CoIo` can register it with
++    /// the I/O completion port.
++    fn open_overlapped(path: &Path) -> io::Result<File> {
++        OpenOptions::new()
++            .read(true)
++            .custom_flags(FILE_FLAG_OVERLAPPED)
++            .open(path)
++    }
++
++    /// Create a file of `size` bytes so the example can run without input.
++    fn generate_file(path: &Path, size: u64) -> io::Result<()> {
++        let mut file = File::create(path)?;
++        let block = vec![0x5au8; 1024 * 1024];
++        let mut left = size;
++        while left > 0 {
++            let n = left.min(block.len() as u64) as usize;
++            file.write_all(&block[..n])?;
++            left -= n as u64;
++        }
++        file.sync_all()
++    }
++
++    /// Read `len` bytes from `io`, which was created over a file positioned at
++    /// the start of the segment.
++    fn read_segment(mut io: CoIo<File>, len: u64, chunk: usize) -> io::Result<u64> {
++        let mut buf = vec![0u8; chunk];
++        let mut read = 0u64;
++        while read < len {
++            let want = (len - read).min(chunk as u64) as usize;
++            let n = io.read(&mut buf[..want])?;
++            if n == 0 {
++                return Err(io::Error::new(
++                    io::ErrorKind::UnexpectedEof,
++                    "file ended before the segment was read",
++                ));
++            }
++            read += n as u64;
++        }
++        Ok(read)
++    }
++
++    pub fn main() -> io::Result<()> {
++        let args: Args = Docopt::new(USAGE)
++            .and_then(|d| d.deserialize())
++            .unwrap_or_else(|e| e.exit());
++
++        if args.flag_v {
++            println!("windows_file_read: {VERSION}");
++            return Ok(());
++        }
++
++        may::config().set_workers(args.flag_t.max(1));
++
++        let temp_file = if args.arg_path.is_none() {
++            let file = tempfile::Builder::new()
++                .prefix("may-win-read-")
++                .suffix(".bin")
++                .tempfile()?;
++            generate_file(file.path(), args.flag_s as u64 * 1024 * 1024)?;
++            Some(file)
++        } else {
++            None
++        };
++        let path = match &temp_file {
++            Some(file) => file.path().to_path_buf(),
++            None => PathBuf::from(args.arg_path.as_deref().unwrap()),
++        };
++
++        let file_len = std::fs::metadata(&path)?.len();
++        let readers = args.flag_j.max(1);
++        let chunk = args.flag_c.max(1) * 1024;
++        let segment = file_len.div_ceil(readers as u64);
++
++        // Open one independent overlapped handle per reader and seek it to the
++        // segment start. `CoIo` p
+```
+
+**File**: `src/coroutine_impl.rs` (modified, +5/-0)
+```diff
+@@ -683,6 +683,11 @@ pub(crate) fn run_coroutine(mut co: CoroutineImpl) {
+             let local = unsafe { &mut *get_co_local(&co) };
+             let join = local.get_join();
+             // set the panic data
++            // TODO: once the generator crate exposes the context's `overflowed`
++            // flag (e.g. an `is_overflowed()` accessor, in the next release),
++            // read it instead of matching `Error::StackErr` below: the flag is
++            // only set by the overflow handler, while `Error` is public and a
++            // body could panic with `StackErr` itself.
+             let mut overflowed = false;
+             if let Some(panic) = co.get_panic_data() {
+                 overflowed = matches!(
+```
+
+**File**: `src/io/sys/windows/co_io.rs` (modified, +78/-4)
+```diff
+@@ -14,17 +14,57 @@ use crate::io as io_impl;
+ #[cfg(feature = "io_timeout")]
+ use crate::sync::atomic_dur::AtomicDuration;
+ use crate::yield_now::yield_with_io;
++use windows_sys::Win32::Foundation::HANDLE;
++use windows_sys::Win32::Storage::FileSystem::{
++    GetFileType, SetFilePointerEx, FILE_BEGIN, FILE_CURRENT, FILE_TYPE_DISK,
++};
++
++/// Query the current file position if `handle` refers to a disk file.
++///
++/// Pipes, consoles and sockets have no byte offset and ignore the
++/// `Offset`/`OffsetHigh` members of `OVERLAPPED`, so `None` is returned for
++/// them. Overlapped reads and writes on a disk handle use the offset in
++/// `OVERLAPPED` instead of the handle's file pointer and do not advance the
++/// file pointer, so [`CoIo`] tracks the position itself.
++fn query_file_offset(handle: RawHandle) -> io::Result<Option<u64>> {
++    // SAFETY: `handle` is an open handle owned by the caller.
++    if unsafe { GetFileType(handle as HANDLE) } != FILE_TYPE_DISK {
++        return Ok(None);
++    }
++    let mut pos: i64 = 0;
++    // A zero-distance move from FILE_CURRENT only queries the file pointer.
++    // SAFETY: `handle` is valid and `pos` is a valid out pointer.
++    if unsafe { SetFilePointerEx(handle as HANDLE, 0, &mut pos, FILE_CURRENT) } == 0 {
++        return Err(io::Error::last_os_error());
++    }
++    match u64::try_from(pos) {
++        Ok(pos) => Ok(Some(pos)),
++        Err(_) => Err(io::Error::new(
++            io::ErrorKind::InvalidData,
++            "negative file offset",
++        )),
++    }
++}
+ 
+ /// Generic wrapper for any type that can be converted to raw `fd/HANDLE`
+ /// this type can be used in coroutine context without blocking the thread
+ ///
+ /// On Windows `Read`/`Write` go through `ReadFile`/`WriteFile`, which do not
+ /// work on socket handles. Use the [`crate::net`] types for sockets; this
+ /// wrapper is for files and pipes.
++///
++/// A regular file handle must be opened with `FILE_FLAG_OVERLAPPED` (for
++/// example with [`std::os::windows::fs::OpenOptionsExt::custom_flags`]) so it
++/// can be registered with the I/O completion port. `CoIo` keeps track of the
++/// file offset for disk handles and fills it into each request; the offset of
++/// pipes is ignored by the system.
+ #[derive(Debug)]
+ pub struct CoIo<T: AsRawHandle> {
+     inner: T,
+     io: io_impl::IoData,
++    /// Current sequential offset of a disk file handle, `None` for pipes and
++    /// other handles without a byte offset.
++    file_offset: Option<u64>,
+     #[cfg(feature = "io_timeout")]
+     read_timeout: AtomicDuration,
+     #[cfg(feature = "io_timeout")]
+@@ -54,11 +94,17 @@ impl<T: AsRawHandle> CoIo<T> {
+             }
+         }
+ 
+-        let handle = CoHandle(io.as_raw_handle());
++        let raw_handle = io.as_raw_handle();
++        let file_offset = match query_file_offset(raw_handle) {
++            Ok(offset) => offset,
++            Err(e) => return Err(Error::new(e, io)),
++        };
++        let handle = CoHandle(raw_handle);
+         match io_impl::add_socket(&handle) {
+             Ok(io_data) => Ok(CoIo {
+                 inner: io,
+                 io: io_data,
++                file_offset,
+                 #[cfg(feature = "io_timeout")]
+                 read_timeout: AtomicDuration::new(None),
+                 #[cfg(feature = "io_timeout")]
+@@ -86,8 +132,24 @@ impl<T: AsRawHandle> CoIo<T> {
+     }
+ 
+     /// convert back to original type
+-    #[inline]
+     pub fn into_inner(self) -> T {
++        // Overlapped operations used the offset in OVERLAPPED and left the
++        // handle's file pointer untouched; move it to the position `CoIo`
++        // reached before handing the handle back.
++        if let Some(pos) = self.file_offset {
++            if let Ok(dist) = i64::try_from(pos) {
++                // SAFETY: `self.inner` owns a valid handle and the pointer
++                // argument may be null when only setting the position.
++                unsafe {
++                    SetFilePointerEx(
++                        self.inner.as_raw_handle() as HANDLE,
++                        dist,
++                        std::ptr::null_mut(),
++                        FILE_BEGIN,
++                    );
++                }
++            }
++        }
+         self.inner
+     }
+ 
+@@ -121,28 +183,40 @@ impl<T: AsRawHandle> CoIo<T> {
+ impl<T: AsRawHandle + Read> Read for CoIo<T> {
+     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+         self.io.reset();
++        let offset = self.file_offset.unwrap_or(0);
+         let reader = PipeRead::new(
+             self,
+             buf,
++            offset,
+             #[cfg(feature = "io_timeout")]
+             self.read_timeout.get(),
+         );
+         yield_with_io(&reader, reader.is_coroutine);
+-        reader.done()
++        let n = reader.done()?;
++        if let Some(pos) = self.file_offset.as_mut() {
++            *pos += n as u64;
++        }
++        Ok(n)
      }
  }
+ 
+ impl<T: AsRawHandle + Write> Write for CoIo<T> {
+     fn write(&mut self, buf:
+```
+
+**File**: `src/io/sys/windows/iocp.rs` (modified, +6/-1)
+```diff
+@@ -248,18 +248,23 @@ impl Selector {
+             // info!("select got overlapped, status = {}", overlapped.Internal);
+ 
+             const STATUS_CANCELLED_U32: u32 = STATUS_CANCELLED as u32;
++            const STATUS_END_OF_FILE_U32: u32 = STATUS_END_OF_FILE as u32;
+             // check the status
+             match overlapped.Internal as u32 {
+                 ERROR_OPERATION_ABORTED | STATUS_CANCELLED_U32 => {
+                     warn!("coroutine timeout, stat=0x{:x}", overlapped.Internal);
+                     set_co_para(&mut co, io::Error::new(io::ErrorKind::TimedOut, "timeout"));
+                     // timer data is popped already
+                 }
+-                NO_ERROR => {
++                NO_ERROR | STATUS_END_OF_FILE_U32 => {
+                     // do nothing here
+                     // need a way to detect timeout, it's not safe to del timer here
+                     // according to windows API it's can't cancel the completed io operation
+                     // the timeout function would remove the timer handle
++                    //
++                    // STATUS_END_OF_FILE is a normal completion for a read at
++                    // the end of a file, with zero bytes transferred
++                    // (InternalHigh is 0), so the read returns 0.
+                 }
+                 err => {
+                     error!("iocp err=0x{err:08x}");
+```
+
+**File**: `src/io/sys/windows/miow.rs` (modified, +10/-0)
+```diff
+@@ -848,9 +848,14 @@ pub unsafe fn pipe_read_overlapped(
+     handle: RawHandle,
+     buf: &mut [u8],
+     overlapped: *mut OVERLAPPED,
++    offset: u64,
+ ) -> io::Result<Option<usize>> {
+     let wait = FALSE;
+     let len = std::cmp::min(buf.len(), u32::MAX as usize) as u32;
++    // Regular files read at the offset in OVERLAPPED and do not use or
++    // advance the handle's file pointer; pipes ignore these fields.
++    (*overlapped).Anonymous.Anonymous.Offset = offset as u32;
++    (*overlapped).Anonymous.Anonymous.OffsetHigh = (offset >> 32) as u32;
+     let res = cvt_ret({
+         ReadFile(
+             handle as HANDLE,
+@@ -886,9 +891,14 @@ pub unsafe fn pipe_write_overlapped(
+     handle: RawHandle,
+     buf: &[u8],
+     overlapped: *mut OVERLAPPED,
++    offset: u64,
+ ) -> io::Result<Option<usize>> {
+     let wait = FALSE;
+     let len = std::cmp::min(buf.len(), u32::MAX as usize) as u32;
++    // Regular files write at the offset in OVERLAPPED and do not use or
++    // advance the handle's file pointer; pipes ignore these fields.
++    (*overlapped).Anonymous.Anonymous.Offset = offset as u32;
++    (*overlapped).Anonymous.Anonymous.OffsetHigh = (offset >> 32) as u32;
+     let res = cvt_ret({
+         WriteFile(
+             handle as HANDLE,
+```
+
+---
+
+### Incident Patch 2: `ca9a906f` (2026-12-17)
+**Commit Message**: fix(io_uring): keep io waiters in place across done()
+
+Apply the same concurrent-resume race fix as the Windows IOCP backend to
+the Linux io_uring waiters: take &self/&mut self in done() instead of
+moving the waiter, and drop the DelayDrop guard first so a subscribe
+guard on the original address is observed.
+
+Cross-shard submissions (plain-thread/proxy I/O and coroutines resumed
+on the timer thread) can be resumed by the ring owner before subscribe
+returns, exposing the copied DelayDrop state and the field drop order.
+Also add a deterministic cross-shard concurrent-resume regression test.
+
+**File**: `CHANGES.md` (modified, +1/-0)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ * support regular files in Windows `CoIo`: disk handles are tracked as a sequential offset and each `OVERLAPPED` request carries it (pipes ignore it); end-of-file completions read as zero bytes, and `into_inner` syncs the handle's file pointer to the reached position; add regular-file tests and the `windows_file_read`/`windows_file_copy` examples
+ * fix a Windows io busy loop when an IOCP completion resumes the coroutine before `subscribe` returns: waiters are no longer moved out of their stack slot in `done` and drop their `DelayDrop` guard first, so the concurrent guard drop is observed instead of spinning in `yield_now`; add a deterministic regression test for the concurrent-resume race
++* apply the same waiter-race fix to the Linux `io_uring` adapters (keep waiters in place across `done` and drop `DelayDrop` first), covering cross-shard submissions from the plain-thread/proxy and timer-thread paths; add a matching concurrent-resume regression test
+ * fold the panic payload slot into `Join`, removing the extra `Arc<AtomicOption<...>>` allocation per spawned coroutine (internal cleanup, no API change)
+ * make the `JoinHandle` constructor a crate-private `JoinHandle::new` instead of a free `make_join_handle` function (internal cleanup, no API change)
+ * make `JoinHandle` `Send + Sync` regardless of the result type `T`, matching `std::thread::JoinHandle`; every spawn API still requires `T: Send`
+```
+
+**File**: `src/io/sys/linux_uring/net/socket_peek.rs` (modified, +7/-2)
+```diff
+@@ -16,11 +16,13 @@ use crate::scheduler::get_scheduler;
+ use crate::sync::delay_drop::DelayDrop;
+ 
+ pub struct SocketPeek<'a> {
++    // Must be dropped first: it waits for a possibly still-running subscribe
++    // before the other fields it accesses are torn down.
++    can_drop: DelayDrop,
+     event_data: Arc<EventData>,
+     buf: &'a mut [u8],
+     #[cfg(feature = "io_timeout")]
+     timeout: Option<Duration>,
+-    can_drop: DelayDrop,
+     pub(crate) is_coroutine: bool,
+ }
+ 
+@@ -40,7 +42,10 @@ impl<'a> SocketPeek<'a> {
+         }
+     }
+ 
+-    pub fn done(self) -> io::Result<usize> {
++    // Takes `&self` rather than `self`: moving the waiter would move its
++    // address-based `DelayDrop`, so a concurrent `subscribe` would reset the
++    // old copy while the moved copy spins forever in `DelayDrop::wait`.
++    pub fn done(&self) -> io::Result<usize> {
+         co_io_result(&self.event_data, self.is_coroutine)
+     }
+ }
+```
+
+**File**: `src/io/sys/linux_uring/net/socket_read.rs` (modified, +133/-2)
+```diff
+@@ -15,12 +15,24 @@ use crate::io::AsIoData;
+ use crate::scheduler::get_scheduler;
+ use crate::sync::delay_drop::DelayDrop;
+ 
++/// Test-only hook called after a read request has been submitted, before the
++/// subscribe guard is released. Used to hold the submitting worker open while
++/// another worker resumes the coroutine for the concurrent-resume race test.
++#[cfg(test)]
++type AfterSubmitHook = Box<dyn FnOnce(usize) + Send>;
++
++#[cfg(test)]
++pub(crate) static AFTER_SUBMIT_HOOK: std::sync::Mutex<Option<AfterSubmitHook>> =
++    std::sync::Mutex::new(None);
++
+ pub struct SocketRead<'a> {
++    // Must be dropped first: it waits for a possibly still-running subscribe
++    // before the other fields it accesses are torn down.
++    can_drop: DelayDrop,
+     event_data: Arc<EventData>,
+     buf: &'a mut [u8],
+     #[cfg(feature = "io_timeout")]
+     timeout: Option<Duration>,
+-    can_drop: DelayDrop,
+     pub(crate) is_coroutine: bool,
+ }
+ 
+@@ -40,7 +52,10 @@ impl<'a> SocketRead<'a> {
+         }
+     }
+ 
+-    pub fn done(self) -> io::Result<usize> {
++    // Takes `&self` rather than `self`: moving the waiter would move its
++    // address-based `DelayDrop`, so a concurrent `subscribe` would reset the
++    // old copy while the moved copy spins forever in `DelayDrop::wait`.
++    pub fn done(&self) -> io::Result<usize> {
+         co_io_result(&self.event_data, self.is_coroutine)
+     }
+ }
+@@ -75,6 +90,19 @@ impl EventSource for SocketRead<'_> {
+         #[cfg(not(feature = "io_cancel"))]
+         submit_co!(s, &self.event_data, co, entry);
+ 
++        #[cfg(test)]
++        {
++            // Keep the `DelayDrop` guard alive while another worker resumes
++            // the coroutine, to exercise the concurrent-resume wait path.
++            let hook = AFTER_SUBMIT_HOOK
++                .lock()
++                .unwrap_or_else(|e| e.into_inner())
++                .take();
++            if let Some(hook) = hook {
++                hook(&self.can_drop as *const _ as usize);
++            }
++        }
++
+         #[cfg(feature = "io_cancel")]
+         {
+             cancel.set_io(CancelIoData::new(&event_data));
+@@ -84,3 +112,106 @@ impl EventSource for SocketRead<'_> {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::io::CoIo;
++    use crate::scheduler::get_scheduler;
++    use crate::sync::delay_drop::test_probe;
++    use crate::yield_now::yield_with_io;
++    use std::io::Write;
++    use std::os::unix::net::UnixStream;
++    use std::sync::atomic::Ordering;
++    use std::sync::mpsc;
++    use std::time::{Duration, Instant};
++
++    /// Regression test for the concurrent-resume race.
++    ///
++    /// Force a request onto another worker's ring shard so its completion is
++    /// handled concurrently with `subscribe`; the resumed coroutine must wait
++    /// in `DelayDrop::wait` for the guard on the waiter's original address.
++    #[test]
++    fn concurrent_resume_waits_for_subscribe_guard() {
++        if crate::io::Selector::new(1).is_err() {
++            eprintln!("skipping concurrent resume test: io_uring ring unavailable");
++            return;
++        }
++        let workers = get_scheduler().workers;
++        if workers < 2 {
++            eprintln!("skipping concurrent resume test: need at least 2 workers");
++            return;
++        }
++
++        let (sock, mut peer) = UnixStream::pair().unwrap();
++        peer.write_all(b"test").unwrap();
++
++        test_probe::WATCH_ADDR.store(0, Ordering::Release);
++        test_probe::WAIT_OBSERVED.store(0, Ordering::Release);
++
++        let (addr_tx, addr_rx) = mpsc::channel::<usize>();
++        let (release_tx, release_rx) = mpsc::channel::<()>();
++        let hook: AfterSubmitHook = Box::new(move |addr: usize| {
++            test_probe::WATCH_ADDR.store(addr, Ordering::Release);
++            let _ = addr_tx.send(addr);
++            let _ = release_rx.recv();
++        });
++        *AFTER_SUBMIT_HOOK.lock().unwrap_or_else(|e| e.into_inner()) = Some(hook);
++
++        let (result_tx, result_rx) = mpsc::channel();
++        let handle = unsafe {
++            crate::coroutine::Builder::new().id(0).spawn(move || {
++                let io = CoIo::new(sock).unwrap();
++                let mut buf = [0u8; 4];
++                let res = {
++                    let mut reader = SocketRead::new(
++                        &io,
++                        &mut buf,
++                        #[cfg(feature = "io_timeout")]
++                        None,
++                    );
++                    // Put the request on worker 1's ring so worker 0, which is
++                    // running `subscribe`, is not the shard owner.
++                    Arc::get_mut(&mut reader.event_data)
++                        .expect("unique request")
++                        .shard = 1;
++                    yield_with_io(&reader, reader.is_coroutine);
++                    reader.done()
++                };
++                let _ = result_tx.send(res.map(|n| (n, buf)));
++            })
++
+```
+
+**File**: `src/io/sys/linux_uring/net/tcp_listener_accept.rs` (modified, +7/-2)
+```diff
+@@ -18,9 +18,11 @@ use crate::scheduler::get_scheduler;
+ use crate::sync::delay_drop::DelayDrop;
+ 
+ pub struct TcpListenerAccept<'a> {
++    // Must be dropped first: it waits for a possibly still-running subscribe
++    // before the other fields it accesses are torn down.
++    can_drop: DelayDrop,
+     event_data: Arc<EventData>,
+     socket: &'a std::net::TcpListener,
+-    can_drop: DelayDrop,
+     pub(crate) is_coroutine: bool,
+ }
+ 
+@@ -34,7 +36,10 @@ impl<'a> TcpListenerAccept<'a> {
+         })
+     }
+ 
+-    pub fn done(self) -> io::Result<(TcpStream, SocketAddr)> {
++    // Takes `&self` rather than `self`: moving the waiter would move its
++    // address-based `DelayDrop`, so a concurrent `subscribe` would reset the
++    // old copy while the moved copy spins forever in `DelayDrop::wait`.
++    pub fn done(&self) -> io::Result<(TcpStream, SocketAddr)> {
+         let fd = co_io_result(&self.event_data, self.is_coroutine)? as libc::c_int;
+         // Accept returns the new socket; SOCK_NONBLOCK | SOCK_CLOEXEC were
+         // passed with the Accept SQE.
+```
+
+**File**: `src/io/sys/linux_uring/net/tcp_stream_connect.rs` (modified, +23/-9)
+```diff
+@@ -20,13 +20,15 @@ use crate::scheduler::get_scheduler;
+ use crate::sync::delay_drop::DelayDrop;
+ 
+ pub struct TcpStreamConnect {
++    // Must be dropped first: it waits for a possibly still-running subscribe
++    // before the other fields it accesses are torn down.
++    can_drop: DelayDrop,
+     event_data: Arc<EventData>,
+-    io_data: IoData,
+-    stream: Socket,
++    io_data: Option<IoData>,
++    stream: Option<Socket>,
+     addr: SockAddr,
+     #[cfg(feature = "io_timeout")]
+     timeout: Option<Duration>,
+-    can_drop: DelayDrop,
+     pub(crate) is_coroutine: bool,
+ }
+ 
+@@ -50,8 +52,8 @@ impl TcpStreamConnect {
+ 
+         Ok(TcpStreamConnect {
+             event_data,
+-            io_data: io,
+-            stream: socket,
++            io_data: Some(io),
++            stream: Some(socket),
+             addr: addr.into(),
+             #[cfg(feature = "io_timeout")]
+             timeout,
+@@ -67,10 +69,18 @@ impl TcpStreamConnect {
+         Ok(false)
+     }
+ 
+-    pub fn done(self) -> io::Result<TcpStream> {
++    // Takes `&mut self` rather than `self`: moving the waiter would move its
++    // address-based `DelayDrop`, so a concurrent `subscribe` would reset the
++    // old copy while the moved copy spins forever in `DelayDrop::wait`.
++    pub fn done(&mut self) -> io::Result<TcpStream> {
+         co_io_result(&self.event_data, self.is_coroutine)?;
+-        let stream: std::net::TcpStream = self.stream.into();
+-        Ok(TcpStream::from_stream(stream, self.io_data))
++        let stream = self.stream.take().expect("connect waiter already finished");
++        let stream: std::net::TcpStream = stream.into();
++        let io_data = self
++            .io_data
++            .take()
++            .expect("connect waiter already finished");
++        Ok(TcpStream::from_stream(stream, io_data))
+     }
+ }
+ 
+@@ -86,8 +96,12 @@ impl EventSource for TcpStreamConnect {
+             s.get_selector().add_io_timer(&self.event_data, dur);
+         }
+ 
++        let stream = self
++            .stream
++            .as_ref()
++            .expect("connect waiter already finished");
+         let entry = opcode::Connect::new(
+-            types::Fd(self.stream.as_raw_fd()),
++            types::Fd(stream.as_raw_fd()),
+             self.addr.as_ptr() as *const libc::sockaddr,
+             self.addr.len(),
+         )
+```
+
+**File**: `src/io/sys/linux_uring/net/udp_recv_from.rs` (modified, +7/-2)
+```diff
+@@ -18,6 +18,9 @@ use crate::scheduler::get_scheduler;
+ use crate::sync::delay_drop::DelayDrop;
+ 
+ pub struct UdpRecvFrom<'a> {
++    // Must be dropped first: it waits for a possibly still-running subscribe
++    // before the other fields it accesses are torn down.
++    can_drop: DelayDrop,
+     event_data: Arc<EventData>,
+     _buf: &'a mut [u8],
+     _socket: &'a std::net::UdpSocket,
+@@ -26,7 +29,6 @@ pub struct UdpRecvFrom<'a> {
+     msg: Option<libc::msghdr>,
+     #[cfg(feature = "io_timeout")]
+     timeout: Option<Duration>,
+-    can_drop: DelayDrop,
+     pub(crate) is_coroutine: bool,
+ }
+ 
+@@ -51,7 +53,10 @@ impl<'a> UdpRecvFrom<'a> {
+         }
+     }
+ 
+-    pub fn done(self) -> io::Result<(usize, SocketAddr)> {
++    // Takes `&self` rather than `self`: moving the waiter would move its
++    // address-based `DelayDrop`, so a concurrent `subscribe` would reset the
++    // old copy while the moved copy spins forever in `DelayDrop::wait`.
++    pub fn done(&self) -> io::Result<(usize, SocketAddr)> {
+         let n = co_io_result(&self.event_data, self.is_coroutine)?;
+         let msg = self
+             .msg
+```
+
+**File**: `src/io/sys/linux_uring/net/unix_listener_accept.rs` (modified, +7/-2)
+```diff
+@@ -18,9 +18,11 @@ use crate::scheduler::get_scheduler;
+ use crate::sync::delay_drop::DelayDrop;
+ 
+ pub struct UnixListenerAccept<'a> {
++    // Must be dropped first: it waits for a possibly still-running subscribe
++    // before the other fields it accesses are torn down.
++    can_drop: DelayDrop,
+     event_data: Arc<EventData>,
+     socket: &'a net::UnixListener,
+-    can_drop: DelayDrop,
+     pub(crate) is_coroutine: bool,
+ }
+ 
+@@ -34,7 +36,10 @@ impl<'a> UnixListenerAccept<'a> {
+         })
+     }
+ 
+-    pub fn done(self) -> io::Result<(UnixStream, SocketAddr)> {
++    // Takes `&self` rather than `self`: moving the waiter would move its
++    // address-based `DelayDrop`, so a concurrent `subscribe` would reset the
++    // old copy while the moved copy spins forever in `DelayDrop::wait`.
++    pub fn done(&self) -> io::Result<(UnixStream, SocketAddr)> {
+         let fd = co_io_result(&self.event_data, self.is_coroutine)? as libc::c_int;
+         let stream = unsafe { net::UnixStream::from_raw_fd(fd) };
+         stream.set_nonblocking(true)?;
+```
+
+**File**: `src/io/sys/linux_uring/net/unix_recv_from.rs` (modified, +7/-2)
+```diff
+@@ -24,13 +24,15 @@ use crate::sync::delay_drop::DelayDrop;
+ /// the datagram with the std `recv_from`, which returns the address. Only this
+ /// Unix-datagram path pays the extra syscall.
+ pub struct UnixRecvFrom<'a> {
++    // Must be dropped first: it waits for a possibly still-running subscribe
++    // before the other fields it accesses are torn down.
++    can_drop: DelayDrop,
+     event_data: Arc<EventData>,
+     buf: &'a mut [u8],
+     socket: &'a std::os::unix::net::UnixDatagram,
+     peek: [u8; 1],
+     #[cfg(feature = "io_timeout")]
+     timeout: Option<Duration>,
+-    can_drop: DelayDrop,
+     pub(crate) is_coroutine: bool,
+ }
+ 
+@@ -48,7 +50,10 @@ impl<'a> UnixRecvFrom<'a> {
+         }
+     }
+ 
+-    pub fn done(self) -> io::Result<(usize, SocketAddr)> {
++    // Takes `&mut self` rather than `self`: moving the waiter would move its
++    // address-based `DelayDrop`, so a concurrent `subscribe` would reset the
++    // old copy while the moved copy spins forever in `DelayDrop::wait`.
++    pub fn done(&mut self) -> io::Result<(usize, SocketAddr)> {
+         co_io_result(&self.event_data, self.is_coroutine)?;
+         self.socket.recv_from(self.buf)
+     }
+```
+
+---
+
+### Incident Patch 3: `f09ff090` (2026-12-18)
+**Commit Message**: refactor: only query stack usage for debug logging
+
+Detect stack overflows solely from Generator::is_overflowed; the stack usage sample is only needed for the debug print, so fetch name and usage only when that logging is enabled and use the stored stack size for the pool check.
+
+**File**: `CHANGES.md` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+ * update `rcu_cell` to 1.3.4 and clear the io_uring active-request slot with its safe `RcuWeak::compare_exchange_raw` (the exact 1.2.5 pin is no longer needed); update `windows-sys` to 0.101
+ * treat the generator's forced unwind of a dropped suspended coroutine as a coroutine cancellation, so the stack-local guards it drops do not poison the sync primitives (the existing `generator = "0.8.12"` requirement picks up the generator behavior automatically)
+ * detect a coroutine stack overflow from the `StackErr` the coroutine ended with, so the process always exits with `stack overflow detected`; the stack usage sample alone missed overflows whose frames did not write the bottom of the stack, and the process kept running with an abandoned coroutine
+-* update `generator` to 0.8.16 and detect stack overflows with `Generator::is_overflowed` instead of matching `Error::StackErr`, so a body that panics with `StackErr` is not mistaken for an overflow; run the stack-overflow test on Windows as well
++* update `generator` to 0.8.16 and detect stack overflows solely with `Generator::is_overflowed`, dropping the stack usage sample check, so a body that panics with `StackErr` is not mistaken for an overflow; stack usage is now only queried for the debug print, not on every coroutine completion; run the stack-overflow test on Windows as well
+ * simplify the internal io waiter types: remove the `OptionCell` wrapper, make every waiter's `done` consume `self`, and unify the connect `check_connected` interface across backends (internal cleanup, no API change)
+ * store `EventSubscriber`'s event source as a thin pointer plus a type-erased subscribe function, removing the `transmute` lifetime erasure from the `yield_with` helpers (internal cleanup, no API change)
+ * enable `#![deny(missing_docs)]` and document the remaining public API items (documentation only, no API change)
+```
+
+**File**: `src/coroutine_impl.rs` (modified, +9/-11)
+```diff
+@@ -8,6 +8,7 @@ use std::time::Duration;
+ use crate::cancel::Cancel;
+ use crate::config::config;
+ use crate::join::{Join, JoinHandle};
++use crate::likely::unlikely;
+ use crate::local::get_co_local_data;
+ use crate::local::CoroutineLocal;
+ use crate::park::Park;
+@@ -86,23 +87,20 @@ impl Done {
+         // just consume the coroutine
+         // destroy the local storage
+         let local = unsafe { Box::from_raw(get_co_local(&co)) };
+-        let name = local.get_co().name();
+-
+-        // recycle the coroutine
+-        let (size, used) = co.stack_usage();
+-        // The usage check alone misses most overflows: without full usage
+-        // tracking (odd stack size) only a few words at the bottom of the
+-        // stack are sampled, and an overflowing frame need not write them.
+-        if overflowed || used == size {
+-            eprintln!("stack overflow detected, size={size}");
++        let stack_size = local.get_co().stack_size();
++        if unlikely(overflowed) {
++            eprintln!("stack overflow detected, size={stack_size}");
+             ::std::process::exit(1);
+         }
+         // show the actual used stack size in debug log
+-        if local.get_co().stack_size() & 1 == 1 {
++        if stack_size & 1 == 1 {
++            let name = local.get_co().name();
++            let (size, used) = co.stack_usage();
+             println!("coroutine name = {name:?}, stack size = {size},  used size = {used}");
+         }
+ 
+-        if size == config().get_stack_size() {
++        // recycle the coroutine
++        if stack_size == config().get_stack_size() {
+             get_scheduler().pool.put(co);
+         }
+     }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2184,28 +3121,29 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. :pencil: enable only unix stack overflow test
+## X. windows): support regular file offsets in CoIo and fix io waiter race
 
 **RULE**:
-When implementing operations in `tests/stack_overflow.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `73f7afaa`: :pencil: enable only unix stack overflow test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59124585`: windows): support regular file offsets in CoIo and fix io waiter race. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/stack_overflow.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#![cfg(unix)]
+* support regular files in Windows `CoIo`: disk handles are tracked as a sequential offset and each `OVERLAPPED` request carries it (pipes ignore it); end-of-file completions read as zero bytes, and `into_inner` syncs the handle's file pointer to the reached position; add regular-file tests and the `windows_file_read`/`windows_file_copy` examples
+* fix a Windows io busy loop when an IOCP completion resumes the coroutine before `subscribe` returns: waiters are no longer moved out of their stack slot in `done` and drop their `DelayDrop` guard first, so the concurrent guard drop is observed instead of spinning in `yield_now`; add a deterministic regression test for the concurrent-resume race
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// #![cfg(unix)]
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `73f7afaa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59124585` are properly handled with clean fallback behavior.
