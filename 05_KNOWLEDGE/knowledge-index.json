@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T00:38:42.084Z",
+  "last_updated": "2026-12-18T00:50:38.592Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37540,
+  "total_items": 37546,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "b745f526",
-      "content_hash": "a6d1ee58d8d784b7ae9f0c370687c91cfa68f2034a793c2391b9482d71dab0cd",
+      "source_version": "81c17f25",
+      "content_hash": "7c1ed5ed9f27c3ed7c4b300fd994e8b6afcc3494b661deb135520391aff6fe96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T19:32:42.692Z"
+      "persisted_at": "2026-12-18T00:50:31.666Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "b745f526",
-      "content_hash": "d9bcdd0b3c3d9bf2c868407c5ae6d8d67539e7f11ccd067f719adb7552b26d68",
+      "source_version": "81c17f25",
+      "content_hash": "ff9e7232276ec5f2367183904cb364878f9d4ae999592b5f4496e82dab40bac6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T19:32:43.028Z"
+      "persisted_at": "2026-12-18T00:50:32.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -113607,9 +113607,9 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "2046d0f57095b6e4e5f6de83b5d753f826fae3add89a55ffdcf1ca8f7056b134",
+      "content_hash": "cb3cbd56b542d2a96e0548571e67767d78414acbe948ff9e842154ba4887d9f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T19:32:49.516Z"
+      "persisted_at": "2026-12-18T00:50:38.301Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning",
@@ -113619,9 +113619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for volcengine-openviking-learnings",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "bca096086e15da790dd18b0b3c4b74b205a1f8bda55a20c7111442918754ca2c",
+      "content_hash": "8677eb7c3379e4416817ecd1fc71cdc1ddd52419103f851c23656d0ab7cf5552",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T19:32:49.796Z"
+      "persisted_at": "2026-12-18T00:50:38.592Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -254172,8 +254172,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "b745f526",
-      "content_hash": "83f68c6bf35e4c231b4286f54c5edfab49134a993735bfe67f7d334ed99ac048",
+      "source_version": "81c17f25",
+      "content_hash": "036dcf7180ec2252f2c2b795f3cbe30b2b4dc8be8c569f6f4a0e8092fb040209",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -254291,6 +254291,11 @@
           "number": 14472,
           "title": "settle runs after Runtime authentication rejection",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14702,
+          "title": "preserve NotFound during LocalFS removal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254298,7 +254303,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T19:32:41.667Z",
+      "verified_at": "2026-12-18T00:50:30.623Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264031,8 +264036,8 @@
       "slug": "tableproapp-tablepro",
       "platform": "github",
       "source_url": "https://github.com/TableProApp/TablePro",
-      "source_version": "eab9885b",
-      "content_hash": "1d4262bfbdbf46f69b36593d22b8a65e2a4a30037cdd702b298cc24607e038f8",
+      "source_version": "3c7fc8ad",
+      "content_hash": "e351e1cad58c74582b91e4fc39a63e34def16664f73945cb58f148d3d71f86f2",
       "dossier_path": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "promoted_rules": [
@@ -264090,6 +264095,11 @@
           "number": 14024,
           "title": "test(linux): fix the terminal's two app tests that failed in CI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14701,
+          "title": "fix ER diagram crash, query splitter drag and terminal focus",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264097,7 +264107,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T18:03:24.995Z",
+      "verified_at": "2026-12-18T00:50:26.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264151,10 +264161,10 @@
       "relative_path": "08_VERIFICATION/tableproapp-tablepro-verification-protocol-empirical-defect-shield-for-tableproa.md",
       "title": "Verification Protocol: Empirical Defect Shield for TableProApp/TablePro",
       "repository": "TableProApp/TablePro",
-      "source_version": "eab9885b",
-      "content_hash": "da5b00440941002ee952bdf44846a2a14930525279821a730698a4e5d595d2c0",
+      "source_version": "3c7fc8ad",
+      "content_hash": "0d0a652bf24d9dc922beb746720d18f27da8d8d93f43c2a821465602b8c57c3d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:03:26.838Z"
+      "persisted_at": "2026-12-18T00:50:28.043Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea",
@@ -264200,9 +264210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tableproapp-tablepro-learnings",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "4011ea7f698cc402dcd0419aa1815383c3a2328e141e2098b82cb9b3925939ae",
+      "content_hash": "47e329925142b2f49ebd70ca78854254eb6305babb9fd445a59fbae134bb6a54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:03:33.251Z"
+      "persisted_at": "2026-12-18T00:50:37.244Z"
     },
     "learn-github-jarvis322-macos-sysdata": {
       "learning_id": "learn-github-jarvis322-macos-sysdata",
@@ -320365,10 +320375,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-technical-construction-intelligence-tableproapp-tablepro-co.md",
       "title": "Technical Construction Intelligence: TableProApp/TablePro Core Invariants",
       "repository": "TableProApp/TablePro",
-      "source_version": "962bbbca",
-      "content_hash": "10c2c4d6abf9019e8ad6b0cc0a54af426800af2beace35fa7766372be16f5161",
+      "source_version": "3c7fc8ad",
+      "content_hash": "fb379ef7baf133f8c23ff60fa8fc4963cd2a22f96b79da5ba636782ed678b43f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T12:41:52.764Z"
+      "persisted_at": "2026-12-18T00:50:27.698Z"
     },
     "rule-9437": {
       "learning_id": "rule-9437",
@@ -320518,9 +320528,9 @@
       "title": "Technical Construction Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "039bb4bba976a43ae222e9ef8723699a064e367b1b51313232405cfb57b60795",
+      "content_hash": "1bf2e1bc12520bca73650ae52d5afe695c89da7ba57df7b6487842dbb042ed91",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T12:42:08.542Z"
+      "persisted_at": "2026-12-18T00:50:36.960Z"
     },
     "rule-9441": {
       "learning_id": "rule-9441",
@@ -381204,7 +381214,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
       "source_version": "hf-inclusionai-ming-image-0.2-design",
-      "content_hash": "a4c75f78a8080e11c8eafdb232029152bfddf00af63159780be826ee66c15c11",
+      "content_hash": "f75fb62cca5f554ad80a4cd5b1f97d4f1fc5b03911ff1b8b11e1ffb63e3e1d6b",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.2-design-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.2-design-learnings.md",
       "promoted_rules": [],
@@ -381213,7 +381223,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T18:46:27.260Z",
+      "verified_at": "2026-12-18T00:50:15.173Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -381230,9 +381240,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.2-Design Core Invariants",
       "repository": "inclusionAI/Ming-Image-0.2-Design",
       "source_version": "hf-inclusionai-ming-image-0.2-design",
-      "content_hash": "4e491835ebe6c381b377384853cb7cfdd3eb41ba54014e9e865ae8b41cad9010",
+      "content_hash": "0330d000475a4d86fa729984c3e5b3d4210dec5e6e253b843b435f1c17840366",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T18:46:27.876Z"
+      "persisted_at": "2026-12-18T00:50:15.925Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ming-image-0-2-design-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ming-image-0-2-design-learnings-c",
@@ -381242,9 +381252,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.2-design-learnings Core Invariants",
       "repository": "hf-inclusionai-ming-image-0.2-design-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2013b1ce2b267eb3f3e8fce3d58161702463244a4b7697f3725390efdbc4cf8",
+      "content_hash": "f2b2b248fd8df99ca86e40bcb464a173dd5fead0c2e986117cf5831c6acd594b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T18:47:10.772Z"
+      "persisted_at": "2026-12-18T00:50:35.426Z"
     },
     "rule-10862": {
       "learning_id": "rule-10862",
@@ -526278,6 +526288,82 @@
       "content_hash": "591d136dcc1086dad32377f913ada826299cf059a08a078200df5656009840aa",
       "domain_letter": "D",
       "persisted_at": "2026-12-18T00:25:05.097Z"
+    },
+    "rule-14701": {
+      "learning_id": "rule-14701",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14701,
+      "title": "fix ER diagram crash, query splitter drag and terminal focus",
+      "source_url": "https://github.com/TableProApp/TablePro",
+      "source_version": "3c7fc8ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T00:50:26.641Z"
+    },
+    "candidate_directive-fix-er-diagram-crash-query-splitter-drag-and-terminal-focus": {
+      "item_id": "candidate_directive-fix-er-diagram-crash-query-splitter-drag-and-terminal-focus",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UNXW-fix-er-diagram-crash-query-splitter-drag-and-terminal-focus.md",
+      "title": "fix ER diagram crash, query splitter drag and terminal focus",
+      "repository": "TableProApp/TablePro",
+      "source_version": "3c7fc8ad",
+      "content_hash": "5950858f50b8b30072e920b2c1ac44b5e61f1204242c9f6c4ff82d5cee5928cf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T00:50:27.382Z"
+    },
+    "rule-14702": {
+      "learning_id": "rule-14702",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14702,
+      "title": "preserve NotFound during LocalFS removal",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "81c17f25",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T00:50:30.623Z"
+    },
+    "candidate_directive-preserve-notfound-during-localfs-removal": {
+      "item_id": "candidate_directive-preserve-notfound-during-localfs-removal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UR0A-preserve-notfound-during-localfs-removal.md",
+      "title": "preserve NotFound during LocalFS removal",
+      "repository": "volcengine/OpenViking",
+      "source_version": "81c17f25",
+      "content_hash": "b9af4882b751c929d47697dbd25ba53770e2cb981fa6cf0db79a5410e529da8c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T00:50:31.356Z"
+    },
+    "candidate_directive-windows-fix-er-diagram-crash-query-splitter-drag-and-terminal-focus": {
+      "item_id": "candidate_directive-windows-fix-er-diagram-crash-query-splitter-drag-and-terminal-focus",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UV3M-windows-fix-er-diagram-crash-query-splitter-drag-and-terminal-focus.md",
+      "title": "windows): fix ER diagram crash, query splitter drag and terminal focus",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "44016c81f604d58712ece539c20c5eef2aeaf64a5e8ad04f1881e749ff9a7260",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T00:50:36.659Z"
+    },
+    "candidate_directive-ragfs-preserve-notfound-during-localfs-removal": {
+      "item_id": "candidate_directive-ragfs-preserve-notfound-during-localfs-removal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UW3R-ragfs-preserve-notfound-during-localfs-removal.md",
+      "title": "ragfs): preserve NotFound during LocalFS removal",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a9b68e582bbefd87b9cd266f641456ef74b944d49a869f573503e0f4fb9447a7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T00:50:37.960Z"
     }
   },
   "ai-builder-brain": {

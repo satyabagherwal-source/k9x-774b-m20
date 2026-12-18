@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T00:25:04.598Z",
+  "updated_at": "2026-12-18T00:50:36.205Z",
   "stats": {
-    "total_discovered": 19867,
+    "total_discovered": 19869,
     "approved_pending_harvest": 18900,
     "harvested_count": 0,
-    "rejected_count": 967,
+    "rejected_count": 969,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18861,
+      "COMMUNITY_AND_EXPERT": 18863,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -430335,6 +430335,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
         "fileName": "karmada-io-karmada-learnings.md"
+      }
+    },
+    "SRC-FC7C8B3A4E91": {
+      "id": "SRC-FC7C8B3A4E91",
+      "url": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+      "title": "http://schemas.microsoft.com/winfx/2006/xaml/presentation",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T00:50:36.032Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-838CA17AAB9D": {
+      "id": "SRC-838CA17AAB9D",
+      "url": "http://schemas.microsoft.com/winfx/2006/xaml",
+      "title": "http://schemas.microsoft.com/winfx/2006/xaml",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-18T00:50:36.205Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
       }
     }
   }

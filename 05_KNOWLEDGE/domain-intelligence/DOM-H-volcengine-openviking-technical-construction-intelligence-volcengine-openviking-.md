@@ -4,24 +4,24 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "b745f526",
+  "source_version": "81c17f25",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-16T19:32:42.389Z",
+  "timestamp": "2026-12-18T00:50:31.355Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `b745f526`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T19:32:42.389Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `81c17f25`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-18T00:50:31.355Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from volcengine/OpenViking:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T19:32:40.323Z  
+> **Harvest Timestamp**: 2026-12-18T00:50:29.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43746 stars
+- **Stars / Engagement**: 43802 stars
 
 ---
 
@@ -1313,347 +1313,401 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e1c55014` (2026-12-16)
-**Commit Message**: fix(compile): settle runs after Runtime authentication rejection (#9419)
+### Incident Patch 1: `b10795dc` (2026-12-17)
+**Commit Message**: fix(ragfs): preserve NotFound during LocalFS removal (#9496)
 
-* fix(compile): settle runs after Runtime authentication rejection
+* fix(ragfs): preserve NotFound during LocalFS removal
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+Choose the non-recursive removal operation from the entry type and preserve the original error if the entry disappears before the deletion. This lets the existing snapshot ignore endpoint honor its idempotent delete contract.
 
-* fix(compile): preserve HTTP status across cleanup recovery
+Keep invalid parent paths and non-empty directories distinguishable from missing entries. Cover the distinction with a LocalFS regression test.
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+* fix(ragfs): normalize non-empty directory removal errors
 
----------
+Map AlreadyExists to DirectoryNotEmpty only for remove_dir, since POSIX permits EEXIST as well as ENOTEMPTY. Keep metadata and file removal error handling unchanged.
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+Extend real LocalFS regression coverage for files, empty and non-empty directories, concurrent deletion, and symbolic links. Validate all 38 LocalFS tests and deterministic EEXIST/ENOENT syscall injection on Linux.
 
-**File**: `openviking/service/compile_service.py` (modified, +12/-8)
+**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +117/-20)
 ```diff
-@@ -464,6 +464,7 @@ async def _request(
-             code,
-             message,
-             transient=response.status_code in {408, 425, 429} or response.status_code >= 500,
-+            http_status=status,
-         )
+@@ -1059,28 +1059,33 @@ impl FileSystem for LocalFileSystem {
  
-     @staticmethod
-@@ -1014,14 +1015,17 @@ async def on_cancel(
-             and isinstance(failure, ExternalTaskError)
-             and not isinstance(failure, ExternalTaskRetryExhaustedError)
-             and not failure.transient
--            and failure.code
--            in {
--                "INVALID_ARGUMENT",
--                "NOT_FOUND",
--                "PERMISSION_DENIED",
--                "UNAUTHENTICATED",
--                "OperationConflict",
+     async fn remove(&self, path: &str) -> Result<()> {
+         let local_path = self.resolve_path(path)?;
++        let map_remove_error = |error: io::Error| match error.kind() {
++            ErrorKind::NotFound => Error::NotFound(path.to_string()),
++            ErrorKind::NotADirectory => Error::NotADirectory(path.to_string()),
++            ErrorKind::DirectoryNotEmpty => Error::DirectoryNotEmpty(path.to_string()),
++            _ => Error::plugin(format!("failed to remove: {}", error)),
++        };
++        let file_type = fs::symlink_metadata(&local_path)
++            .map_err(map_remove_error)?
++            .file_type();
++        let is_dir = file_type.is_dir();
++        #[cfg(windows)]
++        let is_dir = {
++            use std::os::windows::fs::FileTypeExt;
++            is_dir || file_type.is_symlink_dir()
++        };
+ 
+-        // Check if exists
+-        if !local_path.exists() {
+-            return Err(Error::NotFound(path.to_string()));
+-        }
+-
+-        // If directory, check if empty
+-        if local_path.is_dir() {
+-            let entries = fs::read_dir(&local_path)
+-                .map_err(|e| Error::plugin(format!("failed to read directory: {}", e)))?;
+-
+-            if entries.count() > 0 {
+-                return Err(Error::plugin(format!("directory not empty: {}", path)));
 -            }
-+            and (
-+                failure.http_status in {401, 403}
-+                or failure.code
-+                in {
-+                    "INVALID_ARGUMENT",
-+                    "NOT_FOUND",
-+                    "PERMISSION_DENIED",
-+                    "UNAUTHENTICATED",
-+                    "OperationConflict",
-+                }
-+            )
-         )
-         if external_task_id is None and (task.stage in {None, "queued"} or rejected):
-             return ExternalTaskCancellation(None, outcome)
-```
-
-**File**: `openviking/service/external_task_service.py` (modified, +10/-2)
-```diff
-@@ -58,10 +58,13 @@ def get_external_task_service() -> ExternalTaskService:
- class ExternalTaskError(RuntimeError):
-     """A classified provider failure used by the durable retry loop."""
++        // The entry can disappear after the metadata lookup. Keep the deletion's
++        // original error so callers can distinguish a missing entry from bad paths.
++        if is_dir {
++            // POSIX permits EEXIST as well as ENOTEMPTY for a non-empty directory.
++            fs::remove_dir(&local_path).map_err(|error| match error.kind() {
++                ErrorKind::AlreadyExists => Error::DirectoryNotEmpty(path.to_string()),
++                _ => map_remove_error(error),
++            })
++        } else {
++            fs::remove_file(&local_path).map_err(map_remove_error)
+         }
+-
+-        // Remove file or empty directory
+-        fs::remove_file(&local_path)
+-            .or_else(|_| fs::remove_dir(&local_path))
+-            .map_err(|e| Error::plugin(format!("failed to remove: {}", e)))?;
+-
+-        Ok(())
+     }
  
--    def __init__(self, code: str, message: str, *, transient: bool) -> None:
-+    def __init__(
-+        self, code: str, message: str, *, transient: bool, http_status: int | None = None
-+    ) -> None:
-         super().__init__(message)
-         self.code = code
-         self.transient = transient
-+        self.http_status = http_status
+     async fn remove_all(&self, path: &str) -> Result<()> {
+@@ -1554,6 +1559,98 @@ mod tests {
+         std::fs::write(path, content).unwrap();
+     }
  
- 
- class ExternalTaskRetryExhaustedError(ExternalTaskError):
-@@ -680,7 +683,10 @@ async def cancel_recovered(
-                             )
-             elif saved_failure:
-                 failure = ExternalTaskError(
--                    saved_failure["code"], saved_failure["message"], transient=False
-+                    saved_failure["code"],
-+                    saved_failure["message"],
-+                    transient=False,
-+                    http_status=saved_failure.get("http_status"),
-                 )
-             elif failure is not None:
-                 await run_to_completion(
-@@ -693,6 +699,7 @@ async def cancel_recovered(
-                                     "message": sanitize_error(
-                                         str(failure) or type(failure).__name__
-                                     ),
-+                                    "http_status": getattr(failure, "http_status", None),
-                                 }
-                             }
-                         ),
-@@ -979,6 +986,7 @@ async def _apply_snapshot(
-                 cleanup_failure = {
-                     "code": snapshot.error_code or "UNKNOWN",
-                     "message": sanitize_error(snapshot.error_message or "External task failed"),
-+                    "http_status": (auth.get("external_cleanup_failure") or {}).get("http_status"),
-                 }
-                 if auth.get("external_cleanup_failure") != cleanup_failure:
-                     result = await run_to_completion(
-```
-
-**File**: `tests/service/test_compile_configuration_lifecycle.py` (modified, +122/-1)
-```diff
-@@ -8,9 +8,10 @@
- from unittest.mock import AsyncMock, Mock, call
- from uuid import uuid4
- 
-+import httpx
- import pytest
- 
--from openviking.service.compile_service import CompileService
-+from openviking.service.compile_service import CompileAPIClient, CompileService, _CompileEndpoint
- from openviking.service.compile_store_sqlite import SQLiteCompileStore
- from openviking.service.compile_targets import (
-     CompileLifecycle,
-@@ -1223,6 +1224,126 @@ async def test_unsuccessful_runs_preserve_baseline_and_redact_persisted_errors(
-     assert compile_metric_events == []
- 
- 
-+@pytest.mark.parametrize(
-+    ("http_status", "code"),
-+    [
-+        (401, "AuthenticationError"),
-+        (401, "GatewayApiKeyExpired"),
-+        (403, "AccessDenied"),
-+        (None, "UNAUTHENTICATED"),
-+    ],
-+)
-+@pytest.mark.parametrize("reentry", ["none", "before_cancel", "during_finish"])
-+async def test_runtime_auth_rejection_finishes_run_without_resubmission(
-+    setup, registered, monkeypatch, tmp_path, http_status, code, reentry
-+):
-+    _, name, template = registered
-+    message = "The API key in the request is missing or invalid"
-+    response_status = http_status or 401
-+    request = AsyncMock(
-+        return_value=httpx.Response(
-+            response_status, json={"error": {"code": code, "message": message}}
-+        )
-+    )
-+    monkeypatch.setattr(httpx.AsyncClient, "request", request)
-+    client = CompileAPIClient(_CompileEndpoint("http://runtime.invalid", "", 1, 100))
-+    with pytest.raises(ExternalTaskError) as exc:
-+        await client.create({}, connection={}, idempotency_key=template.task_id)
-+    assert exc.value.code == code and exc.value.http_status == response_status
++    #[tokio::test]
++    async fn test_remove_preserves_file_and_directory_errors() {
++        let (dir, fs) = localfs();
++        write_file(dir.path(), "file", "content");
 +
-+    owner = {"account_id": template.account_id, "user_id": template.user_id}
-+    params: dict[str, object] = {"path": str(tmp_path / "tasks.db")}
-+    tracker = TaskTracker(SQLiteTaskWorkStore(params=params))
-+    await tracker.load()
-+    for module in ("task_tracker", "external_task_service"):
-+        monkeypatch.setattr(f"openviking.service.{module}.get_task_tracker", lambda: tracker)
-+    external = ExternalTaskService()
-+    provider = CompileService(CompileApiConfig(), external, setup.fs)
-+    provider.configure_lifecycle(setup.lifecycle)
-+    submit, cancel = AsyncMock(), AsyncMock()
-+    monkeypatch.setattr(provider, "submit", submit)
-+    monkeypatch.setattr(provider, "cancel", cancel)
-+    external.register(provider)
-+    try:
-+        task = await tracker.create(
-+            "compile", task_id=template.task_id, meta=template.meta, **owner
-+        )
-+        await tracker.start(task.task_id, **owner)
-+        assert await setup.lifecycle.on_start(task) == "proceed"
-+        await tracker.patch_task(task.task_id, TaskPatch(stage="submitting"), **owner)
-+        failure: Exception | None = exc.value
-+        if http_status is None:
-+            await tracker.patch_task(
-+                task.task_id,
-+                TaskPatch(auth={"external_cleanup_failure": {"code": code, "message": message}}),
-+                **owner,
-+            )
-+            failure = None
-+        if reentry != "none":
-+            method = "on_cancel" if reentry == "before_cancel" else "on_finish"
-+            with monkeypatch.context() as interruption:
-+                interruption.setattr(
-+                    provider, method, AsyncMock(side_effect=OSError("cleanup interrupted"))
-+                )
-+                with pytest.raises(OSError, match="cleanup interrupted"):
-+                    await external.cancel_recovered(task.task_id, failure=failure, **owner)
-+            auth = await tracker.get_task_auth(task.task_id, **owner)
-+            assert auth["external_cleanup_failure"].get("http_status") == http_status
-+            if http_status is None:
-+                saved = auth["external_cleanup_failure"]
-+                saved.pop("http_status", None)
-+                await tracker.patch_task(
-+                    task.task_id, TaskPatch(auth={"external_cleanup_failure": saved}), **owner
-+                )
-+            await tracker.close()
-+            tracker = TaskTracker(SQLiteTaskWorkStore(params=params))
-+            await tracker.load()
-+            external = ExternalTaskService()
-+            restarted = CompileService(CompileApiConfig(), external, setup.fs)
-+            restarted.configure_lifecycle(CompileLifecycle(setup.store, setup.fs))
-+            monkeypatch.setattr(restarted, "submit", submit)
-+            monkeypatch.setattr(restarted, "cancel", cancel)
-+            provider = restarted
-+            external.register(provider)
-+            failure = None
-+        await external.cancel_recovered(task.task_id, failure=failure, **owner)
-+        submit.assert_not_awaited()
-+        cancel.assert_not_awaited()
-+        assert request.await_count == 1
-+        durable = await tracker.get(task.task_id, **owner)
-+        run = await setup.store.get_run("acme", "alice", name, task.task_id)
-+        assert durable is not None
++        #[cfg(unix)]
++        assert!(matches!(
++            fs.remove("/file/child").await,
++            Err(Error::NotADirectory(_))
++        ));
++        fs.remove("/file").await.unwrap();
++        assert!(matches!(fs.remove("/file").await, Err(Error::NotFound(_))));
++
++        fs::create_dir(dir.path().join("nonempty")).unwrap();
++        write_file(dir.path(), "nonempty/child", "keep");
++        assert!(matches!(
++            fs.remove("/nonempty").await,
++            Err(Error::DirectoryNotEmpty(_))
++        ));
++        assert!(dir.path().join("nonempty/child").exists());
++        fs.remove("/nonempty/child").await.unwrap();
++        fs.remove("/nonempty").await.unwrap();
++        assert!(matches!(
++            fs.remove("/nonempty").await,
++            Err(Error::NotFound(_))
++        ));
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn test_remove_handles_concurrent_deletion() {
++        let (dir, fs) = localfs();
++        for _ in 0..8 {
++            write_file(dir.path(), "race", "content");
++            let barrier = std::sync::Barrier::new(2);
++            let results = std::thread::scope(|scope| {
++                let remove = || {
++                    barrier.wait();
++                    futures::executor::block_on(fs.remove("/race"))
++                };
++                let first = scope.spawn(remove);
++                let second = scope.spawn(remove);
++                [first.join().unwrap(), second.join().unwrap()]
++            });
++            assert_eq!(results.iter().filter(|result| result.is_ok()).count(), 1);
++            assert_eq!(
++                results
++                    .iter()
++                    .filter(|result| matches!(result, Err(Error::NotFound(_))))
++                    .count(),
++                1
++            );
++            assert!(!dir.path().join("race").exists());
++        }
++    }
++
++    #[cfg(any(unix, windows))]
++    #[tokio::test]
++    async fn test_remove_symlinks_preserves_target() {
++        let (dir, fs) = localfs();
++        fs::create_dir(dir.path().join("target")).unwrap();
++        write_file(dir.path(), "target/file", "keep");
++        #[cfg(unix)]
++        let link = |target, path| std::os::unix::fs::symlink(target, path);
++        #[cfg(windows)]
++        let link = |target, path| std::os::windows::fs::symlink_dir(target, path);
++        if let Err(error) = link("target", dir.path().join("link")) {
++            #[cfg(window
 ```
 
 ---
 
-### Incident Patch 2: `04b54e86` (2026-12-16)
-**Commit Message**: fix(plugins): no URI guard notice for a viking:// URI passed to ov (#9440)
+### Incident Patch 2: `95006270` (2026-12-17)
+**Commit Message**: fix(parse): 图片 URI 重写复用 markdown_safe_viking_uri (#9492)
 
-* fix(plugins): no URI guard notice for a viking:// URI passed to ov
+PR #9487 回退图片文件名 URL 编码为字面拼接后，含 `#`、`%`、`)` 等 ASCII 特殊字符的图片在 Markdown 渲染与 Studio 预览中会被截断或误解码。改为复用 `abstract_overview.markdown_safe_viking_uri`，保留中文等非 ASCII 字符原样，同时转义 ASCII URI/Markdown 语法冲突字符。
 
-A shell command that carries a viking:// URI runs and gets a notice for the
-model, including when the URI is an argument of the `ov` CLI — OpenViking's own
-client, which already says where the URI goes. Decide by the command the URI
-belongs to, the innermost one, since `sh -c '…'` and `$(…)` each run a command
-line of their own: `ov status && cat viking://x` and `ov privacy run … -- sh -c
-'cat viking://x'` still get the notice, and a line whose every URI is an ov
-argument gets none.
+Co-authored-by: qin-ptr <[REDACTED_EMAIL]>
+Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
 
-The command word is whatever the platform installs — `ov` on PATH, `ov.cmd` or
-`ov.exe` on Windows, a path such as `/usr/local/bin/ov` or a quoted
-`"C:\Program Files\nodejs\ov.cmd"` — after `env VAR=…` / `sudo` / `xargs`-style
-wrappers, or with an ov command word in the last 80 characters of the same
-command.
-
-The sweep now yields every URI with its offset in the string it was found in,
-so a shell command reports the first URI that is not an ov argument instead of
-the first one in the text. A command given as an argv array is scanned as the
-command line it st
-
-**File**: `examples/agent-hook-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
+**File**: `openviking/parse/image_rewrite.py` (modified, +2/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.5",
-+  "version": "1.0.6",
-   "description": "Persistent context for Claude Code, powered by OpenViking. Auto-recall relevant context (memories, resources and skills) at session start and capture important information during conversations.",
-   "author": {
-     "name": "OpenViking",
+@@ -17,6 +17,7 @@
+ 
+ from openviking.observability.log_safety import safe_path_for_log, safe_uri_for_log
+ from openviking.server.identity import RequestContext
++from openviking.storage.abstract_overview import markdown_safe_viking_uri
+ from openviking.storage.viking_fs import get_viking_fs
+ from openviking.utils.path_safety import normalize_storage_path_segments
+ from openviking_cli.utils import get_logger
+@@ -422,7 +423,7 @@ def _mapped_uri(path: str) -> Optional[str]:
+         """viking:// URI for *path* if the mapping covers it, else None."""
+         image_name = mappings.get(path)
+         if image_name and image_name in available_images:
+-            return f"{image_dir}/{image_name}"
++            return markdown_safe_viking_uri(f"{image_dir}/{image_name}")
+         if log_stats is not None:
+             log_stats["skipped"] = log_stats.get("skipped", 0) + 1
+         logger.debug("Image missing; leaving reference unchanged target=%s", safe_uri_for_log(path))
 ```
 
-**File**: `examples/agent-hook-plugin/.codex-plugin/plugin.json` (modified, +1/-1)
+**File**: `tests/parse/test_understanding_api_artifact_images.py` (modified, +15/-17)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.5",
-+  "version": "1.0.6",
-   "description": "Persistent context for Codex, powered by OpenViking. Recall on UserPromptSubmit, incremental add_message on Stop (per turn), commit on SessionEnd (Codex >= 0.145) and on PreCompact; the server's session policy commits by threshold and idle time. Includes a local stdio MCP proxy that reads OpenViking credentials from env/ovcli.conf.",
-   "author": {
-     "name": "OpenViking",
+@@ -52,7 +52,7 @@ async def delete_temp(self, uri):
+         "中文 图",
+         "percent%20",
+         "hash#image",
+-        "plus+image",
++        "plus+closing)paren",
+         "中文",
+     ],
+ )
+@@ -106,23 +106,21 @@ async def test_build_artifact_image_mappings_uses_existing_sibling_images(tmp_pa
+         mappings["正文.md"],
+     )
+     assert count == 2
+-    assert f"![image](viking://resources/doc/{stored_png})" in rewritten
+-    assert f'<img src="viking://resources/doc/{stored_jpg}">' in rewritten
++    if stem in {"plain", "space name", "中文 图", "中文"}:
++        assert f"![image](viking://resources/doc/{stored_png})" in rewritten
++        assert f'<img src="viking://resources/doc/{stored_jpg}">' in rewritten
+     assert f"![example]({png_ref})" in rewritten
+-    if "%" not in stored_png and "#" not in stored_png:
+-        rendered = BeautifulSoup(MarkdownIt("commonmark").render(rewritten), "html.parser")
+-        images = rendered.find_all("img")
+-        assert (
+-            len(images) == 6
+-        )  # Two rewritten and four unchanged refs; the fenced example is text.
+-        for image, stored_name in zip(images[:2], (stored_png, stored_jpg), strict=True):
+-            destination = urlsplit(str(image["src"]))
+-            assert destination.scheme == "viking" and destination.netloc == "resources"
+-            assert not destination.query and not destination.fragment
+-            assert unquote(destination.path) == f"/doc/{stored_name}"
+-            assert (root / unquote(destination.path).removeprefix("/doc/")).read_bytes() == (
+-                root / stored_name
+-            ).read_bytes()
++    rendered = BeautifulSoup(MarkdownIt("commonmark").render(rewritten), "html.parser")
++    images = rendered.find_all("img")
++    assert len(images) == 6  # Two rewritten and four unchanged refs; the fenced example is text.
++    for image, stored_name in zip(images[:2], (stored_png, stored_jpg), strict=True):
++        destination = urlsplit(str(image["src"]))
++        assert destination.scheme == "viking" and destination.netloc == "resources"
++        assert not destination.query and not destination.fragment
++        assert unquote(destination.path) == f"/doc/{stored_name}"
++        assert (root / unquote(destination.path).removeprefix("/doc/")).read_bytes() == (
++            root / stored_name
++        ).read_bytes()
+ 
+ 
+ @pytest.mark.asyncio
 ```
 
-**File**: `examples/agent-hook-plugin/hosts/codebuddy/plugin.json` (modified, +1/-1)
+---
+
+### Incident Patch 3: `ac8316ac` (2026-12-17)
+**Commit Message**: fix(ovpack): remove default full dump size and count limits (#9489)
+
+* fix(ovpack): remove default full dump size and count limits
+
+* test(ovpack): remove redundant full dump limit unit tests
+
+* perf(ovpack): 优化全量备份路径校验并移出主事件循环
+
+取消全量备份默认文件数上限后，validate_paths 会在高文件数清单下因逐条构造 Path.parents 并留在事件循环同步执行而造成明显 CPU 与延迟开销。本次改为单次构建路径集合、预编译正则并按斜杠前缀切片校验父路径冲突，同时将 validate_paths 与 index.json 序列化通过 _disk 移至工作线程。
+
+Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+Co-authored-by: qin-ptr <[REDACTED_EMAIL]>
+
+**File**: `docs/en/api/14-ovpack.md` (modified, +6/-4)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.5",
-+  "version": "1.0.6",
-   "description": "Persistent context for the CodeBuddy Code CLI, powered by OpenViking. Injects relevant context at session start and on each prompt, and captures the conversation back into OpenViking.",
-   "author": {
-     "name": "OpenViking",
+@@ -27,10 +27,12 @@ rejected with HTTP 400; `wait=false` and `include_vectors=true` are accepted.
+ Download each indexed file, verify its SHA-256, and preserve the relative paths.
+ Artifacts are available to the submitter after completion and expire with the task.
+ 
+-The default limits are 512 MiB per file (`temp_upload.shared_max_size_bytes`),
+-32 GiB per dump (`pack.full_dump_max_bytes`), 10,000 files
+-(`pack.full_dump_max_files`) and 32 MiB for `full-dump.json`
+-(`pack.full_dump_manifest_max_bytes`). `max_part_size` is a target for inner
++By default, full dumps have no total-size or file-count limit. Administrators
++can set positive `pack.full_dump_max_bytes` and `pack.full_dump_max_files` limits;
++omitted or `null` values mean unlimited, with no fixed file-count ceiling.
++The default limits remain 512 MiB per file (`temp_upload.shared_max_size_bytes`)
++and 32 MiB for `full-dump.json` (`pack.full_dump_manifest_max_bytes`).
++Storage and processing failures still fail the task. `max_part_size` is a target for inner
+ OVPack parts. A file that exceeds the upload limit causes the backup task to
+ fail before it publishes any files. Allow server disk space to stage the dump.
+ Stop business, background, and external storage writers before submitting a full
 ```
 
-**File**: `examples/agent-hook-plugin/hosts/copilot/openviking.integration.json` (modified, +1/-1)
+**File**: `docs/zh/api/14-ovpack.md` (modified, +6/-3)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "schemaVersion": 1,
-   "id": "openviking-memory",
--  "version": "1.0.5",
-+  "version": "1.0.6",
-   "clients": [
-     "copilot"
-   ],
+@@ -24,9 +24,12 @@ MCP 文档和 live-context 绑定。部署配置、API Key、watch 控制文件
+ 
+ 逐文件下载并校验 SHA-256，保留归档的相对路径。备份产物仅在任务完成后向提交者开放，并随任务过期。
+ 
+-默认单个文件上限为 512 MiB（`temp_upload.shared_max_size_bytes`），整份归档上限
+-32 GiB（`pack.full_dump_max_bytes`），最多 10,000 个文件（`pack.full_dump_max_files`），
+-`full-dump.json` 上限 32 MiB（`pack.full_dump_manifest_max_bytes`）。
++全量备份默认不限制整份归档大小和文件数量。管理员仍可通过
++`pack.full_dump_max_bytes` 和 `pack.full_dump_max_files` 配置正数上限；
++省略或设为 `null` 表示不限，文件数量也没有固定的配置上限。
++单个文件默认上限仍为 512 MiB（`temp_upload.shared_max_size_bytes`），
++`full-dump.json` 默认上限仍为 32 MiB（`pack.full_dump_manifest_max_bytes`）。
++实际存储或处理失败仍会使任务失败。
+ `max_part_size` 是内部 OVPack 分片的目标大小。如果实际产物有单件超过上传上限，
+ 备份任务会失败且不发布产物。服务端需要预留整份归档的暂存空间。
+ 
 ```
 
-**File**: `examples/agent-hook-plugin/hosts/cursor/openviking.integration.json` (modified, +1/-1)
+**File**: `openviking/service/full_dump_tasks.py` (modified, +27/-11)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "schemaVersion": 1,
-   "id": "openviking-memory",
--  "version": "1.0.5",
-+  "version": "1.0.6",
-   "clients": [
-     "cursor"
-   ],
+@@ -19,20 +19,28 @@
+ FULL_DUMP_TASK_TYPES = frozenset({"pack_backup_full"})
+ FULL_DUMP_ARTIFACT_DIR = "viking://upload/.full-dump-artifacts"
+ MANIFEST = "full-dump.json"
++_VALID_PATH_RE = re.compile(r"[A-Za-z0-9_.@/-]+")
++_INVALID_PATH_PARTS = frozenset({"", ".", ".."})
+ 
+ 
+ def validate_paths(names, limit):
+-    if len(names) > limit or MANIFEST not in names or len(set(names)) != len(names):
++    if limit is not None and len(names) > limit:
+         raise InvalidArgumentError("Invalid full dump file list")
+     paths = set(names)
++    if MANIFEST not in paths or len(paths) != len(names):
++        raise InvalidArgumentError("Invalid full dump file list")
+     for name in names:
+         if (
+             len(name) > 1024
+-            or not re.fullmatch(r"[A-Za-z0-9_.@/-]+", name)
+-            or any(part in {"", ".", ".."} for part in name.split("/"))
+-            or any(parent.as_posix() in paths for parent in Path(name).parents)
++            or _VALID_PATH_RE.fullmatch(name) is None
++            or any(part in _INVALID_PATH_PARTS for part in name.split("/"))
+         ):
+             raise InvalidArgumentError("Invalid or conflicting full dump file path")
++        idx = name.find("/")
++        while idx != -1:
++            if name[:idx] in paths:
++                raise InvalidArgumentError("Invalid or conflicting full dump file path")
++            idx = name.find("/", idx + 1)
+ 
+ 
+ def _manifest_inventory(path):
+@@ -53,7 +61,10 @@ def check_sizes(self, sizes):
+         if (
+             sizes[MANIFEST] > self.config.full_dump_manifest_max_bytes
+             or max(sizes.values()) > self.store.temp_cfg.shared_max_size_bytes
+-            or sum(sizes.values()) > self.config.full_dump_max_bytes
++            or (
++                self.config.full_dump_max_bytes is not None
++                and sum(sizes.values()) > self.config.full_dump_max_bytes
++            )
+         ):
+             raise InvalidArgumentError("Full dump exceeds its manifest, file or total size limit")
+ 
+@@ -72,8 +83,14 @@ async def check_part(part, _path):
+                 count += 1
+                 if (
+                     part["size"] > self.store.temp_cfg.shared_max_size_bytes
+-                    or total > self.config.full_dump_max_bytes
+-                    or count >= self.config.full_dump_max_files
++                    or (
++                        self.config.full_dump_max_bytes is not None
++                        and total > self.config.full_dump_max_bytes
++                    )
++                    or (
++                        self.config.full_dump_max_files is not None
++                        and count >= self.config.full_dump_max_files
++                    )
+                 ):
+                     raise InvalidArgumentError("Full dump parts exceed the file or total budget")
+ 
+@@ -88,7 +105,7 @@ async def check_part(part, _path):
+             manifest_size = manifest.stat().st_size
+             self.check_sizes({MANIFEST: manifest_size})
+             inventory = await _disk(_manifest_inventory, manifest)
+-            validate_paths([MANIFEST, *inventory], self.config.full_dump_max_files)
++            await _disk(validate_paths, [MANIFEST, *inventory], self.config.full_dump_max_files)
+             _, digest = await _disk(sha256_file, str(manifest))
+             files = {MANIFEST: {"size": manifest_size, "sha256": digest}, **inventory}
+             self.check_sizes({name: entry["size"] for name, entry in files.items()})
+@@ -100,9 +117,8 @@ async def check_part(part, _path):
+                     raise InvalidArgumentError("Full dump file changed while publishing")
+                 suffix = "manifest" if pos == 0 else f"parts/{pos}"
+                 index.append({"path": name, **entry, "download_path": f"{download}/{suffix}"})
+-            await vfs.write_file_bytes(
+-                f"{root}/index.json", json.dumps({"files": index}).encode(), ctx=ctx
+-            )
++            index_bytes = await _disk(lambda: json.dumps({"files": index}).encode())
++            await vfs.write_file_bytes(f"{root}/index.json", index_bytes, ctx=ctx)
+             return {"file_count": len(index), "download_path": download}
+         except BaseException:
+             with anyio.CancelScope(shield=True), suppress(AGFSNotFoundError):
 ```
 
-**File**: `examples/agent-hook-plugin/hosts/kimicode/kimi.plugin.json` (modified, +1/-1)
+**File**: `openviking_cli/utils/config/pack_config.py` (modified, +2/-2)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.5",
-+  "version": "1.0.6",
-   "description": "Persistent context for Kimi Code CLI, powered by OpenViking.",
-   "author": {
-     "name": "OpenViking",
-```
-
-**File**: `examples/agent-hook-plugin/hosts/kimicode/openviking.integration.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "schemaVersion": 1,
-   "id": "openviking-memory",
--  "version": "1.0.5",
-+  "version": "1.0.6",
-   "clients": [
-     "kimicode"
-   ],
-```
-
-**File**: `examples/agent-hook-plugin/hosts/qoder/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "openviking-memory",
--  "version": "1.0.5",
-+  "version": "1.0.6",
-   "description": "Persistent context for the Qoder CLI, powered by OpenViking. Injects relevant context at session start and on each prompt, and captures the conversation back into OpenViking.",
-   "author": {
-     "name": "OpenViking",
+@@ -10,6 +10,6 @@ class PackConfig(BaseModel):
+ 
+     max_single_file_bytes: int = Field(256 * 1024 * 1024, gt=0)
+     default_part_size_bytes: int = Field(256 * 1024 * 1024, gt=0)
+-    full_dump_max_bytes: int = Field(32 * 1024**3, gt=0)
+-    full_dump_max_files: int = Field(10_000, gt=0, le=100_000)
++    full_dump_max_bytes: int | None = Field(None, gt=0, description="None means unlimited")
++    full_dump_max_files: int | None = Field(None, gt=0, description="None means unlimited")
+     full_dump_manifest_max_bytes: int = Field(32 * 1024**2, gt=0)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9480** (2026-12-16): style(superagent): polish background task detail drawer layout and readability (@yufeng201)
-- **PR #9473** (2026-12-16): refactor(ttl)!: remove directory TTL feature (@MaojiaSheng)
-- **PR #9472** (2026-12-16): feat(superagent): differentiate activity decision statuses and add 60s auto-refresh for tasks & sessions (@yufeng201)
-- **PR #9470** (2026-12-16): fix(superagent): stop offering hosted OV user creation and guide owners to the console (@krsish)
-- **PR #9461** (closed): feat(observer): add read-only directory TTL status (@MaojiaSheng)
-- **PR #9457** (2026-12-16): feat(ovpack): add asynchronous full backup (@zhanglistar)
+- **PR #9530** (2026-12-17): fix(superagent): stop setup warning about ignored settings and Feishu app gaps (@krsish)
+- **PR #9526** (closed): feat(session): expose remember through REST and HTTP SDKs (@JerryOMG1)
+- **PR #9522** (closed): feat(storage): 配套提供 File 到 SQLite 元数据迁移工具 (@hezhang-1216)
+- **PR #9519** (2026-12-17): feat(resources): import parsed ZIP artifacts with parse_mode=none (#9… (@runyunzhou)
+- **PR #9517** (2026-12-17): refactor(task): split store backends and clean legacy config (@MaojiaSheng)
+- **PR #9516** (closed): feat(superagent): isolate default soul URI per instance and show OV identity in console (@yufeng201)
 
 ---
 
@@ -1673,49 +1727,72 @@ command line it st
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compile): settle runs after Runtime authentication rejection
+## X. ragfs): preserve NotFound during LocalFS removal
 
 **RULE**:
-When implementing operations in `openviking/service/compile_service.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ragfs/src/plugins/localfs/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e1c55014`: compile): settle runs after Runtime authentication rejection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b10795dc`: ragfs): preserve NotFound during LocalFS removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/service/compile_service.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs/src/plugins/localfs/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            http_status=status,
-            and (
-                failure.http_status in {401, 403}
-                or failure.code
-                in {
-                    "INVALID_ARGUMENT",
-                    "NOT_FOUND",
-                    "PERMISSION_DENIED",
-                    "UNAUTHENTICATED",
-                    "OperationConflict",
-                }
-            )
+        let map_remove_error = |error: io::Error| match error.kind() {
+            ErrorKind::NotFound => Error::NotFound(path.to_string()),
+            ErrorKind::NotADirectory => Error::NotADirectory(path.to_string()),
+            ErrorKind::DirectoryNotEmpty => Error::DirectoryNotEmpty(path.to_string()),
+            _ => Error::plugin(format!("failed to remove: {}", error)),
+        };
+        let file_type = fs::symlink_metadata(&local_path)
+            .map_err(map_remove_error)?
+            .file_type();
+        let is_dir = file_type.is_dir();
+        #[cfg(windows)]
+        let is_dir = {
+            use std::os::windows::fs::FileTypeExt;
+            is_dir || file_type.is_symlink_dir()
+        };
+        // The entry can disappear after the metadata lookup. Keep the deletion's
+        // original error so callers can distinguish a missing entry from bad paths.
+        if is_dir {
+            // POSIX permits EEXIST as well as ENOTEMPTY for a non-empty directory.
+            fs::remove_dir(&local_path).map_err(|error| match error.kind() {
+                ErrorKind::AlreadyExists => Error::DirectoryNotEmpty(path.to_string()),
+                _ => map_remove_error(error),
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            and failure.code
-            in {
-                "INVALID_ARGUMENT",
-                "NOT_FOUND",
-                "PERMISSION_DENIED",
-                "UNAUTHENTICATED",
-                "OperationConflict",
+        // Check if exists
+        if !local_path.exists() {
+            return Err(Error::NotFound(path.to_string()));
+        }
+
+        // If directory, check if empty
+        if local_path.is_dir() {
+            let entries = fs::read_dir(&local_path)
+                .map_err(|e| Error::plugin(format!("failed to read directory: {}", e)))?;
+
+            if entries.count() > 0 {
+                return Err(Error::plugin(format!("directory not empty: {}", path)));
             }
+
+        // Remove file or empty directory
+        fs::remove_file(&local_path)
+            .or_else(|_| fs::remove_dir(&local_path))
+            .map_err(|e| Error::plugin(format!("failed to remove: {}", e)))?;
+
+        Ok(())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e1c55014` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b10795dc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

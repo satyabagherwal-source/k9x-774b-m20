@@ -4,22 +4,22 @@
 {
   "source_repository": "TableProApp/TablePro",
   "source_url": "https://github.com/TableProApp/TablePro",
-  "source_version": "eab9885b",
+  "source_version": "3c7fc8ad",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-14T18:03:26.056Z",
+  "timestamp": "2026-12-18T00:50:27.381Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tableproapp-tablepro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `eab9885b`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-14T18:03:26.056Z`  
+> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `3c7fc8ad`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-18T00:50:27.381Z`  
 > **Learning ID**: `learn-github-tableproapp-tablepro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `TableProApp/TablePro` (Commit: `eab9885b`)
+- **Target Repository**: `TableProApp/TablePro` (Commit: `3c7fc8ad`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:03:23.457Z  
+> **Harvest Timestamp**: 2026-12-18T00:50:25.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6637 stars
+- **Stars / Engagement**: 6650 stars
 
 ---
 
@@ -1828,757 +1828,873 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45878cbe` (2026-12-14)
-**Commit Message**: test(linux): fix the terminal's two app tests that failed in CI (#5015)
+### Incident Patch 1: `3c7fc8ad` (2026-12-17)
+**Commit Message**: fix(windows): fix ER diagram crash, query splitter drag and terminal focus (#5084)
 
-**File**: `linux/crates/app/src/services/terminal/launch.rs` (modified, +4/-2)
+**File**: `windows/changelog.d/5083.fixed.md` (added, +1/-0)
 ```diff
-@@ -527,11 +527,13 @@ mod tests {
- 
-     #[test]
-     fn the_roots_folder_goes_when_its_holder_does() {
--        let root = tempfile::tempdir().expect("a folder");
-+        // A folder the root makes itself, as the app's is, since a temporary folder's mode follows the umask.
-+        let parent = tempfile::tempdir().expect("a folder");
-+        let root = parent.path().join("terminal");
-         let mut tls = TlsConfig::disabled();
-         tls.mode = TlsMode::VerifyFull;
- 
--        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, root.path()).expect("the roots");
-+        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, &root).expect("the roots");
- 
-         let Some(roots) = roots else {
-             // A machine with no system store gives no bundle, and plan_cli refuses the mode then.
+@@ -0,0 +1 @@
++Fix ER diagram crash, query splitter drag and terminal focus below the prompt.
 ```
 
-**File**: `linux/crates/app/src/ui/workspace/tests/terminal.rs` (modified, +4/-2)
+**File**: `windows/src/TablePro.App/Strings/en-US/Resources.resw` (modified, +2/-2)
 ```diff
-@@ -16,8 +16,10 @@ fn a_new_terminal_tab_takes_the_keyboard_from_the_sidebar_search() {
-         .set_terminal_enabled(true)
-         .expect("the terminal on");
-     let workspace = test.workspace();
--    let search = shell_of(&workspace).imp().table_search.get();
--    wait_until(WAIT, || search.is_mapped()).expect("the sidebar on screen");
-+    let shell = shell_of(&workspace);
-+    shell.imp().table_search_bar.set_search_mode(true);
-+    let search = shell.imp().table_search.get();
-+    wait_until(WAIT, || search.is_mapped()).expect("the sidebar's search on screen");
-     search.grab_focus();
-     let focused = || test.window.root().and_then(|root| root.focus());
-     assert!(focused().is_some_and(|focus| focus.is_ancestor(&search) || focus == *search.upcast_ref::<gtk4::Widget>()));
+@@ -11998,7 +11998,7 @@ New fingerprint: {2}</value>
+   <data name="DiagramSurfaceNameSchema" xml:space="preserve">
+     <value>ER diagram of {0}</value>
+   </data>
+-  <data name="DiagramCommands.AccessibleLabel" xml:space="preserve">
++  <data name="DiagramCommands.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+     <value>Diagram</value>
+   </data>
+   <data name="DiagramZoomOutButton.Label" xml:space="preserve">
+@@ -12037,7 +12037,7 @@ New fingerprint: {2}</value>
+   <data name="DiagramOutdatedRefresh.Content" xml:space="preserve">
+     <value>Refresh</value>
+   </data>
+-  <data name="DiagramReadingProgress.AccessibleLabel" xml:space="preserve">
++  <data name="DiagramReadingProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+     <value>Reading tables</value>
+   </data>
+   <data name="DiagramStopReadingButton.Content" xml:space="preserve">
+```
+
+**File**: `windows/src/TablePro.App/Views/QueryTabView.xaml` (modified, +54/-48)
+```diff
+@@ -44,7 +44,6 @@
+             <RowDefinition Height="Auto" />
+             <RowDefinition Height="*" MinHeight="96" />
+             <RowDefinition Height="Auto" />
+-            <RowDefinition Height="Auto" />
+             <RowDefinition Height="*" MinHeight="96" />
+         </Grid.RowDefinitions>
+ 
+@@ -115,57 +114,64 @@
+ 
+         <editor:SqlEditor x:Name="SqlText" Grid.Row="1" AutomationProperties.AutomationId="SqlEditor" />
+ 
+-        <StackPanel Grid.Row="2">
+-            <InfoBar
+-                x:Name="FileBar"
+-                Margin="8,8,8,0"
+-                AutomationProperties.AutomationId="FileChangedBar"
+-                CloseButtonClick="OnFileBarClosed"
+-                IsOpen="False"
+-                Severity="Warning">
+-                <InfoBar.ActionButton>
+-                    <Button x:Name="FileBarButton" AutomationProperties.AutomationId="FileBarButton" Click="OnFileBarAction" />
+-                </InfoBar.ActionButton>
+-            </InfoBar>
+-
+-            <!-- The app ended without a close while this tab held a transaction, which the server then rolled back. -->
+-            <InfoBar
+-                x:Name="RolledBackBar"
+-                Margin="8,8,8,0"
+-                AutomationProperties.AutomationId="RolledBackBar"
+-                Closed="OnRolledBackBarClosed"
+-                IsOpen="False"
+-                Severity="Warning"
+-                Visibility="Collapsed" />
+-
+-            <!-- The transaction lives on this tab's own connection, so its bar and its end are here. -->
+-            <InfoBar
+-                x:Name="TransactionBar"
+-                Margin="8,8,8,0"
+-                AutomationProperties.AutomationId="TransactionBar"
+-                IsClosable="False"
+-                IsOpen="False">
+-                <InfoBar.Content>
+-                    <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
+-                        <Button
+-                            x:Uid="CommitButton"
+-                            x:Name="CommitButton"
+-                            AutomationProperties.AutomationId="CommitButton"
+-                            Click="OnCommit"
+-                            Style="{StaticResource AccentButtonStyle}" />
+-                        <Button x:Uid="RollBackButton" x:Name="RollBackButton" AutomationProperties.AutomationId="RollBackButton" Click="OnRollBack" />
+-                    </StackPanel>
+-                </InfoBar.Content>
+-            </InfoBar>
+-        </StackPanel>
+-
+         <toolkit:GridSplitter
+-            Grid.Row="3"
++            Grid.Row="2"
+             Height="8"
+             HorizontalAlignment="Stretch"
+-            ResizeBehavior="BasedOnAlignment"
++            ResizeBehavior="PreviousAndNext"
+             ResizeDirection="Rows" />
+ 
+-        <local:ResultsPane x:Name="Results" Grid.Row="4" />
++        <Grid Grid.Row="3">
++            <Grid.RowDefinitions>
++                <RowDefinition Height="Auto" />
++                <RowDefinition Height="*" />
++            </Grid.RowDefinitions>
++
++            <StackPanel>
++                <InfoBar
++                    x:Name="FileBar"
++                    Margin="8,8,8,0"
++                    AutomationProperties.AutomationId="FileChangedBar"
++                    CloseButtonClick="OnFileBarClosed"
++                    IsOpen="False"
++                    Severity="Warning">
++                    <InfoBar.ActionButton>
++                        <Button x:Name="FileBarButton" AutomationProperties.AutomationId="FileBarButton" Click="OnFileBarAction" />
++                    </InfoBar.ActionButton>
++                </InfoBar>
++
++                <!-- The app ended without a close while this tab held a transaction, which the server then rolled back. -->
++                <InfoBar
++                    x:Name="RolledBackBar"
++                    Margin="8,8,8,0"
++                    AutomationProperties.AutomationId="RolledBackBar"
++                    Closed="OnRolledBackBarClosed"
++                    IsOpen="False"
++                    Severity="Warning"
++                    Visibility="Collapsed" />
++
++                <!-- The transaction lives on this tab's own connection, so its bar and its end are here. -->
++                <InfoBar
++                    x:Name="TransactionBar"
++                    Margin="8,8,8,0"
++                    AutomationProperties.AutomationId="TransactionBar"
++                    IsClosable="False"
++                    IsOpen="False">
++                    <InfoBar.Content>
++                        <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
++                            <Button
++                                x:Uid="CommitButton"
++                                x:Name="CommitButton"
++                                AutomationProperties.AutomationId="CommitButton"
++                                Click="OnCommit"
++                                Style="{StaticResource AccentButtonStyle}" />
++                            <But
+```
+
+**File**: `windows/src/TablePro.Terminal/TerminalControl.cs` (modified, +1/-0)
+```diff
+@@ -63,6 +63,7 @@ public TerminalControl()
+         IsTabStop = true;
+         UseSystemFocusVisuals = false;
+         Background = new SolidColorBrush(Colors.Transparent);
++        _root.Background = new SolidColorBrush(Colors.Transparent);
+         _root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+         _root.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+         _root.Children.Add(_panel);
 ```
 
 ---
 
-### Incident Patch 2: `6256ceb6` (2026-12-14)
-**Commit Message**: fix(linux): close the terminal follow-ups' review findings (#5020)
+### Incident Patch 2: `361e3cb6` (2026-12-17)
+**Commit Message**: fix(oracle): page and limit rows on Oracle 11g with ROWNUM (#5083)
 
-**File**: `apple/changelog.d/5020.added.md` (added, +1/-0)
+**File**: `apple/Configs/PluginKit.xcconfig` (modified, +1/-1)
 ```diff
-@@ -0,0 +1 @@
-+Shortcut presets now set the New Terminal Tab key when the app they come from has one.
+@@ -1,3 +1,3 @@
+ // When to raise each, and how the build stamps them: .claude/rules/plugin-system.md, ABI.
+-TABLEPRO_PLUGINKIT_VERSION = 51
++TABLEPRO_PLUGINKIT_VERSION = 52
+ TABLEPRO_PLUGINKIT_MINIMUM_VERSION = 19
 ```
 
-**File**: `linux/changelog.d/5020.added.md` (added, +1/-0)
+**File**: `apple/Packages/TableProCore/Sources/TableProSQLGrammar/SQLStatementRowLimit.swift` (modified, +215/-0)
 ```diff
-@@ -0,0 +1 @@
-+Shortcut presets now set the New Terminal Tab key when the app they come from has one.
-```
-
-**File**: `linux/crates/app/src/ui/terminal/tests.rs` (modified, +2/-1)
-```diff
-@@ -268,7 +268,8 @@ fn every_accessible_text_method_answers_through_gtk() {
-         &shown.tab,
-         sh("printf 'echo hello_world\\n\\346\\227\\245 b\\n'; sleep 30"),
-     );
--    wait_until(WAIT, || screen_text(&shown.tab).contains("hello_world")).expect("the output");
-+    // Each line can arrive in a read of its own, and the test reads both.
-+    wait_until(WAIT, || screen_text(&shown.tab).contains("\u{65e5} b")).expect("the output");
-     let view = shown.tab.view();
-     let session = view.session().expect("a session");
-     assert_eq!(session.select_all(), Ok(true));
-```
-
-**File**: `linux/crates/app/src/ui/terminal/view/bidi.rs` (modified, +38/-3)
-```diff
-@@ -38,11 +38,29 @@ pub(crate) fn logical(order: Option<&VisualOrder>, visual: u16) -> u16 {
-     order.map_or(visual, |order| order.logical_of(visual))
- }
+@@ -32,6 +32,213 @@ public enum SQLStatementRowLimit {
+         return offset
+     }
  
--// The text that can open a right-to-left run: strong right-to-left letters and marks, and the explicit right-to-left
--// embedding, override and isolates.
-+// The text that can open a right-to-left run: strong right-to-left letters and marks, Arabic numbers, which read
-+// right to left in groups even with no letter beside them, and the explicit right-to-left embedding, override and
-+// isolates.
- fn starts_rtl(character: char) -> bool {
-     pango::unichar_direction(character) == pango::Direction::Rtl
-         || matches!(character, '\u{202b}' | '\u{202e}' | '\u{2067}' | '\u{2068}')
-+        || arabic_number(character)
++    // The statement's own sort as a UTF-16 range: its last top-level ORDER BY up to the clause after it, or, with
++    // none, an empty range before its row limit or lock, or at its end. Inside the sort list a word starts the next
++    // clause only after a whole sort term, as MySQL sorts `ORDER BY offset DESC` by a column of that name.
++    public static func sortClauseRange(_ sql: String, grammar: SQLLexicalGrammar) -> NSRange {
++        let buffer = sql as NSString
++        let length = buffer.length
++        var sortStart: Int?
++        var sortEnd: Int?
++        var rowLimit: Int?
++        var termComplete = false
++        var parenDepth = 0
++        var i = 0
++        while i < length {
++            if let span = SQLNonCodeSpan.span(at: i, in: buffer, grammar: grammar) {
++                if parenDepth == 0, !span.kind.isComment { termComplete = true }
++                i = max(span.end, i + 1)
++                continue
++            }
++            let ch = buffer.character(at: i)
++            if ch == openParen {
++                parenDepth += 1
++            } else if ch == closeParen {
++                parenDepth -= 1
++                if parenDepth == 0 { termComplete = true }
++            } else if parenDepth == 0, !isSpace(ch) {
++                if SqlDollarQuote.isIdentifierStart(ch),
++                   i == 0 || !SqlDollarQuote.isIdentifierContinuation(buffer.character(at: i - 1)) {
++                    var end = i + 1
++                    while end < length, SqlDollarQuote.isIdentifierPart(buffer.character(at: end)) { end += 1 }
++                    if let sortBody = orderByEnd(in: buffer, start: i, end: end, grammar: grammar) {
++                        sortStart = i
++                        sortEnd = nil
++                        termComplete = false
++                        i = sortBody
++                        continue
++                    }
++                    // A sort or limit before a set operator is its branch's, as ClickHouse allows without parentheses.
++                    if termComplete, setOperators.contains(where: { matchesKeyword($0, in: buffer, start: i, end: end) }) {
++                        sortStart = nil
++                        sortEnd = nil
++                        rowLimit = nil
++                        termComplete = false
++                        i = end
++                        continue
++                    }
++                    let startsClause = startsRowLimitClause(in: buffer, start: i, end: end, grammar: grammar)
++                        || startsLockingClause(in: buffer, start: i, end: end, grammar: grammar)
++                    if sortStart != nil {
++                        if sortEnd == nil, startsClause || (termComplete && followsSort(in: buffer, start: i, end: end)) {
++                            sortEnd = i
++                        }
++                    } else if rowLimit == nil, startsClause {
++                        rowLimit = i
++                    }
++                    termComplete = !takesOperand(in: buffer, start: i, end: end)
++                    i = end
++                    continue
++                }
++                termComplete = SqlDollarQuote.isIdentifierPart(ch)
++            }
++            i += 1
++        }
++        if let sortStart {
++            return NSRange(location: sortStart, length: (sortEnd ?? length) - sortStart)
++        }
++        return NSRange(location: rowLimit ?? length, length: 0)
++    }
++
++    // Past `ORDER BY` or Oracle's `ORDER SIBLINGS BY`, nil for any other word.
++    private static func orderByEnd(in buffer: NSString, start: Int, end: Int, grammar: SQLLexicalGrammar) -> Int? {
++        guard matchesKeyword("ORDER", in: buffer, start: start, end: end) else { return nil }
++        var (wordStart, wordEnd) = nextWordRange(in: buffer, from: end, grammar: grammar)
++        if matchesKeyword("SIBLINGS", in: buffer, start: wordStart, end: wordEnd) {
++            (wordStart, wordEnd) = nextWordRange(in: buffer, from: wordEnd, grammar: grammar)
++        }
++        return matchesKeyword("BY", in: buffer, start: wordStart, end: wordEnd) ? wordEnd : nil
++    }
++
++    // A lock or a clause that ends a statement, told by the words after it, so a column named `lock` or `option`
++    // is never one: `FOR UPDATE`, `FOR SHARE`, `FOR NO KEY UPDATE`, `FOR KEY SHARE`, T-SQL's `FOR XML`, `FOR JSON` and
++    // `FOR BROWSE` (not `FOR SYSTEM_TIME`, which belongs to the table), MySQL's `LOCK IN SHARE MODE`, and T-SQL's
++    // `OPTION (...)` only where it ends the statement and opens with a query hint, so a CTE, a function or an alias
++    // column list named `option` is never one. MySQL's `INTO OUTFILE` can come before FROM, so it counts only after a
++    // sort.
++    private static func startsLockingClause(in buffer: NSString, start: Int, end: Int, grammar: SQLLexicalGrammar) -> Bool {
++        let (nextStart, nextEnd) = nextWordRange(in: buffer, fr
+```
+
+**File**: `apple/Packages/TableProCore/Tests/TableProPluginKitTests/PluginRowWindowDefaultsTests.swift` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++import Foundation
++import TableProPluginKit
++import Testing
++
++private final class DialectSpellingDriver: PluginDatabaseDriver, @unchecked Sendable {
++    var supportsSchemas: Bool { false }
++    var supportsTransactions: Bool { false }
++    var currentSchema: String? { nil }
++
++    func connect() async throws {}
++    func disconnect() {}
++    func execute(query: String) async throws -> PluginQueryResult {
++        PluginQueryResult(columns: [], columnTypeNames: [], rows: [], rowsAffected: 0, executionTime: 0)
++    }
++
++    func fetchTables(schema: String?) async throws -> [PluginTableInfo] { [] }
++    func fetchColumns(table: String, schema: String?) async throws -> [PluginColumnInfo] { [] }
++    func fetchIndexes(table: String, schema: String?) async throws -> [PluginIndexInfo] { [] }
++    func fetchForeignKeys(table: String, schema: String?) async throws -> [PluginForeignKeyInfo] { [] }
++    func fetchTableDDL(table: String, schema: String?) async throws -> String { "" }
++    func fetchViewDefinition(view: String, schema: String?) async throws -> String { "" }
++    func fetchTableMetadata(table: String, schema: String?) async throws -> PluginTableMetadata {
++        PluginTableMetadata(tableName: table)
++    }
++    func fetchDatabases() async throws -> [String] { [] }
++    func fetchDatabaseMetadata(_ database: String) async throws -> PluginDatabaseMetadata {
++        PluginDatabaseMetadata(name: database)
++    }
 +}
 +
-+// Unicode's bidirectional class AN.
-+fn arabic_number(character: char) -> bool {
-+    matches!(
-+        u32::from(character),
-+        0x0600..=0x0605
-+            | 0x0660..=0x0669
-+            | 0x066B..=0x066C
-+            | 0x06DD
-+            | 0x0890..=0x0891
-+            | 0x08E2
-+            | 0x10D30..=0x10D39
-+            | 0x10D40..=0x10D49
-+            | 0x10E60..=0x10E7E
-+    )
- }
- 
- // A cell's run in the text handed to Pango: its first byte, its logical column and the columns it covers.
-@@ -195,7 +213,7 @@ mod tests {
-             terminal.write(b"\x1b[?1049h");
-         }
-         terminal.write(bytes);
--        let mut view = RenderView::new(&mut terminal).expect("a render view");
-+        let mut view = RenderView::new(&terminal).expect("a render view");
-         let frame = view.fetch(&mut terminal).expect("a frame");
-         let context = gtk4::prelude::WidgetExt::pango_context(&gtk4::Label::new(None));
-         visual_order(&context, frame, 0)
-@@ -233,6 +251,23 @@ mod tests {
-         }
-     }
- 
-+    #[gtk4::test]
-+    fn two_arabic_numbers_swap_and_keep_their_digits_in_order() {
-+        let order = order_of("\u{661}\u{662} \u{663}\u{664}".as_bytes(), false).expect("a reordered row");
++private final class ReleaseSpellingDriver: PluginDatabaseDriver, @unchecked Sendable {
++    var supportsSchemas: Bool { false }
++    var supportsTransactions: Bool { false }
++    var currentSchema: String? { nil }
 +
-+        assert_eq!(drawn(&order), [3, 4, 2, 0, 1, 5, 6, 7, 8, 9, 10, 11]);
++    func connect() async throws {}
++    func disconnect() {}
++    func execute(query: String) async throws -> PluginQueryResult {
++        PluginQueryResult(columns: [], columnTypeNames: [], rows: [], rowsAffected: 0, executionTime: 0)
 +    }
 +
-+    #[test]
-+    fn arabic_numbers_are_the_unicode_an_class() {
-+        for character in ['\u{660}', '\u{669}', '\u{6dd}', '\u{10d40}', '\u{10d49}', '\u{10e60}'] {
-+            assert!(arabic_number(character), "{character:?}");
-+        }
-+        for character in ['0', '\u{6f0}', 'a', '\u{5d0}'] {
-+            assert!(!arabic_number(character), "{character:?}");
++    func fetchTables(schema: String?) async throws -> [PluginTableInfo] { [] }
++    func fetchColumns(table: String, schema: String?) async throws -> [PluginColumnInfo] { [] }
++    func fetchIndexes(table: String, schema: String?) async throws -> [PluginIndexInfo] { [] }
++    func fetchForeignKeys(table: String, schema: String?) async throws -> [PluginForeignKeyInfo] { [] }
++    func fetchTableDDL(table: String, schema: String?) async throws -> String { "" }
++    func fetchViewDefinition(view: String, schema: String?) async throws -> String { "" }
++    func fetchTableMetadata(table: String, schema: String?) async throws -> PluginTableMetadata {
++        PluginTableMetadata(tableName: table)
++    }
++    func fetchDatabases() async throws -> [String] { [] }
++    func fetchDatabaseMetadata(_ database: String) async throws -> PluginDatabaseMetadata {
++        PluginDatabaseMetadata(name: database)
++    }
++
++    func windowedStatement(_ statement: String, columns: [String], limit: Int, offset: Int) -> String? {
++        "\(statement) WINDOW \(columns.joined(separator: ",")) \(offset) \(limit)"
++    }
++
++    func schemaOperationRefusal(_ operation: PluginSchemaOperation) -> String? {
++        guard case .reorderColumns = operation else { return nil }
++        return "This release cannot change the column order."
++    }
++}
++
++struct PluginRowWindowDefaultsTests {
++    @Test("A driver built before windowed statements existed leaves the row limit to the dialect")
++    func windowedStatementDefaultsToNone() {
++        let driver: any PluginDatabaseDriver = DialectSpellingDriver()
++        #expect(driver.windowedStatement("SELECT * FROM t", columns: [], limit: 10, offset: 0) == nil)
++        #expect(driver.windowedStatement("SELECT * FROM t", columns: ["ID", "NAME"], limit: 10, offset: 20) == nil)
++    }
++
++    @Test("A driver's own spelling is what the host reaches through the protocol")
++    func windowedStatementIsARequirement() {
++        let driver: any PluginDatabaseDriver = ReleaseSpellingDriver()
++        #expect(
++            driver.windowedStatement("SELECT * FROM t", columns: ["ID", "NAME"], limit: 10, offset: 20)
++                == "SELECT * FROM t WINDOW ID,NAME 20 10"
++        )
++    }
++
++    @Test("A driver built before the reorder question existed refuses no reorder")
++    func reorderRefusalDefaultsToNone() {
++        let driver: any PluginDatabaseDriver = DialectSpellingDriver()
++        #expect(driver.schemaOperationRefusal(.reorderColumns) == nil)
++    }
++
++    @Test("A driver can refuse a reorder without refusing anything else")
++    func reorderRefusalIsTheDriversOwn() {
++        let driver: any PluginDatabaseDriver = ReleaseSpellingDriver()
++        #expect(driver.schemaOperationRefusal(.reorderColumns) == "This release cannot change the column order.")
++        #expect(driver.schemaOperationRefusal(.renameCheckConstraint(from: "a", to: "b")) == nil)
++    }
++}
+```
+
+**File**: `apple/Packages/TableProCore/Tests/TableProSQLGrammarTests/SQLStatementRowLimitTests.swift` (modified, +137/-0)
+```diff
+@@ -178,6 +178,143 @@ struct SQLStatementRowLimitTests {
+         #expect(!hasLimit("SELECT * FROM t;"))
+     }
+ 
++    // MARK: - The statement's sort
++
++    private func sortClause(_ sql: String) -> String {
++        (sql as NSString).substring(with: SQLStatementRowLimit.sortClauseRange(sql, grammar: Self.postgreSQL))
++    }
++
++    private func sortLocation(_ sql: String) -> Int {
++        SQLStatementRowLimit.sortClauseRange(sql, grammar: Self.postgreSQL).location
++    }
++
++    @Test("sortClauseRange covers a sort whose expression holds parentheses")
++    func sortWithParentheses() {
++        #expect(sortClause("SELECT * FROM t ORDER BY (SELECT NULL)") == "ORDER BY (SELECT NULL)")
++        #expect(sortClause("SELECT * FROM t ORDER BY COALESCE(a, b) DESC") == "ORDER BY COALESCE(a, b) DESC")
++        #expect(sortClause("SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 0 ROWS") == "ORDER BY (SELECT NULL) ")
++    }
++
++    @Test("sortClauseRange ends the sort at the clause after it")
++    func sortEndsAtNextClause() {
++        #expect(sortClause("SELECT id FROM t ORDER BY id LIMIT 1") == "ORDER BY id ")
++        #expect(sortClause("SELECT id FROM t ORDER BY id DESC NULLS LAST LIMIT ALL") == "ORDER BY id DESC NULLS LAST ")
++        #expect(sortClause("SELECT id FROM t ORDER BY 2 FOR UPDATE") == "ORDER BY 2 ")
++        #expect(sortClause("SELECT id FROM t ORDER BY \"id\" OFFSET :skip ROWS") == "ORDER BY \"id\" ")
++        #expect(sortClause("SELECT id FROM t ORDER BY id COLLATE \"C\" FETCH FIRST 5 ROWS ONLY") == "ORDER BY id COLLATE \"C\" ")
++    }
++
++    @Test("A sort before a set operator belongs to its branch, not the statement")
++    func branchSortIsNotTheStatements() {
++        let branch = "SELECT id FROM a ORDER BY abs(id) UNION ALL SELECT id FROM b"
++        #expect(sortLocation(branch) == (branch as NSString).length)
++        let last = "SELECT id FROM a UNION ALL SELECT id FROM b ORDER BY id LIMIT 5"
++        #expect(sortClause(last) == "ORDER BY id ")
++        let limited = "SELECT id FROM a LIMIT 1 UNION ALL SELECT id FROM b"
++        #expect(sortLocation(limited) == (limited as NSString).length)
++        let column = "SELECT minus FROM t ORDER BY minus"
++        #expect(sortClause(column) == "ORDER BY minus")
++    }
++
++    @Test("A CTE, table function or call named limit is not a row limit")
++    func limitNamedObjects() {
++        for sql in [
++            "WITH limit(id) AS (SELECT 1) SELECT id FROM limit",
++            "SELECT * FROM t WHERE n = limit(1) AND m = 2",
++            "SELECT * FROM dbo.limit(5)"
++        ] {
++            #expect(sortLocation(sql) == (sql as NSString).length, "\(sql)")
 +        }
 +    }
 +
-     #[gtk4::test]
-     fn the_alternate_screen_stays_logical() {
-         assert_eq!(order_of("\u{5d0}\u{5d1}\u{5d2}".as_bytes(), true), None);
++    @Test("sortClauseRange keeps a column named after a clause inside the sort")
++    func sortKeepsKeywordNamedColumns() {
++        #expect(sortClause("SELECT * FROM t ORDER BY offset DESC LIMIT 5") == "ORDER BY offset DESC ")
++        #expect(sortClause("SELECT * FROM t ORDER BY region, limit") == "ORDER BY region, limit")
++        #expect(sortClause("SELECT * FROM t ORDER BY t.format") == "ORDER BY t.format")
++        #expect(sortClause("SELECT * FROM t ORDER BY CASE WHEN a THEN limit ELSE offset END") ==
++            "ORDER BY CASE WHEN a THEN limit ELSE offset END")
++        #expect(sortClause("SELECT * FROM t ORDER BY amount DIV offset DESC LIMIT 5") == "ORDER BY amount DIV offset DESC ")
++        #expect(sortClause("SELECT * FROM t ORDER BY a IS DISTINCT FROM offset LIMIT 5") ==
++            "ORDER BY a IS DISTINCT FROM offset ")
++        #expect(sortClause("SELECT * FROM t ORDER BY ts AT TIME ZONE format LIMIT 5") ==
++            "ORDER BY ts AT TIME ZONE format ")
++    }
++
++    @Test("sortClauseRange covers Oracle's ORDER SIBLINGS BY")
++    func sortSiblings() {
++        #expect(sortClause("SELECT * FROM emp CONNECT BY PRIOR id = mgr ORDER SIBLINGS BY name") == "ORDER SIBLINGS BY name")
++    }
++
++    @Test("sortClauseRange skips an ORDER BY inside parentheses, a string or a comment")
++    func sortIgnoresNested() {
++        let window = "SELECT ROW_NUMBER() OVER (ORDER BY a) FROM t"
++        #expect(sortLocation(window) == (window as NSString).length)
++        let subquery = "SELECT * FROM (SELECT * FROM t ORDER BY a) s LIMIT 3"
++        #expect(sortLocation(subquery) == (subquery as NSString).range(of: "LIMIT 3").location)
++        let quoted = "SELECT 'ORDER BY a' FROM t -- ORDER BY b"
++        #expect(sortLocation(quoted) == (quoted as NSString).length)
++        #expect(sortClause("SELECT ROW_NUMBER() OVER (ORDER BY a) FROM t ORDER BY b") == "ORDER BY b")
++    }
++
++    @Test("sortClauseRange takes the last sort of a compound statement")
++    func sortCompound() {
++        #expect(sortClause("SELECT a FROM t UNION SELECT a FROM u ORDER BY a") == "ORDER BY a")
++    }
++
++    @Test("sortClauseRange puts a missing sort before the row limit, past a column named offset")
++    func sortInsertionPoint() {
++        let sql = "SELECT offset, name FROM events LIMIT 10 OFFSET 20"
++     
 ```
 
-**File**: `linux/crates/app/src/ui/terminal/view/box_table.rs` (modified, +134/-132)
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleCoreConnection.swift` (modified, +12/-3)
 ```diff
-@@ -3,137 +3,139 @@
+@@ -986,12 +986,22 @@ public final class OracleCoreConnection: @unchecked Sendable {
+         continuation.finish()
+     }
  
- use super::builtin::{BoxGlyph, Corner, Diagonal, dash, lines};
++    public func streamQuery(
++        _ query: String,
++        batching: OracleRowBatcher,
++        onElement: @escaping @Sendable (OracleStreamElement) async -> Void
++    ) async throws {
++        try await streamQuery(query, binds: [], batching: batching, onElement: onElement)
++    }
++
+     // The next row is read only once `onElement` returns, so a caller that waits in it holds the statement open.
+     public func streamQuery(
+         _ query: String,
++        binds: [OracleBindValue],
+         batching: OracleRowBatcher,
+         onElement: @escaping @Sendable (OracleStreamElement) async -> Void
+     ) async throws {
++        let statement = OracleStatement(unsafeSQL: query, binds: OracleBindValue.bindings(for: binds))
+         let role = OracleTransactionRole(of: query)
+         await queryGate.acquire()
  
-+// U+2500 to U+257F, in order.
-+const BOX_GLYPHS: [BoxGlyph; 128] = [
-+    lines(0, 1, 0, 1),                     // U+2500
-+    lines(0, 2, 0, 2),                     // U+2501
-+    lines(1, 0, 1, 0),                     // U+2502
-+    lines(2, 0, 2, 0),                     // U+2503
-+    dash(false, 3, 1),                     // U+2504
-+    dash(false, 3, 2),                     // U+2505
-+    dash(true, 3, 1),                      // U+2506
-+    dash(true, 3, 2),                      // U+2507
-+    dash(false, 4, 1),                     // U+2508
-+    dash(false, 4, 2),                     // U+2509
-+    dash(true, 4, 1),                      // U+250A
-+    dash(true, 4, 2),                      // U+250B
-+    lines(0, 1, 1, 0),                     // U+250C
-+    lines(0, 2, 1, 0),                     // U+250D
-+    lines(0, 1, 2, 0),                     // U+250E
-+    lines(0, 2, 2, 0),                     // U+250F
-+    lines(0, 0, 1, 1),                     // U+2510
-+    lines(0, 0, 1, 2),                     // U+2511
-+    lines(0, 0, 2, 1),                     // U+2512
-+    lines(0, 0, 2, 2),                     // U+2513
-+    lines(1, 1, 0, 0),                     // U+2514
-+    lines(1, 2, 0, 0),                     // U+2515
-+    lines(2, 1, 0, 0),                     // U+2516
-+    lines(2, 2, 0, 0),                     // U+2517
-+    lines(1, 0, 0, 1),                     // U+2518
-+    lines(1, 0, 0, 2),                     // U+2519
-+    lines(2, 0, 0, 1),                     // U+251A
-+    lines(2, 0, 0, 2),                     // U+251B
-+    lines(1, 1, 1, 0),                     // U+251C
-+    lines(1, 2, 1, 0),                     // U+251D
-+    lines(2, 1, 1, 0),                     // U+251E
-+    lines(1, 1, 2, 0),                     // U+251F
-+    lines(2, 1, 2, 0),                     // U+2520
-+    lines(2, 2, 1, 0),                     // U+2521
-+    lines(1, 2, 2, 0),                     // U+2522
-+    lines(2, 2, 2, 0),                     // U+2523
-+    lines(1, 0, 1, 1),                     // U+2524
-+    lines(1, 0, 1, 2),                     // U+2525
-+    lines(2, 0, 1, 1),                     // U+2526
-+    lines(1, 0, 2, 1),                     // U+2527
-+    lines(2, 0, 2, 1),                     // U+2528
-+    lines(2, 0, 1, 2),                     // U+2529
-+    lines(1, 0, 2, 2),                     // U+252A
-+    lines(2, 0, 2, 2),                     // U+252B
-+    lines(0, 1, 1, 1),                     // U+252C
-+    lines(0, 1, 1, 2),                     // U+252D
-+    lines(0, 2, 1, 1),                     // U+252E
-+    lines(0, 2, 1, 2),                     // U+252F
-+    lines(0, 1, 2, 1),                     // U+2530
-+    lines(0, 1, 2, 2),                     // U+2531
-+    lines(0, 2, 2, 1),                     // U+2532
-+    lines(0, 2, 2, 2),                     // U+2533
-+    lines(1, 1, 0, 1),                     // U+2534
-+    lines(1, 1, 0, 2),                     // U+2535
-+    lines(1, 2, 0, 1),                     // U+2536
-+    lines(1, 2, 0, 2),                     // U+2537
-+    lines(2, 1, 0, 1),                     // U+2538
-+    lines(2, 1, 0, 2),                     // U+2539
-+    lines(2, 2, 0, 1),                     // U+253A
-+    lines(2, 2, 0, 2),                     // U+253B
-+    lines(1, 1, 1, 1),                     // U+253C
-+    lines(1, 1, 1, 2),                     // U+253D
-+    lines(1, 2, 1, 1),                     // U+253E
-+    lines(1, 2, 1, 2),                     // U+253F
-+    lines(2, 1, 1, 1),                     // U+2540
-+    lines(1, 1, 2, 1),                     // U+2541
-+    lines(2, 1, 2, 1),                     // U+2542
-+    lines(2, 1, 1, 2),                     // U+2543
-+    lines(2, 2, 1, 1),                     // U+2544
-+    lines(1, 1, 2, 2),                     // U+2545
-+    lines(1, 2, 2, 1),                     // U+2546
-+    lines(2, 2, 1, 2),                     // U+2547
-+    lines(1, 2, 2, 2),                     // U+2548
-+    lines(2, 1, 2, 2),                     // U+2549
-+    lines(2, 2, 2, 1),                     // U+254A
-+    lines(2, 2, 2, 2),                     // U+254B
-+    dash(false, 2, 1),                     // U+254C
-+    dash(false, 2, 2),                     // U+254D
-+    dash(true, 2, 1),                      // U+254E
-+    dash(true, 2, 2),                      // U+254F
-+    lines(0, 3, 0, 3),                     // U+2550
-+    lines(3, 0, 3, 0),                     // U+2551
-+    lines(0, 3, 1, 0),                     // U+2552
-+    lines(0, 1, 3, 0),                     // U+2553
-+    lines(0, 3, 3, 0),                     // U+2554
-+    lines(0, 0, 1, 3),                     // U+2555
-+    lines(0, 0, 3, 1),                     // U+2556
-+    lines(0, 0, 3, 3),                     // U+2557
-+    lines(1, 3, 0, 0),                     // U+2558
-+    lines(3, 1, 0, 0),            
+@@ -1003,7 +1013,7 @@ public final class OracleCoreConnection: @unchecked Sendable {
+                 let zones = await sessionZones(on: connection)
+                 let regions = await timeZoneRegions(on: connection)
+                 try await streamRows(
+-                    query,
++                    statement,
+                     options: OracleRowLimits.fetching(admitted.options, rowBudget: batching.expectedRows),
+                     zones: zones,
+                     regions: regions,
+@@ -1025,15 +1035,14 @@ public final class OracleCoreConnection: @unchecked Sendable {
+     }
+ 
+     private func streamRows(
+-        _ query: String,
++        _ statement: OracleStatement,
+         options: StatementOptions,
+         zones: OracleSessionTimeZones,
+         regions: OracleTimeZoneRegions,
+         batching: OracleRowBatcher,
+         on connection: OracleNIO.OracleConnection,
+         onElement: @escaping @Sendable (OracleStreamElement) async -> Void
+     ) async throws {
+-        let statement = OracleStatement(unsafeSQL: query)
+         let stream = try await connection.execute(statement, options: options, logger: nioLogger)
+ 
+         let columns = stream.columns.map(OracleResultColumn.init)
 ```
 
-**File**: `linux/crates/app/src/ui/terminal/view/builtin.rs` (modified, +89/-21)
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleRowLimit.swift` (added, +100/-0)
 ```diff
-@@ -64,24 +64,11 @@ struct Pen<'a> {
-     snapshot: &'a gtk::Snapshot,
-     color: gdk::RGBA,
-     scale: f64,
-+    // A stroke reaches half its width past its path, so it is clipped to its cell, which the next cell's text owns.
-+    cell: graphene::Rect,
- }
- 
- impl Pen<'_> {
--    // To whole device pixels, so two cells' shapes meet on the same pixel.
--    fn snap(&self, value: f64) -> f64 {
--        (value * self.scale).round() / self.scale
--    }
--
--    fn fill(&self, left: f64, top: f64, right: f64, bottom: f64) {
--        let (left, top, right, bottom) = (self.snap(left), self.snap(top), self.snap(right), self.snap(bottom));
--        if right > left && bottom > top {
--            self.snapshot.append_color(
--                &self.color,
--                &graphene::Rect::new(left as f32, top as f32, (right - left) as f32, (bottom - top) as f32),
--            );
--        }
--    }
--
-     // A rectangle already in device pixels.
-     fn fill_px(&self, left: f64, top: f64, right: f64, bottom: f64) {
-         if right > left && bottom > top {
-@@ -99,8 +86,10 @@ impl Pen<'_> {
-     }
- 
-     fn stroke(&self, path: &gsk::PathBuilder, width: f64) {
-+        self.snapshot.push_clip(&self.cell);
-         self.snapshot
-             .append_stroke(&path.to_path(), &gsk::Stroke::new(width as f32), &self.color);
-+        self.snapshot.pop();
-     }
- 
-     fn fill_path(&self, path: &gsk::PathBuilder) {
-@@ -114,6 +103,7 @@ pub(super) fn draw(snapshot: &gtk::Snapshot, scalar: u32, cell: Cell, color: gdk
-         snapshot,
-         color,
-         scale: metrics.scale,
-+        cell: graphene::Rect::new(cell.left as f32, 0.0, cell.width as f32, cell.height as f32),
-     };
-     match box_glyph(scalar) {
-         Some(glyph) => draw_box(&pen, glyph, cell, metrics),
-@@ -165,7 +155,11 @@ fn draw_box(pen: &Pen<'_>, glyph: BoxGlyph, cell: Cell, metrics: CellMetrics) {
-         }
-         BoxGlyph::Arc(corner) => {
-             let right_edge = cell.left + cell.width;
--            let radius = cell.width.min(cell.height) / 2.0;
-+            // The stroke's middle sits on a pixel, a little off the cell's, and the curve keeps inside the cell.
-+            let radius = (center_x - cell.left)
-+                .min(right_edge - center_x)
-+                .min(center_y)
-+                .min(cell.height - center_y);
-             let (from_y, to_x) = match corner {
-                 Corner::DownRight => (cell.height, right_edge),
-                 Corner::DownLeft => (cell.height, cell.left),
-@@ -325,9 +319,23 @@ fn quadrants(scalar: u32) -> [bool; 4] {
- 
- fn draw_block(pen: &Pen<'_>, scalar: u32, cell: Cell, metrics: CellMetrics) {
-     let (left, width, height) = (cell.left, cell.width, cell.height);
--    // Fractions of the cell, left to right and top to bottom.
--    let fill =
--        |x0: f64, y0: f64, x1: f64, y1: f64| pen.fill(left + x0 * width, y0 * height, left + x1 * width, y1 * height);
-+    let px = |logical: f64| (logical * pen.scale).round();
-+    let (x0, cell_width, cell_height) = (px(left), px(width), px(height));
-+    // Fractions of the cell, left to right and top to bottom, in device pixels. A block too thin for one keeps a pixel
-+    // on the side of the cell it belongs to, so it never draws nothing.
-+    let fill = |from_x: f64, from_y: f64, to_x: f64, to_y: f64| {
-+        let keep = |from: f64, to: f64, length: f64| {
-+            let (start, end) = ((from * length).round(), (to * length).round());
-+            match (end > start, to >= 1.0) {
-+                (true, _) => (start, end),
-+                (false, true) => (end - 1.0, end),
-+                (false, false) => (start, start + 1.0),
+@@ -0,0 +1,100 @@
++import Foundation
++
++// An unknown release gets the 11g forms: ROWNUM runs on every release, the row limiting clause only from 12.1.
++// The helper aliases are quoted lowercase, so only a quoted lowercase column can collide with one, and stay under
++// the 30 bytes 11.2 allows (ORA-00972).
++public enum OracleRowLimit {
++    public static func leadingRows(of statement: String, limit: Int, release: OracleServerRelease?) -> String {
++        let statement = closed(statement)
++        if release?.hasRowLimitingClause == true {
++            return "\(statement) FETCH FIRST \(limit) ROWS ONLY"
++        }
++        return "SELECT * FROM (\(statement)) WHERE ROWNUM <= \(limit)"
++    }
++
++    // `columns` are the ones `statement` returns. Nil on 11g for a later page with no columns: the row number has to
++    // be projected away, and `*` would show it.
++    public static func page(
++        of statement: String,
++        columns: [String],
++        limit: Int,
++        offset: Int,
++        release: OracleServerRelease?
++    ) -> String? {
++        guard offset > 0 else { return leadingRows(of: statement, limit: limit, release: release) }
++        let statement = closed(statement)
++        if release?.hasRowLimitingClause == true {
++            return "\(statement) OFFSET \(offset) ROWS FETCH NEXT \(limit) ROWS ONLY"
++        }
++        guard !columns.isEmpty else { return nil }
++
++        let rowNumber = quote(rowNumberAlias(avoiding: columns))
++        let projection = columns.map(quote).joined(separator: ", ")
++        let end = pageEnd(limit: limit, offset: offset)
++        let numbered = "SELECT \"tablepro_page\".*, ROWNUM \(rowNumber) FROM (\(statement)) \"tablepro_page\" WHERE ROWNUM <= \(end)"
++        // Without the outer ORDER BY nothing promises the page keeps the inner order.
++        return "SELECT \(projection) FROM (\(numbered)) WHERE \(rowNumber) > \(offset) ORDER BY \(rowNumber)"
++    }
++
++    public static func tablePage(
++        from source: String,
++        where condition: String?,
++        orderBy: String?,
++        columns: [String],
++        limit: Int,
++        offset: Int,
++        release: OracleServerRelease?
++    ) -> String {
++        let filter = condition.flatMap { $0.isEmpty ? nil : " WHERE \(closed($0))" } ?? ""
++        let sort = orderBy.flatMap { $0.isEmpty ? nil : " \($0)" } ?? ""
++        // `*` wherever it can, so a first page shows the table as it is now: a list the host read earlier can name a
++        // column another session dropped. A later 11g page names the columns, to leave out its row number, each once
++        // inside, since an inline view refuses a repeated name (ORA-00918).
++        let namesColumns = offset > 0 && release?.hasRowLimitingClause != true && !columns.isEmpty
++        let projection = namesColumns ? namedOnce(columns).map(quote).joined(separator: ", ") : "*"
++        let statement = "SELECT \(projection) FROM \(source)\(filter)\(sort)"
++        if let page = page(of: statement, columns: columns, limit: limit, offset: offset, release: release) {
++            return page
++        }
++
++        // A tab restored on a later page whose schema read failed has no columns. A page of the source's own ROWIDs
++        // needs none; a view with DISTINCT or GROUP BY has no ROWID and answers ORA-01446.
++        let end = pageEnd(limit: limit, offset: offset)
++        let rowIDs = "SELECT ROWID \"tablepro_rid\" FROM \(source)\(filter)\(sort)"
++        let numbered = "SELECT \"tablepro_rid\", ROWNUM \"tablepro_rn\" FROM (\(rowIDs)) WHERE ROWNUM <= \(end)"
++        let join = "\"tablepro_t\".ROWID = \"tablepro_p\".\"tablepro_rid\" AND \"tablepro_p\".\"tablepro_rn\" > \(offset)"
++        return "SELECT \"tablepro_t\".* FROM \(source) \"tablepro_t\", (\(numbered)) \"tablepro_p\" WHERE \(join) "
++            + "ORDER BY \"tablepro_p\".\"tablepro_rn\""
++    }
++
++    // A `--` comment runs to the line break, so a statement or filter that may hold one ends on a line break before
++    // anything is put after it. A line break is blank wherever it falls.
++    private static func closed(_ sql: String) -> String {
++        sql.contains("--") ? sql + "\n" : sql
++    }
++
++    // By code points, as the server tells names apart.
++    private static func namedOnce(_ columns: [String]) -> [String] {
++        var seen = Set<[Unicode.Scalar]>()
++        return columns.filter { seen.insert(Array($0.unicodeScalars)).inserted }
++    }
++
++    private static func pageEnd(limit: Int, offset: Int) -> Int {
++        let (end, overflow) = offset.addingReportingOverflow(limit)
++        return overflow ? Int.max : end
++    }
++
++    private static func rowNumberAlias(avoiding columns: [String]) -> String {
++        var alias = "tablepro_rn"
++        var suffix = 1
++        while columns.contains(alias) {
++            suffix += 1
++            alias = "tablepro_rn\(suffix)"
++        }
++        return alias
++    }
++
++    private static func quote(_ name: String) -> String {
++   
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleScalarType.swift` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++import Foundation
++
++// The types Oracle compares with `=` and sorts. Measured on 23ai, everything else fails or matches nothing: a LOB or
++// VECTOR raises ORA-22848, a LONG ORA-00997, XMLTYPE and object types ORA-00932, and a JSON column compared with its
++// own text matches no row at all.
++public enum OracleScalarType {
++    public static func contains(_ typeName: String) -> Bool {
++        names.contains(baseName(typeName))
++    }
++
++    // Uppercased, every parenthesized modifier removed and spaces collapsed, so `TIMESTAMP(6) WITH TIME ZONE`,
++    // `timestamp with time zone` and `TIMESTAMP WITH TIME ZONE` agree.
++    public static func baseName(_ typeName: String) -> String {
++        var result = ""
++        var depth = 0
++        for character in typeName.uppercased() {
++            switch character {
++            case "(":
++                depth += 1
++            case ")":
++                depth = max(depth - 1, 0)
++            default:
++                guard depth == 0 else { continue }
++                result.append(character)
 +            }
++        }
++        return result.split(whereSeparator: \.isWhitespace).joined(separator: " ")
++    }
++
++    private static let names: Set<String> = [
++        "VARCHAR2", "VARCHAR", "NVARCHAR2", "CHAR", "NCHAR",
++        "NUMBER", "FLOAT", "INTEGER", "INT", "SMALLINT", "DECIMAL", "DEC", "NUMERIC", "REAL", "DOUBLE PRECISION",
++        "BINARY_FLOAT", "BINARY_DOUBLE", "BINARY_INTEGER", "PLS_INTEGER",
++        "DATE", "TIMESTAMP", "TIMESTAMP WITH TIME ZONE", "TIMESTAMP WITH LOCAL TIME ZONE",
++        "INTERVAL DAY TO SECOND", "INTERVAL YEAR TO MONTH",
++        "RAW", "ROWID", "UROWID", "BOOLEAN"
++    ]
++}
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleServerRelease.swift` (modified, +5/-0)
+```diff
+@@ -18,6 +18,11 @@ public struct OracleServerRelease: Sendable, Equatable {
+         major >= 12
+     }
+ 
++    // 12.1 brought the row limiting clause, `OFFSET n ROWS` and `FETCH FIRST n ROWS ONLY`. 11g answers ORA-00933.
++    public var hasRowLimitingClause: Bool {
++        major >= 12
++    }
++
+     // 23ai brought `DEFAULT ON NULL FOR INSERT AND UPDATE` and the `DEFAULT_ON_NULL_UPD` column that reports it.
+     public var hasDefaultOnNullForUpdate: Bool {
+         major >= 23
+```
+
+---
+
+### Incident Patch 3: `0668711d` (2026-12-17)
+**Commit Message**: fix(windows): wire the ER diagram tab, fix header draw, terminal focus and add query splitter (#5081)
+
+**File**: `windows/src/TablePro.App/MainWindow.xaml` (modified, +3/-0)
+```diff
+@@ -180,6 +180,9 @@
+                 <MenuFlyoutItem x:Uid="MenuProcesses" x:Name="MenuProcesses" AutomationProperties.AutomationId="MenuProcesses" Click="OnProcesses" IsEnabled="False">
+                     <MenuFlyoutItem.Icon><SymbolIcon Symbol="List" /></MenuFlyoutItem.Icon>
+                 </MenuFlyoutItem>
++                <MenuFlyoutItem x:Uid="MenuERDiagram" x:Name="MenuERDiagram" AutomationProperties.AutomationId="MenuERDiagram" Click="OnERDiagram" IsEnabled="False">
++                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE9D9;" /></MenuFlyoutItem.Icon>
++                </MenuFlyoutItem>
+                 <MenuFlyoutItem x:Uid="MenuServerSettings" x:Name="MenuServerSettings" AutomationProperties.AutomationId="MenuServerSettings" Click="OnServerSettings" IsEnabled="False">
+                     <MenuFlyoutItem.Icon><SymbolIcon Symbol="List" /></MenuFlyoutItem.Icon>
+                 </MenuFlyoutItem>
+```
+
+**File**: `windows/src/TablePro.App/MainWindow.xaml.cs` (modified, +3/-0)
+```diff
+@@ -2283,6 +2283,7 @@ private void UpdateCommands()
+         MenuExportDatabase.IsEnabled = workspace?.CanExportDatabase ?? false;
+         MenuImportSqlFile.IsEnabled = workspace?.CanImportSqlFile ?? false;
+         MenuProcesses.IsEnabled = workspace?.CanShowProcesses ?? false;
++        MenuERDiagram.IsEnabled = workspace is not null;
+         MenuServerSettings.IsEnabled = workspace?.CanShowServerSettings ?? false;
+         foreach (var item in new[] { MenuCut, MenuFind, MenuReplace })
+         {
+@@ -2729,6 +2730,8 @@ private async void OnImportSqlFile(object sender, RoutedEventArgs e)
+ 
+     private void OnProcesses(object sender, RoutedEventArgs e) => Workspace?.OpenProcesses();
+ 
++    private void OnERDiagram(object sender, RoutedEventArgs e) => Workspace?.OpenDiagram(null);
++
+     private async void OnServerSettings(object sender, RoutedEventArgs e)
+     {
+         if (Workspace is { } workspace)
+```
+
+**File**: `windows/src/TablePro.App/Strings/en-US/Resources.resw` (modified, +6/-0)
+```diff
+@@ -10944,6 +10944,12 @@ New fingerprint: {2}</value>
+   <data name="MenuProcesses.Text" xml:space="preserve">
+     <value>Server processes</value>
+   </data>
++  <data name="MenuERDiagram.Text" xml:space="preserve">
++    <value>ER diagram</value>
++  </data>
++  <data name="ObjectMenuERDiagram" xml:space="preserve">
++    <value>ER diagram</value>
++  </data>
+   <data name="ObjectMenuExportDatabase" xml:space="preserve">
+     <value>Export database...</value>
+   </data>
+```
+
+**File**: `windows/src/TablePro.App/Views/QueryTabView.xaml` (modified, +11/-2)
+```diff
+@@ -4,7 +4,8 @@
+     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+     xmlns:editor="using:TablePro.Editor"
+-    xmlns:local="using:TablePro.App.Views">
++    xmlns:local="using:TablePro.App.Views"
++    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
+ 
+     <Grid>
+         <!-- Vim's mode badge, colored by mode as the macOS editor bar colors it. -->
+@@ -43,6 +44,7 @@
+             <RowDefinition Height="Auto" />
+             <RowDefinition Height="*" MinHeight="96" />
+             <RowDefinition Height="Auto" />
++            <RowDefinition Height="Auto" />
+             <RowDefinition Height="*" MinHeight="96" />
+         </Grid.RowDefinitions>
+ 
+@@ -157,6 +159,13 @@
+             </InfoBar>
+         </StackPanel>
+ 
+-        <local:ResultsPane x:Name="Results" Grid.Row="3" />
++        <toolkit:GridSplitter
++            Grid.Row="3"
++            Height="8"
++            HorizontalAlignment="Stretch"
++            ResizeBehavior="BasedOnAlignment"
++            ResizeDirection="Rows" />
++
++        <local:ResultsPane x:Name="Results" Grid.Row="4" />
+     </Grid>
+ </UserControl>
+```
+
+**File**: `windows/src/TablePro.App/Views/TerminalTabView.cs` (modified, +1/-3)
+```diff
+@@ -360,7 +360,6 @@ is not { } launch
+             _life.Reopening();
+             WithdrawNotice();
+             ShowState();
+-            var focused = OwnsFocus();
+             _terminal.DetachSession();
+             _session?.Dispose();
+             _session = null;
+@@ -391,8 +390,7 @@ is not { } launch
+             _terminal.Attach(session);
+             _find.Restart();
+             ShowState();
+-            // Only where the keyboard was the tab's when the open began, so a slow start never takes it from elsewhere.
+-            if (focused && OwnsFocus())
++            if (OwnsFocus())
+             {
+                 _terminal.FocusTerminal();
+             }
+```
+
+**File**: `windows/src/TablePro.App/Views/WorkspaceView.Diagram.cs` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++using Microsoft.UI.Xaml.Controls;
++
++namespace TablePro.App.Views;
++
++public sealed partial class WorkspaceView
++{
++    private const string DiagramGlyph = "\uE9D9";
++
++    public void OpenDiagram(string? schema)
++    {
++        if (_share is not { } share)
++        {
++            return;
++        }
++
++        foreach (var item in Tabs.TabItems.OfType<TabViewItem>())
++        {
++            if (item.Content is DiagramTabView view && view.Shows(schema))
++            {
++                Tabs.SelectedItem = item;
++                return;
++            }
++        }
++
++        var diagram = new DiagramTabView(share, schema, null);
++        var tabItem = new TabViewItem
++        {
++            Header = diagram.Title,
++            IconSource = new FontIconSource { Glyph = DiagramGlyph },
++            Content = diagram,
 +        };
-+        let (x_start, x_end) = keep(from_x, to_x, cell_width);
-+        let (y_start, y_end) = keep(from_y, to_y, cell_height);
-+        pen.fill_px(x0 + x_start, y_start, x0 + x_end, y_end);
-+    };
-     let eighths = |count: u32| f64::from(count) / 8.0;
-     match scalar {
-         0x2580 => fill(0.0, 0.0, 1.0, 0.5),
-@@ -341,8 +349,9 @@ fn draw_block(pen: &Pen<'_>, scalar: u32, cell: Cell, metrics: CellMetrics) {
-                 snapshot: pen.snapshot,
-                 color: shade,
-                 scale: pen.scale,
-+                cell: pen.cell,
-             };
--            shaded.fill(left, 0.0, left + width, height);
-+            shaded.fill_px(x0, 0.0, x0 + cell_width, cell_height);
-         }
-         0x2594 => fill(0.0, 0.0, 1.0, eighths(1)),
-         0x2595 => fill(1.0 - eighths(1), 0.0, 1.0, 1.0),
-@@ -376,7 +385,7 @@ fn draw_block(pen: &Pen<'_>, scalar: u32, cell: Cell, metrics: CellMetrics) {
-                 path.close();
-                 pen.fill_path(&path);
-             } else {
--                pen.stroke(&path, pen.snap(metrics.line).max(1.0 / pen.scale));
-+                pen.stroke(&path, px(metrics.line).max(1.0) / pen.scale);
++        Take(tabItem);
++        diagram.Load();
++    }
++}
+```
+
+**File**: `windows/src/TablePro.App/Views/WorkspaceView.xaml.cs` (modified, +1/-0)
+```diff
+@@ -2793,6 +2793,7 @@ private void ShowSchemaMenu(FrameworkElement row, string schema, ContextRequeste
              }
          }
-         _ => {}
-@@ -509,6 +518,65 @@ mod tests {
-         );
-     }
  
-+    #[gtk4::test]
-+    fn an_eighth_block_keeps_a
++        menu.Items.Add(ObjectMenuItem("ObjectMenuERDiagram", Symbol.PreviewLink, () => OpenDiagram(schema)));
+         AddTransferItems(menu, schema, schemaRow: copyName);
+         if (copyName)
+         {
 ```
 
-**File**: `linux/crates/app/src/ui/terminal/view/imp.rs` (modified, +28/-25)
+**File**: `windows/src/TablePro.DataGrid/DataGridView.cs` (modified, +4/-0)
 ```diff
-@@ -711,28 +711,25 @@ impl TerminalView {
-         self.schedule_refresh();
-     }
- 
--    // Built from the grid itself, so the mouse encoder counts the view's columns and rows: the view's own size
--    // rounded to device pixels at a fractional scale can hold one cell fewer.
-     pub(super) fn surface(&self) -> SurfaceSize {
-+        let view = self.obj();
-         let scale = self.scale();
-         let (cell_width_px, cell_height_px) = self.metrics.get().device_px(scale);
--        let (cols, rows) = self.grid.get();
--        let padding = (PADDING * scale).round().max(0.0) as u32;
-+        let px = |logical: i32| (f64::from(logical) * scale).round().max(0.0) as u32;
-         SurfaceSize {
--            width_px: padding * 2 + cell_width_px.saturating_mul(u32::from(cols)),
--            height_px: padding * 2 + cell_height_px.saturating_mul(u32::from(rows)),
-+            width_px: px(view.width()),
-+            height_px: px(view.height()),
-             cell_width_px,
-             cell_height_px,
--            padding_top_px: padding,
--            padding_bottom_px: padding,
--            padding_left_px: padding,
--            padding_right_px: padding,
-+            padding_top_px: px(PADDING as i32),
-+            padding_bottom_px: px(PADDING as i32),
-+            padding_left_px: px(PADDING as i32),
-+            padding_right_px: px(PADDING as i32),
-         }
-     }
- 
--    // In the encoder's device pixels: from the padding `surface` gives it, at the distance the point is from the
--    // grid as drawn, so it finds the cell the view shows. The program reads logical columns, so a point over a
--    // reordered row moves to its logical cell.
-+    // The program reads logical columns, so a point over a cell of a reordered row moves to that cell's logical
-+    // place; any other point, one past the grid's edge included, is reported as it is.
-     pub(super) fn mouse_event(
-         &self,
-         action: MouseAction,
-@@ -742,25 +739,37 @@ impl TerminalView {
-         state: gdk::ModifierType,
-     ) -> MouseEvent {
-         let scale = self.scale();
--        let padding = (PADDING * scale).round();
--        let px = |logical: f64| (padding + (logical - PADDING) * scale).max(0.0) as f32;
-         MouseEvent {
-             action,
-             button,
-             mods: super::keys::mods_of(state, self.right.get()),
--            x_px: px(self.logical_x(x, y)),
--            y_px: px(y),
-+            x_px: (self.logical_x(x, y) * scale) as f32,
-+            y_px: (y * scale) as f32,
-         }
-     }
- 
-+    fn on_grid(&self, x: f64, y: f64) -> bool {
-+        let metrics = self.metrics.get();
-+        let (cols, rows) = self.grid.get();
-+        x >= PADDING
-+            && y >= PADDING
-+            && x < PADDING + metrics.width * f64::from(cols)
-+            && y < PADDING + metrics.height * f64::from(rows)
-+    }
-+
-     fn logical_x(&self, x: f64, y: f64) -> f64 {
-+        if !self.on_grid(x, y) {
-+            return x;
+@@ -777,6 +777,10 @@ private unsafe CellPainter CreatePainter()
+             FontWarmup.Start(s_device.DWrite, painter.FamilyName, BaseFontSize, PreferSoftwareRendering),
+             painter.WarmAsync((float)(DefaultColumnWidth - (CellPainter.Padding * 2)), (float)_rowHeight));
+         Brushes.Apply(painter.Colors);
++        foreach (var header in HeaderCells())
++        {
++            header.ApplyBrushes();
 +        }
-         let drawn = self.drawn_cell_at(x, y);
-         let scene = self.scene.borrow();
-         let Some(order) = scene.order(drawn.y) else {
-             return x;
-         };
-         let width = self.metrics.get().width;
--        let within = (x - PADDING - f64::from(drawn.x) * width).clamp(0.0, width);
-+        // Short of the cell's far edge, which is the next logical cell's near one.
-+        let inside = (width - 1.0 / self.scale()).max(0.0);
-+        let within = (x - PADDING - f64::from(drawn.x) * width).clamp(0.0, inside);
-         PADDING + f64::from(order.logical_of(drawn.x)) * width + within
+         return painter;
      }
  
-@@ -826,13 +835,7 @@ impl TerminalView {
-     }
- 
-     fn link_id_at(&self, x: f64, y: f64) -> u32 {
--        let metrics = self.metrics.get();
--        let (cols, rows) = self.grid.get();
--        let inside = x >= PADDING
--            && y >= PADDING
--            && x < PADDING + metrics.width * f64::from(cols)
--            && y < PADDING + metrics.height * f64::from(rows);
--        if !inside {
-+        if !self.on_grid(x, y) {
-             return 0;
-         }
-         let cell = self.cell_at(x, y);
-```
-
-**File**: `linux/crates/app/src/ui/terminal/view/input.rs` (modified, +17/-4)
-```diff
-@@ -65,7 +65,7 @@ pub(super) fn install(view: &TerminalView) {
-     let weak = view.downgrade();
-     keys.connect_modifiers(move |_, state| {
-         if let Some(view) = weak.upgrade() {
--            view.imp().control.set(state.contains(gdk::ModifierType::CONTROL_MASK));
-+            view.imp().control.set(link_modifiers(state));
-             view.imp().track_pointer();
-         }
-         glib::Propagation::Proceed
-@@ -356,10 +356,14 @@ pub(super) fn shown_address(uri: &str) -> String {
-     shown
- }
- 
-+// Ctrl alone, which the hand pointer shows and a click acts on.
-+fn link_modifiers(state: gdk::ModifierType) -> bool {
-+    state & SHORTCUT_MODS == gdk::ModifierType::CONTROL_MASK
-+}
-+
- // Ctrl and a primary click open the link under it, whatever the program does with the mouse.
- fn opens_link(view: &TerminalView, number: u32, state: gdk::ModifierType, x: f64, y: f64) -> Option<String> {
--    let held = state & SHORTCUT_MODS;
--    (number == 1 && held == gdk::ModifierType::CONTROL_MASK)
-+    (number == 1 && link_modifiers(state))
-         .then(|| view.imp().link_at(x, y))
-         .flatten()
- }
-@@ -472,12 +476,21 @@ fn install_motion(view: &TerminalView) {
-         };
-         view.imp().pointer.set(Some((x, y)));
-         let state = controller.current_event_state();
--        view.imp().control.set(state.contains(gdk::ModifierType::CONTROL_MASK));
-+        view.imp().control.set(link_modifiers(state));
-         view.imp().track_pointer();
-         if program_takes_mouse(&view, state) {
-             send_mouse(&view, MouseAction::Motion, view.imp().held.get(), x, y, state);
-         }
-     });
-+    // A view shown under a still pointer, as after a tab switch from the keyboard, gets an enter and no motion.
-+    let weak = view.downgrade();
-+    motion.connect_enter(move |controller, x, y| {
-+        if let Some(view) = weak.upgrade() {
-+            view.imp().pointer.set(Some((x, y)));
-+            view.imp().control.set(link_modifiers(controller.current_event_state()));
-+            view.imp().track_pointer();
-+        }
-+    });
-     let weak = view.downgrade();
-     motion.connect_leave(move |_| {
-         if let Some(view) = weak.upgrade() {
-```
-
----
-
-### Incident Patch 3: `b8ac0b25` (2026-12-14)
-**Commit Message**: feat(linux): open terminal links, draw right-to-left rows and box glyphs, and open a row's client from the tree (#5019)
-
-**File**: `apple/TablePro/Views/Terminal/TerminalBoxTable.swift` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
--// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/font/sprite/draw/box.zig. Do
--// not edit.
-+// Generated by scripts/ghostty-vt/generate-tables.py from libghostty-vt's src/font/sprite/draw/box.zig. Do not
-+// edit.
- 
- let terminalBoxGlyphs: [UInt32: TerminalBoxGlyph] = [
-     0x2500: .lines(up: 0, right: 1, down: 0, left: 1),
-```
-
-**File**: `apple/TablePro/Views/Terminal/TerminalKeyMap.swift` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
--// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/input/keycodes.zig (mac
--// column) and key/event.h. Do not edit.
-+// Generated by scripts/ghostty-vt/generate-tables.py from libghostty-vt's src/input/keycodes.zig (mac column)
-+// and key/event.h. Do not edit.
- 
- // A Mac virtual key code to its GhosttyKey value, the W3C UI Events `code` TerminalKeyEvent.key takes.
- let terminalKeyCodes: [UInt16: UInt32] = [
-```
-
-**File**: `apple/scripts/terminal/generate-tables.py` (removed, +0/-107)
-```diff
-@@ -1,107 +0,0 @@
--#!/usr/bin/env python3
--"""Writes the terminal view's key map and box-drawing table from libghostty-vt's source.
--
--Usage: generate-tables.py <libghostty-vt source folder> <key/event.h>
--
--The source folder is the libghostty-vt tarball core/crates/ghostty-vt-sys/ghostty-vt.lock pins, unpacked; event.h is in
--the prefix scripts/ghostty-vt/build-prefix.sh builds, under include/ghostty/vt/key. Run it after the lock moves to
--another release and commit what it writes.
--"""
--
--from __future__ import annotations
--
--import re
--import sys
--from pathlib import Path
--
--VIEWS = Path(__file__).resolve().parents[2] / "TablePro" / "Views" / "Terminal"
--WEIGHTS = {"light": 1, "heavy": 2, "double": 3}
--
--
--def key_map(source: Path, header: Path) -> str:
--    zig = (source / "src/input/keycodes.zig").read_text(encoding="utf-8")
--    values = dict(re.findall(r"^\s+(GHOSTTY_KEY_[A-Z0-9_]+) = (\d+),", header.read_text(encoding="utf-8"), re.M))
--    names = dict(re.findall(r'\.\{\s*"([A-Za-z0-9]+)",\s*\.([a-z0-9_]+)\s*\}', zig))
--    rows = re.findall(
--        r'\.\{\s*0x[0-9a-fA-F]+,\s*0x[0-9a-fA-F]+,\s*0x[0-9a-fA-F]+,\s*0x[0-9a-fA-F]+,\s*0x([0-9a-fA-F]+),\s*"([A-Za-z0-9]*)"\s*\}',
--        zig,
--    )
--    entries, missing = [], []
--    for mac, code in rows:
--        keycode = int(mac, 16)
--        if keycode == 0xFFFF or not code:
--            continue
--        name = names.get(code)
--        if not name:
--            missing.append(code)
--            continue
--        name = name[4:] if name.startswith("key_") and len(name) == 5 else name
--        constant = "GHOSTTY_KEY_" + name.upper()
--        if constant not in values:
--            missing.append(f"{code} ({constant})")
--            continue
--        entries.append((keycode, int(values[constant]), code))
--    sys.stderr.write(f"key map: {len(entries)} entries; no C value for {', '.join(missing) or 'none'}\n")
--    lines = [
--        "// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/input/keycodes.zig (mac",
--        "// column) and key/event.h. Do not edit.",
--        "",
--        "// A Mac virtual key code to its GhosttyKey value, the W3C UI Events `code` TerminalKeyEvent.key takes.",
--        "let terminalKeyCodes: [UInt16: UInt32] = [",
--    ]
--    lines += [f"    0x{keycode:02X}: {value}, // {code}" for keycode, value, code in sorted(entries)]
--    lines.append("]")
--    return "\n".join(lines) + "\n"
--
--
--def box_table(source: Path) -> str:
--    zig = (source / "src/font/sprite/draw/box.zig").read_text(encoding="utf-8")
--    pattern = (
--        r"0x(25[0-7][0-9a-fA-F])\s*=>\s*(linesChar\([^)]*\{([^}]*)\}\)|dash(Horizontal|Vertical)\(\s*metrics,\s*canvas,"
--        r"\s*(\d),\s*Thickness\.(\w+)|try arc\(metrics, canvas, \.(\w+), \.(\w+)\)|(\w+Diagonal\w*)\()"
--    )
--    glyphs = {}
--    for match in re.finditer(pattern, zig):
--        point = int(match.group(1), 16)
--        if match.group(3) is not None:
--            arms = dict(re.findall(r"\.(\w+)\s*=\s*\.(\w+)", match.group(3)))
--            up, right, down, left = (WEIGHTS.get(arms.get(side), 0) for side in ("up", "right", "down", "left"))
--            glyphs[point] = f".lines(up: {up}, right: {right}, down: {down}, left: {left})"
--        elif match.group(4):
--            vertical = "true" if match.group(4) == "Vertical" else "false"
--            glyphs[point] = f".dash(vertical: {vertical}, count: {match.group(5)}, weight: {WEIGHTS[match.group(6)]})"
--        elif match.group(7):
--            glyphs[point] = f".arc(.{match.group(7)})"
--        elif match.group(9):
--            kind = match.group(9)
--            if "Cross" in kind:
--                glyphs[point] = ".diagonal(.cross)"
--            elif "UpperRight" in kind:
--                glyphs[point] = ".diagonal(.upperRightToLowerLeft)"
--            else:
--                glyphs[point] = ".diagonal(.upperLeftToLowerRight)"
--    missing = [f"U+{point:04X}" for point in range(0x2500, 0x2580) if point not in glyphs]
--    sys.stderr.write(f"box table: {len(glyphs)} entries; missing {', '.join(missing) or 'none'}\n")
--    lines = [
--        "// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/font/sprite/draw/box.zig. Do",
--        "// not edit.",
--        "",
--        "let terminalBoxGlyphs: [UInt32: TerminalBoxGlyph] = [",
--    ]
--    lines += [f"    0x{point:04X}: {glyph}," for point, glyph in sorted(glyphs.items())]
--    lines.append("]")
--    return "\n".join(lines) + "\n"
--
--
--def main() -> int:
--    if len(sys.argv) != 3:
--        sys.stderr.write(__doc__)
--        return 2
--    source, header = Path(sys.argv[1]), Path(sys.argv[2])
--    (VIEWS / "TerminalKeyMap.swift").write_text(key_map(source, header), encoding="utf-8")
--    (VIEWS / "TerminalBoxTable.swift").write_text(box_table(source), encoding="utf-8")
--    return 0
--
--
--if __name__ == "__main__":
--    sys.exit(main())
-```
-
-**File**: `core/crates/core/keymaps.json` (modified, +2/-1)
-```diff
-@@ -95,7 +95,8 @@
-         { "action": "toggleHistory", "key": "ctrl+alt+e", "mac": "alt+cmd+e" },
-         { "action": "showSettings", "key": "ctrl+alt+s", "mac": "cmd+," },
-         { "action": "cancelQuery", "key": "ctrl+f2", "mac": "cmd+f2" },
--        { "action": "commitTransaction", "key": "ctrl+shift+alt+enter", "mac": "shift+alt+cmd+enter" }
-+        { "action": "commitTransaction", "key": "ctrl+shift+alt+enter", "mac": "shift+alt+cmd+enter" },
-+        { "action": "newTerminalTab", "key": "alt+f12" }
-       ]
-     },
-     {
-```
-
-**File**: `core/crates/core/src/keymap/context.rs` (modified, +2/-1)
-```diff
-@@ -39,7 +39,8 @@ impl KeymapAction {
-             | Self::ToggleHistory
-             | Self::CommitTransaction
-             | Self::DiscardChanges
--            | Self::ShowSettings => CommandContext::Global,
-+            | Self::ShowSettings
-+            | Self::NewTerminalTab => CommandContext::Global,
-         }
-     }
- }
-```
-
-**File**: `core/crates/core/src/keymap/mod.rs` (modified, +4/-1)
-```diff
-@@ -50,10 +50,11 @@ pub enum KeymapAction {
-     CommitTransaction,
-     DiscardChanges,
-     ShowSettings,
-+    NewTerminalTab,
- }
- 
- impl KeymapAction {
--    pub const ALL: [Self; 24] = [
-+    pub const ALL: [Self; 25] = [
-         Self::ExecuteQuery,
-         Self::ExecuteAllStatements,
-         Self::ExplainQuery,
-@@ -78,6 +79,7 @@ impl KeymapAction {
-         Self::CommitTransaction,
-         Self::DiscardChanges,
-         Self::ShowSettings,
-+        Self::NewTerminalTab,
-     ];
- 
-     pub fn as_str(self) -> &'static str {
-@@ -106,6 +108,7 @@ impl KeymapAction {
-             Self::CommitTransaction => "commitTransaction",
-             Self::DiscardChanges => "discardChanges",
-             Self::ShowSettings => "showSettings",
-+            Self::NewTerminalTab => "newTerminalTab",
-         }
-     }
- 
-```
-
-**File**: `core/crates/core/tests/keymaps.rs` (modified, +15/-0)
-```diff
-@@ -237,6 +237,21 @@ fn the_decided_rows_are_in_the_file() {
-             "{id}"
-         );
-     }
-+    // A source with a key of its own for a terminal gives the same chord everywhere.
-+    let mut terminal_keys = Vec::new();
-+    for summary in keymap::presets().expect("the bundled presets") {
-+        for platform in summary.platforms.iter().copied() {
-+            if let Some(found) = chord(&summary.id, platform, KeymapAction::NewTerminalTab) {
-+                terminal_keys.push((summary.id.clone(), found));
-+            }
-+        }
-+    }
-+    assert_eq!(terminal_keys.len(), 3, "{terminal_keys:?}");
-+    assert!(
-+        terminal_keys
-+            .iter()
-+            .all(|(id, found)| *id == terminal_keys[0].0 && found == "alt+f12")
-+    );
-     // DBeaver's macOS Control chords stay Control.
-     assert_eq!(
-         chord("dbeaver", Platform::MacOs, KeymapAction::FormatQuery).as_deref(),
-```
-
-**File**: `linux/changelog.d/5019.added.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+Terminal tabs open links with Ctrl+click, and a connection's sidebar menu opens its command-line client.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5023** (2026-12-14): docs(core): ADR 0126's sealed-password note names 0.90, since the presets shipped in 0.91.0 (@datlechin)
-- **PR #5022** (2026-12-14): chore(release): v0.91.0 (@datlechin)
-- **PR #5021** (2026-12-14): chore(release): v0.91.0 (@datlechin)
-- **PR #5020** (2026-12-14): fix(linux): close the terminal follow-ups' review findings (@datlechin)
-- **PR #5019** (2026-12-14): feat(linux): open terminal links, draw right-to-left rows and box glyphs, and open a row's client from the tree (@datlechin)
-- **PR #5017** (2026-12-14): chore(release): v0.91.0 (@datlechin)
+- **PR #5084** (2026-12-17): fix(windows): fix ER diagram crash, query splitter drag and terminal focus (@datlechin)
+- **PR #5083** (2026-12-17): fix(oracle): page and limit rows on Oracle 11g with ROWNUM (@datlechin)
+- **PR #5082** (2026-12-17): ci(deps): bump taiki-e/install-action from 2.90.12 to 2.90.18 in the actions group across 1 directory (@dependabot[bot])
+- **PR #5081** (2026-12-17): fix(windows): wire the ER diagram tab, fix header draw, terminal focus and add query splitter (@datlechin)
+- **PR #5080** (2026-12-17): fix(windows): close each diagram bar through its own handler (@datlechin)
+- **PR #5079** (2026-12-17): build(windows): add Microsoft Store channel to the release workflow (@datlechin)
 
 ---
 
@@ -2598,35 +2714,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(linux): fix the terminal's two app tests that failed in CI
+## X. windows): fix ER diagram crash, query splitter drag and terminal focus
 
 **RULE**:
-When implementing operations in `linux/crates/app/src/services/terminal/launch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `windows/changelog.d/5083.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45878cbe`: test(linux): fix the terminal's two app tests that failed in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3c7fc8ad`: windows): fix ER diagram crash, query splitter drag and terminal focus. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `linux/crates/app/src/services/terminal/launch.rs`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `windows/changelog.d/5083.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // A folder the root makes itself, as the app's is, since a temporary folder's mode follows the umask.
-        let parent = tempfile::tempdir().expect("a folder");
-        let root = parent.path().join("terminal");
-        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, &root).expect("the roots");
+Fix ER diagram crash, query splitter drag and terminal focus below the prompt.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        let root = tempfile::tempdir().expect("a folder");
-        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, root.path()).expect("the roots");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45878cbe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3c7fc8ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

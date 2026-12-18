@@ -4,24 +4,24 @@
 {
   "source_repository": "TableProApp/TablePro",
   "source_url": "https://github.com/TableProApp/TablePro",
-  "source_version": "962bbbca",
+  "source_version": "3c7fc8ad",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-02T12:41:52.526Z",
+  "timestamp": "2026-12-18T00:50:27.381Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tableproapp-tablepro",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `962bbbca`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T12:41:52.526Z`  
+> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `3c7fc8ad`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-18T00:50:27.381Z`  
 > **Learning ID**: `learn-github-tableproapp-tablepro`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from TableProApp/TablePro:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T12:41:50.941Z  
+> **Harvest Timestamp**: 2026-12-18T00:50:25.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6576 stars
+- **Stars / Engagement**: 6650 stars
 
 ---
 
@@ -382,6 +382,7 @@ let package = Package(
         .library(name: "TableProDatabase", targets: ["TableProDatabase"]),
         .library(name: "TableProQuery", targets: ["TableProQuery"]),
         .library(name: "TableProSyncTransport", targets: ["TableProSyncTransport"]),
+        .library(name: "TableProUIModels", targets: ["TableProUIModels"]),
         .library(name: "TableProSync", targets: ["TableProSync"]),
         .library(name: "TableProMSSQLCore", targets: ["TableProMSSQLCore"]),
         .library(name: "TableProKerberos", targets: ["TableProKerberos"]),
@@ -507,6 +508,11 @@ let package = Package(
             path: "Sources/TableProSyncTransport"
         ),
         .target(
+            name: "TableProUIModels",
+            dependencies: [],
+            path: "Sources/TableProUIModels"
+        ),
+        .target(
             name: "TableProSync",
             dependencies: ["TableProSyncTransport", "TableProModels", "TableProCoreTypes", "TableProConnectionLibrary"],
             path: "Sources/TableProSync"
@@ -563,12 +569,7 @@ let package = Package(
             path: "Sources/TableProSpannerCore"
         ),
         .target(
-            name: "TableProWeaviateCore",
-            dependencies: [],
-            path: "Sources/TableProWeaviateCore"
-        ),
-        // Only the plugin links this; the app tiers statements with TableProWeaviateCore alone.
-        .targ
+            name: "TablePr
 ```
 
 ### Core Architecture Module: `apple/Packages/TableProCore/Sources/CSQLite/include/sqlite3.h`
@@ -1809,11 +1810,11 @@ public enum MongoVocabulary {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4712** (2026-11-29): **fix(cassandra): Amazon Keyspaces IAM sign-in signs with the ISO 8601 timestamp Keyspaces reads**
-  *Symptoms*: ## Summary  - The Amazon Keyspaces SigV4 login sends `amzdate`, `X-Amz-Date` and the string-to-sign time as `yyyy-MM-ddTHH:mm:ss.SSSZ`, the form AWS's Java, Python, Go and Node.js Keyspaces plugins send. The compact SigV4 form we sent made Keyspaces answer "Internal Server Error". - Milliseconds are truncated, never rounded into the next second, and the scope date comes from the same instant. - `KeyspacesSigV4Tests/authResponseShape` pinned the old compact `amzdate` and is updated with it. - Body-only change in PluginKit, no ABI change. The host's PluginKit carries it, so installed Cassandra plugins get it with the app.  ## Test plan  - `KeyspacesSigV4Tests/awsReferenceVector` and `awsReferenceVectorWithSessionToken` check the full response against the test vector AWS's plugins share (signature `7f3691c1…`). Both fail on `main` and pass here. - `KeyspacesSigV4Tests/amzDateMilliseconds` covers truncation at a second and a year boundary. - Not run against a live Keyspaces endpoint.  Fixes #4705 
+- **Issue #5004** (2026-12-13): **Oracle 11.2.0.1 always fails with ORA-01017 (11.2.0.4 and other clients work)**
+  *Symptoms*: ### What happened?  Connecting to an Oracle 11g 11.2.0.1.0 server always fails with ORA-01017: invalid username/password; logon denied — on Test Connection and on connect.  The credentials are correct. Same host / port / service / password:  | Client | Result | |---|---| | Navicat Premium 16 | connects | | python-oracledb 26.2 thick (OCI 23.1) | connects → 11.2.0.1.0 | | python-oracledb thin | DPY-3010 (expected, 12.1+ baseline) | | TablePro | ORA-01017 |  Account: <account>, ACCOUNT_STATUS=OPEN, PASSWORD_VERSIONS="10G 11G".  On the wire (local TCP proxy, plaintext TNS, no network encryption) TablePro sends the complete 11g O5LOGON exchange: server AUTH_SESSKEY 48B + AUTH_VFR_DATA 10B, client AUTH_SESSKEY 48B + AUTH_PASSWORD 32B, SESSION_CLIENT_DRIVER_NAME="oracle-nio thn : 1.0.0". Same field set and sizes as the working OCI client. The server parses the whole request (it replies with SESSKEY/VFR_DATA and a final 22-byte packet), then rejects AUTH_PASSWORD.  So the 11g path is implemented; the verifier response is what 11.2.0.1 refuses.  Version matrix: 11.2.0.4 logs in fine (#4629) · 11.2.0.1 always ORA-01017.  Suggestion: if 11.2.0.1 is meant to be supported, revisit the AUTH_PASSWORD derivation for the pre-11.2.0.2 O5LOGON variant. If it is out of scope, fail explicitly ("Oracle 11.2.0.1 is not supported") instead of ORA-01017, which sends users hunting for a password that is correct.  Docs: README says 12.1+, plugin UI says "11.1 and later". They should agree.  ### Steps 
 
-- **Issue #4705** (2026-11-29): **Amazon Keyspaces IAM (SigV4) login fails with "Internal Server Error (0x02000000)"**
-  *Symptoms*: ### What happened?  **Environment:** TablePro 0.88.0 on macOS 27.2.1  **Setup:**  - Host `cassandra.<region>.amazonaws.com`, port 9142, SSL on - Auth: AWS IAM with an IAM Identity Center (SSO) profile (`aws sso login` done beforehand) - Region set to `<region>`, matching the host  **Result:** Connecting fails with `Internal Server Error' (0x02000000)`. That's the driver's server-error code, so Keyspaces itself rejected the request.  **Expected:** Connection succeeds.  **Same credentials work elsewhere:** `cqlsh-expansion` with the AWS SigV4 auth plugin connects using the same profile and region:  ```sh AWS_PROFILE=<profile> AWS_DEFAULT_REGION=<region> cqlsh-expansion cassandra.<region>.amazonaws.com 9142 --ssl ```  **Possibly related:** The review on #1572 flagged that the Keyspaces login sends its timestamp (`amzdate`) in the compact SigV4 format. AWS's plugins send `YYYY-MM-DDTHH:mm:ss.SSSZ`. That thread was never resolved.  ### Steps to reproduce  _No response_  ### Expected behavior  _No response_  ### Database type  Cassandra  ### Database server version  _No response_  ### TablePro version  0.88.0  ### Platform  macOS  ### OS version & hardware  macOS 27.2.1 / Apple Silicon  ### Installed from (Linux)  None  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
+- **Issue #4933** (2026-12-09): **Pg Up and Pg Down don't work on the resultset table**
+  *Symptoms*: ### What happened?  Pressing Page Up or Page Down while focused on the table does nothing.  ### Steps to reproduce  Run a query Move to the result table Press page down  ### Expected behavior  _No response_  ### Database type  _No response_  ### Database server version  _No response_  ### TablePro version  every version  ### Platform  macOS  ### OS version & hardware  _No response_  ### Installed from (Linux)  _No response_  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1830,896 +1831,873 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a51d3bc` (2026-12-02)
-**Commit Message**: fix(core-sync): a locked device that asks to be approved again reads its session's steps (#4823)
+### Incident Patch 1: `3c7fc8ad` (2026-12-17)
+**Commit Message**: fix(windows): fix ER diagram crash, query splitter drag and terminal focus (#5084)
 
-**File**: `apple/changelog.d/4823.fixed.md` (added, +1/-0)
+**File**: `windows/changelog.d/5083.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Ask Another Device… no longer waits until the request expires on a Mac a key change left out.
++Fix ER diagram crash, query splitter drag and terminal focus below the prompt.
 ```
 
-**File**: `core/crates/sync/src/api/key_flows.rs` (modified, +6/-0)
+**File**: `windows/src/TablePro.App/Strings/en-US/Resources.resw` (modified, +2/-2)
 ```diff
-@@ -274,6 +274,12 @@ pub trait ApprovalFlows: Send + Sync {
-         let _ = request;
-         unimplemented("keys.resume_approval")
-     }
-+
-+    // N's own session runs, from its request until its approval merges or the session ends. Its steps and the approval
-+    // arrive only in the personal scope, which a locked device reads for nothing else.
-+    async fn asks_for_approval(&self) -> Result<bool, SyncError> {
-+        Ok(false)
-+    }
- }
- 
- // K7-2: Rotation, Removing a device, Recovery.
+@@ -11998,7 +11998,7 @@ New fingerprint: {2}</value>
+   <data name="DiagramSurfaceNameSchema" xml:space="preserve">
+     <value>ER diagram of {0}</value>
+   </data>
+-  <data name="DiagramCommands.AccessibleLabel" xml:space="preserve">
++  <data name="DiagramCommands.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+     <value>Diagram</value>
+   </data>
+   <data name="DiagramZoomOutButton.Label" xml:space="preserve">
+@@ -12037,7 +12037,7 @@ New fingerprint: {2}</value>
+   <data name="DiagramOutdatedRefresh.Content" xml:space="preserve">
+     <value>Refresh</value>
+   </data>
+-  <data name="DiagramReadingProgress.AccessibleLabel" xml:space="preserve">
++  <data name="DiagramReadingProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+     <value>Reading tables</value>
+   </data>
+   <data name="DiagramStopReadingButton.Content" xml:space="preserve">
 ```
 
-**File**: `core/crates/sync/src/keys/approval/mod.rs` (modified, +6/-0)
+**File**: `windows/src/TablePro.App/Views/QueryTabView.xaml` (modified, +54/-48)
 ```diff
-@@ -213,6 +213,12 @@ impl ApprovalFlows for KeyService {
-         }
-         self.drive(&mut record).await
-     }
-+
-+    async fn asks_for_approval(&self) -> Result<bool, SyncError> {
-+        let _serial = self.serialized().await;
-+        let mut txn = self.begin().await?;
-+        self.own_session_runs(txn.as_mut()).await
-+    }
- }
+@@ -44,7 +44,6 @@
+             <RowDefinition Height="Auto" />
+             <RowDefinition Height="*" MinHeight="96" />
+             <RowDefinition Height="Auto" />
+-            <RowDefinition Height="Auto" />
+             <RowDefinition Height="*" MinHeight="96" />
+         </Grid.RowDefinitions>
  
- // A key change set whose push failed this way may have applied, or goes through once tried again, so it is queued for
+@@ -115,57 +114,64 @@
+ 
+         <editor:SqlEditor x:Name="SqlText" Grid.Row="1" AutomationProperties.AutomationId="SqlEditor" />
+ 
+-        <StackPanel Grid.Row="2">
+-            <InfoBar
+-                x:Name="FileBar"
+-                Margin="8,8,8,0"
+-                AutomationProperties.AutomationId="FileChangedBar"
+-                CloseButtonClick="OnFileBarClosed"
+-                IsOpen="False"
+-                Severity="Warning">
+-                <InfoBar.ActionButton>
+-                    <Button x:Name="FileBarButton" AutomationProperties.AutomationId="FileBarButton" Click="OnFileBarAction" />
+-                </InfoBar.ActionButton>
+-            </InfoBar>
+-
+-            <!-- The app ended without a close while this tab held a transaction, which the server then rolled back. -->
+-            <InfoBar
+-                x:Name="RolledBackBar"
+-                Margin="8,8,8,0"
+-                AutomationProperties.AutomationId="RolledBackBar"
+-                Closed="OnRolledBackBarClosed"
+-                IsOpen="False"
+-                Severity="Warning"
+-                Visibility="Collapsed" />
+-
+-            <!-- The transaction lives on this tab's own connection, so its bar and its end are here. -->
+-            <InfoBar
+-                x:Name="TransactionBar"
+-                Margin="8,8,8,0"
+-                AutomationProperties.AutomationId="TransactionBar"
+-                IsClosable="False"
+-                IsOpen="False">
+-                <InfoBar.Content>
+-                    <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
+-                        <Button
+-                            x:Uid="CommitButton"
+-                            x:Name="CommitButton"
+-                            AutomationProperties.AutomationId="CommitButton"
+-                            Click="OnCommit"
+-                            Style="{StaticResource AccentButtonStyle}" />
+-                        <Button x:Uid="RollBackButton" x:Name="RollBackButton" AutomationProperties.AutomationId="RollBackButton" Click="OnRollBack" />
+-                    </StackPanel>
+-                </InfoBar.Content>
+-            </InfoBar>
+-        </StackPanel>
+-
+         <toolkit:GridSplitter
+-            Grid.Row="3"
++            Grid.Row="2"
+             Height="8"
+             HorizontalAlignment="Stretch"
+-            ResizeBehavior="BasedOnAlignment"
++            ResizeBehavior="PreviousAndNext"
+             ResizeDirection="Rows" />
+ 
+-        <local:ResultsPane x:Name="Results" Grid.Row="4" />
++        <Grid Grid.Row="3">
++            <Grid.RowDefinitions>
++                <RowDefinition Height="Auto" />
++                <RowDefinition Height="*" />
++            </Grid.RowDefinitions>
++
++            <StackPanel>
++                <InfoBar
++                    x:Name="FileBar"
++                    Margin="8,8,8,0"
++                    AutomationProperties.AutomationId="FileChangedBar"
++                    CloseButtonClick="OnFileBarClosed"
++                    IsOpen="False"
++                    Severity="Warning">
++                    <InfoBar.ActionButton>
++                        <Button x:Name="FileBarButton" AutomationProperties.AutomationId="FileBarButton" Click="OnFileBarAction" />
++                    </InfoBar.ActionButton>
++                </InfoBar>
++
++                <!-- The app ended without a close while this tab held a transaction, which the server then rolled back. -->
++                <InfoBar
++                    x:Name="RolledBackBar"
++                    Margin="8,8,8,0"
++                    AutomationProperties.AutomationId="RolledBackBar"
++                    Closed="OnRolledBackBarClosed"
++                    IsOpen="False"
++                    Severity="Warning"
++                    Visibility="Collapsed" />
++
++                <!-- The transaction lives on this tab's own connection, so its bar and its end are here. -->
++                <InfoBar
++                    x:Name="TransactionBar"
++                    Margin="8,8,8,0"
++                    AutomationProperties.AutomationId="TransactionBar"
++                    IsClosable="False"
++                    IsOpen="False">
++                    <InfoBar.Content>
++                        <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
++                            <Button
++                                x:Uid="CommitButton"
++                                x:Name="CommitButton"
++                                AutomationProperties.AutomationId="CommitButton"
++                                Click="OnCommit"
++                                Style="{StaticResource AccentButtonStyle}" />
++                            <But
 ```
 
-**File**: `core/crates/sync/src/keys/approval/steps.rs` (modified, +10/-0)
+**File**: `windows/src/TablePro.Terminal/TerminalControl.cs` (modified, +1/-0)
 ```diff
-@@ -160,6 +160,16 @@ impl KeyService {
-         }))
-     }
- 
-+    // A confirmed N waits for the approval past `expires_at`, since the server may have taken it before then.
-+    pub(super) async fn own_session_runs(&self, txn: &mut dyn StateTxn) -> Result<bool, SyncError> {
-+        let now = self.now_us();
-+        Ok(self.session_records(txn).await?.iter().any(|record| {
-+            record.role == Role::NewDevice
-+                && record.live()
-+                && (record.state == tablepro_keys::sas::SessionState::Confirmed || now < record.expires_at_us)
-+        }))
-+    }
-+
-     pub(super) async fn revoke_owed(&self, txn: &mut dyn StateTxn) -> Result<bool, SyncError> {
-         Ok(self
-             .session_records(txn)
-```
-
-**File**: `core/crates/sync/src/service/mod.rs` (modified, +16/-3)
-```diff
-@@ -184,6 +184,8 @@ struct PassCtx {
-     adopt: Vec<(ScopeName, EpochId, Vec<LineageEpoch>)>,
-     // Nothing personal syncs while the device is locked, and no secret goes up under a stopped or ended key.
-     locked: bool,
-+    // A locked device that asks to be approved again pulls the personal scope for its session's steps.
-+    asking: bool,
-     approved: bool,
-     // This device's own key state says it holds its keys, whatever the server says: only then is an envelope checked
-     // or sealed.
-@@ -976,6 +978,7 @@ impl ServiceSync {
-             pushed_back: None,
-             adopt: Vec::new(),
-             locked: false,
-+            asking: false,
-             approved,
-             keys_ready: false,
-             named,
-@@ -1093,6 +1096,14 @@ impl ServiceSync {
-         self.hooks.refresh(lock, stopped, ended);
-         ctx.locked = self.hooks.locked().is_some();
-         ctx.keys_ready = !ctx.locked && matches!(state, Ok(KeyState::Approved { .. }));
-+        ctx.asking = ctx.locked
-+            && match self.keys.asks_for_approval().await {
-+                Ok(asking) => asking,
-+                Err(error) => {
-+                    tracing::debug!(code = error.code(), "a locked device's session could not be read");
-+                    false
-+                }
-+            };
-         Ok(())
-     }
- 
-@@ -1147,16 +1158,18 @@ impl ServiceSync {
-         Ok(())
-     }
- 
--    // Personal and history calls need this device's key, and nothing personal syncs on a locked device. The history
--    // scope takes no call before approval (0051, Whole-request refusals).
-+    // Personal and history calls need this device's key, and nothing personal syncs on a locked device. One that asks to
-+    // be approved again still pulls the personal scope, since its session's steps and the approval arrive there and
-+    // nowhere else (0056, Rotation, A device left out). It opens no record there: each waits, or is read again once it
-+    // can. The history scope takes no call before approval (0051, Whole-request refusals).
-     fn reachable(&self, ctx: &PassCtx) -> Vec<ScopeInfo> {
-         let locked = ctx.locked;
-         ctx.body
-             .scopes
-             .iter()
-             .filter(|info| match info.scope {
-                 ScopeName::Team(_) => !self.team_library_off(),
--                ScopeName::Personal => ctx.keyed && !locked,
-+                ScopeName::Personal => ctx.keyed && (!locked || ctx.asking),
-                 ScopeName::History => {
-                     ctx.mode == ServiceMode::Personal && ctx.keyed && !locked && info.approved == Some(true)
-                 }
-```
-
-**File**: `core/crates/sync/src/service/pull/mod.rs` (modified, +13/-3)
-```diff
-@@ -53,6 +53,10 @@ struct Pull {
-     seen: HashSet<(String, String)>,
-     // A locked or unapproved device holds no key to check an envelope with: it keeps each one until it can.
-     can_open: bool,
-+    // Such a device reads only the personal scope's key objects, whatever the server serves it: it takes no record, no
-+    // refill and no held record again, counts no kind as read and settles no base, store or epoch, so the first pull
-+    // once it can open reads the records again (0056, A locked device; 0051, Before approval).
-+    keys_only: bool,
-     // The bytes of key objects and envelopes a snapshot keeps until it is caught up.
-     buffered: usize,
-     // The kinds this build reads in the scope, which the row keeps once a snapshot read them all.
-@@ -394,10 +398,11 @@ impl ServiceSync {
-             && waited.get(&scope) != Some(&key_mark(&self.state, scope, can_open, rebuilding).await?);
-         // A build that reads a kind the last pull did not fetches again what it held for it (0054, Rules).
-         // A kind this device turned off is not read, so turning it on reads it again the same way.
-+        let keys_only = scope == ScopeName::Personal && !can_open;
-         let mut reading: Vec<KindName> = adapters
-             .iter()
-             .map(|adapter| adapter.kind())
--            .filter(|kind| categories.syncs(*kind))
-+            .filter(|kind| categories.syncs(*kind) && !keys_only)
-             .map(KindName::of)
-             .collect();
-         reading.sort();
-@@ -416,6 +421,7 @@ impl ServiceSync {
-             held_envelopes: Vec::new(),
-             seen: HashSet::new(),
-             can_open,
-+            keys_only,
-             buffered: 0,
-             reading,
-             new_waits: false,
-@@ -445,7 +451,7 @@ impl ServiceSync {
-         if stored.as_ref() != Some(&row) {
-             self.commit_page(PageWrites::default(), Some(&row)).await?;
-         }
--        if !pull.snapshot {
-+        if !pull.snapshot && !pull.keys_only {
-             self.retry_held(ctx, &mut pull, &adapters).await?;
-         }
-         let caught_up = self.pull_pages(ctx, &mut pull, &adapters, &mut row).await?;
-@@ -712,6 +718,9 @@ impl ServiceSync {
-         // Sealed personal records in order since the last run of key objects, each judged at its place.
-         let mut sealed: Vec<(PulledRecord, Place)> = Vec::new();
-         for mut record in records {
-+            if pull.keys_only && family(pull.scope, &record.kind).is_none() {
-+                continue;
-+            }
-             pull.seen
-                 .insert((record.kind.as_str().to_owned(), record.record_id.clone()));
-             // A personal record is read only sealed, and only by a pull that can open it (0114). A kind turned off is read
-@@ -1494,7 +1503,7 @@ impl ServiceSync {
-         self.take_sealed(pull, adapters, sealed, &mut writes, &mut opened)
-             .await?;
-         // Before approval a personal pull serves key objects only: it settles no base, store or epoch.
--        let whole = pull.scope != ScopeName::Personal || info.approved == Some(true);
-+        let whole = (pull.scope != ScopeName::Personal || info.approved == Some(true)) && !pull.keys_only;
-         if whole {
-             self.refill_from_floors(pull, adapters, &mut writes).await?;
-         }
-@@ -1600,6 +1609,7 @@ impl ServiceSync {
-             held_envelopes: Vec::new(),
-             seen: HashSet::new(),
-             can_open: self.history_opens_now().await,
-+            keys_only: false,
-             buffered: 0,
-             reading: Vec::new(),
-             new_waits: false,
-```
-
-**File**: `core/crates/sync/tests/core_engine/approval.rs` (modified, +57/-1)
-```diff
-@@ -3,7 +3,7 @@
- // device).
- 
- use tablepro_keys::encoding::TeamId;
--use tablepro_sync::api::key_flows::{ApprovalFlows, KeyState, SessionPhase, TeamFlows};
-+use tablepro_sync::api::key_flows::{ApprovalFlows, KeyState, LockCause, SessionPhase, TeamFlows};
- use tablepro_sync::api::scopes::Role;
- use tablepro_sync_testing::FakeServer;
- 
-@@ -80,3 +80,59 @@ async fn an_approval_confirmed_before_it_arrived_is_taken_by_the_pass_after_a_re
-         n.key_state().await
-     );
- }
-+
-+// Replace Recovery Key leaves N out, so N locks and asks again from A. The server no longer approves the key device N
-+// holds, so its passes read the personal scope's key objects only: A's `nonce` step, then its approval (0056, Rotation,
-+// A device left out; 0051, Before approval).
-+#[tokio::test]
-+async fn a_device_a_rotation_left_out_asks_again_and_is_approved() {
-+    let server = FakeServer::new();
-+    let account = new_account();
-+    let a = Device::new(&server, account, "dev_a").await;
-+    let recovery = a.genesis().await;
-+    let n = Device::new(&server, account, "dev_n").await;
-+    n.pass().await;
-+    let first = n.keys.request_approval().await.unwrap();
-+    a.pass().await;
-+    a.keys.choose_request(first).await.unwrap();
-+    n.pass().await;
-+    n.keys.approval_session(first).await.unwrap();
-+    a.pass().await;
-+    a.keys.approval_session(first).await.unwrap();
-+    a.keys.confirm_session(first).await.unwrap();
-+    n.pass().await;
-+    n.keys.confirm_session(first).await.unwrap();
-+    n.approve().await;
-+    n.pass().await;
-+    a.replace(recovery).await;
-+    a.pass().await;
-+    server.unapprove(&n.row);
-+    n.pass().await;
-+    let locked = n.key_state().await;
-+
-+    let request = n.keys.request_approval().await.unwrap();
-+    a.pass().await;
-+    a.keys.choose_request(request).await.unwrap();
-+    n.pass().await;
-+    let n_words = n.keys.approval_session(request).await.unwrap().phase;
-+    a.pass().await;
-+    let a_words = a.keys.approval_session(request).await.unwrap().phase;
-+    a.keys.confirm_session(request).await.unwrap();
-+    n.pass().await;
-+    let approved = n.keys.confirm_session(request).await.unwrap().phase;
-+
-+    assert_eq!(
-+        locked,
-+        KeyState::Locked {
-+            cause: LockCause::LeftOutOfRotation
-+        }
-+    );
-+    assert!(matches!(n_words, SessionPhase::Compare { .. }), "{n_words:?}");
-+    assert_eq!(n_words, a_words);
-+    assert_eq!(approved, SessionPhase::Approved);
-+    assert!(
-+        matches!(n.key_state().await, KeyState::Approved { av, .. } if av.get() == 2),
-+        "{:?}",
-+        n.key_state().await
-+    );
-+}
-```
-
-**File**: `core/crates/sync/tests/engine/harness.rs` (modified, +21/-2)
-```diff
-@@ -18,8 +18,8 @@ use tablepro_sync::api::error::{AdapterError, StateError, SyncError};
- use tablepro_sync::api::ids::{ChangeTag, DeviceRowId, IdempotencyKey, KindName, RecordKey, ScopeName};
- use tablepro_sync::api::key_flows::{
-     AccountDevice, AccountFlows, ApprovalFlows, ApprovalRequest, ArrivalOrder, DeviceFlows, KeyApplied, KeyArrival,
--    KeyChangeSet, KeyState, OpenedEnvelope, OpenedRecords, PushBackVerdict, RecordBody, RecordIds, RecordToOpen,
--    RecordToSeal, ResetFlows, RestoreFlows, Roster, SealedOut, StopAction, StopFlows, TeamFlows,
-+    KeyChangeSet, KeyState, LockCause, OpenedEnvelope, OpenedRecords, PushBackVerdict, RecordBody, RecordIds,
-+    RecordToOpen, RecordToSeal, ResetFlows, RestoreFlows, Roster, SealedOut, StopAction, StopFlows, TeamFlows,
- };
- use tablepro_sync::api::scopes::ScopesAnswer;
- use tablepro_sync::api::state::{
-@@ -568,6 +568,9 @@ pub struct KeyLog {
-     newest: Mutex<BTreeMap<String, u32>>,
-     waiting_for_approval: AtomicBool,
-     rebuilding: AtomicBool,
-+    // A lock the flows report, and whether this device's own approval session runs meanwhile.
-+    locked: Mutex<Option<LockCause>>,
-+    asking: AtomicBool,
-     // The device's key, which the builder sets.
-     proof: Mutex<Option<DpopKey>>,
-     // The key devices the account certifies, as another device's approval or removal leaves them.
-@@ -607,6 +610,12 @@ impl KeyLog {
-         self.waiting_for_approval.store(false, Ordering::SeqCst);
-     }
- 
-+    // Locked for `cause`, asking to be approved again when `asking`; `None` clears the lock as an approval does.
-+    pub fn lock_for(&self, cause: Option<LockCause>, asking: bool) {
-+        *lock(&self.locked) = cause;
-+        self.asking.store(asking, Ordering::SeqCst);
-+    }
-+
-     // The personal keys this device holds: PK at each version up to the newest, a rotation's version record included.
-     pub fn personal(&self) -> TestPersonalKeys {
-         let applied = lock(&self.newest)
-@@ -634,6 +643,9 @@ impl KeyLog {
-     }
- 
-     fn can_open_records(&self) -> Result<(), SyncError> {
-+        if let Some(cause) = *lock(&self.locked) {
-+            return Err(SyncError::Locked { cause });
-+        }
-         if self.waiting_for_approval.load(Ordering::SeqCst) || self.rebuilding.load(Ordering::SeqCst) {
-             return Err(SyncError::NotAllowed {
-                 what: "open a personal record before holding the personal key",
-@@ -752,6 +764,9 @@ impl KeyLog {
- #[async_trait]
- impl AccountFlows for KeyLog {
-     async fn key_state(&self) -> Result<KeyState, SyncError> {
-+        if let Some(cause) = *lock(&self.locked) {
-+            return Ok(KeyState::Locked { cause });
-+        }
-         Ok(if self.waiting_for_approval.load(Ordering::SeqCst) {
-             KeyState::NeedsApproval { request: None }
-         } else {
-@@ -849,6 +864,10 @@ impl ApprovalFlows for KeyLog {
-     async fn approval_requests(&self) -> Result<Vec<ApprovalRequest>, SyncError> {
-         Ok(lock(&self.requests).clone())
-     }
-+
-+    async fn asks_for_approval(&self) -> Result<bool, SyncError> {
-+        Ok(self.asking.load(Ordering::SeqCst))
-+    }
- }
- 
- #[async_trait]
+@@ -63,6 +63,7 @@ public TerminalControl()
+         IsTabStop = true;
+         UseSystemFocusVisuals = false;
+         Background = new SolidColorBrush(Colors.Transparent);
++        _root.Background = new SolidColorBrush(Colors.Transparent);
+         _root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+         _root.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+         _root.Children.Add(_panel);
 ```
 
 ---
 
-### Incident Patch 2: `5a0691f3` (2026-12-01)
-**Commit Message**: feat(core-sync): only a team's changes wait for approval, and rows older builds left settle (#4812)
+### Incident Patch 2: `361e3cb6` (2026-12-17)
+**Commit Message**: fix(oracle): page and limit rows on Oracle 11g with ROWNUM (#5083)
 
-**File**: `apple/changelog.d/4812.changed.md` (added, +1/-0)
+**File**: `apple/Configs/PluginKit.xcconfig` (modified, +1/-1)
 ```diff
-@@ -0,0 +1 @@
-+Changes from your other devices on iCloud and TablePro Sync apply without asking; Team Library changes still ask.
+@@ -1,3 +1,3 @@
+ // When to raise each, and how the build stamps them: .claude/rules/plugin-system.md, ABI.
+-TABLEPRO_PLUGINKIT_VERSION = 51
++TABLEPRO_PLUGINKIT_VERSION = 52
+ TABLEPRO_PLUGINKIT_MINIMUM_VERSION = 19
 ```
 
-**File**: `core/crates/ffi/src/sync/secrets_tests.rs` (modified, +9/-24)
+**File**: `apple/Packages/TableProCore/Sources/TableProSQLGrammar/SQLStatementRowLimit.swift` (modified, +215/-0)
 ```diff
-@@ -370,17 +370,6 @@ impl Mac {
-         self.pass().await;
+@@ -32,6 +32,213 @@ public enum SQLStatementRowLimit {
+         return offset
      }
  
--    // What waits for the person on this Mac, each record approved whole.
--    async fn approve_all(&self) {
--        for approval in self.service.approvals().await.unwrap() {
--            self.service
--                .decide_record_approval(approval.record, approval.digest, true)
--                .await
--                .unwrap();
--        }
--        self.pass().await;
--    }
--
-     // As a connect that kept the password it logged in with, which writes no record.
-     async fn save_password(&self, connection: &str, password: &str) {
-         let id = Uuid::parse_str(connection).unwrap();
-@@ -465,25 +454,21 @@ async fn a_password_saved_on_one_mac_opens_on_the_next_one_and_never_reaches_the
-     let sealed = stored_envelope(&server, account, &connection).expect("the envelope went up");
-     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
-     second.approved_by(&first, &server).await;
--    let before_approval = second.vault_password(&connection).await;
-+    let opened = second.vault_password(&connection).await;
-     let held = second.service.held_records().await.unwrap();
--    second.approve_all().await;
--    let after_approval = second.vault_password(&connection).await;
-     second.pass().await;
-     let unchanged = stored_envelope(&server, account, &connection);
- 
-     assert!(!sealed.to_string().contains("hunter2"), "{sealed}");
-     for member in ["suite", "kv", "nonce", "ct"] {
-         assert!(sealed.get(member).is_some(), "{member}: {sealed}");
-     }
--    // A new connection waits for the person, and its password with it.
--    assert_eq!(before_approval, None);
-+    // A new connection lands with its password, with nothing for the person to approve (0114, Approvals).
-+    assert_eq!(opened.as_deref(), Some("hunter2"));
-     assert!(
--        held.iter()
--            .any(|held| held.record.kind == "secret_envelope" && held.reason == HeldReasonTag::AwaitingApproval),
-+        held.iter().all(|held| held.reason != HeldReasonTag::AwaitingApproval),
-         "{held:?}"
-     );
--    assert_eq!(after_approval.as_deref(), Some("hunter2"));
-     assert_eq!(
-         second.keychain.password(&connection.to_lowercase()).as_deref(),
-         Some("hunter2")
-@@ -505,7 +490,7 @@ async fn a_password_changed_on_either_mac_reaches_the_other_and_a_removed_one_is
-     first.first_upload(&server).await;
-     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
-     second.approved_by(&first, &server).await;
--    second.approve_all().await;
-+    second.pass().await;
- 
-     second.save_password(&connection, "correct horse").await;
-     second.pass().await;
-@@ -531,7 +516,7 @@ async fn a_new_recovery_key_seals_every_password_again_under_the_new_key_and_bot
-     let recovery = first.first_upload(&server).await;
-     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
-     second.approved_by(&first, &server).await;
--    second.approve_all().await;
-+    second.pass().await;
-     let before = stored_envelope(&server, account, &connection).unwrap();
- 
-     let draft = first.service.begin_replace_recovery_key(recovery).await.unwrap();
-@@ -900,7 +885,7 @@ async fn a_pulled_profile_deletion_leaves_its_password_for_the_app_to_hand_over(
-     first.first_upload(&server).await;
-     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
-     second.approved_by(&first, &server).await;
--    second.approve_all().await;
-+    second.pass().await;
-     let landed = (second.profile_password(kept), second.profile_password(deleted));
- 
-     first.set_profile_password(kept, None);
-@@ -1097,7 +1082,7 @@ async fn a_pulled_ssh_profile_deletion_hands_its_tunnel_and_secrets_to_a_linked_
-     mac.first_upload(&server).await;
-     let pc = Mac::open_as(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5", Keeper::Core).await;
-     pc.approved_by(&mac, &server).await;
--    pc.approve_all().await;
-+    pc.pass().await;
-     let landed = (
-         pc.profile_secret(profile, "ssh_password"),
-         pc.connection(&connection).await.details.ssh_profile_id,
-@@ -1157,7 +1142,7 @@ async fn a_pulled_credential_profile_deletion_hands_its_user_and_password_to_a_l
-     mac.first_upload(&server).await;
-     let pc = Mac::open_as(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5", Keeper::Core).await;
-     pc.approved_by(&mac, &server).await;
--    pc.approve_all().await;
-+    pc.pass().await;
-     let landed = (
-         pc.profile_secret(deleted, "password"),
-         pc.vault_password(&prompted).await,
-```
-
-**File**: `core/crates/sync-host/src/engines_tests.rs` (modified, +4/-1)
-```diff
-@@ -250,5 +250,8 @@ async fn a_start_that_failed_for_a_reason_that_stays_is_not_tried_again() {
- 
-     assert_eq!(first, Some("sync.signed_out"));
-     assert_eq!(again, Some("sync.signed_out"));
--    assert!(!slot.waits_for_a_call(), "a wake starts nothing for a failure that stays");
-+    assert!(
-+        !slot.waits_for_a_call(),
-+        "a wake starts nothing for a failure that stays"
-+    );
- }
-```
-
-**File**: `core/crates/sync-host/src/service.rs` (modified, +2/-2)
-```diff
-@@ -132,8 +132,8 @@ impl From<SyncStatus> for HostStatus {
-     }
- }
- 
--// What the team scopes hold is the person's to see too, and a value waiting there asks for them as a personal one
--// does, whatever the personal provider is.
-+// What the team scopes hold is the person's to see too, and a value waiting there asks for them, whatever the personal
-+// provider is.
- pub(crate) fn with_teams(mut status: HostStatus, teams: Option<&SyncStatus>) -> HostStatus {
-     if let Some(teams) = teams {
-         status.waiting_approvals = status.waiting_approvals.saturating_add(teams.waiting_approvals);
-```
-
-**File**: `core/crates/sync-host/src/service_tests.rs` (modified, +5/-5)
-```diff
-@@ -26,20 +26,20 @@ fn teams(waiting: u32, conflicts: u32, held: u32) -> SyncStatus {
-     }
- }
- 
--// E2E F14: the status said Up to Date while values waited. What waits in a team counts on a device whose personal data
--// is on iCloud or nowhere, and any value waiting shows in place of a resting phase.
-+// E2E F14: the status said Up to Date while values waited. Only a team's values wait (0114, Approvals): they count on a
-+// device whose personal data is on iCloud or nowhere, and show in place of a resting phase.
- #[test]
--fn values_waiting_anywhere_show_as_needing_approval_in_place_of_a_resting_phase() {
-+fn values_waiting_in_a_team_show_as_needing_approval_in_place_of_a_resting_phase() {
-     let off = with_teams(status(SyncProvider::Off, SyncPhase::Off, 0), Some(&teams(1, 2, 3)));
--    let icloud = with_teams(status(SyncProvider::ICloud, SyncPhase::Idle, 1), Some(&teams(2, 0, 0)));
-+    let icloud = with_teams(status(SyncProvider::ICloud, SyncPhase::Idle, 0), Some(&teams(2, 0, 0)));
-     let nothing = with_teams(status(SyncProvider::Off, SyncPhase::Off, 0), Some(&teams(0, 0, 0)));
-     let syncing = with_teams(status(SyncProvider::TableProSync, SyncPhase::Syncing, 4), None);
- 
-     assert_eq!(
-         (off.phase, off.waiting_approvals, off.conflicts, off.held),
-         (SyncPhase::NeedsApproval, 1, 2, 3)
-     );
--    assert_eq!((icloud.phase, icloud.waiting_approvals), (SyncPhase::NeedsApproval, 3));
-+    assert_eq!((icloud.phase, icloud.waiting_approvals), (SyncPhase::NeedsApproval, 2));
-     assert_eq!(nothing.phase, SyncPhase::Off);
-     assert_eq!(syncing.phase, SyncPhase::Syncing);
- }
-```
-
-**File**: `core/crates/sync/src/adapters/approval.rs` (modified, +230/-68)
-```diff
-@@ -1,12 +1,12 @@
--// The approval queue (0044, Fields a pull applies only with approval; 0054, Rules for both providers; 0061, 2). A pulled
--// change to an approval-required member never lands in the store: the store keeps the device's value and the pulled one
--// waits for the person on this device. A rejection keeps the device's value as a local override, which never goes up.
--// The diff leaves both out, so the device never pushes its old value back over the pulled one. A row holds its member
--// back only while the store keeps the value the row held back: the person's own later edit goes up as any edit does,
--// and the write the server takes ends the row (0085). A record new to the device that has a member waiting is held
--// whole until each one is decided, since a connection with no host is no connection. The check is against what the
--// store holds, so a value the device applied before it ran the engine counts as approved and the upgrade asks nothing
--// new.
-+// The approval queue (0044, Fields a pull applies only with approval; 0054, Rules for both providers; 0061, 2), in team
-+// scopes only (0114, Approvals). A pulled change to an approval-required member never lands in the store: the store
-+// keeps the device's value and the pulled one waits for the person on this device. A rejection keeps the device's value
-+// as a local override, which never goes up. The diff leaves both out, so the device never pushes its old value back
-+// over the pulled one. A row holds its member back only while the store keeps the value the row held back: the person's
-+// own later edit goes up as any edit does, and the write the server takes ends the row (0085). A record new to the
-+// device that has a member waiting is held whole until each one is decided, since a connection with no host is no
-+// connection. The check is against what the store holds, so a value the device applied before it ran the engine counts
-+// as approved and the upgrade asks nothing new.
- 
- use std::collections::{BTreeMap, BTreeSet};
- use std::sync::Arc;
-@@ -493,13 +493,34 @@ impl StoreCopy {
-     }
- }
- 
--// The `legacy_mirror` item that holds an iCloud record's copy from before the pull that started its wait, which the
--// downgrade mirror hands the previous stable while the wait lasts.
--pub(crate) fn prior_item(key: &RecordKey) -> String {
--    format!("{PRIOR}{}/{}", key.kind.as_str(), key.record_id)
-+// The `legacy_mirror` items a build before 0114 kept of an iCloud record's copy from before the pull that started its
-+// wait, which no mirror reads now.
-+const PRIOR: &str = "prior/";
++    // The statement's own sort as a UTF-16 range: its last top-level ORDER BY up to the clause after it, or, with
++    // none, an empty range before its row limit or lock, or at its end. Inside the sort list a word starts the next
++    // clause only after a whole sort term, as MySQL sorts `ORDER BY offset DESC` by a column of that name.
++    public static func sortClauseRange(_ sql: String, grammar: SQLLexicalGrammar) -> NSRange {
++        let buffer = sql as NSString
++        let length = buffer.length
++        var sortStart: Int?
++        var sortEnd: Int?
++        var rowLimit: Int?
++        var termComplete = false
++        var parenDepth = 0
++        var i = 0
++        while i < length {
++            if let span = SQLNonCodeSpan.span(at: i, in: buffer, grammar: grammar) {
++                if parenDepth == 0, !span.kind.isComment { termComplete = true }
++                i = max(span.end, i + 1)
++                continue
++            }
++            let ch = buffer.character(at: i)
++            if ch == openParen {
++                parenDepth += 1
++            } else if ch == closeParen {
++                parenDepth -= 1
++                if parenDepth == 0 { termComplete = true }
++            } else if parenDepth == 0, !isSpace(ch) {
++                if SqlDollarQuote.isIdentifierStart(ch),
++                   i == 0 || !SqlDollarQuote.isIdentifierContinuation(buffer.character(at: i - 1)) {
++                    var end = i + 1
++                    while end < length, SqlDollarQuote.isIdentifierPart(buffer.character(at: end)) { end += 1 }
++                    if let sortBody = orderByEnd(in: buffer, start: i, end: end, grammar: grammar) {
++                        sortStart = i
++                        sortEnd = nil
++                        termComplete = false
++                        i = sortBody
++                        continue
++                    }
++                    // A sort or limit before a set operator is its branch's, as ClickHouse allows without parentheses.
++                    if termComplete, setOperators.contains(where: { matchesKeyword($0, in: buffer, start: i, end: end) }) {
++                        sortStart = nil
++                        sortEnd = nil
++                        rowLimit = nil
++                        termComplete = false
++                        i = end
++                        continue
++                    }
++                    let startsClause = startsRowLimitClause(in: buffer, start: i, end: end, grammar: grammar)
++                        || startsLockingClause(in: buffer, start: i, end: end, grammar: grammar)
++                    if sortStart != nil {
++                        if sortEnd == nil, startsClause || (termComplete && followsSort(in: buffer, start: i, end: end)) {
++                            sortEnd = i
++                        }
++                    } else if rowLimit == nil, startsClause {
++                        rowLimit = i
++                    }
++                    termComplete = !takesOperand(in: buffer, start: i, end: end)
++                    i = end
++                    continue
++                }
++                termComplete = SqlDollarQuote.isIdentifierPart(ch)
++            }
++            i += 1
++        }
++        if let sortStart {
++            return NSRange(location: sortStart, length: (sortEnd ?? length) - sortStart)
++        }
++        return NSRange(location: rowLimit ?? length, length: 0)
++    }
 +
-+// Where the personal rows a build before 0114 left are settled (0114, Approvals).
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum Earlier {
-+    // iCloud: what waited and each record held whole land, as Approve does, and a refusal goes, so the value it kept
-+    // goes up as the person's edit.
-+    Land,
-+    // TablePro Sync: a server that could write those values wrote them, so nothing lands. The start-over sends the
-+    // device's own.
-+    Drop,
-+}
++    // Past `ORDER BY` or Oracle's `ORDER SIBLINGS BY`, nil for any other word.
++    private static func orderByEnd(in buffer: NSString, start: Int, end: Int, grammar: SQLLexicalGrammar) -> Int? {
++        guard matchesKeyword("ORDER", in: buffer, start: start, end: end) else { return nil }
++        var (wordStart, wordEnd) = nextWordRange(in: buffer, from: end, grammar: grammar)
++        if matchesKeyword("SIBLINGS", in: buffer, start: wordStart, end: wordEnd) {
++            (wordStart, wordEnd) = nextWordRange(in: buffer, from: wordEnd, grammar: grammar)
++        }
++        return matchesKeyword("BY", in: buffer, start: wordStart, end: wordEnd) ? wordEnd : nil
++    }
 +
-+// The personal rows a build before 0114 left.
-+#[derive(Default)]
-+struct Left {
-+    rows: BTreeMap<RecordKey, Vec<ApprovalRow>>,
-+    held: BTreeMap<RecordKey, HeldRow>,
-+    prior: Vec<String>,
- }
- 
--pub(crate) const PRIOR: &str = "prior/";
-+impl Left {
-+    fn is_empty(&self) -> bool {
-+        self.rows.is_empty() && self.held.is_empty() && self.prior.is_empty()
++    // A lock or a clause that ends a statement, told by the words after it, so a column named `lock` or `option`
++    // is never one: `FOR UPDATE`, `FOR SHARE`, `FOR NO KEY UPDATE`, `FOR KEY SHARE`, T-SQL's `FOR XML`, `FOR JSON` and
++    // `FOR BROWSE` (not `FOR SYSTEM_TIME`, which belongs to the table), MySQL's `LOCK IN SHARE MODE`, and T-SQL's
++    // `OPTION (...)` only where it ends the statement and opens with a query hint, so a CTE, a function or an alias
++    // column list named `option` is never one. MySQL's `INTO OUTFILE` can come before FROM, so it counts only after a
++    // sort.
++    private static func startsLockingClause(in buffer: NSString, start: Int, end: Int, grammar: SQLLexicalGrammar) -> Bool {
++        let (nextStart, nextEnd) = nextWordRange(in: buffer, fr
+```
+
+**File**: `apple/Packages/TableProCore/Tests/TableProPluginKitTests/PluginRowWindowDefaultsTests.swift` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++import Foundation
++import TableProPluginKit
++import Testing
++
++private final class DialectSpellingDriver: PluginDatabaseDriver, @unchecked Sendable {
++    var supportsSchemas: Bool { false }
++    var supportsTransactions: Bool { false }
++    var currentSchema: String? { nil }
++
++    func connect() async throws {}
++    func disconnect() {}
++    func execute(query: String) async throws -> PluginQueryResult {
++        PluginQueryResult(columns: [], columnTypeNames: [], rows: [], rowsAffected: 0, executionTime: 0)
++    }
++
++    func fetchTables(schema: String?) async throws -> [PluginTableInfo] { [] }
++    func fetchColumns(table: String, schema: String?) async throws -> [PluginColumnInfo] { [] }
++    func fetchIndexes(table: String, schema: String?) async throws -> [PluginIndexInfo] { [] }
++    func fetchForeignKeys(table: String, schema: String?) async throws -> [PluginForeignKeyInfo] { [] }
++    func fetchTableDDL(table: String, schema: String?) async throws -> String { "" }
++    func fetchViewDefinition(view: String, schema: String?) async throws -> String { "" }
++    func fetchTableMetadata(table: String, schema: String?) async throws -> PluginTableMetadata {
++        PluginTableMetadata(tableName: table)
++    }
++    func fetchDatabases() async throws -> [String] { [] }
++    func fetchDatabaseMetadata(_ database: String) async throws -> PluginDatabaseMetadata {
++        PluginDatabaseMetadata(name: database)
 +    }
 +}
- 
- // The person's side of the queue, over one state file and its stores.
- pub struct Queue<'a> {
-@@ -749,15 +770,6 @@ impl Queue<'_> {
-                 }
-             }
-         }
--        // The wait ends with its last approved member, and the copy from before it with it, so a later wait keeps its
--        // own.
--        if rows_of(txn.as_mut(), key)
--            .await?
--            .iter()
--            .all(|row| row.decision == ApprovalDecision::Approved)
--        {
--            txn.delete(&RowKey::LegacyMirror(prior_item(key))).await?;
--        }
-         self.fence.check()?;
-         txn.commit().await?;
-         Ok(())
-@@ -800,20 +812,15 @@ impl Queue<'_> {
-                 .await?;
-         }
-         let mut txn = self.state.begin().await?;
--        let mut asked = false;
-         for row in rows {
-             let held = pulled_value(get(Some(&fields), &row.field));
-             if row.decision == ApprovalDecision::Approved || held == row.pulled {
-                 txn.delete(&RowKey::Approval(row.key, row.field)).await?;
-             } else {
--                asked = true;
-                 txn.put(Row::Approval(holding(&row, held))).await?;
-             }
-         }
-         txn.delete(&RowKey::Held(key.clone())).await?;
--        if !asked {
--            txn.delete(&RowKey::LegacyMirror(prior_item(key))).await?;
--        }
-         self.fence.check()?;
-         txn.commit().await?;
-         Ok(())
-@@ -830,7 +837,6 @@ impl Queue<'_> {
-         if awaits(txn.as_mut(), key).await? {
-             txn.delet
++
++private final class ReleaseSpellingDriver: PluginDatabaseDriver, @unchecked Sendable {
++    var supportsSchemas: Bool { false }
++    var supportsTransactions: Bool { false }
++    var currentSchema: String? { nil }
++
++    func connect() async throws {}
++    func disconnect() {}
++    func execute(query: String) async throws -> PluginQueryResult {
++        PluginQueryResult(columns: [], columnTypeNames: [], rows: [], rowsAffected: 0, executionTime: 0)
++    }
++
++    func fetchTables(schema: String?) async throws -> [PluginTableInfo] { [] }
++    func fetchColumns(table: String, schema: String?) async throws -> [PluginColumnInfo] { [] }
++    func fetchIndexes(table: String, schema: String?) async throws -> [PluginIndexInfo] { [] }
++    func fetchForeignKeys(table: String, schema: String?) async throws -> [PluginForeignKeyInfo] { [] }
++    func fetchTableDDL(table: String, schema: String?) async throws -> String { "" }
++    func fetchViewDefinition(view: String, schema: String?) async throws -> String { "" }
++    func fetchTableMetadata(table: String, schema: String?) async throws -> PluginTableMetadata {
++        PluginTableMetadata(tableName: table)
++    }
++    func fetchDatabases() async throws -> [String] { [] }
++    func fetchDatabaseMetadata(_ database: String) async throws -> PluginDatabaseMetadata {
++        PluginDatabaseMetadata(name: database)
++    }
++
++    func windowedStatement(_ statement: String, columns: [String], limit: Int, offset: Int) -> String? {
++        "\(statement) WINDOW \(columns.joined(separator: ",")) \(offset) \(limit)"
++    }
++
++    func schemaOperationRefusal(_ operation: PluginSchemaOperation) -> String? {
++        guard case .reorderColumns = operation else { return nil }
++        return "This release cannot change the column order."
++    }
++}
++
++struct PluginRowWindowDefaultsTests {
++    @Test("A driver built before windowed statements existed leaves the row limit to the dialect")
++    func windowedStatementDefaultsToNone() {
++        let driver: any PluginDatabaseDriver = DialectSpellingDriver()
++        #expect(driver.windowedStatement("SELECT * FROM t", columns: [], limit: 10, offset: 0) == nil)
++        #expect(driver.windowedStatement("SELECT * FROM t", columns: ["ID", "NAME"], limit: 10, offset: 20) == nil)
++    }
++
++    @Test("A driver's own spelling is what the host reaches through the protocol")
++    func windowedStatementIsARequirement() {
++        let driver: any PluginDatabaseDriver = ReleaseSpellingDriver()
++        #expect(
++            driver.windowedStatement("SELECT * FROM t", columns: ["ID", "NAME"], limit: 10, offset: 20)
++                == "SELECT * FROM t WINDOW ID,NAME 20 10"
++        )
++    }
++
++    @Test("A driver built before the reorder question existed refuses no reorder")
++    func reorderRefusalDefaultsToNone() {
++        let driver: any PluginDatabaseDriver = DialectSpellingDriver()
++        #expect(driver.schemaOperationRefusal(.reorderColumns) == nil)
++    }
++
++    @Test("A driver can refuse a reorder without refusing anything else")
++    func reorderRefusalIsTheDriversOwn() {
++        let driver: any PluginDatabaseDriver = ReleaseSpellingDriver()
++        #expect(driver.schemaOperationRefusal(.reorderColumns) == "This release cannot change the column order.")
++        #expect(driver.schemaOperationRefusal(.renameCheckConstraint(from: "a", to: "b")) == nil)
++    }
++}
 ```
 
-**File**: `core/crates/sync/src/adapters/fields.rs` (modified, +87/-77)
+**File**: `apple/Packages/TableProCore/Tests/TableProSQLGrammarTests/SQLStatementRowLimitTests.swift` (modified, +137/-0)
 ```diff
-@@ -1,7 +1,8 @@
- // Each member of a record by the class that rules it (0044, Fields a pull applies only with approval; 0061): a walk
- // over a record's wire schema to the members a class decides, named by a JSON Pointer (RFC 6901). An object the schema
- // describes is walked into, so its own members decide; an entries list is judged by entry, a settings record by
--// option, and anything else as one value. A member the schema does not name waits for approval.
-+// option, and anything else as one value. Only a team's changes wait (0114, Approvals): the personal scope, on TablePro
-+// Sync and on iCloud, takes a pulled change on pull. In a team a member the schema does not name waits.
- 
- use std::collections::BTreeSet;
- 
-@@ -26,12 +27,24 @@ impl Rule {
-     fn of(class: Class, scope: ScopeName) -> Self {
-         match class {
-             Class::Inert => Self::Applies,
--            Class::Approval(approval) => Self::Waits(approval),
-+            Class::Approval(approval) => Self::waits(approval, scope),
-             Class::DeviceOnly | Class::Dropped => Self::Stays,
-             // Which entry a driver keeps on the device is the adapter's to leave out; on the wire each one waits.
-             Class::ByEntry => Rule::of(entry_class(scope.records_scope(), None), scope),
-         }
+@@ -178,6 +178,143 @@ struct SQLStatementRowLimitTests {
+         #expect(!hasLimit("SELECT * FROM t;"))
      }
+ 
++    // MARK: - The statement's sort
 +
-+    fn waits(approval: Approval, scope: ScopeName) -> Self {
-+        match scope {
-+            ScopeName::Team(_) => Self::Waits(approval),
-+            ScopeName::Personal | ScopeName::History => Self::Applies,
++    private func sortClause(_ sql: String) -> String {
++        (sql as NSString).substring(with: SQLStatementRowLimit.sortClauseRange(sql, grammar: Self.postgreSQL))
++    }
++
++    private func sortLocation(_ sql: String) -> Int {
++        SQLStatementRowLimit.sortClauseRange(sql, grammar: Self.postgreSQL).location
++    }
++
++    @Test("sortClauseRange covers a sort whose expression holds parentheses")
++    func sortWithParentheses() {
++        #expect(sortClause("SELECT * FROM t ORDER BY (SELECT NULL)") == "ORDER BY (SELECT NULL)")
++        #expect(sortClause("SELECT * FROM t ORDER BY COALESCE(a, b) DESC") == "ORDER BY COALESCE(a, b) DESC")
++        #expect(sortClause("SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 0 ROWS") == "ORDER BY (SELECT NULL) ")
++    }
++
++    @Test("sortClauseRange ends the sort at the clause after it")
++    func sortEndsAtNextClause() {
++        #expect(sortClause("SELECT id FROM t ORDER BY id LIMIT 1") == "ORDER BY id ")
++        #expect(sortClause("SELECT id FROM t ORDER BY id DESC NULLS LAST LIMIT ALL") == "ORDER BY id DESC NULLS LAST ")
++        #expect(sortClause("SELECT id FROM t ORDER BY 2 FOR UPDATE") == "ORDER BY 2 ")
++        #expect(sortClause("SELECT id FROM t ORDER BY \"id\" OFFSET :skip ROWS") == "ORDER BY \"id\" ")
++        #expect(sortClause("SELECT id FROM t ORDER BY id COLLATE \"C\" FETCH FIRST 5 ROWS ONLY") == "ORDER BY id COLLATE \"C\" ")
++    }
++
++    @Test("A sort before a set operator belongs to its branch, not the statement")
++    func branchSortIsNotTheStatements() {
++        let branch = "SELECT id FROM a ORDER BY abs(id) UNION ALL SELECT id FROM b"
++        #expect(sortLocation(branch) == (branch as NSString).length)
++        let last = "SELECT id FROM a UNION ALL SELECT id FROM b ORDER BY id LIMIT 5"
++        #expect(sortClause(last) == "ORDER BY id ")
++        let limited = "SELECT id FROM a LIMIT 1 UNION ALL SELECT id FROM b"
++        #expect(sortLocation(limited) == (limited as NSString).length)
++        let column = "SELECT minus FROM t ORDER BY minus"
++        #expect(sortClause(column) == "ORDER BY minus")
++    }
++
++    @Test("A CTE, table function or call named limit is not a row limit")
++    func limitNamedObjects() {
++        for sql in [
++            "WITH limit(id) AS (SELECT 1) SELECT id FROM limit",
++            "SELECT * FROM t WHERE n = limit(1) AND m = 2",
++            "SELECT * FROM dbo.limit(5)"
++        ] {
++            #expect(sortLocation(sql) == (sql as NSString).length, "\(sql)")
 +        }
 +    }
 +
-+    // A member no schema or registry names.
-+    fn unnamed(scope: ScopeName) -> Self {
-+        Self::waits(Approval::Always, scope)
++    @Test("sortClauseRange keeps a column named after a clause inside the sort")
++    func sortKeepsKeywordNamedColumns() {
++        #expect(sortClause("SELECT * FROM t ORDER BY offset DESC LIMIT 5") == "ORDER BY offset DESC ")
++        #expect(sortClause("SELECT * FROM t ORDER BY region, limit") == "ORDER BY region, limit")
++        #expect(sortClause("SELECT * FROM t ORDER BY t.format") == "ORDER BY t.format")
++        #expect(sortClause("SELECT * FROM t ORDER BY CASE WHEN a THEN limit ELSE offset END") ==
++            "ORDER BY CASE WHEN a THEN limit ELSE offset END")
++        #expect(sortClause("SELECT * FROM t ORDER BY amount DIV offset DESC LIMIT 5") == "ORDER BY amount DIV offset DESC ")
++        #expect(sortClause("SELECT * FROM t ORDER BY a IS DISTINCT FROM offset LIMIT 5") ==
++            "ORDER BY a IS DISTINCT FROM offset ")
++        #expect(sortClause("SELECT * FROM t ORDER BY ts AT TIME ZONE format LIMIT 5") ==
++            "ORDER BY ts AT TIME ZONE format ")
 +    }
- }
- 
- #[derive(Debug, Clone, PartialEq, Eq)]
-@@ -40,8 +53,6 @@ pub struct Member {
-     pub rule: Rule,
- }
- 
--const ALWAYS: Rule = Rule::Waits(Approval::Always);
--
- // The members of `kind` either copy holds, each once, in a stable order.
- pub fn members(kind: Kind, scope: ScopeName, a: Option<&Value>, b: Option<&Value>) -> Vec<Member> {
-     let mut out = Vec::new();
-@@ -67,7 +78,10 @@ fn walk_object(
-         let pointer = format!("{prefix}/{}", escape(&name));
-         let (left, right) = (a.and_then(|a| a.get(&name)), b.and_then(|b| b.get(&name)));
-         let Some(field) = fields.iter().find(|field| field.key == name) else {
--            out.push(Member { pointer, rule: ALWAYS });
-+            out.push(Member {
-+                pointer,
-+                rule: Rule::unnamed(scope),
-+            });
-             continue;
-         };
-         let rule = Rule::of(field.class, scope);
-@@ -121,7 +135,7 @@ fn walk_entries(scope: ScopeName, a: Option<&Value>, b: Option<&Value>, prefix:
- 
- // A driver's field by the trust the core gives its id (`field_trust`, the Mac's `ConnectionFieldTrust`): a secret or
- // a value the host sets never comes from a pull, a field for the person's own devices is dropped in a team, and any
--// other field waits.
-+// other field waits in a team.
- fn entry_rule(scope: ScopeName, id: &str) -> Rule {
-     let trust = field_trust(id).map(|trust| match trust {
-         FieldTrust::Secret => "secret",
-@@ -150,7 +164,7 @@ fn keyed(value: Option<&Value>) -> bool {
- }
- 
- // A settings record's options by the class its platform's registry gives each one in the record's category; an
--// option or a category nobody has classed waits (0061, 6).
-+// option or a category nobody has classed is judged as a member no schema names (0061, 6).
- #[expect(
-     clippy::too_many_arguments,
-     reason = "both copies of the record and of its options, with where they sit"
-@@ -177,7 +191,7 @@ fn walk_options(
-         Some(Document::List(fields)) if keyed(a) && keyed(b) => walk_list(kind, scope, fields, a, b, prefix, out),
-         _ => out.push(Member {
-             pointer: prefix.to_owned(),
--            rule: ALWAYS,
-+            rule: Rule::unnamed(scope),
-         }),
-     }
- }
-@@ -378,84 +392,90 @@ mod tests {
-             .map(|member| member.rule)
-     }
- 
-+    const ALWAYS: Rule = Rule::Waits(Approval::Always);
 +
-     #[test]
--    fn nested_members_take_their_own_class() {
-+    fn nested_members_take_their_own_class_in_a_team() {
-         let record = json!({
-             "name": "Prod",
-             "host": "db",
--            "ssh_config": {"host": "bastion", "totp_digits": 6, "future": 1},
--            "local_only": true,
-+            "sshConfig": {"host": "bastion", "totpDigits": 6, "future": 1},
-+            "localOnly": true,
-+            "future": 1,
-         });
-+        let rule = |pointer| rule_of(Kind::LibraryConnection, ScopeName::Team(team()), &record, pointer);
++    @Test("sortClauseRange covers Oracle's ORDER SIBLINGS BY")
++    func sortSiblings() {
++        #expect(sortClause("SELECT * FROM emp CONNECT BY PRIOR id = mgr ORDER SIBLINGS BY name") == "ORDER SIBLINGS BY name")
++    }
 +
-+        assert_eq!(rule("/name"), Some(Rule::Applies));
-+        assert_eq!(rule("/host"), Some(ALWAYS));
-+        assert_eq!(rule("/sshConfig/totpDigits"), Some(Rule::Applies));
-+        assert_eq!(rule("/sshConfig/host"), Some(ALWAYS));
-+        assert_eq!(rule("/sshConfig/future"), Some(ALWAYS));
-+        assert_eq!(rule("/localOnly"), Some(Rule::Stays));
-+       
++    @Test("sortClauseRange skips an ORDER BY inside parentheses, a string or a comment")
++    func sortIgnoresNested() {
++        let window = "SELECT ROW_NUMBER() OVER (ORDER BY a) FROM t"
++        #expect(sortLocation(window) == (window as NSString).length)
++        let subquery = "SELECT * FROM (SELECT * FROM t ORDER BY a) s LIMIT 3"
++        #expect(sortLocation(subquery) == (subquery as NSString).range(of: "LIMIT 3").location)
++        let quoted = "SELECT 'ORDER BY a' FROM t -- ORDER BY b"
++        #expect(sortLocation(quoted) == (quoted as NSString).length)
++        #expect(sortClause("SELECT ROW_NUMBER() OVER (ORDER BY a) FROM t ORDER BY b") == "ORDER BY b")
++    }
++
++    @Test("sortClauseRange takes the last sort of a compound statement")
++    func sortCompound() {
++        #expect(sortClause("SELECT a FROM t UNION SELECT a FROM u ORDER BY a") == "ORDER BY a")
++    }
++
++    @Test("sortClauseRange puts a missing sort before the row limit, past a column named offset")
++    func sortInsertionPoint() {
++        let sql = "SELECT offset, name FROM events LIMIT 10 OFFSET 20"
++     
 ```
 
-**File**: `core/crates/sync/src/cloudkit/fetch/mod.rs` (modified, +0/-1)
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleCoreConnection.swift` (modified, +12/-3)
 ```diff
-@@ -33,7 +33,6 @@ mod stores;
+@@ -986,12 +986,22 @@ public final class OracleCoreConnection: @unchecked Sendable {
+         continuation.finish()
+     }
  
- pub(crate) use copy::{key_of_name as listed_key, wire_fields};
- pub use rebase::{RebaseFailure, Rebased, ServerChanged};
--pub(in crate::cloudkit) use settle::{PRIOR, prior_of};
- pub(in crate::cloudkit) use stores::{carried, stored_id};
++    public func streamQuery(
++        _ query: String,
++        batching: OracleRowBatcher,
++        onElement: @escaping @Sendable (OracleStreamElement) async -> Void
++    ) async throws {
++        try await streamQuery(query, binds: [], batching: batching, onElement: onElement)
++    }
++
+     // The next row is read only once `onElement` returns, so a caller that waits in it holds the statement open.
+     public func streamQuery(
+         _ query: String,
++        binds: [OracleBindValue],
+         batching: OracleRowBatcher,
+         onElement: @escaping @Sendable (OracleStreamElement) async -> Void
+     ) async throws {
++        let statement = OracleStatement(unsafeSQL: query, binds: OracleBindValue.bindings(for: binds))
+         let role = OracleTransactionRole(of: query)
+         await queryGate.acquire()
  
- use copy::Incoming;
+@@ -1003,7 +1013,7 @@ public final class OracleCoreConnection: @unchecked Sendable {
+                 let zones = await sessionZones(on: connection)
+                 let regions = await timeZoneRegions(on: connection)
+                 try await streamRows(
+-                    query,
++                    statement,
+                     options: OracleRowLimits.fetching(admitted.options, rowBudget: batching.expectedRows),
+                     zones: zones,
+                     regions: regions,
+@@ -1025,15 +1035,14 @@ public final class OracleCoreConnection: @unchecked Sendable {
+     }
+ 
+     private func streamRows(
+-        _ query: String,
++        _ statement: OracleStatement,
+         options: StatementOptions,
+         zones: OracleSessionTimeZones,
+         regions: OracleTimeZoneRegions,
+         batching: OracleRowBatcher,
+         on connection: OracleNIO.OracleConnection,
+         onElement: @escaping @Sendable (OracleStreamElement) async -> Void
+     ) async throws {
+-        let statement = OracleStatement(unsafeSQL: query)
+         let stream = try await connection.execute(statement, options: options, logger: nioLogger)
+ 
+         let columns = stream.columns.map(OracleResultColumn.init)
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleRowLimit.swift` (added, +100/-0)
+```diff
+@@ -0,0 +1,100 @@
++import Foundation
++
++// An unknown release gets the 11g forms: ROWNUM runs on every release, the row limiting clause only from 12.1.
++// The helper aliases are quoted lowercase, so only a quoted lowercase column can collide with one, and stay under
++// the 30 bytes 11.2 allows (ORA-00972).
++public enum OracleRowLimit {
++    public static func leadingRows(of statement: String, limit: Int, release: OracleServerRelease?) -> String {
++        let statement = closed(statement)
++        if release?.hasRowLimitingClause == true {
++            return "\(statement) FETCH FIRST \(limit) ROWS ONLY"
++        }
++        return "SELECT * FROM (\(statement)) WHERE ROWNUM <= \(limit)"
++    }
++
++    // `columns` are the ones `statement` returns. Nil on 11g for a later page with no columns: the row number has to
++    // be projected away, and `*` would show it.
++    public static func page(
++        of statement: String,
++        columns: [String],
++        limit: Int,
++        offset: Int,
++        release: OracleServerRelease?
++    ) -> String? {
++        guard offset > 0 else { return leadingRows(of: statement, limit: limit, release: release) }
++        let statement = closed(statement)
++        if release?.hasRowLimitingClause == true {
++            return "\(statement) OFFSET \(offset) ROWS FETCH NEXT \(limit) ROWS ONLY"
++        }
++        guard !columns.isEmpty else { return nil }
++
++        let rowNumber = quote(rowNumberAlias(avoiding: columns))
++        let projection = columns.map(quote).joined(separator: ", ")
++        let end = pageEnd(limit: limit, offset: offset)
++        let numbered = "SELECT \"tablepro_page\".*, ROWNUM \(rowNumber) FROM (\(statement)) \"tablepro_page\" WHERE ROWNUM <= \(end)"
++        // Without the outer ORDER BY nothing promises the page keeps the inner order.
++        return "SELECT \(projection) FROM (\(numbered)) WHERE \(rowNumber) > \(offset) ORDER BY \(rowNumber)"
++    }
++
++    public static func tablePage(
++        from source: String,
++        where condition: String?,
++        orderBy: String?,
++        columns: [String],
++        limit: Int,
++        offset: Int,
++        release: OracleServerRelease?
++    ) -> String {
++        let filter = condition.flatMap { $0.isEmpty ? nil : " WHERE \(closed($0))" } ?? ""
++        let sort = orderBy.flatMap { $0.isEmpty ? nil : " \($0)" } ?? ""
++        // `*` wherever it can, so a first page shows the table as it is now: a list the host read earlier can name a
++        // column another session dropped. A later 11g page names the columns, to leave out its row number, each once
++        // inside, since an inline view refuses a repeated name (ORA-00918).
++        let namesColumns = offset > 0 && release?.hasRowLimitingClause != true && !columns.isEmpty
++        let projection = namesColumns ? namedOnce(columns).map(quote).joined(separator: ", ") : "*"
++        let statement = "SELECT \(projection) FROM \(source)\(filter)\(sort)"
++        if let page = page(of: statement, columns: columns, limit: limit, offset: offset, release: release) {
++            return page
++        }
++
++        // A tab restored on a later page whose schema read failed has no columns. A page of the source's own ROWIDs
++        // needs none; a view with DISTINCT or GROUP BY has no ROWID and answers ORA-01446.
++        let end = pageEnd(limit: limit, offset: offset)
++        let rowIDs = "SELECT ROWID \"tablepro_rid\" FROM \(source)\(filter)\(sort)"
++        let numbered = "SELECT \"tablepro_rid\", ROWNUM \"tablepro_rn\" FROM (\(rowIDs)) WHERE ROWNUM <= \(end)"
++        let join = "\"tablepro_t\".ROWID = \"tablepro_p\".\"tablepro_rid\" AND \"tablepro_p\".\"tablepro_rn\" > \(offset)"
++        return "SELECT \"tablepro_t\".* FROM \(source) \"tablepro_t\", (\(numbered)) \"tablepro_p\" WHERE \(join) "
++            + "ORDER BY \"tablepro_p\".\"tablepro_rn\""
++    }
++
++    // A `--` comment runs to the line break, so a statement or filter that may hold one ends on a line break before
++    // anything is put after it. A line break is blank wherever it falls.
++    private static func closed(_ sql: String) -> String {
++        sql.contains("--") ? sql + "\n" : sql
++    }
++
++    // By code points, as the server tells names apart.
++    private static func namedOnce(_ columns: [String]) -> [String] {
++        var seen = Set<[Unicode.Scalar]>()
++        return columns.filter { seen.insert(Array($0.unicodeScalars)).inserted }
++    }
++
++    private static func pageEnd(limit: Int, offset: Int) -> Int {
++        let (end, overflow) = offset.addingReportingOverflow(limit)
++        return overflow ? Int.max : end
++    }
++
++    private static func rowNumberAlias(avoiding columns: [String]) -> String {
++        var alias = "tablepro_rn"
++        var suffix = 1
++        while columns.contains(alias) {
++            suffix += 1
++            alias = "tablepro_rn\(suffix)"
++        }
++        return alias
++    }
++
++    private static func quote(_ name: String) -> String {
++   
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleScalarType.swift` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++import Foundation
++
++// The types Oracle compares with `=` and sorts. Measured on 23ai, everything else fails or matches nothing: a LOB or
++// VECTOR raises ORA-22848, a LONG ORA-00997, XMLTYPE and object types ORA-00932, and a JSON column compared with its
++// own text matches no row at all.
++public enum OracleScalarType {
++    public static func contains(_ typeName: String) -> Bool {
++        names.contains(baseName(typeName))
++    }
++
++    // Uppercased, every parenthesized modifier removed and spaces collapsed, so `TIMESTAMP(6) WITH TIME ZONE`,
++    // `timestamp with time zone` and `TIMESTAMP WITH TIME ZONE` agree.
++    public static func baseName(_ typeName: String) -> String {
++        var result = ""
++        var depth = 0
++        for character in typeName.uppercased() {
++            switch character {
++            case "(":
++                depth += 1
++            case ")":
++                depth = max(depth - 1, 0)
++            default:
++                guard depth == 0 else { continue }
++                result.append(character)
++            }
++        }
++        return result.split(whereSeparator: \.isWhitespace).joined(separator: " ")
++    }
++
++    private static let names: Set<String> = [
++        "VARCHAR2", "VARCHAR", "NVARCHAR2", "CHAR", "NCHAR",
++        "NUMBER", "FLOAT", "INTEGER", "INT", "SMALLINT", "DECIMAL", "DEC", "NUMERIC", "REAL", "DOUBLE PRECISION",
++        "BINARY_FLOAT", "BINARY_DOUBLE", "BINARY_INTEGER", "PLS_INTEGER",
++        "DATE", "TIMESTAMP", "TIMESTAMP WITH TIME ZONE", "TIMESTAMP WITH LOCAL TIME ZONE",
++        "INTERVAL DAY TO SECOND", "INTERVAL YEAR TO MONTH",
++        "RAW", "ROWID", "UROWID", "BOOLEAN"
++    ]
++}
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleServerRelease.swift` (modified, +5/-0)
+```diff
+@@ -18,6 +18,11 @@ public struct OracleServerRelease: Sendable, Equatable {
+         major >= 12
+     }
+ 
++    // 12.1 brought the row limiting clause, `OFFSET n ROWS` and `FETCH FIRST n ROWS ONLY`. 11g answers ORA-00933.
++    public var hasRowLimitingClause: Bool {
++        major >= 12
++    }
++
+     // 23ai brought `DEFAULT ON NULL FOR INSERT AND UPDATE` and the `DEFAULT_ON_NULL_UPD` column that reports it.
+     public var hasDefaultOnNullForUpdate: Bool {
+         major >= 23
 ```
 
 ---
 
-### Incident Patch 3: `eb944691` (2026-12-01)
-**Commit Message**: fix(sync): a reopen after a sign-in change gives way to a provider a caller asked for after it (#4799)
+### Incident Patch 3: `0668711d` (2026-12-17)
+**Commit Message**: fix(windows): wire the ER diagram tab, fix header draw, terminal focus and add query splitter (#5081)
 
-**File**: `apple/TablePro/Core/Sync/Coordinator/SyncEngineHost.swift` (modified, +45/-4)
+**File**: `windows/src/TablePro.App/MainWindow.xaml` (modified, +3/-0)
 ```diff
-@@ -51,11 +51,15 @@ final class SyncEngineHost {
-     private let open: @MainActor (SyncProviderTag, any SyncListener) async throws -> any SyncEngine
-     private let keepICloudAccount: @MainActor (String?) -> Void
-     private let keepServiceAccount: @MainActor (String?) -> Void
--    private typealias Opening = (provider: SyncProviderTag, signIn: Int, task: Task<any SyncEngine, any Error>)
-+    private typealias Opening = (
-+        provider: SyncProviderTag, signIn: Int, index: Int, task: Task<any SyncEngine, any Error>
-+    )
-     private var opening: Opening?
-     private var opened: (provider: SyncProviderTag, engine: any SyncEngine)?
-     // Each sign-in, sign-out or switch, so an open that began under the one before is never kept.
-     private var signIn = 0
-+    // Each open started, so a reopen tells a caller's newer choice from an open that was out before it.
-+    private var opens = 0
-     private var signInObserver: AnyCancellable?
-     // Each closed service's flush of the marks it still held and its close, which a quit waits for.
-     private var retiring: [UUID: Task<Void, Never>] = [:]
-@@ -95,12 +99,47 @@ final class SyncEngineHost {
-             retire(old)
-         }
-         opened = nil
-+        let asked = opens
-         Task { [weak self] in
--            guard (try? await self?.engine(for: provider)) != nil else { return }
-+            guard await self?.reopen(provider, after: asked) == true else { return }
-             self?.reopened.send()
-         }
-     }
+@@ -180,6 +180,9 @@
+                 <MenuFlyoutItem x:Uid="MenuProcesses" x:Name="MenuProcesses" AutomationProperties.AutomationId="MenuProcesses" Click="OnProcesses" IsEnabled="False">
+                     <MenuFlyoutItem.Icon><SymbolIcon Symbol="List" /></MenuFlyoutItem.Icon>
+                 </MenuFlyoutItem>
++                <MenuFlyoutItem x:Uid="MenuERDiagram" x:Name="MenuERDiagram" AutomationProperties.AutomationId="MenuERDiagram" Click="OnERDiagram" IsEnabled="False">
++                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE9D9;" /></MenuFlyoutItem.Icon>
++                </MenuFlyoutItem>
+                 <MenuFlyoutItem x:Uid="MenuServerSettings" x:Name="MenuServerSettings" AutomationProperties.AutomationId="MenuServerSettings" Click="OnServerSettings" IsEnabled="False">
+                     <MenuFlyoutItem.Icon><SymbolIcon Symbol="List" /></MenuFlyoutItem.Icon>
+                 </MenuFlyoutItem>
+```
+
+**File**: `windows/src/TablePro.App/MainWindow.xaml.cs` (modified, +3/-0)
+```diff
+@@ -2283,6 +2283,7 @@ private void UpdateCommands()
+         MenuExportDatabase.IsEnabled = workspace?.CanExportDatabase ?? false;
+         MenuImportSqlFile.IsEnabled = workspace?.CanImportSqlFile ?? false;
+         MenuProcesses.IsEnabled = workspace?.CanShowProcesses ?? false;
++        MenuERDiagram.IsEnabled = workspace is not null;
+         MenuServerSettings.IsEnabled = workspace?.CanShowServerSettings ?? false;
+         foreach (var item in new[] { MenuCut, MenuFind, MenuReplace })
+         {
+@@ -2729,6 +2730,8 @@ private async void OnImportSqlFile(object sender, RoutedEventArgs e)
  
-+    // The provider the closed service served opens again, unless a caller asked for iCloud's or TablePro Sync's after
-+    // the change, which is the newer choice: a reopen that waited behind that open never replaces it. A read of the
-+    // account's keys or teams asks for any service, and gives way to the reopen as before.
-+    private func reopen(_ provider: SyncProviderTag, after asked: Int) async -> Bool {
-+        var asked = asked
-+        while true {
-+            if let opened {
-+                if Self.serves(opened.provider, provider) {
-+                    return true
-+                }
-+                if opened.provider != .off {
-+                    return false
-+                }
-+            }
-+            let current: Opening
-+            if let opening {
-+                if opening.index > asked, opening.provider != .off, !Self.serves(opening.provider, provider) {
-+                    return false
-+                }
-+                current = opening
-+            } else {
-+                current = startOpening(provider)
-+                asked = current.index
-+            }
-+            let result = await current.task.result
-+            if opening?.task == current.task {
-+                opening = nil
-+            }
-+            if case .failure = result, current.signIn == signIn, Self.serves(current.provider, provider) {
-+                return false
+     private void OnProcesses(object sender, RoutedEventArgs e) => Workspace?.OpenProcesses();
+ 
++    private void OnERDiagram(object sender, RoutedEventArgs e) => Workspace?.OpenDiagram(null);
++
+     private async void OnServerSettings(object sender, RoutedEventArgs e)
+     {
+         if (Workspace is { } workspace)
+```
+
+**File**: `windows/src/TablePro.App/Strings/en-US/Resources.resw` (modified, +6/-0)
+```diff
+@@ -10944,6 +10944,12 @@ New fingerprint: {2}</value>
+   <data name="MenuProcesses.Text" xml:space="preserve">
+     <value>Server processes</value>
+   </data>
++  <data name="MenuERDiagram.Text" xml:space="preserve">
++    <value>ER diagram</value>
++  </data>
++  <data name="ObjectMenuERDiagram" xml:space="preserve">
++    <value>ER diagram</value>
++  </data>
+   <data name="ObjectMenuExportDatabase" xml:space="preserve">
+     <value>Export database...</value>
+   </data>
+```
+
+**File**: `windows/src/TablePro.App/Views/QueryTabView.xaml` (modified, +11/-2)
+```diff
+@@ -4,7 +4,8 @@
+     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+     xmlns:editor="using:TablePro.Editor"
+-    xmlns:local="using:TablePro.App.Views">
++    xmlns:local="using:TablePro.App.Views"
++    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
+ 
+     <Grid>
+         <!-- Vim's mode badge, colored by mode as the macOS editor bar colors it. -->
+@@ -43,6 +44,7 @@
+             <RowDefinition Height="Auto" />
+             <RowDefinition Height="*" MinHeight="96" />
+             <RowDefinition Height="Auto" />
++            <RowDefinition Height="Auto" />
+             <RowDefinition Height="*" MinHeight="96" />
+         </Grid.RowDefinitions>
+ 
+@@ -157,6 +159,13 @@
+             </InfoBar>
+         </StackPanel>
+ 
+-        <local:ResultsPane x:Name="Results" Grid.Row="3" />
++        <toolkit:GridSplitter
++            Grid.Row="3"
++            Height="8"
++            HorizontalAlignment="Stretch"
++            ResizeBehavior="BasedOnAlignment"
++            ResizeDirection="Rows" />
++
++        <local:ResultsPane x:Name="Results" Grid.Row="4" />
+     </Grid>
+ </UserControl>
+```
+
+**File**: `windows/src/TablePro.App/Views/TerminalTabView.cs` (modified, +1/-3)
+```diff
+@@ -360,7 +360,6 @@ is not { } launch
+             _life.Reopening();
+             WithdrawNotice();
+             ShowState();
+-            var focused = OwnsFocus();
+             _terminal.DetachSession();
+             _session?.Dispose();
+             _session = null;
+@@ -391,8 +390,7 @@ is not { } launch
+             _terminal.Attach(session);
+             _find.Restart();
+             ShowState();
+-            // Only where the keyboard was the tab's when the open began, so a slow start never takes it from elsewhere.
+-            if (focused && OwnsFocus())
++            if (OwnsFocus())
+             {
+                 _terminal.FocusTerminal();
+             }
+```
+
+**File**: `windows/src/TablePro.App/Views/WorkspaceView.Diagram.cs` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++using Microsoft.UI.Xaml.Controls;
++
++namespace TablePro.App.Views;
++
++public sealed partial class WorkspaceView
++{
++    private const string DiagramGlyph = "\uE9D9";
++
++    public void OpenDiagram(string? schema)
++    {
++        if (_share is not { } share)
++        {
++            return;
++        }
++
++        foreach (var item in Tabs.TabItems.OfType<TabViewItem>())
++        {
++            if (item.Content is DiagramTabView view && view.Shows(schema))
++            {
++                Tabs.SelectedItem = item;
++                return;
 +            }
 +        }
-+    }
 +
-     // Once the quit is decided: a service opened now would hold writes no flush waits for.
-     func stopReopening() {
-         signInObserver = nil
-@@ -212,6 +251,8 @@ final class SyncEngineHost {
-             opened = nil
-         }
-         let started = signIn
-+        opens += 1
-+        let index = opens
-         let task = Task { [weak self, open, listener = SyncEngineListener(host: self)] in
-             let engine = try await open(provider, listener)
-             if let self, signIn == started {
-@@ -222,8 +263,8 @@ final class SyncEngineHost {
++        var diagram = new DiagramTabView(share, schema, null);
++        var tabItem = new TabViewItem
++        {
++            Header = diagram.Title,
++            IconSource = new FontIconSource { Glyph = DiagramGlyph },
++            Content = diagram,
++        };
++        Take(tabItem);
++        diagram.Load();
++    }
++}
+```
+
+**File**: `windows/src/TablePro.App/Views/WorkspaceView.xaml.cs` (modified, +1/-0)
+```diff
+@@ -2793,6 +2793,7 @@ private void ShowSchemaMenu(FrameworkElement row, string schema, ContextRequeste
              }
-             return engine
          }
--        opening = (provider, started, task)
--        return (provider, started, task)
-+        opening = (provider, started, index, task)
-+        return (provider, started, index, task)
-     }
  
-     private static func serves(_ opened: SyncProviderTag, _ wanted: SyncProviderTag) -> Bool {
++        menu.Items.Add(ObjectMenuItem("ObjectMenuERDiagram", Symbol.PreviewLink, () => OpenDiagram(schema)));
+         AddTransferItems(menu, schema, schemaRow: copyName);
+         if (copyName)
+         {
 ```
 
-**File**: `apple/TableProTests/Core/Sync/SyncProviderCoordinatorTests.swift` (modified, +35/-0)
+**File**: `windows/src/TablePro.DataGrid/DataGridView.cs` (modified, +4/-0)
 ```diff
-@@ -981,6 +981,41 @@ struct SyncEngineHostTests {
-         #expect(closes == [[1], [1], []])
+@@ -777,6 +777,10 @@ private unsafe CellPainter CreatePainter()
+             FontWarmup.Start(s_device.DWrite, painter.FamilyName, BaseFontSize, PreferSoftwareRendering),
+             painter.WarmAsync((float)(DefaultColumnWidth - (CellPainter.Padding * 2)), (float)_rowHeight));
+         Brushes.Apply(painter.Colors);
++        foreach (var header in HeaderCells())
++        {
++            header.ApplyBrushes();
++        }
+         return painter;
      }
  
-+    @Test("A reopen after a sign-in change gives way to another provider asked for before it ran")
-+    func signInReopenKeepsANewerChoice() async throws {
-+        let changes = PassthroughSubject<Void, Never>()
-+        let opened = OSAllocatedUnfairLock<[(SyncProviderTag, FakeSyncEngine)]>(initialState: [])
-+        let host = Self.reopeningHost(signInChanges: changes, opened: opened)
-+        _ = try await host.engine(for: .icloud)
-+
-+        changes.send()
-+        let chosen = try await host.engine(for: .tableproSync)
-+        // The reopen waited on that open, and resumes on the main actor once it ended: one more turn runs it.
-+        await Task {}.value
-+        await host.flushRetired()
-+
-+        #expect(host.openedEngine(for: .tableproSync) === chosen)
-+        #expect(opened.withLock { $0.map { $0.0 } } == [.icloud, .tableproSync])
-+    }
-+
-+    @Test("A reopen after a sign-in change still opens iCloud's service past a read of the account's keys")
-+    func signInReopenOutlastsAnAccountRead() async throws {
-+        let changes = PassthroughSubject<Void, Never>()
-+        let opened = OSAllocatedUnfairLock<[(SyncProviderTag, FakeSyncEngine)]>(initialState: [])
-+        let reopenings = OSAllocatedUnfairLock(initialState: 0)
-+        let host = Self.reopeningHost(signInChanges: changes, opened: opened)
-+        let observer = host.reopened.sink { reopenings.withLock { $0 += 1 } }
-+        _ = try await host.engine(for: .icloud)
-+
-+        changes.send()
-+        _ = try await host.accountScopesEngine()
-+
-+        try await waitUntil { reopenings.withLock { $0 } == 1 }
-+        #expect(host.openedEngine(for: .icloud) != nil)
-+        #expect(opened.withLock { $0.map { $0.0 } } == [.icloud, .off, .icloud])
-+        withExtendedLifetime(observer) {}
-+    }
-+
-     @Test("A sign-in change closes the open service and opens one for the same provider")
-     func signInChangeReopens() async throws {
-         let changes = PassthroughSubject<Void, Never>()
-```
-
-**File**: `apple/changelog.d/4799.fixed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+After a sign-out and sign-in, choosing TablePro Sync could have the Mac open its iCloud sync again in its place.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4830** (2026-12-02): docs(ci): xcode-27 is GitHub's standard Xcode 27 image, not a preview (@datlechin)
-- **PR #4829** (2026-12-02): fix(sync): the status names what stays out of sync and a key state that stops personal sync (@datlechin)
-- **PR #4828** (2026-12-02): fix(core-sync): close waits for Team Library's store writes, and Keep Mine checks the policy before a kept password goes back (@datlechin)
-- **PR #4827** (2026-12-02): fix(core-sync): Off and back on the same account no longer asks about another account (@datlechin)
-- **PR #4826** (2026-12-02): docs(core): record keyless image signing and the LicenseSigner role in ADR 0115 (@datlechin)
-- **PR #4825** (2026-12-02): chore(release): move release/0.89 to main fc3b98c241 for v0.89.0-beta.6 (@datlechin)
+- **PR #5084** (2026-12-17): fix(windows): fix ER diagram crash, query splitter drag and terminal focus (@datlechin)
+- **PR #5083** (2026-12-17): fix(oracle): page and limit rows on Oracle 11g with ROWNUM (@datlechin)
+- **PR #5082** (2026-12-17): ci(deps): bump taiki-e/install-action from 2.90.12 to 2.90.18 in the actions group across 1 directory (@dependabot[bot])
+- **PR #5081** (2026-12-17): fix(windows): wire the ER diagram tab, fix header draw, terminal focus and add query splitter (@datlechin)
+- **PR #5080** (2026-12-17): fix(windows): close each diagram bar through its own handler (@datlechin)
+- **PR #5079** (2026-12-17): build(windows): add Microsoft Store channel to the release workflow (@datlechin)
 
 ---
 
@@ -2739,21 +2717,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core-sync): a locked device that asks to be approved again reads its session's s
+## X. windows): fix ER diagram crash, query splitter drag and terminal focus
 
 **RULE**:
-When implementing operations in `apple/changelog.d/4823.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `windows/changelog.d/5083.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a51d3bc`: core-sync): a locked device that asks to be approved again reads its session's steps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3c7fc8ad`: windows): fix ER diagram crash, query splitter drag and terminal focus. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/changelog.d/4823.fixed.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `windows/changelog.d/5083.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-Ask Another Device… no longer waits until the request expires on a Mac a key change left out.
+Fix ER diagram crash, query splitter drag and terminal focus below the prompt.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2763,7 +2741,7 @@ Ask Another Device… no longer waits until the request expires on a Mac a key c
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a51d3bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3c7fc8ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

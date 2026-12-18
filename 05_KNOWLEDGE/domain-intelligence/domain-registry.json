@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T00:38:41.772Z",
+  "last_updated": "2026-12-18T00:50:38.301Z",
   "total_records": 4341,
   "domains": {
     "A": {
@@ -10918,8 +10918,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "a6d1ee58d8d784b7ae9f0c370687c91cfa68f2034a793c2391b9482d71dab0cd",
-      "created_at": "2026-12-16T19:32:42.692Z"
+      "content_hash": "7c1ed5ed9f27c3ed7c4b300fd994e8b6afcc3494b661deb135520391aff6fe96",
+      "created_at": "2026-12-18T00:50:31.666Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -10987,8 +10987,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "2046d0f57095b6e4e5f6de83b5d753f826fae3add89a55ffdcf1ca8f7056b134",
-      "created_at": "2026-12-16T19:32:49.516Z"
+      "content_hash": "cb3cbd56b542d2a96e0548571e67767d78414acbe948ff9e842154ba4887d9f9",
+      "created_at": "2026-12-18T00:50:38.301Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -36176,8 +36176,8 @@
       "title": "Technical Construction Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-technical-construction-intelligence-tableproapp-tablepro-co.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "10c2c4d6abf9019e8ad6b0cc0a54af426800af2beace35fa7766372be16f5161",
-      "created_at": "2026-12-02T12:41:52.764Z"
+      "content_hash": "fb379ef7baf133f8c23ff60fa8fc4963cd2a22f96b79da5ba636782ed678b43f",
+      "created_at": "2026-12-18T00:50:27.698Z"
     },
     "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-core-invariants",
@@ -36237,8 +36237,8 @@
       "title": "Technical Construction Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-learnings-technical-construction-intelligence-tableproapp-t.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "039bb4bba976a43ae222e9ef8723699a064e367b1b51313232405cfb57b60795",
-      "created_at": "2026-12-02T12:42:08.542Z"
+      "content_hash": "1bf2e1bc12520bca73650ae52d5afe695c89da7ba57df7b6487842dbb042ed91",
+      "created_at": "2026-12-18T00:50:36.960Z"
     },
     "DOM-D-9D38D4A5": {
       "record_id": "DOM-D-9D38D4A5",
@@ -49068,8 +49068,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.2-Design Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-2-design-research-knowledge-intelligence-inclusionai.md",
       "repository": "inclusionAI/Ming-Image-0.2-Design",
-      "content_hash": "4e491835ebe6c381b377384853cb7cfdd3eb41ba54014e9e865ae8b41cad9010",
-      "created_at": "2026-12-09T18:46:27.876Z"
+      "content_hash": "0330d000475a4d86fa729984c3e5b3d4210dec5e6e253b843b435f1c17840366",
+      "created_at": "2026-12-18T00:50:15.925Z"
     },
     "DOM-F-B48FD193": {
       "record_id": "DOM-F-B48FD193",
@@ -49125,8 +49125,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.2-design-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-2-design-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-inclusionai-ming-image-0.2-design-learnings",
-      "content_hash": "e2013b1ce2b267eb3f3e8fce3d58161702463244a4b7697f3725390efdbc4cf8",
-      "created_at": "2026-12-09T18:47:10.772Z"
+      "content_hash": "f2b2b248fd8df99ca86e40bcb464a173dd5fead0c2e986117cf5831c6acd594b",
+      "created_at": "2026-12-18T00:50:35.426Z"
     },
     "domain_intelligence-architecture-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-abue-ammar-tinycast-core-invariants",

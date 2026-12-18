@@ -19926,3 +19926,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-kandinskylab-kandinsky-imagesr-2-0` | `https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0` | `hf-kandins` | Multi-dimensional audit evidence | 2026-12-18T00:24:47.219Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `a2c9d112` | Multi-dimensional audit evidence | 2026-12-18T00:24:58.737Z |
 | `learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-18T00:38:26.351Z |
+| `learn-huggingface-inclusionai-ming-image-0-2-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.2-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-18T00:50:15.548Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `3c7fc8ad` | Multi-dimensional audit evidence | 2026-12-18T00:50:27.014Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `81c17f25` | Multi-dimensional audit evidence | 2026-12-18T00:50:30.998Z |

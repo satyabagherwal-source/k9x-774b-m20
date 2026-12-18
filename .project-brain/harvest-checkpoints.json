@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T00:38:26.370Z",
+  "last_updated": "2026-12-18T00:50:31.008Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "83f68c6bf35e4c231b4286f54c5edfab49134a993735bfe67f7d334ed99ac048",
-      "verified_at": "2026-12-16T19:32:42.040Z",
+      "content_hash": "036dcf7180ec2252f2c2b795f3cbe30b2b4dc8be8c569f6f4a0e8092fb040209",
+      "verified_at": "2026-12-18T00:50:31.007Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T19:32:42.040Z"
+      "last_updated": "2026-12-18T00:50:31.007Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -12096,14 +12096,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tableproapp-tablepro",
-      "content_hash": "1d4262bfbdbf46f69b36593d22b8a65e2a4a30037cdd702b298cc24607e038f8",
-      "verified_at": "2026-12-14T18:03:25.540Z",
+      "content_hash": "e351e1cad58c74582b91e4fc39a63e34def16664f73945cb58f148d3d71f86f2",
+      "verified_at": "2026-12-18T00:50:27.023Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T18:03:25.540Z"
+      "last_updated": "2026-12-18T00:50:27.023Z"
     },
     "twostraws/ControlRoom": {
       "repository": "twostraws/ControlRoom",
@@ -20571,14 +20571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ming-image-0-2-design",
-      "content_hash": "a4c75f78a8080e11c8eafdb232029152bfddf00af63159780be826ee66c15c11",
-      "verified_at": "2026-12-09T18:46:27.594Z",
+      "content_hash": "f75fb62cca5f554ad80a4cd5b1f97d4f1fc5b03911ff1b8b11e1ffb63e3e1d6b",
+      "verified_at": "2026-12-18T00:50:15.565Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T18:46:27.594Z"
+      "last_updated": "2026-12-18T00:50:15.565Z"
     },
     "ai-sage/GigaChat4-708B-A41B": {
       "repository": "ai-sage/GigaChat4-708B-A41B",

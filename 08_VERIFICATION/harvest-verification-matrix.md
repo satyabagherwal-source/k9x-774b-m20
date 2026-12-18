@@ -19893,3 +19893,6 @@
 | `CYCLE-20261218-XNJG` | `2026-12-18T00:24:47.212Z` | `kandinskylab/Kandinsky-ImageSR-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md` | Yes (`c88c42ad...`) |
 | `CYCLE-20261218-XWFG` | `2026-12-18T00:24:58.732Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14700` | Yes (`7092538b...`) |
 | `CYCLE-20261218-F7L5` | `2026-12-18T00:38:26.346Z` | `ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md` | Yes (`04a7b8d2...`) |
+| `CYCLE-20261218-UET2` | `2026-12-18T00:50:15.542Z` | `inclusionAI/Ming-Image-0.2-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.2-design-learnings.md` | Yes (`f75fb62c...`) |
+| `CYCLE-20261218-UNNJ` | `2026-12-18T00:50:27.007Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14701` | Yes (`e351e1ca...`) |
+| `CYCLE-20261218-UQQ9` | `2026-12-18T00:50:30.993Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14702` | Yes (`036dcf71...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T00:38:41.345Z",
+  "last_updated": "2026-12-18T00:50:37.960Z",
   "directives": [
     {
       "id": "CD-001",
@@ -162328,6 +162328,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1DC175-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-UNXW",
+      "directive_title": "fix ER diagram crash, query splitter drag and terminal focus",
+      "source_repo": "TableProApp/TablePro",
+      "source_commit": "3c7fc8ad",
+      "staged_file": "11_INBOX/candidate-directives/CD-UNXW-fix-er-diagram-crash-query-splitter-drag-and-terminal-focus.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-UR0A",
+      "directive_title": "preserve NotFound during LocalFS removal",
+      "source_repo": "volcengine/OpenViking",
+      "source_commit": "81c17f25",
+      "staged_file": "11_INBOX/candidate-directives/CD-UR0A-preserve-notfound-during-localfs-removal.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-UV3M",
+      "directive_title": "windows): fix ER diagram crash, query splitter drag and terminal focus",
+      "source_repo": "tableproapp-tablepro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UV3M-windows-fix-er-diagram-crash-query-splitter-drag-and-terminal-focus.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-UW3R",
+      "directive_title": "ragfs): preserve NotFound during LocalFS removal",
+      "source_repo": "volcengine-openviking-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UW3R-ragfs-preserve-notfound-during-localfs-removal.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
     }
   ]
 }

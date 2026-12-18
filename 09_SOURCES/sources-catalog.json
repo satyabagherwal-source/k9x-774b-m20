@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "b745f526",
+    "sourceVersion": "81c17f25",
     "license": "AGPL-3.0",
-    "contentHash": "83f68c6bf35e4c231b4286f54c5edfab49134a993735bfe67f7d334ed99ac048",
-    "lastHarvestedAt": "2026-12-16T19:32:42.031Z",
+    "contentHash": "036dcf7180ec2252f2c2b795f3cbe30b2b4dc8be8c569f6f4a0e8092fb040209",
+    "lastHarvestedAt": "2026-12-18T00:50:30.998Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -8043,10 +8043,10 @@
     "repository": "TableProApp/TablePro",
     "platform": "github",
     "sourceUrl": "https://github.com/TableProApp/TablePro",
-    "sourceVersion": "eab9885b",
+    "sourceVersion": "3c7fc8ad",
     "license": "AGPL-3.0",
-    "contentHash": "1d4262bfbdbf46f69b36593d22b8a65e2a4a30037cdd702b298cc24607e038f8",
-    "lastHarvestedAt": "2026-12-14T18:03:25.528Z",
+    "contentHash": "e351e1cad58c74582b91e4fc39a63e34def16664f73945cb58f148d3d71f86f2",
+    "lastHarvestedAt": "2026-12-18T00:50:27.014Z",
     "learningId": "learn-github-tableproapp-tablepro"
   },
   "twostraws-controlroom": {
@@ -13625,8 +13625,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
     "sourceVersion": "hf-inclusionai-ming-image-0.2-design",
     "license": "Open-Source",
-    "contentHash": "a4c75f78a8080e11c8eafdb232029152bfddf00af63159780be826ee66c15c11",
-    "lastHarvestedAt": "2026-12-09T18:46:27.585Z",
+    "contentHash": "f75fb62cca5f554ad80a4cd5b1f97d4f1fc5b03911ff1b8b11e1ffb63e3e1d6b",
+    "lastHarvestedAt": "2026-12-18T00:50:15.548Z",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design"
   },
   "hf-ai-sage-gigachat4-708b-a41b": {
