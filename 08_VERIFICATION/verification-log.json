@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-8C5J",
-    "timestamp": "2026-12-17T03:05:23.335Z",
-    "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-    "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-    "contentHash": "000dfdbd343c218c844290c8b47b45eb65b714572c75e1dc6d49c687f11ee802",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-8E35",
-    "timestamp": "2026-12-17T03:05:25.841Z",
-    "repository": "Xudong-Huang/may",
-    "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "89f5e3704df27cbed4b9b53a91e3d60fd41e6220a12754d0b1d82ca77cbbf032",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-NGCN",
-    "timestamp": "2026-12-17T03:17:08.615Z",
-    "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-    "contentHash": "3e03f13acacbd739b004f5668fcea46c9ffd7fec58cc8ed26d9c40c18c53a243",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-2GQL",
     "timestamp": "2026-12-17T03:28:48.957Z",
     "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
@@ -7490,6 +7445,51 @@
     "repository": "sqlpage/SQLPage",
     "learningId": "learn-github-sqlpage-sqlpage",
     "contentHash": "f64b7727bfb56a4359e427da33656238b28bcfddeeb131d908f7133c2ccc004d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-F8BO",
+    "timestamp": "2026-12-18T23:30:08.484Z",
+    "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
+    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+    "contentHash": "afaa7138d171e73953bb03d209b27321e455a4ee6ded5fc5f845e7b0be7536e2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-FE1Q",
+    "timestamp": "2026-12-18T23:30:15.902Z",
+    "repository": "hmlongco/Factory",
+    "learningId": "learn-github-hmlongco-factory",
+    "contentHash": "24728f7ba8e3422386d9a935bd52be1815c909e41490ec07cb9bd85bf8b925c9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-FJQA",
+    "timestamp": "2026-12-18T23:30:23.266Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "cc2a5a6954b48656f4195484f62cdf2f165c909c841bc89c86a411293bcd0192",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

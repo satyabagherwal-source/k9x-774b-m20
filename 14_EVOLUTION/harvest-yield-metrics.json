@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T23:17:44.249Z",
-  "total_cycles_completed": 18950,
-  "total_learnings_persisted": 18950,
-  "total_rules_promoted": 16077,
+  "last_updated": "2026-12-18T23:30:23.278Z",
+  "total_cycles_completed": 18953,
+  "total_learnings_persisted": 18953,
+  "total_rules_promoted": 16079,
   "history": [
-    {
-      "timestamp": "2026-12-18T04:03:48.082Z",
-      "repository": "flox/flox",
-      "learningId": "learn-github-flox-flox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T04:03:54.701Z",
-      "repository": "koderover/zadig",
-      "learningId": "learn-github-koderover-zadig",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T04:03:58.798Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T04:03:59.256Z",
       "repository": "run-llama/llama_index",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T23:17:44.249Z",
       "repository": "sqlpage/SQLPage",
       "learningId": "learn-github-sqlpage-sqlpage",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:30:08.497Z",
+      "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
+      "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:30:15.914Z",
+      "repository": "hmlongco/Factory",
+      "learningId": "learn-github-hmlongco-factory",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:30:23.278Z",
+      "repository": "etcd-io/etcd",
+      "learningId": "learn-github-etcd-io-etcd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

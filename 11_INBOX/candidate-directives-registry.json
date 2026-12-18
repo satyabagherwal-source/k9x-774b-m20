@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T23:17:54.313Z",
+  "last_updated": "2026-12-18T23:30:33.514Z",
   "directives": [
     {
       "id": "CD-001",
@@ -165660,6 +165660,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-FOYM",
+      "directive_title": "github issue with sendable cache",
+      "source_repo": "hmlongco-factory-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FOYM-github-issue-with-sendable-cache.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-FK20",
+      "directive_title": "add the gRPC gateway mark fix to 3.5, 3.6 and 3.7",
+      "source_repo": "etcd-io/etcd",
+      "source_commit": "2288f747",
+      "staged_file": "11_INBOX/candidate-directives/CD-FK20-add-the-grpc-gateway-mark-fix-to-3-5-3-6-and-3-7.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-10E4AF",
+      "directive_title": "github issue with sendable cache",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hmlongco-factory",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-10E4AF-github-issue-with-sendable-cache.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-FRMY",
+      "directive_title": "CHANGELOG: add the gRPC gateway mark fix to 3.5, 3.6 and 3.7",
+      "source_repo": "etcd-io-etcd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FRMY-changelog-add-the-grpc-gateway-mark-fix-to-3-5-3-6-and-3-7.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
     }
   ]
 }

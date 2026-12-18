@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T23:17:48.297Z",
-    "lastVerified": "2026-12-18T23:17:48.297Z",
+    "lastChecked": "2026-12-18T23:30:27.516Z",
+    "lastVerified": "2026-12-18T23:30:27.516Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,9 +241,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T22:31:30.427Z",
+    "lastChecked": "2026-12-18T23:30:19.951Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T22:31:30.427Z"
+    "lastVerified": "2026-12-18T23:30:19.951Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -935,9 +935,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-18T16:17:31.272Z",
+    "lastChecked": "2026-12-18T23:30:14.799Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-18T16:17:31.272Z"
+    "lastVerified": "2026-12-18T23:30:14.799Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1166,9 +1166,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-17T19:45:57.480Z",
+    "lastChecked": "2026-12-18T23:30:12.295Z",
     "revisionIdentifier": "0bc04b2f",
-    "lastVerified": "2026-12-17T19:45:57.480Z"
+    "lastVerified": "2026-12-18T23:30:12.295Z"
   },
   "provablehq-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -1661,12 +1661,12 @@
     "officialUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T11:01:59.008Z",
-    "lastVerified": "2026-12-13T11:01:59.008Z",
+    "lastChecked": "2026-12-18T23:30:07.352Z",
+    "lastVerified": "2026-12-18T23:30:07.352Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-    "contentHash": "fc358deeb5d2a278bdfce053e2318163860b43ad2d71979874dd93079c9d32e7",
+    "contentHash": "afaa7138d171e73953bb03d209b27321e455a4ee6ded5fc5f845e7b0be7536e2",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5430,12 +5430,12 @@
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T16:58:35.630Z",
-    "lastVerified": "2026-12-17T16:58:35.630Z",
+    "lastChecked": "2026-12-18T23:30:21.384Z",
+    "lastVerified": "2026-12-18T23:30:21.384Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "5e0cb76f2e1ebe3a06ffa54ff93d62af70c08b5872a3717ca596949622ae1c20",
+    "contentHash": "cc2a5a6954b48656f4195484f62cdf2f165c909c841bc89c86a411293bcd0192",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -6583,9 +6583,9 @@
   "pauljuliusmartinez-jless": {
     "name": "jless",
     "officialUrl": "https://github.com/PaulJuliusMartinez/jless",
-    "lastChecked": "2026-12-17T06:56:43.149Z",
+    "lastChecked": "2026-12-18T23:30:04.783Z",
     "revisionIdentifier": "e6cdef71",
-    "lastVerified": "2026-12-17T06:56:43.149Z"
+    "lastVerified": "2026-12-18T23:30:04.783Z"
   },
   "hf-baai-bge-base-en-v1.5": {
     "name": "BAAI/bge-base-en-v1.5",
@@ -10882,14 +10882,14 @@
     "officialUrl": "https://github.com/hmlongco/Factory",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-15T14:35:53.484Z",
-    "lastVerified": "2026-12-15T14:35:53.484Z",
+    "lastChecked": "2026-12-18T23:30:14.060Z",
+    "lastVerified": "2026-12-18T23:30:14.060Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-hmlongco-factory",
-    "contentHash": "59cac8ffa0222fc911e655e3f49490024331b1beda642c404bd41faad3e6cf23",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "24728f7ba8e3422386d9a935bd52be1815c909e41490ec07cb9bd85bf8b925c9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

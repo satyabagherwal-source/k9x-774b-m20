@@ -4,22 +4,22 @@
 {
   "source_repository": "hmlongco/Factory",
   "source_url": "https://github.com/hmlongco/Factory",
-  "source_version": "1d76e44c",
+  "source_version": "aea67902",
   "license": "MIT",
-  "timestamp": "2026-12-15T14:35:54.798Z",
+  "timestamp": "2026-12-18T23:30:16.328Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-hmlongco-factory",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [hmlongco/Factory](https://github.com/hmlongco/Factory) (Revision: `1d76e44c`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T14:35:54.798Z`  
+> **Provenance**: Harvested from [hmlongco/Factory](https://github.com/hmlongco/Factory) (Revision: `aea67902`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T23:30:16.328Z`  
 > **Learning ID**: `learn-github-hmlongco-factory`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `hmlongco/Factory` (Commit: `1d76e44c`)
+- **Target Repository**: `hmlongco/Factory` (Commit: `aea67902`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmlongco-factory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/hmlongco/Factory](https://github.com/hmlongco/Factory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T14:35:53.484Z  
+> **Harvest Timestamp**: 2026-12-18T23:30:14.060Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern approach to Container-Based Dependency Injection for Swift and SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2942 stars
+- **Stars / Engagement**: 2943 stars
 
 ---
 
@@ -970,11 +970,11 @@ internal class MyCommonType: CommonType {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #392** (2026-12-08): **Idea: Trap when a real service is initialized in a forbidden context (preview / test)**
-  *Symptoms*: ## Context  Factory lets me define context-specific registrations, so I can swap in mocks for previews and tests:  ```swift extension Container {     var apiService: Factory<APIServiceProtocol> {         self { RealAPIService() }             .onPreview { MockAPIService() }             .onTest { MockAPIService() }     } } ```  This works well for resolutions that go through the container. However, nothing prevents a real service from being created when the registration is missing or incomplete, or when the type is instantiated directly (`RealAPIService()`), or resolved through a different factory that has no `.onPreview`/`.onTest` override.  In practice, it's easy to end up running a SwiftUI preview or a unit test that silently hits the real network, a real database, analytics, etc. These cases are hard to spot because nothing fails; the preview/test just does real work.  ## Proposal  A macro that lets a type declare in which contexts it must never be initialized, and traps with a clear message if that happens:  ```swift @PreviewForbidden @TestForbidden final class RealAPIService: APIServiceProtocol { ... } ```  or, more generally:  ```swift @ContextForbidden(.preview) @ContextForbidden(.test) final class RealAPIService: APIServiceProtocol { ... }  // optionally with a custom message @ContextForbidden(.preview, message: "RealAPIService performs network calls. Register a mock with .onPreview.") ```  When an annotated class is initialized in a forbidden context, it would `assert
+- **Issue #395** (2026-12-17): **3.7.0 raises minimum iOS to 15.2 in a minor release**
+  *Symptoms*: Hi, and thanks for Factory :)  3.7.0 changes platforms in Package.swift from iOS 15.0 to iOS 15.2. It also raises tvOS to 15.2, macOS to 12.1 and macCatalyst to 15.2. SPM treats a raised platform minimum as a source-level break for consumers. Any package that declares a lower minimum and depends on Factory with from: "3.x" now fails to resolve with an error like:     `The package product 'FactoryKit-product' requires minimum platform version 15.2 for the iOS platform, but this target supports 15.0`  Because the change shipped as a minor release, `.upToNextMajor` requirements pick it up automatically. We hit this across several internal packages and had to raise our own minimums and release majors.  Under SemVer, raising a minimum deployment target is usually treated as breaking. Would you consider releasing platform-minimum increases as majors in future? Thanks.
 
-- **Issue #391** (2026-11-07): **Use FoundationEssentials on Linux and Android**
-  *Symptoms*: ## Problem  On Linux and Android, FactoryKit links the full Foundation, and with it ICU (about 40 MB in an Android app). FactoryKit only needs a few things from it:  - `NSLocking`, only for `withLock`. The locks themselves are Factory's own (`pthread`, `os_unfair_lock`). - `CFAbsoluteTimeGetCurrent()` for `timeToLive`. - `UUID`, `TimeInterval` and `ProcessInfo`, which FoundationEssentials has.  The privacy manifest pulls in Foundation too: any resource makes SwiftPM generate a `Bundle.module` accessor that imports it.  ## Change  - A small internal `Locking` protocol with `withLock` replaces `NSLocking`. - `Date().timeIntervalSinceReferenceDate` replaces `CFAbsoluteTimeGetCurrent()`. It is the same clock in the same units. - Files that use `UUID`, `TimeInterval` or `ProcessInfo` import `FoundationEssentials` when it's available, and `Foundation` otherwise. Files that need nothing from Foundation no longer import it. `Key.swift` and `Locking.swift` import the C library directly for `strcmp` and `pthread`. - `Package.swift` adds `PrivacyInfo.xcprivacy` only when the manifest is evaluated on Darwin.  Apple platforms still import Foundation, and the public API doesn't change.  SwiftPM evaluates `Package.swift` on the build machine, so a build for Android from a Mac still adds the privacy manifest and links Foundation through `Bundle.module`. swiftlang/swift-package-manager#10694 fixes that in SwiftPM; builds on a Linux machine get the full benefit now.  ## Validation  - `swift te
+- **Issue #393** (2026-12-16): **Pointer signing warning when linking FactoryKit 3.6.2 for arm64e**
+  *Symptoms*: Hi,  After enabling Enhanced Security in my projects using Xcode 27.2, I noticed this linker warning when building for an arm64e device. I could reproduce it in a small SwiftUI app with FactoryKit 3.6.2 as the only dependency.  Xcode Warning: ```text ld: warning: 'FactoryKit.o' was not built with class_ro_t pointer signing enabled, but previous .o file was ```  ## Apple documentation - [Enabling enhanced security for your app](https://developer.apple.com/documentation/xcode/enabling-enhanced-security-for-your-app) - [Preparing your app to work with pointer authentication](https://developer.apple.com/documentation/security/preparing-your-app-to-work-with-pointer-authentication)  ## Steps to reproduce 1. In Xcode 27.2 (27B52), create an iOS app targeting iOS 27.2. 2. Add [Factory 3.6.2](https://github.com/hmlongco/Factory/tree/1d76e44c6044599623e8a06183ff04c249013317) through Swift Package Manager and link `FactoryKit`. 3. Set `ENABLE_ENHANCED_SECURITY` to `YES` in the project and `iOSPackagesShouldBuildARM64e` to `true` in the [shared workspace settings](https://developer.apple.com/documentation/browserenginekit/creating-browser-extensions-in-xcode). 4. Use the sample below and build for a generic iOS device.  ```swift import FactoryKit import SwiftUI  @main struct SampleApp: App {   let model = Model()    var body: some Scene {     WindowGroup {       Text(model.title)     }   } }  final class Model: NSObject {   let container = Container.shared   let title = "Sample" } ```  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -991,253 +991,114 @@ internal class MyCommonType: CommonType {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d76e44c` (2026-12-10)
-**Commit Message**: Restore test coverage to 100%
+### Incident Patch 1: `59025d64` (2026-12-16)
+**Commit Message**: Fix github issue with sendable cache
 
-**File**: `CHANGELOG` (modified, +4/-0)
+**File**: `Sources/FactoryKit/FactoryKit/Scopes.swift` (modified, +3/-1)
 ```diff
-@@ -1,5 +1,9 @@
- # Factory Changelog
+@@ -255,7 +255,9 @@ extension Scope {
  
-+### 3.6.2
-+
-+* Restore test coverage to 100%
-+
- ### 3.6.1
- 
- * Fix: 3.6.0 does not build under Release configuration since globalLogger is only available in DEBUG mode
+ extension Scope {
+     /// Internal class that manages scope caching for containers and scopes.
+-    internal final class Cache {
++    ///
++    /// Class is @unchecked Sendable as all mutable state (`cache` and `resolutionLocks`) is only accessed under `lock`.
++    internal final class Cache: @unchecked Sendable {
+         typealias CacheMap = [CacheKey:AnyBox]
+         // locals
+         var cache: CacheMap
 ```
 
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
- 
- A modern approach to Container-Based Dependency Injection for Swift and SwiftUI.
- 
--## Factory Version 3.6.1
-+## Factory Version 3.6.2
- 
- Factory is strongly influenced by SwiftUI, and in my opinion is highly suited for that environment. Factory is...
- 
-```
+---
 
-**File**: `Sources/FactoryKit/FactoryKit.docc/Development/Debugging.md` (modified, +9/-1)
+### Incident Patch 2: `50412105` (2026-12-15)
+**Commit Message**: Fix decorator behavior
+
+**File**: `Sources/FactoryKit/FactoryKit.docc/Basics/Containers.md` (modified, +1/-1)
 ```diff
-@@ -35,7 +35,15 @@ Container.shared.manager.logger = {
-     MyLogger.debug("Factory: \($0)")
- }
- ```
--Note this changes the logging behavior for *all* containers.
-+
-+If desired one could also translate logged warnings into errors.
-+
-+```swift
-+    Container.shared.manager.logger = {
-+        fatalError($0)
-+    }
-+```
-+Note in both cases this changes the logging behavior for *all* containers.
+@@ -203,7 +203,7 @@ The closure receives the instance as `Any`, and it's called each time a dependen
  
- ## Circular Dependency Chain Detection
+ Pass `nil` to remove the decorator.
+ 
+-Two things to keep in mind. A decorator defined on an individual factory takes precedence, and when one exists the container's decorator isn't called for that factory. And resetting the whole container, using `container.reset()` or `container.manager.reset()`, removes the decorator along with everything else.
++Note that resetting the whole container using `container.reset()` or `container.manager.reset()` removes the decorator along with everything else.
+ 
+ ## Resetting a Container
  
 ```
 
-**File**: `Sources/FactoryKit/FactoryKit/Dependency.swift` (modified, +1/-1)
+**File**: `Sources/FactoryKit/FactoryKit/Containers.swift` (modified, +1/-3)
 ```diff
-@@ -1,5 +1,5 @@
- //
--// Resolutions.swift
-+// Dependency.swift
- //
- // GitHub Repo and Documentation: https://github.com/hmlongco/Factory
- //
+@@ -257,9 +257,7 @@ extension ManagedContainer {
+         #endif
+         }
+     }
+-    /// Defines a decorator for the container.
+-    ///
+-    /// This decorator will see every dependency resolved by this container, unless overridden for a specific Factory.
++    /// Defines a decorator for the container. This decorator will see every dependency resolved by this container.
+     public func decorator(_ decorator: ((Any) -> ())?) {
+         manager.lock.withLock {
+             manager.state.defaultDecorator = decorator
 ```
 
-**File**: `Sources/FactoryKit/FactoryKit/Registrations.swift` (modified, +0/-3)
+**File**: `Sources/FactoryKit/FactoryKit/Modifiers.swift` (modified, +0/-4)
 ```diff
-@@ -265,9 +265,6 @@ extension FactoryRegistration {
-     /// any cached instances from the specified scope.
-     /// - Parameter options: Reset option: .all, .registration, .scope, .none
-     internal func reset(options: FactoryResetOptions) {
--        guard options != .none else {
--            return
--        }
-         defer { container.manager.lock.unlock()  }
-         container.manager.lock.lock()
-         let manager = container.manager
+@@ -154,8 +154,6 @@ extension FactoryModifying {
+     /// }
+     /// ```
+     /// As shown, decorator can come in handy when you need to perform some operation or manipulation after the fact.
+-    ///
+-    /// Note that Factory-specific decorators override the global decorator for the container, if any.
+     @discardableResult
+     public func decorator(_ decorator: @escaping @Sendable (_ instance: T) -> Void) -> Self {
+         registration.register(decorator: { (instance, _) in decorator(instance) })
+@@ -179,8 +177,6 @@ extension FactoryModifying {
+     /// }
+     /// ```
+     /// As shown, decorator can come in handy when you need to perform some operation or manipulation after the fact.
+-    ///
+-    /// Note that Factory-specific decorators override the global decorator for the container, if any.
+     @discardableResult
+     public func decorator(_ decorator: @escaping @Sendable (_ instance: T, _ instantiated: Bool) -> Void) -> Self {
+         registration.register(decorator: decorator)
 ```
 
-**File**: `Sources/FactoryKit/FactoryKit/Scenes.swift` (modified, +1/-1)
+**File**: `Sources/FactoryKit/FactoryKit/Registrations.swift` (modified, +2/-2)
 ```diff
-@@ -177,7 +177,7 @@ extension View {
- }
+@@ -173,10 +173,10 @@ public nonisolated struct FactoryRegistration<P,T> {
  
- @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
--private struct SceneContainerModifier<C: SharedContainer>: ViewModifier {
-+internal struct SceneContainerModifier<C: SharedContainer>: ViewModifier {
+         if let decorator = options?.decorator as? (T, Bool) -> Void {
+             decorator(instance, instantiated)
+-        } else {
+-            decorator?(instance)
+         }
  
-     @Environment(\.sceneContainers) private var environmentContainers: SceneContainers
- 
-```
-
-**File**: `Tests/FactoryTests/XCTests/FactoryActorTests.swift` (added, +105/-0)
-```diff
-@@ -0,0 +1,105 @@
-+import XCTest
-+@testable import FactoryKit
++        decorator?(instance)
 +
-+final class FactoryActorTests: XCTestCase {
-+
-+    override func setUp() {
-+        super.setUp()
-+        Container.shared.reset()
-+    }
-+
-+    func testResolveOnMainActor() async {
-+        let (a, b) = await Task.detached {
-+            await (Container.shared.coreMainActor.resolveOnMainActor(),
-+                   Container.shared.coreMainActor.resolveOnMainActor())
-+        }.value
-+        XCTAssertTrue(a !== b)
-+    }
-+
-+    func testResolveOnMainActorWithParameter() async {
-+        let value = await Task.detached {
-+            await Container.shared.coreMainActorParameter.resolveOnMainActor(42).value
-+        }.value
-+        XCTAssertEqual(value, 42)
-+    }
-+
-+    func testResolveOnGlobalActor() async {
-+        let (a, b) = await Task.detached {
-+            await (Container.shared.coreGlobalActor.resolveOnGlobalActor(TestActor.shared),
-+                   Container.shared.coreGlobalActor.resolveOnGlobalActor(TestActor.shared))
-+        }.value
-+        XCTAssertTrue(a !== b)
-+    }
-+
-+    func testResolveOnGlobalActorWithParameter() async {
-+        let value = await Task.detached {
-+            await Container.shared.coreGlobalActorParameter.resolveOnGlobalActor(TestActor.shared, parameters: 42).value
-+        }.value
-+        XCTAssertEqual(value, 42)
-+    }
-+
-+    @MainActor
-+    func testResolveOnActorHonorsRegistrations() async {
-+        Container.shared.coreMainActor.register { CoreMainActorService(registered: true) }
-+        let registered = await Task.detached {
-+            await Container.shared.coreMainActor.resolveOnMainActor().registered
-+        }.value
-+        XCTAssertTrue(registered)
-+    }
-+
-+}
-+
-+// resolveOnMainActor / resolveOnGlobalActor fixtures. Initializers assert isolation, so resolving without the hop traps.
-+
-+@MainActor
-+private final class CoreMainActorService {
-+    let registered: Bool
-+    init(registered: Bool = false) {
-+        MainActor.assertIsolated()
-+        self.registered = registered
-+    }
-+}
-+
-+@MainActor
-+private final class CoreMainActorParameterService {
-+    let value: Int
-+    init(value: Int) {
-+        MainActor.assertIsolated()
-+        self.value = value
-+    }
-+}
-+
-+@TestActor
-+private final class CoreGlobalActorService {
-+    init() {
-+        TestActor.assertIsolated()
-+    }
-+}
-+
-+@TestActor
-+private final class CoreGlobalActorParameterService {
-+    let value: Int
-+    init(value: Int) {
-+        TestActor.assertIsolated()
-+        self.value = value
-+    }
-+}
-+
-+extension Container {
-+    @MainActor
-+    fileprivate var coreMainActor: Factory<CoreMainActorService> {
-+        self { CoreMainActorService() }
-+    }
-+    @MainActor
-+    fileprivate var coreMainActorParameter: ParameterFactory<Int, CoreMainActorParameterService> {
-+        self { CoreMainActorParameterService(value: $0) }
-+    }
-+    @TestActor
-+    fileprivate var coreGlobalActor: Factory<CoreGlobalActorService> {
-+        self { CoreGlobalActorService() }
-+    }
-+    @TestActor
-+    fileprivate var coreGlobalActorParameter: ParameterFactory<Int, CoreGlobalActorParameterService> {
-+        self { CoreGlobalActorParameterService(value: $0) }
-+    }
-+}
-```
-
-**File**: `Tests/FactoryTests/XCTests/FactoryComponentTests.swift` (modified, +35/-0)
-```diff
-@@ -100,6 +100,36 @@ final class FactoryComponentTests: XCTestCase {
-         XCTAssertTrue(cache.resolutionLocks.isEmpty)
+         return instance
      }
  
-+    func testScopeTTLRecheckInsideResolutionLock() {
-+        let cache = Scope.Cache()
-+        let expected = UUID()
-+        // Hold the key lock so the resolving thread blocks after its first (missed) cache check.
-+        let keyLock = cache.resolutionLock(forKey: key1)
-+        keyLock.lock()
-+        let outcome = ResolutionOutcome()
-+        let done = expectation(description: "resolved")
-+        Thread.detachNewThread { [key1] in
-+            outcome.result = Scope.cached.resolve(using: cache, key: key1, ttl: 60) {
-+                outcome.factoryCalled = true
-+                return UUID()
-+            }
-+            done.fulfill()
-+        }
-+        // The resolving thread bumps the lock count when it queues on the lock.
-+        let deadline = Date().addingTimeInterval(5)
-+        while keyLock.locks < 2 && Date() < deadline { usleep(1000) }
-+        XCTAssertEqual(keyLock.locks, 2)
-+        // Store a fresh value while it waits, then release it. Its second check should find it.
-+        let box = StrongBox(scopeID: Scope.cached.scopeID, timestamp: Date().timeIntervalSinceReferenceDate, boxed: expected)
-+        cache.set(value: box, forKey: key1)
-+        keyLock.unlock()
-+        wait(for: [done], timeout: 5)
-+        cache.resolution(unlock: keyLock, forKey: key1)
-+        XCTAssertEqual(outcome.result?.0, expected)
-+        XCTAssertEqual(outcome.result?.1, false)
-+        XCTAssertFalse(outcome.factoryCalled)
-+    }
-+
-     func testFactoryKey() {
-         // All should match
-         XCTAssertEqual(key1, key1)
-@@ -163,3 +193,8 @@ struct MyStaticScalar: ExpressibleByUnicodeScalarLiteral {
-         self.value = value
+```
+
+---
+
+### Incident Patch 3: `8cbe5f82` (2026-12-15)
+**Commit Message**: Fix promise triggers error evaluation in DEBUG
+
+**File**: `Sources/FactoryKit/FactoryKit/Containers.swift` (modified, +2/-0)
+```diff
+@@ -408,8 +408,10 @@ public final nonisolated class ContainerManager: @unchecked Sendable {
+         internal var defaultScope: Scope?
+         /// Graph scope enabled
+         internal var hasGraphScope: Bool = false
++        #if DEBUG
+         /// Default promise triggers error flag
+         internal var promiseTriggersError: Bool = FactoryContext.current.isDebug && !FactoryContext.current.isPreview
++        #endif
      }
+ 
  }
-+
-+private final class ResolutionOutcome: @unchecked Sendable {
-+    var result: (UUID, Bool)?
-+    var factoryCalled = false
-+}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1266,34 +1127,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Restore test coverage to 100%
+## X. github issue with sendable cache
 
 **RULE**:
-When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in hmlongco/Factory. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/FactoryKit/FactoryKit/Scopes.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in hmlongco/Factory. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d76e44c`: Restore test coverage to 100%. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59025d64`: github issue with sendable cache. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/FactoryKit/FactoryKit/Scopes.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-### 3.6.2
-
-* Restore test coverage to 100%
-
+    ///
+    /// Class is @unchecked Sendable as all mutable state (`cache` and `resolutionLocks`) is only accessed under `lock`.
+    internal final class Cache: @unchecked Sendable {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    internal final class Cache {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d76e44c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59025d64` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

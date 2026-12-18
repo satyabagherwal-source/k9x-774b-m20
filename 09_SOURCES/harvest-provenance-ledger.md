@@ -20187,3 +20187,6 @@ Every entry in this ledger must capture:
 | `learn-github-walidboulanouar-freefall` | `https://github.com/walidboulanouar/freefall` | `67d37571` | Multi-dimensional audit evidence | 2026-12-18T23:17:36.771Z |
 | `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `f471af39` | Multi-dimensional audit evidence | 2026-12-18T23:17:38.968Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `0696b642` | Multi-dimensional audit evidence | 2026-12-18T23:17:44.243Z |
+| `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-18T23:30:08.490Z |
+| `learn-github-hmlongco-factory` | `https://github.com/hmlongco/Factory` | `aea67902` | Multi-dimensional audit evidence | 2026-12-18T23:30:15.907Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `2288f747` | Multi-dimensional audit evidence | 2026-12-18T23:30:23.271Z |

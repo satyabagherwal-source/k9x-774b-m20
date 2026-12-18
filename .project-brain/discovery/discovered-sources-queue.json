@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T23:17:53.806Z",
+  "updated_at": "2026-12-18T23:30:33.012Z",
   "stats": {
-    "total_discovered": 20225,
-    "approved_pending_harvest": 19239,
+    "total_discovered": 20236,
+    "approved_pending_harvest": 19250,
     "harvested_count": 0,
     "rejected_count": 986,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19210,
+      "COMMUNITY_AND_EXPERT": 19221,
       "OFFICIAL_DOCUMENTATION": 586,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -438078,6 +438078,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md",
         "fileName": "flux-iac-tofu-controller-learnings.md"
+      }
+    },
+    "SRC-D628C59868F5": {
+      "id": "SRC-D628C59868F5",
+      "url": "https://developer.apple.com/documentation/xcode/enabling-enhanced-security-for-your-app",
+      "title": "https://developer.apple.com/documentation/xcode/enabling-enhanced-security-for-your-app",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:28.924Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
+        "fileName": "hmlongco-factory-learnings.md"
+      }
+    },
+    "SRC-A808A149C714": {
+      "id": "SRC-A808A149C714",
+      "url": "https://developer.apple.com/documentation/security/preparing-your-app-to-work-with-pointer-authentication",
+      "title": "https://developer.apple.com/documentation/security/preparing-your-app-to-work-with-pointer-authentication",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:29.103Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
+        "fileName": "hmlongco-factory-learnings.md"
+      }
+    },
+    "SRC-A382D80EC061": {
+      "id": "SRC-A382D80EC061",
+      "url": "https://github.com/hmlongco/Factory/tree/1d76e44c6044599623e8a06183ff04c249013317",
+      "title": "https://github.com/hmlongco/Factory/tree/1d76e44c6044599623e8a06183ff04c249013317",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:29.298Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
+        "fileName": "hmlongco-factory-learnings.md"
+      }
+    },
+    "SRC-91F3C1A6B589": {
+      "id": "SRC-91F3C1A6B589",
+      "url": "https://developer.apple.com/documentation/browserenginekit/creating-browser-extensions-in-xcode",
+      "title": "https://developer.apple.com/documentation/browserenginekit/creating-browser-extensions-in-xcode",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:29.526Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
+        "fileName": "hmlongco-factory-learnings.md"
+      }
+    },
+    "SRC-64D4A989EDB6": {
+      "id": "SRC-64D4A989EDB6",
+      "url": "https://github.com/kubernetes-sigs/prow/issues/new?titl=",
+      "title": "https://github.com/kubernetes-sigs/prow/issues/new?titl=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:31.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
+        "fileName": "etcd-io-etcd-learnings.md"
+      }
+    },
+    "SRC-D66C7ECB5768": {
+      "id": "SRC-D66C7ECB5768",
+      "url": "https://github.com/etcd-io/etcd/pull/23140",
+      "title": "https://github.com/etcd-io/etcd/pull/23140",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:32.123Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
+        "fileName": "etcd-io-etcd-learnings.md"
+      }
+    },
+    "SRC-FD4E481CDD63": {
+      "id": "SRC-FD4E481CDD63",
+      "url": "https://github.com/etcd-io/etcd/pull/23152",
+      "title": "https://github.com/etcd-io/etcd/pull/23152",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:32.292Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
+        "fileName": "etcd-io-etcd-learnings.md"
+      }
+    },
+    "SRC-BE42C34AB820": {
+      "id": "SRC-BE42C34AB820",
+      "url": "https://github.com/etcd-io/etcd/pull/23161",
+      "title": "https://github.com/etcd-io/etcd/pull/23161",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:32.474Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
+        "fileName": "etcd-io-etcd-learnings.md"
+      }
+    },
+    "SRC-93DBE18F376E": {
+      "id": "SRC-93DBE18F376E",
+      "url": "https://github.com/etcd-io/etcd/pull/23151",
+      "title": "https://github.com/etcd-io/etcd/pull/23151",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:32.667Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
+        "fileName": "etcd-io-etcd-learnings.md"
+      }
+    },
+    "SRC-55722724990E": {
+      "id": "SRC-55722724990E",
+      "url": "https://github.com/etcd-io/etcd/pull/23160",
+      "title": "https://github.com/etcd-io/etcd/pull/23160",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:32.837Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
+        "fileName": "etcd-io-etcd-learnings.md"
+      }
+    },
+    "SRC-8C226E0652FF": {
+      "id": "SRC-8C226E0652FF",
+      "url": "https://github.com/etcd-io/etcd/pull/23150",
+      "title": "https://github.com/etcd-io/etcd/pull/23150",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T23:30:33.012Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
+        "fileName": "etcd-io-etcd-learnings.md"
       }
     }
   }

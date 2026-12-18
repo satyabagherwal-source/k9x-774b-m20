@@ -20154,3 +20154,6 @@
 | `CYCLE-20261218-Z4AM` | `2026-12-18T23:17:36.766Z` | `walidboulanouar/freefall` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14854` | Yes (`7656867a...`) |
 | `CYCLE-20261218-Z5ZN` | `2026-12-18T23:17:38.963Z` | `flux-iac/tofu-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14855` | Yes (`20f2eac3...`) |
 | `CYCLE-20261218-ZA25` | `2026-12-18T23:17:44.237Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14856` | Yes (`f64b7727...`) |
+| `CYCLE-20261218-F8BO` | `2026-12-18T23:30:08.484Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`afaa7138...`) |
+| `CYCLE-20261218-FE1Q` | `2026-12-18T23:30:15.902Z` | `hmlongco/Factory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14857` | Yes (`24728f7b...`) |
+| `CYCLE-20261218-FJQA` | `2026-12-18T23:30:23.266Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14858` | Yes (`cc2a5a69...`) |

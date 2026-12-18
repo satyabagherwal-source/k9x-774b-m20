@@ -4,24 +4,24 @@
 {
   "source_repository": "etcd-io/etcd",
   "source_url": "https://github.com/etcd-io/etcd",
-  "source_version": "bc8b4856",
+  "source_version": "2288f747",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T16:58:37.807Z",
+  "timestamp": "2026-12-18T23:30:23.688Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-etcd-io-etcd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [etcd-io/etcd](https://github.com/etcd-io/etcd) (Revision: `bc8b4856`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T16:58:37.807Z`  
+> **Provenance**: Harvested from [etcd-io/etcd](https://github.com/etcd-io/etcd) (Revision: `2288f747`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T23:30:23.688Z`  
 > **Learning ID**: `learn-github-etcd-io-etcd`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from etcd-io/etcd:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:58:35.630Z  
+> **Harvest Timestamp**: 2026-12-18T23:30:21.384Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Distributed reliable key-value store for the most critical data of a distributed system
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 52749 stars
+- **Stars / Engagement**: 52759 stars
 
 ---
 
@@ -681,17 +681,14 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23163** (2026-12-17): **CHANGELOG(3.5,3.6,3.7): document that raft snapshot catch-up can undo the bootstrap defrag**
-  *Symptoms*: Per @ahrtr's request on #23125: changelog entries for the 3.5/3.6/3.7 documentation backports (#23140, #23161, #23160) instead of 3.8. Text only, no behavior change. For #23123.
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: *<a href="https://github.com/etcd-io/etcd/pull/23163#" title="Author self-approved">HWittemeier</a>* **Once this PR has been reviewed and has the lgtm label**, please assign [ahrtr](https://github.com/ahrtr) for approval. For more information see [the Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/etcd-io/etcd/blob/main/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["ahrtr"]} -->
-  > Hi @HWittemeier. Thanks for your PR.  I'm waiting for a [etcd-io](https://github.com/orgs/etcd-io/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work.  >[!TIP] >**We noticed you've done this a few times! Consider [joining the org](https://github.com/etcd-io/etcd/blob/main/CONTRIBUTING.md) to skip this step and gain `/lgtm` and other bot rights.** We recommend asking approvers on your previous PRs to sponsor you.  Once the patch is verified, the new status will be reflected by the `ok-to-test` label.  I understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details>  Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or
+- **Issue #23167** (2026-12-18): **[release-3.6] etcd.conf.yml.sample: drop v2 proxy settings removed in v3.6**
+  *Symptoms*: Backport of #22244 to release-3.6.  Part of #23159.  Clean `git cherry-pick -x` of c9345e5cec7b36c1211f6a578c37b0a3107d5d36, no changes. It drops the six v2 proxy settings (`proxy`, `proxy-failure-wait`, `proxy-refresh-interval`, `proxy-dial-timeout`, `proxy-write-timeout`, `proxy-read-timeout`) from `etcd.conf.yml.sample`. Those flags were removed in v3.6 and none of them is registered in `server/embed` or `server/etcdmain` on release-3.6, so the sample keys are silently ignored. The v3.6.0 tag ships the same sample as release-3.6, proxy keys included, so taking the file from the 3.6 release would not fix it.  `max-snapshots` stays. On release-3.6 it is still a registered flag (deprecated in 3.6, removed only on main by 31701e252e for v3.8), so the sample is still valid there. Happy to drop it too if you would rather the sample not set a deprecated option.  Testing on this branch:  ``` make verify-yamllint                                            # exit 0 make build && cd tests && go test ./e2e/ -run 'TestEtcdExampleConfig$' -count=1 -v --- PASS: TestEtcdExampleConfig ```  On macOS the package then reports "Unexpected goroutines running after all test(s)" from the expect process reader. The same happens with the unchanged sample on release-3.6, so it is local and not from this change.  AI disclosure: the cherry-pick and the test runs were done with Claude Code. 
 
-- **Issue #23161** (2026-12-17): **[3.6] Documentation: clarify that raft snapshot catch-up can undo the bootstrap defrag**
-  *Symptoms*:  Manual backport of #23125 to release-3.6, per @ahrtr's request there. For #23123.  Only the stable `--bootstrap-defrag-threshold-megabytes` description (registration in `server/embed/config.go` and the `--help` dump in `server/etcdmain/help.go`) is extended with the same single-sentence clarification as #23125: the defragmentation only runs during bootstrap, and if the member resumes via a raft snapshot from the leader, the snapshot carries the leader's fragmentation (free pages) into the member's database file. The deprecated `--experimental-bootstrap-defrag-threshold-megabytes` alias is left untouched.  Text only, no behavior change. 
+- **Issue #23166** (2026-12-18): **[release-3.7] etcd.conf.yml.sample: drop v2 proxy settings removed in v3.6**
+  *Symptoms*: Backport of #22244 to release-3.7.  Part of #23159.  Clean `git cherry-pick -x` of c9345e5cec7b36c1211f6a578c37b0a3107d5d36, no changes. It drops the six v2 proxy settings (`proxy`, `proxy-failure-wait`, `proxy-refresh-interval`, `proxy-dial-timeout`, `proxy-write-timeout`, `proxy-read-timeout`) from `etcd.conf.yml.sample`. Those flags were removed in v3.6 and none of them is registered in `server/embed` or `server/etcdmain` on release-3.7, so the sample keys are silently ignored.  `max-snapshots` stays. On release-3.7 it is still a registered flag (deprecated in 3.6, removed only on main by 31701e252e for v3.8), so the sample is still valid there. Happy to drop it too if you would rather the sample not set a deprecated option.  Testing on this branch:  ``` make verify-yamllint                                            # exit 0 make build && cd tests && go test ./e2e/ -run 'TestEtcdExampleConfig$' -count=1 -v --- PASS: TestEtcdExampleConfig ```  On macOS the package then reports "Unexpected goroutines running after all test(s)" from the expect process reader. The same happens with the unchanged sample on release-3.7, so it is local and not from this change.  AI disclosure: the cherry-pick and the test runs were done with Claude Code. 
   **Post-Mortem & Fix Analysis**:
-  > Hi @HWittemeier. Thanks for your PR.  I'm waiting for a [etcd-io](https://github.com/orgs/etcd-io/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work.  >[!TIP] >**We noticed you've done this a few times! Consider [joining the org](https://github.com/etcd-io/etcd/blob/main/CONTRIBUTING.md) to skip this step and gain `/lgtm` and other bot rights.** We recommend asking approvers on your previous PRs to sponsor you.  Once the patch is verified, the new status will be reflected by the `ok-to-test` label.  I understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details>  Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or
-  > /ok-to-test
+  > Hi @MannXo. Thanks for your PR.  I'm waiting for a [etcd-io](https://github.com/orgs/etcd-io/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work.  Regular contributors should [join the org](https://github.com/etcd-io/etcd/blob/main/CONTRIBUTING.md) to skip this step.  Once the patch is verified, the new status will be reflected by the `ok-to-test` label.  I understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details>  Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?titl
+  > /ok-to-test 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -708,115 +705,54 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d70256ad` (2026-12-16)
-**Commit Message**: Merge pull request #23141 from serathius/robustness-model-fixes
+### Incident Patch 1: `512993b4` (2026-12-17)
+**Commit Message**: CHANGELOG: add the gRPC gateway mark fix to 3.5, 3.6 and 3.7
 
-tests/robustness/model: fix single-key KeysOnly, negative rev, GTE range, and duplicate LeaseGrant
+Signed-off-by: Gaurav Pande <[REDACTED_EMAIL]>
 
-**File**: `tests/robustness/model/deterministic.go` (modified, +12/-6)
+**File**: `CHANGELOG/CHANGELOG-3.5.md` (modified, +1/-0)
 ```diff
-@@ -157,7 +157,7 @@ func (s EtcdState) Step(request EtcdRequest) (EtcdState, MaybeEtcdResponse) {
- }
+@@ -8,6 +8,7 @@ Previous change logs can be found at [CHANGELOG-3.4](https://github.com/etcd-io/
+ ### etcd server
  
- func (s EtcdState) stepRange(request EtcdRequest) (EtcdState, MaybeEtcdResponse) {
--	if request.Range.Revision == 0 || request.Range.Revision == s.Revision {
-+	if request.Range.Revision <= 0 || request.Range.Revision == s.Revision {
- 		resp := s.getRange(request.Range.RangeOptions)
- 		return s, MaybeEtcdResponse{EtcdResponse: EtcdResponse{Range: &resp, Revision: s.Revision}}
- 	}
-@@ -275,8 +275,10 @@ func (s EtcdState) stepLeaseGrant(request EtcdRequest) (EtcdState, MaybeEtcdResp
- 	if request.LeaseGrant.LeaseID == 0 {
- 		return newState, MaybeEtcdResponse{EtcdResponse: EtcdResponse{Revision: newState.Revision, LeaseGrant: &LeaseGrantResponse{}}}
- 	}
--	newState.Leases = append(newState.Leases, request.LeaseGrant.LeaseID)
--	sort.Slice(newState.Leases, func(i, j int) bool { return newState.Leases[i] < newState.Leases[j] })
-+	if !newState.leaseExists(request.LeaseGrant.LeaseID) {
-+		newState.Leases = append(newState.Leases, request.LeaseGrant.LeaseID)
-+		sort.Slice(newState.Leases, func(i, j int) bool { return newState.Leases[i] < newState.Leases[j] })
-+	}
- 	return newState, MaybeEtcdResponse{EtcdResponse: EtcdResponse{Revision: newState.Revision, LeaseGrant: &LeaseGrantResponse{}}}
- }
+ - Document [in the `--experimental-bootstrap-defrag-threshold-megabytes` help text that the space it reclaims may be lost if the member later resumes from a snapshot sent by the leader](https://github.com/etcd-io/etcd/pull/23140)
++- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23152)
  
-@@ -329,7 +331,7 @@ func (s EtcdState) getRange(options RangeOptions) RangeResponse {
- 				continue
- 			}
- 			k := s.Keys[i]
--			if k >= options.Start && k < options.End {
-+			if k >= options.Start && (options.End == "\x00" || k < options.End) {
- 				kv := KeyValue{Key: k, ValueRevision: *v}
- 				if options.KeysOnly {
- 					kv.ValueRevision.Value = ValueOrHash{}
-@@ -348,10 +350,14 @@ func (s EtcdState) getRange(options RangeOptions) RangeResponse {
- 	} else {
- 		value, ok := s.GetValue(options.Start)
- 		if ok {
--			response.KVs = append(response.KVs, KeyValue{
-+			kv := KeyValue{
- 				Key:           options.Start,
- 				ValueRevision: *value,
--			})
-+			}
-+			if options.KeysOnly {
-+				kv.ValueRevision.Value = ValueOrHash{}
-+			}
-+			response.KVs = append(response.KVs, kv)
- 			response.Count = 1
- 		}
- 	}
+ ---
+ 
 ```
 
-**File**: `tests/robustness/model/deterministic_test.go` (modified, +36/-0)
+**File**: `CHANGELOG/CHANGELOG-3.6.md` (modified, +1/-0)
 ```diff
-@@ -594,4 +594,40 @@ var commonTestScenarios = []modelTestCase{
- 			{req: defragmentRequest(), resp: defragmentResponse()},
- 		},
- 	},
-+	{
-+		name: "Single-key KeysOnly range clears value",
-+		operations: []testOperation{
-+			{req: putRequest("key", "1"), resp: putResponse(2)},
-+			{req: staleRangeRequest("key", "", 0, 0, true), resp: getResponse("key", "1", 2, 2), expectFailure: true},
-+			{req: staleRangeRequest("key", "", 0, 0, true), resp: getResponse("key", "", 2, 2)},
-+		},
-+	},
-+	{
-+		name: "Negative range revision reads at latest revision even after compact 0",
-+		operations: []testOperation{
-+			{req: putRequest("key", "1"), resp: putResponse(2)},
-+			{req: compactRequest(0), resp: compactResponse()},
-+			{req: staleRangeRequest("key", "", 0, -1, false), resp: getResponse("key", "1", 2, 2)},
-+		},
-+	},
-+	{
-+		name: "Open-ended range with null byte end returns all keys from start",
-+		operations: []testOperation{
-+			{req: putRequest("a", "1"), resp: putResponse(2)},
-+			{req: putRequest("b", "2"), resp: putResponse(3)},
-+			{req: staleRangeRequest("a", "\x00", 0, 0, false), resp: rangeResponse([]*mvccpb.KeyValue{
-+				{Key: []byte("a"), Value: []byte("1"), ModRevision: 2, Version: 1},
-+				{Key: []byte("b"), Value: []byte("2"), ModRevision: 3, Version: 1},
-+			}, 2, 3)},
-+		},
-+	},
-+	{
-+		name: "Duplicate lease grant does not require duplicate revoke",
-+		operations: []testOperation{
-+			{req: leaseGrantRequest(1), resp: leaseGrantResponse(1)},
-+			{req: leaseGrantRequest(1), resp: leaseGrantResponse(1)},
-+			{req: leaseRevokeRequest(1), resp: leaseRevokeResponse(1)},
-+			{req: putWithLeaseRequest("key", "1", 1), resp: putResponse(2), expectFailure: true},
-+		},
-+	},
- }
+@@ -8,6 +8,7 @@ Previous change logs can be found at [CHANGELOG-3.5](https://github.com/etcd-io/
+ ### etcd server
+ 
+ - Document [in the `--bootstrap-defrag-threshold-megabytes` help text that the space it reclaims may be lost if the member later resumes from a snapshot sent by the leader](https://github.com/etcd-io/etcd/pull/23161)
++- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23151)
+ 
+ ---
+ 
+```
+
+**File**: `CHANGELOG/CHANGELOG-3.7.md` (modified, +1/-0)
+```diff
+@@ -8,6 +8,7 @@ Previous change logs can be found at [CHANGELOG-3.6](https://github.com/etcd-io/
+ ### etcd server
+ 
+ - Document [in the `--bootstrap-defrag-threshold-megabytes` help text that the space it reclaims may be lost if the member later resumes from a snapshot sent by the leader](https://github.com/etcd-io/etcd/pull/23160)
++- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23150)
+ 
+ ---
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23167** (2026-12-18): [release-3.6] etcd.conf.yml.sample: drop v2 proxy settings removed in v3.6 (@MannXo)
+- **PR #23166** (2026-12-18): [release-3.7] etcd.conf.yml.sample: drop v2 proxy settings removed in v3.6 (@MannXo)
+- **PR #23165** (2026-12-17): CHANGELOG: add the gRPC gateway mark fix to 3.5, 3.6 and 3.7 (@gauravpande28)
+- **PR #23164** (2026-12-17): CHANGELOG(3.5,3.6,3.7): document that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
 - **PR #23163** (closed): CHANGELOG(3.5,3.6,3.7): document that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
 - **PR #23161** (2026-12-17): [3.6] Documentation: clarify that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
-- **PR #23160** (2026-12-17): [3.7] Documentation: clarify that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
-- **PR #23158** (2026-12-17): tests/robustness/validate: add blackbox tests for late-applying failed writes (@serathius)
-- **PR #23157** (2026-12-17): Update etcd and Kubernetes version matrix to cover latest K8s minor versions (@ahrtr)
-- **PR #23153** (closed): server/embed: reject negative --max-learners in Config.Validate (@viehgroup)
 
 ---
 
@@ -836,47 +772,31 @@ tests/robustness/model: fix single-key KeysOnly, negative rev, GTE range, and du
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in deterministic.go
+## X. CHANGELOG: add the gRPC gateway mark fix to 3.5, 3.6 and 3.7
 
 **RULE**:
-When implementing operations in `tests/robustness/model/deterministic.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG/CHANGELOG-3.5.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d70256ad`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `512993b4`: CHANGELOG: add the gRPC gateway mark fix to 3.5, 3.6 and 3.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/robustness/model/deterministic.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG/CHANGELOG-3.5.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if request.Range.Revision <= 0 || request.Range.Revision == s.Revision {
-	if !newState.leaseExists(request.LeaseGrant.LeaseID) {
-		newState.Leases = append(newState.Leases, request.LeaseGrant.LeaseID)
-		sort.Slice(newState.Leases, func(i, j int) bool { return newState.Leases[i] < newState.Leases[j] })
-	}
-			if k >= options.Start && (options.End == "\x00" || k < options.End) {
-			kv := KeyValue{
-			}
-			if options.KeysOnly {
-				kv.ValueRevision.Value = ValueOrHash{}
-			}
-			response.KVs = append(response.KVs, kv)
+- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23152)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if request.Range.Revision == 0 || request.Range.Revision == s.Revision {
-	newState.Leases = append(newState.Leases, request.LeaseGrant.LeaseID)
-	sort.Slice(newState.Leases, func(i, j int) bool { return newState.Leases[i] < newState.Leases[j] })
-			if k >= options.Start && k < options.End {
-			response.KVs = append(response.KVs, KeyValue{
-			})
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d70256ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `512993b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

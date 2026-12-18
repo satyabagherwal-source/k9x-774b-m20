@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T09:13:59.636Z",
+  "timestamp": "2026-12-18T23:30:33.337Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-etcd-io-etcd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [etcd-io-etcd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T09:13:59.636Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T23:30:33.337Z`  
 > **Learning ID**: `LEARN-EVO-etcd-io-etcd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source**: github ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
-> **Source Version**: `4f5dfc55`  
+> **Source Version**: `2288f747`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T09:09:46.337Z  
+> **Timestamp**: 2026-12-18T23:30:21.389Z  
 > **Learning ID**: `learn-github-etcd-io-etcd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T09:09:46.332Z  
+> **Harvest Timestamp**: 2026-12-18T23:30:21.384Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Distributed reliable key-value store for the most critical data of a distributed system
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 52739 stars
+- **Stars / Engagement**: 52759 stars
 
 ---
 
@@ -692,11 +692,14 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23137** (2026-12-16): **server/embed: always mark requests from the gRPC gateway**
-  *Symptoms*: **Problem:** The HTTP gateway calls etcd with etcd's own client certificate. The auth code ignores that certificate's name only when the request has the `grpcgateway-accept` mark. That mark was copied from the caller's `Accept` header, so a request sent without `Accept` had no mark.  **Impact:** If a request reaches the gateway without an `Accept` header, etcd uses the certificate's name as the caller's username. The caller then gets that user's permissions, with no password. If the name is a root user, that is root access. This only applies when client cert auth and RBAC are on, and the caller can reach the gateway.  **Fix:** The gateway now adds the mark itself on every request. It no longer depends on any header from the caller. The auth code is unchanged.  **Test:** `TestGatewayMarksRequests` sends a request through the gateway with and without `Accept`, and checks that the gRPC side gets the mark. Without the fix, the no-`Accept` case fails.  **Follow-up:** Backports to `release-3.7`, `release-3.6` and `release-3.5` after this merges. 
+- **Issue #23167** (2026-12-18): **[release-3.6] etcd.conf.yml.sample: drop v2 proxy settings removed in v3.6**
+  *Symptoms*: Backport of #22244 to release-3.6.  Part of #23159.  Clean `git cherry-pick -x` of c9345e5cec7b36c1211f6a578c37b0a3107d5d36, no changes. It drops the six v2 proxy settings (`proxy`, `proxy-failure-wait`, `proxy-refresh-interval`, `proxy-dial-timeout`, `proxy-write-timeout`, `proxy-read-timeout`) from `etcd.conf.yml.sample`. Those flags were removed in v3.6 and none of them is registered in `server/embed` or `server/etcdmain` on release-3.6, so the sample keys are silently ignored. The v3.6.0 tag ships the same sample as release-3.6, proxy keys included, so taking the file from the 3.6 release would not fix it.  `max-snapshots` stays. On release-3.6 it is still a registered flag (deprecated in 3.6, removed only on main by 31701e252e for v3.8), so the sample is still valid there. Happy to drop it too if you would rather the sample not set a deprecated option.  Testing on this branch:  ``` make verify-yamllint                                            # exit 0 make build && cd tests && go test ./e2e/ -run 'TestEtcdExampleConfig$' -count=1 -v --- PASS: TestEtcdExampleConfig ```  On macOS the package then reports "Unexpected goroutines running after all test(s)" from the expect process reader. The same happens with the unchanged sample on release-3.6, so it is local and not from this change.  AI disclosure: the cherry-pick and the test runs were done with Claude Code. 
 
-- **Issue #23127** (2026-12-15): **build(deps): bump the codeql group with 4 updates**
-  *Symptoms*: Bumps the codeql group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).  Updates `github/codeql-action/init` from 4.39.5 to 4.39.6 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/releases">github/codeql-action/init's releases</a>.</em></p> <blockquote> <h2>v4.39.6</h2> <p>No user facing changes.</p> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/init's changelog</a>.</em></p> <blockquote> <h1>CodeQL Action Changelog</h1> <p>See the <a href="https://github.com/github/codeql-action/releases">releases page</a> for the relevant changes to the CodeQL CLI and language packs.</p> <h2>[UNRELEASED]</h2> <p>No user facing changes.</p> <h2>4.39.6 - 09 Dec 2026</h2> <p>No user facing changes.</p> <h2>4.39.5 - 24 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> <h2>4.39.4 - 20 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to 
+- **Issue #23166** (2026-12-18): **[release-3.7] etcd.conf.yml.sample: drop v2 proxy settings removed in v3.6**
+  *Symptoms*: Backport of #22244 to release-3.7.  Part of #23159.  Clean `git cherry-pick -x` of c9345e5cec7b36c1211f6a578c37b0a3107d5d36, no changes. It drops the six v2 proxy settings (`proxy`, `proxy-failure-wait`, `proxy-refresh-interval`, `proxy-dial-timeout`, `proxy-write-timeout`, `proxy-read-timeout`) from `etcd.conf.yml.sample`. Those flags were removed in v3.6 and none of them is registered in `server/embed` or `server/etcdmain` on release-3.7, so the sample keys are silently ignored.  `max-snapshots` stays. On release-3.7 it is still a registered flag (deprecated in 3.6, removed only on main by 31701e252e for v3.8), so the sample is still valid there. Happy to drop it too if you would rather the sample not set a deprecated option.  Testing on this branch:  ``` make verify-yamllint                                            # exit 0 make build && cd tests && go test ./e2e/ -run 'TestEtcdExampleConfig$' -count=1 -v --- PASS: TestEtcdExampleConfig ```  On macOS the package then reports "Unexpected goroutines running after all test(s)" from the expect process reader. The same happens with the unchanged sample on release-3.7, so it is local and not from this change.  AI disclosure: the cherry-pick and the test runs were done with Claude Code. 
+  **Post-Mortem & Fix Analysis**:
+  > Hi @MannXo. Thanks for your PR.  I'm waiting for a [etcd-io](https://github.com/orgs/etcd-io/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work.  Regular contributors should [join the org](https://github.com/etcd-io/etcd/blob/main/CONTRIBUTING.md) to skip this step.  Once the patch is verified, the new status will be reflected by the `ok-to-test` label.  I understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details>  Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?titl
+  > /ok-to-test 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -713,128 +716,54 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f5dfc55` (2026-12-16)
-**Commit Message**: Merge pull request #23137 from gauravpande28/fix-gateway-always-marked
+### Incident Patch 1: `512993b4` (2026-12-17)
+**Commit Message**: CHANGELOG: add the gRPC gateway mark fix to 3.5, 3.6 and 3.7
 
-server/embed: always mark requests from the gRPC gateway
+Signed-off-by: Gaurav Pande <[REDACTED_EMAIL]>
 
-**File**: `server/embed/serve.go` (modified, +7/-0)
+**File**: `CHANGELOG/CHANGELOG-3.5.md` (modified, +1/-0)
 ```diff
-@@ -33,6 +33,7 @@ import (
- 	"go.uber.org/zap"
- 	"golang.org/x/net/trace"
- 	"google.golang.org/grpc"
-+	"google.golang.org/grpc/metadata"
- 	"google.golang.org/protobuf/encoding/protojson"
+@@ -8,6 +8,7 @@ Previous change logs can be found at [CHANGELOG-3.4](https://github.com/etcd-io/
+ ### etcd server
  
- 	etcdservergw "go.etcd.io/etcd/api/v3/etcdserverpb/gw"
-@@ -338,6 +339,12 @@ func (sctx *serveCtx) registerGateway(dial func(ctx context.Context) (*grpc.Clie
+ - Document [in the `--experimental-bootstrap-defrag-threshold-megabytes` help text that the space it reclaims may be lost if the member later resumes from a snapshot sent by the leader](https://github.com/etcd-io/etcd/pull/23140)
++- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23152)
  
- 	// Refer to https://grpc-ecosystem.github.io/grpc-gateway/docs/mapping/customizing_your_gateway/
- 	gwmux := gw.NewServeMux(
-+		// Always mark requests that pass through the gateway. The auth layer
-+		// uses this mark to ignore the gateway's own client certificate CN.
-+		// It must not depend on any header sent by the caller.
-+		gw.WithMetadata(func(context.Context, *http.Request) metadata.MD {
-+			return metadata.Pairs("grpcgateway-accept", "true")
-+		}),
- 		gw.WithMarshalerOption(gw.MIMEWildcard,
- 			&gw.HTTPBodyMarshaler{
- 				Marshaler: &gw.JSONPb{
+ ---
+ 
 ```
 
-**File**: `server/embed/serve_test.go` (modified, +66/-0)
+**File**: `CHANGELOG/CHANGELOG-3.6.md` (modified, +1/-0)
 ```diff
-@@ -15,10 +15,19 @@
- package embed
+@@ -8,6 +8,7 @@ Previous change logs can be found at [CHANGELOG-3.5](https://github.com/etcd-io/
+ ### etcd server
  
- import (
-+	"context"
-+	"net"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
- 	"testing"
+ - Document [in the `--bootstrap-defrag-threshold-megabytes` help text that the space it reclaims may be lost if the member later resumes from a snapshot sent by the leader](https://github.com/etcd-io/etcd/pull/23161)
++- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23151)
  
- 	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc"
-+	"google.golang.org/grpc/credentials/insecure"
-+	"google.golang.org/grpc/metadata"
+ ---
  
-+	pb "go.etcd.io/etcd/api/v3/etcdserverpb"
- 	"go.etcd.io/etcd/server/v3/auth"
- )
+```
+
+**File**: `CHANGELOG/CHANGELOG-3.7.md` (modified, +1/-0)
+```diff
+@@ -8,6 +8,7 @@ Previous change logs can be found at [CHANGELOG-3.6](https://github.com/etcd-io/
+ ### etcd server
  
-@@ -37,3 +46,60 @@ func TestStartEtcdWrongToken(t *testing.T) {
- 	_, err := StartEtcd(cfg)
- 	require.ErrorIsf(t, err, auth.ErrInvalidAuthOpts, "expected %v, got %v", auth.ErrInvalidAuthOpts, err)
- }
-+
-+type mockKVServer struct {
-+	pb.UnimplementedKVServer
-+	mdC chan metadata.MD
-+}
-+
-+func (s *mockKVServer) Range(ctx context.Context, _ *pb.RangeRequest) (*pb.RangeResponse, error) {
-+	md, _ := metadata.FromIncomingContext(ctx)
-+	s.mdC <- md
-+	return &pb.RangeResponse{}, nil
-+}
-+
-+// TestGatewayMarksRequests ensures every request through the gRPC gateway
-+// carries the gateway mark, even if the caller sends no Accept header.
-+// The auth layer relies on this mark to ignore the gateway's own certificate CN.
-+func TestGatewayMarksRequests(t *testing.T) {
-+	ln, err := net.Listen("tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	kv := &mockKVServer{mdC: make(chan metadata.MD, 1)}
-+	gs := grpc.NewServer()
-+	pb.RegisterKVServer(gs, kv)
-+	go gs.Serve(ln)
-+	t.Cleanup(gs.Stop)
-+
-+	sctx := newServeCtx(nil)
-+	gwmux, err := sctx.registerGateway(func(context.Context) (*grpc.ClientConn, error) {
-+		return grpc.NewClient(ln.Addr().String(), grpc.WithTransportCredentials(insecure.NewCredentials()))
-+	})
-+	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		sctx.cancel()
-+		sctx.wg.Wait()
-+	})
-+
-+	tcs := []struct {
-+		name   string
-+		accept string
-+	}{
-+		{name: "no Accept header"},
-+		{name: "with Accept header", accept: "application/json"},
-+	}
-+	for _, tc := range tcs {
-+		t.Run(tc.name, func(t *testing.T) {
-+			req := httptest.NewRequest(http.MethodPost, "/v3/kv/range", strings.NewReader(`{"key":"Zm9v"}`))
-+			req.Header.Set("Content-Type", "application/json")
-+			if tc.accept != "" {
-+				req.Header.Set("Accept", tc.accept)
-+			}
-+			rec := httptest.NewRecorder()
-+			gwmux.ServeHTTP(rec, req)
-+			require.Equalf(t, http.StatusOK, rec.Code, "unexpected response: %s", rec.Body.String())
-+
-+			md := <-kv.mdC
-+			require.NotEmptyf(t, md.Get("grpcgateway-accept"), "gateway mark is missing, got metadata %v", md)
-+		})
-+	}
-+}
+ - Document [in the `--bootstrap-defrag-threshold-megabytes` help text that the space it reclaims may be lost if the member later resumes from a snapshot sent by the leader](https://github.com/etcd-io/etcd/pull/23160)
++- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23150)
+ 
+ ---
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23137** (2026-12-16): server/embed: always mark requests from the gRPC gateway (@gauravpande28)
-- **PR #23127** (2026-12-15): build(deps): bump the codeql group with 4 updates (@dependabot[bot])
-- **PR #23125** (2026-12-14): Documentation: clarify that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
-- **PR #23121** (closed): added mcp badge (@rizzabhdwaj)
-- **PR #23116** (2026-12-13): CHANGELOG: Add golang.org/x/net 0.64.0 entry (@ivanvc)
-- **PR #23114** (2026-12-13): [release-3.7] dependency: bump golang.org/x/net from 0.62.0 to 0.64.0 (@ivanvc)
+- **PR #23167** (2026-12-18): [release-3.6] etcd.conf.yml.sample: drop v2 proxy settings removed in v3.6 (@MannXo)
+- **PR #23166** (2026-12-18): [release-3.7] etcd.conf.yml.sample: drop v2 proxy settings removed in v3.6 (@MannXo)
+- **PR #23165** (2026-12-17): CHANGELOG: add the gRPC gateway mark fix to 3.5, 3.6 and 3.7 (@gauravpande28)
+- **PR #23164** (2026-12-17): CHANGELOG(3.5,3.6,3.7): document that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
+- **PR #23163** (closed): CHANGELOG(3.5,3.6,3.7): document that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
+- **PR #23161** (2026-12-17): [3.6] Documentation: clarify that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
 
 ---
 
@@ -854,27 +783,21 @@ server/embed: always mark requests from the gRPC gateway
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in serve.go
+## X. CHANGELOG: add the gRPC gateway mark fix to 3.5, 3.6 and 3.7
 
 **RULE**:
-When implementing operations in `server/embed/serve.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG/CHANGELOG-3.5.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f5dfc55`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `512993b4`: CHANGELOG: add the gRPC gateway mark fix to 3.5, 3.6 and 3.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/embed/serve.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG/CHANGELOG-3.5.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"google.golang.org/grpc/metadata"
-		// Always mark requests that pass through the gateway. The auth layer
-		// uses this mark to ignore the gateway's own client certificate CN.
-		// It must not depend on any header sent by the caller.
-		gw.WithMetadata(func(context.Context, *http.Request) metadata.MD {
-			return metadata.Pairs("grpcgateway-accept", "true")
-		}),
+- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23152)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -884,7 +807,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f5dfc55` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `512993b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

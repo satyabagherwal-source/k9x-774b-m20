@@ -365,8 +365,8 @@
     "sourceUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceVersion": "hf-viggle-qwen-image-2.1-viggle-turbo",
     "license": "Open-Source",
-    "contentHash": "fc358deeb5d2a278bdfce053e2318163860b43ad2d71979874dd93079c9d32e7",
-    "lastHarvestedAt": "2026-12-13T11:07:00.777Z",
+    "contentHash": "afaa7138d171e73953bb03d209b27321e455a4ee6ded5fc5f845e7b0be7536e2",
+    "lastHarvestedAt": "2026-12-18T23:30:08.490Z",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "bc8b4856",
+    "sourceVersion": "2288f747",
     "license": "Apache-2.0",
-    "contentHash": "5e0cb76f2e1ebe3a06ffa54ff93d62af70c08b5872a3717ca596949622ae1c20",
-    "lastHarvestedAt": "2026-12-17T16:58:37.451Z",
+    "contentHash": "cc2a5a6954b48656f4195484f62cdf2f165c909c841bc89c86a411293bcd0192",
+    "lastHarvestedAt": "2026-12-18T23:30:23.271Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {
@@ -9353,10 +9353,10 @@
     "repository": "hmlongco/Factory",
     "platform": "github",
     "sourceUrl": "https://github.com/hmlongco/Factory",
-    "sourceVersion": "1d76e44c",
+    "sourceVersion": "aea67902",
     "license": "MIT",
-    "contentHash": "59cac8ffa0222fc911e655e3f49490024331b1beda642c404bd41faad3e6cf23",
-    "lastHarvestedAt": "2026-12-15T14:35:54.340Z",
+    "contentHash": "24728f7ba8e3422386d9a935bd52be1815c909e41490ec07cb9bd85bf8b925c9",
+    "lastHarvestedAt": "2026-12-18T23:30:15.907Z",
     "learningId": "learn-github-hmlongco-factory"
   },
   "fb55-htmlparser2": {

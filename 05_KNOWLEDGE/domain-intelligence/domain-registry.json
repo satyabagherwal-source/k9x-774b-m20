@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T23:17:54.716Z",
+  "last_updated": "2026-12-18T23:30:33.919Z",
   "total_records": 4407,
   "domains": {
     "A": {
@@ -10141,8 +10141,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-research-knowledge-intelligence-viggle-qwe.md",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "content_hash": "00775a536b7dec031392f41e8ec040c1fdeed13996273d8d1f9aaa17623bb91a",
-      "created_at": "2026-12-13T11:07:01.173Z"
+      "content_hash": "ab7972a13c182349e9eb27ab6dd7f66f8969bdeb8d9192ddc3344d4c852c83ad",
+      "created_at": "2026-12-18T23:30:08.941Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-core-invariants",
@@ -10159,8 +10159,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
-      "content_hash": "3605ab6c930eff6c87649f0823c84a8077839156ee10d4254726f3c473f53413",
-      "created_at": "2026-12-13T11:07:06.915Z"
+      "content_hash": "0d83f698c4d4c97a1aadb7658f393d43a03f82da28dc338fb5d2899f1cf6af23",
+      "created_at": "2026-12-18T23:30:28.251Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -25041,8 +25041,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "9fb35b85afff56cb03da0a5375a7427fe011b1735e28235463eaed082de12295",
-      "created_at": "2026-12-17T16:58:38.183Z"
+      "content_hash": "02aefa839ca3bc48601198c7ebb82240d333109544765f1eea4a186148b148b2",
+      "created_at": "2026-12-18T23:30:24.152Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -25143,8 +25143,8 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-learnings-content-information-intelligence-etcd-io-etcd-learnings-c.md",
       "repository": "etcd-io-etcd-learnings",
-      "content_hash": "5187d0500271a94a8189ad258448ac1a67137ce2d710fb057a569e8a5c57dad2",
-      "created_at": "2026-12-16T09:14:00.106Z"
+      "content_hash": "bfcb86cf1446a83694eeb9e470d269a4fb9c70d9105c577c68df6d58369a914a",
+      "created_at": "2026-12-18T23:30:33.919Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants",
@@ -64298,8 +64298,8 @@
       "title": "Deployment & Operations Intelligence: hmlongco/Factory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-hmlongco-factory-deployment-operations-intelligence-hmlongco-factory-core-invari.md",
       "repository": "hmlongco/Factory",
-      "content_hash": "826f057fdcdfc02aef16f9a212a6a914d2c06632d7ae9fb7d5c5635e9f7b9f85",
-      "created_at": "2026-12-15T14:35:55.125Z"
+      "content_hash": "fc7531d4abe9d5ceb9c319b755e9b8169d6950de0087e44859043d5ddbf48322",
+      "created_at": "2026-12-18T23:30:16.762Z"
     },
     "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants",
@@ -64307,8 +64307,8 @@
       "title": "Deployment & Operations Intelligence: hmlongco-factory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-hmlongco-factory-learnings-deployment-operations-intelligence-hmlongco-factory-l.md",
       "repository": "hmlongco-factory-learnings",
-      "content_hash": "dc411355478f28c22efc75e252ed9c8cde8ff7dd21fa68d756a44fa14158d788",
-      "created_at": "2026-12-15T14:36:05.488Z"
+      "content_hash": "7a8bb812f9ee26a28f50b335ad48242f509694a85598f78073f29660995d7397",
+      "created_at": "2026-12-18T23:30:30.460Z"
     },
     "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in",
