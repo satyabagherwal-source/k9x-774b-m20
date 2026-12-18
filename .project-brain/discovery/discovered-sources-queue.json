@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T07:19:37.728Z",
+  "updated_at": "2026-12-18T07:48:39.959Z",
   "stats": {
-    "total_discovered": 19986,
-    "approved_pending_harvest": 19014,
+    "total_discovered": 19988,
+    "approved_pending_harvest": 19016,
     "harvested_count": 0,
     "rejected_count": 972,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18975,
+      "COMMUNITY_AND_EXPERT": 18977,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -432918,6 +432918,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
         "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-4C3BF48CB227": {
+      "id": "SRC-4C3BF48CB227",
+      "url": "https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/ToolExecutedEvent.java",
+      "title": "https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/ToolExecutedEvent.java",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:48:39.725Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-B3F235FB4AF2": {
+      "id": "SRC-B3F235FB4AF2",
+      "url": "https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/ToolCompensatedEvent.java",
+      "title": "https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/ToolCompensatedEvent.java",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:48:39.958Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
       }
     }
   }

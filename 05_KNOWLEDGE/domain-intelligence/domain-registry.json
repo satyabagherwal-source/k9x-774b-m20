@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T07:34:34.590Z",
+  "last_updated": "2026-12-18T07:48:43.083Z",
   "total_records": 4354,
   "domains": {
     "A": {
@@ -12815,8 +12815,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "1e02a494fada92928d191403c3d79b8e3db7140421fd2c57322769e3751010d0",
-      "created_at": "2026-12-17T02:18:43.018Z"
+      "content_hash": "d64fe7ef06c82c75263d053cfd47908ed68cb6d63e2f8d0a021c233733396c06",
+      "created_at": "2026-12-18T07:48:34.215Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -30896,8 +30896,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "d3e71aec76227e00640077677665f67b43bc1f528f4f7e996fd5501f4421c096",
-      "created_at": "2026-12-17T02:18:56.350Z"
+      "content_hash": "186b6743c16e93a0e457b23c2ab3572d75e5cf773ebb3c7cb5c89313454359b7",
+      "created_at": "2026-12-18T07:48:40.989Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
@@ -33450,8 +33450,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "ddb3b7b717c0c70b38e02872fe5c88da5c085fb98faf0eb479674a5d002bba32",
-      "created_at": "2026-12-18T07:34:34.590Z"
+      "content_hash": "360825aaf7766f7d5a8cdb0b45b85e2a48684744a9d2c0ddda3ac34ae0877d19",
+      "created_at": "2026-12-18T07:48:43.083Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -57810,8 +57810,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen4-35B-A3B-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-fp8-research-knowledge-intelligence-qwen-qwen4-35b-a3b-fp8.md",
       "repository": "Qwen/Qwen4-35B-A3B-FP8",
-      "content_hash": "cf159492d22880e49bdea3ffe874f08700414d10d733b32def458b21f41770fe",
-      "created_at": "2026-12-08T23:18:32.866Z"
+      "content_hash": "4bf27ac0f38374395427918367e6956a88483fbe4b5895554db43f0c178274b3",
+      "created_at": "2026-12-18T07:48:19.386Z"
     },
     "DOM-D-6D928793": {
       "record_id": "DOM-D-6D928793",
@@ -57861,8 +57861,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen4-35b-a3b-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-fp8-learnings-research-knowledge-intelligence-hf-qwen-qwen.md",
       "repository": "hf-qwen-qwen4-35b-a3b-fp8-learnings",
-      "content_hash": "bcc5897960e761566da1a4d1b6d192326a77ba4bcd04f0c5796e685e2e0bbd80",
-      "created_at": "2026-12-08T23:18:49.225Z"
+      "content_hash": "01aaafb2e3d51b4150caa58562a3706c026cc77ae4b21e501ee7aab61fdb3b46",
+      "created_at": "2026-12-18T07:48:38.446Z"
     },
     "DOM-H-039105B2": {
       "record_id": "DOM-H-039105B2",

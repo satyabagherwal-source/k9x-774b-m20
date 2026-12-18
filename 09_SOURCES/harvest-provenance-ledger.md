@@ -20020,3 +20020,5 @@ Every entry in this ledger must capture:
 | `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `e39bc453` | Multi-dimensional audit evidence | 2026-12-18T07:19:32.406Z |
 | `learn-huggingface-unsloth-qwen4-35b-a3b-gguf` | `https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-18T07:34:10.943Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `625dc73f` | Multi-dimensional audit evidence | 2026-12-18T07:34:25.565Z |
+| `learn-huggingface-qwen-qwen4-35b-a3b-fp8` | `https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-18T07:48:18.877Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `ebf7a0a8` | Multi-dimensional audit evidence | 2026-12-18T07:48:33.289Z |

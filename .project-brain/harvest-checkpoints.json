@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T07:34:25.578Z",
+  "last_updated": "2026-12-18T07:48:33.302Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "6572937d037bd3629ac843b18cc5704ce34bce8e1b693aa552e95f7af1069487",
-      "verified_at": "2026-12-17T02:18:42.151Z",
+      "content_hash": "1e67e0a73ac3d9c1135fa91dd597c21a6a21952bedae3bb589e1cba8a4326611",
+      "verified_at": "2026-12-18T07:48:33.301Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:18:42.151Z"
+      "last_updated": "2026-12-18T07:48:33.301Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -21336,14 +21336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-      "content_hash": "6a8249a4ea4de9083e661e8173b05c3d62e85dd2e7abef9d0092ca3e2718885c",
-      "verified_at": "2026-12-08T23:18:32.499Z",
+      "content_hash": "e3de369d1cc5ce6fa65221fa941726556401f7c622f98fbe51917efdc494dbca",
+      "verified_at": "2026-12-18T07:48:18.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T23:18:32.499Z"
+      "last_updated": "2026-12-18T07:48:18.899Z"
     },
     "rosenpass/rosenpass": {
       "repository": "rosenpass/rosenpass",

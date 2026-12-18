@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "8cbf8545",
+    "sourceVersion": "ebf7a0a8",
     "license": "Apache-2.0",
-    "contentHash": "6572937d037bd3629ac843b18cc5704ce34bce8e1b693aa552e95f7af1069487",
-    "lastHarvestedAt": "2026-12-17T02:18:42.138Z",
+    "contentHash": "1e67e0a73ac3d9c1135fa91dd597c21a6a21952bedae3bb589e1cba8a4326611",
+    "lastHarvestedAt": "2026-12-18T07:48:33.289Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -14115,8 +14115,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
     "sourceVersion": "hf-qwen-qwen4-35b-a3b-fp8",
     "license": "Open-Source",
-    "contentHash": "6a8249a4ea4de9083e661e8173b05c3d62e85dd2e7abef9d0092ca3e2718885c",
-    "lastHarvestedAt": "2026-12-08T23:18:32.486Z",
+    "contentHash": "e3de369d1cc5ce6fa65221fa941726556401f7c622f98fbe51917efdc494dbca",
+    "lastHarvestedAt": "2026-12-18T07:48:18.877Z",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8"
   },
   "rosenpass-rosenpass": {

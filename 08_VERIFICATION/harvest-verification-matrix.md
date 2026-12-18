@@ -19987,3 +19987,5 @@
 | `CYCLE-20261218-R12O` | `2026-12-18T07:19:32.400Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14746` | Yes (`70dd571a...`) |
 | `CYCLE-20261218-9UYG` | `2026-12-18T07:34:10.936Z` | `unsloth/Qwen4-35B-A3B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md` | Yes (`01e79527...`) |
 | `CYCLE-20261218-A68L` | `2026-12-18T07:34:25.557Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14747` | Yes (`9d1b984b...`) |
+| `CYCLE-20261218-S187` | `2026-12-18T07:48:18.871Z` | `Qwen/Qwen4-35B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md` | Yes (`e3de369d...`) |
+| `CYCLE-20261218-SCCJ` | `2026-12-18T07:48:33.283Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14748` | Yes (`1e67e0a7...`) |
