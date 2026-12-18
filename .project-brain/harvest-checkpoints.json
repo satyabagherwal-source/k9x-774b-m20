@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T01:35:06.513Z",
+  "last_updated": "2026-12-18T01:50:29.121Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "e3f716702ce83222dfa9e182c982584738c48273379f4cdb5c6bd437e6ce0ec4",
-      "verified_at": "2026-12-16T20:15:46.929Z",
+      "content_hash": "b4b0f1aca944e5d82b1c2e664e726d32d6a7940ca5a074762fbc1ec5893215b3",
+      "verified_at": "2026-12-18T01:50:29.120Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T20:15:46.929Z"
+      "last_updated": "2026-12-18T01:50:29.120Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",
@@ -20616,14 +20616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
-      "content_hash": "674c4b42ce2c2b45d69eeac75b8c681ca8760fd2fa1945d060e8247e48479b40",
-      "verified_at": "2026-12-09T19:21:25.259Z",
+      "content_hash": "3070fb652e10a5b6d0ae9de76a29a42ba8222fa2dae0c5fec2693263495084a7",
+      "verified_at": "2026-12-18T01:50:13.562Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:21:25.259Z"
+      "last_updated": "2026-12-18T01:50:13.562Z"
     },
     "gitroomhq/postiz-app": {
       "repository": "gitroomhq/postiz-app",

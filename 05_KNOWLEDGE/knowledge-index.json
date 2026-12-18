@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T01:35:16.819Z",
+  "last_updated": "2026-12-18T01:50:39.212Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37558,
+  "total_items": 37561,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdbdd80183ed8f17bf79f85c999bc69d38e993097df31c93084d6113e30d9f09",
+      "content_hash": "3b6be56bc711c1c3d1f4cc4ac05ff69f90ea24c91a95251a6dd8301af9599ca0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:38:42.084Z"
+      "persisted_at": "2026-12-18T01:50:39.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -310452,9 +310452,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "25997997ce21cf50ca848be418cd649cbeb9d0a6319059db7ee3e319c1f660fe",
+      "content_hash": "b0a66830b44c4be68e5b2b1b5fae79c299bbef19405c7225e11b47c74b3d0e44",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T00:38:41.772Z"
+      "persisted_at": "2026-12-18T01:50:38.836Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -373015,8 +373015,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "6fd25ad1",
-      "content_hash": "e3f716702ce83222dfa9e182c982584738c48273379f4cdb5c6bd437e6ce0ec4",
+      "source_version": "213de5f5",
+      "content_hash": "b4b0f1aca944e5d82b1c2e664e726d32d6a7940ca5a074762fbc1ec5893215b3",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -373094,6 +373094,11 @@
           "number": 14175,
           "title": "Version 1.3.0-rc8",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14708,
+          "title": "the sidekiq-unique-jobs harness pins its gems and requires examples to r",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -373101,7 +373106,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T20:15:46.411Z",
+      "verified_at": "2026-12-18T01:50:28.646Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -373143,10 +373148,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "repository": "kividbio/kividb",
-      "source_version": "6fd25ad1",
-      "content_hash": "407b444cf11fc2131d4289a7ef7ba7e0f19dbd569abbee7e3cb655b800d2f71a",
+      "source_version": "213de5f5",
+      "content_hash": "937e5a005c9e4e5ba4f00bb87bd073fb53feb3a6c831c5cd70da5130d7bdcdee",
       "domain_letter": "F",
-      "persisted_at": "2026-12-16T20:15:47.599Z"
+      "persisted_at": "2026-12-18T01:50:30.031Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb",
@@ -373155,10 +373160,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "6fd25ad1",
-      "content_hash": "5e583a22ce5bc1978225eafe8927b7bf28cdeb67bd084cdc6549d8d03b4bfc74",
+      "source_version": "213de5f5",
+      "content_hash": "849b73d3132beb255fa8aef5e1393c074312a77d8679524608427b2e025235e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T20:15:47.912Z"
+      "persisted_at": "2026-12-18T01:50:30.404Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -373244,9 +373249,9 @@
       "title": "Design Intelligence: kividbio-kividb-learnings Core Invariants",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "12eec3d9c96083fbd2fee6decabe52a74a466b347a5a8fe7b8688f1b4a437e03",
+      "content_hash": "b718b99e1a8e31305d9d583446d5fe451420cc55aa5d12521404fb0f7c8de464",
       "domain_letter": "F",
-      "persisted_at": "2026-12-16T20:15:52.631Z"
+      "persisted_at": "2026-12-18T01:50:36.804Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb-learnings",
@@ -373256,9 +373261,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kividbio-kividb-learnings",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b53e3de19d7800ca93effcc87bad2bb8b807f1df7680306e88faa7827188340c",
+      "content_hash": "59f3a6edc9534a48030f4631d4d3c00ea7df5f166bd90cd0d741cd9faa3021ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T20:15:52.917Z"
+      "persisted_at": "2026-12-18T01:50:37.173Z"
     },
     "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings": {
       "item_id": "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings",
@@ -387739,7 +387744,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
       "source_version": "hf-ai-sage-gigachat4-37b-a4b",
-      "content_hash": "674c4b42ce2c2b45d69eeac75b8c681ca8760fd2fa1945d060e8247e48479b40",
+      "content_hash": "3070fb652e10a5b6d0ae9de76a29a42ba8222fa2dae0c5fec2693263495084a7",
       "dossier_path": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-37b-a4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-37b-a4b-learnings.md",
       "promoted_rules": [],
@@ -387748,7 +387753,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:21:24.873Z",
+      "verified_at": "2026-12-18T01:50:13.098Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -387765,9 +387770,9 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaChat4-37B-A4B Core Invariants",
       "repository": "ai-sage/GigaChat4-37B-A4B",
       "source_version": "hf-ai-sage-gigachat4-37b-a4b",
-      "content_hash": "9794da0583e72ca6e1618959e8c03d91e75d71cce4351b875186b78f0394c786",
+      "content_hash": "b71f96da07fdfdf11c1d3c11aa278d45263d486d2772a142a729de9c20644259",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T19:21:25.556Z"
+      "persisted_at": "2026-12-18T01:50:14.050Z"
     },
     "rule-11038": {
       "learning_id": "rule-11038",
@@ -387803,9 +387808,9 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigachat4-37b-a4b-learnings Core Invariants",
       "repository": "hf-ai-sage-gigachat4-37b-a4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "24f7fe95a47ca727d0404463884ac4afa88a179a02071eeb912834b45af23bf3",
+      "content_hash": "ed437861865aa3ab4fab5526c2cbc4ededfba984687e2031eaaaf3b0f6d2c392",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T19:21:39.098Z"
+      "persisted_at": "2026-12-18T01:50:34.125Z"
     },
     "rule-11039": {
       "learning_id": "rule-11039",
@@ -516281,13 +516286,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FJ5S-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-028B-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b10f4ce405aee51b165840df1a5d08c32a59822c169ada2807d522636fea93d",
+      "content_hash": "49d67721d9e82a2cebcae28c04aab3f05a7771f43024ca49b0fb413e4d45c692",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T00:38:41.345Z"
+      "persisted_at": "2026-12-18T01:50:38.412Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -526543,6 +526548,44 @@
       "content_hash": "019a3fe867d1c10bf04b5d152f56f624fab913a5577e191cf45365ac1985be6c",
       "domain_letter": "D",
       "persisted_at": "2026-12-18T01:35:13.537Z"
+    },
+    "rule-14708": {
+      "learning_id": "rule-14708",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14708,
+      "title": "the sidekiq-unique-jobs harness pins its gems and requires examples to r",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "213de5f5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T01:50:28.646Z"
+    },
+    "candidate_directive-the-sidekiq-unique-jobs-harness-pins-its-gems-and-requires-examples-to-r": {
+      "item_id": "candidate_directive-the-sidekiq-unique-jobs-harness-pins-its-gems-and-requires-examples-to-r",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZVG7-the-sidekiq-unique-jobs-harness-pins-its-gems-and-requires-examples-to-r.md",
+      "title": "the sidekiq-unique-jobs harness pins its gems and requires examples to r",
+      "repository": "kividbio/kividb",
+      "source_version": "213de5f5",
+      "content_hash": "dad420de674792e0c453533ba3baa0bbb5e8e71c551e4f6747264fcece4dfd6b",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-18T01:50:29.625Z"
+    },
+    "candidate_directive-compat-the-sidekiq-unique-jobs-harness-pins-its-gems-and-requires-examples-to-r": {
+      "item_id": "candidate_directive-compat-the-sidekiq-unique-jobs-harness-pins-its-gems-and-requires-examples-to-r",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-00OE-compat-the-sidekiq-unique-jobs-harness-pins-its-gems-and-requires-examples-to-r.md",
+      "title": "Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to r",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68b549e153f411453e6d1fa2c6681d9013bb0546a1451247382470a94a001f2e",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-18T01:50:36.398Z"
     }
   },
   "ai-builder-brain": {

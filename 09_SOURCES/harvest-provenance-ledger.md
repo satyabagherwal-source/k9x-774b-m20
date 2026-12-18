@@ -19937,3 +19937,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openuncensored-inkling-2-mini-uncensored` | `https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-18T01:34:48.182Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `85367f45` | Multi-dimensional audit evidence | 2026-12-18T01:35:00.700Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `fcfc47f2` | Multi-dimensional audit evidence | 2026-12-18T01:35:06.501Z |
+| `learn-huggingface-ai-sage-gigachat4-37b-a4b` | `https://huggingface.co/ai-sage/GigaChat4-37B-A4B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-18T01:50:13.541Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `213de5f5` | Multi-dimensional audit evidence | 2026-12-18T01:50:29.108Z |

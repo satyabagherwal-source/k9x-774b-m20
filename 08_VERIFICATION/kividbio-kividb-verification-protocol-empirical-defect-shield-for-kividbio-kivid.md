@@ -4,22 +4,22 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "6fd25ad1",
+  "source_version": "213de5f5",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-16T20:15:47.289Z",
+  "timestamp": "2026-12-18T01:50:29.624Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `6fd25ad1`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T20:15:47.289Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `213de5f5`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-18T01:50:29.624Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kividbio/kividb` (Commit: `6fd25ad1`)
+- **Target Repository**: `kividbio/kividb` (Commit: `213de5f5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T20:15:45.964Z  
+> **Harvest Timestamp**: 2026-12-18T01:50:27.031Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1809 stars
+- **Stars / Engagement**: 1310 stars
 
 ---
 
@@ -1541,918 +1541,586 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d3ffc62` (2026-12-16)
-**Commit Message**: Replication: repl-timeout also covers a replica receiving a full sync (#1177)
+### Incident Patch 1: `213de5f5` (2026-12-17)
+**Commit Message**: Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to run (#1232)
 
-* Replication: repl-timeout also covers a replica receiving a full sync
+Gemfile.lock fixes Sidekiq at 8.1.7 and every other gem; the run leaves no
+results when fewer than 900 examples pass, so two servers that both fail
+the whole suite are reported as not run.
 
-* CHANGELOG: the repl-timeout entry goes under Unreleased, above 1.3.0
-
-**File**: `CHANGELOG.md` (modified, +11/-0)
+**File**: `benchmarks/ci/ruby.sh` (modified, +5/-3)
 ```diff
-@@ -7,6 +7,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- 
- ## [Unreleased]
- 
-+### Changed
-+
-+- **Replication: `repl-timeout` also covers a replica receiving a full
-+  sync.** The master writes the payload in writes of at most 4 MB and notes
-+  each time the replica takes part of it; a replica that takes no part of it
-+  for `repl-timeout` is disconnected, with a line in the log, and the
-+  payload and the writes queued for it are freed then. A replica that takes
-+  the payload slowly but steadily is kept, however long the whole transfer
-+  lasts. A replica that closes its connection during the transfer is
-+  disconnected at once. Both I/O models.
-+
- ## [1.3.0] - 2026-12-16
- 
- See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before upgrading.
-```
-
-**File**: `COMMANDS.md` (modified, +1/-1)
-```diff
-@@ -1845,7 +1845,7 @@ Full resync sends a KDB snapshot followed by a live command stream.
- | Option | Default | Purpose |
- |---|---|---|
- | `--masterauth <password>` / `--masteruser <user>` | | Credentials the replica presents to a master with `requirepass` or ACLs |
--| `--repl-timeout <seconds>` | `60` | A replica declares the link dead after this long without a byte from the master; also bounds each handshake step |
-+| `--repl-timeout <seconds>` | `60` | A replica declares the link dead after this long without a byte from the master; also bounds each handshake step. A master drops a streaming replica after this long without a `REPLCONF ACK`, and a replica receiving a full sync after this long without taking any part of the payload (a replica that takes it slowly but steadily is kept) |
- | `--repl-ping-replica-period <seconds>` | `10` | How often the master puts a `PING` on an idle replication stream |
- | `--repl-replica-max-backlog-bytes <bytes>` | `256mb` | The most a master queues for a streaming replica that does not keep up; past it the replica is dropped and must full-sync. Settable at runtime |
- | `--repl-replica-sync-max-backlog-bytes <bytes>` | `1gb` | The most a master queues for a replica during its full sync, from the cut until the replica has loaded the dataset and drained its queue to a quarter of `repl-replica-max-backlog-bytes`. The replica reads nothing of the stream while it loads, so it has to hold everything written meanwhile. The larger of the two applies. Settable at runtime |
-```
-
-**File**: `src/replication/mod.rs` (modified, +78/-4)
-```diff
-@@ -576,6 +576,10 @@ pub struct ReplicaProgress {
-     /// with the hub (`HubMsg::RegisterChannel::pending_bytes`). Set once the
-     /// hub feeds it.
-     queue: std::sync::OnceLock<Arc<ReplicaQueue>>,
-+    /// While its full-sync payload is ready and not yet all written: when
-+    /// the replica last took part of it ([`mono_ms`]); 0 otherwise. See
-+    /// [`ReplState::replica_timed_out`].
-+    sync_progress_ms: AtomicU64,
+@@ -4,8 +4,8 @@
+ # runner needs Docker and nothing else, and the suites find the server where
+ # they look for it (localhost:6379): the servers run with host networking.
+ #
+-#   ruby_setup DIR REPO TAG   clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
+-#                             Gemfile, bundle install into DIR/bundle
++#   ruby_setup DIR REPO TAG [LOCK]  clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
++#                             Gemfile, copy LOCK (a Gemfile.lock) in when given, bundle install into DIR/bundle
+ #   ruby_run DIR PORT OUT     run `bundle exec rspec` of DIR/src, JUnit XML to OUT
+ #   ruby_exec DIR CMD...      run CMD in the image, in DIR/src, with the bundle
+ #
+@@ -30,12 +30,14 @@ ruby_exec() {
  }
  
- impl ReplicaProgress {
-@@ -587,6 +591,28 @@ impl ReplicaProgress {
-             last_ack_ms: AtomicU64::new(unix_ms()),
-             state: AtomicU8::new(ReplicaState::WaitBgsave as u8),
-             queue: std::sync::OnceLock::new(),
-+            sync_progress_ms: AtomicU64::new(0),
-+        }
-+    }
-+
-+    /// Its full-sync payload is ready to be written, or the replica has
-+    /// just taken part of it: `repl-timeout` counts from now.
-+    pub fn note_sync_progress(&self) {
-+        self.sync_progress_ms.store(mono_ms(), Ordering::Relaxed);
-+    }
-+
-+    /// Its full-sync payload is all written (or given up): `repl-timeout`
-+    /// applies again only once it is online.
-+    pub fn note_sync_written(&self) {
-+        self.sync_progress_ms.store(0, Ordering::Relaxed);
-+    }
-+
-+    /// Whether its full-sync payload is being written and the replica has
-+    /// taken none of it for longer than `timeout_ms`.
-+    fn sync_stalled(&self, timeout_ms: u64) -> bool {
-+        match self.sync_progress_ms.load(Ordering::Relaxed) {
-+            0 => false,
-+            at => mono_ms().saturating_sub(at) > timeout_ms,
-         }
-     }
- 
-@@ -646,6 +672,23 @@ pub fn unix_ms() -> u64 {
-         .unwrap_or(0)
+ ruby_setup() {
+-  local dir=$1 repo=$2 tag=$3
++  local dir=$1 repo=$2 tag=$3 lock=${4:-}
+   rm -rf "$dir/src" "$dir/bundle" "$dir/bundle-config"
+   mkdir -p "$dir"
+   git clone -q --depth 1 --branch "$tag" "https://github.com/$repo.git" "$dir/src" 2>&1 | grep -v 'detached HEAD' || true
+   [ -f "$dir/src/Gemfile" ] || return 1
+   printf '\n%s\n' "$JUNIT_GEM" >>"$dir/src/Gemfile"
++  # A lock file given as the 4th argument fixes every gem's version (the checkout has none).
++  if [ -n "$lock" ]; then cp "$lock" "$dir/src/Gemfile.lock"; fi
+   docker pull -q "$RUBY_IMAGE" >/dev/null
+   _ruby_docker "$dir" bundle install --jobs 4 --quiet
  }
- 
-+/// The most of a full sync's payload one write offers a replica's socket:
-+/// the replica is timed out on its taking part of the payload, not all of it
-+/// (`ReplState::replica_timed_out`).
-+pub const SYNC_WRITE_MAX: usize = 4 * 1024 * 1024;
-+
-+/// Milliseconds on a clock that does not go backwards, from 1 at the first
-+/// call: never 0, which [`ReplicaProgress::sync_progress_ms`] keeps for "no
-+/// payload being written".
-+fn mono_ms() -> u64 {
-+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
-+    START
-+        .get_or_init(std::time::Instant::now)
-+        .elapsed()
-+        .as_millis() as u64
-+        + 1
-+}
-+
- impl ReplState {
-     /// Say what is queued for the replicas and not yet written to their
-     /// sockets, which is not counted against `maxmemory`
-@@ -1394,16 +1437,19 @@ impl ReplState {
-     }
- 
-     /// Whether replica `replica_id`'s connection is to be closed: it is
--    /// online and has sent no `REPLCONF ACK` for longer than `repl-timeout`
--    /// (`Some(true)`), or the hub has let go of it (`Some(false)`).
-+    /// online and has sent no `REPLCONF ACK` for longer than `repl-timeout`,
-+    /// or its full-sync payload is being written and it has taken none of it
-+    /// for that long (`Some(true)`); or the hub has let go of it
-+    /// (`Some(false)`).
-     fn replica_is_done(&self, replica_id: u64) -> Option<bool> {
-         let timeout_ms = self.repl_timeout().as_millis() as u64;
-         match self.replica_progress.lock().get(&replica_id) {
-             None => Some(false),
-             Some(p)
--                if p.state() == ReplicaState::Online
-+                if (p.state() == ReplicaState::Online
-                     && unix_ms().saturating_sub(p.last_ack_ms.load(Ordering::Relaxed))
--                        > timeout_ms =>
-+                        > timeout_ms)
-+                    || p.sync_stalled(timeout_ms) =>
-             {
-                 Some(true)
-             }
-@@ -1430,6 +1476,11 @@ impl ReplState {
-     /// `connected_slaves`, until the master restarted. Redis drops it after
-     /// `repl-timeout`, as this does. Only once online: a replica sends no ACK
-     /// while it loads the dataset.
-+    ///
-+    /// While its full-sync payload is written, the replica is timed out on
-+    /// the payload instead: one that takes no part of it for `repl-timeout`
-+    /// is let go of, and the payload and its queue with it. One that takes
-+    /// it slowly, a little at a time, is not ([`ReplicaProgress::note_sync_progress`]).
-     pub async fn replica_timed_out(&self, replica_id: u64) -> bool {
-         loop {
-             tokio::time::sleep(std::time::Duration::from_secs(1)).await;
-@@ -9093,6 +9144,29 @@ mod replication_invariants_tests {
-         assert_eq!(ReplState::count_reached(&state.wait_targets()), 1);
-     }
- 
-+    /// A replica whose full-sync payload is being written is timed out on
-+    /// its taking part of it: not before `repl-timeout` has passed since the
-+    /// last part, and not once the payload is all written.
-+    #[test]
-+    fn a_replica_is_timed_out_on_its_full_sync_payload() {
-+        let state = ReplState::new_master();
-+        let progress = state.register_replica(7004, "127.0.0.1".into(), 7004, 0);
-+        state.repl_timeout_secs.store(1, Ordering::Relaxed);
-+        for
 ```
 
-**File**: `src/replication/replica_client.rs` (modified, +84/-46)
+**File**: `benchmarks/sidekiq-unique-jobs-compat/Gemfile.lock` (added, +357/-0)
 ```diff
-@@ -3261,55 +3261,20 @@ where
-         }
-     }
-     let full = frames.len() > 1;
--    // Written here, as the io_uring loop writes them, not queued for the
--    // writer task: the forwarder starts once the payload is written, so the
--    // writes made meanwhile wait in the replica's own queue, which is not
--    // counted against `maxmemory`, rather than in the writer's behind the
--    // payload, which was; and the payload is let go of once it is written.
--    // Nothing is queued for the writer task before these.
--    //
--    // Raced against the replica going silent or being let go of: one that
--    // stops reading during its full sync is let go of once its queue passes
--    // its limit, and the write is given up then, rather than waited on for
--    // good with its queue and the payload held (#542).
--    let sent = {
--        use tokio::io::AsyncWriteExt;
--        let mut out = writer.lock().await;
--        let write_frames = async {
--            for frame in frames {
--                crate::stats::TOTAL_NET_OUTPUT_BYTES
--                    .fetch_add(frame.len() as u64, Ordering::Relaxed);
--                crate::stats::TOTAL_NET_REPL_OUTPUT_BYTES
--                    .fetch_add(frame.len() as u64, Ordering::Relaxed);
--                if out.write_all(&frame).await.is_err() {
--                    return false;
--                }
--            }
--            true
--        };
--        tokio::select! {
--            sent = write_frames => sent,
--            _ = repl_state.replica_timed_out(replica_id) => {
--                log_warn!("Replication: replica {endpoint} let go of during its full sync");
--                false
--            }
--        }
-+    // A full sync's payload is ready: from here the replica is timed out on
-+    // its taking it (`ReplState::replica_timed_out`).
-+    let sync_progress = if full {
-+        repl_state.replica(replica_id)
-+    } else {
-+        None
-     };
--    if !sent {
--        rollback_hub(&hub_tx, replica_id);
--        drop(rdb_enqueued_tx);
--        forward_task.abort();
--        return Ok(());
-+    if let Some(progress) = &sync_progress {
-+        progress.note_sync_progress();
-     }
--    drop(payload_not_counted);
- 
--    let _ = rdb_enqueued_tx.send(());
--    if full {
--        log_info!("Replication: Sent full RDB to replica; streaming queued writes from hub");
--    }
--
--    // ── 4. NEW: spawn ACK reader ─────────────────────────────────────────
--    // The replica sends REPLCONF ACK <offset> every second.
-+    // ── 4. The ACK reader, started before the payload is written, so that a
-+    // replica that closes its side during its full sync is let go of at once.
-+    // The replica sends REPLCONF ACK <offset> every second once it streams.
-     // We must drain the socket or the kernel buffer fills and TCP stalls.
-     let hub_tx_ack = hub_tx.clone();
-     let mut ack_reader_task = tokio::spawn(async move {
-@@ -3349,6 +3314,79 @@ where
-         }
-     });
- 
-+    // Written here, as the io_uring loop writes them, not queued for the
-+    // writer task: the forwarder starts once the payload is written, so the
-+    // writes made meanwhile wait in the replica's own queue, which is not
-+    // counted against `maxmemory`, rather than in the writer's behind the
-+    // payload, which was; and the payload is let go of once it is written.
-+    // Nothing is queued for the writer task before these.
-+    //
-+    // Raced against the replica going silent, being let go of, or closing its
-+    // side. One that takes no part of the payload for `repl-timeout`, or
-+    // that stops reading and whose queue passes its limit (#542), is let go
-+    // of then, and the payload and its queue with it: the payload is written
-+    // in parts of at most `SYNC_WRITE_MAX` bytes, each part the replica takes
-+    // noted (`ReplicaProgress::note_sync_progress`).
-+    let sent = {
-+        use tokio::io::AsyncWriteExt;
-+        let mut out = writer.lock().await;
-+        let progress = sync_progress.as_deref();
-+        let write_frames = async {
-+            for frame in frames {
-+                let mut at = 0;
-+                while at < frame.len() {
-+                    let end = frame.len().min(at + crate::replication::SYNC_WRITE_MAX);
-+                    let n = match out.write(&frame[at..end]).await {
-+                        Ok(0) | Err(_) => return false,
-+                        Ok(n) => n,
-+                    };
-+                    at += n;
-+                    crate::stats::TOTAL_NET_OUTPUT_BYTES.fetch_add(n as u64, Ordering::Relaxed);
-+                    crate::stats::TOTAL_NET_REPL_OUTPUT_BYTES
-+                        .fetch_add(n as u64, Ordering::Relaxed);
-+                    if let Some(progress) = progress {
-+                        progress.note_sync_progress();
-+                    }
-+                }
-+            }
-+            true
-+        };
-+        tokio::select! {
-+            sent = write_frames => sent,
-+            silent = repl_state.replica_timed_o
+@@ -0,0 +1,357 @@
++PATH
++  remote: .
++  specs:
++    sidekiq-unique-jobs (8.1.0)
++      concurrent-ruby (~> 1.0, >= 1.0.5)
++      sidekiq (>= 7.0.0, < 9.0.0)
++      thor (>= 1.0, < 3.0)
++
++GEM
++  remote: https://rubygems.org/
++  specs:
++    activesupport (8.1.4.1)
++      base64
++      bigdecimal
++      concurrent-ruby (~> 1.0, >= 1.3.1)
++      connection_pool (>= 2.2.5)
++      drb
++      i18n (>= 1.6, < 2)
++      json
++      logger (>= 1.4.2)
++      minitest (>= 5.1)
++      securerandom (>= 0.3)
++      tzinfo (~> 2.0, >= 2.0.5)
++      uri (>= 0.13.1)
++    addressable (2.10.0)
++      public_suffix (>= 2.0.2, < 8.0)
++    appraisal (2.5.0)
++      bundler
++      rake
++      thor (>= 0.14.0)
++    ast (2.4.3)
++    async (2.46.0)
++      console (~> 1.29)
++      fiber-annotation
++      io-event (~> 1.21)
++    async-http (0.105.0)
++      async (>= 2.35.1)
++      async-pool (~> 0.12)
++      io-endpoint (~> 0.18)
++      io-stream (~> 0.14)
++      protocol-http (~> 0.72)
++      protocol-http1 (~> 0.41)
++      protocol-http2 (~> 0.28)
++      protocol-url (~> 0.2)
++    async-http-faraday (0.24.0)
++      async-http (~> 0.99)
++      faraday
++    async-pool (0.12.0)
++      async (>= 2.0)
++    base64 (0.3.0)
++    benchmark (0.5.0)
++    benchmark-ips (2.15.1)
++    benchmark-malloc (0.2.0)
++    benchmark-memory (0.2.0)
++      memory_profiler (~> 1)
++    benchmark-perf (0.6.0)
++    benchmark-trend (0.4.0)
++    bigdecimal (4.1.4)
++    coderay (1.1.3)
++    concurrent-ruby (1.3.8)
++    concurrent-ruby-ext (1.3.8)
++      concurrent-ruby (= 1.3.8)
++    connection_pool (3.0.3)
++    console (1.38.0)
++      fiber-annotation
++      fiber-local (~> 1.1)
++      json
++    diff-lcs (1.6.2)
++    docile (1.4.1)
++    drb (2.3.0)
++    erb (6.1.0)
++    faraday (2.16.0)
++      faraday-net_http (>= 2.0, < 3.6)
++      json
++      logger
++    faraday-http-cache (3.0.1)
++      faraday (>= 0.8)
++    faraday-net_http (3.5.0)
++      net-http (~> 0.5)
++    faraday-retry (2.4.0)
++      faraday (~> 2.0)
++    fiber-annotation (0.2.0)
++    fiber-local (1.1.0)
++      fiber-storage
++    fiber-storage (1.0.1)
++    fuubar (2.5.1)
++      rspec-core (~> 3.0)
++      ruby-progressbar (~> 1.4)
++    gem-release (2.2.4)
++    github-markup (6.1.1)
++      rdoc (< 9)
++    github_changelog_generator (1.23.0)
++      activesupport
++      async (>= 1.25.0)
++      async-http-faraday
++      benchmark
++      faraday-http-cache
++      octokit (~> 4.6)
++      rainbow (>= 2.2.1)
++      rake (>= 10.0)
++    i18n (1.15.2)
++      concurrent-ruby (~> 1.0)
++    io-console (0.9.6)
++    io-endpoint (0.19.0)
++      openssl (>= 3.3.0)
++    io-event (1.22.3)
++    io-stream (0.14.0)
++      openssl (>= 3.3)
++    irb (1.19.0)
++      pp (>= 0.6.0)
++      prism (>= 1.3.0)
++      rdoc (>= 4.0.0)
++      reline (>= 0.4.2)
++    json (3.3.1)
++    language_server-protocol (3.17.0.6)
++    lint_roller (1.1.0)
++    logger (1.7.0)
++    memory_profiler (1.1.0)
++    method_source (1.1.0)
++    minitest (6.1.0)
++      drb (~> 2.0)
++      prism (>= 1.5, < 3)
++    mustermann (3.1.1)
++    mutex_m (0.3.0)
++    net-http (0.11.1)
++      net-protocol (>= 0.3.0)
++      uri (>= 0.11.1)
++    net-protocol (0.4.0)
++      timeout
++    nokogiri (1.19.7-aarch64-linux-gnu)
++      racc (~> 1.4)
++    nokogiri (1.19.7-aarch64-linux-musl)
++      racc (~> 1.4)
++    nokogiri (1.19.7-arm-linux-gnu)
++      racc (~> 1.4)
++    nokogiri (1.19.7-arm-linux-musl)
++      racc (~> 1.4)
++    nokogiri (1.19.7-arm64-darwin)
++      racc (~> 1.4)
++    nokogiri (1.19.7-x86_64-darwin)
++      racc (~> 1.4)
++    nokogiri (1.19.7-x86_64-linux-gnu)
++      racc (~> 1.4)
++    nokogiri (1.19.7-x86_64-linux-musl)
++      racc (~> 1.4)
++    octokit (4.25.1)
++      faraday (>= 1, < 3)
++      sawyer (~> 0.9)
++    openssl (4.1.0)
++    ostruct (0.6.3)
++    parallel (2.3.0)
++    parser (3.3.14.0)
++      ast (~> 2.4.1)
++      racc
++    pp (0.6.4)
++      prettyprint
++    prettyprint (0.2.1)
++    prism (2.3.0-aarch64-linux-gnu)
++    prism (2.3.0-aarch64-linux-musl)
++    prism (2.3.0-arm-linux-gnu)
++    prism (2.3.0-arm-linux-musl)
++    prism (2.3.0-arm64-darwin)
++    prism (2.3.0-x86_64-darwin)
++    prism (2.3.0-x86_64-linux-gnu)
++    prism (2.3.0-x86_64-linux-musl)
++    protocol-hpack (1.5.1)
++    protocol-http (0.72.1)
++    protocol-http1 (0.41.1)
++      protocol-http (~> 0.68)
++    protocol-http2 (0.29.2)
++      protocol-hpack (~> 1.4)
++      protocol-http (~> 0.62)
++    protocol-url (0.19.0)
++    pry (0.16.1)
++      coderay (~> 1.1)
++      method_source (~> 1.0)
++      reline (>= 0.6.0)
++    public_suffix (7.1.0)
++    racc (1.8.1)
++    rack (3.2.9)
++    rack-protection (4.2.2)
++      base64 (>= 0.1.0)
++      logger (>= 1.6.0)
++      rack (>= 3.0.0, < 4)
++    rack-session (2.1.2)
++      base64 (>= 0.1.0)
++      rack (>= 3.0.0)
++    rack-test (2.3.0)
++      rack (>= 1.3)
++    rainbow (3.1.1)
++    rake (13.4.2)
++    rbs (4.3.0)
++      logger
++      prism (>= 1.6.0)
++      tsort
++    rdoc (8.1.0)
++      erb
++      prism (>= 1.6.0)
++      rbs (>= 4.0.0)
++      tsort
++ 
 ```
 
-**File**: `src/server_uring.rs` (modified, +111/-35)
+**File**: `benchmarks/sidekiq-unique-jobs-compat/ci.sh` (modified, +20/-4)
 ```diff
-@@ -162,6 +162,15 @@ pub async fn handle_replica_connection_uring(
-         }
-     };
- 
-+    // A full sync's payload is ready: from here the replica is timed out on
-+    // its taking it (`ReplState::replica_timed_out`).
-+    let sync_progress = full_sync
-+        .as_ref()
-+        .and_then(|_| repl_state.replica(replica_id));
-+    if let Some(progress) = &sync_progress {
-+        progress.note_sync_progress();
-+    }
-+
-     // ── 3. `+CONTINUE`, or `+FULLRESYNC` (omitted for legacy `SYNC`) ──────
-     let word = repl_state.psync_words(vset_quant_announced, slot_imports_announced);
-     let greeting = match &full_sync {
-@@ -247,45 +256,14 @@ pub async fn handle_replica_connection_uring(
-         }
-     });
- 
--    // ── 5. Send the RDB dump, if there is one, then release the forwarder ─
--    if let Some(sync) = full_sync {
--        if let Some(replica) = repl_state.replica(replica_id) {
--            replica.set_state(crate::replication::ReplicaState::SendBulk);
--        }
--        let header = format!("${}\r\n", sync.payload.len()).into_bytes();
--        for part in [header, sync.payload] {
--            // A replica that stops reading during its full sync is let go of
--            // once its queue passes its limit: the write is given up then,
--            // rather than waited on for good with its queue held (#542).
--            match write_unless_let_go(&stream, part, &repl_state, replica_id).await {
--                Some(Ok(())) => {}
--                Some(Err(e)) => {
--                    let _ = hub_tx.send(crate::replication::HubMsg::Deregister(replica_id));
--                    drop(rdb_enqueued_tx);
--                    return Err(e.into());
--                }
--                None => {
--                    log_warn!(
--                        "Replication: uring: replica {endpoint} let go of during its full sync"
--                    );
--                    let _ = hub_tx.send(crate::replication::HubMsg::Deregister(replica_id));
--                    drop(rdb_enqueued_tx);
--                    forward_task.abort();
--                    return Ok(());
--                }
--            }
--        }
--        log_info!("Replication: uring: sent full RDB; streaming queued writes from hub");
--    }
--
--    let _ = rdb_enqueued_tx.send(());
--
--    // ── 6. Inbound ACK reader, racing the forwarder ───────────────────────
-+    // ── 5. Inbound ACK reader, racing the payload's write, then the forwarder
-     // Exactly one `read()` in flight at a time, re-issued only after it actually
-     // completes. Whichever side ends first (peer gone, write failure, hub tx dropped)
-     // wins the select and tears the whole connection down; the loser's in-flight op
-     // (at most one, only at teardown) is cancelled once — not thousands of times a
--    // second the way the old timeout-poll loop cancelled its reads.
-+    // second the way the old timeout-poll loop cancelled its reads. Started
-+    // before the payload is written, so that a replica that closes its side
-+    // during its full sync is let go of at once.
-     let ack_reader = async {
-         let mut ack_buf = Vec::with_capacity(128);
-         let mut ack_parse_start = 0usize;
-@@ -324,6 +302,57 @@ pub async fn handle_replica_connection_uring(
-             }
-         }
-     };
-+    let mut ack_reader = std::pin::pin!(ack_reader);
-+
-+    // ── 6. Send the RDB dump, if there is one, then release the forwarder ─
-+    if let Some(sync) = full_sync {
-+        if let Some(replica) = &sync_progress {
-+            replica.set_state(crate::replication::ReplicaState::SendBulk);
-+        }
-+        let header = format!("${}\r\n", sync.payload.len()).into_bytes();
-+        // Given up on a replica that takes no part of it for `repl-timeout`,
-+        // or that the hub lets go of (its queue past its limit, #542), or
-+        // that closes its side: the payload and its queue are freed then.
-+        let ended = tokio::select! {
-+            sent = write_sync_payload(&stream, header, sync.payload, sync_progress.as_deref()) => {
-+                sent.err().map(SyncEnd::Failed)
-+            }
-+            silent = repl_state.replica_timed_out(replica_id) => Some(if silent {
-+                SyncEnd::Stalled
-+            } else {
-+                SyncEnd::LetGo
-+            }),
-+            _ = &mut ack_reader => Some(SyncEnd::Closed),
-+        };
-+        if let Some(progress) = &sync_progress {
-+            progress.note_sync_written();
-+        }
-+        if let Some(ended) = ended {
-+            match &ended {
-+                SyncEnd::Stalled => log_warn!(
-+                    "Replication: uring: disconnecting replica {endpoint}: it took no part of its full sync for {} s (repl-timeout)",
-+                    repl_state.repl_timeout().as_secs()
-+                ),
-+                SyncEnd::LetGo => log_warn!(
-+                    "Replication: uring: replica {endpoint} let go of during its full sync"
-+                ),
-+                SyncEnd::Closed => log_warn!(
-+
-```
-
-**File**: `tests/eviction.rs` (modified, +185/-0)
-```diff
-@@ -2866,6 +2866,191 @@ fn a_replica_that_stops_reading_during_its_full_sync_is_let_go_of() {
-     }
- }
- 
-+/// A replica made by hand that asks `port` for a full sync. Returns the
-+/// connection and the offset its `+FULLRESYNC` announced; the rest of what
-+/// the master sends is left unread.
-+fn ask_for_a_full_sync(port: u16) -> (BufReader<TcpStream>, String) {
-+    let mut replica = TcpStream::connect(("127.0.0.1", port)).unwrap();
-+    replica
-+        .write_all(b"*3\r\n$5\r\nPSYNC\r\n$1\r\n?\r\n$2\r\n-1\r\n")
-+        .unwrap();
-+    let mut reader = BufReader::with_capacity(1024, replica);
-+    let mut line = String::new();
-+    reader.read_line(&mut line).unwrap();
-+    let offset = line
-+        .trim_end()
-+        .strip_prefix("+FULLRESYNC ")
-+        .and_then(|rest| rest.split(' ').nth(1))
-+        .unwrap_or_else(|| panic!("not a FULLRESYNC: {line:?}"))
-+        .to_string();
-+    (reader, offset)
-+}
-+
-+/// Fill `s0 ..` with `n` keys of 8 KB values.
-+fn fill_with_big_values(m: &mut Conn, n: usize) {
-+    let value = big_value('a');
-+    for i in 0..n {
-+        assert!(m.cmd(&["SET", &format!("s{i}"), &value]).ok());
-+    }
-+}
-+
-+/// A replica that takes no part of its full sync's payload (its network
-+/// gone, or a process that reads nothing) is let go of after
-+/// `repl-timeout`, and says so in the log: the payload and its queue are
-+/// freed then, and a replica synced beside it stays in step. On both I/O
-+/// models where there are two.
-+#[test]
-+fn a_replica_that_takes_no_part_of_its_full_sync_is_let_go_of_after_repl_timeout() {
-+    for &model in io_models() {
-+        let master = Server::start(&["--io-model", model, "--repl-backlog-size", "1048576"]);
-+        let mut m = master.conn();
-+        // 48 MB of values: a payload no pair of socket buffers holds.
-+        fill_with_big_values(&mut m, 6000);
-+        let replica = Server::start(&["--io-model", model]);
-+        let mut r = replica.conn();
-+        assert!(
-+            r.cmd(&["REPLICAOF", "127.0.0.1", &master.port.to_string()])
-+                .ok()
-+        );
-+        r.wait_for("replication", "master_link_status", "up");
-+        assert_eq!(m.cmd(&["WAIT", "1", "10000"]).i(), 1, "{model}");
-+        let before = m.not_counted_besides_the_backlog();
-+        assert!(m.cmd(&["CONFIG", "SET", "repl-timeout", "2"]).ok());
-+
-+        // A replica that asks for a full sync and then reads nothing.
-+        let (mut stuck, _) = ask_for_a_full_sync(master.port);
-+        let asked = Instant::now();
-+        m.wait_for("replication", "connected_slaves", "2");
-+        let deadline = Instant::now() + Duration::from_secs(10);
-+        while m.not_counted_besides_the_backlog() <= before + 16 * MB {
-+            assert!(
-+                Instant::now() < deadline,
-+                "{model}: the payload is not held"
-+            );
-+            std::thread::sleep(Duration::from_millis(20));
-+        }
-+        // Writes meanwhile, queued for it and streamed to the other.
-+        for i in 0..100 {
-+            assert!(m.cmd(&["SET", &format!("w{i}"), "v"]).ok());
-+        }
-+
-+        // Let go of within about `repl-timeout`, and what it held freed.
-+        let deadline = Instant::now() + Duration::from_secs(15);
-+        loop {
-+            let held = m.not_counted_besides_the_backlog();
-+            let replicas = m.info("replication", "connected_slaves");
-+            if held <= before && replicas == "1" {
-+                break;
-+            }
-+            assert!(
-+                Instant::now() < deadline,
-+                "{model}: {held} bytes still not counted (before: {before}), {replicas} replica(s) connected"
-+            );
-+            std::thread::sleep(Duration::from_millis(50));
-+        }
-+        let took = asked.elapsed();
-+        assert!(
-+            took >= Duration::from_millis(1500) && took < Duration::from_secs(10),
-+            "{model}: let go of after {took:?}, with repl-timeout 2 s"
-+        );
-+        let log = std::fs::read_to_string(master.dir.join("server.log")).unwrap();
-+        assert!(
-+            log.contains("it took no part of its full sync for 2 s (repl-timeout)"),
-+            "{model}: not in the log:\n{log}"
-+        );
-+        // Its connection is closed.
-+        stuck
-+            .get_ref()
-+            .set_read_timeout(Some(Duration::from_secs(5)))
-+            .unwrap();
-+        let mut buf = vec![0u8; 1 << 20];
-+        let closed = loop {
-+            match stuck.read(&mut buf) {
-+                Ok(0) => break true,
-+                Ok(_) => {}
-+                Err(e) if e.kind() == std::io::ErrorKind::ConnectionReset => break true,
-+                Err(_) => break false,
-+            }
-+        };
-+        assert!(closed, "{model}: its connection is still open");
-+
-+        // The other replica is online and has every write.
-+        assert!(m.cmd(&["SET", "last", "v"]).ok());
-+        assert_eq!(m.cmd(&["WAIT", "1", "10000"]).i(), 1, "{model}");
-+        assert!(
-+      
+@@ -1,18 +1,34 @@
+ #!/usr/bin/env bash
+ # CI entry point for this harness (the contract is in benchmarks/README.md).
+-#   ci.sh setup DIR              clone mhenrixon/sidekiq-unique-jobs at v8.1.0 and bundle install it, in the pinned Ruby image
++#   ci.sh setup DIR              clone mhenrixon/sidekiq-unique-jobs at v8.1.0 and bundle install it with the gems of Gemfile.lock, in the pinned Ruby image
+ #   ci.sh run DIR PORT OUT.xml   its rspec suite against 127.0.0.1:6379, as JUnit XML
+-# sidekiq-unique-jobs 8.1.0; its whole rspec suite (about 1,070 examples).
++# sidekiq-unique-jobs 8.1.0 with Sidekiq 8.1.7; its whole rspec suite (about 1,070 examples).
++# Gemfile.lock fixes every gem's version: Sidekiq 8.1.8 refuses the suite's second
++# `config.redis=` assignment, so the suite must not float to the newest Sidekiq.
+ # The suite hardcodes localhost:6379 in places, so it runs with host networking on port 6379
+ # (benchmarks/ci/ruby.sh). Needs Docker. The checks that fail on Redis too (environment) are
+ # compared as they are: only a check that passes on Redis and fails on KiviDB fails the job.
++# A run in which fewer than MIN_PASSING examples pass leaves no results, on either server: the suite
++# did not load, and comparing two empty runs would show nothing.
+ set -euo pipefail
+ here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+ # shellcheck source=../ci/ruby.sh
+ . "$here/../ci/ruby.sh"
++MIN_PASSING=900
+ cmd=${1:-} dir=${2:-}
+ case $cmd in
+-  setup) ruby_setup "$dir" mhenrixon/sidekiq-unique-jobs v8.1.0 ;;
+-  run) ruby_run "$dir" "$3" "$4" spec ;;
++  setup) ruby_setup "$dir" mhenrixon/sidekiq-unique-jobs v8.1.0 "$here/Gemfile.lock" ;;
++  run)
++    ruby_run "$dir" "$3" "$4" spec
++    # <testsuite tests="N" skipped="S" failures="F" errors="E" ...>
++    suite=$(grep -o -m1 '<testsuite [^>]*>' "$4")
++    attr() { sed -n "s/.* $1=\"\([0-9]*\)\".*/\1/p" <<<"$suite"; }
++    passing=$(($(attr tests) - $(attr skipped) - $(attr failures) - $(attr errors)))
++    if [ "$passing" -lt "$MIN_PASSING" ]; then
++      echo "sidekiq-unique-jobs: only $passing examples passed (at least $MIN_PASSING expected): the suite did not run" >&2
++      rm -f "$4"
++      exit 1
++    fi
++    ;;
+   *) echo "usage: ci.sh setup DIR | ci.sh run DIR PORT OUT.xml" >&2; exit 2 ;;
+ esac
 ```
 
 ---
 
-### Incident Patch 2: `8ab0b5e5` (2026-12-16)
-**Commit Message**: Release gate: 8-CPU suites can be covered by several --only runs (#1196)
+### Incident Patch 2: `8f296f90` (2026-12-17)
+**Commit Message**: Idle hand-back measures its floor over a quiet look; tests draw free ports (#1219)
 
-A run made with --only counts when every suite it ran declares min_cpus
-and ran on a machine with that many CPUs, and then for those suites
-alone; every other condition of the gate applies to it. Any other run
-with --only stays refused as a partial run.
-
-Also adds the one-pass --min-cpus-only run of 1.3.0 (commit cb78c223) on
-a Standard_D8s_v5 to results/, as recorded.
-
-**File**: `.github/workflows/regression-suite.yml` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +8/-0)
 ```diff
-@@ -32,7 +32,7 @@ on:
-         required: false
-         default: ""
-       only:
--        description: "Only these suites, comma separated (e.g. 01,04). A partial run is never accepted by the release gate."
-+        description: "Only these suites, comma separated (e.g. 01,04). The release gate accepts a partial run only when every suite in it declares min_cpus and it ran on a machine that big."
-         required: false
-         default: ""
-       full:
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/release-1.3.0-cb78c223-d8s_v5-mc/env.json` (added, +639/-0)
-```diff
-@@ -0,0 +1,639 @@
-+{
-+ "label": "release-1.3.0-cb78c223-d8s_v5-mc",
-+ "date": "2026-12-16",
-+ "vm": "Standard_D8s_v5",
-+ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+ "nproc": 8,
-+ "cpu_count": 8,
-+ "calib_ms": 91.7,
-+ "kernel": "7.0.0-1017-azure",
-+ "glibc": "2.39",
-+ "python": "3.12.3",
-+ "redis_py": "5.2.1",
-+ "candidate_commit": "cb78c223",
-+ "candidate_allocator": "glibc",
-+ "suite_seconds": {
-+  "47-bgsave-collections": 270,
-+  "43-slab-churn": 2407,
-+  "54-yii2-mutex": 109,
-+  "20-envoy-ratelimit": 447,
-+  "40-wp-object-cache": 337,
-+  "44-vector-sets-hnsw": 2209,
-+  "64-ft-and-small-large": 121,
-+  "29-unpipelined-commands": 964,
-+  "49-request-response": 1549,
-+  "35-tokio-pipelined-reads": 118,
-+  "34-kong-ratelimit": 3512,
-+  "38-centrifuge-history": 724,
-+  "63-scripts-one-key": 477,
-+  "39-bgsave-strings": 114,
-+  "42-alone-scripts-mix": 2470,
-+  "04-long-commands": 346,
-+  "50-keys-wildcard": 91,
-+  "51-filtered-flat-knn": 465,
-+  "19-hash-memory": 384,
-+  "56-burst-between-commands": 23,
-+  "36-litellm-ratelimit": 1599,
-+  "31-zset-memory": 350,
-+  "41-ft-hnsw-vs-redis": 361,
-+  "46-values-near-slab-limits": 2112,
-+  "18-mastodon-feed-fanout": 779
-+ },
-+ "scale": "1",
-+ "full": "1",
-+ "only": "",
-+ "engines_selected": [
-+  "v1_2_2",
-+  "candidate",
-+  "redis"
-+ ],
-+ "failures": [],
-+ "expected": [
-+  {
-+   "suite": "04-long-commands",
-+   "config": "tokio",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "04-long-commands",
-+   "config": "uring",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate"
-+   ]
-+  },
-+  {
-+   "suite": "04-long-commands",
-+   "config": "uring1",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate"
-+   ]
-+  },
-+  {
-+   "suite": "18-mastodon-feed-fanout",
-+   "config": "default",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "19-hash-memory",
-+   "config": "plain",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "19-hash-memory",
-+   "config": "ttl",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "19-hash-memory",
-+   "config": "small-table",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "20-envoy-ratelimit",
-+   "config": "default",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "29-unpipelined-commands",
-+   "config": "uring1",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate"
-+   ]
-+  },
-+  {
-+   "suite": "29-unpipelined-commands",
-+   "config": "uring2",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate"
-+   ]
-+  },
-+  {
-+   "suite": "29-unpipelined-commands",
-+   "config": "tokio1",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate"
-+   ]
-+  },
-+  {
-+   "suite": "29-unpipelined-commands",
-+   "config": "tokio2",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate"
-+   ]
-+  },
-+  {
-+   "suite": "31-zset-memory",
-+   "config": "int",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "31-zset-memory",
-+   "config": "float",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "34-kong-ratelimit",
-+   "config": "default",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "34-kong-ratelimit",
-+   "config": "serial",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "35-tokio-pipelined-reads",
-+   "config": "tokio",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate"
-+   ]
-+  },
-+  {
-+   "suite": "36-litellm-ratelimit",
-+   "config": "default",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "38-centrifuge-history",
-+   "config": "threads4",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "38-centrifuge-history",
-+   "config": "default",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "39-bgsave-strings",
-+   "config": "small64",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "39-bgsave-strings",
-+   "config": "mixed",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "40-wp-object-cache",
-+   "config": "d512",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "40-wp-object-cache",
-+   "config": "d2048",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "41-ft-hnsw-vs-redis",
-+   "config": "d384",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate"
-+   ]
-+  },
-+  {
-+   "suite": "41-ft-hnsw-vs-redis",
-+   "config": "d64",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate"
-+   ]
-+  },
-+  {
-+   "suite": "42-alone-scripts-mix",
-+   "config": "default",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "4
-```
-
-**File**: `docs/RELEASING.md` (modified, +5/-1)
-```diff
-@@ -87,7 +87,11 @@ The gate counts a run only when its verdict is `ok`, with no failed gate, at
- full scale (no `SCALE`, no `only`), with `FULL=1`, no metric "not run", all suites
- and all three engines, the `scale`, `only`, `engines_selected` and `full` keys
- present in `env.json` (a run from an older `run-all.sh` is refused), and with a
--candidate commit that exists. A minor release with no
-+candidate commit that exists. One kind of run with `only` counts: one that ran
-+nothing but suites that declare `min_cpus`, on a machine with that many CPUs.
-+It counts for the suites it ran, under every other condition above, so the
-+`min_cpus` suites can be covered by several such runs instead of one
-+`--min-cpus-only` run. A minor release with no
- `benchmarks/X.Y.0/regressions/` directory (every release before 1.3.0, and
- their patch releases) is not checked; a tag with a `-` is never checked. A
- patch release of a minor that has a suite needs a fresh run, because it changes
-```
-
-**File**: `scripts/release/check-regression-results.sh` (modified, +3/-1)
-```diff
-@@ -26,7 +26,9 @@
- #     those suites only;
- #   - for those suites, a `run-all.sh --min-cpus-only` run (FULL=1, full
- #     scale, all engines) on a machine with at least N CPUs
--#     (Standard_D8s_v5);
-+#     (Standard_D8s_v5), or `--only` runs of them there: a run with --only
-+#     counts when every suite it ran declares min_cpus and ran on a machine
-+#     that big, and then for those suites alone;
- #
- # and every run counted has summary.json verdict "ok" (not REGRESSED, INVALID
- # or SMOKE), no failed gate and no failure in env.json, no configuration
-```
-
-**File**: `scripts/release/regression_gate.py` (modified, +14/-6)
-```diff
-@@ -11,7 +11,10 @@
-   `needs_more_cpus`), and their metrics are "not run": allowed for those
-   suites only;
- - for those suites, a `run-all.sh --min-cpus-only` run (FULL=1, full scale,
--  all engines) on a machine with at least N CPUs (Standard_D8s_v5 for 8).
-+  all engines) on a machine with at least N CPUs (Standard_D8s_v5 for 8), or
-+  `--only` runs of them there: a run with `--only` counts when every suite it
-+  ran declares min_cpus and ran on a machine that big, and then for those
-+  suites alone. Any other run with `--only` is a partial run and is refused.
+@@ -60,6 +60,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
- Every counted run is judged again from its raw.tar.gz against the judged
- tree's baseline.json with its compare.py (the committed summary.json is not
-@@ -186,23 +189,28 @@ def judge(env, summ, suites, code_reasons=lambda env: [], baseline=None):
-     # cannot show it was a full run.
-     missing = [k for k in ("scale", "only", "engines_selected", "full") if k not in env]
-     min_only = bool(env.get("min_cpus_only"))
-+    ran = set((env.get("suite_seconds") or {}).keys())
-+    declared = dict(env.get("suite_min_cpus") or {})
-+    nproc = int(env.get("nproc") or 0)
-+    # A run with --only that ran nothing but suites declaring min_cpus, on a
-+    # machine big enough for each, is a piece of the --min-cpus-only run and
-+    # counts for the suites it ran. Every other condition applies to it.
-+    only_min = bool(env.get("only")) and bool(ran) and all(
-+        s in declared and int(declared[s]) <= nproc for s in ran)
-     if missing:
-         why.append("env.json lacks %s (run it again with the current run-all.sh)" % ", ".join(missing))
-     else:
-         if str(env["scale"]) not in ("1", "1.0"):
-             why.append("SCALE=%s: a smoke run" % env["scale"])
--        if env["only"]:
-+        if env["only"] and not only_min:
-             why.append("--only %s: a partial run" % env["only"])
-         if not {"v1_2_2", "candidate", "redis"} <= set(env["engines_selected"]):
-             why.append("not all three engines ran (%s)" % ",".join(env["engines_selected"]))
-         if str(env["full"]) not in ("1", "true"):
-             why.append("FULL=%s: the long configurations were not run" % env["full"])
--    ran = set((env.get("suite_seconds") or {}).keys())
-     needs_more = env.get("needs_more_cpus") or {}
--    declared = dict(env.get("suite_min_cpus") or {})
--    nproc = int(env.get("nproc") or 0)
-     not_run = summ.get("not_run") or []
--    if min_only:
-+    if min_only or only_min:
-         # Only the suites that declare min_cpus, each on a machine that big.
-         covers = {s for s in ran if s in declared and int(declared[s]) <= nproc}
-     else:
+ ### Changed
+ 
++- **The builds with Lua: memory freed right after an idle hand-back goes
++  back at the next one.** Two quiet seconds after a busy period the
++  workers hand their free pages back, and the gap that is left between
++  RSS and what is allocated is held as what a hand-back cannot return.
++  That gap is measured a quarter of a second later, and only if the
++  server stayed quiet meanwhile: when a burst of connections arrives in
++  that moment, what it frees is counted for the hand-back that follows
++  the burst, and RSS comes down without a `MEMORY PURGE`.
+ - **Replication: `repl-timeout` also covers a replica receiving a full
+   sync.** The master writes the payload in writes of at most 4 MB and notes
+   each time the replica takes part of it; a replica that takes no part of it
+```
+
+**File**: `src/give_back.rs` (modified, +47/-3)
+```diff
+@@ -58,7 +58,9 @@
+ //! once, on its own heap (`hand_back_here`), and not again until the server
+ //! has been busy once more ([`quiet_after_busy`]); only if RSS is then far
+ //! enough above what is allocated, past the gap the last hand-back left
+-//! ([`gap_worth_trimming`], as for a trim), and by no more than
++//! ([`gap_worth_trimming`], as for a trim; the gap is taken a look after
++//! the hand-back, and only if the server stayed quiet over that look:
++//! [`floor_after_hand_back`]), and by no more than
+ //! [`MAX_HAND_BACK`] ([`hand_back_worth`]): a worker returning pages is held
+ //! about 0.1 ms for each MiB. An io_uring worker does
+ //! it from a task of its own. A Tokio worker does it from one of as many
+@@ -205,6 +207,22 @@ pub fn hand_back_worth(rss: usize, allocated: usize, floor: usize) -> bool {
+     gap_worth_trimming(rss, allocated, floor) && drift <= MAX_HAND_BACK
+ }
+ 
++/// The builds with mimalloc: the gap the last hand-back left, at the look
++/// after it, `floor` being what it was held to be until now: RSS less what
++/// is allocated, when the server stayed under [`BUSY_OPS`] over that look
++/// (`rate`). Over a busy look `floor` stays: the gap then holds what that
++/// look's commands and connections freed, which the next hand-back is
++/// for, and a floor that counted it would keep those pages from going
++/// back.
++#[cfg_attr(not(all(target_os = "linux", feature = "mimalloc")), allow(dead_code))]
++pub fn floor_after_hand_back(floor: usize, rate: u64, rss: usize, allocated: usize) -> usize {
++    if rate >= BUSY_OPS {
++        floor
++    } else {
++        rss.saturating_sub(allocated)
++    }
++}
++
+ /// `CONFIG SET allocator-give-back`, and the setting at startup.
+ pub fn set_enabled(on: bool) {
+     ENABLED.store(on, Ordering::Relaxed);
+@@ -335,7 +353,7 @@ fn run() {
+         last = now;
+         if refloor {
+             refloor = false;
+-            floor = rss().saturating_sub(crate::memory_use::allocated());
++            floor = floor_after_hand_back(floor, rate, rss(), crate::memory_use::allocated());
+         }
+         if !quiet_after_busy(&mut quiet, rate, crate::lazyfree::pending_objects()) || !enabled() {
+             continue;
+@@ -510,7 +528,8 @@ pub fn skipped_busy() -> u64 {
+ mod tests {
+     use super::{
+         BUSY_OPS, IDLE_OPS, MAX_HAND_BACK, MIN_DRIFT, MIN_FALL, QUIET_LOOKS, Quiet,
+-        gap_worth_trimming, hand_back_worth, idle, quiet_after_busy, worth_trimming,
++        floor_after_hand_back, gap_worth_trimming, hand_back_worth, idle, quiet_after_busy,
++        worth_trimming,
+     };
+ 
+     #[test]
+@@ -588,6 +607,31 @@ mod tests {
+         assert!(!quiet_after_busy(&mut state, 0, 0));
+     }
+ 
++    /// A burst that arrives in the look after a hand-back: what it frees
++    /// is not part of the gap that hand-back left, and goes back two
++    /// quiet seconds after the burst.
++    #[test]
++    fn a_busy_look_after_a_hand_back_leaves_the_floor_as_it_was() {
++        let mib = 1usize << 20;
++        // Quiet over the look: the gap that is left is the floor.
++        assert_eq!(floor_after_hand_back(0, 0, 110 * mib, 80 * mib), 30 * mib);
++        assert_eq!(
++            floor_after_hand_back(40 * mib, BUSY_OPS - 1, 110 * mib, 80 * mib),
++            30 * mib
++        );
++        // 500 connections came and went over the look, and left 130 MiB
++        // of free pages: the floor stays, and the hand-back after the
++        // burst is worth it.
++        let floor = floor_after_hand_back(0, BUSY_OPS, 240 * mib, 110 * mib);
++        assert_eq!(floor, 0);
++        assert!(hand_back_worth(240 * mib, 110 * mib, floor));
++        let floor = floor_after_hand_back(8 * mib, 120_000, 240 * mib, 110 * mib);
++        assert_eq!(floor, 8 * mib);
++        assert!(hand_back_worth(240 * mib, 110 * mib, floor));
++        // Taken over that look it would have held the pages back.
++        assert!(!hand_back_worth(240 * mib, 110 * mib, 130 * mib));
++    }
++
+     #[test]
+     fn trims_a_large_drift_of_rss_past_the_last_trims_gap_only() {
+         let mib = 1 << 20;
+```
+
+**File**: `tests/cluster.rs` (modified, +11/-8)
+```diff
+@@ -3645,14 +3645,17 @@ fn a_node_whose_nodes_conf_lists_fewer_masters_counts_the_reported_ones() {
+     let r = replica.conn().cmd(&["CLUSTER", "FAILOVER"]);
+     assert!(r.is_ok(), "{r:?}");
+     let replica_id = replica.id();
+-    wait_until(
+-        "the old master and the other replica to follow the new master",
+-        Duration::from_secs(30),
+-        || {
+-            replica.is_master()
+-                && nodes[0].my_row()[3] == replica_id
+-                && other.my_row()[3] == replica_id
+-        },
++    let followed = wait_until_or(Duration::from_secs(30), || {
++        replica.is_master() && nodes[0].my_row()[3] == replica_id && other.my_row()[3] == replica_id
++    });
++    assert!(
++        followed,
++        "timed out after 30s waiting for: the old master and the other replica to follow \
++         the new master\n--- the replica asked to take over\n{}\n--- the old master\n{}\n\
++         --- the other replica\n{}",
++        replica.log(),
++        nodes[0].log(),
++        other.log()
+     );
+     nodes[0].kill();
+     // A and B take part in nothing of the next election, and hear nothing
+```
+
+**File**: `tests/defrag.rs` (modified, +5/-1)
+```diff
+@@ -13,6 +13,8 @@ use std::net::TcpStream;
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
++mod common;
++
+ struct Conn {
+     reader: BufReader<TcpStream>,
+     writer: TcpStream,
+@@ -154,7 +156,9 @@ fn deleted(i: usize) -> bool {
+ 
+ #[test]
+ fn values_move_off_half_empty_slabs_and_read_back() {
+-    let port = 16_950;
++    // A free port: under nextest the other tests' servers run at once,
++    // on ports they draw from the same range.
++    let port = common::free_port();
+     start_server(port);
+     let mut c = Conn::connect(port);
+     // Off while the slabs are made half empty, and small enough to start.
+```
+
+**File**: `tests/give_back.rs` (modified, +5/-1)
+```diff
+@@ -18,6 +18,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::thread;
+ use std::time::{Duration, Instant};
+ 
++mod common;
++
+ struct Conn {
+     reader: BufReader<TcpStream>,
+     writer: TcpStream,
+@@ -175,7 +177,9 @@ const VALUE: usize = 5_000;
+ 
+ #[test]
+ fn memory_of_a_deleted_hash_goes_back_to_the_system() {
+-    let port = 16_960;
++    // A free port: under nextest the other tests' servers run at once,
++    // on ports they draw from the same range.
++    let port = common::free_port();
+     start_server(port);
+     let mut c = Conn::connect(port);
+     assert_eq!(
+```
+
+---
+
+### Incident Patch 3: `37a62223` (2026-12-17)
+**Commit Message**: CI: the Redis benchmark job builds Redis 8.10.2 from its tagged source (#1218)
+
+**File**: `.github/workflows/redis-benchmark.yml` (modified, +35/-28)
+```diff
+@@ -70,8 +70,8 @@ concurrency:
+ 
+ jobs:
+   benchmark:
+-    # Pinned: packages.redis.io has no Redis for a new Ubuntu until some time
+-    # after it ships, and ubuntu-latest moves to it on its own.
++    # Pinned: the cached Redis build is for this image, and ubuntu-latest
++    # moves to a new one on its own.
+     runs-on: ubuntu-24.04
+     timeout-minutes: 60
+     strategy:
+@@ -82,41 +82,48 @@ jobs:
+     steps:
+       - uses: actions/checkout@v4
+ 
+-      # Redis 8.10.2 from packages.redis.io, as vector-benchmark.yml does.
+-      # Ubuntu's own redis-server is 7.0, which is not the Redis KiviDB is
+-      # compared with anywhere else (it reports itself as 8.10). Pinned: do not
+-      # float on whatever the repo's latest is on a given day.
++      # Redis 8.10.2, built from its source at the release tag on GitHub and
++      # checked against a recorded SHA-256, so the job depends on no package
++      # repository or signing key being reachable. Ubuntu's own redis-server
++      # is 7.0, which is not the Redis KiviDB is compared with anywhere else
++      # (it reports itself as 8.10). Pinned: one version, one archive.
++      # The build is cached: a run that finds it compiles nothing.
++      - name: Cache the Redis 8.10.2 build
++        id: redis-cache
++        uses: actions/cache@v4
++        with:
++          path: /tmp/redis-bin
++          key: redis-8.10.2-src-541a374b-${{ runner.os }}-${{ runner.arch }}-ubuntu-24.04
++
++      - name: Build redis-benchmark and redis-server (Redis 8.10.2)
++        if: steps.redis-cache.outputs.cache-hit != 'true'
++        timeout-minutes: 15
++        env:
++          REDIS_VERSION: "8.10.2"
++          REDIS_SHA256: "541a374b753a8405683dd88560465791acc98cf09445ef10ec1bd286904273e8"
++        run: |
++          set -euo pipefail
++          cd "$RUNNER_TEMP"
++          curl -fsSL --retry 3 -o redis.tar.gz \
++            "https://github.com/redis/redis/archive/refs/tags/${REDIS_VERSION}.tar.gz"
++          echo "${REDIS_SHA256}  redis.tar.gz" | sha256sum -c -
++          tar xzf redis.tar.gz
++          make -C "redis-${REDIS_VERSION}" -j"$(nproc)" BUILD_TLS=no
++          mkdir -p /tmp/redis-bin
++          cp "redis-${REDIS_VERSION}/src/redis-server" "redis-${REDIS_VERSION}/src/redis-benchmark" \
++            "redis-${REDIS_VERSION}/src/redis-cli" /tmp/redis-bin/
++
+       - name: Install redis-benchmark and redis-server (Redis 8.10.2)
+-        timeout-minutes: 10
+         env:
+           REDIS_VERSION: "8.10.2"
+         run: |
+           set -euo pipefail
+-          sudo apt-get update -qq
+-          sudo apt-get install -y -qq ca-certificates curl gnupg lsb-release
+-          curl -fsSL https://packages.redis.io/gpg \
+-            | sudo gpg --yes --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
+-          echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] \
+-            https://packages.redis.io/deb $(lsb_release -cs) main" \
+-            | sudo tee /etc/apt/sources.list.d/redis.list
+-          sudo apt-get update -qq
+-          deb=$(apt-cache madison redis-server | awk -v v="$REDIS_VERSION" '$3 ~ (":" v "-") {print $3; exit}')
+-          if [[ -z "$deb" ]]; then
+-            echo "::error::packages.redis.io has no redis-server $REDIS_VERSION for $(lsb_release -cs)" >&2
+-            apt-cache madison redis-server >&2
+-            exit 1
+-          fi
+-          sudo apt-get install -y -qq --allow-downgrades \
+-            "redis=$deb" "redis-server=$deb" "redis-tools=$deb"
++          sudo install -m 0755 /tmp/redis-bin/redis-server /tmp/redis-bin/redis-benchmark \
++            /tmp/redis-bin/redis-cli /usr/local/bin/
+           redis-benchmark --version
+           redis-server --version
+           redis-server --version | grep -q "v=$REDIS_VERSION " \
+             || { echo "::error::expected Redis $REDIS_VERSION" >&2; exit 1; }
+-          # Installing redis-server starts it as a service on the default port;
+-          # stop it so the benchmark controls its own instance on :7777 and
+-          # nothing else is competing for CPU during a run.
+-          sudo systemctl stop redis-server 2>/dev/null || true
+-          sudo service redis-server stop 2>/dev/null || true
+ 
+       - uses: dtolnay/rust-toolchain@stable
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1203** (2026-12-16): Time series: compaction links a stopped thread leaves are made while the node runs (@murtazayusuf)
-- **PR #1201** (2026-12-16): Time series: promotion inside a transaction completes when the linking thread ends early (@murtazayusuf)
-- **PR #1197** (2026-12-16): TS: a master started on 1.1 data links its compaction rules (@murtazayusuf)
-- **PR #1196** (2026-12-16): Release gate: 8-CPU suites can be covered by several --only runs (@murtazayusuf)
-- **PR #1195** (2026-12-15): Docs: brought up to 1.3.0 (@murtazayusuf)
-- **PR #1194** (2026-12-15): README: 1.3.0 numbers, banner, benchmark video and charts (@murtazayusuf)
+- **PR #1232** (2026-12-17): Compat: the sidekiq-unique-jobs harness pins Sidekiq and requires examples to run (@murtazayusuf)
+- **PR #1231** (2026-12-17): Docs: Redis 8.12 is the version KiviDB behaves like; a parity page for its additions (@murtazayusuf)
+- **PR #1230** (2026-12-17): CI and docs: the compat, client-smoke and Sentinel jobs compare against Redis 8.12.2 (@murtazayusuf)
+- **PR #1228** (2026-12-17): Cluster: a master's own claims reach the hub in the order their epochs were read (@murtazayusuf)
+- **PR #1226** (2026-12-17): Tests: the election test waits for the new master to report the cluster as up (@murtazayusuf)
+- **PR #1224** (2026-12-17): Capture large hashes in parallel using the sorted set worker budget (@8000cabbage)
 
 ---
 
@@ -2472,41 +2140,37 @@ a Standard_D8s_v5 to results/, as recorded.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Replication: repl-timeout also covers a replica receiving a full sync
+## X. Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to r
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/ci/ruby.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d3ffc62`: Replication: repl-timeout also covers a replica receiving a full sync. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `213de5f5`: Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/ci/ruby.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Changed
-
-- **Replication: `repl-timeout` also covers a replica receiving a full
-  sync.** The master writes the payload in writes of at most 4 MB and notes
-  each time the replica takes part of it; a replica that takes no part of it
-  for `repl-timeout` is disconnected, with a line in the log, and the
-  payload and the writes queued for it are freed then. A replica that takes
-  the payload slowly but steadily is kept, however long the whole transfer
-  lasts. A replica that closes its connection during the transfer is
-  disconnected at once. Both I/O models.
-
+#   ruby_setup DIR REPO TAG [LOCK]  clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
+#                             Gemfile, copy LOCK (a Gemfile.lock) in when given, bundle install into DIR/bundle
+  local dir=$1 repo=$2 tag=$3 lock=${4:-}
+  # A lock file given as the 4th argument fixes every gem's version (the checkout has none).
+  if [ -n "$lock" ]; then cp "$lock" "$dir/src/Gemfile.lock"; fi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#   ruby_setup DIR REPO TAG   clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
+#                             Gemfile, bundle install into DIR/bundle
+  local dir=$1 repo=$2 tag=$3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d3ffc62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `213de5f5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

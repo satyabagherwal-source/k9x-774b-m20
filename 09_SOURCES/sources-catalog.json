@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "6fd25ad1",
+    "sourceVersion": "213de5f5",
     "license": "AGPL-3.0",
-    "contentHash": "e3f716702ce83222dfa9e182c982584738c48273379f4cdb5c6bd437e6ce0ec4",
-    "lastHarvestedAt": "2026-12-16T20:15:46.835Z",
+    "contentHash": "b4b0f1aca944e5d82b1c2e664e726d32d6a7940ca5a074762fbc1ec5893215b3",
+    "lastHarvestedAt": "2026-12-18T01:50:29.108Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {
@@ -13655,8 +13655,8 @@
     "sourceUrl": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
     "sourceVersion": "hf-ai-sage-gigachat4-37b-a4b",
     "license": "Open-Source",
-    "contentHash": "674c4b42ce2c2b45d69eeac75b8c681ca8760fd2fa1945d060e8247e48479b40",
-    "lastHarvestedAt": "2026-12-09T19:21:25.249Z",
+    "contentHash": "3070fb652e10a5b6d0ae9de76a29a42ba8222fa2dae0c5fec2693263495084a7",
+    "lastHarvestedAt": "2026-12-18T01:50:13.541Z",
     "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b"
   },
   "gitroomhq-postiz-app": {

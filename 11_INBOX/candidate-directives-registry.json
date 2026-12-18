@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T01:35:16.024Z",
+  "last_updated": "2026-12-18T01:50:38.412Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-FJ5S",
+      "id": "CD-028B",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FJ5S-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-028B-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -162466,6 +162466,37 @@
       "source_repo": "bitterbot-ai-bitterbot-desktop",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F673B3-empirical-invariant-guard-in-artifactpan.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-ZVG7",
+      "directive_title": "the sidekiq-unique-jobs harness pins its gems and requires examples to r",
+      "source_repo": "kividbio/kividb",
+      "source_commit": "213de5f5",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZVG7-the-sidekiq-unique-jobs-harness-pins-its-gems-and-requires-examples-to-r.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-00OE",
+      "directive_title": "Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to r",
+      "source_repo": "kividbio-kividb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-00OE-compat-the-sidekiq-unique-jobs-harness-pins-its-gems-and-requires-examples-to-r.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-CCF064",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CCF064-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-18"
     }
   ]

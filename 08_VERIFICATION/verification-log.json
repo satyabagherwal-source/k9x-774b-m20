@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-WAPL",
-    "timestamp": "2026-12-16T08:16:16.953Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "8dac26cfe78b4808cc0715cb105194c11a3ad3b1aa3de2a13d0f1ec29d00b574",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-WENA",
-    "timestamp": "2026-12-16T08:16:22.054Z",
-    "repository": "uzairansaruzi/hermex",
-    "learningId": "learn-github-uzairansaruzi-hermex",
-    "contentHash": "c6c1979e7d8c1662eb8a7d822dc777d402b9da49867106f4d6eae89d1e9e0c86",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-WG9Y",
     "timestamp": "2026-12-16T08:16:24.166Z",
     "repository": "InternScience/Sage-A1.5",
@@ -7490,6 +7460,36 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "7a95fe49b43df1effd36e2361deb59e8ad853c929ebe70d68abe91b3b03b3ace",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-ZJ1B",
+    "timestamp": "2026-12-18T01:50:13.535Z",
+    "repository": "ai-sage/GigaChat4-37B-A4B",
+    "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
+    "contentHash": "3070fb652e10a5b6d0ae9de76a29a42ba8222fa2dae0c5fec2693263495084a7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-ZV1Q",
+    "timestamp": "2026-12-18T01:50:29.102Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "b4b0f1aca944e5d82b1c2e664e726d32d6a7940ca5a074762fbc1ec5893215b3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

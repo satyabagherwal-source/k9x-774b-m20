@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T01:35:06.508Z",
-  "total_cycles_completed": 18722,
-  "total_learnings_persisted": 18722,
-  "total_rules_promoted": 15915,
+  "last_updated": "2026-12-18T01:50:29.116Z",
+  "total_cycles_completed": 18724,
+  "total_learnings_persisted": 18724,
+  "total_rules_promoted": 15916,
   "history": [
-    {
-      "timestamp": "2026-12-17T09:15:34.571Z",
-      "repository": "Sandflow/dust-research-v1-9b",
-      "learningId": "learn-huggingface-sandflow-dust-research-v1-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T09:20:30.974Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T09:43:44.702Z",
       "repository": "IFM/PAN2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T01:35:06.508Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:50:13.549Z",
+      "repository": "ai-sage/GigaChat4-37B-A4B",
+      "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T01:50:29.116Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
