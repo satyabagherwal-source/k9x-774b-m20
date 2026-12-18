@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T04:14:36.474Z",
+  "timestamp": "2026-12-18T19:54:44.467Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T04:14:36.474Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T19:54:44.467Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery-nuclei-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `0a50d56e`  
+> **Source Version**: `344004b8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T04:14:28.286Z  
+> **Timestamp**: 2026-12-18T19:54:37.547Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:14:28.281Z  
+> **Harvest Timestamp**: 2026-12-18T19:54:37.541Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33862 stars
+- **Stars / Engagement**: 33880 stars
 
 ---
 
@@ -174,6 +174,7 @@ import (
 
 type templatesState struct {
 	TemplatesDirectory           string `json:"nuclei-templates-directory,omitempty"`
+	TemplatesDirectoryCanonical  string `json:"nuclei-templates-directory-canonical,omitempty"`
 	TemplateVersion              string `json:"nuclei-templates-version,omitempty"`
 	LatestNucleiVersion          string `json:"nuclei-latest-version"`
 	LatestNucleiTemplatesVersion string `json:"nuclei-templates-latest-version"`
@@ -207,8 +208,12 @@ func (c *Config) ReadTemplatesConfig() error {
 		return fmt.Errorf("decode templates state %q: templates directory is empty", statePath)
 	}
 
+	currentCanonical := CanonicalTemplatesPath(state.TemplatesDirectory)
 	c.setTemplatesDir(state.TemplatesDirectory)
 	c.TemplateVersion = state.TemplateVersion
+	if state.TemplatesDirectoryCanonical != "" && state.TemplatesDirectoryCanonical != currentCanonical {
+		c.TemplateVersion = ""
+	}
 
 	c.LatestNucleiVersion = state.LatestNucleiVersion
 	c.LatestNucleiTemplatesVersion = state.LatestNucleiTemplatesVersion
@@ -250,8 +255,11 @@ func (c *Config) ReloadTemplateVersion() error {
 
 	// compare the resolved directory, so state written through a symlink is
 	// visible to a process using the real path, and the other way around
-	if CanonicalTemplatesPath(state.TemplatesDirectory) == CanonicalTemplatesPath(c.TemplatesDirectory) {
+	currentCanonical := CanonicalTemplatesPath(c.TemplatesDirectory)
+	if CanonicalTemplatesPath(state.TemplatesDirectory) == currentCanonical &&
+		(state.TemplatesDirectoryCanonical == "" || state.TemplatesDirectoryCanonical == currentCanonical) {
 		c.TemplateVersion = state.TemplateVersion
+		c.templatesDirCanonical = currentCanonical
 	}
 	return nil
 }
@@ -289,8 +297,17 @@ func (c *Config) WriteTemplatesConfig() error {
 // state-file readers, which Windows requires (a rename over a file another
 // goroutine holds open fails with a sharing violation).
 func (c *Config) writeTemplatesConfigLocked(version string) error {
+	// The recorded root is the one the version belongs to, not whatever the
+	// path resolves to now: a symlink retargeted while this process runs would
+	// otherwise pair the old version with the new target, and the next start
+	// would keep it and skip the update.
+	canonicalRoot := c.templatesDirCanonical
+	if canonicalRoot == "" && c.TemplatesDirectory != "" {
+		canonicalRoot = CanonicalTemplatesPath(c.TemplatesDirectory)
+	}
 	state := templatesState{
 		TemplatesDirectory:           c.TemplatesDirectory,
+		TemplatesDirectoryCanonical:  canonicalRoot,
 		TemplateVersion:              version,
 		LatestNucleiVersion:          c.LatestNucleiVersion,
 		LatestNucleiTemplatesVersion: c.LatestNucleiTemplatesVersion,
@@ -1978,759 +1995,2008 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26557756` (2026-12-17)
-**Commit Message**: fix(tmplexec): share one block-values carrier across the executors so flow keeps them (#8806)
+### Incident Patch 1: `563f2d59` (2026-12-18)
+**Commit Message**: fix(config): drop the templates version when the templates root changes (#8795)
 
-**File**: `pkg/tmplexec/generic/exec.go` (modified, +6/-17)
+**File**: `pkg/catalog/config/nucleiconfig.go` (modified, +138/-35)
 ```diff
-@@ -2,14 +2,12 @@ package generic
+@@ -55,14 +55,15 @@ type Config struct {
+ 	Logger                 *gologger.Logger `json:"-"` // logger
  
- //nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
- import (
--	"sync"
- 	"sync/atomic"
+ 	// internal / unexported fields
+-	disableUpdates    bool     `json:"-"` // disable updates both version check and template updates
+-	configDir         string   `json:"-"` //  Nuclei Global Config Directory
+-	stateDir          string   `json:"-"` // Restart-persistent operational state
+-	cacheDir          string   `json:"-"` // Regenerable cached data
+-	dataHome          string   `json:"-"` // User template data
+-	dataDirs          []string `json:"-"` // Template data, in preference order
+-	debugArgs         []string `json:"-"` // debug args
+-	initializationErr error    `json:"-"`
++	disableUpdates        bool     `json:"-"` // disable updates both version check and template updates
++	templatesDirCanonical string   `json:"-"` // resolved active templates root
++	configDir             string   `json:"-"` //  Nuclei Global Config Directory
++	stateDir              string   `json:"-"` // Restart-persistent operational state
++	cacheDir              string   `json:"-"` // Regenerable cached data
++	dataHome              string   `json:"-"` // User template data
++	dataDirs              []string `json:"-"` // Template data, in preference order
++	debugArgs             []string `json:"-"` // debug args
++	initializationErr     error    `json:"-"`
  
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
--	mapsutil "github.com/projectdiscovery/utils/maps"
+ 	m sync.Mutex
+ }
+@@ -74,24 +75,43 @@ type Config struct {
+ // it is also considered custom. This function assumes that template paths are either absolute
+ // or relative to the same base as the paths configured in DefaultConfig.
+ func (c *Config) IsCustomTemplate(templatePath string) bool {
+-	customDirs := []string{
+-		c.CustomS3TemplatesDirectory,
+-		c.CustomGitHubTemplatesDirectory,
+-		c.CustomGitLabTemplatesDirectory,
+-		c.CustomAzureTemplatesDirectory,
++	resolvedPath := containmentPath(templatePath)
++
++	if strings.TrimSpace(c.templatesRoot()) == "" {
++		// The provider directories only exist under a root, so there is nothing
++		// to classify a template against.
++		return false
+ 	}
+ 
+-	for _, dir := range customDirs {
+-		if dir != "" && filepathutil.IsPathWithinDirectory(templatePath, dir) {
++	// The provider directories sit under the root the catalog opens. The cached
++	// fields are written when the root is configured, so a symlink retargeted
++	// since then would leave them pointing at the old target: the root is asked
++	// again here, the same way the containment check asks it.
++	root := c.GetTemplateDir()
++	for _, name := range []string{CustomS3TemplatesDirName, CustomGitHubTemplatesDirName, CustomGitLabTemplatesDirName, CustomAzureTemplatesDirName} {
++		if filepathutil.IsPathWithinDirectory(resolvedPath, filepath.Join(root, name)) {
+ 			return true
+ 		}
+ 	}
+ 
+-	if c.TemplatesDirectory == "" {
+-		return false
++	// The containment check compares against the root the catalog opens, which
++	// is the resolved one when the spelling holds a .. that a symlink renames. A
++	// public template under that root is not custom, and a custom one has its
++	// body written into the output.
++	return !filepathutil.IsPathWithinDirectory(resolvedPath, root)
++}
++
++// containmentPath resolves a template path the way GetTemplateDir resolves the
++// root. A path holding a .. is resolved component by component, because the
++// symlink in front of it names a different directory once it is followed and
++// filepath.Abs cleans the .. before that happens. A plain path keeps its
++// spelling so both operands stay comparable.
++func containmentPath(path string) string {
++	if !hasParentComponent(path) {
++		return path
+ 	}
+ 
+-	return !filepathutil.IsPathWithinDirectory(templatePath, c.TemplatesDirectory)
++	return CanonicalTemplatesPath(path)
+ }
+ 
+ // WriteVersionCheckData writes version check data to config file.
+@@ -130,11 +150,49 @@ func (c *Config) WriteVersionCheckData(ignoreHash, nucleiVersion, templatesVersi
+ 	return nil
+ }
+ 
++// hasParentComponent reports whether path holds a .. component. A name such as
++// templates..backup holds the characters but is an ordinary directory, and
++// resolving it would change the spelling the callers report their paths against.
++func hasParentComponent(path string) bool {
++	for _, part := range strings.Split(filepath.ToSlash(path), "/") {
++		if part == ".." {
++			return true
++		}
++	}
++
++	return false
++}
++
++// templatesRoot returns the configured root as it is stored. The field is
++// written under the config lock, so it is read under it too.
++func (c *Config) templatesRoot() string {
++	c.m.Lock()
++	defer c.m.Unlock()
++
++	return c.TemplatesDirectory
++}
++
+ // GetTemplateDir returns the nuclei templates directory absolute path
+ func (c *Config) GetTemplateDir() string {
+-	val, _ := filepath.Abs(c.TemplatesDirectory)
++	root := c.templatesRoot()
++	if strings.TrimSpace(root) == "" {
++		val, _ := filepath.Abs(root)
++
++		return val
++	}
++
++	// A .. in the path can name a different directory once the symlink in front
++	// of it is followed, and filepath.Abs cleans 
+```
+
+**File**: `pkg/catalog/config/nucleiconfig_test.go` (modified, +208/-0)
+```diff
+@@ -6,7 +6,9 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
++	"sync"
+ 	"testing"
++	"time"
  )
  
- // generic engine as name suggests is a generic template
-@@ -43,7 +41,7 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
- 			dynamicValues[key] = value
+ func TestIsCustomTemplateUsesPathBoundaries(t *testing.T) {
+@@ -129,3 +131,209 @@ func TestNeedsIgnoreFileUpdateUsesActiveFile(t *testing.T) {
+ 		t.Fatal("valid active ignore file required an update without a remote hash")
+ 	}
+ }
++
++// TestSetTemplatesDirVersionFollowsRoot pins the templates version recorded in
++// state to the directory it was recorded for. Pointing the config at another
++// root must drop it: for a root that already exists, the installer reads a
++// non-empty version as "this root is up to date" and skips the update, so the
++// new root stays empty.
++func TestSetTemplatesDirVersionFollowsRoot(t *testing.T) {
++	dir := t.TempDir()
++	recordedRoot := filepath.Join(dir, "recorded-templates")
++	otherRoot := filepath.Join(dir, "other-templates")
++	for _, root := range []string{recordedRoot, otherRoot} {
++		if err := os.MkdirAll(root, 0o755); err != nil {
++			t.Fatalf("create templates root: %v", err)
++		}
++	}
++
++	stateDir := filepath.Join(dir, "state")
++	state, err := json.Marshal(map[string]string{
++		"nuclei-templates-directory":      recordedRoot,
++		"nuclei-templates-version":        "v10.1.0",
++		"nuclei-templates-latest-version": "v10.1.0",
++	})
++	if err != nil {
++		t.Fatalf("marshal templates state: %v", err)
++	}
++	writeTestFile(t, filepath.Join(stateDir, TemplatesStateFileName), state, 0o600)
++
++	loadConfig := func(t *testing.T) *Config {
++		t.Helper()
++		cfg := &Config{stateDir: stateDir, configDir: filepath.Join(dir, "config")}
++		if err := cfg.ReadTemplatesConfig(); err != nil {
++			t.Fatalf("read templates state: %v", err)
++		}
++		if cfg.TemplateVersion != "v10.1.0" {
++			t.Fatalf("loaded version = %q, want v10.1.0", cfg.TemplateVersion)
++		}
++		return cfg
++	}
++
++	t.Run("recorded root keeps the version", func(t *testing.T) {
++		cfg := loadConfig(t)
++		cfg.SetTemplatesDir(recordedRoot)
++		if cfg.TemplateVersion != "v10.1.0" {
++			t.Fatalf("version = %q after selecting the recorded root, want v10.1.0", cfg.TemplateVersion)
++		}
++		if cfg.NeedsTemplateUpdate() {
++			t.Fatal("recorded root with an installed version requested an update")
++		}
++	})
++
++	t.Run("another root drops the version", func(t *testing.T) {
++		cfg := loadConfig(t)
++		cfg.SetTemplatesDir(otherRoot)
++		if cfg.TemplateVersion != "" {
++			t.Fatalf("version = %q after selecting another root, want empty", cfg.TemplateVersion)
++		}
++		if !cfg.NeedsTemplateUpdate() {
++			t.Fatal("root without templates inherited the version of another root and requested no update")
++		}
++	})
++
++	t.Run("another name of the recorded root keeps the version", func(t *testing.T) {
++		link := filepath.Join(dir, "templates-link")
++		if err := os.Symlink(recordedRoot, link); err != nil {
++			t.Skipf("symlinks are unavailable: %v", err)
++		}
++		cfg := loadConfig(t)
++		cfg.SetTemplatesDir(link)
++		if cfg.TemplateVersion != "v10.1.0" {
++			t.Fatalf("version = %q after selecting a symlink to the recorded root, want v10.1.0", cfg.TemplateVersion)
++		}
++	})
++}
++
++// TestSetTemplatesDirConcurrentRootSwitch guards the config lock around the
++// templates root switch. Run with -race.
++func TestSetTemplatesDirConcurrentRootSwitch(t *testing.T) {
++	root := t.TempDir()
++	firstAlias := root
++	secondAlias := root + string(os.PathSeparator)
++
++	cfg := &Config{
++		TemplateVersion:              "v10.1.0",
++		LatestNucleiTemplatesVersion: "v10.1.0",
++	}
++	cfg.SetTemplatesDir(firstAlias)
++
++	stop := make(chan struct{})
++	var wg sync.WaitGroup
++	wg.Add(2)
++	go func() {
++		defer wg.Done()
++		for {
++			select {
++			case <-stop:
++				return
++			default:
++				cfg.SetTemplatesDir(secondAlias)
++				cfg.SetTemplatesDir(firstAlias)
++			}
++		}
++	}()
++	go func() {
++		defer wg.Done()
++		for {
++			select {
++			case <-stop:
++				return
++			default:
++				_ = cfg.NeedsTemplateUpdate()
++				_ = cfg.GetTemplateVersion()
++			}
++		}
++	}()
++
++	time.Sleep(100 * time.Millisecond)
++	close(stop)
++	wg.Wait()
++}
++
++// TestSetTemplatesDirDropsVersionAfterSymlinkRetarget pins the recorded root
++// to the directory the symlink pointed at when the version was written. A link
++// repointed to another existing directory loses the version recorded for its
++// previous target.
++func TestSetTemplatesDirDropsVersionAfterSymlinkRetarget(t *testing.T) {
++	setupLink := func(t *testing.T) (string, func()) {
++		t.Helper()
++		dir := t.TempDir()
++		oldRoot := filepath.Join(dir, "templates-v1")
++		newRoot := filepath.Join(dir, "templates-v2")
++		for _, root := range []string{oldRoot, newRoot} {
++			if err := os.MkdirAll(root, 0o755); err != nil {
++				t.Fatalf("create templates root: %v", err)
++			}
++		}
++		link := filepath.Join(dir, "templates-link")
++		if err := os.Symlink(oldRoot, link); err != nil {
++			t.Skipf("symlinks are unavailable: %v", err)
++		}
++		return link, func() {
++			if err := os.Remove(link); err != nil {
++				t.Fatalf("remove templates link: %v", err)
++			}
++			if err := os.Symlink(newRoot, link); err
+```
+
+**File**: `pkg/catalog/config/paths_test.go` (modified, +265/-0)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"testing"
+ 
+ 	"github.com/adrg/xdg"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestXDGConfigPaths(t *testing.T) {
+@@ -82,3 +83,267 @@ func TestSelectXDGTemplateRoot(t *testing.T) {
+ 		}
+ 	})
+ }
++
++// TestCanonicalTemplatesPathResolvesSymlinkBeforeParent covers a .. that follows
++// a symlink. The kernel follows the symlink before the .., so the path names the
++// target's parent, not the symlink's: cleaning the path first would make two
++// different directories look like one root.
++func TestCanonicalTemplatesPathResolvesSymlinkBeforeParent(t *testing.T) {
++	root := t.TempDir()
++	linkDir := filepath.Join(root, "a")
++	target := filepath.Join(root, "b", "deep")
++	for _, dir := range []string{linkDir, target} {
++		if err := os.MkdirAll(dir, 0o700); err != nil {
++			t.Fatalf("create %s: %v", dir, err)
++		}
++	}
++	if err := os.Symlink(target, filepath.Join(linkDir, "jump")); err != nil {
++		t.Skipf("symlink: %v", err)
++	}
++
++	// Built by hand: filepath.Join cleans the .. before it is seen.
++	got := CanonicalTemplatesPath(linkDir + string(filepath.Separator) + "jump" + string(filepath.Separator) + ".." + string(filepath.Separator) + "x")
++	want := CanonicalTemplatesPath(filepath.Join(root, "b", "x"))
++	if got != want {
++		t.Fatalf("path through the symlink = %q, want %q", got, want)
++	}
++	if other := CanonicalTemplatesPath(filepath.Join(linkDir, "x")); got == other {
++		t.Fatalf("a path through the symlink resolved to the symlink's own directory")
++	}
++}
++
++// TestGetTemplateDirMatchesCanonicalRoot covers the root the catalog searches
++// against the root the recorded version belongs to. A symlink in the path makes
++// filepath.Abs name a different directory from the one the filesystem opens, so
++// the two have to resolve the same way.
++func TestGetTemplateDirMatchesCanonicalRoot(t *testing.T) {
++	root := t.TempDir()
++	linkDir := filepath.Join(root, "a")
++	target := filepath.Join(root, "b", "deep")
++	for _, dir := range []string{linkDir, target} {
++		if err := os.MkdirAll(dir, 0o700); err != nil {
++			t.Fatalf("create %s: %v", dir, err)
++		}
++	}
++	if err := os.Symlink(target, filepath.Join(linkDir, "jump")); err != nil {
++		t.Skipf("symlink: %v", err)
++	}
++
++	// Built by hand: filepath.Join cleans the .. before it is seen.
++	config := &Config{TemplatesDirectory: linkDir + string(filepath.Separator) + "jump" + string(filepath.Separator) + ".." + string(filepath.Separator) + "x"}
++	if got, want := config.GetTemplateDir(), CanonicalTemplatesPath(config.TemplatesDirectory); got != want {
++		t.Fatalf("GetTemplateDir = %q, want the canonical root %q", got, want)
++	}
++}
++
++// TestSetTemplatesDirResolvesRelativeSymlink covers the setter with a relative
++// path. It has to keep the components until the symlink in front of the .. is
++// resolved, or the recorded root is a directory the filesystem never opens.
++func TestSetTemplatesDirResolvesRelativeSymlink(t *testing.T) {
++	root := t.TempDir()
++	linkDir := filepath.Join(root, "a")
++	target := filepath.Join(root, "b", "deep")
++	for _, dir := range []string{linkDir, target} {
++		if err := os.MkdirAll(dir, 0o700); err != nil {
++			t.Fatalf("create %s: %v", dir, err)
++		}
++	}
++	if err := os.Symlink(target, filepath.Join(linkDir, "jump")); err != nil {
++		t.Skipf("symlink: %v", err)
++	}
++
++	t.Chdir(root)
++
++	config := &Config{}
++	config.setTemplatesDir("a" + string(filepath.Separator) + "jump" + string(filepath.Separator) + ".." + string(filepath.Separator) + "x")
++
++	// The recorded value keeps the components as written; what has to agree is
++	// the root it resolves to, which is what the version is compared against.
++	want := CanonicalTemplatesPath(filepath.Join(root, "b", "x"))
++	if got := CanonicalTemplatesPath(config.TemplatesDirectory); got != want {
++		t.Fatalf("recorded root resolves to %q, want %q", got, want)
++	}
++	if got := config.GetTemplateDir(); got != want {
++		t.Fatalf("GetTemplateDir = %q, want %q", got, want)
++	}
++
++	// The files the catalog writes and reads sit in the root it opens, not in
++	// the spelling the path was written with, which names a directory the
++	// symlink does not lead to.
++	for name, path := range map[string]string{
++		"index":            config.GetTemplateIndexFilePath(),
++		"ignore":           config.GetActiveIgnoreFilePath(),
++		"checksum":         config.GetChecksumFilePath(),
++		"github providers": config.CustomGitHubTemplatesDirectory,
++		"azure providers":  config.CustomAzureTemplatesDirectory,
++	} {
++		if got := filepath.Dir(path); got != want {
++			t.Fatalf("%s path %q is under %q, want %q", name, path, got, want)
++		}
++	}
++}
++
++// TestGetTemplateDirKeepsADotDotName covers a directory whose name merely holds
++// two dots. It is an ordinary name, so the root keeps the spelling the callers
++// report their template paths against instead of being resolved as if the path
++// held a parent component.
++func TestGetTemplateDirKeepsADotDotName(t *testing.T) {
++	root := t.TempDir()
++	real := filepath.Joi
+```
+
+**File**: `pkg/catalog/config/state.go` (modified, +18/-1)
+```diff
+@@ -11,6 +11,7 @@ import (
+ 
+ type templatesState struct {
+ 	TemplatesDirectory           string `json:"nuclei-templates-directory,omitempty"`
++	TemplatesDirectoryCanonical  string `json:"nuclei-templates-directory-canonical,omitempty"`
+ 	TemplateVersion              string `json:"nuclei-templates-version,omitempty"`
+ 	LatestNucleiVersion          string `json:"nuclei-latest-version"`
+ 	LatestNucleiTemplatesVersion string `json:"nuclei-templates-latest-version"`
+@@ -44,8 +45,12 @@ func (c *Config) ReadTemplatesConfig() error {
+ 		return fmt.Errorf("decode templates state %q: templates directory is empty", statePath)
+ 	}
+ 
++	currentCanonical := CanonicalTemplatesPath(state.TemplatesDirectory)
+ 	c.setTemplatesDir(state.TemplatesDirectory)
+ 	c.TemplateVersion = state.TemplateVersion
++	if state.TemplatesDirectoryCanonical != "" && state.TemplatesDirectoryCanonical != currentCanonical {
++		c.TemplateVersion = ""
++	}
+ 
+ 	c.LatestNucleiVersion = state.LatestNucleiVersion
+ 	c.LatestNucleiTemplatesVersion = state.LatestNucleiTemplatesVersion
+@@ -87,8 +92,11 @@ func (c *Config) ReloadTemplateVersion() error {
+ 
+ 	// compare the resolved directory, so state written through a symlink is
+ 	// visible to a process using the real path, and the other way around
+-	if CanonicalTemplatesPath(state.TemplatesDirectory) == CanonicalTemplatesPath(c.TemplatesDirectory) {
++	currentCanonical := CanonicalTemplatesPath(c.TemplatesDirectory)
++	if CanonicalTemplatesPath(state.TemplatesDirectory) == currentCanonical &&
++		(state.TemplatesDirectoryCanonical == "" || state.TemplatesDirectoryCanonical == currentCanonical) {
+ 		c.TemplateVersion = state.TemplateVersion
++		c.templatesDirCanonical = currentCanonical
+ 	}
+ 	return nil
+ }
+@@ -126,8 +134,17 @@ func (c *Config) WriteTemplatesConfig() error {
+ // state-file readers, which Windows requires (a rename over a file another
+ // goroutine holds open fails with a sharing violation).
+ func (c *Config) writeTemplatesConfigLocked(version string) error {
++	// The recorded root is the one the version belongs to, not whatever the
++	// path resolves to now: a symlink retargeted while this process runs would
++	// otherwise pair the old version with the new target, and the next start
++	// would keep it and skip the update.
++	canonicalRoot := c.templatesDirCanonical
++	if canonicalRoot == "" && c.TemplatesDirectory != "" {
++		canonicalRoot = CanonicalTemplatesPath(c.TemplatesDirectory)
++	}
+ 	state := templatesState{
+ 		TemplatesDirectory:           c.TemplatesDirectory,
++		TemplatesDirectoryCanonical:  canonicalRoot,
+ 		TemplateVersion:              version,
+ 		LatestNucleiVersion:          c.LatestNucleiVersion,
+ 		LatestNucleiTemplatesVersion: c.LatestNucleiTemplatesVersion,
+```
+
+**File**: `pkg/catalog/config/state_test.go` (modified, +154/-0)
+```diff
+@@ -309,6 +309,160 @@ func TestTemplateVersionConcurrentReloadAndRead(t *testing.T) {
+ 	wg.Wait()
+ }
+ 
++// TestWriteTemplatesConfigKeepsTheRecordedRoot covers a metadata write after a
++// templates symlink is retargeted: the version in memory was installed for the
++// old target, so the write has to record that root rather than the target the
++// path resolves to now. Otherwise the next start keeps the old version for the
++// new target and the installer skips the update. An install moves the root; a
++// metadata write does not.
++func TestWriteTemplatesConfigKeepsTheRecordedRoot(t *testing.T) {
++	root := t.TempDir()
++	first := filepath.Join(root, "first")
++	second := filepath.Join(root, "second")
++	for _, dir := range []string{first, second} {
++		if err := os.MkdirAll(dir, 0o700); err != nil {
++			t.Fatalf("create %s: %v", dir, err)
++		}
++	}
++
++	link := filepath.Join(root, "templates")
++	if err := os.Symlink(first, link); err != nil {
++		t.Skipf("symlink: %v", err)
++	}
++
++	cfg := &Config{stateDir: root, configDir: root}
++	cfg.setTemplatesDir(link)
++	if err := cfg.SetTemplatesVersion("v1"); err != nil {
++		t.Fatalf("set version: %v", err)
++	}
++
++	// The symlink is retargeted while the process runs, and the version is
++	// written again for the root it was installed for.
++	if err := os.Remove(link); err != nil {
++		t.Fatalf("remove link: %v", err)
++	}
++	if err := os.Symlink(second, link); err != nil {
++		t.Fatalf("relink: %v", err)
++	}
++	if err := cfg.WriteTemplatesConfig(); err != nil {
++		t.Fatalf("write config again: %v", err)
++	}
++
++	data, err := os.ReadFile(cfg.getTemplatesConfigFilePath())
++	if err != nil {
++		t.Fatalf("read state: %v", err)
++	}
++
++	var state templatesState
++	if err := json.Unmarshal(data, &state); err != nil {
++		t.Fatalf("decode state: %v", err)
++	}
++	if got, want := state.TemplatesDirectoryCanonical, CanonicalTemplatesPath(first); got != want {
++		t.Fatalf("recorded root = %q, want the root the version belongs to %q", got, want)
++	}
++}
++
++// TestSetTemplatesVersionRecordsTheInstalledRoot covers the other half of the
++// same rule: an install writes to the templates path as it resolves now, so the
++// version it records belongs to that root, even when the symlink was retargeted
++// since the previous install.
++func TestSetTemplatesVersionRecordsTheInstalledRoot(t *testing.T) {
++	root := t.TempDir()
++	first := filepath.Join(root, "first")
++	second := filepath.Join(root, "second")
++	for _, dir := range []string{first, second} {
++		if err := os.MkdirAll(dir, 0o700); err != nil {
++			t.Fatalf("create %s: %v", dir, err)
++		}
++	}
++
++	link := filepath.Join(root, "templates")
++	if err := os.Symlink(first, link); err != nil {
++		t.Skipf("symlink: %v", err)
++	}
++
++	cfg := &Config{stateDir: root, configDir: root}
++	cfg.setTemplatesDir(link)
++	if err := cfg.SetTemplatesVersion("v1"); err != nil {
++		t.Fatalf("set version: %v", err)
++	}
++
++	if err := os.Remove(link); err != nil {
++		t.Fatalf("remove link: %v", err)
++	}
++	if err := os.Symlink(second, link); err != nil {
++		t.Fatalf("relink: %v", err)
++	}
++	if err := cfg.SetTemplatesVersion("v2"); err != nil {
++		t.Fatalf("set version after retarget: %v", err)
++	}
++
++	data, err := os.ReadFile(cfg.getTemplatesConfigFilePath())
++	if err != nil {
++		t.Fatalf("read state: %v", err)
++	}
++
++	var state templatesState
++	if err := json.Unmarshal(data, &state); err != nil {
++		t.Fatalf("decode state: %v", err)
++	}
++	if got, want := state.TemplatesDirectoryCanonical, CanonicalTemplatesPath(second); got != want {
++		t.Fatalf("recorded root = %q, want the root the install wrote into %q", got, want)
++	}
++}
++
++// TestSetTemplatesVersionRestoresTheRootWhenTheWriteFails covers a failed install
++// commit after a retarget: the version stays the one installed for the previous
++// root, so the recorded root has to go back with it rather than stay on the
++// target the link now points at.
++func TestSetTemplatesVersionRestoresTheRootWhenTheWriteFails(t *testing.T) {
++	root := t.TempDir()
++	first := filepath.Join(root, "first")
++	second := filepath.Join(root, "second")
++	for _, dir := range []string{first, second} {
++		if err := os.MkdirAll(dir, 0o700); err != nil {
++			t.Fatalf("create %s: %v", dir, err)
++		}
++	}
++
++	link := filepath.Join(root, "templates")
++	if err := os.Symlink(first, link); err != nil {
++		t.Skipf("symlink: %v", err)
++	}
++
++	cfg := &Config{stateDir: root, configDir: root}
++	cfg.setTemplatesDir(link)
++	if err := cfg.SetTemplatesVersion("v1"); err != nil {
++		t.Fatalf("set version: %v", err)
++	}
++	recorded := cfg.templatesDirCanonical
++
++	if err := os.Remove(link); err != nil {
++		t.Fatalf("remove link: %v", err)
++	}
++	if err := os.Symlink(second, link); err != nil {
++		t.Fatalf("relink: %v", err)
++	}
++
++	// A directory where the state file belongs makes the replace fail, which is
++	// how a commit that cannot persist looks to the caller.
++	statePath := cfg.getTemplatesConfigFilePath()
++	if err := os.Remove(statePath); err != nil {
++		t.Fatalf("remove s
+```
+
+**File**: `pkg/catalog/config/template.go` (modified, +7/-3)
+```diff
+@@ -217,16 +217,20 @@ func GetNucleiTemplatesIndex() (map[string]string, error) {
+ 
+ 	ignoreDirs := DefaultConfig.GetAllCustomTemplateDirs()
+ 
++	// The walk runs on the root the catalog opens: a symlink retargeted since the
++	// root was configured would otherwise leave the walk reading the old target.
++	root := DefaultConfig.GetTemplateDir()
++
+ 	// empty index if templates are not installed
+-	if !fileutil.FolderExists(DefaultConfig.TemplatesDirectory) {
++	if !fileutil.FolderExists(root) {
+ 		return index, nil
+ 	}
+-	err := filepath.WalkDir(DefaultConfig.TemplatesDirectory, func(path string, d os.DirEntry, err error) error {
++	err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
+ 		if err != nil {
+ 			DefaultConfig.Logger.Verbose().Msgf("failed to walk path=%v err=%v", path, err)
+ 			return nil
+ 		}
+-		if d.IsDir() || !IsTemplateWithRoot(path, DefaultConfig.TemplatesDirectory) || filepathutil.IsPathWithinAnyDirectory(path, ignoreDirs...) {
++		if d.IsDir() || !IsTemplateWithRoot(path, root) || filepathutil.IsPathWithinAnyDirectory(path, ignoreDirs...) {
+ 			return nil
+ 		}
+ 		// Normalize path for consistent comparison (handles Windows path issues)
+```
+
+**File**: `pkg/catalog/config/templates_path.go` (modified, +61/-2)
+```diff
+@@ -17,10 +17,11 @@ func CanonicalTemplatesPath(path string) string {
+ }
+ 
+ func resolveTemplatesPath(path string, seen map[string]struct{}) string {
+-	abs, err := filepath.Abs(path)
++	abs, err := absoluteTemplatesPath(path)
+ 	if err != nil {
+-		abs = filepath.Clean(path)
++		abs = path
+ 	}
++	abs = resolveComponents(abs)
+ 	if _, ok := seen[abs]; ok {
+ 		return abs
+ 	}
+@@ -60,3 +61,61 @@ func resolveTemplatesPath(path string, seen map[string]struct{}) string {
+ 		dir = parent
+ 	}
+ }
++
++// absoluteTemplatesPath returns path as an absolute path with its . and ..
++// components left in place. filepath.Abs cleans them, and a .. that follows a
++// symlink has to be collapsed after the symlink is resolved.
++func absoluteTemplatesPath(path string) (string, error) {
++	if filepath.IsAbs(path) {
++		return path, nil
++	}
++
++	wd, err := os.Getwd()
++	if err != nil {
++		return "", err
++	}
++
++	return wd + string(filepath.Separator) + path, nil
++}
++
++// resolveComponents resolves the symlinks in an absolute path as it walks it, so
++// a .. collapses the directory it really names. With R/a/jump pointing at
++// R/b/deep, R/a/jump/../x is R/b/x: the kernel follows jump before the .., and a
++// comparison that cleaned the path first would read R/a/x and treat two
++// different directories as the same root.
++func resolveComponents(abs string) string {
++	// A path may be written with forward slashes on Windows; the components are
++	// split on the separator of the running system.
++	abs = filepath.FromSlash(abs)
++	volume := filepath.VolumeName(abs)
++	current := volume + string(filepath.Separator)
++	rest := strings.TrimPrefix(abs[len(volume):], string(filepath.Separator))
++
++	for _, part := range strings.Split(rest, string(filepath.Separator)) {
++		switch part {
++		case "", ".":
++			continue
++		case "..":
++			if parent := filepath.Dir(current); parent != current {
++				current = parent
++			}
++
++			continue
++		}
++
++		next := filepath.Join(current, part)
++		// Only a component that is a symlink has to be resolved: EvalSymlinks
++		// walks the whole path it is given, and doing that for every component
++		// walks the root once per level.
++		if info, err := os.Lstat(next); err == nil && info.Mode()&os.ModeSymlink != 0 {
++			if resolved, err := filepath.EvalSymlinks(next); err == nil {
++				current = resolved
++
++				continue
++			}
++		}
++		current = next
++	}
++
++	return current
++}
+```
+
+**File**: `pkg/installer/template.go` (modified, +13/-13)
+```diff
+@@ -101,13 +101,13 @@ func (t *TemplateManager) latestRelease() (templateRelease, error) {
+ // FreshInstallIfNotExists installs templates if they are not already installed
+ // if templates directory already exists, it does nothing
+ func (t *TemplateManager) FreshInstallIfNotExists() error {
+-	if fileutil.FolderExists(config.DefaultConfig.TemplatesDirectory) {
++	if fileutil.FolderExists(config.DefaultConfig.GetTemplateDir()) {
+ 		return nil
+ 	}
+ 
+ 	gologger.Info().Msgf("nuclei-templates are not installed, installing...")
+-	if err := t.installTemplatesAt(config.DefaultConfig.TemplatesDirectory); err != nil {
+-		return errkit.Wrapf(err, "failed to install templates at %s", config.DefaultConfig.TemplatesDirectory)
++	if err := t.installTemplatesAt(config.DefaultConfig.GetTemplateDir()); err != nil {
++		return errkit.Wrapf(err, "failed to install templates at %s", config.DefaultConfig.GetTemplateDir())
+ 	}
+ 
+ 	if t.CustomTemplates != nil {
+@@ -119,19 +119,19 @@ func (t *TemplateManager) FreshInstallIfNotExists() error {
+ 
+ // UpdateIfOutdated updates templates if they are outdated
+ func (t *TemplateManager) UpdateIfOutdated() error {
+-	return withTemplatesUpdateLock(config.DefaultConfig.TemplatesDirectory, t.updateIfOutdatedLocked)
++	return withTemplatesUpdateLock(config.DefaultConfig.GetTemplateDir(), t.updateIfOutdatedLocked)
+ }
+ 
+ // updateIfOutdatedLocked installs or updates the templates when they are
+ // outdated. It must be called while holding the templates update lock.
+ func (t *TemplateManager) updateIfOutdatedLocked() error {
+ 	// if the templates folder does not exist, it's a fresh installation and do not update
+-	if !fileutil.FolderExists(config.DefaultConfig.TemplatesDirectory) {
++	if !fileutil.FolderExists(config.DefaultConfig.GetTemplateDir()) {
+ 		return t.FreshInstallIfNotExists()
+ 	}
+ 
+-	if err := recoverTemplateOwnership(config.DefaultConfig.TemplatesDirectory); err != nil {
+-		return errkit.Wrapf(err, "failed to recover template ownership at %s", config.DefaultConfig.TemplatesDirectory)
++	if err := recoverTemplateOwnership(config.DefaultConfig.GetTemplateDir()); err != nil {
++		return errkit.Wrapf(err, "failed to recover template ownership at %s", config.DefaultConfig.GetTemplateDir())
+ 	}
+ 
+ 	// the version in memory predates the lock; a process that held it before
+@@ -146,7 +146,7 @@ func (t *TemplateManager) updateIfOutdatedLocked() error {
+ 			return err
+ 		}
+ 		if needsUpdate {
+-			return t.updateTemplatesAt(config.DefaultConfig.TemplatesDirectory)
++			return t.updateTemplatesAt(config.DefaultConfig.GetTemplateDir())
+ 		}
+ 		return nil
+ 	}
+@@ -172,7 +172,7 @@ func (t *TemplateManager) updateIfOutdatedLocked() error {
+ 	}
+ 
+ 	if needsUpdate {
+-		return t.updateTemplatesAt(config.DefaultConfig.TemplatesDirectory)
++		return t.updateTemplatesAt(config.DefaultConfig.GetTemplateDir())
+ 	}
+ 	return nil
+ }
+@@ -236,7 +236,7 @@ func commitTemplateVersion(cfg *config.Config, version string) error {
+ }
+ 
+ func (t *TemplateManager) finalizeTemplateRelease(cfg *config.Config, writtenOutputs map[string]string, version string) (map[string]string, error) {
+-	dir := cfg.TemplatesDirectory
++	dir := cfg.GetTemplateDir()
+ 
+ 	var finalizationErr error
+ 
+@@ -262,7 +262,7 @@ func (t *TemplateManager) finalizeTemplateRelease(cfg *config.Config, writtenOut
+ 
+ func (t *TemplateManager) finalizeTemplateWrite(cfg *config.Config, writtenOutputs map[string]string, version string, writeErr error) (map[string]string, error) {
+ 	if writeErr != nil {
+-		if ownershipErr := recordPartialTemplateOwnership(cfg.TemplatesDirectory, writtenOutputs); ownershipErr != nil {
++		if ownershipErr := recordPartialTemplateOwnership(cfg.GetTemplateDir(), writtenOutputs); ownershipErr != nil {
+ 			writeErr = errors.Join(writeErr, fmt.Errorf("record ownership for partially written templates: %w", ownershipErr))
+ 		}
+ 
+@@ -517,7 +517,7 @@ func (t *TemplateManager) summarizeChanges(old, new map[string]string) *template
+ func (t *TemplateManager) getTemplateOutputLocation(templateDir, uri string, f fs.FileInfo) (string, string) {
+ 	// overwrite .nuclei-ignore every time nuclei-templates are downloaded
+ 	if f.Name() == config.NucleiIgnoreFileName {
+-		return config.DefaultConfig.TemplatesDirectory, config.DefaultConfig.GetActiveIgnoreFilePath()
++		return config.DefaultConfig.GetTemplateDir(), config.DefaultConfig.GetActiveIgnoreFilePath()
+ 	}
+ 
+ 	// skip all meta files
+@@ -813,7 +813,7 @@ func (w *templateOutputWriter) write(writePath string, contents []byte, mode fs.
+ 
+ // regenerateTemplateMetadata rebuilds the index and checksums from the finalized on-disk tree.
+ func (t *TemplateManager) regenerateTemplateMetadata(cfg *config.Config) (map[string]string, error) {
+-	dir := cfg.TemplatesDirectory
++	dir := cfg.GetTemplateDir()
+ 
+ 	// Purge empty directories before rebuilding metadata.
+ 	PurgeEmptyDirectories(dir)
+```
+
+---
+
+### Incident Patch 2: `344004b8` (2026-12-18)
+**Commit Message**: fix(config): encode the templates index with encoding/csv and rebuild a broken one (#8796)
+
+**File**: `pkg/catalog/config/fifo_unix_test.go` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++//go:build !windows
++
++package config
++
++import "syscall"
++
++func mkFifo(path string) error {
++	return syscall.Mkfifo(path, 0o600)
++}
+```
+
+**File**: `pkg/catalog/config/fifo_windows_test.go` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++//go:build windows
++
++package config
++
++import "errors"
++
++func mkFifo(path string) error {
++	return errors.New("named pipes are not supported on Windows")
++}
+```
+
+**File**: `pkg/catalog/config/nucleiconfig.go` (modified, +54/-5)
+```diff
+@@ -2,6 +2,7 @@ package config
+ 
+ import (
+ 	"bytes"
++	"encoding/csv"
+ 	"errors"
+ 	"os"
+ 	"path/filepath"
+@@ -169,12 +170,25 @@ func (c *Config) templatesRoot() string {
+ 	c.m.Lock()
+ 	defer c.m.Unlock()
+ 
++	return c.templatesRootLocked()
++}
++
++// templatesRootLocked returns the configured root while c.m is held.
++func (c *Config) templatesRootLocked() string {
+ 	return c.TemplatesDirectory
+ }
+ 
+ // GetTemplateDir returns the nuclei templates directory absolute path
+ func (c *Config) GetTemplateDir() string {
+-	root := c.templatesRoot()
++	return resolveTemplateDir(c.templatesRoot())
++}
++
++// getTemplateDirLocked resolves the templates directory while c.m is held.
++func (c *Config) getTemplateDirLocked() string {
++	return resolveTemplateDir(c.templatesRootLocked())
++}
++
++func resolveTemplateDir(root string) string {
+ 	if strings.TrimSpace(root) == "" {
+ 		val, _ := filepath.Abs(root)
+ 
+@@ -273,6 +287,11 @@ func (c *Config) GetTemplateIndexFilePath() string {
+ 	return filepath.Join(c.GetTemplateDir(), NucleiTemplatesIndexFileName)
+ }
+ 
++// getTemplateIndexFilePathLocked returns the index path while c.m is held.
++func (c *Config) getTemplateIndexFilePathLocked() string {
++	return filepath.Join(c.getTemplateDirLocked(), NucleiTemplatesIndexFileName)
++}
++
+ // GetChecksumFilePath returns checksum file path of nuclei templates
+ func (c *Config) GetChecksumFilePath() string {
+ 	return filepath.Join(c.GetTemplateDir(), NucleiTemplatesCheckSumFileName)
+@@ -430,17 +449,47 @@ func (c *Config) SetTemplatesVersion(version string) error {
+ 	return nil
+ }
+ 
+-// WriteTemplatesIndex writes the nuclei templates index file
++// WriteTemplatesIndex writes the nuclei templates index file.
++//
++// The index is CSV: GetNucleiTemplatesIndex reads it back with encoding/csv, so
++// it is written with the same package. A template id or path holding a comma or
++// a quote is then quoted and escaped instead of splitting the record, which a
++// hand-built line does for every templates root whose name contains one.
++//
++// The file is replaced atomically because another nuclei process may read the
++// index while this one rewrites it, and a half-written file sends that process
++// back to walking the whole templates tree.
+ func (c *Config) WriteTemplatesIndex(index map[string]string) error {
+-	indexFile := c.GetTemplateIndexFilePath()
++	c.m.Lock()
++	defer c.m.Unlock()
++
++	return c.writeTemplatesIndexLocked(index)
++}
++
++// writeTemplatesIndexLocked writes the index while c.m is held.
++func (c *Config) writeTemplatesIndexLocked(index map[string]string) error {
++	indexFile := c.getTemplateIndexFilePathLocked()
+ 
+ 	var buff bytes.Buffer
+ 
++	writer := csv.NewWriter(&buff)
+ 	for k, v := range index {
+-		_, _ = buff.WriteString(k + "," + v + "\n")
++		if err := writer.Write([]string{k, v}); err != nil {
++			return errkit.Newf("encode templates index entry %q: %v", k, err)
++		}
+ 	}
+ 
+-	return os.WriteFile(indexFile, buff.Bytes(), 0600)
++	writer.Flush()
++
++	if err := writer.Error(); err != nil {
++		return errkit.Newf("encode templates index %q: %v", indexFile, err)
++	}
++
++	if err := atomicWriteFile(indexFile, buff.Bytes(), 0o600); err != nil {
++		return errkit.Newf("write templates index %q: %v", indexFile, err)
++	}
++
++	return nil
+ }
+ 
+ // createConfigDirIfNotExists creates the nuclei config directory if not exists
+```
+
+**File**: `pkg/catalog/config/nucleiconfig_replace_windows.go` (modified, +31/-2)
+```diff
+@@ -10,6 +10,24 @@ import (
+ 
+ var replaceFile = windows.NewLazySystemDLL("kernel32.dll").NewProc("ReplaceFileW")
+ 
++// replaceConfigFileInPlace copies the temporary file over the target for when
++// another process holds the target open without delete sharing. The base wrote
++// the file in place, so this keeps that case working while the atomic replace
++// covers readers that allow it.
++func replaceConfigFileInPlace(temporaryPath, configFilePath string) error {
++	contents, err := os.ReadFile(temporaryPath)
++	if err != nil {
++		return err
++	}
++
++	info, err := os.Stat(temporaryPath)
++	if err != nil {
++		return err
++	}
++
++	return os.WriteFile(configFilePath, contents, info.Mode().Perm())
++}
++
+ func replaceTemplatesConfigFile(temporaryPath, configFilePath string) error {
+ 	temporary, err := windows.UTF16PtrFromString(temporaryPath)
+ 	if err != nil {
+@@ -21,12 +39,20 @@ func replaceTemplatesConfigFile(temporaryPath, configFilePath string) error {
+ 		return err
+ 	}
+ 
++	moveFile := func() error {
++		err := windows.MoveFileEx(temporary, target, windows.MOVEFILE_WRITE_THROUGH)
++		if err != nil && errors.Is(err, windows.ERROR_SHARING_VIOLATION) {
++			return replaceConfigFileInPlace(temporaryPath, configFilePath)
++		}
++		return err
++	}
++
+ 	if _, err := os.Lstat(configFilePath); err != nil {
+ 		if !os.IsNotExist(err) {
+ 			return err
+ 		}
+ 
+-		return windows.MoveFileEx(temporary, target, windows.MOVEFILE_WRITE_THROUGH)
++		return moveFile()
+ 	}
+ 
+ 	replaced, _, callErr := replaceFile.Call(
+@@ -41,7 +67,10 @@ func replaceTemplatesConfigFile(temporaryPath, configFilePath string) error {
+ 		return nil
+ 	}
+ 	if errors.Is(callErr, windows.ERROR_FILE_NOT_FOUND) {
+-		return windows.MoveFileEx(temporary, target, windows.MOVEFILE_WRITE_THROUGH)
++		return moveFile()
++	}
++	if errors.Is(callErr, windows.ERROR_SHARING_VIOLATION) {
++		return replaceConfigFileInPlace(temporaryPath, configFilePath)
+ 	}
+ 
+ 	return callErr
+```
+
+**File**: `pkg/catalog/config/nucleiconfig_replace_windows_test.go` (modified, +30/-0)
+```diff
+@@ -6,6 +6,36 @@ import (
+ 	"testing"
+ )
+ 
++func TestReplaceTemplatesConfigFileWhileTargetIsOpen(t *testing.T) {
++	directory := t.TempDir()
++	target := filepath.Join(directory, "config.json")
++	if err := os.WriteFile(target, []byte("previous"), 0o600); err != nil {
++		t.Fatal(err)
++	}
++
++	reader, err := os.Open(target)
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer func() { _ = reader.Close() }()
++
++	temporary := filepath.Join(directory, "config.tmp")
++	if err := os.WriteFile(temporary, []byte("current"), 0o600); err != nil {
++		t.Fatal(err)
++	}
++
++	if err := replaceTemplatesConfigFile(temporary, target); err != nil {
++		t.Fatal(err)
++	}
++	contents, err := os.ReadFile(target)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if string(contents) != "current" {
++		t.Fatalf("expected replacement contents, got %q", contents)
++	}
++}
++
+ func TestReplaceTemplatesConfigFile(t *testing.T) {
+ 	for _, targetExists := range []bool{false, true} {
+ 		name := "creates"
+```
+
+**File**: `pkg/catalog/config/template.go` (modified, +88/-26)
+```diff
+@@ -2,6 +2,7 @@ package config
+ 
+ import (
+ 	"encoding/csv"
++	"fmt"
+ 	"io"
+ 	"net/url"
+ 	"os"
+@@ -184,65 +185,126 @@ func getTemplateID(filePath string) (string, error) {
+ 	return GetTemplateIDFromReader(file, filePath)
+ }
+ 
++// readTemplatesIndexFile parses the index written by WriteTemplatesIndex.
++//
++// A record must hold exactly a template id and a template path. A record with
++// more fields comes from a file this package did not write, and its second
++// field is a truncated path, so the reader rejects the file and the caller
++// rebuilds the index instead of dropping entries in silence.
++func readTemplatesIndexFile(indexFile string) (map[string]string, error) {
++	file, err := os.Open(indexFile)
++	if err != nil {
++		return nil, err
++	}
++	defer func() {
++		_ = file.Close()
++	}()
++
++	reader := csv.NewReader(file)
++	// The reader enforces the shape, so a record that is not exactly an id and
++	// a path fails the parse with its line number instead of being dropped.
++	reader.FieldsPerRecord = 2
++	records, err := reader.ReadAll()
++	if err != nil {
++		return nil, err
++	}
++	if len(records) == 0 {
++		return nil, fmt.Errorf("index file %q is empty", indexFile)
++	}
++
++	index := make(map[string]string, len(records))
++	for _, record := range records {
++		// Normalize path for consistent comparison (handles Windows path issues)
++		normalizedPath := filepath.Clean(record[1])
++		// Validate that the file actually exists (prevents stale entries from deleted files on Windows)
++		if fileutil.FileExists(normalizedPath) {
++			index[record[0]] = normalizedPath
++			continue
++		}
++		// A record that names a path the disk does not have means this cache is
++		// out of date, or that its path did not survive the round trip. Either
++		// way the caller has to rebuild: handing back the rest would answer for
++		// an index this file no longer describes.
++		return nil, fmt.Errorf("index record %q names a path that is not on disk: %q", record[0], normalizedPath)
++	}
++
++	return index, nil
++}
++
+ // GetTemplatesIndexFile returns map[template-id]: template-file-path
+ func GetNucleiTemplatesIndex() (map[string]string, error) {
+-	indexFile := DefaultConfig.GetTemplateIndexFilePath()
+-	index := map[string]string{}
++	DefaultConfig.m.Lock()
++	defer DefaultConfig.m.Unlock()
++
++	indexFile := DefaultConfig.getTemplateIndexFilePathLocked()
++	malformed := false
+ 	if fileutil.FileExists(indexFile) {
+-		f, err := os.Open(indexFile)
++		index, err := readTemplatesIndexFile(indexFile)
+ 		if err == nil {
+-			csvReader := csv.NewReader(f)
+-			records, err := csvReader.ReadAll()
+-			if err == nil {
+-				for _, v := range records {
+-					if len(v) >= 2 {
+-						templateID := v[0]
+-						templatePath := v[1]
+-						// Normalize path for consistent comparison (handles Windows path issues)
+-						normalizedPath := filepath.Clean(templatePath)
+-						// Validate that the file actually exists (prevents stale entries from deleted files on Windows)
+-						if fileutil.FileExists(normalizedPath) {
+-							index[templateID] = normalizedPath
+-						}
+-					}
+-				}
+-				// Close file handle before returning
+-				_ = f.Close()
+-				return index, nil
+-			}
+-			_ = f.Close()
++			return index, nil
+ 		}
+-		DefaultConfig.Logger.Error().Msgf("failed to read index file creating new one: %v", err)
++
++		// The index is derived data, so a file this reader cannot trust is
++		// rebuilt from the templates on disk rather than used in part.
++		malformed = true
++		DefaultConfig.Logger.Error().Msgf("failed to read index file %q, rebuilding it: %v", indexFile, err)
+ 	}
+ 
++	index := map[string]string{}
++
+ 	ignoreDirs := DefaultConfig.GetAllCustomTemplateDirs()
+ 
+ 	// The walk runs on the root the catalog opens: a symlink retargeted since the
+ 	// root was configured would otherwise leave the walk reading the old target.
+-	root := DefaultConfig.GetTemplateDir()
++	root := DefaultConfig.getTemplateDirLocked()
+ 
+ 	// empty index if templates are not installed
+ 	if !fileutil.FolderExists(root) {
+ 		return index, nil
+ 	}
++	skipped := false
+ 	err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
+ 		if err != nil {
++			skipped = true
+ 			DefaultConfig.Logger.Verbose().Msgf("failed to walk path=%v err=%v", path, err)
+ 			return nil
+ 		}
+ 		if d.IsDir() || !IsTemplateWithRoot(path, root) || filepathutil.IsPathWithinAnyDirectory(path, ignoreDirs...) {
+ 			return nil
+ 		}
++		// Only a regular file can be a template. Reading a named pipe or a device
++		// blocks until someone opens the other end, and the config lock is held
++		// for this walk, so the walk must not open one. Stat does not open.
++		info, statErr := os.Stat(path)
++		if statErr != nil {
++			skipped = true
++			DefaultConfig.Logger.Verbose().Msgf("failed to stat template path=%v err=%v", path, statErr)
++			return nil
++		}
++		if !info.Mode().IsRegular() {
++			return nil
++		}
+ 		// Normalize path for consistent comparison (handles Windows path issues)
+ 		normalizedPath := filepath.Clean(path)
+ 		// get templa
+```
+
+**File**: `pkg/catalog/config/template_test.go` (modified, +373/-0)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"testing"
++	"time"
+ 
+ 	osutils "github.com/projectdiscovery/utils/os"
+ 	"github.com/stretchr/testify/require"
+@@ -204,3 +205,375 @@ func TestURLClassificationAndFormatAgree(t *testing.T) {
  		})
  	}
--	previous := mapsutil.NewSyncLockMap[string, any]()
-+	blockValues := utils.NewBlockValues()
- 
- 	// matched tracks a match of this execution (one target) only; the
- 	// executer-wide g.results is shared across targets and stays set after
-@@ -64,19 +62,10 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
- 			}
- 		}
- 
--		// the callback is not concurrent safe, and the scan context no longer
--		// serializes it for us, so it carries its own lock
--		var callbackMu sync.Mutex
--		err := req.ExecuteWithResults(inputItem, dynamicValues, output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
--			callbackMu.Lock()
--			defer callbackMu.Unlock()
--			if event == nil {
--				// ideally this should never happen since protocol exits on error and callback is not called
--				return
--			}
--
--			utils.FillPreviousEvent(req.GetID(), event, previous)
--
-+		// the callback records the block's values for the next block, and the
-+		// shared block values serialize it, since a block that sends in
-+		// parallel calls it from several goroutines
-+		err := req.ExecuteWithResults(inputItem, dynamicValues, blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
- 			if event.HasOperatorResult() {
- 				g.results.CompareAndSwap(false, true)
- 				// only a real match counts for stop-at-first-match: extractor-only
-@@ -88,7 +77,7 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
- 			// for ExecuteWithResults : this callback will execute user defined callback and some error handling
- 			// for Execute : this callback will print the result to output
- 			ctx.LogEvent(event)
--		})
-+		}))
- 		if err != nil {
- 			utils.LogRequestError(ctx, g.options.TemplateID, err)
- 		}
-```
-
-**File**: `pkg/tmplexec/multiproto/multi.go` (modified, +6/-16)
-```diff
-@@ -2,15 +2,13 @@ package multiproto
- 
- import (
- 	"strconv"
--	"sync"
- 	"sync/atomic"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
--	mapsutil "github.com/projectdiscovery/utils/maps"
- )
- 
- // Mutliprotocol is a template executer engine that executes multiple protocols
-@@ -78,7 +76,7 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
- 		m.options.GetTemplateCtx(ctx.Input.MetaInput).Set(key, value)
- 	})
- 
--	previous := mapsutil.NewSyncLockMap[string, any]()
-+	blockValues := utils.NewBlockValues()
- 
- 	// matched tracks a match of this execution (one target) only; the
- 	// executer-wide m.results must not gate the request loop, since it is
-@@ -106,16 +104,10 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
- 		}
- 		// FIXME: this hack of using hash to get templateCtx has known issues scan context based approach should be adopted ASAP
- 		values := m.options.GetTemplateCtx(inputItem.MetaInput).GetAll()
--		// the callback is not concurrent safe, and the scan context no longer
--		// serializes it for us, so it carries its own lock
--		var callbackMu sync.Mutex
--		err := req.ExecuteWithResults(inputItem, output.InternalEvent(values), output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
--			callbackMu.Lock()
--			defer callbackMu.Unlock()
--			if event == nil {
--				return
--			}
--
-+		// the callback records the block's values for the next block, and the
-+		// shared block values serialize it, since a block that sends in
-+		// parallel calls it from several goroutines
-+		err := req.ExecuteWithResults(inputItem, output.InternalEvent(values), blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
- 			// only a real match counts for stop-at-first-match: extractor-only
- 			// events (the login-flow pattern) must not stop the remaining requests
- 			if event.HasOperatorResult() {
-@@ -125,8 +117,6 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
- 				}
- 			}
- 
--			utils.FillPreviousEvent(req.GetID(), event, previous)
--
- 			// log event and generate result for the event
- 			ctx.LogEvent(event)
- 			// export dynamic values from operators (i.e internal:true)
-@@ -160,7 +150,7 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
- 			templateCtx := m.options.GetTemplateCtx(ctx.Input.MetaInput)
- 			templateCtx.Merge(evaluation.Values)
- 			templateCtx.MergeTemplateVariables(evaluation.TemplateValues)
--		})
-+		}))
- 
- 		// a protocol's error is logged and the next protocol still runs, so that it emits its events (#5995)
- 		// a cancelled scan is the exception: the loop returns the context error
-```
-
-**File**: `pkg/tmplexec/utils/block_values.go` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+package utils
-+
-+//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
-+import (
-+	"sync"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	mapsutil "github.com/projectdiscovery/utils/maps"
-+)
-+
-+// BlockValues carries the values a template's blocks produced from one block to
-+// the next, under the id of the block that produced them, and serializes the
-+// result callback that records them.
-+//
-+// A block that sends in parallel (payload threads, race) calls the result
-+// callback from several goroutines, so the callback of one block has to run one
-+// result at a time: the values it records and the events it logs are shared.
-+type BlockValues struct {
-+	mu       sync.Mutex
-+	previous *mapsutil.SyncLockMap[string, any]
-+}
-+
-+// NewBlockValues returns an empty set of block values.
-+func NewBlockValues() *BlockValues {
-+	return &BlockValues{previous: mapsutil.NewSyncLockMap[string, any]()}
-+}
-+
-+// Previous returns the values of the blocks that ran so far, for the previous
-+// event of the next block.
-+func (b *BlockValues) Previous() output.InternalEvent {
-+	return output.InternalEvent(b.previous.GetAll())
-+}
-+
-+// Callback wraps the result callback of a block: it records the values the
-+// block produced under its id, then hands the event to onEvent, one result at
-+// a time. The id is read from the request inside the callback, so a block that
-+// emits no event never asks for it.
-+func (b *BlockValues) Callback(req protocols.Request, onEvent func(*output.InternalWrappedEvent)) func(*output.InternalWrappedEvent) {
-+	return func(event *output.InternalWrappedEvent) {
-+		if event == nil {
-+			// ideally this should never happen since the protocol exits on error
-+			// and does not call the callback
-+			return
-+		}
-+
-+		b.mu.Lock()
-+		defer b.mu.Unlock()
-+
-+		FillPreviousEvent(req.GetID(), event, b.previous)
-+		onEvent(event)
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `0a50d56e` (2026-12-18)
-**Commit Message**: fix(websocket): dial the input's escaped path (#8778)
-
-**File**: `pkg/protocols/websocket/websocket.go` (modified, +38/-6)
-```diff
-@@ -175,21 +175,53 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
  }
- 
- // resolveDialAddress turns the rendered template address into the address that
--// is dialed. A template address without a path takes the input's path, and a
--// fragment is dropped: it addresses client-side state, never a server path.
--func resolveDialAddress(rendered, inputPath string) (string, error) {
-+// is dialed. A template address without a path takes the input's path, raw
-+// escapes included: %2F addresses a different resource than /, and the path is
-+// dialed as the input spelled it. A fragment is dropped: it addresses
-+// client-side state, never a server path.
-+func resolveDialAddress(rendered, inputEscapedPath string) (string, error) {
- 	parsedAddress, err := url.Parse(rendered)
- 	if err != nil {
- 		return "", err
- 	}
- 	if parsedAddress.Path == "" || parsedAddress.Path == "/" {
--		parsedAddress.Path = inputPath
-+		decodedPath, unescapeErr := url.PathUnescape(inputEscapedPath)
-+		if unescapeErr != nil {
-+			// EscapedPath only returns a path it escaped or a valid RawPath, so
-+			// this does not happen for a parsed input; report it rather than
-+			// dial a path that differs from the one asked for.
-+			return "", unescapeErr
-+		}
-+		parsedAddress.Path = decodedPath
-+		parsedAddress.RawPath = inputEscapedPath
- 	}
- 	parsedAddress.Fragment = ""
- 	parsedAddress.RawFragment = ""
- 	return parsedAddress.String(), nil
- }
- 
-+// escapedInputVariables returns defaultVars with BaseURL and Input keeping the
-+// input path's escapes. urlutil.URL.String writes the decoded path, so either
-+// variable or a template variable built from it would otherwise lose escapes
-+// such as %2F, %25, %3F and %23 before the address is parsed.
-+func escapedInputVariables(defaultVars map[string]interface{}, parsed *urlutil.URL) map[string]interface{} {
-+	escapedPath := parsed.EscapedPath()
-+	if escapedPath == parsed.Path {
-+		return defaultVars
-+	}
-+	escaped := parsed.Clone()
-+	escaped.Path = escapedPath
-+	escaped.RawPath = ""
-+	escaped.Params = urlutil.NewOrderedParams()
-+	escaped.Fragment = ""
-+	escaped.RawFragment = ""
-+	escapedURL := escaped.String()
-+	escapedVars := maps.Clone(defaultVars)
-+	escapedVars[protocolutils.KnownVariables[protocolutils.BaseURL]] = escapedURL
-+	escapedVars[protocolutils.KnownVariables[protocolutils.Input]] = escapedURL
-+	return escapedVars
-+}
 +
- // ExecuteWithResults executes the protocol requests and returns results instead of writing them.
- func (request *Request) executeRequestWithPayloads(target *contextargs.Context, hostname string, dynamicValues, previous output.InternalEvent, callback protocols.OutputEventCallback) error {
- 	header := http.Header{}
-@@ -204,7 +236,7 @@ func (request *Request) executeRequestWithPayloads(target *contextargs.Context,
- 	parsed.Fragment = ""
- 	parsed.RawFragment = ""
- 
--	defaultVars := protocolutils.GenerateVariables(parsed, false, nil)
-+	defaultVars := escapedInputVariables(protocolutils.GenerateVariables(parsed, false, nil), parsed)
- 	optionVars := generators.BuildPayloadFromOptions(request.options.Options)
- 	// add templatecontext variables to varMap
- 	scope := request.options.NewVariablesScope(defaultVars, optionVars, dynamicValues, previous)
-@@ -319,7 +351,7 @@ func (request *Request) executeRequestWithPayloads(target *contextargs.Context,
- 		return errors.Wrap(dataErr, evaluateTemplateExpressionErrorMessage)
- 	}
- 
--	addressToDial, err := resolveDialAddress(addressResult.Text, parsed.Path)
-+	addressToDial, err := resolveDialAddress(addressResult.Text, parsed.EscapedPath())
- 	if err != nil {
- 		requestOptions.Output.Request(requestOptions.TemplateID, input, request.Type().String(), err)
- 		requestOptions.Progress.IncrementFailedRequestsBy(1)
-```
-
-**File**: `pkg/protocols/websocket/websocket_escaped_path_test.go` (added, +172/-0)
-```diff
-@@ -0,0 +1,172 @@
-+package websocket
-+
-+import (
-+	"context"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"testing"
-+
-+	"github.com/gobwas/ws"
-+	"github.com/gobwas/ws/wsutil"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/render"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/variables"
-+	protocolutils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
-+	urlutil "github.com/projectdiscovery/utils/url"
-+)
-+
-+// A target path carries its own escapes, and %2F addresses a different resource
-+// than /. A template address without a path takes the target's path, so it has
-+// to take it raw: dialing /a/b instead of /a%2Fb sends the request to a resource
-+// the target never named. BaseURL and Input render the decoded path unless the
-+// address keeps the input escapes.
-+func TestWebSocketInputEscapedPathIsDialed(t *testing.T) {
-+	paths := make(chan string, 1)
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		select {
-+		case paths <- r.RequestURI:
-+		default:
-+		}
-+		conn, _, _, err := ws.HTTPUpgrader{}.Upgrade(r, w)
-+		if err != nil {
-+			return
-+		}
-+		go func() {
-+			defer func() { _ = conn.Close() }()
-+			if _, op, err := wsutil.ReadClientData(conn); err == nil {
-+				_ = wsutil.WriteServerMessage(conn, op, []byte("ok"))
-+			}
-+		}()
-+	}))
-+	defer server.Close()
-+
-+	address := strings.Replace(server.URL, "http://", "ws://", 1)
-+	input := address + "/a%2Fb"
-+	for _, tc := range []struct {
-+		name            string
-+		templateAddress string
-+		varName         string
-+		varValue        string
-+	}{
-+		{"no path", address, "", ""},
-+		{"base url", "{{BaseURL}}", "", ""},
-+		{"input", "{{Input}}", "", ""},
-+		{"base url template variable", "{{target}}", "target", "{{BaseURL}}"},
-+		{"input template variable", "{{target}}", "target", "{{Input}}"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			options := testutils.DefaultOptions.Copy()
-+			options.SetExecutionID(t.Name())
-+			testutils.Init(options)
-+			t.Cleanup(func() { testutils.Cleanup(options) })
-+
-+			request := &Request{ID: "escaped-path-ws", Address: tc.templateAddress, Inputs: []*Input{{Data: "ping", Name: "first"}}}
-+			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "escaped-path-ws"})
-+			if tc.varName != "" {
-+				requestVars := variables.Variable{InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(1)}
-+				requestVars.Set(tc.varName, tc.varValue)
-+				executerOpts.Variables = requestVars
-+			}
-+			require.NoError(t, request.Compile(executerOpts))
-+
-+			require.NoError(t, request.ExecuteWithResults(contextargs.NewWithInput(context.Background(), input), nil, nil, func(*output.InternalWrappedEvent) {}))
-+			require.Equal(t, "/a%2Fb", <-paths)
-+		})
-+	}
-+}
-+
-+func TestResolveDialAddressEscapedInputPath(t *testing.T) {
++// TestWriteTemplatesIndexRoundTripsPaths pins the index writer to the format
++// its reader uses: GetNucleiTemplatesIndex parses .templates-index with
++// encoding/csv. Concatenating id and path by hand writes a record a csv reader
++// cannot read back whenever the path holds a comma or a quote, which are both
++// legal in a directory name.
++func TestWriteTemplatesIndexRoundTripsPaths(t *testing.T) {
 +	tests := []struct {
-+		name             string
-+		rendered         string
-+		inputEscapedPath string
-+		expected         string
++		name          string
++		dirName       string
++		skipOnWindows bool
 +	}{
-+		{"rendered escaped path preserved", "ws://host/a%2Fb", "/a%2Fb", "ws://host/a%2Fb"},
-+		{"explicit decoded path preserved", "ws://host/a/b", "/a%2Fb", "ws://host/a/b"},
-+		{"rendered BaseURL path keeps query", "ws://host/a%2Fb?x=1", "/a%2Fb", "ws://host/a%2Fb?x=1"},
-+		{"different template path preserved", "ws://host/ws", "/a%2Fb", "ws://host/ws"},
-+		{"no template path keeps input escape", "ws://host", "/a%2Fb", "ws://host/a%2Fb"},
-+		{"rendered escaped slash and space preserved", "ws://host/a%2Fb%20c", "/a%2Fb%20c", "ws://host/a%2Fb%20c"},
++		{name: "comma in templates root", dirName: "templates, backup"},
++		// A double quote is not a legal character in a Windows file name, so the
++		// case cannot be constructed there at all. The comma above is legal on
++		// every platform and carries the same escaping requirement.
++		{name: "quote in templates root", dirName: `templates "backup"`, skipOnWindows: true},
 +	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			result, err := resolveDialAddress(tt.rendered, tt.inputEscapedPath)
-+			require.NoError(t, err)
-+			require.Equal(t, tt.expected, result)
++
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			if test.skipOnWindows && osutils.IsWindows() {
++				t.Skip("a double quote is not a legal character in a Windows file name")
++			}
++
++			root := filepath.Join(t.TempDir(), test.dirName)
++			if err := os.MkdirAll(filepath.Join(root, "http"), 0o755); err != nil {
++				t.Fatalf("create templates root: %v", err)
++			}
++
++			index := map[string]string{
++				"indexed-template": filepath.Join(root, "http", "indexed.yaml"),
++				"other-template":   filepath.Join(root, "http", "other.yaml"),
++			}
++			// The reader keeps only the entries whose file exists, so the
++			// templates the index names have to be there.
++			for id, path := range index {
++				if err := os.WriteFile(path, []byte("id: "+id+"\n"), 0o600); err != nil {
++					t.Fatalf("write template %s: %v", path, err)
++				}
++			}
++
++			cfg := &Config{}
++			cfg.SetTemplatesDir(root)
++			if err := cfg.WriteTemplatesIndex(index); err != nil {
++				t.Fatalf("write templates index: %v", err)
++			}
++
++			// Read it back through the reader the writer is paired with, so a
++			// change to either side's settings shows up here instead of in the
++			// index a scan builds from.
++			got, err := readTemplatesIndexFile(cfg.GetTemplateIndexFilePath())
++			if err != nil {
++				t.Fatalf("read templates index: %v", err)
++			}
++			require.Equal(t, index, got)
 +		})
 +	}
 +}
 +
-+func renderAndResolveAddress(t *testing.T, input, address string, requestVars map[string]interface{}, overrides ...map[string]interface{}) string {
-+	t.Helper()
-+	parsed, err := urlutil.ParseAbsoluteURL(input, false)
++// TestGetNucleiTemplatesIndexRebuildsMalformedIndex covers the read side of the
++// same file. A record that carries a third field is not the shape this package
++// writes, and a file whose records are uniformly malformed still parses, so
++// every entry would be dropped in silence: field two is a truncated path that
++// does not exist. The index is derived data, so it is rebuilt from the
++// templates on disk instead.
++func TestGetNucleiTemplatesIndexRebuildsMalformedIndex(t *testing.T) {
++	tmpDir := t.TempDir()
++	cfgDir := t.TempDir()
++
++	oldConfigDir := DefaultConfig.GetConfigDir()
++	oldTemplatesDir := DefaultConfig.TemplatesDirectory
++	DefaultConfig.SetConfigDir(cfgDir)
++	DefaultConfig.SetTemplatesDir(tmpDir)
++	t.Cleanup(func() {
++		DefaultConfig.SetConfigDir(oldConfigDir)
++		DefaultConfig.SetTemplatesDir(oldTemplatesDir)
++	})
++
++	templatePath := filepath.Join(tmpDir, "http", "indexed.yaml")
++	require.NoError(t, os.MkdirAll(filepath.Dir(templatePath), 0o755))
++	require.NoError(t, os.WriteFile(templatePath, []byte(`id: indexed-template
++info:
++  name: Indexed Template
++  author: test
++  severity: info`), 0644))
++
++	// What WriteTemplatesIndex produced for a root named "templates, backup".
++	malformed := "indexed-template," + filepath.Join(tmpDir, "templates") + ", backup/http/indexed.yaml\n"
++	require.NoError(t, os.WriteFile(DefaultConfig.GetTemplateIndexFilePath(), []byte(malformed), 0o600))
++
++	index, err := GetNucleiTemplatesIndex()
 +	require.NoError(t, err)
-+	parsed.Fragment = ""
-+	parsed.RawFragment = ""
-+	defaultVars := escapedInputVariables(protocolutils.GenerateVariables(parsed, false, nil), parsed)
-+	executerOpts := testutils.NewMockExecuterOptions(testutils.DefaultOptions.Copy(), &testutils.TemplateInfo{ID: "escaped-address"})
-+	scope := executerOpts.NewVariablesScope(defaultVars)
-+	for _, override := range overrides {
-+		scope.AddData(override)
++	require.Equal(t, map[string]string{"indexed-template": templatePath}, index)
++
++	rebuilt, err := readTemplatesIndexFile(DefaultConfig.GetTemplateIndexFilePath())
++	require.NoError(t, err)
++	require.Equal(t, index, rebuilt)
++}
++
++func TestGetNucleiTemplatesIndexRebuildsEmptyIndex(t *testing.T) {
++	tmpDir := t.TempDir()
++	cfgDir := t.TempDir()
++
++	oldConfigDir := DefaultConfig.GetConfigDir()
++	oldTemplatesDir := DefaultConfig.TemplatesDirectory
++	DefaultConfig.SetConfigDir(cfgDir)
++	DefaultConfig.SetTemplatesDir(tmpDir)
++	t.Cleanup(func() {
++		DefaultConfig.SetConfigDir(oldConfigDir)
++		DefaultConfig.SetTemplatesDir(oldTemplatesDir)
++	})
++
++	templatePath := filepath.Join(tmpDir, "http", "indexed.yaml")
++	require.NoError(t, os.MkdirAll(filepath.Dir(templatePath), 0o755))
++	require.NoError(t, os.WriteFile(templatePath, []byte("id: indexed-template\n"), 0o644))
++	require.NoError(t, os.WriteFile(DefaultConfig.GetTemplateIndexFilePath(), nil, 0o600))
++
++	index
+```
+
+**File**: `pkg/installer/template.go` (modified, +103/-10)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"context"
+ 	"crypto/md5"
+ 	"crypto/rand"
++	"encoding/csv"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -871,18 +872,78 @@ func (t *TemplateManager) getChecksumFromDir(dir string) (map[string]string, err
+ 		if err == nil {
+ 			allChecksums := make(map[string]string)
+ 			checksumStr := string(checksums)
++			trimmed := strings.TrimSpace(checksumStr)
++			if trimmed == "" {
++				return t.calculateChecksumMap(dir)
++			}
++			// A quote means the writer wrote CSV, and a file cut inside a quoted
++			// path can still end with a ';', so this is decided before the
++			// trailing semicolon says anything. Anything a quoted file cannot
++			// parse is recomputed rather than read as legacy content.
++			if strings.Contains(checksumStr, "\"") {
++				reader := csv.NewReader(strings.NewReader(checksumStr))
++				reader.FieldsPerRecord = 2
++				records, err := reader.ReadAll()
++				if err != nil {
++					return t.calculateChecksumMap(dir)
++				}
++				for _, record := range records {
++					if !isLowerHex(record[1], 32) {
++						return t.calculateChecksumMap(dir)
++					}
++					allChecksums[record[0]] = record[1]
++				}
++				return allChecksums, nil
++			}
++			// Unquoted content may still be CSV, written for a path that holds
++			// only a ';', so it is tried as CSV unless the final ';' marks it as
++			// a legacy file. A file that lost its final ';' may have had its last
++			// record cut short, so only complete records are kept; content with no
++			// separator at all is a single cut record.
++			truncated := !strings.HasSuffix(trimmed, ";")
++			if truncated {
++				reader := csv.NewReader(strings.NewReader(checksumStr))
++				reader.FieldsPerRecord = 2
++				records, err := reader.ReadAll()
++				if err == nil {
++					for _, record := range records {
++						if !isLowerHex(record[1], 32) {
++							return t.calculateChecksumMap(dir)
++						}
++						allChecksums[record[0]] = record[1]
++					}
++					return allChecksums, nil
++				}
++				if !strings.Contains(checksumStr, ";") {
++					return t.calculateChecksumMap(dir)
++				}
++			}
+ 			for v := range strings.SplitSeq(checksumStr, ";") {
+ 				v = strings.TrimSpace(v)
+-				// Strict two-field parse: paths may contain commas (Cut would parse wrong).
+-				tmparr := strings.Split(v, ",")
+-				if len(tmparr) != 2 {
++				// Paths may contain commas, so the last comma separates the
++				// path from the md5.
++				if v == "" {
+ 					continue
+ 				}
++				idx := strings.LastIndex(v, ",")
++				// A record with no comma, or with a hash that runs into a
++				// newline, is a CSV file cut inside a path rather than legacy
++				// content, so the whole file is recomputed.
++				if idx < 0 || strings.ContainsAny(v[idx+1:], "\r\n") {
++					return t.calculateChecksumMap(dir)
++				}
++				// A record whose hash is cut short is a truncated write, not
++				// legacy content, and the rest of the file cannot be trusted.
++				if truncated && !isLowerHex(v[idx+1:], 32) {
++					return t.calculateChecksumMap(dir)
++				}
+ 
+-				allChecksums[tmparr[0]] = tmparr[1]
++				allChecksums[v[:idx]] = v[idx+1:]
+ 			}
+ 
+-			return allChecksums, nil
++			if len(allChecksums) > 0 {
++				return allChecksums, nil
++			}
+ 		}
+ 	}
+ 
+@@ -903,11 +964,34 @@ func (t *TemplateManager) writeChecksumFileInDir(dir string) error {
+ func writeChecksumMap(cfg *config.Config, checksumMap map[string]string) error {
+ 	var buff bytes.Buffer
+ 
+-	for k, v := range checksumMap {
+-		buff.WriteString(k)
+-		buff.WriteString(",")
+-		buff.WriteString(v)
+-		buff.WriteString(";")
++	// The legacy format holds a comma in a path, because the last comma is the
++	// one before the hash, and it holds a CRLF, which a quoted CSV field would
++	// turn into a single newline. Only a semicolon or a quote needs CSV.
++	useCSV := false
++	for k := range checksumMap {
++		if strings.ContainsAny(k, ";\"") {
++			useCSV = true
++			break
++		}
 +	}
-+	vars := variables.Variable{InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(len(requestVars))}
-+	for key, value := range requestVars {
-+		vars.Set(key, value)
-+	}
-+	evaluated := vars.Eva
++	if useCSV {
++		writer := csv.NewWriter(&buff)
++		for k, v := range checksumMap {
++			if err := writer.Write([]string{k, v}); err != nil {
++				return err
++			}
++		}
++		writer.Flush()
++		if err := writer.Error(); err != nil {
++			return err
++		}
++	} else {
++		for k, v := range checksumMap {
++			buff.WriteString(k)
++			buff.WriteString(",")
++			buff.WriteString(v)
++			buff.WriteString(";")
++		}
+ 	}
+ 
+ 	return os.WriteFile(cfg.GetChecksumFilePath(), buff.Bytes(), checkSumFilePerm)
+@@ -965,6 +1049,15 @@ func (t *TemplateManager) calculateChecksumMap(dir string) (map[string]string, e
+ 
+ 		// current implementations calculates checksums of all files (including .yaml,.txt,.md,.json etc)
+ 		if !d.IsDir() {
++			// Reading a named pipe or a device blocks until the other end is
++			// opened, and this walk runs while an update is in progress.
++			info, statErr := os.Stat(path)
++			if statErr != nil {
++				return statErr
++			}
++			if !info.Mode().IsRegular() {
++				return nil
++			}
+ 			checksum, err := getChecksum(path)
+ 			if err != nil {
+ 				return err
 ```
 
 ---
 
-### Incident Patch 3: `053f8f4f` (2026-12-18)
-**Commit Message**: fix(dns): default the trace recursion depth instead of querying nothing (#8815)
+### Incident Patch 3: `68efb431` (2026-12-18)
+**Commit Message**: fix(flow): take one value from a multi-value extract, not all of them (#8828)
 
-**File**: `pkg/protocols/dns/dns.go` (modified, +5/-0)
+**File**: `pkg/protocols/dns/request.go` (modified, +7/-0)
 ```diff
-@@ -147,6 +147,11 @@ func (request *Request) Compile(options *protocols.ExecutorOptions) error {
- 		recursion := true
- 		request.Recursion = &recursion
+@@ -48,13 +48,20 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, metadata,
+ 	optionVars := generators.BuildPayloadFromOptions(request.options.Options)
+ 	scope := request.options.NewVariablesScope(vars, metadata, optionVars)
+ 	request.options.AddTemplateCtxToVariablesScope(input.MetaInput, scope)
++	if request.options.Flow != "" {
++		scope.AddData(metadata)
++		request.options.AddTemplateVariablesToVariablesScope(input.MetaInput, scope)
++	}
+ 	scope.AddData(request.options.Constants)
+ 	variablesMap := request.options.Variables.EvaluateScope(scope).Values
+ 	if request.options.HasTemplateCtx(input.MetaInput) {
+ 		vars = generators.MergeMaps(vars, metadata, optionVars, request.options.GetTemplateCtx(input.MetaInput).GetAll())
+ 	} else {
+ 		vars = generators.MergeMaps(vars, metadata, optionVars)
  	}
-+	if request.Trace && request.TraceMaxRecursion <= 0 {
-+		// a trace without a depth queries nothing at all, so default it the way
-+		// retries and recursion are defaulted here
-+		request.TraceMaxRecursion = 100
++	if request.options.Flow != "" {
++		vars = generators.MergeMaps(vars, metadata)
 +	}
- 	// Create a dns client for the class
- 	client, err := request.getDnsClient(options, nil)
- 	if err != nil {
+ 	vars = generators.MergeMaps(vars, variablesMap, request.options.Constants)
+ 
+ 	// if request threads matches global payload concurrency we follow it
 ```
 
-**File**: `pkg/protocols/dns/trace.go` (modified, +55/-8)
+**File**: `pkg/protocols/dns/request_flow_multi_value_test.go` (added, +123/-0)
 ```diff
-@@ -17,6 +17,10 @@ import (
- // traceNameServerPort is the port of the name servers that a trace queries.
- var traceNameServerPort = "53"
- 
-+// maxTraceNameServerLookups bounds the glueless name server names a trace
-+// resolves through the scan resolvers.
-+const maxTraceNameServerLookups = 32
-+
- // isReferral reports whether a response delegates the name to another zone. A
- // referral answers nothing and carries no SOA. A response that answers the
- // question ends the trace even when it also lists its zone's name servers, and a
-@@ -68,6 +72,27 @@ func referralGlue(msg *dns.Msg) map[string][]string {
- 	return glue
- }
- 
-+// traceCallWithContext runs a call that takes no context and returns early
-+// when the context is done. The call's own timeout bounds the goroutine.
-+func traceCallWithContext[T any](ctx context.Context, call func() (T, error)) (T, error) {
-+	type result struct {
-+		value T
-+		err   error
-+	}
-+	done := make(chan result, 1)
-+	go func() {
-+		value, err := call()
-+		done <- result{value: value, err: err}
-+	}()
-+	select {
-+	case <-ctx.Done():
-+		var zero T
-+		return zero, ctx.Err()
-+	case res := <-done:
-+		return res.value, res.err
-+	}
-+}
-+
- // trace follows the delegation of host from the root servers in the same way
- // as retryabledns.Client.Trace, but it skips name server addresses that the
- // network policy denies. The name servers come from the responses, so the owner
-@@ -78,11 +103,17 @@ func trace(ctx context.Context, executionID string, client *dnsclientpool.Client
- 	servers := retryabledns.RootDNSServersIPv4
- 	seenNS := make(map[string]struct{})
- 	seenCName := make(map[string]int)
--	for i := 1; i < maxRecursion; i++ {
-+	resolvedNS := make(map[string][]string)
-+	nsLookups := 0
-+	// every round is one query to the root servers, so a depth of N runs N
-+	// rounds; the depth the request sets is the number of queries
-+	for range maxRecursion {
- 		if err := ctx.Err(); err != nil {
- 			return nil, err
- 		}
--		responses, err := client.QueryParallel(host, requestType, servers)
-+		responses, err := traceCallWithContext(ctx, func() ([]*retryabledns.DNSData, error) {
-+			return client.QueryParallel(host, requestType, servers)
-+		})
- 		if err != nil {
- 			return nil, err
- 		}
-@@ -121,14 +152,30 @@ func trace(ctx context.Context, executionID string, client *dnsclientpool.Client
- 			if ctx.Err() != nil {
- 				return nil, ctx.Err()
- 			}
--			addresses := glue[dns.CanonicalName(ns)]
-+			key := dns.CanonicalName(ns)
-+			addresses := glue[key]
- 			if len(addresses) == 0 {
--				// resolve through the scan resolvers (-r), not the system resolver
--				nsData, err := client.A(ns)
--				if err != nil || nsData == nil {
--					continue
-+				if cached, ok := resolvedNS[key]; ok {
-+					addresses = cached
-+				} else {
-+					if nsLookups >= maxTraceNameServerLookups {
-+						continue
-+					}
-+					nsLookups++
-+					// resolve through the scan resolvers (-r), not the system resolver
-+					nsData, err := client.QueryMultipleContext(ctx, ns, []uint16{dns.TypeA})
-+					if err != nil {
-+						if ctx.Err() != nil {
-+							return nil, ctx.Err()
-+						}
-+						resolvedNS[key] = nil
-+						continue
-+					}
-+					if nsData != nil {
-+						addresses = nsData.A
-+					}
-+					resolvedNS[key] = addresses
- 				}
--				addresses = nsData.A
- 			}
- 			for _, ip := range addresses {
- 				if !protocolstate.IsHostAllowed(executionID, ip) {
-```
-
-**File**: `pkg/protocols/dns/trace_default_depth_test.go` (added, +81/-0)
-```diff
-@@ -0,0 +1,81 @@
+@@ -0,0 +1,123 @@
 +package dns
 +
 +import (
 +	"context"
 +	"testing"
 +
-+	"github.com/miekg/dns"
 +	"github.com/stretchr/testify/require"
 +
 +	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/output"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/retryabledns"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/variables"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
 +)
 +
-+// A template that turns on trace without setting trace-max-recursion still
-+// traces: the request defaults the depth the same way it defaults retries and
-+// recursion, instead of running a trace that queries nothing.
-+func TestDNSTraceDefaultsRecursionDepth(t *testing.T) {
-+	root := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
-+		m := new(dns.Msg)
-+		m.SetReply(q)
-+		rr, _ := dns.NewRR(q.Question[0].Name + ` 0 IN TXT "public"`)
-+		m.Answer = append(m.Answer, rr)
-+		_ = w.WriteMsg(m)
-+	})
-+	previousRoots := retryabledns.RootDNSServersIPv4
-+	retryabledns.RootDNSServersIPv4 = []string{root}
-+	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
-+
-+	options := testutils.DefaultOptions.Copy()
-+	options.SetExecutionID(t.Name())
-+	options.InternalResolversList = []string{root}
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) })
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   "dns-trace-default-depth",
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
-+	})
-+
-+	request := &Request{
-+		RequestType: DNSRequestTypeHolder{DNSRequestType: TXT},
-+		Class:       "INET",
-+		Name:        "{{FQDN}}",
-+		Retries:     1,
-+		Trace:       true,
-+	}
-+	require.NoError(t, request.Compile(executerOpts))
-+	require.Equal(t, 100, request.TraceMaxRecursion, "trace-max-recursion default is not 100")
-+
-+	var event output.InternalEvent
-+	input := contextargs.NewWithInput(context.Background(), "trace.nuclei-test")
-+	require.NoError(t, request.ExecuteWithResults(input, nil, nil, func(e *output.InternalWrappedEvent) {
-+		event = e.InternalEvent
-+	}))
-+	require.NotEmpty(t, event["trace"], "the trace ran no queries")
++type storeDebugWriter struct {
++	*testutils.MockOutputWriter
++	last string
 +}
 +
-+func TestDNSTraceDefaultsNegativeRecursionDepth(t *testing.T) {
++func (w *storeDebugWriter) WriteStoreDebugData(host, templateID, eventType string, data string) {
++	w.last = data
++}
++
++// A flow request queries the first value of a multi-value extract instead of
++// the whole list kept in the template context.
++//
++//nolint:paralleltest // fixtures keep zero-value defaults; the test options are global
++func TestFlowDNSRequestRendersFirstValueOfMultiValueExtract(t *testing.T) {
 +	options := testutils.DefaultOptions.Copy()
 +	options.SetExecutionID(t.Name())
++	options.StoreResponse = true
++	options.PerHostRateLimit = true
 +	testutils.Init(options)
 +	t.Cleanup(func() { testutils.Cleanup(options) })
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   "dns-trace-negative-depth",
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
-+	})
 +
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "dns-flow-multi-value"})
++	executerOpts.Flow = "dns();"
++	store := &storeDebugWriter{MockOutputWriter: testutils.NewMockOutputWriter(options.OmitTemplate)}
++	executerOpts.Output = store
++
++	recursion := false
 +	request := &Request{
-+		RequestType:       DNSRequestTypeHolder{DNSRequestType: TXT},
-+		Class:             "INET",
-+		Name:              "{{FQDN}}",
-+		Retries:           1,
-+		Trace:             true,
-+		TraceMaxRecursion: -1,
++		ID:          "dns-flow-multi-value",
++		RequestType: DNSRequestTypeHolder{DNSRequestType: A},
++		Class:       "INET",
++		Retries:     1,
++		Recursion:   &recursion,
++		Name:        "{{token}}",
 +	}
 +	require.NoError(t, request.Compile(executerOpts))
-+	require.Equal(t, 100, request.TraceMaxRecursion, "negative trace-max-recursion is not treated as unset")
++
++	target := contextargs.NewWithInput(context.Background(), "example.com")
++	executerOpts.GetTemplateCtx(target.MetaInput).Set("token", []string{"alpha", "beta"})
++
++	// Stopping the dialers after compile keeps the request from sending a
++	// packet. The rate limiter rejects it after the request is rendered.
++	protocolstate.Close(options.ExecutionId)
++	err := request.ExecuteWithResults(target, output.InternalEvent{"token": "alpha"}, nil, func(*output.InternalWrappedEvent) {})
++	require.ErrorContains(t, err, "could not take rate limit")
++	require.Contains(t, store.last, ";alpha.")
++	require.NotContains(t, store.last, "beta")
++}
++
++func TestFlowDNSRequestEvaluatesTemplateVariables(t *testing.T) {
++	tests := []struct {
++		name      string
++		value     string
++		extracted string
++		wantName  string
++	}{
++		{name: "request value", value: "{{FQDN}}", wantName: "example.com"},
++		{name: "extracted value", value: "{{extracted}}", extracted: "alpha", wantName: "alpha"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			options := testutils.DefaultOptions.Copy()
++			options.SetExecutionID(t.Name())
++			options.StoreResponse = true
++			options.PerHostRateLimit = true
++			testutils.Init(options)
++			t.Cleanup(func() { testutils.Cleanup(options) })
++
++			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "dns-flow-template-vars"})
++			executerOpts.Flow = "dns();"
++			templateVars := variables.Variable{
++				LazyEval:                  true,
++				InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(1),
++			}
++			templateVars.Set("addr", tt.value)
++			executerOpts.Variables = templateVars
++			store := &storeDebugWriter{MockOutputWriter: testutils.NewMockOutputWriter(options.OmitTemplate)}
++			executerOpts.Output = store
++
++			recursion := false
++			request := &Request{
++				ID:          "dns-flow-template-vars",
++				RequestType: DNSRequestTypeHolder{DNSRequestType: A},
++				Class:       "INET",
++				Retries:     1,
++				Recursion:   &recursion,
++				Name:        "{{addr}}",
++			}
++			require.NoError(t, request.Compile(executerOpts))
++
++			target := contextargs.NewWithInput(context.Background(), "example.com")
++			ctx := executerOpts.GetTemplateCtx(target.MetaInput)
++			if tt.extracted != "" {
++				ctx.Set("extracted", tt.extracted)
++			}
++			stale := map[string]interface{}{"addr": tt.value}
++			ctx.Merge(stale)
++			ctx.MergeTemplateVariables(stale)
++			metadata := output.InternalEvent(ctx.GetAll())
++
++			protocolstate.Close(options.ExecutionId)
++			err := request.ExecuteWithResults(target, metadata, nil, func(*output.InternalWrappedEvent) {})
++			require.ErrorContains(t, err, "could not take rate limit")
++			require.Contains(t, store.last, ";"+tt.wantName+".")
++		})
++	}
 +}
 ```
 
-**File**: `pkg/protocols/dns/trace_test.go` (modified, +280/-0)
+**File**: `pkg/protocols/http/http.go` (modified, +6/-0)
 ```diff
-@@ -3,10 +3,12 @@ package dns
- import (
- 	"context"
- 	"errors"
-+	"fmt"
- 	"net"
- 	"strings"
- 	"sync/atomic"
- 	"testing"
-+	"time"
+@@ -356,6 +356,12 @@ func (request *Request) GetID() string {
+ 	return request.ID
+ }
  
- 	"github.com/miekg/dns"
++// IteratesAllValues reports whether the request sends one request per value of
++// a value an extractor produced more than once.
++func (request *Request) IteratesAllValues() bool {
++	return request.IterateAll
++}
++
+ func (request *Request) isRaw() bool {
+ 	return len(request.Raw) > 0
+ }
+```
+
+**File**: `pkg/protocols/javascript/js.go` (modified, +42/-1)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"maps"
+ 	"net"
++	"reflect"
+ 	"strings"
+ 	"sync"
+ 	"sync/atomic"
+@@ -272,6 +273,17 @@ func (request *Request) Compile(options *protocols.ExecutorOptions) error {
+ 	return nil
+ }
+ 
++func isFirstValueOfList(existing, reduced interface{}) bool {
++	switch values := existing.(type) {
++	case []string:
++		return len(values) > 0 && reflect.DeepEqual(values[0], reduced)
++	case []interface{}:
++		return len(values) > 0 && reflect.DeepEqual(values[0], reduced)
++	default:
++		return false
++	}
++}
++
+ // Options returns executer options for http request
+ func (r *Request) Options() *protocols.ExecutorOptions {
+ 	return r.options
+@@ -353,6 +365,21 @@ func (request *Request) executeWithResults(port string, target *contextargs.Cont
+ 	hostnameVariables := protocolutils.GenerateDNSVariables(hostname)
+ 	scope := request.options.NewVariablesScope(payloadValues, hostnameVariables, request.options.Constants)
+ 	request.options.AddTemplateCtxToVariablesScope(input.MetaInput, scope)
++	if request.options.Flow != "" {
++		// A flow request receives one value per key, so a template variable that
++		// aliases a multi-value extract resolves to its first value here rather
++		// than to the whole list. The list stays in the template context, which
++		// is what the flow script reads.
++		firstValues := make(map[string]interface{}, len(dynamicValues))
++		for key, value := range dynamicValues {
++			if existing, ok := templateCtx.Get(key); ok && isFirstValueOfList(existing, value) {
++				firstValues[key] = value
++			}
++		}
++		if len(firstValues) > 0 {
++			scope.AddData(firstValues)
++		}
++	}
+ 
+ 	var interactshURLs []string
+ 
+@@ -375,7 +402,21 @@ func (request *Request) executeWithResults(port string, target *contextargs.Cont
+ 	payloadValues = generators.MergeMaps(variablesMap, payloadValues, request.options.Constants, hostnameVariables)
+ 
+ 	// export all variables to template context
+-	templateCtx.Merge(payloadValues)
++	valuesForTemplateCtx := payloadValues
++	if request.options.Flow != "" {
++		// A flow request receives flattened scalars in dynamicValues while the
++		// template context keeps a multi-value extract as a list for the flow
++		// script. Keep that list in the shared context while the scalar is
++		// still rendered into the request args.
++		valuesForTemplateCtx = generators.CopyMap(payloadValues)
++		for key, value := range dynamicValues {
++			existing, ok := templateCtx.Get(key)
++			if ok && isFirstValueOfList(existing, value) {
++				valuesForTemplateCtx[key] = existing
++			}
++		}
++	}
++	templateCtx.Merge(valuesForTemplateCtx)
+ 	templateCtx.MergeTemplateVariables(templateVariables)
+ 
+ 	if vardump.EnableVarDump {
+```
+
+**File**: `pkg/protocols/javascript/js_test.go` (modified, +97/-0)
+```diff
+@@ -18,8 +18,10 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/helpers/writer" //nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/variables"
+ 	javascript "github.com/projectdiscovery/nuclei/v3/pkg/protocols/javascript"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
+ 	"github.com/projectdiscovery/ratelimit"
  	"github.com/stretchr/testify/require"
-@@ -197,3 +199,281 @@ func TestDNSTraceStopsWhenContextIsDone(t *testing.T) {
- 	require.ErrorIs(t, err, context.Canceled)
- 	require.Zero(t, hits.Load(), "a canceled trace still queried name servers")
+ )
+@@ -338,3 +340,98 @@ func TestMatchedCountsEachPayloadResultOnce(t *testing.T) {
+ 		})
+ 	}
  }
 +
-+func TestReferralNameServersIncludesAuthorityNS(t *testing.T) {
-+	m := new(dns.Msg)
-+	m.SetQuestion("trace.nuclei-test.", dns.TypeTXT)
-+	rr, err := dns.NewRR("trace.nuclei-test. 0 IN NS ns.nuclei-test.")
-+	require.NoError(t, err)
-+	m.Ns = append(m.Ns, rr)
++// A flow request receives the first match of a multi-value extract for its
++// args, while the template context keeps the whole list for the flow script to
++// read later. The JavaScript request must not overwrite that list with the
++// reduced value it was handed.
++//
++//nolint:paralleltest // fixtures keep zero-value defaults; the test options are global
++func TestFlowJavaScriptKeepsMultiValueExtractInTemplateContext(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
 +
-+	// dev reads the delegation from the authority section, so the name server
-+	// of a referral is found there and the trailing dot is trimmed.
-+	require.Equal(t, []string{"ns.nuclei-test"}, referralNameServers(m))
-+}
-+
-+func TestDNSTraceDepthOneQueriesOnce(t *testing.T) {
-+	var hits atomic.Int32
-+	server := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
-+		hits.Add(1)
-+		m := new(dns.Msg)
-+		m.SetReply(q)
-+		rr, _ := dns.NewRR(q.Question[0].Name + ` 0 IN TXT "answer"`)
-+		m.Answer = append(m.Answer, rr)
-+		_ = w.WriteMsg(m)
++	executorOptions := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++		ID: "javascript-flow-multi-value",
 +	})
-+	previousRoots := retryabledns.RootDNSServersIPv4
-+	retryabledns.RootDNSServersIPv4 = []string{server}
-+	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
-+	client, err := retryabledns.New([]string{server}, 1)
-+	require.NoError(t, err)
++	executorOptions.JsCompiler = templates.GetJsCompiler()
++	executorOptions.Verified = true
++	executorOptions.Flow = "javascript();"
 +
-+	traceData, err := trace(context.Background(), t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 1)
-+	require.NoError(t, err)
-+	require.Equal(t, int32(1), hits.Load(), "a depth of 1 did not send a query")
-+	require.Len(t, traceData.DNSData, 1)
-+}
-+
-+func TestDNSTraceFollowsAuthorityReferral(t *testing.T) {
-+	var internalHits atomic.Int32
-+	internal := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
-+		internalHits.Add(1)
-+		m := new(dns.Msg)
-+		m.SetReply(q)
-+		rr, _ := dns.NewRR(q.Question[0].Name + ` 0 IN TXT "internal"`)
-+		m.Answer = append(m.Answer, rr)
-+		_ = w.WriteMsg(m)
-+	})
-+	_, port, err := net.SplitHostPort(internal)
-+	require.NoError(t, err)
-+	previousPort := traceNameServerPort
-+	traceNameServerPort = port
-+	t.Cleanup(func() { traceNameServerPort = previousPort })
-+
-+	public := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
-+		m := new(dns.Msg)
-+		m.SetReply(q)
-+		question := q.Question[0]
-+		switch {
-+		case question.Name == "ns.nuclei-test." && question.Qtype == dns.TypeA:
-+			rr, _ := dns.NewRR("ns.nuclei-test. 0 IN A 127.0.0.1")
-+			m.Answer = append(m.Answer, rr)
-+		case question.Name == "trace.nuclei-test.":
-+			rr, _ := dns.NewRR("trace.nuclei-test. 0 IN NS ns.nuclei-test.")
-+			m.Ns = append(m.Ns, rr)
++	request := &javascript.Request{
++		ID:   "javascript-flow-multi-value",
++		Args: map[string]interface{}{"arg": "{{token}}"},
++		Code: `function run() {
++			const token = template["token"];
++			const list = Array.isArray(token) ? token.join(",") : String(token);
++			return { success: true, response: list + "|" + template["arg"] };
 +		}
-+		_ = w.WriteMsg(m)
-+	})
-+	previousRoots := retryabledns.RootDNSServersIPv4
-+	retryabledns.RootDNSServersIPv4 = []string{public}
-+	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
-+	client, err := retryabledns.New([]string{public}, 1)
-+	require.NoError(t, err)
-+
-+	traceData, err := trace(context.Background(), t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 2)
-+	require.NoError(t, err)
-+	require.NotZero(t, internalHits.Load(), "trace did not follow the authority referral")
-+	require.Len(t, traceData.DNSData, 2)
-+}
-+
-+// Every server of a zone answers with the same delegation, so the referral
-+// arrives once per response. Each name server name must be looked up once, not
-+// once per response: N servers repeating one referral used to cost N lookups.
-+func TestDNSTraceResolvesARepeatedReferralOnce(t *testing.T) {
-+	var nsLookups atomic.Int32
-+	server := func(w dns.ResponseWriter, q *dns.Msg) {
-+		m := new(dns.Msg)
-+		m.SetReply(q)
-+		question := q.Question[0]
-+		switch {
-+		case question.Name == "ns.nuclei-test." && question.Qtype == dns.TypeA:
-+			nsLookups.Add(1)
-+			rr, _ := dns.NewRR("ns.nuclei-test. 0 IN A 127.0.0.1")
-+			m.Answer = append(m.Answer, rr)
-+		case question.Name == "trace.nuclei-test.":
-+			rr, _ := dns.NewRR("trace.nuclei-test. 0 IN NS ns.nuclei-test.")
-+			m.Ns = append(m.Ns, rr)
-+		}
-+		_ = w.WriteMsg(m)
++		run();`,
 +	}
-+	first := serveTraceDNS(t, "127.0.0.1:0", server)
-+	second := serveTraceDNS(t, "127.0.0.1:0", server)
++	require.NoError(t, request.Compile(executorOptions))
 +
-+	previousRoots := retryabledns.RootDNSServersIPv4
-+	retryabledns.RootDNSServersIPv4 = []string{first, second}
-+	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
++	target := contextargs.NewWithInput(context.Background(), "https://example.com:443")
++	executorOptions.GetTemplateCtx(target.MetaInput).Set("token", []string{"alpha", "beta"})
 +
-+	client, err := retryabledns.New([]string{first, second}, 1)
++	var response interface{}
++	err := request.ExecuteWithResults(target, map[string]interface{}{"token": "alpha"}, nil, func(event *output.InternalWrappedEvent) {
++		response = event.InternalEvent["response"]
++	})
 +	require.NoError(t, err)
-+
-+	// one round: both servers answer, each with the same delegation
-+	_, err = trace(context.Background(), t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 1)
-+	require.NoError(t, err)
-+	require.EqualValues(t, 1, nsLookups.Load(), "the repeated referral name was looked up once per round")
++	returned, ok := response.(map[string]interface{})
++	require.True(t, ok)
++	require.Equal(t, "alpha,beta|alpha", fmt.Sprint(returned["response"]),
++		"the arg renders the first value and the template context keeps the list")
++	require.Equal(t, []string{"alpha", "beta"}, executorOptions.GetTemplateCtx(target.MetaInput).GetAll()["token"])
 +}
 +
-+// A target can list many glueless name servers each round. The trace re
++// A template variable that aliases a multi-value extract is an alias like any
++// other: in a flow request it resolves to the value the flow receives, not to
++// the whole list, which stays in the template context for the flow script.
++//
++//nolint:paralleltest // fixtures keep zero-value defaults; the test options are global
++func TestFlowJavaScriptAliasOfMultiValueExtractTakesTheFirstValue(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++
++	executorOptions := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++		ID: "javascript-flow-multi-value-alias",
++	})
++	executorOptions.JsCompiler = templates.GetJsCompiler()
++	executorOptions.Verified = true
++	executorOptions.Flow = "javascript();"
++	templateVars := variables.Variable{
++		InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(1),
++	}
++	templateVars.Set("addr", "{{token}}")
++	executorOptions.Variables = templateVars
++
++	request := &javascript.Request{
++		ID:   "javascript-flow-multi-value-alias",
++		Args: map[string]interface{}{"arg": "{{addr}}"},
++		Code: `function run() {
++			return { success: true, response: String(template["arg"]) };
++		}
++		run();`,
++	}
++	require.NoError(t, request.Compile(executorOptions))
++
++	target := contextargs.NewWithInput(context.Background(), "https://example.com:443")
++	executorOptions.GetTemplateCtx(target.MetaInput).Set("token", []string{"alpha", "beta"})
++
++	var response interface{}
++	err := request.ExecuteWithResults(target, map[string]interface{}{"token": "alpha"}, nil, func(event *output.InternalWrappedEvent) {
++		response = event.InternalEvent["response"]
++	})
++	require.NoError(t, err)
++	returned, ok := response.(map[string]interface{})
++	require.True(t, ok)
++	require.Equal(t, "alpha", fmt.Sprint(returned["response"]),
++		"an alias of a multi-value extract resolves to the first value in a flow request")
++	require.Equal(t, []string{"alpha", "beta"}, executorOptions.GetTemplateCtx(target.MetaInput).GetAll()["token"],
++		"the template context keeps the list for the flow script")
++}
+```
+
+**File**: `pkg/protocols/network/flow_multi_value_test.go` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++package network
++
++import (
++	"context"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/variables"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
++)
++
++// A flow request renders the first value of a multi-value extract instead of
++// the whole list kept in the template context.
++//
++//nolint:paralleltest // fixtures keep zero-value defaults; the test options are global
++func TestFlowNetworkRequestRendersFirstValueOfMultiValueExtract(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "network-flow-multi-value"})
++	executerOpts.Flow = "network();"
++
++	request := &Request{
++		ID:      "network-flow-multi-value",
++		Address: []string{"{{token}}"},
++		Inputs:  []*Input{{Data: "ping"}},
++	}
++	require.NoError(t, request.Compile(executerOpts))
++
++	target := contextargs.NewWithInput(context.Background(), "example.com:80")
++	executerOpts.GetTemplateCtx(target.MetaInput).Set("token", []string{"alpha", "beta]:0"})
++
++	err := request.ExecuteWithResults(target, output.InternalEvent{"token": "alpha:0"}, nil, func(*output.InternalWrappedEvent) {})
++	require.ErrorContains(t, err, `address "alpha:0" names port 0`)
++	require.NotContains(t, err.Error(), "beta")
++}
++
++func TestFlowNetworkRequestEvaluatesTemplateVariables(t *testing.T) {
++	tests := []struct {
++		name        string
++		value       string
++		extracted   string
++		wantAddress string
++	}{
++		{name: "request value", value: "{{Host}}", wantAddress: "example.com:0"},
++		{name: "extracted value", value: "{{extracted}}", extracted: "alpha", wantAddress: "alpha:0"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			options := testutils.DefaultOptions.Copy()
++			options.SetExecutionID(t.Name())
++			testutils.Init(options)
++			t.Cleanup(func() { testutils.Cleanup(options) })
++
++			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "network-flow-template-vars"})
++			executerOpts.Flow = "network();"
++			templateVars := variables.Variable{
++				LazyEval:                  true,
++				InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(1),
++			}
++			templateVars.Set("addr", tt.value)
++			executerOpts.Variables = templateVars
++
++			request := &Request{
++				ID:      "network-flow-template-vars",
++				Address: []string{"{{addr}}:0"},
++				Inputs:  []*Input{{Data: "ping"}},
++			}
++			require.NoError(t, request.Compile(executerOpts))
++
++			target := contextargs.NewWithInput(context.Background(), "example.com:80")
++			ctx := executerOpts.GetTemplateCtx(target.MetaInput)
++			if tt.extracted != "" {
++				ctx.Set("extracted", tt.extracted)
++			}
++			stale := map[string]interface{}{"addr": tt.value}
++			ctx.Merge(stale)
++			ctx.MergeTemplateVariables(stale)
++			metadata := output.InternalEvent(ctx.GetAll())
++
++			err := request.ExecuteWithResults(target, metadata, nil, func(*output.InternalWrappedEvent) {})
++			require.ErrorContains(t, err, `address "`+tt.wantAddress+`" names port 0`)
++		})
++	}
++}
+```
+
+**File**: `pkg/protocols/network/request.go` (modified, +7/-0)
+```diff
+@@ -240,6 +240,10 @@ func (request *Request) executeOnTarget(input *contextargs.Context, visited maps
+ 	scope := request.options.NewVariablesScope(variables)
+ 
+ 	request.options.AddTemplateCtxToVariablesScope(input.MetaInput, scope)
++	if request.options.Flow != "" {
++		scope.AddData(metadata)
++		request.options.AddTemplateVariablesToVariablesScope(input.MetaInput, scope)
++	}
+ 	scope.AddData(request.options.Constants)
+ 
+ 	evaluation := request.options.Variables.EvaluateWithInteractshScope(scope, request.options.Interactsh)
+@@ -249,6 +253,9 @@ func (request *Request) executeOnTarget(input *contextargs.Context, visited maps
+ 	if request.options.HasTemplateCtx(input.MetaInput) {
+ 		variables = generators.MergeMaps(variables, request.options.GetTemplateCtx(input.MetaInput).GetAll())
+ 	}
++	if request.options.Flow != "" {
++		variables = generators.MergeMaps(variables, metadata, variablesMap)
++	}
+ 
+ 	variables = generators.MergeMaps(variablesMap, variables, request.options.Constants)
+ 
+```
+
+**File**: `pkg/protocols/protocols.go` (modified, +10/-0)
+```diff
+@@ -333,6 +333,16 @@ func (e *ExecutorOptions) AddTemplateCtxToVariablesScope(input *contextargs.Meta
+ 	scope.AddTemplate(templateCtx.GetTemplateVariables())
+ }
+ 
++// AddTemplateVariablesToVariablesScope marks template variable values in the
++// scope again after request data was added, so they are evaluated with it.
++func (e *ExecutorOptions) AddTemplateVariablesToVariablesScope(input *contextargs.MetaInput, scope *variables.Scope) {
++	if input == nil || scope == nil || !e.HasTemplateCtx(input) {
++		return
++	}
++
++	scope.AddTemplate(e.GetTemplateCtx(input).GetTemplateVariables())
++}
++
+ // AddTemplateVars adds vars to template context with given template type as prefix
+ // this method is no-op if template is not multi protocol
+ func (e *ExecutorOptions) AddTemplateVars(input *contextargs.MetaInput, reqType templateTypes.ProtocolType, reqID string, vars map[string]interface{}) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9023** (closed): fix(javascript): normalize URL and IDN hostnames for event IP lookup (@its-bash33r-here)
 - **PR #8995** (2026-12-18): test: cover empty XPath attribute-axis value with attribute filter (@bharatkumarthapa)
 - **PR #8922** (2026-12-17): fix(json): fall back to encoding/json on CPUs sonic cannot run on (@dwisiswant0)
 - **PR #8917** (2026-12-14): chore(deps): bump the modules group with 13 updates (@dependabot[bot])
 - **PR #8906** (closed): fix(fuzz): keep the equals sign of an empty parameter value (@hakarrr)
 - **PR #8880** (2026-12-17): fix(authprovider): scope multi-secret dynamic auth strategies to each secret's domains (@DevCop95)
-- **PR #8876** (2026-12-16): perf(input): replace numeric segment regexp with byte-wise digit check (@zzzZLRzzz)
 
 ---
 
@@ -2750,52 +4016,69 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tmplexec): share one block-values carrier across the executors so flow keeps the
+## X. config): drop the templates version when the templates root changes
 
 **RULE**:
-When implementing operations in `pkg/tmplexec/generic/exec.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/catalog/config/nucleiconfig.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26557756`: tmplexec): share one block-values carrier across the executors so flow keeps them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `563f2d59`: config): drop the templates version when the templates root changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/tmplexec/generic/exec.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/catalog/config/nucleiconfig.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	blockValues := utils.NewBlockValues()
-		// the callback records the block's values for the next block, and the
-		// shared block values serialize it, since a block that sends in
-		// parallel calls it from several goroutines
-		err := req.ExecuteWithResults(inputItem, dynamicValues, blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
-		}))
+	disableUpdates        bool     `json:"-"` // disable updates both version check and template updates
+	templatesDirCanonical string   `json:"-"` // resolved active templates root
+	configDir             string   `json:"-"` //  Nuclei Global Config Directory
+	stateDir              string   `json:"-"` // Restart-persistent operational state
+	cacheDir              string   `json:"-"` // Regenerable cached data
+	dataHome              string   `json:"-"` // User template data
+	dataDirs              []string `json:"-"` // Template data, in preference order
+	debugArgs             []string `json:"-"` // debug args
+	initializationErr     error    `json:"-"`
+	resolvedPath := containmentPath(templatePath)
+
+	if strings.TrimSpace(c.templatesRoot()) == "" {
+		// The provider directories only exist under a root, so there is nothing
+		// to classify a template against.
+		return false
+	// The provider directories sit under the root the catalog opens. The cached
+	// fields are written when the root is configured, so a symlink retargeted
+	// since then would leave them pointing at the old target: the root is asked
+	// again here, the same way the containment check asks it.
+	root := c.GetTemplateDir()
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"sync"
-	mapsutil "github.com/projectdiscovery/utils/maps"
-	previous := mapsutil.NewSyncLockMap[string, any]()
-		// the callback is not concurrent safe, and the scan context no longer
-		// serializes it for us, so it carries its own lock
-		var callbackMu sync.Mutex
-		err := req.ExecuteWithResults(inputItem, dynamicValues, output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
-			callbackMu.Lock()
-			defer callbackMu.Unlock()
-			if event == nil {
-				// ideally this should never happen since protocol exits on error and callback is not called
-				return
-			}
-
-			utils.FillPreviousEvent(req.GetID(), event, previous)
-
-		})
+	disableUpdates    bool     `json:"-"` // disable updates both version check and template updates
+	configDir         string   `json:"-"` //  Nuclei Global Config Directory
+	stateDir          string   `json:"-"` // Restart-persistent operational state
+	cacheDir          string   `json:"-"` // Regenerable cached data
+	dataHome          string   `json:"-"` // User template data
+	dataDirs          []string `json:"-"` // Template data, in preference order
+	debugArgs         []string `json:"-"` // debug args
+	initializationErr error    `json:"-"`
+	customDirs := []string{
+		c.CustomS3TemplatesDirectory,
+		c.CustomGitHubTemplatesDirectory,
+		c.CustomGitLabTemplatesDirectory,
+		c.CustomAzureTemplatesDirectory,
+	for _, dir := range customDirs {
+		if dir != "" && filepathutil.IsPathWithinDirectory(templatePath, dir) {
+	if c.TemplatesDirectory == "" {
+		return false
+	return !filepathutil.IsPathWithinDirectory(templatePath, c.TemplatesDirectory)
+	val, _ := filepath.Abs(c.TemplatesDirectory)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26557756` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `563f2d59` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

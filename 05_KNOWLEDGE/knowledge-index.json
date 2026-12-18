@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T19:41:49.796Z",
+  "last_updated": "2026-12-18T19:54:47.173Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37936,
+  "total_items": 37939,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "78350fd2ade3bd3c3e3bd7c37df9ee4af639aa2c5c82914ed1e7648af61bd7a4",
+      "content_hash": "9f7e2f59e6afdbaa59900f8dc46542e2f8ad5d975191a1ef91446a7382c4dcb6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T17:44:17.327Z"
+      "persisted_at": "2026-12-18T19:54:47.173Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -239646,8 +239646,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "0a50d56e",
-      "content_hash": "1c51a31f478c45efb9d3ac10f8a32a8760c5426026e754acd189830b048ecb7e",
+      "source_version": "344004b8",
+      "content_hash": "a38fa355eeb7d087d57835144b311db583ddaa01374d3dd4024efdfd64f99370",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -239885,6 +239885,11 @@
           "number": 14726,
           "title": "share one block-values carrier across the executors so flow keeps the",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14839,
+          "title": "drop the templates version when the templates root changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239892,7 +239897,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T04:14:29.375Z",
+      "verified_at": "2026-12-18T19:54:38.898Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239934,10 +239939,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "0a50d56e",
-      "content_hash": "57f92da616ad45b54db8fb2ad1ba69ab81adbf1b2fa55943b97f82914b44a372",
+      "source_version": "344004b8",
+      "content_hash": "c5defb5e70b164d7089f307bb8a8da9085322daaeb77f6af385e1d4910a6a621",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T04:14:30.378Z"
+      "persisted_at": "2026-12-18T19:54:39.971Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -239946,10 +239951,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "0a50d56e",
-      "content_hash": "fcf590dfe4733552dec2b510e7a38c717d82f8d581df0ae1f0debcb3ecbbee8c",
+      "source_version": "344004b8",
+      "content_hash": "af09c76af2b0ccbf37130e98e42f51b47cb5faed23fc1827f28bfee9f5876e5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:14:30.749Z"
+      "persisted_at": "2026-12-18T19:54:40.314Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -259517,9 +259522,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ef736b8bfa464bb12958bdb515848fe700a141c89d31b65c31588ebe59fd274",
+      "content_hash": "bf8a1346a1cbf15bc8559a39761f85666e3f3b9d9954e8aeee1969f6e97167c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T04:14:36.965Z"
+      "persisted_at": "2026-12-18T19:54:45.028Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -259529,9 +259534,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "af1bbf8482dbeb7d1c6d14a6017d03f5acae119dbd47b220bd1129612d41b560",
+      "content_hash": "5e21aaaf5dce25cc1e51e2fc7b4293574fab37a377197974eb03c3dab1507776",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T04:14:37.201Z"
+      "persisted_at": "2026-12-18T19:54:45.322Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -301424,7 +301429,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
       "source_version": "hf-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "bbd175879d749b6caae244f6c4b2b5a7317cf404c0241bddcff4a89adc46d953",
+      "content_hash": "8a04f6f7ae51de97b7d46fd2cf72d475c738e810ac319b54c343f76ead77fa3d",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md",
       "promoted_rules": [
@@ -301444,7 +301449,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T07:21:54.994Z",
+      "verified_at": "2026-12-18T19:54:25.942Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301461,9 +301466,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
       "source_version": "hf-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "14d567934a23ddb8ed234fe4148de015dc39394896b669f1c47363f04b9ac2ea",
+      "content_hash": "21b6ff44ac5fe4b55542c6719be482536196dba077ead6cf63cb44d2c3ba7c96",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T07:21:55.854Z"
+      "persisted_at": "2026-12-18T19:54:26.669Z"
     },
     "rule-9063": {
       "learning_id": "rule-9063",
@@ -301575,9 +301580,9 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "73efa04871f5fff4c93c38e23085975c66a856c9a2b67b29085f777e6ab71242",
+      "content_hash": "4b2eb20269d4ca51c780ea16eb2c475993fc70f8414009078c39d8adea95caa9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T07:22:07.114Z"
+      "persisted_at": "2026-12-18T19:54:43.744Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -520112,13 +520117,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2FXV-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q9P6-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "644f323f838b45457d5b2ac149fc5742d4935f2c6168bd7c193f43bae647902c",
+      "content_hash": "e5ea72d5dbdec01e60eaa43b54bdb38a40bb25c734a0177cb0114e40ed864101",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T17:44:16.436Z"
+      "persisted_at": "2026-12-18T19:54:46.555Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -520128,9 +520133,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "766afc08f553f051f88a88d567b4294ce129e7459586a51bca015381958e30a0",
+      "content_hash": "fa67f3a164f8fbf4d6c7f429311a095df1ea0ac69743b1a2b4cc520f80804814",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T17:44:16.914Z"
+      "persisted_at": "2026-12-18T19:54:46.876Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -532091,6 +532096,44 @@
       "content_hash": "9a91fac46ace6f638c6ea917a53ac6894c77f2c76a5afca0e1f4772662300883",
       "domain_letter": "I",
       "persisted_at": "2026-12-18T19:41:46.875Z"
+    },
+    "rule-14839": {
+      "learning_id": "rule-14839",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14839,
+      "title": "drop the templates version when the templates root changes",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "344004b8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T19:54:38.898Z"
+    },
+    "candidate_directive-drop-the-templates-version-when-the-templates-root-changes": {
+      "item_id": "candidate_directive-drop-the-templates-version-when-the-templates-root-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q4D8-drop-the-templates-version-when-the-templates-root-changes.md",
+      "title": "drop the templates version when the templates root changes",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "344004b8",
+      "content_hash": "02fd10514c88ecbaf84c7cf62ce0b050fe50fcaa64d69673b73b73fbce1a96db",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T19:54:39.646Z"
+    },
+    "candidate_directive-config-drop-the-templates-version-when-the-templates-root-changes": {
+      "item_id": "candidate_directive-config-drop-the-templates-version-when-the-templates-root-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q88K-config-drop-the-templates-version-when-the-templates-root-changes.md",
+      "title": "config): drop the templates version when the templates root changes",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bffe7ad939ec542eba38785c530a09eb576b50c2ae65ebb3993577fbb2edea53",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T19:54:44.661Z"
     }
   },
   "ai-builder-brain": {

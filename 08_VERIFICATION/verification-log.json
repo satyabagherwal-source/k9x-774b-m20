@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-4JQW",
-    "timestamp": "2026-12-16T23:18:29.624Z",
-    "repository": "topoteretes/cognee",
-    "learningId": "learn-github-topoteretes-cognee",
-    "contentHash": "d45757a5910a36fbe60128d867fe831deab3c0cdbcf28348005b21c7db06dc7b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-IESQ",
-    "timestamp": "2026-12-16T23:29:16.394Z",
-    "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-    "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-    "contentHash": "7adc731f5809186e24522a553bcd11ee757536f50fee319ed0aff2092d3f2e45",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-INTU",
     "timestamp": "2026-12-16T23:29:28.098Z",
     "repository": "projectdiscovery/nuclei",
@@ -7490,6 +7460,36 @@
     "repository": "HelixDB/helix-db",
     "learningId": "learn-github-helixdb-helix-db",
     "contentHash": "cf5c4f9e0a047923cf451df954add83bbe1d7ae64821cf147aae4a3c7956312e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-PU2S",
+    "timestamp": "2026-12-18T19:54:26.308Z",
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+    "contentHash": "8a04f6f7ae51de97b7d46fd2cf72d475c738e810ac319b54c343f76ead77fa3d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-Q42Y",
+    "timestamp": "2026-12-18T19:54:39.274Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "a38fa355eeb7d087d57835144b311db583ddaa01374d3dd4024efdfd64f99370",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

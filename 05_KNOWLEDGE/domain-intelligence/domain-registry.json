@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T19:41:49.371Z",
+  "last_updated": "2026-12-18T19:54:46.876Z",
   "total_records": 4402,
   "domains": {
     "A": {
@@ -17751,8 +17751,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "57f92da616ad45b54db8fb2ad1ba69ab81adbf1b2fa55943b97f82914b44a372",
-      "created_at": "2026-12-18T04:14:30.378Z"
+      "content_hash": "c5defb5e70b164d7089f307bb8a8da9085322daaeb77f6af385e1d4910a6a621",
+      "created_at": "2026-12-18T19:54:39.971Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -22300,8 +22300,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "0ef736b8bfa464bb12958bdb515848fe700a141c89d31b65c31588ebe59fd274",
-      "created_at": "2026-12-18T04:14:36.965Z"
+      "content_hash": "bf8a1346a1cbf15bc8559a39761f85666e3f3b9d9954e8aeee1969f6e97167c7",
+      "created_at": "2026-12-18T19:54:45.028Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -31142,8 +31142,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-research-knowledge-intelligence-senten.md",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
-      "content_hash": "14d567934a23ddb8ed234fe4148de015dc39394896b669f1c47363f04b9ac2ea",
-      "created_at": "2026-12-13T07:21:55.854Z"
+      "content_hash": "21b6ff44ac5fe4b55542c6719be482536196dba077ead6cf63cb44d2c3ba7c96",
+      "created_at": "2026-12-18T19:54:26.669Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants",
@@ -31160,8 +31160,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-learnings-research-knowledge-intellige.md",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
-      "content_hash": "73efa04871f5fff4c93c38e23085975c66a856c9a2b67b29085f777e6ab71242",
-      "created_at": "2026-12-13T07:22:07.114Z"
+      "content_hash": "4b2eb20269d4ca51c780ea16eb2c475993fc70f8414009078c39d8adea95caa9",
+      "created_at": "2026-12-18T19:54:43.744Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -76186,8 +76186,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "766afc08f553f051f88a88d567b4294ce129e7459586a51bca015381958e30a0",
-      "created_at": "2026-12-18T17:44:16.914Z"
+      "content_hash": "fa67f3a164f8fbf4d6c7f429311a095df1ea0ac69743b1a2b4cc520f80804814",
+      "created_at": "2026-12-18T19:54:46.876Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

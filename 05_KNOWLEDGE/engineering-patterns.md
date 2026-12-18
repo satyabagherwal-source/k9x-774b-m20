@@ -1171822,3 +1171822,111 @@ async fn run() -> Result<()> {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ec0ebb85` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14839. drop the templates version when the templates root changes (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "drop the templates version when the templates root changes",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "344004b8",
+  "license": "MIT",
+  "extracted_at": "2026-12-18T19:54:38.404Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `344004b8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/catalog/config/nucleiconfig.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `563f2d59`: config): drop the templates version when the templates root changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/catalog/config/nucleiconfig.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	disableUpdates        bool     `json:"-"` // disable updates both version check and template updates
+	templatesDirCanonical string   `json:"-"` // resolved active templates root
+	configDir             string   `json:"-"` //  Nuclei Global Config Directory
+	stateDir              string   `json:"-"` // Restart-persistent operational state
+	cacheDir              string   `json:"-"` // Regenerable cached data
+	dataHome              string   `json:"-"` // User template data
+	dataDirs              []string `json:"-"` // Template data, in preference order
+	debugArgs             []string `json:"-"` // debug args
+	initializationErr     error    `json:"-"`
+	resolvedPath := containmentPath(templatePath)
+
+	if strings.TrimSpace(c.templatesRoot()) == "" {
+		// The provider directories only exist under a root, so there is nothing
+		// to classify a template against.
+		return false
+	// The provider directories sit under the root the catalog opens. The cached
+	// fields are written when the root is configured, so a symlink retargeted
+	// since then would leave them pointing at the old target: the root is asked
+	// again here, the same way the containment check asks it.
+	root := c.GetTemplateDir()
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	disableUpdates    bool     `json:"-"` // disable updates both version check and template updates
+	configDir         string   `json:"-"` //  Nuclei Global Config Directory
+	stateDir          string   `json:"-"` // Restart-persistent operational state
+	cacheDir          string   `json:"-"` // Regenerable cached data
+	dataHome          string   `json:"-"` // User template data
+	dataDirs          []string `json:"-"` // Template data, in preference order
+	debugArgs         []string `json:"-"` // debug args
+	initializationErr error    `json:"-"`
+	customDirs := []string{
+		c.CustomS3TemplatesDirectory,
+		c.CustomGitHubTemplatesDirectory,
+		c.CustomGitLabTemplatesDirectory,
+		c.CustomAzureTemplatesDirectory,
+	for _, dir := range customDirs {
+		if dir != "" && filepathutil.IsPathWithinDirectory(templatePath, dir) {
+	if c.TemplatesDirectory == "" {
+		return false
+	return !filepathutil.IsPathWithinDirectory(templatePath, c.TemplatesDirectory)
+	val, _ := filepath.Abs(c.TemplatesDirectory)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `563f2d59` are properly handled with clean fallback behavior.

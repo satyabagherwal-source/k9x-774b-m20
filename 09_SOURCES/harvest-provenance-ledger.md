@@ -20143,3 +20143,5 @@ Every entry in this ledger must capture:
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `032e10b2` | Multi-dimensional audit evidence | 2026-12-18T19:41:34.771Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `c654121f` | Multi-dimensional audit evidence | 2026-12-18T19:41:39.564Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `ec0ebb85` | Multi-dimensional audit evidence | 2026-12-18T19:41:40.019Z |
+| `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-18T19:54:26.315Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `344004b8` | Multi-dimensional audit evidence | 2026-12-18T19:54:39.280Z |

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T19:41:44.517Z",
-    "lastVerified": "2026-12-18T19:41:44.517Z",
+    "lastChecked": "2026-12-18T19:54:43.101Z",
+    "lastVerified": "2026-12-18T19:54:43.101Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,12 +319,12 @@
     "lastVerified": "2026-12-18T03:49:55.910Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T18:52:29.316Z",
-    "lastVerified": "2026-12-18T18:52:29.316Z",
+    "lastChecked": "2026-12-18T19:54:37.470Z",
+    "lastVerified": "2026-12-18T19:54:37.470Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -333,7 +333,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a1512cbb"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -357,12 +358,12 @@
     "officialUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T07:21:54.310Z",
-    "lastVerified": "2026-12-13T07:21:54.310Z",
+    "lastChecked": "2026-12-18T19:54:25.355Z",
+    "lastVerified": "2026-12-18T19:54:25.355Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-    "contentHash": "bbd175879d749b6caae244f6c4b2b5a7317cf404c0241bddcff4a89adc46d953",
+    "contentHash": "8a04f6f7ae51de97b7d46fd2cf72d475c738e810ac319b54c343f76ead77fa3d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2015,22 +2016,21 @@
     "lastVerified": "2026-12-17T22:02:44.027Z"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T11:28:45.456Z",
-    "lastVerified": "2026-12-18T11:28:45.456Z",
+    "lastChecked": "2026-12-18T19:54:37.541Z",
+    "lastVerified": "2026-12-18T19:54:37.541Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "1c51a31f478c45efb9d3ac10f8a32a8760c5426026e754acd189830b048ecb7e",
+    "contentHash": "a38fa355eeb7d087d57835144b311db583ddaa01374d3dd4024efdfd64f99370",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 9,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "0a50d56e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -4436,12 +4436,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "trailbaseio-trailbase": {
-    "name": "trailbaseio/trailbase",
+    "name": "trailbase",
     "officialUrl": "https://github.com/trailbaseio/trailbase",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T12:29:46.706Z",
-    "lastVerified": "2026-12-17T12:29:46.706Z",
+    "lastChecked": "2026-12-18T19:54:34.954Z",
+    "lastVerified": "2026-12-18T19:54:34.954Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trailbaseio-trailbase",
@@ -4450,7 +4450,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ae92e5f9"
   },
   "transact-rs-sqlx": {
     "name": "transact-rs/sqlx",
@@ -5592,12 +5593,12 @@
     "revisionIdentifier": "c41f4817"
   },
   "nezhahq-nezha": {
-    "name": "nezhahq/nezha",
+    "name": "nezha",
     "officialUrl": "https://github.com/nezhahq/nezha",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T03:28:48.929Z",
-    "lastVerified": "2026-12-17T03:28:48.929Z",
+    "lastChecked": "2026-12-18T19:54:22.425Z",
+    "lastVerified": "2026-12-18T19:54:22.425Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nezhahq-nezha",
@@ -5606,7 +5607,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b3334daa"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
     "name": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -7300,8 +7302,8 @@
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T15:58:29.688Z",
-    "lastVerified": "2026-12-17T15:58:29.688Z",
+    "lastChecked": "2026-12-18T19:54:29.923Z",
+    "lastVerified": "2026-12-18T19:54:29.923Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
@@ -10534,9 +10536,9 @@
   "shubham0812-swiftui-animations": {
     "name": "SwiftUI-Animations",
     "officialUrl": "https://github.com/Shubham0812/SwiftUI-Animations",
-    "lastChecked": "2026-12-15T09:31:47.522Z",
+    "lastChecked": "2026-12-18T19:54:27.604Z",
     "revisionIdentifier": "494a3635",
-    "lastVerified": "2026-12-15T09:31:47.522Z"
+    "lastVerified": "2026-12-18T19:54:27.604Z"
   },
   "jina-ai-reader": {
     "name": "reader",

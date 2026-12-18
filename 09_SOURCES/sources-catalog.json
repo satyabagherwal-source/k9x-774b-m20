@@ -145,8 +145,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
     "sourceVersion": "hf-sentence-transformers-all-minilm-l6-v2",
     "license": "Open-Source",
-    "contentHash": "bbd175879d749b6caae244f6c4b2b5a7317cf404c0241bddcff4a89adc46d953",
-    "lastHarvestedAt": "2026-12-13T07:21:55.412Z",
+    "contentHash": "8a04f6f7ae51de97b7d46fd2cf72d475c738e810ac319b54c343f76ead77fa3d",
+    "lastHarvestedAt": "2026-12-18T19:54:26.315Z",
     "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "0a50d56e",
+    "sourceVersion": "344004b8",
     "license": "MIT",
-    "contentHash": "1c51a31f478c45efb9d3ac10f8a32a8760c5426026e754acd189830b048ecb7e",
-    "lastHarvestedAt": "2026-12-18T04:14:29.677Z",
+    "contentHash": "a38fa355eeb7d087d57835144b311db583ddaa01374d3dd4024efdfd64f99370",
+    "lastHarvestedAt": "2026-12-18T19:54:39.280Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T19:41:40.032Z",
+  "last_updated": "2026-12-18T19:54:39.290Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -81,14 +81,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "bbd175879d749b6caae244f6c4b2b5a7317cf404c0241bddcff4a89adc46d953",
-      "verified_at": "2026-12-13T07:21:55.424Z",
+      "content_hash": "8a04f6f7ae51de97b7d46fd2cf72d475c738e810ac319b54c343f76ead77fa3d",
+      "verified_at": "2026-12-18T19:54:26.331Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T07:21:55.424Z"
+      "last_updated": "2026-12-18T19:54:26.331Z"
     },
     "cross-encoder/ms-marco-MiniLM-L6-v2": {
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "1c51a31f478c45efb9d3ac10f8a32a8760c5426026e754acd189830b048ecb7e",
-      "verified_at": "2026-12-18T04:14:29.685Z",
+      "content_hash": "a38fa355eeb7d087d57835144b311db583ddaa01374d3dd4024efdfd64f99370",
+      "verified_at": "2026-12-18T19:54:39.290Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:14:29.685Z"
+      "last_updated": "2026-12-18T19:54:39.290Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",

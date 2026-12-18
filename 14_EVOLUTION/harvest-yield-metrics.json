@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T19:41:40.027Z",
-  "total_cycles_completed": 18907,
-  "total_learnings_persisted": 18907,
-  "total_rules_promoted": 16054,
+  "last_updated": "2026-12-18T19:54:39.287Z",
+  "total_cycles_completed": 18909,
+  "total_learnings_persisted": 18909,
+  "total_rules_promoted": 16055,
   "history": [
-    {
-      "timestamp": "2026-12-18T00:12:56.008Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T00:24:47.226Z",
-      "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-      "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T00:24:58.744Z",
       "repository": "karmada-io/karmada",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T19:41:40.027Z",
       "repository": "HelixDB/helix-db",
       "learningId": "learn-github-helixdb-helix-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T19:54:26.321Z",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T19:54:39.287Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

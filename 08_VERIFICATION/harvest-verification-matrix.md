@@ -20110,3 +20110,5 @@
 | `CYCLE-20261218-9AR1` | `2026-12-18T19:41:34.765Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14836` | Yes (`f490fb1a...`) |
 | `CYCLE-20261218-9EG6` | `2026-12-18T19:41:39.558Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14837` | Yes (`da1fc417...`) |
 | `CYCLE-20261218-9EST` | `2026-12-18T19:41:40.013Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14838` | Yes (`cf5c4f9e...`) |
+| `CYCLE-20261218-PU2S` | `2026-12-18T19:54:26.308Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`8a04f6f7...`) |
+| `CYCLE-20261218-Q42Y` | `2026-12-18T19:54:39.274Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14839` | Yes (`a38fa355...`) |
