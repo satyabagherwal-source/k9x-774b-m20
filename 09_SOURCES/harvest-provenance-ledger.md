@@ -19929,8 +19929,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inclusionai-ming-image-0-2-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.2-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-18T00:50:15.548Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `3c7fc8ad` | Multi-dimensional audit evidence | 2026-12-18T00:50:27.014Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `81c17f25` | Multi-dimensional audit evidence | 2026-12-18T00:50:30.998Z |
-| `learn-huggingface-ai-sage-gigachat4-708b-a41b` | `https://huggingface.co/ai-sage/GigaChat4-708B-A41B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-18T01:07:18.769Z |
-| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `302b74f7` | Multi-dimensional audit evidence | 2026-12-18T01:07:22.687Z |
-| `learn-github-openkruise-kruise` | `https://github.com/openkruise/kruise` | `dc3c0c1f` | Multi-dimensional audit evidence | 2026-12-18T01:07:30.775Z |
-| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `6de30cf3` | Multi-dimensional audit evidence | 2026-12-18T01:07:34.404Z |
-| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bd60351c` | Multi-dimensional audit evidence | 2026-12-18T01:07:35.649Z |
+| `learn-huggingface-ai-sage-gigachat4-708b-a41b` | `https://huggingface.co/ai-sage/GigaChat4-708B-A41B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-18T01:19:52.794Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `302b74f7` | Multi-dimensional audit evidence | 2026-12-18T01:19:55.240Z |
+| `learn-github-openkruise-kruise` | `https://github.com/openkruise/kruise` | `dc3c0c1f` | Multi-dimensional audit evidence | 2026-12-18T01:20:03.259Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `6de30cf3` | Multi-dimensional audit evidence | 2026-12-18T01:20:06.681Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6c4d0280` | Multi-dimensional audit evidence | 2026-12-18T01:20:10.008Z |

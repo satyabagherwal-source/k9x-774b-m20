@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T01:07:46.358Z",
+  "last_updated": "2026-12-18T01:20:20.066Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37552,
+  "total_items": 37553,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237602,8 +237602,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "5dcc6993",
-      "content_hash": "54e085f09f90ae91deae21c06da0b02d53ccefdc1fd8fa91d020dac7ee2d3ba1",
+      "source_version": "6c4d0280",
+      "content_hash": "3e1a68381e4266ee3d8a65261e24eb38e81742739ac0dd836d955bc3671537cb",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238256,6 +238256,11 @@
           "number": 14699,
           "title": "Draft NUC 228 Plural Descriptions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14705,
+          "title": "Draft NUC 229 Semicolon-Separated Argument Rows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238263,7 +238268,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T00:12:55.519Z",
+      "verified_at": "2026-12-18T01:20:09.544Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238305,10 +238310,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bd60351c",
-      "content_hash": "2afe1ed60e171ad8e4e005d628fa1488ced982de40bd1f769de3c17a85be0812",
+      "source_version": "6c4d0280",
+      "content_hash": "affaa17fea7543b523ebf93ec5439cf2415884089a4cb6e4aedeee8226d3da5b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:36.790Z"
+      "persisted_at": "2026-12-18T01:20:10.812Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238317,10 +238322,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bd60351c",
-      "content_hash": "5d258abf138195ad5e0170020f78ec3a27b21eb4cd1d6bfbba03d121e6f04044",
+      "source_version": "6c4d0280",
+      "content_hash": "73c463af6ccd7aa2b49a6f243dc273c1625351beb2c3431e595fcad116551b62",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:07:37.177Z"
+      "persisted_at": "2026-12-18T01:20:11.141Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240519,7 +240524,7 @@
       "platform": "github",
       "source_url": "https://github.com/Hmbown/Codewhale",
       "source_version": "302b74f7",
-      "content_hash": "986805fbc7bd083a4fac9f1a4cb2bacc47839654694cf157b0652f9e50f7153d",
+      "content_hash": "5837c15cb15d0f48e3107e2590e9cfa38ba2f3bb6e1e92ec5559c6662ce960d9",
       "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
@@ -240779,7 +240784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:07:22.185Z",
+      "verified_at": "2026-12-18T01:19:54.774Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240822,9 +240827,9 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "302b74f7",
-      "content_hash": "852a3d983ff4fbb937bda59316875c292ef9609212fe524a2a1e64820476db0e",
+      "content_hash": "0906157f4f9493610026350992c6af92c27950de6c1bccfd1aec8436c7b755f9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:23.630Z"
+      "persisted_at": "2026-12-18T01:19:56.045Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
@@ -240834,9 +240839,9 @@
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "302b74f7",
-      "content_hash": "18f48c7316e427bfc2ec75bcfa6a0024174357ba87d4ae9397d8af1339dac6f0",
+      "content_hash": "d2fa135296a5bbe781fa001272a13b970143ab65fe312aecaa4f775a100a3260",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:24.017Z"
+      "persisted_at": "2026-12-18T01:19:56.468Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
@@ -240846,9 +240851,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "302b74f7",
-      "content_hash": "cd44e6cfb441513e65a8d94ecf55ee95cdba365bd15db77f361c4c4f62def8fe",
+      "content_hash": "e8f86a3f2a8dfe3ccc93b63885091706f825c709fd597da7cb4a096a395c8da8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:07:24.374Z"
+      "persisted_at": "2026-12-18T01:19:56.769Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -244950,7 +244955,7 @@
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
       "source_version": "6de30cf3",
-      "content_hash": "b193d65961a8a0d1678b1a25002f4bfe65775d8fdb0c175e2882f760b735b228",
+      "content_hash": "32b8898562369f2607ae3d888db76d7428d42d301de6603bf3e7be1145dff32d",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -245085,7 +245090,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:07:33.933Z",
+      "verified_at": "2026-12-18T01:20:06.289Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245128,9 +245133,9 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
       "source_version": "6de30cf3",
-      "content_hash": "d7abde313cc09db1bade1ab1738c2764355a7615ebefc3e16a5b78191b4794e4",
+      "content_hash": "6815a238492b10d009e162e36471e79ff8826aad7040bd2c9f803b00e7dcf292",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T01:07:35.435Z"
+      "persisted_at": "2026-12-18T01:20:07.552Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot",
@@ -245140,9 +245145,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
       "source_version": "6de30cf3",
-      "content_hash": "01d1a8a6e86cd2952fc950fb7e2ea2188da0c12fc879837b0d988cd77d083868",
+      "content_hash": "a2232ef49b2e0dc43c7991235105cf2178acedf2cdde4e1047e80bfdf48dd503",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:07:35.964Z"
+      "persisted_at": "2026-12-18T01:20:08.055Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -253006,9 +253011,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "42504b896dd4ed21a716dae923f7b656d69e96fbd4a3299a5dbd251ec0bbf5a5",
+      "content_hash": "3e41284654666f29b2238a93c9b1b6f4e055296a93fae0850654a8fffd251135",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:41.954Z"
+      "persisted_at": "2026-12-18T01:20:15.716Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -253030,9 +253035,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "60ec60e461b91466687d4632412f6c73ba3153affe46ffd8ae04a0da02082745",
+      "content_hash": "c33a097bb42a341e53d299a75046fc6bb5405c6d545b492a25556d7308271387",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:42.342Z"
+      "persisted_at": "2026-12-18T01:20:16.129Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -253042,9 +253047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "2146b8d22ad268a2493da1a6b2c9db69857705ac3f55e44d9024a7caee963170",
+      "content_hash": "1fbf1076d0e06fc8d4fb1e2e30de2052c6a1a170f05737d441969a57d5e09779",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:07:42.687Z"
+      "persisted_at": "2026-12-18T01:20:16.508Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -284131,7 +284136,7 @@
       "platform": "github",
       "source_url": "https://github.com/openkruise/kruise",
       "source_version": "dc3c0c1f",
-      "content_hash": "64c167138f838953d696651d66502717619656a80111516c8152a78bb1ed8ae1",
+      "content_hash": "dc88ff85ccb815e0b75639f8fedab12ddf133115928974508884f650d0c5b479",
       "dossier_path": "07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openkruise-kruise-learnings.md",
       "promoted_rules": [
@@ -284161,7 +284166,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:07:30.299Z",
+      "verified_at": "2026-12-18T01:20:02.702Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284204,9 +284209,9 @@
       "title": "Architecture Intelligence: openkruise/kruise Core Invariants",
       "repository": "openkruise/kruise",
       "source_version": "dc3c0c1f",
-      "content_hash": "c046d464710918f807054bd10fbbecf7f02ebe1391e2e440c3d3c96b96598663",
+      "content_hash": "e4dd68dcb72232b8a1588a08ee4758f907a89ea26951a7eb3a2f023fe4905d53",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:31.695Z"
+      "persisted_at": "2026-12-18T01:20:04.088Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openkruise-kruise": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openkruise-kruise",
@@ -284216,9 +284221,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openkruise/kruise",
       "repository": "openkruise/kruise",
       "source_version": "dc3c0c1f",
-      "content_hash": "aad07b3f629ccd70c895fff80183a40a97445e8bb7def4d654b72cde214a8115",
+      "content_hash": "6e2f21b73c8e39f8c988ac4b4a2cba96a84fac836a952a3f97647c8788fa391a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:07:32.179Z"
+      "persisted_at": "2026-12-18T01:20:04.511Z"
     },
     "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants",
@@ -284276,9 +284281,9 @@
       "title": "Architecture Intelligence: openkruise-kruise-learnings Core Invariants",
       "repository": "openkruise-kruise-learnings",
       "source_version": "HEAD",
-      "content_hash": "922926394ccbdea023818c8f065bbb99cb145ce1b14fc47f596e63f0cfaff2bb",
+      "content_hash": "7c9ca1d8e06311d15d23573203bfe5dec35abb37c9ad0353dbeb8ffcd0460e75",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:45.969Z"
+      "persisted_at": "2026-12-18T01:20:19.567Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openkruise-kruise-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openkruise-kruise-learnings",
@@ -284288,9 +284293,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openkruise-kruise-learnings",
       "repository": "openkruise-kruise-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa9c97a5f3f2d17935bfc42ea9eca1d2ad88ffa347f5a6cb6dfce673c707d977",
+      "content_hash": "2c2af50c908c70d64d73a82974e80bb9073f04b0ea3ee7f53c570c901ec703c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:07:46.358Z"
+      "persisted_at": "2026-12-18T01:20:20.066Z"
     },
     "rule-8836": {
       "learning_id": "rule-8836",
@@ -383988,7 +383993,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
       "source_version": "hf-ai-sage-gigachat4-708b-a41b",
-      "content_hash": "06b8e953a16103cf11ba73ec23ae6501ab4a2a7f7850b90e1aef3a4494ce15ac",
+      "content_hash": "ebb7ed5558c33d4ced0e8c3a7f6e0f130e2fb3e43ad191d71bd379462797128e",
       "dossier_path": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
       "promoted_rules": [
@@ -384013,7 +384018,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:07:18.300Z",
+      "verified_at": "2026-12-18T01:19:52.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -384030,9 +384035,9 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaChat4-708B-A41B Core Invariants",
       "repository": "ai-sage/GigaChat4-708B-A41B",
       "source_version": "hf-ai-sage-gigachat4-708b-a41b",
-      "content_hash": "5d16f21fbeefde3825416ebdc9478648abff06368877bc4cefcac139ae7dea96",
+      "content_hash": "04bb8c6aa3486005852bbd6fc944429e7107f9c581f507622c82d25bce3e119d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T01:07:19.322Z"
+      "persisted_at": "2026-12-18T01:19:53.232Z"
     },
     "rule-10935": {
       "learning_id": "rule-10935",
@@ -384094,9 +384099,9 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigachat4-708b-a41b-learnings Core Invariants",
       "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
       "source_version": "HEAD",
-      "content_hash": "864129f0170b61c1df877f376355edbbc495e76d2a44593373a633086bf27e73",
+      "content_hash": "4ad5c663c19cda6a7d78249b2a9237ff6eeb1aaa4102d2886110a34caba139a8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T01:07:43.626Z"
+      "persisted_at": "2026-12-18T01:20:17.378Z"
     },
     "rule-10937": {
       "learning_id": "rule-10937",
@@ -522701,19 +522706,19 @@
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T01:07:22.185Z"
+      "verified_at": "2026-12-18T01:19:54.774Z"
     },
     "candidate_directive-scope-the-rate-limit-notice-to-the-active-provider": {
       "item_id": "candidate_directive-scope-the-rate-limit-notice-to-the-active-provider",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GFR7-scope-the-rate-limit-notice-to-the-active-provider.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WKD1-scope-the-rate-limit-notice-to-the-active-provider.md",
       "title": "scope the rate-limit notice to the active provider",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "302b74f7",
-      "content_hash": "73e3db483eacda27b605e654fb881c204dd6e9fa6468e86622e656940b4227c0",
+      "content_hash": "ba68d81874072b3ebca12686e97594080e6c73c17b44a339329f6b964edfa477",
       "domain_letter": "B",
-      "persisted_at": "2026-12-18T01:07:23.205Z"
+      "persisted_at": "2026-12-18T01:19:55.670Z"
     },
     "rule-14607": {
       "learning_id": "rule-14607",
@@ -522745,13 +522750,13 @@
       "item_id": "candidate_directive-engine-scope-the-rate-limit-notice-to-the-active-provider",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GTVY-engine-scope-the-rate-limit-notice-to-the-active-provider.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WZI7-engine-scope-the-rate-limit-notice-to-the-active-provider.md",
       "title": "engine): scope the rate-limit notice to the active provider",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "b671e304cfdc051ffd4d446491977f01073e2a0a6df027d4bd1e359c381d9dcf",
+      "content_hash": "daa1f909b63e7bf2d46857617c4849c4e55ae14673c0f2091f1bf9b449d6dbff",
       "domain_letter": "B",
-      "persisted_at": "2026-12-18T01:07:41.520Z"
+      "persisted_at": "2026-12-18T01:20:15.298Z"
     },
     "candidate_directive-json-fall-back-to-encoding-json-on-cpus-sonic-cannot-run-on": {
       "item_id": "candidate_directive-json-fall-back-to-encoding-json-on-cpus-sonic-cannot-run-on",
@@ -526387,19 +526392,19 @@
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T01:07:30.299Z"
+      "verified_at": "2026-12-18T01:20:02.703Z"
     },
     "candidate_directive-guard-image-pre-download-for-ondelete": {
       "item_id": "candidate_directive-guard-image-pre-download-for-ondelete",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GLZ4-guard-image-pre-download-for-ondelete.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQJX-guard-image-pre-download-for-ondelete.md",
       "title": "guard image pre-download for OnDelete",
       "repository": "openkruise/kruise",
       "source_version": "dc3c0c1f",
-      "content_hash": "a0a33490e205e5c518338ef238aee5f5dc15edce288046c26ea33477affe3dcd",
+      "content_hash": "9465441223957ca284a8f8a59ef439705884ea583e01b2c1fd05b0b2c1bd3de4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:31.266Z"
+      "persisted_at": "2026-12-18T01:20:03.694Z"
     },
     "rule-14704": {
       "learning_id": "rule-14704",
@@ -526413,43 +526418,57 @@
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T01:07:33.933Z"
+      "verified_at": "2026-12-18T01:20:06.289Z"
     },
     "candidate_directive-wrong-results-from-selection-order-by-segment-pruning-under-null-handling": {
       "item_id": "candidate_directive-wrong-results-from-selection-order-by-segment-pruning-under-null-handling",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GOU5-wrong-results-from-selection-order-by-segment-pruning-under-null-handling.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WT71-wrong-results-from-selection-order-by-segment-pruning-under-null-handling.md",
       "title": "wrong results from selection ORDER BY segment pruning under null handling",
       "repository": "apache/pinot",
       "source_version": "6de30cf3",
-      "content_hash": "72c4652357fb35bb87b2e5ec869b0a6e8838ab183b73cd466e7b41d569a983a5",
+      "content_hash": "47c4da7d94a212c92e0e6ad26e56687a0c8079fa5164496b917a12c6e9a7db7e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T01:07:34.975Z"
+      "persisted_at": "2026-12-18T01:20:07.119Z"
     },
-    "candidate_directive-nuc-227-population-find-or-create": {
-      "item_id": "candidate_directive-nuc-227-population-find-or-create",
+    "rule-14705": {
+      "learning_id": "rule-14705",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14705,
+      "title": "Draft NUC 229 Semicolon-Separated Argument Rows",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "6c4d0280",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T01:20:09.544Z"
+    },
+    "candidate_directive-draft-nuc-229-semicolon-separated-argument-rows": {
+      "item_id": "candidate_directive-draft-nuc-229-semicolon-separated-argument-rows",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GPWS-nuc-227-population-find-or-create.md",
-      "title": "NUC 227 Population Find-or-Create",
+      "relative_path": "11_INBOX/candidate-directives/CD-WVR7-draft-nuc-229-semicolon-separated-argument-rows.md",
+      "title": "Draft NUC 229 Semicolon-Separated Argument Rows",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bd60351c",
-      "content_hash": "a0bf12046f9594abf454a8e30984d8a0d728713735f5a71d67d64c9116d0f5d2",
+      "source_version": "6c4d0280",
+      "content_hash": "3e2ed63f9f59f61e2cafe6d5e70ca093b7c41589af348e8120a97c3f9ec72e05",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:36.365Z"
+      "persisted_at": "2026-12-18T01:20:10.437Z"
     },
     "candidate_directive-daemonset-guard-image-pre-download-for-ondelete": {
       "item_id": "candidate_directive-daemonset-guard-image-pre-download-for-ondelete",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GWZH-daemonset-guard-image-pre-download-for-ondelete.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X2HV-daemonset-guard-image-pre-download-for-ondelete.md",
       "title": "daemonset): guard image pre-download for OnDelete",
       "repository": "openkruise-kruise-learnings",
       "source_version": "HEAD",
-      "content_hash": "8adaf300a3061f121790c6a798093e3f2f342cfa1caad198560235b5830110d3",
+      "content_hash": "e3087452c323a39278ca080ce2a3ef7b5188c0ebc6062dcd1e52efbf5ad79063",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T01:07:45.533Z"
+      "persisted_at": "2026-12-18T01:20:19.172Z"
     }
   },
   "ai-builder-brain": {

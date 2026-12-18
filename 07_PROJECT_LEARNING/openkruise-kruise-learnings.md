@@ -3,7 +3,7 @@
 > **Source Version**: `dc3c0c1f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T01:07:28.566Z  
+> **Timestamp**: 2026-12-18T01:20:01.282Z  
 > **Learning ID**: `learn-github-openkruise-kruise`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openkruise-kruise-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openkruise/kruise](https://github.com/openkruise/kruise))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:07:28.559Z  
+> **Harvest Timestamp**: 2026-12-18T01:20:01.276Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

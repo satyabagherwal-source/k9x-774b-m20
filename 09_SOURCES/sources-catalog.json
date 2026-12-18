@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "bd60351c",
+    "sourceVersion": "6c4d0280",
     "license": "Apache-2.0",
-    "contentHash": "3788d1d2b68292e917f6b45d5f82afd78ad012e1391b881b7234821986d7dd28",
-    "lastHarvestedAt": "2026-12-18T01:07:35.649Z",
+    "contentHash": "3e1a68381e4266ee3d8a65261e24eb38e81742739ac0dd836d955bc3671537cb",
+    "lastHarvestedAt": "2026-12-18T01:20:10.008Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2605,8 +2605,8 @@
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
     "sourceVersion": "302b74f7",
     "license": "MIT",
-    "contentHash": "986805fbc7bd083a4fac9f1a4cb2bacc47839654694cf157b0652f9e50f7153d",
-    "lastHarvestedAt": "2026-12-18T01:07:22.687Z",
+    "contentHash": "5837c15cb15d0f48e3107e2590e9cfa38ba2f3bb6e1e92ec5559c6662ce960d9",
+    "lastHarvestedAt": "2026-12-18T01:19:55.240Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -3025,8 +3025,8 @@
     "sourceUrl": "https://github.com/openkruise/kruise",
     "sourceVersion": "dc3c0c1f",
     "license": "NOASSERTION",
-    "contentHash": "64c167138f838953d696651d66502717619656a80111516c8152a78bb1ed8ae1",
-    "lastHarvestedAt": "2026-12-18T01:07:30.775Z",
+    "contentHash": "dc88ff85ccb815e0b75639f8fedab12ddf133115928974508884f650d0c5b479",
+    "lastHarvestedAt": "2026-12-18T01:20:03.259Z",
     "learningId": "learn-github-openkruise-kruise"
   },
   "callstack-react-native-paper": {
@@ -11965,8 +11965,8 @@
     "sourceUrl": "https://github.com/apache/pinot",
     "sourceVersion": "6de30cf3",
     "license": "Apache-2.0",
-    "contentHash": "b193d65961a8a0d1678b1a25002f4bfe65775d8fdb0c175e2882f760b735b228",
-    "lastHarvestedAt": "2026-12-18T01:07:34.404Z",
+    "contentHash": "32b8898562369f2607ae3d888db76d7428d42d301de6603bf3e7be1145dff32d",
+    "lastHarvestedAt": "2026-12-18T01:20:06.681Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {
@@ -13635,8 +13635,8 @@
     "sourceUrl": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
     "sourceVersion": "hf-ai-sage-gigachat4-708b-a41b",
     "license": "Open-Source",
-    "contentHash": "06b8e953a16103cf11ba73ec23ae6501ab4a2a7f7850b90e1aef3a4494ce15ac",
-    "lastHarvestedAt": "2026-12-18T01:07:18.769Z",
+    "contentHash": "ebb7ed5558c33d4ced0e8c3a7f6e0f130e2fb3e43ad191d71bd379462797128e",
+    "lastHarvestedAt": "2026-12-18T01:19:52.794Z",
     "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b"
   },
   "hf-openuncensored-inkling-2-mini-uncensored": {

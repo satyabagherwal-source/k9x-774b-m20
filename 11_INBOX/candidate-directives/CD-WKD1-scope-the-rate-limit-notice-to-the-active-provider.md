@@ -1,64 +1,75 @@
-# Candidate Directive: [CD-GPWS] NUC 227 Population Find-or-Create
+# Candidate Directive: [CD-WKD1] scope the rate-limit notice to the active provider
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "NucleoidAI/Nucleoid",
-  "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "bd60351c",
-  "license": "Apache-2.0",
-  "timestamp": "2026-12-18T01:07:36.364Z",
+  "source_repository": "codewhale-hq/Codewhale",
+  "source_url": "https://github.com/Hmbown/Codewhale",
+  "source_version": "302b74f7",
+  "license": "MIT",
+  "timestamp": "2026-12-18T01:19:55.669Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "candidate_directive"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `bd60351c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T01:07:36.364Z`  
-> **Learning ID**: `learn-github-nucleoidai-nucleoid`
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `302b74f7`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T01:19:55.669Z`  
+> **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
 ## Lifecycle Status
 - **Current Status**: `STAGED_FOR_REVIEW`
 - **Rejection / Holding Reason**: Quarantined for review: Incomplete rule definition or ungrounded evidence ()
 - **Retry Eligibility**: `YES`
-- **Candidate Domain**: Domain G
+- **Candidate Domain**: Domain B
 
 ## Original Learning Payload (100% Preserved)
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changes/one-answer-per-request.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bd60351c`: NUC 227 Population Find-or-Create. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40ed89c5`: engine): scope the rate-limit notice to the active provider. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/one-answer-per-request.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
+Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Rate limits on the provider in use and high context use are now reported once, as saved session history.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Provider rate limits and high context use are now reported once, as saved session history.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `40ed89c5` are properly handled with clean fallback behavior.
 
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-18T01:07:36.355Z",
+  "validated_at": "2026-12-18T01:19:55.663Z",
   "decision": "NEEDS_REVIEW",
   "decision_reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
   "recommended_action": "QUARANTINE_FOR_REVIEW",
-  "confidence_score": 0.68,
-  "confidence_justification": "Evaluated across 7 dimensions (Score: 68%). Source=PASS (TIER_3_COMMUNITY_OPEN), Evidence=FAIL (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
+  "confidence_score": 0.69,
+  "confidence_justification": "Evaluated across 7 dimensions (Score: 69%). Source=PASS (TIER_3_COMMUNITY_OPEN), Evidence=FAIL (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797556056354",
-    "title": "NUC 227 Population Find-or-Create",
+    "id": "cand-1797556795663",
+    "title": "scope the rate-limit notice to the active provider",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
-    "source_id": "NucleoidAI/Nucleoid",
-    "source_uri": "https://github.com/NucleoidAI/Nucleoid",
+    "source_id": "codewhale-hq/Codewhale",
+    "source_uri": "https://github.com/Hmbown/Codewhale",
     "source_version": "HEAD",
-    "content_hash": "aaccc8363a7eebf18a407cc4a21f076f8a952434aa49d6d5100ed45b36a647b9"
+    "content_hash": "f51d3d0cb2588c82a48a9413eea58a7a21a4a0569a73e962772c0c5a17a5f2a6"
   },
-  "evidence_fingerprint": "ece9d10e7392fc66",
+  "evidence_fingerprint": "5c7fbcc97293e38f",
   "dimensions": {
     "source_reliability": {
       "status": "PASS",
@@ -79,7 +90,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
       "direct_evidence_ratio": 0,
       "findings": [],
       "details": [
-        "Direct empirical evidence ratio: 0% (0/1)",
+        "Direct empirical evidence ratio: 0% (0/5)",
         "Evidence-to-claim lexical alignment: 0%"
       ]
     },
@@ -111,7 +122,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
     },
     "completeness": {
       "status": "PASS",
-      "score": 0.85,
+      "score": 1,
       "has_rule": true,
       "has_why": true,
       "has_when": true,
@@ -119,7 +130,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
       "details": [
         "Preserves normative RULE declaration",
         "Preserves technical rationale (WHY)",
-        "Preserves operational boundary (WHEN TO APPLY)"
+        "Preserves operational boundary (WHEN TO APPLY)",
+        "Includes explicit negative example / anti-pattern contrast"
       ]
     },
     "freshness": {
@@ -129,7 +141,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-18T01:07:36.356Z"
+        "Harvested/verified timestamp recorded: 2026-12-18T01:19:55.664Z"
       ]
     },
     "duplication_and_conflict": {
@@ -151,9 +163,13 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
     "Staleness risk: MEDIUM"
   ],
   "evidence_references": [
+    "EVID-UNSPECIFIED",
+    "EVID-UNSPECIFIED",
+    "EVID-UNSPECIFIED",
+    "EVID-UNSPECIFIED",
     "EVID-UNSPECIFIED"
   ],
-  "auth_token": "15a177f4e05f525c6e7d19adce528b057699b6cef387a88372b1f59fe0f6ee07"
+  "auth_token": "a169218b7f56d95cde9f821cf0d465a3749dc84ec6496c2693ac6e7bfaa2985a"
 }
 ```
 

@@ -1,11 +1,11 @@
 # Candidate Directive: engine): scope the rate-limit notice to the active provider
 
-- **Directive ID**: `CD-REV-C09632`
+- **Directive ID**: `CD-REV-0BF20C`
 - **Status**: `STAGED_FOR_HUMAN_REVIEW`
 - **Target Domain**: Domain G (Architecture Intelligence)
 - **Source Repository**: `hmbown-codewhale`
 - **Source File**: `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`
-- **Observed At**: 2026-12-18T01:07:21.040Z
+- **Observed At**: 2026-12-18T01:19:53.888Z
 
 ## Governance Notice
 > ⚠️ **HIGH-IMPACT DOMAIN GATE**: This candidate belongs to Domain G, which governs fundamental architecture, human needs, or core invariants. In compliance with Rule 28 and Anti-Drift Invariants, an AI model cannot autonomously promote this record. Explicit human approval is required.

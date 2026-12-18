@@ -1,4 +1,4 @@
-# Candidate Directive: [CD-GOU5] wrong results from selection ORDER BY segment pruning under null handling
+# Candidate Directive: [CD-WT71] wrong results from selection ORDER BY segment pruning under null handling
 
 <!-- PROVENANCE_START
 {
@@ -6,7 +6,7 @@
   "source_url": "https://github.com/apache/pinot",
   "source_version": "6de30cf3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T01:07:34.974Z",
+  "timestamp": "2026-12-18T01:20:07.117Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-pinot",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `6de30cf3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T01:07:34.974Z`  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T01:20:07.117Z`  
 > **Learning ID**: `learn-github-apache-pinot`
 
 
@@ -83,14 +83,14 @@ Automated regression test asserting that input states reproducing defect `abac5c
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-18T01:07:34.971Z",
+  "validated_at": "2026-12-18T01:20:07.116Z",
   "decision": "NEEDS_REVIEW",
   "decision_reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
   "recommended_action": "QUARANTINE_FOR_REVIEW",
   "confidence_score": 0.71,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 71%). Source=PASS (TIER_2_OFFICIAL_ECOSYSTEM), Evidence=FAIL (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797556054971",
+    "id": "cand-1797556807116",
     "title": "wrong results from selection ORDER BY segment pruning under null handling",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
@@ -171,7 +171,7 @@ Automated regression test asserting that input states reproducing defect `abac5c
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-18T01:07:34.971Z"
+        "Harvested/verified timestamp recorded: 2026-12-18T01:20:07.116Z"
       ]
     },
     "duplication_and_conflict": {
@@ -199,7 +199,7 @@ Automated regression test asserting that input states reproducing defect `abac5c
     "EVID-UNSPECIFIED",
     "EVID-UNSPECIFIED"
   ],
-  "auth_token": "0b0960801bc67a140bbbd31d81f9fe0da9896d437c3a68e57178d38993ddc8e6"
+  "auth_token": "a61552a128bef1bdff780cf5450f27b35f517d487ff58258922b9cd78dc89b7e"
 }
 ```
 

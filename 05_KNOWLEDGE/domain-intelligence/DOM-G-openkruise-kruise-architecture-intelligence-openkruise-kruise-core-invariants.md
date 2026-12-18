@@ -6,7 +6,7 @@
   "source_url": "https://github.com/openkruise/kruise",
   "source_version": "dc3c0c1f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-18T01:07:31.265Z",
+  "timestamp": "2026-12-18T01:20:03.693Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-openkruise-kruise",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `dc3c0c1f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-18T01:07:31.265Z`  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-18T01:20:03.693Z`  
 > **Learning ID**: `learn-github-openkruise-kruise`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openkruise-kruise-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openkruise/kruise](https://github.com/openkruise/kruise))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:07:28.559Z  
+> **Harvest Timestamp**: 2026-12-18T01:20:01.276Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

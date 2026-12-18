@@ -1,97 +1,73 @@
-# Candidate Directive: [CD-GWZH] daemonset): guard image pre-download for OnDelete
+# Candidate Directive: [CD-WZI7] engine): scope the rate-limit notice to the active provider
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "openkruise-kruise-learnings",
+  "source_repository": "hmbown-codewhale-learnings",
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T01:07:45.315Z",
+  "timestamp": "2026-12-18T01:20:15.099Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-EVO-openkruise-kruise-learnings",
+  "learning_id": "LEARN-EVO-hmbown-codewhale-learnings",
   "canonical_classification": "candidate_directive"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openkruise-kruise-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T01:07:45.315Z`  
-> **Learning ID**: `LEARN-EVO-openkruise-kruise-learnings`
+> **Provenance**: Harvested from [hmbown-codewhale-learnings](unknown) (Revision: `HEAD`).  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T01:20:15.099Z`  
+> **Learning ID**: `LEARN-EVO-hmbown-codewhale-learnings`
 
 
 ## Lifecycle Status
 - **Current Status**: `QUARANTINED_REJECT`
 - **Rejection / Holding Reason**: Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records
 - **Retry Eligibility**: `YES`
-- **Candidate Domain**: Domain G
+- **Candidate Domain**: Domain B
 
 ## Original Learning Payload (100% Preserved)
 **RULE**:
-When implementing operations in `pkg/controller/daemonset/daemonset_controller_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openkruise/kruise. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changes/one-answer-per-request.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dc3c0c1f`: daemonset): guard image pre-download for OnDelete. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40ed89c5`: engine): scope the rate-limit notice to the active provider. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/controller/daemonset/daemonset_controller_test.go`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/one-answer-per-request.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```go
+```rust
 // Verified production-grade fix pattern:
-	"encoding/json"
-	"k8s.io/apimachinery/pkg/util/intstr"
-	"k8s.io/component-base/featuregate"
-	controllerfake "sigs.k8s.io/controller-runtime/pkg/client/fake"
-	appsv1alpha1 "github.com/openkruise/kruise/apis/apps/v1alpha1"
-	"github.com/openkruise/kruise/pkg/features"
-	utilfeature "github.com/openkruise/kruise/pkg/util/feature"
-func TestDaemonSetImagePreDownloadFeatureGate(t *testing.T) {
-	gate := featuregate.NewFeatureGate()
-	if err := gate.Add(utilfeature.DefaultMutableFeatureGate.GetAll()); err != nil {
-		t.Fatal(err)
-	}
-	if gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
-		t.Fatal("DaemonSet image pre-download should be disabled by default")
-	}
-	if err := gate.Set("PreDownloadImageForDaemonSetUpdate=true"); err != nil {
-		t.Fatal(err)
-	}
-	if !gate.Enabled(features.PreDownloadImageForDaemonSetUpdate) {
-		t.Fatal("DaemonSet image pre-download should support explicit enablement")
-	}
-}
-
-func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
-	tests := []struct {
-		name        string
-		strategy    appsv1beta1.DaemonSetUpdateStrategy
-		labels      map[string]string
-		wantJobs    int
-		wantCreated bool
-		wantIgnored bool
-	}{
-		{
-			name:     "OnDelete without RollingU
+Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Rate limits on the provider in use and high context use are now reported once, as saved session history.
 ```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+Requests no longer carry a `[harness]` status line after every tool result. Version 0.10.5 added that line as new user text on each step and dropped it from the next request, which gave the model a new user message between tool calls and broke prompt-cache reuse at that point. Provider rate limits and high context use are now reported once, as saved session history.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `40ed89c5` are properly handled with clean fallback behavior.
 
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-18T01:07:45.523Z",
+  "validated_at": "2026-12-18T01:20:15.289Z",
   "decision": "REJECT",
   "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
   "recommended_action": "REJECT_FAIL_CLOSED",
   "confidence_score": 0,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797556065523",
-    "title": "daemonset): guard image pre-download for OnDelete",
+    "id": "cand-1797556815289",
+    "title": "engine): scope the rate-limit notice to the active provider",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
-    "source_id": "openkruise-kruise-learnings",
+    "source_id": "hmbown-codewhale-learnings",
     "source_uri": "",
     "source_version": "HEAD",
-    "content_hash": "f009323db9542f27ed114c928a9163d28f014c66737203c9f8c7cd95b8d85bf9"
+    "content_hash": "342f5dbed59c31ab547963cf70b2a89fdc41c586fbd29d29b8eada8d6b22883e"
   },
   "evidence_fingerprint": "NO_EVIDENCE",
   "dimensions": {
@@ -147,7 +123,7 @@ func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
     },
     "completeness": {
       "status": "PASS",
-      "score": 0.85,
+      "score": 1,
       "has_rule": true,
       "has_why": true,
       "has_when": true,
@@ -155,7 +131,8 @@ func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
       "details": [
         "Preserves normative RULE declaration",
         "Preserves technical rationale (WHY)",
-        "Preserves operational boundary (WHEN TO APPLY)"
+        "Preserves operational boundary (WHEN TO APPLY)",
+        "Includes explicit negative example / anti-pattern contrast"
       ]
     },
     "freshness": {
@@ -165,7 +142,7 @@ func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-18T01:07:45.523Z"
+        "Harvested/verified timestamp recorded: 2026-12-18T01:20:15.290Z"
       ]
     },
     "duplication_and_conflict": {
@@ -188,7 +165,7 @@ func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
     "Staleness risk: MEDIUM"
   ],
   "evidence_references": [],
-  "auth_token": "d7869395fafe91d0946dbcadf16707f167ae87fdc97ada287520104b81e69208"
+  "auth_token": "84c08bb596dc5289d1a2713196807c9f17c15dd72a6b99e463599c561b3a66e1"
 }
 ```
 

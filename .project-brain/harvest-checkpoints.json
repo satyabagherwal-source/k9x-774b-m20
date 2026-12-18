@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T01:07:35.808Z",
+  "last_updated": "2026-12-18T01:20:10.020Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3788d1d2b68292e917f6b45d5f82afd78ad012e1391b881b7234821986d7dd28",
-      "verified_at": "2026-12-18T01:07:35.807Z",
+      "content_hash": "3e1a68381e4266ee3d8a65261e24eb38e81742739ac0dd836d955bc3671537cb",
+      "verified_at": "2026-12-18T01:20:10.019Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:07:35.807Z"
+      "last_updated": "2026-12-18T01:20:10.019Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "986805fbc7bd083a4fac9f1a4cb2bacc47839654694cf157b0652f9e50f7153d",
-      "verified_at": "2026-12-18T01:07:22.700Z",
+      "content_hash": "5837c15cb15d0f48e3107e2590e9cfa38ba2f3bb6e1e92ec5559c6662ce960d9",
+      "verified_at": "2026-12-18T01:19:55.250Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:07:22.700Z"
+      "last_updated": "2026-12-18T01:19:55.250Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -4656,14 +4656,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openkruise-kruise",
-      "content_hash": "64c167138f838953d696651d66502717619656a80111516c8152a78bb1ed8ae1",
-      "verified_at": "2026-12-18T01:07:30.788Z",
+      "content_hash": "dc88ff85ccb815e0b75639f8fedab12ddf133115928974508884f650d0c5b479",
+      "verified_at": "2026-12-18T01:20:03.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:07:30.788Z"
+      "last_updated": "2026-12-18T01:20:03.269Z"
     },
     "callstack/react-native-paper": {
       "repository": "callstack/react-native-paper",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "b193d65961a8a0d1678b1a25002f4bfe65775d8fdb0c175e2882f760b735b228",
-      "verified_at": "2026-12-18T01:07:34.416Z",
+      "content_hash": "32b8898562369f2607ae3d888db76d7428d42d301de6603bf3e7be1145dff32d",
+      "verified_at": "2026-12-18T01:20:06.692Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:07:34.416Z"
+      "last_updated": "2026-12-18T01:20:06.692Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",
@@ -20586,14 +20586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
-      "content_hash": "06b8e953a16103cf11ba73ec23ae6501ab4a2a7f7850b90e1aef3a4494ce15ac",
-      "verified_at": "2026-12-18T01:07:18.791Z",
+      "content_hash": "ebb7ed5558c33d4ced0e8c3a7f6e0f130e2fb3e43ad191d71bd379462797128e",
+      "verified_at": "2026-12-18T01:19:52.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:07:18.791Z"
+      "last_updated": "2026-12-18T01:19:52.812Z"
     },
     "OpenUncensored/Inkling-2-Mini-Uncensored": {
       "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T01:07:46.711Z",
+  "last_updated": "2026-12-18T01:20:20.411Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T00:38:40.653Z",
@@ -353,7 +353,7 @@
       "staged_for_review": 1
     },
     "hmbown-codewhale-learnings.md": {
-      "processed_at": "2026-12-18T01:07:40.440Z",
+      "processed_at": "2026-12-18T01:20:14.378Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3228,7 +3228,7 @@
       "staged_for_review": 1
     },
     "openkruise-kruise-learnings.md": {
-      "processed_at": "2026-12-18T01:07:44.115Z",
+      "processed_at": "2026-12-18T01:20:17.834Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4043,7 +4043,7 @@
       "staged_for_review": 1
     },
     "hf-ai-sage-gigachat4-708b-a41b-learnings.md": {
-      "processed_at": "2026-12-18T01:07:43.096Z",
+      "processed_at": "2026-12-18T01:20:16.914Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },

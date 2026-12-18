@@ -1,26 +1,26 @@
-# Candidate Directive: [CD-GLZ4] guard image pre-download for OnDelete
+# Candidate Directive: [CD-X2HV] daemonset): guard image pre-download for OnDelete
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "openkruise/kruise",
-  "source_url": "https://github.com/openkruise/kruise",
-  "source_version": "dc3c0c1f",
-  "license": "NOASSERTION",
-  "timestamp": "2026-12-18T01:07:31.265Z",
-  "ai_provider": "zero-clone-structural-synthesizer",
+  "source_repository": "openkruise-kruise-learnings",
+  "source_url": "unknown",
+  "source_version": "HEAD",
+  "license": "Open-Source",
+  "timestamp": "2026-12-18T01:20:18.997Z",
+  "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "learn-github-openkruise-kruise",
+  "learning_id": "LEARN-EVO-openkruise-kruise-learnings",
   "canonical_classification": "candidate_directive"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openkruise/kruise](https://github.com/openkruise/kruise) (Revision: `dc3c0c1f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-18T01:07:31.265Z`  
-> **Learning ID**: `learn-github-openkruise-kruise`
+> **Provenance**: Harvested from [openkruise-kruise-learnings](unknown) (Revision: `HEAD`).  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T01:20:18.997Z`  
+> **Learning ID**: `LEARN-EVO-openkruise-kruise-learnings`
 
 
 ## Lifecycle Status
-- **Current Status**: `STAGED_FOR_REVIEW`
-- **Rejection / Holding Reason**: Quarantined for review: Incomplete rule definition or ungrounded evidence ()
+- **Current Status**: `QUARANTINED_REJECT`
+- **Rejection / Holding Reason**: Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records
 - **Retry Eligibility**: `YES`
 - **Candidate Domain**: Domain G
 
@@ -73,58 +73,50 @@ func TestCreateImagePullJobsForDaemonSetUpdate(t *testing.T) {
 			name:     "OnDelete without RollingU
 ```
 
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dc3c0c1f` are properly handled with clean fallback behavior.
-
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-18T01:07:31.262Z",
-  "decision": "NEEDS_REVIEW",
-  "decision_reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-  "recommended_action": "QUARANTINE_FOR_REVIEW",
-  "confidence_score": 0.69,
-  "confidence_justification": "Evaluated across 7 dimensions (Score: 69%). Source=PASS (TIER_3_COMMUNITY_OPEN), Evidence=FAIL (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
+  "validated_at": "2026-12-18T01:20:19.171Z",
+  "decision": "REJECT",
+  "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+  "recommended_action": "REJECT_FAIL_CLOSED",
+  "confidence_score": 0,
+  "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797556051262",
-    "title": "guard image pre-download for OnDelete",
+    "id": "cand-1797556819171",
+    "title": "daemonset): guard image pre-download for OnDelete",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
-    "source_id": "openkruise/kruise",
-    "source_uri": "https://github.com/openkruise/kruise",
+    "source_id": "openkruise-kruise-learnings",
+    "source_uri": "",
     "source_version": "HEAD",
-    "content_hash": "677c6e2009d0a6005312651df3beceaba94f386ece061891072f536dbd4443f3"
+    "content_hash": "f009323db9542f27ed114c928a9163d28f014c66737203c9f8c7cd95b8d85bf9"
   },
-  "evidence_fingerprint": "5c7fbcc97293e38f",
+  "evidence_fingerprint": "NO_EVIDENCE",
   "dimensions": {
     "source_reliability": {
-      "status": "PASS",
-      "score": 0.6,
-      "tier": "TIER_3_COMMUNITY_OPEN",
-      "findings": [],
+      "status": "FAIL",
+      "score": 0,
+      "tier": "UNTRUSTED_EXTERNAL",
+      "findings": [
+        "MISSING_SOURCE_URI: Knowledge has no source URL or locator"
+      ],
       "details": [
-        "Source originates from community open repository",
-        "Source version unpinned (HEAD), subject to upstream drift",
-        "Cryptographic SHA-256 payload integrity hash present"
+        "Source is completely untraceable; origin cannot be verified."
       ]
     },
     "evidence_quality": {
-      "status": "FAIL",
-      "score": 0,
+      "status": "WARN",
+      "score": 0.2,
       "corroboration_tier": "INDEPENDENCE_UNVERIFIED",
       "effective_sources": 0,
       "direct_evidence_ratio": 0,
-      "findings": [],
+      "findings": [
+        "NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records"
+      ],
       "details": [
-        "Direct empirical evidence ratio: 0% (0/5)",
-        "Evidence-to-claim lexical alignment: 0%"
+        "Claim is uncorroborated; relies solely on raw unverified source text."
       ]
     },
     "technical_correctness": {
@@ -155,7 +147,7 @@ Automated regression test asserting that input states reproducing defect `dc3c0c
     },
     "completeness": {
       "status": "PASS",
-      "score": 1,
+      "score": 0.85,
       "has_rule": true,
       "has_why": true,
       "has_when": true,
@@ -163,8 +155,7 @@ Automated regression test asserting that input states reproducing defect `dc3c0c
       "details": [
         "Preserves normative RULE declaration",
         "Preserves technical rationale (WHY)",
-        "Preserves operational boundary (WHEN TO APPLY)",
-        "Includes explicit negative example / anti-pattern contrast"
+        "Preserves operational boundary (WHEN TO APPLY)"
       ]
     },
     "freshness": {
@@ -174,7 +165,7 @@ Automated regression test asserting that input states reproducing defect `dc3c0c
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-18T01:07:31.262Z"
+        "Harvested/verified timestamp recorded: 2026-12-18T01:20:19.171Z"
       ]
     },
     "duplication_and_conflict": {
@@ -190,19 +181,14 @@ Automated regression test asserting that input states reproducing defect `dc3c0c
   },
   "detected_contradictions": [],
   "missing_information": [
+    "Source provenance",
     "Empirical evidence records"
   ],
   "limitations": [
     "Staleness risk: MEDIUM"
   ],
-  "evidence_references": [
-    "EVID-UNSPECIFIED",
-    "EVID-UNSPECIFIED",
-    "EVID-UNSPECIFIED",
-    "EVID-UNSPECIFIED",
-    "EVID-UNSPECIFIED"
-  ],
-  "auth_token": "b9962a56758d95752155797a492fd25e4bf230b280b3c019da41ad8d66173f07"
+  "evidence_references": [],
+  "auth_token": "7b706277c2d52c9b948e5b98fb11f57a0e2a4def1943cd0e2adfdf7b80234b9a"
 }
 ```
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T01:07:45.969Z",
+  "last_updated": "2026-12-18T01:20:19.567Z",
   "total_records": 4341,
   "domains": {
     "A": {
@@ -17420,8 +17420,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "2afe1ed60e171ad8e4e005d628fa1488ced982de40bd1f769de3c17a85be0812",
-      "created_at": "2026-12-18T01:07:36.790Z"
+      "content_hash": "affaa17fea7543b523ebf93ec5439cf2415884089a4cb6e4aedeee8226d3da5b",
+      "created_at": "2026-12-18T01:20:10.812Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -18182,8 +18182,8 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "852a3d983ff4fbb937bda59316875c292ef9609212fe524a2a1e64820476db0e",
-      "created_at": "2026-12-18T01:07:23.630Z"
+      "content_hash": "0906157f4f9493610026350992c6af92c27950de6c1bccfd1aec8436c7b755f9",
+      "created_at": "2026-12-18T01:19:56.045Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -19136,8 +19136,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "d7abde313cc09db1bade1ab1738c2764355a7615ebefc3e16a5b78191b4794e4",
-      "created_at": "2026-12-18T01:07:35.435Z"
+      "content_hash": "6815a238492b10d009e162e36471e79ff8826aad7040bd2c9f803b00e7dcf292",
+      "created_at": "2026-12-18T01:20:07.552Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -20673,8 +20673,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "42504b896dd4ed21a716dae923f7b656d69e96fbd4a3299a5dbd251ec0bbf5a5",
-      "created_at": "2026-12-18T01:07:41.954Z"
+      "content_hash": "3e41284654666f29b2238a93c9b1b6f4e055296a93fae0850654a8fffd251135",
+      "created_at": "2026-12-18T01:20:15.716Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -27502,8 +27502,8 @@
       "title": "Architecture Intelligence: openkruise/kruise Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openkruise-kruise-architecture-intelligence-openkruise-kruise-core-invariants.md",
       "repository": "openkruise/kruise",
-      "content_hash": "c046d464710918f807054bd10fbbecf7f02ebe1391e2e440c3d3c96b96598663",
-      "created_at": "2026-12-18T01:07:31.695Z"
+      "content_hash": "e4dd68dcb72232b8a1588a08ee4758f907a89ea26951a7eb3a2f023fe4905d53",
+      "created_at": "2026-12-18T01:20:04.088Z"
     },
     "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-core-invariants",
@@ -27571,8 +27571,8 @@
       "title": "Architecture Intelligence: openkruise-kruise-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openkruise-kruise-learnings-architecture-intelligence-openkruise-kruise-learning.md",
       "repository": "openkruise-kruise-learnings",
-      "content_hash": "922926394ccbdea023818c8f065bbb99cb145ce1b14fc47f596e63f0cfaff2bb",
-      "created_at": "2026-12-18T01:07:45.969Z"
+      "content_hash": "7c9ca1d8e06311d15d23573203bfe5dec35abb37c9ad0353dbeb8ffcd0460e75",
+      "created_at": "2026-12-18T01:20:19.567Z"
     },
     "domain_intelligence-research-knowledge-intelligence-viggle-viggle-remake-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-viggle-viggle-remake-core-invariants",
@@ -49540,8 +49540,8 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaChat4-708B-A41B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-708b-a41b-research-knowledge-intelligence-ai-sage-gigachat4.md",
       "repository": "ai-sage/GigaChat4-708B-A41B",
-      "content_hash": "5d16f21fbeefde3825416ebdc9478648abff06368877bc4cefcac139ae7dea96",
-      "created_at": "2026-12-18T01:07:19.322Z"
+      "content_hash": "04bb8c6aa3486005852bbd6fc944429e7107f9c581f507622c82d25bce3e119d",
+      "created_at": "2026-12-18T01:19:53.232Z"
     },
     "DOM-D-33234269": {
       "record_id": "DOM-D-33234269",
@@ -49591,8 +49591,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigachat4-708b-a41b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-708b-a41b-learnings-research-knowledge-intelligence-hf-ai-s.md",
       "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
-      "content_hash": "864129f0170b61c1df877f376355edbbc495e76d2a44593373a633086bf27e73",
-      "created_at": "2026-12-18T01:07:43.626Z"
+      "content_hash": "4ad5c663c19cda6a7d78249b2a9237ff6eeb1aaa4102d2886110a34caba139a8",
+      "created_at": "2026-12-18T01:20:17.378Z"
     },
     "DOM-H-C23687A0": {
       "record_id": "DOM-H-C23687A0",

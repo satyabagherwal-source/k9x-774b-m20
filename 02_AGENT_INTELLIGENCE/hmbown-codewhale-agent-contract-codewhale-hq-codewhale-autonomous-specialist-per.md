@@ -6,7 +6,7 @@
   "source_url": "https://github.com/Hmbown/Codewhale",
   "source_version": "302b74f7",
   "license": "MIT",
-  "timestamp": "2026-12-18T01:07:23.204Z",
+  "timestamp": "2026-12-18T01:19:55.669Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `302b74f7`).  
-> **License**: MIT | **Timestamp**: `2026-12-18T01:07:23.204Z`  
+> **License**: MIT | **Timestamp**: `2026-12-18T01:19:55.669Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:07:21.032Z  
+> **Harvest Timestamp**: 2026-12-18T01:19:53.880Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

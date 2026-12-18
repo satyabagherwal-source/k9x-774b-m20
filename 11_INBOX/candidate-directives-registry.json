@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T01:07:45.533Z",
+  "last_updated": "2026-12-18T01:20:19.172Z",
   "directives": [
     {
       "id": "CD-001",
@@ -160403,11 +160403,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-GFR7",
+      "id": "CD-WKD1",
       "directive_title": "scope the rate-limit notice to the active provider",
       "source_repo": "codewhale-hq/Codewhale",
       "source_commit": "302b74f7",
-      "staged_file": "11_INBOX/candidate-directives/CD-GFR7-scope-the-rate-limit-notice-to-the-active-provider.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WKD1-scope-the-rate-limit-notice-to-the-active-provider.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-18",
@@ -160425,11 +160425,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-GTVY",
+      "id": "CD-WZI7",
       "directive_title": "engine): scope the rate-limit notice to the active provider",
       "source_repo": "hmbown-codewhale-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-GTVY-engine-scope-the-rate-limit-notice-to-the-active-provider.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WZI7-engine-scope-the-rate-limit-notice-to-the-active-provider.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -162374,53 +162374,53 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-GLZ4",
+      "id": "CD-WQJX",
       "directive_title": "guard image pre-download for OnDelete",
       "source_repo": "openkruise/kruise",
       "source_commit": "dc3c0c1f",
-      "staged_file": "11_INBOX/candidate-directives/CD-GLZ4-guard-image-pre-download-for-ondelete.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WQJX-guard-image-pre-download-for-ondelete.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-18",
       "domain_letter": "G"
     },
     {
-      "id": "CD-GOU5",
+      "id": "CD-WT71",
       "directive_title": "wrong results from selection ORDER BY segment pruning under null handling",
       "source_repo": "apache/pinot",
       "source_commit": "6de30cf3",
-      "staged_file": "11_INBOX/candidate-directives/CD-GOU5-wrong-results-from-selection-order-by-segment-pruning-under-null-handling.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WT71-wrong-results-from-selection-order-by-segment-pruning-under-null-handling.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-18",
       "domain_letter": "I"
     },
     {
-      "id": "CD-GPWS",
-      "directive_title": "NUC 227 Population Find-or-Create",
+      "id": "CD-WVR7",
+      "directive_title": "Draft NUC 229 Semicolon-Separated Argument Rows",
       "source_repo": "NucleoidAI/Nucleoid",
-      "source_commit": "bd60351c",
-      "staged_file": "11_INBOX/candidate-directives/CD-GPWS-nuc-227-population-find-or-create.md",
+      "source_commit": "6c4d0280",
+      "staged_file": "11_INBOX/candidate-directives/CD-WVR7-draft-nuc-229-semicolon-separated-argument-rows.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-18",
       "domain_letter": "G"
     },
     {
-      "id": "CD-REV-C09632",
+      "id": "CD-REV-0BF20C",
       "directive_title": "engine): scope the rate-limit notice to the active provider",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "source_repo": "hmbown-codewhale",
       "domain_letter": "G",
-      "staged_file": "11_INBOX/candidate-directives/CD-REV-C09632-engine-scope-the-rate-limit-notice-to-th.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0BF20C-engine-scope-the-rate-limit-notice-to-th.md",
       "staged_date": "2026-12-18"
     },
     {
-      "id": "CD-GWZH",
+      "id": "CD-X2HV",
       "directive_title": "daemonset): guard image pre-download for OnDelete",
       "source_repo": "openkruise-kruise-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-GWZH-daemonset-guard-image-pre-download-for-ondelete.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-X2HV-daemonset-guard-image-pre-download-for-ondelete.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",

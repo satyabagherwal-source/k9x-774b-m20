@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "bd60351c",
+  "source_version": "6c4d0280",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T01:07:36.365Z",
+  "timestamp": "2026-12-18T01:20:10.436Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `bd60351c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T01:07:36.365Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `6c4d0280`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T01:20:10.436Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `bd60351c`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `6c4d0280`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:07:34.457Z  
+> **Harvest Timestamp**: 2026-12-18T01:20:08.163Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1743,7 +1743,163 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bd60351c` (2026-12-18)
+### Incident Patch 1: `6c4d0280` (2026-12-18)
+**Commit Message**: Draft NUC 229 Semicolon-Separated Argument Rows
+
+Category: Syntax enhancement (continuous mode, drawn uniformly from the
+five automatically selectable categories).
+
+Requested change: a `;` between the arguments of a call ends a row, and a
+call with rows calls its callee once per row, in order, and gives the
+list of the results: `f(1, 2; 3, 4)` is `[f(1, 2), f(3, 4)]`, and
+`Edge("a", "b"; "b", "c")` creates both edges. The callee and a method's
+receiver are evaluated once; each row is an ordinary argument list;
+`super(...)` and parenthesized expressions keep their errors. Only calls
+that raised `SyntaxError("Expected ')' but found ';'")` change.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -87,6 +87,7 @@ Created: 31-Jul-2026
+ | [201](nuc-0201.md) | Property Picks | Accepted |
+ | [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Accepted |
++| [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Draft |
+ 
+ ### Runtime features
+ 
+@@ -511,6 +512,7 @@ Created: 31-Jul-2026
+ | [226](nuc-0226.md) | Multi-Property Transitive Paths | Standards Track | Reasoning enhancement | Accepted |
+ | [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
+ | [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Draft |
++| [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0229.md` (added, +112/-0)
+```diff
+@@ -0,0 +1,112 @@
++# NUC 229 -- Semicolon-Separated Argument Rows
++
++```
++NUC: 229
++Title: Semicolon-Separated Argument Rows
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 17-Dec-2026
++```
++
++## Abstract
++
++- Add argument rows to calls, as SQL's `INSERT ... VALUES` inserts several
++  rows in one statement, with the row separator that
++  [NUC 199](nuc-0199.md) gave list literals. A `;` standing directly
++  between the arguments of a call ends a row. A call with at least one such
++  `;` calls its callee once per row, in order, each time with that row's
++  arguments, and gives the list of the results: `f(1, 2; 3, 4)` is
++  `[f(1, 2), f(3, 4)]`, and `Person("Ann", 30; "Bob", 25)` creates both
++  people and gives the list of the two instances.
++  - Each row is an ordinary argument list: positional arguments, named
++    arguments with or without commas ([NUC 175](nuc-0175.md)) and spread
++    arguments, with a trailing comma allowed. Rows may differ in length.
++  - A trailing `;` closes the last row, as it does in a list of rows, so
++    `f(1, 2;)` is `[f(1, 2)]`. An empty row, as in `f(;)` or
++    `f(1; ; 2)`, stays a syntax error.
++- The callee, with the receiver of a method call, is evaluated once,
++  before the first row, and each row's arguments just before its own call.
++  Otherwise the call behaves as its list spelling `[f(1, 2), f(3, 4)]`,
++  with the same value, reads, dependencies and liveness: a declaration
++  that holds one re-evaluates when a row's argument changes, as the list
++  spelling does, and a class-level rule may hold one. An error raised in a
++  row stops the call at that row, as it stops the list.
++- Rows apply to function, method and constructor calls, with or without
++  `new`. A `;` inside a nested function body, block, object literal, list
++  or string keeps its meaning. `super(...)` keeps its errors, since a
++  constructor makes one parent call, and so does a parenthesized
++  expression: `(1; 2)` still raises
++  `SyntaxError("Expected ')' but found ';'")`.
++- No token kind or keyword is added. At the accepted revision a call with
++  a `;` between its arguments raises
++  `SyntaxError("Expected ')' but found ';'")`, so only programs that
++  failed to parse change.
++- This continuous Syntax enhancement proposal drops the callee and both
++  parentheses of every row after the first, so the token comparison runs:
++  each new case is paired with its most compact accepted spelling, such as
++  one call statement per row or the list of the calls.
++
++## Motivation
++
++- A world model states many facts of one shape: the members of a family,
++  the edges of a graph, the items of a catalog, the readings of a sensor.
++  Each fact is one constructor call today, and the class name, both
++  parentheses and a line break repeat for every fact:
++
++  ```
++  class Edge(this.from, this.to)
++  Edge("a", "b")
++  Edge("b", "c")
++  Edge("c", "d")
++  ```
++
++- SQL inserts a table of rows with one `INSERT ... VALUES (...), (...)`
++  statement, and Prolog and Datalog programs state their facts as a table.
++  [NUC 199](nuc-0199.md) gave list literals rows for grids. Calls are the
++  other place where a program writes a table of values, and the same `;`
++  separates their rows, so the facts above become one statement:
++
++  ```
++  Edge("a", "b"; "b", "c"; "c", "d")
++  ```
++
++  The three calls take 20 lexer tokens with their line breaks, and the
++  rows 14: each row after the first saves the callee, both parentheses
++  and the line break, and spends one `;`.
++- The value is the list of what the calls return, so a declaration keeps
++  the facts it created, `edges = Edge("a", "b"; "b", "c")`, and functions
++  and methods take rows as constructors do: `area(2, 3; 4, 5)` is
++  `[area(2, 3), area(4, 5)]`.
++- Evaluating the callee once keeps a row call linear. Copying the callee
++  into every row, as the list spelling does, would evaluate
++  `make().add` again for each row, and callees that hold rows of their own
++  would multiply their source with every level of nesting.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `bd60351c` (2026-12-18)
 **Commit Message**: NUC 227 Population Find-or-Create
 
 Automatic-Accepted under the automatic acceptance rule, in a continuous
@@ -2167,47 +2323,22 @@ not list among its differences.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 227 Population Find-or-Create
+## X. Draft NUC 229 Semicolon-Separated Argument Rows
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bd60351c`: NUC 227 Population Find-or-Create. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c4d0280`: Draft NUC 229 Semicolon-Separated Argument Rows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Population find-or-create
-
-**A visit that corrects the birth year moves to the record of the patient born then**
-
-```nuc
-class Patient
-class Visit
-$Visit.patient = Patient.findOrCreate({name: $Visit.name born: $Visit.born}, {since: $Visit.day})
-Visit(name="Ann Lee", born=1990, day=1)
-v = Visit(name="Ann Lee", born=2001, day=2)
-v.born = 1990
-[v.patient == Visit[0].patient, v.patient.since, Patient.length]
-# return: [true,1,2]
-```
-
-- [NUC 227](docs/nuc-0227.md) adds `Name.findOrCreate(match)` and
-  `Name.findOrCreate(match, defaults)` to declared classes: the call returns
-  the first instance whose properties equal every entry of `match`, and
-  otherwise creates one from the entries of `match` and then `defaults`, as
-  `Name.from` creates it.
-- Each visit runs the class-level rule. The first visit creates Ann's
-  record of 1990 with its day as `since`, and the second creates a record of
-  2001. Correcting the second visit's birth year moves it to the first
-  record, which keeps the `since` it was created with, and the record of
-  2001 stays. See the
-  [root contract](nucleoid.spec.md#population-find-or-create).
-
+| [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Draft |
+| [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2217,7 +2348,7 @@ v.born = 1990
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bd60351c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c4d0280` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

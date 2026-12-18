@@ -6,7 +6,7 @@
   "source_url": "https://github.com/apache/pinot",
   "source_version": "6de30cf3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T01:07:34.974Z",
+  "timestamp": "2026-12-18T01:20:07.118Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-pinot",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `6de30cf3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T01:07:34.974Z`  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T01:20:07.118Z`  
 > **Learning ID**: `learn-github-apache-pinot`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:07:32.265Z  
+> **Harvest Timestamp**: 2026-12-18T01:20:04.905Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

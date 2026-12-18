@@ -1,11 +1,11 @@
 # Candidate Directive: daemonset): guard image pre-download for OnDelete
 
-- **Directive ID**: `CD-REV-F8CFB4`
+- **Directive ID**: `CD-REV-E6552C`
 - **Status**: `STAGED_FOR_HUMAN_REVIEW`
 - **Target Domain**: Domain G (Architecture Intelligence)
 - **Source Repository**: `openkruise-kruise`
 - **Source File**: `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openkruise-kruise-learnings.md`
-- **Observed At**: 2026-12-18T01:07:28.566Z
+- **Observed At**: 2026-12-18T01:20:01.282Z
 
 ## Governance Notice
 > ⚠️ **HIGH-IMPACT DOMAIN GATE**: This candidate belongs to Domain G, which governs fundamental architecture, human needs, or core invariants. In compliance with Rule 28 and Anti-Drift Invariants, an AI model cannot autonomously promote this record. Explicit human approval is required.
