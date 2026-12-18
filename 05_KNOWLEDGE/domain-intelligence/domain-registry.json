@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T20:07:09.570Z",
+  "last_updated": "2026-12-18T20:17:51.720Z",
   "total_records": 4402,
   "domains": {
     "A": {
@@ -16864,8 +16864,8 @@
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "repository": "typedb/typedb",
-      "content_hash": "bacd3e8580fcc93069ada4ec7df3fcde940542ceeaca0ae65e9178eba36ac257",
-      "created_at": "2026-12-08T22:22:19.641Z"
+      "content_hash": "eda6d78ad606f3a7605d807dbb60940a490c003a3593dbb415d91fb2767a125a",
+      "created_at": "2026-12-18T20:17:44.525Z"
     },
     "DOM-D-6D95F34C": {
       "record_id": "DOM-D-6D95F34C",
@@ -31238,8 +31238,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-research-knowledge-intelligence-baai-bge-small-en-v1-5.md",
       "repository": "BAAI/bge-small-en-v1.5",
-      "content_hash": "18bd5909263e015b7b772e4578e7bcfb8ccf220670d1ea60f4d3c66cda3cbe8c",
-      "created_at": "2026-12-13T07:45:31.810Z"
+      "content_hash": "03e62c184f6cbbf13ebcf24421b5ceba1b43f441e84d44f1bb4a6040624530e1",
+      "created_at": "2026-12-18T20:17:28.837Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria",
@@ -31247,8 +31247,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-small-en-v1.5-learnings",
-      "content_hash": "645ecc6178f561fed827e8fea089a8387ea007f6d4c1e3fcd0147ac297b2ef90",
-      "created_at": "2026-12-13T07:45:43.049Z"
+      "content_hash": "34aef6e0ef73c9fbebc53c15a367ca4695c5f198fbbe9d9b85c1efc895befd55",
+      "created_at": "2026-12-18T20:17:50.587Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants",
@@ -34044,8 +34044,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "9e3cf67b15f790e70df6f999f2b58cd5bca987015d46f65e959fdc002f05e123",
-      "created_at": "2026-12-17T21:47:11.698Z"
+      "content_hash": "841a6a33e7b79b6e68e63c7e8ba238c04a02d22bc5caf3e49bfe9dc5f4434202",
+      "created_at": "2026-12-18T20:17:41.329Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -34869,8 +34869,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "repository": "kubearmor/KubeArmor",
-      "content_hash": "fab1590f17a7e524e4697565f751d73c8cb1272f48dfbe8c0ca0055f2effa2ff",
-      "created_at": "2026-12-17T03:56:45.318Z"
+      "content_hash": "6b00b1b21154fb49bf5b7796ddd1fde7abbd84d6ea2d1b2ede3b1023f4aac080",
+      "created_at": "2026-12-18T20:17:31.552Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants",
@@ -34878,8 +34878,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-learnings-deployment-operations-intelligence-kubearmor-kubea.md",
       "repository": "kubearmor-kubearmor-learnings",
-      "content_hash": "290c317f1887a8439282ac7d4b77da935400bcdc42c8cf4172e6c74660003a5f",
-      "created_at": "2026-12-17T03:56:55.103Z"
+      "content_hash": "f29a5bb58a09955452b2cd773bffec8e68d84b6e2dcf4f4709a95097a3fc76cd",
+      "created_at": "2026-12-18T20:17:49.245Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv",
@@ -41104,10 +41104,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "6a369e1d2b5815995399a320b59de2e7790b7386b7f03915e2cf2be7815e7d1f",
-      "created_at": "2026-12-18T04:14:28.257Z"
+      "content_hash": "d841aa6d5f177da9b6b729a16d4a3168467074f2b15cda55de5fde1e49098785",
+      "created_at": "2026-12-18T20:17:38.401Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -41332,8 +41332,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "0d6910de26fbc8d4da87021dc1daf2bea2afdb52ff1ad3159283fb74c3c6f154",
-      "created_at": "2026-12-14T06:08:25.190Z"
+      "content_hash": "6cf68b538af29f8ee82eb15e16edf5732c029339f12fdbbe194a584f41f27bd3",
+      "created_at": "2026-12-18T20:17:51.720Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",

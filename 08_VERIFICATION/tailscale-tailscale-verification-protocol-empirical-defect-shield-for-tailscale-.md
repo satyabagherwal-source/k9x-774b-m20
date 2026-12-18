@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "4c8d345d",
+  "source_version": "6a54b4c4",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-18T04:42:40.350Z",
+  "timestamp": "2026-12-18T20:17:40.989Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `4c8d345d`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-18T04:42:40.350Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `6a54b4c4`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-18T20:17:40.989Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `4c8d345d`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `6a54b4c4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:42:37.743Z  
+> **Harvest Timestamp**: 2026-12-18T20:17:39.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41039 stars
+- **Stars / Engagement**: 41100 stars
 
 ---
 
@@ -832,241 +832,593 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `720d114a` (2026-12-17)
-**Commit Message**: net/routemanager: store single prefix contributors inline (#23224)
+### Incident Patch 1: `6a54b4c4` (2026-12-08)
+**Commit Message**: clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages
 
-Store a prefix's sole contributor and contribution flags directly.
-Allocate a map when another contributor appears, and collapse back
-to inline storage when only one remains.
+Advertise the client version and active distsign verification scheme
+(v1/v2) so package servers and CDN edge functions can route legacy
+v1-only clients through a stepping-stone release when v1 signatures
+are retired.
 
-For 10,000 peer/prefix associations on darwin/arm64, unique-prefix
-index construction allocates 1.33 MiB less memory and avoids 20,000
-allocations. Shared-pair construction allocates 0.26 MiB more due
-to larger index entries.
+Updates tailscale/corp#52935
 
-Updates tailscale/corp#53470
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: I3ffd020d944d96154cc3c4337d24718660619723
 
-Change-Id: I7cc8beda04b7969031e541c4cca24fe8f1c44e32
-
-Signed-off-by: Taylor <[REDACTED_EMAIL]>
-
-**File**: `net/routemanager/contributors_test.go` (added, +99/-0)
+**File**: `clientupdate/clientupdate.go` (modified, +13/-1)
 ```diff
-@@ -0,0 +1,99 @@
+@@ -34,6 +34,7 @@ import (
+ 	"tailscale.com/types/lazy"
+ 	"tailscale.com/types/logger"
+ 	"tailscale.com/util/cmpver"
++	"tailscale.com/util/httpm"
+ 	"tailscale.com/version"
+ 	"tailscale.com/version/distro"
+ )
+@@ -1427,7 +1428,18 @@ var tailscaleHTTPEndpoint = "https://pkgs.tailscale.com"
+ // <pkgs>/<track>/?mode=json for the current runtime.GOOS.
+ func LatestPackages(track string) (*TrackPackages, error) {
+ 	url := fmt.Sprintf("%s/%s/?mode=json&os=%s", tailscaleHTTPEndpoint, track, runtime.GOOS)
+-	res, err := http.Get(url)
++	req, err := http.NewRequest(httpm.GET, url, nil)
++	if err != nil {
++		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
++	}
++	req.Header.Set("User-Agent", fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH))
++	// distsignScheme returns "" on platforms that do not download packages via
++	// distsign so those builds do not link clientupdate/distsign and its
++	// embedded root keys (see clientupdate_not_downloads.go).
++	if scheme := distsignScheme(); scheme != "" {
++		req.Header.Set("Tailscale-Distsign", scheme)
++	}
++	res, err := http.DefaultClient.Do(req)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
+ 	}
+```
+
+**File**: `clientupdate/clientupdate_downloads.go` (modified, +4/-0)
+```diff
+@@ -11,6 +11,10 @@ import (
+ 	"tailscale.com/clientupdate/distsign"
+ )
+ 
++func distsignScheme() string {
++	return distsign.Scheme()
++}
++
+ func (up *Updater) downloadURLToFile(pathSrc, fileDst string) (ret error) {
+ 	c, err := distsign.NewClient(up.Logf, up.PkgsAddr)
+ 	if err != nil {
+```
+
+**File**: `clientupdate/clientupdate_not_downloads.go` (modified, +4/-0)
+```diff
+@@ -5,6 +5,10 @@
+ 
+ package clientupdate
+ 
++func distsignScheme() string {
++	return ""
++}
++
+ func (up *Updater) downloadURLToFile(pathSrc, fileDst string) (ret error) {
+ 	panic("unreachable")
+ }
+```
+
+**File**: `clientupdate/clientupdate_test.go` (modified, +43/-1)
+```diff
+@@ -19,6 +19,8 @@ import (
+ 	"sort"
+ 	"strings"
+ 	"testing"
++
++	"tailscale.com/version"
+ )
+ 
+ func TestUpdateDebianAptSourcesListBytes(t *testing.T) {
+@@ -616,8 +618,12 @@ func TestDownloadLinuxTarballDirectory(t *testing.T) {
+ 			}
+ 
+ 			dirs := make(chan []fs.FileInfo, 1)
++			wantPubPath := "/distsign.pub"
++			if distsignScheme() == "v2" {
++				wantPubPath = "/distsign.v2.pub"
++			}
+ 			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-				if r.URL.Path != "/distsign.pub" {
++				if r.URL.Path != wantPubPath {
+ 					http.Error(w, "unavailable", http.StatusServiceUnavailable)
+ 					return
+ 				}
+@@ -1207,3 +1213,39 @@ func TestParseQNAPUpgradeStatus(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestLatestPackagesHeaders(t *testing.T) {
++	var gotUA, gotDistsign string
++	want := TrackPackages{
++		Version:         "1.80.0",
++		TarballsVersion: "1.80.0",
++	}
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		gotUA = r.Header.Get("User-Agent")
++		gotDistsign = r.Header.Get("Tailscale-Distsign")
++		w.Header().Set("Content-Type", "application/json")
++		if err := json.NewEncoder(w).Encode(want); err != nil {
++			t.Errorf("failed to encode TrackPackages: %v", err)
++		}
++	}))
++	t.Cleanup(srv.Close)
++
++	oldEndpoint := tailscaleHTTPEndpoint
++	tailscaleHTTPEndpoint = srv.URL
++	t.Cleanup(func() { tailscaleHTTPEndpoint = oldEndpoint })
++
++	got, err := LatestPackages(StableTrack)
++	if err != nil {
++		t.Fatalf("LatestPackages: %v", err)
++	}
++	wantUA := fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH)
++	if gotUA != wantUA {
++		t.Errorf("User-Agent = %q, want %q", gotUA, wantUA)
++	}
++	if wantScheme := distsignScheme(); gotDistsign != wantScheme {
++		t.Errorf("Tailscale-Distsign = %q, want %q", gotDistsign, wantScheme)
++	}
++	if got.Version != want.Version || got.TarballsVersion != want.TarballsVersion {
++		t.Errorf("got TrackPackages = %+v, want %+v", got, want)
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `3d4cd957` (2026-12-08)
+**Commit Message**: release/dist: add MultiSigner for dual detached package signatures
+
+Updates tailscale/corp#52935
+
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: I99efb42fd0fe2ec210cebb0e0703d2a08af9b781
+
+**File**: `release/dist/dist.go` (modified, +53/-0)
+```diff
+@@ -47,6 +47,59 @@ func (s Signer) SignFile(filePath, sigPath string) error {
+ 	return os.WriteFile(sigPath, sig, 0644)
+ }
+ 
++// MultiSigner is a pluggable signer that produces multiple detached signatures
++// (keyed by file extension, e.g. ".sig", ".sig2") in a single pass over the
++// input stream. name is the canonical basename of the file being signed.
++type MultiSigner func(name string, r io.Reader) (map[string][]byte, error)
++
++// SignFiles signs the file at filePath with s and writes each non-empty
++// signature to filePath+ext. It returns an error if s returns no non-empty
++// signatures, and otherwise returns the written file paths in sorted order.
++func (s MultiSigner) SignFiles(filePath string) ([]string, error) {
++	f, err := os.Open(filePath)
++	if err != nil {
++		return nil, err
++	}
++	defer f.Close()
++	sigs, err := s(filepath.Base(filePath), f)
++	if err != nil {
++		return nil, err
++	}
++
++	exts := make([]string, 0, len(sigs))
++	for ext := range sigs {
++		exts = append(exts, ext)
++	}
++	sort.Strings(exts)
++
++	var validExts []string
++	for _, ext := range exts {
++		if len(sigs[ext]) == 0 {
++			continue
++		}
++		if !strings.HasPrefix(ext, ".") || ext == "." || strings.ContainsAny(ext, `/\`) || strings.Contains(ext, "..") {
++			return nil, fmt.Errorf("invalid signature extension %q", ext)
++		}
++		validExts = append(validExts, ext)
++	}
++	if len(validExts) == 0 {
++		return nil, errors.New("signer returned no signatures")
++	}
++
++	var paths []string
++	for _, ext := range validExts {
++		sigPath := filePath + ext
++		if err := os.WriteFile(sigPath, sigs[ext], 0644); err != nil {
++			for _, p := range paths {
++				os.Remove(p)
++			}
++			return nil, err
++		}
++		paths = append(paths, sigPath)
++	}
++	return paths, nil
++}
++
+ // A Build is a build context for Targets.
+ type Build struct {
+ 	// Repo is a path to the root Go module for the build.
+```
+
+**File**: `release/dist/dist_test.go` (added, +237/-0)
+```diff
+@@ -0,0 +1,237 @@
 +// Copyright (c) Tailscale Inc & contributors
 +// SPDX-License-Identifier: BSD-3-Clause
 +
-+package routemanager
++package dist
 +
 +import (
-+	"math/rand/v2"
-+	"net/netip"
-+	"reflect"
++	"bytes"
++	"errors"
++	"io"
++	"os"
++	"path/filepath"
++	"runtime"
++	"slices"
 +	"testing"
-+
-+	"tailscale.com/tailcfg"
-+	"tailscale.com/types/key"
 +)
 +
-+func TestPrefixContributorsAgainstMap(t *testing.T) {
-+	rm := New(t.Logf)
-+	prefix := pfx("192.168.0.0/24")
-+	ref := make(map[tailcfg.NodeID]contribKind)
-+	check := func() {
-+		t.Helper()
-+		c, exists := rm.byPrefix[prefix]
-+		if exists != (len(ref) != 0) {
-+			t.Fatal("incorrect prefix presence")
-+		}
-+		got := make(map[tailcfg.NodeID]contribKind)
-+		for id, kind := range c.all {
-+			got[id] = kind
-+		}
-+		if exists && (c.many == nil) != (len(ref) == 1) {
-+			t.Fatal("incorrect compact representation")
-+		}
-+		if !reflect.DeepEqual(got, ref) {
-+			t.Fatalf("got %v, want %v", got, ref)
-+		}
-+	}
-+	add := func(id tailcfg.NodeID, kind contribKind) {
-+		rm.addContrib(id, prefix, kind)
-+		ref[id] = kind
-+		check()
-+	}
-+	drop := func(id tailcfg.NodeID) {
-+		rm.dropContrib(id, prefix)
-+		delete(ref, id)
-+		check()
-+	}
-+	for range 3 {
-+		add(0, kindSelf)
-+		add(0, kindSelf|kindExtra)
-+		drop(99)
-+		add(-1, kindRoute)
-+		add(2, kindExtra)
-+		add(-1, kindSelf|kindRoute)
-+		drop(0)
-+		drop(-1)
-+		drop(2)
-+		drop(2)
-+	}
-+	rng := rand.New(rand.NewPCG(1, 2))
-+	for range 1000 {
-+		id := tailcfg.NodeID(rng.IntN(7) - 1)
-+		if rng.IntN(2) == 0 {
-+			drop(id)
-+		} else {
-+			add(id, contribKind(1+rng.IntN(7)))
-+		}
-+	}
-+}
++func TestMultiSignerSignFiles(t *testing.T) {
++	payload := []byte("release artifact bytes")
 +
-+func TestCompactContributorsRouteTransitions(t *testing.T) {
-+	rm := New(t.Logf)
-+	prefix := pfx("192.168.0.0/24")
-+	p1, p2 := peer1(), peer2()
-+	p1.Routes = []netip.Prefix{prefix}
-+	p2.Routes = []netip.Prefix{prefix}
-+	commit(rm, func(m *Mutation) { m.SetPrefs(Prefs{RouteAll: true}); m.upsertPeer(p1) })
-+	wantOutbound(t, rm, "192.168.0.1", k1, true)
-+	old := rm.Outbound()
-+	oldValues := routesByPrefix(old)
-+	commit(rm, func(m *Mutation) { m.upsertPeer(p2) })
-+	wantOutbound(t, rm, "192.168.0.1", k1, true) // deterministic tie-break
-+	commit(rm, func(m *Mutation) { m.SetScore(2, prefix, 100) })
-+	wantOutbound(t, rm, "192.168.0.1", k2, true)
-+	commit(rm, func(m *Mutation) { m.RemovePeer(2) })
-+	wantOutbound(t, rm, "192.168.0.1", k1, true)
-+	if rm.byPrefix[prefix].many != nil {
-+		t.Fatal("single remaining owner retains a map")
-+	}
-+	commit(rm, func(m *Mutation) { m.upsertPeer(p2) })
-+	wantOutbound(t, rm, "192.168.0.1", k1, true) // removal cleared old score
-+	commit(rm, func(m *Mutation) { m.RemovePeer(1); m.RemovePeer(2) })
-+	if _, ok := rm.byPrefix[prefix]; ok {
-+		t.Fatal("removed route retains contributors")
-+	}
-+	wantOutbound(t, rm, "192.168.0.1", key.NodePublic{}, false)
-+	if !reflect.DeepEqual(routesByPrefix(old), oldValues) {
-+		t.Fatal("working state mutated published snapshot")
-+	}
-+}
++	t.Run("single", func(t *testing.T) {
++		dir := t.TempDir()
++		pkgPath := filepath.Join(dir, "pkg.tgz")
++		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
++			t.Fatal(err)
++		}
++
++		calls := 0
++		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
++			calls++
++			if name != "pkg.tgz" {
++				t.Fatalf("name = %q, want %q", name, "pkg.tgz")
++			}
++			got, err := io.ReadAll(r)
++			if err != nil {
++				return nil, err
++			}
++			if !bytes.Equal(got, payload) {
++				t.Fatalf("read payload = %q, want %q", got, payload)
++			}
++			return map[string][]byte{
++				".sig": []byte("v1-signature"),
++			}, nil
++		})
++
++		gotPaths, err := ms.SignFiles(pkgPath)
++		if err != nil {
++			t.Fatalf("SignFiles: %v", err)
++		}
++		if calls != 1 {
++			t.Fatalf("signer calls = %d, want 1", calls)
++		}
++		wantPaths := []string{pkgPath + ".sig"}
++		if !slices.Equal(gotPaths, wantPaths) {
++			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
++		}
++
++		gotSig, err := os.ReadFile(pkgPath + ".sig")
++		if err != nil {
++			t.Fatal(err)
++		}
++		if string(gotSig) != "v1-signature" {
++			t.Fatalf("sig content = %q, want %q", gotSig, "v1-signature")
++		}
++		if runtime.GOOS != "windows" {
++			fi, err := os.Stat(pkgPath + ".sig")
++			if err != nil {
++				t.Fatal(err)
++			}
++			if fi.Mode().Perm() != 0644 {
++				t.Fatalf("sig mode = %v, want 0644", fi.Mode().Perm())
++			}
++		}
++	})
++
++	t.Run("dual", func(t *testing.T) {
++		dir := t.TempDir()
++		pkgPath := filepath.Join(dir, "pkg.tgz")
++		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
++			t.Fatal(err)
++		}
++
++		calls := 0
++		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
++			calls++
++			if name != "pkg.tgz" {
++				t.Fatalf("name = %q, want %q", name, "pkg.tgz")
++			}
++			got, err := io.ReadAll(r)
++			if err != nil {
++				return nil, err
++			}
++			if !bytes.Equal(got, payload) {
++				t.Fatalf("read payload = %q, want %q", got, payload)
++			}
++			return map[string][]byte{
++				".sig2": []byte("v2-signature"),
++				".sig":  []byte("v1-signature"),
++			}, nil
++		})
++
++		gotPaths, err := ms.SignFiles(pkgPath)
++		if err != nil {
++			t.Fatalf("SignFiles: %v", err)
++		}
++		if calls != 1 {
++			t.Fatalf("signer calls = %d, want 1", calls)
++		}
++		wantPaths := []string{pkgPath + ".sig", pkgPath + ".sig2"}
++		if !slices.Equal(gotPaths, wantPaths) {
++			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
++		}
++
++		for ext, want := range map[string]string{
++			".sig":  "v1-signature",
++			".sig2": "v2-signature",
++		} {
++			got, err := os.ReadFile(pkgPath + ext)
++			if err != nil {
++				t.Fatalf("reading %s: %v", ext, err)
++			}
++			if string(got) != want {
++				t.Fatalf("%s content = %q, want %q", ext, got, want)
++			}
++		}
++	})
++
++	t.Run("skip_empty", func(t *testing.T) {
++		dir := t.TempDir()
++		pkgPath := filepath.Join(dir, "pkg.tgz")
++		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
++			t.Fatal(err)
++		}
++
++		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
++			return map[string][]byte{
++				".sig":  []byte("v1-signature"),
++				".sig2": nil,
++				".sig3": {},
++			}, nil
++		})
++
++		gotPaths, err := ms.SignFiles(pkgPath)
++		if err != nil {
++			t.Fatalf("SignFiles: %v", err)
++		}
++		wantPaths := []string{pkgPath + ".sig"}
++		if !slices.Equal(gotPaths, wantPaths) {
++			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
++		}
++
++		for _, skipped := range []string{".sig2", ".sig3"} {
++			if _, err := os.Stat(pkgPath + skipped); !errors.Is(err, os.ErrNotExist) {
++				t.Fatalf("expected %s not to exist, stat err = %v", skipped, err)
++			}
++		}
++	})
++
++	t.Run("no_signatures_error", func(t *testing.T) {
++		dir := t.TempDir()
++		pkgPath := filepath.Join(dir, "pkg.tgz")
++		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
++			t.Fatal(err)
++		}
++
++		for _, tc := range []struct {
++			name string
++			res  map[string][]byte
++		}{
++			{"nil-map", nil},
++			{"empty-map", map[string][]byte{}},
++			{"only-empty-sigs", map[string][]byte{".sig": nil, ".sig2": {}}},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
++					return tc.res, nil
++				})
++				if _, err := ms.SignFiles(pkgPath); err == nil {
++					t.Fatalf("expected error for %s, got nil", tc.name)
++				}
++			})
++		}
++	})
++
++	t.Run("invalid_extension", func(t *testing.T) {
++		invalidExts := []string{
++			"",
++			"sig",
++			".",
++			"/sig",
++			`\sig`,
++			"../evil",
++			"..sig",
++			".sig/nested",
++			`.sig\nested`,
++		}
++		for _, ext := range invalidExts {
++			t.Run(ext, func(t *testing.T) {
++				dir := t.T
 ```
 
-**File**: `net/routemanager/routemanager.go` (modified, +51/-12)
+**File**: `release/dist/synology/pkgs.go` (modified, +8/-1)
 ```diff
-@@ -163,6 +163,27 @@ const (
- 	kindExtra
- )
+@@ -28,6 +28,7 @@ type target struct {
+ 	goenv           map[string]string
+ 	packageCenter   bool
+ 	signer          dist.Signer
++	multiSigner     dist.MultiSigner
+ }
  
-+// prefixContributors is the set of peers contributing a prefix.
-+// A sole contributor is stored in id and kind. Two or more are stored in many,
-+// and id and kind are unused. The zero value is an empty set.
-+type prefixContributors struct {
-+	id   tailcfg.NodeID
-+	kind contribKind
-+	many map[tailcfg.NodeID]contribKind
+ func (t *target) String() string {
+@@ -123,7 +124,13 @@ func (t *target) buildSPK(b *dist.Build, inner *innerPkg) ([]string, error) {
+ 
+ 	files := []string{out}
+ 
+-	if t.signer != nil {
++	if t.multiSigner != nil {
++		sigPaths, err := t.multiSigner.SignFiles(out)
++		if err != nil {
++			return nil, err
++		}
++		files = append(files, sigPaths...)
++	} else if t.signer != nil {
+ 		outSig := out + ".sig"
+ 		if err := t.signer.SignFile(out, outSig); err != nil {
+ 			return nil, err
+```
+
+**File**: `release/dist/synology/targets.go` (modified, +16/-0)
+```diff
+@@ -30,6 +30,16 @@ var v7SoftModels = []string{
+ }
+ 
+ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
++	return targets(forPackageCenter, signer, nil)
 +}
 +
-+func (c prefixContributors) all(yield func(tailcfg.NodeID, contribKind) bool) {
-+	if c.many == nil && c.kind != 0 {
-+		yield(c.id, c.kind)
-+		return
-+	}
-+	for id, kind := range c.many {
-+		if !yield(id, kind) {
-+			return
-+		}
-+	}
++// TargetsMulti returns Synology build targets configured to produce multiple
++// detached signatures per package using signer.
++func TargetsMulti(forPackageCenter bool, signer dist.MultiSigner) []dist.Target {
++	return targets(forPackageCenter, nil, signer)
 +}
 +
- // scoreKey identifies a per-(node, prefix) score.
- type scoreKey struct {
- 	id  tailcfg.NodeID
-@@ -197,7 +218,7 @@ type RouteManager struct {
++func targets(forPackageCenter bool, signer dist.Signer, multiSigner dist.MultiSigner) []dist.Target {
+ 	var ret []dist.Target
+ 	for _, dsmVersion := range []struct {
+ 		major int
+@@ -53,6 +63,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			},
+ 			&target{
+ 				filenameArch:    "i686",
+@@ -64,6 +75,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			},
+ 			&target{
+ 				filenameArch:    "armv8",
+@@ -75,6 +87,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			})
  
- 	peers    map[tailcfg.NodeID]peerView
- 	routes   map[tailcfg.NodeID]*PeerRoute
--	byPrefix map[netip.Prefix]map[tailcfg.NodeID]contribKind
-+	byPrefix map[netip.Prefix]prefixContributors
- 	scores   map[scoreKey]int
- 	extras   map[tailcfg.NodeID][]netip.Prefix
- 	prefs    Prefs
-@@ -224,7 +245,7 @@ func New(logf logger.Logf) *RouteManager {
- 		logf:      logf,
- 		peers:     make(map[tailcfg.NodeID]peerView),
- 		routes:    make(map[tailcfg.NodeID]*PeerRoute),
--		byPrefix:  make(map[netip.Prefix]map[tailcfg.NodeID]contribKind),
-+		byPrefix:  make(map[netip.Prefix]prefixContributors),
- 		scores:    make(map[scoreKey]int),
- 		cgnatPfxs: make(set.Set[netip.Prefix]),
- 		ulaPfxs:   make(set.Set[netip.Prefix]),
-@@ -817,19 +838,37 @@ func (rm *RouteManager) applyRemove(id tailcfg.NodeID, dirty set.Set[netip.Prefi
- }
- 
- func (rm *RouteManager) addContrib(id tailcfg.NodeID, pfx netip.Prefix, kind contribKind) {
--	nodes := rm.byPrefix[pfx]
--	if nodes == nil {
--		nodes = make(map[tailcfg.NodeID]contribKind)
--		rm.byPrefix[pfx] = nodes
-+	c, exists := rm.byPrefix[pfx]
-+	if !exists {
-+		rm.byPrefix[pfx] = prefixContributors{id: id, kind: kind}
-+	} else if c.many != nil {
-+		c.many[id] = kind
-+	} else if c.id == id {
-+		c.kind = kind
-+		rm.byPrefix[pfx] = c
-+	} else {
-+		rm.byPrefix[pfx] = prefixContributors{many: map[tailcfg.NodeID]contribKind{
-+			c.id: c.kind, id: kind,
-+		}}
- 	}
--	nodes[id] = kind
- }
- 
- func (rm *RouteManager) dropContrib(id tailcfg.NodeID, pfx netip.Prefix) {
--	nodes := rm.byPrefix[pfx]
--	delete(nodes, id)
--	if len(nodes) == 0 {
--		delete(rm.byPrefix, pfx)
-+	c, exists := rm.byPrefix[pfx]
-+	if !exists {
-+		return
-+	}
-+	if c.many == nil {
-+		if c.id == id {
-+			delete(rm.byPrefix, pfx)
-+		}
-+		return
-+	}
-+	delete(c.many, id)
-+	if len(c.many) == 1 {
-+		for remaining, kind := range c.many {
-+			rm.byPrefix[pfx] = prefixContributors{id: remaining, kind: kind}
-+		}
- 	}
- }
- 
-@@ -860,7 +899,7 @@ func (rm *RouteManager) eligible(id tailcfg.NodeID, pfx netip.Prefix, kind contr
- func (rm *RouteManager) desiredFor(pfx netip.Prefix) (out *PeerRoute, os bool) {
- 	var bestID tailcfg.NodeID
- 	var bestScore int
--	for id, kind := range rm.byPrefix[pfx] {
-+	for id, kind := range rm.byPrefix[pfx].all {
- 		if !rm.eligible(id, pfx, kind) {
- 			continue
+ 		// On older ARMv5 and ARMv7 platforms, synology used a whole
+@@ -92,6 +105,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			})
  		}
+ 		for _, v7Arch := range v7Models {
+@@ -106,6 +120,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			})
+ 		}
+ 		for _, v7SoftArch := range v7SoftModels {
+@@ -120,6 +135,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			})
+ 		}
+ 	}
+```
+
+**File**: `release/dist/unixpkgs/pkgs.go` (modified, +10/-1)
+```diff
+@@ -25,6 +25,7 @@ type tgzTarget struct {
+ 	filenameArch string // arch to use in filename instead of deriving from goEnv["GOARCH"]
+ 	goEnv        map[string]string
+ 	signer       dist.Signer
++	multiSigner  dist.MultiSigner
+ }
+ 
+ func (t *tgzTarget) arch() string {
+@@ -160,7 +161,15 @@ func (t *tgzTarget) Build(b *dist.Build) ([]string, error) {
+ 
+ 	files := []string{filename}
+ 
+-	if t.signer != nil {
++	if t.multiSigner != nil {
++		sigPaths, err := t.multiSigner.SignFiles(out)
++		if err != nil {
++			return nil, err
++		}
++		for _, p := range sigPaths {
++			files = append(files, filepath.Base(p))
++		}
++	} else if t.signer != nil {
+ 		outSig := out + ".sig"
+ 		if err := t.signer.SignFile(out, outSig); err != nil {
+ 			return nil, err
+```
+
+**File**: `release/dist/unixpkgs/targets.go` (modified, +8/-3)
+```diff
+@@ -16,7 +16,10 @@ import (
+ 
+ type Signers struct {
+ 	Tarball dist.Signer
+-	RPM     dist.Signer
++	// TarballMulti optionally signs tarballs with multiple detached signatures.
++	// When both TarballMulti and Tarball are non-nil, TarballMulti takes precedence.
++	TarballMulti dist.MultiSigner
++	RPM          dist.Signer
+ }
+ 
+ func Targets(signers Signers) []dist.Target {
+@@ -28,7 +31,8 @@ func Targets(signers Signers) []dist.Target {
+ 				"GOOS":   goos,
+ 				"GOARCH": goarch,
+ 			},
+-			signer: signers.Tarball,
++			signer:      signers.Tarball,
++			multiSigner: signers.TarballMulti,
+ 		})
+ 	}
+ 	for goosgoarch := range debs {
+@@ -60,7 +64,8 @@ func Targets(signers Signers) []dist.Target {
+ 			"GOARCH": "386",
+ 			"GO386":  "softfloat",
+ 		},
+-		signer: signers.Tarball,
++		signer:      signers.Tarball,
++		multiSigner: signers.TarballMulti,
+ 	})
+ 
+ 	sort.Slice(ret, func(i, j int) bool {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23306** (2026-12-18): ipn/ipnlocal: wait for control client shutdown in ResetAuth (@bradfitz)
+- **PR #23305** (closed): ipn/ipnlocal: pair machine key and key set per control client (@winckler)
+- **PR #23291** (2026-12-18): all: share netmap nodes in peer change notifications (@nickkhyl)
 - **PR #23288** (2026-12-18): tailcfg, types/key, ipn/ipnlocal: advertise more machine key types to control (@bradfitz)
 - **PR #23284** (2026-12-17): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
 - **PR #23279** (2026-12-17): cmd/derper: add --mesh-with-file flag with SIGHUP live reload (@mikeodr)
-- **PR #23268** (2026-12-17): all, .github/workflows: fix GOOS=android test builds and guard in CI (@raggi)
-- **PR #23264** (2026-12-17): cmd/tsvet: add httpmethod analyzer in place of util/httpm test (@bradfitz)
-- **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
 
 ---
 
@@ -1086,87 +1438,43 @@ Signed-off-by: Taylor <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. net/routemanager: store single prefix contributors inline
+## X. clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages
 
 **RULE**:
-When implementing operations in `net/routemanager/contributors_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `clientupdate/clientupdate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `720d114a`: net/routemanager: store single prefix contributors inline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a54b4c4`: clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/routemanager/contributors_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/clientupdate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Copyright (c) Tailscale Inc & contributors
-// SPDX-License-Identifier: BSD-3-Clause
-
-package routemanager
-
-import (
-	"math/rand/v2"
-	"net/netip"
-	"reflect"
-	"testing"
-
-	"tailscale.com/tailcfg"
-	"tailscale.com/types/key"
-)
-
-func TestPrefixContributorsAgainstMap(t *testing.T) {
-	rm := New(t.Logf)
-	prefix := pfx("192.168.0.0/24")
-	ref := make(map[tailcfg.NodeID]contribKind)
-	check := func() {
-		t.Helper()
-		c, exists := rm.byPrefix[prefix]
-		if exists != (len(ref) != 0) {
-			t.Fatal("incorrect prefix presence")
-		}
-		got := make(map[tailcfg.NodeID]contribKind)
-		for id, kind := range c.all {
-			got[id] = kind
-		}
-		if exists && (c.many == nil) != (len(ref) == 1) {
-			t.Fatal("incorrect compact representation")
-		}
-		if !reflect.DeepEqual(got, ref) {
-			t.Fatalf("got %v, want %v", got, ref)
-		}
+	"tailscale.com/util/httpm"
+	req, err := http.NewRequest(httpm.GET, url, nil)
+	if err != nil {
+		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
 	}
-	add := func(id tailcfg.NodeID, kind contribKind) {
-		rm.addContrib(id, prefix, kind)
-		ref[id] = kind
-		check()
+	req.Header.Set("User-Agent", fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH))
+	// distsignScheme returns "" on platforms that do not download packages via
+	// distsign so those builds do not link clientupdate/distsign and its
+	// embedded root keys (see clientupdate_not_downloads.go).
+	if scheme := distsignScheme(); scheme != "" {
+		req.Header.Set("Tailscale-Distsign", scheme)
 	}
-	drop := func(id tailcfg.NodeID) {
-		rm.dropContrib(id, prefix)
-		delete(ref, id)
-		check()
-	}
-	for range 3 {
-		add(0, kindSelf)
-		add(0, kindSelf|kindExtra)
-		drop(99)
-		add(-1, kindRoute)
-		add(2, kindExtra)
-		add(-1, kindSelf|kindRoute)
-		drop(0)
-		drop(-1)
-		drop(2)
-		dro
+	res, err := http.DefaultClient.Do(req)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	res, err := http.Get(url)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `720d114a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a54b4c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

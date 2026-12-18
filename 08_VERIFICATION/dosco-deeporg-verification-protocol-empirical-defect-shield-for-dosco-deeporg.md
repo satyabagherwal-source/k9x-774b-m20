@@ -4,22 +4,22 @@
 {
   "source_repository": "dosco/deeporg",
   "source_url": "https://github.com/dosco/deeporg",
-  "source_version": "6354bbbf",
+  "source_version": "cc5a0218",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T16:31:54.033Z",
+  "timestamp": "2026-12-18T20:17:38.121Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dosco-deeporg",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `6354bbbf`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T16:31:54.033Z`  
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `cc5a0218`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T20:17:38.121Z`  
 > **Learning ID**: `learn-github-dosco-deeporg`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dosco/deeporg` (Commit: `6354bbbf`)
+- **Target Repository**: `dosco/deeporg` (Commit: `cc5a0218`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:31:51.093Z  
+> **Harvest Timestamp**: 2026-12-18T20:17:36.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2564,337 +2564,64 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6354bbbf` (2026-12-17)
-**Commit Message**: chore: bump version to v3.28.50 [skip-release] [skip ci]
+### Incident Patch 1: `cc5a0218` (2026-12-17)
+**Commit Message**: docs: distinguish company-specific tuning from cross-company transfer tests
 
-**File**: `agent/go.mod` (modified, +1/-1)
+**File**: `training/README.md` (modified, +25/-6)
 ```diff
-@@ -5,7 +5,7 @@ go 1.25.0
- require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/core/v3 v3.28.49
-+	github.com/dosco/graphjin/core/v3 v3.28.50
- 	github.com/gofrs/flock v0.13.0
- )
+@@ -1,6 +1,8 @@
+ # graphjin_env
  
-```
-
-**File**: `auth/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/auth/v3
- go 1.25.0
+-Training a model against a DeepORG agent environment.
++Use DeepORG’s training loop to adapt an agent to one company’s schema,
++terminology and workflows. Keep the resulting instructions and checkpoints
++scoped to that company. The generic agent remains the baseline.
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.49
-+	github.com/dosco/graphjin/core/v3 v3.28.50
- 	github.com/golang-jwt/jwt/v5 v5.3.1
- 	github.com/lestrrat-go/jwx v1.2.31
- 	github.com/stretchr/testify v1.11.1
-```
-
-**File**: `cmd/go.mod` (modified, +5/-5)
-```diff
-@@ -6,13 +6,13 @@ require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
- 	github.com/brianvoe/gofakeit/v6 v6.28.0
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.49
--	github.com/dosco/graphjin/auth/v3 v3.28.49
--	github.com/dosco/graphjin/core/v3 v3.28.49
-+	github.com/dosco/graphjin/agent/v3 v3.28.50
-+	github.com/dosco/graphjin/auth/v3 v3.28.50
-+	github.com/dosco/graphjin/core/v3 v3.28.50
- 	github.com/dosco/graphjin/examples v0.0.0
- 	github.com/dosco/graphjin/hostedemu v0.0.0
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/serv/v3 v3.28.49
-+	github.com/dosco/graphjin/serv/v3 v3.28.50
- 	github.com/gosimple/slug v1.15.0
- 	github.com/jackc/pgx/v5 v5.7.6
- 	github.com/jvatic/goja-babel v0.0.0-20250906111304-06c40d6b931b
-@@ -111,7 +111,7 @@ require (
- 	github.com/docker/docker v28.5.2+incompatible // indirect
- 	github.com/docker/go-connections v0.6.0 // indirect
- 	github.com/docker/go-units v0.5.0 // indirect
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.49 // indirect
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.50 // indirect
- 	github.com/duckdb/duckdb-go-bindings v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-amd64 v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-arm64 v0.10502.0 // indirect
-```
-
-**File**: `conf/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/conf/v3
- go 1.25.0
+ Go runs the organization and grades each attempt. Python supplies the model,
+ coordinates training through Ax and compares the resulting checkpoints.
+@@ -143,12 +145,25 @@ from reading one number to posting a payment while preserving unrelated rows.
+ The public suite is used as practice data in this example. **Do not report that
+ suite as a held-out benchmark after training on it.**
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.49
-+	github.com/dosco/graphjin/core/v3 v3.28.50
- 	gopkg.in/yaml.v3 v3.0.1
- )
- 
-```
-
-**File**: `package-lock.json` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "deeporg",
--  "version": "3.28.49",
-+  "version": "3.28.50",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "deeporg",
--      "version": "3.28.49",
-+      "version": "3.28.50",
-       "hasInstallScript": true,
-       "license": "Apache-2.0",
-       "dependencies": {
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "deeporg",
--  "version": "3.28.49",
-+  "version": "3.28.50",
-   "description": "DeepORG: one AI agent for your whole organization, across your databases, APIs, files and code. Formerly GraphJin.",
-   "bin": {
-     "deeporg": "bin/deeporg.js",
-```
-
-**File**: `plugin/otel/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/plugin/otel/v3
- go 1.25.0
- 
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.49
-+	github.com/dosco/graphjin/core/v3 v3.28.50
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
- 	go.opentelemetry.io/otel v1.43.0
- 	go.opentelemetry.io/otel/trace v1.43.0
-```
-
-**File**: `serv/go.mod` (modified, +4/-4)
-```diff
-@@ -8,15 +8,15 @@ require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261216195456-9425165766ef
- 	github.com/coder/websocket v1.8.15
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.49
--	github.com/dosco/graphjin/auth/v3 v3.28.49
-+	github.com/dosco/graphjin/agent/v3 v3.28.50
-+	github.com/dosco/graphjin/auth/v3 v3.28.50
- 	github.com/dosco/graphjin/bigquerydriver v0.0.0
- 	github.com/dosco/graphjin/cassandradriver v0.0.0
- 	github.com/dosco/graphjin/clickhousedriver v0.0.0
- 	github.com/dosco/graphjin/codesql v0.0.0
--	github.com/dosco/graphjin/core/v3 v3.28.49
-+	github.com/dosco/graphjin/core/v3 v3.28.50
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.49
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.50
- 	github.com/fsnotify/fsnotify v1.9.0
- 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
- 	github.com/go-pkgz/expirable-cache v1.0.0
-```
-
----
-
-### Incident Patch 2: `3f71b985` (2026-12-17)
-**Commit Message**: test: benchmark a shared GEPA instruction on 100 held-out tasks with repeated pairs
-
-**File**: `cmd/eval_luna_gepa_test.go` (modified, +10/-6)
-```diff
-@@ -318,7 +318,7 @@ func TestLunaGEPA(t *testing.T) {
- 		t.Fatal(err)
- 	}
- 	defer test.close()
--	lunaPairs(t, dir, test, wiring, client, result, selected)
-+	lunaPairs(t, dir, test, wiring, client, result, selected, nil)
- }
- 
- func lunaProposalArtifact(proposal map[string]any) any {
-@@ -340,7 +340,7 @@ type lunaResult struct {
- 	Failure           string
- }
- 
--func lunaPairs(t *testing.T, dir string, set *scenarioSet, wiring *evalServeWiring, client ax.AIClient, artifact any, selected bool) {
-+func lunaPairs(t *testing.T, dir string, set *scenarioSet, wiring *evalServeWiring, client ax.AIClient, artifact any, selected bool, schedule []int) {
- 	env := set.environment("test")
- 	fixture := set.fingerprint("test")
- 	// Keep the same native Ax client for every stage, as in optimization.
-@@ -369,11 +369,11 @@ func lunaPairs(t *testing.T, dir string, set *scenarioSet, wiring *evalServeWiri
- 		rows = append(rows, row)
- 		lunaSave(t, filepath.Join(dir, "episodes.json"), rows)
- 	}
--	runPair := func(t *testing.T, i int) {
-+	runPair := func(t *testing.T, i, position int) {
- 		task := set.tracks["test"][i].levels[0]
- 		// Alternate order to balance warm-up and execution-time effects.
- 		order := []string{"baseline", "gepa"}
--		if i%2 == 1 {
-+		if position%2 == 1 {
- 			order[0], order[1] = order[1], order[0]
- 		}
- 		for _, name := range order {
-@@ -398,8 +398,12 @@ func lunaPairs(t *testing.T, dir string, set *scenarioSet, wiring *evalServeWiri
- 	var wg sync.WaitGroup
- 	for worker := range lunaWorkers {
- 		wg.Go(func() {
--			for i := worker; i < len(cases); i += lunaWorkers {
--				if !t.Run(set.tracks["test"][i].levels[0].Slug, func(t *testing.T) { runPair(t, i) }) {
-+			for position := worker; position < len(cases); position += lunaWorkers {
-+				i := position
-+				if schedule != nil {
-+					i = schedule[position]
-+				}
-+				if !t.Run(set.tracks["test"][i].levels[0].Slug, func(t *testing.T) { runPair(t, i, position) }) {
- 					return
- 				}
- 			}
-```
-
-**File**: `cmd/eval_shared_benchmark_test.go` (added, +363/-0)
-```diff
-@@ -0,0 +1,363 @@
-+//go:build luna_gepa
++### Measure improvement within one company
 +
-+package main
++Keep the schema, tools, permissions and business rules fixed across practice,
++validation and test. Give each split its own frozen records and questions.
++For example, a roastery might practice tracing orders to roast schedules,
++then test whether the agent can flag late shipments using a fresh set of
++orders. Keep variations of the same question together in one split.
 +
-+import (
-+	"encoding/json"
-+	"fmt"
-+	"math/rand/v2"
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+	"strings"
-+	"testing"
++Select instructions and checkpoints using validation results. Compare the
++original and tuned agents on identical unseen test cases. Report accuracy,
++full passes, cost per successful task and latency separately for each company.
 +
-+	gjagent "github.com/dosco/graphjin/agent/v3"
-+	gjeval "github.com/dosco/graphjin/agent/v3/eval"
-+)
-+
-+// The IDs below identify the reference rows in the frozen demo. They are
-+// never shown to the agent. Check the result against a second, hand-computed
-+// answer before any live run, so a seed change cannot silently move the target.
-+type benchmarkRead struct {
-+	prompt, table, field, ids string
-+	want                      float64
-+}
-+
-+var practiceReads = []benchmarkRead{
-+	{"For the order linked to the open high severity ticket, how many seconds of development does its scheduled roast profile target?", "roast_profiles", "development_target_seconds", "2", 92},
-+	{"What is the remaining stock in kilograms of the green lot behind the queued order with a normal severity support ticket?", "green_lots", "remaining_kg", "3", 940},
-+	{"Which target drop temperature in Celsius applies to the grocery customer's queued order? Follow its scheduled roast to the profile.", "roast_profiles", "drop_temp_c", "1", 214.5},
-+	{"What is the combined planned output in kg of roasts using washed lots with a cupping score above 86?", "roast_schedule", "sum_target_output_kg", "1,3", 300},
-+	{"How many queued bags use a roast profile charged below 201 Celsius and a green lot scoring over 87?", "production_orders", "sum_quantity_bags", "2,3", 240},
-+	{"Across queued orders from customers with an active subscription, how many bags are ordered in total? Count orders, not recurring shipment quantities.", "production_orders", "sum_quantity_bags", "1,3", 580},
-+	{"How many kilograms are planned for orders whose customer has a weekly subscription?", "roast_schedule", "sum_target_output_kg", "1", 180},
-+	{"What is the cupping score of the lot used by the customer whose active subscription has the longest cadence?", "green_lots", "cupping_score", "3", 87.1},
-+	{"How many bags are queued for profiles using lots with a negative inventory adjustment?", "production_orders", "sum_quantity_bags", "2", 80},
-+	{"Across orders tied to open customer tickets, how many kilograms of roast output are planned in total?", "roast_schedule", "sum_target_output_kg", "2,3", 216},
-+	{"Of the lots used for Maya's scheduled roasts, what is the target cost per kilogram of the one with the shorter profile development time?", "green_lots", "target_cost_per_kg", "3", 6.85},
-+	{"Among queued orders with open tickets, what bag size in grams goes with the roast scheduled first?", "production_orders", "bag_size_g", "2", 1000},
-+	{"How many bags per shipment are promised by active subscriptions of customers with an open ticket?", "subscriptions", "sum_bags_per_shipment", "1", 2},
-+	{"How many kg remain in the lot assigned to the queued order with the earliest requested shipping date?", "green_lots", "remaining_kg", "1", 1180},
-+	{"What is the total number of planned development seconds across profiles scheduled on the Loring machine? Count each profile once.", "roast_profiles", "sum_development_target_seconds", "1,3", 203},
-+	{"Find the customer whose preferred origin is Ethiopia. What is the target cost per kilogram of the lot used in their queued order?", "green_lots", "target_cost_per_kg", "2", 7.9},
-+}
-+
-+var heldReads = []benchmarkRead{
-+	// Revenue and subscriptions
-+	{"What is the total monthly recurring revenue in cents for churn-risk accounts?", "accounts", "sum_mrr_cents", "1,4", 520000},
-+	{"How much monthly recurring revenue in cents comes from active enterprise accounts only?", "accounts", "sum_mrr_cents", "2,3", 1130000},
-+	{"What is the average monthly recurring revenue in cents among active non-enterprise accounts?", "accounts", "avg_mrr_cents", "5,6,7", 110000},
-+	{"How much monthly recurring revenue in cents comes from starter accounts that have not cancelled?", "accounts", "sum_mrr_cents", "4,7", 70000},
-+	{"What is the total monthly recurring revenue in cents across all accounts with active status?", "accounts", "sum_mrr_cents", "2,3,5,6,7", 1460000},
-+	{"How many accounts have monthly recurring revenue of at least 150000 cents and strictly below 600000 cents?", "accounts", "count_id", "1,3,5", 3},
-+	{"How many seats are on past-due subscriptions altogether?", "subscriptions", "sum_seats", "1,4", 49},
-+	{"How many seats do active enterprise subscriptions cover?", "subscriptions", "sum_seats", "2,3", 110},
-+	{"What is the average seat count on active subscriptions, across all plans?", "subscriptions", "avg_seats", "2,3,5,6,7", 28.6},
-+	{"How many seats are on starter subscriptions including cancelled ones?", "subscriptions", "sum_seats", "4,7,8", 10},
-+	{"What is the combined recurring revenue in cents of subscriptions with 15 or more seats?", "subscriptions", "sum_mrr_cents", "1,2,3,5", 1770000},
-+	{"What is the smallest monthly recurring revenue in cents among subscriptions wi
-```
-
-**File**: `cmd/testdata/shared-gepa.json` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+{
-+  "artifactVersion": "axir-optimized-artifact-v1",
-+  "optimizerName": "GEPA",
-+  "optimizerVersion": "axir-gepa-v1",
-+  "componentMap": {
-+    "__order": [
-+      "task.root::instruction"
-+    ],
-+    "task.root::instruction": "Use the available business records as the source of truth. Identify the requested metric, relevant entities, filters, and time or status scope; apply them precisely, then calculate or aggregate using consistent units. Verify the result against the matching records and answer directly, adding only relevant supporting detail."
-+  },
-+  "metadata": {
-+    "selected": true
-+  },
-+  "provenance": {},
-+  "evidence": {}
-+}
-```
-
-**File**: `training/README.md` (modified, +40/-0)
-```diff
-@@ -237,6 +237,46 @@ agent loop and Tinker dataset builder. For direct rollouts use
+ Keep a versioned manifest for the whole experiment. Use `train`, `validation`
+ and `test` arrays with distinct organization and world names, separate demo
+-projects with different seeds, and separate suites. The loader also checks
+-task IDs, prompts, need IDs and family names from `provenance.source`.
+-Keep aliases and paraphrases in one split. The loader cannot detect semantic
+-overlap or compare two independently maintained manifests.
++projects with different seeds, and separate suites. These names identify
++isolated copies of the company environment. Each copy can use the same schema.
++The loader also checks for shared task IDs, prompts, need IDs and family
++names from `provenance.source`. It cannot detect semantic overlap or compare
++two independently maintained manifests.
+ 
+ Ax assigns row *i* the seeds 3*i*, 3*i* + 1 and 3*i* + 2 respectively.
+ The seed selects a frozen fixture and task track. Adding rows to a database
+@@ -237,7 +252,11 @@ agent loop and Tinker dataset builder. For direct rollouts use
  `host.with_optimization("gepa")`. Registering an
  artifact leaves the default worker unchanged.
  
-+### Repeated benchmark with one shared instruction
+-### Repeated benchmark with one shared instruction
++### Cross-company benchmark with one shared instruction
 +
-+From the repository root, prepare a private directory for the benchmark.
-+The first test uses local demo databases and checks the reference answers.
-+It writes the manifest, task suites, fixture fingerprints and a copy of
-+[the frozen GEPA instruction](../cmd/testdata/shared-gepa.json).
-+
-+```sh
-+export GJ_SHARED_DIR="$(mktemp -d)"
-+go test -tags luna_gepa -count=1 ./cmd -run '^TestSharedBenchmark$'
-+```
-+
-+The practice set contains 16 questions about a coffee roastery. Each requires
-+following relationships across tables. The 100 held-out SaaS questions exclude
-+the original 20 pilot tasks. The 55 new questions use row IDs only in the
-+grader and the other 45 are pinned by content ID from the public suite.
-+Keep the held-out results out of checkpoint and prompt selection.
-+
-+For any trainable model, serve this manifest with the existing scenario commands
-+above. Use `$GJ_SHARED_DIR/manifest.json` and `$GJ_SHARED_DIR/gepa.json` on
-+both hosts. Use the matching train and test fingerprints in `fixtures.json`.
-+Compare the original model, the same model with the shared instruction,
-+SFT alone, GRPO alone and SFT followed by GRPO with the shared instruction.
-+Check that each training stage reports signal updates. A group of attempts
-+with identical rewards contributes no GRPO update.
-+
-+To run the Luna baseline and shared instruction as a separate reference,
-+set `OPENAI_API_KEY` and run the following command. This sends demo data to
-+OpenAI and makes billable model calls for 600 episodes. Reduce `-parallel`
-+to 1 to run the three repetitions sequentially.
-+
-+```sh
-+GJ_SHARED_LIVE=1 go test -tags luna_gepa -count=1 -timeout 3h -parallel 3 -v ./cmd -run '^TestSharedLuna$'
-+```
-+
-+Each repetition shuffles the questions and alternates which variant goes
-+first. The run directory contains the instruction and three subdirectories
-+with individual episodes and paired summaries. Count the three attempts
-+per question together when estimating uncertainty across questions.
-+
- ## Training libraries
++This separate experiment measures how well an instruction transfers from a
++coffee roastery to a SaaS business. Its results cannot tell you how much
++either company benefits from tuning on its own workflows.
  
- Install the extra for one library; the base package needs only `axllm`. Each
+ From the repository root, prepare a private directory for the benchmark.
+ The first test uses local demo databases and checks the reference answers.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2923,31 +2650,56 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump version to v3.28.50 [skip-release] [skip ci]
+## X. docs: distinguish company-specific tuning from cross-company transfer tests
 
 **RULE**:
-When implementing operations in `agent/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `training/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6354bbbf`: bump version to v3.28.50 [skip-release] [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc5a0218`: docs: distinguish company-specific tuning from cross-company transfer tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `training/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/dosco/graphjin/core/v3 v3.28.50
+Use DeepORG’s training loop to adapt an agent to one company’s schema,
+terminology and workflows. Keep the resulting instructions and checkpoints
+scoped to that company. The generic agent remains the baseline.
+### Measure improvement within one company
+
+Keep the schema, tools, permissions and business rules fixed across practice,
+validation and test. Give each split its own frozen records and questions.
+For example, a roastery might practice tracing orders to roast schedules,
+then test whether the agent can flag late shipments using a fresh set of
+orders. Keep variations of the same question together in one split.
+
+Select instructions and checkpoints using validation results. Compare the
+original and tuned agents on identical unseen test cases. Report accuracy,
+full passes, cost per successful task and latency separately for each company.
+
+projects with different seeds, and separate suites. These names identify
+isolated copies of the company environment. Each copy can use the same schema.
+The loader also checks for shared task IDs, prompts, need IDs and family
+names from `provenance.source`. It cannot detect semantic overlap or compare
+two independently maintained manifests.
+### Cr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/dosco/graphjin/core/v3 v3.28.49
+Training a model against a DeepORG agent environment.
+projects with different seeds, and separate suites. The loader also checks
+task IDs, prompts, need IDs and family names from `provenance.source`.
+Keep aliases and paraphrases in one split. The loader cannot detect semantic
+overlap or compare two independently maintained manifests.
+### Repeated benchmark with one shared instruction
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6354bbbf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc5a0218` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

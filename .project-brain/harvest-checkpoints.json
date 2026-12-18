@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T20:07:00.246Z",
+  "last_updated": "2026-12-18T20:17:43.913Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -126,14 +126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
-      "content_hash": "1bc07c88d417b317099f265d9aaccb8b432acd301f1b8ea5980f8853a5407cfd",
-      "verified_at": "2026-12-13T07:45:31.440Z",
+      "content_hash": "b893bf2e1621598a61167e3378bb90631c0c12fabbebb0b175f6d69b7d4c9a63",
+      "verified_at": "2026-12-18T20:17:28.467Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T07:45:31.440Z"
+      "last_updated": "2026-12-18T20:17:28.467Z"
     },
     "hasaneyldrm/exercises-dataset": {
       "repository": "hasaneyldrm/exercises-dataset",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "2160e85e31ed032670942603d1eb15abca046235f952f270c40ba20fa724a07e",
-      "verified_at": "2026-12-18T04:42:39.878Z",
+      "content_hash": "5a455d90811fce019869cedc4f6d7f2291b46cad808ea1469597665e5b7a2142",
+      "verified_at": "2026-12-18T20:17:40.655Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:42:39.878Z"
+      "last_updated": "2026-12-18T20:17:40.655Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -6606,14 +6606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typedb-typedb",
-      "content_hash": "e68f53ab10ac180877be83bd03e53b55c8ce34c85b01e0cb47092dd4da7c414a",
-      "verified_at": "2026-12-08T22:22:19.115Z",
+      "content_hash": "201e40a9269264d791e6007fbcb7d49b4d654ab11ffd05ab6c0d2d3990d5db90",
+      "verified_at": "2026-12-18T20:17:43.912Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:22:19.115Z"
+      "last_updated": "2026-12-18T20:17:43.912Z"
     },
     "mfontanini/presenterm": {
       "repository": "mfontanini/presenterm",
@@ -9261,14 +9261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubearmor-kubearmor",
-      "content_hash": "39e60bbee298c4be1f2e5aa98974eed3fab0e3c0eae68bf0f930a0b28db17660",
-      "verified_at": "2026-12-17T03:56:44.504Z",
+      "content_hash": "bbf3fdef351445aa23ce79c325f360e57da890e50a51eb62affe1cd50b54bc65",
+      "verified_at": "2026-12-18T20:17:30.887Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:56:44.504Z"
+      "last_updated": "2026-12-18T20:17:30.887Z"
     },
     "callstack/agent-device": {
       "repository": "callstack/agent-device",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "569290dfa609cc75eb88c94f939c31b4faeab36a9de950469e941709fea14ff5",
-      "verified_at": "2026-12-18T04:14:27.572Z",
+      "content_hash": "3d9d0c1eeb71d72ce374bb8afc0c531248ea050b414040619600fedb820e3d08",
+      "verified_at": "2026-12-18T20:17:37.793Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:14:27.572Z"
+      "last_updated": "2026-12-18T20:17:37.793Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

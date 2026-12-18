@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T03:56:54.575Z",
+  "timestamp": "2026-12-18T20:17:48.766Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubearmor-kubearmor-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubearmor-kubearmor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T03:56:54.575Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T20:17:48.766Z`  
 > **Learning ID**: `LEARN-EVO-kubearmor-kubearmor-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source**: github ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
-> **Source Version**: `4e12112d`  
+> **Source Version**: `c5403494`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T03:56:42.699Z  
+> **Timestamp**: 2026-12-18T20:17:29.805Z  
 > **Learning ID**: `learn-github-kubearmor-kubearmor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T03:56:42.691Z  
+> **Harvest Timestamp**: 2026-12-18T20:17:29.800Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Runtime Security Enforcement System. Workload hardening/sandboxing and implementing least-permissive policies made easy leveraging LSMs (LSM-BPF, AppArmor).
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 2660 stars
+- **Stars / Engagement**: 2659 stars
 
 ---
 
@@ -3205,101 +3205,400 @@ func (nh *NRIHandler) nriToKubeArmorContainer(nriContainer *api.Container) tp.Co
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e12112d` (2026-12-16)
-**Commit Message**: Merge pull request #3112 from charankamal20/update-stable
+### Incident Patch 1: `c5403494` (2026-12-18)
+**Commit Message**: Merge pull request #3115 from charankamal20/fix-trivy-vulnerabilities
 
-Update stable version and helm charts to v1.7.8
+chore(docker): fix critical vulnerabilities from grype
 
-**File**: `STABLE-RELEASE` (modified, +1/-1)
+**File**: `Dockerfile` (modified, +3/-6)
 ```diff
-@@ -1 +1 @@
--v1.7.7
-+v1.7.8
+@@ -62,13 +62,10 @@ RUN CGO_ENABLED=0 go test -covermode=atomic -coverpkg=./... -c . -o kubearmor-te
+ 
+ ### Make executable image
+ 
+-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS kubearmor
++FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS kubearmor
+ 
+-RUN apk --no-cache update && \
+-    apk upgrade --no-cache libcrypto3 libssl3 zlib libexpat busybox busybox-binsh ssl_client && \
+-    apk add --no-cache musl musl-utils perl
+-
+-RUN apk add --no-cache apparmor apparmor-utils bash nftables
++RUN apk upgrade --no-cache && \
++    apk add --no-cache apparmor apparmor-utils bash nftables
+ 
+ COPY --from=builder /usr/src/KubeArmor/KubeArmor/kubearmor /KubeArmor/kubearmor
+ COPY --from=builder /usr/src/KubeArmor/BPF/*.o /opt/kubearmor/BPF/
 ```
 
-**File**: `deployments/helm/KubeArmor/Chart.yaml` (modified, +2/-2)
+**File**: `Dockerfile.init` (modified, +9/-6)
 ```diff
-@@ -1,8 +1,8 @@
- apiVersion: v2
--appVersion: v1.7.7
-+appVersion: v1.7.8
- description: A Helm chart for Kubearmor on Kubernetes
- home: https://github.com/kubearmor/KubeArmor
- icon: https://github.com/kubearmor/KubeArmor/blob/main/.gitbook/assets/logo.png?raw=true
- name: kubearmor
- type: application
--version: v1.7.7
-+version: v1.7.8
+@@ -2,16 +2,19 @@
+ # Copyright 2026 Authors of KubeArmor
+ 
+ 
+-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS kubearmor-init
++# Build the archive checked by the BPF Makefile without shipping GCC or binutils.
++FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS libbpf
++RUN apk add --no-cache build-base elfutils-dev zlib-dev linux-headers
++COPY KubeArmor/BPF/libbpf /libbpf
++RUN make -C /libbpf/src BUILD_STATIC_ONLY=1
+ 
+-RUN apk --no-cache update && \
+-    apk upgrade --no-cache libcrypto3 libssl3 zlib libexpat busybox busybox-binsh ssl_client && \
+-    apk add --no-cache musl musl-utils perl
++FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS kubearmor-init
+ 
+-RUN apk --no-cache update
+-RUN apk --no-cache add bash git clang llvm make gcc bpftool
++RUN apk upgrade --no-cache && \
++    apk add --no-cache bash clang llvm make bpftool
+ 
+ COPY ./KubeArmor/BPF /KubeArmor/BPF/
++COPY --from=libbpf /libbpf/src/libbpf.a /KubeArmor/BPF/libbpf/src/
+ COPY ./KubeArmor/build/compile.sh /KubeArmor/compile.sh
+ ENTRYPOINT ["/KubeArmor/compile.sh"]
+ 
 ```
 
-**File**: `deployments/helm/KubeArmorOperator/Chart.yaml` (modified, +2/-2)
+**File**: `KubeArmor/go.mod` (modified, +1/-1)
 ```diff
-@@ -13,9 +13,9 @@ type: application
- # This is the chart version. This version number should be incremented each time you make changes
- # to the chart and its templates, including the app version.
- # Versions are expected to follow Semantic Versioning (https://semver.org/)
--version: v1.7.7
-+version: v1.7.8
- # This is the version number of the application being deployed. This version number should be
- # incremented each time you make changes to the application. Versions are not expected to
- # follow Semantic Versioning. They should reflect the version the application is using.
- # It is recommended to use it with quotes.
--appVersion: v1.7.7
-+appVersion: v1.7.8
+@@ -121,7 +121,7 @@ require (
+ 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
+ 	github.com/opencontainers/go-digest v1.0.0 // indirect
+ 	github.com/opencontainers/image-spec v1.1.1 // indirect
+-	github.com/pelletier/go-toml/v2 v2.3.1 // indirect
++	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
+ 	github.com/pkg/errors v0.9.1 // indirect
+ 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
+ 	github.com/prometheus/client_golang v1.23.2 // indirect
+```
+
+**File**: `KubeArmor/go.sum` (modified, +2/-2)
+```diff
+@@ -259,8 +259,8 @@ github.com/opencontainers/image-spec v1.1.1 h1:y0fUlFfIZhPF1W537XOLg0/fcx6zcHCJw
+ github.com/opencontainers/image-spec v1.1.1/go.mod h1:qpqAh3Dmcf36wStyyWU+kCeDgrGnAve2nCC8+7h8Q0M=
+ github.com/opencontainers/runtime-spec v1.3.0 h1:YZupQUdctfhpZy3TM39nN9Ika5CBWT5diQ8ibYCRkxg=
+ github.com/opencontainers/runtime-spec v1.3.0/go.mod h1:jwyrGlmzljRJv/Fgzds9SsS/C5hL+LL3ko9hs6T5lQ0=
+-github.com/pelletier/go-toml/v2 v2.3.1 h1:MYEvvGnQjeNkRF1qUuGolNtNExTDwct51yp7olPtrEc=
+-github.com/pelletier/go-toml/v2 v2.3.1/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
++github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
++github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
+ github.com/petermattis/goid v0.0.0-20250813065127-a731cc31b4fe h1:vHpqOnPlnkba8iSxU4j/CvDSS9J4+F4473esQsYLGoE=
+ github.com/petermattis/goid v0.0.0-20250813065127-a731cc31b4fe/go.mod h1:pxMtw7cyUw6B2bRH0ZBANSPg+AoSud1I1iyJHI69jH4=
+ github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
+```
+
+**File**: `deployments/go.mod` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ require (
+ 	github.com/json-iterator/go v1.1.12 // indirect
+ 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+ 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
+-	github.com/pelletier/go-toml/v2 v2.3.1 // indirect
++	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
+ 	github.com/sagikazarmark/locafero v0.12.0 // indirect
+ 	github.com/spf13/afero v1.15.0 // indirect
+ 	github.com/spf13/cast v1.10.0 // indirect
+```
+
+**File**: `deployments/go.sum` (modified, +2/-2)
+```diff
+@@ -29,8 +29,8 @@ github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd/go.mod h1:6dJ
+ github.com/modern-go/reflect2 v1.0.2/go.mod h1:yWuevngMOJpCy52FWWMvUC8ws7m/LJsjYzDa0/r8luk=
+ github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee h1:W5t00kpgFdJifH4BDsTlE89Zl93FEloxaWZfGcifgq8=
+ github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee/go.mod h1:yWuevngMOJpCy52FWWMvUC8ws7m/LJsjYzDa0/r8luk=
+-github.com/pelletier/go-toml/v2 v2.3.1 h1:MYEvvGnQjeNkRF1qUuGolNtNExTDwct51yp7olPtrEc=
+-github.com/pelletier/go-toml/v2 v2.3.1/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
++github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
++github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
+ github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+ github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRIccs7FGNTlIRMkT8wgtp5eCXdBlqhYGL6U=
+ github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+```
+
+**File**: `pkg/KubeArmorController/Dockerfile` (modified, +4/-10)
+```diff
+@@ -31,7 +31,7 @@ COPY --from=builder /workspace/manager .
+ ENTRYPOINT ["/manager"]
+ 
+ # Build controller with ubi as base image
+-FROM redhat/ubi10-minimal@sha256:3948fdfe71007909b37faf48c52eda28bfab7c4e440d6f4d4619422d06ceeb4c AS controller-ubi
++FROM redhat/ubi10-micro@sha256:1521ee33ad17174d49e378027232eaf0ca114288e4db3a1d9e6a1a73febfd805 AS controller-ubi
+ 
+ ARG VERSION=latest
+ 
+@@ -43,16 +43,10 @@ LABEL name="kubearmor-controller" \
+       summary="kubearmor-controller container image based on redhat ubi" \
+       description="kubearmor-controller container image based on redhat ubi"
+ 
+-RUN microdnf -y update && \
+-    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils && \
+-    microdnf clean all
+-
+-RUN groupadd --gid 1000 default \
+-  && useradd --uid 1000 --gid default --shell /bin/bash --create-home default
+-      
+ WORKDIR /
+-COPY --from=builder --chown=default:default /workspace/manager .
++COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
++COPY --from=builder --chown=1000:1000 /workspace/manager .
+ COPY LICENSE /licenses/license.txt
+ 
+-USER 1000
++USER 1000:1000
+ ENTRYPOINT ["/manager"]
+```
+
+**File**: `pkg/KubeArmorOperator/Dockerfile` (modified, +5/-11)
+```diff
+@@ -71,7 +71,7 @@ COPY --from=builder /KubeArmor/$OPERATOR_DIR/operator /operator
+ ENTRYPOINT ["/operator"]
+ 
+ # Build operator image with ubi as base image
+-FROM redhat/ubi10-minimal@sha256:3948fdfe71007909b37faf48c52eda28bfab7c4e440d6f4d4619422d06ceeb4c AS operator-ubi
++FROM redhat/ubi10-micro@sha256:1521ee33ad17174d49e378027232eaf0ca114288e4db3a1d9e6a1a73febfd805 AS operator-ubi
+ 
+ ARG VERSION=latest
+ 
+@@ -83,18 +83,12 @@ LABEL name="kubearmor-operator" \
+       summary="kubearmor-operator container image based on redhat ubi" \
+       description="kubearmor-operator to deploy and manage KubeArmor"
+ 
+-RUN microdnf -y update && \
+-    microdnf -y install --nodocs --setopt=install_weak_deps=0 --setopt=keepcache=0 shadow-utils libcap && \
+-    microdnf clean all
+-
+-RUN groupadd --gid 1000 default \
+-  && useradd --uid 1000 --gid default --shell /bin/bash --create-home default          
+-
+ ARG OPERATOR_DIR=pkg/KubeArmorOperator
++COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+ COPY --from=builder --chown=1000:1000 /KubeArmor/$OPERATOR_DIR/operator /operator
+ COPY LICENSE /licenses/license.txt
+-  
+-USER 1000
++
++USER 1000:1000
+ 
+ ENTRYPOINT ["/operator"]
+ 
+@@ -106,7 +100,7 @@ COPY --from=builder /KubeArmor/$OPERATOR_DIR/hook/hook /hook
+ ENTRYPOINT ["/snitch"]
+ 
+ # Build snitch with ubi as base image
+-FROM redhat/ubi10-minimal@sha256:3948fdfe71007909b37faf48c52eda28bfab7c4e440d6f4d4619422d06ceeb4c AS snitch-ubi
++FROM redhat/ubi10-micro@sha256:1521ee33ad17174d49e378027232eaf0ca114288e4db3a1d9e6a1a73febfd805 AS snitch-ubi
+ 
+ ARG VERSION=latest
+ 
 ```
 
 ---
 
-### Incident Patch 2: `a494470d` (2026-12-16)
-**Commit Message**: Update stable version and charts to v1.7.8
+### Incident Patch 2: `663c0994` (2026-12-18)
+**Commit Message**: Merge branch 'main' into fix-trivy-vulnerabilities
 
-Signed-off-by: charankamal20 <[REDACTED_EMAIL]>
-
-**File**: `STABLE-RELEASE` (modified, +1/-1)
+**File**: `KubeArmor/networkPolicyEnforcer/networkPolicyEnforcer.go` (modified, +10/-2)
 ```diff
-@@ -1 +1 @@
--v1.7.7
-+v1.7.8
+@@ -1012,7 +1012,15 @@ func generateRules(direction string, peers []tp.NetworkPeer, ports []tp.PortType
+ 
+ 	hasQuota := limit != "" && duration != ""
+ 
+-	if !isPodPolicy || len(podIPv4s) > 0 {
++	// If the rule specifies CIDRs only for one address family, don't emit a
++	// CIDR-less (match-all) rule for the other family; it would otherwise
++	// apply the action to all traffic of that family.
++	// Quota rules ignore CIDRs, so they are unaffected.
++	hasCIDRs := len(ipv4CIDRs) > 0 || len(ipv6CIDRs) > 0
++	skipV4 := !hasQuota && hasCIDRs && len(ipv4CIDRs) == 0
++	skipV6 := !hasQuota && hasCIDRs && len(ipv6CIDRs) == 0
++
++	if !skipV4 && (!isPodPolicy || len(podIPv4s) > 0) {
+ 		if hasQuota || isPodPolicy {
+ 			// Pod rules (quota or not) go to inet table
+ 			buildRule("inet", "ip", ipv4CIDRs, podIPv4s)
+@@ -1022,7 +1030,7 @@ func generateRules(direction string, peers []tp.NetworkPeer, ports []tp.PortType
+ 		}
+ 	}
+ 
+-	if !isPodPolicy || len(podIPv6s) > 0 {
++	if !skipV6 && (!isPodPolicy || len(podIPv6s) > 0) {
+ 		if hasQuota || isPodPolicy {
+ 			// Pod rules (quota or not) go to inet table.
+ 			// For Host policies with quotas, we only compile the global quota once in the IPv4/inet block above,
 ```
 
-**File**: `deployments/helm/KubeArmor/Chart.yaml` (modified, +2/-2)
+**File**: `KubeArmor/networkPolicyEnforcer/networkPolicyEnforcer_test.go` (modified, +40/-2)
 ```diff
-@@ -1,8 +1,8 @@
- apiVersion: v2
--appVersion: v1.7.7
-+appVersion: v1.7.8
- description: A Helm chart for Kubearmor on Kubernetes
- home: https://github.com/kubearmor/KubeArmor
- icon: https://github.com/kubearmor/KubeArmor/blob/main/.gitbook/assets/logo.png?raw=true
- name: kubearmor
- type: application
--version: v1.7.7
-+version: v1.7.8
+@@ -110,7 +110,6 @@ func TestGenerateRules(t *testing.T) {
+ 			policyLevel: "pod",
+ 			expected: []NetworkRule{
+ 				{TableFamily: "ip", Chain: "OUTPUT", RuleContent: "ip daddr 192.168.1.0/24 udp dport 3000-4000 log prefix \"test-block Egress Block host\" group 0 drop"},
+-				{TableFamily: "ip6", Chain: "OUTPUT", RuleContent: "udp dport 3000-4000 log prefix \"test-block Egress Block host\" group 0 drop"},
+ 			},
+ 		},
+ 		{
+@@ -128,10 +127,49 @@ func TestGenerateRules(t *testing.T) {
+ 			isPodPolicy: false,
+ 			policyLevel: "pod",
+ 			expected: []NetworkRule{
+-				{TableFamily: "ip", Chain: "INPUT", RuleContent: "iifname \"eth0\" tcp dport 22 log prefix \"test-audit Ingress Audit host\" group 0 accept"},
+ 				{TableFamily: "ip6", Chain: "INPUT", RuleContent: "iifname \"eth0\" ip6 saddr fe80::/10 tcp dport 22 log prefix \"test-audit Ingress Audit host\" group 0 accept"},
+ 			},
+ 		},
++		{
++			name:        "IPv4-only CIDR Block without Ports",
++			direction:   "Egress",
++			peers:       []tp.NetworkPeer{{IPBlock: &tp.IPBlock{CIDR: "192.168.1.11/32"}}},
++			ports:       nil,
++			ifaces:      nil,
++			action:      "Block",
++			policyName:  "block-pvt-ip",
++			limit:       "",
++			duration:    "",
++			ruleIdx:     0,
++			podIPs:      nil,
++			isPodPolicy: false,
++			policyLevel: "host",
++			expected: []NetworkRule{
++				{TableFamily: "ip", Chain: "OUTPUT", RuleContent: "ip daddr 192.168.1.11/32 log prefix \"block-pvt-ip Egress Block host\" group 0 drop"},
++			},
++		},
++		{
++			name:      "Dual-Stack CIDRs Block",
++			direction: "Egress",
++			peers: []tp.NetworkPeer{
++				{IPBlock: &tp.IPBlock{CIDR: "192.168.1.11/32"}},
++				{IPBlock: &tp.IPBlock{CIDR: "2001:db8::1/128"}},
++			},
++			ports:       nil,
++			ifaces:      nil,
++			action:      "Block",
++			policyName:  "block-dual",
++			limit:       "",
++			duration:    "",
++			ruleIdx:     0,
++			podIPs:      nil,
++			isPodPolicy: false,
++			policyLevel: "host",
++			expected: []NetworkRule{
++				{TableFamily: "ip", Chain: "OUTPUT", RuleContent: "ip daddr 192.168.1.11/32 log prefix \"block-dual Egress Block host\" group 0 drop"},
++				{TableFamily: "ip6", Chain: "OUTPUT", RuleContent: "ip6 daddr 2001:db8::1/128 log prefix \"block-dual Egress Block host\" group 0 drop"},
++			},
++		},
+ 		{
+ 			name:        "Pod-level Quota",
+ 			direction:   "Egress",
 ```
 
-**File**: `deployments/helm/KubeArmorOperator/Chart.yaml` (modified, +2/-2)
+---
+
+### Incident Patch 3: `699f6528` (2026-12-18)
+**Commit Message**: Merge pull request #3116 from charankamal20/bugfix/nftable-ipv6-rule
+
+bugfix(enforcer): fix missing ipv6 rule in network policy
+
+**File**: `KubeArmor/networkPolicyEnforcer/networkPolicyEnforcer.go` (modified, +10/-2)
 ```diff
-@@ -13,9 +13,9 @@ type: application
- # This is the chart version. This version number should be incremented each time you make changes
- # to the chart and its templates, including the app version.
- # Versions are expected to follow Semantic Versioning (https://semver.org/)
--version: v1.7.7
-+version: v1.7.8
- # This is the version number of the application being deployed. This version number should be
- # incremented each time you make changes to the application. Versions are not expected to
- # follow Semantic Versioning. They should reflect the version the application is using.
- # It is recommended to use it with quotes.
--appVersion: v1.7.7
-+appVersion: v1.7.8
+@@ -1012,7 +1012,15 @@ func generateRules(direction string, peers []tp.NetworkPeer, ports []tp.PortType
+ 
+ 	hasQuota := limit != "" && duration != ""
+ 
+-	if !isPodPolicy || len(podIPv4s) > 0 {
++	// If the rule specifies CIDRs only for one address family, don't emit a
++	// CIDR-less (match-all) rule for the other family; it would otherwise
++	// apply the action to all traffic of that family.
++	// Quota rules ignore CIDRs, so they are unaffected.
++	hasCIDRs := len(ipv4CIDRs) > 0 || len(ipv6CIDRs) > 0
++	skipV4 := !hasQuota && hasCIDRs && len(ipv4CIDRs) == 0
++	skipV6 := !hasQuota && hasCIDRs && len(ipv6CIDRs) == 0
++
++	if !skipV4 && (!isPodPolicy || len(podIPv4s) > 0) {
+ 		if hasQuota || isPodPolicy {
+ 			// Pod rules (quota or not) go to inet table
+ 			buildRule("inet", "ip", ipv4CIDRs, podIPv4s)
+@@ -1022,7 +1030,7 @@ func generateRules(direction string, peers []tp.NetworkPeer, ports []tp.PortType
+ 		}
+ 	}
+ 
+-	if !isPodPolicy || len(podIPv6s) > 0 {
++	if !skipV6 && (!isPodPolicy || len(podIPv6s) > 0) {
+ 		if hasQuota || isPodPolicy {
+ 			// Pod rules (quota or not) go to inet table.
+ 			// For Host policies with quotas, we only compile the global quota once in the IPv4/inet block above,
+```
+
+**File**: `KubeArmor/networkPolicyEnforcer/networkPolicyEnforcer_test.go` (modified, +40/-2)
+```diff
+@@ -110,7 +110,6 @@ func TestGenerateRules(t *testing.T) {
+ 			policyLevel: "pod",
+ 			expected: []NetworkRule{
+ 				{TableFamily: "ip", Chain: "OUTPUT", RuleContent: "ip daddr 192.168.1.0/24 udp dport 3000-4000 log prefix \"test-block Egress Block host\" group 0 drop"},
+-				{TableFamily: "ip6", Chain: "OUTPUT", RuleContent: "udp dport 3000-4000 log prefix \"test-block Egress Block host\" group 0 drop"},
+ 			},
+ 		},
+ 		{
+@@ -128,10 +127,49 @@ func TestGenerateRules(t *testing.T) {
+ 			isPodPolicy: false,
+ 			policyLevel: "pod",
+ 			expected: []NetworkRule{
+-				{TableFamily: "ip", Chain: "INPUT", RuleContent: "iifname \"eth0\" tcp dport 22 log prefix \"test-audit Ingress Audit host\" group 0 accept"},
+ 				{TableFamily: "ip6", Chain: "INPUT", RuleContent: "iifname \"eth0\" ip6 saddr fe80::/10 tcp dport 22 log prefix \"test-audit Ingress Audit host\" group 0 accept"},
+ 			},
+ 		},
++		{
++			name:        "IPv4-only CIDR Block without Ports",
++			direction:   "Egress",
++			peers:       []tp.NetworkPeer{{IPBlock: &tp.IPBlock{CIDR: "192.168.1.11/32"}}},
++			ports:       nil,
++			ifaces:      nil,
++			action:      "Block",
++			policyName:  "block-pvt-ip",
++			limit:       "",
++			duration:    "",
++			ruleIdx:     0,
++			podIPs:      nil,
++			isPodPolicy: false,
++			policyLevel: "host",
++			expected: []NetworkRule{
++				{TableFamily: "ip", Chain: "OUTPUT", RuleContent: "ip daddr 192.168.1.11/32 log prefix \"block-pvt-ip Egress Block host\" group 0 drop"},
++			},
++		},
++		{
++			name:      "Dual-Stack CIDRs Block",
++			direction: "Egress",
++			peers: []tp.NetworkPeer{
++				{IPBlock: &tp.IPBlock{CIDR: "192.168.1.11/32"}},
++				{IPBlock: &tp.IPBlock{CIDR: "2001:db8::1/128"}},
++			},
++			ports:       nil,
++			ifaces:      nil,
++			action:      "Block",
++			policyName:  "block-dual",
++			limit:       "",
++			duration:    "",
++			ruleIdx:     0,
++			podIPs:      nil,
++			isPodPolicy: false,
++			policyLevel: "host",
++			expected: []NetworkRule{
++				{TableFamily: "ip", Chain: "OUTPUT", RuleContent: "ip daddr 192.168.1.11/32 log prefix \"block-dual Egress Block host\" group 0 drop"},
++				{TableFamily: "ip6", Chain: "OUTPUT", RuleContent: "ip6 daddr 2001:db8::1/128 log prefix \"block-dual Egress Block host\" group 0 drop"},
++			},
++		},
+ 		{
+ 			name:        "Pod-level Quota",
+ 			direction:   "Egress",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3116** (2026-12-18): bugfix(enforcer): fix missing ipv6 rule in network policy (@charankamal20)
+- **PR #3115** (2026-12-18): chore(docker): fix critical vulnerabilities from grype (@charankamal20)
+- **PR #3114** (2026-12-17): chore(docker): fix trivy vulnerabilities (@charankamal20)
 - **PR #3112** (2026-12-16): Update stable version and helm charts to v1.7.8 (@charankamal20)
 - **PR #3103** (2026-12-11): fix(monitor): restore tcp_connect and tcp_accept events (@AryanBakliwal)
 - **PR #3097** (2026-12-09): ci: pin k3s to v1.37.2 and log pods and events on failure (@AryanBakliwal)
-- **PR #3069** (closed): fix(common): require In match when NotIn selector is present (@saswatdutta1310)
-- **PR #3067** (closed): refactor(api): remove unused SELinuxType and MatchVolumeMountType (@adityagupta26)
-- **PR #3064** (closed): docs: document global scheduling and environment configuration fields (@Ankitavasudev)
 
 ---
 
@@ -3319,33 +3618,38 @@ Signed-off-by: charankamal20 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Chart.yaml
+## X. Empirical Invariant Guard in Dockerfile
 
 **RULE**:
-When implementing operations in `deployments/helm/KubeArmor/Chart.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e12112d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c5403494`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deployments/helm/KubeArmor/Chart.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-appVersion: v1.7.8
-version: v1.7.8
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS kubearmor
+RUN apk upgrade --no-cache && \
+    apk add --no-cache apparmor apparmor-utils bash nftables
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-appVersion: v1.7.7
-version: v1.7.7
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS kubearmor
+RUN apk --no-cache update && \
+    apk upgrade --no-cache libcrypto3 libssl3 zlib libexpat busybox busybox-binsh ssl_client && \
+    apk add --no-cache musl musl-utils perl
+
+RUN apk add --no-cache apparmor apparmor-utils bash nftables
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e12112d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c5403494` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

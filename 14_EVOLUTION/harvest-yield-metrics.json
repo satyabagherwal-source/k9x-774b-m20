@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T20:07:00.243Z",
-  "total_cycles_completed": 18911,
-  "total_learnings_persisted": 18911,
-  "total_rules_promoted": 16056,
+  "last_updated": "2026-12-18T20:17:43.910Z",
+  "total_cycles_completed": 18916,
+  "total_learnings_persisted": 18916,
+  "total_rules_promoted": 16059,
   "history": [
-    {
-      "timestamp": "2026-12-18T00:50:15.555Z",
-      "repository": "inclusionAI/Ming-Image-0.2-Design",
-      "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T00:50:27.020Z",
-      "repository": "TableProApp/TablePro",
-      "learningId": "learn-github-tableproapp-tablepro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T00:50:31.005Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T01:19:52.801Z",
-      "repository": "ai-sage/GigaChat4-708B-A41B",
-      "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T01:19:55.247Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T01:20:03.266Z",
       "repository": "openkruise/kruise",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-18T20:07:00.243Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T20:17:28.457Z",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T20:17:30.885Z",
+      "repository": "kubearmor/KubeArmor",
+      "learningId": "learn-github-kubearmor-kubearmor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T20:17:37.791Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T20:17:40.653Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T20:17:43.910Z",
+      "repository": "typedb/typedb",
+      "learningId": "learn-github-typedb-typedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

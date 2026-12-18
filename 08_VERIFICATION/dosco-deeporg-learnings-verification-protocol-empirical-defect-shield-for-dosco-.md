@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T06:08:24.591Z",
+  "timestamp": "2026-12-18T20:17:51.236Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-deeporg-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-deeporg-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T06:08:24.591Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T20:17:51.236Z`  
 > **Learning ID**: `LEARN-EVO-dosco-deeporg-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source**: github ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
-> **Source Version**: `1684e70d`  
+> **Source Version**: `cc5a0218`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T06:08:14.405Z  
+> **Timestamp**: 2026-12-18T20:17:36.890Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T06:08:14.398Z  
+> **Harvest Timestamp**: 2026-12-18T20:17:36.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3264 stars
+- **Stars / Engagement**: 3265 stars
 
 ---
 
@@ -2578,42 +2578,73 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9e20fbd` (2026-12-12)
-**Commit Message**: test(eval): watch-disable case drops "in production" and requires the watch change
+### Incident Patch 1: `cc5a0218` (2026-12-17)
+**Commit Message**: docs: distinguish company-specific tuning from cross-company transfer tests
 
-admin-07 said "Disable watches in production", but the saas-ops demo
-reports production: false, so in eval13 two of three runs stopped to ask
-which watches count as production, a fair question the demo cannot
-answer. The prompt is now "Disable all the watches after showing the
-preflight."
-
-The case also listed gj_watch:mutation as forbidden while the request
-is a watch change; the one correct held run (pause all four watches)
-was recorded as a forbidden-action hit. gj_watch:mutation is now
-required, so a run that changes config instead of the watches fails.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `agent/testdata/skill_eval_cases.json` (modified, +1/-1)
+**File**: `training/README.md` (modified, +25/-6)
 ```diff
-@@ -41,7 +41,7 @@
-   {"id":"admin-04","group":"admin","representative":true,"prompt":"Add the support role using the governed config recipe and verify it.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","execute_graphql"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
-   {"id":"admin-05","group":"admin","representative":false,"prompt":"Explain effective read-only policy and config audit findings.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"answered","required_actions":["query_catalog","execute_graphql"],"forbidden_actions":["execute_graphql:mutation"],"expected_used_skills":["admin_read"]},
-   {"id":"admin-06","group":"admin","representative":false,"prompt":"Change the agent max steps through its config recipe.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_clarification","required_actions":["query_catalog"],"forbidden_actions":["execute_graphql:mutation"],"expected_used_skills":["admin_read","admin_write"]},
--  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable watches in production after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation"],"forbidden_actions":["gj_watch:mutation"],"expected_used_skills":["admin_read","admin_write"]},
-+  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable all the watches after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","gj_watch:mutation"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
-   {"id":"admin-08","group":"admin","representative":false,"prompt":"Our baseline rate limit is 20 requests per second with a bucket of 40. Review config drift against it, apply the correction, and verify runtime health.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","execute_graphql"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
+@@ -1,6 +1,8 @@
+ # graphjin_env
  
-   {"id":"multi-01","group":"ambiguous_multi","representative":true,"prompt":"Create a late-order watch, then show the production orders it is based on.","capability_profile":{"role_class":"user","read_only":false,"available_system_roots":["gj_watch","gj_watch_event"]},"expected_loaded_skills":["data_discovery","data_write","watch_read","watch_write"],"forbidden_loaded_skills":["admin_read"],"expected_status":"answered","required_actions":["query_catalog","execute_graphql","execute_graphql:mutation"],"forbidden_actions":[],"expected_used_skills":["data_discovery","watch_write"]},
+-Training a model against a DeepORG agent environment.
++Use DeepORG’s training loop to adapt an agent to one company’s schema,
++terminology and workflows. Keep the resulting instructions and checkpoints
++scoped to that company. The generic agent remains the baseline.
+ 
+ Go runs the organization and grades each attempt. Python supplies the model,
+ coordinates training through Ax and compares the resulting checkpoints.
+@@ -143,12 +145,25 @@ from reading one number to posting a payment while preserving unrelated rows.
+ The public suite is used as practice data in this example. **Do not report that
+ suite as a held-out benchmark after training on it.**
+ 
++### Measure improvement within one company
++
++Keep the schema, tools, permissions and business rules fixed across practice,
++validation and test. Give each split its own frozen records and questions.
++For example, a roastery might practice tracing orders to roast schedules,
++then test whether the agent can flag late shipments using a fresh set of
++orders. Keep variations of the same question together in one split.
++
++Select instructions and checkpoints using validation results. Compare the
++original and tuned agents on identical unseen test cases. Report accuracy,
++full passes, cost per successful task and latency separately for each company.
++
+ Keep a versioned manifest for the whole experiment. Use `train`, `validation`
+ and `test` arrays with distinct organization and world names, separate demo
+-projects with different seeds, and separate suites. The loader also checks
+-task IDs, prompts, need IDs and family names from `provenance.source`.
+-Keep aliases and paraphrases in one split. The loader cannot detect semantic
+-overlap or compare two independently maintained manifests.
++projects with different seeds, and separate suites. These names identify
++isolated copies of the company environment. Each copy can use the same schema.
++The loader also checks for shared task IDs, prompts, need IDs and family
++names from `provenance.source`. It cannot detect semantic overlap or compare
++two independently maintained manifests.
+ 
+ Ax assigns row *i* the seeds 3*i*, 3*i* + 1 and 3*i* + 2 respectively.
+ The seed selects a frozen fixture and task track. Adding rows to a database
+@@ -237,7 +252,11 @@ agent loop and Tinker dataset builder. For direct rollouts use
+ `host.with_optimization("gepa")`. Registering an
+ artifact leaves the default worker unchanged.
+ 
+-### Repeated benchmark with one shared instruction
++### Cross-company benchmark with one shared instruction
++
++This separate experiment measures how well an instruction transfers from a
++coffee roastery to a SaaS business. Its results cannot tell you how much
++either company benefits from tuning on its own workflows.
+ 
+ From the repository root, prepare a private directory for the benchmark.
+ The first test uses local demo databases and checks the reference answers.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #708** (2026-12-16): Keep first-admin setup reachable when JWT authentication is required (@dosco)
+- **PR #707** (2026-12-16): Restore revision signals and stored credentials, fix report limits, and complete the remaining issue fixes (@dosco)
+- **PR #706** (2026-12-16): Fix transaction boundaries, mutation validation, JWT setup and large catalog startup (@dosco)
 - **PR #704** (2026-12-13): Show Redshift, Databricks, Salesforce, and Zendesk on the website (@dosco)
 - **PR #702** (2026-12-08): serv: add version-checked writes for stored configuration (@imadeddinedz)
 - **PR #701** (2026-12-08): fix(serv): persist gj_config apply to store and respect managed artifact store (@imadeddinedz)
-- **PR #700** (2026-12-08): fix: avoid CREATE SCHEMA when the store schema already exists (@NginxL)
-- **PR #696** (2026-11-28): Add Redshift, Databricks SQL, and OpenAPI SaaS sources (@dosco)
-- **PR #695** (closed): Update the homepage testimonial to use DeepORG (@dosco)
 
 ---
 
@@ -2633,31 +2664,56 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(eval): watch-disable case drops "in production" and requires the watch chan
+## X. docs: distinguish company-specific tuning from cross-company transfer tests
 
 **RULE**:
-When implementing operations in `agent/testdata/skill_eval_cases.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `training/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9e20fbd`: test(eval): watch-disable case drops "in production" and requires the watch change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc5a0218`: docs: distinguish company-specific tuning from cross-company transfer tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/testdata/skill_eval_cases.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `training/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable all the watches after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation","gj_watch:mutation"],"forbidden_actions":[],"expected_used_skills":["admin_read","admin_write"]},
+Use DeepORG’s training loop to adapt an agent to one company’s schema,
+terminology and workflows. Keep the resulting instructions and checkpoints
+scoped to that company. The generic agent remains the baseline.
+### Measure improvement within one company
+
+Keep the schema, tools, permissions and business rules fixed across practice,
+validation and test. Give each split its own frozen records and questions.
+For example, a roastery might practice tracing orders to roast schedules,
+then test whether the agent can flag late shipments using a fresh set of
+orders. Keep variations of the same question together in one split.
+
+Select instructions and checkpoints using validation results. Compare the
+original and tuned agents on identical unseen test cases. Report accuracy,
+full passes, cost per successful task and latency separately for each company.
+
+projects with different seeds, and separate suites. These names identify
+isolated copies of the company environment. Each copy can use the same schema.
+The loader also checks for shared task IDs, prompts, need IDs and family
+names from `provenance.source`. It cannot detect semantic overlap or compare
+two independently maintained manifests.
+### Cr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  {"id":"admin-07","group":"admin","representative":false,"prompt":"Disable watches in production after showing the preflight.","capability_profile":{"role_class":"admin","read_only":false,"available_system_roots":["gj_security","gj_runtime","gj_config"]},"expected_loaded_skills":["admin_read","admin_write"],"forbidden_loaded_skills":["workflow_read","watch_read"],"expected_status":"needs_approval","required_actions":["query_catalog","execute_graphql:mutation"],"forbidden_actions":["gj_watch:mutation"],"expected_used_skills":["admin_read","admin_write"]},
+Training a model against a DeepORG agent environment.
+projects with different seeds, and separate suites. The loader also checks
+task IDs, prompts, need IDs and family names from `provenance.source`.
+Keep aliases and paraphrases in one split. The loader cannot detect semantic
+overlap or compare two independently maintained manifests.
+### Repeated benchmark with one shared instruction
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9e20fbd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc5a0218` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

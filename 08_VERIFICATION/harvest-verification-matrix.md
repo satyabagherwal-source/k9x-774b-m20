@@ -20114,3 +20114,8 @@
 | `CYCLE-20261218-Q42Y` | `2026-12-18T19:54:39.274Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14839` | Yes (`a38fa355...`) |
 | `CYCLE-20261218-5LU1` | `2026-12-18T20:06:42.121Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`87e0ddbb...`) |
 | `CYCLE-20261218-5ZT4` | `2026-12-18T20:07:00.232Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`ff053ab9...`) |
+| `CYCLE-20261218-JGJJ` | `2026-12-18T20:17:28.447Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`b893bf2e...`) |
+| `CYCLE-20261218-JIF0` | `2026-12-18T20:17:30.876Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9125` | Yes (`bbf3fdef...`) |
+| `CYCLE-20261218-JNOX` | `2026-12-18T20:17:37.713Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-deeporg-learnings.md` | Yes (`3d9d0c1e...`) |
+| `CYCLE-20261218-JPYC` | `2026-12-18T20:17:40.644Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14840` | Yes (`5a455d90...`) |
+| `CYCLE-20261218-JSGT` | `2026-12-18T20:17:43.901Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14841` | Yes (`201e40a9...`) |

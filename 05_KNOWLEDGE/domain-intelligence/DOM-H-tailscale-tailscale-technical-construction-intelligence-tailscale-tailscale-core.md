@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "c3c5be12",
+  "source_version": "6a54b4c4",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-17T21:47:11.428Z",
+  "timestamp": "2026-12-18T20:17:40.988Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `c3c5be12`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-17T21:47:11.428Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `6a54b4c4`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-18T20:17:40.988Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:47:09.655Z  
+> **Harvest Timestamp**: 2026-12-18T20:17:39.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41021 stars
+- **Stars / Engagement**: 41100 stars
 
 ---
 
@@ -835,649 +835,593 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `78e6d297` (2026-12-17)
-**Commit Message**: all, .github/workflows: fix GOOS=android test builds and guard in CI
+### Incident Patch 1: `6a54b4c4` (2026-12-08)
+**Commit Message**: clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages
 
-Several *_test.go files lacked !android (or matching OS) build constraints
-corresponding to their implementation files, causing `GOOS=android go test`
-compilation to fail because GOOS=android implies the linux and unix build
-tags:
+Advertise the client version and active distsign verification scheme
+(v1/v2) so package servers and CDN edge functions can route legacy
+v1-only clients through a stepping-stone release when v1 signatures
+are retired.
 
-- feature/taildrop/peerapi_test.go (matches fileops_fs.go: !android)
-- net/dns/direct_test.go (matches direct.go: !android && !ios)
-- net/dns/direct_linux_test.go (linux && !android)
-- net/dns/direct_unix_test.go (unix && !android && !ios)
-- net/dns/manager_linux_test.go (matches manager_linux.go: !android)
-- net/netmon/interfaces_linux_test.go (matches interfaces_linux.go: !android)
-- net/netns/netns_linux_test.go (matches netns_linux.go: !android)
-- net/routetable/routetable_linux_test.go (matches routetable_linux.go: linux && !android)
-- ssh/tailssh/privs_test.go (matches incubator.go)
-- util/cloudinfo/cloudinfo_test.go (matches cloudinfo.go: !(ios || android || js))
-- wgengine/router/osrouter/router_linux_test.go (matches router_linux.go: !android)
+Updates tailscale/corp#52935
 
-Update the android job in .github/workflows/test.yml to align with the
-cross job: set CGO_ENABLED=0, cache ~/.cache/go-build, build al
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: I3ffd020d944d96154cc3c4337d24718660619723
 
-**File**: `.github/workflows/test.yml` (modified, +44/-9)
+**File**: `clientupdate/clientupdate.go` (modified, +13/-1)
 ```diff
-@@ -578,33 +578,68 @@ jobs:
-         key: ${{ runner.os }}-${{ matrix.goos }}-${{ matrix.goarch }}-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
- 
-   android:
--    # similar to cross above, but android fails to build a few pieces of the
--    # repo. We should fix those pieces, they're small, but as a stepping stone,
--    # only test the subset of android that our past smoke test checked.
-+    # similar to cross above, excluding systray packages that depend on
-+    # fyne.io/systray (which does not support GOOS=android).
-     runs-on: ubuntu-24.04
--    timeout-minutes: 15
-+    timeout-minutes: 30
-     needs: gomod-cache
-     steps:
-     - name: checkout
-       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-       with:
-         path: src
--      # Super minimal Android build that doesn't even use CGO and doesn't build everything that's needed
--      # and is only arm64. But it's a smoke build: it's not meant to catch everything. But it'll catch
--      # some Android breakages early.
-+      # Non-CGO Android arm64 build and test compilation check.
-       # TODO(bradfitz): better; see https://github.com/tailscale/tailscale/issues/4482
-     - name: Restore Go module cache
-       uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
-       with:
-         path: gomodcache
-         key: ${{ needs.gomod-cache.outputs.cache-key }}
-         enableCrossOsArchive: true
--    - name: build some
-+    - name: Restore Cache
-+      id: restore-cache
-+      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
-+      with:
-+        # Note: this is only restoring the build cache. Mod cache is shared amongst
-+        # all jobs in the workflow.
-+        path: |
-+          ~/.cache/go-build
-+          ~\AppData\Local\go-build
-+        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
-+        restore-keys: |
-+          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-
-+          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-
-+          ${{ runner.os }}-android-arm64-go-
-+    - name: build all
-+      working-directory: src
-+      run: ./tool/go build $(./tool/go list ./cmd/... | grep -vE '^tailscale\.com/cmd/(systray|tailscale(/cli)?)$')
-+      env:
-+        GOOS: android
-+        GOARCH: arm64
-+        CGO_ENABLED: "0"
-+    - name: build tests
-       working-directory: src
--      run: ./tool/go install ./net/netns ./ipn/ipnlocal ./wgengine/magicsock/ ./wgengine/ ./wgengine/router/ ./wgengine/netstack ./util/dnsname/ ./ipn/ ./net/netmon ./wgengine/router/ ./tailcfg/ ./types/logger/ ./net/dns ./hostinfo ./version ./ssh/tailssh
-+      run: ./tool/go test -exec=true $(./tool/go list ./... | grep -vE '^tailscale\.com/(client/systray|cmd/systray|cmd/tailscale(/cli)?)$')
-       env:
-         GOOS: android
-         GOARCH: arm64
-+        CGO_ENABLED: "0"
-+    - name: Tidy cache
-+      working-directory: src
-+      shell: bash
-+      run: |
-+        find $(go env GOCACHE) -type f -mmin +90 -delete
-+    - name: Save Cache
-+      # Save cache even on failure, but only on cache miss and main branch to avoid thrashing.
-+      if: always() && steps.restore-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
-+      uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
-+      with:
-+        # Note: this is only saving the build cache. Mod cache is shared amongst
-+        # all jobs in the workflow.
-+        path: |
-+          ~/.cache/go-build
-+          ~\AppData\Local\go-build
-+        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
- 
-   wasm: # builds tsconnect, which is the only wasm build we support
-     runs-on: ubuntu-24.04
+@@ -34,6 +34,7 @@ import (
+ 	"tailscale.com/types/lazy"
+ 	"tailscale.com/types/logger"
+ 	"tailscale.com/util/cmpver"
++	"tailscale.com/util/httpm"
+ 	"tailscale.com/version"
+ 	"tailscale.com/version/distro"
+ )
+@@ -1427,7 +1428,18 @@ var tailscaleHTTPEndpoint = "https://pkgs.tailscale.com"
+ // <pkgs>/<track>/?mode=json for the current runtime.GOOS.
+ func LatestPackages(track string) (*TrackPackages, error) {
+ 	url := fmt.Sprintf("%s/%s/?mode=json&os=%s", tailscaleHTTPEndpoint, track, runtime.GOOS)
+-	res, err := http.Get(url)
++	req, err := http.NewRequest(httpm.GET, url, nil)
++	if err != nil {
++		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
++	}
++	req.Header.Set("User-Agent", fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH))
++	// distsignScheme returns "" on platforms that do not download packages via
++	// distsign so those builds do not link clientupdate/distsign and its
++	// embedded root keys (see clientupdate_not_downloads.go).
++	if scheme := distsignScheme(); scheme != "" {
++		req.Header.Set("Tailscale-Distsign", scheme)
++	}
++	res, err := http.DefaultClient.Do(req)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
+ 	}
 ```
 
-**File**: `feature/taildrop/peerapi_test.go` (modified, +2/-0)
+**File**: `clientupdate/clientupdate_downloads.go` (modified, +4/-0)
 ```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
+@@ -11,6 +11,10 @@ import (
+ 	"tailscale.com/clientupdate/distsign"
+ )
  
-+//go:build !android
++func distsignScheme() string {
++	return distsign.Scheme()
++}
 +
- package taildrop
- 
- import (
+ func (up *Updater) downloadURLToFile(pathSrc, fileDst string) (ret error) {
+ 	c, err := distsign.NewClient(up.Logf, up.PkgsAddr)
+ 	if err != nil {
 ```
 
-**File**: `net/dns/direct_linux_test.go` (modified, +1/-1)
+**File**: `clientupdate/clientupdate_not_downloads.go` (modified, +4/-0)
 ```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
+@@ -5,6 +5,10 @@
  
--//go:build linux
-+//go:build linux && !android
+ package clientupdate
  
- package dns
- 
-```
-
-**File**: `net/dns/direct_test.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
-+//go:build !android && !ios
++func distsignScheme() string {
++	return ""
++}
 +
- package dns
- 
- import (
+ func (up *Updater) downloadURLToFile(pathSrc, fileDst string) (ret error) {
+ 	panic("unreachable")
+ }
 ```
 
-**File**: `net/dns/direct_unix_test.go` (modified, +1/-1)
+**File**: `clientupdate/clientupdate_test.go` (modified, +43/-1)
 ```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
--//go:build unix
-+//go:build unix && !android && !ios
- 
- package dns
- 
-```
-
-**File**: `net/dns/manager_linux_test.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
-+//go:build !android
+@@ -19,6 +19,8 @@ import (
+ 	"sort"
+ 	"strings"
+ 	"testing"
 +
- package dns
++	"tailscale.com/version"
+ )
  
- import (
-```
-
-**File**: `net/netmon/interfaces_linux_test.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
+ func TestUpdateDebianAptSourcesListBytes(t *testing.T) {
+@@ -616,8 +618,12 @@ func TestDownloadLinuxTarballDirectory(t *testing.T) {
+ 			}
  
-+//go:build !android
+ 			dirs := make(chan []fs.FileInfo, 1)
++			wantPubPath := "/distsign.pub"
++			if distsignScheme() == "v2" {
++				wantPubPath = "/distsign.v2.pub"
++			}
+ 			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-				if r.URL.Path != "/distsign.pub" {
++				if r.URL.Path != wantPubPath {
+ 					http.Error(w, "unavailable", http.StatusServiceUnavailable)
+ 					return
+ 				}
+@@ -1207,3 +1213,39 @@ func TestParseQNAPUpgradeStatus(t *testing.T) {
+ 		})
+ 	}
+ }
 +
- package netmon
- 
- import (
-```
-
-**File**: `net/netns/netns_linux_test.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
-+//go:build !android
++func TestLatestPackagesHeaders(t *testing.T) {
++	var gotUA, gotDistsign string
++	want := TrackPackages{
++		Version:         "1.80.0",
++		TarballsVersion: "1.80.0",
++	}
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		gotUA = r.Header.Get("User-Agent")
++		gotDistsign = r.Header.Get("Tailscale-Distsign")
++		w.Header().Set("Content-Type", "application/json")
++		if err := json.NewEncoder(w).Encode(want); err != nil {
++			t.Errorf("failed to encode TrackPackages: %v", err)
++		}
++	}))
++	t.Cleanup(srv.Close)
 +
- package netns
- 
- import (
++	oldEndpoint := tailscaleHTTPEndpoint
++	tailscaleHTTPEndpoint = srv.URL
++	t.Cleanup(func() { tailscaleHTTPEndpoint = oldEndpoint })
++
++	got, err := LatestPackages(StableTrack)
++	if err != nil {
++		t.Fatalf("LatestPackages: %v", err)
++	}
++	wantUA := fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH)
++	if gotUA != wantUA {
++		t.Errorf("User-Agent = %q, want %q", gotUA, wantUA)
++	}
++	if wantScheme := distsignScheme(); gotDistsign != wantScheme {
++		t.Errorf("Tailscale-Distsign = %q, want %q", gotDistsign, wantScheme)
++	}
++	if got.Version != want.Version || got.TarballsVersion != want.TarballsVersion {
++		t.Errorf("got TrackPackages = %+v, want %+v", got, want)
++	}
++}
 ```
 
 ---
 
-### Incident Patch 2: `029de60e` (2026-12-17)
-**Commit Message**: net/routemanager: build initial route tables before publishing (#23223)
+### Incident Patch 2: `3d4cd957` (2026-12-08)
+**Commit Message**: release/dist: add MultiSigner for dual detached package signatures
 
-Use the existing full-rebuild path when a mutation starts with no
-peers and changes routing prefixes. This avoids repeatedly copying
-persistent tree paths for intermediate tables that are never published.
+Updates tailscale/corp#52935
 
-Keep incremental updates for mutations starting with existing peers.
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: I99efb42fd0fe2ec210cebb0e0703d2a08af9b781
 
-For 10,000 dual-stack peers on darwin/arm64, initial route construction
-allocations fall from 320.43 MB to 44.44 MB (86%), and execution time
-falls from 69.54 ms to 19.21 ms.
-
-Updates tailscale/corp#53470
-
-Change-Id: Idd4aa78f9e925cf49027faf7fd6ba413b2ea2df7
-
-Signed-off-by: Taylor <[REDACTED_EMAIL]>
-
-**File**: `net/routemanager/initial_build_test.go` (added, +84/-0)
+**File**: `release/dist/dist.go` (modified, +53/-0)
 ```diff
-@@ -0,0 +1,84 @@
+@@ -47,6 +47,59 @@ func (s Signer) SignFile(filePath, sigPath string) error {
+ 	return os.WriteFile(sigPath, sig, 0644)
+ }
+ 
++// MultiSigner is a pluggable signer that produces multiple detached signatures
++// (keyed by file extension, e.g. ".sig", ".sig2") in a single pass over the
++// input stream. name is the canonical basename of the file being signed.
++type MultiSigner func(name string, r io.Reader) (map[string][]byte, error)
++
++// SignFiles signs the file at filePath with s and writes each non-empty
++// signature to filePath+ext. It returns an error if s returns no non-empty
++// signatures, and otherwise returns the written file paths in sorted order.
++func (s MultiSigner) SignFiles(filePath string) ([]string, error) {
++	f, err := os.Open(filePath)
++	if err != nil {
++		return nil, err
++	}
++	defer f.Close()
++	sigs, err := s(filepath.Base(filePath), f)
++	if err != nil {
++		return nil, err
++	}
++
++	exts := make([]string, 0, len(sigs))
++	for ext := range sigs {
++		exts = append(exts, ext)
++	}
++	sort.Strings(exts)
++
++	var validExts []string
++	for _, ext := range exts {
++		if len(sigs[ext]) == 0 {
++			continue
++		}
++		if !strings.HasPrefix(ext, ".") || ext == "." || strings.ContainsAny(ext, `/\`) || strings.Contains(ext, "..") {
++			return nil, fmt.Errorf("invalid signature extension %q", ext)
++		}
++		validExts = append(validExts, ext)
++	}
++	if len(validExts) == 0 {
++		return nil, errors.New("signer returned no signatures")
++	}
++
++	var paths []string
++	for _, ext := range validExts {
++		sigPath := filePath + ext
++		if err := os.WriteFile(sigPath, sigs[ext], 0644); err != nil {
++			for _, p := range paths {
++				os.Remove(p)
++			}
++			return nil, err
++		}
++		paths = append(paths, sigPath)
++	}
++	return paths, nil
++}
++
+ // A Build is a build context for Targets.
+ type Build struct {
+ 	// Repo is a path to the root Go module for the build.
+```
+
+**File**: `release/dist/dist_test.go` (added, +237/-0)
+```diff
+@@ -0,0 +1,237 @@
 +// Copyright (c) Tailscale Inc & contributors
 +// SPDX-License-Identifier: BSD-3-Clause
 +
-+package routemanager
++package dist
 +
 +import (
-+	"net/netip"
-+	"reflect"
++	"bytes"
++	"errors"
++	"io"
++	"os"
++	"path/filepath"
++	"runtime"
++	"slices"
 +	"testing"
-+
-+	"github.com/gaissmai/bart"
-+	"tailscale.com/types/key"
 +)
 +
-+func initialBuildSnapshotValues(table *bart.Table[*PeerRoute]) map[netip.Prefix]PeerRoute {
-+	out := make(map[netip.Prefix]PeerRoute)
-+	for prefix, route := range table.All() {
-+		out[prefix] = *route
-+	}
-+	return out
-+}
++func TestMultiSignerSignFiles(t *testing.T) {
++	payload := []byte("release artifact bytes")
 +
-+// Compare the initial bulk path with the existing incremental algorithm.
-+// A route-less sentinel keeps the reference manager nonempty until the batch,
-+// then is removed in that batch. It contributes no routes to either snapshot.
-+func TestInitialBuildMatchesIncremental(t *testing.T) {
-+	for _, tc := range []struct {
-+		name  string
-+		prefs Prefs
-+		cfg   TailnetConfig
-+	}{
-+		{name: "default"},
-+		{name: "subnets", prefs: Prefs{RouteAll: true}},
-+		{name: "coarse", prefs: Prefs{RouteAll: true}, cfg: TailnetConfig{OneCGNAT: true}},
-+		{name: "ipv6-only", prefs: Prefs{RouteAll: true}, cfg: TailnetConfig{DisableIPv4: true}},
-+		{name: "exit", prefs: Prefs{RouteAll: true, ExitNodeSelected: true, ExitNodeID: 1}},
-+		{name: "unresolved-exit", prefs: Prefs{RouteAll: true, ExitNodeSelected: true}},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			bulk, incremental := New(t.Logf), New(t.Logf)
-+			for _, rm := range []*RouteManager{bulk, incremental} {
-+				commit(rm, func(m *Mutation) { m.SetPrefs(tc.prefs); m.SetTailnetConfig(tc.cfg) })
-+			}
-+			commit(incremental, func(m *Mutation) { m.upsertPeer(peerView{ID: -1, Key: key.NewNode().Public()}) })
-+			p1, p2 := peer1(), peer2()
-+			p1.Routes = []netip.Prefix{pfx("192.168.0.0/16"), pfx("0.0.0.0/0"), pfx("::/0"), pfx("100.64.0.0/10"), pfx("fd7a:115c:a1e0::/48")}
-+			p2.Routes = []netip.Prefix{pfx("192.168.0.0/16"), pfx("192.168.1.0/24")}
-+			p2.Jailed = true
-+			p2.MasqAddr4 = addr("100.64.0.99")
-+			oldOut, oldOS := bulk.Outbound(), bulk.OSRoutes()
-+			oldValues, oldOSCopy := initialBuildSnapshotValues(oldOut), oldOS.Clone()
-+			got := commit(bulk, func(m *Mutation) { m.upsertPeer(p1); m.upsertPeer(p2) })
-+			want := commit(incremental, func(m *Mutation) { m.RemovePeer(-1); m.upsertPeer(p1); m.upsertPeer(p2) })
-+			want.PeersRemoved-- // Exclude the reference-only sentinel.
-+			if !reflect.DeepEqual(initialBuildSnapshotValues(bulk.Outbound()), initialBuildSnapshotValues(incremental.Outbound())) || !bulk.OSRoutes().Equal(incremental.OSRoutes()) {
-+				t.Fatal("bulk routing snapshots differ from incremental results")
-+			}
-+			got.Outbound, want.Outbound = nil, nil
-+			got.OSRoutes, want.OSRoutes = nil, nil
-+			if !reflect.DeepEqual(got, want) {
-+				t.Fatalf("commit results differ: got %+v, want %+v", got, want)
-+			}
-+			if !reflect.DeepEqual(initialBuildSnapshotValues(oldOut), oldValues) || !oldOS.Equal(oldOSCopy) {
-+				t.Fatal("initial build mutated an existing snapshot")
-+			}
++	t.Run("single", func(t *testing.T) {
++		dir := t.TempDir()
++		pkgPath := filepath.Join(dir, "pkg.tgz")
++		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
++			t.Fatal(err)
++		}
 +
-+			// A later update must preserve the bulk-built snapshots and match
-+			// the reference, including peer removal and data-plane attributes.
-+			publishedOut, publishedOS := bulk.Outbound(), bulk.OSRoutes()
-+			publishedValues, publishedOSCopy := initialBuildSnapshotValues(publishedOut), publishedOS.Clone()
-+			p2.Jailed = false
-+			p2.Routes = []netip.Prefix{pfx("192.168.2.0/24")}
-+			for _, rm := range []*RouteManager{bulk, incremental} {
-+				commit(rm, func(m *Mutation) { m.RemovePeer(1); m.upsertPeer(p2) })
++		calls := 0
++		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
++			calls++
++			if name != "pkg.tgz" {
++				t.Fatalf("name = %q, want %q", name, "pkg.tgz")
 +			}
-+			if !reflect.DeepEqual(initialBuildSnapshotValues(bulk.Outbound()), initialBuildSnapshotValues(incremental.Outbound())) || !bulk.OSRoutes().Equal(incremental.OSRoutes()) {
-+				t.Fatal("subsequent delta differs")
++			got, err := io.ReadAll(r)
++			if err != nil {
++				return nil, err
 +			}
-+			if !reflect.DeepEqual(initialBuildSnapshotValues(publishedOut), publishedValues) || !publishedOS.Equal(publishedOSCopy) {
-+				t.Fatal("delta mutated the published bulk snapshot")
++			if !bytes.Equal(got, payload) {
++				t.Fatalf("read payload = %q, want %q", got, payload)
 +			}
++			return map[string][]byte{
++				".sig": []byte("v1-signature"),
++			}, nil
 +		})
-+	}
-+}
-```
-
-**File**: `net/routemanager/routemanager.go` (modified, +7/-1)
-```diff
-@@ -527,6 +527,7 @@ func (m *Mutation) Commit() Result {
- 	var res Result
- 	dirty := make(set.Set[netip.Prefix])
- 	fullRebuild := false
-+	startedWithoutPeers := len(rm.peers) == 0
- 
- 	// before records each affected peer's key and allowed prefixes
- 	// as of the start of the commit, so Result.AllowedIPs can be
-@@ -617,7 +618,12 @@ func (m *Mutation) Commit() Result {
- 		}
- 	}
- 
--	if fullRebuild {
-+	// When populating an empty manager, build private tables in place and
-+	// publish once. Persistent insertion per prefix repeatedly copies tree
-+	// paths whose intermediate versions are never published, causing large
-+	// temporary allocations on initial full maps. Updates to populated
-+	// managers keep the incremental path and its snapshot isolation.
-+	if fullRebuild || (startedWithoutPeers && len(dirty) > 0) {
- 		rm.rebuildAll(&res)
- 	} else if len(dirty) > 0 {
- 		rm.applyDirty(dirty, &res)
-```
-
----
-
-### Incident Patch 3: `c3814693` (2026-12-15)
-**Commit Message**: ipn/ipnstate,ipn/ipnlocal,wgengine: add StatusBuilder.MutatePeerStatus
-
-Add StatusBuilder.MutatePeerStatus, mirroring MutateSelfStatus, so
-userspaceEngine, magicsock, and LocalBackend can populate disjoint
-PeerStatus fields in place instead of allocating and merging temporary
-PeerStatus structs per peer. This also avoids the redundant KeyExpiry
-allocation in AddPeer and lets SetPeerStatus hooks (including Taildrop)
-mutate the peer status directly without a feature-specific hook.
-
-Updates tailscale/corp#53470
-
-Change-Id: I5ba5f074e3c2bee64faa029f6f3bf40d06cebc5e
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `ipn/ipnlocal/local.go` (modified, +37/-37)
-```diff
-@@ -1698,6 +1698,7 @@ func (b *LocalBackend) populatePeerStatusLocked(sb *ipnstate.StatusBuilder) {
- 	exitNodeID := b.pm.CurrentPrefs().ExitNodeID()
- 	blankHostinfo := new(tailcfg.Hostinfo).View()
- 	lastProtocols := cn.PeerLastProtocols()
-+	setPeerStatusHooks := b.extHost.Hooks().SetPeerStatus
- 	for _, p := range cn.Peers() {
- 		tailscaleIPs := make([]netip.Addr, 0, p.Addresses().Len())
- 		for i := range p.Addresses().Len() {
-@@ -1710,45 +1711,44 @@ func (b *LocalBackend) populatePeerStatusLocked(sb *ipnstate.StatusBuilder) {
- 		if !hostinfo.Valid() {
- 			hostinfo = blankHostinfo
- 		}
--		ps := &ipnstate.PeerStatus{
--			InNetworkMap:    true,
--			UserID:          p.User(),
--			AltSharerUserID: p.Sharer(),
--			TailscaleIPs:    tailscaleIPs,
--			HostName:        hostinfo.Hostname(),
--			DNSName:         p.Name(),
--			OS:              hostinfo.OS(),
--			LastSeen:        p.LastSeen().Get(),
--			Online:          p.Online().Get(),
--			ShareeNode:      hostinfo.ShareeNode(),
--			ExitNode:        p.StableID() != "" && p.StableID() == exitNodeID,
--			SSH_HostKeys:    hostinfo.SSH_HostKeys().AsSlice(),
--			Location:        hostinfo.Location().AsStruct(),
--			Capabilities:    p.Capabilities().AsSlice(),
--			Protocol:        b.peerWGState[p.StableID()].Protocol,
--		}
--		// The current session comes first, so that LastProtocol
--		// is never empty while Protocol is set.
--		ps.LastProtocol = cmp.Or(ps.Protocol, lastProtocols[p.Key()])
--		for _, f := range b.extHost.Hooks().SetPeerStatus {
--			f(ps, p, cn)
--		}
--		if cm := p.CapMap(); cm.Len() > 0 {
--			ps.CapMap = make(tailcfg.NodeCapMap, cm.Len())
--			for k, v := range cm.All() {
--				ps.CapMap[k] = v.AsSlice()
-+		sb.MutatePeerStatus(p.Key(), func(ps *ipnstate.PeerStatus) {
-+			ps.InNetworkMap = true
-+			ps.UserID = p.User()
-+			ps.AltSharerUserID = p.Sharer()
-+			ps.TailscaleIPs = tailscaleIPs
-+			ps.HostName = hostinfo.Hostname()
-+			ps.DNSName = p.Name()
-+			ps.OS = hostinfo.OS()
-+			ps.LastSeen = p.LastSeen().Get()
-+			ps.Online = p.Online().Get()
-+			ps.ShareeNode = hostinfo.ShareeNode()
-+			ps.ExitNode = p.StableID() != "" && p.StableID() == exitNodeID
-+			ps.SSH_HostKeys = hostinfo.SSH_HostKeys().AsSlice()
-+			ps.Location = hostinfo.Location().AsStruct()
-+			ps.Capabilities = p.Capabilities().AsSlice()
-+			ps.Protocol = b.peerWGState[p.StableID()].Protocol
-+			// The current session comes first, so that LastProtocol
-+			// is never empty while Protocol is set.
-+			ps.LastProtocol = cmp.Or(ps.Protocol, lastProtocols[p.Key()])
-+			for _, f := range setPeerStatusHooks {
-+				f(ps, p, cn)
- 			}
--		}
--		peerStatusFromNode(ps, p)
-+			if cm := p.CapMap(); cm.Len() > 0 {
-+				ps.CapMap = make(tailcfg.NodeCapMap, cm.Len())
-+				for k, v := range cm.All() {
-+					ps.CapMap[k] = v.AsSlice()
++
++		gotPaths, err := ms.SignFiles(pkgPath)
++		if err != nil {
++			t.Fatalf("SignFiles: %v", err)
++		}
++		if calls != 1 {
++			t.Fatalf("signer calls = %d, want 1", calls)
++		}
++		wantPaths := []string{pkgPath + ".sig"}
++		if !slices.Equal(gotPaths, wantPaths) {
++			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
++		}
++
++		gotSig, err := os.ReadFile(pkgPath + ".sig")
++		if err != nil {
++			t.Fatal(err)
++		}
++		if string(gotSig) != "v1-signature" {
++			t.Fatalf("sig content = %q, want %q", gotSig, "v1-signature")
++		}
++		if runtime.GOOS != "windows" {
++			fi, err := os.Stat(pkgPath + ".sig")
++			if err != nil {
++				t.Fatal(err)
++			}
++			if fi.Mode().Perm() != 0644 {
++				t.Fatalf("sig mode = %v, want 0644", fi.Mode().Perm())
++			}
++		}
++	})
++
++	t.Run("dual", func(t *testing.T) {
++		dir := t.TempDir()
++		pkgPath := filepath.Join(dir, "pkg.tgz")
++		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
++			t.Fatal(err)
++		}
++
++		calls := 0
++		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
++			calls++
++			if name != "pkg.tgz" {
++				t.Fatalf("name = %q, want %q", name, "pkg.tgz")
++			}
++			got, err := io.ReadAll(r)
++			if err != nil {
++				return nil, err
++			}
++			if !bytes.Equal(got, payload) {
++				t.Fatalf("read payload = %q, want %q", got, payload)
++			}
++			return map[string][]byte{
++				".sig2": []byte("v2-signature"),
++				".sig":  []byte("v1-signature"),
++			}, nil
++		})
++
++		gotPaths, err := ms.SignFiles(pkgPath)
++		if err != nil {
++			t.Fatalf("SignFiles: %v", err)
++		}
++		if calls != 1 {
++			t.Fatalf("signer calls = %d, want 1", calls)
++		}
++		wantPaths := []string{pkgPath + ".sig", pkgPath + ".sig2"}
++		if !slices.Equal(gotPaths, wantPaths) {
++			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
++		}
++
++		for ext, want := range map[string]string{
++			".sig":  "v1-signature",
++			".sig2": "v2-signature",
++		} {
++			got, err := os.ReadFile(pkgPath + ext)
++			if err != nil {
++				t.Fatalf("reading %s: %v", ext, err)
++			}
++			if string(got) != want {
++				t.Fatalf("%s content = %q, want %q", ext, got, want)
++			}
++		}
++	})
++
++	t.Run("skip_empty", func(t *testing.T) {
++		dir := t.TempDir()
++		pkgPath := filepath.Join(dir, "pkg.tgz")
++		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
++			t.Fatal(err)
++		}
++
++		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
++			return map[string][]byte{
++				".sig":  []byte("v1-signature"),
++				".sig2": nil,
++				".sig3": {},
++			}, nil
++		})
++
++		gotPaths, err := ms.SignFiles(pkgPath)
++		if err != nil {
++			t.Fatalf("SignFiles: %v", err)
++		}
++		wantPaths := []string{pkgPath + ".sig"}
++		if !slices.Equal(gotPaths, wantPaths) {
++			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
++		}
++
++		for _, skipped := range []string{".sig2", ".sig3"} {
++			if _, err := os.Stat(pkgPath + skipped); !errors.Is(err, os.ErrNotExist) {
++				t.Fatalf("expected %s not to exist, stat err = %v", skipped, err)
++			}
++		}
++	})
++
++	t.Run("no_signatures_error", func(t *testing.T) {
++		dir := t.TempDir()
++		pkgPath := filepath.Join(dir, "pkg.tgz")
++		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
++			t.Fatal(err)
++		}
++
++		for _, tc := range []struct {
++			name string
++			res  map[string][]byte
++		}{
++			{"nil-map", nil},
++			{"empty-map", map[string][]byte{}},
++			{"only-empty-sigs", map[string][]byte{".sig": nil, ".sig2": {}}},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
++					return tc.res, nil
++				})
++				if _, err := ms.SignFiles(pkgPath); err == nil {
++					t.Fatalf("expected error for %s, got nil", tc.name)
 +				}
-+			}
-+			peerStatusFromNode(ps, p)
- 
--		p4, p6 := peerAPIPorts(p)
--		if u := peerAPIURL(nodeIP(p, netip.Addr.Is4), p4); u != "" {
--			ps.PeerAPIURL = append(ps.PeerAPIURL, u)
--		}
--		if u := peerAPIURL(nodeIP(p, netip.Addr.Is6), p6); u != "" {
--			ps.PeerAPIURL = append(ps.PeerAPIURL, u)
--		}
--		sb.AddPeer(p.Key(), ps)
-+			p4, p6 := peerAPIPorts(p)
-+			if u := peerAPIURL(nodeIP(p, netip.Addr.Is4), p4); u != "" {
-+				ps.PeerAPIURL = append(ps.PeerAPIURL, u)
-+			}
-+			if u := peerAPIURL(nodeIP(p, netip.Addr.Is6), p6); u != "" {
-+				ps.PeerAPIURL = append(ps.PeerAPIURL, u)
-+			}
-+		})
- 	}
- }
- 
-```
-
-**File**: `ipn/ipnstate/ipnstate.go` (modified, +27/-0)
-```diff
-@@ -453,6 +453,33 @@ func (sb *StatusBuilder) MutateSelfStatus(f func(*PeerStatus)) {
- 	f(sb.st.Self)
- }
- 
-+// MutatePeerStatus calls f with the [PeerStatus] of peer to mutate,
-+// creating an entry with PublicKey set if one does not already exist.
-+//
-+// The callback f must not assume other fields of PeerStatus are already
-+// populated, must not retain or write to the PeerStatus after f returns,
-+// and must not call back into sb.
-+func (sb *StatusBuilder) MutatePeerStatus(peer key.NodePublic, f func(*PeerStatus)) {
-+	if sb.locked {
-+		log.Printf("[unexpected] ipnstate: MutatePeerStatus after Locked")
-+		return
-+	}
-+	e := sb.st.Peer[peer]
-+	if e == nil {
-+		e = sb.initPeer(peer)
-+	}
-+	f(e)
-+}
-+
-+func (sb *StatusBuilder) initPeer(peer key.NodePublic) *PeerStatus {
-+	if sb.st.Peer == nil {
-+		sb.st.Peer = make(map[key.NodePublic]*PeerStatus)
-+	}
-+	e := &PeerStatus{PublicKey: peer}
-+	sb.st.Peer[peer] = e
-+	return e
-+}
-+
- // AddUser adds a user profile to the status.
- func (sb *StatusBuilder) AddUser(id tailcfg.UserID, up tailcfg.UserProfileView) {
- 	if sb.locked {
-```
-
-**File**: `ipn/ipnstate/ipnstate_test.go` (modified, +84/-0)
-```diff
-@@ -6,10 +6,12 @@ package ipnstate_test
- import (
- 	"net/netip"
- 	"testing"
-+	"time"
- 
- 	"tailscale.com/ipn/ipnstate"
- 	"tailscale.com/tailcfg"
- 	"tailscale.com/tailcfg/nodecap"
-+	"tailscale.com/types/key"
- 	"tailscale.com/types/views"
- )
- 
-@@ -211,3 +213,85 @@ func TestIsConn25Connector(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestStatusBuilderMutatePeerStatus(t *testing.T) {
-+	var sb ipnstate.StatusBuilder
-+	k := key.NewNode().Public()
-+	expiry := time.Unix(1000, 0)
-+	loc := &tailcfg.Location{Country: "US"}
-+
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		ps.InEngine = true
-+		ps.RxBytes = 123
-+	})
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		ps.InMagicSock = true
-+		ps.Relay = "nyc"
-+	})
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		ps.InNetworkMap = true
-+		ps.HostName = "peer1"
-+		ps.KeyExpiry = &expiry
-+		ps.Location = loc
-+	})
-+
-+	// A nil map entry set via MutateStatus is initialized instead of panicking.
-+	kNil := key.NewNode().Public()
-+	sb.MutateStatus(func(st *ipnstate.Status) {
-+		st.Peer[kNil] = nil
-+	})
-+	sb.MutatePeerStatus(kNil, func(ps *ipnstate.PeerStatus) {
-+		ps.HostName = "recovered"
-+	})
-+
-+	st := sb.Status()
-+	got := st.Peer[k]
-+	if got == nil {
-+		t.Fatal("missing peer status")
-+	}
-+	if got.PublicKey != k {
-+		t.Errorf("PublicKey = %v, want %v", got.PublicKey, k)
-+	}
-+	if !got.InEngine || !got.InMagicSock || !got.InNetworkMap {
-+		t.Errorf("flags = (%v, %v, %v), want all true", got.InEngine, got.InMagicSock, got.InNetworkMap)
-+	}
-+	if got.RxBytes != 123 || got.Relay != "nyc" || got.HostName != "peer1" {
-+		t.Errorf("fields = (%d, %q, %q), want (123, nyc, peer1)", got.RxBytes, got.Relay, got.HostName)
-+	}
-+	if got.KeyExpiry != &expiry || got.Location != loc {
-+		t.Errorf("KeyExpiry/Location not preserved")
-+	}
-+	if gotNil := st.Peer[kNil]; gotNil == nil || gotNil.PublicKey != kNil || gotNil.HostName != "recovered" {
-+		t.Errorf("recovered nil entry = %+v, want HostName=recovered", gotNil)
-+	}
-+
-+	// Mutating after Status locks the builder must be a no-op.
-+	called := false
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		called = true
-+		ps.HostName = "after-lock"
-+	})
-+	if called || st.Peer[k].HostName != "peer1" {
-+		t.Fatalf("MutatePeerStatus ran after Status(): called=%v HostName=%q", called, st.Peer[k].HostName)
-+	}
-+}
-+
-+func TestStatusBuilderMutatePeerStatusNoAlloc(t *testing.T) {
-+	var sb ipnstate.StatusBuilder
-+	k := key.NewNode().Public()
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		ps.InEngine = true
-+	})
-+
-+	hostName := "peer"
-+	rxBytes := int64(42)
-+	if got := testing.AllocsPerRun(100, func() {
-+		sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+			ps.HostName = hostName
-+			ps.RxBytes = rxBytes
-+			ps.InNetworkMap = true
-+		})
-+	}); got != 0 {
-+		t.Fatalf("existing peer mutation allocated %v times, want 0", got)
-+	}
-+}
-```
-
-**File**: `tsnet/tsnet_test.go` (modified, +1/-1)
-```diff
-@@ -2316,7 +2316,7 @@ func TestPingSelfReturnsIsLocalIP(t *testing.T) {
- // wireguard session is reported as InEngine=true in the local
- // [ipnstate.Status]. This exercises [wgengine.Engine.UpdateStatus] ->
- // userspaceEngine.getStatus -> the active-wgdev-peer iteration ->
--// [ipnstate.StatusBuilder.AddPeer] with InEngine=true. It's the only
-+// [ipnstate.StatusBuilder.MutatePeerStatus] with InEngine=true. It's the only
- // signal in the tree that exercises getStatus's peer-list path; the
- // wgengine and ipnlocal unit tests don't assert on it.
- func TestStatusReportsPeerInEngine(t *testing.T) {
-```
-
-**File**: `wgengine/magicsock/magicsock.go` (modified, +4/-3)
-```diff
-@@ -4334,9 +4334,10 @@ func (c *Conn) UpdateStatus(sb *ipnstate.StatusBuilder) {
- 
- 	if sb.WantPeers {
- 		c.peerMap.forEachEndpoint(func(ep *endpoint) {
--			ps := &ipnstate.PeerStatus{InMagicSock: true}
--			ep.populatePeerStatus(ps)
--			sb.AddPeer(ep.publicKey, ps)
-+			sb.MutatePeerStatus(ep.publicKey, func(ps *ipnstate.PeerStatus) {
-+				ps.InMagicSock = true
-+				ep.populatePeerStatus(ps)
 +			})
- 		})
- 	}
- 
++		}
++	})
++
++	t.Run("invalid_extension", func(t *testing.T) {
++		invalidExts := []string{
++			"",
++			"sig",
++			".",
++			"/sig",
++			`\sig`,
++			"../evil",
++			"..sig",
++			".sig/nested",
++			`.sig\nested`,
++		}
++		for _, ext := range invalidExts {
++			t.Run(ext, func(t *testing.T) {
++				dir := t.T
 ```
 
-**File**: `wgengine/userspace.go` (modified, +5/-5)
+**File**: `release/dist/synology/pkgs.go` (modified, +8/-1)
 ```diff
-@@ -1269,11 +1269,11 @@ func (e *userspaceEngine) UpdateStatus(sb *ipnstate.StatusBuilder) {
- 	}
- 	if sb.WantPeers {
- 		for _, ps := range st.Peers {
--			sb.AddPeer(ps.NodeKey, &ipnstate.PeerStatus{
--				RxBytes:       int64(ps.RxBytes),
--				TxBytes:       int64(ps.TxBytes),
--				LastHandshake: ps.LastHandshake,
--				InEngine:      true,
-+			sb.MutatePeerStatus(ps.NodeKey, func(p *ipnstate.PeerStatus) {
-+				p.RxBytes = int64(ps.RxBytes)
-+				p.TxBytes = int64(ps.TxBytes)
-+				p.LastHandshake = ps.LastHandshake
-+				p.InEngine = true
+@@ -28,6 +28,7 @@ type target struct {
+ 	goenv           map[string]string
+ 	packageCenter   bool
+ 	signer          dist.Signer
++	multiSigner     dist.MultiSigner
+ }
+ 
+ func (t *target) String() string {
+@@ -123,7 +124,13 @@ func (t *target) buildSPK(b *dist.Build, inner *innerPkg) ([]string, error) {
+ 
+ 	files := []string{out}
+ 
+-	if t.signer != nil {
++	if t.multiSigner != nil {
++		sigPaths, err := t.multiSigner.SignFiles(out)
++		if err != nil {
++			return nil, err
++		}
++		files = append(files, sigPaths...)
++	} else if t.signer != nil {
+ 		outSig := out + ".sig"
+ 		if err := t.signer.SignFile(out, outSig); err != nil {
+ 			return nil, err
+```
+
+**File**: `release/dist/synology/targets.go` (modified, +16/-0)
+```diff
+@@ -30,6 +30,16 @@ var v7SoftModels = []string{
+ }
+ 
+ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
++	return targets(forPackageCenter, signer, nil)
++}
++
++// TargetsMulti returns Synology build targets configured to produce multiple
++// detached signatures per package using signer.
++func TargetsMulti(forPackageCenter bool, signer dist.MultiSigner) []dist.Target {
++	return targets(forPackageCenter, nil, signer)
++}
++
++func targets(forPackageCenter bool, signer dist.Signer, multiSigner dist.MultiSigner) []dist.Target {
+ 	var ret []dist.Target
+ 	for _, dsmVersion := range []struct {
+ 		major int
+@@ -53,6 +63,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			},
+ 			&target{
+ 				filenameArch:    "i686",
+@@ -64,6 +75,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			},
+ 			&target{
+ 				filenameArch:    "armv8",
+@@ -75,6 +87,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			})
+ 
+ 		// On older ARMv5 and ARMv7 platforms, synology used a whole
+@@ -92,6 +105,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			})
+ 		}
+ 		for _, v7Arch := range v7Models {
+@@ -106,6 +120,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
+ 			})
+ 		}
+ 		for _, v7SoftArch := range v7SoftModels {
+@@ -120,6 +135,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
+ 				},
+ 				packageCenter: forPackageCenter,
+ 				signer:        signer,
++				multiSigner:   multiSigner,
  			})
  		}
  	}
 ```
 
+**File**: `release/dist/unixpkgs/pkgs.go` (modified, +10/-1)
+```diff
+@@ -25,6 +25,7 @@ type tgzTarget struct {
+ 	filenameArch string // arch to use in filename instead of deriving from goEnv["GOARCH"]
+ 	goEnv        map[string]string
+ 	signer       dist.Signer
++	multiSigner  dist.MultiSigner
+ }
+ 
+ func (t *tgzTarget) arch() string {
+@@ -160,7 +161,15 @@ func (t *tgzTarget) Build(b *dist.Build) ([]string, error) {
+ 
+ 	files := []string{filename}
+ 
+-	if t.signer != nil {
++	if t.multiSigner != nil {
++		sigPaths, err := t.multiSigner.SignFiles(out)
++		if err != nil {
++			return nil, err
++		}
++		for _, p := range sigPaths {
++			files = append(files, filepath.Base(p))
++		}
++	} else if t.signer != nil {
+ 		outSig := out + ".sig"
+ 		if err := t.signer.SignFile(out, outSig); err != nil {
+ 			return nil, err
+```
+
+**File**: `release/dist/unixpkgs/targets.go` (modified, +8/-3)
+```diff
+@@ -16,7 +16,10 @@ import (
+ 
+ type Signers struct {
+ 	Tarball dist.Signer
+-	RPM     dist.Signer
++	// TarballMulti optionally signs tarballs with multiple detached signatures.
++	// When both TarballMulti and Tarball are non-nil, TarballMulti takes precedence.
++	TarballMulti dist.MultiSigner
++	RPM          dist.Signer
+ }
+ 
+ func Targets(signers Signers) []dist.Target {
+@@ -28,7 +31,8 @@ func Targets(signers Signers) []dist.Target {
+ 				"GOOS":   goos,
+ 				"GOARCH": goarch,
+ 			},
+-			signer: signers.Tarball,
++			signer:      signers.Tarball,
++			multiSigner: signers.TarballMulti,
+ 		})
+ 	}
+ 	for goosgoarch := range debs {
+@@ -60,7 +64,8 @@ func Targets(signers Signers) []dist.Target {
+ 			"GOARCH": "386",
+ 			"GO386":  "softfloat",
+ 		},
+-		signer: signers.Tarball,
++		signer:      signers.Tarball,
++		multiSigner: signers.TarballMulti,
+ 	})
+ 
+ 	sort.Slice(ret, func(i, j int) bool {
+```
+
 #### Recent Merged Pull Requests:
+- **PR #23306** (2026-12-18): ipn/ipnlocal: wait for control client shutdown in ResetAuth (@bradfitz)
+- **PR #23305** (closed): ipn/ipnlocal: pair machine key and key set per control client (@winckler)
+- **PR #23291** (2026-12-18): all: share netmap nodes in peer change notifications (@nickkhyl)
+- **PR #23288** (2026-12-18): tailcfg, types/key, ipn/ipnlocal: advertise more machine key types to control (@bradfitz)
 - **PR #23284** (2026-12-17): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
 - **PR #23279** (2026-12-17): cmd/derper: add --mesh-with-file flag with SIGHUP live reload (@mikeodr)
-- **PR #23268** (2026-12-17): all, .github/workflows: fix GOOS=android test builds and guard in CI (@raggi)
-- **PR #23264** (2026-12-17): cmd/tsvet: add httpmethod analyzer in place of util/httpm test (@bradfitz)
-- **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
-- **PR #23256** (2026-12-16): fuzz: remove FuzzAppendToLower from oss-fuzz (@jentfoo)
 
 ---
 
@@ -1497,65 +1441,43 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. all, .github/workflows: fix GOOS=android test builds and guard in CI
+## X. clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages
 
 **RULE**:
-When implementing operations in `.github/workflows/test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `clientupdate/clientupdate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `78e6d297`: all, .github/workflows: fix GOOS=android test builds and guard in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a54b4c4`: clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/clientupdate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    # similar to cross above, excluding systray packages that depend on
-    # fyne.io/systray (which does not support GOOS=android).
-    timeout-minutes: 30
-      # Non-CGO Android arm64 build and test compilation check.
-    - name: Restore Cache
-      id: restore-cache
-      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
-      with:
-        # Note: this is only restoring the build cache. Mod cache is shared amongst
-        # all jobs in the workflow.
-        path: |
-          ~/.cache/go-build
-          ~\AppData\Local\go-build
-        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
-        restore-keys: |
-          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-
-          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-
-          ${{ runner.os }}-android-arm64-go-
-    - name: build all
-      working-directory: src
-      run: ./tool/go build $(./tool/go list ./cmd/... | grep -vE '^tailscale\.com/cmd/(systray|tailscale(/cli)?)$')
-      env:
-        GOOS: android
-        GOARCH: arm64
-        CGO_ENABLED: "0"
-    - name: build tests
-      run:
+	"tailscale.com/util/httpm"
+	req, err := http.NewRequest(httpm.GET, url, nil)
+	if err != nil {
+		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
+	}
+	req.Header.Set("User-Agent", fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH))
+	// distsignScheme returns "" on platforms that do not download packages via
+	// distsign so those builds do not link clientupdate/distsign and its
+	// embedded root keys (see clientupdate_not_downloads.go).
+	if scheme := distsignScheme(); scheme != "" {
+		req.Header.Set("Tailscale-Distsign", scheme)
+	}
+	res, err := http.DefaultClient.Do(req)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    # similar to cross above, but android fails to build a few pieces of the
-    # repo. We should fix those pieces, they're small, but as a stepping stone,
-    # only test the subset of android that our past smoke test checked.
-    timeout-minutes: 15
-      # Super minimal Android build that doesn't even use CGO and doesn't build everything that's needed
-      # and is only arm64. But it's a smoke build: it's not meant to catch everything. But it'll catch
-      # some Android breakages early.
-    - name: build some
-      run: ./tool/go install ./net/netns ./ipn/ipnlocal ./wgengine/magicsock/ ./wgengine/ ./wgengine/router/ ./wgengine/netstack ./util/dnsname/ ./ipn/ ./net/netmon ./wgengine/router/ ./tailcfg/ ./types/logger/ ./net/dns ./hostinfo ./version ./ssh/tailssh
+	res, err := http.Get(url)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `78e6d297` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a54b4c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

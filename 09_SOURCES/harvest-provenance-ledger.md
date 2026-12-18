@@ -20147,3 +20147,8 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `344004b8` | Multi-dimensional audit evidence | 2026-12-18T19:54:39.280Z |
 | `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-18T20:06:42.126Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `7465b056` | Multi-dimensional audit evidence | 2026-12-18T20:07:00.237Z |
+| `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-18T20:17:28.452Z |
+| `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `c5403494` | Multi-dimensional audit evidence | 2026-12-18T20:17:30.880Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `cc5a0218` | Multi-dimensional audit evidence | 2026-12-18T20:17:37.717Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `6a54b4c4` | Multi-dimensional audit evidence | 2026-12-18T20:17:40.648Z |
+| `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `50123e71` | Multi-dimensional audit evidence | 2026-12-18T20:17:43.905Z |

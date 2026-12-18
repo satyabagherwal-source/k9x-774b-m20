@@ -165,8 +165,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
     "sourceVersion": "hf-baai-bge-small-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "1bc07c88d417b317099f265d9aaccb8b432acd301f1b8ea5980f8853a5407cfd",
-    "lastHarvestedAt": "2026-12-13T07:45:31.430Z",
+    "contentHash": "b893bf2e1621598a61167e3378bb90631c0c12fabbebb0b175f6d69b7d4c9a63",
+    "lastHarvestedAt": "2026-12-18T20:17:28.452Z",
     "learningId": "learn-huggingface-baai-bge-small-en-v1-5"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "4c8d345d",
+    "sourceVersion": "6a54b4c4",
     "license": "BSD-3-Clause",
-    "contentHash": "2160e85e31ed032670942603d1eb15abca046235f952f270c40ba20fa724a07e",
-    "lastHarvestedAt": "2026-12-18T04:42:39.866Z",
+    "contentHash": "5a455d90811fce019869cedc4f6d7f2291b46cad808ea1469597665e5b7a2142",
+    "lastHarvestedAt": "2026-12-18T20:17:40.648Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -4323,10 +4323,10 @@
     "repository": "typedb/typedb",
     "platform": "github",
     "sourceUrl": "https://github.com/typedb/typedb",
-    "sourceVersion": "9a82d4eb",
+    "sourceVersion": "50123e71",
     "license": "MPL-2.0",
-    "contentHash": "e68f53ab10ac180877be83bd03e53b55c8ce34c85b01e0cb47092dd4da7c414a",
-    "lastHarvestedAt": "2026-12-08T22:22:19.107Z",
+    "contentHash": "201e40a9269264d791e6007fbcb7d49b4d654ab11ffd05ab6c0d2d3990d5db90",
+    "lastHarvestedAt": "2026-12-18T20:17:43.905Z",
     "learningId": "learn-github-typedb-typedb"
   },
   "mfontanini-presenterm": {
@@ -6093,10 +6093,10 @@
     "repository": "kubearmor/KubeArmor",
     "platform": "github",
     "sourceUrl": "https://github.com/kubearmor/KubeArmor",
-    "sourceVersion": "4e12112d",
+    "sourceVersion": "c5403494",
     "license": "Apache-2.0",
-    "contentHash": "39e60bbee298c4be1f2e5aa98974eed3fab0e3c0eae68bf0f930a0b28db17660",
-    "lastHarvestedAt": "2026-12-17T03:56:44.494Z",
+    "contentHash": "bbf3fdef351445aa23ce79c325f360e57da890e50a51eb62affe1cd50b54bc65",
+    "lastHarvestedAt": "2026-12-18T20:17:30.880Z",
     "learningId": "learn-github-kubearmor-kubearmor"
   },
   "callstack-agent-device": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "6354bbbf",
+    "sourceVersion": "cc5a0218",
     "license": "Apache-2.0",
-    "contentHash": "4c2a6f6f1a422edf445736b362395532f12e56cf3d4184ba293c4b10f80681d0",
-    "lastHarvestedAt": "2026-12-17T16:31:53.517Z",
+    "contentHash": "3d9d0c1eeb71d72ce374bb8afc0c531248ea050b414040619600fedb820e3d08",
+    "lastHarvestedAt": "2026-12-18T20:17:37.717Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

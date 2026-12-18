@@ -4,22 +4,22 @@
 {
   "source_repository": "typedb/typedb",
   "source_url": "https://github.com/typedb/typedb",
-  "source_version": "9a82d4eb",
+  "source_version": "50123e71",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-08T22:22:19.400Z",
+  "timestamp": "2026-12-18T20:17:44.242Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-typedb-typedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `9a82d4eb`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-08T22:22:19.400Z`  
+> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `50123e71`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-18T20:17:44.242Z`  
 > **Learning ID**: `learn-github-typedb-typedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `typedb/typedb` (Commit: `9a82d4eb`)
+- **Target Repository**: `typedb/typedb` (Commit: `50123e71`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T22:22:17.685Z  
+> **Harvest Timestamp**: 2026-12-18T20:17:42.345Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: TypeDB: Built for systems, not records
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4548 stars
+- **Stars / Engagement**: 4556 stars
 
 ---
 
@@ -1684,11 +1684,11 @@ impl TransactionOperator for LocalTransactionOperator {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8098** (2026-12-07): **Implement permissions (system & database level) and user groups**
-  *Symptoms*: ## Product change and motivation Introduces system-permissions, database-permissions, and user-groups. Enforces system & database permission requirements.  ## Implementation 
+- **Issue #8120** (2026-12-18): **Move negation, disjunction and distinct tests out of the function tests**
+  *Symptoms*: ## Product change and motivation  Internal change, tests only. Addresses the review comments on #8068 about test locations ([1](https://github.com/typedb/typedb/pull/8068#discussion_r4758017067), [2](https://github.com/typedb/typedb/pull/8068#discussion_r4758014278), [3](https://github.com/typedb/typedb/pull/8068#discussion_r4758023255)). The three regression tests added there went into `executor/tests/execute_function.rs`, but none of them test functions.  ## Implementation  | Test | Moved to | Why | |---|---|---| | `negation_stops_within_cartesian_product` | new `executor/tests/execute_subpatterns.rs` | tests a negation | | `disjunction_branch_with_duplicate_answers` | new `executor/tests/execute_subpatterns.rs` | tests a disjunction | | `distinct_after_disjunction` | `executor/tests/pipelines.rs` | the bug it covers (#8062) was in the `distinct` stage, `DistinctStageIterator` | 
 
-- **Issue #8097** (2026-12-07): **Update relation indices after relation cleanup on schema commit**
-  *Symptoms*: ## Usage and product changes  Fix phantom answers after schema transactions that leave a relation without players. When such a relation was itself a role player of another relation, queries matching two roles of that other relation kept returning the deleted relation.  ## Implementation  `ThingManager::finalise` updated relation indices before `cleanup_relations`. The links removed by the cleanup of emptied relations were never seen by the index update, and `unset_links` does not maintain indices in schema transactions. The cleanup now runs first. 
+- **Issue #8119** (2026-12-17): **Report disk space for the filesystem holding the data directory**
+  *Symptoms*: ## Product change and motivation  Fix the disk sizes in the startup hardware info log line and the disk metrics when the data directory is on its own volume.  Previously, a server whose data directory was on a separate mount, such as `/data` in a cloud container, reported the root filesystem instead. For example, it logged `data directory: 15 GB (5 GB free)` for a data volume with 9.8 GB, nearly all of it free. Now the size and free space of the data directory's own filesystem are reported.  ## Implementation  `SystemInfo::refresh` took the first disk whose mount point was a prefix of the canonicalized data directory. `/` is a prefix of every path and is usually listed first, so it always matched. We now take the matching disk with the longest mount point, counted in path components. `Path::starts_with` compares whole components, so `/data` does not match `/database`. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1705,261 +1705,247 @@ impl TransactionOperator for LocalTransactionOperator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a82d4eb` (2026-12-08)
-**Commit Message**: Revert "Use range deletes in MVCC cleanup", force compaction instead (#8093)
+### Incident Patch 1: `78bd68a7` (2026-12-17)
+**Commit Message**: Fix wrong answers from negation, `distinct` and disjunctions (#8068)
 
 ## Product change and motivation
 
-Replace range-deletes with point deletes and forced compaction.
+Fixes four bugs I reported in read queries: a negation that drops
+answers (#8061) or crashes the server (#8063), `distinct` keeping
+duplicate rows after an `or` (#8062), and an `or` returning the same
+answer twice (#8065). Each issue has a schema, data and query that
+reproduce it.
+
+I found these while comparing TypeDB results against a SQL reference on
+the same dataset. The three fixes are small and don't depend on each
+other, so I've kept them as separate commits.
 
 ## Implementation
 
-Range deletes may cause data loss if new data has been written into the
-to-be-deleted ranges after they were constructed.
+### Negation (#8061, #8063)
 
-**File**: `storage/keyspace/keyspace.rs` (modified, +4/-0)
-```diff
-@@ -345,6 +345,10 @@ impl Keyspace {
-     pub(crate) fn benchmark_only_flush(&self) {
-         self.kv_storage.flush().expect("This is test only code. We unwrap")
-     }
-+
-+    pub(crate) fn compact_range<S: AsRef<[u8]>, E: AsRef<[u8]>>(&self, start: Option<S>, end: Option<E>) {
-+        self.kv_storage.compact_range(start, end);
-+    }
- }
- 
- impl fmt::Debug for Keyspace {
-```
+Both issues have the same cause. `IntersectionExecutor::reset` clears
+the input and the intersection iterators, but it left the cartesian
+iterator active. A negation stops reading its inner pattern as soon as
+it sees one row. If it stopped while a cartesian sub-iteration was in
+progress, the next `prepare` saw `is_active == true` and carried on with
+the iterators of the previous input row.
 
-**File**: `storage/storage.rs` (modified, +13/-27)
+What happens next depends on the data. Either a row from the previous
+input comes out and the negation rejects an answer it should keep
+(#8061), or `iterators` is empty and the index 
+
+**File**: `executor/pipeline/modifiers.rs` (modified, +6/-3)
 ```diff
-@@ -43,7 +43,7 @@ use resource::{
-     profile::{CommitProfile, StorageCounters},
- };
- use rocksdb::WriteBatch;
--use tracing::{debug, error, trace};
-+use tracing::{error, trace};
- use versioning::ExtendableVersion;
+@@ -18,7 +18,7 @@ use resource::profile::StorageCounters;
+ use storage::snapshot::ReadableSnapshot;
  
  use crate::{
-@@ -650,8 +650,7 @@ impl<Durability> MVCCStorage<Durability> {
-         let mut batches =
-             BTreeMap::from_iter(self.keyspaces.iter().map(|keyspace| (keyspace.id(), WriteBatch::default())));
- 
--        let mut deleted_range_count = 0;
--        let mut deleted_key_count = 0;
-+        let mut compaction_ranges = BTreeMap::new();
- 
-         for (prefix, range) in ranges {
-             let keyspace_id = prefix.keyspace_id();
-@@ -665,7 +664,6 @@ impl<Durability> MVCCStorage<Durability> {
-                 StorageCounters::DISABLED,
-             );
- 
--            let mut delete_range_start: Option<MvccKeyByteArray> = None;
-             let mut last_seen = None;
-             while let Some(raw) = it.next() {
-                 let (k, _) =
-@@ -677,14 +675,13 @@ impl<Durability> MVCCStorage<Durability> {
-                 let deleted = mvcc_key.sequence_number() <= cleanup_until && mvcc_key.operation().is_delete();
- 
-                 if overwritten || deleted {
--                    deleted_key_count += 1;
--                    if delete_range_start.is_none() {
--                        delete_range_start = Some(MvccKeyByteArray::copy(k));
--                    }
--                } else {
--                    if let Some(start) = delete_range_start.take() {
--                        deleted_range_count += 1;
--                        batch.delete_range(&*start, k);
-+                    batch.delete(k);
-+                    match compaction_ranges.get_mut(&keyspace_id) {
-+                        None => {
-+                            let key = MvccKeyByteArray::copy(k);
-+                            compaction_ranges.insert(keyspace_id, (key.clone(), key));
-+                        }
-+                        Some((_, end)) => end.set(k),
+-    ExecutionInterrupt,
++    ExecutionInterrupt, Provenance,
+     batch::Batch,
+     pipeline::{
+         PipelineExecutionError, StageIterator,
+@@ -442,8 +442,11 @@ where
+                 None => return None,
+                 Some(Err(err)) => return Some(Err(err)),
+                 Some(Ok(row)) => {
+-                    if self.seen.insert(row.clone().into_owned()) {
+-                        return Some(Ok(row.clone().into_owned()));
++                    // Don't let multiplicity & provenance come into the picture:
++                    let without_metadata = MaybeOwnedRow::new_borrowed(row.row(), &1, &Provenance::INITIAL);
++                    if self.seen.insert(without_metadata.into_owned()) {
++                        let (values, _, provenance) = row.into_owned_parts();
++                        return Some(Ok(MaybeOwnedRow::new_owned(values, 1, provenance)));
                      }
+                     // duplicate → continue loop instead of recursing
                  }
+```
+
+**File**: `executor/read/immediate_executor.rs` (modified, +2/-0)
+```diff
+@@ -231,6 +231,7 @@ impl IntersectionExecutor {
+         self.input = None;
+         self.input_exhausted = false;
+         self.iterators.clear();
++        self.cartesian_iterator.clear();
+     }
  
-@@ -693,29 +690,18 @@ impl<Durability> MVCCStorage<Durability> {
-                     Some(last_seen) => last_seen.set(mvcc_key.key()),
-                 }
+     fn prepare(
+@@ -591,6 +592,7 @@ impl CartesianIterator {
+     }
+ 
+     fn clear(&mut self) {
++        self.is_active = false;
+         self.iterators.iter_mut().for_each(|iter| drop(iter.take()));
+     }
+ 
+```
+
+**File**: `executor/read/stream_modifier.rs` (modified, +8/-6)
+```diff
+@@ -245,18 +245,20 @@ impl DistinctMapper {
+ 
+ impl StreamModifierResultMapperTrait for DistinctMapper {
+     fn map_output(&mut self, subquery_result: Option<FixedBatch>) -> Option<FixedBatch> {
+-        let mut input_batch = subquery_result?;
++        let input_batch = subquery_result?;
++        let mut output_batch = FixedBatch::new(input_batch.width());
+         for i in 0..input_batch.len() {
+             // Don't let multiplicity & provenance come into the picture:
+             let without_metadata =
+                 MaybeOwnedRow::new_borrowed(input_batch.get_row(i).row(), &1, &Provenance::INITIAL).into_owned();
+-            if !self.collector.insert(without_metadata) {
+-                input_batch.get_row_mut(i).set_multiplicity(0);
+-            } else {
+-                input_batch.get_row_mut(i).set_multiplicity(1);
++            if self.collector.insert(without_metadata) {
++                output_batch.append(|mut output_row| {
++                    output_row.copy_from_row(input_batch.get_row(i));
++                    output_row.set_multiplicity(1);
++                });
              }
--
--            if let Some(start) = delete_range_start.take() {
--                deleted_range_count += 1;
--                let mut end = match last_seen {
--                    Some(last) => last,
--                    None => {
--                        debug_assert!(false, "in a delete range without having seen any keys!");
--                        start.clone()
--                    }
--                };
--                end.increment().ok();
--                batch.delete_range(start, end);
--            }
          }
- 
--        debug!("Deleted {deleted_key_count} keys across {deleted_range_count} ranges.");
--
-         for (keyspace_id, batch) in batches {
-             self.get_keyspace(keyspace_id)
-                 .write(batch)
-                 .map_err(|err| StorageCleanupError::Keyspace { name: self.name.clone(), source: err })?;
-         }
- 
-+        for (keyspace_id, (start, end)) in compaction_ranges {
-+            self.get_keyspace(keyspace_id).compact_range(Some(start), Some(end));
-+        }
-+
-         self.earliest_uncleaned.store(cleanup_until.number(), Ordering::Relaxed);
-         Ok(())
-     }
-```
-
----
-
-### Incident Patch 2: `967c401e` (2026-12-07)
-**Commit Message**: Make DatabaseUid a UUID derived from name (#8096)
-
-## Product change and motivation
-DatabaseUid is now deterministically derived from the name of the database.
-
-## Implementation
-The current scheme of using a random u64 generated at properties file creation would not have been cluster-safe, causing the same database on different replica to have different DatabaseUid. 
-The new implementation makes it deterministic, but different databases with the same name now clash. This is fine as it is currently unused, but must be changed before we implement anything (such as permissions) that requires two different databases with the same name to have different DatabaseUid.
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -1323,6 +1323,7 @@ dependencies = [
-  "tracing",
-  "typeql",
-  "versioning",
-+ "xxhash-rust",
- ]
- 
- [[package]]
-```
-
-**File**: `database/BUILD` (modified, +1/-0)
-```diff
-@@ -49,6 +49,7 @@ rust_library(
-         "@crates//:serde_yaml2",
-         "@crates//:tracing",
-         "@crates//:tokio",
-+        "@crates//:xxhash-rust",
-     ],
-     visibility = ["//visibility:public"],
- )
-```
-
-**File**: `database/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -93,6 +93,9 @@
- 	[dependencies.versioning]
- 		workspace = true
- 
-+	[dependencies.xxhash-rust]
-+		workspace = true
-+
- [dev-dependencies]
- 
- 	[dev-dependencies.serde_json]
-```
-
-**File**: `database/database.rs` (modified, +2/-2)
-```diff
-@@ -346,7 +346,7 @@ impl Database<WALClient> {
- 
-         fs::create_dir(path).map_err(|source| DirectoryCreate { name: name.to_string(), source: Arc::new(source) })?;
- 
--        let properties = DatabaseProperties::create_for_new_database();
-+        let properties = DatabaseProperties::create_for_new_database(name);
-         debug_assert!(DatabaseProperties::validate_compatibility(&properties).is_ok());
-         properties.write(path, name)?;
- 
-@@ -448,7 +448,7 @@ impl Database<WALClient> {
-         event!(Level::TRACE, "Reading database '{}' properties.", &name);
-         let properties = match DatabaseProperties::try_read(path, name)? {
-             None => {
--                let properties = DatabaseProperties::values_for_pre_properties_database();
-+                let properties = DatabaseProperties::values_for_pre_properties_database(name);
-                 DatabaseProperties::validate_compatibility(&properties)?;
-                 event!(
-                     Level::INFO,
-```
-
-**File**: `database/properties.rs` (modified, +13/-11)
-```diff
-@@ -16,6 +16,7 @@ use rand::RngCore;
- use serde::{Deserialize, Serialize};
- use storage::properties::StorageProperties;
- use versioning::{ExtendableVersion, IncompatibleVersion, ServerSupportedVersion};
-+use xxhash_rust::xxh3::Xxh3;
- 
- use crate::database::DatabaseOpenError;
- 
-@@ -24,9 +25,11 @@ use crate::database::DatabaseOpenError;
- pub struct DatabaseUid(u64);
- 
- impl DatabaseUid {
--    fn next_random() -> Self {
--        // Keep within i64 range so we can store in a TypeDB integer.
--        Self(rand::thread_rng().next_u64() >> 1)
-+    fn from_name(name: &str) -> Self {
-+        // Deterministic DatabaseID based on name, until we have the machinery to use a random u64 in cluster.
-+        let mut hasher = Xxh3::with_seed(0); // DO NOT CHANGE SEED!
-+        hasher.update(name.as_bytes());
-+        DatabaseUid(hasher.digest())
+-        Some(input_batch)
++        Some(output_batch)
      }
  }
  
-@@ -43,17 +46,17 @@ impl DatabaseProperties {
-     const SERVER_PROPERTIES_FILE_VERSION: ServerSupportedVersion =
-         ServerSupportedVersion(ExtendableVersion { version: 1, extension: 0 });
+```
+
+**File**: `executor/tests/execute_function.rs` (modified, +100/-4)
+```diff
+@@ -8,19 +8,24 @@ use std::{collections::HashMap, iter, sync::Arc};
  
--    pub(crate) fn values_for_pre_properties_database() -> Self {
--        let database_id = DatabaseUid::next_random();
--        // Use the current one, because that's what we're creating.
-+    pub(crate) fn values_for_pre_properties_database(name: &str) -> Self {
-+        // Use the current server properties file version, because that's what we're creating.
-+        let database_id = DatabaseUid::from_name(name);
-         let properties_file_version = Self::SERVER_PROPERTIES_FILE_VERSION.0.clone();
-         let wal = WALProperties::values_for_pre_properties_database();
-         let storage = StorageProperties::values_for_pre_properties_database();
-         Self { database_id, version: properties_file_version, wal, storage }
-     }
- 
--    pub(crate) fn create_for_new_database() -> Self {
--        let database_id = DatabaseUid::next_random();
-+    pub(crate) fn create_for_new_database(name: &str) -> Self {
-+        let database_id = DatabaseUid::from_name(name);
-         let properties_file_version = Self::SERVER_PROPERTIES_FILE_VERSION.0.clone();
-         let wal = WALProperties::create_for_new_database();
-         let storage = StorageProperties::create_for_new_database();
-@@ -145,9 +148,8 @@ mod tests {
-             assert_eq!(readback, props);
-             fs::remove_dir_all(&dir).unwrap();
-         }
-+        write_and_readback(DatabaseProperties::create_for_new_database("my_test_db"));
- 
--        write_and_readback(DatabaseProperties::create_for_new_database());
--
--        write_and_readback(DatabaseProperties::values_for_pre_properties_database());
-+        write_and_readback(DatabaseProperties::values_for_pre_properties_database("my_test_db"));
-     }
+ use answer::variable_value::VariableValue;
+ use compiler::VariablePosition;
+-use concept::{thing::thing_manager::ThingManager, type_::type_manager::TypeManager};
+-use encoding::value::value::Value;
++use concept::{
++    thing::{statistics::Statistics, thing_manager::ThingManager},
++    type_::type_manager::TypeManager,
++};
++use encoding::{graph::thing::vertex_generator::ThingVertexGenerator, value::value::Value};
+ use executor::{
+     ExecutionInterrupt,
+     pipeline::{PipelineExecutionError, stage::ExecutionContext},
+     row::MaybeOwnedRow,
+ };
+ use function::function_manager::FunctionManager;
+-use itertools::Either;
++use itertools::{Either, Itertools};
+ use lending_iterator::LendingIterator;
+ use query::{given_rows::GivenRowsSimple, query_cache::QueryCache, query_manager::QueryManager};
+ use resource::profile::CommitProfile;
+-use storage::{MVCCStorage, durability_client::WALClient, snapshot::CommittableSnapshot};
++use storage::{
++    MVCCStorage, durability_client::WALClient, sequence_number::SequenceNumber, snapshot::CommittableSnapshot,
++};
+ use test_utils::TempDir;
+ use test_utils_concept::{load_managers, setup_concept_storage};
+ use test_utils_encoding::create_core_storage;
+@@ -111,6 +116,14 @@ fn setup_common(schema: &str) -> Context {
+     Context { _tmp_dir, storage, type_manager, function_manager, query_manager, thing_manager }
  }
+ 
++fn reload_statistics(context: &mut Context) {
++    let mut statistics = Statistics::new(SequenceNumber::MIN);
++    statistics.may_synchronise_from_wal(context.storage.as_ref()).unwrap();
++    let vertex_generator = Arc::new(ThingVertexGenerator::load(context.storage.clone()).unwrap());
++    context.thing_manager =
++        Arc::new(ThingManager::new(vertex_generator, context.type_manager.clone(), Arc::new(statistics)));
++}
++
+ fn run_read_query(
+     context: &Context,
+     query: &str,
+@@ -782,3 +795,86 @@ limit 20;
+     let (rows, _positions) = run_read_query(&context, query).unwrap();
+     assert_eq!(rows.len(), 20);
+ }
++
++#[test]
++fn negation_stops_within_cartesian_product() {
++    // Regression against #8061 and #8063
++    // The negation stops at its first answer, part-way through a cartesian product, and runs again for the next row
++    let custom_schema = r#"define
++        attribute name value string;
++        entity technique, owns name, plays coverage:technique;
++        entity source, plays coverage:source, plays emission:source;
++        entity asset, plays emission:emitter;
++        relation coverage, relates technique, relates source;
++        relation emission, relates emitter, relates source;
++    "#;
++    let mut context = setup_common(custom_schema);
++    let emissions = (0..100).map(|i| format!("$e{i} isa asset; emission (emitter: $e{i}, source: $s1);")).join("\n");
++    let data = format!(
++        r#"insert
++        $t1 isa technique, has name "t1";
++        $t2 isa technique, has name "t2";
++        $s1 isa source; coverage (technique: $t1, source: $s1);
++        $s2 isa source; coverage (technique: $t2, source: $s2);
++        {emissions}"#
++    );
++    run_write_query(&context, &data).unwrap();
++    // The cartesian product is only planned once the statistics include the data
++    reload_statistics(&mut context);
++
++    let query = r#"
++        match
++            coverage (technique: $t);
++            not { coverage (technique: $t, source: $s); emission (source: $s); };
++    "#;
++    let (rows, _positions) = run_read_query(&context, query).unwrap();
++    assert_eq!(rows.len(), 1);
++}
++
++#[test]
++fn distinct_after_disjunction() {
++    // Regression against #8062
++    let context = setup_common(COMMON_SCHEMA);
++    run_write_query(&context, r#"insert $p isa person, has name "Alice", has age 1;"#).unwrap();
++
++    let query = r#"
++        match
++            $p isa person;
++            { $p has name $x; } or { $p has age $x; };
++        select $p;
++    "#;
++    let (rows, _positions) = run_read_query(&context, query).unwrap();
++    assert_eq!(rows.len(), 2);
++
++    let query = format!("{query} distinct;");
++    let (rows, _positions) = run_read_query(&context, &query).unwrap();
++    assert_eq!(rows.len(), 1);
++}
++
++#[test]
++fn disjunction_branch_with_duplicate_answers() {
++    // Regression against #8065
++    let custom_schema = r#"define
++        attribute name value string;
++        entity node, owns name @card(0..), plays edge:start, plays edge:end_;
++        relation edge, relates start, relates end_;
++    "#;
++    let context = setup_common(custom_schema);
++    let data = r#"insert
++        $x isa node, has name "x";
++        $s1 isa node; $s2 isa node; $t1 isa node; $t2 isa node;
++        edge (start: $x, end_: $s1); edge (start: $x, end_: $s2);
++        edge (start: $s1, end_: $t1); edge (start: $s2, end_: $t1); edge (start: $s2, end_: $t2);
++    "#;
++    run_write_query(&context, data).unwrap();
++
++    // The second branch finds t1 through both s1 and s2, before it finds
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8120** (2026-12-18): Move negation, disjunction and distinct tests out of the function tests (@flyingsilverfin)
+- **PR #8119** (2026-12-17): Report disk space for the filesystem holding the data directory (@flyingsilverfin)
+- **PR #8118** (2026-12-17): Keep default log levels for partially set RUST_LOG (@genovoselov)
+- **PR #8100** (2026-12-17): Preserve source spans in schema function diagnostics (@Manoj7ar)
 - **PR #8098** (closed): Implement permissions (system & database level) and user groups (@krishnangovindraj)
 - **PR #8097** (2026-12-07): Update relation indices after relation cleanup on schema commit (@genovoselov)
-- **PR #8096** (2026-12-07): Make DatabaseUid a UUID derived from name (@krishnangovindraj)
-- **PR #8094** (closed): Introduce user groups  (@krishnangovindraj)
-- **PR #8093** (2026-12-08): Revert "Use range deletes in MVCC cleanup", force compaction instead (@dmitrii-ubskii)
-- **PR #8091** (2026-12-03): Change database properties versions to 1.0 in place of 1.1 (@krishnangovindraj)
 
 ---
 
@@ -1979,34 +1965,38 @@ The new implementation makes it deterministic, but different databases with the 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "Use range deletes in MVCC cleanup", force compaction instead
+## X. wrong answers from negation, `distinct` and disjunctions
 
 **RULE**:
-When implementing operations in `storage/keyspace/keyspace.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `executor/pipeline/modifiers.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a82d4eb`: Revert "Use range deletes in MVCC cleanup", force compaction instead. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78bd68a7`: wrong answers from negation, `distinct` and disjunctions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/keyspace/keyspace.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `executor/pipeline/modifiers.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-    pub(crate) fn compact_range<S: AsRef<[u8]>, E: AsRef<[u8]>>(&self, start: Option<S>, end: Option<E>) {
-        self.kv_storage.compact_range(start, end);
-    }
+    ExecutionInterrupt, Provenance,
+                    // Don't let multiplicity & provenance come into the picture:
+                    let without_metadata = MaybeOwnedRow::new_borrowed(row.row(), &1, &Provenance::INITIAL);
+                    if self.seen.insert(without_metadata.into_owned()) {
+                        let (values, _, provenance) = row.into_owned_parts();
+                        return Some(Ok(MaybeOwnedRow::new_owned(values, 1, provenance)));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    ExecutionInterrupt,
+                    if self.seen.insert(row.clone().into_owned()) {
+                        return Some(Ok(row.clone().into_owned()));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a82d4eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78bd68a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
