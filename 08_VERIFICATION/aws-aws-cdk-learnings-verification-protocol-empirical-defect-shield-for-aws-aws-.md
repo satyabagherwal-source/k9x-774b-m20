@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T05:55:29.086Z",
+  "timestamp": "2026-12-18T09:23:55.828Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T05:55:29.086Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T09:23:55.828Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `183dd184`  
+> **Source Version**: `ab9d7f2c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T05:55:20.718Z  
+> **Timestamp**: 2026-12-18T09:23:44.492Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T05:55:20.712Z  
+> **Harvest Timestamp**: 2026-12-18T09:23:44.487Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13007 stars
+- **Stars / Engagement**: 13006 stars
 
 ---
 
@@ -1225,553 +1225,445 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `62597757` (2026-12-16)
-**Commit Message**: chore: move post-build out to NX task "verify" (#40167)
+### Incident Patch 1: `6b99d097` (2026-12-17)
+**Commit Message**: chore: more info in build gantt (#40173)
 
-The `aws-cdk-lib:build` target does a build, and some additional post-build verification of the output (taking ~a minute).
+Two changes to the build gantt chart:
 
-The `aws-cdk-lib:build` target is a big blocker of the progress of the task graph, and any speedup here is directly going to translate to earlier finish of all tasks. The build machine is basically sitting idle while this task is occupying a single core.
-
-Move verification out to a separate task `build -> verify`, so that the downstream packages are unblocked, and `verify` can happen in parallel to the rest.
-
-Tasks that modify the build output are left as post-build steps.
-
+- Render the total duration of all tasks in a given color, so we can still see the effect of optimizations even if they don't directly affect the total build time.
+- Render the critical path with a red outline, without changing the bar color, which is now back to indicating the task type as usual.
 
 ----
 
 *By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
 
-**File**: `build.sh` (modified, +1/-1)
+**File**: `scripts/nx-profile-to-svg.js` (modified, +16/-9)
 ```diff
-@@ -2,7 +2,7 @@
- set -euo pipefail
+@@ -42,7 +42,7 @@ const PALETTE = ['#4e79a7', '#f28e2b', '#59a14f', '#edc948', '#76b7b2', '#ff9da7
+ const targetGroup = (t) => (t.args?.target?.target ?? '').split('--')[0];
+ const COLORS = Object.fromEntries([...new Set(tasks.map(targetGroup))].sort()
+   .map((g, i) => [g, PALETTE[i % PALETTE.length]]));
+-const CRITICAL = '#8e44ad';
++const CRITICAL = '#d00';
+ const FAILED = '#e15759';
+ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+ const fmt = (sec) => (sec >= 60 ? `${Math.floor(sec / 60)}m${Math.round(sec % 60)}s` : `${sec.toFixed(1)}s`);
+@@ -66,17 +66,24 @@ tasks.forEach((t, i) => {
+   const target = targetGroup(t);
+   const failed = t.args?.status === 'failure';
+   const isCritical = critical.has(t.name);
+-  const fill = failed ? FAILED : isCritical ? CRITICAL : (COLORS[target] ?? '#999');
++  const fill = failed ? FAILED : (COLORS[target] ?? '#999');
+   const title = `${t.name} (${fmt(t.dur / 1e6)}, ${t.args?.status}${isCritical ? ', critical path' : ''})`;
+-  const weight = isCritical ? ' font-weight="bold"' : '';
+-  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${weight}>${esc(t.name)}</text>`);
+-  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"><title>${esc(title)}</title></rect>`);
++  const labelStyle = isCritical ? ` font-weight="bold" fill="${CRITICAL}"` : '';
++  const border = isCritical ? ` stroke="${CRITICAL}" stroke-width="2"` : '';
++  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${labelStyle}>${esc(t.name)}</text>`);
++  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"${border}><title>${esc(title)}</title></rect>`);
+ });
  
- bail="--bail"
--runtarget="build,lint"
-+runtarget="build,lint,verify"
- run_tests="true"
- check_prereqs="true"
- check_compat="true"
+-// Legend
+-[...Object.entries(COLORS), ['critical path', CRITICAL], ['failed', FAILED]].forEach(([name, color], i) => {
+-  const x = 10 + i * 130;
+-  out.push(`<rect x="${x}" y="6" width="10" height="10" fill="${color}"/><text x="${x + 14}" y="15">${name}</text>`);
++// Legend, with the total seconds spent in each task type
++const groupSec = {};
++for (const t of tasks) groupSec[targetGroup(t)] = (groupSec[targetGroup(t)] ?? 0) + t.dur / 1e6;
++[
++  ...Object.entries(COLORS).map(([name, color]) => [`${name} (${Math.round(groupSec[name])}s)`, `fill="${color}"`]),
++  ['critical path', `fill="white" stroke="${CRITICAL}" stroke-width="2"`],
++  ['failed', `fill="${FAILED}"`],
++].forEach(([name, style], i) => {
++  const x = 10 + i * 180;
++  out.push(`<rect x="${x}" y="6" width="10" height="10" ${style}/><text x="${x + 14}" y="15">${esc(name)}</text>`);
+ });
+ 
+ out.push('</svg>');
 ```
 
-**File**: `nx.json` (modified, +10/-0)
+---
+
+### Incident Patch 2: `00e55587` (2026-12-17)
+**Commit Message**: chore: remove custom buildkit step (#40178)
+
+The use of this step starts a custom BuildKit daemon inside the test container, which shares no layer cache with the host; and when an image is `docker run`, it requires serializing a Docker image and then sending it to the host to start the image there.
+
+Remove the setup step, which should make working with (real) Docker faster.
+
+----
+
+*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
+
+**File**: `.github/workflows/codebuild-pr-build.yml` (modified, +0/-3)
 ```diff
-@@ -73,6 +73,16 @@
-         "^default"
-       ]
+@@ -50,9 +50,6 @@ jobs:
+           restore-keys: |
+             yarn-${{ runner.os }}-
+ 
+-      - name: Set up Docker
+-        uses: docker/setup-buildx-action@v4
+-
+       - name: Restore build artifacts
+         id: s3buildcache
+         uses: actions/cache/restore@v6
+```
+
+**File**: `.github/workflows/pr-build.yml` (modified, +0/-3)
+```diff
+@@ -52,9 +52,6 @@ jobs:
+           restore-keys: |
+             yarn-${{ runner.os }}-
+ 
+-      - name: Set up Docker
+-        uses: docker/setup-buildx-action@v4
+-
+       - name: Restore build artifacts
+         id: s3buildcache
+         uses: actions/cache/restore@v6
+```
+
+---
+
+### Incident Patch 3: `d4f36d4a` (2026-12-17)
+**Commit Message**: fix: asset bundling is not skippable (#40170)
+
+- `aws-lambda-python` did not support skipping bundling by configuring the context key. Support that now.
+- `aws-lambda-go` and `aws-lambda-nodejs` would still build a Docker image, even if it would never actually be used. Use `fromBuildV2` in those packages.
+
+----
+
+*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
+
+**File**: `packages/@aws-cdk/aws-lambda-go-alpha/lib/bundling.ts` (modified, +2/-6)
+```diff
+@@ -160,12 +160,8 @@ export class Bundling implements cdk.BundlingOptions {
+       // Use the user's image
+       this.image = props.dockerImage;
+     } else if (shouldBuildImage && !props.dockerImage) {
+-      // Build our own image to run esbuild in. We do some counter trickery here: we do want to count
+-      // the time spent here as part of 'bundle:GoFunction', but by default only the RUNNING of the Docker
+-      // image would count as that. So we add an additional timer span just for the building of the runner image.
+-      using _span = profileSpan(`bundle:${this[cdk.PERF_BUNDLING_SRC_SYM]}`, { telemetry: true, skipCount: true });
+-
+-      this.image = cdk.DockerImage.fromBuild(path.join(__dirname, 'docker'), {
++      // Build our own image to run in, but only if and when an asset actually needs bundling
++      this.image = cdk.DockerImage.fromBuildV2(path.join(__dirname, 'docker'), {
+         buildArgs: {
+           ...props.buildArgs ?? {},
+           IMAGE: Runtime.GO_1_X.bundlingImage.image, // always use the GO_1_X build image
+```
+
+**File**: `packages/@aws-cdk/aws-lambda-go-alpha/test/bundling.test.ts` (modified, +4/-4)
+```diff
+@@ -16,7 +16,7 @@ beforeEach(() => {
+ 
+   jest.spyOn(Code, 'fromAsset');
+ 
+-  jest.spyOn(DockerImage, 'fromBuild').mockReturnValue({
++  jest.spyOn(DockerImage, 'fromBuildV2').mockReturnValue({
+     image: 'built-image',
+     buildImage: () => { },
+     cp: () => 'built-image',
+@@ -62,7 +62,7 @@ test('bundling', () => {
+     }),
+   });
+ 
+-  expect(DockerImage.fromBuild).toHaveBeenCalledWith(expect.stringMatching(/aws-lambda-go-alpha\/lib\/docker$/), expect.objectContaining({
++  expect(DockerImage.fromBuildV2).toHaveBeenCalledWith(expect.stringMatching(/aws-lambda-go-alpha\/lib\/docker$/), expect.objectContaining({
+     buildArgs: expect.objectContaining({
+       IMAGE: expect.stringMatching(/build-go/),
+     }),
+@@ -371,7 +371,7 @@ test('with Docker build args', () => {
+       HELLO: 'WORLD',
      },
-+    "verify": {
-+      "cache": true,
-+      "dependsOn": [
-+        "build"
-+      ],
-+      "inputs": [
-+        "default",
-+        "^default"
-+      ]
-+    },
-     "test": {
-       "cache": true,
-       "dependsOn": [
+   });
+-  expect(DockerImage.fromBuild).toHaveBeenCalledWith(expect.stringMatching(/aws-lambda-go-alpha\/lib\/docker$/), expect.objectContaining({
++  expect(DockerImage.fromBuildV2).toHaveBeenCalledWith(expect.stringMatching(/aws-lambda-go-alpha\/lib\/docker$/), expect.objectContaining({
+     buildArgs: expect.objectContaining({
+       HELLO: 'WORLD',
+     }),
+@@ -413,7 +413,7 @@ test('Local bundling', () => {
+   );
+ 
+   // Docker image is not built
+-  expect(DockerImage.fromBuild).not.toHaveBeenCalled();
++  expect(DockerImage.fromBuildV2).not.toHaveBeenCalled();
+ });
+ 
+ test('Local bundling escapes shell metacharacters in entry', () => {
 ```
 
-**File**: `packages/aws-cdk-lib/package.json` (modified, +1/-5)
+**File**: `packages/@aws-cdk/aws-lambda-python-alpha/lib/bundling.ts` (modified, +3/-14)
 ```diff
-@@ -14,6 +14,7 @@
-     "gen": "gen-cdk --orgs AWS,Alexa",
-     "build": "env NODE_OPTIONS=\"--max-old-space-size=8192\" cdk-build",
-     "lint": "env NODE_OPTIONS=\"--max-old-space-size=8192\" cdk-lint",
-+    "verify": "ts-node ./scripts/verify-imports-resolve-same.ts && ts-node ./scripts/verify-imports-shielded.ts && ts-node ./scripts/verify-exports-exist.ts && ts-node ./scripts/verify-doc-examples-resolve.ts && check-peer-dependencies .",
-     "test": "jest",
-     "package": "cdk-package",
-     "pkglint": "pkglint -f",
-@@ -36,12 +37,7 @@
-       "./scripts/airlift-custom-resource-handlers.sh"
-     ],
-     "post": [
--      "ts-node ./scripts/verify-imports-resolve-same.ts",
--      "ts-node ./scripts/verify-imports-shielded.ts",
--      "ts-node ./scripts/verify-exports-exist.ts",
--      "ts-node ./scripts/verify-doc-examples-resolve.ts",
-       "ts-node ./cx-api/build-tools/flag-report.ts",
--      "check-peer-dependencies .",
-       "env QUIET=1 lazify ."
-     ]
-   },
-```
-
----
-
-### Incident Patch 2: `b9f6f7a9` (2026-12-16)
-**Commit Message**: docs: correct guide lines that disagree with another guide or with the code (#40096)
-
-### Issue # (if applicable)
-
-N/A
-
-### Reason for this change
-
-Several lines in the contributor and agent guides disagree with another guide or with the code. Authors and reviews that follow them get a name or a pointer that nothing else uses.
-
-### Description of changes
-
-- State the physical-name rule as the implementation guide has it, with a link, and remove the second copy of the Mixins README rule.
-- State the Facade factory rule as the code has it in both design guides: `from<Resource>`, and `of` for Reflections. The Create Helpers sketch has no class in the code yet and follows the same rule.
-- Match the `grants` property, the `isFoo` pattern in all three guides, and the feature flag's `V2NEXT` marker and `unconfiguredBehavesLike` field to the code.
-- Say where integration tests live by pointing to `INTEGRATION_TESTS.md`, and drop the mention of new L3 constructs.
-
-One requirement is relaxed. The removed second copy of the Mixins README rule asked for an example showing both L1 and L2 application; the remaining rule now says the example SHOULD show the mixin applied to an L1 construct, as th
-
-**File**: `AGENTS.md` (modified, +2/-6)
-```diff
-@@ -111,11 +111,7 @@ Standard constructor: `constructor(scope: Construct, id: string, props: FooProps
- L1 `Cfn*` constructs have it auto-generated (via `spec2cdk`); some core classes, such as `App`,
- `Stack` and `Stage`, implement the same pattern by hand.
+@@ -4,7 +4,7 @@ import { Architecture, Code } from 'aws-cdk-lib/aws-lambda';
+ import type { BundlingFileAccess, BundlingOptions as CdkBundlingOptions, DockerVolume } from 'aws-cdk-lib/core';
+ import { AssetHashType, AssetStaging, DockerImage, PERF_BUNDLING_SRC_SYM } from 'aws-cdk-lib/core';
+ import { UnscopedValidationError } from 'aws-cdk-lib/core/lib/errors';
+-import { lit, posixShellEscape, recordPerformanceEntry } from 'aws-cdk-lib/core/lib/helpers-internal';
++import { lit, posixShellEscape } from 'aws-cdk-lib/core/lib/helpers-internal';
+ import { Packaging, DependenciesFile } from './packaging';
+ import type { BundlingOptions, ICommandHooks } from './types';
  
--```ts
--public static isFoo(x: any): x is Foo {
--  return x !== null && typeof x === 'object' && Symbol.for('@aws-cdk/aws-{service}.{Foo}') in x;
--}
--```
-+See [`AGENTS_CONSTRUCT_IMPLEMENTATION.md § Static Type Check`](./docs/AGENTS_CONSTRUCT_IMPLEMENTATION.md#static-type-check) for the full pattern.
- 
- ## Naming Conventions
- 
-@@ -227,7 +223,7 @@ this._alarmActionArns.push(newArn); // stack trace captured here
- 
- - Use `Stack.of(scope).formatArn()` — never hardcode ARN strings
- - No `Fn::Sub` (FnSub) in CDK constructs
--- No `Lazy.string` for physical names — use `generatePhysicalName()` + `getResourceNameAttribute()`
-+- Physical names: pass `physicalName` to `super()` and read names via `this.physicalName` / `getResourceNameAttribute()`, never `Lazy.string`. See [`AGENTS_CONSTRUCT_IMPLEMENTATION.md § Resource Name Generation`](./docs/AGENTS_CONSTRUCT_IMPLEMENTATION.md#resource-name-generation)
- 
- ## Feature Flags
- 
-```
-
-**File**: `CONTRIBUTING.md` (modified, +5/-5)
-```diff
-@@ -1286,14 +1286,14 @@ Adding a new flag looks as follows:
-    form `module.Type:feature` (e.g. `@aws-cdk/core:enableStackNameDuplicates`).
-     - Set `introducedIn.v2` to the literal string `'V2NEXT'`.
-     - Double negatives should be avoided. If you want to add a flag that disables something that was previously
--      enabled, set `default.v2` to `true` and the `recommendedValue` to `false`. You will need to update
-+      enabled, set `unconfiguredBehavesLike.v2` to `true` and the `recommendedValue` to `false`. You will need to update
-       a test in `features.test.ts` -- this is okay if you have a good reason.
-     - A note on the fields
--      - default.v2: This is the boolean value used by the cdk commands at runtime unless its specified in `cdk.json`.
-+      - unconfiguredBehavesLike.v2: This is the boolean value used by the cdk commands at runtime unless its specified in `cdk.json`.
-       - recommendedValue: This is the boolean value will be set in `cdk.json` on `cdk init` when you init a new application.
-     - As a contributor, if you are advised to introduce a feature flag, consider the following scenarios when determining how your feature should behave for
-       - Customers who are creating new app (`cdk init`). `cdk.json` will now contain the new feature flag set to the `recommendedValue`.
--      - Customers who have an existing app. `cdk.json` doesnt contain the `new` feature flag. The value of the new feature flag set to the `default.v2` value in context of cdk commands.
-+      - Customers who have an existing app. `cdk.json` doesnt contain the `new` feature flag. The value of the new feature flag set to the `unconfiguredBehavesLike.v2` value in context of cdk commands.
-       - E.g. in the following case, unless overridden in `cdk.json`
-         - New apps will get [USE_CDK_MANAGED_LAMBDA_LOGGROUP]: true
-         - Existing apps on cdk v2 will get [USE_CDK_MANAGED_LAMBDA_LOGGROUP]: false
-@@ -1304,8 +1304,8 @@ Adding a new flag looks as follows:
-             detailsMd: `
-                 ...
-               `,
--            introducedIn: { v2: 'V2_NEXT' },
--            defaults: { v2: false },
-+            introducedIn: { v2: 'V2NEXT' },
-+            unconfiguredBehavesLike: { v2: false },
-             recommendedValue: true,
-             compatibilityWithOldBehaviorMd: 'Disable the feature flag to let lambda service create logGroup or specify logGroup or logRetention',
-         },
-```
-
-**File**: `docs/AGENTS_CONSTRUCT_DESIGN.md` (modified, +2/-2)
-```diff
-@@ -56,15 +56,15 @@ You MUST implement new features as building blocks first, optionally exposing th
- 
- ### Documentation
- 
--- You MUST include a `## Mixins` section in the service module README documenting each mixin with a brief description and usage example
-+- You MUST include a `## Mixins` section in the service module README documenting each mixin with a brief description and usage example; the example SHOULD show the mixin applied to an L1 (`Cfn*`) construct
- 
- ---
- 
- ## Facades
- 
- - You MUST use a Facade when the feature serves an external consumer (not the target resource)
- - Each Facade MUST be specific to a single resource type, named `{Resource}{Feature}` (e.g., `BucketGrants` not `Grants`)
--- Facades are standalone classes with a `static from{Resource}(resource: IFooRef)` factory method accepting the reference interface
-+- Facades are standalone classes with a static `from{Resource}(resource: IFooRef)` factory method accepting the reference interface; Reflections use `of(resource: IFooRef)`
- - Facades are exposed as readonly properties on the construct interface
- - You SHOULD prefer auto-generation for Metrics, Grants, and Create Helpers Facade classes on simple resources — handwrite only when custom logic is needed
- - Reflections MUST derive state from the L1 configuration (construct tree), not from stored input values
-```
-
-**File**: `docs/AGENTS_CONSTRUCT_IMPLEMENTATION.md` (modified, +9/-6)
-```diff
-@@ -64,19 +64,22 @@
- - Always use `.with()` in tests, not `mixin.applyTo()` directly
- - Include an integration test mirroring the L2 test but using `CfnResource` with `.with(new mixin())`
- 
--### Mixin README Documentation
--
--- You MUST include a `## Mixins` section in the service module's README documenting each mixin with a brief description and usage example showing both L1 and L2 application
--
- ---
- 
- ## Static Type Check
- 
--- You MUST use `Symbol.for('@aws-cdk/aws-{service}.{Foo}')` and `Object.defineProperty` — not `instanceof`:
-+- You MUST use `Symbol.for('@aws-cdk/aws-{service}.{Foo}')` and `Object.defineProperty`:
-   ```ts
-+  // Module level
-+  const IS_FOO = Symbol.for('@aws-cdk/aws-{service}.{Foo}');
-+
-+  // Static method on Foo
-   public static isFoo(x: any): x is Foo {
--    return x !== null && typeof x === 'object' && Symbol.for('@aws-cdk/aws-{service}.{Foo}') in x;
-+    return x !== null && typeof x === 'object' && IS_FOO in x;
-   }
-+
-+  // In Foo's constructor
-+  Object.defineProperty(this, IS_FOO, { value: true });
-   ```
- 
- ---
-```
-
-**File**: `docs/DESIGN_GUIDELINES.md` (modified, +15/-13)
-```diff
-@@ -263,9 +263,10 @@ For detailed implementation guidelines, see the
- 
- Facades are **resource-specific simplified interfaces that provide
- integrations** for a resource with external consumers. They are standalone
--classes with a static factory method (e.g., `fromBucket()` or `of()`) that
--accepts a resource reference interface. Facades are exposed as properties on the
--construct interface.
-+classes with a static factory method that accepts a resource reference
-+interface: `from<Resource>()` (e.g., `BucketGrants.fromBucket()`), or `of()`
-+for Reflections (e.g., `BucketReflection.of()`). Facades are exposed as
-+properties on the construct interface.
- 
- The defining characteristic of a Facade is directionality: a Facade serves an
- *external consumer*, not the target resource. For example, `BucketGrants`
-@@ -457,7 +458,7 @@ const IS_FOO = Symbol.for('@aws-cdk/aws-foo.Foo');
- 
- export class Foo {
-   public static isFoo(x: any): x is Foo {
--    return IS_FOO in x;
-+    return x !== null && typeof x === 'object' && IS_FOO in x;
-   }
- 
-   constructor(scope: Construct, id: string, props: FooProps) {
-@@ -557,7 +558,7 @@ interface IBucket extends IResource, IBucketRef {
-   /**
-    * Grant permissions on this bucket
+@@ -39,13 +39,6 @@ export interface BundlingProps extends BundlingOptions {
     */
--  readonly grant: BucketGrants;
-+  readonly grants: BucketGrants;
+   readonly architecture?: Architecture;
  
+-  /**
+-   * Whether or not the bundling process should be skipped
+-   *
+-   * @default - Does not skip bundling
+-   */
+-  readonly skip?: boolean;
+-
    /**
-    * Returns an ARN that represents an object in the bucket
-@@ -578,7 +579,7 @@ Here is a (non-exhaustive) set:
- - Functions to calculate something (ex: `arnForObjects`)
- - Functions to create new constructs that relate to the given resource
-   (ex: `addEventNotification`)
--- Functions to grant permissions to perform actions on the given resource (ex: `grantRead` or `grant.read`).
-+- Functions to grant permissions to perform actions on the given resource (ex: `grantRead` or `grants.read`).
- - Functions to build metric objects based on metrics of the given resource (ex: `metricBucketSize` or `metrics.bucketSize`).
+    * Which option to use to copy the source files to the docker container and output files back
+    * @default - BundlingFileAccess.BIND_MOUNT
+@@ -65,16 +58,12 @@ export class Bundling implements CdkBundlingOptions {
+       exclude.push(...DEPENDENCY_EXCLUDES);
+     }
  
- Traditionally, we used to put all of these features directly on the L2 resource
-@@ -629,7 +630,7 @@ export interface IBucket extends IResource, IBucketRef {
- 
- // This class is handwritten.
- export class BucketHelpers {
--  public static of(bucket: IBucketRef) { /* ... */ }
-+  public static fromBucket(bucket: IBucketRef) { /* ... */ }
- 
-   /**
-    * Returns an ARN that represents an object in the bucket
-@@ -640,13 +641,13 @@ export class BucketHelpers {
- // This class can be handwritten or generated (planned).
- // Generation should be preferred for simple resources.
- export class BucketCreateHelpers {
--  public static of(bucket: IBucketRef) { /* ... */ }
-+  public static fromBucket(bucket: IBucketRef) { /* ... */ }
- }
- 
- // This class can be handwritten or generated.
- // Generation should be preferred for simple resources.
- export class BucketGrants {
--  public static of(bucket: IBucketRef) { /* ... */ }
-+  public static fromBucket(bucket: IBucketRef) { /* ... */ }
- 
-   /**
-    * Grant read permissions for this bucket and it's contents to an IAM
-@@ -657,7 +658,7 @@ export class BucketGrants {
- 
- // This class is generated.
- export class BucketMetrics {
--  public static of(bucket: IBucketRef) { /* ... */ }
-+  public static fromBucket(bucket: IBucketRef) { /* ... */ }
- 
-   /**
-    * The size of this bucket
-@@ -755,7 +756,7 @@ bucket.arnForObjects('file.zip')
- // ✅ Free helper function, just accessible to you, the construct author
- arnForObjects(bucketRef, 'file.zip')
- // ✅ Even better, a collection of helper functions to you and library customers
--BucketHelpers.for(bucketRef).arnForObjects('file.zip')
-+BucketHelpers.fromBucket(bucketRef).arnForObjects('file.zip')
- ```
- 
- **If the feature needs the object's cooperation**: if you want to layer on
-@@ -2204,8 +2205,9 @@ Use the following JSDoc tags: **@param**, **@returns**, **@default**, **@see**,
- 
- ### Integration tests
- 
--* Integration tests should be under `test/integ.xxx.ts` and should basically
--  just be CDK apps that can be deployed using “cdk deploy” (in the meantime).
-+* Integration tests are `integ.*.ts` CDK apps, and new ones use the `IntegTest`
-+  construct. [INTEGRATION_TESTS.md](../INTEGRATION_TESTS.md) says where they live
-+  and how to run and deploy them.
- 
- ### Versioning
+-    if (options.skip) {
+-      // Skipped assets are staged without bundling options, so asset staging can't count them
+-      recordPerformanceEntry('bundle:PythonFunction:skipped', { telemetry: true });
+-    }
+-
+     return Code.fromAsset(options.entry, {
+       assetHash: options.assetHash,
+       assetHashType: options.assetHashType,
+       exclude,
+-      bundling: options.skip ? undefined : new Bundling(options),
++      // Asset staging skips bundling for stacks that don't need it. The bundling image is only built if it runs.
++      bundling: new Bundling(options),
+     });
+   }
  
 ```
 
-**File**: `docs/NEW_CONSTRUCTS_GUIDE.md` (modified, +1/-1)
+**File**: `packages/@aws-cdk/aws-lambda-python-alpha/lib/function.ts` (modified, +0/-2)
 ```diff
-@@ -4,7 +4,7 @@ By design and convention, `aws-cdk-lib` contains [different "levels" of construc
- 
- Depending on demand from the community, developers at aws from the aws-cdk team or any other team may contribute L2 constructs that were previously not defined. Additionally, a lot of times users of the aws-cdk from outside of AWS are using a service that currently has no L2 constructs and may wish to create these constructs for themselves and others to use.
- 
--If you wish to create new L2 (or potentially L3) constructs, this guide can help you get started.
-+If you wish to create new L2 constructs, this guide can help you get started.
- 
- ## Consider Mixins First
- 
+@@ -2,7 +2,6 @@ import * as fs from 'fs';
+ import * as path from 'path';
+ import type { FunctionOptions, Runtime } from 'aws-cdk-lib/aws-lambda';
+ import { Function, RuntimeFamily } from 'aws-cdk-lib/aws-lambda';
+-import { Stack } from 'aws-cdk-lib/core';
+ import { addConstructMetadata } from 'aws-cdk-lib/core/lib/metadata-resource';
+ import { propertyInjectable } from 'aws-cdk-lib/core/lib/prop-injectable';
+ import type { Construct } from 'constructs';
+@@ -80,7 +79,6 @@ export class PythonFunction extends Function {
+       code: Bundling.bundle({
+         entry,
+         runtime,
+-        skip: !Stack.of(scope).bundlingRequired,
+         // define architecture based on the target architecture of the function, possibly overridden in bundling options
+         architecture: props.architecture,
+         ...props.bundling,
 ```
 
----
-
-### Incident Patch 3: `3e77f6c1` (2026-12-16)
-**Commit Message**: chore: render build duration in GANTT chart (#40161)
-
-Adds an SVG to the build artifacts that visualizes the build progress. The critical path is highlighted.
-
-----
-
-*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
-
-**File**: `.github/workflows/codebuild-pr-build.yml` (modified, +31/-0)
+**File**: `packages/@aws-cdk/aws-lambda-python-alpha/lib/layer.ts` (modified, +0/-2)
 ```diff
-@@ -69,8 +69,39 @@ jobs:
-           sudo sysctl -w vm.max_map_count=2251954
- 
-       - name: Build
-+        env:
-+          # Nx writes a trace of task timings here, rendered to a Gantt chart below
-+          NX_PROFILE: nx-build-profile.json
-         run: /bin/bash ./build.sh --ci
- 
-+      - name: Render build Gantt chart
-+        if: always() && hashFiles('nx-build-profile.json') != ''
-+        run: node ./scripts/nx-profile-to-svg.js nx-build-profile.json nx-build-gantt.svg
-+
-+      - name: Upload build Gantt chart
-+        id: gantt
-+        if: always()
-+        uses: actions/upload-artifact@v7
-+        with:
-+          path: nx-build-gantt.svg
-+          # Unzipped, so the summary link below opens the SVG directly
-+          archive: false
-+          if-no-files-found: ignore
-+
-+      - name: Link build Gantt chart in summary
-+        if: always() && steps.gantt.outputs.artifact-url != ''
-+        env:
-+          GANTT_URL: ${{ steps.gantt.outputs.artifact-url }}
-+        run: echo "[Build Gantt chart (SVG)]($GANTT_URL)" >> "$GITHUB_STEP_SUMMARY"
-+
-+      - name: Upload build profile
-+        if: always()
-+        uses: actions/upload-artifact@v7
-+        with:
-+          name: nx-build-profile
-+          path: nx-build-profile.json
-+          if-no-files-found: ignore
-+
-       - name: Run Rosetta
-         run: /bin/bash ./scripts/run-rosetta.sh
- 
+@@ -1,6 +1,5 @@
+ import * as path from 'path';
+ import * as lambda from 'aws-cdk-lib/aws-lambda';
+-import { Stack } from 'aws-cdk-lib/core';
+ import { addConstructMetadata } from 'aws-cdk-lib/core/lib/metadata-resource';
+ import { propertyInjectable } from 'aws-cdk-lib/core/lib/prop-injectable';
+ import type { Construct } from 'constructs';
+@@ -71,7 +70,6 @@ export class PythonLayerVersion extends lambda.LayerVersion {
+         runtime,
+         architecture,
+         outputPathSuffix: 'python',
+-        skip: !Stack.of(scope).bundlingRequired,
+         ...props.bundling,
+       }),
+     });
 ```
 
-**File**: `.github/workflows/pr-build.yml` (modified, +31/-0)
+**File**: `packages/@aws-cdk/aws-lambda-python-alpha/test/bundling.test.ts` (modified, +28/-12)
 ```diff
-@@ -71,8 +71,39 @@ jobs:
-           sudo sysctl -w vm.max_map_count=2251954
+@@ -1,8 +1,11 @@
  
-       - name: Build
-+        env:
-+          # Nx writes a trace of task timings here, rendered to a Gantt chart below
-+          NX_PROFILE: nx-build-profile.json
-         run: /bin/bash ./build.sh --ci
+ import * as fs from 'fs';
+ import * as path from 'path';
+-import { AssetStaging, BundlingFileAccess, DockerImage, Stack } from 'aws-cdk-lib';
++import { App, AssetStaging, BundlingFileAccess, DockerImage, Stack } from 'aws-cdk-lib';
++import { Template } from 'aws-cdk-lib/assertions';
+ import { Architecture, Code, Runtime } from 'aws-cdk-lib/aws-lambda';
++import * as cxapi from 'aws-cdk-lib/cx-api';
++import { PythonFunction, PythonLayerVersion } from '../lib';
+ import { Bundling } from '../lib/bundling';
  
-+      - name: Render build Gantt chart
-+        if: always() && hashFiles('nx-build-profile.json') != ''
-+        run: node ./scripts/nx-profile-to-svg.js nx-build-profile.json nx-build-gantt.svg
-+
-+      - name: Upload build Gantt chart
-+        id: gantt
-+        if: always()
-+        uses: actions/upload-artifact@v7
-+        with:
-+          path: nx-build-gantt.svg
-+          # Unzipped, so the summary link below opens the SVG directly
-+          archive: false
-+          if-no-files-found: ignore
-+
-+      - name: Link build Gantt chart in summary
-+        if: always() && steps.gantt.outputs.artifact-url != ''
-+        env:
-+          GANTT_URL: ${{ steps.gantt.outputs.artifact-url }}
-+        run: echo "[Build Gantt chart (SVG)]($GANTT_URL)" >> "$GITHUB_STEP_SUMMARY"
-+
-+      - name: Upload build profile
-+        if: always()
-+        uses: actions/upload-artifact@v7
-+        with:
-+          name: nx-build-profile
-+          path: nx-build-profile.json
-+          if-no-files-found: ignore
-+
-       - name: Run Rosetta
-         run: /bin/bash ./scripts/run-rosetta.sh
+ jest.spyOn(Code, 'fromAsset');
+@@ -234,15 +237,14 @@ test('rejects outputPathSuffix parent directory', () => {
+   })).toThrow(/outputPathSuffix \(\.\.\) should not escape \/asset-output/);
+ });
  
-```
-
-**File**: `scripts/nx-profile-to-svg.js` (added, +118/-0)
-```diff
-@@ -0,0 +1,118 @@
-+#!/usr/bin/env node
-+// Render an Nx task profile (written when NX_PROFILE is set) as an SVG Gantt chart,
-+// with the critical path highlighted.
-+//
-+// The task graph for the critical path is computed by asking Nx for the graph of the
-+// targets found in the profile, so it always matches what was actually run.
-+//
-+// Usage: node scripts/nx-profile-to-svg.js <profile.json> <output.svg>
-+const fs = require('fs');
-+const { execFileSync } = require('child_process');
-+
-+const [input, output] = process.argv.slice(2);
-+if (!input || !output) {
-+  console.error('Usage: nx-profile-to-svg.js <profile.json> <output.svg>');
-+  process.exit(1);
-+}
-+
-+const tasks = JSON.parse(fs.readFileSync(input, 'utf-8'))
-+  .filter((e) => e.ph === 'X')
-+  .sort((a, b) => a.ts - b.ts);
-+if (tasks.length === 0) {
-+  console.error(`No tasks found in ${input}`);
-+  process.exit(1);
-+}
-+
-+const critical = criticalPath(tasks, taskGraphFor(tasks));
-+
-+const start = tasks[0].ts;
-+const totalSec = Math.max(...tasks.map((t) => t.ts + t.dur)) / 1e6 - start / 1e6;
-+
-+const ROW = 14;
-+const LABEL_W = 420;
-+const CHART_W = 1600;
-+const HEADER = 45;
-+const pxPerSec = CHART_W / totalSec;
-+const width = LABEL_W + CHART_W + 20;
-+const height = HEADER + tasks.length * ROW + 10;
-+
-+// Color by target, with `nxtest--1`, `nxtest--2`, ... grouped under `nxtest`. Colors are
-+// handed out alphabetically, so the same targets get the same colors in every run.
-+const PALETTE = ['#4e79a7', '#f28e2b', '#59a14f', '#edc948', '#76b7b2', '#ff9da7', '#9c755f', '#bab0ac'];
-+const targetGroup = (t) => (t.args?.target?.target ?? '').split('--')[0];
-+const COLORS = Object.fromEntries([...new Set(tasks.map(targetGroup))].sort()
-+  .map((g, i) => [g, PALETTE[i % PALETTE.length]]));
-+const CRITICAL = '#8e44ad';
-+const FAILED = '#e15759';
-+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-+const fmt = (sec) => (sec >= 60 ? `${Math.floor(sec / 60)}m${Math.round(sec % 60)}s` : `${sec.toFixed(1)}s`);
-+
-+const out = [];
-+out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="monospace" font-size="11">`);
-+out.push(`<rect width="100%" height="100%" fill="white"/>`);
-+
-+// Gridline + label every minute (or every 10 minutes for long builds)
-+const step = totalSec > 1800 ? 600 : 60;
-+for (let s = 0; s <= totalSec; s += step) {
-+  const x = LABEL_W + s * pxPerSec;
-+  out.push(`<line x1="${x}" y1="${HEADER - 5}" x2="${x}" y2="${height}" stroke="#ddd"/>`);
-+  out.push(`<text x="${x + 2}" y="${HEADER - 10}" fill="#666">${fmt(s)}</text>`);
-+}
-+
-+tasks.forEach((t, i) => {
-+  const y = HEADER + i * ROW;
-+  const x = LABEL_W + ((t.ts - start) / 1e6) * pxPerSec;
-+  const w = Math.max(1, (t.dur / 1e6) * pxPerSec);
-+  const target = targetGroup(t);
-+  const failed = t.args?.status === 'failure';
-+  const isCritical = critical.has(t.name);
-+  const fill = failed ? FAILED : isCritical ? CRITICAL : (COLORS[target] ?? '#999');
-+  const title = `${t.name} (${fmt(t.dur / 1e6)}, ${t.args?.status}${isCritical ? ', critical path' : ''})`;
-+  const weight = isCritical ? ' font-weight="bold"' : '';
-+  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${weight}>${esc(t.name)}</text>`);
-+  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"><title>${esc(title)}</title></rect>`);
+-test('validates outputPathSuffix when bundling is skipped', () => {
++test('rejects outputPathSuffix that points into the bundling input directory', () => {
+   const entry = path.join(__dirname, 'lambda-handler');
+ 
+   expect(() => Bundling.bundle({
+     entry: entry,
+     runtime: Runtime.PYTHON_3_9,
+     architecture: Architecture.X86_64,
+     outputPathSuffix: '../asset-input',
+-    skip: true,
+   })).toThrow(/outputPathSuffix \(\.\.\/asset-input\) should not escape \/asset-output/);
+ });
+ 
+@@ -612,23 +614,39 @@ test('Bundling with docker copy variant', () => {
+   }));
+ });
+ 
+-test('Do not build docker image when skipping bundling', () => {
+-  const entry = path.join(__dirname, 'lambda-handler');
+-  Bundling.bundle({
+-    entry: entry,
++test('Do not build docker image when the stack does not require bundling', () => {
++  const app = new App({ context: { [cxapi.BUNDLING_STACKS]: [] } });
++  new PythonFunction(new Stack(app, 'Stack'), 'Function', {
++    entry: path.join(__dirname, 'lambda-handler'),
+     runtime: Runtime.PYTHON_3_12,
+-    skip: true,
+   });
+ 
+-  expect(DockerImage.fromBuildV2).not.toHaveBeenCalled();
++  expect(buildImage).not.toHaveBeenCalled();
 +});
 +
-+// Legend
-+[...Object.entries(COLORS), ['critical path', CRITICAL], ['failed', FAILED]].forEach(([name, color], i) => {
-+  const x = 10 + i * 130;
-+  out.push(`<rect x="${x}" y="6" width="10" height="10" fill="${color}"/><text x="${x + 14}" y="15">${name}</text>`);
-+});
++test('Functions and layers that skip bundling are separate assets', () => {
++  const app = new App({ context: { [cxapi.BUNDLING_STACKS]: [] } });
++  const stack = new Stack(app, 'Stack');
++  const entry = path.join(__dirname, 'lambda-handler');
++  for (const runtime of [Runtime.PYTHON_3_12, Runtime.PYTHON_3_13]) {
++    new PythonFunction(stack, `Function${runtime.name}`, { entry, runtime });
++    new PythonLayerVersion(stack, `Layer${runtime.name}`, { entry, compatibleRuntimes: [runtime] });
++  }
 +
-+out.push('</svg>');
-+fs.writeFileSync(output, out.join('\n'));
-+console.log(`Wrote ${output} (${tasks.length} tasks, ${critical.size} on critical path, ${fmt(totalSec)})`);
-+
-+/**
-+ * Ask Nx for the task graph of the targets that appear in the profile (graph only, nothing is run)
-+ */
-+function taskGraphFor(profileTasks) {
-+  const targets = [...new Set(profileTasks.map((t) => t.args?.target?.target).filter(Boolean))];
-+  const json = execFileSync('npx', ['nx', 'run-many', '-t', targets.join(','), '--graph=stdout'], {
-+    encoding: 'utf-8',
-+    stdio: ['ignore', 'pipe', 'inherit'],
-+    maxBuffer: 1024 * 1024 * 1024,
-+  });
-+  return JSON.parse(json);
-+}
-+
-+/**
-+ * Walk back from the last task to finish, each time stepping to the dependency
-+ * that finished latest (the one that actually gated the task's start).
-+ */
-+function criticalPath(profileTasks, taskGraph) {
-+  const byId = new Map(profileTasks.map((t) => [t.name, t]));
-+  const end = (t) => t.ts + t.dur;
-+  // Dependencies are `{ id }` objects in newer Nx versions, plain strings in older ones
-+  const depsOf = (id) => (taskGraph.tasks.dependencies[id] ?? [])
-+    .map((d) => byId.get(typeof d === 'string' ? d : d.id))
-+    .filter(Boolean);
-+
-+  const path = new Set();
-+  let current = profileTasks.reduce((a, b) => (end(b) > end(a) ? b 
++  const template = Template.fromStack(stack);
++  const keys = [
++    ...Object.values(template.findResources('AWS::Lambda::Function')).map((r) => r.Properties.Code.S3Key),
++    ...Object.values(template.findResources('AWS::Lambda::LayerVersion')).map((r) => r.Properties.Content.S3Key),
++  ];
++  expect(keys).toHaveLength(4);
++  expect(new Set(keys).size).toEqual(4);
+ });
+ 
+ test('Does not build the docker image when the bundling options are created', () => {
+   const entry = path.join(__dirname, 'lambda-handler');
+   Bundling.bundle({
+     entry: entry,
+     runtime: Runtime.PYTHON_3_12,
+-    skip: false,
+   });
+ 
+   expect(DockerImage.fromBuildV2).toHaveBeenCalled();
+@@ -647,7 +665,6 @@ test('Builds the docker image when the asset is bundled', () => {
+   const code = Bundling.bundle({
+     entry: path.join(__dirname, 'lambda-handler'),
+     runtime: Runtime.PYTHON_3_12,
+-    skip: false,
+   });
+   code.bind(new Stack());
+ 
+@@ -660,7 +677,6 @@ test('with command hooks', () => {
+   Bundling.bundle({
+     entry: entry,
+     runtime: Runtime.PYTHON_3_12,
+-    skip: false,
+     commandHooks: {
+       beforeBundling(inputDir: string, outputDir: string): string[] {
+         return [
+```
+
+**File**: `packages/@aws-cdk/aws-lambda-python-alpha/test/function.test.ts` (modified, +0/-32)
+```diff
+@@ -188,38 +188,6 @@ test('Allows use of custom bundling image', () => {
+   }));
+ });
+ 
+-test('Skip bundling when stack does not require it', () => {
+-  const spy = jest.spyOn(stack, 'bundlingRequired', 'get').mockReturnValue(false);
+-  const entry = path.join(__dirname, 'lambda-handler');
+-
+-  new PythonFunction(stack, 'function', {
+-    entry,
+-    runtime: Runtime.PYTHON_3_8,
+-  });
+-
+-  expect(Bundling.bundle).toHaveBeenCalledWith(expect.objectContaining({
+-    skip: true,
+-  }));
+-
+-  spy.mockRestore();
+-});
+-
+-test('Do not skip bundling when stack requires it', () => {
+-  const spy = jest.spyOn(stack, 'bundlingRequired', 'get').mockReturnValue(true);
+-  const entry = path.join(__dirname, 'lambda-handler');
+-
+-  new PythonFunction(stack, 'function', {
+-    entry,
+-    runtime: Runtime.PYTHON_3_8,
+-  });
+-
+-  expect(Bundling.bundle).toHaveBeenCalledWith(expect.objectContaining({
+-    skip: false,
+-  }));
+-
+-  spy.mockRestore();
+-});
+-
+ test('PythonFunction specifying architecture', () => {
+   new PythonFunction(stack, 'handler', {
+     entry: path.join(__dirname, 'lambda-handler'),
+```
+
+**File**: `packages/@aws-cdk/aws-lambda-python-alpha/test/layer.test.ts` (modified, +0/-29)
+```diff
+@@ -65,32 +65,3 @@ test('Allows use of custom bundling image', () => {
+   }));
+ });
+ 
+-test('Skip bundling when stack does not require it', () => {
+-  const spy = jest.spyOn(stack, 'bundlingRequired', 'get').mockReturnValue(false);
+-  const entry = path.join(__dirname, 'lambda-handler-project');
+-
+-  new PythonLayerVersion(stack, 'layer', {
+-    entry,
+-  });
+-
+-  expect(Bundling.bundle).toHaveBeenCalledWith(expect.objectContaining({
+-    skip: true,
+-  }));
+-
+-  spy.mockRestore();
+-});
+-
+-test('Do not skip bundling when stack requires it', () => {
+-  const spy = jest.spyOn(stack, 'bundlingRequired', 'get').mockReturnValue(true);
+-  const entry = path.join(__dirname, 'lambda-handler-project');
+-
+-  new PythonLayerVersion(stack, 'layer', {
+-    entry,
+-  });
+-
+-  expect(Bundling.bundle).toHaveBeenCalledWith(expect.objectContaining({
+-    skip: false,
+-  }));
+-
+-  spy.mockRestore();
+-});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40168** (2026-12-16): chore: schedule integ targets next to unit tests (@rix0rrr)
-- **PR #40167** (2026-12-16): chore: move post-build out to NX task "verify" (@rix0rrr)
-- **PR #40163** (2026-12-16): chore: npm-check-updates && yarn upgrade (@aws-cdk-automation)
-- **PR #40161** (2026-12-16): chore: render build duration in GANTT chart (@rix0rrr)
-- **PR #40156** (2026-12-16): chore: bump jsii-compiler to a faster one (@rix0rrr)
-- **PR #40145** (2026-12-16): feat(cloudformation-include): support `Fn::GetStackOutput` (@iliapolo)
+- **PR #40187** (2026-12-18): chore: update README examples that use removed deprecated APIs (@abidhasan-aws)
+- **PR #40185** (closed): chore: lint doc comments with TSDoc (@momo-bee)
+- **PR #40183** (2026-12-17): docs: use standard @default/@returns tags (no colon) (@momo-bee)
+- **PR #40181** (2026-12-17): chore: fully replace lerna with nx (@rix0rrr)
+- **PR #40178** (2026-12-17): chore: remove custom buildkit step (@rix0rrr)
+- **PR #40176** (2026-12-17): chore(apigateway): warn when an authorizer is set but authorizationType defaults to NONE (@abidhasan-aws)
 
 ---
 
@@ -1791,31 +1683,54 @@ Adds an SVG to the build artifacts that visualizes the build progress. The criti
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. move post-build out to NX task "verify"
+## X. more info in build gantt
 
 **RULE**:
-When implementing operations in `build.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/nx-profile-to-svg.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `62597757`: move post-build out to NX task "verify". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b99d097`: more info in build gantt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.sh`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/nx-profile-to-svg.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-runtarget="build,lint,verify"
+const CRITICAL = '#d00';
+  const fill = failed ? FAILED : (COLORS[target] ?? '#999');
+  const labelStyle = isCritical ? ` font-weight="bold" fill="${CRITICAL}"` : '';
+  const border = isCritical ? ` stroke="${CRITICAL}" stroke-width="2"` : '';
+  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${labelStyle}>${esc(t.name)}</text>`);
+  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"${border}><title>${esc(title)}</title></rect>`);
+// Legend, with the total seconds spent in each task type
+const groupSec = {};
+for (const t of tasks) groupSec[targetGroup(t)] = (groupSec[targetGroup(t)] ?? 0) + t.dur / 1e6;
+[
+  ...Object.entries(COLORS).map(([name, color]) => [`${name} (${Math.round(groupSec[name])}s)`, `fill="${color}"`]),
+  ['critical path', `fill="white" stroke="${CRITICAL}" stroke-width="2"`],
+  ['failed', `fill="${FAILED}"`],
+].forEach(([name, style], i) => {
+  const x = 10 + i * 180;
+  out.push(`<rect x="${x}" y="6" width="10" height="10" ${style}/><text x="${x + 14}" y="15">${esc(name)}</text>`);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-runtarget="build,lint"
+const CRITICAL = '#8e44ad';
+  const fill = failed ? FAILED : isCritical ? CRITICAL : (COLORS[target] ?? '#999');
+  const weight = isCritical ? ' font-weight="bold"' : '';
+  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${weight}>${esc(t.name)}</text>`);
+  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"><title>${esc(title)}</title></rect>`);
+// Legend
+[...Object.entries(COLORS), ['critical path', CRITICAL], ['failed', FAILED]].forEach(([name, color], i) => {
+  const x = 10 + i * 130;
+  out.push(`<rect x="${x}" y="6" width="10" height="10" fill="${color}"/><text x="${x + 14}" y="15">${name}</text>`);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `62597757` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b99d097` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

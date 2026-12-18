@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T09:09:49.197Z",
+  "last_updated": "2026-12-18T09:23:50.868Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "215cc7229182fdc0adaaf578766908bcb4e685e4f6029a0e56a0f93147104591",
-      "verified_at": "2026-12-17T05:55:22.459Z",
+      "content_hash": "ed5de38487082dd05de01e4bb4464e3d1d4180fcff19deabb7f822ee9f231edb",
+      "verified_at": "2026-12-18T09:23:46.118Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T05:55:22.459Z"
+      "last_updated": "2026-12-18T09:23:46.118Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "b3e47cde1a2f074d8f93c1ae7701ee9c3b4f33cefe9692b34919f31d7bf846b5",
-      "verified_at": "2026-12-17T03:29:04.023Z",
+      "content_hash": "2c7c47300d666d90b230e8049026396db6ea12c597b9d24f39e64e2cb74a1d14",
+      "verified_at": "2026-12-18T09:23:50.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:29:04.023Z"
+      "last_updated": "2026-12-18T09:23:50.868Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -21426,14 +21426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
-      "content_hash": "344497cf711146070fe5956bfe63227e6a140834e2072d97f2d699ac0974f071",
-      "verified_at": "2026-12-09T11:19:20.352Z",
+      "content_hash": "2389f6575312ee16823e8f0bbca778efbad5412dc775938b18019fe43737f74a",
+      "verified_at": "2026-12-18T09:23:37.869Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T11:19:20.352Z"
+      "last_updated": "2026-12-18T09:23:37.869Z"
     },
     "outsourc-e/hermes-workspace": {
       "repository": "outsourc-e/hermes-workspace",

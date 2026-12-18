@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T09:09:49.192Z",
-  "total_cycles_completed": 18812,
-  "total_learnings_persisted": 18812,
-  "total_rules_promoted": 15980,
+  "last_updated": "2026-12-18T09:23:50.865Z",
+  "total_cycles_completed": 18815,
+  "total_learnings_persisted": 18815,
+  "total_rules_promoted": 15982,
   "history": [
-    {
-      "timestamp": "2026-12-17T17:54:47.759Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T17:54:50.281Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T18:14:02.844Z",
-      "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T18:14:05.339Z",
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
@@ -1403,6 +1382,27 @@
       "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
       "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T09:23:37.860Z",
+      "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T09:23:46.116Z",
+      "repository": "aws/aws-cdk",
+      "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T09:23:50.865Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -4,24 +4,24 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "62731fa8",
+  "source_version": "c6fa0dd1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T12:52:34.182Z",
+  "timestamp": "2026-12-18T09:23:51.202Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `62731fa8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T12:52:34.182Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `c6fa0dd1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T09:23:51.202Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs/databend:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T12:52:31.601Z  
+> **Harvest Timestamp**: 2026-12-18T09:23:49.275Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9527 stars
+- **Stars / Engagement**: 9533 stars
 
 ---
 
@@ -1092,11 +1092,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21444** (2026-12-13): **feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Accelerates `REFRESH <INVERTED|NGRAM|VECTOR|SPATIAL> INDEX` by unifying it onto the distributed `RefreshSource` 3-stage pipeline (shared with `REFRESH VIRTUAL COLUMN`, keeping in-place `NGRAM` local on the coordinator for bloom cache coherence), parallelizing planning with bounded adaptive prefix `LIST` and `LIMIT <n>` early-stop, and enabling per-segment OCC rebase on commit so concurrent `INSERT`/compaction/DML no longer aborts long refreshes.  ### Execution Paths (`main` vs `this PR`, 3-host cluster example)  ```text 3 physical hosts (N1..N3) refreshing 2,928 blocks across 59 segments (while concurrent DML runs):  main (coordinator-only, serial scan, strict prev_snapshot_id):   Plan (N1 only):     serial 59× segment GET + 59× stats GET + 2,928× S3 HEAD          [ignores LIMIT]   Build (N1 only):     N1: read ─> duplicate ─> build(blocking S3 PUT) ─> join ─> assemble     N2, N3: idle                                                     [2 hosts wasted]   Commit:     prev_snapshot_id = Some(S0) ──> any concurrent INSERT aborts (code 4025)  this PR (parallel plan + bounded prefix LIST, unified distributed RefreshSource, per-segment OCC rebase):   Plan (N1):     parallel segment GET (skip stats) + bounded S3 LIST (1,000 keys/req) + LIMIT early-stop   Build (RefreshSource Mod-reshuffled across N1..N3, 3-stage prefetch/CPU/async-PUT; NGRAM stays loc
+- **Issue #21518** (2026-12-18): **feat: meta: authenticate the admin API with bearer tokens**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  The meta-service admin HTTP API can now require a bearer token on every path except `/v1/health`, through an optional `[admin_auth]` table in the config file. Without the table, nothing changes. databend-meta v261129.0.0 provides the policy, the token check and the counters ([rollout guide](https://github.com/databendlabs/databend-meta/blob/v261129.0.0/docs/admin-auth-rollout.md)); this PR connects them to the config file and the admin HTTP server.  ```toml [admin_auth] strict = false  [[admin_auth.tokens]] name = "ops"                        # what logs and metrics show token = "<openssl rand -hex 32>"    # at least 32 visible ASCII characters ```  | `[admin_auth]` | Request without an accepted token | |---|---| | absent | served, as today | | `strict = false` | served, counted in `metasrv_admin_unauthenticated_passed_total`, and logged at WARN | | `strict = true` | `401` with `WWW-Authenticate: Bearer realm="databend-meta-admin"`, counted in `metasrv_admin_unauthenticated_refused_total` |  - **cli-config**: maps `[admin_auth]` to `AdminConfig::auth` in both directions. The table has no command line flag, so a token never shows up in a process listing. The startup log, `--cmd show-config` and `/v1/config` render each token as `***`. - **Startup**: the new `MetaConfig::validate()` checks the admin policy with the service config. A node refuses to start with an empty t
 
-- **Issue #21443** (2026-12-13): **feat(query): support single-node range-partitioned RECLUSTER FINAL**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Extends the pure in-memory range-partitioned `RECLUSTER FINAL` engine (#21436) to single-node deployments and renames `enable_distributed_range_recluster` → `enable_range_recluster` (default `1`).  ### Why  On a single node, linear `RECLUSTER FINAL` caps each round to uncompressed `min(recluster_block_size, 30% RAM)` (`~5.8 GiB` on a 32 GiB node), forcing large tables into dozens of overlapping rounds with `1.4–3.1×` write amplification and incomplete depth convergence (`avg 1.7–3.0`). Running the compressed-bucket range engine locally lets a single node pack larger waves in RAM, stream tight single-range blocks directly from S3 in Phase B, and converge in far fewer rounds to `depth 1.00 / 1`.  ### Execution Path (`nodes == 1`)  ```text Multi-node (unchanged):   ReclusterRangeSource ─> Exchange(GlobalShuffle) ─> ReclusterRangeSink ─> Exchange(Merge) ─> CommitSink  Single-node (this PR, when wave > memory_threshold):   ReclusterRangeSource ─> ReclusterRangeSink (local Phase-A scatter + FastZstd RAM buffer, shared Phase-B sort/write) ─> CommitSink ```  - **Small tables (`total_bytes <= memory_threshold`)** stay on the 1-round linear path (no sampling or compression overhead). - **Large tables (`total_bytes > memory_threshold`)** run local Phase-A range routing (per-worker transient buffer capped at `32 MiB`) + tight-block direct S3 streaming + Phase-B streaming bucket s
+- **Issue #21515** (2026-12-18): **fix(http): encode TIMESTAMP_NTZ as microseconds in JSON driver mode**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  `TIMESTAMP_NTZ` bypassed `http_json_result_mode` for both top-level and nested values. Use the same mode selection as `TIMESTAMP`, keeping the civil timezone for NTZ display output.  For a value one microsecond before the epoch, driver mode now returns `"-1"` instead of `"1969-12-31 23:59:59.999999"`. Display mode still returns the formatted string.  Clients using driver mode should parse NTZ values as signed microsecond strings.  Extended `test_driver_mode_data_block` for both modes. `git diff --check` passed. The test compiled, but macOS dyld failed to load `/usr/lib/libobjc.A.dylib` before it ran.  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [ ] Passed (no open P0 or P1 issues) - Models: Pending review before merge.  ## AI assistance  - AI usage: A coding agent implemented the encoder change, ex
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1113,898 +1113,1571 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c6634fa` (2026-12-12)
-**Commit Message**: fix(query): skip inactive rows in concat and concat_ws (#21439)
+### Incident Patch 1: `9cbe230e` (2026-12-17)
+**Commit Message**: fix(query): reject unsafe schema changes on tables with security policies (#21511)
 
-concat ignored the evaluation context and copied every argument into
-every row, so a wide prefix inside a sparse CASE branch was materialized
-for all rows of the block.
+* fix(query): reject unsafe schema changes on tables with security policies
 
-Fixes #21367
+ALTER TABLE changes the data of a table by running SQL as the caller: a
+SELECT over the table whose result replaces it, or an UPDATE that fills a
+new column with a non-deterministic default. That SQL applies the
+caller's masking and row access policies, so the rewrite stores masked
+values and drops filtered rows, and the UPDATE skips the rows the caller
+cannot see. Reject the rewrite when the table has either kind of policy,
+and the UPDATE when it has a row access policy.
 
-**File**: `src/query/functions/src/scalars/string_multi_args.rs` (modified, +40/-3)
+A stored computed column keeps a copy of its inputs that no masking
+policy covers. Reject a stored computed column that depends on a masked
+column, directly or through other computed columns, whichever of the two
+is created first. Reject computed columns as arguments of a masking or
+row access policy.
+
+* fix(query): reject virtual computed columns that depend on masked columns
+
+* fix(query): reject nested computed columns when binding ALTER TABLE
+
+* test(query): verify default backfill preserves masked column values
+
+**File**: `src/meta/app/src/schema/table/ops.rs` (modified, +5/-0)
 ```diff
-@@ -113,7 +113,7 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                 max: None,
-                             }))
-                         }),
--                        eval: scalar_evaluator(|args, _| {
-+                        eval: scalar_evaluator(|args, ctx| {
-                             let len = args.iter().find_map(|arg| match arg {
-                                 Value::Column(col) => Some(col.len()),
-                                 _ => None,
-@@ -124,11 +124,19 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                 .collect::<Vec<_>>();
- 
-                             let size = len.unwrap_or(1);
-+                            let active_rows = string_active_rows(len, ctx);
-+                            let inactive = |idx: usize| {
-+                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
-+                            };
-                             let mut builder = StringColumnBuilder::with_capacity(size);
- 
-                             match &args[0] {
-                                 Value::Scalar(sep) => {
-                                     for idx in 0..size {
-+                                        if inactive(idx) {
-+                                            builder.commit_row();
-+                                            continue;
-+                                        }
-                                         for (arg_index, arg) in args.iter().skip(1).enumerate() {
-                                             if arg_index != 0 {
-                                                 builder.put_str(sep);
-@@ -140,6 +148,10 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                 }
-                                 Value::Column(c) => {
-                                     for idx in 0..size {
-+                                        if inactive(idx) {
-+                                            builder.commit_row();
-+                                            continue;
-+                                        }
-                                         for (arg_index, arg) in args.iter().skip(1).enumerate() {
-                                             if arg_index != 0 {
-                                                 builder.put_str(unsafe { c.index_unchecked(idx) });
-@@ -179,14 +191,18 @@ pub fn register(registry: &mut FunctionRegistry) {
-                     },
-                     eval: FunctionEval::Scalar {
-                         calc_domain: Box::new(FunctionDomain::Full),
--                        eval: scalar_evaluator(|args, _| {
-+                        eval: scalar_evaluator(|args, ctx| {
-                             type T = NullableType<StringType>;
-                             let len = args.iter().find_map(|arg| match arg {
-                                 Value::Column(col) => Some(col.len()),
-                                 _ => None,
-                             });
- 
-                             let size = len.unwrap_or(1);
-+                            let active_rows = string_active_rows(len, ctx);
-+                            let inactive = |idx: usize| {
-+                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
-+                            };
-                             let new_args = args
-                                 .iter()
-                                 .map(|arg| arg.try_downcast::<T>().unwrap())
-@@ -202,6 +218,10 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                     nullable_builder.validity.extend_constant(size, true);
- 
-                                     for idx in 0..size {
-+                                        if inactive(idx) {
-+                                            builder.commit_row();
-+                                            continue;
-+                                        }
-                                         for (i, s) in new_args
-                                             .iter()
-                                             .skip(1)
-@@ -221,6 +241,11 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                     let validity = &mut nullable_builder.validity;
- 
-                                     for idx in 0..size {
-+                                        if inactive(idx) {
-+                                            builder.commit_row();
-+                                            validity.push(false);
-+                                            continue;
-+                                        }
-                                         unsafe {
-                                             match new_args[0].index_unchecked(idx) {
-                                                 Some(sep) => {
-@@ -700,7 +725,14 @@ fn inner_regexp_extract(
+@@ -91,6 +91,11 @@ impl TableMeta {
+             || self.row_access_policy_columns_ids.is_some()
      }
- }
  
--fn concat_fn(args: &[Value<AnyType>], _: &mut EvalContext) -> Value<AnyType> {
-+// Rows of a column call that the caller reads, `N
++    /// Whether a row access policy is attached.
++    pub fn has_row_access_policy(&self) -> bool {
++        self.row_access_policy_columns_ids.is_some()
++    }
++
+     /// Check if a column reference a security policy.
+     pub fn is_column_reference_policy(&self, column_id: &ColumnId) -> bool {
+         self.column_mask_policy_columns_ids.contains_key(column_id)
 ```
 
-**File**: `src/query/functions/tests/it/scalars/string.rs` (modified, +125/-0)
+**File**: `src/query/service/src/interpreters/common/mod.rs` (modified, +2/-0)
 ```diff
-@@ -14,16 +14,26 @@
+@@ -54,7 +54,9 @@ pub use notification::get_notification_client_config;
+ pub use query_log::InterpreterQueryLog;
+ pub use result_cache::result_cache_key;
+ pub use stream::build_update_stream_reqs;
++pub(crate) use table::check_computed_mask_dependencies;
+ pub(crate) use table::check_expected_table_id;
++pub(crate) use table::check_policy_column;
+ pub use table::check_referenced_computed_columns;
+ pub(crate) use table::requires_local_write;
+ pub use table::stored_computed_column_references;
+```
+
+**File**: `src/query/service/src/interpreters/common/table.rs` (modified, +38/-0)
+```diff
+@@ -18,9 +18,13 @@ use databend_common_catalog::table::is_temp_table_by_table_info;
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ use databend_common_expression::ComputedExpr;
++use databend_common_expression::DataSchema;
+ use databend_common_expression::DataSchemaRef;
++use databend_common_expression::TableField;
++use databend_common_expression::TableSchema;
+ use databend_common_meta_app::schema::TableInfo;
+ use databend_common_sql::parse_computed_expr;
++use databend_common_sql::parse_computed_field_index_expr;
  
- use std::io::Write;
+ use crate::sessions::TableContext;
  
-+use databend_common_expression::Column;
-+use databend_common_expression::DataBlock;
-+use databend_common_expression::EvaluateOptions;
-+use databend_common_expression::Evaluator;
- use databend_common_expression::FromData;
-+use databend_common_expression::FunctionContext;
-+use databend_common_expression::Value;
-+use databend_common_expression::type_check;
-+use databend_common_expression::types::Bitmap;
- use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::Decimal128Type;
- use databend_common_expression::types::Decimal256Type;
- use databend_common_expression::types::DecimalSize;
- use databend_common_expression::types::StringType;
- use databend_common_expression::types::i256;
- use databend_common_expression::types::number::*;
-+use databend_common_functions::BUILTIN_FUNCTIONS;
- use goldenfile::Mint;
- 
-+use super::parser;
- use super::run_ast;
- 
- #[test]
-@@ -845,3 +855,118 @@ fn test_to_uuid(file: &mut impl Write) {
-         ),
-     )]);
+@@ -83,6 +87,40 @@ pub fn check_referenced_computed_columns(
+     Ok(())
  }
+ 
++pub(crate) fn check_policy_column(field: &TableField) -> Result<()> {
++    if field.computed_expr().is_some() {
++        return Err(ErrorCode::AlterTableError(format!(
++            "Cannot bind a security policy to computed column '{}'",
++            field.name()
++        )));
++    }
++    Ok(())
++}
 +
-+#[test]
-+fn test_concat_skips_inactive_rows() {
-+    // The rows that select another branch, e.g. of a `CASE`, must not copy the wide
-+    // argument into the result.
-+    let wide = "x".repeat(4096);
-+    let columns = [
-+        ("s", StringType::from_data(vec!["a", "b", "c", "d"])),
-+        (
-+            "n",
-+            StringType::from_data_with_validity(vec!["a", "b", "c", "d"], vec![
-+                true, true, false, true,
-+            ]),
-+        ),
-+        (
-+            "sep",
-+            StringType::from_data_with_validity(vec!["-", "-", "-", "-"], vec![
-+                true, true, true, false,
-+            ]),
-+        ),
-+    ];
-+    let active = Bitmap::from_iter([true, false, true, true]);
-+    let cases = [
-+        (format!("concat('{wide}', s)"), vec![
-+            Some(format!("{wide}a")),
-+            None,
-+            Some(format!("{wide}c")),
-+            Some(format!("{wide}d")),
-+        ]),
-+        (format!("concat('{wide}', n)"), vec![
-+            Some(format!("{wide}a")),
-+            None,
-+            None,
-+            Some(format!("{wide}d")),
-+        ]),
-+        (format!("concat_ws(',', '{wide}', s)"), vec![
-+            Some(format!("{wide},a")),
-+            None,
-+            Some(format!("{wide},c")),
-+            Some(format!("{wide},d")),
-+        ]),
-+        (format!("concat_ws(',', '{wide}', n)"), vec![
-+            Some(format!("{wide},a")),
-+            None,
-+            Some(wide.clone()),
-+            Some(format!("{wide},d")),
-+        ]),
-+        (format!("concat_ws(sep, '{wide}', s)"), vec![
-+            Some(format!("{wide}-a")),
-+            None,
-+            Some(format!("{wide}-c")),
-+            None,
-+        ]),
-+    ];
++pub(crate) fn check_computed_mask_dependencies(
++    ctx: Arc<dyn TableContext>,
++    schema: &TableSchema,
++    field: &TableField,
++    is_masked: impl Fn(&TableField) -> bool,
++) -> Result<()> {
++    let Some(ComputedExpr::Stored(sql) | ComputedExpr::Virtual(sql)) = field.computed_expr() else {
++        return Ok(());
++    };
++    let data_schema = Arc::new(DataSchema::from(schema));
++    let expr = parse_computed_field_index_expr(ctx, data_schema, sql)?;
++    for &index in expr.column_refs().keys() {
++        let input = schema.field(index);
++        if is_masked(input) {
++            return Err(ErrorCode::AlterTableError(format!(
++                "Computed column '{}' cannot depend on masked column '{}'",
++                field.name(),
++                input.name()
++            )));
++        }
++    }
++    Ok(())
++}
 +
-+    let block = DataBlock::new(
-+        columns
-+            .iter()
-+            .map(|(_, column)| column.clone().into())
-+            .collect(),
-+        4,
-+    );
-+    let func_ctx = FunctionContext::default();
-+    let evaluator = Evaluator::new(&block, &func_ctx, &BUILTIN_FUNCTIONS);
-+    for (text, expected) in cases {
-+        let raw_expr = parser::parse_raw_expr(
-+            &text,
-+            &columns
-+                .iter()
-+                .map(|(name, column)| (*name, column.data_type()))
-+                .collect::<Vec<_>>(),
-+            &BUILTIN_FUNCTIONS,
-+        );
-+        let expr = type_check::check(raw_expr, &BUILTIN_FUNCTIONS).unwrap();
-+        let Value::Column(result) = evaluator
-+            .partial_run(
-+                &expr,
-+                Some(active.clone()),
-+                &mut EvaluateOptions::default(),
-+                false,
-+            )
-+            .unwrap()
-+        else {
-+            panic!("expected a column result for {}", &text[..12]);
-+        };
-+
-+        // Only the active rows hold the expected values; inactive rows are unspecified.
-+        for (row, expected) in expected.iter().enumerate() {
-+            if !active.get_bit(row) {
-+                continue;
+ pub fn stored_computed_column_references(
+     ctx: Arc<dyn TableContext>,
+     schema: DataSchemaRef,
+```
+
+**File**: `src/query/service/src/interpreters/interpreter_table_add_column.rs` (modified, +20/-0)
+```diff
+@@ -49,6 +49,7 @@ use log::info;
+ use crate::interpreters::Interpreter;
+ use crate::interpreters::MutationInterpreter;
+ use crate::interpreters::common::QueryFinishHooks;
++use crate::interpreters::common::check_computed_mask_dependencies;
+ use crate::interpreters::interpreter_table_create::is_valid_column;
+ use crate::interpreters::interpreter_table_modify_column::build_select_insert_plan;
+ use crate::pipelines::PipelineBuildResult;
+@@ -129,6 +130,16 @@ impl Interpreter for AddTableColumnInterpreter {
+                     .check_enterprise_enabled(self.ctx.get_license_key(), ComputedColumn)?;
+             }
+ 
++            let masks = &table_info.meta.column_mask_policy_columns_ids;
++            if !masks.is_empty() {
++                check_computed_mask_dependencies(
++                    self.ctx.clone(),
++                    &table_info.meta.schema,
++                    &field,
++                    |input| masks.contains_key(&input.column_id),
++                )?;
 +            }
-+            let value = result.index(row).unwrap();
-+            assert_eq!(
-+                value.as_string().map(|s| s.to_string()),
-+                expected.clone(),
-+                "{}.., row {row}",
-+                &text[..12]
-+            );
++
+             let num_rows = table_info.meta.statistics.number_of_rows;
+             if self.plan.is_nextval && num_rows > 0 {
+                 return Err(ErrorCode::AlterTableError(format!(
+@@ -190,6 +201,15 @@ impl Interpreter for AddTableColumnInterpreter {
+             }
+ 
+             let need_update = num_rows > 0 && !self.plan.is_deterministic;
++            // The UPDATE below that fills the column is planned as the caller, so a row
++            // access policy would leave the rows the caller cannot see without a value.
++            // A default reads no column, so a masking policy does not change it.
++            if need_update && table_info.meta.has_row_access_policy() {
++                return Err(ErrorCode::AlterTableError(format!(
++                    "Cannot add column with non-deterministic default to table '{}' with a row access policy attached",
++                    table_info.desc
++                )));
++            }
+             if need_update && tbl.change_tracking_enabled() {
+                 // Rebuild table while change tracking is active may break the consistency
+                 // of tracked changes, leading to incorrect change records.
+```
+
+**File**: `src/query/service/src/interpreters/interpreter_table_modify_column.rs` (modified, +18/-0)
+```diff
+@@ -88,6 +88,8 @@ use crate::clusters::ClusterHelper;
+ use crate::interpreters::Interpreter;
+ use crate::interpreters::build_insert_select_physical_plan;
+ use crate::interpreters::common::MVSourceChange;
++use crate::interpreters::common::check_computed_mask_dependencies;
++use crate::interpreters::common::check_policy_column;
+ use crate::interpreters::common::check_policy_target_without_materialized_view;
+ use crate::interpreters::common::check_referenced_computed_columns;
+ use crate::interpreters::common::cluster_key_referenced_columns;
+@@ -208,6 +210,7 @@ impl ModifyTableColumnInterpreter {
+                 ErrorCode::UnknownColumn(format!("Cannot find column {}", column))
+             })?;
+ 
++            check_policy_column(data_field)?;
+             let referenced_by_other_policy = (data_field.column_id != target_column_id
+                 && table_info
+                     .meta
+@@ -236,6 +239,12 @@ impl ModifyTableColumnInterpreter {
+             columns_ids.push(data_field.column_id);
+         }
+ 
++        for field in schema.fields() {
++            check_computed_mask_dependencies(self.ctx.clone(), &schema, field, |input| {
++                input.column_id == target_column_id
++            })?;
 +        }
 +
-+        let Column::String(strings) = result.remove_nullable() else {
-+            panic!("expected a string column for {}", &text[..12]);
-+        };
-+        let active_bytes: usize = (0..strings.len())
-+            .filter(|row| active.get_bit(*row))
-+            .map(|row| strings.index(row).unwrap().len())
-+            .sum();
-+        assert_eq!(
-+            strings.total_bytes_len(),
-+            active_bytes,
-+            "{}.. copies inactive rows",
-+            &text[..12]
-+        );
+         // SET may update WHERE authorization for the same binding, but must not
+         // silently replace an existing policy or change its argument columns.
+         // Switching policies still requires an explicit UNSET first.
+@@ -1338,6 +1347,15 @@ pub(crate) async fn build_select_insert_plan(
+     prev_snapshot_id: Option<SnapshotId>,
+     table_meta_timestamps: TableMetaTimestamps,
+ ) -> Result<PipelineBuildResult> {
++    // The SELECT below applies the caller's policies. Overwriting the table
++    // with its result would persist masked values or discard filtered rows.
++    if table_info.meta.has_security_policy() {
++        return Err(ErrorCode::AlterTableError(format!(
++            "Cannot rewrite table '{}' with a masking policy or row access policy attached",
++            table_info.desc
++        )));
 +    }
-+}
-```
-
-**File**: `src/query/functions/tests/it/scalars/testdata/string.txt` (modified, +1/-1)
-```diff
-@@ -1937,7 +1937,7 @@ evaluation (internal):
- | Column | Data                                                                                |
- +--------+-------------------------------------------------------------------------------------+
- | a      | Column(NullableColumn { column: StringColumn[a, b, c, d], validity: [0b____1011] }) |
--| Output | NullableColumn { column: StringColumn[a3, b3, c3, d3], validity: [0b____1011] }     |
-+| Output | NullableColumn { column: StringColumn[a3, b3, , d3], validity: [0b____1011] }       |
- +--------+-------------------------------------------------------------------------------------+
- 
- 
-```
-
-**File**: `tests/sqllogictests/suites/query/functions/02_0031_function_strings_concat.test` (modified, +30/-0)
-```diff
-@@ -33,3 +33,33 @@ NULL
- NULL
- NULL
- 
 +
-+# Rows that select another CASE branch skip the concat, and keep row alignment and NULLs.
-+query IT
-+SELECT id, CASE WHEN enabled THEN CONCAT('p-', s) ELSE 'other' END
-+FROM (VALUES
-+    (0, TRUE,  'a'),
-+    (1, FALSE, 'b'),
-+    (2, TRUE,  NULL),
-+    (3, FALSE, NULL),
-+    (4, TRUE,  'e')
-+) AS t(id, enabled, s)
-+ORDER BY id
-+----
-+0 p-a
-+1 other
-+2 NULL
-+3 other
-+4 p-e
-+
-+query IT
-+SELECT number, CASE WHEN number % 3 = 1 THEN repeat('x', 3) || to_varchar(number) END
-+FROM numbers(6)
-+ORDER BY number
-+----
-+0 NULL
-+1 xxx1
-+2 NULL
-+3 NULL
-+4 xxx4
-+5 NULL
+     let (mut insert_plan, new_table) = build_modify_column_physical_plan(
+         ctx.clone(),
+         &sql,
 ```
 
-**File**: `tests/sqllogictests/suites/query/functions/02_0033_function_strings_concat_ws.test` (modified, +32/-0)
+**File**: `src/query/service/src/interpreters/interpreter_table_row_access_add.rs` (modified, +2/-0)
 ```diff
-@@ -36,3 +36,35 @@ NULL
+@@ -30,6 +30,7 @@ use databend_common_users::UserApiProvider;
+ use databend_enterprise_row_access_policy_feature::get_row_access_policy_handler;
+ 
+ use crate::interpreters::Interpreter;
++use crate::interpreters::common::check_policy_column;
+ use crate::interpreters::common::check_policy_target_without_materialized_view;
+ use crate::pipelines::PipelineBuildResult;
+ use crate::sessions::QueryContext;
+@@ -124,6 +125,7 @@ impl Interpreter for AddTableRowAccessPolicyInterpreter {
+ 
+             for (column, policy_data_type) in columns.iter().zip(policy_data_types.into_iter()) {
+                 if let Some((_, data_field)) = schema.column_with_name(column) {
++                    check_policy_column(data_field)?;
+                     if table
+                         .get_table_info()
+                         .meta
+```
+
+**File**: `src/query/sql/src/planner/expression/expression_parser.rs` (modified, +4/-0)
+```diff
+@@ -393,6 +393,10 @@ pub fn parse_computed_expr_to_string(
+     let mut bind_context = BindContext::new();
+     let mut metadata = Metadata::default();
+     for field in table_schema.fields().iter() {
++        // ALTER TABLE supplies the full schema. Only expose base columns, as in CREATE TABLE.
++        if field.computed_expr().is_some() {
++            continue;
++        }
+         let column_index = metadata.add_base_table_column(
+             field.name().clone(),
+             field.data_type().clone(),
+```
+
+**File**: `tests/sqllogictests/suites/ee/05_ee_ddl/05_0003_ddl_create_add_computed_column.test` (modified, +13/-0)
+```diff
+@@ -24,6 +24,19 @@ USE test_ddl_computed_column
  statement ok
- SELECT CONCAT_WS(',', NULL)
+ create table t1(a string null default 'a', b string null as (concat(a, '-', c)) stored, c string null default 'c', d string null as (reverse(a)) virtual)
  
++# Reject nested expressions at bind time, even on an empty table with no backfill.
++statement error 1065
++alter table t1 add column g string null as (d) stored
 +
-+# Rows that select another CASE branch skip the concat_ws, and keep row alignment and NULLs.
-+query IT
-+SELECT id, CASE WHEN enabled THEN CONCAT_WS(sep, 'p', s) ELSE 'other' END
-+FROM (VALUES
-+    (0, TRUE,  '-',  'a'),
-+    (1, FALSE, '-',  'b'),
-+    (2, TRUE,  NULL, 'c'),
-+    (3, TRUE,  '-',  NULL),
-+    (4, FALSE, NULL, NULL),
-+    (5, TRUE,  '+',  'f')
-+) AS t(id, enabled, sep, s)
-+ORDER BY id
-+----
-+0 p-a
-+1 other
-+2 NULL
-+3 p
-+4 other
-+5 p+f
++statement error 1065
++alter table t1 add column g string null as (upper(b)) virtual
 +
-+query IT
-+SELECT number, CASE WHEN number % 3 = 1 THEN CONCAT_WS(',', 'x', to_varchar(number)) END
-+FROM numbers(6)
-+ORDER BY number
-+----
-+0 NULL
-+1 x,1
-+2 NULL
-+3 NULL
-+4 x,4
-+5 NULL
++statement error 1065
++alter table t1 add column g string null as (b) stored
++
++statement error 1065
++alter table t1 add column g string null as (d) virtual
++
+ statement ok
+ insert into t1 values ('A1', 'C1'), ('A2', 'C2')
+ 
 ```
 
 ---
 
-### Incident Patch 2: `62731fa8` (2026-12-13)
-**Commit Message**: feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase (#21444)
+### Incident Patch 2: `1450a622` (2026-12-17)
+**Commit Message**: feat(runtime): guard GlobalIORuntime against synchronous CPU work in debug/CI builds (#21506)
 
-* feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase
+* feat(runtime): guard GlobalIORuntime against synchronous CPU work in debug/CI builds
 
-* fix(storage): rebase refresh segments per-segment under concurrent compaction/DML
+* refactor(lint): move spawn_blocking guard to clippy.toml
 
-* fix(storage): match actual _i_i_v2/_i_v_v2 prefix constants in refresh presence checker
+* fix(hook): run async TableHookScheduler jobs on GlobalQueryRuntime
 
-* refactor(storage): slim refresh index diff, keep in-place NGRAM local, isolate rebase tests
+* feat(runtime): monitor single-poll thread CPU time on GlobalIORuntime in debug/CI builds
 
-* fix(storage): bound prefix LIST entries and fix sqllogictest snapshot queries
+* feat(runtime): enable default 200ms IO-worker poll CPU panic gate in debug/CI builds
 
-**File**: `src/query/service/src/interpreters/interpreter_table_index_refresh.rs` (modified, +51/-54)
+* fix(runtime): guard ProcessorAsyncTask poll CPU inside catch_unwind
+
+* fix(pipeline): offload RawValueSource parsing onto GlobalQueryRuntime with CatchUnwindFuture
+
+* refactor(runtime): guard spawn_blocking CPU automatically without call-site expects
+
+* fix(query): run ValueSource as SyncSource off IO workers
+
+* fix(fuse): run TransformConstraintVerify as sync Transform off IO workers
+
+**File**: `.github/actions/check/action.yml` (modified, +0/-1)
 ```diff
-@@ -24,10 +24,13 @@ use databend_common_expression::types::UInt64Type;
- use databend_common_meta_app::schema::TableIndexType;
- use databend_common_sql::plans::RefreshTableIndexPlan;
- use databend_common_storages_fuse::FuseTable;
--use databend_common_storages_fuse::operations::do_refresh_table_index;
-+use databend_common_storages_fuse::operations::plan_refresh_table_index;
+@@ -51,7 +51,6 @@ runs:
+         python3 ./scripts/ci/ci-check-column-id-casts.py
+         python3 ./scripts/ci/ci-check-stateless-naming.py
+         python3 ./scripts/ci/ci-check-optimizer-rule-patterns.py
+-        python3 ./scripts/ci/ci-check-runtime-usage.py
+         python3 ./scripts/ci/ci-check-doc-links.py
+         python3 ./scripts/ci/test_ci_linters.py
  
- use crate::interpreters::Interpreter;
-+use crate::physical_plans::RefreshKind;
-+use crate::physical_plans::build_refresh_physical_plan;
- use crate::pipelines::PipelineBuildResult;
-+use crate::schedulers::build_query_pipeline_without_render_result_set;
- use crate::sessions::QueryContext;
- use crate::sessions::TableContextTableAccess;
- 
-@@ -63,88 +66,82 @@ impl Interpreter for RefreshTableIndexInterpreter {
-                 .ctx
-                 .get_table(&self.plan.catalog, &self.plan.database, &self.plan.table)
-                 .await?;
--            // check mutability
-             table.check_mutable()?;
- 
-             let index_name = self.plan.index_name.clone();
--            let segment_locs = self.plan.segment_locs.clone();
-             let table_meta = &table.get_table_info().meta;
-             let Some(index) = table_meta.indexes.get(&index_name) else {
-                 return Err(ErrorCode::RefreshIndexError(format!(
-                     "{} index {} does not exist",
-                     self.plan.index_type, index_name
-                 )));
-             };
--            let table_schema = &table_meta.schema;
--            let mut field_indices = Vec::with_capacity(index.column_ids.len());
--            for column_id in &index.column_ids {
--                for (index, field) in table_schema.fields.iter().enumerate() {
--                    if field.column_id() == *column_id {
--                        field_indices.push(index);
--                        break;
--                    }
--                }
-+            let expected_type = match self.plan.index_type {
-+                ast::TableIndexType::Inverted => TableIndexType::Inverted,
-+                ast::TableIndexType::Ngram => TableIndexType::Ngram,
-+                ast::TableIndexType::Vector => TableIndexType::Vector,
-+                ast::TableIndexType::Spatial => TableIndexType::Spatial,
-+            };
-+            if index.index_type != expected_type {
-+                return Err(ErrorCode::RefreshIndexError(format!(
-+                    "Index {index_name} is not a {expected_type} index"
-+                )));
-             }
--            if field_indices.len() != index.column_ids.len() {
-+            let table_schema = &table_meta.schema;
-+            let valid_columns = index
-+                .column_ids
-+                .iter()
-+                .all(|col_id| table_schema.fields.iter().any(|f| f.column_id() == *col_id));
-+            if !valid_columns {
-                 return Err(ErrorCode::RefreshIndexError(format!(
-                     "{} index {} is invalid",
-                     self.plan.index_type, index_name
-                 )));
-             }
--            let index_version = index.version.clone();
--            let index_schema = table_schema.project(&field_indices);
- 
-             let fuse_table = FuseTable::try_from_table(table.as_ref())?;
--
--            let index_type = match self.plan.index_type {
--                ast::TableIndexType::Inverted => TableIndexType::Inverted,
--                ast::TableIndexType::Ngram => TableIndexType::Ngram,
--                ast::TableIndexType::Vector => TableIndexType::Vector,
--                ast::TableIndexType::Spatial => TableIndexType::Spatial,
-+            let Some(planned) = plan_refresh_table_index(
-+                fuse_table,
-+                self.ctx.clone(),
-+                &[index_name],
-+                self.plan.segment_locs.clone(),
-+                self.plan.limit,
-+            )
-+            .await?
-+            else {
-+                let result_block =
-+                    DataBlock::new_from_columns(vec![UInt64Type::from_data(vec![0])]);
-+                return PipelineBuildResult::from_blocks(vec![result_block]);
-             };
- 
--            let mut build_res = PipelineBuildResult::create();
--            let refreshed_blocks = match self.plan.index_type {
--                ast::TableIndexType::Inverted => {
--                    // TODO: Refactor refresh inverted index
--                    fuse_table
--                        .do_refresh_inverted_index(
--                            self.ctx.clone(),
--                            index_name,
--                            index_version,
--                            &index.options,
--                            index_schema.into(),
--                            segment_locs,
--                            &mut build_res.main_pipeline,
--                        )
--                        .await?
--                }
--                _ => {
--                    do_refresh_table_index(
--                        fuse_table,
--                        self.ctx.clone(),
-
 ```
 
-**File**: `src/query/service/src/interpreters/interpreter_virtual_column_refresh.rs` (modified, +17/-58)
+**File**: `AGENTS.md` (modified, +2/-0)
 ```diff
-@@ -15,31 +15,22 @@
- use std::sync::Arc;
- 
- use databend_common_catalog::lock::LockTableOption;
--use databend_common_catalog::table::Table;
- use databend_common_catalog::table::TableExt;
- use databend_common_exception::Result;
- use databend_common_expression::DataBlock;
- use databend_common_expression::FromData;
- use databend_common_expression::types::UInt64Type;
--use databend_common_sql::executor::physical_plans::FragmentKind;
--use databend_common_sql::executor::physical_plans::MutationKind;
- use databend_common_sql::plans::RefreshVirtualColumnPlan;
- use databend_common_storages_fuse::FuseTable;
--use databend_common_storages_fuse::operations::PlannedVirtualColumnRefresh;
- use databend_common_storages_fuse::operations::plan_refresh_virtual_column;
- 
- use crate::interpreters::Interpreter;
- use crate::interpreters::common::check_expected_table_id;
--use crate::physical_plans::CommitSink;
--use crate::physical_plans::CommitType;
--use crate::physical_plans::Exchange;
--use crate::physical_plans::PhysicalPlan;
--use crate::physical_plans::PhysicalPlanMeta;
--use crate::physical_plans::RefreshSource;
-+use crate::physical_plans::RefreshKind;
-+use crate::physical_plans::build_refresh_physical_plan;
- use crate::pipelines::PipelineBuildResult;
- use crate::schedulers::build_query_pipeline_without_render_result_set;
- use crate::sessions::QueryContext;
--use crate::sessions::TableContextCluster;
- use crate::sessions::TableContextTableAccess;
- use crate::sessions::TableContextTableManagement;
- 
-@@ -52,52 +43,6 @@ impl RefreshVirtualColumnInterpreter {
-     pub fn try_create(ctx: Arc<QueryContext>, plan: RefreshVirtualColumnPlan) -> Result<Self> {
-         Ok(Self { ctx, plan })
-     }
+@@ -8,4 +8,6 @@
+   - Correctness checks of code that does not touch storage, such as binder, planner or expression changes run through sqllogictests, may use local FS (`type = "fs"`, the default in `scripts/ci/deploy/config/*.toml`), as CI does.
+   - State the storage backend in PR benchmark results.
+ - Core `databend-meta` server code lives in the separate `databend-meta` repository (`src/meta/` holds types, protos, compat conversions, and tooling).
++- Keep CPU-intensive work off `GlobalIORuntime` (`IO-worker`, which runs `Processor::async_process` / `Event::Async`, `Async*Transform`, `AsyncSource`, `AsyncSink`, and `GlobalIORuntime::instance().spawn`): do only async IO there, and run Parquet decode/encode, virtual-column deserialization, expression/Bloom evaluation, and other synchronous compute in `Processor::process` (`Event::Sync` on `QueryWorkerPool`, e.g., `TransformRowsFetcher`) or a dedicated CPU/query/pruning runtime. In debug/CI builds, core Parquet/virtual-column/Bloom entry points enforce this deterministically via `GlobalIORuntime::debug_assert_not_on_io_runtime` (covering both `IO-worker` and its blocking pool), `GlobalIORuntime` tasks enforce a single-poll thread CPU budget (`DATABEND_IO_POLL_WARN_MS` default 50ms, `DATABEND_IO_POLL_PANIC_MS` default 200ms; `0` disables), and `spawn_blocking` / `try_spawn_blocking` monitor blocking-pool CPU usage automatically.
+ - PRs follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and [`AI_POLICY.md`](AI_POLICY.md); fetch existing PR bodies before editing and preserve untouched sections.
++  - Keep `## Summary` concise and scannable: start with a 1-2 sentence lead-in, avoid walls of prose, use short bullet lists (and small tables for before/after comparisons or results), and for SQL-pattern changes include a minimal synthetic SQL example with generic identifiers (never customer table/column names). For multi-area PRs, group changes by subsystem with a concise one-line list of key modules so reviewers can split review independently.
+```
+
+**File**: `Makefile` (modified, +0/-2)
+```diff
+@@ -26,7 +26,6 @@ lint:
+ 	python3 ./scripts/ci/ci-check-column-id-casts.py
+ 	python3 ./scripts/ci/ci-check-stateless-naming.py
+ 	python3 ./scripts/ci/ci-check-optimizer-rule-patterns.py
+-	python3 ./scripts/ci/ci-check-runtime-usage.py
+ 	python3 ./scripts/ci/ci-check-doc-links.py
+ 	# Python file formatter(make setup to install)
+ 	# ruff format tests/
+@@ -42,7 +41,6 @@ lint-fast:
+ 	python3 ./scripts/ci/ci-check-column-id-casts.py
+ 	python3 ./scripts/ci/ci-check-stateless-naming.py
+ 	python3 ./scripts/ci/ci-check-optimizer-rule-patterns.py
+-	python3 ./scripts/ci/ci-check-runtime-usage.py
+ 	python3 ./scripts/ci/ci-check-doc-links.py
+ 	python3 ./scripts/ci/test_ci_linters.py
+ 	python3 ./.github/scripts/test_check_pr_quality.py
+```
+
+**File**: `scripts/ci/ci-check-runtime-usage.py` (removed, +0/-172)
+```diff
+@@ -1,172 +0,0 @@
+-#!/usr/bin/env python3
+-# Copyright 2021 Datafuse Labs
+-# SPDX-License-Identifier: Apache-2.0
+-#
+-# Guards IO/CPU runtime boundaries across production Rust code:
+-#   1. `spawn_blocking` / `try_spawn_blocking` run on the current Tokio runtime's
+-#      blocking pool (typically `GlobalIORuntime`) and are restricted to an explicit
+-#      allowlist of blocking OS syscalls, FFI/IPC, meta-runtime bridges, and
+-#      permit-bounded metadata compaction. CPU-intensive query work must run in
+-#      Pipeline `Processor::process` (`Event::Sync` on `QueryWorkerPool`).
+-#   2. Tasks spawned onto `GlobalIORuntime` must not directly execute synchronous
+-#      Parquet decode/serialize or segment decompression calls.
 -
--    fn build_physical_plan(
--        &self,
--        fuse_table: &FuseTable,
--        planned: PlannedVirtualColumnRefresh,
--    ) -> Result<PhysicalPlan> {
--        let table_info = fuse_table.get_table_info().clone();
--        let table_meta_timestamps = self
--            .ctx
--            .get_table_meta_timestamps(fuse_table, Some(planned.snapshot.clone()))?;
--        let is_distributed = !self.ctx.get_cluster().is_empty() && planned.parts.len() > 1;
+-from __future__ import annotations
 -
--        let mut root = PhysicalPlan::new(RefreshSource {
--            meta: PhysicalPlanMeta::new("RefreshSource"),
--            parts: planned.parts,
--            table_info: table_info.clone(),
--            segment_layouts: planned.segment_layouts,
--            presampled_blocks: planned.presampled_blocks,
--        });
--        if is_distributed {
--            root = PhysicalPlan::new(Exchange {
--                input: root,
--                kind: FragmentKind::Merge,
--                keys: vec![],
--                allow_adjust_parallelism: true,
--                ignore_exchange: false,
--                meta: PhysicalPlanMeta::new("Exchange"),
--            });
--        }
--        let mut commit_plan = PhysicalPlan::new(CommitSink {
--            input: root,
--            table_info,
--            snapshot: Some(planned.snapshot),
--            commit_type: CommitType::Mutation {
--                kind: MutationKind::Refresh,
--                merge_meta: false,
--            },
--            update_stream_meta: vec![],
--            recluster_info: None,
--            table_meta_timestamps,
--            meta: PhysicalPlanMeta::new("CommitSink"),
--            expected_ttl: None,
--        });
--        commit_plan.adjust_plan_id(&mut 0);
--        Ok(commit_plan)
+-import re
+-import subprocess
+-import sys
+-from pathlib import Path
+-
+-CFG_TEST_RE = re.compile(r"^\s*#\s*\[\s*cfg\s*\(\s*test\s*\)\s*\]")
+-MOD_OPEN_RE = re.compile(r"^\s*(?:pub\s+)?mod\s+\w+\s*\{")
+-SPAWN_BLOCKING_RE = re.compile(r"\b(?:try_)?spawn_blocking\s*\(")
+-FN_DEF_RE = re.compile(r"\bfn\s+(?:try_)?spawn_blocking\b")
+-DIRECT_IO_SPAWN_RE = re.compile(
+-    r"GlobalIORuntime\s*::\s*instance\s*\(\s*\)\s*\.\s*spawn(?:_named)?\s*\("
+-)
+-IO_RT_BIND_RE = re.compile(
+-    r"\blet\s+(?:mut\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?::[^=]+)?=\s*GlobalIORuntime\s*::\s*instance\s*\(\s*\)\s*;"
+-)
+-FORBIDDEN_IO_CPU_CALL_RE = re.compile(
+-    r"\.\s*(?:deserialize_files|deserialize_chunks|deserialize_chunks_with_meta|"
+-    r"deserialize_chunks_with_part_info|deserialize_parquet_files|read_by_meta|"
+-    r"block_metas)\s*\(|\bserialize_block\s*\("
+-)
+-COMMENT_OR_STR_RE = re.compile(
+-    r"//[^\n]*"
+-    r"|/\*[\s\S]*?\*/"
+-    r"|r(#*)\"[\s\S]*?\"\1"
+-    r"|'(?:\\(?:x[0-9a-fA-F]{2}|u\{[0-9a-fA-F_]+\}|.)|[^'\\\n])'"
+-    r"|\"(?:\\[\s\S]|[^\"\\])*\""
+-)
+-NON_NEWLINE_RE = re.compile(r"[^\n]")
+-
+-# Strict allowlist for blocking OS syscalls, FFI/IPC, meta runtime bridges,
+-# and permit-bounded non-pipeline metadata compaction.
+-ALLOWED_SPAWN_BLOCKING: dict[str, int] = {
+-    "src/common/base/src/base/dma.rs": 1,
+-    "src/meta/runtime/src/client_bridge.rs": 1,
+-    "src/meta/runtime/src/lib.rs": 1,
+-    "src/query/script_udf_support/src/python_worker.rs": 1,
+-    "src/query/service/src/servers/admin/v1/perf.rs": 1,
+-    "src/query/service/src/servers/flight/v1/actions/perf.rs": 2,
+-    "src/query/service/src/servers/flight/v1/exchange/exchange_manager.rs": 1,
+-    "src/query/storages/common/cache/src/disk/disk_cache.rs": 1,
+-    "src/query/storages/common/cache/src/disk/disk_cached_storage.rs": 1,
+-    # Metadata-only `OPTIMIZE TABLE COMPACT SEGMENT`, bounded by `decode_permits` (max_threads).
+-    "src/query/storages/fuse/src/operations/mutation/mutator/segment_compact_mutator.rs": 2,
+-}
+-SKIP_FILES: set[str] = {"src/common/base/src/runtime/runtime.rs"}
+-
+-
+-def strip_test_module(source: str) -> str:
+-    lines = source.splitlines(keepends=True)
+-    for idx, line in enumerate(lines):
+-        if CFG_TEST_RE.match(line) and any(
+-            MOD_OPEN_RE.match(look) for look in lines[idx + 1 : idx + 6]
+-        ):
+-            return "".join(lines[:idx])
+-    return source
+-
+-
+-def strip_comments_and_strings(source: str) -> str:
+-    return COMMENT_OR_STR_RE.sub(lambda m: NON_NEWLINE_RE.sub(" ", m.group(0)), source)
+-
+-
+-def find_balanced_paren_end(text: str, open_idx: int) -> int:
+-    depth = 0
+-    for idx in range(open_idx, len(text)):
+-        if text[idx] == "(":
+-            depth += 1
+-        elif text[idx] == ")":
+-            depth -= 1
+-            if depth == 0:
+-                return idx + 1
+-    return len(text)
+-
+-
+-def find_spawn_blocking_calls(source: str) -> list[int]:
+-    cleaned = strip_comments_and_strings(strip_test_module(source))
+-    return [
+-        lineno
+-        for lineno, line in enumerate(cleaned.splitlines(), 1)
+-        if not FN_DEF_RE.search(line)
+-        for _ in SPAWN_BLOCKING_RE.finditer(line)
+-    ]
+-
+-
+-def find_cpu_work_in_io_spawns(source: str) -> list[tuple[int, str]]:
+-    cleaned = strip_comments_and_strings(strip_test_module(source))
+-    spawns = [m.end() - 1 for m in DIRECT_IO_SPAWN_RE.finditer(cleaned)]
+-    for bind in IO_RT_BIND_RE.finditer(cleaned):
+-        var_re = re.compile(rf"\b{re.escape(bind.group(1))}\s*\.\s*spawn(?:_named)?\s*\(")
+-        spawns.extend(m.end() - 1 for m in var_re.finditer(cleaned, bind.end()))
+-
+-    findings: list[tuple[int, str]] = []
+-    seen: set[tuple[int, str]] = set()
+-    for open_idx in sorted(set(spawns)):
+-        body = cleaned[open_idx : find_balanced_paren_end(cleaned, open_idx)]
+-        base_line = cleaned.count("\n", 0, open_idx) + 1
+-        for hit in FORBIDDEN_IO_CPU_CALL_RE.finditer(body):
+-            key = (base_line + body.count("\n", 0, hit.start()), hit.group(0).strip())
+-            if key not in seen:
+-                seen.add(key)
+-                findings.append(key)
+-    return findings
+-
+-
+-def main(repo_root: Path | None = None) -> int:
+-    root = r
+```
+
+**File**: `scripts/ci/test_ci_linters.py` (modified, +0/-57)
+```diff
+@@ -31,7 +31,6 @@ def load_script(filename: str, module_name: str):
+ OPT_RULES = load_script(
+     "ci-check-optimizer-rule-patterns.py", "ci_check_optimizer_rule_patterns"
+ )
+-RUNTIME_USAGE = load_script("ci-check-runtime-usage.py", "ci_check_runtime_usage")
+ 
+ 
+ class TestModuleLayoutTests(unittest.TestCase):
+@@ -191,61 +190,5 @@ def test_early_return_ok_passes(self):
+         self.assertEqual(OPT_RULES.find_self_transforms(src), [])
+ 
+ 
+-class RuntimeUsageTests(unittest.TestCase):
+-    def test_detects_spawn_blocking_outside_tests(self):
+-        src = """
+-fn work() {
+-    // spawn_blocking(|| {}) ignored in comment
+-    databend_common_base::runtime::spawn_blocking(|| 1);
+-    let _ = try_spawn_blocking(|| 2);
+-}
+-
+-#[cfg(test)]
+-mod tests {
+-    fn t() {
+-        spawn_blocking(|| 3);
 -    }
- }
- 
- #[async_trait::async_trait]
-@@ -171,7 +116,21 @@ impl Interpreter for RefreshVirtualColumnInterpreter {
-             };
- 
-             let refreshed_blocks = planned.parts.len() as u64;
--            let physical_plan = self.build_physical_plan(fuse_table, planned)?;
-+            let table_meta_timestamps = self
-+                .ctx
-+                .get_table_meta_timestamps(fuse_table, Some(planned.snapshot.clone()))?;
-+            let physical_plan = build_refresh_physical_plan(
-+                &self.ctx,
-+                fuse_table,
-+                planned.snapshot,
-+                planned.parts,
-+                RefreshKind::VirtualColumn {
-+                    segment_layouts: planned.segment_layouts,
-+                    presampled_blocks: planned.presampled_blocks,
-+                },
-+                vec![],
-+                table_meta_timestamps,
-+            )?;
-             let mut commit_res =
-                 build_query_pipeline_without_render_result_set(&self.ctx, &physical_plan).await?;
- 
+-}
+-"""
+-        self.assertEqual(RUNTIME_USAGE.find_spawn_blocking_calls(src), [4, 5])
+-
+-    def test_detects_cpu_decode_directly_inside_io_spawn(self):
+-        src = """
+-async fn bad() {
+-    GlobalIORuntime::instance().spawn(async move {
+-        reader.deserialize_files(1, &files, chunks, &fmt)
+-    }).await;
+-}
+-
+-async fn bad_bound() {
+-    let runtime = GlobalIORuntime::instance();
+-    runtime.spawn(async move {
+-        let blocks = segment.block_metas()?;
+-        let _ = block_reader.read_by_meta(&settings, &meta, &fmt).await?;
+-        Ok(())
+-    }).await;
+-}
+-"""
+-        hits = RUNTIME_USAGE.find_cpu_work_in_io_spawns(src)
+-        self.assertEqual(len(hits), 3)
+-        self.assertTrue(any("deserialize_files" in call for _, call in hits))
+-        self.assertTrue(any("block_metas" in call for _, call in hits))
+-        self.assertTrue(any("read_by_meta" in call for _, call in hits))
+-
+-    def test_allows_pure_io_inside_io_spawn_and_cpu_outside(self):
+-        src = """
+-async fn good() {
+-    let runtime = GlobalIORuntime::instance();
+-    let raw = runtime.spawn(async move {
+-        reader.read_files_by_merge_io(&settings, &files, &None).await
+-    }).await??;
+-    let _ = segment.block_metas()?;
+-    let _block = reader.deserialize_files(1, &files, raw.columns_chunks()?, &fmt)?;
+-    Ok(())
+-}
+-"""
+-        self.assertEqual(RUNTIME_USAGE.find_cpu_work_in_io_spawns(src), [])
+-
+-
+ if __name__ == "__main__":
+     unittest.main()
 ```
 
-**File**: `src/query/service/src/physical_plans/mod.rs` (modified, +2/-0)
+**File**: `src/common/base/src/runtime/global_runtime.rs` (modified, +585/-1)
 ```diff
-@@ -119,7 +119,9 @@ pub use physical_recluster::Recluster;
- pub use physical_recluster_range::RECLUSTER_RANGE_BUCKET_OVERFLOW;
- pub use physical_recluster_range::ReclusterRangeSink;
- pub use physical_recluster_range::ReclusterRangeSource;
-+pub use physical_refresh_source::RefreshKind;
- pub use physical_refresh_source::RefreshSource;
-+pub use physical_refresh_source::build_refresh_physical_plan;
- pub use physical_replace_async_source::ReplaceAsyncSourcer;
- pub use physical_replace_deduplicate::*;
- pub use physical_replace_into::ReplaceInto;
-```
-
-**File**: `src/query/service/src/physical_plans/physical_commit_sink.rs` (modified, +17/-4)
-```diff
-@@ -18,6 +18,7 @@ use std::sync::Arc;
- use databend_common_catalog::plan::ReclusterInfoSideCar;
+@@ -12,13 +12,314 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#[cfg(debug_assertions)]
++use std::cell::Cell;
++#[cfg(debug_assertions)]
++use std::future::Future;
++#[cfg(debug_assertions)]
++use std::panic::Location;
++#[cfg(debug_assertions)]
++use std::pin::Pin;
+ use std::sync::Arc;
++#[cfg(debug_assertions)]
++use std::sync::LazyLock;
++#[cfg(all(debug_assertions, test))]
++use std::sync::atomic::AtomicU64;
++#[cfg(all(debug_assertions, test))]
++use std::sync::atomic::Ordering;
++#[cfg(debug_assertions)]
++use std::task::Context;
++#[cfg(debug_assertions)]
++use std::task::Poll;
++#[cfg(debug_assertions)]
++use std::time::Duration;
+ 
  use databend_common_exception::Result;
- use databend_common_expression::DataSchemaRef;
-+use databend_common_meta_app::schema::TableIndex;
- use databend_common_meta_app::schema::TableInfo;
- use databend_common_meta_app::schema::UpdateStreamMetaReq;
- use databend_common_pipeline::core::ExecutionInfo;
-@@ -149,13 +150,20 @@ impl IPhysicalPlan for CommitSink {
-                     )
-                 })
-             }
--            CommitType::Mutation { kind, merge_meta } => {
-+            CommitType::Mutation { .. } | CommitType::Refresh { .. } => {
-+                let (kind, merge_meta, expected_indexes) = match &self.commit_type {
-+                    CommitType::Mutation { kind, merge_meta } => (*kind, *merge_meta, &[][..]),
-+                    CommitType::Refresh { expected_indexes } => {
-+                        (MutationKind::Refresh, false, expected_indexes.as_slice())
-+                    }
-+                    CommitType::Truncate { .. } => unreachable!(),
-+                };
-                 let cluster_key_info = table.cluster_key_info();
-                 let acquire_commit_lock = self
-                     .recluster_info
-                     .as_ref()
-                     .is_some_and(|info| info.acquire_commit_lock);
--                if *merge_meta {
-+                if merge_meta {
-                     builder.main_pipeline.add_accumulating_transformer(move || {
-                         TransformMergeCommitMeta::create(cluster_key_info.clone())
-                     });
-@@ -184,7 +192,7 @@ impl IPhysicalPlan for CommitSink {
-                                 vec![],
-                                 recluster_info.removed_segment_indexes,
-                                 recluster_info.removed_statistics,
--                                *kind,
-+                                kind,
-                                 self.table_meta_timestamps,
-                             )
-                             .with_retained_blocks(
-@@ -194,7 +202,8 @@ impl IPhysicalPlan for CommitSink {
-                         });
-                 }
++#[cfg(debug_assertions)]
++use pin_project_lite::pin_project;
  
--                let snapshot_gen = MutationGenerator::new(self.snapshot.clone(), *kind);
-+                let snapshot_gen = MutationGenerator::new(self.snapshot.clone(), kind)
-+                    .with_expected_indexes(expected_indexes.to_vec());
-                 builder.main_pipeline.add_sink(|input| {
-                     FuseCommitSink::try_create(
-                         table,
-@@ -224,4 +233,8 @@ pub enum CommitType {
-         kind: MutationKind,
-         merge_meta: bool,
-     },
-+    Refresh {
-+        #[serde(default)]
-+        expected_indexes: Vec<TableIndex>,
-+    },
- }
-```
-
-**File**: `src/query/service/src/physical_plans/physical_refresh_source.rs` (modified, +332/-87)
-```diff
-@@ -25,42 +25,144 @@ use databend_common_catalog::plan::VirtualColumnLayout;
- use databend_common_catalog::table::Table;
- use databend_common_exception::Result;
- use databend_common_expression::DataBlock;
-+use databend_common_meta_app::schema::TableIndex;
-+use databend_common_meta_app::schema::TableIndexType;
- use databend_common_meta_app::schema::TableInfo;
- use databend_common_pipeline::sources::EmptySource;
- use databend_common_pipeline::sources::PrefetchAsyncSourcer;
- use databend_common_pipeline_transforms::TransformPipelineHelper;
-+use databend_common_sql::executor::physical_plans::FragmentKind;
- use databend_common_storages_fuse::FuseTable;
- use databend_common_storages_fuse::io::VirtualColumnBuilder;
- use databend_common_storages_fuse::operations::BuildVirtualColumnTransform;
-+use databend_common_storages_fuse::operations::IndexRefreshPartSource;
- use databend_common_storages_fuse::operations::VirtualColumnRefreshPartInfo;
- use databend_common_storages_fuse::operations::VirtualColumnRefreshSource;
- use databend_common_storages_fuse::operations::WriteVirtualColumnTransform;
- use databend_common_storages_fuse::operations::virtual_column_source_fields;
-+use databend_storages_common_table_meta::meta::TableMetaTimestamps;
-+use databend_storages_common_table_meta::meta::TableSnapshot;
- use parking_lot::Mutex;
+ use crate::base::GlobalInstance;
+ use crate::runtime::Runtime;
  
-+use crate::physical_plans::CommitSink;
-+use crate::physical_plans::CommitType;
-+use crate::physical_plans::Exchange;
- use crate::physical_plans::physical_plan::IPhysicalPlan;
- use crate::physical_plans::physical_plan::PhysicalPlan;
- use crate::physical_plans::physical_plan::PhysicalPlanMeta;
- use crate::pipelines::PipelineBuilder;
-+use crate::sessions::QueryContext;
-+use crate::sessions::TableContextCluster;
- use crate::sessions::TableContextPartitionStats;
- use crate::sessions::TableContextProgress;
- 
-+/// Block-level maintenance refresh flavor executed by [`RefreshSource`].
-+#[derive(Clone, serde::Serialize, serde::Deserialize)]
-+pub enum RefreshKind {
-+    VirtualColumn {
-+        segment_layouts: HashMap<usize, Arc<VirtualColumnLayout>>,
-+        #[serde(skip, default)]
-+        presampled_blocks: Arc<Mutex<HashMap<String, DataBlock>>>,
-+    },
-+    TableIndex {
-+        /// Sorted active index names aligned with `IndexRefreshPartInfo::missing`.
-+        index_names: Vec<String>,
-+        table_meta_timestamps: TableMetaTimestamps,
-+    },
++pub(super) const IO_WORKER_NAME: &str = "IO-worker";
++
++#[cfg(debug_assertions)]
++const DEFAULT_IO_POLL_WARN_THRESHOLD_MS: u64 = 50;
++
++#[cfg(debug_assertions)]
++const DEFAULT_IO_POLL_PANIC_THRESHOLD_MS: u64 = 200;
++
++#[cfg(debug_assertions)]
++#[derive(Clone, Copy, Debug)]
++struct IoPollThresholds {
++    warn: Option<Duration>,
++    panic: Option<Duration>,
 +}
 +
-+/// Unified distributed source for block-level Fuse refresh operations
-+/// (`REFRESH VIRTUAL COLUMN` and `REFRESH <type> INDEX`).
- #[derive(Clone, serde::Serialize, serde::Deserialize)]
- pub struct RefreshSource {
-     pub meta: PhysicalPlanMeta,
-     pub parts: Partitions,
-     pub table_info: TableInfo,
--    pub segment_layouts: HashMap<usize, Arc<VirtualColumnLayout>>,
--    #[serde(skip, default)]
--    pub presampled_blocks: Arc<Mutex<HashMap<String, DataBlock>>>,
-+    pub kind: RefreshKind,
++#[cfg(debug_assertions)]
++static IO_POLL_THRESHOLDS: LazyLock<IoPollThresholds> = LazyLock::new(|| IoPollThresholds {
++    warn: parse_ms_env(
++        "DATABEND_IO_POLL_WARN_MS",
++        Some(DEFAULT_IO_POLL_WARN_THRESHOLD_MS),
++    ),
++    panic: parse_ms_env(
++        "DATABEND_IO_POLL_PANIC_MS",
++        Some(DEFAULT_IO_POLL_PANIC_THRESHOLD_MS),
++    ),
++});
++
++#[cfg(all(debug_assertions, test))]
++static SLOW_IO_POLL_COUNT: AtomicU64 = AtomicU64::new(0);
++
++#[cfg(debug_assertions)]
++thread_local! {
++    static IN_IO_RUNTIME: Cell<bool> = const { Cell::new(false) };
++    static IN_IO_POLL_GUARD: Cell<bool> = const { Cell::new(false) };
++    static IO_POLL_HANDLED: Cell<bool> = const { Cell::new(false) };
 +}
 +
-+/// Whether a refresh plan can fan out across cluster workers.
-+///
-+/// NGRAM refresh rewrites fixed-path `_i_b/` files in place and only invalidates caches on the
-+/// writing node, so it stays local on the coordinator to prevent stale bloom-footer offsets.
-+fn should_distribute_refresh(
-+    cluster_non_empty: bool,
-+    part_count: usize,
-+    expected_indexes: &[TableIndex],
-+) -> bool {
-+    let has_in_place_ngram = expected_indexes
-+        .iter()
-+        .any(|idx| idx.index_type == TableIndexType::Ngram);
-+    !has_in_place_ngram && cluster_non_empty && part_count > 1
++#[cfg(debug_assertions)]
++pub(super) fn mark_io_worker_thread() {
++    IN_IO_RUNTIME.with(|flag| flag.set(true));
 +}
 +
-+/// Builds the shared local/distributed `RefreshSource -> [Exchange(Merge)] -> CommitSink`
-+/// physical plan used by both `REFRESH VIRTUAL COLUMN` and `REFRESH <type> INDEX`.
-+pub fn build_refresh_physical_plan(
-+    ctx: &Arc<QueryContext>,
-+    fuse_table: &FuseTable,
-+    snapshot: Arc<TableSnapshot>,
-+    parts: Partitions,
-+    kind: RefreshKind,
-+    expected_indexes: Vec<TableIndex>,
-+    table_meta_timestamps: TableMetaTimestamps,
-+) -> Result<PhysicalPlan> {
-+    let table_info = fuse_table.get_table_info().clone();
-+    let is_distributed = should_distribute_refresh(
-+        !ctx.get_cluster().is_empty(),
-+        parts.len(),
-+        &expected_indexes,
-+    );
-+
-+    let mut root = PhysicalPlan::new(RefreshSource {
-+        meta: PhysicalPlanMeta::new("RefreshSource"),
-+        parts,
-+        table_info: table_info.clone(),
-+        kind,
-+    });
-+    if is_distributed {
-+        root = PhysicalPlan::new(Exchange {
-+            input: root,
-+            kind: FragmentKind::Merge,
-+            keys: vec![],
-+            allow_adjust_parallelism: true,
-+            ignore_exchange: false,
-+            meta: PhysicalPlanMeta::new("Exchange"),
-+        });
++#[cfg(debug_assertions)]
++fn parse_ms_env(var: &str, default_ms: Option<u64>) -> Option<Duration> {
++    match std::env::var(var) {
++        Ok(raw) => match raw.trim().parse::<u64>() {
++            Ok(0) => None,
++            Ok(ms) => Some(Duration::from_millis(ms)),
++            Err(_) => {
++                log::warn!(
++                    "Invalid {var}={raw:?} (expected integer milliseconds, 0 to disable); using default {default_ms:?}ms"
++                );
++                default_ms.map(Duration::from_millis)
++            }
++        },
++        Err(_) => default_ms.map(Duration::from_millis),
 +    }
-+    let mut commit_plan = PhysicalPlan::new(CommitSink {
-+        input: root,
-+        table_info,
-+        snapshot: Some(snapshot),
-+        commit_type: CommitType::Refresh { expected_indexes },
-+        update_stream_meta: vec![],
-+        recluster_info: None,
-+        table_meta_timestamps,
-+    
++}
++
++#[cfg(all(debug_assertions, unix))]
++fn thread_cpu_time() -> Option<Duration> {
++    let mut ts = std::mem::MaybeUninit::<libc::timespec>::zeroed();
++    // SAFETY: `ts` points to a valid `libc::timespec` buffer; `CLOCK_THREAD_CPUTIME_ID`
++    // only writes to `ts` and returns 0 on success.
++    let rc = unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, ts.as_mut_ptr()) };
++    if rc != 0 {
++        return None;
++    }
++    // SAFETY: `clock_gettime` returned 0, so `ts` is initialized.
++    let ts = unsafe { ts.assume_init() };
++    let secs = u64::try_from(ts.tv_sec).ok()?;
++    let nanos = u32::try_from(ts.tv_nsec).ok()?;
++    if nanos >= 1_000_000_000 {
++        return None;
++    }
++    Some(Duration::new(secs, nanos))
++}
++
++#[cfg(all(debug_assertions, not(unix)))]
++fn thread_cpu_time() -> Option<Duration> {
++    None
++}
++
++#[cfg(debug_assertions)]
++struct IoPollScope;
++
++#[cfg(debug_assertions)]
++impl IoPollScope {
++    fn enter(thresholds: IoPollThresholds) -> Option<Self> {
++        if thresholds.warn.is_none() && thresholds.panic.is_none() {
++            return None;
++        }
++        if !IN_IO_RUNTIME.with(Cell::get) {
++            return None;
++        }
++        if IN_IO_POLL_GUARD.with(|active| active.replace(true)) {
++            return None;
++        }
++        IO_POLL_HANDLED.with(|handled| handled.set(false));
++        Some(Self)
++    }
++
++    fn was_handled(&self) -> bool {
++        IO_POLL_HANDLED.with(Cell::get)
++    }
++}
++
++#[cfg(debug_assertions)]
++impl Drop for IoPollScope {
++    fn drop(&mut self) {
++        IO_POLL_HANDLED.with(|handled| handled.set(false));
++        IN_IO_POLL_GUARD.with(|active| active.set(false));
++    }
++}
++
++#[cfg(debug_assertions)]
++pin_project! {
++    /// Measures single-poll thread CPU time on `GlobalIORuntime` (`IO-worker`) threads in
++    /// debug/CI builds so unannotated CPU-bound code that fails to yield is caught automatically.
++    #[must_use = "futures do nothing unless you `.await` or poll them"]
++    pub(super) struct IoPollGuardFuture<F> {
++        #[pin]
++        inner: F,
++        task_name: String,
++        location: &'static Location<'static>,
++        thresholds: IoPollThresholds,
++        slow_polls: u32,
++    }
++}
++
++#[cfg(debug_assertions)]
++impl<F> IoPollGuardFuture<F> {
++    fn ne
 ```
 
-**File**: `src/query/service/tests/it/indexes/inverted_index/index_refresh.rs` (modified, +12/-22)
+**File**: `src/common/base/src/runtime/runtime.rs` (modified, +41/-10)
 ```diff
-@@ -130,6 +130,7 @@ async fn test_fuse_do_refresh_inverted_index() -> anyhow::Result<()> {
-         table: fixture.default_table_name(),
-         index_name: index_name.clone(),
-         segment_locs: None,
-+        limit: None,
-     };
-     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan)?;
-     let _ = interpreter
-@@ -382,16 +383,6 @@ async fn test_refresh_batch_shared_reads_and_hint_scope() -> anyhow::Result<()>
-                     .await?,
-                 segments.len() as u64
-             );
--            // Retain the sum of per-index budgets after fan-in, not just the lane count.
--            let indexes_per_block = if mode == RefreshBatchMode::VirtualMetadata {
--                8
--            } else {
--                4
--            };
--            assert_eq!(
--                pipeline.get_max_threads(),
--                indexes_per_block * segments.len()
--            );
-             PipelineCompleteExecutor::try_create(
-                 pipeline,
-                 ExecutorSettings::try_create(ctx.clone())?,
-@@ -564,26 +555,25 @@ async fn test_refresh_batch_conflict_does_not_publish_snapshot() -> anyhow::Resu
-         &mut pipeline,
-     )
-     .await?;
--    // Metadata-only DDL invalidates the table version but does not publish a new snapshot.
-+    // Replacing one of the refreshed indexes concurrently invalidates the refresh plan.
-     let catalog = ctx.get_catalog(&fixture.default_catalog_name()).await?;
-     catalog
-         .create_table_index(CreateTableIndexReq {
--            create_option: CreateOption::Create,
-+            create_option: CreateOption::CreateOrReplace,
-             tenant: ctx.get_tenant(),
-             table_id: table.get_id(),
--            name: "concurrent".into(),
--            column_ids: vec![8],
--            sync_creation: true,
--            options: BTreeMap::new(),
-+            name: "inv1".into(),
-+            column_ids: vec![1],
-+            sync_creation: false,
-+            options: BTreeMap::from([("tokenizer".into(), "whitespace".into())]),
-             index_type: TableIndexType::Inverted,
-         })
-         .await?;
--    assert!(
--        PipelineCompleteExecutor::try_create(pipeline, ExecutorSettings::try_create(ctx)?)?
--            .execute()
--            .await
--            .is_err()
--    );
-+    let err = PipelineCompleteExecutor::try_create(pipeline, ExecutorSettings::try_create(ctx)?)?
-+        .execute()
-+        .await
-+        .unwrap_err();
-+    assert_eq!(err.code(), ErrorCode::REFRESH_INDEX_ERROR);
-     let (failed, _) = refresh_batch_blocks(&fixture).await?;
-     assert_eq!(failed.snapshot_id, before.snapshot_id);
-     // Preserve the old Ngram in-place behavior. This test promises metadata
+@@ -126,6 +126,8 @@ impl Runtime {
+     #[allow(unused_mut)]
+     fn create_runtime(workers: Option<usize>, mut thread_name: Option<String>) -> Result<Self> {
+         let mut builder = Builder::new_multi_thread();
++        #[cfg(debug_assertions)]
++        let is_io_runtime = thread_name.as_deref() == Some(super::global_runtime::IO_WORKER_NAME);
+ 
+         #[cfg(debug_assertions)]
+         {
+@@ -149,7 +151,13 @@ impl Runtime {
+ 
+         Self::create(
+             thread_name,
+-            builder.enable_all().on_thread_start(ThreadTracker::init),
++            builder.enable_all().on_thread_start(move || {
++                ThreadTracker::init();
++                #[cfg(debug_assertions)]
++                if is_io_runtime {
++                    super::global_runtime::mark_io_worker_thread();
++                }
++            }),
+         )
+     }
+ 
+@@ -218,6 +226,8 @@ impl Runtime {
+         Fut: Future + Send + 'static,
+         Fut::Output: Send + 'static,
+     {
++        #[cfg(debug_assertions)]
++        let spawn_location = std::panic::Location::caller();
+         let iter = futures.into_iter();
+         let (lower, upper) = iter.size_hint();
+         // Waiting for a permit, the caller may go away with tasks spawned.
+@@ -233,12 +243,19 @@ impl Runtime {
+             })?;
+             let task_location_name =
+                 self.task_location_name("Runtime::try_spawn_batch task".to_string());
++            let task_future = async move {
++                // take the ownership of the permit, (implicitly) drop it when task is done
++                fut(permit).await
++            };
++            #[cfg(debug_assertions)]
++            let task_future = super::global_runtime::wrap_io_poll_guard(
++                task_future,
++                task_location_name.clone(),
++                spawn_location,
++            );
+             #[expect(clippy::disallowed_methods)]
+             let handler = self.handle.spawn(ThreadTracker::tracking_future(
+-                async_backtrace::location!(task_location_name).frame(async move {
+-                    // take the ownership of the permit, (implicitly) drop it when task is done
+-                    fut(permit).await
+-                }),
++                async_backtrace::location!(task_location_name).frame(task_future),
+             ));
+             handlers.0.push(handler)
+         }
+@@ -433,6 +450,10 @@ where
+     F: FnOnce() -> R + Send + 'static,
+     R: Send + 'static,
+ {
++    #[cfg(debug_assertions)]
++    let location = std::panic::Location::caller();
++    #[cfg(debug_assertions)]
++    let f = move || super::global_runtime::guard_io_blocking_cpu(location, f);
+     #[expect(clippy::disallowed_methods)]
+     tokio::runtime::Handle::current().spawn_blocking(ThreadTracker::tracking_function(f))
+ }
+@@ -445,8 +466,14 @@ where
+ {
+     match tokio::runtime::Handle::try_current() {
+         Err(_) => Err(f),
+-        #[expect(clippy::disallowed_methods)]
+-        Ok(handler) => Ok(handler.spawn_blocking(ThreadTracker::tracking_function(f))),
++        Ok(handler) => {
++            #[cfg(debug_assertions)]
++            let location = std::panic::Location::caller();
++            #[cfg(debug_assertions)]
++            let f = move || super::global_runtime::guard_io_blocking_cpu(location, f);
++            #[expect(clippy::disallowed_methods)]
++            Ok(handler.spawn_blocking(ThreadTracker::tracking_function(f)))
++        }
+     }
+ }
+ 
+@@ -521,15 +548,19 @@ where
+     // Frame name: https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=689fbc84ab4be894c0cdd285bea24845
+     // Frame location: https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=3ae3a2295607628ce95f0a34a566847b
+ 
+-    // TODO: tracking payload
+-    let future = ThreadTracker::tracking_future(future);
+-
+     let frame_name = frame_name.unwrap_or_else(|| {
+         std::any::type_name::<F>()
+             .trim_end_matches("::{{closure}}")
+             .to_string()
+     });
+ 
++    #[cfg(debug_assertions)]
++    let future =
++        super::global_runtime::wrap_io_poll_guard(future, frame_name.clone(), frame_location);
++
++    // TODO: tracking payload
++    let future = ThreadTracker::tracking_future(future);
++
+     async_backtrace::location!(
+         frame_name,
+         frame_location.file(),
 ```
 
-**File**: `src/query/service/tests/it/indexes/inverted_index/pruning.rs` (modified, +1/-0)
+**File**: `src/query/service/src/interpreters/hook/table_hook_scheduler.rs` (modified, +4/-2)
 ```diff
-@@ -550,6 +550,7 @@ async fn test_block_pruner() -> anyhow::Result<()> {
-         table: test_tbl_name.to_string(),
-         index_name: index_name.clone(),
-         segment_locs: None,
-+        limit: None,
-     };
-     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan)?;
-     let _ = interpreter
+@@ -24,7 +24,7 @@ use async_channel::Receiver;
+ use async_channel::Sender;
+ use databend_common_base::base::GlobalInstance;
+ use databend_common_base::runtime::CatchUnwindFuture;
+-use databend_common_base::runtime::GlobalIORuntime;
++use databend_common_base::runtime::GlobalQueryRuntime;
+ use databend_common_config::GlobalConfig;
+ use databend_common_exception::Result;
+ use log::warn;
+@@ -61,7 +61,9 @@ impl TableHookScheduler {
+     pub fn init(max_concurrency: usize) -> Result<()> {
+         let runner: SchedulerRunner<TableHookTask> = Arc::new(|task| Box::pin(task.execute(true)));
+         let spawner: SchedulerSpawner = Arc::new(|future, name| {
+-            GlobalIORuntime::instance().spawn_named(future, name);
++            GlobalQueryRuntime::instance()
++                .runtime()
++                .spawn_named(future, name);
+         });
+         let core = SchedulerCore::create(max_concurrency, runner, spawner);
+         let scheduler = Arc::new(Self { core });
 ```
 
-**File**: `src/query/service/tests/it/indexes/spatial_index/index_refresh.rs` (modified, +2/-0)
+---
+
+### Incident Patch 3: `12a16502` (2026-12-17)
+**Commit Message**: fix(query): reuse a cached plan only for the tables it was planned with (#21461)
+
+* refactor(query): resolve plan cache tables asynchronously instead of blocking
+
+TableRefVisitor resolved each table inside its synchronous visitor callback
+through block_on, which runs block_in_place on a runtime worker. The visitor
+now only collects normalized table names; build_plan_cache_context resolves
+them with .await. Behavior is unchanged, except that no table is resolved
+once the statement is known to be uncacheable.
+
+* fix(query): reuse a cached plan only for the tables it was planned with
+
+A plan was reused if each table the statement reads matched any table of the
+plan. It was also reused after `USE` or `ALTER TABLE ... SWAP WITH` changed
+which table a name is, and read the wrong tables.
+
+Keep the tables of the statement with the plan, in the order it names them, and
+compare them on a hit. Key the plan by their resolved names, which binding and
+the plan cache now compute with the same code. Do not cache a plan that reads a
+table the statement does not name, such as the temporary table of a
+materialized CTE.
+
+A CTE read twice may be bound twice, and replacing the literals of a cached
+plan 
+
+**File**: `src/query/service/tests/it/sql/planner/planner_cache.rs` (modified, +67/-0)
 ```diff
-@@ -153,6 +153,7 @@ async fn test_fuse_do_refresh_spatial_index() -> anyhow::Result<()> {
-         table: fixture.default_table_name(),
-         index_name: index_name1.clone(),
-         segment_locs: None,
-+        limit: None,
-     };
-     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan1)?;
-     let _ = interpreter
-@@ -171,6 +172,7 @@ async fn test_fuse_do_refresh_spatial_index() -> anyhow::Result<()> {
-         table: fixture.default_table_name(),
-         index_name: index_name2.clone(),
-         segment_locs: None,
-+        limit: None,
-     };
-     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan2)?;
-     let _ = interpreter
+@@ -353,3 +353,70 @@ async fn test_planner_cache_reuses_plans_for_other_literals() -> Result<()> {
+     }
+     Ok(())
+ }
++
++// A plan is reused only while the names of the statement are the tables it was planned with, and
++// holds those names, which the access check reads. What such a statement returns is tested by
++// `20_0020_planner_cache.test`; whether the plan is reused, and its names, show only here.
++#[tokio::test(flavor = "multi_thread", worker_threads = 1)]
++async fn test_planner_cache_reuses_plans_for_the_same_tables() -> Result<()> {
++    let fixture = TestFixture::setup().await?;
++    for sql in [
++        "CREATE DATABASE pc_a",
++        "CREATE DATABASE pc_b",
++        "CREATE TABLE pc_a.t (n INT)",
++        "CREATE TABLE pc_b.t (n INT)",
++        "INSERT INTO pc_a.t VALUES (1)",
++        "INSERT INTO pc_b.t VALUES (2)",
++        "USE pc_a",
++    ] {
++        fixture.execute_command(sql).await?;
++    }
++
++    // Planned in `pc_a`: a statement that names its tables in full, and one that does not.
++    let qualified = "SELECT n FROM pc_a.t";
++    let unqualified = "SELECT n FROM t";
++    let mut cached = Vec::new();
++    for sql in [qualified, unqualified] {
++        let root = plan_root(&fixture, sql).await?;
++        assert!(
++            Arc::ptr_eq(&root, &plan_root(&fixture, sql).await?),
++            "{sql} must be cached"
++        );
++        cached.push(root);
++    }
++
++    // Another database has its own plan of the unqualified name, and takes away neither.
++    fixture.execute_command("USE pc_b").await?;
++    assert!(Arc::ptr_eq(
++        &cached[0],
++        &plan_root(&fixture, qualified).await?
++    ));
++    let other = plan_root(&fixture, unqualified).await?;
++    assert!(!Arc::ptr_eq(&cached[1], &other));
++    let cte = "WITH t AS (SELECT n FROM pc_a.t) SELECT n FROM t";
++    assert!(
++        Arc::ptr_eq(
++            &plan_root(&fixture, cte).await?,
++            &plan_root(&fixture, cte).await?
++        ),
++        "{cte} must be cached"
++    );
++    fixture.execute_command("USE pc_a").await?;
++    assert!(Arc::ptr_eq(
++        &cached[1],
++        &plan_root(&fixture, unqualified).await?
++    ));
++
++    // The table of a renamed database keeps its id and its metadata.
++    fixture
++        .execute_command("ALTER DATABASE pc_a RENAME TO pc_c")
++        .await?;
++    fixture.execute_command("USE pc_c").await?;
++    let ctx = fixture.new_query_ctx().await?;
++    let (plan, _) = Planner::new(ctx).plan_sql(unqualified).await?;
++    let Plan::Query { metadata, .. } = plan else {
++        panic!("expected a query plan for {unqualified}");
++    };
++    assert_eq!(metadata.read().table(0).database(), "pc_c");
++    Ok(())
++}
+```
+
+**File**: `src/query/sql/src/planner/binder/binder.rs` (modified, +2/-33)
+```diff
+@@ -56,6 +56,7 @@ use crate::binder::bind_query::ExpressionScanContext;
+ use crate::binder::parse_file_format;
+ use crate::binder::show::get_show_options;
+ use crate::binder::util::illegal_ident_name;
++use crate::binder::util::normalize_mysql_catalog_database_pair;
+ use crate::normalize_identifier;
+ use crate::optimizer::ir::SExpr;
+ use crate::optimizer::ir::ScanRequiredColumns;
+@@ -1051,38 +1052,6 @@ impl Binder {
+             .build()
+     }
+ 
+-    /// Normalize MySQL-style catalog and database identifiers.
+-    ///
+-    /// This handles the special case where MySQL clients may emit `db`.``.`table`,
+-    /// where the empty middle segment should be treated as the absence of a catalog,
+-    /// and the first segment should be interpreted as the database name.
+-    ///
+-    /// Returns: (Option<catalog_name>, Option<database_name>)
+-    /// - Empty string identifiers are filtered out (treated as None)
+-    /// - If database is None but catalog is Some, catalog is promoted to database
+-    pub(crate) fn normalize_mysql_catalog_database_pair(
+-        &self,
+-        catalog: &Option<Identifier>,
+-        database: &Option<Identifier>,
+-    ) -> (Option<String>, Option<String>) {
+-        // Normalize and filter out empty strings
+-        let mut catalog_name = catalog
+-            .as_ref()
+-            .map(|ident| self.normalize_identifier(ident).name)
+-            .filter(|name| !name.is_empty());
+-        let mut database_name = database
+-            .as_ref()
+-            .map(|ident| self.normalize_identifier(ident).name)
+-            .filter(|name| !name.is_empty());
+-
+-        // Handle MySQL's `db`.``.`table` syntax by promoting catalog to database
+-        if database_name.is_none() && catalog_name.is_some() {
+-            database_name = catalog_name.take();
+-        }
+-
+-        (catalog_name, database_name)
+-    }
+-
+     /// Normalize [[<catalog>].<database>].<object>
+     /// object like table, view ...
+     pub fn normalize_object_identifier_triple(
+@@ -1092,7 +1061,7 @@ impl Binder {
+         object: &Identifier,
+     ) -> (String, String, String) {
+         let (catalog_name, database_name) =
+-            self.normalize_mysql_catalog_database_pair(catalog, database);
++            normalize_mysql_catalog_database_pair(&self.name_resolution_ctx, catalog, database);
+ 
+         let catalog_name = catalog_name.unwrap_or_else(|| self.ctx.get_current_catalog());
+         let database_name = database_name.unwrap_or_else(|| self.ctx.get_current_database());
+```
+
+**File**: `src/query/sql/src/planner/binder/util.rs` (modified, +66/-16)
+```diff
+@@ -123,6 +123,38 @@ impl Binder {
+     }
+ }
+ 
++/// Normalize MySQL-style catalog and database identifiers.
++///
++/// This handles the special case where MySQL clients may emit `db`.``.`table`,
++/// where the empty middle segment should be treated as the absence of a catalog,
++/// and the first segment should be interpreted as the database name.
++///
++/// Returns: (Option<catalog_name>, Option<database_name>)
++/// - Empty string identifiers are filtered out (treated as None)
++/// - If database is None but catalog is Some, catalog is promoted to database
++pub(crate) fn normalize_mysql_catalog_database_pair(
++    name_resolution_ctx: &NameResolutionContext,
++    catalog: &Option<Identifier>,
++    database: &Option<Identifier>,
++) -> (Option<String>, Option<String>) {
++    // Normalize and filter out empty strings
++    let mut catalog_name = catalog
++        .as_ref()
++        .map(|ident| normalize_identifier(ident, name_resolution_ctx).name)
++        .filter(|name| !name.is_empty());
++    let mut database_name = database
++        .as_ref()
++        .map(|ident| normalize_identifier(ident, name_resolution_ctx).name)
++        .filter(|name| !name.is_empty());
++
++    // Handle MySQL's `db`.``.`table` syntax by promoting catalog to database
++    if database_name.is_none() && catalog_name.is_some() {
++        database_name = catalog_name.take();
++    }
++
++    (catalog_name, database_name)
++}
++
+ pub struct TableIdentifier {
+     catalog: Identifier,
+     database: Identifier,
+@@ -154,17 +186,43 @@ impl TableIdentifier {
+         table: &Identifier,
+         table_alias: &Option<TableAlias>,
+     ) -> TableIdentifier {
+-        // Use the common normalization logic to handle MySQL-style identifiers.
+-        // This handles the special case: `db`.``.`table` -> database="db", catalog=current
+-        let (catalog_name, database_name) =
+-            binder.normalize_mysql_catalog_database_pair(catalog, database);
+-
+         let Binder {
+             ctx,
+             name_resolution_ctx,
+             dialect,
++            definition_scope,
+             ..
+         } = binder;
++        let default_namespace = definition_scope
++            .namespace()
++            .cloned()
++            .unwrap_or_else(|| (ctx.get_current_catalog(), ctx.get_current_database()));
++        Self::new_in_namespace(
++            name_resolution_ctx,
++            *dialect,
++            default_namespace,
++            catalog,
++            database,
++            table,
++            table_alias,
++        )
++    }
++
++    /// Names the table as [`Self::new`] does, for a caller without a binder. An omitted catalog
++    /// or database is the one of `default_namespace`.
++    pub(crate) fn new_in_namespace(
++        name_resolution_ctx: &NameResolutionContext,
++        dialect: Dialect,
++        (default_catalog, default_database): (String, String),
++        catalog: &Option<Identifier>,
++        database: &Option<Identifier>,
++        table: &Identifier,
++        table_alias: &Option<TableAlias>,
++    ) -> TableIdentifier {
++        // Use the common normalization logic to handle MySQL-style identifiers.
++        // This handles the special case: `db`.``.`table` -> database="db", catalog=current
++        let (catalog_name, database_name) =
++            normalize_mysql_catalog_database_pair(name_resolution_ctx, catalog, database);
+ 
+         // Reconstruct Identifier objects from the normalized names
+         let catalog = match catalog_name {
+@@ -176,11 +234,7 @@ impl TableIdentifier {
+             },
+             None => Identifier {
+                 span: None,
+-                name: binder
+-                    .definition_scope
+-                    .namespace()
+-                    .map(|(catalog, _)| catalog.clone())
+-                    .unwrap_or_else(|| ctx.get_current_catalog()),
++                name: default_catalog,
+                 quote: Some(dialect.default_ident_quote()),
+                 ident_type: IdentifierType::None,
+             },
+@@ -194,11 +248,7 @@ impl TableIdentifier {
+             },
+             None => Identifier {
+                 span: None,
+-                name: binder
+-                    .definition_scope
+-                    .namespace()
+-                    .map(|(_, database)| database.clone())
+-                    .unwrap_or_else(|| ctx.get_current_database()),
++                name: default_database,
+                 quote: Some(dialect.default_ident_quote()),
+                 ident_type: IdentifierType::None,
+             },
+@@ -217,7 +267,7 @@ impl TableIdentifier {
+             database,
+             table,
+             table_alias: table_alias.clone(),
+-            dialect: *dialect,
++            dialect,
+             name_resolution_ctx: name_resolution_ctx.clone(),
+         }
+     }
+```
+
+**File**: `src/query/sql/src/planner/planner_cache.rs` (modified, +144/-89)
+```diff
+@@ -19,12 +19,11 @@ use std::sync::Arc;
+ use std::sync::LazyLock;
+ 
+ use databend_common_ast::ast::FunctionCall;
+-use databend_common_ast::ast::Identifier;
+-use databend_common_ast::ast::IdentifierType;
+ use databend_common_ast::ast::Statement;
+ use databend_common_ast::ast::TableReference;
++use databend_common_ast::ast::With;
++use databend_common_ast::parser::Dialect;
+ use databend_common_catalog::table::Table;
+-use databend_common_catalog::table_context::TableContext;
+ use databend_common_exception::Result;
+ use databend_common_expression::ColumnId;
+ use databend_common_expression::ContextDeps;
+@@ -53,12 +52,12 @@ use sha2::Sha256;
+ 
+ use crate::NameResolutionContext;
+ use crate::Planner;
+-use crate::TableEntry;
+ use crate::is_context_function;
+ use crate::normalize_identifier;
+ use crate::optimizer::ir::PlannedQuery;
+ use crate::optimizer::ir::QueryPlan;
+ use crate::planner::binder::MVSourceBindings;
++use crate::planner::binder::TableIdentifier;
+ use crate::planner::context_values::resolve_context_values;
+ use crate::planner::plan_cache_params::LiteralParams;
+ use crate::planner::plan_cache_params::Param;
+@@ -69,6 +68,9 @@ use crate::plans::Plan;
+ #[derive(Clone)]
+ pub struct PlanCacheItem {
+     pub(crate) plan: Plan,
++    /// The tables the statement named when it was planned, in the order it names them. The plan
++    /// is reused only while the same names, which are part of the key, are these tables.
++    table_snapshots: Vec<TableSnapshot>,
+     pub(crate) setting_changes: Vec<(String, ChangeValue)>,
+     pub(crate) variables: HashMap<String, Scalar>,
+     /// Binding marked the query result cache unusable, for example because the statement calls
+@@ -119,35 +121,45 @@ impl Planner {
+         }
+ 
+         let mut visitor = TableRefVisitor {
+-            ctx: self.ctx.clone(),
+-            table_snapshots: vec![],
++            default_namespace: (
++                self.ctx.get_current_catalog(),
++                self.ctx.get_current_database(),
++            ),
++            dialect: self.ctx.get_settings().get_sql_dialect()?,
+             name_resolution_ctx: name_resolution_ctx.clone(),
++            table_names: vec![],
++            has_cte: false,
+             cache_miss: false,
+-            has_security_policy: false,
+-            mv_sources: vec![],
+         };
+         stmt.drive(&mut visitor);
+ 
+-        if visitor.cache_miss || visitor.table_snapshots.is_empty() {
++        if visitor.cache_miss || visitor.table_names.is_empty() {
+             return Ok(None);
+         }
+-        let Some(mv_source_bindings) = self.read_mv_source_bindings(&visitor.mv_sources).await
++        let Some(read_tables) = self.resolve_read_tables(&visitor.table_names).await else {
++            return Ok(None);
++        };
++        let Some(mv_source_bindings) = self.read_mv_source_bindings(&read_tables.mv_sources).await
+         else {
+             return Ok(None);
+         };
+-        let mv_fingerprints = visitor
++        let mv_fingerprints = read_tables
+             .mv_sources
+             .iter()
+             .map(|source| mv_fingerprint(source.1, &mv_source_bindings[source]))
+             .collect::<Vec<_>>();
+ 
+         let func_ctx = self.ctx.get_function_context()?;
+-        let params =
+-            LiteralParams::extract(stmt, self.ctx.clone(), &name_resolution_ctx, &func_ctx);
++        let params = if visitor.has_cte {
++            None
++        } else {
++            LiteralParams::extract(stmt, self.ctx.clone(), &name_resolution_ctx, &func_ctx)
++        };
+         let key_of = |stmt: &dyn Display| {
+             self.planner_cache_key_for_stmt(
+                 stmt,
+-                visitor.has_security_policy,
++                &visitor.table_names,
++                read_tables.has_security_policy,
+                 &mv_fingerprints,
+                 distributed,
+             )
+@@ -169,12 +181,52 @@ impl Planner {
+         };
+         Ok(Some(PlanCacheContext {
+             cache_key,
+-            table_snapshots: visitor.table_snapshots,
++            table_snapshots: read_tables.table_snapshots,
+             mv_source_bindings,
+             params,
+         }))
+     }
+ 
++    /// Resolves the tables a statement reads, named as [`TableRefVisitor`] collected them.
++    /// `None` if one cannot be resolved or cached against; the statement is then not cached.
++    async fn resolve_read_tables(&self, table_names: &[TableName]) -> Option<ReadTables> {
++        let mut read_tables = ReadTables {
++            table_snapshots: Vec::with_capacity(table_names.len()),
++            mv_sources: vec![],
++            has_security_policy: false,
++        };
++        for TableName {
++            catalog,
++            database,
++            table,
++        } in table_names
++        {
++            let table = self
++                .ctx
++                .resolve_data_source(catalog, database, table, None)
++                .await
++                .ok()?;
++            if table.engine() == MATERIALIZED_VIEW_ENGINE {
++            
+```
+
+**File**: `tests/sqllogictests/suites/base/20+_others/20_0020_planner_cache.test` (modified, +285/-0)
+```diff
+@@ -699,6 +699,291 @@ SELECT id, cosine_distance(embedding, [0, 1, 0]::VECTOR(3)) FROM t_vector ORDER
+ ----
+ 2 0.0
+ 
++# An unqualified name resolves in the current database: a plan cached in one database is not
++# reused in another, even when every table the statement reads there is one the plan reads.
++statement ok
++DROP DATABASE IF EXISTS db20_20_ns;
++
++statement ok
++CREATE DATABASE db20_20_ns;
++
++statement ok
++CREATE TABLE db20_20.pc_ns(n INT);
++
++statement ok
++CREATE TABLE db20_20_ns.pc_ns(n INT);
++
++statement ok
++INSERT INTO db20_20.pc_ns VALUES (1);
++
++statement ok
++INSERT INTO db20_20_ns.pc_ns VALUES (2);
++
++statement ok
++USE db20_20_ns;
++
++query I
++SELECT n FROM db20_20.pc_ns UNION ALL SELECT n FROM pc_ns ORDER BY n
++----
++1
++2
++
++query I
++SELECT n FROM db20_20.pc_ns UNION ALL SELECT n FROM pc_ns ORDER BY n
++----
++1
++2
++
++statement ok
++USE db20_20;
++
++query I
++SELECT n FROM db20_20.pc_ns UNION ALL SELECT n FROM pc_ns ORDER BY n
++----
++1
++1
++
++query I
++SELECT n FROM db20_20.pc_ns UNION ALL SELECT n FROM pc_ns ORDER BY n
++----
++1
++1
++
++statement ok
++DROP DATABASE db20_20_ns;
++
++# Swapped tables keep their ids and metadata.
++statement ok
++CREATE TABLE pc_sa(n INT);
++
++statement ok
++CREATE TABLE pc_sb(n INT);
++
++statement ok
++INSERT INTO pc_sa VALUES (1);
++
++statement ok
++INSERT INTO pc_sb VALUES (2);
++
++query II
++SELECT pc_sa.n, pc_sb.n FROM pc_sa CROSS JOIN pc_sb
++----
++1 2
++
++query II
++SELECT pc_sa.n, pc_sb.n FROM pc_sa CROSS JOIN pc_sb
++----
++1 2
++
++statement ok
++ALTER TABLE pc_sa SWAP WITH pc_sb;
++
++query II
++SELECT pc_sa.n, pc_sb.n FROM pc_sa CROSS JOIN pc_sb
++----
++2 1
++
++query II
++SELECT pc_sa.n, pc_sb.n FROM pc_sa CROSS JOIN pc_sb
++----
++2 1
++
++# The current database is named as binding names it, here as a quoted identifier, also when two
++# databases trade their names.
++statement ok
++DROP DATABASE IF EXISTS "PC_D";
++
++statement ok
++DROP DATABASE IF EXISTS pc_d;
++
++statement ok
++DROP DATABASE IF EXISTS pc_d_saved;
++
++statement ok
++CREATE DATABASE "PC_D";
++
++statement ok
++CREATE DATABASE pc_d;
++
++statement ok
++CREATE TABLE "PC_D".t(n INT);
++
++statement ok
++CREATE TABLE pc_d.t(n INT);
++
++statement ok
++INSERT INTO "PC_D".t VALUES (2);
++
++statement ok
++INSERT INTO pc_d.t VALUES (1);
++
++statement ok
++USE "PC_D";
++
++query I
++SELECT n FROM t
++----
++2
++
++query I
++SELECT n FROM t
++----
++2
++
++statement ok
++USE pc_d;
++
++query I
++SELECT n FROM t
++----
++1
++
++query I
++SELECT n FROM t
++----
++1
++
++statement ok
++USE db20_20;
++
++statement ok
++ALTER DATABASE "PC_D" RENAME TO pc_d_saved;
++
++statement ok
++ALTER DATABASE pc_d RENAME TO "PC_D";
++
++statement ok
++ALTER DATABASE pc_d_saved RENAME TO pc_d;
++
++statement ok
++USE "PC_D";
++
++query I
++SELECT n FROM t
++----
++1
++
++query I
++SELECT n FROM t
++----
++1
++
++statement ok
++USE pc_d;
++
++query I
++SELECT n FROM t
++----
++2
++
++query I
++SELECT n FROM t
++----
++2
++
++statement ok
++USE db20_20;
++
++statement ok
++DROP DATABASE "PC_D";
++
++statement ok
++DROP DATABASE pc_d;
++
++# CTEs named like a table. One the user materializes is read from a temporary table of the query,
++# so its plan is not reused.
++statement ok
++CREATE TABLE pc_c(n INT);
++
++statement ok
++CREATE TABLE pc_base(n INT);
++
++statement ok
++INSERT INTO pc_c VALUES (100);
++
++statement ok
++INSERT INTO pc_base VALUES (7);
++
++query I
++WITH pc_c AS MATERIALIZED (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++
++query I
++WITH pc_c AS MATERIALIZED (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++
++statement ok
++INSERT INTO pc_base VALUES (8);
++
++query I
++WITH pc_c AS MATERIALIZED (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++8
++
++query I
++WITH pc_c AS MATERIALIZED (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++8
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++8
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++8
++
++statement ok
++CREATE TABLE pc_u(a INT, b INT);
++
++statement ok
++INSERT INTO pc_u VALUES (1, 1), (4, 4);
++
++query II
++WITH pc_c AS (SELECT a AS k, a AS m FROM pc_u UNION ALL SELECT a, b FROM pc_u) SELECT k, m FROM pc_c WHERE k < 5 AND m < 5 ORDER BY k, m
++----
++1 1
++1 1
++4 4
++4 4
++
++query II
++WITH pc_c AS (SELECT a AS k, a AS m FROM pc_u UNION ALL SELECT a, b FROM pc_u) SELECT k, m FROM pc_c WHERE k < 5 AND m < 3 ORDER BY k, m
++----
++1 1
++1 1
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c WHERE n < 8 UNION ALL SELECT n FROM pc_c WHERE n < 8 ORDER BY n
++----
++7
++7
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c WHERE n < 8 UNION ALL SELECT n FROM pc_c WHERE n < 9 ORDER BY n
++----
++7
++7
++8
++
+ statement ok
+ SET enable_planner_cache = 0;
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21444** (2026-12-13): feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase (@bohutang)
-- **PR #21443** (2026-12-13): feat(query): support single-node range-partitioned RECLUSTER FINAL (@bohutang)
-- **PR #21439** (2026-12-12): fix(query): skip inactive rows in concat and concat_ws (@KKould)
-- **PR #21438** (2026-12-12): fix(storage): name index v2 objects by segment_block_timestamp (@zhang2014)
-- **PR #21436** (2026-12-13): feat(query): distributed range-partitioned RECLUSTER FINAL (@bohutang)
-- **PR #21434** (2026-12-12): fix(storage): prevent delete hangs, abort dropped-table cleanup, fix backtrace (@SkyFan2002)
+- **PR #21518** (2026-12-18): feat: meta: authenticate the admin API with bearer tokens (@drmingdrmer)
+- **PR #21515** (2026-12-18): fix(http): encode TIMESTAMP_NTZ as microseconds in JSON driver mode (@youngsofun)
+- **PR #21513** (2026-12-17): chore: deps: bump databend-meta to v261129.0.0 (@drmingdrmer)
+- **PR #21512** (2026-12-17): fix(query): estimate selectivity for contains([...], col) from IN lists (@bohutang)
+- **PR #21511** (2026-12-17): fix(query): reject unsafe schema changes on tables with security policies (@TCeason)
+- **PR #21510** (2026-12-18): feat(query): `vector_search_ef` default value use twice the candidates, `vector_refine_factor` support float value (@b41sh)
 
 ---
 
@@ -2024,52 +2697,35 @@ Fixes #21367
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): skip inactive rows in concat and concat_ws
+## X. query): reject unsafe schema changes on tables with security policies
 
 **RULE**:
-When implementing operations in `src/query/functions/src/scalars/string_multi_args.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/meta/app/src/schema/table/ops.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c6634fa`: query): skip inactive rows in concat and concat_ws. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9cbe230e`: query): reject unsafe schema changes on tables with security policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/functions/src/scalars/string_multi_args.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/app/src/schema/table/ops.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                        eval: scalar_evaluator(|args, ctx| {
-                            let active_rows = string_active_rows(len, ctx);
-                            let inactive = |idx: usize| {
-                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
-                            };
-                                        if inactive(idx) {
-                                            builder.commit_row();
-                                            continue;
-                                        }
-                                        if inactive(idx) {
-                                            builder.commit_row();
-                                            continue;
-                                        }
-                        eval: scalar_evaluator(|args, ctx| {
-                            let active_rows = string_active_rows(len, ctx);
-                            let inactive = |idx: usize| {
-                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
-                            };
-                                        if inactive(idx) {
-                                            builder.commit_row(
+    /// Whether a row access policy is attached.
+    pub fn has_row_access_policy(&self) -> bool {
+        self.row_access_policy_columns_ids.is_some()
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                        eval: scalar_evaluator(|args, _| {
-                        eval: scalar_evaluator(|args, _| {
-fn concat_fn(args: &[Value<AnyType>], _: &mut EvalContext) -> Value<AnyType> {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c6634fa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9cbe230e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

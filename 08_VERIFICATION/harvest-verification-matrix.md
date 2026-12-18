@@ -20002,3 +20002,6 @@
 | `CYCLE-20261218-1WOM` | `2026-12-18T08:51:58.774Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14766` | Yes (`b7c25bce...`) |
 | `CYCLE-20261218-OUM1` | `2026-12-18T09:09:49.177Z` | `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14767, Rule 14768` | Yes (`b9224900...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T09:10:33.024Z` | `hf-atomicchat-qwen4-35b-a3b-uncensored-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-72CA00B5` [Domain F] | Yes (`a0a09520...`) |
+| `CYCLE-20261218-6M0O` | `2026-12-18T09:23:37.848Z` | `PaddlePaddle/PaddleOCR-VL-1.8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md` | Yes (`2389f657...`) |
+| `CYCLE-20261218-6SE1` | `2026-12-18T09:23:46.105Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14769` | Yes (`ed5de384...`) |
+| `CYCLE-20261218-6W1Y` | `2026-12-18T09:23:50.854Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14770` | Yes (`2c7c4730...`) |

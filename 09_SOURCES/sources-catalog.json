@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "183dd184",
+    "sourceVersion": "ab9d7f2c",
     "license": "Apache-2.0",
-    "contentHash": "215cc7229182fdc0adaaf578766908bcb4e685e4f6029a0e56a0f93147104591",
-    "lastHarvestedAt": "2026-12-17T05:55:22.450Z",
+    "contentHash": "ed5de38487082dd05de01e4bb4464e3d1d4180fcff19deabb7f822ee9f231edb",
+    "lastHarvestedAt": "2026-12-18T09:23:46.110Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "b6035f0e",
+    "sourceVersion": "c6fa0dd1",
     "license": "Apache-2.0",
-    "contentHash": "b3e47cde1a2f074d8f93c1ae7701ee9c3b4f33cefe9692b34919f31d7bf846b5",
-    "lastHarvestedAt": "2026-12-17T03:29:04.014Z",
+    "contentHash": "2c7c47300d666d90b230e8049026396db6ea12c597b9d24f39e64e2cb74a1d14",
+    "lastHarvestedAt": "2026-12-18T09:23:50.859Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -14175,8 +14175,8 @@
     "sourceUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
     "sourceVersion": "hf-paddlepaddle-paddleocr-vl-1.8",
     "license": "Open-Source",
-    "contentHash": "344497cf711146070fe5956bfe63227e6a140834e2072d97f2d699ac0974f071",
-    "lastHarvestedAt": "2026-12-09T11:19:20.340Z",
+    "contentHash": "2389f6575312ee16823e8f0bbca778efbad5412dc775938b18019fe43737f74a",
+    "lastHarvestedAt": "2026-12-18T09:23:37.853Z",
     "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8"
   },
   "outsourc-e-hermes-workspace": {

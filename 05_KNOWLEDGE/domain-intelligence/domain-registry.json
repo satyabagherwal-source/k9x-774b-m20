@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T09:10:41.109Z",
+  "last_updated": "2026-12-18T09:23:58.173Z",
   "total_records": 4365,
   "domains": {
     "A": {
@@ -13354,8 +13354,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "daca69b27caab2610a90b3e3806cb1c05f42838186b9e346761bc8d0ca6b7198",
-      "created_at": "2026-12-13T12:52:34.575Z"
+      "content_hash": "4d2fc0dc958f7b36c2dbce035e8781805c6fbfa188a50b011e5f009d233b9c07",
+      "created_at": "2026-12-18T09:23:51.479Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -19877,8 +19877,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "254ea047142e7876e3aacdf73dd502b15d3f03f613f80b528e8c8f57223275e7",
-      "created_at": "2026-12-17T05:55:23.133Z"
+      "content_hash": "b21bb9172a18bd9e0700da033a2787ed2526a4e47240b0c3d91baafbac179b1b",
+      "created_at": "2026-12-18T09:23:46.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -19946,8 +19946,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "98b39c18b3828c0110ed6e7ecfe7640e8c1aac86a962ad0922259df445008e79",
-      "created_at": "2026-12-17T05:55:29.574Z"
+      "content_hash": "e81d45b58524b822d3255ef5da6626e541f0b26cf5693cca32e5581a6fd43349",
+      "created_at": "2026-12-18T09:23:56.284Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -23145,8 +23145,8 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-learnings-technical-construction-intelligence-databendlabs.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "2464b05558f370363d37af778b2630846d0b7625f0af8e471c4e58fc120456a2",
-      "created_at": "2026-12-13T12:52:40.341Z"
+      "content_hash": "3601affc9cc9fb9054a585c9b6e80e698a1735692882be511ea14167713a7389",
+      "created_at": "2026-12-18T09:23:58.173Z"
     },
     "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants",
@@ -58844,8 +58844,8 @@
       "title": "Research & Knowledge Intelligence: PaddlePaddle/PaddleOCR-VL-1.8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-paddlepaddle-paddleocr-vl-1-8-research-knowledge-intelligence-paddlepaddle-pa.md",
       "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
-      "content_hash": "e310a609bf1f050f3bfb6419da2ab4e6ed1b87e648ecdf081b4db14984eef7b1",
-      "created_at": "2026-12-09T11:19:20.751Z"
+      "content_hash": "fdf101e3d98cf967e6ba8f54e2bf9b472c4857ae5b93f083986a28ec3e3d237b",
+      "created_at": "2026-12-18T09:23:38.201Z"
     },
     "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants",
@@ -58955,8 +58955,8 @@
       "title": "Research & Knowledge Intelligence: hf-paddlepaddle-paddleocr-vl-1.8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-paddlepaddle-paddleocr-vl-1-8-learnings-research-knowledge-intelligence-hf-pa.md",
       "repository": "hf-paddlepaddle-paddleocr-vl-1.8-learnings",
-      "content_hash": "f3e31e670c8e60ee0dec6610decaba21f365a0038af6be75b53aeb550c9ff084",
-      "created_at": "2026-12-09T11:19:35.059Z"
+      "content_hash": "f3a12be70e3562de0384a3285187eb6d9f293e4bb8c60aa179449f0c11ddebf7",
+      "created_at": "2026-12-18T09:23:55.126Z"
     },
     "DOM-D-6C9D3464": {
       "record_id": "DOM-D-6C9D3464",

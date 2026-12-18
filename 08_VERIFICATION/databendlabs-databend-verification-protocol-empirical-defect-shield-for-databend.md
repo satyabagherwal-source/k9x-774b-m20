@@ -4,22 +4,22 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "b6035f0e",
+  "source_version": "c6fa0dd1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T03:29:04.363Z",
+  "timestamp": "2026-12-18T09:23:51.202Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `b6035f0e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T03:29:04.363Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `c6fa0dd1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T09:23:51.202Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `databendlabs/databend` (Commit: `b6035f0e`)
+- **Target Repository**: `databendlabs/databend` (Commit: `c6fa0dd1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T03:29:02.374Z  
+> **Harvest Timestamp**: 2026-12-18T09:23:49.275Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9532 stars
+- **Stars / Engagement**: 9533 stars
 
 ---
 
@@ -1089,11 +1089,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21505** (2026-12-17): **fix(query): avoid local fallback for materialized constant UNION ALL queries**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  A repeated CTE built from constant `UNION ALL` branches can force the entire query onto the coordinator. Each branch reads a single `system.one` partition. Workers with no partition produce no rows through the projections and unions.  Reuse the constant-key hash exchange before materialization. Limit the change to nonrecursive unions of literals and column references over dummy scans with no source tables. This preserves duplicates and leaves the existing fallback in place for single dummy scans and branches that can produce rows on empty input.  Both builds ran the same synthetic queries on three nodes with local filesystem storage and automatic materialization enabled.  | Synthetic query | `main` at `ea35b525fe` | PR at `57664e6ebe` | | --- | --- | --- | | Cluster regression | Only the new node-count assertion failed | All 23 cases in `exchange.test` passed | | Two joins sharing one CTE | 1 node processed rows | 3 nodes processed rows, identical counts and sums |  Node counts for the joins come from `system.query_execution`. All 642 cases in `exchange.test`, `window.test` and `query/cte` passed locally, as did the optimizer distribution test, targeted Cargo check, Clippy and `make lint-fast`.  ## Tests  - [ ] Unit Test - [x] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [x] Bug fix - [ ] Feature or behavior change - [ ] Performa
+- **Issue #21518** (2026-12-18): **feat: meta: authenticate the admin API with bearer tokens**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  The meta-service admin HTTP API can now require a bearer token on every path except `/v1/health`, through an optional `[admin_auth]` table in the config file. Without the table, nothing changes. databend-meta v261129.0.0 provides the policy, the token check and the counters ([rollout guide](https://github.com/databendlabs/databend-meta/blob/v261129.0.0/docs/admin-auth-rollout.md)); this PR connects them to the config file and the admin HTTP server.  ```toml [admin_auth] strict = false  [[admin_auth.tokens]] name = "ops"                        # what logs and metrics show token = "<openssl rand -hex 32>"    # at least 32 visible ASCII characters ```  | `[admin_auth]` | Request without an accepted token | |---|---| | absent | served, as today | | `strict = false` | served, counted in `metasrv_admin_unauthenticated_passed_total`, and logged at WARN | | `strict = true` | `401` with `WWW-Authenticate: Bearer realm="databend-meta-admin"`, counted in `metasrv_admin_unauthenticated_refused_total` |  - **cli-config**: maps `[admin_auth]` to `AdminConfig::auth` in both directions. The table has no command line flag, so a token never shows up in a process listing. The startup log, `--cmd show-config` and `/v1/config` render each token as `***`. - **Startup**: the new `MetaConfig::validate()` checks the admin policy with the service config. A node refuses to start with an empty t
 
-- **Issue #21490** (2026-12-16): **fix(http): keep the session result timeout after a query stops**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  #21483 added two things: `http_handler_result_timeout_secs = 0` for queries whose client does not wait for the result, and a post-stop cap for session timeouts above the server default. This PR keeps the first and removes the cap.  Why: clients raise the timeout mostly to page through large, wide results slowly. Such a query finishes fast and its pages are fetched one by one with long processing gaps. Drivers with heartbeats cope with the cap, but many old drivers without heartbeats are still in use. Under the cap their result can expire after the server default once the query stops, before they read the first data page.  | Session timeout above the server default (e.g. `43200`, server `240`) | #21483 (`main`) | This PR | |---|---|---| | Query stopped, page 0 not read yet | kept `240s` from the stop | kept `43200s` from the last access, as before #21483 | | Drained, `/final` not called | kept `240s` | kept `43200s` | | `Canceled` / `TimedOut` tombstone | `240s` | `43200s` | | `result_timeout_secs` in responses | `240` until a page with `next_page >= 1` | `43200` |  Kept from #21483:  - `http_handler_result_timeout_secs = 0`: a running query is not killed for missing polls; after it stops, the result is kept for the non-zero global or server timeout, which responses report instead of 0.  Fixed for timeout 0: with result spilling off (the default), the result sender wai
+- **Issue #21515** (2026-12-18): **fix(http): encode TIMESTAMP_NTZ as microseconds in JSON driver mode**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  `TIMESTAMP_NTZ` bypassed `http_json_result_mode` for both top-level and nested values. Use the same mode selection as `TIMESTAMP`, keeping the civil timezone for NTZ display output.  For a value one microsecond before the epoch, driver mode now returns `"-1"` instead of `"1969-12-31 23:59:59.999999"`. Display mode still returns the formatted string.  Clients using driver mode should parse NTZ values as signed microsecond strings.  Extended `test_driver_mode_data_block` for both modes. `git diff --check` passed. The test compiled, but macOS dyld failed to load `/usr/lib/libobjc.A.dylib` before it ran.  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [ ] Passed (no open P0 or P1 issues) - Models: Pending review before merge.  ## AI assistance  - AI usage: A coding agent implemented the encoder change, ex
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1110,1586 +1110,1571 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9eb79ce4` (2026-12-15)
-**Commit Message**: fix(query): keep temporary table AUTOINCREMENT counters in the session (#21465)
+### Incident Patch 1: `9cbe230e` (2026-12-17)
+**Commit Message**: fix(query): reject unsafe schema changes on tables with security policies (#21511)
 
-* fix(query): keep temporary table AUTOINCREMENT counters in the session
+* fix(query): reject unsafe schema changes on tables with security policies
 
-Temporary table ids are allocated per session from the same range, but the
-AUTOINCREMENT counter of a temporary table was stored in the meta-service
-under tenant/table_id/column_id, so temporary tables of different sessions
-with the same id shared one counter. The counter also never got the start
-value and was never removed.
+ALTER TABLE changes the data of a table by running SQL as the caller: a
+SELECT over the table whose result replaces it, or an UPDATE that fills a
+new column with a non-deterministic default. That SQL applies the
+caller's masking and row access policies, so the rewrite stores masked
+values and drops filtered rows, and the UPDATE skips the rows the caller
+cannot see. Reject the rewrite when the table has either kind of policy,
+and the UPDATE when it has a row access policy.
 
-Keep the counters in the session's temporary table manager, next to the
-table metadata, and remove them with the table. Only the node that owns
-the session has the table, so a write into a temporary table with an
-AUTOINCREMENT column runs on that node; the query feeding the write still
-runs on the cluster.
+A stored computed column keeps a copy of its inputs that no masking
+policy covers. Reject a stored computed column that depends on a masked
+column, directly or through other computed columns, whichever of the two
+is created first. Reject computed columns as arguments of a masking or
+row access policy.
 
-* chore(query): trim comments of temporary table AUTOINCREMENT counters
+* fix(query): reject virtual computed columns that depend on masked columns
 
-* test(query): cover distributed writes into temporary tables with AUTOINCREMENT
+* fix(query): reject nested computed columns when binding ALTER TABLE
 
-Use multi-part sources for INSERT SELECT, REPLACE INTO and COPY INTO so a
-cluster runs the source on every node, and reuse
-is_temp_table_by_table_info in requires_local_write.
+* test(query): verify default backfill preserves masked column values
 
-* test(query): check that an overflowing AUTOINCREMENT request leaves the te
-
-**File**: `src/query/service/src/catalogs/default/session_catalog.rs` (modified, +14/-0)
+**File**: `src/meta/app/src/schema/table/ops.rs` (modified, +5/-0)
 ```diff
-@@ -914,6 +914,20 @@ impl Catalog for SessionCatalog {
-         &self,
-         req: GetAutoIncrementNextValueReq,
-     ) -> Result<GetAutoIncrementNextValueReply> {
-+        if is_temp_table_id(req.key.table_id) {
-+            let (start, end) = self.temp_tbl_mgr.lock().next_auto_increment(
-+                req.key.table_id,
-+                req.key.column_id,
-+                req.expr.start,
-+                req.expr.step,
-+                req.count,
-+            )?;
-+            return Ok(GetAutoIncrementNextValueReply {
-+                start,
-+                step: req.expr.step,
-+                end,
-+            });
-+        }
-         self.inner.get_autoincrement_next_value(req).await
+@@ -91,6 +91,11 @@ impl TableMeta {
+             || self.row_access_policy_columns_ids.is_some()
      }
  
++    /// Whether a row access policy is attached.
++    pub fn has_row_access_policy(&self) -> bool {
++        self.row_access_policy_columns_ids.is_some()
++    }
++
+     /// Check if a column reference a security policy.
+     pub fn is_column_reference_policy(&self, column_id: &ColumnId) -> bool {
+         self.column_mask_policy_columns_ids.contains_key(column_id)
 ```
 
-**File**: `src/query/service/src/interpreters/common/mod.rs` (modified, +1/-0)
+**File**: `src/query/service/src/interpreters/common/mod.rs` (modified, +2/-0)
 ```diff
-@@ -56,6 +56,7 @@ pub use result_cache::result_cache_key;
+@@ -54,7 +54,9 @@ pub use notification::get_notification_client_config;
+ pub use query_log::InterpreterQueryLog;
+ pub use result_cache::result_cache_key;
  pub use stream::build_update_stream_reqs;
++pub(crate) use table::check_computed_mask_dependencies;
  pub(crate) use table::check_expected_table_id;
++pub(crate) use table::check_policy_column;
  pub use table::check_referenced_computed_columns;
-+pub(crate) use table::requires_local_write;
+ pub(crate) use table::requires_local_write;
  pub use table::stored_computed_column_references;
- pub use worker::get_worker_client_config;
- 
 ```
 
-**File**: `src/query/service/src/interpreters/common/table.rs` (modified, +13/-0)
+**File**: `src/query/service/src/interpreters/common/table.rs` (modified, +38/-0)
 ```diff
-@@ -14,10 +14,12 @@
- 
- use std::sync::Arc;
- 
-+use databend_common_catalog::table::is_temp_table_by_table_info;
+@@ -18,9 +18,13 @@ use databend_common_catalog::table::is_temp_table_by_table_info;
  use databend_common_exception::ErrorCode;
  use databend_common_exception::Result;
  use databend_common_expression::ComputedExpr;
++use databend_common_expression::DataSchema;
  use databend_common_expression::DataSchemaRef;
-+use databend_common_meta_app::schema::TableInfo;
++use databend_common_expression::TableField;
++use databend_common_expression::TableSchema;
+ use databend_common_meta_app::schema::TableInfo;
  use databend_common_sql::parse_computed_expr;
++use databend_common_sql::parse_computed_field_index_expr;
  
  use crate::sessions::TableContext;
-@@ -35,6 +37,17 @@ pub(crate) fn check_expected_table_id(actual_id: u64, expected_id: Option<u64>)
+ 
+@@ -83,6 +87,40 @@ pub fn check_referenced_computed_columns(
      Ok(())
  }
  
-+/// AUTOINCREMENT counters of a temporary table exist only on the node that owns the session.
-+pub(crate) fn requires_local_write(table_info: &TableInfo) -> bool {
-+    is_temp_table_by_table_info(table_info)
-+        && table_info
-+            .meta
-+            .schema
-+            .fields()
-+            .iter()
-+            .any(|field| field.auto_increment_expr().is_some())
++pub(crate) fn check_policy_column(field: &TableField) -> Result<()> {
++    if field.computed_expr().is_some() {
++        return Err(ErrorCode::AlterTableError(format!(
++            "Cannot bind a security policy to computed column '{}'",
++            field.name()
++        )));
++    }
++    Ok(())
 +}
 +
- pub fn check_referenced_computed_columns(
++pub(crate) fn check_computed_mask_dependencies(
++    ctx: Arc<dyn TableContext>,
++    schema: &TableSchema,
++    field: &TableField,
++    is_masked: impl Fn(&TableField) -> bool,
++) -> Result<()> {
++    let Some(ComputedExpr::Stored(sql) | ComputedExpr::Virtual(sql)) = field.computed_expr() else {
++        return Ok(());
++    };
++    let data_schema = Arc::new(DataSchema::from(schema));
++    let expr = parse_computed_field_index_expr(ctx, data_schema, sql)?;
++    for &index in expr.column_refs().keys() {
++        let input = schema.field(index);
++        if is_masked(input) {
++            return Err(ErrorCode::AlterTableError(format!(
++                "Computed column '{}' cannot depend on masked column '{}'",
++                field.name(),
++                input.name()
++            )));
++        }
++    }
++    Ok(())
++}
++
+ pub fn stored_computed_column_references(
      ctx: Arc<dyn TableContext>,
      schema: DataSchemaRef,
 ```
 
-**File**: `src/query/service/src/interpreters/interpreter_copy_into_table.rs` (modified, +4/-2)
+**File**: `src/query/service/src/interpreters/interpreter_table_add_column.rs` (modified, +20/-0)
 ```diff
-@@ -71,6 +71,7 @@ use crate::interpreters::HookOperator;
+@@ -49,6 +49,7 @@ use log::info;
  use crate::interpreters::Interpreter;
- use crate::interpreters::SelectInterpreter;
- use crate::interpreters::common::build_update_stream_reqs;
-+use crate::interpreters::common::requires_local_write;
+ use crate::interpreters::MutationInterpreter;
+ use crate::interpreters::common::QueryFinishHooks;
++use crate::interpreters::common::check_computed_mask_dependencies;
  use crate::interpreters::interpreter_table_create::is_valid_column;
- use crate::physical_plans::CopyIntoTable;
- use crate::physical_plans::CopyIntoTableSource;
-@@ -246,13 +247,14 @@ impl CopyIntoTableInterpreter {
-     )> {
-         let mut new_schema = None;
-         let mut update_stream_meta_reqs = vec![];
-+        let enable_distributed = plan.enable_distributed && !requires_local_write(&table_info);
-         // Partition planning of the source reads it to keep each file in one part for
-         // SORTED_BY_CLUSTER_KEY.
-         self.ctx
-             .copy_state()
-             .set_file_sort_keys(plan.stage_table_info.file_sort_keys.clone());
-         let (source, project_columns) = if let Some(ref query) = plan.query {
--            let query = if plan.enable_distributed {
-+            let query = if enable_distributed {
-                 query.remove_exchange_for_select()
-             } else {
-                 *query.clone()
-@@ -328,7 +330,7 @@ impl CopyIntoTableInterpreter {
-             meta: PhysicalPlanMeta::new("CopyIntoTable"),
-         });
+ use crate::interpreters::interpreter_table_modify_column::build_select_insert_plan;
+ use crate::pipelines::PipelineBuildResult;
+@@ -129,6 +130,16 @@ impl Interpreter for AddTableColumnInterpreter {
+                     .check_enterprise_enabled(self.ctx.get_license_key(), ComputedColumn)?;
+             }
  
--        if plan.enable_distributed {
-+        if enable_distributed {
-             root = PhysicalPlan::new(Exchange {
-                 input: root,
-                 kind: FragmentKind::Merge,
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_insert.rs` (modified, +4/-1)
-```diff
-@@ -68,6 +68,7 @@ use crate::interpreters::HookOperator;
- use crate::interpreters::Interpreter;
- use crate::interpreters::InterpreterPtr;
- use crate::interpreters::common::build_update_stream_reqs;
-+use crate::interpreters::common::requires_local_write;
- use crate::physical_plans::AggregateFinal;
- use crate::physical_plans::ConstantTableScan;
- use crate::physical_plans::DistributedInsertSelect;
-@@ -178,6 +179,7 @@ pub fn build_insert_select_physical_plan(
-     let input_prepared = input_prepared || needs_pk_route;
- 
-     if table.support_distributed_insert()
-+        && !requires_local_write(&table_info)
-         && let Some(exchange) = Exchange::from_physical_plan(&select_plan)
-         && exchange.kind == FragmentKind::Merge
-     {
-@@ -595,7 +597,8 @@ impl Interpreter for InsertInterpreter {
-                     let select_schema = plan.schema();
-                     let insert_schema = self.plan.dest_schema();
-                     let cast_needed = self.check_schema_cast(plan)?;
--                    let distributed = self.ctx.get_cluster().get_nodes().len() > 1;
-+                    let distributed = self.ctx.get_cluster().get_nodes().len() > 1
-+                        && !requires_local_write(table1.get_table_info());
-                     let (select_plan, input_prepared) = if distributed {
-                         if table1.support_distributed_insert()
-                             && let Some(exchange) = Exchange::from_physical_plan(&select_plan)
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_replace.rs` (modified, +2/-0)
-```diff
-@@ -48,6 +48,7 @@ use crate::interpreters::Interpreter;
- use crate::interpreters::InterpreterPtr;
- use crate::interpreters::SelectInterpreter;
- use crate::interpreters::common::build_update_stream_reqs;
-+use crate::interpreters::common::requires_local_write;
- #[cfg(feature = "storage-stage")]
- use crate::interpreters::interpreter_copy_into_table::CopyIntoTableInterpreter;
- use crate::physical_plans::CommitSink;
-@@ -190,6 +191,7 @@ impl ReplaceInterpreter {
-         let is_value_source = matches!(self.plan.source, InsertInputSource::Values(_));
-         let is_distributed = is_multi_node
-             && !is_value_source
-+            && !requires_local_write(table_info)
-             && self.ctx.get_settings().get_enable_distributed_replace()?;
-         let table_is_empty = base_snapshot.segments().is_empty();
-         let table_level_range_index = base_snapshot.summary().col_stats;
-```
-
-**File**: `src/query/storages/common/session/src/temp_table.rs` (modified, +81/-1)
-```diff
-@@ -67,6 +67,10 @@ pub struct TempTblMgr {
- 
-     // Atomic CTAS tables that have not been published yet.
-     staged_tables: HashMap<u64, TempTable>,
++            let masks = &table_info.meta.column_mask_policy_columns_ids;
++            if !masks.is_empty() {
++                check_computed_mask_dependencies(
++                    self.ctx.clone(),
++                    &table_info.meta.schema,
++                    &field,
++                    |input| masks.contains_key(&input.column_id),
++                )?;
++            }
 +
-+    // AUTOINCREMENT counters by table id and column id, as offsets from the start value.
-+    // Kept out of `TempTable`, which a transaction copies and writes back.
-+    auto_increments: HashMap<u64, HashMap<u32, u64>>,
- }
+             let num_rows = table_info.meta.statistics.number_of_rows;
+             if self.plan.is_nextval && num_rows > 0 {
+                 return Err(ErrorCode::AlterTableError(format!(
+@@ -190,6 +201,15 @@ impl Interpreter for AddTableColumnInterpreter {
+             }
  
- impl Default for TempTblMgr {
-@@ -76,6 +80,7 @@ impl Default for TempTblMgr {
-             id_to_table: HashMap::new(),
-             staged_tables: HashMap::new(),
-             next_id: TEMP_TBL_ID_BEGIN,
-+            auto_increments: HashMap::new(),
-         }
-     }
- }
-@@ -208,6 +213,7 @@ impl TempTblMgr {
-                     let old_id = self.name_to_id.insert(desc.clone(), table_id);
-                     if let Some(old_id) = old_id {
-                         self.id_to_table.remove(&old_id);
-+                        self.auto_increments.remove(&old_id);
-                     }
-                     self.id_to_table.insert(table_id, table);
-                 }
-@@ -256,6 +262,7 @@ impl TempTblMgr {
-         table.table_name = req.name_ident.table_name.clone();
-         if let Some(old_id) = self.name_to_id.insert(desc, req.table_id) {
-             self.id_to_table.remove(&old_id);
-+            self.auto_increments.remove(&old_id);
-         }
-         self.id_to_table.insert(req.table_id, table);
+             let need_update = num_rows > 0 && !self.plan.is_deterministic;
++            // The UPDATE below that fills the column is planned as the caller, so a row
++            // access policy would leave the rows the caller cannot see without a value.
++            // A default reads no column, so a masking policy does not change it.
++            if need_update && table_info.meta.has_row_access_policy() {
++                return Err(ErrorCode::AlterTableError(format!(
++                    "Cannot add column with non-deterministic default to table '{}' with a row access policy attached",
++                    table_info.desc
++                )));
++            }
+             if need_update && tbl.change_tracking_enabled() {
+                 // Rebuild table while change tracking is active may break the consistency
+                 // of tracked changes, leading to incorrect change records.
+```
+
+**File**: `src/query/service/src/interpreters/interpreter_table_modify_column.rs` (modified, +18/-0)
+```diff
+@@ -88,6 +88,8 @@ use crate::clusters::ClusterHelper;
+ use crate::interpreters::Interpreter;
+ use crate::interpreters::build_insert_select_physical_plan;
+ use crate::interpreters::common::MVSourceChange;
++use crate::interpreters::common::check_computed_mask_dependencies;
++use crate::interpreters::common::check_policy_column;
+ use crate::interpreters::common::check_policy_target_without_materialized_view;
+ use crate::interpreters::common::check_referenced_computed_columns;
+ use crate::interpreters::common::cluster_key_referenced_columns;
+@@ -208,6 +210,7 @@ impl ModifyTableColumnInterpreter {
+                 ErrorCode::UnknownColumn(format!("Cannot find column {}", column))
+             })?;
  
-@@ -265,7 +272,54 @@ impl TempTblMgr {
-     /// Discard a CTAS table that has not been published. This is idempotent and cannot remove a
-     /// visible temporary table.
-     fn abort_staged_table(&mut self, table_id: u64) -> Option<TempTable> {
--        self.staged_tables.remove(&table_id)
-+        let table = self.staged_tables.remove(&table_id);
-+        if table.is_some() {
-+            self.auto_increments.remove(&table_id);
++            check_policy_column(data_field)?;
+             let referenced_by_other_policy = (data_field.column_id != target_column_id
+                 && table_info
+                     .meta
+@@ -236,6 +239,12 @@ impl ModifyTableColumnInterpreter {
+             columns_ids.push(data_field.column_id);
+         }
+ 
++        for field in schema.fields() {
++            check_computed_mask_dependencies(self.ctx.clone(), &schema, field, |input| {
++                input.column_id == target_column_id
++            })?;
 +        }
-+        table
++
+         // SET may update WHERE authorization for the same binding, but must not
+         // silently replace an existing policy or change its argument columns.
+         // Switching policies still requires an explicit UNSET first.
+@@ -1338,6 +1347,15 @@ pub(crate) async fn build_select_insert_plan(
+     prev_snapshot_id: Option<SnapshotId>,
+     table_meta_timestamps: TableMetaTimestamps,
+ ) -> Result<PipelineBuildResult> {
++    // The SELECT below applies the caller's policies. Overwriting the table
++    // with its result would persist masked values or discard filtered rows.
++    if table_info.meta.has_security_policy() {
++        return Err(ErrorCode::AlterTableError(format!(
++            "Cannot rewrite table '{}' with a masking policy or row access policy attached",
++            table_info.desc
++        )));
 +    }
 +
-+    /// Allocates `count` AUTOINCREMENT values and returns the range `[start, end)`.
-+    pub fn next_auto_increment(
-+        &mut self,
-+        table_id: u64,
-+        column_id: u32,
-+        start: u64,
-+        step: i64,
-+        count: u64,
-+    ) -> Result<(u64, u64)> {
-+        if self.table_by_id(table_id).is_none() {
-+            return Err(ErrorCode::UnknownTable(format!(
-+                "Temporary table {table_id} is not found in this session, its AUTOINCREMENT values can only be generated on the node that owns the session"
-+            )));
-+        }
-+
-+        let out_of_range = |context: String| {
-+            ErrorCode::AutoIncrementError(format!(
-+                "OutOfAutoIncrementRange: temporary table {table_id} column {column_id}: {context}"
-+            ))
-+        };
-+        let delta = u64::try_from(step)
-+            .ok()
-+            .and_then(|step| count.checked_mul(step))
-+            .ok_or_else(|| out_of_range(format!("step {step} * count {count} overflows")))?;
-+
-+        let counter = self
-+            .auto_increments
-+            .entry(table_id)
-+            .or_default()
-+            .entry(column_id)
-+            .or_default();
-+        let next = counter
-+            .checked_add(delta)
-+            .ok_or_else(|| out_of_range(format!("{counter} + {delta} overflows")))?;
-+        let (Some(range_start), Some(range_end)) =
-+            (start.checked_add(*counter), start.checked_add(next))
-+        else {
-+            return Err(out_of_range(format!("start {start} + {next} overflows")));
-+        };
-+        *counter = next;
-+        Ok((range_start, range_end))
-     }
- 
-     pub fn rename_table(&mut self, req: &RenameTableReq) -> Result<Option<RenameTableReply>> {
-@@ -520,6 +574,7 @@ pub async fn drop_table_by_id(
-                     Entry::Occupied(e) => {
-                         let dir = parse_storage_prefix(&e.get().meta.options, *tb_id)?;
-                         let table = e.remove();
-+                        guard.auto_increments.remove(tb_id);
-                         let table_meta = table.meta.clone();
-                         let desc = TempTblMgr::temp_table_desc(&table.db_name, &table.table_name);
-                         guard.name_to_id.remove(&desc).ok_or_else(|| {
-@@ -544,6 +599,7 @@ pub async fn drop_table_by_id(
-             match entry {
-                 Entry::Occupied(e) => {
-                     let table = e.remove();
-+                    guard.auto_increments.remove(tb_id);
-                     let desc = TempTblMgr::temp_table_desc(&table.db_name, &table.table_name);
-                     guard.name_to_id.remove(&desc).ok_or_else(|| {
-                         ErrorCode::Internal(format!(
-@@ -605,6 +661,7 @@ pub async fn drop_all_temp_tables(
-         guard.id_to_table.clear();
-         guard.staged_tables.clear();
-         guard.name_to_id.clear();
-+        guard.auto_increments.clear();
-         (fuse_table_data, mem_tbl_ids)
-     };
- 
-@@ -712,6 +769,29 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn test_auto_increment_requires_table_in_manager() -> Result<()> {
-+        let mut mgr = TempTblMgr
+     let (mut insert_plan, new_table) = build_modify_column_physical_plan(
+         ctx.clone(),
+         &sql,
 ```
 
-**File**: `tests/sqllogictests/suites/http_handler/temp_table/create_temp_tables.test` (modified, +192/-0)
+**File**: `src/query/service/src/interpreters/interpreter_table_row_access_add.rs` (modified, +2/-0)
 ```diff
-@@ -573,3 +573,195 @@ create temp table t(a int) cluster by (a+rand())
+@@ -30,6 +30,7 @@ use databend_common_users::UserApiProvider;
+ use databend_enterprise_row_access_policy_feature::get_row_access_policy_handler;
  
- statement error 1081.*is not deterministic
- create temp table t(a string) cluster by (a+uuid())
+ use crate::interpreters::Interpreter;
++use crate::interpreters::common::check_policy_column;
+ use crate::interpreters::common::check_policy_target_without_materialized_view;
+ use crate::pipelines::PipelineBuildResult;
+ use crate::sessions::QueryContext;
+@@ -124,6 +125,7 @@ impl Interpreter for AddTableRowAccessPolicyInterpreter {
+ 
+             for (column, policy_data_type) in columns.iter().zip(policy_data_types.into_iter()) {
+                 if let Some((_, data_field)) = schema.column_with_name(column) {
++                    check_policy_column(data_field)?;
+                     if table
+                         .get_table_info()
+                         .meta
+```
+
+**File**: `src/query/sql/src/planner/expression/expression_parser.rs` (modified, +4/-0)
+```diff
+@@ -393,6 +393,10 @@ pub fn parse_computed_expr_to_string(
+     let mut bind_context = BindContext::new();
+     let mut metadata = Metadata::default();
+     for field in table_schema.fields().iter() {
++        // ALTER TABLE supplies the full schema. Only expose base columns, as in CREATE TABLE.
++        if field.computed_expr().is_some() {
++            continue;
++        }
+         let column_index = metadata.add_base_table_column(
+             field.name().clone(),
+             field.data_type().clone(),
+```
+
+**File**: `tests/sqllogictests/suites/ee/05_ee_ddl/05_0003_ddl_create_add_computed_column.test` (modified, +13/-0)
+```diff
+@@ -24,6 +24,19 @@ USE test_ddl_computed_column
+ statement ok
+ create table t1(a string null default 'a', b string null as (concat(a, '-', c)) stored, c string null default 'c', d string null as (reverse(a)) virtual)
+ 
++# Reject nested expressions at bind time, even on an empty table with no backfill.
++statement error 1065
++alter table t1 add column g string null as (d) stored
 +
-+# The AUTOINCREMENT counter of a temporary table is scoped by its session and starts
-+# from the start value, like a normal table.
-+statement ok
-+CREATE TEMP TABLE t_auto(id INT AUTOINCREMENT (5, 1) ORDER, v INT)
++statement error 1065
++alter table t1 add column g string null as (upper(b)) virtual
 +
-+statement ok
-+INSERT INTO t_auto(v) VALUES (10), (20), (30)
++statement error 1065
++alter table t1 add column g string null as (b) stored
 +
-+statement ok
-+INSERT INTO t_auto(v) VALUES (40)
++statement error 1065
++alter table t1 add column g string null as (d) virtual
 +
-+statement ok
-+INSERT INTO t_auto(v) SELECT number + 50 FROM numbers(2)
-+
-+query II
-+SELECT id, v FROM t_auto ORDER BY v
-+----
-+5 10
-+6 20
-+7 30
-+8 40
-+9 50
-+10 51
-+
-+# A recreated table gets a new id and a new counter.
-+statement ok
-+DROP TABLE t_auto
-+
-+statement ok
-+CREATE TEMP TABLE t_auto(id INT AUTOINCREMENT (5, 1) ORDER, v INT)
-+
-+statement ok
-+INSERT INTO t_auto(v) VALUES (10)
-+
-+query II
-+SELECT id, v FROM t_auto
-+----
-+5 10
-+
-+statement ok
-+CREATE TEMP TABLE t_auto_mem(id INT AUTOINCREMENT (100, 1) ORDER, v INT) ENGINE = MEMORY
-+
-+statement ok
-+INSERT INTO t_auto_mem(v) VALUES (1), (2)
-+
-+query II
-+SELECT id, v FROM t_auto_mem ORDER BY v
-+----
-+100 1
-+101 2
-+
-+# A column added later starts its own counter from its start value.
-+statement ok
-+CREATE TEMP TABLE t_auto_add(v INT)
-+
-+statement ok
-+ALTER TABLE t_auto_add ADD COLUMN id INT AUTOINCREMENT (3, 1) ORDER
-+
-+statement ok
-+INSERT INTO t_auto_add(v) VALUES (1), (2)
-+
-+query II
-+SELECT id, v FROM t_auto_add ORDER BY v
-+----
-+3 1
-+4 2
-+
-+statement ok
-+DROP TABLE t_auto_add
-+
-+# Sources with many parts, so a cluster runs the SELECT on every node. The values must
-+# still come from one counter.
-+statement ok
-+SET max_block_size = 10
-+
-+statement ok
-+CREATE TEMP TABLE t_auto_insert(id INT AUTOINCREMENT (7, 1) ORDER, v INT)
-+
-+statement ok
-+INSERT INTO t_auto_insert(v) SELECT number FROM numbers(200)
-+
-+query III
-+SELECT count(*), count(DISTINCT id), min(id) FROM t_auto_insert
-+----
-+200 200 7
-+
-+statement ok
-+SET enable_distributed_replace_into = 1
-+
-+statement ok
-+CREATE TEMP TABLE t_auto_replace(id INT AUTOINCREMENT (7, 1) ORDER, v INT)
-+
-+statement ok
-+REPLACE INTO t_auto_replace(v) ON (v) SELECT number FROM numbers(200)
-+
-+query III
-+SELECT count(*), count(DISTINCT id), min(id) FROM t_auto_replace
-+----
-+200 200 7
-+
-+statement ok
-+UNSET enable_distributed_replace_into
-+
-+statement ok
-+UNSET max_block_size
-+
-+statement ok
-+CREATE OR REPLACE STAGE st_temp_auto FILE_FORMAT = (TYPE = PARQUET)
-+
-+statement ok
-+COPY INTO @st_temp_auto FROM (SELECT number AS v FROM numbers(50)) FILE_FORMAT = (TYPE = PARQUET)
-+
-+statement ok
-+COPY INTO @st_temp_auto FROM (SELECT number + 50 AS v FROM numbers(50)) FILE_FORMAT = (TYPE = PARQUET)
-+
-+statement ok
-+COPY INTO @st_temp_auto FROM (SELECT number + 100 AS v FROM numbers(50)) FILE_FORMAT = (TYPE = PARQUET)
-+
-+statement ok
-+COPY INTO @st_temp_auto FROM (SELECT number + 150 AS v FROM numbers(50)) FILE_FORMAT = (TYPE = PARQUET)
-+
-+statement ok
-+CREATE TEMP TABLE t_auto_copy(id INT AUTOINCREMENT (7, 1) ORDER, v INT)
-+
-+statement ok
-+COPY INTO t_auto_copy(v) FROM @st_temp_auto FILE_FORMAT = (TYPE = PARQUET)
-+
-+query III
-+SELECT count(*), count(DISTINCT id), min(id) FROM t_auto_copy
-+----
-+200 200 7
-+
-+statement ok
-+DROP TABLE t_auto_insert
-+
-+statement ok
-+DROP TABLE t_auto_replace
-+
-+statement ok
-+DROP TABLE t_auto_copy
-+
-+statement ok
-+DROP STAGE st_temp_auto
-+
-+# A step whose delta overflows is rejected and leaves the counters of other tables alone.
-+statement ok
-+CREATE TEMP TABLE t_auto_overflow(id INT AUTOINCREMENT (0, 9223372036854775807) ORDER, v INT)
-+
-+statement error 3102
-+INSERT INTO t_auto_overflow(v) VALUES (1), (2)
-+
-+statement ok
-+INSERT INTO t_auto(v) VALUES (20)
-+
-+query II
-+SELECT id, v FROM t_auto ORDER BY v
-+----
-+5 10
-+6 20
-+
-+statement ok
-+DROP TABLE t_auto
-+
-+statement ok
-+DROP TABLE t_auto_mem
-+
-+statement ok
-+DROP TABLE t_auto_overflow
-+
-+# A request whose range ends past u64::MAX is rejected and leaves the counter of the table
-+# unchanged, so a later request that fits continues from the last committed value.
-+statement ok
-+CREATE TEMP TABLE t_auto_overflow_end(id BIGINT UNSIGNED AUTOINCREMENT (18446744073709551612, 1) ORDER, v INT)
-+
-+statement ok
-+INSERT INTO t_auto_overflow_end(v) VALUES (1)
-+
-+statement error 3102
-+INSERT INTO t_auto_overflow_end(v) VALUES (2), (3), (4)
-+
-+statement ok
-+INSERT INTO t_auto_overflow_end(v) VALUES (5)
-+
-+query II
-+SELECT id, v FROM t_auto_overflow_end ORDER BY v
-+----
-+18446744073709551612 1
-+18446744073709551613 5
-+
-+statement ok
-+DROP TABLE t_auto_overflow_end
+ statement ok
+ insert into t1 values ('A1', 'C1'), ('A2', 'C2')
+ 
 ```
 
 ---
 
-### Incident Patch 2: `7e1a2474` (2026-12-16)
-**Commit Message**: fix(http): keep the session result timeout after a query stops (#21490)
+### Incident Patch 2: `1450a622` (2026-12-17)
+**Commit Message**: feat(runtime): guard GlobalIORuntime against synchronous CPU work in debug/CI builds (#21506)
 
-* feat(http): treat http_handler_result_timeout_secs = 0 as no kill while running
+* feat(runtime): guard GlobalIORuntime against synchronous CPU work in debug/CI builds
 
-A session value of 0 used to expire the query as soon as the client left the
-request, so it was unusable. It now means a running query is never killed for
-missing polls; once it stops, the result is kept for the global or server
-default timeout, and responses report that timeout instead of 0.
+* refactor(lint): move spawn_blocking guard to clippy.toml
 
-* fix(http): keep the session result timeout after a query stops
+* fix(hook): run async TableHookScheduler jobs on GlobalQueryRuntime
 
-Undo the post-stop cap of #21483 for session timeouts above the server
-default. Clients raise the timeout to page through large results slowly,
-and drivers without heartbeats may come back after the cap. A session
-value of 0 still runs the query without poll kills and keeps its result
-for the server default; it needs server v1.2.979 or later.
+* feat(runtime): monitor single-poll thread CPU time on GlobalIORuntime in debug/CI builds
 
-* fix(settings): reject a global http_handler_result_timeout_secs = 0
+* feat(runtime): enable default 200ms IO-worker poll CPU panic gate in debug/CI builds
 
-A global 0 would keep every abandoned HTTP query of the tenant running to
-completion. Keep 0 to a session or a query.
+* fix(runtime): guard ProcessorAsyncTask poll CPU inside catch_unwind
 
-* fix(http): expire a timeout-0 query whose full result buffer waits for the client
+* fix(pipeline): offload RawValueSource parsing onto GlobalQueryRuntime with CatchUnwindFuture
 
-With spilling off, the result sender waits on a full buffer un
+* refactor(runtime): guard spawn_blocking CPU automatically without call-site expects
 
-**File**: `src/query/service/src/servers/http/v1/http_query_handlers.rs` (modified, +5/-12)
+* fix(query): run ValueSource as SyncSource off IO workers
+
+* fix(fuse): run TransformConstraintVerify as sync Transform off IO workers
+
+**File**: `.github/actions/check/action.yml` (modified, +0/-1)
 ```diff
-@@ -669,7 +669,7 @@ async fn query_page_handler(
-                     .map_err(HttpErrorCode::bad_request)?,
-                     arrow_features: resp.state.arrow_features.clone(),
-                 };
--                reader.finish(resp.is_data_drained(), resp.has_active_cursor());
-+                reader.finish(resp.is_data_drained());
-                 Ok(QueryResponse::from_internal(
-                     query_id, resp, false, encoding,
-                 ))
-@@ -867,7 +867,7 @@ pub(crate) async fn query_handler(
-                 if is_outcome_unknown(&resp) {
-                     // Refused by `check_replay_safe_plan` after the syntax check passed.
-                     // Retained, so later retries are refused too, but expires as a finished query.
--                    reader.finish(true, false);
-+                    reader.finish(true);
-                     return Ok(submission_outcome_unknown(
-                         ctx,
-                         attempt,
-@@ -887,7 +887,7 @@ pub(crate) async fn query_handler(
-                     "Initial response for query_id={}, state={:?}, rows={}, next_page={:?}",
-                     query.id, resp.state.state, rows, next_page
-                 );
--                reader.finish(resp.is_data_drained(), resp.has_active_cursor());
-+                reader.finish(resp.is_data_drained());
-                 Ok(QueryResponse::from_internal(
-                     query.id.to_string(),
-                     resp,
-@@ -985,17 +985,10 @@ async fn recover_submitted_query(
-         // and is kept from expiring the same way.
-         let reader = query.begin_read();
-         let response = query.recover_initial_response().await;
--        if let Ok(resp) = &response {
--            reader.finish(resp.is_data_drained(), resp.has_active_cursor());
--        }
-+        reader.finish(response.as_ref().is_ok_and(|resp| resp.is_data_drained()));
-         response
-     } else {
--        let reader = query.begin_read();
--        let response = query.get_response_page(0).await;
--        if let Ok(resp) = &response {
--            reader.finish(resp.is_data_drained(), resp.has_active_cursor());
--        }
--        response
-+        query.get_response_page(0).await
-     };
-     let resp = match response {
-         Ok(resp) => resp,
+@@ -51,7 +51,6 @@ runs:
+         python3 ./scripts/ci/ci-check-column-id-casts.py
+         python3 ./scripts/ci/ci-check-stateless-naming.py
+         python3 ./scripts/ci/ci-check-optimizer-rule-patterns.py
+-        python3 ./scripts/ci/ci-check-runtime-usage.py
+         python3 ./scripts/ci/ci-check-doc-links.py
+         python3 ./scripts/ci/test_ci_linters.py
+ 
 ```
 
-**File**: `src/query/service/src/servers/http/v1/query/http_query.rs` (modified, +117/-493)
+**File**: `AGENTS.md` (modified, +2/-0)
 ```diff
-@@ -74,6 +74,7 @@ use super::execute_state::ExecutorSessionState;
- use super::execute_state::Progresses;
- use super::result_cache_owner::load_result_cache_key;
- use super::result_cache_owner::save_result_cache_key;
-+use super::sized_spsc::SendBlocked;
- use crate::servers::http::error::QueryError;
- use crate::servers::http::v1::ClientSessionManager;
- use crate::servers::http::v1::HttpQueryManager;
-@@ -616,12 +617,6 @@ impl HttpQueryResponseInternal {
-             .map(|d| d.next_page_no.is_none())
-             .unwrap_or(true)
-     }
+@@ -8,4 +8,6 @@
+   - Correctness checks of code that does not touch storage, such as binder, planner or expression changes run through sqllogictests, may use local FS (`type = "fs"`, the default in `scripts/ci/deploy/config/*.toml`), as CI does.
+   - State the storage backend in PR benchmark results.
+ - Core `databend-meta` server code lives in the separate `databend-meta` repository (`src/meta/` holds types, protos, compat conversions, and tooling).
++- Keep CPU-intensive work off `GlobalIORuntime` (`IO-worker`, which runs `Processor::async_process` / `Event::Async`, `Async*Transform`, `AsyncSource`, `AsyncSink`, and `GlobalIORuntime::instance().spawn`): do only async IO there, and run Parquet decode/encode, virtual-column deserialization, expression/Bloom evaluation, and other synchronous compute in `Processor::process` (`Event::Sync` on `QueryWorkerPool`, e.g., `TransformRowsFetcher`) or a dedicated CPU/query/pruning runtime. In debug/CI builds, core Parquet/virtual-column/Bloom entry points enforce this deterministically via `GlobalIORuntime::debug_assert_not_on_io_runtime` (covering both `IO-worker` and its blocking pool), `GlobalIORuntime` tasks enforce a single-poll thread CPU budget (`DATABEND_IO_POLL_WARN_MS` default 50ms, `DATABEND_IO_POLL_PANIC_MS` default 200ms; `0` disables), and `spawn_blocking` / `try_spawn_blocking` monitor blocking-pool CPU usage automatically.
+ - PRs follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and [`AI_POLICY.md`](AI_POLICY.md); fetch existing PR bodies before editing and preserve untouched sections.
++  - Keep `## Summary` concise and scannable: start with a 1-2 sentence lead-in, avoid walls of prose, use short bullet lists (and small tables for before/after comparisons or results), and for SQL-pattern changes include a minimal synthetic SQL example with generic identifiers (never customer table/column names). For multi-area PRs, group changes by subsystem with a concise one-line list of key modules so reviewers can split review independently.
+```
+
+**File**: `Makefile` (modified, +0/-2)
+```diff
+@@ -26,7 +26,6 @@ lint:
+ 	python3 ./scripts/ci/ci-check-column-id-casts.py
+ 	python3 ./scripts/ci/ci-check-stateless-naming.py
+ 	python3 ./scripts/ci/ci-check-optimizer-rule-patterns.py
+-	python3 ./scripts/ci/ci-check-runtime-usage.py
+ 	python3 ./scripts/ci/ci-check-doc-links.py
+ 	# Python file formatter(make setup to install)
+ 	# ruff format tests/
+@@ -42,7 +41,6 @@ lint-fast:
+ 	python3 ./scripts/ci/ci-check-column-id-casts.py
+ 	python3 ./scripts/ci/ci-check-stateless-naming.py
+ 	python3 ./scripts/ci/ci-check-optimizer-rule-patterns.py
+-	python3 ./scripts/ci/ci-check-runtime-usage.py
+ 	python3 ./scripts/ci/ci-check-doc-links.py
+ 	python3 ./scripts/ci/test_ci_linters.py
+ 	python3 ./.github/scripts/test_check_pr_quality.py
+```
+
+**File**: `scripts/ci/ci-check-runtime-usage.py` (removed, +0/-172)
+```diff
+@@ -1,172 +0,0 @@
+-#!/usr/bin/env python3
+-# Copyright 2021 Datafuse Labs
+-# SPDX-License-Identifier: Apache-2.0
+-#
+-# Guards IO/CPU runtime boundaries across production Rust code:
+-#   1. `spawn_blocking` / `try_spawn_blocking` run on the current Tokio runtime's
+-#      blocking pool (typically `GlobalIORuntime`) and are restricted to an explicit
+-#      allowlist of blocking OS syscalls, FFI/IPC, meta-runtime bridges, and
+-#      permit-bounded metadata compaction. CPU-intensive query work must run in
+-#      Pipeline `Processor::process` (`Event::Sync` on `QueryWorkerPool`).
+-#   2. Tasks spawned onto `GlobalIORuntime` must not directly execute synchronous
+-#      Parquet decode/serialize or segment decompression calls.
 -
--    pub fn has_active_cursor(&self) -> bool {
--        self.data
--            .as_ref()
--            .is_some_and(|d| d.next_page_no.is_some_and(|n| n > 0))
--    }
- }
+-from __future__ import annotations
+-
+-import re
+-import subprocess
+-import sys
+-from pathlib import Path
+-
+-CFG_TEST_RE = re.compile(r"^\s*#\s*\[\s*cfg\s*\(\s*test\s*\)\s*\]")
+-MOD_OPEN_RE = re.compile(r"^\s*(?:pub\s+)?mod\s+\w+\s*\{")
+-SPAWN_BLOCKING_RE = re.compile(r"\b(?:try_)?spawn_blocking\s*\(")
+-FN_DEF_RE = re.compile(r"\bfn\s+(?:try_)?spawn_blocking\b")
+-DIRECT_IO_SPAWN_RE = re.compile(
+-    r"GlobalIORuntime\s*::\s*instance\s*\(\s*\)\s*\.\s*spawn(?:_named)?\s*\("
+-)
+-IO_RT_BIND_RE = re.compile(
+-    r"\blet\s+(?:mut\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*(?::[^=]+)?=\s*GlobalIORuntime\s*::\s*instance\s*\(\s*\)\s*;"
+-)
+-FORBIDDEN_IO_CPU_CALL_RE = re.compile(
+-    r"\.\s*(?:deserialize_files|deserialize_chunks|deserialize_chunks_with_meta|"
+-    r"deserialize_chunks_with_part_info|deserialize_parquet_files|read_by_meta|"
+-    r"block_metas)\s*\(|\bserialize_block\s*\("
+-)
+-COMMENT_OR_STR_RE = re.compile(
+-    r"//[^\n]*"
+-    r"|/\*[\s\S]*?\*/"
+-    r"|r(#*)\"[\s\S]*?\"\1"
+-    r"|'(?:\\(?:x[0-9a-fA-F]{2}|u\{[0-9a-fA-F_]+\}|.)|[^'\\\n])'"
+-    r"|\"(?:\\[\s\S]|[^\"\\])*\""
+-)
+-NON_NEWLINE_RE = re.compile(r"[^\n]")
+-
+-# Strict allowlist for blocking OS syscalls, FFI/IPC, meta runtime bridges,
+-# and permit-bounded non-pipeline metadata compaction.
+-ALLOWED_SPAWN_BLOCKING: dict[str, int] = {
+-    "src/common/base/src/base/dma.rs": 1,
+-    "src/meta/runtime/src/client_bridge.rs": 1,
+-    "src/meta/runtime/src/lib.rs": 1,
+-    "src/query/script_udf_support/src/python_worker.rs": 1,
+-    "src/query/service/src/servers/admin/v1/perf.rs": 1,
+-    "src/query/service/src/servers/flight/v1/actions/perf.rs": 2,
+-    "src/query/service/src/servers/flight/v1/exchange/exchange_manager.rs": 1,
+-    "src/query/storages/common/cache/src/disk/disk_cache.rs": 1,
+-    "src/query/storages/common/cache/src/disk/disk_cached_storage.rs": 1,
+-    # Metadata-only `OPTIMIZE TABLE COMPACT SEGMENT`, bounded by `decode_permits` (max_threads).
+-    "src/query/storages/fuse/src/operations/mutation/mutator/segment_compact_mutator.rs": 2,
+-}
+-SKIP_FILES: set[str] = {"src/common/base/src/runtime/runtime.rs"}
+-
+-
+-def strip_test_module(source: str) -> str:
+-    lines = source.splitlines(keepends=True)
+-    for idx, line in enumerate(lines):
+-        if CFG_TEST_RE.match(line) and any(
+-            MOD_OPEN_RE.match(look) for look in lines[idx + 1 : idx + 6]
+-        ):
+-            return "".join(lines[:idx])
+-    return source
+-
+-
+-def strip_comments_and_strings(source: str) -> str:
+-    return COMMENT_OR_STR_RE.sub(lambda m: NON_NEWLINE_RE.sub(" ", m.group(0)), source)
+-
+-
+-def find_balanced_paren_end(text: str, open_idx: int) -> int:
+-    depth = 0
+-    for idx in range(open_idx, len(text)):
+-        if text[idx] == "(":
+-            depth += 1
+-        elif text[idx] == ")":
+-            depth -= 1
+-            if depth == 0:
+-                return idx + 1
+-    return len(text)
+-
+-
+-def find_spawn_blocking_calls(source: str) -> list[int]:
+-    cleaned = strip_comments_and_strings(strip_test_module(source))
+-    return [
+-        lineno
+-        for lineno, line in enumerate(cleaned.splitlines(), 1)
+-        if not FN_DEF_RE.search(line)
+-        for _ in SPAWN_BLOCKING_RE.finditer(line)
+-    ]
+-
+-
+-def find_cpu_work_in_io_spawns(source: str) -> list[tuple[int, str]]:
+-    cleaned = strip_comments_and_strings(strip_test_module(source))
+-    spawns = [m.end() - 1 for m in DIRECT_IO_SPAWN_RE.finditer(cleaned)]
+-    for bind in IO_RT_BIND_RE.finditer(cleaned):
+-        var_re = re.compile(rf"\b{re.escape(bind.group(1))}\s*\.\s*spawn(?:_named)?\s*\(")
+-        spawns.extend(m.end() - 1 for m in var_re.finditer(cleaned, bind.end()))
+-
+-    findings: list[tuple[int, str]] = []
+-    seen: set[tuple[int, str]] = set()
+-    for open_idx in sorted(set(spawns)):
+-        body = cleaned[open_idx : find_balanced_paren_end(cleaned, open_idx)]
+-        base_line = cleaned.count("\n", 0, open_idx) + 1
+-        for hit in FORBIDDEN_IO_CPU_CALL_RE.finditer(body):
+-            key = (base_line + body.count("\n", 0, hit.start()), hit.group(0).strip())
+-            if key not in seen:
+-                seen.add(key)
+-                findings.append(key)
+-    return findings
+-
+-
+-def main(repo_root: Path | None = None) -> int:
+-    root = r
+```
+
+**File**: `scripts/ci/test_ci_linters.py` (modified, +0/-57)
+```diff
+@@ -31,7 +31,6 @@ def load_script(filename: str, module_name: str):
+ OPT_RULES = load_script(
+     "ci-check-optimizer-rule-patterns.py", "ci_check_optimizer_rule_patterns"
+ )
+-RUNTIME_USAGE = load_script("ci-check-runtime-usage.py", "ci_check_runtime_usage")
  
- /// See [`HttpQuery::begin_read`]. Dropping it, as when the request is
-@@ -631,17 +626,17 @@ pub struct PageReader {
- }
  
- impl PageReader {
--    pub fn finish(mut self, drained: bool, has_active_cursor: bool) {
-+    pub fn finish(mut self, drained: bool) {
-         if let Some(query) = self.query.take() {
--            query.end_read(drained, has_active_cursor);
-+            query.end_read(drained);
-         }
-     }
- }
+ class TestModuleLayoutTests(unittest.TestCase):
+@@ -191,61 +190,5 @@ def test_early_return_ok_passes(self):
+         self.assertEqual(OPT_RULES.find_self_transforms(src), [])
  
- impl Drop for PageReader {
-     fn drop(&mut self) {
-         if let Some(query) = self.query.take() {
--            query.end_read(false, false);
-+            query.end_read(false);
-         }
-     }
- }
-@@ -659,54 +654,26 @@ pub enum ClientState {
-         // 1. no longer update ts.
-         // 2. heartbeat_handler should notify client that no need for heartbeat anymore.
-         is_drained: bool,
--        has_active_cursor: bool,
-     },
-     // closed by client or server(timeout)
-     Closed(ClientStateClosed),
- }
  
--impl ClientState {
--    fn end_read(&mut self, now: Instant, drained: bool, has_active_cursor: bool) -> bool {
--        match self {
--            ClientState::LastAccess {
--                ts,
--                readers,
--                awaiting_first_read,
--                is_drained,
--                has_active_cursor: active_cursor,
--            } => {
--                *readers = readers.saturating_sub(1);
--                *awaiting_first_read = false;
--                if !*is_drained {
--                    *ts = now;
--                    *is_drained = drained;
--                    *active_cursor = (*active_cursor || has_active_cursor) && !drained;
--                    drained
--                } else {
--                    false
--                }
--            }
--            ClientState::Closed(_) => false,
--        }
--    }
+-class RuntimeUsageTests(unittest.TestCase):
+-    def test_detects_spawn_blocking_outside_tests(self):
+-        src = """
+-fn work() {
+-    // spawn_blocking(|| {}) ignored in comment
+-    databend_common_base::runtime::spawn_blocking(|| 1);
+-    let _ = try_spawn_blocking(|| 2);
 -}
 -
- #[derive(Debug, Clone, Copy)]
- pub struct ClientStateClosed {
-     ts: Instant,
-     pub reason: CloseReason,
-     is_drained: bool,
--    timeout_secs: u64,
- }
- 
- impl ClientStateClosed {
--    pub(crate) fn error_code(&self) -> ErrorCode {
-+    pub(crate) fn error_code(&self, timeout: u64) -> ErrorCode {
-         match self.reason {
-             CloseReason::Finalized => ErrorCode::ClosedQuery("closed by client"),
-             CloseReason::Canceled => ErrorCode::QueryCanceledByClient("canceled by client"),
-             CloseReason::TimedOut => ErrorCode::QueryResultTimeout(format!(
--                "timed out after {} secs, drained = {}",
--                self.timeout_secs, self.is_drained
-+                "timed out after {timeout} secs, drained = {}",
-+                self.is_drained
-             )),
-         }
-     }
-@@ -736,13 +703,12 @@ pub struct HttpQuery {
-     /// How long the query is kept without polls or heartbeats. Never 0: a session value of 0
-     /// sets `kill_on_client_timeout` to false and uses the server default for post-stop retention.
-     pub(crate) result_timeout_secs: u64,
--    // Post-stop idle/tombstone cap so a large session timeout used for long execution
--    // does not keep finished queries inflight after execution ends without an active cursor.
--    stopped_result_timeout_secs: u64,
--    /// False when the session sets `http_handler_result_timeout_secs = 0`: the query is never
--    /// killed for missing polls while running, and post-stop retention uses `stopped_result_timeout_secs`.
-+    /// False when the session sets `http_handler_result_timeout_secs = 0`: the query is not
-+    /// killed for missing polls while it runs and can go on without the client, and
-+    /// `result_timeout_secs` counts from its stop or from when its full result buffer must be read.
-     kill_on_client_timeout: bool,
-     pub(crate) timeout_notify: Arc<Notify>,
-+    result_send_blocked: SendBlocked,
- 
-     pub(crate) execute_state: Arc<Mutex<Executor>>,
- 
-@@ -837,13 +803,12 @@ impl HttpQuery {
-         } else {
-             server_result_timeout_secs
-         };
--        let stopped_result_timeout_secs = result_timeout_secs.min(server_result_timeout_secs);
-         let timeout_notify = Arc::new(Notify::new());
--        let stopped_notify = (!kill_on_client_timeout
--            || stopped_result_timeout_secs < result_timeout_secs)
--            .then(|| timeout_notify.clone());
-+        // Only a query that is not killed while running wait
+-#[cfg(test)]
+-mod tests {
+-    fn t() {
+-        spawn_blocking(|| 3);
+-    }
+-}
+-"""
+-        self.assertEqual(RUNTIME_USAGE.find_spawn_blocking_calls(src), [4, 5])
+-
+-    def test_detects_cpu_decode_directly_inside_io_spawn(self):
+-        src = """
+-async fn bad() {
+-    GlobalIORuntime::instance().spawn(async move {
+-        reader.deserialize_files(1, &files, chunks, &fmt)
+-    }).await;
+-}
+-
+-async fn bad_bound() {
+-    let runtime = GlobalIORuntime::instance();
+-    runtime.spawn(async move {
+-        let blocks = segment.block_metas()?;
+-        let _ = block_reader.read_by_meta(&settings, &meta, &fmt).await?;
+-        Ok(())
+-    }).await;
+-}
+-"""
+-        hits = RUNTIME_USAGE.find_cpu_work_in_io_spawns(src)
+-        self.assertEqual(len(hits), 3)
+-        self.assertTrue(any("deserialize_files" in call for _, call in hits))
+-        self.assertTrue(any("block_metas" in call for _, call in hits))
+-        self.assertTrue(any("read_by_meta" in call for _, call in hits))
+-
+-    def test_allows_pure_io_inside_io_spawn_and_cpu_outside(self):
+-        src = """
+-async fn good() {
+-    let runtime = GlobalIORuntime::instance();
+-    let raw = runtime.spawn(async move {
+-        reader.read_files_by_merge_io(&settings, &files, &None).await
+-    }).await??;
+-    let _ = segment.block_metas()?;
+-    let _block = reader.deserialize_files(1, &files, raw.columns_chunks()?, &fmt)?;
+-    Ok(())
+-}
+-"""
+-        self.assertEqual(RUNTIME_USAGE.find_cpu_work_in_io_spawns(src), [])
+-
+-
+ if __name__ == "__main__":
+     unittest.main()
 ```
 
-**File**: `src/query/service/src/servers/http/v1/query/http_query_manager.rs` (modified, +1/-1)
+**File**: `src/common/base/src/runtime/global_runtime.rs` (modified, +585/-1)
 ```diff
-@@ -318,7 +318,7 @@ impl HttpQueryManager {
-         let (query, closed_state) = self.queries.write().close(query_id, reason, now, ctx)?;
-         if let Some(q) = &query {
-             if let Some(st) = closed_state {
--                q.kill(st.error_code()).await;
-+                q.kill(st.error_code(q.result_timeout_secs)).await;
-             }
-         }
-         Ok(query)
+@@ -12,13 +12,314 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#[cfg(debug_assertions)]
++use std::cell::Cell;
++#[cfg(debug_assertions)]
++use std::future::Future;
++#[cfg(debug_assertions)]
++use std::panic::Location;
++#[cfg(debug_assertions)]
++use std::pin::Pin;
+ use std::sync::Arc;
++#[cfg(debug_assertions)]
++use std::sync::LazyLock;
++#[cfg(all(debug_assertions, test))]
++use std::sync::atomic::AtomicU64;
++#[cfg(all(debug_assertions, test))]
++use std::sync::atomic::Ordering;
++#[cfg(debug_assertions)]
++use std::task::Context;
++#[cfg(debug_assertions)]
++use std::task::Poll;
++#[cfg(debug_assertions)]
++use std::time::Duration;
+ 
+ use databend_common_exception::Result;
++#[cfg(debug_assertions)]
++use pin_project_lite::pin_project;
+ 
+ use crate::base::GlobalInstance;
+ use crate::runtime::Runtime;
+ 
++pub(super) const IO_WORKER_NAME: &str = "IO-worker";
++
++#[cfg(debug_assertions)]
++const DEFAULT_IO_POLL_WARN_THRESHOLD_MS: u64 = 50;
++
++#[cfg(debug_assertions)]
++const DEFAULT_IO_POLL_PANIC_THRESHOLD_MS: u64 = 200;
++
++#[cfg(debug_assertions)]
++#[derive(Clone, Copy, Debug)]
++struct IoPollThresholds {
++    warn: Option<Duration>,
++    panic: Option<Duration>,
++}
++
++#[cfg(debug_assertions)]
++static IO_POLL_THRESHOLDS: LazyLock<IoPollThresholds> = LazyLock::new(|| IoPollThresholds {
++    warn: parse_ms_env(
++        "DATABEND_IO_POLL_WARN_MS",
++        Some(DEFAULT_IO_POLL_WARN_THRESHOLD_MS),
++    ),
++    panic: parse_ms_env(
++        "DATABEND_IO_POLL_PANIC_MS",
++        Some(DEFAULT_IO_POLL_PANIC_THRESHOLD_MS),
++    ),
++});
++
++#[cfg(all(debug_assertions, test))]
++static SLOW_IO_POLL_COUNT: AtomicU64 = AtomicU64::new(0);
++
++#[cfg(debug_assertions)]
++thread_local! {
++    static IN_IO_RUNTIME: Cell<bool> = const { Cell::new(false) };
++    static IN_IO_POLL_GUARD: Cell<bool> = const { Cell::new(false) };
++    static IO_POLL_HANDLED: Cell<bool> = const { Cell::new(false) };
++}
++
++#[cfg(debug_assertions)]
++pub(super) fn mark_io_worker_thread() {
++    IN_IO_RUNTIME.with(|flag| flag.set(true));
++}
++
++#[cfg(debug_assertions)]
++fn parse_ms_env(var: &str, default_ms: Option<u64>) -> Option<Duration> {
++    match std::env::var(var) {
++        Ok(raw) => match raw.trim().parse::<u64>() {
++            Ok(0) => None,
++            Ok(ms) => Some(Duration::from_millis(ms)),
++            Err(_) => {
++                log::warn!(
++                    "Invalid {var}={raw:?} (expected integer milliseconds, 0 to disable); using default {default_ms:?}ms"
++                );
++                default_ms.map(Duration::from_millis)
++            }
++        },
++        Err(_) => default_ms.map(Duration::from_millis),
++    }
++}
++
++#[cfg(all(debug_assertions, unix))]
++fn thread_cpu_time() -> Option<Duration> {
++    let mut ts = std::mem::MaybeUninit::<libc::timespec>::zeroed();
++    // SAFETY: `ts` points to a valid `libc::timespec` buffer; `CLOCK_THREAD_CPUTIME_ID`
++    // only writes to `ts` and returns 0 on success.
++    let rc = unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, ts.as_mut_ptr()) };
++    if rc != 0 {
++        return None;
++    }
++    // SAFETY: `clock_gettime` returned 0, so `ts` is initialized.
++    let ts = unsafe { ts.assume_init() };
++    let secs = u64::try_from(ts.tv_sec).ok()?;
++    let nanos = u32::try_from(ts.tv_nsec).ok()?;
++    if nanos >= 1_000_000_000 {
++        return None;
++    }
++    Some(Duration::new(secs, nanos))
++}
++
++#[cfg(all(debug_assertions, not(unix)))]
++fn thread_cpu_time() -> Option<Duration> {
++    None
++}
++
++#[cfg(debug_assertions)]
++struct IoPollScope;
++
++#[cfg(debug_assertions)]
++impl IoPollScope {
++    fn enter(thresholds: IoPollThresholds) -> Option<Self> {
++        if thresholds.warn.is_none() && thresholds.panic.is_none() {
++            return None;
++        }
++        if !IN_IO_RUNTIME.with(Cell::get) {
++            return None;
++        }
++        if IN_IO_POLL_GUARD.with(|active| active.replace(true)) {
++            return None;
++        }
++        IO_POLL_HANDLED.with(|handled| handled.set(false));
++        Some(Self)
++    }
++
++    fn was_handled(&self) -> bool {
++        IO_POLL_HANDLED.with(Cell::get)
++    }
++}
++
++#[cfg(debug_assertions)]
++impl Drop for IoPollScope {
++    fn drop(&mut self) {
++        IO_POLL_HANDLED.with(|handled| handled.set(false));
++        IN_IO_POLL_GUARD.with(|active| active.set(false));
++    }
++}
++
++#[cfg(debug_assertions)]
++pin_project! {
++    /// Measures single-poll thread CPU time on `GlobalIORuntime` (`IO-worker`) threads in
++    /// debug/CI builds so unannotated CPU-bound code that fails to yield is caught automatically.
++    #[must_use = "futures do nothing unless you `.await` or poll them"]
++    pub(super) struct IoPollGuardFuture<F> {
++        #[pin]
++        inner: F,
++        task_name: String,
++        location: &'static Location<'static>,
++        thresholds: IoPollThresholds,
++        slow_polls: u32,
++    }
++}
++
++#[cfg(debug_assertions)]
++impl<F> IoPollGuardFuture<F> {
++    fn ne
 ```
 
-**File**: `src/query/service/src/servers/http/v1/query/page_manager.rs` (modified, +5/-0)
+**File**: `src/common/base/src/runtime/runtime.rs` (modified, +41/-10)
 ```diff
-@@ -20,6 +20,7 @@ use databend_common_exception::Result;
- use super::Wait;
- use super::blocks_serializer::BlocksSerializer;
- use super::http_query::PaginationConf;
-+use super::sized_spsc::SendBlocked;
- use super::sized_spsc::SizedChannelReceiver;
- use super::sized_spsc::SizedChannelSender;
- use super::sized_spsc::sized_spsc;
-@@ -60,6 +61,10 @@ impl PageManager {
+@@ -126,6 +126,8 @@ impl Runtime {
+     #[allow(unused_mut)]
+     fn create_runtime(workers: Option<usize>, mut thread_name: Option<String>) -> Result<Self> {
+         let mut builder = Builder::new_multi_thread();
++        #[cfg(debug_assertions)]
++        let is_io_runtime = thread_name.as_deref() == Some(super::global_runtime::IO_WORKER_NAME);
+ 
+         #[cfg(debug_assertions)]
+         {
+@@ -149,7 +151,13 @@ impl Runtime {
+ 
+         Self::create(
+             thread_name,
+-            builder.enable_all().on_thread_start(ThreadTracker::init),
++            builder.enable_all().on_thread_start(move || {
++                ThreadTracker::init();
++                #[cfg(debug_assertions)]
++                if is_io_runtime {
++                    super::global_runtime::mark_io_worker_thread();
++                }
++            }),
          )
      }
  
-+    pub fn send_blocked(&self) -> SendBlocked {
-+        self.receiver.send_blocked()
-+    }
-+
-     pub fn next_page_no(&mut self) -> Option<usize> {
-         if self.end {
-             None
-```
-
-**File**: `src/query/service/src/servers/http/v1/query/sized_spsc.rs` (modified, +65/-1)
-```diff
-@@ -299,12 +299,32 @@ struct SizedChannel<S> {
-     buffer: Mutex<SizedChannelBuffer>,
-     notify_on_sent: Notify,
-     notify_on_recv: Notify,
-+    send_blocked: SendBlocked,
- 
-     is_plan_ready: WatchNotify,
-     format_settings: Mutex<Option<OutputFormatSettings>>,
-     spiller: Mutex<Option<S>>,
- }
- 
-+/// Since when the sender has waited for the receiver to free a full buffer, if it waits now.
-+/// A query in that state cannot go on until the client reads a page.
-+#[derive(Clone, Default)]
-+pub struct SendBlocked(Arc<Mutex<Option<Instant>>>);
-+
-+impl SendBlocked {
-+    pub fn since(&self) -> Option<Instant> {
-+        *self.0.lock().unwrap()
-+    }
-+
-+    fn start(&self) {
-+        self.0.lock().unwrap().get_or_insert_with(Instant::now);
-+    }
-+
-+    fn end(&self) {
-+        *self.0.lock().unwrap() = None;
-+    }
-+}
-+
- impl<S> SizedChannel<S>
- where S: DataBlockSpill
+@@ -218,6 +226,8 @@ impl Runtime {
+         Fut: Future + Send + 'static,
+         Fut::Output: Send + 'static,
+     {
++        #[cfg(debug_assertions)]
++        let spawn_location = std::panic::Location::caller();
+         let iter = futures.into_iter();
+         let (lower, upper) = iter.size_hint();
+         // Waiting for a permit, the caller may go away with tasks spawned.
+@@ -233,12 +243,19 @@ impl Runtime {
+             })?;
+             let task_location_name =
+                 self.task_location_name("Runtime::try_spawn_batch task".to_string());
++            let task_future = async move {
++                // take the ownership of the permit, (implicitly) drop it when task is done
++                fut(permit).await
++            };
++            #[cfg(debug_assertions)]
++            let task_future = super::global_runtime::wrap_io_poll_guard(
++                task_future,
++                task_location_name.clone(),
++                spawn_location,
++            );
+             #[expect(clippy::disallowed_methods)]
+             let handler = self.handle.spawn(ThreadTracker::tracking_future(
+-                async_backtrace::location!(task_location_name).frame(async move {
+-                    // take the ownership of the permit, (implicitly) drop it when task is done
+-                    fut(permit).await
+-                }),
++                async_backtrace::location!(task_location_name).frame(task_future),
+             ));
+             handlers.0.push(handler)
+         }
+@@ -433,6 +450,10 @@ where
+     F: FnOnce() -> R + Send + 'static,
+     R: Send + 'static,
  {
-@@ -313,6 +333,7 @@ where S: DataBlockSpill
-             buffer: Mutex::new(SizedChannelBuffer::new(max_rows, page_rows)),
-             notify_on_sent: Default::default(),
-             notify_on_recv: Default::default(),
-+            send_blocked: Default::default(),
-             is_plan_ready: WatchNotify::new(),
-             format_settings: Default::default(),
-             spiller: Default::default(),
-@@ -411,6 +432,10 @@ pub struct SizedChannelReceiver<S> {
- impl<S> SizedChannelReceiver<S>
- where S: DataBlockSpill
- {
-+    pub fn send_blocked(&self) -> SendBlocked {
-+        self.chan.send_blocked.clone()
-+    }
-+
-     pub fn close(&mut self) -> Option<S> {
-         {
-             let mut buffer = self.chan.buffer.lock().unwrap();
-@@ -559,13 +584,18 @@ where S: DataBlockSpill
-                     loop {
-                         let result = self.chan.buffer.lock().unwrap().try_add_page(to_add);
-                         match result {
--                            Err(SendFail::Closed) => return Ok(false),
-+                            Err(SendFail::Closed) => {
-+                                self.chan.send_blocked.end();
-+                                return Ok(false);
-+                            }
-                             Ok(_) => {
-+                                self.chan.send_blocked.end();
-                                 self.chan.notify_on_sent.notify_one();
-                                 break;
-                             }
-                             Err(SendFail::Full { page, .. }) => {
-                                 to_add = Page::Memory(page);
-+                                self.chan.send_blocked.start();
-                                 self.chan.notify_on_recv.notified().await;
-                             }
-                         }
-@@ -820,6 +850,40 @@ mod tests {
-         assert_eq!(serializer.num_rows(), 3);
-     }
- 
-+    #[tokio::test(flavor = "multi_thread")]
-+    async fn test_send_blocked_while_buffer_full() {
-+        let (mut sender, mut receiver) = sized_spsc::<MockSpiller>(2, 1);
-+        let blocked = receiver.send_blocked();
-+        let block = DataBlock::new_from_columns(vec![Int32Type::from_data(vec![1])]);
-+
-+        // Two one-row pages fill the buffer, so the third send waits for the receiver.
-+        let send_task = databend_common_base::runtime::spawn(async move {
-+            sender.plan_ready(OutputFormatSettings::default(), None);
-+            for _ in 0..3 {
-+                sender.send(block.clone()).await.unwrap();
-+            }
-+            sender
-+        });
-+        tokio::time::timeout(Duration::from_secs(5), async {
-+            while blocked.since().is_none() {
-+                tokio::time::sleep(Duration::from_millis(10)).await;
-+            }
-+        })
-+        .await
-+        .expect("the sender did not wait on the full buffer");
-+
-+        let (serializer, _) = receiver
-+            .next_page(&Wait::Deadline(Instant::now() + Duration::from_secs(1)))
-+            .await
-+            .unwrap();
-+        assert_eq!(serializer.num_rows(), 1);
-+        let sender = send_task.await.unwrap();
-+        assert!(blocked.since().is_none());
-+
-+        sender.finish();
-+        let _ = receiver.close();
-+    }
-+
-     #[tokio::test(flavor = "multi_thread")]
-     async fn test_spsc_returns_partial_page_before_finish() {
-         let (mut sender, mut receiver) = sized_spsc::<MockSpiller>(5, 4);
-```
-
-**File**: `src/query/service/tests/it/servers/http/http_query_handlers.rs` (modified, +30/-211)
-```diff
-@@ -1052,183 +1052,35 @@ async fn wait_query_removed(req: &TestHttpQueryRequest, stats_uri: &str) -> anyh
++    #[cfg(debug_assertions)]
++    let location = std::panic::Location::caller();
++    #[cfg(debug_assertions)]
++    let f = move || super::global_runtime::guard_io_blocking_cpu(location, f);
+     #[expect(clippy::disallowed_methods)]
+     tokio::runtime::Handle::current().spawn_blocking(ThreadTracker::tracking_function(f))
  }
- 
- #[tokio::test(flavor = "multi_thread", worker_threads = 5)]
--async fn test_stopped_query_without_cursor_caps_large_session_timeout() -> anyhow::Result<()> {
-+async fn test_stopped_query_keeps_session_result_timeout() -> anyhow::Result<()> {
-     let config = ConfigBuilder::create()
-         .http_handler_result_timeout(1u64)
-         .build();
-     let _fixture = TestFixture::setup_with_config(&config).await?;
- 
--    // 1. Query abandoned while still running (before page 0) with a huge session timeout.
--    // Once execution stops, the timeout watcher wakes up and expires it using the server default.
--    let mut abandoned = TestHttpQueryRequest::new(serde_json::json!({
--        "sql": "SELECT sleep(0.2)",
--        "pagination": {"wait_time_secs": 0},
--        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
--    }));
--    let (status, result, _) = abandoned.fetch_begin().await?;
--    assert_eq!(status, StatusCode::OK, "{result:?}");
--    assert_eq!(result.result_timeout_secs, Some(1));
--    let abandoned_stats = result.stats_uri.clone().unwrap();
--
--    wait_query_counts(&mut abandoned, (0, 0)).await;
--    wait_query_removed(&abandoned, &abandoned_stats).await?;
--
--    // 2. Query that fails during planning/start without /final also wakes the watcher and expires.
--    let mut failed = TestHttpQueryRequest::new(serde_json::json!({
--        "sql": "SELECT * FROM nonexistent_timeout_test_table",
--        "pagination": {"wait_time_secs": 0},
--        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
--    }));
--    let (status, result, _) = failed.fetch_begin().await?;
--    assert_eq!(status, StatusCode::OK, "{result:?}");
--    let failed_stats = result.stats_uri.clone().unwrap();
--
--    wait_query_counts(&mut failed, (0, 0)).await;
--    wait_query_removed(&failed, &failed_stats).await?;
--
--    // 3. Drained query whose client never calls /final advertises and uses the capped timeout.
--    let mut drained = TestHttpQueryRequest::new(serde_json::json!({
--        "sql": "SELECT 1",
--        "pagination": {"wait_time_secs": 30},
--        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
--    }));
--    let (status, result, _) = drained.fetch_begin().await?;
--    assert_eq!(status, StatusCode::OK, "{result:?}");
--    assert_eq!(result.next_uri, result.final_uri);
--    assert_eq!(result.result_timeout_secs, Some(1));
--
--    wait_query_counts(&mut drained, (0, 0)).await;
--
--    // 4. Finalizing a query with a huge session timeout wakes the watcher to remove its tombstone.
--    let mut finalized = TestHttpQueryRequest::new(serde_json::json!({
--        "sql": "SELECT 1",
--        "pagination": {"wait_time_secs": 30},
--        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
--    }));
--    let (status, result, _) = finalized.fetch_begin().await?;
--    assert_eq!(status, StatusCode::OK, "{result:?}");
--    let final_uri = result.final_uri.clone().unwrap();
--    let stats_uri = result.stats_uri.clone().unwrap();
--
--    let (status, final_resp, _) = finalized.do_request(Method::GET, &final_uri).await?;
--    assert_eq!(status, StatusCode::OK);
--    assert_eq!(final_resp.unwrap().result_timeout_secs, Some(1));
--    wait_query_counts(&mut finalized, (0, 0)).await;
--
--    wait_query_removed(&finalized, &stats_uri).await?;
--
--    // 5. SET GLOBAL raises the post-stop cap above the static config, heartbeating at <= cap/2
--    // keeps the stopped query alive past the cap, and stopping heartbeats expires page 0 with
--    // the documented 400 closed-for-timed-out response before tombstone removal.
--    let ep = create_endpoint()?;
--    let (status, set_resp) =
--        post_sql_to_endpoint(&ep, "SET GLOBAL http_handler_result_timeout_secs = 2", 30).await?;
--    assert_eq!(status, StatusCode::OK, "{set_resp:?}");
--    get_uri_checked(&ep, set_resp.final_uri.as_ref().unwrap()).await?;
--
--    let mut global_capped = TestHttpQueryRequest::new(serde_json::json!({
-+    // A session timeout above the server default is kept after the query stops, even before
-+    // page 0 is read: a client without heartbeats may come back for the result slowly.
-+    let mut req = TestHttpQueryRequest::new(serde_json::json!({
-         "sql": "SELECT sleep(0.2)",
-         "pagination": {"wait_time_secs": 0},
--        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
--    }));
--    let (status, result, _) = global_capped.fetch_begin().await?;
--    assert_eq!(status, StatusCode::OK, "{result:?}");
--    assert_eq!(result.result_timeout_secs, Some(2));
--    let page0_uri = result.next_uri.clone().unwrap();
--    let global_stats = result.stats_uri.clone().unwrap();
--    assert!(page0_uri.ends_with("/page/0"), "{page0_uri}");
--
--    tokio::time::timeout(Duration::from_secs(15), async {
--        loop {
--            let (_, _, body) = global_capped.
-```
-
-**File**: `src/query/settings/src/settings_default.rs` (modified, +4/-1)
-```diff
-@@ -316,6 +316,9 @@ impl DefaultSettings {
-                     scope: SettingScope::Both,
-                     range: Some(SettingRange::Numeric(0..=u64::MAX)),
-                 }),
-+                // 0 is only supported by servers v1.2.979 and later. An older server kills such a
-+                // query right after its first response and reports `result_timeout_secs = 0`,
-+                // which makes clients that pace heartbeats by it send them without pause.
-                 ("http_handler_result_timeout_secs", DefaultSettingValue {
-                     value: {
-                         let result_timeout_secs = global_conf
-@@ -324,7 +327,7 @@ impl DefaultSettings {
-                             .unwrap_or(60);
-                         UserSettingValue::UInt64(result_timeout_secs)
-                     },
--                    desc: "Sets the seconds an HTTP query is kept without polls or heartbeats; it is killed if still running. 0 means a running query is never killed for missing polls and uses the global or server timeout after it stops; larger session timeouts are also capped by the global or server timeout once execution stops without an active multi-page cursor.",
-+                    desc: "Sets the seconds an HTTP query is kept without polls or heartbeats; it is killed if still running. 0 (server v1.2.979 and later only; not allowed globally) means a running query is not killed for missing polls while it can go on without the client; once it stops, or its result buffer is full and waits to be read, it is kept for the global or server timeout.",
-                     mode: SettingMode::Both,
-                     scope: SettingScope::Both,
-                     range: Some(SettingRange::Numeric(0..=u64::MAX)),
-```
-
-**File**: `src/query/settings/src/settings_global.rs` (modified, +7/-0)
-```diff
-@@ -16,6 +16,7 @@ use std::collections::HashSet;
- use std::sync::Arc;
- 
- use databend_common_config::GlobalConfig;
-+use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_meta_app::principal::UserSetting;
- use databend_common_meta_app::principal::UserSettingValue;
-@@ -54,6 +55,12 @@ impl Settings {
-     pub async fn set_global_setting(&self, k: String, v: String) -> Result<()> {
-         DefaultSettings::check_setting_scope(&k, SettingScope::Global)?;
-         let (key, value) = DefaultSettings::convert_value(k.clone(), v)?;
-+        // A global 0 would let every abandoned HTTP query of the tenant run to completion.
-+        if key == "http_handler_result_timeout_secs" && value == UserSettingValue::UInt64(0) {
-+            return Err(ErrorCode::WrongValueForVariable(
-+                "http_handler_result_timeout_secs = 0 is only allowed for a session or a query, not globally",
-+            ));
+@@ -445,8 +466,14 @@ where
+ {
+     match tokio::runtime::Handle::try_current() {
+         Err(_) => Err(f),
+-        #[expect(clippy::disallowed_methods)]
+-        Ok(handler) => Ok(handler.spawn_blocking(ThreadTracker::tracking_function(f))),
++        Ok(handler) => {
++            #[cfg(debug_assertions)]
++            let location = std::panic::Location::caller();
++            #[cfg(debug_assertions)]
++            let f = move || super::global_runtime::guard_io_blocking_cpu(location, f);
++            #[expect(clippy::disallowed_methods)]
++            Ok(handler.spawn_blocking(ThreadTracker::tracking_function(f)))
 +        }
-         // A session or config value of `key` still takes precedence in this session.
-         self.apply_change(key.clone(), ChangeValue {
-             value: value.clone(),
+     }
+ }
+ 
+@@ -521,15 +548,19 @@ where
+     // Frame name: https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=689fbc84ab4be894c0cdd285bea24845
+     // Frame location: https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=3ae3a2295607628ce95f0a34a566847b
+ 
+-    // TODO: tracking payload
+-    let future = ThreadTracker::tracking_future(future);
+-
+     let frame_name = frame_name.unwrap_or_else(|| {
+         std::any::type_name::<F>()
+             .trim_end_matches("::{{closure}}")
+             .to_string()
+     });
+ 
++    #[cfg(debug_assertions)]
++    let future =
++        super::global_runtime::wrap_io_poll_guard(future, frame_name.clone(), frame_location);
++
++    // TODO: tracking payload
++    let future = ThreadTracker::tracking_future(future);
++
+     async_backtrace::location!(
+         frame_name,
+         frame_location.file(),
+```
+
+**File**: `src/query/service/src/interpreters/hook/table_hook_scheduler.rs` (modified, +4/-2)
+```diff
+@@ -24,7 +24,7 @@ use async_channel::Receiver;
+ use async_channel::Sender;
+ use databend_common_base::base::GlobalInstance;
+ use databend_common_base::runtime::CatchUnwindFuture;
+-use databend_common_base::runtime::GlobalIORuntime;
++use databend_common_base::runtime::GlobalQueryRuntime;
+ use databend_common_config::GlobalConfig;
+ use databend_common_exception::Result;
+ use log::warn;
+@@ -61,7 +61,9 @@ impl TableHookScheduler {
+     pub fn init(max_concurrency: usize) -> Result<()> {
+         let runner: SchedulerRunner<TableHookTask> = Arc::new(|task| Box::pin(task.execute(true)));
+         let spawner: SchedulerSpawner = Arc::new(|future, name| {
+-            GlobalIORuntime::instance().spawn_named(future, name);
++            GlobalQueryRuntime::instance()
++                .runtime()
++                .spawn_named(future, name);
+         });
+         let core = SchedulerCore::create(max_concurrency, runner, spawner);
+         let scheduler = Arc::new(Self { core });
 ```
 
 ---
 
-### Incident Patch 3: `bf471a6a` (2026-12-16)
-**Commit Message**: fix(http): cap post-stop query idle timeout and wake timeout watcher (#21483)
+### Incident Patch 3: `12a16502` (2026-12-17)
+**Commit Message**: fix(query): reuse a cached plan only for the tables it was planned with (#21461)
 
-* fix(http): cap post-stop query idle timeout and wake timeout watcher
+* refactor(query): resolve plan cache tables asynchronously instead of blocking
 
-* fix(http): avoid Session::drop teardown panic and refresh client retry expiry
+TableRefVisitor resolved each table inside its synchronous visitor callback
+through block_on, which runs block_in_place on a runtime worker. The visitor
+now only collects normalized table names; build_plan_cache_context resolves
+them with .await. Behavior is unchanged, except that no table is resolved
+once the statement is known to be uncacheable.
 
-* fix(http): respect global result timeout cap, expose effective timeout, and preserve monotonic cursor
+* fix(query): reuse a cached plan only for the tables it was planned with
 
-* fix(http): advertise post-stop cap before active cursor, respect [query.settings], and report applied timeout
+A plan was reused if each table the statement reads matched any table of the
+plan. It was also reused after `USE` or `ALTER TABLE ... SWAP WITH` changed
+which table a name is, and read the wrong tables.
 
-**File**: `src/query/service/src/servers/http/v1/http_query_handlers.rs` (modified, +12/-5)
+Keep the tables of the statement with the plan, in the order it names them, and
+compare them on a hit. Key the plan by their resolved names, which binding and
+the plan cache now compute with the same code. Do not cache a plan that reads a
+table the statement does not name, such as the temporary table of a
+materialized CTE.
+
+A CTE read twice may be bound twice, and replacing the literals of a cached
+plan 
+
+**File**: `src/query/service/tests/it/sql/planner/planner_cache.rs` (modified, +67/-0)
 ```diff
-@@ -669,7 +669,7 @@ async fn query_page_handler(
-                     .map_err(HttpErrorCode::bad_request)?,
-                     arrow_features: resp.state.arrow_features.clone(),
-                 };
--                reader.finish(resp.is_data_drained());
-+                reader.finish(resp.is_data_drained(), resp.has_active_cursor());
-                 Ok(QueryResponse::from_internal(
-                     query_id, resp, false, encoding,
-                 ))
-@@ -867,7 +867,7 @@ pub(crate) async fn query_handler(
-                 if is_outcome_unknown(&resp) {
-                     // Refused by `check_replay_safe_plan` after the syntax check passed.
-                     // Retained, so later retries are refused too, but expires as a finished query.
--                    reader.finish(true);
-+                    reader.finish(true, false);
-                     return Ok(submission_outcome_unknown(
-                         ctx,
-                         attempt,
-@@ -887,7 +887,7 @@ pub(crate) async fn query_handler(
-                     "Initial response for query_id={}, state={:?}, rows={}, next_page={:?}",
-                     query.id, resp.state.state, rows, next_page
-                 );
--                reader.finish(resp.is_data_drained());
-+                reader.finish(resp.is_data_drained(), resp.has_active_cursor());
-                 Ok(QueryResponse::from_internal(
-                     query.id.to_string(),
-                     resp,
-@@ -985,10 +985,17 @@ async fn recover_submitted_query(
-         // and is kept from expiring the same way.
-         let reader = query.begin_read();
-         let response = query.recover_initial_response().await;
--        reader.finish(response.as_ref().is_ok_and(|resp| resp.is_data_drained()));
-+        if let Ok(resp) = &response {
-+            reader.finish(resp.is_data_drained(), resp.has_active_cursor());
-+        }
-         response
-     } else {
--        query.get_response_page(0).await
-+        let reader = query.begin_read();
-+        let response = query.get_response_page(0).await;
-+        if let Ok(resp) = &response {
-+            reader.finish(resp.is_data_drained(), resp.has_active_cursor());
-+        }
-+        response
-     };
-     let resp = match response {
-         Ok(resp) => resp,
-```
-
-**File**: `src/query/service/src/servers/http/v1/query/execute_state.rs` (modified, +31/-5)
-```diff
-@@ -14,6 +14,7 @@
- 
- use std::collections::HashMap;
- use std::sync::Arc;
-+use std::time::Instant;
- use std::time::SystemTime;
- 
- use ExecuteState::*;
-@@ -40,6 +41,7 @@ use log::info;
- use parking_lot::Mutex;
- use serde::Deserialize;
- use serde::Serialize;
-+use tokio::sync::Notify;
- 
- use super::http_query::HttpSessionConf;
- use super::http_query::ResponseState;
-@@ -163,13 +165,15 @@ pub struct ExecuteStopped {
-     pub session_state: ExecutorSessionState,
-     pub query_duration_ms: i64,
-     pub warnings: Vec<String>,
-+    pub stopped_at: Instant,
- }
- 
- pub struct Executor {
-     pub query_id: String,
-     pub state: ExecuteState,
-     pub(super) last_session_conf: Option<HttpSessionConf>,
-     pub(super) txn_saved: bool,
-+    pub(super) stopped_notify: Option<Arc<Notify>>,
- }
- 
- // ExecutorSessionState is used to record the session state when the query is stopped.
-@@ -347,12 +351,27 @@ impl Executor {
-         }
+@@ -353,3 +353,70 @@ async fn test_planner_cache_reuses_plans_for_other_literals() -> Result<()> {
      }
- 
-+    pub(super) fn stopped_at(&self) -> Option<Instant> {
-+        match &self.state {
-+            Stopped(s) => Some(s.stopped_at),
-+            Starting(_) | Running(_) => None,
-+        }
-+    }
-+
-     pub fn fail_to_start(this: &Arc<Mutex<Executor>>, stopped: ExecuteStopped) {
--        let mut guard = this.lock();
--        if let Starting(_) = &guard.state {
--            // Publish the failed transaction state before any page can return it.
--            stopped.session_state.txn_manager.lock().set_fail();
--            guard.state = Stopped(Box::new(stopped));
-+        let notify = {
-+            let mut guard = this.lock();
-+            if let Starting(_) = &guard.state {
-+                // Publish the failed transaction state before any page can return it.
-+                stopped.session_state.txn_manager.lock().set_fail();
-+                guard.state = Stopped(Box::new(stopped));
-+                guard.stopped_notify.take()
-+            } else {
-+                None
-+            }
-+        };
-+        if let Some(notify) = notify {
-+            notify.notify_one();
-         }
-     }
- 
-@@ -393,6 +412,7 @@ impl Executor {
-                     query_duration_ms: s.ctx.get_query_duration_ms(),
-                     warnings: s.ctx.pop_warnings(),
-                     affect: Default::default(),
-+                    stopped_at: Instant::now(),
-                 }
-             }
-             Running(r) => {
-@@ -416,6 +436,7 @@ impl Executor {
-                     query_duration_ms: r.ctx.get_query_duration_ms(),
-                     warnings: r.ctx.pop_warnings(),
-                     affect: r.ctx.get_affect(),
-+                    stopped_at: Instant::now(),
-                 }
-             }
-             Stopped(s) => {
-@@ -432,6 +453,11 @@ impl Executor {
-         );
-         guard.state = Stopped(Box::new(state));
-         guard.save_active_txn();
-+        let notify = guard.stopped_notify.take();
-+        drop(guard);
-+        if let Some(notify) = notify {
-+            notify.notify_one();
-+        }
-     }
- }
- 
-```
-
-**File**: `src/query/service/src/servers/http/v1/query/http_query.rs` (modified, +641/-73)
-```diff
-@@ -54,6 +54,7 @@ use serde::Deserializer;
- use serde::Serialize;
- use serde::Serializer;
- use tokio::sync::Mutex as TokioMutex;
-+use tokio::sync::Notify;
- use tokio::sync::OwnedMutexGuard;
- 
- use super::CloseReason;
-@@ -615,6 +616,12 @@ impl HttpQueryResponseInternal {
-             .map(|d| d.next_page_no.is_none())
-             .unwrap_or(true)
-     }
-+
-+    pub fn has_active_cursor(&self) -> bool {
-+        self.data
-+            .as_ref()
-+            .is_some_and(|d| d.next_page_no.is_some_and(|n| n > 0))
-+    }
- }
- 
- /// See [`HttpQuery::begin_read`]. Dropping it, as when the request is
-@@ -624,17 +631,17 @@ pub struct PageReader {
- }
- 
- impl PageReader {
--    pub fn finish(mut self, drained: bool) {
-+    pub fn finish(mut self, drained: bool, has_active_cursor: bool) {
-         if let Some(query) = self.query.take() {
--            query.end_read(drained);
-+            query.end_read(drained, has_active_cursor);
-         }
-     }
- }
- 
- impl Drop for PageReader {
-     fn drop(&mut self) {
-         if let Some(query) = self.query.take() {
--            query.end_read(false);
-+            query.end_read(false, false);
-         }
-     }
- }
-@@ -652,32 +659,60 @@ pub enum ClientState {
-         // 1. no longer update ts.
-         // 2. heartbeat_handler should notify client that no need for heartbeat anymore.
-         is_drained: bool,
-+        has_active_cursor: bool,
-     },
-     // closed by client or server(timeout)
-     Closed(ClientStateClosed),
- }
- 
-+impl ClientState {
-+    fn end_read(&mut self, now: Instant, drained: bool, has_active_cursor: bool) -> bool {
-+        match self {
-+            ClientState::LastAccess {
-+                ts,
-+                readers,
-+                awaiting_first_read,
-+                is_drained,
-+                has_active_cursor: active_cursor,
-+            } => {
-+                *readers = readers.saturating_sub(1);
-+                *awaiting_first_read = false;
-+                if !*is_drained {
-+                    *ts = now;
-+                    *is_drained = drained;
-+                    *active_cursor = (*active_cursor || has_active_cursor) && !drained;
-+                    drained
-+                } else {
-+                    false
-+                }
-+            }
-+            ClientState::Closed(_) => false,
-+        }
-+    }
-+}
-+
- #[derive(Debug, Clone, Copy)]
- pub struct ClientStateClosed {
-     ts: Instant,
-     pub reason: CloseReason,
-     is_drained: bool,
-+    timeout_secs: u64,
- }
- 
- impl ClientStateClosed {
--    pub(crate) fn error_code(&self, timeout: u64) -> ErrorCode {
-+    pub(crate) fn error_code(&self) -> ErrorCode {
-         match self.reason {
-             CloseReason::Finalized => ErrorCode::ClosedQuery("closed by client"),
-             CloseReason::Canceled => ErrorCode::QueryCanceledByClient("canceled by client"),
-             CloseReason::TimedOut => ErrorCode::QueryResultTimeout(format!(
--                "timed out after {timeout} secs, drained = {}",
--                self.is_drained
-+                "timed out after {} secs, drained = {}",
-+                self.timeout_secs, self.is_drained
-             )),
-         }
-     }
- }
- 
--#[derive(Debug)]
-+#[derive(Debug, PartialEq, Eq)]
- pub enum TimeoutResult {
-     Sleep(Duration),
-     TimedOut,
-@@ -698,7 +733,16 @@ pub struct HttpQuery {
-     pub(crate) query_io_stats: Arc<IoStats>,
- 
-     // cache only
-+    /// How long the query is kept without polls or heartbeats. Never 0: a session value of 0
-+    /// sets `kill_on_client_timeout` to false and uses the server default for post-stop retention.
-     pub(crate) result_timeout_secs: u64,
-+    // Post-stop idle/tombstone cap so a large session timeout used for long execution
-+    // does not keep finished queries inflight after execution ends without an active cursor.
-+    stopped_result_timeout_secs: u64,
-+    /// False when the session sets `http_handler_result_timeout_secs = 0`: the query is never
-+    /// killed for missing polls while running, and post-stop retention uses `stopped_result_timeout_secs`.
-+    kill_on_client_timeout: bool,
-+    pub(crate) timeout_notify: Arc<Notify>,
- 
-     pub(crate) execute_state: Arc<Mutex<Executor>>,
- 
-@@ -757,6 +801,10 @@ impl HttpQuery {
-         arrow_features: Option<ArrowFeatures>,
-     ) -> Result<HttpQuery> {
-         http_ctx.try_set_worksheet_session(&req.session).await?;
-+        let server_result_timeout_secs = http_ctx
-+            .session
-+            .get_settings()
-+            .get_http_handler_nonzero_result_timeout_secs()?;
-         let (session, ctx) = http_ctx
-             .create_session(&req.session, SessionType::HTTPQuery)
-             .await?;
-@@ -781,6 +829,20 @@ impl HttpQuery {
-             })
-         };
- 
-+        let settings = session.get_settings();
-+        let session_result_timeout_secs = settings.get_http_handler_result_timeout_secs()?;
-+        let kill_on_client_timeout = session_result_timeout_secs != 0;
-+        let result_timeout_secs = if kill_on_client_t
-```
-
-**File**: `src/query/service/src/servers/http/v1/query/http_query_manager.rs` (modified, +7/-3)
-```diff
-@@ -263,6 +263,7 @@ impl HttpQueryManager {
-     fn schedule_query_expiration(self: &Arc<Self>, query: &Arc<HttpQuery>) {
-         let self_clone = self.clone();
-         let query_id_clone = query.id.clone();
-+        let timeout_notify = query.timeout_notify.clone();
- 
-         // downgrade to weak reference
-         // it may cannot destroy with final or kill when we hold ref of Arc<HttpQuery>
-@@ -276,7 +277,7 @@ impl HttpQueryManager {
-                         None => {
-                             break;
-                         }
--                        Some(query) => query.check_timeout().await,
-+                        Some(query) => query.check_timeout(),
-                     };
- 
-                     match expire_res {
-@@ -287,7 +288,10 @@ impl HttpQueryManager {
-                                 .ok();
-                         }
-                         TimeoutResult::Sleep(t) => {
--                            sleep(t).await;
-+                            tokio::select! {
-+                                _ = sleep(t) => {}
-+                                _ = timeout_notify.notified() => {}
-+                            }
-                         }
-                         TimeoutResult::Remove => {
-                             let mut queries = self_clone.queries.write();
-@@ -314,7 +318,7 @@ impl HttpQueryManager {
-         let (query, closed_state) = self.queries.write().close(query_id, reason, now, ctx)?;
-         if let Some(q) = &query {
-             if let Some(st) = closed_state {
--                q.kill(st.error_code(q.result_timeout_secs)).await;
-+                q.kill(st.error_code()).await;
-             }
-         }
-         Ok(query)
-```
-
-**File**: `src/query/service/src/sessions/session.rs` (modified, +3/-1)
-```diff
-@@ -625,7 +625,9 @@ impl Drop for Session {
-     fn drop(&mut self) {
-         drop_guard(move || {
-             debug!("Drop session {}", self.id.clone());
--            SessionManager::instance().destroy_session(&self.id.clone());
-+            if let Some(session_mgr) = SessionManager::try_instance() {
-+                session_mgr.destroy_session(&self.id);
-+            }
-         })
-     }
- }
-```
-
-**File**: `src/query/service/src/sessions/session_mgr.rs` (modified, +4/-0)
-```diff
-@@ -87,6 +87,10 @@ impl SessionManager {
-         GlobalInstance::get()
-     }
- 
-+    pub fn try_instance() -> Option<Arc<SessionManager>> {
-+        GlobalInstance::try_get()
-+    }
-+
-     #[async_backtrace::framed]
-     pub async fn create_session(&self, typ: SessionType) -> Result<Session> {
-         self.create_session_with_conn_id(typ, None).await
-```
-
-**File**: `src/query/service/tests/it/servers/http/http_query_handlers.rs` (modified, +306/-0)
-```diff
-@@ -1038,6 +1038,312 @@ async fn test_final_releases_inflight_query() -> anyhow::Result<()> {
      Ok(())
  }
- 
-+async fn wait_query_removed(req: &TestHttpQueryRequest, stats_uri: &str) -> anyhow::Result<()> {
-+    tokio::time::timeout(Duration::from_secs(15), async {
-+        loop {
-+            let (status, _, _) = req.do_request(Method::GET, stats_uri).await?;
-+            if status == StatusCode::NOT_FOUND {
-+                break anyhow::Ok(());
-+            }
-+            sleep(Duration::from_millis(50)).await;
-+        }
-+    })
-+    .await?
++
++// A plan is reused only while the names of the statement are the tables it was planned with, and
++// holds those names, which the access check reads. What such a statement returns is tested by
++// `20_0020_planner_cache.test`; whether the plan is reused, and its names, show only here.
++#[tokio::test(flavor = "multi_thread", worker_threads = 1)]
++async fn test_planner_cache_reuses_plans_for_the_same_tables() -> Result<()> {
++    let fixture = TestFixture::setup().await?;
++    for sql in [
++        "CREATE DATABASE pc_a",
++        "CREATE DATABASE pc_b",
++        "CREATE TABLE pc_a.t (n INT)",
++        "CREATE TABLE pc_b.t (n INT)",
++        "INSERT INTO pc_a.t VALUES (1)",
++        "INSERT INTO pc_b.t VALUES (2)",
++        "USE pc_a",
++    ] {
++        fixture.execute_command(sql).await?;
++    }
++
++    // Planned in `pc_a`: a statement that names its tables in full, and one that does not.
++    let qualified = "SELECT n FROM pc_a.t";
++    let unqualified = "SELECT n FROM t";
++    let mut cached = Vec::new();
++    for sql in [qualified, unqualified] {
++        let root = plan_root(&fixture, sql).await?;
++        assert!(
++            Arc::ptr_eq(&root, &plan_root(&fixture, sql).await?),
++            "{sql} must be cached"
++        );
++        cached.push(root);
++    }
++
++    // Another database has its own plan of the unqualified name, and takes away neither.
++    fixture.execute_command("USE pc_b").await?;
++    assert!(Arc::ptr_eq(
++        &cached[0],
++        &plan_root(&fixture, qualified).await?
++    ));
++    let other = plan_root(&fixture, unqualified).await?;
++    assert!(!Arc::ptr_eq(&cached[1], &other));
++    let cte = "WITH t AS (SELECT n FROM pc_a.t) SELECT n FROM t";
++    assert!(
++        Arc::ptr_eq(
++            &plan_root(&fixture, cte).await?,
++            &plan_root(&fixture, cte).await?
++        ),
++        "{cte} must be cached"
++    );
++    fixture.execute_command("USE pc_a").await?;
++    assert!(Arc::ptr_eq(
++        &cached[1],
++        &plan_root(&fixture, unqualified).await?
++    ));
++
++    // The table of a renamed database keeps its id and its metadata.
++    fixture
++        .execute_command("ALTER DATABASE pc_a RENAME TO pc_c")
++        .await?;
++    fixture.execute_command("USE pc_c").await?;
++    let ctx = fixture.new_query_ctx().await?;
++    let (plan, _) = Planner::new(ctx).plan_sql(unqualified).await?;
++    let Plan::Query { metadata, .. } = plan else {
++        panic!("expected a query plan for {unqualified}");
++    };
++    assert_eq!(metadata.read().table(0).database(), "pc_c");
++    Ok(())
 +}
-+
-+#[tokio::test(flavor = "multi_thread", worker_threads = 5)]
-+async fn test_stopped_query_without_cursor_caps_large_session_timeout() -> anyhow::Result<()> {
-+    let config = ConfigBuilder::create()
-+        .http_handler_result_timeout(1u64)
-+        .build();
-+    let _fixture = TestFixture::setup_with_config(&config).await?;
-+
-+    // 1. Query abandoned while still running (before page 0) with a huge session timeout.
-+    // Once execution stops, the timeout watcher wakes up and expires it using the server default.
-+    let mut abandoned = TestHttpQueryRequest::new(serde_json::json!({
-+        "sql": "SELECT sleep(0.2)",
-+        "pagination": {"wait_time_secs": 0},
-+        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
-+    }));
-+    let (status, result, _) = abandoned.fetch_begin().await?;
-+    assert_eq!(status, StatusCode::OK, "{result:?}");
-+    assert_eq!(result.result_timeout_secs, Some(1));
-+    let abandoned_stats = result.stats_uri.clone().unwrap();
-+
-+    wait_query_counts(&mut abandoned, (0, 0)).await;
-+    wait_query_removed(&abandoned, &abandoned_stats).await?;
-+
-+    // 2. Query that fails during planning/start without /final also wakes the watcher and expires.
-+    let mut failed = TestHttpQueryRequest::new(serde_json::json!({
-+        "sql": "SELECT * FROM nonexistent_timeout_test_table",
-+        "pagination": {"wait_time_secs": 0},
-+        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
-+    }));
-+    let (status, result, _) = failed.fetch_begin().await?;
-+    assert_eq!(status, StatusCode::OK, "{result:?}");
-+    let failed_stats = result.stats_uri.clone().unwrap();
-+
-+    wait_query_counts(&mut failed, (0, 0)).await;
-+    wait_query_removed(&failed, &failed_stats).await?;
-+
-+    // 3. Drained query whose client never calls /final advertises and uses the capped timeout.
-+    let mut drained = TestHttpQueryRequest::new(serde_json::json!({
-+        "sql": "SELECT 1",
-+        "pagination": {"wait_time_secs": 30},
-+        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
-+    }));
-+    let (status, result, _) = drained.fetch_begin().await?;
-+    assert_eq!(status, StatusCode::OK, "{result:?}");
-+    assert_eq!(result.next_uri, result.final_uri);
-+    assert_eq!(result.result_timeout_secs, Some(1));
-+
-+    wait_query_counts(&mut drained, (0, 0)).await;
-+
-+    // 4. Finalizing a query with a huge session timeout wakes the watcher to remove its tombstone.
-+    let mut finalized = TestHttpQueryRequest::new(serde_json::json!({
-+        "sql": "SELECT 1",
-+        "pagination": {"wait_time_secs": 30},
-+        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
-+    }));
-+    let (status, result, _) = finalized.fetch_begin().await?;
-+    assert_eq!(status, StatusCode::OK, "{result:?}");
-+    let final_uri = result.final_uri.clone().unwrap();
-+    let stats_uri = result.stats_uri.clone().unwrap();
-+
-+    let (status, final_resp, _) = finalized.do_request(Method::GET, &final_uri).await?;
-+    assert_eq!(status, StatusCode::OK);
-+    assert_eq!(final_resp.unwrap().result_timeout_secs, Some(1));
-+    wait_query_counts(&mut finalized, (0, 0)).await;
-+
-+    wait_query_removed(&finalized, &stats_uri).await?;
-+
-+    // 5. SET GLOBAL raises the post-stop cap above the static config, heartbeating at <= cap/2
-+    // keeps the stopped query alive past the cap, and stopping heartbeats expires page 0 with
-+    // the documented 400 closed-for-timed-out response before tombstone removal.
-+    let ep = create_endpoint()?;
-+    let (status, set_resp) =
-+        post_sql_to_endpoint(&ep, "SET GLOBAL http_handler_result_timeout_secs = 2", 30).await?;
-+    assert_eq!(status, StatusCode::OK, "{set_resp:?}");
-+    get_uri_checked(&ep, set_resp.final_uri.as_ref().unwrap()).await?;
-+
-+    let mut global_capped = TestHttpQueryRequest::new(serde_json::json!({
-+        "sql": "SELECT sleep(0.2)",
-+        "pagination": {"wait_time_secs": 0},
-+        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
-+    }));
-+    let (status, result, _) = global_capped.fetch_begin().await?;
-+    assert_eq!(status, StatusCode::OK, "{result:?}");
-+    assert_eq!(result.result_timeout_secs, Some(2));
-+    let page0_uri = result.next_uri.clone().unwrap();
-+    let global_stats = result.stats_uri.clone().unwrap();
-+    assert!(page0_uri.ends_with("/page/0"), "{page0_uri}");
-+
-+    
 ```
 
-**File**: `src/query/settings/src/settings.rs` (modified, +49/-0)
+**File**: `src/query/sql/src/planner/binder/binder.rs` (modified, +2/-33)
 ```diff
-@@ -717,4 +717,53 @@ mod tests {
-         assert_eq!(settings.get_max_threads()?, 8);
-         Ok(())
+@@ -56,6 +56,7 @@ use crate::binder::bind_query::ExpressionScanContext;
+ use crate::binder::parse_file_format;
+ use crate::binder::show::get_show_options;
+ use crate::binder::util::illegal_ident_name;
++use crate::binder::util::normalize_mysql_catalog_database_pair;
+ use crate::normalize_identifier;
+ use crate::optimizer::ir::SExpr;
+ use crate::optimizer::ir::ScanRequiredColumns;
+@@ -1051,38 +1052,6 @@ impl Binder {
+             .build()
      }
-+
-+    #[test]
-+    fn test_http_handler_result_timeout_secs_layer_precedence() -> Result<()> {
-+        let key = "http_handler_result_timeout_secs";
-+        let timeout = |level, secs| ChangeValue {
-+            level,
-+            value: UserSettingValue::UInt64(secs),
-+        };
-+
-+        // Fallback default when neither changes nor [query.settings] configs are present.
-+        let settings = settings_with_configs(HashMap::new());
-+        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 60);
-+        assert_eq!(settings.get_http_handler_nonzero_result_timeout_secs()?, 60);
-+
-+        // Global setting overrides the fallback default; global 0 is skipped by nonzero lookup.
-+        settings.apply_change(key.to_string(), timeout(ScopeLevel::Global, 120));
-+        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 120);
-+        assert_eq!(
-+            settings.get_http_handler_nonzero_result_timeout_secs()?,
-+            120
-+        );
-+        settings.apply_change(key.to_string(), timeout(ScopeLevel::Global, 0));
-+        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 0);
-+        assert_eq!(settings.get_http_handler_nonzero_result_timeout_secs()?, 60);
-+
-+        // [query.settings] config takes precedence over global, and session overrides config.
-+        let configs = HashMap::from([(key.to_string(), UserSettingValue::UInt64(300))]);
-+        let settings = settings_with_configs(configs);
-+        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 300);
-+        assert_eq!(
-+            settings.get_http_handler_nonzero_result_timeout_secs()?,
-+            300
-+        );
-+        settings.apply_change(key.to_string(), timeout(ScopeLevel::Global, 120));
-+        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 300);
-+        assert_eq!(
-+            settings.get_http_handler_nonzero_result_timeout_secs()?,
-+            300
-+        );
-+        settings.apply_change(key.to_string(), timeout(ScopeLevel::Session, 3600));
-+        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 3600);
-+
-+        // [query.settings] config = 0 is also skipped by the nonzero baseline lookup.
-+        let zero_configs = HashMap::from([(key.to_string(), UserSettingValue::UInt64(0))]);
-+        let settings = settings_with_configs(zero_configs);
-+        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 0);
-+        assert_eq!(settings.get_http_handler_nonzero_result_timeout_secs()?, 60);
-+        Ok(())
-+    }
+ 
+-    /// Normalize MySQL-style catalog and database identifiers.
+-    ///
+-    /// This handles the special case where MySQL clients may emit `db`.``.`table`,
+-    /// where the empty middle segment should be treated as the absence of a catalog,
+-    /// and the first segment should be interpreted as the database name.
+-    ///
+-    /// Returns: (Option<catalog_name>, Option<database_name>)
+-    /// - Empty string identifiers are filtered out (treated as None)
+-    /// - If database is None but catalog is Some, catalog is promoted to database
+-    pub(crate) fn normalize_mysql_catalog_database_pair(
+-        &self,
+-        catalog: &Option<Identifier>,
+-        database: &Option<Identifier>,
+-    ) -> (Option<String>, Option<String>) {
+-        // Normalize and filter out empty strings
+-        let mut catalog_name = catalog
+-            .as_ref()
+-            .map(|ident| self.normalize_identifier(ident).name)
+-            .filter(|name| !name.is_empty());
+-        let mut database_name = database
+-            .as_ref()
+-            .map(|ident| self.normalize_identifier(ident).name)
+-            .filter(|name| !name.is_empty());
+-
+-        // Handle MySQL's `db`.``.`table` syntax by promoting catalog to database
+-        if database_name.is_none() && catalog_name.is_some() {
+-            database_name = catalog_name.take();
+-        }
+-
+-        (catalog_name, database_name)
+-    }
+-
+     /// Normalize [[<catalog>].<database>].<object>
+     /// object like table, view ...
+     pub fn normalize_object_identifier_triple(
+@@ -1092,7 +1061,7 @@ impl Binder {
+         object: &Identifier,
+     ) -> (String, String, String) {
+         let (catalog_name, database_name) =
+-            self.normalize_mysql_catalog_database_pair(catalog, database);
++            normalize_mysql_catalog_database_pair(&self.name_resolution_ctx, catalog, database);
+ 
+         let catalog_name = catalog_name.unwrap_or_else(|| self.ctx.get_current_catalog());
+         let database_name = database_name.unwrap_or_else(|| self.ctx.get_current_database());
+```
+
+**File**: `src/query/sql/src/planner/binder/util.rs` (modified, +66/-16)
+```diff
+@@ -123,6 +123,38 @@ impl Binder {
+     }
  }
+ 
++/// Normalize MySQL-style catalog and database identifiers.
++///
++/// This handles the special case where MySQL clients may emit `db`.``.`table`,
++/// where the empty middle segment should be treated as the absence of a catalog,
++/// and the first segment should be interpreted as the database name.
++///
++/// Returns: (Option<catalog_name>, Option<database_name>)
++/// - Empty string identifiers are filtered out (treated as None)
++/// - If database is None but catalog is Some, catalog is promoted to database
++pub(crate) fn normalize_mysql_catalog_database_pair(
++    name_resolution_ctx: &NameResolutionContext,
++    catalog: &Option<Identifier>,
++    database: &Option<Identifier>,
++) -> (Option<String>, Option<String>) {
++    // Normalize and filter out empty strings
++    let mut catalog_name = catalog
++        .as_ref()
++        .map(|ident| normalize_identifier(ident, name_resolution_ctx).name)
++        .filter(|name| !name.is_empty());
++    let mut database_name = database
++        .as_ref()
++        .map(|ident| normalize_identifier(ident, name_resolution_ctx).name)
++        .filter(|name| !name.is_empty());
++
++    // Handle MySQL's `db`.``.`table` syntax by promoting catalog to database
++    if database_name.is_none() && catalog_name.is_some() {
++        database_name = catalog_name.take();
++    }
++
++    (catalog_name, database_name)
++}
++
+ pub struct TableIdentifier {
+     catalog: Identifier,
+     database: Identifier,
+@@ -154,17 +186,43 @@ impl TableIdentifier {
+         table: &Identifier,
+         table_alias: &Option<TableAlias>,
+     ) -> TableIdentifier {
+-        // Use the common normalization logic to handle MySQL-style identifiers.
+-        // This handles the special case: `db`.``.`table` -> database="db", catalog=current
+-        let (catalog_name, database_name) =
+-            binder.normalize_mysql_catalog_database_pair(catalog, database);
+-
+         let Binder {
+             ctx,
+             name_resolution_ctx,
+             dialect,
++            definition_scope,
+             ..
+         } = binder;
++        let default_namespace = definition_scope
++            .namespace()
++            .cloned()
++            .unwrap_or_else(|| (ctx.get_current_catalog(), ctx.get_current_database()));
++        Self::new_in_namespace(
++            name_resolution_ctx,
++            *dialect,
++            default_namespace,
++            catalog,
++            database,
++            table,
++            table_alias,
++        )
++    }
++
++    /// Names the table as [`Self::new`] does, for a caller without a binder. An omitted catalog
++    /// or database is the one of `default_namespace`.
++    pub(crate) fn new_in_namespace(
++        name_resolution_ctx: &NameResolutionContext,
++        dialect: Dialect,
++        (default_catalog, default_database): (String, String),
++        catalog: &Option<Identifier>,
++        database: &Option<Identifier>,
++        table: &Identifier,
++        table_alias: &Option<TableAlias>,
++    ) -> TableIdentifier {
++        // Use the common normalization logic to handle MySQL-style identifiers.
++        // This handles the special case: `db`.``.`table` -> database="db", catalog=current
++        let (catalog_name, database_name) =
++            normalize_mysql_catalog_database_pair(name_resolution_ctx, catalog, database);
+ 
+         // Reconstruct Identifier objects from the normalized names
+         let catalog = match catalog_name {
+@@ -176,11 +234,7 @@ impl TableIdentifier {
+             },
+             None => Identifier {
+                 span: None,
+-                name: binder
+-                    .definition_scope
+-                    .namespace()
+-                    .map(|(catalog, _)| catalog.clone())
+-                    .unwrap_or_else(|| ctx.get_current_catalog()),
++                name: default_catalog,
+                 quote: Some(dialect.default_ident_quote()),
+                 ident_type: IdentifierType::None,
+             },
+@@ -194,11 +248,7 @@ impl TableIdentifier {
+             },
+             None => Identifier {
+                 span: None,
+-                name: binder
+-                    .definition_scope
+-                    .namespace()
+-                    .map(|(_, database)| database.clone())
+-                    .unwrap_or_else(|| ctx.get_current_database()),
++                name: default_database,
+                 quote: Some(dialect.default_ident_quote()),
+                 ident_type: IdentifierType::None,
+             },
+@@ -217,7 +267,7 @@ impl TableIdentifier {
+             database,
+             table,
+             table_alias: table_alias.clone(),
+-            dialect: *dialect,
++            dialect,
+             name_resolution_ctx: name_resolution_ctx.clone(),
+         }
+     }
+```
+
+**File**: `src/query/sql/src/planner/planner_cache.rs` (modified, +144/-89)
+```diff
+@@ -19,12 +19,11 @@ use std::sync::Arc;
+ use std::sync::LazyLock;
+ 
+ use databend_common_ast::ast::FunctionCall;
+-use databend_common_ast::ast::Identifier;
+-use databend_common_ast::ast::IdentifierType;
+ use databend_common_ast::ast::Statement;
+ use databend_common_ast::ast::TableReference;
++use databend_common_ast::ast::With;
++use databend_common_ast::parser::Dialect;
+ use databend_common_catalog::table::Table;
+-use databend_common_catalog::table_context::TableContext;
+ use databend_common_exception::Result;
+ use databend_common_expression::ColumnId;
+ use databend_common_expression::ContextDeps;
+@@ -53,12 +52,12 @@ use sha2::Sha256;
+ 
+ use crate::NameResolutionContext;
+ use crate::Planner;
+-use crate::TableEntry;
+ use crate::is_context_function;
+ use crate::normalize_identifier;
+ use crate::optimizer::ir::PlannedQuery;
+ use crate::optimizer::ir::QueryPlan;
+ use crate::planner::binder::MVSourceBindings;
++use crate::planner::binder::TableIdentifier;
+ use crate::planner::context_values::resolve_context_values;
+ use crate::planner::plan_cache_params::LiteralParams;
+ use crate::planner::plan_cache_params::Param;
+@@ -69,6 +68,9 @@ use crate::plans::Plan;
+ #[derive(Clone)]
+ pub struct PlanCacheItem {
+     pub(crate) plan: Plan,
++    /// The tables the statement named when it was planned, in the order it names them. The plan
++    /// is reused only while the same names, which are part of the key, are these tables.
++    table_snapshots: Vec<TableSnapshot>,
+     pub(crate) setting_changes: Vec<(String, ChangeValue)>,
+     pub(crate) variables: HashMap<String, Scalar>,
+     /// Binding marked the query result cache unusable, for example because the statement calls
+@@ -119,35 +121,45 @@ impl Planner {
+         }
+ 
+         let mut visitor = TableRefVisitor {
+-            ctx: self.ctx.clone(),
+-            table_snapshots: vec![],
++            default_namespace: (
++                self.ctx.get_current_catalog(),
++                self.ctx.get_current_database(),
++            ),
++            dialect: self.ctx.get_settings().get_sql_dialect()?,
+             name_resolution_ctx: name_resolution_ctx.clone(),
++            table_names: vec![],
++            has_cte: false,
+             cache_miss: false,
+-            has_security_policy: false,
+-            mv_sources: vec![],
+         };
+         stmt.drive(&mut visitor);
+ 
+-        if visitor.cache_miss || visitor.table_snapshots.is_empty() {
++        if visitor.cache_miss || visitor.table_names.is_empty() {
+             return Ok(None);
+         }
+-        let Some(mv_source_bindings) = self.read_mv_source_bindings(&visitor.mv_sources).await
++        let Some(read_tables) = self.resolve_read_tables(&visitor.table_names).await else {
++            return Ok(None);
++        };
++        let Some(mv_source_bindings) = self.read_mv_source_bindings(&read_tables.mv_sources).await
+         else {
+             return Ok(None);
+         };
+-        let mv_fingerprints = visitor
++        let mv_fingerprints = read_tables
+             .mv_sources
+             .iter()
+             .map(|source| mv_fingerprint(source.1, &mv_source_bindings[source]))
+             .collect::<Vec<_>>();
+ 
+         let func_ctx = self.ctx.get_function_context()?;
+-        let params =
+-            LiteralParams::extract(stmt, self.ctx.clone(), &name_resolution_ctx, &func_ctx);
++        let params = if visitor.has_cte {
++            None
++        } else {
++            LiteralParams::extract(stmt, self.ctx.clone(), &name_resolution_ctx, &func_ctx)
++        };
+         let key_of = |stmt: &dyn Display| {
+             self.planner_cache_key_for_stmt(
+                 stmt,
+-                visitor.has_security_policy,
++                &visitor.table_names,
++                read_tables.has_security_policy,
+                 &mv_fingerprints,
+                 distributed,
+             )
+@@ -169,12 +181,52 @@ impl Planner {
+         };
+         Ok(Some(PlanCacheContext {
+             cache_key,
+-            table_snapshots: visitor.table_snapshots,
++            table_snapshots: read_tables.table_snapshots,
+             mv_source_bindings,
+             params,
+         }))
+     }
+ 
++    /// Resolves the tables a statement reads, named as [`TableRefVisitor`] collected them.
++    /// `None` if one cannot be resolved or cached against; the statement is then not cached.
++    async fn resolve_read_tables(&self, table_names: &[TableName]) -> Option<ReadTables> {
++        let mut read_tables = ReadTables {
++            table_snapshots: Vec::with_capacity(table_names.len()),
++            mv_sources: vec![],
++            has_security_policy: false,
++        };
++        for TableName {
++            catalog,
++            database,
++            table,
++        } in table_names
++        {
++            let table = self
++                .ctx
++                .resolve_data_source(catalog, database, table, None)
++                .await
++                .ok()?;
++            if table.engine() == MATERIALIZED_VIEW_ENGINE {
++            
+```
+
+**File**: `tests/sqllogictests/suites/base/20+_others/20_0020_planner_cache.test` (modified, +285/-0)
+```diff
+@@ -699,6 +699,291 @@ SELECT id, cosine_distance(embedding, [0, 1, 0]::VECTOR(3)) FROM t_vector ORDER
+ ----
+ 2 0.0
+ 
++# An unqualified name resolves in the current database: a plan cached in one database is not
++# reused in another, even when every table the statement reads there is one the plan reads.
++statement ok
++DROP DATABASE IF EXISTS db20_20_ns;
++
++statement ok
++CREATE DATABASE db20_20_ns;
++
++statement ok
++CREATE TABLE db20_20.pc_ns(n INT);
++
++statement ok
++CREATE TABLE db20_20_ns.pc_ns(n INT);
++
++statement ok
++INSERT INTO db20_20.pc_ns VALUES (1);
++
++statement ok
++INSERT INTO db20_20_ns.pc_ns VALUES (2);
++
++statement ok
++USE db20_20_ns;
++
++query I
++SELECT n FROM db20_20.pc_ns UNION ALL SELECT n FROM pc_ns ORDER BY n
++----
++1
++2
++
++query I
++SELECT n FROM db20_20.pc_ns UNION ALL SELECT n FROM pc_ns ORDER BY n
++----
++1
++2
++
++statement ok
++USE db20_20;
++
++query I
++SELECT n FROM db20_20.pc_ns UNION ALL SELECT n FROM pc_ns ORDER BY n
++----
++1
++1
++
++query I
++SELECT n FROM db20_20.pc_ns UNION ALL SELECT n FROM pc_ns ORDER BY n
++----
++1
++1
++
++statement ok
++DROP DATABASE db20_20_ns;
++
++# Swapped tables keep their ids and metadata.
++statement ok
++CREATE TABLE pc_sa(n INT);
++
++statement ok
++CREATE TABLE pc_sb(n INT);
++
++statement ok
++INSERT INTO pc_sa VALUES (1);
++
++statement ok
++INSERT INTO pc_sb VALUES (2);
++
++query II
++SELECT pc_sa.n, pc_sb.n FROM pc_sa CROSS JOIN pc_sb
++----
++1 2
++
++query II
++SELECT pc_sa.n, pc_sb.n FROM pc_sa CROSS JOIN pc_sb
++----
++1 2
++
++statement ok
++ALTER TABLE pc_sa SWAP WITH pc_sb;
++
++query II
++SELECT pc_sa.n, pc_sb.n FROM pc_sa CROSS JOIN pc_sb
++----
++2 1
++
++query II
++SELECT pc_sa.n, pc_sb.n FROM pc_sa CROSS JOIN pc_sb
++----
++2 1
++
++# The current database is named as binding names it, here as a quoted identifier, also when two
++# databases trade their names.
++statement ok
++DROP DATABASE IF EXISTS "PC_D";
++
++statement ok
++DROP DATABASE IF EXISTS pc_d;
++
++statement ok
++DROP DATABASE IF EXISTS pc_d_saved;
++
++statement ok
++CREATE DATABASE "PC_D";
++
++statement ok
++CREATE DATABASE pc_d;
++
++statement ok
++CREATE TABLE "PC_D".t(n INT);
++
++statement ok
++CREATE TABLE pc_d.t(n INT);
++
++statement ok
++INSERT INTO "PC_D".t VALUES (2);
++
++statement ok
++INSERT INTO pc_d.t VALUES (1);
++
++statement ok
++USE "PC_D";
++
++query I
++SELECT n FROM t
++----
++2
++
++query I
++SELECT n FROM t
++----
++2
++
++statement ok
++USE pc_d;
++
++query I
++SELECT n FROM t
++----
++1
++
++query I
++SELECT n FROM t
++----
++1
++
++statement ok
++USE db20_20;
++
++statement ok
++ALTER DATABASE "PC_D" RENAME TO pc_d_saved;
++
++statement ok
++ALTER DATABASE pc_d RENAME TO "PC_D";
++
++statement ok
++ALTER DATABASE pc_d_saved RENAME TO pc_d;
++
++statement ok
++USE "PC_D";
++
++query I
++SELECT n FROM t
++----
++1
++
++query I
++SELECT n FROM t
++----
++1
++
++statement ok
++USE pc_d;
++
++query I
++SELECT n FROM t
++----
++2
++
++query I
++SELECT n FROM t
++----
++2
++
++statement ok
++USE db20_20;
++
++statement ok
++DROP DATABASE "PC_D";
++
++statement ok
++DROP DATABASE pc_d;
++
++# CTEs named like a table. One the user materializes is read from a temporary table of the query,
++# so its plan is not reused.
++statement ok
++CREATE TABLE pc_c(n INT);
++
++statement ok
++CREATE TABLE pc_base(n INT);
++
++statement ok
++INSERT INTO pc_c VALUES (100);
++
++statement ok
++INSERT INTO pc_base VALUES (7);
++
++query I
++WITH pc_c AS MATERIALIZED (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++
++query I
++WITH pc_c AS MATERIALIZED (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++
++statement ok
++INSERT INTO pc_base VALUES (8);
++
++query I
++WITH pc_c AS MATERIALIZED (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++8
++
++query I
++WITH pc_c AS MATERIALIZED (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++8
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++8
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c ORDER BY n
++----
++7
++8
++
++statement ok
++CREATE TABLE pc_u(a INT, b INT);
++
++statement ok
++INSERT INTO pc_u VALUES (1, 1), (4, 4);
++
++query II
++WITH pc_c AS (SELECT a AS k, a AS m FROM pc_u UNION ALL SELECT a, b FROM pc_u) SELECT k, m FROM pc_c WHERE k < 5 AND m < 5 ORDER BY k, m
++----
++1 1
++1 1
++4 4
++4 4
++
++query II
++WITH pc_c AS (SELECT a AS k, a AS m FROM pc_u UNION ALL SELECT a, b FROM pc_u) SELECT k, m FROM pc_c WHERE k < 5 AND m < 3 ORDER BY k, m
++----
++1 1
++1 1
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c WHERE n < 8 UNION ALL SELECT n FROM pc_c WHERE n < 8 ORDER BY n
++----
++7
++7
++
++query I
++WITH pc_c AS (SELECT n FROM pc_base) SELECT n FROM pc_c WHERE n < 8 UNION ALL SELECT n FROM pc_c WHERE n < 9 ORDER BY n
++----
++7
++7
++8
++
+ statement ok
+ SET enable_planner_cache = 0;
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21505** (2026-12-17): fix(query): avoid local fallback for materialized constant UNION ALL queries (@SkyFan2002)
-- **PR #21490** (2026-12-16): fix(http): keep the session result timeout after a query stops (@youngsofun)
-- **PR #21488** (2026-12-17): refactor(query): keep unchanged plan nodes in optimizer passes (@KKould)
-- **PR #21485** (2026-12-16): feat(query): fold uncorrelated scalar subqueries to unlock filter pushdown (@bohutang)
-- **PR #21483** (2026-12-16): fix(http): cap post-stop query idle timeout and wake timeout watcher (@bohutang)
-- **PR #21478** (2026-12-16): refactor(query): match ordinary GROUP BY keys by how they are written (@KKould)
+- **PR #21518** (2026-12-18): feat: meta: authenticate the admin API with bearer tokens (@drmingdrmer)
+- **PR #21515** (2026-12-18): fix(http): encode TIMESTAMP_NTZ as microseconds in JSON driver mode (@youngsofun)
+- **PR #21513** (2026-12-17): chore: deps: bump databend-meta to v261129.0.0 (@drmingdrmer)
+- **PR #21512** (2026-12-17): fix(query): estimate selectivity for contains([...], col) from IN lists (@bohutang)
+- **PR #21511** (2026-12-17): fix(query): reject unsafe schema changes on tables with security policies (@TCeason)
+- **PR #21510** (2026-12-18): feat(query): `vector_search_ef` default value use twice the candidates, `vector_refine_factor` support float value (@b41sh)
 
 ---
 
@@ -2709,34 +2694,25 @@ With spilling off, the result sender waits on a full buffer un
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): keep temporary table AUTOINCREMENT counters in the session
+## X. query): reject unsafe schema changes on tables with security policies
 
 **RULE**:
-When implementing operations in `src/query/service/src/catalogs/default/session_catalog.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/meta/app/src/schema/table/ops.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9eb79ce4`: query): keep temporary table AUTOINCREMENT counters in the session. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9cbe230e`: query): reject unsafe schema changes on tables with security policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/service/src/catalogs/default/session_catalog.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/app/src/schema/table/ops.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        if is_temp_table_id(req.key.table_id) {
-            let (start, end) = self.temp_tbl_mgr.lock().next_auto_increment(
-                req.key.table_id,
-                req.key.column_id,
-                req.expr.start,
-                req.expr.step,
-                req.count,
-            )?;
-            return Ok(GetAutoIncrementNextValueReply {
-                start,
-                step: req.expr.step,
-                end,
-            });
-        }
+    /// Whether a row access policy is attached.
+    pub fn has_row_access_policy(&self) -> bool {
+        self.row_access_policy_columns_ids.is_some()
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2746,7 +2722,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9eb79ce4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9cbe230e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -20035,3 +20035,6 @@ Every entry in this ledger must capture:
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `a73dc7e7` | Multi-dimensional audit evidence | 2026-12-18T08:51:58.780Z |
 | `learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-18T09:09:49.184Z |
 | `learn-dom-f-72ca00b5` | `project://hf-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md` | 2026-12-18T09:10:33.024Z |
+| `learn-huggingface-paddlepaddle-paddleocr-vl-1-8` | `https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8` | `hf-paddlep` | Multi-dimensional audit evidence | 2026-12-18T09:23:37.853Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `ab9d7f2c` | Multi-dimensional audit evidence | 2026-12-18T09:23:46.110Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `c6fa0dd1` | Multi-dimensional audit evidence | 2026-12-18T09:23:50.859Z |
