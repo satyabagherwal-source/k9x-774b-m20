@@ -4,22 +4,22 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "f3adc04d",
+  "source_version": "625dc73f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T02:05:01.185Z",
+  "timestamp": "2026-12-18T07:34:26.030Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `f3adc04d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T02:05:01.185Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `625dc73f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T07:34:26.030Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `alibaba/zvec` (Commit: `f3adc04d`)
+- **Target Repository**: `alibaba/zvec` (Commit: `625dc73f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T02:04:59.198Z  
+> **Harvest Timestamp**: 2026-12-18T07:34:23.340Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16356 stars
+- **Stars / Engagement**: 16358 stars
 
 ---
 
@@ -889,6 +889,13 @@ inline const std::string GENERAL_CLUSTER_COUNT = "zvec.general.cluster.count";
 inline const std::string GENERAL_THREAD_COUNT =
     "zvec.general.cluster.thread_count";
 
+// Nonempty only for a build that opted in to Buffer Pool workspaces.
+inline const std::string CLUSTER_TRAINING_STORAGE_PATH =
+    "zvec.cluster.training.storage_path";
+// True when cluster workspaces should be charged against MemoryLimitPool.
+inline const std::string CLUSTER_BUDGET_WORKSPACE =
+    "zvec.cluster.budget_workspace";
+
 //! Optimize K-means
 inline const std::string OPTKMEANS_CLUSTER_COUNT =
     "zvec.optkmeans.cluster.count";
@@ -1072,12 +1079,7 @@ inline const std::string MULTI_CHUNK_CLUSTER_THREAD_COUNT =
 inline const std::string MULTI_CHUNK_CLUSTER_EPSILON =
     "zvec.cluster.multi_chunk_cluster.epsilon";
 inline const std::string MULTI_CHUNK_CLUSTER_MAX_ITERATIONS =
-    "zvec.cluster.multi_chunk_cluster.max_iterations";
-inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
-    "zvec.cluster.multi_chunk_cluster.markov_chain_length";
-}  // namespace core
-}  // namespace zvec
-
+ 
 ```
 
 
@@ -1107,338 +1109,1225 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `22bd21c9` (2026-12-16)
-**Commit Message**: ci: combine iOS builds and run Intel macOS wheel checks nightly (#1004)
+### Incident Patch 1: `33dad914` (2026-12-17)
+**Commit Message**: fix(build): reconfigure CMake when source or test files change (#977)
 
-**File**: `.github/scripts/ios_build_targets.sh` (added, +59/-0)
+**File**: `src/ailego/CMakeLists.txt` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,59 @@
-+#!/usr/bin/env bash
-+# Build and verify the targets shared by the device and simulator CI builds.
-+set -euo pipefail
-+
-+sdk=$1
-+build_dir=$2
-+sdk_path=$(xcrun --sdk "$sdk" --show-sdk-path)
-+
-+if [[ "${ARROW_CACHE_HIT:-}" == "true" ]]; then
-+  arrow_arg="-DZVEC_PREBUILT_ARROW_DIR=$ARROW_CACHE_DIR"
-+else
-+  arrow_arg="-DZVEC_EXPORT_ARROW_DIR=$ARROW_CACHE_DIR"
-+fi
-+
-+cmake -S . -B "$build_dir" -G Ninja \
-+  -DCMAKE_SYSTEM_NAME=iOS \
-+  -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
-+  -DCMAKE_OSX_ARCHITECTURES=arm64 \
-+  -DCMAKE_OSX_SYSROOT="$sdk_path" \
-+  -DCMAKE_BUILD_TYPE=Release \
-+  -DBUILD_ZVEC_SHARED=OFF \
-+  -DBUILD_ZVEC_AILEGO_SHARED=OFF \
-+  -DBUILD_ZVEC_CORE_SHARED=OFF \
-+  -DBUILD_PYTHON_BINDINGS=OFF \
-+  -DBUILD_BENCHMARKS=OFF \
-+  -DBUILD_CPP_EXAMPLES=ON \
-+  -DENABLE_WERROR=ON \
-+  "$arrow_arg" \
-+  -DCMAKE_INSTALL_PREFIX="$PWD/$build_dir/install" \
-+  -DIOS=ON \
-+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-+  -DCMAKE_C_COMPILER_LAUNCHER=ccache \
-+  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-+
-+cmake --build "$build_dir" --parallel "$NPROC"
-+
-+if [[ "${BUILD_ONLY:-false}" != "true" ]]; then
-+  cmake --build "$build_dir" --target zvec_cpp_examples --parallel "$NPROC"
-+  for example in ailego-example core-example external-vector-example db-example; do
-+    example_binary="$build_dir/bin/$example.app/$example"
-+    if [[ ! -f "$example_binary" ]]; then
-+      echo "::error::Missing iOS example binary: $example_binary"
-+      exit 1
-+    fi
-+  done
-+fi
-+
-+index_tests=(
-+  diskann_mobile_compat_test diskann_mobile_collection_test
-+  hnsw_rabitq_streamer_test ivf_rabitq_streamer_test
-+)
-+cmake --build "$build_dir" --target "${index_tests[@]}" --parallel "$NPROC"
-+for test_name in "${index_tests[@]}"; do
-+  test_app="$build_dir/bin/$test_name.app"
-+  if [[ ! -d "$test_app" ]]; then
-+    echo "::error::Missing required iOS index test app: $test_app"
-+    exit 1
-+  fi
-+done
+@@ -9,7 +9,7 @@ else()
+     set(LIB_RT "")
+ endif()
+ 
+-file(GLOB_RECURSE ALL_SRCS *.cc *.c *.h)
++file(GLOB_RECURSE ALL_SRCS CONFIGURE_DEPENDS *.cc *.c *.h)
+ 
+ set(EXTRA_LIBS ${CMAKE_THREAD_LIBS_INIT} ${CMAKE_DL_LIBS})
+ 
 ```
 
-**File**: `.github/workflows/01-ci-pipeline.yml` (modified, +2/-10)
+**File**: `src/core/CMakeLists.txt` (modified, +1/-1)
 ```diff
-@@ -13,11 +13,13 @@ on:
-       - '.github/workflows/auto-assign.yml'
-       - '.github/workflows/community-pr-handler.yml'
-       - '.github/workflows/issue-auto-assign.yml'
-+      - '.github/workflows/_build_wheel_job.yml'
-       - '.github/workflows/build_wheel.yml'
-       - '.github/workflows/build_test_wheel.yml'
-       - '.github/workflows/cache-warmup.yml'
-       - '.github/workflows/continuous_bench.yml'
-       - '.github/workflows/nightly_coverage.yml'
-+      - '.github/workflows/nightly_macos_wheel.yml'
-       - '.github/workflows/07-linux-riscv-build.yml'
-       - '.github/workflows/docker/**'
-       - '.github/workflows/scripts/**'
-@@ -80,16 +82,6 @@ jobs:
-       platform: macos-x64
-       os: macos-15-intel
+@@ -30,7 +30,7 @@ cc_directory(utility)
+ cc_directory(interface)
+ cc_directory(mixed_reducer)
  
--  build-and-test-wheel-macos-x64:
--    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
--    name: Build & Test Wheel (macos-x64)
--    needs: [lint]
--    uses: ./.github/workflows/_build_wheel_job.yml
--    with:
--      runner: macos-15-intel
--      build_identifier: cp311-macosx_x86_64
--      publish: false
+-file(GLOB_RECURSE ALL_CORE_SRCS *.cc *.c *.h)
++file(GLOB_RECURSE ALL_CORE_SRCS CONFIGURE_DEPENDS *.cc *.c *.h)
+ 
+ # Remove algorithm/hnsw_rabitq implementation files if not supported.
+ # interface/indexes/hnsw_rabitq_index.cc is kept because it provides the vtable
+```
+
+**File**: `src/db/CMakeLists.txt` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ cc_directory(common)
+ cc_directory(index)
+ cc_directory(sqlengine)
+ 
+-file(GLOB_RECURSE ALL_DB_SRCS *.cc *.c *.h)
++file(GLOB_RECURSE ALL_DB_SRCS CONFIGURE_DEPENDS *.cc *.c *.h)
+ 
+ # Ensure bitpacked_simd_sse41.cc is compiled with SSE4.1 flag and
+ # bitpacked_simd_avx2.cc with AVX2 flag in the packed zvec target as well
+```
+
+**File**: `src/turbo/CMakeLists.txt` (modified, +1/-1)
+```diff
+@@ -87,7 +87,7 @@ if(NOT IOS AND NOT MSVC AND (AUTO_DETECT_ARCH OR ANDROID) AND
+     "native kernels: ${ZVEC_TURBO_ARM_FP16_SUPPORTED}")
+ endif()
+ 
+-file(GLOB_RECURSE ALL_SRCS *.cc *.c *.h)
++file(GLOB_RECURSE ALL_SRCS CONFIGURE_DEPENDS *.cc *.c *.h)
+ 
+ # Set per-file compile flags for SIMD sources.
+ # set_source_files_properties is directory-scoped, so it must be called in the
+```
+
+**File**: `tests/ailego/CMakeLists.txt` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ include(${PROJECT_ROOT_DIR}/cmake/bazel.cmake)
+ include(${PROJECT_ROOT_DIR}/cmake/option.cmake)
+ 
+-file(GLOB_RECURSE ALL_TEST_SRCS *_test.cc)
++file(GLOB_RECURSE ALL_TEST_SRCS CONFIGURE_DEPENDS *_test.cc)
+ 
+ # Exercise the process-wide cache singleton contract when both a host and a
+ # component DSO embed zvec_ailego's static archive.  The storage layer relies
+```
+
+**File**: `tests/c/CMakeLists.txt` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+ 
+ include(${PROJECT_ROOT_DIR}/cmake/bazel.cmake)
+ 
+-file(GLOB_RECURSE ALL_TEST_SRCS *_test.c)
++file(GLOB_RECURSE ALL_TEST_SRCS CONFIGURE_DEPENDS *_test.c)
+ 
+ foreach(CC_SRCS ${ALL_TEST_SRCS})
+   get_filename_component(CC_TARGET ${CC_SRCS} NAME_WE)
+```
+
+**File**: `tests/core/algorithm/cluster/CMakeLists.txt` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ include(${PROJECT_ROOT_DIR}/cmake/bazel.cmake)
+ 
+-file(GLOB_RECURSE ALL_TEST_SRCS *_test.cc)
++file(GLOB_RECURSE ALL_TEST_SRCS CONFIGURE_DEPENDS *_test.cc)
+ 
+ foreach(CC_SRCS ${ALL_TEST_SRCS})
+   get_filename_component(CC_TARGET ${CC_SRCS} NAME_WE)
+@@ -11,4 +11,4 @@ foreach(CC_SRCS ${ALL_TEST_SRCS})
+       SRCS ${CC_SRCS}
+       INCS . ${PROJECT_ROOT_DIR}/src/core ${PROJECT_ROOT_DIR}/src/core/algorithm
+     )
+-endforeach()
+\ No newline at end of file
++endforeach()
+```
+
+**File**: `tests/core/algorithm/diskann/CMakeLists.txt` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ include(${PROJECT_ROOT_DIR}/cmake/bazel.cmake)
+ 
+-file(GLOB_RECURSE ALL_TEST_SRCS *_test.cc)
++file(GLOB_RECURSE ALL_TEST_SRCS CONFIGURE_DEPENDS *_test.cc)
+ 
+ # The full DiskAnn suite repeatedly builds 10k-vector indexes and is intended
+ # for desktop CI. Mobile CI runs a focused compatibility test that covers the
+```
+
+---
+
+### Incident Patch 2: `625dc73f` (2026-12-17)
+**Commit Message**: fix(db): propagate forward read errors through fetch and query execution (#1011)
+
+**File**: `src/db/collection.cc` (modified, +47/-12)
+```diff
+@@ -1578,12 +1578,21 @@ Status CollectionImpl::handle_update(Doc &doc) {
+     return Status::InternalError("Segment not found");
+   }
+ 
+-  auto old_doc = segment->fetch(doc_id, std::nullopt, true);
+-  if (!old_doc) {
+-    LOG_WARN("doc_id: %zu fetch doc failed", (size_t)doc_id);
+-    return Status::InternalError("Fetch doc failed");
++  Doc::Ptr old_doc;
++  try {
++    auto old_doc_res = segment->fetch_doc_result(doc_id, std::nullopt, true);
++    if (!old_doc_res.has_value()) {
++      return old_doc_res.error();
++    }
++    old_doc = std::move(old_doc_res.value());
++    if (!old_doc) {
++      LOG_WARN("doc_id: %zu fetch doc failed", (size_t)doc_id);
++      return Status::InternalError("Fetch doc failed");
++    }
++    old_doc->merge(doc);
++  } catch (const std::bad_alloc &) {
++    return Status(StatusCode::RESOURCE_EXHAUSTED, "Cannot read row for update");
+   }
+-  old_doc->merge(doc);
+   return writing_segment_->update(*old_doc, doc_id);
+ }
+ 
+@@ -1988,7 +1997,8 @@ Result<InternalIdsQueryResult> CollectionImpl::query_internal_ids_unsafe(
+ }
+ 
+ Result<std::vector<std::optional<std::string>>>
+-CollectionImpl::resolve_internal_ids(const std::vector<int64_t> &ids) const {
++CollectionImpl::resolve_internal_ids(const std::vector<int64_t> &ids) const
++    try {
+   std::shared_lock lock(schema_handle_mtx_);
+   CHECK_DESTROY_RETURN_STATUS_EXPECTED(destroyed_, false);
+   CHECK_CLOSED_RETURN_STATUS_EXPECTED(closed_, false);
+@@ -2020,14 +2030,21 @@ CollectionImpl::resolve_internal_ids(const std::vector<int64_t> &ids) const {
+       resolved.emplace_back(std::nullopt);
+       continue;
+     }
+-    const auto doc = segment->fetch(doc_id, no_fields, false);
++    auto doc_res = segment->fetch_doc_result(doc_id, no_fields, false);
++    if (!doc_res.has_value()) {
++      return tl::make_unexpected(doc_res.error());
++    }
++    const auto &doc = doc_res.value();
+     if (!doc) {
+       resolved.emplace_back(std::nullopt);
+       continue;
+     }
+     resolved.emplace_back(doc->pk());
+   }
+   return resolved;
++} catch (const std::bad_alloc &) {
++  return tl::make_unexpected(
++      Status(StatusCode::RESOURCE_EXHAUSTED, "Cannot read document keys"));
+ }
+ 
+ Result<DocPtrList> CollectionImpl::query(const MultiQuery &query) const {
+@@ -2107,13 +2124,18 @@ Result<DocPtrList> CollectionImpl::query_unsafe(
+       DocPtrList docs;
+       if (rows.empty()) return docs;
+       auto table = read_only_segments_[0]->fetch({USER_ID}, rows);
+-      if (!table || table->num_rows() != static_cast<int64_t>(rows.size())) {
++      if (table.status().IsOutOfMemory()) {
++        return tl::make_unexpected(
++            Status(StatusCode::RESOURCE_EXHAUSTED, table.status().message()));
++      }
++      if (!table.ok() ||
++          (*table)->num_rows() != static_cast<int64_t>(rows.size())) {
+         return tl::make_unexpected(
+             Status::InternalError("Failed to fetch dense query primary keys"));
+       }
+       docs.reserve(rows.size());
+       size_t offset = 0;
+-      for (const auto &chunk : table->column(0)->chunks()) {
++      for (const auto &chunk : (*table)->column(0)->chunks()) {
+         const auto &keys = static_cast<const arrow::StringArray &>(*chunk);
+         for (int64_t i = 0; i < keys.length(); ++i, ++offset) {
+           auto doc = std::make_shared<Doc>();
+@@ -2278,7 +2300,7 @@ Result<GroupResults> CollectionImpl::group_by_query(
+ Result<DocPtrMap> CollectionImpl::fetch(
+     const std::vector<std::string> &pks,
+     const std::optional<std::vector<std::string>> &output_fields,
+-    bool include_vector) const {
++    bool include_vector) const try {
+   std::shared_lock lock(schema_handle_mtx_);
+ 
+   CHECK_DESTROY_RETURN_STATUS_EXPECTED(destroyed_, false);
+@@ -2333,7 +2355,12 @@ Result<DocPtrMap> CollectionImpl::fetch(
+       batch.output.push_back(&entries[i]->second);
+     }
+     for (auto &batch : batches) {
+-      auto docs = batch.segment->fetch_batch(batch.ids, output_fields, false);
++      auto docs_res =
++          batch.segment->fetch_batch_result(batch.ids, output_fields, false);
++      if (!docs_res.has_value()) {
++        return tl::make_unexpected(docs_res.error());
++      }
++      auto &docs = docs_res.value();
+       for (size_t row = 0; row < batch.ids.size(); ++row) {
+         *batch.output[row] = std::move(docs[row]);
+       }
+@@ -2355,10 +2382,18 @@ Result<DocPtrMap> CollectionImpl::fetch(
+       results.insert({pk, nullptr});
+       continue;
+     }
+-    results.insert({pk, segment->fetch(doc_id, output_fields, include_vector)});
++    auto doc_res =
++        segment->fetch_doc_result(doc_id, output_fields, include_vector);
++    if (!doc_res.has_value()) {
++      return tl::make_unexpected(doc_res.error());
++    }
++    results.insert({pk, std::move(doc_res.value())});
+   }
+ 
+   return results;
++} catch (const std::bad_alloc &) {
++  return tl::make_unexpected(Status(StatusCode::RESOURCE_EXHAUSTED,
++                                    "Insufficient memory to fetch documents"));
+ }
+ 
+ Result<std::string> Collec
+```
+
+**File**: `src/db/doc_iterator.cc` (modified, +17/-11)
+```diff
+@@ -151,6 +151,14 @@ Result<Doc::Ptr> DocIterator::next() {
+     return tl::make_unexpected(impl_->error);
+   }
+ 
++  auto fail = [&](Status status) -> Result<Doc::Ptr> {
++    impl_->error = std::move(status);
++    impl_->current_reader.reset();
++    impl_->current_batch.reset();
++    impl_->batch_docs.clear();
++    return tl::make_unexpected(impl_->error);
++  };
++
+   // Materialize a new window when the current one is exhausted. Readers are
+   // opened lazily, at most one segment's reader at a time.
+   while (impl_->current_row >= impl_->batch_docs.size()) {
+@@ -164,9 +172,8 @@ Result<Doc::Ptr> DocIterator::next() {
+               impl_->segments[impl_->current_segment_index]->scan(
+                   impl_->iterator_columns);
+           if (!scalar_reader) {
+-            impl_->error =
+-                Status::InternalError("Segment::scan failed during iteration");
+-            return tl::make_unexpected(impl_->error);
++            return fail(
++                Status::InternalError("Segment::scan failed during iteration"));
+           }
+           // Deleted rows are filtered only when the snapshot's delete
+           // bitmap is non-empty; otherwise read the segment as-is.
+@@ -179,16 +186,17 @@ Result<Doc::Ptr> DocIterator::next() {
+           auto rs = resolve_reader_columns(impl_.get(),
+                                            *impl_->current_reader->schema());
+           if (!rs.ok()) {
+-            impl_->error = rs;
+-            return tl::make_unexpected(rs);
++            return fail(std::move(rs));
+           }
+         }
+         std::shared_ptr<arrow::RecordBatch> batch;
+         auto status = impl_->current_reader->ReadNext(&batch);
+         if (!status.ok()) {
+-          impl_->error =
+-              Status::InternalError("ReadNext failed: ", status.ToString());
+-          return tl::make_unexpected(impl_->error);
++          return fail(
++              status.IsOutOfMemory()
++                  ? Status(StatusCode::RESOURCE_EXHAUSTED, status.message())
++                  : Status::InternalError("ReadNext failed: ",
++                                          status.ToString()));
+         }
+         if (batch && batch->num_rows() > 0) {
+           impl_->current_batch = std::move(batch);
+@@ -213,9 +221,7 @@ Result<Doc::Ptr> DocIterator::next() {
+     auto ms = materialize_window(impl_.get(), begin, end);
+     if (!ms.ok()) {
+       // Sticky failure: never hand out a partially filled window.
+-      impl_->batch_docs.clear();
+-      impl_->error = ms;
+-      return tl::make_unexpected(ms);
++      return fail(std::move(ms));
+     }
+     impl_->batch_offset = end;
+     if (end >= impl_->current_batch->num_rows()) {
+```
+
+**File**: `src/db/index/segment/segment.cc` (modified, +206/-124)
+```diff
+@@ -159,11 +159,22 @@ class SegmentImpl : public Segment,
+                      std::nullopt,
+                  bool include_vector = true) override;
+ 
++  Result<Doc::Ptr> fetch_doc_result(
++      uint64_t g_doc_id,
++      const std::optional<std::vector<std::string>> &output_fields =
++          std::nullopt,
++      bool include_vector = true) override;
++
+   DocPtrList fetch_batch(
+       const std::vector<uint64_t> &doc_ids,
+       const std::optional<std::vector<std::string>> &output_fields,
+       bool include_vector) override;
+ 
++  Result<DocPtrList> fetch_batch_result(
++      const std::vector<uint64_t> &doc_ids,
++      const std::optional<std::vector<std::string>> &output_fields,
++      bool include_vector) override;
++
+   CombinedVectorColumnIndexer::Ptr get_combined_vector_indexer(
+       const std::string &field_name) const override;
+ 
+@@ -261,11 +272,12 @@ class SegmentImpl : public Segment,
+ 
+   Status destroy() override;
+ 
+-  TablePtr fetch(const std::vector<std::string> &columns,
+-                 const std::vector<int> &segment_doc_ids) const override;
++  arrow::Result<TablePtr> fetch(
++      const std::vector<std::string> &columns,
++      const std::vector<int> &segment_doc_ids) const override;
+ 
+-  ExecBatchPtr fetch(const std::vector<std::string> &columns,
+-                     int segment_doc_id) const override;
++  arrow::Result<ExecBatchPtr> fetch(const std::vector<std::string> &columns,
++                                    int segment_doc_id) const override;
+ 
+   arrow::Result<ForwardReadState> prepare_forward_read(
+       const std::vector<std::string> &columns, bool with_deletion) override;
+@@ -354,9 +366,9 @@ class SegmentImpl : public Segment,
+ 
+   bool validate(const std::vector<std::string> &columns) const;
+ 
+-  Doc::Ptr fetch_direct_doc_unsafe(const std::vector<std::string> &columns,
+-                                   const std::shared_ptr<arrow::Schema> &schema,
+-                                   int row) const;
++  arrow::Result<Doc::Ptr> fetch_direct_doc_unsafe(
++      const std::vector<std::string> &columns,
++      const std::shared_ptr<arrow::Schema> &schema, int row) const;
+ 
+   std::vector<std::string> fetch_columns(
+       const std::optional<std::vector<std::string>> &output_fields) const;
+@@ -386,23 +398,26 @@ class SegmentImpl : public Segment,
+ 
+   // Require seg_mtx_; the public fetch() overloads take it before entering, so
+   // a nested fetch never locks it twice.
+-  TablePtr fetch_unsafe(const std::vector<std::string> &columns,
+-                        const std::vector<int> &segment_doc_ids) const;
+-  ExecBatchPtr fetch_exec_unsafe(const std::vector<std::string> &columns,
+-                                 int segment_doc_id) const;
+-  TablePtr fetch_normal(const std::vector<std::string> &columns,
+-                        const std::shared_ptr<arrow::Schema> &result_schema,
+-                        const std::vector<int> &segment_doc_ids) const;
+-  TablePtr fetch_shared_block(
++  arrow::Result<TablePtr> fetch_unsafe(
++      const std::vector<std::string> &columns,
++      const std::vector<int> &segment_doc_ids) const;
++  arrow::Result<ExecBatchPtr> fetch_exec_unsafe(
++      const std::vector<std::string> &columns, int segment_doc_id) const;
++  arrow::Result<TablePtr> fetch_normal(
++      const std::vector<std::string> &columns,
++      const std::shared_ptr<arrow::Schema> &result_schema,
++      const std::vector<int> &segment_doc_ids) const;
++  arrow::Result<TablePtr> fetch_shared_block(
+       const std::vector<std::string> &columns,
+       const std::shared_ptr<arrow::Schema> &result_schema,
+       const std::vector<int> &segment_doc_ids) const;
+ 
+   // For performance tuning
+-  TablePtr fetch_perf(const std::vector<std::string> &columns,
+-                      const std::shared_ptr<arrow::Schema> &result_schema,
+-                      const std::vector<int> &segment_doc_ids,
+-                      const std::vector<uint64_t> &chunk_offsets) const;
++  arrow::Result<TablePtr> fetch_perf(
++      const std::vector<std::string> &columns,
++      const std::shared_ptr<arrow::Schema> &result_schema,
++      const std::vector<int> &segment_doc_ids,
++      const std::vector<uint64_t> &chunk_offsets) const;
+ 
+   const std::vector<uint64_t> *get_fetch_perf_chunk_offsets(
+       const std::vector<std::string> &columns) const;
+@@ -1242,45 +1257,62 @@ void SegmentImpl::invalidate_fetch_projection() {
+                              std::memory_order_release);
+ }
+ 
+-Doc::Ptr SegmentImpl::fetch_direct_doc_unsafe(
++arrow::Result<Doc::Ptr> SegmentImpl::fetch_direct_doc_unsafe(
+     const std::vector<std::string> &columns,
+     const std::shared_ptr<arrow::Schema> &schema, int row) const {
+   const auto &blocks = get_persist_block_metas(BlockType::SCALAR);
+   const auto &offsets = get_persist_block_offsets(BlockType::SCALAR);
+   if (row < 0 || blocks.empty() || blocks.size() != offsets.size() ||
+       blocks.size() != persist_stores_.size())
+-    return nullptr;
++    return Doc::Ptr(n
+```
+
+**File**: `src/db/index/segment/segment.h` (modified, +37/-4)
+```diff
+@@ -189,11 +189,27 @@ class Segment {
+                              &output_fields = std::nullopt,
+                          bool include_vector = true) = 0;
+ 
+-  virtual TablePtr fetch(const std::vector<std::string> &columns,
+-                         const std::vector<int> &segment_doc_ids) const = 0;
++  // Explicit-status document reads: distinguish a missing key (OK(nullptr))
++  // from a budget refusal or other storage error.
++  virtual Result<Doc::Ptr> fetch_doc_result(
++      uint64_t g_doc_id,
++      const std::optional<std::vector<std::string>> &output_fields =
++          std::nullopt,
++      bool include_vector = true) {
++    return fetch(g_doc_id, output_fields, include_vector);
++  }
++
++  // Query reads must distinguish an exhausted budget from other failures.
++  virtual arrow::Result<TablePtr> fetch(
++      const std::vector<std::string> &columns,
++      const std::vector<int> &segment_doc_ids) const = 0;
+ 
+-  virtual ExecBatchPtr fetch(const std::vector<std::string> &columns,
+-                             int segment_doc_id) const = 0;
++  virtual arrow::Result<ExecBatchPtr> fetch(
++      const std::vector<std::string> &columns, int segment_doc_id) const = 0;
++
++  arrow::Result<std::shared_ptr<arrow::RecordBatch>> fetch_record_batch(
++      const std::vector<std::string> &columns,
++      const std::vector<int> &segment_doc_ids) const;
+ 
+   // Valid only while the owning collection is open read-only. Computed by
+   // Open after recovery, before queries can run; not maintained for writes.
+@@ -263,6 +279,23 @@ class Segment {
+     }
+     return docs;
+   }
++
++  virtual Result<DocPtrList> fetch_batch_result(
++      const std::vector<uint64_t> &doc_ids,
++      const std::optional<std::vector<std::string>> &output_fields =
++          std::nullopt,
++      bool include_vector = true) {
++    DocPtrList docs;
++    docs.reserve(doc_ids.size());
++    for (auto id : doc_ids) {
++      auto doc = fetch_doc_result(id, output_fields, include_vector);
++      if (!doc.has_value()) {
++        return tl::make_unexpected(doc.error());
++      }
++      docs.push_back(std::move(doc.value()));
++    }
++    return docs;
++  }
+ };
+ 
+ }  // namespace zvec
+```
+
+**File**: `src/db/index/storage/base_forward_store.h` (modified, +22/-0)
+```diff
+@@ -18,6 +18,7 @@
+ #include <vector>
+ #include <arrow/compute/api.h>
+ #include <arrow/datum.h>
++#include <arrow/result.h>
+ #include <arrow/table_builder.h>
+ #include <arrow/util/async_generator.h>
+ #include <zvec/db/status.h>
+@@ -48,6 +49,27 @@ class BaseForwardStore {
+   virtual ExecBatchPtr fetch(const std::vector<std::string> &columns,
+                              int index) = 0;
+ 
++  // Explicit-status overloads so buffered stores can report budget exhaustion
++  // without relying on exception propagation or modifying other stores.
++  virtual arrow::Result<TablePtr> fetch_result(
++      const std::vector<std::string> &columns,
++      const std::vector<int> &indices) {
++    auto table = fetch(columns, indices);
++    if (!table) {
++      return arrow::Status::ExecutionError("Failed to fetch forward rows");
++    }
++    return table;
++  }
++
++  virtual arrow::Result<ExecBatchPtr> fetch_result(
++      const std::vector<std::string> &columns, int index) {
++    auto batch = fetch(columns, index);
++    if (!batch) {
++      return arrow::Status::ExecutionError("Failed to fetch forward row");
++    }
++    return batch;
++  }
++
+   virtual RecordBatchReaderPtr scan(
+       const std::vector<std::string> &columns) = 0;
+ 
+```
+
+**File**: `src/db/index/storage/bufferpool_forward_store.cc` (modified, +181/-108)
+```diff
+@@ -377,17 +377,51 @@ arrow::Status AppendSelectedRows(const arrow::ChunkedArray &column,
+       });
+ }
+ 
+-bool GatherColumn(const ParquetFileContext &context, int column, int group,
+-                  int64_t expected_rows, detail::SelectedRowsPlan &plan,
+-                  arrow::ArrayBuilder *builder) {
+-  return ParquetBufferPool::get_instance().read_owned_column(
+-      context, column, group, [&](const arrow::ChunkedArray &data) {
++template <typename Read>
++arrow::Result<bool> ReadRow(const ParquetFileContext &context, int column,
++                            int group, int64_t expected_rows, int64_t row,
++                            bool allow_inline, Read read) {
++  auto &pool = ParquetBufferPool::get_instance();
++  arrow::Status failure;
++  const bool ok = pool.read_owned_column(
++      context, column, group,
++      [&](const arrow::ChunkedArray &data) {
+         if (data.length() != expected_rows) return false;
+-        auto status = AppendSelectedRows(data, plan, builder);
+-        if (!status.ok())
+-          LOG_ERROR("Append forward row failed: %s", status.ToString().c_str());
+-        return status.ok();
+-      });
++        int64_t local = row;
++        for (const auto &chunk : data.chunks()) {
++          if (local < chunk->length()) return read(*chunk, local);
++          local -= chunk->length();
++        }
++        return false;
++      },
++      allow_inline ? row : -1, &failure);
++  ARROW_RETURN_NOT_OK(failure);
++  return ok;
++}
++
++arrow::Status GatherColumn(const ParquetFileContext &context, int column,
++                           int group, int64_t expected_rows,
++                           detail::SelectedRowsPlan &plan,
++                           arrow::ArrayBuilder *builder) {
++  auto &pool = ParquetBufferPool::get_instance();
++  arrow::Status failure;
++  arrow::Status append_status;
++  const bool ok = pool.read_owned_column(
++      context, column, group,
++      [&](const arrow::ChunkedArray &data) {
++        if (data.length() != expected_rows) return false;
++        append_status = AppendSelectedRows(data, plan, builder);
++        if (!append_status.ok())
++          LOG_ERROR("Append forward row failed: %s",
++                    append_status.ToString().c_str());
++        return append_status.ok();
++      },
++      -1, &failure);
++  ARROW_RETURN_NOT_OK(failure);
++  ARROW_RETURN_NOT_OK(append_status);
++  if (!ok)
++    return arrow::Status::ExecutionError("Failed to gather Parquet column");
++  return arrow::Status::OK();
+ }
+ 
+ }  // namespace
+@@ -401,13 +435,17 @@ Status BufferPoolForwardStore::open() {
+   auto status = CreateRandomAccessFileByUri(file_path_, &file, &path,
+                                             /*use_mmap=*/false);
+   if (!status.ok()) {
++    if (status.IsOutOfMemory())
++      return Status(StatusCode::RESOURCE_EXHAUSTED, status.message());
+     return Status::InternalError("Failed to create random access uri: ",
+                                  file_path_, " : ", status.ToString());
+   }
+   if (InferFileFormat(path) != FileFormat::PARQUET)
+     return Status::InternalError("Unsupported format, file: ", path);
+   status = open_parquet(path, file);
+   if (!status.ok()) {
++    if (status.IsOutOfMemory())
++      return Status(StatusCode::RESOURCE_EXHAUSTED, status.message());
+     return Status::InternalError("Failed to open parquet file: ", path, " : ",
+                                  status.ToString());
+   }
+@@ -489,7 +527,15 @@ int64_t BufferPoolForwardStore::get_row_group_offset(int rg_id) {
+ TablePtr BufferPoolForwardStore::fetch_blocks(
+     const std::vector<std::string> &columns,
+     const std::vector<FetchBlock> &blocks, int row_count) {
+-  if (columns.empty() || blocks.empty() || row_count <= 0) return nullptr;
++  return fetch_blocks_result(columns, blocks, row_count).ValueOr(nullptr);
++}
++
++arrow::Result<TablePtr> BufferPoolForwardStore::fetch_blocks_result(
++    const std::vector<std::string> &columns,
++    const std::vector<FetchBlock> &blocks, int row_count) {
++  if (columns.empty() || blocks.empty() || row_count <= 0) {
++    return arrow::Status::Invalid("Invalid fetch_blocks request");
++  }
+   struct GatherRow {
+     size_t block;
+     int group;
+@@ -502,18 +548,23 @@ TablePtr BufferPoolForwardStore::fetch_blocks(
+   size_t count = 0;
+   for (size_t block = 0; block < blocks.size(); ++block) {
+     const auto &request = blocks[block];
+-    if (!request.store || !request.store->validate(columns)) return nullptr;
++    if (!request.store || !request.store->validate(columns)) {
++      return arrow::Status::Invalid("Invalid store in fetch_blocks");
++    }
+     for (const auto &[output, row] : request.rows) {
+       if (output < 0 || output >= row_count || seen[output] || row < 0 ||
+-          row >= request.store->num_rows_)
+-        return nullptr;
++          row >= request.store->num_rows_) {
++        return arrow::Status::IndexError("Invalid row in fetch_blocks");
++      }
+       seen[output] = true;
+       const int rg = request.store->find_row
+```
+
+**File**: `src/db/index/storage/bufferpool_forward_store.h` (modified, +18/-0)
+```diff
+@@ -57,6 +57,10 @@ class BufferPoolForwardStore
+   TablePtr fetch(const std::vector<std::string> &columns,
+                  const std::vector<int> &indices) override;
+ 
++  arrow::Result<TablePtr> fetch_result(
++      const std::vector<std::string> &columns,
++      const std::vector<int> &indices) override;
++
+   struct FetchBlock {
+     BufferPoolForwardStore *store;
+     // (request output position, block-local row)
+@@ -69,20 +73,34 @@ class BufferPoolForwardStore
+                                const std::vector<FetchBlock> &blocks,
+                                int row_count);
+ 
++  static arrow::Result<TablePtr> fetch_blocks_result(
++      const std::vector<std::string> &columns,
++      const std::vector<FetchBlock> &blocks, int row_count);
++
+   /// Fetch specific columns and row indices from the data source
+   /// \param columns The list of column names to fetch
+   /// \param index The row index to fetch
+   /// \return An ExecBatch containing the requested data or nullptr on failure
+   ExecBatchPtr fetch(const std::vector<std::string> &columns,
+                      int index) override;
+ 
++  arrow::Result<ExecBatchPtr> fetch_result(
++      const std::vector<std::string> &columns, int index) override;
++
+   // Optional scalar/array row fast path. Unsupported layouts/types return
+   // nullptr so the caller can retain the existing scalar conversion path.
+   std::shared_ptr<Doc> fetch_doc(
+       const std::vector<std::string> &columns,
+       const std::shared_ptr<arrow::Schema> &schema, int index,
+       std::optional<uint64_t> known_doc_id = std::nullopt);
+ 
++  // Explicit-status direct doc fetch: returns OK(nullptr) when the fast path
++  // is inapplicable, or an error Status (e.g. OutOfMemory) when a read fails.
++  arrow::Result<std::shared_ptr<Doc>> fetch_doc_result(
++      const std::vector<std::string> &columns,
++      const std::shared_ptr<arrow::Schema> &schema, int index,
++      std::optional<uint64_t> known_doc_id = std::nullopt);
++
+   /// Scan specified columns from the data source
+   /// \param columns The list of column names to scan
+   /// \return A RecordBatchReader for streaming the data or nullptr on failure
+```
+
+**File**: `src/db/index/storage/memory_forward_store.cc` (modified, +9/-4)
+```diff
+@@ -155,7 +155,9 @@ Status MemForwardStore::insert(const Doc &doc) {
+ }
+ 
+ arrow::Result<RecordBatchPtr> MemForwardStore::convert_to_record_batch() {
+-  auto rb_builder = create_builder();
++  ARROW_ASSIGN_OR_RAISE(RecordBatchBuilderPtr rb_builder,
++                        arrow::RecordBatchBuilder::Make(
++                            physic_schema_, arrow::default_memory_pool()));
+   ARROW_RETURN_NOT_OK(convert_to_builder(rb_builder));
+   ARROW_ASSIGN_OR_RAISE(auto batch, rb_builder->Flush(false));
+   return batch;
+@@ -557,9 +559,12 @@ RecordBatchReaderPtr MemForwardStore::scan(
+ 
+   auto result = convert_to_table(columns, {});
+   if (!result.ok()) {
+-    LOG_ERROR("failed to convert to table: %s",
+-              result.status().ToString().c_str());
+-    return nullptr;
++    // A null reader would silently drop the in-memory block from the scan.
++    auto schema = arrow::schema(SelectFields(physic_schema_, columns));
++    return arrow::RecordBatchReader::MakeFromIterator(
++               arrow::MakeErrorIterator<RecordBatchPtr>(result.status()),
++               std::move(schema))
++        .ValueOrDie();
+   }
+ 
+   return std::make_shared<arrow::TableBatchReader>(result.ValueOrDie());
+```
+
+---
+
+### Incident Patch 3: `38c54032` (2026-12-17)
+**Commit Message**: fix(db): preserve deletion snapshots across checkpoint retries and report ID map errors (#973)
+
+**File**: `src/db/index/common/delete_store.h` (modified, +12/-2)
+```diff
+@@ -88,16 +88,26 @@ class DeleteStore : public std::enable_shared_from_this<DeleteStore> {
+   }
+ 
+   Status flush(const std::string &file_path) {
+-    Status status = bitmap_.serialize(file_path, true);
++    Status status = prepare_snapshot(file_path);
+     if (status.ok()) {
+       LOG_DEBUG("Flushed delete store to file[%s]", file_path.c_str());
+-      modified_since_last_flush_ = false;
++      checkpoint_committed();
+     } else {
+       LOG_ERROR("Failed to flush delete store to file[%s]", file_path.c_str());
+     }
+     return status;
+   }
+ 
++  // Preparing bytes does not acknowledge a durable version reference. Leave
++  // the dirty flag set so a failed checkpoint writes the snapshot on retry.
++  Status prepare_snapshot(const std::string &file_path) {
++    return bitmap_.serialize(file_path, true);
++  }
++
++  void checkpoint_committed() {
++    modified_since_last_flush_ = false;
++  }
++
+   void mark_deleted(uint64_t doc_id) {
+     bitmap_.add(doc_id);
+     empty_.store(false, std::memory_order_relaxed);
+```
+
+**File**: `src/db/index/common/id_map.cc` (modified, +30/-6)
+```diff
+@@ -93,6 +93,7 @@ Status IDMap::close() {
+ 
+   Status status = rocksdb_context_.close();
+   if (status.ok()) {
++    opened_ = false;
+     LOG_INFO("Closed IDMap[%s]", working_dir_.c_str());
+   } else {
+     LOG_ERROR("Failed to close IDMap[%s]", working_dir_.c_str());
+@@ -103,7 +104,7 @@ Status IDMap::close() {
+ 
+ Status IDMap::flush() {
+   if (!opened_) {
+-    return Status::InternalError();
++    return Status::FailedPrecondition("Cannot flush a closed ID map");
+   }
+ 
+   auto s = rocksdb_context_.flush();
+@@ -116,9 +117,17 @@ Status IDMap::flush() {
+ }
+ 
+ 
++Status IDMap::create_snapshot(const std::string &snapshot_dir) {
++  if (!opened_) {
++    return Status::FailedPrecondition("Cannot snapshot a closed ID map");
++  }
++  return rocksdb_context_.create_checkpoint(snapshot_dir);
++}
++
++
+ Status IDMap::upsert(const std::string &key, uint64_t doc_id) {
+   if (!opened_) {
+-    return Status::InternalError();
++    return Status::FailedPrecondition("Cannot write to a closed ID map");
+   }
+ 
+   rocksdb::Slice value((const char *)&doc_id, sizeof(uint64_t));
+@@ -134,12 +143,23 @@ Status IDMap::upsert(const std::string &key, uint64_t doc_id) {
+ }
+ 
+ 
+-void IDMap::remove(const std::string &key) {
+-  rocksdb_context_.db_->Delete(rocksdb_context_.write_opts_, key);
++Status IDMap::remove(const std::string &key) {
++  if (!opened_) {
++    return Status::FailedPrecondition("Cannot remove from a closed ID map");
++  }
++  auto status = rocksdb_context_.db_->Delete(rocksdb_context_.write_opts_, key);
++  if (!status.ok()) {
++    return Status::InternalError("Failed to delete IDMap key [", key,
++                                 "]: ", status.ToString());
++  }
++  return Status::OK();
+ }
+ 
+ 
+ Status IDMap::get(const std::string &key, uint64_t *doc_id) const {
++  if (!opened_) {
++    return Status::FailedPrecondition("Cannot read a closed ID map");
++  }
+   auto *db = rocksdb_context_.db_.get();
+   rocksdb::PinnableSlice value;
+   auto status = db->Get(rocksdb_context_.read_opts_, db->DefaultColumnFamily(),
+@@ -150,6 +170,10 @@ Status IDMap::get(const std::string &key, uint64_t *doc_id) const {
+ 
+ Status IDMap::multi_get(const std::vector<std::string> &keys,
+                         std::vector<uint64_t> *doc_ids) const {
++  if (!opened_) {
++    doc_ids->clear();
++    return Status::FailedPrecondition("Cannot read a closed ID map");
++  }
+   if (keys.empty()) {
+     doc_ids->clear();
+     return Status::OK();
+@@ -188,12 +212,12 @@ Status IDMap::multi_get(const std::vector<std::string> &keys,
+ 
+ 
+ size_t IDMap::storage_size_in_bytes() {
+-  return rocksdb_context_.sst_file_size();
++  return opened_ ? rocksdb_context_.sst_file_size() : 0;
+ }
+ 
+ 
+ size_t IDMap::count() {
+-  return rocksdb_context_.count();
++  return opened_ ? rocksdb_context_.count() : 0;
+ }
+ 
+ 
+```
+
+**File**: `src/db/index/common/id_map.h` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@ class IDMap {
+ 
+   Status upsert(const std::string &key, uint64_t doc_id);
+ 
+-  void remove(const std::string &key);
++  Status remove(const std::string &key);
+ 
+   // A missing key yields INVALID_DOC_ID. Other read failures return an error.
+   Status get(const std::string &key, uint64_t *doc_id) const;
+```
+
+**File**: `src/db/index/common/version_manager.cc` (modified, +25/-3)
+```diff
+@@ -23,6 +23,7 @@
+ #include <regex>
+ #include <sstream>
+ #include <string>
++#include <utility>
+ #include <zvec/ailego/logger/logger.h>
+ #include <zvec/ailego/pattern/expected.hpp>
+ #include <zvec/ailego/utility/string_helper.h>
+@@ -276,17 +277,38 @@ Status VersionManager::remove_persisted_segment_meta(SegmentID id) {
+ 
+ Status VersionManager::flush() {
+   std::lock_guard lock(mtx_);
++  return save_locked(current_version_);
++}
++
++Status VersionManager::commit_checkpoint(
++    const SegmentMeta::Ptr &writing_meta,
++    std::optional<uint32_t> delete_snapshot_suffix) {
++  std::lock_guard lock(mtx_);
++  // An optimize commit must always see the WAL replay block and deletion
++  // snapshot from the same successful checkpoint.
++  Version next = current_version_;
++  next.reset_writing_segment_meta(writing_meta);
++  if (delete_snapshot_suffix) {
++    next.set_delete_snapshot_path_suffix(*delete_snapshot_suffix);
++  }
++  auto s = save_locked(next);
++  CHECK_RETURN_STATUS(s);
++  current_version_ = std::move(next);
++  return Status::OK();
++}
+ 
++Status VersionManager::save_locked(const Version &version) {
+   std::string current_path;
+   if (version_id_ != 0) {
+     current_path =
+         FileHelper::MakeFilePath(path_, FileID::MANIFEST_FILE, version_id_ - 1);
+   }
+ 
+   auto s = Version::Save(
+-      FileHelper::MakeFilePath(path_, FileID::MANIFEST_FILE, version_id_++),
+-      current_version_);
++      FileHelper::MakeFilePath(path_, FileID::MANIFEST_FILE, version_id_),
++      version);
+   CHECK_RETURN_STATUS(s);
++  ++version_id_;
+ 
+   if (!current_path.empty()) {
+     FileHelper::RemoveFile(current_path);
+@@ -296,4 +318,4 @@ Status VersionManager::flush() {
+ }
+ 
+ 
+-}  // namespace zvec
+\ No newline at end of file
++}  // namespace zvec
+```
+
+**File**: `src/db/index/common/version_manager.h` (modified, +10/-2)
+```diff
+@@ -17,6 +17,7 @@
+ #include <cstdint>
+ #include <memory>
+ #include <mutex>
++#include <optional>
+ #include <unordered_map>
+ #include <vector>
+ #include <zvec/db/schema.h>
+@@ -107,8 +108,10 @@ class Version {
+     return segment_metas;
+   }
+ 
+-  void reset_writing_segment_meta(SegmentMeta::Ptr segment_meta) {
+-    writing_segment_meta_ = segment_meta;
++  void reset_writing_segment_meta(const SegmentMeta::Ptr &segment_meta) {
++    // The writer continues to mutate its blocks between checkpoints.
++    writing_segment_meta_ =
++        segment_meta ? std::make_shared<SegmentMeta>(*segment_meta) : nullptr;
+   }
+ 
+   SegmentMeta::Ptr writing_segment_meta() const {
+@@ -204,6 +207,9 @@ class VersionManager {
+ 
+   Status flush();
+ 
++  Status commit_checkpoint(const SegmentMeta::Ptr &writing_meta,
++                           std::optional<uint32_t> delete_snapshot_suffix);
++
+   void set_id_map_path_suffix(uint32_t suffix) {
+     std::lock_guard lock(mtx_);
+     current_version_.set_id_map_path_suffix(suffix);
+@@ -230,6 +236,8 @@ class VersionManager {
+   }
+ 
+  private:
++  Status save_locked(const Version &version);
++
+   const std::string path_;
+   Version current_version_;
+   mutable std::mutex mtx_;
+```
+
+**File**: `src/db/index/segment/segment.cc` (modified, +25/-41)
+```diff
+@@ -24,6 +24,7 @@
+ #include <mutex>
+ #include <new>
+ #include <numeric>
++#include <optional>
+ #include <stdexcept>
+ #include <string>
+ #include <string_view>
+@@ -346,7 +347,6 @@ class SegmentImpl : public Segment,
+   Result<Doc::Ptr> read_wal_document(WalFile &wal, uint64_t *next_doc_id) const;
+   Status append_wal(const Doc &doc);
+   Status remove_retired_wal();
+-  Status update_version(uint32_t delete_snapshot_path_suffix);
+ 
+   Result<uint64_t> get_global_doc_id(uint32_t segment_doc_id) const;
+ 
+@@ -1048,8 +1048,12 @@ Status SegmentImpl::internal_update(Doc &doc) {
+ }
+ 
+ Status SegmentImpl::internal_delete(const Doc &doc) {
++  // Keep the row visible and retryable if removing its primary key fails.
++  if (!doc.pk_ref().empty()) {
++    auto s = id_map_->remove(doc.pk_ref());
++    CHECK_RETURN_STATUS(s);
++  }
+   delete_store_->mark_deleted(doc.doc_id());
+-  id_map_->remove(doc.pk_ref());
+   return Status::OK();
+ }
+ 
+@@ -2533,19 +2537,14 @@ Status SegmentImpl::flush_unsafe() {
+ 
+   auto block = segment_meta_->writing_forward_block().value();
+ 
+-  uint32_t delete_snapshot_path_suffix = UINT32_MAX;
+-  uint32_t delete_snapshot_path_suffix_current = UINT32_MAX;
+-  if (delete_store_) {
+-    if (delete_store_->modified_since_last_flush()) {
+-      delete_snapshot_path_suffix_current =
+-          version_manager_->delete_snapshot_path_suffix();
+-      delete_snapshot_path_suffix =
+-          version_manager_->delete_snapshot_path_suffix() + 1;
+-      std::string delete_store_path = FileHelper::MakeFilePath(
+-          path_, FileID::DELETE_FILE, delete_snapshot_path_suffix);
+-      s = delete_store_->flush(delete_store_path);
+-      CHECK_RETURN_STATUS(s);
+-    }
++  uint32_t previous_delete_suffix = 0;
++  std::optional<uint32_t> next_delete_suffix;
++  if (delete_store_ && delete_store_->modified_since_last_flush()) {
++    previous_delete_suffix = version_manager_->delete_snapshot_path_suffix();
++    next_delete_suffix = previous_delete_suffix + 1;
++    s = delete_store_->prepare_snapshot(FileHelper::MakeFilePath(
++        path_, FileID::DELETE_FILE, *next_delete_suffix));
++    CHECK_RETURN_STATUS(s);
+   }
+ 
+   if (memory_store_) {
+@@ -2563,20 +2562,19 @@ Status SegmentImpl::flush_unsafe() {
+         {block_id, BlockType::SCALAR, next_doc_id, 0, 0, block.columns_});
+   }
+ 
+-  // update version and flush
+-  s = update_version(delete_snapshot_path_suffix);
+-  CHECK_RETURN_STATUS(s);
 -
-   build-and-test-linux-arm64:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (linux-arm64)
-```
-
-**File**: `.github/workflows/06-ios-build.yml` (modified, +66/-109)
-```diff
-@@ -23,54 +23,55 @@ jobs:
-   build-ios:
-     runs-on: macos-15
-     timeout-minutes: 120
--    strategy:
--      fail-fast: false
--      matrix:
--        include:
--          - platform: SIMULATORARM64
--            arch: arm64
--            sdk: iphonesimulator
--            test_on_simulator: true
--          - platform: OS
--            arch: arm64
--            sdk: iphoneos
--            test_on_simulator: false
+-  retired_wal_ = std::move(wal_file_);
+-  s = remove_retired_wal();
 -
--    name: iOS (${{ matrix.platform }})
-+    name: iOS (Device + Simulator)
+-  if (delete_snapshot_path_suffix_current != UINT32_MAX) {
+-    std::string delete_store_path = FileHelper::MakeFilePath(
+-        path_, FileID::DELETE_FILE, delete_snapshot_path_suffix_current);
+-    FileHelper::RemoveFile(delete_store_path);
++  // Flush the new version before acknowledging the bitmap or retiring the WAL.
++  if (version_manager_) {
++    s = version_manager_->commit_checkpoint(segment_meta_, next_delete_suffix);
++    CHECK_RETURN_STATUS(s);
++  }
++  if (next_delete_suffix) {
++    delete_store_->checkpoint_committed();
++    FileHelper::RemoveFile(FileHelper::MakeFilePath(path_, FileID::DELETE_FILE,
++                                                    previous_delete_suffix));
+   }
  
-     env:
-       CCACHE_COMPILERCHECK: content
-+      BUILD_ONLY: ${{ inputs.build_only }}
+-  return s;
++  retired_wal_ = std::move(wal_file_);
++  return remove_retired_wal();
+ }
  
-     steps:
-       - name: Checkout
-         uses: actions/checkout@v7
-         with:
-           submodules: recursive
+ Status SegmentImpl::remove_retired_wal() {
+@@ -5287,20 +5285,6 @@ Status SegmentImpl::finish_memory_components() {
+   return Status::OK();
+ }
  
--      - name: Compute Arrow cache key
-+      - name: Compute Arrow cache keys
-         id: arrow_rev
-         run: |
--          echo "sha=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-+          ARROW_SHA=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)
-           COMPILER_VER=$(clang++ -dumpfullversion -dumpversion 2>/dev/null || clang++ -dumpversion)
--          SDK_VER=$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-version)
--          echo "compiler_ver=${COMPILER_VER}" >> "$GITHUB_OUTPUT"
--          echo "sdk_ver=${SDK_VER}" >> "$GITHUB_OUTPUT"
--          echo "ARROW_CACHE_DIR=$RUNNER_TEMP/zvec-arrow-cache" >> "$GITHUB_ENV"
-+          DEVICE_SDK=$(xcrun --sdk iphoneos --show-sdk-version)
-+          SIMULATOR_SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
-+          {
-+            echo "sha=$ARROW_SHA"
-+            echo "compiler_ver=$COMPILER_VER"
-+            echo "device_sdk=$DEVICE_SDK"
-+            echo "simulator_sdk=$SIMULATOR_SDK"
-+          } >> "$GITHUB_OUTPUT"
-         shell: bash
- 
--      - name: Cache prebuilt Apache Arrow
--        id: arrow_cache
-+      - name: Cache prebuilt Apache Arrow (device)
-+        id: device_arrow
-         uses: actions/cache@v6
-         with:
--          path: ${{ runner.temp }}/zvec-arrow-cache
--          key: arrow-v2-ios-${{ matrix.platform }}-${{ matrix.arch }}-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.sdk_ver }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
-+          path: &device-arrow-dir ${{ runner.temp }}/zvec-arrow-cache-iphoneos
-+          key: arrow-v3-ios-OS-arm64-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.device_sdk }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
-+
-+      # Keep both the original key and path to reuse existing simulator caches.
-+      - name: Cache prebuilt Apache Arrow (simulator)
-+        id: simulator_arrow
-+        uses: actions/cache@v6
-+        with:
-+          path: &simulator-arrow-dir ${{ runner.temp }}/zvec-arrow-cache
-+          key: arrow-v2-ios-SIMULATORARM64-arm64-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.simulator_sdk }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
- 
-       - name: Setup ccache
-         uses: hendrikmuhs/ccache-action@v1.2
-         with:
-           # Avoid slow/broken Homebrew builds on macOS runners.
-           install: binary
--          key: ios-${{ matrix.platform }}
-+          # Seed the shared device and simulator cache from the existing simulator key.
-+          key: ios-SIMULATORARM64
-           max-size: 600M
-           save: ${{ inputs.build_only || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
- 
-@@ -79,93 +80,36 @@ jobs:
-           python3 -m venv "$RUNNER_TEMP/cmake-venv"
-           "$RUNNER_TEMP/cmake-venv/bin/python" -m pip install cmake==3.30.0 ninja==1.11.1
-           echo "$RUNNER_TEMP/cmake-venv/bin" >> "$GITHUB_PATH"
-+          echo "NPROC=$(sysctl -n hw.ncpu)" >> "$GITHUB_ENV"
- 
--      - name: Configure and Build
-+      - name: Build iOS device targets
-+        env:
-+          ARROW_CACHE_DIR: *device-arrow-dir
-+          ARROW_CACHE_HIT: ${{ steps.device_arrow.outputs.cache-hit }}
-         run: |
-           cmake --version
-           ninja --version
-           git submodule foreach --recursive 'git stash --include-untracked' || true
-+          bash .github/scripts/ios_build_targets.sh iphoneos build_ios_OS
-+          rm -rf -- build_ios_OS
- 
--          SDK_PATH=$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-path)
--          NPROC=$(sysctl -n hw.ncpu)
-+      - name: Build iOS simulator targets
-+        env:
-+          ARROW_CACHE_DIR: *simulator-arrow-dir
-+          ARROW_CACHE_HIT: ${{ steps.simulator_arrow.outputs.cache-hit }}
-+        run: bash .github/scripts/ios_build_targets.sh iphonesimulator build_ios_SIMULATORARM64
- 
--          if [ "${{ steps.arrow_cache.outputs.cache-hit }}" = "true" ]; then
--            ARROW_CMAKE_AR
-```
-
-**File**: `.github/workflows/cache-warmup.yml` (modified, +2/-10)
-```diff
-@@ -1,8 +1,9 @@
- name: Main Cache Warmup (Build Only)
- 
- # Keeps prebuilt Arrow and compiler caches (ccache/sccache) warm on `main`
--# across all 16 CI platforms without running slow test suites/emulators or
-+# across CI platforms without running slow test suites/emulators or
- # contending with daytime PRs for the 5-job macOS concurrency cap.
-+# The nightly Intel macOS wheel build warms its own caches.
- on:
-   schedule:
-     # Twice weekly (Mon & Thu 03:00 CST / Sun & Wed 19:00 UTC) so caches stay
-@@ -49,15 +50,6 @@ jobs:
-       os: macos-15-intel
-       build_only: true
- 
--  warmup-wheel-macos-x64:
--    name: Warmup Wheel (macos-x64)
--    uses: ./.github/workflows/_build_wheel_job.yml
--    with:
--      runner: macos-15-intel
--      build_identifier: cp311-macosx_x86_64
--      publish: false
--      build_only: true
+-Status SegmentImpl::update_version(uint32_t delete_snapshot_path_suffix) {
+-  if (version_manager_) {
+-    if (delete_snapshot_path_suffix != UINT32_MAX) {
+-      version_manager_->set_delete_snapshot_path_suffix(
+-          delete_snapshot_path_suffix);
+-    }
+-    auto s = version_manager_->reset_writing_segment_meta(segment_meta_);
+-    CHECK_RETURN_STATUS(s);
+-    s = version_manager_->flush();
+-    CHECK_RETURN_STATUS(s);
+-  }
+-  return Status::OK();
+-}
 -
-   warmup-linux-arm64:
-     name: Warmup (linux-arm64)
-     uses: ./.github/workflows/03-macos-linux-build.yml
+ BlockID SegmentImpl::allocate_block_id() {
+   return block_id_allocator_.fetch_add(1);
+ }
 ```
 
-**File**: `.github/workflows/nightly_macos_wheel.yml` (added, +40/-0)
+**File**: `tests/db/CMakeLists.txt` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,40 @@
-+name: macOS Intel Wheel
+@@ -71,3 +71,8 @@ foreach(CC_SRCS ${ALL_TEST_SRCS})
+   db_test_force_load_core(${CC_TARGET})
+   cc_test_suite(zvec ${CC_TARGET})
+ endforeach()
 +
-+on:
-+  pull_request:
-+    branches: [ main ]
-+    types: [opened, synchronize, reopened, ready_for_review]
-+    paths:
-+      - 'CMakeLists.txt'
-+      - 'pyproject.toml'
-+      - 'src/binding/python/**'
-+      - 'python/tests/conftest.py'
-+      # The wheel job selects test_native_platform_lifecycle by name.
-+      - 'python/tests/test_collection_diskann.py'
-+      - '.github/workflows/_build_wheel_job.yml'
-+      - '.github/workflows/nightly_macos_wheel.yml'
-+      - '.github/scripts/macos_x64_python_smoke.py'
-+  schedule:
-+    # Daily at 01:17 China Standard Time, before the 03:00 cache warmup.
-+    - cron: '17 17 * * *'
-+  workflow_dispatch:
-+
-+concurrency:
-+  group: macos-intel-wheel-${{ github.ref }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  build-and-test-wheel-macos-x64:
-+    if: >-
-+      github.event_name != 'pull_request' ||
-+      (!github.event.pull_request.draft &&
-+       !contains(github.event.pull_request.title, 'wip'))
-+    name: Build & Test Wheel (macos-x64)
-+    uses: ./.github/workflows/_build_wheel_job.yml
-+    with:
-+      runner: macos-15-intel
-+      build_identifier: cp311-macosx_x86_64
-+      publish: false
-```
-
-**File**: `cmake/bazel.cmake` (modified, +1/-1)
-```diff
-@@ -1194,7 +1194,7 @@ function(cc_test)
-   endif()
-   # iOS: add sandbox helper to redirect CWD to writable directory
-   if(IOS)
--    list(APPEND CC_ARGS_SRCS "${PROJECT_ROOT_DIR}/tests/ios_test_sandbox.cc")
-+    list(APPEND CC_ARGS_SRCS "$<TARGET_OBJECTS:zvec_ios_test_sandbox>")
-     # Arrow's iOS code references CoreFoundation symbols; link Apple frameworks
-     list(APPEND CC_ARGS_LDFLAGS
-       -framework CoreFoundation
-```
-
-**File**: `tests/CMakeLists.txt` (modified, +10/-0)
-```diff
-@@ -23,6 +23,16 @@ set(ZVEC_TEST_COST_buffer_storage_write_test 90)
- set(ZVEC_TEST_COST_forward_filter_collection_test 80)
- set(ZVEC_TEST_COST_flat_sparse_searcher_test 80)
- 
-+if(IOS)
-+    # Compile once per SDK and link the constructor directly into each test.
-+    add_library(zvec_ios_test_sandbox OBJECT EXCLUDE_FROM_ALL ios_test_sandbox.cc)
-+    set_target_properties(zvec_ios_test_sandbox PROPERTIES
-+        CXX_STANDARD ${CC_CXX_STANDARD}
-+        CXX_STANDARD_REQUIRED ON
-+        CXX_EXTENSIONS OFF
-+    )
++if(MSVC)
++  # collection_test.cc exceeds the standard COFF section limit on Windows ARM64.
++  target_compile_options(collection_test PRIVATE /bigobj)
 +endif()
+```
+
+**File**: `tests/db/collection_test.cc` (modified, +86/-0)
+```diff
+@@ -17,20 +17,24 @@
+ #include <atomic>
+ #include <cctype>
+ #include <chrono>
++#include <cstdarg>
+ #include <cstddef>
+ #include <cstdint>
+ #include <filesystem>
+ #include <fstream>
++#include <future>
+ #include <iostream>
+ #include <memory>
+ #include <mutex>
+ #include <numeric>
+ #include <random>
+ #include <string>
++#include <string_view>
+ #include <system_error>
+ #include <thread>
+ #include <utility>
+ #include <vector>
++#include <ailego/pattern/scope_guard.h>
+ #include <arrow/acero/api.h>
+ #include <arrow/compute/initialize.h>
+ #ifdef _WIN32
+@@ -675,6 +679,88 @@ TEST_F(CollectionTest, UpsertsRecoverWhenIdMapIsAheadOfManifest) {
+   EXPECT_TRUE(stale.value().empty());
+ }
+ 
++TEST_F(CollectionTest, OptimizeKeepsReplayBlockAfterFailedUpsertFlush) {
++  ASSERT_NO_FATAL_FAILURE(create(make_schema()));
++  std::vector<Doc> initial{make_doc("existing", 1)};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(initial), 1));
++  ASSERT_TRUE(collection_->optimize().ok());
++  std::vector<Doc> second{make_doc("other", 2)};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(second), 1));
 +
- cc_directories(ailego)
- cc_directories(db)
- cc_directories(core)
++  // Pause the second optimize after it has compacted both input segments,
++  // while concurrent writes are allowed and before it publishes its version.
++  struct CompactBarrier final : ailego::Logger {
++    int init(const ailego::Params &) override {
++      return 0;
++    }
++    int cleanup() override {
++      return 0;
++    }
++    void log(int, const char *, int, const char *format, va_list) override {
++      if (std::string_view(format) == "Compacted scalar and scalar index") {
++        compacted.set_value();
++        EXPECT_EQ(resume.get_future().wait_for(std::chrono::seconds(30)),
++                  std::future_status::ready);
++      }
++    }
++    std::promise<void> compacted;
++    std::promise<void> resume;
++  };
++  auto barrier = std::make_shared<CompactBarrier>();
++  auto previous = ailego::LoggerBroker::Register(barrier);
++  ailego::LoggerBroker::SetLevel(ailego::Logger::LEVEL_INFO);
++  auto optimizer =
++      std::async(std::launch::async, [&] { return collection_->optimize(); });
++  uint32_t manifest_id = 0;
++  auto manifest_path = [&] {
++    return FileHelper::MakeFilePath(col_path, FileID::MANIFEST_FILE,
++                                    manifest_id);
++  };
++  {
++    auto release = ailego::ScopeGuard::Make([&] {
++      barrier->resume.set_value();
++      auto status = optimizer.get();
++      ailego::LoggerBroker::Register(previous);
++      ailego::LoggerBroker::SetLevel(ailego::Logger::LEVEL_WARN);
++      EXPECT_TRUE(status.ok()) << status.message();
++    });
++    ASSERT_EQ(
++        barrier->compacted.get_future().wait_for(std::chrono::seconds(10)),
++        std::future_status::ready);
++    for (const auto &entry : std::filesystem::directory_iterator(col_path)) {
++      if (entry.path().stem() == GetFileName(FileID::MANIFEST_FILE)) {
++        manifest_id =
++            std::stoul(entry.path().extension().string().substr(1)) + 1;
++      }
++    }
++    ASSERT_GT(manifest_id, 0u);
++    std::vector<Doc> updates{make_doc("existing", 3)};
++    ASSERT_NO_FATAL_FAILURE(expect_write(collection_->upsert(updates), 1));
++    ASSERT_TRUE(FileHelper::CreateDirectory(manifest_path()));
++    auto status = collection_->flush();
++    ASSERT_FALSE(status.ok());
++    ASSERT_NE(status.message().find(manifest_path()), std::string::npos);
++    ASSERT_TRUE(FileHelper::RemoveDirectory(manifest_path()));
++  }
++
++  // Block the close-time retry to reopen with exactly the manifest that
++  // optimize published and the WAL left by the failed flush.
++  ASSERT_TRUE(FileHelper::FileExists(manifest_path()));
++  ++manifest_id;
++  ASSERT_TRUE(FileHelper::CreateDirectory(manifest_path()));
++  ASSERT_FALSE(collection_->close().ok());
++  ASSERT_TRUE(FileHelper::RemoveDirectory(manifest_path()));
++  ASSERT_NO_FATAL_FAILURE(reopen());
++  ASSERT_NO_FATAL_FAILURE(expect_value("existing", 3));
++  ASSERT_NO_FATAL_FAILURE(expect_value("other", 2));
++  SearchQuery query;
++  query.topk_ = 10;
++  query.filter_ = "value = 1";
++  auto stale = collection_->query(query);
++  ASSERT_TRUE(stale.has_value()) << stale.error().message();
++  EXPECT_TRUE(stale->empty());
++}
++
+ TEST_F(CollectionTest, Feature_Write_InvalidIdRejectsWholeBatch) {
+   ASSERT_NO_FATAL_FAILURE(create(make_schema()));
+   std::vector<Doc> initial{make_doc("existing", 1)};
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1011** (2026-12-17): fix(db): propagate forward read errors through fetch and query execution (@iaojnh)
+- **PR #1009** (2026-12-17): fix(android): copy RocksDB checkpoints when hard links are denied (@egolearner)
+- **PR #1008** (2026-12-17): feat(core): support paged OptKmeans training and propagate Lloyd and PQ failures (@iaojnh)
 - **PR #1005** (2026-12-16): docs(readme): simplify the durable storage description [skip ci] (@egolearner)
 - **PR #1004** (2026-12-16): ci: combine iOS builds and run Intel macOS wheel checks nightly (@egolearner)
 - **PR #1002** (2026-12-15): fix(build): export guards of inline function statics on ELF (@luoxiaojian)
-- **PR #996** (2026-12-14): ci(android): free runner disk space for AVD and fail fast on emulator exit (@egolearner)
-- **PR #995** (2026-12-14): ci: install the ccache binary on Intel macOS (@iaojnh)
-- **PR #994** (2026-12-15): ci: optimize build caching, linkers, test parallelism, and add main cache warmup (@egolearner)
 
 ---
 
@@ -1458,69 +2347,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: combine iOS builds and run Intel macOS wheel checks nightly
+## X. build): reconfigure CMake when source or test files change
 
 **RULE**:
-When implementing operations in `.github/scripts/ios_build_targets.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/ailego/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `22bd21c9`: ci: combine iOS builds and run Intel macOS wheel checks nightly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33dad914`: build): reconfigure CMake when source or test files change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/ios_build_targets.sh`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ailego/CMakeLists.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#!/usr/bin/env bash
-# Build and verify the targets shared by the device and simulator CI builds.
-set -euo pipefail
-
-sdk=$1
-build_dir=$2
-sdk_path=$(xcrun --sdk "$sdk" --show-sdk-path)
-
-if [[ "${ARROW_CACHE_HIT:-}" == "true" ]]; then
-  arrow_arg="-DZVEC_PREBUILT_ARROW_DIR=$ARROW_CACHE_DIR"
-else
-  arrow_arg="-DZVEC_EXPORT_ARROW_DIR=$ARROW_CACHE_DIR"
-fi
-
-cmake -S . -B "$build_dir" -G Ninja \
-  -DCMAKE_SYSTEM_NAME=iOS \
-  -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
-  -DCMAKE_OSX_ARCHITECTURES=arm64 \
-  -DCMAKE_OSX_SYSROOT="$sdk_path" \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_ZVEC_SHARED=OFF \
-  -DBUILD_ZVEC_AILEGO_SHARED=OFF \
-  -DBUILD_ZVEC_CORE_SHARED=OFF \
-  -DBUILD_PYTHON_BINDINGS=OFF \
-  -DBUILD_BENCHMARKS=OFF \
-  -DBUILD_CPP_EXAMPLES=ON \
-  -DENABLE_WERROR=ON \
-  "$arrow_arg" \
-  -DCMAKE_INSTALL_PREFIX="$PWD/$build_dir/install" \
-  -DIOS=ON \
-  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-  -DCMAKE_C_COMPILER_LAUNCHER=ccache \
-  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-
-cmake --build "$build_dir" --parallel "$NPROC"
-
-if [[ "${BUILD_ONLY:-false}" != "true" ]]; then
-  cmake --build "$build_dir" --target zvec_cpp_examples --parallel "$NPROC"
-  for example in ailego-example core-example external-vector
+file(GLOB_RECURSE ALL_SRCS CONFIGURE_DEPENDS *.cc *.c *.h)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+file(GLOB_RECURSE ALL_SRCS *.cc *.c *.h)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `22bd21c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33dad914` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

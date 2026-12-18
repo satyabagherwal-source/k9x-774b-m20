@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T07:19:40.595Z",
+  "last_updated": "2026-12-18T07:34:34.147Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-C0JP",
+      "id": "CD-ACV2",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-C0JP-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ACV2-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -163370,6 +163370,37 @@
       "source_repo": "jellyfin-swiftfin",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-28DACE-item-view-stutter-on-focus-changes.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-A6LQ",
+      "directive_title": "reconfigure CMake when source or test files change",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "625dc73f",
+      "staged_file": "11_INBOX/candidate-directives/CD-A6LQ-reconfigure-cmake-when-source-or-test-files-change.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-AB4M",
+      "directive_title": "build): reconfigure CMake when source or test files change",
+      "source_repo": "alibaba-zvec-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AB4M-build-reconfigure-cmake-when-source-or-test-files-change.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-85F65D",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-85F65D-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-18"
     }
   ]

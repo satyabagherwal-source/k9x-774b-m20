@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T07:19:37.353Z",
-    "lastVerified": "2026-12-18T07:19:37.353Z",
+    "lastChecked": "2026-12-18T07:34:29.914Z",
+    "lastVerified": "2026-12-18T07:34:29.914Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T06:43:37.041Z",
-    "lastVerified": "2026-12-18T06:43:37.041Z",
+    "lastChecked": "2026-12-18T07:34:22.092Z",
+    "lastVerified": "2026-12-18T07:34:22.092Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -999,8 +999,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T01:19:59.259Z",
-    "lastVerified": "2026-12-18T01:19:59.259Z",
+    "lastChecked": "2026-12-18T07:34:17.096Z",
+    "lastVerified": "2026-12-18T07:34:17.096Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -1754,14 +1754,14 @@
     "officialUrl": "https://github.com/alibaba/zvec",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-17T02:04:59.198Z",
-    "lastVerified": "2026-12-17T02:04:59.198Z",
+    "lastChecked": "2026-12-18T07:34:23.340Z",
+    "lastVerified": "2026-12-18T07:34:23.340Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "8a40ac189f272c8bf4539fc9f08497125c41ea18df434f2a4f4fb7c4cc98e6f1",
+    "contentHash": "9d1b984bcbf10f09b034863a70474e6757fa3f193d911bd429a4e9836fc037fd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3139,9 +3139,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-16T18:28:48.693Z",
+    "lastChecked": "2026-12-18T07:34:07.112Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-16T18:28:48.693Z"
+    "lastVerified": "2026-12-18T07:34:07.112Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -4663,9 +4663,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-17T04:33:21.017Z",
+    "lastChecked": "2026-12-18T07:34:14.621Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-17T04:33:21.017Z"
+    "lastVerified": "2026-12-18T07:34:14.621Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -9755,9 +9755,9 @@
   "sergdort-moderncleanarchitectureswiftui": {
     "name": "ModernCleanArchitectureSwiftUI",
     "officialUrl": "https://github.com/sergdort/ModernCleanArchitectureSwiftUI",
-    "lastChecked": "2026-12-15T00:36:33.746Z",
+    "lastChecked": "2026-12-18T07:34:12.517Z",
     "revisionIdentifier": "4fd07daa",
-    "lastVerified": "2026-12-15T00:36:33.746Z"
+    "lastVerified": "2026-12-18T07:34:12.517Z"
   },
   "exyte-popupview": {
     "name": "PopupView",
@@ -16068,6 +16068,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
     "contentHash": "9f85ed33cf221dc049fb75a5f9ad164c73823bfccca7425f44f7696c66804b70",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-qwen4-35b-a3b-gguf": {
+    "name": "unsloth/Qwen4-35B-A3B-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T07:34:09.676Z",
+    "lastVerified": "2026-12-18T07:34:09.676Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+    "contentHash": "01e79527590203ebe5e174e5eefac1f2b8b977cbfa52ec1427c56e3d071cda89",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

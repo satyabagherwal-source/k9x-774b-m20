@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T07:19:32.413Z",
-  "total_cycles_completed": 18798,
-  "total_learnings_persisted": 18798,
-  "total_rules_promoted": 15958,
+  "last_updated": "2026-12-18T07:34:25.573Z",
+  "total_cycles_completed": 18800,
+  "total_learnings_persisted": 18800,
+  "total_rules_promoted": 15959,
   "history": [
-    {
-      "timestamp": "2026-12-17T17:09:29.679Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T17:09:34.360Z",
-      "repository": "actions/actions-runner-controller",
-      "learningId": "learn-github-actions-actions-runner-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T17:24:19.720Z",
       "repository": "Sentinel7/h3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T07:19:32.413Z",
       "repository": "jellyfin/Swiftfin",
       "learningId": "learn-github-jellyfin-swiftfin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T07:34:10.952Z",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T07:34:25.573Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

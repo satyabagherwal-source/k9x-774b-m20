@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-SE3H",
-    "timestamp": "2026-12-16T15:13:08.957Z",
-    "repository": "projectcontour/contour",
-    "learningId": "learn-github-projectcontour-contour",
-    "contentHash": "f67152bdb440c83e426b9a67c0bf74d4f5ea68942afbf87ca08671185edd5e5d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-SFG1",
-    "timestamp": "2026-12-16T15:13:10.705Z",
-    "repository": "RustCrypto/hashes",
-    "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "53fa84480de992746b1b7209df95acb219a99aecd0918127a2202b988adcfa91",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-SIG9",
     "timestamp": "2026-12-16T15:13:14.601Z",
     "repository": "ytsaurus/ytsaurus",
@@ -7490,6 +7460,36 @@
     "repository": "jellyfin/Swiftfin",
     "learningId": "learn-github-jellyfin-swiftfin",
     "contentHash": "70dd571a3f86ff16af6e6bb67fdf02950f41d7241db16ac56a77a8b9ca9bb8bb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-9UYG",
+    "timestamp": "2026-12-18T07:34:10.936Z",
+    "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+    "contentHash": "01e79527590203ebe5e174e5eefac1f2b8b977cbfa52ec1427c56e3d071cda89",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-A68L",
+    "timestamp": "2026-12-18T07:34:25.557Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "9d1b984bcbf10f09b034863a70474e6757fa3f193d911bd429a4e9836fc037fd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
