@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T03:37:45.127Z",
-  "total_records": 4345,
+  "last_updated": "2026-12-18T03:50:03.242Z",
+  "total_records": 4347,
   "domains": {
     "A": {
       "total": 47,
@@ -1555,7 +1555,7 @@
       ]
     },
     "F": {
-      "total": 201,
+      "total": 203,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1757,7 +1757,9 @@
         "domain_intelligence-design-intelligence-touchlab-kampkit-learnings-core-invariants",
         "domain_intelligence-design-intelligence-inclusionai-lingsante-3-1-air-vl-core-invariants",
         "DOM-F-B2512E73",
-        "domain_intelligence-design-intelligence-hf-inclusionai-lingsante-3-1-air-vl-learnings-core-invariant"
+        "domain_intelligence-design-intelligence-hf-inclusionai-lingsante-3-1-air-vl-learnings-core-invariant",
+        "domain_intelligence-design-intelligence-igorescodro-alkaa-core-invariants",
+        "domain_intelligence-design-intelligence-igorescodro-alkaa-learnings-core-invariants"
       ]
     },
     "G": {
@@ -31883,8 +31885,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "a4fa98645f45910eeb12c9becc98be9970be08abe9aab1a7b8bbfefccf26db08",
-      "created_at": "2026-12-17T00:28:31.071Z"
+      "content_hash": "b273ab820fa9da632c3e22606a05f4cd6583a98f25503a2a1a66accfd9f73bb6",
+      "created_at": "2026-12-18T03:49:57.014Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -31892,8 +31894,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "8044b285b349bbaaaee4343bbc28d667205cf7e120beab27fa34eb1917da7422",
-      "created_at": "2026-12-17T00:28:40.820Z"
+      "content_hash": "ec6499a2be2e64ca146092303d91693833020ffd3a47db09f17de2cd968192fd",
+      "created_at": "2026-12-18T03:50:03.242Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -53581,8 +53583,8 @@
       "title": "Research & Knowledge Intelligence: poseljacob/Inkling-2-Mini-tweet-v5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-poseljacob-inkling-2-mini-tweet-v5-research-knowledge-intelligence-poseljacob.md",
       "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
-      "content_hash": "f44455e40131a52901ee2f82ca46ccbc9fe00d31cf0eb58488a18d588cd8ed3d",
-      "created_at": "2026-12-09T21:02:14.844Z"
+      "content_hash": "e19d5ae787e92190006eecb4df4a4d78390a9733b69c4314d5dfeee41ef61272",
+      "created_at": "2026-12-18T03:49:46.814Z"
     },
     "DOM-D-1F7B1CE8": {
       "record_id": "DOM-D-1F7B1CE8",
@@ -53632,8 +53634,8 @@
       "title": "Research & Knowledge Intelligence: hf-poseljacob-inkling-2-mini-tweet-v5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-poseljacob-inkling-2-mini-tweet-v5-learnings",
-      "content_hash": "57025ba513d33c87cf3b6d101674aa5a7634789e5bb5f6691e3ba9fa8542a72a",
-      "created_at": "2026-12-09T21:02:26.353Z"
+      "content_hash": "46235347381a6c9282622a7d18f30611ca6de1a6ce419de4238562394685a66b",
+      "created_at": "2026-12-18T03:50:00.687Z"
     },
     "domain_intelligence-technical-construction-intelligence-garrytan-gstack-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-garrytan-gstack-core-invariants",
@@ -77677,6 +77679,24 @@
       "repository": "mohamedrejeb-calf-learnings",
       "content_hash": "657d7b16c7eced15eb2fc0308ccf665fc93844194d820258b71ca1d2f20e9af8",
       "created_at": "2026-12-18T03:37:45.127Z"
+    },
+    "domain_intelligence-design-intelligence-igorescodro-alkaa-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-igorescodro-alkaa-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: igorescodro/alkaa Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-igorescodro-alkaa-design-intelligence-igorescodro-alkaa-core-invariants.md",
+      "repository": "igorescodro/alkaa",
+      "content_hash": "9b6667236461bd530212ae1ea98aca638d6e7765dcbd9b1c5253e7055b7d002f",
+      "created_at": "2026-12-18T03:49:54.944Z"
+    },
+    "domain_intelligence-design-intelligence-igorescodro-alkaa-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-igorescodro-alkaa-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: igorescodro-alkaa-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-igorescodro-alkaa-learnings-design-intelligence-igorescodro-alkaa-learnings-core.md",
+      "repository": "igorescodro-alkaa-learnings",
+      "content_hash": "899ac2c6211baeee9cbbde8b37446eba46a224a6821429b8d9924f5acbecfba2",
+      "created_at": "2026-12-18T03:50:01.878Z"
     }
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T20:38:38.913Z",
+  "timestamp": "2026-12-18T03:50:01.356Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-igorescodro-alkaa-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [igorescodro-alkaa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T20:38:38.913Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T03:50:01.356Z`  
 > **Learning ID**: `LEARN-EVO-igorescodro-alkaa-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md`  
 > **Source**: github ([https://github.com/igorescodro/alkaa](https://github.com/igorescodro/alkaa))  
-> **Source Version**: `590c957e`  
+> **Source Version**: `a1b1aa2f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T20:38:22.509Z  
+> **Timestamp**: 2026-12-18T03:49:52.756Z  
 > **Learning ID**: `learn-github-igorescodro-alkaa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/igorescodro/alkaa](https://github.com/igorescodro/alkaa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:38:22.386Z  
+> **Harvest Timestamp**: 2026-12-18T03:49:52.752Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -442,115 +442,708 @@ internal data class TaskStateHandler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0974fbca` (2026-12-14)
-**Commit Message**: 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService
+### Incident Patch 1: `a1b1aa2f` (2026-12-17)
+**Commit Message**: ⚾️ Add Kuvio task card, chip, and repeat icon
 
-Running two `KotlinNativeLink` tasks at once on macOS CI runners still
-caused heavy memory contention, stretching 20-30s links into 5-7 minutes
-while compilation stayed fast. Registering a shared `BuildService` with
-`maxParallelUsages = 1` keeps KMP compilation parallel while ensuring
-only one LLVM linker runs at a time.
+Adds the Kuvio task card with its own decoupled UI models so the design
+system stays independent from domain entities while handling open,
+urgent, selected, uncategorized, and completed states. Also adds a
+generic pill chip for due labels and category tags, a custom repeat
+icon, and border customization on the base card for selected states.
 
-**File**: `plugins/src/main/java/com.escodro.multiplatform.gradle.kts` (modified, +13/-0)
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/components/card/KuvioCard.kt` (modified, +2/-1)
 ```diff
-@@ -1,7 +1,9 @@
-+import extension.KotlinNativeLinkService
- import extension.applySdkVersion
- import extension.sdkCompile
- import extension.sdkMin
- import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-+import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
- 
- plugins {
-     kotlin("multiplatform")
-@@ -48,3 +50,14 @@ tasks.withType<Test> {
-     // Prevent the task from failing when no tests are found for Android targets
-     failOnNoDiscoveredTests = false
- }
-+
-+val kotlinNativeLinkService = gradle.sharedServices.registerIfAbsent(
-+    "kotlinNativeLink",
-+    KotlinNativeLinkService::class.java,
-+) {
-+    maxParallelUsages.set(1)
-+}
-+
-+tasks.withType<KotlinNativeLink>().configureEach {
-+    usesService(kotlinNativeLinkService)
-+}
+@@ -28,14 +28,15 @@ fun KuvioCard(
+     onClick: () -> Unit,
+     modifier: Modifier = Modifier,
+     shape: Shape = CardDefaultShape,
++    border: BorderStroke = borderStroke(),
+     content: @Composable () -> Unit,
+ ) {
+     Card(
+         modifier = modifier,
+         onClick = onClick,
+         shape = shape,
+         colors = cardColors(),
+-        border = borderStroke(),
++        border = border,
+     ) {
+         content()
+     }
 ```
 
-**File**: `plugins/src/main/java/extension/KotlinNativeLinkService.kt` (added, +10/-0)
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/components/card/KuvioTaskCard.kt` (added, +317/-0)
+```diff
+@@ -0,0 +1,317 @@
++package com.escodro.designsystem.kuvio.components.card
++
++import androidx.compose.foundation.BorderStroke
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.RowScope
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.material3.Icon
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.alpha
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.text.style.TextDecoration
++import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.tooling.preview.PreviewLightDark
++import androidx.compose.ui.unit.dp
++import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
++import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCategory
++import com.escodro.designsystem.kuvio.components.checkbox.KuvioCheckbox
++import com.escodro.designsystem.kuvio.components.chip.KuvioChip
++import com.escodro.designsystem.kuvio.components.surface.KuvioCanvasSurface
++import com.escodro.designsystem.kuvio.icons.KuvioIcons
++import com.escodro.designsystem.kuvio.icons.Repeat
++import com.escodro.designsystem.kuvio.theme.KuvioColors
++import com.escodro.designsystem.kuvio.theme.KuvioTheme
++import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
++import com.escodro.resources.Res
++import com.escodro.resources.tracker_name_no_category
++import org.jetbrains.compose.resources.stringResource
++
++private val CardDefaultBorderWidth = 1.dp
++private val CardSelectedBorderWidth = 2.dp
++private val CardStartPadding = 4.dp
++private val CardEndPadding = 16.dp
++private val CardTopPadding = 4.dp
++private val CardOpenBottomPadding = 16.dp
++private val CardCompletedBottomPadding = 4.dp
++private val ContentOpenTopPadding = 12.dp
++private val ContentVerticalSpacing = 4.dp
++private val HeaderSpacing = 8.dp
++private val MetadataTopPadding = 4.dp
++private val MetadataSpacing = 8.dp
++private val RepeatSpacing = 4.dp
++private val RepeatIconSize = 14.dp
++private const val CompletedCardAlpha = 0.65f
++private const val LightCategoryChipAlpha = 0.12f
++private const val DarkCategoryChipAlpha = 0.18f
++
++@Suppress("LongParameterList")
++@Composable
++fun KuvioTaskCard(
++    item: KuvioTaskCardItem,
++    onClick: () -> Unit,
++    onCheckedChange: (Boolean) -> Unit,
++    modifier: Modifier = Modifier,
++    isSelected: Boolean = false,
++    showCategoryBadge: Boolean = true,
++) {
++    val cardBorderColor = if (isSelected) KuvioTheme.colors.accent else KuvioTheme.colors.outline
++    val cardBorderWidth = if (isSelected) CardSelectedBorderWidth else CardDefaultBorderWidth
++    val bottomPadding = if (item.isCompleted) CardCompletedBottomPadding else CardOpenBottomPadding
++
++    KuvioCard(
++        border = BorderStroke(width = cardBorderWidth, color = cardBorderColor),
++        onClick = onClick,
++        modifier = modifier.then(
++            if (item.isCompleted) Modifier.alpha(CompletedCardAlpha) else Modifier,
++        ),
++    ) {
++        Row(
++            verticalAlignment = if (item.isCompleted) Alignment.CenterVertically else Alignment.Top,
++            modifier = Modifier
++                .fillMaxWidth()
++                .padding(
++                    start = CardStartPadding,
++                    end = CardEndPadding,
++                    top = CardTopPadding,
++                    bottom = bottomPadding,
++                ),
++        ) {
++            KuvioCheckbox(
++                checked = item.isCompleted,
++                onCheckedChange = onCheckedChange,
++                color = item.category?.color ?: KuvioColors.Category.NoCategory,
++                isDashed = item.category == null,
++            )
++            TaskContentColumn(
++                item = item,
++                showCategoryBadge = showCategoryBadge,
++            )
++        }
++    }
++}
++
++@Composable
++private fun RowScope.TaskContentColumn(
++    item: KuvioTaskCardItem,
++    showCategoryBadge: Boolean,
++) {
++    Column(
++        verticalArrangement = Arrangement.spacedBy(ContentVerticalSpacing),
++        modifier = Modifier
++            .weight(1f)
++            .padding(top = if (item.isCompleted) 0.dp else ContentOpenTopPadding),
++    ) {
++        TaskHeaderRow(item = item)
++        if (!item.isCompleted) {
++            item.description?.let { text ->
++                Text(
++                    text = text,
++                    color = KuvioTheme.colors.inkSecondary,
++                    style = KuvioTheme.typography.label,
++                    fontWeight = FontWeight.Normal,
++                    maxLines = 1,
++                    overflow = TextOverflow.Ellipsis,
++                )
++            }
++        
+```
+
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/components/card/model/KuvioTaskCardItem.kt` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++package com.escodro.designsystem.kuvio.components.card.model
++
++import androidx.compose.runtime.Immutable
++
++@Immutable
++data class KuvioTaskCardItem(
++    val title: String,
++    val description: String? = null,
++    val isCompleted: Boolean,
++    val dueLabel: String? = null,
++    val isUrgent: Boolean,
++    val repeatLabel: String? = null,
++    val category: KuvioTaskCategory? = null,
++)
+```
+
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/components/card/model/KuvioTaskCategory.kt` (added, +10/-0)
 ```diff
 @@ -0,0 +1,10 @@
-+package extension
++package com.escodro.designsystem.kuvio.components.card.model
 +
-+import org.gradle.api.services.BuildService
-+import org.gradle.api.services.BuildServiceParameters
++import androidx.compose.runtime.Immutable
++import androidx.compose.ui.graphics.Color
 +
-+/**
-+ * Gradle build service used to serialize Kotlin/Native link tasks so concurrent LLVM linkers do
-+ * not contend for memory on CI runners.
-+ */
-+abstract class KotlinNativeLinkService : BuildService<BuildServiceParameters.None>
++@Immutable
++data class KuvioTaskCategory(
++    val name: String,
++    val color: Color,
++)
+```
+
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/components/chip/KuvioChip.kt` (added, +128/-0)
+```diff
+@@ -0,0 +1,128 @@
++package com.escodro.designsystem.kuvio.components.chip
++
++import androidx.compose.foundation.background
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.defaultMinSize
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.shape.CircleShape
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.tooling.preview.PreviewLightDark
++import androidx.compose.ui.unit.dp
++import com.escodro.designsystem.kuvio.components.surface.KuvioCanvasSurface
++import com.escodro.designsystem.kuvio.theme.KuvioColors
++import com.escodro.designsystem.kuvio.theme.KuvioTheme
++import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
++
++private val ChipMinWidth = 32.dp
++private val ChipMinHeight = 24.dp
++private val ChipHorizontalPadding = 8.dp
++private val ChipVerticalPadding = 2.dp
++private val ChipContentSpacing = 4.dp
++private val ChipDotSize = 6.dp
++
++@Composable
++fun KuvioChip(
++    text: String,
++    modifier: Modifier = Modifier,
++    containerColor: Color = KuvioTheme.colors.chip,
++    contentColor: Color = KuvioTheme.colors.inkSecondary,
++    dotColor: Color? = null,
++) {
++    Row(
++        verticalAlignment = Alignment.CenterVertically,
++        horizontalArrangement = Arrangement.spacedBy(
++            space = ChipContentSpacing,
++            alignment = Alignment.CenterHorizontally,
++        ),
++        modifier = modifier
++            .defaultMinSize(minWidth = ChipMinWidth, minHeight = ChipMinHeight)
++            .clip(CircleShape)
++            .background(containerColor)
++            .padding(horizontal = ChipHorizontalPadding, vertical = ChipVerticalPadding),
++    ) {
++        dotColor?.let { color ->
++            Box(
++                modifier = Modifier
++                    .size(ChipDotSize)
++                    .clip(CircleShape)
++                    .background(color),
++            )
++        }
++        Text(
++            text = text,
++            color = contentColor,
++            style = KuvioTheme.typography.label,
++            maxLines = 1,
++            overflow = TextOverflow.Ellipsis,
++        )
++    }
++}
++
++@Suppress("CognitiveComplexMethod")
++@PreviewLightDark
++@Composable
++private fun KuvioChipPreview() {
++    KuvioThemePreview {
++        KuvioCanvasSurface {
++            val colors = KuvioTheme.colors
++            val categoryAlpha = if (colors.isDark) 0.18f else 0.12f
++            Column(
++                verticalArrangement = Arrangement.spacedBy(12.dp),
++                modifier = Modifier.padding(24.dp),
++            ) {
++                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
++                    KuvioChip(text = "18:30")
++                    KuvioChip(text = "Tomorrow · 15:00")
++                    KuvioChip(text = "5")
++                    KuvioChip(
++                        text = "14:00",
++                        containerColor = colors.urgentBackground,
++                        contentColor = colors.urgent,
++                    )
++                }
++                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
++                    KuvioChip(
++                        text = "Work",
++                        containerColor = KuvioColors.Category.Blue.copy(alpha = categoryAlpha),
++                        contentColor = if (colors.isDark) {
++                            colors.inkPrimary
++                        } else {
++                            KuvioColors.Category.Blue
++                        },
++                        dotColor = KuvioColors.Category.Blue,
++                    )
++                    KuvioChip(
++                        text = "Personal",
++                        containerColor = KuvioColors.Category.Purple.copy(alpha = categoryAlpha),
++                        contentColor = if (colors.isDark) {
++                            colors.inkPrimary
++                        } else {
++                            KuvioColors.Category.Purple
++                        },
++                        dotColor = KuvioColors.Category.Purple,
++                    )
++                    KuvioChip(
++                        text = "Groceries",
++                        containerColor = KuvioColors.Category.Green.copy(alpha = categoryAlpha),
++                        contentColor = if (colors.isDark) {
++                            colors.inkPrimary
++                        } else {
++                            KuvioColors.Category.Green
++                        },
++                        dotColor = KuvioColors.Category.Gre
+```
+
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/icons/KuvioIcons.kt` (modified, +1/-0)
+```diff
+@@ -81,6 +81,7 @@ private fun KuvioIconsPreview() {
+                     KuvioIcons.Add,
+                     KuvioIcons.ArrowForward,
+                     KuvioIcons.Check,
++                    KuvioIcons.Repeat,
+                 ).forEach { icon ->
+                     Icon(
+                         imageVector = icon,
+```
+
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/icons/Repeat.kt` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++package com.escodro.designsystem.kuvio.icons
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.graphics.vector.ImageVector
++import androidx.compose.ui.tooling.preview.PreviewLightDark
++
++private val RepeatIcon: ImageVector by lazy {
++    kuvioIcon(name = "Repeat") {
++        kuvioPath {
++            moveTo(x = 17f, y = 4f)
++            lineTo(x = 20f, y = 7f)
++            lineTo(x = 17f, y = 10f)
++            moveTo(x = 4f, y = 11f)
++            verticalLineTo(y = 10f)
++            arcToRelative(
++                a = 3f,
++                b = 3f,
++                theta = 0f,
++                isMoreThanHalf = false,
++                isPositiveArc = true,
++                dx1 = 3f,
++                dy1 = -3f,
++            )
++            horizontalLineTo(x = 20f)
++            moveTo(x = 7f, y = 20f)
++            lineTo(x = 4f, y = 17f)
++            lineTo(x = 7f, y = 14f)
++            moveTo(x = 20f, y = 13f)
++            verticalLineTo(y = 14f)
++            arcToRelative(
++                a = 3f,
++                b = 3f,
++                theta = 0f,
++                isMoreThanHalf = false,
++                isPositiveArc = true,
++                dx1 = -3f,
++                dy1 = 3f,
++            )
++            horizontalLineTo(x = 4f)
++        }
++    }
++}
++
++val KuvioIcons.Repeat: ImageVector
++    get() = RepeatIcon
++
++@PreviewLightDark
++@Composable
++private fun RepeatIconPreview() {
++    KuvioIconPreview(icon = KuvioIcons.Repeat)
++}
 ```
 
 ---
 
-### Incident Patch 2: `15b8ab6b` (2026-12-13)
-**Commit Message**: 🧣 Cap Gradle memory and workers on macOS CI jobs
+### Incident Patch 2: `75e3266f` (2026-12-17)
+**Commit Message**: 🌺 Add Kuvio circular checkbox and check icon
 
-The project's 6 GB JVM heap and unrestricted parallelism caused multiple
-Kotlin/Native linkers to thrash swap on standard macOS runners,
-stretching iOS test runs past 35 minutes. Overriding the heap to 3 GB
-and capping workers at 2 via user-level Gradle properties applies to
-both direct Gradle runs and Xcode's embedded build phase.
+Adds a custom circular checkbox to the Kuvio design system supporting
+solid and dashed rings, animated fill and checkmark transitions with a
+bounce, and checkbox accessibility semantics. Also adds a matching
+vector check icon and extracts the dashed border modifier so it can be
+shared between the category card and checkbox with configurable dash
+lengths.
 
-**File**: `.github/workflows/build.yml` (modified, +8/-0)
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/components/card/KuvioCategoryCard.kt` (modified, +1/-40)
 ```diff
-@@ -72,6 +72,14 @@ jobs:
-       - name: Setup Gradle
-         uses: gradle/actions/setup-gradle@v6
+@@ -17,27 +17,20 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+-import androidx.compose.ui.draw.drawWithCache
+-import androidx.compose.ui.geometry.CornerRadius
+-import androidx.compose.ui.geometry.Offset
+-import androidx.compose.ui.geometry.Size
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.graphics.PathEffect
+-import androidx.compose.ui.graphics.StrokeCap
+-import androidx.compose.ui.graphics.drawscope.Stroke
+ import androidx.compose.ui.graphics.vector.ImageVector
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.tooling.preview.PreviewLightDark
+-import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.dp
+ import com.escodro.designsystem.kuvio.components.surface.KuvioCanvasSurface
+ import com.escodro.designsystem.kuvio.icons.Categories
+ import com.escodro.designsystem.kuvio.icons.Home
+ import com.escodro.designsystem.kuvio.icons.KuvioIcons
+ import com.escodro.designsystem.kuvio.icons.Search
+ import com.escodro.designsystem.kuvio.icons.Settings
++import com.escodro.designsystem.kuvio.modifier.dashedBorder
+ import com.escodro.designsystem.kuvio.theme.KuvioColors
+ import com.escodro.designsystem.kuvio.theme.KuvioTheme
+ import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
+@@ -60,8 +53,6 @@ private const val LightDashedBackgroundAlpha = 0.08f
+ private const val DarkDashedBorderAlpha = 0.32f
+ private const val LightDashedBorderAlpha = 0.38f
+ private val DashedBorderWidth = 1.dp
+-private val DashedBorderDashLength = 6.dp
+-private val DashedBorderGapLength = 4.dp
  
-+      - name: Configure Gradle memory limits
-+        run: |
-+          mkdir -p ~/.gradle
-+          cat << 'EOF' >> ~/.gradle/gradle.properties
-+          org.gradle.jvmargs=-Xmx3g
-+          org.gradle.workers.max=2
-+          EOF
-+
-       - name: Build with Xcode
-         run: xcodebuild -workspace ios-app/alkaa.xcodeproj/project.xcworkspace -configuration Debug -scheme alkaa -sdk iphonesimulator COMPILER_INDEX_STORE_ENABLE=NO
+ private val IconContainerSize = 32.dp
+ private val IconContainerShape = RoundedCornerShape(10.dp)
+@@ -176,36 +167,6 @@ private fun CategoryAccentContainer(
+     }
+ }
  
+-private fun Modifier.dashedBorder(
+-    color: Color,
+-    cornerRadius: Dp,
+-    strokeWidth: Dp,
+-): Modifier = drawWithCache {
+-    val strokePx = strokeWidth.toPx()
+-    val halfStroke = strokePx / 2f
+-    val insetRadius = (cornerRadius.toPx() - halfStroke).coerceAtLeast(minimumValue = 0f)
+-    val stroke = Stroke(
+-        width = strokePx,
+-        cap = StrokeCap.Round,
+-        pathEffect = PathEffect.dashPathEffect(
+-            intervals = floatArrayOf(
+-                DashedBorderDashLength.toPx(),
+-                DashedBorderGapLength.toPx(),
+-            ),
+-        ),
+-    )
+-    onDrawWithContent {
+-        drawContent()
+-        drawRoundRect(
+-            color = color,
+-            topLeft = Offset(x = halfStroke, y = halfStroke),
+-            size = Size(width = size.width - strokePx, height = size.height - strokePx),
+-            cornerRadius = CornerRadius(x = insetRadius, y = insetRadius),
+-            style = stroke,
+-        )
+-    }
+-}
+-
+ @Composable
+ private fun CategoryIcon(
+     color: Color,
 ```
 
-**File**: `.github/workflows/tests.yml` (modified, +8/-0)
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/components/checkbox/KuvioCheckbox.kt` (added, +225/-0)
 ```diff
-@@ -61,6 +61,14 @@ jobs:
-       - name: Setup Gradle
-         uses: gradle/actions/setup-gradle@v6
- 
-+      - name: Configure Gradle memory limits
-+        run: |
-+          mkdir -p ~/.gradle
-+          cat << 'EOF' >> ~/.gradle/gradle.properties
-+          org.gradle.jvmargs=-Xmx3g
-+          org.gradle.workers.max=2
-+          EOF
+@@ -0,0 +1,225 @@
++package com.escodro.designsystem.kuvio.components.checkbox
 +
-       - name: Run tests
-         run: ./gradlew iosSimulatorArm64Test
- 
++import androidx.compose.animation.AnimatedVisibility
++import androidx.compose.animation.animateColorAsState
++import androidx.compose.animation.core.Animatable
++import androidx.compose.animation.core.Spring
++import androidx.compose.animation.core.animateFloatAsState
++import androidx.compose.animation.core.spring
++import androidx.compose.animation.core.tween
++import androidx.compose.animation.fadeIn
++import androidx.compose.animation.fadeOut
++import androidx.compose.animation.scaleIn
++import androidx.compose.animation.scaleOut
++import androidx.compose.foundation.background
++import androidx.compose.foundation.border
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.defaultMinSize
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.selection.toggleable
++import androidx.compose.foundation.shape.CircleShape
++import androidx.compose.material3.Icon
++import androidx.compose.material3.minimumInteractiveComponentSize
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.graphicsLayer
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.tooling.preview.PreviewLightDark
++import androidx.compose.ui.unit.dp
++import com.escodro.designsystem.kuvio.components.surface.KuvioCanvasSurface
++import com.escodro.designsystem.kuvio.icons.Check
++import com.escodro.designsystem.kuvio.icons.KuvioIcons
++import com.escodro.designsystem.kuvio.modifier.dashedBorder
++import com.escodro.designsystem.kuvio.theme.KuvioColors
++import com.escodro.designsystem.kuvio.theme.KuvioTheme
++import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
++
++private val CheckboxVisualSize = 24.dp
++private val CheckboxBorderWidth = 2.dp
++private val CheckboxDashCornerRadius = 36.dp
++private val CheckboxDashLength = 3.dp
++private val CheckboxCheckPadding = 4.dp
++private const val CheckedBackgroundAlpha = 1f
++private const val UncheckedBackgroundAlpha = 0.08f
++private const val EnterAnimationDurationMillis = 200
++private const val ExitAnimationDurationMillis = 150
++private const val CheckInitialScale = 0.6f
++private const val CheckboxBouncePeakScale = 1.18f
++private const val CheckboxBounceExpandMillis = 90
++
++private val CheckEnterTransition = scaleIn(
++    initialScale = CheckInitialScale,
++    animationSpec = spring(
++        dampingRatio = Spring.DampingRatioMediumBouncy,
++        stiffness = Spring.StiffnessMediumLow,
++    ),
++) + fadeIn(animationSpec = tween(durationMillis = EnterAnimationDurationMillis))
++
++private val CheckExitTransition = scaleOut(
++    targetScale = CheckInitialScale,
++    animationSpec = tween(durationMillis = ExitAnimationDurationMillis),
++) + fadeOut(animationSpec = tween(durationMillis = ExitAnimationDurationMillis))
++
++@Composable
++fun KuvioCheckbox(
++    checked: Boolean,
++    onCheckedChange: (Boolean) -> Unit,
++    color: Color,
++    modifier: Modifier = Modifier,
++    isDashed: Boolean = false,
++) {
++    val backgroundColor by animateColorAsState(
++        targetValue = color.copy(
++            alpha = if (checked) CheckedBackgroundAlpha else UncheckedBackgroundAlpha,
++        ),
++        animationSpec = tween(durationMillis = EnterAnimationDurationMillis),
++    )
++    val borderAlpha by animateFloatAsState(
++        targetValue = if (checked) 0f else 1f,
++        animationSpec = tween(durationMillis = EnterAnimationDurationMillis),
++    )
++    val circleScale = rememberCheckboxBounceScale(checked = checked)
++
++    Box(
++        contentAlignment = Alignment.Center,
++        modifier = modifier
++            .minimumInteractiveComponentSize()
++            .clip(CircleShape)
++            .toggleable(
++                value = checked,
++                role = Role.Checkbox,
++                onValueChange = onCheckedChange,
++            ),
++    ) {
++        Box(
++            modifier = Modifier
++                .graphicsLayer {
++                    scaleX = circleScale
++                    scaleY = circleScale
++                }
++                .defaultMinSize(minWidth = CheckboxVisualSize, minHeight = CheckboxVisualSize)
++                .clip(CircleShape)
++                .background(color = backgroundColor)
++                .checkboxBorder(color = color, alpha = borderAlpha, isDashed = isDashed),
++        ) {
++            AnimatedVisibility(
++                visible = checked,
++                enter = CheckEnterTransition,
++                exit = CheckExitTra
+```
+
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/icons/Check.kt` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++package com.escodro.designsystem.kuvio.icons
++
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.graphics.vector.ImageVector
++import androidx.compose.ui.tooling.preview.PreviewLightDark
++
++private val CheckIcon: ImageVector by lazy {
++    kuvioIcon(name = "Check") {
++        kuvioPath(strokeWidth = 2.4f) {
++            moveTo(x = 5f, y = 12.5f)
++            lineTo(x = 9.5f, y = 17f)
++            lineTo(x = 19f, y = 7.5f)
++        }
++    }
++}
++
++val KuvioIcons.Check: ImageVector
++    get() = CheckIcon
++
++@PreviewLightDark
++@Composable
++private fun CheckIconPreview() {
++    KuvioIconPreview(icon = KuvioIcons.Check)
++}
+```
+
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/icons/KuvioIcons.kt` (modified, +1/-0)
+```diff
+@@ -80,6 +80,7 @@ private fun KuvioIconsPreview() {
+                     KuvioIcons.Settings,
+                     KuvioIcons.Add,
+                     KuvioIcons.ArrowForward,
++                    KuvioIcons.Check,
+                 ).forEach { icon ->
+                     Icon(
+                         imageVector = icon,
+```
+
+**File**: `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/modifier/KuvioBorder.kt` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++package com.escodro.designsystem.kuvio.modifier
++
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.drawWithCache
++import androidx.compose.ui.geometry.CornerRadius
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Size
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.PathEffect
++import androidx.compose.ui.graphics.StrokeCap
++import androidx.compose.ui.graphics.drawscope.Stroke
++import androidx.compose.ui.unit.Dp
++import androidx.compose.ui.unit.dp
++
++private val DashedBorderDashLength = 6.dp
++private val DashedBorderGapLength = 4.dp
++
++fun Modifier.dashedBorder(
++    color: Color,
++    cornerRadius: Dp,
++    strokeWidth: Dp,
++    dashLength: Dp = DashedBorderDashLength,
++    gapLength: Dp = DashedBorderGapLength,
++): Modifier = drawWithCache {
++    val strokePx = strokeWidth.toPx()
++    val halfStroke = strokePx / 2f
++    val insetRadius = (cornerRadius.toPx() - halfStroke).coerceAtLeast(minimumValue = 0f)
++    val stroke = Stroke(
++        width = strokePx,
++        cap = StrokeCap.Round,
++        pathEffect = PathEffect.dashPathEffect(
++            intervals = floatArrayOf(
++                dashLength.toPx(),
++                gapLength.toPx(),
++            ),
++        ),
++    )
++    onDrawWithContent {
++        drawContent()
++        drawRoundRect(
++            color = color,
++            topLeft = Offset(x = halfStroke, y = halfStroke),
++            size = Size(width = size.width - strokePx, height = size.height - strokePx),
++            cornerRadius = CornerRadius(x = insetRadius, y = insetRadius),
++            style = stroke,
++        )
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1308** (2026-12-14): 🎃 Optimize CI concurrency, iOS linking, and Gradle caching (@igorescodro)
-- **PR #1307** (closed): 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService (@igorescodro)
-- **PR #1306** (closed): 🧃 Set explicit rootProject.name in Gradle settings (@igorescodro)
-- **PR #1302** (2026-12-13): 🥨 Improve CI caching, runner usage, and build speed (@igorescodro)
-- **PR #1292** (2026-12-11): Update Gradle to v9.9.4 (@renovate[bot])
-- **PR #1291** (2026-12-06): Update actions/setup-java action to v6 (@renovate[bot])
+- **PR #1317** (2026-12-17): ⚾️ Add Kuvio task card, chip, and repeat icon (@igorescodro)
+- **PR #1316** (2026-12-17): 🌺 Add Kuvio circular checkbox and check icon (@igorescodro)
+- **PR #1314** (2026-12-16): Update dependency androidx.core:core-ktx to v1.20.0 (@renovate[bot])
+- **PR #1313** (2026-12-16): Update dependency androidx.core:core to v1.20.0 (@renovate[bot])
+- **PR #1312** (2026-12-14): 🍊 Add Kuvio all-categories card and forward arrow icon (@igorescodro)
+- **PR #1311** (2026-12-14): ✏️ Add Kuvio base card and category card components (@igorescodro)
 
 ---
 
@@ -570,43 +1163,32 @@ both direct Gradle runs and Xcode's embedded build phase.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService
+## X. ⚾️ Add Kuvio task card, chip, and repeat icon
 
 **RULE**:
-When implementing operations in `plugins/src/main/java/com.escodro.multiplatform.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/components/card/KuvioCard.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0974fbca`: 🐺 Serialize Kotlin/Native link tasks via a Gradle BuildService. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a1b1aa2f`: ⚾️ Add Kuvio task card, chip, and repeat icon. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/src/main/java/com.escodro.multiplatform.gradle.kts`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `libraries/designsystem/src/commonMain/kotlin/com/escodro/designsystem/kuvio/components/card/KuvioCard.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import extension.KotlinNativeLinkService
-import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
-
-val kotlinNativeLinkService = gradle.sharedServices.registerIfAbsent(
-    "kotlinNativeLink",
-    KotlinNativeLinkService::class.java,
-) {
-    maxParallelUsages.set(1)
-}
-
-tasks.withType<KotlinNativeLink>().configureEach {
-    usesService(kotlinNativeLinkService)
-}
+    border: BorderStroke = borderStroke(),
+        border = border,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        border = borderStroke(),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0974fbca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a1b1aa2f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

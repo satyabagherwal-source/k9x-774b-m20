@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T00:28:40.255Z",
+  "timestamp": "2026-12-18T03:50:02.752Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-peerdb-io-peerdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [peerdb-io-peerdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T00:28:40.255Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T03:50:02.752Z`  
 > **Learning ID**: `LEARN-EVO-peerdb-io-peerdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `5b73935e`  
+> **Source Version**: `e62cbe0d`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T00:28:28.361Z  
+> **Timestamp**: 2026-12-18T03:49:54.689Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T00:28:28.355Z  
+> **Harvest Timestamp**: 2026-12-18T03:49:54.682Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1653,349 +1653,354 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f49ed8b` (2026-12-15)
-**Commit Message**: PG-PG DDL replication (12/18): row-level security and policies (#5166)
+### Incident Patch 1: `ca064b4f` (2026-12-17)
+**Commit Message**: fix(postgres): validate SELECT on child tables before snapshot (#5060)
 
-**Postgres → Postgres DDL replication, part 12 of 18.** Row-level
-security and policies on mirrored tables (`plan_policy.go`, plus one
-`d.diffPolicies()` call in `tableDiff.diff` in `plan_table.go`).
+DBI-1322
 
-### What
-- **Policies** are created, dropped and renamed (`diffPolicies`, paired
-by OID then name). A policy whose command, roles, permissiveness or
-`USING`/`WITH CHECK` expressions change (`policyChanged`) is dropped and
-recreated, since the source's `ALTER POLICY` keeps the OID. Creates
-carry `OnlyIfMissing` and renames are guarded, so replays are
-idempotent.
-- **Roles:** `createPolicy` sets `RequiresRoles` to the policy's
-non-`public` roles, so the apply step skips the policy with a notice
-when the destination lacks one of them.
-- **Row-level security** is enabled and disabled (`diffRowSecurity`).
-`FORCE ROW LEVEL SECURITY` is reported as a notice but not applied,
-because it would subject PeerDB's own writes to the policies.
+With CTID block partitioning, snapshots of partitioned and inherited
+tables read each child table directly, and children don't inherit the
+parent's grants. Validation only probed the parent, so mirrors and
+resyncs passed validation and then retried on `permission denied
+(42501)` for every unreadable child.
 
-### Review notes
-- A policy with a command outside `policyCommands` pages instead of
-being applied.
-- Policy expression text comes from the post snapshot as-is; it is valid
-on the destinat
+- For each table whose snapshot uses CTID block partitioning,
+`CheckSourceTables` checks every non-partitioned descendant for USAGE on
+its schema and SELECT on the table or the selected columns. Other
+snapshots read through the parent and are skipped: PG < 14, compressed
+hypertables, custom partition keys, a single-partition override, or CTID
+partitioning disabled.
+- `GetQRepPartitions` and validation share the default partition key
+logic and the partitioning predicate, now in `flow/pkg/postgres`.
+- One recursive catalog query that only expands tables with
+`relhassubclass`. Stress-tested on PG 12 and PG 18: under 1s cold with
+1003 roots and about 19.5k unreadable children.
+- Mirror creation, resync and table-level resync all run the check
+through `ValidateMirrorSource`.
 
-**File**: `flow/connectors/postgres/ddl/plan_policy.go` (added, +92/-0)
+---------
+
+Co-authored-by: 
+
+**File**: `flow/connectors/postgres/cdc.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,92 @@
-+package ddl
-+
-+import (
-+	"fmt"
-+	"slices"
-+	"strings"
-+)
-+
-+func (d *tableDiff) polRef(name string) *ObjectRef { return subRef(KindPolicy, d.dest, name) }
-+
-+var policyCommands = map[string]string{"r": "SELECT", "a": "INSERT", "w": "UPDATE", "d": "DELETE", "*": "ALL"}
-+
-+func policyChanged(a, b *Policy) bool {
-+	return a.Permissive != b.Permissive || a.Cmd != b.Cmd || !slices.Equal(a.Roles, b.Roles) ||
-+		!eqPtr(a.Using, b.Using) || !eqPtr(a.WithCheck, b.WithCheck)
-+}
-+
-+func (d *tableDiff) diffPolicies() {
-+	all := func(*Policy) bool { return true }
-+	ps := pairs(filterPtrs(d.pre.Policies, all), filterPtrs(d.post.Policies, all),
-+		func(x *Policy) OID { return x.OID }, func(x *Policy) string { return x.Name })
-+	for _, ab := range ps {
-+		a, b := ab[0], ab[1]
-+		switch {
-+		case b == nil:
-+			d.dropPolicy(a.Name)
-+		case a == nil:
-+			d.createPolicy(b)
-+		case policyChanged(a, b):
-+			// ALTER POLICY keeps the oid, so a changed body is recreated whatever the oid; the
-+			// post expression text is valid on the destination, whose renames match the source's
-+			d.dropPolicy(a.Name)
-+			d.createPolicy(b)
-+		case a.Name != b.Name:
-+			d.guarded(phaseOther, d.polRef(a.Name), d.polRef(b.Name),
-+				"ALTER POLICY "+qi(a.Name)+" ON "+d.dest+" RENAME TO "+qi(b.Name))
-+		}
-+	}
-+	d.diffRowSecurity()
-+}
-+
-+func (d *tableDiff) diffRowSecurity() {
-+	pre, post := d.pre, d.post
-+	if pre.RLS != post.RLS {
-+		if post.RLS {
-+			d.alter(phaseOther, "ENABLE ROW LEVEL SECURITY")
-+		} else {
-+			d.alter(phaseOther, "DISABLE ROW LEVEL SECURITY")
-+		}
-+	}
-+	if !pre.RLSForced && post.RLSForced {
-+		d.p.notice(post.QName, false,
-+			"FORCE ROW LEVEL SECURITY is not applied to the destination table: it would subject PeerDB's own writes to the policies")
-+	}
-+}
-+
-+func (d *tableDiff) dropPolicy(name string) {
-+	d.emit(phaseDrop, Statement{SQL: "DROP POLICY IF EXISTS " + qi(name) + " ON " + d.dest})
-+}
-+
-+func (d *tableDiff) createPolicy(x *Policy) {
-+	kind := "PERMISSIVE"
-+	if !x.Permissive {
-+		kind = "RESTRICTIVE"
-+	}
-+	cmd, ok := policyCommands[x.Cmd]
-+	if !ok {
-+		d.page("policy %s has unknown command %q; not applied", x.Name, x.Cmd)
-+		return
-+	}
-+	var roles, required []string
-+	for _, r := range x.Roles {
-+		if r == "public" {
-+			roles = append(roles, "PUBLIC")
-+		} else {
-+			roles = append(roles, qi(r))
-+			required = append(required, r)
-+		}
-+	}
-+	if len(roles) == 0 {
-+		roles = []string{"PUBLIC"}
-+	}
-+	var b strings.Builder
-+	fmt.Fprintf(&b, "CREATE POLICY %s ON %s AS %s FOR %s TO %s", qi(x.Name), d.dest, kind, cmd, strings.Join(roles, ", "))
-+	if x.Using != nil {
-+		fmt.Fprintf(&b, " USING (%s)", *x.Using)
-+	}
-+	if x.WithCheck != nil {
-+		fmt.Fprintf(&b, " WITH CHECK (%s)", *x.WithCheck)
-+	}
-+	d.emit(phaseOther, Statement{SQL: b.String(), OnlyIfMissing: d.polRef(x.Name), RequiresRoles: required})
-+}
+@@ -163,7 +163,7 @@ func (c *PostgresConnector) NewPostgresCDCSource(ctx context.Context, cdcConfig
+ 	if err != nil {
+ 		return nil, fmt.Errorf("error getting major version: %w", err)
+ 	}
+-	if majorVersion >= shared.POSTGRES_13 {
++	if majorVersion >= pkg_pg.POSTGRES_13 {
+ 		if err := c.conn.QueryRow(ctx,
+ 			"SELECT COALESCE(pubviaroot, false) FROM pg_publication WHERE pubname=$1",
+ 			cdcConfig.Publication,
 ```
 
-**File**: `flow/connectors/postgres/ddl/plan_policy_test.go` (added, +60/-0)
+**File**: `flow/connectors/postgres/client.go` (modified, +11/-10)
 ```diff
-@@ -0,0 +1,60 @@
-+package ddl
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestPlanPolicies(t *testing.T) {
-+	pre := table(col(1, "a", "int"))
-+	pre.Policies = []Policy{
-+		{OID: 10, Name: "p_change", Cmd: "r", Roles: []string{"public"}, Using: ptr("true"), Permissive: true},
-+		{OID: 11, Name: "p_drop", Cmd: "*", Roles: []string{"public"}, Using: ptr("true"), Permissive: true},
-+		{OID: 12, Name: "p_rename", Cmd: "*", Roles: []string{"public"}, Using: ptr("true"), Permissive: true},
-+	}
-+	post := table(col(1, "a", "int"))
-+	post.Policies = []Policy{
-+		{OID: 10, Name: "p_change", Cmd: "w", Roles: []string{"bob", "public"}, Using: ptr("(a > 0)"), WithCheck: ptr("(a < 9)")},
-+		{OID: 12, Name: "p_renamed", Cmd: "*", Roles: []string{"public"}, Using: ptr("true"), Permissive: true},
-+		{OID: 13, Name: "p_new", Cmd: "a", Roles: []string{"carol"}, WithCheck: ptr("true"), Permissive: true},
-+	}
-+	plan := planDiff(t, pre, post)
-+	require.Equal(t, []string{
-+		`DROP POLICY IF EXISTS "p_change" ON "dst"."T1"`,
-+		`DROP POLICY IF EXISTS "p_drop" ON "dst"."T1"`,
-+		`CREATE POLICY "p_change" ON "dst"."T1" AS RESTRICTIVE FOR UPDATE TO "bob", PUBLIC USING ((a > 0)) WITH CHECK ((a < 9))`,
-+		`CREATE POLICY "p_new" ON "dst"."T1" AS PERMISSIVE FOR INSERT TO "carol" WITH CHECK (true)`,
-+		`ALTER POLICY "p_rename" ON "dst"."T1" RENAME TO "p_renamed"`,
-+	}, sqls(plan))
-+	var roles [][]string
-+	for _, st := range plan.Statements {
-+		if st.RequiresRoles != nil {
-+			roles = append(roles, st.RequiresRoles)
-+		}
-+	}
-+	require.Equal(t, [][]string{{"bob"}, {"carol"}}, roles)
-+}
-+
-+func TestPlanPolicyRolesSplit(t *testing.T) {
-+	pre := table(col(1, "a", "int"))
-+	pre.Policies = []Policy{{OID: 10, Name: "p", Cmd: "r", Roles: []string{"a b"}, Using: ptr("true"), Permissive: true}}
-+	post := table(col(1, "a", "int"))
-+	post.Policies = []Policy{{OID: 10, Name: "p", Cmd: "r", Roles: []string{"a", "b"}, Using: ptr("true"), Permissive: true}}
-+	require.Equal(t, []string{
-+		`DROP POLICY IF EXISTS "p" ON "dst"."T1"`,
-+		`CREATE POLICY "p" ON "dst"."T1" AS PERMISSIVE FOR SELECT TO "a", "b" USING (true)`,
-+	}, sqls(planDiff(t, pre, post)))
-+}
-+
-+func TestPlanRowSecurity(t *testing.T) {
-+	post := table(col(1, "a", "int"))
-+	post.RLS, post.RLSForced = true, true
-+	plan := planDiff(t, table(col(1, "a", "int")), post)
-+	require.Equal(t, []string{`ALTER TABLE "dst"."T1" ENABLE ROW LEVEL SECURITY`}, sqls(plan))
-+	require.Equal(t, []string{"FORCE ROW LEVEL SECURITY is not applied to the destination table: " +
-+		"it would subject PeerDB's own writes to the policies"}, infos(plan))
-+
-+	plan = planDiff(t, post, table(col(1, "a", "int")))
-+	require.Equal(t, []string{`ALTER TABLE "dst"."T1" DISABLE ROW LEVEL SECURITY`}, sqls(plan))
-+}
-```
-
-**File**: `flow/connectors/postgres/ddl/plan_table.go` (modified, +1/-0)
-```diff
-@@ -161,6 +161,7 @@ func (d *tableDiff) diff() {
- 	d.diffConstraints()
- 	d.diffIndexes()
- 	d.diffTriggers()
-+	d.diffPolicies()
- 	d.diffChildren()
- }
+@@ -18,6 +18,7 @@ import (
+ 	"github.com/PeerDB-io/peerdb/flow/internal"
+ 	"github.com/PeerDB-io/peerdb/flow/model"
+ 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
+ 	"github.com/PeerDB-io/peerdb/flow/shared"
+ 	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
+ )
+@@ -297,19 +298,19 @@ func getSlotInfo(
+ 	peerdbManagedOnly bool,
+ 	customSlotNames []string,
+ ) ([]*protos.SlotInfo, error) {
+-	pgversion, err := shared.GetMajorVersion(ctx, conn)
++	pgversion, err := pkg_pg.GetMajorVersion(ctx, conn)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 	walStatusSelect := "prs.wal_status"
+ 	safeWalSizeSelect := "prs.safe_wal_size"
+-	if pgversion < shared.POSTGRES_13 {
++	if pgversion < pkg_pg.POSTGRES_13 {
+ 		walStatusSelect = "'unknown'"
+ 		safeWalSizeSelect = "NULL::bigint"
+ 	}
  
-```
-
-**File**: `flow/e2e/postgres_postgres/ddl_scenarios_test.go` (modified, +17/-0)
-```diff
-@@ -235,3 +235,20 @@ func (s PeerFlowE2ETestSuitePG) Test_DDL_Replication_Triggers() {
- 	require.Contains(s.t, dst, "t2_fill BEFORE INSERT OR UPDATE ON ")
- 	require.NotContains(s.t, dst, "t2_gone")
- }
-+
-+// Row-level security and policies on mirrored tables are replicated.
-+func (s PeerFlowE2ETestSuitePG) Test_DDL_Replication_Policies() {
-+	dst := s.runScenario("policies", nil,
-+		"ALTER TABLE S.t1 ENABLE ROW LEVEL SECURITY",
-+		"CREATE POLICY readers ON S.t1 FOR SELECT USING (b > 0)",
-+		"CREATE POLICY writers ON S.t1 AS RESTRICTIVE FOR INSERT WITH CHECK (a IS NOT NULL)",
-+		"ALTER POLICY readers ON S.t1 RENAME TO all_readers",
-+		"ALTER POLICY all_readers ON S.t1 USING (b > 1)",
-+		"CREATE POLICY gone ON S.t2 USING (true)",
-+		"DROP POLICY gone ON S.t2",
-+		"INSERT INTO S.t1 (id, a) VALUES (1000, 'x')",
-+	)
-+	require.Contains(s.t, dst, "policy t1.all_readers SELECT (b > 1)")
-+	require.Contains(s.t, dst, "table t1 rls=t")
-+	require.NotContains(s.t, dst, "policy t2.gone")
-+}
-```
-
----
-
-### Incident Patch 2: `d3193168` (2026-12-16)
-**Commit Message**: Classify MongoDB ping write timeout as recoverable (#5244)
-
-The MongoDB source ping can fail with `unable to write wire message to
-network ... write: connection timed out` when a pooled connection has
-gone dead. The driver reports it as a code 0 `CommandError`, so it fell
-through to `OTHER`.
-
-Classify it as `ErrorRetryRecoverable`, like the read-side `incomplete
-read of message header` in #4571. The driver closes the failed
-connection, so the retry runs on a new one.
-
-Resolves DBI-1459
-
-**File**: `flow/alerting/classifier.go` (modified, +7/-0)
-```diff
-@@ -48,6 +48,7 @@ const (
- 	MongoShutdownInProgress              = "(ShutdownInProgress)"
- 	MongoInterruptedDueToReplStateChange = "(InterruptedDueToReplStateChange) operation was interrupted"
- 	MongoIncompleteReadOfMessageHeader   = "incomplete read of message header"
-+	MongoUnableToWriteWireMessage        = "unable to write wire message to network"
- 	MongoTLSInvalidServerCertSignature   = "tls: invalid signature by the server certificate"
- 	MongoInvalidResumeToken              = "Invalid resume token"
- 	MongoTooManyCursorsOpened            = "Cannot open a new cursor since too many cursors are already opened"
-@@ -1035,6 +1036,12 @@ func GetErrorClass(ctx context.Context, err error) (ErrorClass, ErrorInfo) {
- 			return ErrorRetryRecoverable, mongoErrorInfo
+ 	ldwMBSelect := "NULL::bigint"
+-	if pgversion >= shared.POSTGRES_13 {
++	if pgversion >= pkg_pg.POSTGRES_13 {
+ 		ldwMBSelect = `(
+ 			SELECT (pg_size_bytes(setting || COALESCE(unit,'')) / 1024 / 1024)::bigint
+ 			FROM pg_settings WHERE name='logical_decoding_work_mem'
+@@ -323,7 +324,7 @@ func getSlotInfo(
+ 		NULL::bigint
+ 	`
+ 	statsJoin := ""
+-	if pgversion >= shared.POSTGRES_14 {
++	if pgversion >= pkg_pg.POSTGRES_14 {
+ 		statsSelect = `
+ 			EXTRACT(EPOCH FROM psrs.stats_reset)::bigint,
+ 			psrs.spill_txns,
+@@ -553,7 +554,7 @@ func (c *PostgresConnector) CreatePublication(
+ 		return fmt.Errorf("[publication-creation] error checking Postgres version: %w", err)
+ 	}
+ 	var pubViaRootString string
+-	if pgversion >= shared.POSTGRES_13 {
++	if pgversion >= pkg_pg.POSTGRES_13 {
+ 		pubViaRootString = " WITH(publish_via_partition_root=true)"
+ 	}
+ 	// Create the publication to help filter changes only for the given tables
+@@ -629,7 +630,7 @@ func (c *PostgresConnector) createSlotAndPublication(
+ 				return model.SetupReplicationResult{}, fmt.Errorf("[slot] error checking if in recovery: %w", err)
+ 			}
+ 
+-			if pgversion >= shared.POSTGRES_17 && !isInRecovery {
++			if pgversion >= pkg_pg.POSTGRES_17 && !isInRecovery {
+ 				optionsString = " (FAILOVER 'true')"
+ 			}
  		}
- 
-+		// The driver closes a connection whose socket write failed, so the retry runs on a new one.
-+		// https://github.com/mongodb/mongo-go-driver/blob/v2.10.1/x/mongo/driver/topology/connection.go#L420-L429
-+		if mongoCmdErr.HasErrorMessage(MongoUnableToWriteWireMessage) {
-+			return ErrorRetryRecoverable, mongoErrorInfo
-+		}
-+
- 		// this often happens on Mongo Atlas as part of maintenance and should recover
- 		// (ShutdownInProgress code should be 91, but we have observed 0 in the past, so string match to be safe)
- 		// The message differs between mongod and mongos, so only the code name is matched.
-```
-
-**File**: `flow/alerting/classifier_test.go` (modified, +29/-0)
-```diff
-@@ -1392,6 +1392,35 @@ func TestMongosShutdownInProgressDuringHandshakeShouldBeIgnored(t *testing.T) {
- 	}, errInfo, "Unexpected error info")
+@@ -652,14 +653,14 @@ func (c *PostgresConnector) createSlotAndPublication(
+ 				Conn:             nil,
+ 				SlotName:         res.SlotName,
+ 				SnapshotName:     "",
+-				SupportsTIDScans: pgversion >= shared.POSTGRES_13,
++				SupportsTIDScans: pgversion >= pkg_pg.POSTGRES_13,
+ 			}, nil
+ 		}
+ 		return model.SetupReplicationResult{
+ 			Conn:             conn,
+ 			SlotName:         res.SlotName,
+ 			SnapshotName:     res.SnapshotName,
+-			SupportsTIDScans: pgversion >= shared.POSTGRES_13,
++			SupportsTIDScans: pgversion >= pkg_pg.POSTGRES_13,
+ 		}, nil
+ 	} else {
+ 		c.logger.Info("Replication slot already exists", slog.String("slot", slot))
+@@ -783,9 +784,9 @@ func (c *PostgresConnector) jobMetadataExists(ctx context.Context, jobName strin
+ 	return result.Bool, nil
  }
  
-+func TestMongoPingWriteTimeoutShouldBeRecoverable(t *testing.T) {
-+	connErr := topology.ConnectionError{
-+		ConnectionID: "newcomer-shard-00-01.hilcj.mongodb.net:27017[-9]",
-+		Wrapped: fmt.Errorf("%w: client timed out waiting for server response: "+
-+			"write tcp 192.0.2.78:60758->198.51.100.212:27017: write: connection timed out", context.DeadlineExceeded),
-+	}
-+	// the driver wraps network errors without a code and copies the connection error text into the message
-+	networkErr := driver.Error{
-+		//nolint:lll // production error text
-+		Message: "connection(newcomer-shard-00-01.hilcj.mongodb.net:27017[-9]) unable to write wire message to network: context deadline exceeded: client timed out waiting for server response: write tcp 192.0.2.78:60758->198.51.100.212:27017: write: connection timed out",
-+		Labels:  []string{driver.NetworkError},
-+		Wrapped: connErr,
-+	}
-+	cmdErr := mongo.CommandError{
-+		Code:    networkErr.Code,
-+		Message: networkErr.Message,
-+		Labels:  networkErr.Labels,
-+		Name:    networkErr.Name,
-+		Wrapped: networkErr,
-+	}
-+	err := fmt.Errorf("connection to source down: %w", fmt.Errorf("failed to ping MongoDB: %w", cmdErr))
-+	errorClass, errInfo := GetErrorClass(t.Context(), err)
-+	require.Equal(t, ErrorRetryRecoverable, errorClass, "Unexpected error class")
-+	require.Equal(t, ErrorInfo{
-+		Source: ErrorSourceMongoDB,
-+		Code:   "0",
-+	}, errInfo, "Unexpected error info")
-+}
-+
- func TestMongoPoolErrorShouldBeRecoverable(t *testing.T) {
- 	//nolint:lll
- 	err := fmt.Errorf("change stream error: connection pool for abc.123.mongodb.net:27017 was cleared because another operation failed with: (InterruptedDueToReplStateChange) operation was interrupted")
+-func (c *PostgresConnector) MajorVersion(ctx context.Context) (shared.PGVersion, error) {
++func (c *PostgresConnector) MajorVersion(ctx context.Context) (pkg_pg.PGVersion, error) {
+ 	if c.pgVersion == 0 {
+-		pgVersion, err := shared.GetMajorVersion(ctx, c.conn)
++		pgVersion, err := pkg_pg.GetMajorVersion(ctx, c.conn)
+ 		if err != nil {
+ 			return 0, err
+ 		}
 ```
 
----
-
-### Incident Patch 3: `a5998d54` (2026-12-16)
-**Commit Message**: Disable Next.js AGENTS.md generation in UI (#5234)
-
-Since Next 16.5, `next dev` writes and restores `ui/AGENTS.md` with
-agent instructions on every start, leaving an untracked file in the
-tree. Turn off both generated blocks via `agentRules: false` and
-`experimental.agentUpgrade: false`.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `ui/next.config.js` (modified, +4/-0)
+**File**: `flow/connectors/postgres/ddl/source.go` (modified, +3/-2)
 ```diff
-@@ -17,6 +17,10 @@ const nextConfig = {
-   images: {
-     unoptimized: true,
-   },
-+  agentRules: false,
-+  experimental: {
-+    agentUpgrade: false,
-+  },
- };
+@@ -14,6 +14,7 @@ import (
  
- module.exports = nextConfig;
+ 	"github.com/PeerDB-io/peerdb/flow/internal"
+ 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
+ 	"github.com/PeerDB-io/peerdb/flow/shared"
+ 	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
+ )
+@@ -36,11 +37,11 @@ type execer interface {
+ // capture, by doing what TrackTables does in a transaction that is rolled back. Logical decoding
+ // messages reach pgoutput only from Postgres 14 on.
+ func CheckCapture(ctx context.Context, conn *pgx.Conn, sourceTables []string) error {
+-	pgVersion, err := shared.GetMajorVersion(ctx, conn)
++	pgVersion, err := pkg_pg.GetMajorVersion(ctx, conn)
+ 	if err != nil {
+ 		return fmt.Errorf("failed to get Postgres version: %w", err)
+ 	}
+-	if pgVersion < shared.POSTGRES_14 {
++	if pgVersion < pkg_pg.POSTGRES_14 {
+ 		return fmt.Errorf("DDL replication requires Postgres 14 or later on the source, found %d", pgVersion)
+ 	}
+ 	installed, err := InstalledVersion(ctx, conn)
+```
+
+**File**: `flow/connectors/postgres/postgres.go` (modified, +1/-1)
+```diff
+@@ -54,7 +54,7 @@ type PostgresConnector struct {
+ 	clockOffset            time.Duration
+ 	replLock               sync.Mutex
+ 	closeLock              sync.Mutex
+-	pgVersion              shared.PGVersion
++	pgVersion              pkg_pg.PGVersion
+ 	// the destination of the mirror this connector pulls CDC for, when it's a source
+ 	cdcDestinationType protos.DBType
+ 	cdcStoreEnabled    bool
+```
+
+**File**: `flow/connectors/postgres/postgres_destination.go` (modified, +2/-1)
+```diff
+@@ -20,6 +20,7 @@ import (
+ 	"github.com/PeerDB-io/peerdb/flow/internal"
+ 	"github.com/PeerDB-io/peerdb/flow/model"
+ 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
+ 	"github.com/PeerDB-io/peerdb/flow/shared"
+ )
+ 
+@@ -363,7 +364,7 @@ func (c *PostgresConnector) NormalizeRecords(
+ 			SoftDeleteColName: req.SoftDeleteColName,
+ 			SyncedAtColName:   req.SyncedAtColName,
+ 		},
+-		supportsMerge:         pgversion >= shared.POSTGRES_15,
++		supportsMerge:         pgversion >= pkg_pg.POSTGRES_15,
+ 		metadataSchema:        c.metadataSchema,
+ 		alwaysIdentityColumns: alwaysIdentityColumns,
+ 	}
+```
+
+**File**: `flow/connectors/postgres/postgres_publication_test.go` (modified, +4/-3)
+```diff
+@@ -15,6 +15,7 @@ import (
+ 	"github.com/PeerDB-io/peerdb/flow/generated/protos"
+ 	"github.com/PeerDB-io/peerdb/flow/internal"
+ 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
+ 	"github.com/PeerDB-io/peerdb/flow/shared"
+ )
+ 
+@@ -182,7 +183,7 @@ func TestSourceTableMetadataProbesUseOnly(t *testing.T) {
+ 	check := func(name string, exclude ...string) error {
+ 		return connector.CheckSourceTables(ctx,
+ 			[]*common.QualifiedTable{{Namespace: schema, Table: name}},
+-			[]*protos.TableMapping{{SourceTableIdentifier: schema + "." + name, Exclude: exclude}}, "", true)
++			[]*protos.TableMapping{{SourceTableIdentifier: schema + "." + name, Exclude: exclude}}, "", true, nil)
+ 	}
+ 
+ 	for _, tc := range []struct {
+@@ -228,7 +229,7 @@ func TestCheckSourceTablesExceptPublication(t *testing.T) {
+ 	t.Cleanup(func() { connector.Close() })
+ 	version, err := connector.MajorVersion(ctx)
+ 	require.NoError(t, err)
+-	if version < shared.POSTGRES_19 {
++	if version < pkg_pg.POSTGRES_19 {
+ 		t.Skip("FOR ALL TABLES EXCEPT needs Postgres 19")
+ 	}
+ 
+@@ -254,7 +255,7 @@ func TestCheckSourceTablesExceptPublication(t *testing.T) {
+ 			qualified = append(qualified, &common.QualifiedTable{Namespace: schema, Table: table})
+ 			mappings = append(mappings, &protos.TableMapping{SourceTableIdentifier: schema + "." + table})
+ 		}
+-		return connector.CheckSourceTables(ctx, qualified, mappings, pubName, false)
++		return connector.CheckSourceTables(ctx, qualified, mappings, pubName, false, nil)
+ 	}
+ 
+ 	require.NoError(t, check("kept"))
+```
+
+**File**: `flow/connectors/postgres/postgres_source.go` (modified, +3/-3)
+```diff
+@@ -190,7 +190,7 @@ func (c *PostgresConnector) MaybeStartReplication(
+ 	slotName string,
+ 	publicationName string,
+ 	lastOffset int64,
+-	pgVersion shared.PGVersion,
++	pgVersion pkg_pg.PGVersion,
+ ) error {
+ 	if c.replState != nil && (c.replState.Offset != lastOffset ||
+ 		c.replState.Slot != slotName ||
+@@ -234,7 +234,7 @@ func (c *PostgresConnector) MaybeStartReplication(
+ 	return nil
+ }
+ 
+-func (c *PostgresConnector) replicationOptions(publicationName string, pgVersion shared.PGVersion,
++func (c *PostgresConnector) replicationOptions(publicationName string, pgVersion pkg_pg.PGVersion,
+ ) (pglogrepl.StartReplicationOptions, error) {
+ 	pluginArguments := append(make([]string, 0, 3), "proto_version '1'")
+ 
+@@ -245,7 +245,7 @@ func (c *PostgresConnector) replicationOptions(publicationName string, pgVersion
+ 		return pglogrepl.StartReplicationOptions{}, fmt.Errorf("publication name is not set")
+ 	}
+ 
+-	if pgVersion >= shared.POSTGRES_14 {
++	if pgVersion >= pkg_pg.POSTGRES_14 {
+ 		pluginArguments = append(pluginArguments, "messages 'true'")
+ 	}
+ 
+```
+
+**File**: `flow/connectors/postgres/qrep_source.go` (modified, +7/-50)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	"github.com/PeerDB-io/peerdb/flow/model"
+ 	"github.com/PeerDB-io/peerdb/flow/otel_metrics"
+ 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
++	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
+ 	"github.com/PeerDB-io/peerdb/flow/shared"
+ 	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
+ )
+@@ -84,59 +85,15 @@ func (c *PostgresConnector) GetDefaultPartitionKeyForTables(
+ ) (*protos.GetDefaultPartitionKeyForTablesOutput, error) {
+ 	c.logger.Info("Evaluating if tables can perform parallel load")
+ 
+-	output := &protos.GetDefaultPartitionKeyForTablesOutput{
+-		TableDefaultPartitionKeyMapping: make(map[string]string, len(input.TableMappings)),
++	tables := make([]string, 0, len(input.TableMappings))
++	for _, tm := range input.TableMappings {
++		tables = append(tables, tm.SourceTableIdentifier)
+ 	}
+-
+-	pgVersion, err := shared.GetMajorVersion(ctx, c.conn)
++	keys, err := pkg_pg.DefaultSnapshotPartitionKeys(ctx, c.conn, c.logger, tables)
+ 	if err != nil {
+-		return nil, fmt.Errorf("failed to determine server version: %w", err)
+-	}
+-	supportsTidScans := pgVersion >= shared.POSTGRES_14
+-
+-	if supportsTidScans {
+-		for _, tm := range input.TableMappings {
+-			output.TableDefaultPartitionKeyMapping[tm.SourceTableIdentifier] = ctidColumnName
+-		}
++		return nil, err
+ 	}
+-
+-	if !supportsTidScans {
+-		// older versions fall back to full table partitions anyway; nothing more to do
+-		c.logger.Warn("Postgres version does not support TID scans, falling back to full table partitions")
+-		return output, nil
+-	}
+-
+-	var hasTimescale bool
+-	if err := c.conn.QueryRow(ctx,
+-		"SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'timescaledb')").Scan(&hasTimescale); err != nil {
+-		return nil, fmt.Errorf("failed to check for timescaledb extension: %w", err)
+-	}
+-	if !hasTimescale {
+-		return output, nil
+-	}
+-
+-	// compressed hypertables cannot do ctid scans, so disable for them
+-	// NOTE: it appears that the hypercore "TAM" may give us access to ctid scans, but that's to be removed in Timescale 2.22
+-	rows, err := c.conn.Query(ctx, `SELECT DISTINCT hypertable_schema, hypertable_name
+-		FROM timescaledb_information.chunks
+-		WHERE is_compressed='t';`)
+-	if err != nil {
+-		return nil, fmt.Errorf("query compressed hypertables: %w", err)
+-	}
+-	var schema, name string
+-	if _, err := pgx.ForEachRow(rows, []any{&schema, &name}, func() error {
+-		if _, ok := output.TableDefaultPartitionKeyMapping[fmt.Sprintf("%s.%s", schema, name)]; ok {
+-			table := fmt.Sprintf("%s.%s", schema, name)
+-			delete(output.TableDefaultPartitionKeyMapping, table)
+-			c.logger.Warn("table is a compressed hypertable, falling back to full table partition",
+-				slog.String("table", table))
+-		}
+-		return nil
+-	}); err != nil {
+-		return nil, fmt.Errorf("failed to get compressed hypertables: %w", err)
+-	}
+-
+-	return output, nil
++	return &protos.GetDefaultPartitionKeyForTablesOutput{TableDefaultPartitionKeyMapping: keys}, nil
+ }
+ 
+ func (c *PostgresConnector) setTransactionSnapshot(ctx context.Context, tx pgx.Tx, snapshot string) error {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5250** (2026-12-17): Re-enable the pg_dump schema tests on Postgres 19 (@gheorghepucea)
+- **PR #5247** (closed): perf(postgres): probe source tables with FROM ONLY in validation and schema fetch (@jgao54)
+- **PR #5246** (2026-12-17): address test fake in mongodb switchboard (@jgao54)
+- **PR #5245** (2026-12-17): remove PEERDB_POSTGRES_APPLY_CTID_BLOCK_PARTITIONING_OVERRIDE (@jgao54)
 - **PR #5244** (2026-12-16): Classify MongoDB ping write timeout as recoverable (@gheorghepucea)
-- **PR #5242** (2026-12-16): bump timestamp to reduce flaky test (@jgao54)
-- **PR #5238** (2026-12-15): Classify DocumentDB code 36 Connection closed as recoverable (@ilidemi)
-- **PR #5237** (2026-12-15): PG-PG DDL replication: raw table flag, capture install helper, truncate file owners (@iskakaushik)
-- **PR #5236** (2026-12-15): Skip BigQuery destination e2e suites (@dtunikov)
-- **PR #5234** (2026-12-16): Disable Next.js AGENTS.md generation in UI (@dtunikov)
+- **PR #5243** (2026-12-17): feat: upgrade `docker-compose.yml` stable image tags (@github-actions[bot])
 
 ---
 
@@ -2015,66 +2020,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. PG-PG DDL replication (12/18): row-level security and policies
+## X. postgres): validate SELECT on child tables before snapshot
 
 **RULE**:
-When implementing operations in `flow/connectors/postgres/ddl/plan_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/postgres/cdc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f49ed8b`: PG-PG DDL replication (12/18): row-level security and policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca064b4f`: postgres): validate SELECT on child tables before snapshot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/ddl/plan_policy.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/cdc.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package ddl
-
-import (
-	"fmt"
-	"slices"
-	"strings"
-)
-
-func (d *tableDiff) polRef(name string) *ObjectRef { return subRef(KindPolicy, d.dest, name) }
-
-var policyCommands = map[string]string{"r": "SELECT", "a": "INSERT", "w": "UPDATE", "d": "DELETE", "*": "ALL"}
-
-func policyChanged(a, b *Policy) bool {
-	return a.Permissive != b.Permissive || a.Cmd != b.Cmd || !slices.Equal(a.Roles, b.Roles) ||
-		!eqPtr(a.Using, b.Using) || !eqPtr(a.WithCheck, b.WithCheck)
-}
-
-func (d *tableDiff) diffPolicies() {
-	all := func(*Policy) bool { return true }
-	ps := pairs(filterPtrs(d.pre.Policies, all), filterPtrs(d.post.Policies, all),
-		func(x *Policy) OID { return x.OID }, func(x *Policy) string { return x.Name })
-	for _, ab := range ps {
-		a, b := ab[0], ab[1]
-		switch {
-		case b == nil:
-			d.dropPolicy(a.Name)
-		case a == nil:
-			d.createPolicy(b)
-		case policyChanged(a, b):
-			// ALTER POLICY keeps the oid, so a changed body is recreated whatever the oid; the
-			// post expression text is valid on the destination, whose renames match the source's
-			d.dropPolicy(a.Name)
-			d.createPolicy(b)
-		case a.Name != b.Name:
-			d.guarded(phaseOther, d.polRef(a.Name), d.polRef(b.Name),
-				"ALTER POLICY "+qi(a.
+	if majorVersion >= pkg_pg.POSTGRES_13 {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	if majorVersion >= shared.POSTGRES_13 {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f49ed8b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca064b4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

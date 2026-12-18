@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-4XSM",
-    "timestamp": "2026-12-16T10:14:58.583Z",
-    "repository": "cachix/devenv",
-    "learningId": "learn-github-cachix-devenv",
-    "contentHash": "e1a29270c81420987b2735014fc4126fc022f4f05a03b8c5c61579eb01e3b8f7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-DWQK",
-    "timestamp": "2026-12-16T10:21:57.116Z",
-    "repository": "pierridotite/mobile-agent-testers",
-    "learningId": "learn-github-pierridotite-mobile-agent-testers",
-    "contentHash": "cd9253964105dd3ba2e4c95d38ac16e6f22c4342cda67bc89a6f58538ba72a23",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-5CZT",
-    "timestamp": "2026-12-16T10:43:17.897Z",
-    "repository": "watchexec/watchexec",
-    "learningId": "learn-github-watchexec-watchexec",
-    "contentHash": "e33883f7d1b2b08312a15d6ce95732d81c192aa1acc002ad91e7ba4b27ba59d9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-5GXX",
     "timestamp": "2026-12-16T10:43:23.013Z",
     "repository": "react/react-native",
@@ -7490,6 +7445,51 @@
     "repository": "meilisearch/meilisearch",
     "learningId": "learn-github-meilisearch-meilisearch",
     "contentHash": "9462bc6d161dbcceb74a0a3fc64301c0100b2895ebd6c71b641000487a969933",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-99OT",
+    "timestamp": "2026-12-18T03:49:46.445Z",
+    "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+    "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+    "contentHash": "b9d15f5a13914a52b8e74648a3f10e7beaa3f953d517cabc18c490b3cd1cb817",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-9FPR",
+    "timestamp": "2026-12-18T03:49:54.255Z",
+    "repository": "igorescodro/alkaa",
+    "learningId": "learn-github-igorescodro-alkaa",
+    "contentHash": "9b5b26a8ffafa517c9ed990a1410de4e421c0e021d2c37fd9e8fa26627db2894",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-9HBD",
+    "timestamp": "2026-12-18T03:49:56.329Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "51c2a15f9cf3160adc7add1801af9e2ad804c6f42db31abdfec6b2dcdc184b1e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

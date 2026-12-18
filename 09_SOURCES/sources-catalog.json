@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "5b73935e",
+    "sourceVersion": "e62cbe0d",
     "license": "AGPL-3.0",
-    "contentHash": "62198a835680e211990785bc689d71ace761ef8b5d74247d15ed20fb9acb3abe",
-    "lastHarvestedAt": "2026-12-17T00:28:30.224Z",
+    "contentHash": "51c2a15f9cf3160adc7add1801af9e2ad804c6f42db31abdfec6b2dcdc184b1e",
+    "lastHarvestedAt": "2026-12-18T03:49:56.333Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -8153,10 +8153,10 @@
     "repository": "igorescodro/alkaa",
     "platform": "github",
     "sourceUrl": "https://github.com/igorescodro/alkaa",
-    "sourceVersion": "590c957e",
+    "sourceVersion": "a1b1aa2f",
     "license": "Apache-2.0",
-    "contentHash": "588f1a3c055d90eee530827684dc32c6180d6e84a034af414df5cf98c52b84eb",
-    "lastHarvestedAt": "2026-12-14T20:38:24.509Z",
+    "contentHash": "9b5b26a8ffafa517c9ed990a1410de4e421c0e021d2c37fd9e8fa26627db2894",
+    "lastHarvestedAt": "2026-12-18T03:49:54.260Z",
     "learningId": "learn-github-igorescodro-alkaa"
   },
   "vanniktech-emoji": {
@@ -13765,8 +13765,8 @@
     "sourceUrl": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
     "sourceVersion": "hf-poseljacob-inkling-2-mini-tweet-v5",
     "license": "Open-Source",
-    "contentHash": "b356cfebd7e82464319f5e9abecabae9cb101bb44d06daa43e972c46d06b0096",
-    "lastHarvestedAt": "2026-12-09T21:02:14.410Z",
+    "contentHash": "b9d15f5a13914a52b8e74648a3f10e7beaa3f953d517cabc18c490b3cd1cb817",
+    "lastHarvestedAt": "2026-12-18T03:49:46.449Z",
     "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5"
   },
   "garrytan-gstack": {

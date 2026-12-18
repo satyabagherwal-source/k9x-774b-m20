@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T03:37:35.099Z",
+  "last_updated": "2026-12-18T03:49:56.345Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "62198a835680e211990785bc689d71ace761ef8b5d74247d15ed20fb9acb3abe",
-      "verified_at": "2026-12-17T00:28:30.234Z",
+      "content_hash": "51c2a15f9cf3160adc7add1801af9e2ad804c6f42db31abdfec6b2dcdc184b1e",
+      "verified_at": "2026-12-18T03:49:56.344Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T00:28:30.234Z"
+      "last_updated": "2026-12-18T03:49:56.344Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -12261,14 +12261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-igorescodro-alkaa",
-      "content_hash": "588f1a3c055d90eee530827684dc32c6180d6e84a034af414df5cf98c52b84eb",
-      "verified_at": "2026-12-14T20:38:24.521Z",
+      "content_hash": "9b5b26a8ffafa517c9ed990a1410de4e421c0e021d2c37fd9e8fa26627db2894",
+      "verified_at": "2026-12-18T03:49:54.267Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T20:38:24.521Z"
+      "last_updated": "2026-12-18T03:49:54.267Z"
     },
     "vanniktech/Emoji": {
       "repository": "vanniktech/Emoji",
@@ -20811,14 +20811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
-      "content_hash": "b356cfebd7e82464319f5e9abecabae9cb101bb44d06daa43e972c46d06b0096",
-      "verified_at": "2026-12-09T21:02:14.422Z",
+      "content_hash": "b9d15f5a13914a52b8e74648a3f10e7beaa3f953d517cabc18c490b3cd1cb817",
+      "verified_at": "2026-12-18T03:49:46.465Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:02:14.422Z"
+      "last_updated": "2026-12-18T03:49:46.465Z"
     },
     "garrytan/gstack": {
       "repository": "garrytan/gstack",

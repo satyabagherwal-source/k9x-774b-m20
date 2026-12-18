@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T03:37:35.096Z",
-  "total_cycles_completed": 18746,
-  "total_learnings_persisted": 18746,
-  "total_rules_promoted": 15930,
+  "last_updated": "2026-12-18T03:49:56.341Z",
+  "total_cycles_completed": 18749,
+  "total_learnings_persisted": 18749,
+  "total_rules_promoted": 15932,
   "history": [
-    {
-      "timestamp": "2026-12-17T12:17:30.778Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T12:29:32.221Z",
-      "repository": "sensenova/SenseNova-Loop-9B",
-      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T12:29:35.566Z",
-      "repository": "agent-of-empires/agent-of-empires",
-      "learningId": "learn-github-agent-of-empires-agent-of-empires",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T12:29:40.768Z",
       "repository": "onejs/one",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T03:37:35.096Z",
       "repository": "meilisearch/meilisearch",
       "learningId": "learn-github-meilisearch-meilisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T03:49:46.455Z",
+      "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+      "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T03:49:54.265Z",
+      "repository": "igorescodro/alkaa",
+      "learningId": "learn-github-igorescodro-alkaa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T03:49:56.341Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

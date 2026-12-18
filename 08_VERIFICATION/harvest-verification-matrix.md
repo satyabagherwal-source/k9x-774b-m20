@@ -19930,3 +19930,6 @@
 | `CYCLE-20261218-TBH8` | `2026-12-18T03:37:22.268Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14719` | Yes (`72707558...`) |
 | `CYCLE-20261218-TFGT` | `2026-12-18T03:37:27.437Z` | `MohamedRejeb/Calf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14720` | Yes (`1f20d8d1...`) |
 | `CYCLE-20261218-TLDA` | `2026-12-18T03:37:35.086Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13627` | Yes (`9462bc6d...`) |
+| `CYCLE-20261218-99OT` | `2026-12-18T03:49:46.445Z` | `poseljacob/Inkling-2-Mini-tweet-v5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md` | Yes (`b9d15f5a...`) |
+| `CYCLE-20261218-9FPR` | `2026-12-18T03:49:54.255Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14721` | Yes (`9b5b26a8...`) |
+| `CYCLE-20261218-9HBD` | `2026-12-18T03:49:56.329Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14722` | Yes (`51c2a15f...`) |

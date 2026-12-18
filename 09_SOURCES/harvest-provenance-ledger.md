@@ -19963,3 +19963,6 @@ Every entry in this ledger must capture:
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `bef3aebb` | Multi-dimensional audit evidence | 2026-12-18T03:37:22.272Z |
 | `learn-github-mohamedrejeb-calf` | `https://github.com/MohamedRejeb/Calf` | `549cf072` | Multi-dimensional audit evidence | 2026-12-18T03:37:27.442Z |
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `39c21696` | Multi-dimensional audit evidence | 2026-12-18T03:37:35.090Z |
+| `learn-huggingface-poseljacob-inkling-2-mini-tweet-v5` | `https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5` | `hf-poselja` | Multi-dimensional audit evidence | 2026-12-18T03:49:46.449Z |
+| `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `a1b1aa2f` | Multi-dimensional audit evidence | 2026-12-18T03:49:54.260Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `e62cbe0d` | Multi-dimensional audit evidence | 2026-12-18T03:49:56.333Z |
