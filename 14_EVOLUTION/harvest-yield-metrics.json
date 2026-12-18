@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T05:08:36.638Z",
-  "total_cycles_completed": 18770,
-  "total_learnings_persisted": 18770,
-  "total_rules_promoted": 15944,
+  "last_updated": "2026-12-18T05:20:35.485Z",
+  "total_cycles_completed": 18772,
+  "total_learnings_persisted": 18772,
+  "total_rules_promoted": 15945,
   "history": [
-    {
-      "timestamp": "2026-12-17T14:47:11.285Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T14:47:18.195Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T15:07:50.120Z",
       "repository": "zed-industries/zed",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:20:33.036Z",
+      "repository": "google/cellgemma-e4b",
+      "learningId": "learn-huggingface-google-cellgemma-e4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:20:35.485Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

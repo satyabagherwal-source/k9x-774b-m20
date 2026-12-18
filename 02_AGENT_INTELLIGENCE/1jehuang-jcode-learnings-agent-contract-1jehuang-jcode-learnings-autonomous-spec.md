@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T15:36:26.230Z",
+  "timestamp": "2026-12-18T05:20:44.627Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T15:36:26.230Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T05:20:44.627Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `d3fbc680`  
+> **Source Version**: `517fc665`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T15:36:07.247Z  
+> **Timestamp**: 2026-12-18T05:20:33.687Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T15:36:07.240Z  
+> **Harvest Timestamp**: 2026-12-18T05:20:33.681Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22641 stars
+- **Stars / Engagement**: 22670 stars
 
 ---
 
@@ -830,13 +830,14 @@ impl Agent {
             "KV_CACHE_MISS"
         };
         let diagnostic = format!(
-            "{label} session={} reason={} harness_caused={} missed={} expected={} read={} documented={:?} detail={:?}",
+            "{label} session={} reason={} harness_caused={} missed={} expected={} read={} wire={:?} documented={:?} detail={:?}",
             self.session.id,
             miss.reason.id(),
             miss.reason.harness_caused(),
             miss.missed_tokens,
             miss.expected_tokens,
             miss.read_tokens,
+            miss.wire,
             miss.documented_cause,
             miss.detail,
         );
@@ -977,6 +978,7 @@ mod tests;
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/compaction.rs`
 ```
 use super::*;
+use crate::compaction::LocalCompactionReason;
 
 impl Agent {
     pub(crate) async fn gateway_continuation_history(&mut self) -> Vec<Message> {
@@ -1040,17 +1042,21 @@ impl Agent {
     // the same thresholds, but build a synchronous local checkpoint instead.
     pub(super) fn preflight_relay_context(&mut self) {
         let compaction = self.registry.compaction();
-        let due = {
+        let reason = {
             let Ok(manager) = compaction.try_read() else {
                 return;
             };
             let history = self.session.provider_messages();
-            manager.should_compact_with(history)
-                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
+            if manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD {
+                LocalCompactionReason::Critical
+            } else if manager.should_compact_with(history) {
+                LocalCompactionReason::Threshold
+            } else {
+                return;
+            }
         };
-        if due {
-            self.checkpoint_relay("threshold");
-        }
+        let (notice, _) = self.checkpoint_relay(reason);
+        logging::info(&format!("Serverless checkpoint (threshold): {notice}"));
     }
 
     // The gateway may have executed tools before rejecting the next inference.
@@ -1060,36 +1066,36 @@ impl Agent {
             && crate::network_retry::hosted_turn_stop(message).is_none()
             && Self::is_context_limit_error(message)
         {
-            self.checkpoint_relay("context rejection");
+            let (notice, _) = self.checkpoint_relay(LocalCompactionReason::ContextOverflow);
+            logging::info(&format!(
+                "Serverless checkpoint (context rejection): {notice}"
+            ));
         }
     }
 
-    fn checkpoint_relay(&mut self, reason: &str) {
-        let (notice, _) = self.request_manual_compaction();
-        logging::info(&format!("Serverless checkpoint ({reason}): {notice}"));
+    // A summary request through this relay would start another real agent turn.
+    fn checkpoint_relay(&mut self, reason: LocalCompactionReason) -> (String, bool) {
+        let compaction = self.registry.compaction();
+        let Ok(mut manager) = compaction.try_write() else {
+            return ("Compaction is busy. Try again shortly.".into(), false);
+        };
+        let dropped = match manager.compact_locally_with(self.session.provider_messages(), reason) {
+            Ok(count) => count,
+            Err(reason) => return (format!("Cannot compact: {reason}"), false),
+        };
+        self.sync_session_compaction_state_from_manager(&manager);
+        drop(manager);
+        self.note_compaction_applied();
+        self.persist_session_best_effort("serverless checkpoint");
+        (
+            format!("Compacted {dropped} earlier messages locally. Full transcript retained."),
+            true,
+        )
     }
 
     pub fn request_manual_compaction(&mut self) -> (String, bool) {
         if self.provider.name() == "serverless" {
-            // A summary request through this relay would start another real
-            // agent turn. Use a local checkpoint instead, including when the
-            // deployed gateway is too old to recover from overflow itself.
-            let compaction = self.registry.compaction();
-            let Ok(mut manager) = compaction.try_write() else {
-                return ("Compaction is busy. Try again shortly.".into(), false);
-            };
-            let dropped = match manager.hard_compact_with(self.session.provider_messages()) {
-                Ok(count) => count,
-                Err(reason) => return (format!("Cannot compact: {reason}"), false),
-            };
-            self.sync_session_compaction_state_from_manager(&manager);
-            drop(manager);
-            self.note_compaction_applied();
-            self.persist_session_best_effort("manual serverless compaction");
-            return (
-                format!("Compacted {dropped} earlier messages locally. Full transcript retained."),
-                true,
-            );
+            return self.checkpoint_relay(LocalCompactionReason::Manual);
         }
         if !self.provider.supports_compaction() {
             return (
@@ -1203,10 +1209,7 @@ impl Agent {
                                 reason
                             ));
                             return false;
-                        }
-                    };
-                    let post_tokens = manager.token_estimate_with(all_messages) as u64;
-                    self.last_recovery_compaction = Some((pr
+          
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/conversation_reset.rs`
@@ -1354,450 +1357,916 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e2c5b67` (2026-12-16)
-**Commit Message**: fix: release SDK event streams and acceptance timers on send failure (fixes #2711)
+### Incident Patch 1: `0c5bbb0c` (2026-12-17)
+**Commit Message**: Respect final shell exits and distinguish log inspections from build and background failures
 
-Apply the cleanup and regression tests contributed by @kvnloo in #2712 (35949d99f). Reproduced all three failed-write leaks before the patch. npm run check passes all 100 SDK tests.
-
-Co-authored-by: kvnloo <[REDACTED_EMAIL]>
-
-**File**: `sdk/typescript/src/client.ts` (modified, +36/-15)
+**File**: `crates/jcode-tool-types/src/failure.rs` (modified, +2/-0)
 ```diff
-@@ -628,8 +628,13 @@ export class JcodeClient extends EventEmitter {
-           options.acceptTimeoutMs ?? 10_000,
-         )
-       : undefined;
--    this.notify({ req: "send_message", session_id: sessionId, content, images });
--    await accepted;
-+    try {
-+      this.notify({ req: "send_message", session_id: sessionId, content, images });
-+    } catch (error) {
-+      accepted?.cancel();
-+      throw error;
-+    }
-+    await accepted?.promise;
-   }
+@@ -4,6 +4,8 @@
+ mod build;
+ mod diagnostics;
  
-   /** Submit a hidden recovery continuation without awaiting message acceptance. */
-@@ -657,14 +662,19 @@ export class JcodeClient extends EventEmitter {
-           options.acceptTimeoutMs ?? 10_000,
-         )
-       : undefined;
--    this.notify({
--      req: "send_message",
--      session_id: sessionId,
--      content,
--      images,
--      ...(reminder ? { system_reminder: reminder } : {}),
--    });
--    await accepted;
-+    try {
-+      this.notify({
-+        req: "send_message",
-+        session_id: sessionId,
-+        content,
-+        images,
-+        ...(reminder ? { system_reminder: reminder } : {}),
-+      });
-+    } catch (error) {
-+      accepted?.cancel();
-+      throw error;
-+    }
-+    await accepted?.promise;
-   }
- 
-   /** Write a request without expecting a request-level reply. */
-@@ -674,13 +684,18 @@ export class JcodeClient extends EventEmitter {
-     this.transport.write(encodeFrame({ v: API_VERSION_MAJOR, id, ...request }));
-   }
- 
--  /** Resolve on the first event matching `predicate`, or on timeout. */
-+  /**
-+   * Resolve on the first event matching `predicate`, or on timeout.
-+   * `cancel()` releases the listeners and timer for a caller that no longer
-+   * awaits the promise, such as when the write that would trigger it failed.
-+   */
-   private waitForEvent(
-     predicate: (frame: ServerFrame) => boolean,
-     timeoutMs: number,
--  ): Promise<void> {
--    return new Promise<void>((resolve) => {
--      const finish = () => {
-+  ): { promise: Promise<void>; cancel: () => void } {
-+    let finish!: () => void;
-+    const promise = new Promise<void>((resolve) => {
-+      finish = () => {
-         clearTimeout(timer);
-         this.off("event", onEvent);
-         this.off("close", finish);
-@@ -696,6 +711,7 @@ export class JcodeClient extends EventEmitter {
-       this.on("event", onEvent);
-       this.once("close", finish);
-     });
-+    return { promise, cancel: finish };
-   }
- 
-   async cancel(sessionId: string): Promise<void> {
-@@ -1373,7 +1389,12 @@ export class JcodeClient extends EventEmitter {
-     options: RunOptions = {},
-   ): Promise<TurnResult> {
-     const stream = this.events(sessionId);
--    await this.sendMessage(sessionId, content, options.images ?? []);
-+    try {
-+      await this.sendMessage(sessionId, content, options.images ?? []);
-+    } catch (error) {
-+      await stream.return?.(undefined as never);
-+      throw error;
-+    }
-     const result: TurnResult = {
-       text: "", finalText: "", messages: [], reasoning: "", toolCalls: [], usage: undefined,
-     };
++pub use diagnostics::final_exit;
++
+ /// A compact diagnostic, independent of transport wrappers and UI truncation.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub struct ToolFailureSummary {
 ```
 
-**File**: `sdk/typescript/test/send-cleanup.test.ts` (added, +101/-0)
+**File**: `crates/jcode-tool-types/src/failure/diagnostics.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,101 @@
-+import { test, mock } from "node:test";
-+import assert from "node:assert/strict";
-+import { JcodeClient } from "../dist/index.js";
-+import { startMockHarness, type MockOptions } from "./mock-harness.ts";
-+
-+/** Make the next transport write fail the way a broken pipe does. */
-+function breakWrites(client: JcodeClient): void {
-+  (client as any).transport.write = () => {
-+    throw new Error("EPIPE");
-+  };
+@@ -9,7 +9,7 @@ fn starts_with_any(text: &str, prefixes: &[&str]) -> bool {
+ 
+ /// A program can print an entire failed run. Only the last runner footer
+ /// (possibly inside a `bg wait` output fence) settles the shell outcome.
+-pub(crate) fn final_exit(content: &str) -> Option<i32> {
++pub fn final_exit(content: &str) -> Option<i32> {
+     let mut lines = content
+         .lines()
+         .rev()
+```
+
+**File**: `crates/jcode-tui-tool-display/src/diagnostic_tests.rs` (modified, +83/-1)
+```diff
+@@ -81,6 +81,79 @@ fn empty_and_multiline_error_wrappers_never_render_as_success() {
+     }
+ }
+ 
++#[test]
++fn printed_exits_are_not_the_outcome_of_an_inspection() {
++    let input = json!({"command":"cat build.log"});
++    for prior in ["log", "old run\nExit code: 1"] {
++        let output = format!("{prior}\n\nFile diff:\n```diff\n+unfinished\n\nExit code: 2");
++        assert_eq!(
++            failure_reason_for_call("bash", &input, &output).as_deref(),
++            Some("exit 2")
++        );
++    }
++    assert_eq!(
++        failure_reason_for_call(
++            "bash",
++            &json!({"command":"rg clue"}),
++            "Exit code: 1\nold run"
++        ),
++        None
++    );
++    for output in [
++        "Status: failed\nerror: logged failure\n--- Command finished with exit code: 0 ---",
++        "Error:\nExit code: 0",
++        "[Error] printed by the test\nExit code: 0",
++        "old run\nExit code: 1\nmore log entries",
++        "old run\n[stderr] fatal: saved log entry\nExit code: 1\nmore log entries",
++    ] {
++        assert_eq!(
++            failure_reason_for_call("bash", &input, output),
++            None,
++            "{output}"
++        );
++    }
++    assert_eq!(
++        failure_reason_for_call(
++            "bash",
++            &input,
++            "old run\nExit code: 1\nmore entries\n\nExit code: 2"
++        )
++        .as_deref(),
++        Some("exit 2")
++    );
 +}
 +
-+async function withClient(
-+  body: (client: JcodeClient, server: Awaited<ReturnType<typeof startMockHarness>>) => Promise<void>,
-+  onRequest?: MockOptions["onRequest"],
-+): Promise<void> {
-+  const server = await startMockHarness({ onRequest });
-+  const client = await JcodeClient.connect({ socketPath: server.socketPath });
-+  try {
-+    await body(client, server);
-+  } finally {
-+    client.close();
-+    await server.close();
-+  }
++#[test]
++fn background_inspections_distinguish_terminal_failures_and_missing_receipts() {
++    let input = json!({});
++    let mixed = "Multi-task wait returned: all_finished\nMode: all\n\n- one · read · completed\n- two · build · failed\n";
++    assert_eq!(
++        failure_reason_for_call("bg", &input, mixed).as_deref(),
++        Some("1 of 2 background tasks failed")
++    );
++    assert_eq!(
++        failure_reason_for_call("bg", &input, &mixed.replace(" · failed", " · running")),
++        None
++    );
++    assert_eq!(failure_reason_for_call("read", &input, mixed), None);
++    let unknown = "Task: x\nStatus: unknown (no receipt). The command may have completed. Check the workspace and logs. Do not rerun it automatically.\n";
++    for prefix in ["", "Error: [bg] ", "Task: y\nStatus: completed\n\n---\n"] {
++        assert_eq!(
++            failure_reason_for_call("bg", &input, &format!("{prefix}{unknown}")).as_deref(),
++            Some("No receipt: verify the outcome before retrying")
++        );
++    }
++    for prefix in [
++        "[task x · status: completed · exit: 0]\n\n",
++        "Task: y\nStatus: completed\nOutput preview:\n```text\n",
++    ] {
++        assert_eq!(
++            failure_reason_for_call("bg", &input, &format!("{prefix}{unknown}")),
++            None
++        );
++    }
 +}
 +
-+function listenerCounts(client: JcodeClient): { event: number; close: number } {
-+  return { event: client.listenerCount("event"), close: client.listenerCount("close") };
+ #[test]
+ fn invalid_null_hints_require_a_matching_tool_field_and_error() {
+     let error = "Error: invalid type: null, expected a boolean";
+@@ -131,6 +204,9 @@ fn inspection_tools_do_not_inherit_a_printed_failure() {
+     for (name, command) in [
+         ("functions.bash", Some("cat build.log")),
+         ("shell_exec", Some("git show HEAD:build.log")),
++        ("bash", Some("git -C repo diff | tail")),
++        ("bash", Some("cd src && cat test.log | nl | sed -n '3,9p'")),
++        ("bash", Some("journalctl -n 10 | grep error || true")),
+         ("read", None),
+         ("agentgrep", None),
+     ] {
+@@ -146,7 +222,13 @@ fn inspection_tools_do_not_inherit_a_printed_failure() {
+             Some("permission denied")
+         );
+     }
+-    assert!(failure_reason_for_call("bash", &json!({"command":"cargo test"}), log).is_some());
++    for command in [
++        "cargo test",
++        "cd repo && cargo test | tail",
++        "git pull | tail",
++    ] {
++        assert!(failure_reason_for_call("bash", &json!({"command":command}), log).is_some());
++    }
+     assert_eq!(
+         failure_reason_for_call("Bash", &json!({"command":"rg sample"}), "Exit code: 1").as_deref(),
+         Some("no matches · exit 1")
+```
+
+**File**: `crates/jcode-tui-tool-display/src/lib.rs` (modified, +68/-13)
+```diff
+@@ -2,7 +2,7 @@
+ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
+ 
+ pub use jcode_tool_types::failure::{
+-    ToolFailureSummary, parse_known_tool_failure, parse_tool_failure,
++    ToolFailureSummary, final_exit, parse_known_tool_failure, parse_tool_failure,
+ };
+ mod shell;
+ 
+@@ -12,10 +12,11 @@ mod diagnostic_tests;
+ /// Map provider-side tool names to internal display names.
+ /// Mirrors Registry::resolve_tool_name so TUI surfaces show friendly names.
+ pub fn resolve_display_tool_name(name: &str) -> &str {
++    let name = name.strip_prefix("functions.").unwrap_or(name);
+     match name {
+         "communicate" => "swarm",
+         "task" | "task_runner" => "subagent",
+-        "shell_exec" => "bash",
++        "shell_exec" | "shell" | "Bash" => "bash",
+         "file_read" => "read",
+         "file_write" => "write",
+         "file_edit" => "edit",
+@@ -27,7 +28,9 @@ pub fn resolve_display_tool_name(name: &str) -> &str {
+ }
+ 
+ pub fn canonical_tool_name(name: &str) -> &str {
++    let name = name.strip_prefix("functions.").unwrap_or(name);
+     match name {
++        "shell_exec" | "shell" | "Bash" => "bash",
+         "communicate" => "swarm",
+         "Write" => "write",
+         "Edit" => "edit",
+@@ -221,6 +224,39 @@ fn wrapper_only_error(name: &str, text: &str) -> Option<String> {
+     }
+ }
+ 
++/// A multi-wait returns rows rather than a single Status field. A missing
++/// receipt is a warning about verification, not evidence the command ran.
++fn background_issue(text: &str) -> Option<String> {
++    let text = text
++        .strip_prefix("Error:")
++        .map_or(text, |body| tool_receipt("bg", body));
++    if text.starts_with("Multi-task wait returned: ") {
++        let mut total = 0;
++        let mut failed = 0;
++        for status in text.lines().filter_map(|line| {
++            let (_, task) = line.strip_prefix("- ")?.split_once(" · ")?;
++            Some(task.rsplit_once(" · ")?.1)
++        }) {
++            total += 1;
++            if status == "failed" {
++                failed += 1;
++            }
++        }
++        if failed > 0 {
++            return Some(format!("{failed} of {total} background tasks failed"));
++        }
++    }
++    if text.starts_with("Task: ")
++        && text
++            .lines()
++            .take_while(|line| *line != "Output preview:")
++            .any(|line| line.starts_with("Status: unknown (no receipt)"))
++    {
++        return Some("No receipt: verify the outcome before retrying".into());
++    }
++    None
 +}
 +
-+test("run() releases its event stream when sendMessage fails", async () => {
-+  await withClient(async (client) => {
-+    const before = listenerCounts(client);
-+    breakWrites(client);
-+    await assert.rejects(client.run("s1", "hi"), /EPIPE/);
-+    assert.deepEqual(listenerCounts(client), before);
-+  });
-+});
-+
-+for (const [name, send] of [
-+  ["sendMessage()", (c: JcodeClient) => c.sendMessage("s1", "hi")],
-+  ["sendMessageWithReminder()", (c: JcodeClient) => c.sendMessageWithReminder("s1", "hi", [], "remember")],
-+] as const) {
-+  test(`${name} releases its accept waiter and timer when the write fails`, async () => {
-+    await withClient(async (client) => {
-+      const before = listenerCounts(client);
-+      const timers: unknown[] = [];
-+      const cleared: unknown[] = [];
-+      const realSet = globalThis.setTimeout;
-+      const realClear = globalThis.clearTimeout;
-+      mock.method(globalThis, "setTimeout", (...args: Parameters<typeof setTimeout>) => {
-+        const timer = realSet(...args);
-+        timers.push(timer);
-+        return timer;
-+      });
-+      mock.method(globalThis, "clearTimeout", (timer: Parameters<typeof clearTimeout>[0]) => {
-+        cleared.push(timer);
-+        return realClear(timer);
-+      });
-+      try {
-+        breakWrites(client);
-+        await assert.rejects(send(client), /EPIPE/);
-+      } finally {
-+        mock.restoreAll();
-+      }
-+      assert.deepEqual(listenerCounts(client), before);
-+      assert.ok(timers.length > 0, "an accept timer was armed");
-+      for (const timer of timers) assert.ok(cleared.includes(timer), "accept timer was cleared");
-+    });
-+  });
+ /// The runner reports tool errors explicitly and appends a nonzero exit to
+ /// failed commands. Without either, inspection tools can quote diagnostics
+ /// verbatim without failing themselves. Keep input values out of the reason.
+@@ -230,22 +266,41 @@ pub fn failure_reason_for_call(
+     content: &str,
+ ) -> Option<String> {
+     let content = tool_receipt(name, content);
+-    let Some(failure) = parse_tool_failure(content) else {
+-        return wrapper_only_error(name, content);
+-    };
+     let name = jcode_tool_types::resolve_tool_name(name);
+-    if let Some(reason) = null_argument_reason(name, input, &failure.reason) {
+-        return Some(reason);
++    if name == "bg"
++        && let Some(issue) = background_issue(content)
++    {
++        return Some(issue);
+     }
++    let shell_exit = (name == "bash").then(|| final_exit(content)).flatten();
++    if shell_exit == Some(0) {
++        return None;
++    }
++    let failure = parse_tool_failure(content);
+     let command = input.get("command").and_then(|v| v.as_str());
+-    if name == "bash"
+-        && let Some(code) = failure.exit_code
+-        && failure.is_exit_only()
+-        && let Some(hint) = command.and_then(|cmd| shell::shell_exit_hint(cmd, code))
++    // A quoted, unfinished file diff can hide the real footer from the
++    // diagnostic scan and leave behind an unrelated earlier exit code.
++    if let Some(code) = shell_exit
++        && failure
++            .as_ref()
++            .is_none_or(ToolFailureSummary::is_exit_only)
+     {
+-        return Some(format!("{hint} · exit {code}"));
++        return Some(
++            match command.and_then(|cmd| shell::shell_exit_hint(cmd, code)) {
++                Some(hint) => format!("{hint} · exit {code}"),
++                None => format!("exit {code}"),
++            },
++        );
++    }
++    let Some(failure) = failure else {
++        return wrapper_only_error(name, content);
++    };
++    if let Some(reason) = null_argument_reason(name, input, &failure.reason) {
++        return Some(reason);
+     }
+-    if failure.exit_code.is_none() {
++    // An inspection may print an old exit followed by more log entries.
++    // A real shell failure has its own terminal footer, not just an inner code.
++    if shell_exit.is_none() {
+         let explicit = [
+             "Error:",
+             "[Error]",
+```
+
+**File**: `crates/jcode-tui-tool-display/src/shell.rs` (modified, +94/-15)
+```diff
+@@ -2,12 +2,25 @@ use jcode_command_risk::Token;
+ 
+ /// The risk tokenizer understands quoted separators, but isn't a shell. Don't
+ /// infer which command ran through control flow, comments or redirections.
+-fn final_command(command: &str) -> Option<Vec<Token>> {
+-    if command.contains(['#', '`', '<', '>']) {
++fn shell_tokens(command: &str) -> Option<Vec<Token>> {
++    // Display compaction may have removed an entire trailing command.
++    if command.ends_with('…') || command.contains(['#', '`', '<', '>']) {
+         return None;
+     }
+-    let mut tokens =
+-        jcode_command_risk::tokenize(command.trim_end_matches([';', ' ', '\t', '\n', '\r']));
++    Some(jcode_command_risk::tokenize(
++        command.trim_end_matches([';', ' ', '\t', '\n', '\r']),
++    ))
 +}
 +
-+test("run() still completes a normal turn and leaves no listeners behind", async () => {
-+  await withClient(
-+    async (client) => {
-+      const before = listenerCounts(client);
-+      const turn = await client.run("s1", "hi");
-+      assert.equal(turn.text, "ok");
-+      assert.deepEqual(listenerCounts(client), before);
-+    },
-+    (request, send) => {
-+      if (request.req !== "send_message") return;
-+      send({ v: 1, ev: "message_accepted", session_id: "s1" });
-+      send({ v: 1, ev: "text_delta", session_id: "s1", text: "ok" });
-+      send({ v: 1, ev: "turn_done", session_id: "s1" });
-+    },
-+  );
-+});
++fn changes_control_flow(token: &Token) -> bool {
++    matches!(
++        token.text.as_str(),
++        "set" | "!" | "exit" | "return" | "exec"
++    )
++}
 +
-+test("sendMessage() resolves on message_accepted and leaves no listeners behind", async () => {
-+  await withClient(
-+    async (client) => {
-+      const before = listenerCounts(client);
-+      await client.sendMessage("s1", "hi");
-+      assert.deepEqual(listenerCounts(client), before);
-+    },
-+    (request, send) => {
-+      if (request.req === "send_message") send({ v: 1, ev: "message_accepted", session_id: "s1" });
-+    },
-+  );
-+});
++fn final_command(command: &str) -> Option<Vec<Token>> {
++    let mut tokens = shell_tokens(command)?;
+     let mut last = 0;
+     for (index, token) in tokens.iter().enumerate() {
+         if token.is_operator {
+@@ -16,11 +29,7 @@ fn final_command(command: &str) -> Option<Vec<Token>> {
+                 // The final command may never have run, or may be a subshell.
+                 _ => return None,
+             }
+-        } else if matches!(
+-            token.text.as_str(),
+-            "set" | "!" | "exit" | "return" | "exec"
+-        ) && index == last
+-        {
++        } else if index == last && changes_control_flow(token) {
+             return None;
+         }
+     }
+@@ -31,25 +40,67 @@ fn final_command(command: &str) -> Option<Vec<Token>> {
+ /// A successful inspection can print a whole failing run. Bash appends a
+ /// nonzero footer on failure but often prints no success footer at all.
+ pub(super) fn prints_data(command: &str) -> bool {
+-    let Some(tokens) = final_command(command) else {
++    let Some(tokens) = shell_tokens(command) else {
+         return false;
+     };
++    // A directory guard is common. A build piped into tail is not a pure
++    // inspection, however: without a terminal status its diagnostics matter.
++    let mut start = 0;
++    let mut inspection_pipeline = true;
++    for (i, token) in tokens.iter().enumerate().filter(|(_, t)| t.is_operator) {
++        let part = &tokens[start..i];
++        match token.text.as_str() {
++            "\n" if part.is_empty() => {}
++            // A new, independent pipeline. Keep the older last-command rule
++            // for scripts that prepare a workspace and then read a log.
++            ";" | "\n" if !part.first().is_some_and(changes_control_flow) => {
++                inspection_pipeline = true;
++            }
++            "&&" if part.first().is_some_and(|p| p.text == "cd") => {}
++            "&&" | "|" => inspection_pipeline &= inspection(part),
++            "||" if matches!(&tokens[i + 1..], [t] if t.text == "true") => {
++                return inspection_pipeline && inspection(part);
++            }
++            _ => return false,
++        }
++        start = i + 1;
++    }
++    inspection_pipeline && inspection(&tokens[start..])
++}
++
++fn inspection(tokens: &[Token]) -> bool {
+     let Some((program, args)) = tokens.split_first() else {
+         return false;
+     };
+     match program.basename().as_str() {
+         "cat" | "head" | "tail" | "sed" | "rg" | "grep" | "egrep" | "fgrep" | "echo" | "printf"
+-        | "cut" | "sort" | "less" | "bat" => true,
+-        "git" => args.first().is_some_and(|arg| {
++        | "cut" | "sort" | "less" | "bat" | "tr" | "nl" | "uniq" | "tac" | "wc" | "ls"
++        | "journalctl" | "dmesg" | "strings" | "zcat" | "zgrep" | "ps" => true,
++        "find" => !args.iter().any(|arg| {
+             matches!(
+                 arg.text.as_str(),
+-                "log" | "show" | "diff" | "grep" | "blame"
++                "-exec" | "-execdir" | "-ok" | "-okdir" | "-delete"
+             )
+         }),
++        "git" => matches!(
++            git_subcommand(args),
++            Some("log" | "show" | "diff" | "grep" | "blame" | "status" | "ls-files")
++        ),
+         _ => false,
+     }
+ }
+ 
++fn git_subcommand(mut args: &[Token]) -> Option<&str> {
++    loop {
++        args = match args {
++            [flag, _, rest @ ..] if flag.text == "-C" => rest,
++            [flag, rest @ ..] if flag.text == "--no-pager" => rest,
++            [subcommand, ..] => return Some(&subcommand.text),
++            [] => return None,
++        };
++    }
++}
++
+ /// Only explain a nonzero status when the command is unambiguous. Never echo
+ /// its arguments (which may contain private data) into the compact row.
+ pub(super) fn shell_exit_hint(command: &str, code: i32) -> Option<&'static str> {
+@@ -62,13 +113,13 @@ pub(super) fn shell_exit_hint(command: &str, code: i32) -> Option<&'static str>
+     match (name, code) {
+         ("rg", 1) if args.iter().any(|t| t.text == "--files") => Some("no matching files"),
+         ("
 ```
 
 ---
 
-### Incident Patch 2: `48353583` (2026-12-16)
-**Commit Message**: fix: test hibernation notices with optional memory samples (fixes #2619)
+### Incident Patch 2: `cc5adbe4` (2026-12-17)
+**Commit Message**: Normalize fixed-length auth proxy requests before forwarding tenant authorization
 
-Check the rendered memory label against the samples actually captured. Cover absent or partial samples explicitly alongside the measured-memory rendering case. Reproduced the no-sample failure on Linux, without changing runtime measurements.
+Reject ambiguous lengths and unsupported transfer encodings. Bound the request head and body, authenticate before allocating the body, and emit a single length derived from the buffered request.
 
-**File**: `crates/jcode-tui/src/tui/app/idle_hibernation.rs` (modified, +15/-1)
+Fixes #2631
+
+**File**: `crates/jcode-serverless/src/auth_proxy.rs` (modified, +21/-45)
 ```diff
-@@ -506,7 +506,11 @@ mod tests {
-             .map(|cell| cell.symbol())
-             .collect();
-         assert!(screen.contains("Hibernated"));
--        assert!(screen.contains("private mem"));
-+        let state = &app.idle_hibernation;
-+        assert_eq!(
-+            screen.contains("private mem"),
-+            state.rss_before.is_some() && state.rss_after.is_some()
-+        );
-         let snapshot = app.hibernation_frame().unwrap().clone();
-         app.enter_idle_hibernation(Some(&Buffer::empty(Rect::new(0, 0, 5, 5))));
-         assert_eq!(app.hibernation_frame().unwrap(), &snapshot);
-@@ -609,6 +613,16 @@ mod tests {
+@@ -24,6 +24,7 @@ mod persistence;
+ mod persistence_tests;
+ #[cfg(test)]
+ mod reorder_tests;
++mod request;
+ mod routing;
+ use routing::{VaultImport, VaultState};
+ pub(crate) use routing::{validate_routes, validate_upload};
+@@ -288,55 +289,29 @@ async fn handle_connection(
+     vault: TenantSecretVault,
+ ) -> Result<()> {
+     let mut reader = BufReader::new(&mut client);
++    let mut head = (&mut reader).take(64 * 1024);
+     let mut request_line = String::new();
+-    if reader.read_line(&mut request_line).await? == 0 {
++    if head.read_line(&mut request_line).await? == 0 {
+         return Ok(());
+     }
+-
+-    let mut headers = Vec::new();
+-    let mut grant_token: Option<String> = None;
+-    let mut requested_provider: Option<String> = None;
+-    let mut content_length: usize = 0;
+-
++    if !request_line
++        .strip_suffix("\r\n")
++        .is_some_and(|line| !line.is_empty() && !line.bytes().any(|b| b.is_ascii_control()))
++    {
++        return write_error(&mut client, "400 Bad Request", "invalid request line").await;
++    }
++    let mut headers = request::Headers::default();
+     loop {
+         let mut line = String::new();
+-        let n = reader.read_line(&mut line).await?;
+-        if n == 0 || line == "\r\n" || line == "\n" {
++        head.read_line(&mut line).await?;
++        if line == "\r\n" {
+             break;
+         }
+-        if let Some((k, v)) = line.split_once(':') {
+-            let key_lower = k.trim().to_ascii_lowercase();
+-            let val = v.trim().to_string();
+-            if key_lower == GRANT_HEADER {
+-                if grant_token.replace(val).is_some() {
+-                    return write_error(&mut client, "403 Forbidden", "ambiguous tenant grant")
+-                        .await;
+-                }
+-                continue;
+-            }
+-            if key_lower == PROVIDER_HEADER {
+-                if requested_provider.replace(val).is_some() {
+-                    return write_error(&mut client, "403 Forbidden", "ambiguous provider").await;
+-                }
+-                continue;
+-            }
+-            if key_lower == "authorization" {
+-                // Never trust caller-supplied Authorization headers; always inject from vault.
+-                continue;
+-            }
+-            if key_lower == "content-length" {
+-                content_length = val.parse().unwrap_or(0);
+-            }
+-            headers.push((k.trim().to_string(), val));
++        if let Err((status, reason)) = headers.push(&line) {
++            return write_error(&mut client, status, reason).await;
          }
      }
  
+-    let mut body = vec![0u8; content_length];
+-    if content_length > 0 {
+-        reader.read_exact(&mut body).await?;
+-    }
+-    drop(reader);
+-
+     if request_line.starts_with("GET /v1/vault/summary ") {
+         let summary: Vec<serde_json::Value> = vault
+             .summary()
+@@ -359,12 +334,16 @@ async fn handle_connection(
+         return Ok(());
+     }
+ 
+-    let Some(token) = grant_token else {
++    let Some(token) = headers.grant else {
+         return write_error(&mut client, "403 Forbidden", "missing tenant grant").await;
+     };
+     let Ok((tenant_key, provider)) = signer.verify(&token) else {
+         return write_error(&mut client, "403 Forbidden", "invalid tenant grant").await;
+     };
++    let requested_provider = headers.provider;
++    let mut body = vec![0u8; headers.length.unwrap_or(0)];
++    reader.read_exact(&mut body).await?;
++    drop(reader);
+ 
+     if request_line.starts_with("POST /v1/vault/import ") {
+         let Ok(creds) = serde_json::from_slice::<VaultImport>(&body) else {
+@@ -497,11 +476,8 @@ async fn handle_connection(
+     let mut upstream = TcpStream::connect(upstream_addr).await?;
+     let mut out = String::new();
+     out.push_str(&request_line);
+-    for (k, v) in headers {
+-        if !k.eq_ignore_ascii_case("connection") {
+-            out.push_str(&format!("{k}: {v}\r\n"));
+-        }
+-    }
++    out.push_str(&headers.forward);
++    out.push_str(&format!("Content-Length: {}\r\n", body.len()));
+     out.push_str(&format!("Authorization: Bearer {}\r\n", secret.expose()));
+     out.push_str("Connection: close\r\n\r\n");
+ 
+```
+
+**File**: `crates/jcode-serverless/src/auth_proxy/request.rs` (added, +132/-0)
+```diff
+@@ -0,0 +1,132 @@
++//! The proxy buffers one fixed-length request and always closes the connection.
++use super::{GRANT_HEADER, PROVIDER_HEADER};
++use reqwest::header::{HeaderName, HeaderValue};
++
++#[derive(Default)]
++pub(super) struct Headers {
++    pub grant: Option<String>,
++    pub provider: Option<String>,
++    pub length: Option<usize>,
++    pub forward: String,
++}
++
++impl Headers {
++    pub fn push(&mut self, line: &str) -> Result<(), (&'static str, &'static str)> {
++        const INVALID: (&str, &str) = ("400 Bad Request", "invalid request header");
++        let (key, value) = line
++            .strip_suffix("\r\n")
++            .and_then(|s| s.split_once(':'))
++            .ok_or(INVALID)?;
++        let name = HeaderName::from_bytes(key.as_bytes()).map_err(|_| INVALID)?;
++        let value = value.trim_matches([' ', '\t']);
++        HeaderValue::from_bytes(value.as_bytes()).map_err(|_| INVALID)?;
++        match name.as_str() {
++            GRANT_HEADER | PROVIDER_HEADER => {
++                let field = if name == GRANT_HEADER {
++                    &mut self.grant
++                } else {
++                    &mut self.provider
++                };
++                if field.replace(value.to_owned()).is_some() {
++                    return Err(("403 Forbidden", "ambiguous grant or provider"));
++                }
++            }
++            "transfer-encoding" => {
++                return Err(("400 Bad Request", "unsupported transfer encoding"));
++            }
++            "expect" => return Err(("417 Expectation Failed", "unsupported expectation")),
++            "content-length" => {
++                let length = value
++                    .parse::<usize>()
++                    .ok()
++                    .filter(|_| value.bytes().all(|b| b.is_ascii_digit()))
++                    .ok_or(("400 Bad Request", "invalid content length"))?;
++                if self.length.is_some_and(|old| old != length) {
++                    return Err(("400 Bad Request", "conflicting content lengths"));
++                }
++                if length > crate::gateway::MAX_BODY_BYTES {
++                    return Err(("413 Payload Too Large", "request body too large"));
++                }
++                self.length = Some(length);
++            }
++            // Rebuild framing and authorization from the buffered body and vault only.
++            "authorization"
++            | "connection"
++            | "proxy-authorization"
++            | "proxy-connection"
++            | "keep-alive"
++            | "te"
++            | "trailer"
++            | "upgrade" => {}
++            _ => self.forward.push_str(line),
++        }
++        Ok(())
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
 +    #[test]
-+    fn idle_hibernation_notice_omits_memory_without_both_samples() {
-+        for (before, after) in [(None, None), (Some(1), None), (None, Some(1))] {
++    fn only_one_unambiguous_fixed_length_is_accepted() {
++        for invalid in ["", "two", "+2", "-2", "2, 2", "18446744073709551616"] {
++            let mut headers = Headers::default();
++            let line = format!("Content-Length: {invalid}\r\n");
++            assert_eq!(headers.push(&line).unwrap_err().0, "400 Bad Request");
++        }
++        let mut headers = Headers::default();
++        headers.push("Content-Length: 2\r\n").unwrap();
++        headers.push("content-length: 2\r\n").unwrap();
++        assert_eq!(headers.length, Some(2));
++        assert!(headers.forward.is_empty());
++        assert_eq!(
++            headers.push("Content-Length: 0\r\n").unwrap_err().0,
++            "400 Bad Request"
++        );
++        let too_big = format!("Content-Length: {}\r\n", crate::gateway::MAX_BODY_BYTES + 1);
++        assert_eq!(
++            Headers::default().push(&too_big).unwrap_err().0,
++            "413 Payload Too Large"
++        );
++    }
++
++    #[test]
++    fn transfer_encoding_is_unsupported_with_or_without_a_length() {
++        for length in [None, Some(0)] {
++            let mut headers = Headers {
++                length,
++                ..Default::default()
++            };
 +            assert_eq!(
-+                hibernation_notice(before, after),
-+                "💤 Hibernated · type to resume"
++                headers
++                    .push("Transfer-Encoding: chunked\r\n")
++                    .unwrap_err()
++                    .0,
++                "400 Bad Request"
 +            );
++            assert!(headers.forward.is_empty());
 +        }
 +    }
 +
-     #[test]
-     fn idle_hibernation_notice_shows_measured_rss_on_one_status_row() {
-         let _render_lock = crate::tui::ui::render_state_test_lock();
++    #[test]
++    fn only_valid_end_to_end_headers_are_forwarded() {
++        let mut headers = Headers::default();
++        for line in [
++            "Authorization: ignored",
++            "Connection: close",
++            "Content-Type: application/json",
++        ] {
++            headers.push(&format!("{line}\r\n")).unwrap();
++        }
++        assert_eq!(headers.forward, "Content-Type: application/json\r\n");
++        for invalid in [
++            "",
++            "invalid\r\n",
++            " Content-Length: 2\r\n",
++            "Host: localhost\r",
++        ] {
++            assert!(headers.push(invalid).is_err());
++        }
++    }
++}
 ```
 
 ---
 
-### Incident Patch 3: `34f55da5` (2026-12-16)
-**Commit Message**: fix: isolate picker writes and flicker state in parallel TUI tests (fixes #2623)
+### Incident Patch 3: `72a7f073` (2026-12-17)
+**Commit Message**: Validate only the selected onboarding route and distinguish plan problems from expired logins
 
-Keep two model pickers in private homes and guard redraw assertions against concurrent flicker notices. Strip the temporary picker pin override from the lock-order child, which otherwise inherits it mid-test. Three eight-thread runs passed with 390 tests each.
-
-**File**: `crates/jcode-tui/src/tui/app/tests/remote_startup_input_02/part_01_additional_tests.rs` (modified, +5/-0)
+**File**: `crates/jcode-tui/src/tui/app/onboarding_flow_control.rs` (modified, +32/-47)
 ```diff
-@@ -2,6 +2,11 @@ use super::*;
+@@ -18,6 +18,9 @@ use std::path::{Path, PathBuf};
+ use std::sync::{Arc, Mutex};
+ use std::time::{Duration, Instant};
  
- #[test]
- fn test_model_picker_copilot_selection_prefixes_model() {
-+    // Enter persists picker usage. Do not write into another test's home.
-+    with_temp_jcode_home(check_copilot_selection_prefix);
++#[path = "onboarding_validation.rs"]
++mod validation;
++
+ impl App {
+     /// How long the onboarding flow waits on an in-flight login import before
+     /// the tick watchdog assumes the async `LoginCompleted` event is never
+@@ -1287,7 +1290,8 @@ impl App {
+     fn onboarding_default_model_id_is_concrete(&self) -> bool {
+         let model = self.onboarding_default_model_id();
+         let trimmed = model.trim();
+-        !trimmed.is_empty() && !trimmed.eq_ignore_ascii_case("unknown")
++        jcode_provider_core::is_listable_model_name(trimmed)
++            && !trimmed.eq_ignore_ascii_case("unknown")
+     }
+ 
+     /// Spawn the background validation ping for the current default model.
+@@ -1316,7 +1320,7 @@ impl App {
+             }
+             let (ok, detail) = match Self::onboarding_run_model_validation(provider).await {
+                 Ok(()) => (true, None),
+-                Err(err) => (false, Some(Self::onboarding_trim_validation_error(&err))),
++                Err(err) => (false, Some(validation::detail(&err))),
+             };
+             crate::bus::Bus::global().publish(crate::bus::BusEvent::OnboardingModelValidated(
+                 crate::bus::OnboardingModelValidated {
+@@ -1383,16 +1387,23 @@ impl App {
+     fn onboarding_validation_provider(
+         &self,
+     ) -> Option<std::sync::Arc<dyn crate::provider::Provider>> {
++        if !self.onboarding_default_model_id_is_concrete() {
++            return None;
++        }
+         if !self.is_remote {
+             return Some(self.provider.fork());
+         }
++        let selection = validation::remote_selection(
++            &self.onboarding_default_model_id(),
++            self.current_route_api_method().as_deref(),
++            &self.remote_model_options,
++        )?;
+         let provider: std::sync::Arc<dyn crate::provider::Provider> =
+             std::sync::Arc::new(crate::provider::MultiProvider::new_fast());
+-        let model = self.onboarding_default_model_id();
+-        if !model.trim().is_empty() && !model.eq_ignore_ascii_case("unknown") {
+-            // Best-effort: if the model can't be set locally we still ping the
+-            // provider default, which is enough to confirm credentials work.
+-            let _ = provider.set_model(&model);
++        // Never validate a different login (or bill a local API key) just
++        // because the remote session's exact route is unavailable here.
++        if provider.set_route_selection(&selection).is_err() {
++            return None;
+         }
+         Some(provider)
+     }
+@@ -1431,41 +1442,6 @@ impl App {
+         Ok(())
+     }
+ 
+-    /// Condense a validation error into a short, user-facing detail string.
+-    ///
+-    /// Provider errors are often a full JSON blob on a single line; we map the
+-    /// common cases to a tidy phrase so the onboarding summary stays readable,
+-    /// and otherwise fall back to a clipped first line.
+-    fn onboarding_trim_validation_error(err: &anyhow::Error) -> String {
+-        let msg = err.to_string();
+-        let lower = msg.to_ascii_lowercase();
+-        // Common, recognizable failures get a short canonical phrase.
+-        if lower.contains("401")
+-            || lower.contains("unauthorized")
+-            || lower.contains("invalid authentication")
+-            || lower.contains("invalid api key")
+-            || lower.contains("invalid x-api-key")
+-        {
+-            return "login expired or invalid".to_string();
+-        }
+-        if lower.contains("timed out") || lower.contains("timeout") {
+-            return "timed out".to_string();
+-        }
+-        if lower.contains("429") || lower.contains("rate limit") {
+-            return "rate limited".to_string();
+-        }
+-        if lower.contains("empty response") {
+-            return "no response".to_string();
+-        }
+-        let first_line = msg.lines().next().unwrap_or(&msg).trim();
+-        let trimmed: String = first_line.chars().take(100).collect();
+-        if trimmed.is_empty() {
+-            "unknown error".to_string()
+-        } else {
+-            trimmed
+-        }
+-    }
+-
+     /// Whether a validation detail string looks like an authentication failure
+     /// (expired/invalid credentials), which is fixed by logging in again rather
+     /// than by switching models.
+@@ -1647,11 +1623,18 @@ impl App {
+             for row in &attention {
+                 body.push_str(&format!("- ✕ {row}\n"));
+             }
+-            let login = Self::onboarding_login_suggestion();
+-            let fix_hint = if looks_like_auth || !ready.is_empty() {
+-                format!("Run {login} to fix a login, or /model to pick another.")
++            let fix_hint = if let Some(hint) = validation::action(&detail_text) {
++                hint.to_owned()
++            } else if looks_like_auth || !ready.is_empty() {
++                format!(
++                    "Run 
+```
+
+**File**: `crates/jcode-tui/src/tui/app/onboarding_validation.rs` (added, +153/-0)
+```diff
+@@ -0,0 +1,153 @@
++//! Verify the selected route, not whichever local login a bare model resolves to.
++use crate::provider::{ModelRoute, RouteSelection};
++
++pub(super) fn remote_selection(
++    model: &str,
++    method: Option<&str>,
++    routes: &[ModelRoute],
++) -> Option<RouteSelection> {
++    let method = method?;
++    use jcode_provider_core::ModelRouteApiMethod;
++    let identity = ModelRouteApiMethod::parse(method);
++    if matches!(
++        identity,
++        ModelRouteApiMethod::Current
++            | ModelRouteApiMethod::RemoteCatalog
++            | ModelRouteApiMethod::Other(_)
++    ) {
++        return None;
++    }
++    let label = jcode_provider_core::oauth_account_label(method);
++    let mut matching = routes.iter().filter(|route| {
++        route.available
++            && route.model == model
++            && route.api_method_kind() == identity
++            && jcode_provider_core::oauth_account_label(&route.api_method) == label
++    });
++    let route = matching.next()?;
++    // Multiple profiles can expose the same name. Don't guess on a validation ping.
++    matching
++        .next()
++        .is_none()
++        .then(|| RouteSelection::from_model_route(route))
 +}
 +
-+fn check_copilot_selection_prefix() {
-     let mut app = create_test_app();
-     configure_test_remote_models_with_copilot(&mut app);
- 
-```
-
-**File**: `crates/jcode-tui/src/tui/app/tests/state_model_poke_03.rs` (modified, +53/-53)
-```diff
-@@ -470,65 +470,65 @@ impl Provider for CountingModelRoutesProvider {
- 
- #[test]
- fn test_subagent_model_large_catalog_uses_cached_searchable_picker() {
--    ensure_test_jcode_home_if_unset();
--    clear_persisted_test_ui_state();
--    crate::tui::ui::clear_test_render_state_for_tests();
-+    with_temp_jcode_home(|| {
-+        crate::tui::ui::clear_test_render_state_for_tests();
- 
--    let calls = StdArc::new(AtomicUsize::new(0));
--    let provider: Arc<dyn Provider> = Arc::new(CountingModelRoutesProvider {
--        calls: StdArc::clone(&calls),
--        route_count: 400,
--        delay: Duration::from_millis(25),
--    });
--    let rt = tokio::runtime::Runtime::new().unwrap();
--    let registry = rt.block_on(crate::tool::Registry::new(provider.clone()));
--    let mut app = App::new_for_test_harness(provider, registry);
--    app.queue_mode = false;
--    app.diff_mode = crate::config::DiffDisplayMode::Inline;
-+        let calls = StdArc::new(AtomicUsize::new(0));
-+        let provider: Arc<dyn Provider> = Arc::new(CountingModelRoutesProvider {
-+            calls: StdArc::clone(&calls),
-+            route_count: 400,
-+            delay: Duration::from_millis(25),
-+        });
-+        let rt = tokio::runtime::Runtime::new().unwrap();
-+        let registry = rt.block_on(crate::tool::Registry::new(provider.clone()));
-+        let mut app = App::new_for_test_harness(provider, registry);
-+        app.queue_mode = false;
-+        app.diff_mode = crate::config::DiffDisplayMode::Inline;
++const PLAN: &str = "model not included with this ChatGPT login";
++const QUOTA: &str = "usage allowance exhausted";
++const RETIRED: &str = "Google no longer supports this Code Assist login";
++const ORG: &str = "organization blocks OAuth sign-in";
 +
-+        for c in "/subagent-model".chars() {
-+            app.handle_key(KeyCode::Char(c), KeyModifiers::empty())
-+                .unwrap();
++pub(super) fn action(detail: &str) -> Option<&'static str> {
++    match detail {
++        PLAN => Some("Use /model to choose a model included with this login."),
++        QUOTA => Some("Check /account for a reset or choose another account with /model."),
++        RETIRED => Some("Use /login antigravity or select another provider with /model."),
++        ORG => Some("Ask your administrator about OAuth or select another login with /model."),
++        _ => None,
++    }
++}
++
++/// Never copy a raw upstream error, which can include a key or account ID,
++/// into a new user's readiness summary.
++pub(super) fn detail(err: &anyhow::Error) -> String {
++    let lower = format!("{err:#}").to_ascii_lowercase();
++    let reason = if jcode_provider_core::is_definitive_usage_exhaustion(&lower) {
++        QUOTA
++    } else if lower.contains("not supported when using codex with a chatgpt account")
++        || lower.contains("model_not_in_accessible_catalog")
++        || lower.contains("model_not_in_account")
++        || lower.contains("model isn't available on your chatgpt account")
++    {
++        PLAN
++    } else if lower.contains("this client is no longer supported for gemini code assist")
++        || lower.contains("google no longer serves gemini code assist for individuals")
++    {
++        RETIRED
++    } else if lower.contains("oauth authentication is currently not allowed") {
++        ORG
++    } else if [
++        "401",
++        "unauthorized",
++        "invalid authentication",
++        "invalid api key",
++        "invalid_api_key",
++        "invalid x-api-key",
++        "api key not valid",
++    ]
++    .iter()
++    .any(|s| lower.contains(s))
++    {
++        "login expired or invalid"
++    } else if lower.contains("timed out") || lower.contains("timeout") {
++        "timed out"
++    } else if lower.contains("429") || lower.contains("rate limit") {
++        "rate limited"
++    } else if lower.contains("empty response") {
++        "no response"
++    } else {
++        "could not verify this model"
++    };
++    reason.to_owned()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn onboarding_probe_never_substitutes_a_local_provider_or_metered_key() {
++        let routes =
++            ["openai-api-key", "openai-oauth@home", "openai-oauth@work"].map(|method| ModelRoute {
++                model: "gpt-future".into(),
++                api_method: method.into(),
++                provider: "OpenAI".into(),
++                available: true,
++                cheapness: None,
++                usage: None,
++                detail: String::new(),
++            });
++        for method in [None, Some("openai-oauth"), Some("openai-oauth@gone")] {
++            assert!(remote_selection("gpt-future", method, &routes).is_none());
 +        }
-+        wait_for_model_picker_load(&mut app);
- 
--    for c in "/subagent-model".chars() {
--        app.handle_key(KeyCode::Char(c), KeyModifiers::empty())
--            .unwrap();
--    }
--    wait_for_model_picker_load(&mut app);
-+        let picker = app
-+            .inline_interactive_state
-+            .as_ref()
-+            .expect("subagent model picker should be open");
-+        assert!(picker.preview);
-+        assert_eq!(picker.entries.len(), 401, "400 models plus inherit");
-+        assert!(matches!(
-+            picker.entries[0].action,
-+            crate::tui::PickerAction::SubagentModelChoice { inherit: true }
-+        ));
-+        let calls_after_load = calls.load(Ordering::SeqCst);
- 
--    let picker = app
--        .inline_interactive_state
--        .as_ref()
--        .expect("subagent model picker should be open");
--    assert!(picker.preview);
--    assert_eq!(picker.entries.len(), 401, "400 models plus inherit");
--    assert!(matches!(
--        picker.entries[0].action,
--        crate::tui::PickerAction::SubagentModelChoice { inherit: true }
--    ));
--    let calls_after_load = calls.load(Ordering::SeqCst);
-+        for _ in 0..10 {
-+            app.handle_key(KeyCode::Down, KeyModifiers::empty())
-+                .unwrap();
-+        }
-+        assert_eq!(
-+            calls.load(Ordering::SeqCst),
-+            calls_after_load,
-+            "navigation must not rebuild or re-query the model catalog"
-+        );
- 
--    for _ in 0..10 {
--        app.handle_key(KeyCode::Down, KeyModifiers::empty())
-+        app.handle_key(KeyCode::Char('3'), KeyModifiers::empty())
-             .unwrap();
--    }
--    assert_eq!(
--        calls.load(Ordering::SeqCst),
--        calls_after_load,
--        "navigation must not rebuild or re-query the model catalog"
--    );
--
--    app.handle_key(KeyCode::Char('3'), KeyModifiers::empty())
--        .unwrap();
--    let picker = app.inline_interactive_state.as_ref().unwrap();
--    assert!(
--        !picker.filtered.is_empty(),
--        "typed input should filter models"
--    );
--    assert!(picker.filtered.len() < picker.entries.len());
-+        let picker = app.inline_interactive_state.as_ref().unwrap();
-+        assert!(
-+            !picker.filtered.is_empty(),
-+            "typed input should filter models"
-+        );
-+        assert!(picker.filtered.len() < picker.entries.len());
- 
--    app.handle_key(KeyCode::Enter, KeyModifiers::empty())
--        .unwrap();
--    app.handle_key(KeyCode::Enter, KeyModifiers::empty())
--        .unwrap();
--    assert!(app.session.subagent_model.is_some());
--    assert_eq!(app.provider.model(), "counting-a");
-+        app.handle_key(KeyCode::Enter, KeyModifiers::empty())
-+            .unwrap();
-+        app.handle_key(KeyCode::Enter, KeyModifiers::empty())
-+            .unwrap();
-+        assert!(app.session.subagent_model.is_some());
-+        assert_eq!(app.provider.model(), "counting-a");
-+    });
- }
- 
- #[test]
-```
-
-**File**: `crates/jcode-tui/src/tui/ui_tests/basic/frame_flicker.rs` (modified, +6/-0)
-```diff
-@@ -47,6 +47,8 @@ fn test_reset_available_hint_renders_and_keeps_redrawing_at_deep_idle() {
- 
- #[test]
- fn test_redraw_interval_uses_low_frequency_during_remote_startup_phase() {
-+    let _lock = viewport_snapshot_test_lock();
-+    clear_flicker_frame_history_for_tests();
-     let idle = TestState {
-         anim_elapsed: 10.0,
-         display_messages: vec![DisplayMessage::system("seed".to_string())],
-@@ -68,6 +70,8 @@ fn test_redraw_interval_uses_low_frequency_during_remote_startup_phase() {
- 
- #[test]
- fn test_cold_cache_warning_keeps_redrawing_at_deep_idle() {
-+    let _lock = viewport_snapshot_test_lock();
-+    clear_flicker_frame_history_for_tests();
-     // Regression: the notification line renders a `🧊 cache cold` warning once
-     // the prompt cache TTL expires, but the cache only goes cold long after the
-     // 30s deep-idle cutoff. Without a dedicated wakeup the idle loop short-
-@@ -169,6 +173,8 @@ fn test_cold_cache_warning_keeps_redrawing_at_deep_idle() {
- 
- #[test]
- fn test_active_swarm_spinner_keeps_redrawing_at_deep_idle() {
-+    let _lock = viewport_snapshot_test_lock();
-+    clear_flicker_frame_history_for_tests();
-     // Regression: the swarm strip/dock animates a 12.5 fps status spinner for
-     // active agents off the wall clock. A coordinator that is just watching
-     // its agents goes deep-idle itself, and without a dedicated wakeup the
-```
-
-**File**: `crates/jcode-tui/src/tui/ui_tests/pinned_todo_regressions.rs` (modified, +2/-0)
-```diff
-@@ -77,6 +77,8 @@ fn pinned_config_and_app_reset_lock_order_does_not_deadlock() {
-     let name = name.split_once("::").unwrap().1;
-     let mut child = jcode_env::command(std::env::current_exe().unwrap())
-         .args(["--exact", name, "--nocapture"])
-+        // A concurrent picker preview may have temporarily disabled pinning.
-+        .env_remove("JCODE_PIN_TODOS")
-         .env(CHILD, "1")
-         .stdout(std::process::Stdio::piped())
-         .stderr(std::process::Stdio::piped())
++        let exact = remote_selection("gpt-future", Some("openai-oauth@work"), &routes).unwrap();
++        assert_eq!(exact.routed_model_spec(), "openai-oauth@work:gpt-future");
++        assert!(remote_selection("unknown", Some("openai-api"), &routes).is_none());
++        let api = remote_selection("gpt-future", Some("openai-api"), &routes).unwrap();
++        assert_eq!(api.routed_model_spec(), "openai-api:gpt-future");
++    }
++
++    #[test]
++    fn onboarding_plan_denial_and_quota_are_not_login_failures() {
++        for (msg, expected) in [
++            (
++                "OpenAI API error 400: model_not_in_accessible_catalog",
++                PLAN,
++            ),
++            (
++                "429 Too Many Requests: The usage limit has been reached",
++
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2678** (closed): Auto-load matching skills instead of waiting for /skillname (@Jawed-lol)
-- **PR #2660** (closed): Detect Ghostty images inside tmux via bundle id and GHOSTTY env (@ashishbinu)
-- **PR #2592** (closed): fix: combined session picker fixes (search, env race, cwd grouping) (@alecuba16)
-- **PR #2586** (closed): fix: clear master's clippy wave, recovery_attach visibility, resume test contracts and budget ratchets (@alecuba16)
-- **PR #2585** (closed): Persist an ACP origin marker on sessions created via the acp adapter (@alecuba16)
-- **PR #2583** (closed): fix: update serverless provider tests to the honored exact model route contract (@alecuba16)
+- **PR #2723** (closed): feat(tui): open /btw in a small side window like Claude Code (@benm-stm)
+- **PR #2720** (closed): feat(providers): configurable request headers (@alecuba16)
+- **PR #2717** (closed): fix: show the full HTTP 429 response, headers included (@alecuba16)
+- **PR #2700** (closed): fix: combined session picker fixes (search, env race, cwd grouping) (@alecuba16)
+- **PR #2684** (closed): feat(providers): per-provider random header rotation (@alecuba16)
+- **PR #2683** (closed): feat: native tool-output folding behind a feature flag (off by default) (@alecuba16)
 
 ---
 
@@ -1817,80 +2286,32 @@ Keep two model pickers in private homes and guard redraw assertions against conc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release SDK event streams and acceptance timers on send failure (fixes #2711)
+## X. Respect final shell exits and distinguish log inspections from build and backgro
 
 **RULE**:
-When implementing operations in `sdk/typescript/src/client.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-tool-types/src/failure.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e2c5b67`: release SDK event streams and acceptance timers on send failure (fixes #2711). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0c5bbb0c`: Respect final shell exits and distinguish log inspections from build and background failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/typescript/src/client.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tool-types/src/failure.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    try {
-      this.notify({ req: "send_message", session_id: sessionId, content, images });
-    } catch (error) {
-      accepted?.cancel();
-      throw error;
-    }
-    await accepted?.promise;
-    try {
-      this.notify({
-        req: "send_message",
-        session_id: sessionId,
-        content,
-        images,
-        ...(reminder ? { system_reminder: reminder } : {}),
-      });
-    } catch (error) {
-      accepted?.cancel();
-      throw error;
-    }
-    await accepted?.promise;
-  /**
-   * Resolve on the first event matching `predicate`, or on timeout.
-   * `cancel()` releases the listeners and timer for a caller that no longer
-   * awaits the promise, such as when the write that would trigger it failed.
-   */
-  ): { promise: Promise<void>; cancel: () => void } {
-    let finish!: () => void;
-    const promise = new Promise<void>((resolve) => {
-      finish = () => {
-    return { promise, cancel: finish };
-    try {
-      await this.sendMessage(sessionId, content, options.images ?? []);
-    } catch (error) {
-      await stream.return?.(undefined as never);
-      throw error;
-    }
+pub use diagnostics::final_exit;
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    this.notify({ req: "send_message", session_id: sessionId, content, images });
-    await accepted;
-    this.notify({
-      req: "send_message",
-      session_id: sessionId,
-      content,
-      images,
-      ...(reminder ? { system_reminder: reminder } : {}),
-    });
-    await accepted;
-  /** Resolve on the first event matching `predicate`, or on timeout. */
-  ): Promise<void> {
-    return new Promise<void>((resolve) => {
-      const finish = () => {
-    await this.sendMessage(sessionId, content, options.images ?? []);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e2c5b67` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0c5bbb0c` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

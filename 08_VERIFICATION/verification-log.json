@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-O9DO",
-    "timestamp": "2026-12-16T12:21:58.524Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "2d42dde1f923699c5651fb119dca563e4bdf8484de148fa5de6bc6fd84686923",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-OD7C",
-    "timestamp": "2026-12-16T12:22:03.480Z",
-    "repository": "laurent22/joplin",
-    "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "b96f08f327f56da1846c41130bfb38f482b4d0042bfe6f4f472129fae0d4aac7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-OETU",
     "timestamp": "2026-12-16T12:22:05.586Z",
     "repository": "dosco/deeporg",
@@ -7492,6 +7462,36 @@
     "contentHash": "e17677d619f56f631ec0910e8c2c95f5e19f7f949c004be8e6f5ab406ee102a9",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-I0AM",
+    "timestamp": "2026-12-18T05:20:33.022Z",
+    "repository": "google/cellgemma-e4b",
+    "learningId": "learn-huggingface-google-cellgemma-e4b",
+    "contentHash": "290509ec5459ba554d137718ef4c868d335b24aab0885af544db0c60cf96aab7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-I26P",
+    "timestamp": "2026-12-18T05:20:35.473Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "594bf1ce7f29973a63a7fb322013f0dde71fcabcbcb9eeb19f6a093dcbb4112c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

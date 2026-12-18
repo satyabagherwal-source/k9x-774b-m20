@@ -19954,3 +19954,5 @@
 | `CYCLE-20261218-2JGB` | `2026-12-18T05:08:31.355Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`d422ac15...`) |
 | `CYCLE-20261218-2MAK` | `2026-12-18T05:08:35.036Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14733` | Yes (`5bbfe9a8...`) |
 | `CYCLE-20261218-2NFZ` | `2026-12-18T05:08:36.527Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`e17677d6...`) |
+| `CYCLE-20261218-I0AM` | `2026-12-18T05:20:33.022Z` | `google/cellgemma-e4b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md` | Yes (`290509ec...`) |
+| `CYCLE-20261218-I26P` | `2026-12-18T05:20:35.473Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14734` | Yes (`594bf1ce...`) |

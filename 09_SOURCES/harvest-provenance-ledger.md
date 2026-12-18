@@ -19987,3 +19987,5 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `741e511b` | Multi-dimensional audit evidence | 2026-12-18T05:08:31.361Z |
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `6608d434` | Multi-dimensional audit evidence | 2026-12-18T05:08:35.043Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c698526a` | Multi-dimensional audit evidence | 2026-12-18T05:08:36.534Z |
+| `learn-huggingface-google-cellgemma-e4b` | `https://huggingface.co/google/cellgemma-e4b` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-18T05:20:33.028Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `517fc665` | Multi-dimensional audit evidence | 2026-12-18T05:20:35.479Z |

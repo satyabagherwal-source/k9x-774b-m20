@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T05:08:45.912Z",
+  "last_updated": "2026-12-18T05:20:47.672Z",
   "directives": [
     {
       "id": "CD-001",
@@ -158830,11 +158830,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-KHEN",
+      "id": "CD-IBLJ",
       "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KHEN-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-IBLJ-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -163052,6 +163052,35 @@
       "source_repo": "aleo-labs-protocol-snarkos",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-42BDEF-empirical-invariant-guard-in-mod-rs.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-I9EJ",
+      "directive_title": "Respect final shell exits and distinguish log inspections from build and backgro",
+      "source_repo": "1jehuang-jcode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I9EJ-respect-final-shell-exits-and-distinguish-log-inspections-from-build-and-backgro.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A3E174",
+      "directive_title": "Respect final shell exits and distinguish log inspections from build and backgro",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "1jehuang-jcode",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A3E174-respect-final-shell-exits-and-distinguis.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-D2C27C",
+      "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D2C27C-variables-keep-overflowing-variant-colum.md",
       "staged_date": "2026-12-18"
     }
   ]

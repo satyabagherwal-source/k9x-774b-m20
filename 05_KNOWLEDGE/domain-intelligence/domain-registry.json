@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T05:08:46.221Z",
+  "last_updated": "2026-12-18T05:20:48.025Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -27358,8 +27358,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "a630cd3c757445e477a5af9bcd339c1d6c71c31447a791e480e152a4072cb624",
-      "created_at": "2026-12-16T15:36:10.349Z"
+      "content_hash": "99ed2df35287e4036a61035509191cabf98400b958132739f1326753ccca2b2a",
+      "created_at": "2026-12-18T05:20:36.164Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -27427,8 +27427,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "9a99fb4c15264845ac8dc88bf3e15db02491ebf6251bce85f35111579bc13f81",
-      "created_at": "2026-12-16T15:36:26.873Z"
+      "content_hash": "4d85411f15a63424fbee79563f31bab26631702404a32a652f760828cc00e64c",
+      "created_at": "2026-12-18T05:20:45.159Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",
@@ -54824,8 +54824,8 @@
       "title": "Research & Knowledge Intelligence: google/cellgemma-e4b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-research-knowledge-intelligence-google-cellgemma-e4b-cor.md",
       "repository": "google/cellgemma-e4b",
-      "content_hash": "93c59437f400d35c910de24c87bb412e81db48c5e4d35d5e56862fa0459cbac8",
-      "created_at": "2026-12-10T13:28:15.510Z"
+      "content_hash": "95064154b6f07cb64c8db3a1a6833bf390f0312db69107d526d7ce179603c1ee",
+      "created_at": "2026-12-18T05:20:33.395Z"
     },
     "DOM-D-53652A48": {
       "record_id": "DOM-D-53652A48",
@@ -54875,8 +54875,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-cellgemma-e4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-learnings-research-knowledge-intelligence-hf-google-cell.md",
       "repository": "hf-google-cellgemma-e4b-learnings",
-      "content_hash": "dbeae5a6fd9efda358f7235dc9a9e762aa4658faf84312ed315ff47aaabd62e2",
-      "created_at": "2026-12-10T13:28:31.064Z"
+      "content_hash": "5b3d59fbd4d6079848419b785f6efceaa2af646b0bd1d8b761977a681b421720",
+      "created_at": "2026-12-18T05:20:46.404Z"
     },
     "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants",
@@ -76131,8 +76131,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a500bb441205554fec609da080967af582b482abcea5d80ff60219a1b3fc0a3b",
-      "created_at": "2026-12-18T02:06:31.604Z"
+      "content_hash": "9b23269c6cfc053bbcf0f7e5bc00b6e9300de9994070d8022b0e893a7ae54a34",
+      "created_at": "2026-12-18T05:20:48.025Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

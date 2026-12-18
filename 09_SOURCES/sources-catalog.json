@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "d3fbc680",
+    "sourceVersion": "517fc665",
     "license": "MIT",
-    "contentHash": "cbea132b9029f9a09f8a47f4a877143223104a9b33400b10f5cee687608d63ff",
-    "lastHarvestedAt": "2026-12-16T15:36:09.390Z",
+    "contentHash": "594bf1ce7f29973a63a7fb322013f0dde71fcabcbcb9eeb19f6a093dcbb4112c",
+    "lastHarvestedAt": "2026-12-18T05:20:35.479Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -13875,8 +13875,8 @@
     "sourceUrl": "https://huggingface.co/google/cellgemma-e4b",
     "sourceVersion": "hf-google-cellgemma-e4b",
     "license": "Open-Source",
-    "contentHash": "0c1a6bf37aa90e3836371fbe16e84b2f64e02ad783f134d3fc3e89f08dd4fce5",
-    "lastHarvestedAt": "2026-12-10T13:28:15.210Z",
+    "contentHash": "290509ec5459ba554d137718ef4c868d335b24aab0885af544db0c60cf96aab7",
+    "lastHarvestedAt": "2026-12-18T05:20:33.028Z",
     "learningId": "learn-huggingface-google-cellgemma-e4b"
   },
   "different-ai-openwork": {

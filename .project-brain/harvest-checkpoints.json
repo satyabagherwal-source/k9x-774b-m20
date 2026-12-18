@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T05:08:36.642Z",
+  "last_updated": "2026-12-18T05:20:35.489Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "cbea132b9029f9a09f8a47f4a877143223104a9b33400b10f5cee687608d63ff",
-      "verified_at": "2026-12-16T15:36:09.402Z",
+      "content_hash": "594bf1ce7f29973a63a7fb322013f0dde71fcabcbcb9eeb19f6a093dcbb4112c",
+      "verified_at": "2026-12-18T05:20:35.488Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T15:36:09.402Z"
+      "last_updated": "2026-12-18T05:20:35.488Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -20976,14 +20976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-cellgemma-e4b",
-      "content_hash": "0c1a6bf37aa90e3836371fbe16e84b2f64e02ad783f134d3fc3e89f08dd4fce5",
-      "verified_at": "2026-12-10T13:28:15.219Z",
+      "content_hash": "290509ec5459ba554d137718ef4c868d335b24aab0885af544db0c60cf96aab7",
+      "verified_at": "2026-12-18T05:20:33.047Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T13:28:15.219Z"
+      "last_updated": "2026-12-18T05:20:33.047Z"
     },
     "different-ai/openwork": {
       "repository": "different-ai/openwork",
