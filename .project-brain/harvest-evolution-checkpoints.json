@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T13:21:59.277Z",
+  "last_updated": "2026-12-18T13:39:50.425Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T13:21:54.364Z",
@@ -1138,7 +1138,7 @@
       "staged_for_review": 0
     },
     "dnscontrol-dnscontrol-learnings.md": {
-      "processed_at": "2026-12-17T08:52:43.869Z",
+      "processed_at": "2026-12-18T13:39:48.089Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1233,7 +1233,7 @@
       "staged_for_review": 0
     },
     "simonschubert-kai-learnings.md": {
-      "processed_at": "2026-12-13T05:17:26.142Z",
+      "processed_at": "2026-12-18T13:39:46.476Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4588,8 +4588,8 @@
       "staged_for_review": 1
     },
     "hf-genspi-vidu-s3-learnings.md": {
-      "processed_at": "2026-12-08T04:49:40.719Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-18T13:39:45.597Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "boardui-boardui-learnings.md": {
@@ -5048,7 +5048,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11862,
+  "total_dossiers_evaluated": 11865,
   "total_canonical_promoted": 1063,
-  "total_staged_for_review": 8779
+  "total_staged_for_review": 8781
 }

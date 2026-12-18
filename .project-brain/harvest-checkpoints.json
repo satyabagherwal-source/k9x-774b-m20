@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T13:21:41.885Z",
+  "last_updated": "2026-12-18T13:39:41.461Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "de922d73e74e658fa05970f0284ca0de5485a78d5925d86d67cd462504bcab09",
-      "verified_at": "2026-12-17T08:47:03.492Z",
+      "content_hash": "c1c720f10ce8c9720eea4fa24c12b7516dab406bad3dd079bb37c6d46eeda475",
+      "verified_at": "2026-12-18T13:39:41.460Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T08:47:03.492Z"
+      "last_updated": "2026-12-18T13:39:41.460Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -13011,14 +13011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-simonschubert-kai",
-      "content_hash": "ba7c644c2b48948d12925af61ac97ac374a681df71e82896008f94c863ba16d0",
-      "verified_at": "2026-12-13T05:17:13.009Z",
+      "content_hash": "29f6f117869faca3f1f58f10a158162a0131d83a01886aea738f463fa4227837",
+      "verified_at": "2026-12-18T13:39:37.900Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T05:17:13.009Z"
+      "last_updated": "2026-12-18T13:39:37.900Z"
     },
     "a4csi/schema-org-validate": {
       "repository": "a4csi/schema-org-validate",
@@ -21816,14 +21816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-genspi-vidu-s3",
-      "content_hash": "90d915c3f90fa279407ac509cf51a22a01e972c2ccbf5da0245a2a03a8a2deef",
-      "verified_at": "2026-12-08T04:48:49.502Z",
+      "content_hash": "574d308436172361c47f07c5054c4c1af19940f482ef10cfe062582153d12ac0",
+      "verified_at": "2026-12-18T13:39:31.500Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:48:49.502Z"
+      "last_updated": "2026-12-18T13:39:31.500Z"
     },
     "BoardUI/boardui": {
       "repository": "BoardUI/boardui",

@@ -3,7 +3,7 @@
 > **Source Version**: `hf-genspi-vi`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T04:48:48.807Z  
+> **Timestamp**: 2026-12-18T13:39:30.553Z  
 > **Learning ID**: `learn-huggingface-genspi-vidu-s3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/GensPI/Vidu-S3](https://huggingface.co/GensPI/Vidu-S3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T04:48:48.687Z  
+> **Harvest Timestamp**: 2026-12-18T13:39:30.425Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 135 likes
+- **Stars / Engagement**: 0 downloads | 821 likes
 
 ---
 

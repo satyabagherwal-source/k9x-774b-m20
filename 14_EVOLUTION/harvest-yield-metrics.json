@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T13:21:41.871Z",
-  "total_cycles_completed": 18840,
-  "total_learnings_persisted": 18840,
-  "total_rules_promoted": 16008,
+  "last_updated": "2026-12-18T13:39:41.457Z",
+  "total_cycles_completed": 18843,
+  "total_learnings_persisted": 18843,
+  "total_rules_promoted": 16010,
   "history": [
-    {
-      "timestamp": "2026-12-17T19:58:17.830Z",
-      "repository": "kubai087/kubai-icons",
-      "learningId": "learn-github-kubai087-kubai-icons",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T19:58:22.841Z",
-      "repository": "mrkai77/Loop",
-      "learningId": "learn-github-mrkai77-loop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T19:58:26.138Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T19:58:31.458Z",
       "repository": "ydb-platform/ydb",
@@ -1403,6 +1382,27 @@
       "repository": "CohereLabs/cohere-transcribe-2.0",
       "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T13:39:31.488Z",
+      "repository": "GensPI/Vidu-S3",
+      "learningId": "learn-huggingface-genspi-vidu-s3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T13:39:37.897Z",
+      "repository": "SimonSchubert/Kai",
+      "learningId": "learn-github-simonschubert-kai",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T13:39:41.457Z",
+      "repository": "DNSControl/dnscontrol",
+      "learningId": "learn-github-dnscontrol-dnscontrol",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

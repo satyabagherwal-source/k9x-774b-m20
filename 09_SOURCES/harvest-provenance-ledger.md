@@ -20069,3 +20069,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-blackfrost-ai-cyber-frost-35b` | `https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B` | `hf-blackfr` | Multi-dimensional audit evidence | 2026-12-18T13:02:57.843Z |
 | `learn-dom-h-d23749f1` | `project://hf-blackfrost-ai-cyber-frost-35b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md` | 2026-12-18T13:03:30.674Z |
 | `learn-huggingface-coherelabs-cohere-transcribe-2-0` | `https://huggingface.co/CohereLabs/cohere-transcribe-2.0` | `hf-coherel` | Multi-dimensional audit evidence | 2026-12-18T13:21:41.862Z |
+| `learn-huggingface-genspi-vidu-s3` | `https://huggingface.co/GensPI/Vidu-S3` | `hf-genspi-` | Multi-dimensional audit evidence | 2026-12-18T13:39:31.480Z |
+| `learn-github-simonschubert-kai` | `https://github.com/SimonSchubert/Kai` | `cfb5f208` | Multi-dimensional audit evidence | 2026-12-18T13:39:37.890Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `be58f173` | Multi-dimensional audit evidence | 2026-12-18T13:39:41.450Z |

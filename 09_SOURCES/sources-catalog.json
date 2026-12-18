@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "24205847",
+    "sourceVersion": "be58f173",
     "license": "MIT",
-    "contentHash": "de922d73e74e658fa05970f0284ca0de5485a78d5925d86d67cd462504bcab09",
-    "lastHarvestedAt": "2026-12-17T08:47:03.484Z",
+    "contentHash": "c1c720f10ce8c9720eea4fa24c12b7516dab406bad3dd079bb37c6d46eeda475",
+    "lastHarvestedAt": "2026-12-18T13:39:41.450Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -8643,10 +8643,10 @@
     "repository": "SimonSchubert/Kai",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/Kai",
-    "sourceVersion": "c5bb3b48",
+    "sourceVersion": "cfb5f208",
     "license": "Apache-2.0",
-    "contentHash": "ba7c644c2b48948d12925af61ac97ac374a681df71e82896008f94c863ba16d0",
-    "lastHarvestedAt": "2026-12-13T05:17:13.000Z",
+    "contentHash": "29f6f117869faca3f1f58f10a158162a0131d83a01886aea738f463fa4227837",
+    "lastHarvestedAt": "2026-12-18T13:39:37.890Z",
     "learningId": "learn-github-simonschubert-kai"
   },
   "a4csi-schema-org-validate": {
@@ -14415,8 +14415,8 @@
     "sourceUrl": "https://huggingface.co/GensPI/Vidu-S3",
     "sourceVersion": "hf-genspi-vidu-s3",
     "license": "Open-Source",
-    "contentHash": "90d915c3f90fa279407ac509cf51a22a01e972c2ccbf5da0245a2a03a8a2deef",
-    "lastHarvestedAt": "2026-12-08T04:48:49.492Z",
+    "contentHash": "574d308436172361c47f07c5054c4c1af19940f482ef10cfe062582153d12ac0",
+    "lastHarvestedAt": "2026-12-18T13:39:31.480Z",
     "learningId": "learn-huggingface-genspi-vidu-s3"
   },
   "boardui-boardui": {

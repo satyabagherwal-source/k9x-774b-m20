@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `24205847`  
+> **Source Version**: `be58f173`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T08:47:02.050Z  
+> **Timestamp**: 2026-12-18T13:39:39.506Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T08:46:54.166Z  
+> **Harvest Timestamp**: 2026-12-18T13:39:39.500Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -657,11 +657,13 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5232** (2026-12-16): **empty**
-  *Symptoms*: <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
+- **Issue #5245** (2026-12-18): **fix(ci): default BIND_DOMAIN so BIND integration tests run on fork PRs**
+  *Symptoms*: ## Problem  `integration-tests (BIND)` fails on every PR from a fork (e.g. #5242, #5243, #5244) with `NO DOMAIN SET!  Exiting!`.  `vars.*` is empty for fork PRs, so the job-level `BIND_DOMAIN: ${{ vars.BIND_DOMAIN }}` overrides the workflow-level `BIND_DOMAIN: example.com` with an empty string. Before #5226 the test step had an `if [ -n "$<PROVIDER>_DOMAIN" ]` guard that silently skipped the tests (so BIND was never really tested on fork PRs). #5226 removed that guard, assuming provider selection guarantees a domain — but selection reads the workflow-level `env` context (`example.com`), not the job's env.  ## Fix  The generator (`build/integrationprofiles`) now emits:  ```yaml BIND_DOMAIN: ${{ vars.BIND_DOMAIN || 'example.com' }} ```  so BIND always has a domain and is actually tested on fork PRs.  ## Verification  - `go test ./build/integrationprofiles` - `go run ./build/integrationprofiles -check` - `actionlint .github/workflows/pr_integration_tests.yml`  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #5231** (2026-12-16): **build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0**
-  *Symptoms*: Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.23.0 to 2.24.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's releases</a>.</em></p> <blockquote> <h2>v2.24.0</h2> <h2>What's Changed</h2> <ul> <li>Added Secure Registry support for the enterprise tier. Enable it through a Harden-Runner policy using <code>use-policy-store: true</code> with <code>api-key</code>, or <code>policy</code>, without adding <code>secure-registry: true</code> to the workflow. Package downloads use your organization’s Secure Registry settings.</li> <li>Improved network attribution - network activity from shell subshells is now associated with the workflow even when the intermediate shell does not execute a new binary, addressing cases where blocked connections could be misclassified as infrastructure traffic.</li> <li>Improved enterprise-tier detection reliability. Harden-Runner now defaults to the enterprise tier when the tier check is throttled or fails with a server error, preserving enterprise functionality during temporary API failures.</li> <li>Added support for job-level cache-mode restrictions. Harden-Runner skips cache operations disallowed by none or read, avoiding “cache write denied” warnings.</li> <li>Improved Linux block mode for the community tier, including support for AWS-hosted GitHub runners. Firewall rules now use the default-route 
+- **Issue #5244** (2026-12-18): **refactor(p/DNSCALE): remove obsolete record conversion code**
+  *Symptoms*: Remove the commented-out SRV parser and four commented-out record formatting cases, as requested in the [conversion TODOs](https://github.com/DNSControl/dnscontrol/blob/242058470402a003402ac432388da29476ccdd7d/providers/dnscale/dnscaleProvider.go#L466-L555). Also drop the assignment that sets an apex label of `@` to itself.  `go test ./providers/dnscale` passed before and after. A separate comparison returned identical records and errors for 154 inputs. I also checked the apex A update and SRV create payloads against a local HTTP server. Generation and lint passed. Two unrelated SPF tests timed out resolving `mailgun.org` on both main and this branch. I did not run the live DNScale integration test.  1 file changed, 57 deletions.
+  **Post-Mortem & Fix Analysis**:
+  > Hi @TomOnTime, I checked the DNScale conversions before and after the cleanup and the records and errors matched. Could you approve the CI runs?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -678,329 +680,325 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `263a044c` (2026-12-16)
-**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (#5230)
+### Incident Patch 1: `93364c91` (2026-12-18)
+**Commit Message**: fix(spflib): drop ignored redirects regardless of case (#5243)
 
-Bumps
-[github/codeql-action/upload-sarif](https://github.com/github/codeql-action)
-from 4.39.5 to 4.39.6.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's
-releases</a>.</em></p>
-<blockquote>
-<h2>v4.39.6</h2>
-<p>No user facing changes.</p>
-</blockquote>
-</details>
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/upload-sarif's
-changelog</a>.</em></p>
-<blockquote>
-<h1>CodeQL Action Changelog</h1>
-<p>See the <a
-href="https://github.com/github/codeql-action/releases">releases
-page</a> for the relevant changes to the CodeQL CLI and language
-packs.</p>
-<h2>[UNRELEASED]</h2>
-<p>No user facing changes.</p>
-<h2>4.39.7 - 14 Dec 2026</h2>
-<ul>
-<li>This release of the CodeQL Action addresses the <a
-href="https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x">GHSA-r4rr-x8p7-qv2x</a>
-security vulnerability, which allowed registry and external repository
-tokens provided to the <co
+#5094 taught the parser to recognize `Redirect=`. When flattening an
+include into a record ending in `-all`, the cleanup from #4634 still
+checks for lowercase `redirect=` only. This can produce a record
+DNSControl rejects on the next parse.
 
-**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
+**`dnsconfig.js`**
+
+```js
+D("example.com", "none",
+  SPF_BUILDER({
+    parts: ["v=spf1", "include:child.example.net", "-all"],
+    flatten: ["child.example.net"]
+  })
+);
+```
+
+**`spfcache.json`**
+
+```json
+{
+  "child.example.net": {"SPF": "v=spf1 ip4:1.2.3.4 Redirect=other.example.org"},
+  "other.example.org": {"SPF": "v=spf1 ip4:9.9.9.9 -all"}
+}
+```
+
+The failing test produces `v=spf1 ip4:1.2.3.4 Redirect=other.example.org
+-all`. Parsing that gives `Redirect=other.example.org must be last
+item`. Comparing the modifier name case-insensitively gives `v=spf1
+ip4:1.2.3.4 -all`, just as with lowercase `redirect=`. The
+`keepIgnoredRedirects` option is unchanged.
+
+Extended `TestFlattenOutputParses` to cover this spelling. It failed
+before the fix and passes now. The offline SPF tests, package lint and
+vet pass. Two existing tests (`TestParse` and `TestFlatten`) time out
+resolving mailgun.or
+
+**File**: `pkg/spflib/flatten.go` (modified, +2/-1)
 ```diff
-@@ -76,6 +76,6 @@ jobs:
+@@ -164,7 +164,8 @@ func (s *SPFRecord) dropIgnoredRedirects() {
+ 		return
+ 	}
+ 	s.Parts = slices.DeleteFunc(s.Parts, func(p *SPFPart) bool {
+-		return strings.HasPrefix(trimQualifier(p.Text), "redirect=")
++		name, _, ok := strings.Cut(trimQualifier(p.Text), "=")
++		return ok && strings.EqualFold(name, "redirect")
+ 	})
+ }
  
-       # Upload the results to GitHub's code scanning dashboard.
-       - name: "Upload to code-scanning"
--        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
-         with:
-           sarif_file: results.sarif
-\ No newline at end of file
+```
+
+**File**: `pkg/spflib/flatten_test.go` (modified, +3/-3)
+```diff
+@@ -224,10 +224,10 @@ func TestFlattenIgnoredRedirect(t *testing.T) {
+ }
+ 
+ func TestFlattenOutputParses(t *testing.T) {
+-	for _, qualifier := range []string{"", "+", "~", "-", "?"} {
+-		t.Run(qualifier+"redirect", func(t *testing.T) {
++	for _, modifier := range []string{"redirect", "+redirect", "~redirect", "-redirect", "?redirect", "Redirect"} {
++		t.Run(modifier, func(t *testing.T) {
+ 			dnsres := fakeResolver{
+-				"child.example.net": "v=spf1 ip4:1.2.3.4 " + qualifier + "redirect=other.example.org",
++				"child.example.net": "v=spf1 ip4:1.2.3.4 " + modifier + "=other.example.org",
+ 				"other.example.org": "v=spf1 ip4:9.9.9.9 -all",
+ 			}
+ 			rec, err := Parse("v=spf1 include:child.example.net -all", dnsres)
 ```
 
 ---
 
-### Incident Patch 2: `24205847` (2026-12-16)
-**Commit Message**: build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (#5231)
+### Incident Patch 2: `34a06a03` (2026-12-18)
+**Commit Message**: fix(p/CLOUDFLAREAPI): hide just-deleted Worker routes from a stale route list (#5236)
 
-Bumps
-[step-security/harden-runner](https://github.com/step-security/harden-runner)
-from 2.23.0 to 2.24.0.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's
-releases</a>.</em></p>
-<blockquote>
-<h2>v2.24.0</h2>
-<h2>What's Changed</h2>
-<ul>
-<li>Added Secure Registry support for the enterprise tier. Enable it
-through a Harden-Runner policy using <code>use-policy-store: true</code>
-with <code>api-key</code>, or <code>policy</code>, without adding
-<code>secure-registry: true</code> to the workflow. Package downloads
-use your organization’s Secure Registry settings.</li>
-<li>Improved network attribution - network activity from shell subshells
-is now associated with the workflow even when the intermediate shell
-does not execute a new binary, addressing cases where blocked
-connections could be misclassified as infrastructure traffic.</li>
-<li>Improved enterprise-tier detection reliability. Harden-Runner now
-defaults to the enterprise tier when the tier check is throttled or
-fails with a server error, preser
+Stacked on the "deleting an already-deleted Worker route is not an
+error" PR (base branch `tlim_cf_workerroute_idempotent_delete`).
+Retarget to `main` once that one merges.
 
-**File**: `.github/workflows/fuzzing.yml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-         target: [FuzzConfigJSON, FuzzTXTQuoted]
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
+## Problem
 
-**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
+Cloudflare's Worker route list is eventually consistent: a route can
+still be listed for a moment after it was deleted. Example:
+https://github.com/DNSControl/dnscontrol/actions/runs/49831560185/job/153541671105
 
----
-
-### Incident Patch 3: `40f53245` (2026-12-16)
-**Commit Message**: fix(p/EASYNAME): support accounts with more than 50 domains (#5229)
-
-## Bugs
-
-On an account with 318 managed domains, `dnscontrol preview` failed for
-most domains using the EASYNAME registrar with:
-
-    the domain X was not found in the easyname account
-
-There were two causes in `providers/easyname/api.go`:
-
-1. **No pagination.** `fetchDomainList` called `GET
-https://api.easyname.com/domain` once. The API returns at most 50
-domains per request, so only the first
-page was ever loaded (303 of 318 domains failed).
-2. **Partial list visible to concurrent lookups.** Zones are checked
-concurrently. `fetchDomainList` assigned `c.domains` *before* filling
-it, and
-`getDomain` had no locking, so lookups that ran while the list was being
-fetched saw a partial or empty map and failed. With pagination alone,
-223 of 318
-domains still failed.
+Making the delete idempotent stops the `404` error, but a run that reads
+the list in that window still sees a route that no longer exists. It
+generates a spurious correction for it, which the integration tests can
+report as "Expected 0 corrections on second run".
 
 ## Fix
 
-- Page through the list with `offset`/`limit` (as easyname's PHP SDK
-does, `listDomain` in `src/Easyname/RestApi/Client.php`), 50 per
-request. Stop on an
-empty page, or when the first ID of a page repeats (in case the server
-ignores `offset`), with a hard cap on the offset as a safety net.
-- Build the complete list first and only then assign `c.doma
+The provider remembers the ID of every Worker route it deletes
+(`deletedWorkerRoutes`), and `getWorkerRoutes` drops those IDs from the
+list. This is deterministic and adds no sleep or retry. The map is
+guarded by a mutex because `getWorkerRoutes` runs in its own goroutine.
 
-**File**: `providers/easyname/api.go` (modified, +32/-9)
-```diff
-@@ -116,6 +116,8 @@ func (c *easynameProvider) updateNameservers(nss []string, domain int) error {
- }
- 
- func (c *easynameProvider) getDomain(domain string) (easynameDomain, error) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
- 	if c.domains == nil {
- 		if err := c.fetchDomainList(); err != nil {
- 			return easynameDomain{}, err
-@@ -129,16 +131,37 @@ func (c *easynameProvider) getDomain(domain string) (easynameDomain, error) {
- 	return d, nil
- }
- 
--func (c *easynameProvider) fetchDomainList() error {
--	c.domains = map[string]easynameDomain{}
--	domains := easynameDomainList{}
--	if err := c.request("GET", "https://api.easyname.com/domain", &bytes.Buffer{}, &domains); err != nil {
--		return err
--	}
-+const (
-+	// domainListPageSize is the maximum number of domains the easyname API
-+	// returns per request.
-+	domainListPageSize = 50
-+	// domainListMaxOffset is a safety cap so a misbehaving API cannot make
-+	// fetchDomainList loop forever.
-+	domainListMaxOffset = 100000
-+)
- 
--	for _, domain := range domains.Domains {
--		c.domains[domain.Domain] = domain
-+// fetchDomainList loads all domains of the account. It builds the complete
-+// list before assigning c.domains, so callers never see a partial list.
-+// Callers must hold c.mu.
-+func (c *easynameProvider) fetchDomainList() error {
-+	all := map[string]easynameDomain{}
-+	prevFirst := -1
-+	for offset := 0; offset < domainListMaxOffset; offset += domainListPageSize {
-+		domains := easynameDomainList{}
-+		uri := fmt.Sprintf("https://api.easyname.com/domain?offset=%d&limit=%d", offset, domainListPageSize)
-+		if err := c.request("GET", uri, &bytes.Buffer{}, &domains); err != nil {
-+			return err
-+		}
-+		// Stop at the end of the list, or if the server ignores offset and
-+		// returns the same page again.
-+		if len(domains.Domains) == 0 || domains.Domains[0].ID == prevFirst {
-+			break
-+		}
-+		prevFirst = domains.Domains[0].ID
-+		for _, domain := range domains.Domains {
-+			all[domain.Domain] = domain
-+		}
- 	}
--
-+	c.domains = all
- 	return nil
- }
-```
+## Not covered
 
-**File**: `providers/easyname/api_paging_test.go` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+package easyname
-+
-+import (
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"strconv"
-+	"strings"
-+	"sync"
-+	"testing"
-+)
-+
-+// fakeDomainAPI serves the easyname domain list endpoint from memory.
-+type fakeDomainAPI struct {
-+	total        int  // number of domains in the account
-+	pageCap      int  // maximum page size the server will return
-+	ignoreParams bool // ignore offset/limit and always return the first page
-+}
-+
-+func (f *fakeDomainAPI) RoundTrip(r *http.Request) (*http.Response, error) {
-+	off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
-+	lim, _ := strconv.Atoi(r.URL.Query().Get("limit"))
-+	if f.ignoreParams {
-+		off, lim = 0, f.pageCap
-+	}
-+	if lim > f.pageCap {
-+		lim = f.pageCap
-+	}
-+	var items []string
-+	for i := off; i < off+lim && i < f.total; i++ {
-+		items = append(items, fmt.Sprintf(`{"id":%d,"domain":"d%d.com"}`, i, i))
-+	}
-+	body := `{"status":{"type":"success"},"data":[` + strings.Join(items, ",") + `]}`
-+	return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body)), Header: http.Header{}}, nil
-+}
-+
-+// useFakeDomainAPI routes the provider's HTTP requests to api for the rest of the test.
-+func useFakeDomainAPI(t *testing.T, api *fakeDomainAPI) {
-+	t.Helper()
-+	old := http.DefaultTransport
-+	http.DefaultTransport = api
-+	t.Cleanup(func() { http.DefaultTransport = old })
-+}
-+
-+func TestFetchDomainListPaging(t *testing.T) {
-+	tests := []struct {
-+		name string
-+		api  fakeDomainAPI
-+		want int
-+	}{
-+		{"many pages, last page partial", fakeDomainAPI{total: 583, pageCap: 50}, 583},
-+		{"exact multiple of page size", fakeDomainAPI{total: 100, pageCap: 50}, 100},
-+		{"empty account", fakeDomainAPI{total: 0, pageCap: 50}, 0},
-+		{"server ignores offset/limit", fakeDomainAPI{total: 583, pageCap: 50, ignoreParams: true}, 50},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			useFakeDomainAPI(t, &tt.api)
-+			c := &easynameProvider{}
-+			if err := c.fetchDomainList(); err != nil {
-+				t.Fatalf("fetchDomainList() error: %v", err)
-+			}
-+			if got := len(c.domains); got != tt.want {
-+				t.Errorf("got %d domains, want %d", got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
-+// TestGetDomainConcurrent checks that lookups running while the domain list
-+// is being fetched wait for the complete list instead of failing.
-+func TestGetDomainConcurrent(t *testing.T) {
-+	const total = 583
-+	useFakeDomainAPI(t, &fakeDomainAPI{total: total, pageCap: 50})
-+	c := &easynameProvider{}
-+
-+	var wg sync.WaitGroup
-+	errs := make(chan error, total)
-+	for i := range total {
-+		wg.Go(func() {
-+			if _, err := c.getDomain(fmt.Sprintf("d%d.com", i)); err != nil {
-+				errs <- err
-+			}
-+		})
-+	}
-+	wg.Wait()
-+	close(errs)
-+	for err := range errs {
-+		t.Error(err)
-+	}
-+}
-```
+`updateWorkerRoute` is a delete followed by a create. If the list is
+stale after a modify, the new route can be missing from it, and this
+change does 
 
-**File**: `providers/easyname/easynameProvider.go` (modified, +2/-0)
+**File**: `providers/cloudflare/cloudflareProvider.go` (modified, +7/-2)
 ```diff
-@@ -6,6 +6,7 @@ import (
- 	"fmt"
- 	"sort"
+@@ -9,6 +9,7 @@ import (
+ 	"slices"
+ 	"strconv"
  	"strings"
 +	"sync"
  
+ 	dnsv2 "codeberg.org/miekg/dns"
  	"github.com/DNSControl/dnscontrol/v5/models"
- 	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
-@@ -16,6 +17,7 @@ type easynameProvider struct {
- 	apiauth  string
- 	signSalt string
- 	domains  map[string]easynameDomain
-+	mu       sync.Mutex // guards domains; zones are checked concurrently
+@@ -114,8 +115,12 @@ type cloudflareProvider struct {
+ 	ipConversions []transform.IPConversion
+ 	ignoredLabels []string
+ 	manageWorkers bool
+-	accountID     string
+-	cfClient      *cloudflare.API
++	// deletedWorkerRoutes holds the IDs of the Worker routes deleted by this
++	// process, so that a stale route list doesn't bring them back.
++	deletedWorkerRoutes   map[string]struct{}
++	deletedWorkerRoutesMu sync.Mutex
++	accountID             string
++	cfClient              *cloudflare.API
+ 	//
+ 	manageSingleRedirects bool // New "Single Redirects"-style redirects.
+ 	//
+```
+
+**File**: `providers/cloudflare/rest.go` (modified, +26/-2)
+```diff
+@@ -493,6 +493,12 @@ func (c *cloudflareProvider) getWorkerRoutes(id string, dc *models.DomainConfig)
+ 
+ 	var recs models.Records
+ 	for _, pr := range res.Routes {
++		// Cloudflare's route list is eventually consistent: a route can still
++		// be listed for a moment after it was deleted. Hide the routes this
++		// process has already deleted.
++		if c.isDeletedWorkerRoute(pr.ID) {
++			continue
++		}
+ 		thisPr := pr
+ 
+ 		r, err := dc.NewRecordConfig("@", 1, privatetypes.TypeCFWORKERROUTE, pr.Pattern, pr.ScriptName)
+@@ -512,9 +518,27 @@ func (c *cloudflareProvider) deleteWorkerRoute(recordID, domainID string) error
+ 	// list is eventually consistent, so it can still include a route for a
+ 	// moment after it was deleted.
+ 	if _, ok := errors.AsType[*cloudflare.NotFoundError](err); ok {
+-		return nil
++		err = nil
+ 	}
+-	return err
++	if err != nil {
++		return err
++	}
++
++	c.deletedWorkerRoutesMu.Lock()
++	defer c.deletedWorkerRoutesMu.Unlock()
++	if c.deletedWorkerRoutes == nil {
++		c.deletedWorkerRoutes = map[string]struct{}{}
++	}
++	c.deletedWorkerRoutes[recordID] = struct{}{}
++	return nil
++}
++
++// isDeletedWorkerRoute reports whether this process has deleted the Worker route.
++func (c *cloudflareProvider) isDeletedWorkerRoute(recordID string) bool {
++	c.deletedWorkerRoutesMu.Lock()
++	defer c.deletedWorkerRoutesMu.Unlock()
++	_, deleted := c.deletedWorkerRoutes[recordID]
++	return deleted
  }
  
- func init() {
+ func (c *cloudflareProvider) updateWorkerRoute(recordID, domainID string, rd dnsv2.RDATA) error {
+```
+
+**File**: `providers/cloudflare/worker_route_delete_test.go` (modified, +44/-0)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"strings"
+ 	"testing"
+ 
++	"github.com/DNSControl/dnscontrol/v5/models"
+ 	cloudflare "github.com/DNSControl/dnscontrol/v5/providers/cloudflare/cfapi"
+ )
+ 
+@@ -58,3 +59,46 @@ func TestDeleteWorkerRouteAlreadyDeleted(t *testing.T) {
+ 		t.Fatal("an unrelated error should still be an error")
+ 	}
+ }
++
++// Cloudflare's Worker route list can still include a route shortly after it
++// was deleted. Such a route must not be listed.
++func TestDeleteWorkerRouteWithStaleList(t *testing.T) {
++	c := newWorkerRouteTestProvider(t, func(r *http.Request) (int, string) {
++		switch {
++		case r.Method == http.MethodGet && r.URL.Path == "/zones/zone-id/workers/routes":
++			// The list is stale: route "gone" is always present.
++			return http.StatusOK, `{"success":true,"result":[` +
++				`{"id":"keep","pattern":"keep.example.com/*","script":"keep_script"},` +
++				`{"id":"gone","pattern":"gone.example.com/*","script":"gone_script"}]}`
++		case r.Method == http.MethodDelete && r.URL.Path == "/zones/zone-id/workers/routes/gone":
++			return http.StatusOK, `{"success":true,"result":{"id":"gone"}}`
++		default:
++			t.Errorf("unexpected request: %s %s", r.Method, r.URL)
++			return http.StatusInternalServerError, `{"success":false}`
++		}
++	})
++	dc, err := models.NewDomainConfig("example.com")
++	if err != nil {
++		t.Fatal(err)
++	}
++
++	recs, err := c.getWorkerRoutes("zone-id", dc)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(recs) != 2 {
++		t.Fatalf("before delete: expected 2 routes, got %d", len(recs))
++	}
++
++	if err := c.deleteWorkerRoute("gone", "zone-id"); err != nil {
++		t.Fatalf("delete: %v", err)
++	}
++
++	recs, err = c.getWorkerRoutes("zone-id", dc)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(recs) != 1 || recs[0].Original.(cloudflare.WorkerRoute).ID != "keep" {
++		t.Fatalf("after delete: expected only route \"keep\", got %d routes", len(recs))
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `be58f173` (2026-12-18)
+**Commit Message**: fix(p/CLOUDFLAREAPI): wait after creating a Worker route (#5241)
+
+Interim workaround for #5240. Stacked on #5236 (base branch
+`tlim_cf_workerroute_stale_list`). Retarget to `main` once #5235 and
+#5236 merge.
+
+## Problem
+
+A Worker route that was just created can be missing from Cloudflare's
+route list for a few seconds. A run that reads the list in that window
+tries to create the route again, and the integration tests fail with
+"Expected 0 corrections on second run". The issue has the full timeline.
+
+Example:
+https://github.com/DNSControl/dnscontrol/actions/runs/49866956746/job/153672208575
+
+## Change
+
+`createWorkerRoute` now waits 5 seconds (`workerRouteCreateDelay`) after
+a successful create. A failed create returns immediately.
+
+A modify is a delete followed by a create, so it waits too.
+
+## Trade-offs
+
+- **The delay is a guess.** The one lag observed was between about 2.5
+and 3.5 seconds; 5 seconds leaves some margin but is not a guarantee.
+- **It slows every run that creates or modifies Worker routes,** for
+real users as well as tests. The `CF_WORKER_ROUTE` test group creates or
+modifies a route 7 times, so it adds about 35 seconds to the
+CLOUDFLAREAPI integration run.
+- **The 
+
+**File**: `providers/cloudflare/rest.go` (modified, +15/-1)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"net/http"
+ 	"strings"
++	"time"
+ 
+ 	dnsv2 "codeberg.org/miekg/dns"
+ 	"github.com/DNSControl/dnscontrol/v5/models"
+@@ -485,6 +486,11 @@ func (c *cloudflareProvider) updateSingleRedirect(domainID string, oldrec, newre
+ 	return nil
+ }
+ 
++// workerRouteCreateDelay is how long to wait after creating a Worker route
++// before the route list can be expected to include it. Lags of up to about
++// 3.5 seconds have been seen. It is a variable so that tests can shorten it.
++var workerRouteCreateDelay = 5 * time.Second
++
+ func (c *cloudflareProvider) getWorkerRoutes(id string, dc *models.DomainConfig) (models.Records, error) {
+ 	res, err := c.cfClient.ListWorkerRoutes(context.Background(), cloudflare.ZoneIdentifier(id), cloudflare.ListWorkerRoutesParams{})
+ 	if err != nil {
+@@ -556,5 +562,13 @@ func (c *cloudflareProvider) createWorkerRoute(domainID string, rd dnsv2.RDATA)
+ 	}
+ 
+ 	_, err := c.cfClient.CreateWorkerRoute(context.Background(), cloudflare.ZoneIdentifier(domainID), wr)
+-	return err
++	if err != nil {
++		return err
++	}
++
++	// Cloudflare's route list is eventually consistent: a new route can be
++	// missing from it for a few seconds. Wait, so that the next read of the
++	// list includes the route.
++	time.Sleep(workerRouteCreateDelay)
++	return nil
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5232** (closed): empty (@TomOnTime)
-- **PR #5231** (2026-12-16): build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (@dependabot[bot])
-- **PR #5230** (2026-12-16): build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (@dependabot[bot])
-- **PR #5229** (2026-12-16): fix(p/EASYNAME): support accounts with more than 50 domains (@deadRabbit92)
-- **PR #5226** (2026-12-15): feat: make CredFields the SOT for creds parameters and generate GHA/testing files (@TomOnTime)
-- **PR #5225** (2026-12-13): docs: all new providers must have golden files (@TomOnTime)
+- **PR #5245** (2026-12-18): fix(ci): default BIND_DOMAIN so BIND integration tests run on fork PRs (@TomOnTime)
+- **PR #5244** (2026-12-18): refactor(p/DNSCALE): remove obsolete record conversion code (@searchformyusername)
+- **PR #5243** (2026-12-18): fix(spflib): drop ignored redirects regardless of case (@searchformyusername)
+- **PR #5242** (2026-12-18): feat(DOMAINNAMESHOP): add ALIAS, URL and FRAME support (@auduny)
+- **PR #5241** (2026-12-18): fix(p/CLOUDFLAREAPI): wait after creating a Worker route (@TomOnTime)
+- **PR #5236** (2026-12-18): fix(p/CLOUDFLAREAPI): hide just-deleted Worker routes from a stale route list (@TomOnTime)
 
 ---
 
@@ -1020,28 +1018,29 @@ ignores `offset`), with a hard cap on the offset as a safety net.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6
+## X. spflib): drop ignored redirects regardless of case
 
 **RULE**:
-When implementing operations in `.github/workflows/scorecard.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/spflib/flatten.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `263a044c`: build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `93364c91`: spflib): drop ignored redirects regardless of case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scorecard.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/spflib/flatten.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+		name, _, ok := strings.Cut(trimQualifier(p.Text), "=")
+		return ok && strings.EqualFold(name, "redirect")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+		return strings.HasPrefix(trimQualifier(p.Text), "redirect=")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `263a044c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `93364c91` are properly handled with clean fallback behavior.

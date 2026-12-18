@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T05:31:44.905Z",
+  "timestamp": "2026-12-18T13:39:49.085Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dnscontrol-dnscontrol-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dnscontrol-dnscontrol-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T05:31:44.905Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T13:39:49.085Z`  
 > **Learning ID**: `LEARN-EVO-dnscontrol-dnscontrol-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dnscontrol-dnscontrol-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `45083798`  
+> **Source Version**: `be58f173`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T05:31:34.213Z  
+> **Timestamp**: 2026-12-18T13:39:39.506Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:31:34.207Z  
+> **Harvest Timestamp**: 2026-12-18T13:39:39.500Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4034 stars
+- **Stars / Engagement**: 4035 stars
 
 ---
 
@@ -685,14 +685,13 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5226** (2026-12-15): **feat: make CredFields the SOT for creds parameters and generate GHA/testing files**
-  *Symptoms*: ## Summary  - Make `CredFields` the inventory of integration profile credential keys. `HideFromInit` keeps real parameters out of the interactive wizard, while `Internal` remains for wizard-only selectors. - Add a generator that creates a new profile from registered fields, validates existing profiles, and generates the workflow's domain and credential environment lists. Existing profile variable names and literal values are retained. - Remove the obsolete `CLOUDFLAREAPI_OLD` profile and `knownFailures` entries; update provider and release documentation.  ## Verification  - `go test ./...` - `go run ./build/integrationprofiles -check` - `actionlint .github/workflows/pr_integration_tests.yml` - `git diff --check` 
-  **Post-Mortem & Fix Analysis**:
-  > Oh, you beat me to it, I shouldn't have procrastinated :sob:   Anyway, thanks for fixing it!    Should I close the PR for the PowerDNS?
-  > Oh, and out of curiosity, I have noticed a lot of them don't have `Required: true`, even when it is required, like PowerDNS's url and key. I may be missing some changes to how the code works, tho.  
+- **Issue #5245** (2026-12-18): **fix(ci): default BIND_DOMAIN so BIND integration tests run on fork PRs**
+  *Symptoms*: ## Problem  `integration-tests (BIND)` fails on every PR from a fork (e.g. #5242, #5243, #5244) with `NO DOMAIN SET!  Exiting!`.  `vars.*` is empty for fork PRs, so the job-level `BIND_DOMAIN: ${{ vars.BIND_DOMAIN }}` overrides the workflow-level `BIND_DOMAIN: example.com` with an empty string. Before #5226 the test step had an `if [ -n "$<PROVIDER>_DOMAIN" ]` guard that silently skipped the tests (so BIND was never really tested on fork PRs). #5226 removed that guard, assuming provider selection guarantees a domain — but selection reads the workflow-level `env` context (`example.com`), not the job's env.  ## Fix  The generator (`build/integrationprofiles`) now emits:  ```yaml BIND_DOMAIN: ${{ vars.BIND_DOMAIN || 'example.com' }} ```  so BIND always has a domain and is actually tested on fork PRs.  ## Verification  - `go test ./build/integrationprofiles` - `go run ./build/integrationprofiles -check` - `actionlint .github/workflows/pr_integration_tests.yml`  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #5225** (2026-12-13): **docs: all new providers must have golden files**
-  *Symptoms*: # Issue  Golden files are no longer optional.  # Resolution  - Add a section requiring golden files - Add a section asking ppl to email Faisal and me - Other small cleanups 
+- **Issue #5244** (2026-12-18): **refactor(p/DNSCALE): remove obsolete record conversion code**
+  *Symptoms*: Remove the commented-out SRV parser and four commented-out record formatting cases, as requested in the [conversion TODOs](https://github.com/DNSControl/dnscontrol/blob/242058470402a003402ac432388da29476ccdd7d/providers/dnscale/dnscaleProvider.go#L466-L555). Also drop the assignment that sets an apex label of `@` to itself.  `go test ./providers/dnscale` passed before and after. A separate comparison returned identical records and errors for 154 inputs. I also checked the apex A update and SRV create payloads against a local HTTP server. Generation and lint passed. Two unrelated SPF tests timed out resolving `mailgun.org` on both main and this branch. I did not run the live DNScale integration test.  1 file changed, 57 deletions.
+  **Post-Mortem & Fix Analysis**:
+  > Hi @TomOnTime, I checked the DNScale conversions before and after the cleanup and the records and errors matched. Could you approve the CI runs?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -709,248 +708,325 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2babfcec` (2026-12-15)
-**Commit Message**: fix(p/POWERDNS): fix broken PowerDNS setup in init command (#5216)
+### Incident Patch 1: `93364c91` (2026-12-18)
+**Commit Message**: fix(spflib): drop ignored redirects regardless of case (#5243)
 
-Currently, `dnscontroll init` for PowerDNS always get stuck and crash
-with
+#5094 taught the parser to recognize `Redirect=`. When flattening an
+include into a record ending in `-all`, the cleanup from #4634 still
+checks for lowercase `redirect=` only. This can produce a record
+DNSControl rejects on the next parse.
+
+**`dnsconfig.js`**
+
+```js
+D("example.com", "none",
+  SPF_BUILDER({
+    parts: ["v=spf1", "include:child.example.net", "-all"],
+    flatten: ["child.example.net"]
+  })
+);
 ```
-Credential verification failed:
 
-  failed verifyDNSProviderCredsReal(powerdns_primary): PowerDNS API Key is required
- ```
-As it never asks for credentials and skips to verification.
+**`spfcache.json`**
 
-(p.s. I have noticed that there are a few others providers that is also missing the field, is it intentional? Perhaps the command should tell the user `dnscontroll init` is not supported by the provider, if `CredFields` is empty, instead of silently skipping)
- 
-Anyway, thanks a lot for maintaining this project!
+```json
+{
+  "child.example.net": {"SPF": "v=spf1 ip4:1.2.3.4 Redirect=other.example.org"},
+  "other.example.org": {"SPF": "v=spf1 ip4:9.9.9.9 -all"}
+}
+```
 
-Co-authored-by: Tom Limoncelli <[REDACTED_EMAIL]>
+The failing test produces `v=spf1 ip4:1.2.3.4 Redirect=other.example.org
+-all`. Parsing that gives `Redirect=other.example.org must be last
+item`. Comparing the modifier name case-insensitively gives `v=spf1
+ip4:1.2.3.4 -all`, just as with lowercase `redirect=`. The
+`keepIgnoredRedirects` option is unchanged.
 
-**File**: `providers/powerdns/powerdnsProvider.go` (modified, +22/-0)
+Extended `TestFlattenOutputParses` to cover this spelling. It failed
+before the fix and passes now. The offline SPF tests, package lint and
+vet pass. Two existing tests (`TestParse` and `TestFlatten`) time out
+resolving mailgun.or
+
+**File**: `pkg/spflib/flatten.go` (modified, +2/-1)
 ```diff
-@@ -33,6 +33,28 @@ func init() {
- 			"LOC:Unimplemented:Normalization within the PowerDNS API seems to be buggy, so disabled: https://github.com/PowerDNS/pdns/issues/10558",
- 		},
- 		CanAutoDNSSEC: providers.Can(),
-+		CredFields: []providers.CredsField{
-+			{
-+				Key:      "apiKey",
-+				Label:    "API Key",
-+				Help:     "PowerDNS API Key",
-+				Secret:   true,
-+				Required: true,
-+			},
-+			{
-+				Key:      "apiUrl",
-+				Label:    "API URL",
-+				Help:     "PowerDNS API URL",
-+				Required: true,
-+			},
-+			{
-+				Key:      "serverName",
-+				Label:    "Server Name",
-+				Help:     "PowerDNS Server ID, usually localhost",
-+				Default:  "localhost",
-+				Required: true,
-+			},
-+		},
+@@ -164,7 +164,8 @@ func (s *SPFRecord) dropIgnoredRedirects() {
+ 		return
+ 	}
+ 	s.Parts = slices.DeleteFunc(s.Parts, func(p *SPFPart) bool {
+-		return strings.HasPrefix(trimQualifier(p.Text), "redirect=")
++		name, _, ok := strings.Cut(trimQualifier(p.Text), "=")
++		return ok && strings.EqualFold(name, "redirect")
  	})
  }
  
 ```
 
+**File**: `pkg/spflib/flatten_test.go` (modified, +3/-3)
+```diff
+@@ -224,10 +224,10 @@ func TestFlattenIgnoredRedirect(t *testing.T) {
+ }
+ 
+ func TestFlattenOutputParses(t *testing.T) {
+-	for _, qualifier := range []string{"", "+", "~", "-", "?"} {
+-		t.Run(qualifier+"redirect", func(t *testing.T) {
++	for _, modifier := range []string{"redirect", "+redirect", "~redirect", "-redirect", "?redirect", "Redirect"} {
++		t.Run(modifier, func(t *testing.T) {
+ 			dnsres := fakeResolver{
+-				"child.example.net": "v=spf1 ip4:1.2.3.4 " + qualifier + "redirect=other.example.org",
++				"child.example.net": "v=spf1 ip4:1.2.3.4 " + modifier + "=other.example.org",
+ 				"other.example.org": "v=spf1 ip4:9.9.9.9 -all",
+ 			}
+ 			rec, err := Parse("v=spf1 include:child.example.net -all", dnsres)
+```
+
 ---
 
-### Incident Patch 2: `75caee26` (2026-12-15)
-**Commit Message**: fix(CAA_BUILDER): reject an issue string other than none (#5219)
+### Incident Patch 2: `34a06a03` (2026-12-18)
+**Commit Message**: fix(p/CLOUDFLAREAPI): hide just-deleted Worker routes from a stale route list (#5236)
 
-<!--
-## Before submiting a pull request
+Stacked on the "deleting an already-deleted Worker route is not an
+error" PR (base branch `tlim_cf_workerroute_idempotent_delete`).
+Retarget to `main` once that one merges.
 
-Please make sure you've run the following commands from the root
-directory.
+## Problem
 
-    bin/generate-all.sh
+Cloudflare's Worker route list is eventually consistent: a route can
+still be listed for a moment after it was deleted. Example:
+https://github.com/DNSControl/dnscontrol/actions/runs/49831560185/job/153541671105
 
-(this runs commands like "go generate", fixes formatting, and so on)
+Making the delete idempotent stops the `404` error, but a run that reads
+the list in that window still sees a route that no longer exists. It
+generates a spurious correction for it, which the integration tests can
+report as "Expected 0 corrections on second run".
 
-## Pull request title
+## Fix
 
-The pull request title becomes the commit message on main and must
-follow Conventional Commits (the "PR: Commitlint" check enforces this).
-Provider-specific changes use the scope "p/PROVIDERNAME". The subject
-starts with a lowercase letter.
+The provider remembers the ID of every Worker route it deletes
+(`deletedWorkerRoutes`), and `getWorkerRoutes` drops those IDs from the
+list. This is deterministic and adds no sleep or retry. The map is
+guarded by a mutex because `getWorkerRoutes` runs in its own goroutine.
 
-Some examples:
-* ci: add required GHA permissions for goreleaser
-* docs: fix providers with "contributor support" table
-* feat(p/ROUTE53): allow R53_ALIAS records to enable target health
-evaluation
+## Not covered
 
-More details can be found in CONTRIBUTING.md under "Pull request
-titles".
-!-->
+`updateWorkerRoute` is a delete followed by a create. If the list is
+stale after a modify, the new route can be missing from it, and this
+change does 
 
-`CAA_BUILDER`'s `issue`, `issuewild`, `issuevmc` and `issuemail` take a
-list of strings or the string `"none"` (the docs and the types, as #4339
-set them). Any other string is accepted by the builder and walked as if
-it were a list, one character at a time, so
-
-```javascript
-CAA_BUILDER({ issue: "letsencrypt.org" })
-```
-
-builds, reading the `for` loop over `value.issue`, one
-
-**File**: `pkg/js/helpers.js` (modified, +11/-0)
+**File**: `providers/cloudflare/cloudflareProvider.go` (modified, +7/-2)
 ```diff
-@@ -1605,6 +1605,17 @@ function CAA_BUILDER(value) {
-     if (value.issuevmc && value.issuevmc == "none") value.issuevmc = [";"];
-     if (value.issuemail && value.issuemail == "none") value.issuemail = [";"];
+@@ -9,6 +9,7 @@ import (
+ 	"slices"
+ 	"strconv"
+ 	"strings"
++	"sync"
  
-+    var caaListTags = ["issue", "issuewild", "issuevmc", "issuemail"];
-+    for (var i = 0; i < caaListTags.length; i++) {
-+        if (typeof value[caaListTags[i]] === "string") {
-+            throw (
-+                "CAA_BUILDER " +
-+                caaListTags[i] +
-+                " must be a list of strings or 'none'"
-+            );
-+        }
-+    }
-+
-     if (
-         (!value.issue &&
-             !value.issuewild &&
+ 	dnsv2 "codeberg.org/miekg/dns"
+ 	"github.com/DNSControl/dnscontrol/v5/models"
+@@ -114,8 +115,12 @@ type cloudflareProvider struct {
+ 	ipConversions []transform.IPConversion
+ 	ignoredLabels []string
+ 	manageWorkers bool
+-	accountID     string
+-	cfClient      *cloudflare.API
++	// deletedWorkerRoutes holds the IDs of the Worker routes deleted by this
++	// process, so that a stale route list doesn't bring them back.
++	deletedWorkerRoutes   map[string]struct{}
++	deletedWorkerRoutesMu sync.Mutex
++	accountID             string
++	cfClient              *cloudflare.API
+ 	//
+ 	manageSingleRedirects bool // New "Single Redirects"-style redirects.
+ 	//
 ```
 
-**File**: `pkg/js/js_test.go` (modified, +25/-0)
+**File**: `providers/cloudflare/rest.go` (modified, +26/-2)
 ```diff
-@@ -343,3 +343,28 @@ func TestDKIMBuilderNote(t *testing.T) {
- 		})
+@@ -493,6 +493,12 @@ func (c *cloudflareProvider) getWorkerRoutes(id string, dc *models.DomainConfig)
+ 
+ 	var recs models.Records
+ 	for _, pr := range res.Routes {
++		// Cloudflare's route list is eventually consistent: a route can still
++		// be listed for a moment after it was deleted. Hide the routes this
++		// process has already deleted.
++		if c.isDeletedWorkerRoute(pr.ID) {
++			continue
++		}
+ 		thisPr := pr
+ 
+ 		r, err := dc.NewRecordConfig("@", 1, privatetypes.TypeCFWORKERROUTE, pr.Pattern, pr.ScriptName)
+@@ -512,9 +518,27 @@ func (c *cloudflareProvider) deleteWorkerRoute(recordID, domainID string) error
+ 	// list is eventually consistent, so it can still include a route for a
+ 	// moment after it was deleted.
+ 	if _, ok := errors.AsType[*cloudflare.NotFoundError](err); ok {
+-		return nil
++		err = nil
+ 	}
+-	return err
++	if err != nil {
++		return err
++	}
++
++	c.deletedWorkerRoutesMu.Lock()
++	defer c.deletedWorkerRoutesMu.Unlock()
++	if c.deletedWorkerRoutes == nil {
++		c.deletedWorkerRoutes = map[string]struct{}{}
++	}
++	c.deletedWorkerRoutes[recordID] = struct{}{}
++	return nil
++}
++
++// isDeletedWorkerRoute reports whether this process has deleted the Worker route.
++func (c *cloudflareProvider) isDeletedWorkerRoute(recordID string) bool {
++	c.deletedWorkerRoutesMu.Lock()
++	defer c.deletedWorkerRoutesMu.Unlock()
++	_, deleted := c.deletedWorkerRoutes[recordID]
++	return deleted
+ }
+ 
+ func (c *cloudflareProvider) updateWorkerRoute(recordID, domainID string, rd dnsv2.RDATA) error {
+```
+
+**File**: `providers/cloudflare/worker_route_delete_test.go` (modified, +44/-0)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"strings"
+ 	"testing"
+ 
++	"github.com/DNSControl/dnscontrol/v5/models"
+ 	cloudflare "github.com/DNSControl/dnscontrol/v5/providers/cloudflare/cfapi"
+ )
+ 
+@@ -58,3 +59,46 @@ func TestDeleteWorkerRouteAlreadyDeleted(t *testing.T) {
+ 		t.Fatal("an unrelated error should still be an error")
  	}
  }
 +
-+// TestCAABuilderValues checks that an issue* option given as a string other
-+// than "none" is rejected instead of being split into one record per character.
-+func TestCAABuilderValues(t *testing.T) {
-+	tests := []struct{ desc, opts, wantErr string }{
-+		{"issue list", `{issue:["letsencrypt.org"]}`, ""},
-+		{"issue none", `{issue:"none"}`, ""},
-+		{"issue string", `{issue:"letsencrypt.org"}`, "CAA_BUILDER issue must be a list of strings or 'none'"},
-+		{"issuewild string", `{issue:["letsencrypt.org"],issuewild:"letsencrypt.org"}`, "CAA_BUILDER issuewild must be a list of strings or 'none'"},
-+		{"issuevmc string", `{issuevmc:"digicert.com"}`, "CAA_BUILDER issuevmc must be a list of strings or 'none'"},
-+		{"issuemail string", `{issuemail:"letsencrypt.org"}`, "CAA_BUILDER issuemail must be a list of strings or 'none'"},
++// Cloudflare's Worker route list can still include a route shortly after it
++// was deleted. Such a route must not be listed.
++func TestDeleteWorkerRouteWithStaleList(t *testing.T) {
++	c := newWorkerRouteTestProvider(t, func(r *http.Request) (int, string) {
++		switch {
++		case r.Method == http.MethodGet && r.URL.Path == "/zones/zone-id/workers/routes":
++			// The list is stale: route "gone" is always present.
++			return http.StatusOK, `{"success":true,"result":[` +
++				`{"id":"keep","pattern":"keep.example.com/*","script":"keep_script"},` +
++				`{"id":"gone","pattern":"gone.example.com/*","script":"gone_script"}]}`
++		case r.Method == http.MethodDelete && r.URL.Path == "/zones/zone-id/workers/routes/gone":
++			return http.StatusOK, `{"success":true,"result":{"id":"gone"}}`
++		default:
++			t.Errorf("unexpected request: %s %s", r.Method, r.URL)
++			return http.StatusInternalServerError, `{"success":false}`
++		}
++	})
++	dc, err := models.NewDomainConfig("example.com")
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	for _, tst := range tests {
-+		t.Run(tst.desc, func(t *testing.T) {
-+			script := `D("foo.com","none",CAA_BUILDER(` + tst.opts + `))`
-+			_, err := ExecuteJavascriptString([]byte(script), true, nil)
-+			switch {
-+			case tst.wantErr == "" && err != nil:
-+				t.Fatalf("Expected no error but found: %v", err)
-+			case tst.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tst.wantErr)):
-+				t.Fatalf("Expected error %q but found: %v", tst.wantErr, err)
-+			}
-+		})
++
++	recs, err := c.getWorkerRoutes("zone-id", dc)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(recs) != 2 {
++		t.Fatalf("before delete: expected 2 routes, got %d", len(recs))
++	}
++
++	if err := c.deleteWorkerRoute("gone", "zone-id"); err != nil {
++		t.Fatalf("delete: %v", err)
++	}
++
++	recs, err = c.getWorkerRoutes("zone-id", dc)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(recs) != 1 || recs[0].Original.(cloudflare.WorkerRoute).ID != "keep" {
++		t.Fatalf("after delete: expected only route \"keep\", got %d routes", len(recs))
 +	}
 +}
 ```
 
 ---
 
-### Incident Patch 3: `4d11dca4` (2026-12-15)
-**Commit Message**: fix(DMARC_BUILDER): write pct=0 instead of dropping it (#5218)
+### Incident Patch 3: `be58f173` (2026-12-18)
+**Commit Message**: fix(p/CLOUDFLAREAPI): wait after creating a Worker route (#5241)
 
-<!--
-## Before submiting a pull request
+Interim workaround for #5240. Stacked on #5236 (base branch
+`tlim_cf_workerroute_stale_list`). Retarget to `main` once #5235 and
+#5236 merge.
 
-Please make sure you've run the following commands from the root
-directory.
+## Problem
 
-    bin/generate-all.sh
+A Worker route that was just created can be missing from Cloudflare's
+route list for a few seconds. A run that reads the list in that window
+tries to create the route again, and the integration tests fail with
+"Expected 0 corrections on second run". The issue has the full timeline.
 
-(this runs commands like "go generate", fixes formatting, and so on)
+Example:
+https://github.com/DNSControl/dnscontrol/actions/runs/49866956746/job/153672208575
 
-## Pull request title
+## Change
 
-The pull request title becomes the commit message on main and must
-follow Conventional Commits (the "PR: Commitlint" check enforces this).
-Provider-specific changes use the scope "p/PROVIDERNAME". The subject
-starts with a lowercase letter.
+`createWorkerRoute` now waits 5 seconds (`workerRouteCreateDelay`) after
+a successful create. A failed create returns immediately.
 
-Some examples:
-* ci: add required GHA permissions for goreleaser
-* docs: fix providers with "contributor support" table
-* feat(p/ROUTE53): allow R53_ALIAS records to enable target health
-evaluation
+A modify is a delete followed by a create, so it waits too.
 
-More details can be found in CONTRIBUTING.md under "Pull request
-titles".
-!-->
+## Trade-offs
 
-`DMARC_BUILDER({policy: "reject", percent: 0})` builds `v=DMARC1;
-p=reject`. The builder tests `if (value.percent)`, so `0` is taken as
-unset and the `pct=` tag is left out, although the docs describe
-`percent` as an integer from 0 to 100.
+- **The delay is a guess.** The one lag observed was between about 2.5
+and 3.5 seconds; 5 seconds leaves some margin but is not a guarantee.
+- **It slows every run that creates or modifies Worker routes,** for
+real users as well as tests. The `CF_WORKER_ROUTE` test group creates or
+modifies a route 7 times, so it adds about 35 seconds to the
+CLOUDFLAREAPI integration run.
+- **The 
 
-The two records mean different things to a receiver that follows RFC
-7489. Section 6.3 defines `pct` as a "plain-text integer between 0 an
-
-**File**: `pkg/js/helpers.js` (modified, +1/-1)
+**File**: `providers/cloudflare/rest.go` (modified, +15/-1)
 ```diff
-@@ -2014,7 +2014,7 @@ function DMARC_BUILDER(value) {
-     }
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"net/http"
+ 	"strings"
++	"time"
  
-     // Percentage
--    if (value.percent) {
-+    if (value.percent !== undefined && value.percent !== null) {
-         record.push("pct=" + value.percent);
-         console.log("WARNING: DMARC pct tag depracated.");
-     }
-```
-
-**File**: `pkg/js/js_test.go` (modified, +22/-0)
-```diff
-@@ -246,6 +246,28 @@ func TestDMARCBuilderValues(t *testing.T) {
- 	}
+ 	dnsv2 "codeberg.org/miekg/dns"
+ 	"github.com/DNSControl/dnscontrol/v5/models"
+@@ -485,6 +486,11 @@ func (c *cloudflareProvider) updateSingleRedirect(domainID string, oldrec, newre
+ 	return nil
  }
  
-+// TestDMARCBuilderPercent checks that percent: 0 is written as pct=0, as the
-+// docs allow (0-100), instead of being dropped.
-+func TestDMARCBuilderPercent(t *testing.T) {
-+	tests := []struct{ desc, opts, want string }{
-+		{"no percent", `{policy:"reject"}`, "v=DMARC1; p=reject"},
-+		{"percent 0", `{policy:"reject",percent:0}`, "v=DMARC1; p=reject; pct=0"},
-+		{"percent 50", `{policy:"reject",percent:50}`, "v=DMARC1; p=reject; pct=50"},
-+	}
-+	for _, tst := range tests {
-+		t.Run(tst.desc, func(t *testing.T) {
-+			script := `D("foo.com","none",DMARC_BUILDER(` + tst.opts + `))`
-+			conf, err := ExecuteJavascriptString([]byte(script), true, nil)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if got := conf.Domains[0].Records[0].GetTargetTXTJoined(); got != tst.want {
-+				t.Fatalf("Expected %q but found %q", tst.want, got)
-+			}
-+		})
-+	}
-+}
++// workerRouteCreateDelay is how long to wait after creating a Worker route
++// before the route list can be expected to include it. Lags of up to about
++// 3.5 seconds have been seen. It is a variable so that tests can shorten it.
++var workerRouteCreateDelay = 5 * time.Second
 +
- func TestLOCBuilderDDCoordinates(t *testing.T) {
- 	tests := []struct{ desc, opts, want, wantErr string }{
- 		{"zero coordinates", `{label:"origin",x:0,y:0,alt:0}`, "00 00 0.000 S 00 00 0.000 W 0m 0.00m 0.00m 0.00m", ""},
+ func (c *cloudflareProvider) getWorkerRoutes(id string, dc *models.DomainConfig) (models.Records, error) {
+ 	res, err := c.cfClient.ListWorkerRoutes(context.Background(), cloudflare.ZoneIdentifier(id), cloudflare.ListWorkerRoutesParams{})
+ 	if err != nil {
+@@ -556,5 +562,13 @@ func (c *cloudflareProvider) createWorkerRoute(domainID string, rd dnsv2.RDATA)
+ 	}
+ 
+ 	_, err := c.cfClient.CreateWorkerRoute(context.Background(), cloudflare.ZoneIdentifier(domainID), wr)
+-	return err
++	if err != nil {
++		return err
++	}
++
++	// Cloudflare's route list is eventually consistent: a new route can be
++	// missing from it for a few seconds. Wait, so that the next read of the
++	// list includes the route.
++	time.Sleep(workerRouteCreateDelay)
++	return nil
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5226** (2026-12-15): feat: make CredFields the SOT for creds parameters and generate GHA/testing files (@TomOnTime)
-- **PR #5225** (2026-12-13): docs: all new providers must have golden files (@TomOnTime)
-- **PR #5223** (2026-12-13): fix(p/BIND): stop masking --bindserial to 16 bits (@pacocartones)
-- **PR #5222** (2026-12-13): fix(mustbe): return the value when Uint16 is given a non-negative int16 (@chicks-net)
-- **PR #5221** (2026-12-15): test: add unit tests for pkg/mustbe and pkg/credsfile (@chicks-net)
-- **PR #5220** (2026-12-15): perf(p/QUESTELDOMAINS): read open jobs and change requests with the record sets (@andreassollnet)
+- **PR #5245** (2026-12-18): fix(ci): default BIND_DOMAIN so BIND integration tests run on fork PRs (@TomOnTime)
+- **PR #5244** (2026-12-18): refactor(p/DNSCALE): remove obsolete record conversion code (@searchformyusername)
+- **PR #5243** (2026-12-18): fix(spflib): drop ignored redirects regardless of case (@searchformyusername)
+- **PR #5242** (2026-12-18): feat(DOMAINNAMESHOP): add ALIAS, URL and FRAME support (@auduny)
+- **PR #5241** (2026-12-18): fix(p/CLOUDFLAREAPI): wait after creating a Worker route (@TomOnTime)
+- **PR #5236** (2026-12-18): fix(p/CLOUDFLAREAPI): hide just-deleted Worker routes from a stale route list (@TomOnTime)
 
 ---
 
@@ -970,52 +1046,32 @@ The two records mean different things to a receiver that follows RFC
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. p/POWERDNS): fix broken PowerDNS setup in init command
+## X. spflib): drop ignored redirects regardless of case
 
 **RULE**:
-When implementing operations in `providers/powerdns/powerdnsProvider.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/spflib/flatten.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2babfcec`: p/POWERDNS): fix broken PowerDNS setup in init command. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `93364c91`: spflib): drop ignored redirects regardless of case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `providers/powerdns/powerdnsProvider.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/spflib/flatten.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		CredFields: []providers.CredsField{
-			{
-				Key:      "apiKey",
-				Label:    "API Key",
-				Help:     "PowerDNS API Key",
-				Secret:   true,
-				Required: true,
-			},
-			{
-				Key:      "apiUrl",
-				Label:    "API URL",
-				Help:     "PowerDNS API URL",
-				Required: true,
-			},
-			{
-				Key:      "serverName",
-				Label:    "Server Name",
-				Help:     "PowerDNS Server ID, usually localhost",
-				Default:  "localhost",
-				Required: true,
-			},
-		},
+		name, _, ok := strings.Cut(trimQualifier(p.Text), "=")
+		return ok && strings.EqualFold(name, "redirect")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		return strings.HasPrefix(trimQualifier(p.Text), "redirect=")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2babfcec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `93364c91` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
