@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T03:49:56.345Z",
+  "last_updated": "2026-12-18T04:03:59.272Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "d5051107d85879181536fe882d8ba3dad00e9497c134715312b0f125f613aac8",
-      "verified_at": "2026-12-16T13:19:29.368Z",
+      "content_hash": "2dd359ab539a6f4b8ea112a7d608937db83c7dffdf88e871ef6da2961dfb1677",
+      "verified_at": "2026-12-18T04:03:48.086Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T13:19:29.368Z"
+      "last_updated": "2026-12-18T04:03:48.086Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "3637f091777d7e555ad7e3ea1e93a3b9e18ef0d15a7b4f9d91c71a17e9a16549",
-      "verified_at": "2026-12-17T21:07:21.703Z",
+      "content_hash": "531265777f41d7867a2f6e4285f0051ec77d0c35414e5c62b11f2c35c153f853",
+      "verified_at": "2026-12-18T04:03:58.802Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:07:21.703Z"
+      "last_updated": "2026-12-18T04:03:58.802Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -5571,14 +5571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-koderover-zadig",
-      "content_hash": "08ac30d58e1154576153df55e8e1ddadc0bd08cf35089ecc55f58aeece2c84a3",
-      "verified_at": "2026-12-09T04:21:41.753Z",
+      "content_hash": "911f61864fd3eb9f34d1161eecd8adf20be75f46856a97ab5c9fd3079c907d27",
+      "verified_at": "2026-12-18T04:03:54.705Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:21:41.753Z"
+      "last_updated": "2026-12-18T04:03:54.705Z"
     },
     "trufflesecurity/trufflehog": {
       "repository": "trufflesecurity/trufflehog",
@@ -9906,14 +9906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-run-llama-llama_index",
-      "content_hash": "c58a7a0390293bc0693eec8a4a74eb0018978ed0204413f37eeb461e4315f739",
-      "verified_at": "2026-12-15T16:24:00.613Z",
+      "content_hash": "7b7968ec31278d424e5d0723be3917ee3d4df17dde69b9f1dece70e4cb817674",
+      "verified_at": "2026-12-18T04:03:59.271Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T16:24:00.613Z"
+      "last_updated": "2026-12-18T04:03:59.271Z"
     },
     "vercel-labs/opensrc": {
       "repository": "vercel-labs/opensrc",
@@ -20856,14 +20856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-svg",
-      "content_hash": "f3acda4b838b832a2dc9d5bcc77ff2240cd3f6fc6f3dbb29fed34c211d05ae47",
-      "verified_at": "2026-12-09T21:12:30.674Z",
+      "content_hash": "acb43b593e08c96cdf46da3fb1d77c9f2a34ba5a26de41367f7a2af5be3183d2",
+      "verified_at": "2026-12-18T04:03:45.780Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:12:30.674Z"
+      "last_updated": "2026-12-18T04:03:45.780Z"
     },
     "harness-hub/Inkling-2-Mini-pi-adapted": {
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",

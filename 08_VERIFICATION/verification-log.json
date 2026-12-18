@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-5GXX",
-    "timestamp": "2026-12-16T10:43:23.013Z",
-    "repository": "react/react-native",
-    "learningId": "learn-github-react-react-native",
-    "contentHash": "29bc4b5a073ea7c9303b8dd4a9936312f363ddf7eb4c8df722e3318b5b96fc4e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-5JBK",
-    "timestamp": "2026-12-16T10:43:26.096Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "6bd342b4632463497c5a54c9babd1ea6bbc6858b79dae55efd97f09ee7080401",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-5MN5",
-    "timestamp": "2026-12-16T10:43:30.401Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "c299a260be44a8105eb55ae3e35d5ba02cce63ee416b207deab45706aeda82b1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-P4BB",
-    "timestamp": "2026-12-16T10:58:39.767Z",
-    "repository": "KRAFTON/Raon-1-mini-preview",
-    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
-    "contentHash": "969fd443a8d2ba3ec53cd6a99596fab03e32aeb013b7dfb4ff09a75040386734",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-P73I",
-    "timestamp": "2026-12-16T10:58:43.374Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "140517dd07ad2e47a58078216a206642fcd16e38b454385a799966666c423a45",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-PCUP",
     "timestamp": "2026-12-16T10:58:50.833Z",
     "repository": "k3s-io/k3s",
@@ -7492,6 +7417,81 @@
     "contentHash": "51c2a15f9cf3160adc7add1801af9e2ad804c6f42db31abdfec6b2dcdc184b1e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-R9AV",
+    "timestamp": "2026-12-18T04:03:45.751Z",
+    "repository": "baidu/Unlimited-SVG",
+    "learningId": "learn-huggingface-baidu-unlimited-svg",
+    "contentHash": "acb43b593e08c96cdf46da3fb1d77c9f2a34ba5a26de41367f7a2af5be3183d2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-RB38",
+    "timestamp": "2026-12-18T04:03:48.068Z",
+    "repository": "flox/flox",
+    "learningId": "learn-github-flox-flox",
+    "contentHash": "2dd359ab539a6f4b8ea112a7d608937db83c7dffdf88e871ef6da2961dfb1677",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-RG73",
+    "timestamp": "2026-12-18T04:03:54.687Z",
+    "repository": "koderover/zadig",
+    "learningId": "learn-github-koderover-zadig",
+    "contentHash": "911f61864fd3eb9f34d1161eecd8adf20be75f46856a97ab5c9fd3079c907d27",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-RJCQ",
+    "timestamp": "2026-12-18T04:03:58.778Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "531265777f41d7867a2f6e4285f0051ec77d0c35414e5c62b11f2c35c153f853",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-RJPL",
+    "timestamp": "2026-12-18T04:03:59.241Z",
+    "repository": "run-llama/llama_index",
+    "learningId": "learn-github-run-llama-llama_index",
+    "contentHash": "7b7968ec31278d424e5d0723be3917ee3d4df17dde69b9f1dece70e4cb817674",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

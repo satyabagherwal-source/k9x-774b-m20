@@ -19933,3 +19933,8 @@
 | `CYCLE-20261218-99OT` | `2026-12-18T03:49:46.445Z` | `poseljacob/Inkling-2-Mini-tweet-v5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md` | Yes (`b9d15f5a...`) |
 | `CYCLE-20261218-9FPR` | `2026-12-18T03:49:54.255Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14721` | Yes (`9b5b26a8...`) |
 | `CYCLE-20261218-9HBD` | `2026-12-18T03:49:56.329Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14722` | Yes (`51c2a15f...`) |
+| `CYCLE-20261218-R9AV` | `2026-12-18T04:03:45.751Z` | `baidu/Unlimited-SVG` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | Yes (`acb43b59...`) |
+| `CYCLE-20261218-RB38` | `2026-12-18T04:03:48.068Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14723` | Yes (`2dd359ab...`) |
+| `CYCLE-20261218-RG73` | `2026-12-18T04:03:54.687Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14724` | Yes (`911f6186...`) |
+| `CYCLE-20261218-RJCQ` | `2026-12-18T04:03:58.778Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14725` | Yes (`53126577...`) |
+| `CYCLE-20261218-RJPL` | `2026-12-18T04:03:59.241Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/run-llama-llama_index-learnings.md` | Yes (`7b7968ec...`) |

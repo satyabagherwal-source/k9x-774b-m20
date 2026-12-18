@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T03:50:03.242Z",
+  "last_updated": "2026-12-18T04:04:09.330Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -21345,8 +21345,8 @@
       "title": "Technical Construction Intelligence: run-llama/llama_index Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-technical-construction-intelligence-run-llama-llama_index-.md",
       "repository": "run-llama/llama_index",
-      "content_hash": "10c9fba4ee360045d7a0c9d06040a015410a9997f63efff40b8c73b418753cef",
-      "created_at": "2026-12-15T16:24:01.480Z"
+      "content_hash": "cc4123c3891d67121cd716d0a8bec55ee61be9b0321da3810b98d0b7e76ad773",
+      "created_at": "2026-12-18T04:03:59.804Z"
     },
     "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants",
@@ -21615,8 +21615,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "312f6cbd500fb2bf533515e280338bf0275c352c10b47d775724036b652e9adf",
-      "created_at": "2026-12-16T13:19:30.243Z"
+      "content_hash": "235c457f80cc7cae1f4905ca02ab136606b20019ba4ec591da3760a6abc9fde6",
+      "created_at": "2026-12-18T04:03:49.013Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -21624,8 +21624,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "961999d0ce3b4d28f2ac2c65bec6e1f3f0a6fe88faf3ad0c469bed6862209627",
-      "created_at": "2026-12-16T13:19:50.568Z"
+      "content_hash": "8a4334699aefa928b01ccdae4703ae78a56e00294255f73ada4e29d9962484eb",
+      "created_at": "2026-12-18T04:04:06.031Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -27981,8 +27981,8 @@
       "title": "Technical Construction Intelligence: koderover/zadig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-technical-construction-intelligence-koderover-zadig-core-invaria.md",
       "repository": "koderover/zadig",
-      "content_hash": "d5068b9c86f22d86c6cbbbe6559994de779e2e5a9a07f62b5cd821d4e8c8f566",
-      "created_at": "2026-12-09T04:21:42.330Z"
+      "content_hash": "3467c29d35704b4e4ca8fb072c909ea7cf53400e158b509bd4f0cf83667f7ce5",
+      "created_at": "2026-12-18T04:03:55.673Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants",
@@ -28008,8 +28008,8 @@
       "title": "Technical Construction Intelligence: koderover-zadig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-learnings-technical-construction-intelligence-koderover-zadig-le.md",
       "repository": "koderover-zadig-learnings",
-      "content_hash": "2d820eab7d69955f3aee11947e7ca65384e2e398b47421373fb888f481babcb2",
-      "created_at": "2026-12-09T04:21:48.726Z"
+      "content_hash": "724476d20c329b193ed7f0cdb5632172e813c888c4d1d0b5f8c028dcaac75edc",
+      "created_at": "2026-12-18T04:04:09.330Z"
     },
     "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants",
@@ -53679,8 +53679,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-SVG Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-svg-research-knowledge-intelligence-baidu-unlimited-svg-core-.md",
       "repository": "baidu/Unlimited-SVG",
-      "content_hash": "cf195d52519e8d248083dd40c3a13f4764056043bb9d405ea3b9af00d5e01edb",
-      "created_at": "2026-12-09T21:12:31.018Z"
+      "content_hash": "be9f5d47829db27595acc69ff07b8585634aa4e65ee309e1c30e3a763bf92ff3",
+      "created_at": "2026-12-18T04:03:46.315Z"
     },
     "DOM-D-76B1EA89": {
       "record_id": "DOM-D-76B1EA89",
@@ -53730,8 +53730,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-svg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-svg-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-svg-learnings",
-      "content_hash": "4610015e6502409beccdfa3383e7c9bb6c399e205b4a1b4fcdf17fa016726a7c",
-      "created_at": "2026-12-09T21:12:51.979Z"
+      "content_hash": "6751c7dbb9646c6f7b2d96433d397bbc169bab037714a9a4e99475e360176b14",
+      "created_at": "2026-12-18T04:04:07.310Z"
     },
     "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants",

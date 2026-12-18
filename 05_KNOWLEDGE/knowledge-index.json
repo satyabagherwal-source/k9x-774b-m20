@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T03:50:03.628Z",
+  "last_updated": "2026-12-18T04:04:09.761Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37599,
+  "total_items": 37606,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "4b810e12",
-      "content_hash": "087af1244e43d55e599ad32b69c54f7c2c5ed396ab78559e50870a66d0336247",
+      "source_version": "290ba647",
+      "content_hash": "f9aea9e7ebd13656f9503ba29ff22837b94332ebc48756a82197860e0b99dd05",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T13:47:14.135Z"
+      "persisted_at": "2026-12-18T04:04:00.171Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -239251,8 +239251,8 @@
       "slug": "koderover-zadig",
       "platform": "github",
       "source_url": "https://github.com/koderover/zadig",
-      "source_version": "402c2940",
-      "content_hash": "08ac30d58e1154576153df55e8e1ddadc0bd08cf35089ecc55f58aeece2c84a3",
+      "source_version": "f3bda8c2",
+      "content_hash": "911f61864fd3eb9f34d1161eecd8adf20be75f46856a97ab5c9fd3079c907d27",
       "dossier_path": "07_PROJECT_LEARNING/koderover-zadig-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/koderover-zadig-learnings.md",
       "promoted_rules": [
@@ -239325,6 +239325,11 @@
           "number": 13048,
           "title": "support OCI and manifest list image info and preserve system CA pool",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14724,
+          "title": "release env resource scheduler lock before skipping unchanged resources",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239332,7 +239337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:21:41.417Z",
+      "verified_at": "2026-12-18T04:03:54.203Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239398,10 +239403,10 @@
       "relative_path": "08_VERIFICATION/koderover-zadig-verification-protocol-empirical-defect-shield-for-koderover-zadi.md",
       "title": "Verification Protocol: Empirical Defect Shield for koderover/zadig",
       "repository": "koderover/zadig",
-      "source_version": "402c2940",
-      "content_hash": "f7c5254d1301853e0912f4aef6e583916f01be15815ecc9a961807078e82652d",
+      "source_version": "f3bda8c2",
+      "content_hash": "525aeca6f1be22ccf496b11b74d8a7daf2ba9a70a346859093f669ed802a69bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:21:42.580Z"
+      "persisted_at": "2026-12-18T04:03:56.140Z"
     },
     "learn-github-projectdiscovery-nuclei": {
       "learning_id": "learn-github-projectdiscovery-nuclei",
@@ -239779,9 +239784,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for koderover-zadig-learnings",
       "repository": "koderover-zadig-learnings",
       "source_version": "HEAD",
-      "content_hash": "b37df20ca92ffa7282f5c5855013c1fb13ba0211b561aa51317bc9150f70ba52",
+      "content_hash": "6f115476e797538150e5a9a557bfa747caec021165b0c532db03c26b36938eef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:21:48.981Z"
+      "persisted_at": "2026-12-18T04:04:09.761Z"
     },
     "learn-huggingface-argmaxinc-whisperkit-coreml": {
       "learning_id": "learn-huggingface-argmaxinc-whisperkit-coreml",
@@ -255641,8 +255646,8 @@
       "slug": "run-llama-llama_index",
       "platform": "github",
       "source_url": "https://github.com/run-llama/llama_index",
-      "source_version": "50047554",
-      "content_hash": "c58a7a0390293bc0693eec8a4a74eb0018978ed0204413f37eeb461e4315f739",
+      "source_version": "7735c135",
+      "content_hash": "7b7968ec31278d424e5d0723be3917ee3d4df17dde69b9f1dece70e4cb817674",
       "dossier_path": "07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
       "promoted_rules": [
@@ -255677,7 +255682,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T16:24:00.158Z",
+      "verified_at": "2026-12-18T04:03:58.750Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255719,10 +255724,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-technical-construction-intelligence-run-llama-llama_index-.md",
       "title": "Technical Construction Intelligence: run-llama/llama_index Core Invariants",
       "repository": "run-llama/llama_index",
-      "source_version": "50047554",
-      "content_hash": "10c9fba4ee360045d7a0c9d06040a015410a9997f63efff40b8c73b418753cef",
+      "source_version": "7735c135",
+      "content_hash": "cc4123c3891d67121cd716d0a8bec55ee61be9b0321da3810b98d0b7e76ad773",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T16:24:01.480Z"
+      "persisted_at": "2026-12-18T04:03:59.804Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index",
@@ -257007,8 +257012,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "37ae9c37",
-      "content_hash": "d5051107d85879181536fe882d8ba3dad00e9497c134715312b0f125f613aac8",
+      "source_version": "b65019c8",
+      "content_hash": "2dd359ab539a6f4b8ea112a7d608937db83c7dffdf88e871ef6da2961dfb1677",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -257111,6 +257116,11 @@
           "number": 14420,
           "title": "keep a build's temporary files in a per-user directory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14723,
+          "title": "read nixpkgs' OR, AND, WITH and + licenses",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257118,7 +257128,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T13:19:28.888Z",
+      "verified_at": "2026-12-18T04:03:47.611Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257160,10 +257170,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "37ae9c37",
-      "content_hash": "312f6cbd500fb2bf533515e280338bf0275c352c10b47d775724036b652e9adf",
+      "source_version": "b65019c8",
+      "content_hash": "235c457f80cc7cae1f4905ca02ab136606b20019ba4ec591da3760a6abc9fde6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T13:19:30.243Z"
+      "persisted_at": "2026-12-18T04:03:49.013Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -257172,10 +257182,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "37ae9c37",
-      "content_hash": "d12e55a5ba3ac778a4872ecc696ae6c56836de26dc36aaa6023f91ffa8274d85",
+      "source_version": "b65019c8",
+      "content_hash": "1cf65d6371e979f66261054533452b0244d88a0a12e799dbc620d80dd4a09ff5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T13:19:30.739Z"
+      "persisted_at": "2026-12-18T04:03:49.528Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -257223,9 +257233,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "961999d0ce3b4d28f2ac2c65bec6e1f3f0a6fe88faf3ad0c469bed6862209627",
+      "content_hash": "8a4334699aefa928b01ccdae4703ae78a56e00294255f73ada4e29d9962484eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T13:19:50.568Z"
+      "persisted_at": "2026-12-18T04:04:06.031Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -257235,9 +257245,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "884b61ecf64eafd09b984a7297525e81170043eb30a89e0dd6e37de9fe690f76",
+      "content_hash": "382fa31d5c1f94ec57ab4fd1b66756d0ba54b7052e693c05160cd09e2fca1649",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T13:19:50.935Z"
+      "persisted_at": "2026-12-18T04:04:06.404Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -286269,10 +286279,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-technical-construction-intelligence-koderover-zadig-core-invaria.md",
       "title": "Technical Construction Intelligence: koderover/zadig Core Invariants",
       "repository": "koderover/zadig",
-      "source_version": "402c2940",
-      "content_hash": "d5068b9c86f22d86c6cbbbe6559994de779e2e5a9a07f62b5cd821d4e8c8f566",
+      "source_version": "f3bda8c2",
+      "content_hash": "3467c29d35704b4e4ca8fb072c909ea7cf53400e158b509bd4f0cf83667f7ce5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T04:21:42.330Z"
+      "persisted_at": "2026-12-18T04:03:55.673Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants",
@@ -286342,9 +286352,9 @@
       "title": "Technical Construction Intelligence: koderover-zadig-learnings Core Invariants",
       "repository": "koderover-zadig-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d820eab7d69955f3aee11947e7ca65384e2e398b47421373fb888f481babcb2",
+      "content_hash": "724476d20c329b193ed7f0cdb5632172e813c888c4d1d0b5f8c028dcaac75edc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T04:21:48.726Z"
+      "persisted_at": "2026-12-18T04:04:09.330Z"
     },
     "learn-github-vitejs-vite": {
       "learning_id": "learn-github-vitejs-vite",
@@ -405533,7 +405543,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/Unlimited-SVG",
       "source_version": "hf-baidu-unlimited-svg",
-      "content_hash": "f3acda4b838b832a2dc9d5bcc77ff2240cd3f6fc6f3dbb29fed34c211d05ae47",
+      "content_hash": "acb43b593e08c96cdf46da3fb1d77c9f2a34ba5a26de41367f7a2af5be3183d2",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md",
       "promoted_rules": [],
@@ -405542,7 +405552,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T21:12:30.229Z",
+      "verified_at": "2026-12-18T04:03:45.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -405559,9 +405569,9 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-SVG Core Invariants",
       "repository": "baidu/Unlimited-SVG",
       "source_version": "hf-baidu-unlimited-svg",
-      "content_hash": "cf195d52519e8d248083dd40c3a13f4764056043bb9d405ea3b9af00d5e01edb",
+      "content_hash": "be9f5d47829db27595acc69ff07b8585634aa4e65ee309e1c30e3a763bf92ff3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:12:31.018Z"
+      "persisted_at": "2026-12-18T04:03:46.315Z"
     },
     "rule-11512": {
       "learning_id": "rule-11512",
@@ -405597,9 +405607,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-svg-learnings Core Invariants",
       "repository": "hf-baidu-unlimited-svg-learnings",
       "source_version": "HEAD",
-      "content_hash": "4610015e6502409beccdfa3383e7c9bb6c399e205b4a1b4fcdf17fa016726a7c",
+      "content_hash": "6751c7dbb9646c6f7b2d96433d397bbc169bab037714a9a4e99475e360176b14",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:12:51.979Z"
+      "persisted_at": "2026-12-18T04:04:07.310Z"
     },
     "rule-11513": {
       "learning_id": "rule-11513",
@@ -527145,6 +527155,94 @@
       "content_hash": "c573437e059a5dff704cede68b8f4ecc4f2f8af6e05a1b4789d4722ebb655254",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T03:50:02.892Z"
+    },
+    "rule-14723": {
+      "learning_id": "rule-14723",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14723,
+      "title": "read nixpkgs' OR, AND, WITH and + licenses",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "b65019c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T04:03:47.611Z"
+    },
+    "candidate_directive-read-nixpkgs-or-and-with-and-licenses": {
+      "item_id": "candidate_directive-read-nixpkgs-or-and-with-and-licenses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RBHN-read-nixpkgs-or-and-with-and-licenses.md",
+      "title": "read nixpkgs' OR, AND, WITH and + licenses",
+      "repository": "flox/flox",
+      "source_version": "b65019c8",
+      "content_hash": "67b4bf386264d3078549e526fc2643e6c709065fe3f80346b0d4673582cf83d3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T04:03:48.588Z"
+    },
+    "rule-14724": {
+      "learning_id": "rule-14724",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14724,
+      "title": "release env resource scheduler lock before skipping unchanged resources",
+      "source_url": "https://github.com/koderover/zadig",
+      "source_version": "f3bda8c2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T04:03:54.203Z"
+    },
+    "candidate_directive-release-env-resource-scheduler-lock-before-skipping-unchanged-resources": {
+      "item_id": "candidate_directive-release-env-resource-scheduler-lock-before-skipping-unchanged-resources",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RGLH-release-env-resource-scheduler-lock-before-skipping-unchanged-resources.md",
+      "title": "release env resource scheduler lock before skipping unchanged resources",
+      "repository": "koderover/zadig",
+      "source_version": "f3bda8c2",
+      "content_hash": "ad80d282cc31e6d93eab80119931bc0782c8012553359f88db40ca452f77f7fe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T04:03:55.206Z"
+    },
+    "candidate_directive-fix-coredns-image-tag-parsing": {
+      "item_id": "candidate_directive-fix-coredns-image-tag-parsing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RJS7-fix-coredns-image-tag-parsing.md",
+      "title": "fix CoreDNS image tag parsing",
+      "repository": "cilium/cilium",
+      "source_version": "290ba647",
+      "content_hash": "9ba9421e92750aa9101041cd4b072056bd1d792a9d288237980af5a46fbbc741",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-18T04:03:59.337Z"
+    },
+    "candidate_directive-publish-read-nixpkgs-or-and-with-and-licenses": {
+      "item_id": "candidate_directive-publish-read-nixpkgs-or-and-with-and-licenses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ROMP-publish-read-nixpkgs-or-and-with-and-licenses.md",
+      "title": "publish): read nixpkgs' OR, AND, WITH and + licenses",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d360033c9bcb3b43ce53c8ef920bbabdd5cd4f0aa2909c5391960341124e0d75",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T04:04:05.619Z"
+    },
+    "candidate_directive-cron-release-env-resource-scheduler-lock-before-skipping-unchanged-resources": {
+      "item_id": "candidate_directive-cron-release-env-resource-scheduler-lock-before-skipping-unchanged-resources",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RR6D-cron-release-env-resource-scheduler-lock-before-skipping-unchanged-resources.md",
+      "title": "cron): release env resource scheduler lock before skipping unchanged resources",
+      "repository": "koderover-zadig-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b927c8e37ec54368aff95d0cb196c9e5c8360b63ca84ffe617294d16b58459c0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T04:04:08.917Z"
     }
   },
   "ai-builder-brain": {

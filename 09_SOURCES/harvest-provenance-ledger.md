@@ -19966,3 +19966,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-poseljacob-inkling-2-mini-tweet-v5` | `https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5` | `hf-poselja` | Multi-dimensional audit evidence | 2026-12-18T03:49:46.449Z |
 | `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `a1b1aa2f` | Multi-dimensional audit evidence | 2026-12-18T03:49:54.260Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `e62cbe0d` | Multi-dimensional audit evidence | 2026-12-18T03:49:56.333Z |
+| `learn-huggingface-baidu-unlimited-svg` | `https://huggingface.co/baidu/Unlimited-SVG` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-18T04:03:45.757Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `b65019c8` | Multi-dimensional audit evidence | 2026-12-18T04:03:48.074Z |
+| `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `f3bda8c2` | Multi-dimensional audit evidence | 2026-12-18T04:03:54.693Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `290ba647` | Multi-dimensional audit evidence | 2026-12-18T04:03:58.787Z |
+| `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `7735c135` | Multi-dimensional audit evidence | 2026-12-18T04:03:59.248Z |

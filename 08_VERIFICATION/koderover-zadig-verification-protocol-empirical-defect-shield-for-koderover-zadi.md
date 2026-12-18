@@ -4,22 +4,22 @@
 {
   "source_repository": "koderover/zadig",
   "source_url": "https://github.com/koderover/zadig",
-  "source_version": "402c2940",
+  "source_version": "f3bda8c2",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T04:21:42.062Z",
+  "timestamp": "2026-12-18T04:03:55.206Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-koderover-zadig",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [koderover/zadig](https://github.com/koderover/zadig) (Revision: `402c2940`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T04:21:42.062Z`  
+> **Provenance**: Harvested from [koderover/zadig](https://github.com/koderover/zadig) (Revision: `f3bda8c2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-18T04:03:55.206Z`  
 > **Learning ID**: `learn-github-koderover-zadig`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `koderover/zadig` (Commit: `402c2940`)
+- **Target Repository**: `koderover/zadig` (Commit: `f3bda8c2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T04:21:40.220Z  
+> **Harvest Timestamp**: 2026-12-18T04:03:52.576Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Zadig: An AI-powered, cloud-native, distributed DevOps platform designed for developers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3290 stars
+- **Stars / Engagement**: 3295 stars
 
 ---
 
@@ -1213,334 +1213,152 @@ func isSubdirectory(rootDir, subDir string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `402c2940` (2026-12-09)
-**Commit Message**: fix(registry): support OCI and manifest list image info and preserve system CA pool (#5150)
+### Incident Patch 1: `f3bda8c2` (2026-12-17)
+**Commit Message**: fix(cron): release env resource scheduler lock before skipping unchanged resources (#5153)
 
-* fix(registry): support OCI and manifest list image info and preserve system CA pool
+UpsertEnvResourceSyncScheduler took lastEnvResourceSchedulerDataRWMutex and
+then `continue`d without unlocking when an env resource had not changed. From
+the second round on, the loop blocked on that lock forever (and every later
+20s round leaked one more blocked goroutine), so env resources whose auto sync
+was turned on after cron started never got a sync scheduler, and merging to
+the repo never updated them.
 
-* fix(registry): break image sort ties by tag descending
+Unlock before `continue`, the same as UpsertEnvValueSyncScheduler does, and add
+a regression test that runs three rounds against unchanged resources.
 
-**File**: `pkg/microservice/aslan/core/common/service/registry/service.go` (modified, +107/-25)
+Signed-off-by: Min Min <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `pkg/microservice/cron/core/service/scheduler/shedule_env_resource_update.go` (modified, +2/-0)
 ```diff
-@@ -41,8 +41,8 @@ import (
- 	"github.com/distribution/reference"
- 	"github.com/docker/distribution"
- 	// Register multi-platform and OCI manifest media types for registry content negotiation.
--	_ "github.com/docker/distribution/manifest/manifestlist"
--	_ "github.com/docker/distribution/manifest/ocischema"
-+	"github.com/docker/distribution/manifest/manifestlist"
-+	"github.com/docker/distribution/manifest/ocischema"
- 	"github.com/docker/distribution/manifest/schema2"
- 	"github.com/docker/distribution/registry/api/errcode"
- 	v2 "github.com/docker/distribution/registry/api/v2"
-@@ -186,7 +186,10 @@ func (s *v2RegistryService) createClient(ep Endpoint, logger *zap.SugaredLogger)
- 	tlsConfig := &tls.Config{}
+@@ -84,7 +84,9 @@ func (c *CronClient) UpsertEnvResourceSyncScheduler(log *zap.SugaredLogger) {
  
- 	if s.EnableHTTPS && s.CustomCert != "" {
--		caCertPool := x509.NewCertPool()
-+		caCertPool, err := x509.SystemCertPool()
-+		if err != nil || caCertPool == nil {
-+			caCertPool = x509.NewCertPool()
-+		}
- 		caCertPool.AppendCertsFromPEM([]byte(s.CustomCert))
- 		tlsConfig.RootCAs = caCertPool
- 	} else if !s.EnableHTTPS {
-@@ -315,6 +318,12 @@ type containerInfo struct {
- 	DockerVersion string        `json:"docker_version"`
- }
- 
-+const (
-+	dockerContainerConfigMediaType = "application/vnd.docker.container.image.v1+json"
-+	ociContainerConfigMediaType    = "application/vnd.oci.image.config.v1+json"
-+	maxManifestListDepth           = 2
+ 			c.lastEnvResourceSchedulerDataRWMutex.Lock()
+ 			if lastEnvResConfig, ok := c.lastEnvResourceSchedulerData[envResourceKey]; ok {
++				// resource not changed, no need to update scheduler
+ 				if envResource.CreateTime == lastEnvResConfig.CreateTime {
++					c.lastEnvResourceSchedulerDataRWMutex.Unlock()
+ 					continue
+ 				}
+ 			}
+```
+
+**File**: `pkg/microservice/cron/core/service/scheduler/shedule_env_resource_update_test.go` (added, +104/-0)
+```diff
+@@ -0,0 +1,104 @@
++/*
++Copyright 2026 The KodeRover Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package scheduler
++
++import (
++	"fmt"
++	"io"
++	"net/http"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/jasonlvhit/gocron"
++	"go.uber.org/zap"
++
++	"github.com/koderover/zadig/v2/pkg/microservice/cron/core/service"
++	"github.com/koderover/zadig/v2/pkg/microservice/cron/core/service/client"
++	"github.com/koderover/zadig/v2/pkg/tool/log"
 +)
 +
- func (c *authClient) getImageInfo(repoName, tag string) (ci *containerInfo, err error) {
- 	repo, err := c.getRepository(repoName)
- 	if err != nil {
-@@ -333,37 +342,110 @@ func (c *authClient) getImageInfo(repoName, tag string) (ci *containerInfo, err
- 		return
- 	}
- 
--	// 只支持schema2
--	v2, ok := m.(*schema2.DeserializedManifest)
--	if !ok {
--		err = errors.New("got non v2 manifest")
--		return
--	}
-+	return c.extractContainerInfo(repo, manifestService, m, sha, 0)
-+}
- 
--	for _, ref := range m.References() {
--		if ref.MediaType == "application/vnd.docker.container.image.v1+json" {
--			blobService := repo.Blobs(c.ctx)
--			var data []byte
--			data, err = blobService.Get(c.ctx, ref.Digest)
-+func (c *authClient) extractContainerInfo(repo distribution.Repository, manifestService distribution.ManifestService, m distribution.Manifest, topDigest digest.Digest, depth int) (*containerInfo, error) {
-+	switch typed := m.(type) {
-+	case *schema2.DeserializedManifest:
-+		return c.fetchContainerInfoFromConfig(repo, typed.Config, typed.Manifest.Layers, typed.References(), topDigest)
-+	case *ocischema.DeserializedManifest:
-+		return c.fetchContainerInfoFromConfig(repo, typed.Config, typed.Manifest.Layers, typed.References(), topDigest)
-+	case *manifestlist.DeserializedManifestList:
-+		if depth >= maxManifestListDepth {
-+			return nil, errors.New("manifest list nesting depth exceeded")
-+		}
-+		candidates := orderManifestListCandidates(typed.Manifests)
-+		if len(candidates) == 0 {
-+			return nil, errors.New("empty manifest list")
-+		}
-+		var lastErr error
-+		for _, desc := range candidates {
-+			subManifest, err := manifestService.Get(c.ctx, desc.Digest)
- 			if err != nil {
--				return
-+				lastErr = err
-+				continue
- 			}
--			err = json.Unmarshal(data, &ci)
--			if err != nil {
--				return
-+			ci, err := c.extractContainerInfo(repo, manifestService, subManifest, topDigest, depth+1)
-+			if err == nil {
-+				return ci, nil
- 			}
-+			lastErr = err
-+		}
-+		if lastErr != nil {
-+			return nil, lastErr
-+		}
-+		return nil, errors.New("no valid manifest found in manifest list")
-+	default:
-+		return nil, fmt.Errorf("unsupported manifest type %T", m)
-+	}
-+}
- 
--			ci.Digest = sha
--
--			for _, layer := range v2.Manifest.Layers {
--				ci.Size += layer.Size
-+func (c *authClient) fetchContainerInfoFromConfig(repo distribution.Repository, configDesc distribution.Descriptor, layers []distribution.Descriptor, refs []distribution.Descriptor, topDigest digest.Digest) (*containerInfo, error) {
-+	var configDigest digest.Digest
-+	if configDesc.Digest != "" && (configDesc.MediaType == dockerContainerConfigMediaType || configDesc.MediaType == ociContainerConfigMediaType) {
-+		configDigest = configDesc.Digest
-+	} else {
-+		for _, ref := range refs {
-+			if ref.MediaType == dockerContainerConfigMediaType || ref.MediaType == ociContainerConfigMediaType {
-+				configDigest = ref.Digest
-+				break
- 			}
--			return
- 		}
- 	}
-+	if configDigest == "" {
-+		return nil, errors.New("no container info found")
-+	}
- 
--	err = errors.New("no container info found")
--	return
-+	blobService := repo.Blobs(c.ctx)
-+	data, err := blobService.Get(c.ctx, configDigest)
-+	if err != nil {
-+		return nil, err
-+	}
++type roundTripFunc func(req *http.Request) (*http.Response, error)
 +
-+	var ci *containerInfo
-+	if err = json.Unmarshal(data, &ci); err != nil {
-+		return nil, err
-+	}
-+	if ci == nil {
-+		return nil, errors.New("empty container info")
-+	}
-+
-+	ci.Digest = topDigest
-+	for _, layer := range layers {
-+		ci.Size += layer.Size
-+	}
-+	return ci, nil
++func (f roundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) {
++	return f(req)
 +}
 +
-+func orderManifestListCandidates(manifests []manifestlist.ManifestDescriptor) []manifestlist.ManifestDescriptor {
-+	var preferred, standard, fallback []manifestlist.Manifes
-```
-
-**File**: `pkg/microservice/aslan/core/common/service/registry/service_test.go` (modified, +255/-0)
-```diff
-@@ -17,12 +17,21 @@ limitations under the License.
- package registry
- 
- import (
-+	"crypto/x509"
-+	"encoding/json"
-+	"encoding/pem"
- 	"fmt"
- 	"net/http"
- 	"net/http/httptest"
- 	"testing"
- 
-+	"github.com/docker/distribution"
-+	"github.com/docker/distribution/manifest"
-+	"github.com/docker/distribution/manifest/manifestlist"
-+	"github.com/docker/distribution/manifest/ocischema"
-+	"github.com/docker/distribution/manifest/schema2"
- 	_ "github.com/koderover/zadig/v2/pkg/util/testing"
-+	"github.com/opencontainers/go-digest"
- 	"go.uber.org/zap"
- )
- 
-@@ -77,6 +86,252 @@ func headerContains(values []string, want string) bool {
- 	return false
- }
- 
-+func TestV2RegistryServiceGetImageInfoOCI(t *testing.T) {
-+	const (
-+		namespace = "test"
-+		image     = "account"
-+		tag       = "20260818111524-6-main"
-+	)
-+
-+	configPayload := []byte(`{"architecture":"amd64","created":"2026-08-18T03:15:24.123456789Z","os":"linux","docker_version":"26.1.0"}`)
-+	configDigest := digest.FromBytes(configPayload)
-+
-+	ociManifest := ocischema.Manifest{
-+		Versioned: manifest.Versioned{
-+			SchemaVersion: 2,
-+			MediaType:     "application/vnd.oci.image.manifest.v1+json",
-+		},
-+		Config: distribution.Descriptor{
-+			MediaType: ociContainerConfigMediaType,
-+			Size:      int64(len(configPayload)),
-+			Digest:    configDigest,
-+		},
-+		Layers: []distribution.Descriptor{
-+			{MediaType: "application/vnd.oci.image.layer.v1.tar+gzip", Size: 120, Digest: digest.FromString("layer1")},
-+			{MediaType: "application/vnd.oci.image.layer.v1.tar+gzip", Size: 380, Digest: digest.FromString("layer2")},
-+		},
-+	}
-+	manifestBytes, err := json.Marshal(ociManifest)
-+	if err != nil {
-+		t.Fatalf("marshal oci manifest: %v", err)
-+	}
-+	manifestDigest := digest.FromBytes(manifestBytes)
-+
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		switch r.URL.Path {
-+		case "/v2/":
-+			w.WriteHeader(http.StatusOK)
-+		case fmt.Sprintf("/v2/%s/%s/manifests/%s", namespace, image, tag):
-+			w.Header().Set("Content-Type", "application/vnd.oci.image.manifest.v1+json")
-+			w.Header().Set("Docker-Content-Digest", manifestDigest.String())
-+			w.WriteHeader(http.StatusOK)
-+			_, _ = w.Write(manifestBytes)
-+		case fmt.Sprintf("/v2/%s/%s/blobs/%s", namespace, image, configDigest):
-+			w.Header().Set("Content-Type", ociContainerConfigMediaType)
-+			w.WriteHeader(http.StatusOK)
-+			_, _ = w.Write(configPayload)
-+		default:
-+			w.WriteHeader(http.StatusNotFound)
-+		}
-+	}))
-+	defer server.Close()
-+
-+	svc := NewV2Service("", false, "")
-+	info, err := svc.GetImageInfo(GetRepoImageDetailOption{
-+		Endpoint: Endpoint{Addr: server.URL, Namespace: namespace},
-+		Image:    image,
-+		Tag:      tag,
-+	}, zap.NewNop().Sugar())
-+	if err != nil {
-+		t.Fatalf("GetImageInfo() error = %v", err)
-+	}
-+	if info.CreationTime != "2026-08-18T03:15:24.123456789Z" {
-+		t.Fatalf("CreationTime = %q, want %q", info.CreationTime, "2026-08-18T03:15:24.123456789Z")
-+	}
-+	if info.ImageDigest != manifestDigest.String() {
-+		t.Fatalf("ImageDigest = %q, want %q", info.ImageDigest, manifestDigest.String())
-+	}
-+	if info.ImageSize != 500 {
-+		t.Fatalf("ImageSize = %d, want 500", info.ImageSize)
++func jsonResponse(body string) *http.Response {
++	return &http.Response{
++		StatusCode: http.StatusOK,
++		Body:       io.NopCloser(strings.NewReader(body)),
++		Header:     make(http.Header),
 +	}
 +}
 +
-+func TestV2RegistryServiceGetImageInfoManifestListAndOCIIndex(t *testing.T) {
-+	const (
-+		namespace = "test"
-+		image     = "account"
-+		tag       = "20261203145638-61-feature-4.0.0"
-+	)
++// Every round after the first sees the same, unchanged env resources. Such rounds used to `continue`
++// while still holding lastEnvResourceSchedulerDataRWMutex, so the round itself (or the next one)
++// blocked forever and env resources whose auto sync was turned on later never got a scheduler.
++func TestUpsertEnvResourceSyncSchedulerReturnsWhenResourcesAreUnchanged(t *testing.T) {
++	// deleteEnvResourceScheduler logs through the global logger
++	log.Init(&log.Config{Level: "error"})
 +
-+	amd64Config := []byte(`{"architecture":"amd64","created":"2026-12-03T06:56:38Z","os":"linux"}`)
-+	amd64ConfigDigest := digest.FromBytes(amd64Config)
-+	amd64Manifest := schema2.Manifest{
-+		Versioned: schema2.SchemaVersion,
-+		Config: distribution.Descriptor{
-+			MediaType: dockerContainerConfigMediaType,
-+			Size:      int64(len(amd64Config)),
-+			Digest:    amd64ConfigDigest,
-+		},
-+		Layers: []distribution.Descriptor{
-+			{MediaType: schema2.MediaTypeLayer, Size: 1024, Digest: digest.FromString("amd64-layer")},
-+		},
-+	}
-+	amd64ManifestBytes, err := json.Marshal(amd64Manifest)
-+	if err != nil {
-+		t.Fatalf("marshal amd64 manifest: %v", err)
-+	}
-+	amd64ManifestDigest := digest.FromBytes(amd64ManifestBytes)
-+
-+	arm64Config := []byte(`{"architecture":"arm64","created":"2026-12-03T06:55:00Z","os":"linux"}`)
-+	arm64ConfigDigest := digest.FromBytes(arm64Config)
-+	arm64Manifest := ocischema.Manifest{
-+		Versioned: manifest.Versioned{
-+			SchemaVersion: 2,
-+			MediaType:     "application/vnd.oci.image.manifest.v1+json",
-+		},
-+		Config: distribution.Descriptor{
-+			MediaType: ociContainerConfigMediaType,
-+			Size:      int64(len(arm64Config)),
-+			Digest:    arm64ConfigDigest,
-+		},
-+		Layers: []distribution.Descriptor{
-+			{MediaType: "application/vnd.oci.image.layer.v1.tar+gzip", Size: 2048, Digest: digest.FromString("arm64-layer")},
-+		},
-+	}
-+	arm64ManifestBytes, err := json.Marshal(arm64Manifest)
-+	if err != nil {
-+		t.Fatalf("marshal arm64 manifest: %v", err)
-+	}
-+	arm64ManifestDigest := digest.FromBytes(arm64ManifestBytes)
-+
-+	index := manifestlist.ManifestList{
-+		Versioned: manifestlist.
-```
-
-**File**: `pkg/microservice/aslan/core/system/service/registry.go` (modified, +6/-3)
-```diff
-@@ -426,9 +426,12 @@ func ListReposTags(registryInfo *commonmodels.RegistryNamespace, names []string,
- 			}
- 			return images, nil
- 		case images = <-resultChan:
--			// sort tags by created time
--			sort.Slice(images, func(i, j int) bool {
--				return images[i].Created > images[j].Created
-+			// sort tags by created time, breaking ties by tag descending
-+			sort.SliceStable(images, func(i, j int) bool {
-+				if images[i].Created != images[j].Created {
-+					return images[i].Created > images[j].Created
++	aslanCli := &client.Client{
++		APIBase: "http://aslan.local/api",
++		Conn: &http.Client{
++			Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
++				switch req.URL.Path {
++				case "/api/environment/revision/productsnaps":
++					return jsonResponse(`[{"product_name":"demo","env_name":"dev"}]`), nil
++				case "/api/environment/envcfgs":
++					return jsonResponse(`[
++						{"product_name":"demo","env_name":"dev","type":"ConfigMap","name":"cm-a","create_time":1},
++						{"product_name":"demo","env_name":"dev","type":"ConfigMap","name":"cm-b","create_time":1}
++					]`), nil
 +				}
-+				return images[i].Tag > images[j].Tag
- 			})
- 			return images, nil
- 		case err := <-errChan:
++				return nil, fmt.Errorf("unexpected request path: %s", req.URL.Path)
++			}),
++		},
++	}
++
++	cronClient := &CronClient{
++		AslanCli:                     aslanCli,
++		Schedulers:                   make(map[string]*gocron.Scheduler),
++		SchedulerController:          make(map[string]chan bool),
++		lastEnvResourceSchedulerData: make(map[string]*service.EnvResource),
++	}
++	defer func() {
++		for _, envResource := range cronClient.lastEnvResourceSchedulerData {
++			cronClient.deleteEnvResourceScheduler(buildEnvResourceCronKey(envResource))
++		}
++	}()
++
++	logger := zap.NewNop().Sugar()
++	for round := 1; round <= 3; round++ {
++		roundFinished := make(chan struct{})
++		go func() {
++			cronClient.UpsertEnvResourceSyncScheduler(logger)
++			close(roundFinished)
++		}()
++
++		select {
++		case <-roundFinished:
++		case <-time.After(5 * time.Second):
++			t.Fatalf("round %d of UpsertEnvResourceSyncScheduler did not return within 5s", round)
++		}
++	}
++
++	if len(cronClient.Schedulers) != 2 {
++		t.Fatalf("expected 2 env resource schedulers, got %d", len(cronClient.Schedulers))
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5153** (2026-12-17): fix(cron): release env resource scheduler lock before skipping unchanged resources (@jamsman94)
 - **PR #5151** (2026-12-09): cp: cherry pick #5150 to release-5.1.0 (@Cynthia-0203)
 - **PR #5150** (2026-12-09): fix(registry): support OCI and manifest list image info and preserve system CA pool (@Cynthia-0203)
 - **PR #5148** (2026-12-07): fix(ua): migrate host project scope from existing references (@huanghongbo-hhb)
 - **PR #5147** (2026-12-07): fix(env): use production global variable options for production envs (@huanghongbo-hhb)
 - **PR #5146** (2026-12-07): fix(project): return accurate project deploy type (@huanghongbo-hhb)
-- **PR #5145** (2026-12-07): fix(env): keep git source when updating env config via OpenAPI (@huanghongbo-hhb)
 
 ---
 
@@ -1560,79 +1378,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. registry): support OCI and manifest list image info and preserve system CA pool
+## X. cron): release env resource scheduler lock before skipping unchanged resources
 
 **RULE**:
-When implementing operations in `pkg/microservice/aslan/core/common/service/registry/service.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/microservice/cron/core/service/scheduler/shedule_env_resource_update.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `402c2940`: registry): support OCI and manifest list image info and preserve system CA pool. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3bda8c2`: cron): release env resource scheduler lock before skipping unchanged resources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/common/service/registry/service.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/cron/core/service/scheduler/shedule_env_resource_update.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/docker/distribution/manifest/manifestlist"
-	"github.com/docker/distribution/manifest/ocischema"
-		caCertPool, err := x509.SystemCertPool()
-		if err != nil || caCertPool == nil {
-			caCertPool = x509.NewCertPool()
-		}
-const (
-	dockerContainerConfigMediaType = "application/vnd.docker.container.image.v1+json"
-	ociContainerConfigMediaType    = "application/vnd.oci.image.config.v1+json"
-	maxManifestListDepth           = 2
-)
-
-	return c.extractContainerInfo(repo, manifestService, m, sha, 0)
-}
-func (c *authClient) extractContainerInfo(repo distribution.Repository, manifestService distribution.ManifestService, m distribution.Manifest, topDigest digest.Digest, depth int) (*containerInfo, error) {
-	switch typed := m.(type) {
-	case *schema2.DeserializedManifest:
-		return c.fetchContainerInfoFromConfig(repo, typed.Config, typed.Manifest.Layers, typed.References(), topDigest)
-	case *ocischema.DeserializedManifest:
-		return c.fetchContainerInfoFromConfig(repo, typed.Config, typed.Manifest.Layers, typed.References(), topDigest)
-	case *manifestlist.DeserializedManifestList:
-		if depth >= maxManifestListDepth {
-			return nil, errors.New("manifest list nesting depth exceeded")
-		}
-		cand
+				// resource not changed, no need to update scheduler
+					c.lastEnvResourceSchedulerDataRWMutex.Unlock()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	_ "github.com/docker/distribution/manifest/manifestlist"
-	_ "github.com/docker/distribution/manifest/ocischema"
-		caCertPool := x509.NewCertPool()
-	// 只支持schema2
-	v2, ok := m.(*schema2.DeserializedManifest)
-	if !ok {
-		err = errors.New("got non v2 manifest")
-		return
-	}
-	for _, ref := range m.References() {
-		if ref.MediaType == "application/vnd.docker.container.image.v1+json" {
-			blobService := repo.Blobs(c.ctx)
-			var data []byte
-			data, err = blobService.Get(c.ctx, ref.Digest)
-				return
-			err = json.Unmarshal(data, &ci)
-			if err != nil {
-				return
-			ci.Digest = sha
-
-			for _, layer := range v2.Manifest.Layers {
-				ci.Size += layer.Size
-			return
-	err = errors.New("no container info found")
-	return
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `402c2940` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3bda8c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

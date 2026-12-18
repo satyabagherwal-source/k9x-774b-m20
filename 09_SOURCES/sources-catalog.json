@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "37ae9c37",
+    "sourceVersion": "b65019c8",
     "license": "GPL-2.0",
-    "contentHash": "d5051107d85879181536fe882d8ba3dad00e9497c134715312b0f125f613aac8",
-    "lastHarvestedAt": "2026-12-16T13:19:29.356Z",
+    "contentHash": "2dd359ab539a6f4b8ea112a7d608937db83c7dffdf88e871ef6da2961dfb1677",
+    "lastHarvestedAt": "2026-12-18T04:03:48.074Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "16a3551d",
+    "sourceVersion": "290ba647",
     "license": "Apache-2.0",
-    "contentHash": "3637f091777d7e555ad7e3ea1e93a3b9e18ef0d15a7b4f9d91c71a17e9a16549",
-    "lastHarvestedAt": "2026-12-17T21:07:21.690Z",
+    "contentHash": "531265777f41d7867a2f6e4285f0051ec77d0c35414e5c62b11f2c35c153f853",
+    "lastHarvestedAt": "2026-12-18T04:03:58.787Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "402c2940",
+    "sourceVersion": "f3bda8c2",
     "license": "NOASSERTION",
-    "contentHash": "08ac30d58e1154576153df55e8e1ddadc0bd08cf35089ecc55f58aeece2c84a3",
-    "lastHarvestedAt": "2026-12-09T04:21:41.744Z",
+    "contentHash": "911f61864fd3eb9f34d1161eecd8adf20be75f46856a97ab5c9fd3079c907d27",
+    "lastHarvestedAt": "2026-12-18T04:03:54.693Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -6553,10 +6553,10 @@
     "repository": "run-llama/llama_index",
     "platform": "github",
     "sourceUrl": "https://github.com/run-llama/llama_index",
-    "sourceVersion": "50047554",
+    "sourceVersion": "7735c135",
     "license": "MIT",
-    "contentHash": "c58a7a0390293bc0693eec8a4a74eb0018978ed0204413f37eeb461e4315f739",
-    "lastHarvestedAt": "2026-12-15T16:24:00.602Z",
+    "contentHash": "7b7968ec31278d424e5d0723be3917ee3d4df17dde69b9f1dece70e4cb817674",
+    "lastHarvestedAt": "2026-12-18T04:03:59.248Z",
     "learningId": "learn-github-run-llama-llama_index"
   },
   "vercel-labs-opensrc": {
@@ -13795,8 +13795,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-SVG",
     "sourceVersion": "hf-baidu-unlimited-svg",
     "license": "Open-Source",
-    "contentHash": "f3acda4b838b832a2dc9d5bcc77ff2240cd3f6fc6f3dbb29fed34c211d05ae47",
-    "lastHarvestedAt": "2026-12-09T21:12:30.664Z",
+    "contentHash": "acb43b593e08c96cdf46da3fb1d77c9f2a34ba5a26de41367f7a2af5be3183d2",
+    "lastHarvestedAt": "2026-12-18T04:03:45.757Z",
     "learningId": "learn-huggingface-baidu-unlimited-svg"
   },
   "hf-harness-hub-inkling-2-mini-pi-adapted": {
