@@ -3,7 +3,7 @@
 > **Source Version**: `hf-steelmanl`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T21:18:04.963Z  
+> **Timestamp**: 2026-12-18T18:19:29.410Z  
 > **Learning ID**: `learn-huggingface-steelmanlabs-dexter-1-0-8b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/SteelmanLabs/Dexter-1-0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T21:18:04.843Z  
+> **Harvest Timestamp**: 2026-12-18T18:19:29.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: robotics
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 624 downloads | 203 likes
+- **Stars / Engagement**: 4101 downloads | 617 likes
 
 ---
 

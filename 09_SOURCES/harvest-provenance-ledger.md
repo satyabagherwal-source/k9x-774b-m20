@@ -20119,3 +20119,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thinkingmachines-inkling-2-mini-base` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-18T18:05:08.905Z |
 | `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `69f8d9ea` | Multi-dimensional audit evidence | 2026-12-18T18:05:19.791Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `b5c9ce30` | Multi-dimensional audit evidence | 2026-12-18T18:05:22.033Z |
+| `learn-huggingface-steelmanlabs-dexter-1-0-8b` | `https://huggingface.co/SteelmanLabs/Dexter-1-0.8B` | `hf-steelma` | Multi-dimensional audit evidence | 2026-12-18T18:19:30.227Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `42786cc8` | Multi-dimensional audit evidence | 2026-12-18T18:19:33.243Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `6d41dfc9` | Multi-dimensional audit evidence | 2026-12-18T18:19:42.918Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `4363d67d` | Multi-dimensional audit evidence | 2026-12-18T18:19:45.412Z |

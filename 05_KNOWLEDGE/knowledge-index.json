@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T18:05:30.587Z",
+  "last_updated": "2026-12-18T18:19:56.356Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37891,
+  "total_items": 37898,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216418,8 +216418,8 @@
       "slug": "linkerd-linkerd2",
       "platform": "github",
       "source_url": "https://github.com/linkerd/linkerd2",
-      "source_version": "106cccd0",
-      "content_hash": "921ce09d0c6cfb9ebc2ef8e6b715733257eb2e755dbc1af5a7735e47365b0538",
+      "source_version": "6d41dfc9",
+      "content_hash": "9ad361ca02a87cd1254233d3233b041228ad7764ed9b490e19416a1d5ce03d4c",
       "dossier_path": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "promoted_rules": [
@@ -216512,6 +216512,11 @@
           "number": 13641,
           "title": "Delimiter-Aware Telemetry Attribute Tokenization",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14823,
+          "title": "build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216519,7 +216524,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T08:27:42.432Z",
+      "verified_at": "2026-12-18T18:19:42.582Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216573,10 +216578,10 @@
       "relative_path": "08_VERIFICATION/linkerd-linkerd2-verification-protocol-empirical-defect-shield-for-linkerd-linke.md",
       "title": "Verification Protocol: Empirical Defect Shield for linkerd/linkerd2",
       "repository": "linkerd/linkerd2",
-      "source_version": "106cccd0",
-      "content_hash": "138857a673fb2f008368910fabff9b3c9645b024c301cafdee5dce99f1370457",
+      "source_version": "6d41dfc9",
+      "content_hash": "a4c4f7afa89a793113f188fbce8a07b9b71148cc4db77d7c4c152db0530c75e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T08:27:44.903Z"
+      "persisted_at": "2026-12-18T18:19:43.968Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants",
@@ -216622,9 +216627,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for linkerd-linkerd2-learnings",
       "repository": "linkerd-linkerd2-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ccf3700e225049890f9300a935a710c5bb1349b1b8811bd58e612df386d3205",
+      "content_hash": "022cdebc9e67c86860893af113b691146692367dcfb357fb8b10f257d17c368e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T08:30:19.591Z"
+      "persisted_at": "2026-12-18T18:19:56.356Z"
     },
     "candidate_directive-clean-up-stdin-source-logging-for-per-source-debug": {
       "item_id": "candidate_directive-clean-up-stdin-source-logging-for-per-source-debug",
@@ -219134,8 +219139,8 @@
       "slug": "nvidia-cuda-rust",
       "platform": "github",
       "source_url": "https://github.com/NVIDIA/cuda-rust",
-      "source_version": "6450374d",
-      "content_hash": "8260402a186d1cac88a9cb9bda93a3719112e3713daa513727a6aecb47b0a223",
+      "source_version": "42786cc8",
+      "content_hash": "47c7526a6c475448b68ef9d84d07dfb0d3790e9732cbf8c0d88cc92e1c7a569e",
       "dossier_path": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "promoted_rules": [
@@ -219233,6 +219238,11 @@
           "number": 13596,
           "title": "prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh R",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14822,
+          "title": "add device roots in an order independent of -C metadata",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219240,7 +219250,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T03:46:48.301Z",
+      "verified_at": "2026-12-18T18:19:32.902Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219282,10 +219292,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "6450374d",
-      "content_hash": "27c95506f808398d808dd0aed56321926698e1d96aa8cb490a02c7ac783678aa",
+      "source_version": "42786cc8",
+      "content_hash": "2656fa411c2d3c8b483df60529e64f4e7787b3d55f8f80d7bd3187f9b53697ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T03:46:49.289Z"
+      "persisted_at": "2026-12-18T18:19:33.915Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust",
@@ -219294,10 +219304,10 @@
       "relative_path": "08_VERIFICATION/nvidia-cuda-rust-verification-protocol-empirical-defect-shield-for-nvidia-cuda-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for NVIDIA/cuda-rust",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "6450374d",
-      "content_hash": "393840ab95733da57a1394669e205a5bb962581ef6ba4960576be2243512679e",
+      "source_version": "42786cc8",
+      "content_hash": "7e51b4c801399b8e4f613fca03d75b0fb7f7256d336d45daf0e9f8dc599117ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T03:46:49.563Z"
+      "persisted_at": "2026-12-18T18:19:34.268Z"
     },
     "learn-github-infinitered-reactotron": {
       "learning_id": "learn-github-infinitered-reactotron",
@@ -219861,9 +219871,9 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f35c4da8aa131a893ce9fadda4d5ef2636f8b7432816e1463c246479bd86ccc",
+      "content_hash": "6ba8ac4d73cc614a4fc0d55d2cb4ba10903d2d7cb6602b2185e8883786c298d3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T03:47:06.465Z"
+      "persisted_at": "2026-12-18T18:19:50.785Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings",
@@ -219873,9 +219883,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nvidia-cuda-rust-learnings",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "45d0b7bdc9bf7192b69409f5a61de1b892c1908f8c99e4b14734994a7cbe1b36",
+      "content_hash": "111d04ad3ec91ff9df151e5981c8a9852afc62858ac54b6daae618f924e8cac9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T03:47:06.748Z"
+      "persisted_at": "2026-12-18T18:19:51.082Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants",
@@ -232653,8 +232663,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "98f067e7",
-      "content_hash": "f3d178e196e66c1e6f5a213141252aa2176dd7fa6fb7f275e78b9f46f167eaf5",
+      "source_version": "4363d67d",
+      "content_hash": "0c8d15cd85dfab257c128e975854c26c7bf1d324546bbde2db4c1df282f31935",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -232777,6 +232787,11 @@
           "number": 14068,
           "title": "Preserve nulls in fixed-shape array parquet exports",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14824,
+          "title": "Update the README: language selector, collapsed examples, pxtf imports",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232784,7 +232799,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T10:48:15.843Z",
+      "verified_at": "2026-12-18T18:19:45.058Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232838,10 +232853,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "98f067e7",
-      "content_hash": "93e45523eaff00bcbf30ef539f359bae4577569bb2b3ec1f6af191438254753f",
+      "source_version": "4363d67d",
+      "content_hash": "69ed8e3e4f92ad6de56c93d137f2e3beb4e362ab808d73525dad267b3ce3aef7",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T10:48:18.043Z"
+      "persisted_at": "2026-12-18T18:19:46.678Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -232850,10 +232865,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "98f067e7",
-      "content_hash": "60d15bd4b8b658760fc4db5a19f65f94defa8aa06cdab354ac358802f24ce5f0",
+      "source_version": "4363d67d",
+      "content_hash": "cd90eb5a6b9d91d910e8f9b9e26f715e1083af6c59b6fddd831d4906c1d6db5e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T10:48:18.369Z"
+      "persisted_at": "2026-12-18T18:19:46.917Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -266476,10 +266491,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "98f067e7",
-      "content_hash": "28a9374d0d5009e899087fe0a9c2a5db988a77930f4169237c67389b75be1fb0",
+      "source_version": "4363d67d",
+      "content_hash": "f6b1d2640fed7906499a0e772cba92a07a70f3a7d51d8e3da49c1db98911efd5",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T10:48:17.252Z"
+      "persisted_at": "2026-12-18T18:19:46.051Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -336666,10 +336681,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkerd-linkerd2-technical-construction-intelligence-linkerd-linkerd2-core-invar.md",
       "title": "Technical Construction Intelligence: linkerd/linkerd2 Core Invariants",
       "repository": "linkerd/linkerd2",
-      "source_version": "106cccd0",
-      "content_hash": "538bef1a6be2c37177cb06b24a726546981a3afbd87e1c51b174fb43c2549ac9",
+      "source_version": "6d41dfc9",
+      "content_hash": "f2e2dc78665414cf86396221e22da35e984ead2ced911174cc51643acfaf7996",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T08:27:44.514Z"
+      "persisted_at": "2026-12-18T18:19:43.582Z"
     },
     "rule-9785": {
       "learning_id": "rule-9785",
@@ -336717,9 +336732,9 @@
       "title": "Technical Construction Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "repository": "linkerd-linkerd2-learnings",
       "source_version": "HEAD",
-      "content_hash": "48070f6bc12c62a868ad1cd4606f888bd2a232694aca522db1d72fae7f757995",
+      "content_hash": "e66b78529f6722d0f8c008f365b3581c65e39402d97c6406fa1459df28dc33bc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T08:30:19.146Z"
+      "persisted_at": "2026-12-18T18:19:56.103Z"
     },
     "candidate_directive-adding-npm-groovy-lint-and-fixing-npm-build-error": {
       "item_id": "candidate_directive-adding-npm-groovy-lint-and-fixing-npm-build-error",
@@ -491406,7 +491421,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
       "source_version": "hf-steelmanlabs-dexter-1-0.8b",
-      "content_hash": "5c3504a96f7e08d0155f6aa72cb19e594982e27dedae44e5f1825533ae659ce0",
+      "content_hash": "5dfaa2b65ce9674cc956cbcc4df2d7c420dfb8d7cf9d5c0b1e430c6aa3c77ba2",
       "dossier_path": "07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md",
       "promoted_rules": [],
@@ -491415,7 +491430,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T21:18:05.389Z",
+      "verified_at": "2026-12-18T18:19:29.840Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -491432,9 +491447,9 @@
       "title": "Research & Knowledge Intelligence: SteelmanLabs/Dexter-1-0.8B Core Invariants",
       "repository": "SteelmanLabs/Dexter-1-0.8B",
       "source_version": "hf-steelmanlabs-dexter-1-0.8b",
-      "content_hash": "09d0a4389443af08939352150c702ded09c162403f09a6267b9dbd4db0bb5f04",
+      "content_hash": "7b5c306f66f1f12509548cb1bf66269ffb5e920bf62e621799c603f34c9a0ec0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T21:18:06.081Z"
+      "persisted_at": "2026-12-18T18:19:30.602Z"
     },
     "rule-13758": {
       "learning_id": "rule-13758",
@@ -491508,9 +491523,9 @@
       "title": "Research & Knowledge Intelligence: hf-steelmanlabs-dexter-1-0.8b-learnings Core Invariants",
       "repository": "hf-steelmanlabs-dexter-1-0.8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "609564ba1ae57b3b213ea532c3328535ca48cdcff2d17059a86aa95fb34531b5",
+      "content_hash": "fc3be08e365eb0360b1bedb0b13c4aaf68b84f983b02827f49827313d2e8a87f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T21:18:58.979Z"
+      "persisted_at": "2026-12-18T18:19:51.732Z"
     },
     "candidate_directive-build-sync-main-to-0-2-177-after-release": {
       "item_id": "candidate_directive-build-sync-main-to-0-2-177-after-release",
@@ -522512,10 +522527,10 @@
       "relative_path": "03_SKILLS/pixeltable-pixeltable-skill-operational-integration-playbook-for-pixeltable-pixe.md",
       "title": "Skill: Operational & Integration Playbook for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "98f067e7",
-      "content_hash": "07277e45d81029e22dfbd745f69bfe895896afbf84cb0448ac3c30c7fc3ea906",
+      "source_version": "4363d67d",
+      "content_hash": "d58e10b64c46214e7925aa4fb17aab4652f1aaac3b5308810451db823ec7e26a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T10:48:17.669Z"
+      "persisted_at": "2026-12-18T18:19:46.435Z"
     },
     "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants",
@@ -531438,6 +531453,96 @@
       "content_hash": "e7dfa2f9fec204fccd9a43e9dbdf47b3e98aec9fb9793c753947e651dbe8062e",
       "domain_letter": "A",
       "persisted_at": "2026-12-18T18:05:29.988Z"
+    },
+    "rule-14822": {
+      "learning_id": "rule-14822",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14822,
+      "title": "add device roots in an order independent of -C metadata",
+      "source_url": "https://github.com/NVIDIA/cuda-rust",
+      "source_version": "42786cc8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T18:19:32.902Z"
+    },
+    "candidate_directive-add-device-roots-in-an-order-independent-of-c-metadata": {
+      "item_id": "candidate_directive-add-device-roots-in-an-order-independent-of-c-metadata",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BTK3-add-device-roots-in-an-order-independent-of-c-metadata.md",
+      "title": "add device roots in an order independent of -C metadata",
+      "repository": "NVIDIA/cuda-rust",
+      "source_version": "42786cc8",
+      "content_hash": "7cee96f341ec2f1c6c6ff0b8201577e325bb81adb009e1f4ec2281240e3347d0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T18:19:33.605Z"
+    },
+    "rule-14823": {
+      "learning_id": "rule-14823",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14823,
+      "title": "build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app",
+      "source_url": "https://github.com/linkerd/linkerd2",
+      "source_version": "6d41dfc9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T18:19:42.582Z"
+    },
+    "candidate_directive-build-deps-dev-bump-babel-runtime-from-8-0-5-to-8-1-5-in-web-app": {
+      "item_id": "candidate_directive-build-deps-dev-bump-babel-runtime-from-8-0-5-to-8-1-5-in-web-app",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CAOR-build-deps-dev-bump-babel-runtime-from-8-0-5-to-8-1-5-in-web-app.md",
+      "title": "build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app",
+      "repository": "linkerd-linkerd2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "44a1d948e7113f831f0549b9d7ab7f422d8c12c8384222deb8165f8cd8bb8ae7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T18:19:55.803Z"
+    },
+    "rule-14824": {
+      "learning_id": "rule-14824",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14824,
+      "title": "Update the README: language selector, collapsed examples, pxtf imports",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "4363d67d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T18:19:45.058Z"
+    },
+    "candidate_directive-update-the-readme-language-selector-collapsed-examples-pxtf-imports": {
+      "item_id": "candidate_directive-update-the-readme-language-selector-collapsed-examples-pxtf-imports",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C2XS-update-the-readme-language-selector-collapsed-examples-pxtf-imports.md",
+      "title": "Update the README: language selector, collapsed examples, pxtf imports",
+      "repository": "pixeltable/pixeltable",
+      "source_version": "4363d67d",
+      "content_hash": "6d9599c4dedf1c07c568ef4e10cf9cc4cf4688180362a4237ee6d17dcbbf3818",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-18T18:19:45.761Z"
+    },
+    "candidate_directive-collector-add-device-roots-in-an-order-independent-of-c-metadata": {
+      "item_id": "candidate_directive-collector-add-device-roots-in-an-order-independent-of-c-metadata",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C6IW-collector-add-device-roots-in-an-order-independent-of-c-metadata.md",
+      "title": "collector): add device roots in an order independent of -C metadata",
+      "repository": "nvidia-cuda-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bec33677aba2576308f9bbea0b3fd98207ae47a8b5f5d7f52d3d1145f7f77a51",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T18:19:50.409Z"
     }
   },
   "ai-builder-brain": {

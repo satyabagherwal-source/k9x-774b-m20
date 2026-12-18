@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:05:22.039Z",
-  "total_cycles_completed": 18884,
-  "total_learnings_persisted": 18884,
-  "total_rules_promoted": 16037,
+  "last_updated": "2026-12-18T18:19:45.418Z",
+  "total_cycles_completed": 18888,
+  "total_learnings_persisted": 18888,
+  "total_rules_promoted": 16040,
   "history": [
-    {
-      "timestamp": "2026-12-17T22:30:36.944Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T22:30:41.297Z",
-      "repository": "genkit-ai/genkit",
-      "learningId": "learn-github-genkit-ai-genkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T22:44:34.377Z",
-      "repository": "MemTensor/MemT-1.0-Pro",
-      "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T22:44:48.999Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T22:57:29.269Z",
       "repository": "lapce/lapce",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-18T18:05:22.039Z",
       "repository": "RustCrypto/hashes",
       "learningId": "learn-github-rustcrypto-hashes",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:19:30.233Z",
+      "repository": "SteelmanLabs/Dexter-1-0.8B",
+      "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:19:33.250Z",
+      "repository": "NVIDIA/cuda-rust",
+      "learningId": "learn-github-nvidia-cuda-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:19:42.928Z",
+      "repository": "linkerd/linkerd2",
+      "learningId": "learn-github-linkerd-linkerd2",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:19:45.418Z",
+      "repository": "pixeltable/pixeltable",
+      "learningId": "learn-github-pixeltable-pixeltable",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

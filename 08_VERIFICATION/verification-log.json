@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-ZCFM",
-    "timestamp": "2026-12-16T21:22:28.402Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "af749fc692063da627df94cc7263c94dc9e3bc11a2d0d1c9638687da291753a6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-EUB7",
-    "timestamp": "2026-12-16T21:34:31.411Z",
-    "repository": "sensenova/SenseNova-Loop-9B-Preview",
-    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
-    "contentHash": "ab41a718a4d94262cf5295495b07f5d5f1b8cd7cb59cb574117e89c1827a7ed7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-F5QD",
-    "timestamp": "2026-12-16T21:34:46.213Z",
-    "repository": "Mintplex-Labs/anything-llm",
-    "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "8bb2410de46826e14f174ff5a4a9076a56643abd3ef746c74155817400fd4e83",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-Z7VG",
-    "timestamp": "2026-12-16T21:50:22.108Z",
-    "repository": "pyannote/speaker-diarization-3.1",
-    "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
-    "contentHash": "ae44fc7a9e8c15ae52ce5f014dc37a5314293952b876798c922cde28b013f981",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-ZFUV",
     "timestamp": "2026-12-16T21:50:32.455Z",
     "repository": "kgateway-dev/kgateway",
@@ -7490,6 +7430,66 @@
     "repository": "RustCrypto/hashes",
     "learningId": "learn-github-rustcrypto-hashes",
     "contentHash": "75a054ff94818ecf79e1c51570310c2992018988707aaf8f7b5e97208624659e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-BQY6",
+    "timestamp": "2026-12-18T18:19:30.222Z",
+    "repository": "SteelmanLabs/Dexter-1-0.8B",
+    "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
+    "contentHash": "5dfaa2b65ce9674cc956cbcc4df2d7c420dfb8d7cf9d5c0b1e430c6aa3c77ba2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-BT9Y",
+    "timestamp": "2026-12-18T18:19:33.238Z",
+    "repository": "NVIDIA/cuda-rust",
+    "learningId": "learn-github-nvidia-cuda-rust",
+    "contentHash": "47c7526a6c475448b68ef9d84d07dfb0d3790e9732cbf8c0d88cc92e1c7a569e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-C0QP",
+    "timestamp": "2026-12-18T18:19:42.913Z",
+    "repository": "linkerd/linkerd2",
+    "learningId": "learn-github-linkerd-linkerd2",
+    "contentHash": "9ad361ca02a87cd1254233d3233b041228ad7764ed9b490e19416a1d5ce03d4c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-C2O0",
+    "timestamp": "2026-12-18T18:19:45.408Z",
+    "repository": "pixeltable/pixeltable",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "0c8d15cd85dfab257c128e975854c26c7bf1d324546bbde2db4c1df282f31935",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

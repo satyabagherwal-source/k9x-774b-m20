@@ -20086,3 +20086,7 @@
 | `CYCLE-20261218-TACJ` | `2026-12-18T18:05:08.899Z` | `thinkingmachines/Inkling-2-Mini-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md` | Yes (`dc18afa3...`) |
 | `CYCLE-20261218-TIQX` | `2026-12-18T18:05:19.785Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14820` | Yes (`ffaca4be...`) |
 | `CYCLE-20261218-TKH7` | `2026-12-18T18:05:22.027Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14821` | Yes (`75a054ff...`) |
+| `CYCLE-20261218-BQY6` | `2026-12-18T18:19:30.222Z` | `SteelmanLabs/Dexter-1-0.8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md` | Yes (`5dfaa2b6...`) |
+| `CYCLE-20261218-BT9Y` | `2026-12-18T18:19:33.238Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14822` | Yes (`47c7526a...`) |
+| `CYCLE-20261218-C0QP` | `2026-12-18T18:19:42.913Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14823` | Yes (`9ad361ca...`) |
+| `CYCLE-20261218-C2O0` | `2026-12-18T18:19:45.408Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14824` | Yes (`0c8d15cd...`) |

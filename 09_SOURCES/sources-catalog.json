@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "98f067e7",
+    "sourceVersion": "4363d67d",
     "license": "Apache-2.0",
-    "contentHash": "f3d178e196e66c1e6f5a213141252aa2176dd7fa6fb7f275e78b9f46f167eaf5",
-    "lastHarvestedAt": "2026-12-17T10:48:16.306Z",
+    "contentHash": "0c8d15cd85dfab257c128e975854c26c7bf1d324546bbde2db4c1df282f31935",
+    "lastHarvestedAt": "2026-12-18T18:19:45.412Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "6450374d",
+    "sourceVersion": "42786cc8",
     "license": "Apache-2.0",
-    "contentHash": "8260402a186d1cac88a9cb9bda93a3719112e3713daa513727a6aecb47b0a223",
-    "lastHarvestedAt": "2026-12-12T03:46:48.642Z",
+    "contentHash": "47c7526a6c475448b68ef9d84d07dfb0d3790e9732cbf8c0d88cc92e1c7a569e",
+    "lastHarvestedAt": "2026-12-18T18:19:33.243Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {
@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "106cccd0",
+    "sourceVersion": "6d41dfc9",
     "license": "Apache-2.0",
-    "contentHash": "921ce09d0c6cfb9ebc2ef8e6b715733257eb2e755dbc1af5a7735e47365b0538",
-    "lastHarvestedAt": "2026-12-12T08:27:42.917Z",
+    "contentHash": "9ad361ca02a87cd1254233d3233b041228ad7764ed9b490e19416a1d5ce03d4c",
+    "lastHarvestedAt": "2026-12-18T18:19:42.918Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {
@@ -14785,8 +14785,8 @@
     "sourceUrl": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
     "sourceVersion": "hf-steelmanlabs-dexter-1-0.8b",
     "license": "Open-Source",
-    "contentHash": "5c3504a96f7e08d0155f6aa72cb19e594982e27dedae44e5f1825533ae659ce0",
-    "lastHarvestedAt": "2026-12-12T21:18:05.747Z",
+    "contentHash": "5dfaa2b65ce9674cc956cbcc4df2d7c420dfb8d7cf9d5c0b1e430c6aa3c77ba2",
+    "lastHarvestedAt": "2026-12-18T18:19:30.227Z",
     "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b"
   },
   "hf-facebook-grog3d": {

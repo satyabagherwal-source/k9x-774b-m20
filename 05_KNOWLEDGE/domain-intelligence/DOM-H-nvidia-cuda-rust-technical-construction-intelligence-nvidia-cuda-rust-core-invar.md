@@ -4,23 +4,23 @@
 {
   "source_repository": "NVIDIA/cuda-rust",
   "source_url": "https://github.com/NVIDIA/cuda-rust",
-  "source_version": "6450374d",
+  "source_version": "42786cc8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T03:46:48.989Z",
+  "timestamp": "2026-12-18T18:19:33.604Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nvidia-cuda-rust",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust) (Revision: `6450374d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T03:46:48.989Z`  
+> **Provenance**: Harvested from [NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust) (Revision: `42786cc8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T18:19:33.604Z`  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 92%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T03:46:46.996Z  
+> **Harvest Timestamp**: 2026-12-18T18:19:31.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4188 stars
+- **Stars / Engagement**: 4212 stars
 
 ---
 
@@ -2269,11 +2269,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1966** (2026-12-10): **fix(cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs**
-  *Symptoms*: ## What This PR Does  Fixes a GPU hang on multi-wave `K = 64` launches (`12288 x 12288 x 64`) and a `compute-sanitizer --tool synccheck` cluster `CLC` race in `safe_gemm_sol_final` and `gemm_sol_final`, restores short-`K` epilogue overlap in `safe_gemm_sol_final`, and updates the READMEs, SVGs, and book pages for all three size-specialized kernels:  ```text 1. 16-Slot `TILE_INFO` / `TILE_READY` & `CLC_RESPONSE` / `CLC_BAR` Rings (`K = 64`, waves > 7):    BEFORE: `TILE_INFO` had 8 slots (`> 7` SMEM stages), missing `2` TMEM accumulator stages +            `1` pre-wait write (`10` tiles max producer lead at `k_iters = 1`). On `12288^2 x 64`            (32 waves), Warp 4 lapped slot 1 and toggled `TILE_READY[1]` back to phase 0 (`hang`),            while 1-slot `CLC_RESPONSE` let CTA 0 overwrite CTA 1's unread steal response under skew.    AFTER:  16-slot (`& 15`, parity `>> 4`) `TILE_INFO` / `TILE_READY` and `CLC_RESPONSE` / `CLC_BAR`            rings in both 2-CTA kernels prevent wraparound across arbitrary wave counts with zero            cross-SM barrier stalls and lower peak Lean RSS (`9.68 GB` vs `10.26 GB`).  2. Persistent 2-Stage `SMEM_EPI` Toggle in `safe_gemm_sol_final` Short-K (`M128xN256`):    BEFORE: `chunk % 2` indexing drained HBM via `wait_group_read(0)` on every 3-chunk `N192` tail tile.    AFTER:  Persistent `epi_stage` toggle keeps `wait_group_read(1)` pipelined across `N192` tiles,            recovering +19 to +26 TFLOP/s at `4096 x 4096 x {128, 192}` with fe
+- **Issue #1974** (2026-12-18): **fix(mir-transforms): order loops by region and scale prep rounds**
+  *Symptoms*: ## What This PR Does  Orders `LoopInfo` queries by region block position rather than pointer-hash order, scales range-loop normalization by loop count, and invalidates stale dominance caches after loop unrolling:  1. **Region-Ordered `LoopInfo` with `O(loop)` Ranked Exit Queries (`mir-transforms`)** 2. **Loop-Scaled `for`-Range Normalization & Post-Unroll `DomInfo` Invalidation (`mir-transforms`)**  ---  ### 1. Why Loop Order Flipped and 9+ `for` Loops Failed to Auto-Unroll  `LoopInfo::compute` previously iterated `FxHashMap` / `FxHashSet` containers keyed by `Ptr<BasicBlock>`, making loop IDs depend on arena indices from earlier functions in the module. Separately, `normalize_candidate_range_loops` ran at most `8` rounds per function (simplifying one `match iter.next()` range loop per round), so a kernel with 9+ sibling `for i in 0..4` loops indexing one local `[u32; 4]` left loop #9 unnormalized and blocked array promotion for all 9 loops.  ```text BEFORE (10 sibling `for i in 0..4` loops on one local `[u32; 4]`, sm_120a):   LoopInfo       -> FxHashMap arena-index order (swaps sibling unroll order)   Range prep     -> fixed 8 rounds/fn -> loop 9 left as `match iter.next()`   Emitted PTX    -> 0/10 unrolled, 16 B stack frame, 33 branches  AFTER:   LoopInfo       -> top-to-bottom region order + cached block ranks for O(loop) exit queries   Range prep     -> 8 * initial_loop_count rounds, refreshing LoopInfo after simplify_cfg   Emitted PTX    -> 10/10 unrolled, 0 B stack fram
 
-- **Issue #1964** (2026-12-09): **fix(cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips**
-  *Symptoms*: ## What This PR Does  Fixes Windows `nvcc.exe` discovery for `tilelib_relu` and closes the `smoketest.sh` skip loophole when an installed compiler is present (NVBug 7216741).  ```text BEFORE (Windows with nvcc.exe installed):   tilelib_relu::find_nvcc() ──► probes `dir/nvcc` + `/usr/local/cuda/bin/nvcc`                             ──► misses `nvcc.exe` ──► prints `skipping: nvcc not found` (exit 0)   smoketest.sh::verdict_tilelib() ──► accepts any `skipping:` line ──► false PASS  AFTER (Windows + Linux):   cuda_toolkit_discovery::toolkit_executable_candidates("nvcc", target)     ──► PATH (absolute dirs only) ──► CUDA_TOOLKIT_PATH / CUDA_HOME / CUDA_PATH     ──► Windows CUDA_PATH_V* & Program Files vX.Y (`bin/nvcc.exe`, `bin/x64/nvcc.exe`)     ──► compiles `caller.cu` -> `caller.ltoir` -> `nvJitLink` -> GPU ABI check   smoketest.sh::verdict_tilelib()     ──► rejects `skipping: nvcc not found` as FAIL whenever `nvcc` / `nvcc.exe` is available ```  * **`cuda-toolkit-discovery`**: Adds target-aware `toolkit_executable_candidates(name, target)` with `.exe` handling, relative/empty `PATH` filtering, and Windows `bin` / `bin/x64` toolkit root discovery. * **`tilelib_relu`**: Uses `cuda-toolkit-discovery` for `nvcc`, writes `caller.obj` on Windows, and surfaces both `stdout` and `stderr` on `nvcc` failures so MSVC `cl.exe` diagnostics are preserved. * **`smoketest.sh` + `check-example-smoketest-contract.sh`**: Resolves `NVCC_BIN` (`nvcc` / `nvcc.exe`) alongside `PTXAS_BIN` and fails 
+- **Issue #1973** (2026-12-18): **[BUG]: `LoopInfo` order follows `FxHashMap` arena keys, and `auto_unroll` normalizes at most eight loops**
+  *Symptoms*: ### Description Two order dependencies in loop handling (`cuda-oxide/crates/mir-transforms`):  1. `LoopInfo::compute` (`src/analyses/loop_info.rs`) builds `loops()` by iterating an `FxHashMap<Ptr<BasicBlock>, _>` of latches by header, and `exiting_blocks()` iterates an `FxHashSet`. Loop IDs and the exiting-block order therefore follow the arena indices of the block pointers, which change when unrelated code earlier in the module changes (see #1969). 2. `normalize_candidate_range_loops` (`src/auto_unroll.rs`) runs at most 8 rounds, and a round ends after changing one loop. A function with more candidate loops than that leaves some unnormalized, and which ones depends on the order from (1).  ### Error / actual behavior - Nine sibling `0..4` range loops that index one local `[u32; 4]` stay rolled: some exit tests are never normalized, the remaining runtime index blocks promotion of the shared array, and all nine loops remain. - Relinking two loop headers (same blocks, same arena indices, different region order) leaves `loops()` in the same order.  In a real crate (205 kernels, sm_121a), shifted arena indices made one attention kernel unroll equal-size sibling loops in different rounds, which swapped two 192-block runs of its emitted code and changed its SASS; other kernels normalized different loop subsets.  ### Expected behavior Loop analysis follows region order, and every candidate loop gets normalized, so results depend neither on arena indices nor on a fixed round limit.  #
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2290,399 +2290,880 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6450374d` (2026-12-10)
-**Commit Message**: fix(cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs (#1966)
+### Incident Patch 1: `9276b04a` (2026-12-18)
+**Commit Message**: fix(collector): add device roots in an order independent of -C metadata (#1970)
 
 ## What This PR Does
 
-Fixes a GPU hang on multi-wave `K = 64` launches (`12288 x 12288 x 64`)
-and a `compute-sanitizer --tool synccheck` cluster `CLC` race in
-`safe_gemm_sol_final` and `gemm_sol_final`, restores short-`K` epilogue
-overlap in `safe_gemm_sol_final`, and updates the READMEs, SVGs, and
-book pages for all three size-specialized kernels:
+Collects and sorts device entry roots before naming or enqueuing them so
+`-C metadata` changes (such as building in a different target folder)
+cannot reorder the device module or change export names:
+
+1. **Deterministic Kernel & Device Root Staging (`rustc-codegen-cuda`)**
+2. **Metadata-Independent Structural Tie-Breaking
+(`rustc-codegen-cuda`)**
+
+---
+
+### 1. Why `-C metadata` Previously Changed Generated Code
+
+`collect_device_functions` previously added `#[kernel]`,
+`#[device(export)]`, and standalone `#[device]` roots to its worklist in
+`cgu.items()` order. Because `rustc` orders `cgu.items()` by
+`DefPathHash` (which hashes `-C metadata`), changing the target
+directory reshuffled the module's function order and shifted Pliron
+arena IDs seen by later passes.
 
 ```text
-1. 16-Slot `TILE_INFO` / `TILE_READY` & `CLC_RESPONSE` / `CLC_BAR` Rings (`K = 64`, waves > 7):
-   BEFORE: `TILE_INFO` had 8 slots (`> 7` SMEM stages), missing `2` TMEM accumulator stages +
-           `1` pre-wait write (`10` tiles max producer lead at `k_iters = 1`). On `12288^2 x 64`
-           (32 waves), Warp 4 lapped slot 1 and toggled `TILE_READY[1]` back to phase 0 (`hang`),
-           while 1-slot `CLC_RESPONSE` let CTA 0 overwrite CTA 1's unread steal response under skew.
-   AFTER:  16-slot (`& 15`, parity `>> 4`) `TILE_INFO` / `TILE_READY` and `CLC_RESPONSE` / `CLC_BAR`
-           rings in both 2-CTA kernels prevent wraparound across arbitrary wave counts with zero
-           cross-SM barrier stalls and lower peak Lean R
+BEFORE (-Cmetadata=a vs -Cmetadata=b):
+  cgu.items() [DefPathHash order] -> compute_export_name -> add_root
+  metadata=a: [gamma, alpha, beta, delta]
+  metadata=b: [gamma, beta, delta, alpha]
 
-**File**: `cuda-oxide/cuda-oxide-book/gpu-safety/bounds-checks.md` (modified, +1/-1)
-```diff
-@@ -115,7 +115,7 @@ Read views cover contiguous rows, columns, and fixed 2D tiles, while GPU kernels
- Adding `#[verify(no_oob_idx(...))]` (preview) proves those index expressions in Lean 4 at compile time and **deletes every proven `mir.assert` check before PTX lowering** with zero `unsafe`:
- 
- - On 2D tiled SGEMM (`safe_gemm_views`), Lean 4 erases all 6 global and shared-memory bounds checks (`~9,390 GFLOPS` on RTX 5090).
--- On 2-CTA Blackwell GEMM (`safe_gemm_sol_final`), Lean 4 erases all 27 shared-memory and barrier-array checks (`2,118 TFLOPS` on B200, `100%+` of `--unchecked-indexing`).
-+- On 2-CTA Blackwell GEMM (`safe_gemm_sol_final`), Lean 4 erases all 36 per-kernel (`95` total across 3 specialized entries) shared-memory and barrier-array checks (`2,120 TFLOPS` on B200, `100%+` of `--unchecked-indexing`).
- 
- See [Provably Safe Kernels (preview)](verified-kernels.md) for walkthroughs.
- 
-```
+AFTER:
+  cgu.items() -> stage roots -> sort deterministically -> compute_export_name -> add_root
+  metadata=a: [alpha, beta, 
 
-**File**: `cuda-oxide/cuda-oxide-book/gpu-safety/images/verified-blackwell-sol.svg` (modified, +5/-5)
+**File**: `cuda-oxide/crates/rustc-codegen-cuda/src/collector.rs` (modified, +469/-39)
 ```diff
-@@ -66,7 +66,7 @@
-     <text x="28" y="67" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">SMEM_BUF (7 stages, 224 KiB)</text>
-     <text x="28" y="88" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--muted)">TMA_BAR[0..7] &lt;-&gt; MMA_BAR[0..7]</text>
-     <rect x="16" y="116" width="280" height="62" rx="6" style="fill: var(--box); stroke: var(--box-stroke)"/>
--    <text x="28" y="139" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">CLC_RESPONSE + TILE_INFO[16]</text>
-+    <text x="28" y="139" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">CLC_RESPONSE[16] + TILE_INFO[16]</text>
-     <text x="28" y="160" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--green)">Proved: no_oob_idx + no_data_race</text>
-   </g>
+@@ -135,8 +135,8 @@ use rustc_middle::mir::{
+ };
+ use rustc_middle::mono::{CodegenUnit, MonoItem};
+ use rustc_middle::ty::{
+-    GenericArgsRef, Instance, InstanceKind, ShimKind, Ty, TyCtxt, TyKind, TypeVisitableExt,
+-    TypingEnv,
++    GenericArgKind, GenericArgsRef, Instance, InstanceKind, ShimKind, Ty, TyCtxt, TyKind,
++    TypeVisitableExt, TypingEnv,
+ };
+ use rustc_span::Span;
+ use std::collections::{HashMap, HashSet, VecDeque};
+@@ -1235,6 +1235,7 @@ pub fn collect_device_functions<'tcx>(
+         })
+     });
  
-@@ -89,13 +89,13 @@
-   <!-- Warps 0..3 Epilogue -->
-   <g transform="translate(732, 88)">
-     <rect width="312" height="196" rx="10" style="fill: var(--green-soft); stroke: var(--green)" stroke-width="1.8"/>
--    <text x="156" y="28" text-anchor="middle" font-size="13.5" font-weight="700" style="fill: var(--green-text)">Warps 0..3: Register Epilogue</text>
-+    <text x="156" y="28" text-anchor="middle" font-size="13.5" font-weight="700" style="fill: var(--green-text)">Warps 0..3: TMA S2G Epilogue</text>
-     <rect x="16" y="44" width="280" height="62" rx="6" style="fill: var(--box); stroke: var(--green-border)"/>
--    <text x="28" y="67" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">tcgen05.ld (32-lane slice / warp)</text>
-+    <text x="28" y="67" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--fg)">tcgen05.ld -&gt; SMEM_EPI -&gt; TMA S2G</text>
-     <text x="28" y="88" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--muted)">map_shared_rank(0) DSMEM arrive</text>
-     <rect x="16" y="116" width="280" height="62" rx="6" style="fill: var(--box); stroke: var(--green-border)"/>
--    <text x="28" y="139" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--green-text)">2.118 PFLOP/s on NVIDIA B200</text>
--    <text x="28" y="160" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--green)">27 checks elided | 0 B spills</text>
-+    <text x="28" y="139" font-family="'Roboto Mono', monospace" font-size="11" style="fill: var(--green-text)">2.120 PFLOP/s on NVIDIA B200</text>
-+    <text x="28" y="160" font-family="'Roboto Mono', monospace" font-size="10.5" style="fill: var(--green)">36 checks elided | 0 B spills | 0 unsafe</text>
-   </g>
++    let mut kernel_roots = Vec::new();
+     // Find all kernel entry points. `#[tile_export]` metadata functions are
+     // host-only (their descriptions were read above) and never device code;
+     // the prefix cannot match a kernel, but say so here rather than rely on it.
+@@ -1290,11 +1291,39 @@ pub fn collect_device_functions<'tcx>(
+                     eprintln!("[collector] Found kernel: {} -> {}", name, export_name);
+                 }
  
-   <text x="540" y="318" text-anchor="middle" font-size="12.5" style="fill: var(--sub)">Matches 100%+ of the unsafe --unchecked-indexing baseline across 4096^3, 8192^3, and 16384^3.</text>
-```
-
-**File**: `cuda-oxide/cuda-oxide-book/gpu-safety/verified-kernels.md` (modified, +14/-11)
-```diff
-@@ -699,28 +699,31 @@ $ cargo oxide run safe_cluster_clc
+-                collector.add_root(*instance, true, export_name);
++                let fqdn = collector.fqdn(*instance);
++                let structural_key = structural_instance_key(tcx, *instance);
++                kernel_roots.push(PendingKernelRoot {
++                    base_name,
++                    fqdn,
++                    structural_key,
++                    export_name,
++                    symbol: tcx.symbol_name(*instance).name,
++                    instance: *instance,
++                });
+             }
+         }
+     }
  
- ### Example 9: Speed-of-Light Blackwell GEMM
- 
--The final example puts every piece together in a full production FP16/BF16 matrix multiply for NVIDIA B200 (6 warps per block across a 2-block cluster):
--- **Warp 4 (Producer + Work-Stealing)**: Streams A and B tiles into a 7-stage, 224 KiB shared-memory ring using 2-CTA multicast TMA, overlaps hardware work-stealing for the next tile, and posts tile coordinates to a 4-slot mailbox.
-+`safe_gemm_sol_final` puts every piece together in a size-specialized production FP16/BF16 matrix multiply suite for NVIDIA B200 (`gemm_sol_short_k_m128n256` for `K <= 512`, `gemm_sol_clc_multicast_4_stage_pipeline` for `4096^3`, and `gemm_sol_clc_multicast_4_stage_pipeline_large` for `8192^3` / `16384^3`, 6 warps per block):
-+- **Warp 4 (Producer + Work-Stealing)**: Waits on Programmatic Dependent Launch, streams A and B tiles into a 6- or 7-stage (`192–224 KiB`) shared-memory ring using 2-CTA multicast TMA, overlaps hardware work-stealing for the next tile, and posts tile coordinates to a 16-slot `TILE_INFO` mailbox.
- - **Warp 5 (2-CTA Tensor Cores)**: Issues cooperative 2-CTA Tensor Core instructions into two alternating 256-column halves of a 512-column Tensor Memory buffer.
--- **Warps 0..3 (Epilogue)**: Unload Tensor Memory into registers, release the Tensor Memory stage early so the next tile can start, shuffle BF16 pairs across lanes, and write 128-bit stores to global memory.
-+- **Warps 0..3 (TMA `S2G` Epilogue)**: Unload Tensor Memory into registers, release the Tensor Memory stage early so the next tile can start, stage packed BF16 tiles into `SMEM_EPI`, and issue asynchronous 2D TMA `S2G` stores (`cp.async.bulk.tensor.2d.global.shared::cta`).
- 
- ```{figure} images/verified-blackwell-sol.svg
- :alt: Verified 2-CTA Blackwell GEMM pipeline in safe_gemm_sol_final
- :align: center
- :width: 100%
- 
--Lean 4 verifies all seven shared-memory and barrier arrays, partner CTA ranks, work-stealing responses, and 512-column Tensor Memory stages at compile time, erasing all 27 bounds checks with zero register spills.
-+Lean 4 verifies all shared-memory and barrier arrays, partner CTA ranks, 16-slot work-stealing responses, TMA S2G FIFO staging, Programmatic Dependent Launch ordering, and 512-column Tensor Memory stages at compile time, erasing 95 bounds checks across the three kernels (`23 + 36 + 36`) with zero register spills.
- ```
- 
--All 224 KiB of shared memory, all 11 hardware barriers, cross-block DSMEM signaling, hardware work-stealing, and all 512 columns of Tensor Memory run without `unsafe` (leaving only one 4-line `unsafe` block at the very end for the 128-bit vectorized global output store on dynamically stolen tile coordinates).
-+All shared memory, hardware barriers, cross-block DSMEM signaling, hardware work-stealing, 2D TMA `G2S` / `S2G` transfers, Programmatic Dependent Launch synchronization, and all 512 columns of Tensor Memory compile with **zero `unsafe` blocks inside kernel source**.
- 
--Measured back-to-back on an NVIDIA B200 GPU, the Lean-verified kernel runs just as fast as the hand-tuned unsafe baseline:
-+Measured back-to-back on an NVIDIA B200 GPU, the Lean-verified suite matches the hand-tuned `--unchecked-indexing` baseline:
- 
--| Problem Size | Unsafe Baseline            | Lean-Verified Safe         | Safe vs. Unsafe |
--|:-------------|:---------------------------|:---------------------------|:----------------|
--| 4096^3       | 1,855.5 TFLOPS (74.1 us)   | 1,858.4 TFLOPS (74.0 us)   | 100.15%         |
--| 8192^3       | 2,081.4 TFLOPS (528.3 us)  | 2,082.3 TFLOPS (528.0 us)  | 100.04%         |
--| 16384^3      | 2,118.1 TFLOPS (4.15 ms)   | 2,118.4 TFLOPS (4.15 ms)   | 100.01%         |
-+| Problem Size        | Unsafe Baseline            | Lean-Verified Safe         | Safe vs. Unsafe |
-+|:--------------------|:---------------------------|:---------------------------|:----------------|
-+| 4096 x 4096 x 64    | 284.9 TFLOPS (7.54 us)     | 266.6 TFLOPS (8.05 us)     | 93.6%           |
-+| 4096 x 4096 x 128   | 508.8 TFLOPS (8.44 us)     | 498.8 TFLOPS (8.61 us)     | 98.0%           |
-+| 4096 x 4096 x 192   | 679.8 TFLOPS (9.48 us)     | 679.4 TFLOPS (9.48 us)     | 99.94%          |
-+| 4096^3              | 1,855.8 TFLOPS (74.1 us)   | 1,849.0 TFLOPS (74.3 us)   | 99.63%          |
-+| 8192^3              | 2,070.0 TFLOPS (531.2 us)  | 2,074.2 TFLOPS (530.1 us)  | 100.20%         |
-+| 16384^3             | 2,119.3 TFLOPS (4.15 ms)   | 2,120.0 TFLOPS (4.15 ms)   | 100.03%         |
- 
- Build and benchmark on B200 with:
- 
-```
-
-**File**: `cuda-oxide/examples/gemm_sol_final/README.md` (modified, +33/-44)
-```diff
-@@ -1,37 +1,39 @@
- # Blackwell Speed-of-Light FP16 GEMM (`gemm_sol_final`)
- 
--Native `cuda-oxide` SIMT + 5th-Gen Tensor Core (`tcgen05`) implementation of dense **FP16/BF16 Matrix Multiplication (`C = A × B^T`)** on **NVIDIA B200 (`sm_100a`)**, sustaining up to **`2.121 PFLOP/s`** and outperforming **`cuBLASLt` top-8** across `4096³`, `8192³`, and `16384³`.
-+Native `cuda-oxide` SIMT + 5th-Gen Tensor Core (`tcgen05`) implementation of dense **FP16/BF16 Matrix Multiplication (`C = A × B^T`)** on **NVIDIA B200 (`sm_100a`)**, sustaining up to **`2.120 PFLOP/s`** (`102.7%` of live `cuBLASLt` top-8) across short-`K` (`K = 64..192`) and compute-bound (`4096³`, `8192³`, `16384³`) shapes.
- 
- ---
- 
--## 1. Architecture: 2-CTA Cluster, 7-Stage TMA Ring & 2-Stage `TMEM` Ping-Pong
-+## 1. Architecture: Warp-Specialized TMA, `TMEM` Ping-Pong, CLC & TMA `S2G`
- 
- ![Inside One 2-CTA Cluster: 7-Stage TMA + 2-Stage TMEM + CLC Pipeline](svg/01-two-cta-7stage-pipeline.svg)
- 
--Each cooperative **2-CTA cluster (`cta_group::2`)** overlaps data movement, Tensor Core MMA, dynamic work-stealing, and epilogue stores across 6 warps (`192` threads per CTA):
-+Each CTA runs `192` threads (`6` warps) specialized into three asynchronous roles, with Programmatic Dependent Launch (`#[programmatic_dependent_launch]`) overlapping back-to-back grid launches:
- 
--1. **7-Stage Multicast TMA Ring (`Warp 4`, `224 KiB` SMEM)**:
--   Streams `128 × 64` FP16 `A` and `B` tiles into 7 contiguous shared-memory stages using 2-CTA multicast (`cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes.multicast::cluster`) and L2-aware N-band swizzling.
--2. **Overlapped CLC Work-Stealing (`clc.try_cancel.multicast2`)**:
--   Queries Hardware Cluster Launch Control (CLC) for the next output tile while the current tile's K-loop is still running on Tensor Cores.
-+1. **Multicast / Persistent TMA Ring (`Warp 4`, `192–224 KiB` SMEM)**:
-+   Streams `SWIZZLE_128B` FP16 `A` and `B` tiles into shared-memory ring stages (`cp.async.bulk.tensor.2d`) with serpentine L2 N-band swizzling.
-+2. **Overlapped CLC Work-Stealing & 16-Slot Rings (`Warp 4`)**:
-+   In the 2-CTA cluster variants, issues `clc_try_cancel_multicast` 4 K-steps before the current tile ends into a 16-slot `CLC_RESPONSE` / `CLC_BAR` ring and publishes stolen coordinates into a 16-slot `TILE_INFO` / `TILE_READY` mailbox (`> 7` SMEM + `2` `TMEM` + `1` pre-wait stages so `K = 64` never wraps).
- 3. **2-Stage `TMEM` Ping-Pong & Wave-Tail Balancing (`Warp 5`)**:
--   Issues `tcgen05.mma.cta_group::2.kind::f16` into alternating 256-column Tensor Memory halves (`TMEM_0` and `TMEM_1`), switching to `M256×N192` / `M256×N224` descriptors on edge waves to balance SM occupancy.
--4. **Register-Direct 128-Bit Vector Epilogue (`Warps 0..3`)**:
--   Unloads FP32 accumulators via `tcgen05.ld.16x256b.x8`, frees the `TMEM` half immediately for the next tile, packs to `BF16x2`, and writes 128-bit vectorized stores (`U32x4` / `STG.E.128`) directly to HBM.
-+   Issues `tcgen05.mma` into alternating 256-column Tensor Memory halves (`TMEM_0` at `0..256` and `TMEM_1` at `256..512`), switching to `N192` / `N224` descriptors on edge waves when enough row strips exist to fill all `148` B200 SMs.
-+4. **Shared-Memory Staging & 2D TMA `S2G` Epilogue (`Warps 0..3`)**:
-+   Unloads FP32 accumulators from `TMEM`, signals `ACCUM_EMPTY` immediately after the final `tcgen05.ld` so `Warp 5` can start the next tile, packs `bf16x2` packets into `SMEM_EPI`, and writes `C` via asynchronous 2D TMA stores (`cp.async.bulk.tensor.2d.global.shared::cta`).
- 
- ---
- 
--## 2. Size-Specialized `KernelFamily` (`M256×N256` & `M512×N256`)
-+## 2. Three-Entry Size-Specialized `KernelFamily` (`gemm_sol_final/output_tile@1`)
- 
--![Size-Specialized KernelFamily: M256xN256 vs. M512xN256 Macro Tiles](svg/02-size-specialized-family.svg)
-+![Size-Specialized KernelFamily: M128xN256, M256xN256, and M512xN256](svg/02-size-specialized-family.svg)
- 
--`gemm_sol_final` registers two compiled entries under `KernelFamily` (`gemm_sol_final/output_tile@1`) and selects the optimal macro-tile shape per problem size:
-+`gemm_sol_final` registers **three** compiled kernels under `KernelFamily` (`gemm_sol_final/output_tile@1`) and automatically dispatches based on `(M, N, K)`:
- 
--| Problem Shape (`M = N = K`) | Selected Entry | Macro Tile (per 2-CTA Cluster) | L2 N-Band Group (`G`) |
--|:----------------------------|:---------------|:-------------------------------|:----------------------|
--| `4,096³`                    | `m256xn256`    | `256 × 256`                    | `G = 2` (`512` cols)  |
--| `8,192³`                    | `m256xn256`    | `256 × 256`                    | `G = 8` (`2048` cols) |
--| `16,384³`                   | `m512xn256`    | `512 × 256` (shared `B` work)  | `G = 8` (`2048` cols) |
-+| Variant ID | Kernel Entry | Selection Rule | Cluster & Pipeline | Epilogue (`SMEM_EPI`) |
-+|:-----------|:-------------|:---------------|:-------------------|:--------------------
-```
-
-**File**: `cuda-oxide/examples/gemm_sol_final/src/kernels.rs` (modified, +136/-96)
-```diff
-@@ -1,8 +1,8 @@
- // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
- // SPDX-License-Identifier: Apache-2.0
- 
--/// 16-byte aligned 4-word (`128`-bit) register packet used by the epilogue to emit
--/// a single vectorized `st.global.v4.b32` (`STG.E.128`) store of 8 packed `bf16` values.
-+/// 16-byte aligned 4-word (`128`-bit) register packet used by the epilogue to stage
-+/// 8 packed `bf16` values (`STS.128`) into `SMEM_EPI` for 2D TMA `S2G` global stores.
- #[derive(Clone, Copy)]
- #[repr(C, align(16))]
- struct U32x4(
-@@ -57,9 +57,17 @@ const LBO_BYTES: u32 = 16;
- const SWIZZLE_128B: u8 = 2;
- 
- /// Warp index (`4`) dedicated to the asynchronous 2-CTA TMA producer and CLC work-stealing loop.
--/// Runs ahead of `MMA_WARP` across the 7-stage `SMEM_BUF` ring and 4-slot `TILE_INFO` mailbox.
-+/// Runs ahead of `MMA_WARP` across the 7-stage `SMEM_BUF` ring and 16-slot `TILE_INFO` mailbox.
- const TMA_WARP: u32 = 4;
- 
-+/// Number of slots (`16`) in the power-of-two `TILE_INFO` / `TILE_READY` descriptor ring.
-+/// Exceeds the `7` SMEM + `2` TMEM + `1` pre-wait (`10`-tile) maximum producer lead at `K = 64`.
-+const TILE_MAILBOX_SLOTS: usize = 16;
++    // CGU iteration order can change with -C metadata. Seed the worklist in
++    // name order so those changes don't reorder the device module. Sort by
++    // base name, then by the path with its generic arguments: a generic
++    // kernel's export name ends in a type hash, which itself changes with
++    // -C metadata. When display paths tie (for example, local closures in a
++    // generic helper only print their span), break ties with a structural
++    // key that walks parent substitutions without crate metadata hashes.
++    kernel_roots.sort_unstable_by(|a, b| {
++        (&a.base_name, &a.fqdn, &a.structural_key, a.symbol).cmp(&(
++            &b.base_name,
++            &b.fqdn,
++            &b.structural_key,
++            b.symbol,
++        ))
++    });
++    for root in kernel_roots {
++        collector.add_root(root.instance, true, root.export_name);
++    }
 +
-+/// Total `u32` capacity (`16 × 4 = 64` words = `256` bytes) of the 16-slot `TILE_INFO` mailbox.
-+/// Stores `(tile_m, packed_col, has_work, pad)` per slot with power-of-two `t_slot * 4` indexing.
-+const TILE_INFO_WORDS: usize = TILE_MAILBOX_SLOTS * 4;
-+
- /// Warp index (`5`) dedicated to issuing `tcgen05.mma.cta_group::2` instructions on the leader CTA (`my_rank == 0`).
- /// Consumes `SMEM_BUF` stages produced by `TMA_WARP` and commits accumulator stages to `Warps 0..3`.
- const MMA_WARP: u32 = 5;
-@@ -133,34 +141,33 @@ const EPI_STAGE_PKTS: usize = 4 * EPI_WARP_PKTS;
- /// Combined with `192 KiB` `SMEM_BUF` (`224 KiB` total), fits cleanly inside `228 KiB` per B200 SM.
- const EPI_TOTAL_PKTS: usize = 2 * EPI_STAGE_PKTS;
+     let has_kernels = !collector.worklist.is_empty();
  
--/// Device kernel module containing the `M256×N256` (`4096³`/`8192³`) and `M512×N256` (`16384³`)
--/// Blackwell speed-of-light (`sm_100a`) GEMM entries.
-+/// Device kernel module containing the `M128×N256` (`K <= 512`), `M256×N256` (`4096³`), and
-+/// `M512×N256` (`8192³` / `16384³`) Blackwell speed-of-light (`sm_100a`) GEMM entries.
- ///
- /// ```text
- /// 2-CTA CLUSTER (`cta_group::2`) 6-WARP PIPELINE ON B200 (`sm_100a`)
- /// ────────────────────────────────────────────────────────────────────────────────────────────
--/// Warp 4 (TMA + CLC):  [ 7-Stage Multicast TMA Ring (224 KiB SMEM) + Overlapped CLC Steal   ]
-+/// Warp 4 (TMA + CLC):  [ 6/7-Stage Multicast TMA Ring + 16-Slot TILE_INFO + Overlapped CLC   ]
- /// Warp 5 (Leader MMA): [ Tile 0 -> TMEM_0 ] [ Tile 1 -> TMEM_1 ] [ Tile 2 -> TMEM_0 ] ...
--/// Warps 0..3 (Epilog):                      [ ld(TMEM_0) -> Free TMEM_0 -> Butterfly -> U32x4]
-+/// Warps 0..3 (Epilog):                      [ ld(TMEM_0) -> Free TMEM_0 -> SMEM_EPI -> TMA S2G]
- /// ```
- #[cuda_module]
- mod kernels {
-     use super::*;
+     // `#[tile_export]` implementations are roots whether or not the crate has
+@@ -1319,6 +1348,10 @@ pub fn collect_device_functions<'tcx>(
+                 {
+                     continue;
+                 }
++                found = true;
++                if collector.is_seen(*instance) {
++                    continue;
++                }
+                 let name = collector.fqdn(*instance);
+                 let export_name = collector.compute_export_name(&name, *instance);
+                 if verbose {
+@@ -1328,7 +1361,6 @@ pub fn collect_device_functions<'tcx>(
+                     );
+                 }
+                 collector.add_root(*instance, false, export_name);
+-                found = true;
+             }
+         }
+         if !found {
+@@ -1351,44 +1383,61 @@ pub fn collect_device_functions<'tcx>(
+     // `.visible .func` definitions alongside kernels. Tile export implementations
+     // were rooted above and are skipped here so their export names are not
+     // computed twice.
+-    {
+-        for cgu in cgus {
+-            for (item, _data) in cgu.items() {
+-                if let MonoItem::Fn(instance) = item
+-                    // Host-only metadata, never device code (see the kernel scan).
+-                    && !is_tile_export_meta_symbol(&tcx.def_path_str(instance.def_id()))
+-                    && is_device_function(tcx, instance.def_id())
+-                    && is_fully_monomorphized(tcx, *instance)
+-                    && !collector.is_seen(*instance)
+-                {
+-                    let raw_name = tcx.def_path_str(instance.def_id());
++    let mut device_roots = Vec::new();
++    for cgu in cgus {
++        for (item, _data) in cgu.items() {
++            if let MonoItem::Fn(instance) = item
++                // Host-only metadata, never device code (see the kernel scan).
++                && !is_tile_export_meta_symbol(&tcx.def_path_str(instance.def_id()))
++                && is_device_function(tcx, instance.def_id())
++                && is_fully_monomorphized(tcx, *instance)
++                && !collector.is_seen(*instance)
++            {
++                let raw_name = tcx.def_path_str(instance.def_id());
  
-     /// Cooperative 2-CTA (`cta_group::2`) Blackwell GEMM kernel specialized for the `M256×N256`
--    /// resource envelope (`4096³` and `8192³`).
-+    /// resource envelope (`4096³`).
-     ///
-     /// # Pipeline Architecture
-     /// - **Warp 4 (TMA Producer & CLC Scheduler)**: Streams `128 × 64` `A` and `B` tiles across a
--    ///   7-stage shared-memory ring (`224 KiB`), issues overlapped `clc_try_cancel_multicast` 4 K-steps
--    ///   before the end of each tile, and publishes tile descriptors into a 4-slot `TILE_INFO` mailbox.
-+    ///   6-stage shared-memory ring (`192 KiB`), issues overlapped `clc_try_cancel_multicast` 4 K-steps
-+    ///   before the end of each tile, and publishes tile descriptors into a 16-slot `TILE_INFO` mailbox.
-     /// - **Warp 5 (Leader `tcgen05` MMA Consumer)**: On `my_rank == 0`, issues 4 `tcgen05.mma.cta_group::2`
-     ///   instructions per K-stage into alternating 256-column `TMEM` halves (`TMEM_0` and `TMEM_1`),
-     ///   selecting `M256×N256`, `M256×N192`, or `M256×N224` descriptors to balance wave-tail occupancy.
--    /// - **Warps 0..3 (Register-Direct Vector Epilogue)**: Unloads FP32 accumulators via
--    ///   `tcgen05.ld.16x256b.x8`, immediately releases the `TMEM` stage for the next tile, transposes
--    ///   adjacent lane pairs via two warp-butterfly shuffles (`xor 1`, `xor 2`), and writes 128-bit
--    ///   vectorized `U32x4` (`STG.E.128`) stores to global memory.
-+    /// - **Warps 0..3 (Shared-Memory + 2D TMA `S2G` Epilogue)**: Unloads FP32 accumulators via
-+    ///   `tcgen05.ld.32x32b.x64`, immediately releases the `TMEM` stage for the next tile, packs
-+    ///   `bf16x2` packets into double-buffered `32 KiB` `SMEM_EPI`, and issues `[64, 32]` 2D TMA `S2G` stores.
-     ///
-     /// # Safety
-     /// Must be launched on an `sm_100a`-compatible GPU with a `2 × 1 × 1` cluster dimension, `192`
-@@ -203,9 +210,9 @@ mod kernels {
-             /// Broadcast to all warps after the initial `cluster_sync()`.
-            
+-                    // Skip closures inside device functions
+-                    if raw_name.contains("{closure") || raw_name.contains("::closure") {
+-                        continue;
+-                    }
+-                    if has_kernels && !is_exported_device_symbol(&raw_name) {
+-                        continue;
+-                    }
++                
 ```
 
-**File**: `cuda-oxide/examples/gemm_sol_final/src/main.rs` (modified, +47/-6)
+---
+
+### Incident Patch 2: `42786cc8` (2026-12-18)
+**Commit Message**: fix(mir-transforms): order loops by region and scale prep rounds (#1974)
+
+## What This PR Does
+
+Orders `LoopInfo` queries by region block position rather than
+pointer-hash order, scales range-loop normalization by loop count, and
+invalidates stale dominance caches after loop unrolling:
+
+1. **Region-Ordered `LoopInfo` with `O(loop)` Ranked Exit Queries
+(`mir-transforms`)**
+2. **Loop-Scaled `for`-Range Normalization & Post-Unroll `DomInfo`
+Invalidation (`mir-transforms`)**
+
+---
+
+### 1. Why Loop Order Flipped and 9+ `for` Loops Failed to Auto-Unroll
+
+`LoopInfo::compute` previously iterated `FxHashMap` / `FxHashSet`
+containers keyed by `Ptr<BasicBlock>`, making loop IDs depend on arena
+indices from earlier functions in the module. Separately,
+`normalize_candidate_range_loops` ran at most `8` rounds per function
+(simplifying one `match iter.next()` range loop per round), so a kernel
+with 9+ sibling `for i in 0..4` loops indexing one local `[u32; 4]` left
+loop #9 unnormalized and blocked array promotion for all 9 loops.
+
+```text
+BEFORE (10 sibling `for i in 0..4` loops on one local `[u32; 4]`, sm_120a):
+  LoopInfo       -> FxHashMap arena-index order (swaps sibling unroll order)
+  Range 
+
+**File**: `cuda-oxide/crates/mir-transforms/src/analyses/loop_info.rs` (modified, +57/-12)
 ```diff
-@@ -764,6 +764,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
-             4096,
-             4096,
-         )?;
-+        for (m_edge, n_edge, use_large_edge) in [
-+            (8192usize, 4096usize, true),
-+            (2048, 2048, false),
-+            (12288, 12288, true),
-+        ] {
-+            run_short_k_correctness_test(
-+                &stream,
-+                &module,
-+                if use_large_edge {
-+                    kernels::LoadedModule::gemm_sol_clc_multicast_4_stage_pipeline_large
-+                } else {
-+                    kernels::LoadedModule::gemm_sol_clc_multicast_4_stage_pipeline
-+                },
-+                if use_large_edge {
-+                    "gemm_sol_clc_multicast_4_stage_pipeline_large"
-+                } else {
-+                    "gemm_sol_clc_multicast_4_stage_pipeline"
-+                },
-+                if use_large_edge {
-+                    "M512xN256"
-+                } else {
-+                    "M256xN256"
-+                },
-+                m_edge,
-+                n_edge,
-+                64,
-+                128,
-+                0,
-+            )?;
+@@ -70,11 +70,19 @@ pub struct Loop {
+ 
+ /// Every loop found in a region, plus how they nest (the loop-nesting forest)
+ /// and, for each block, which loop most tightly encloses it.
++///
++/// This is a point-in-time snapshot of `region`; adding, deleting, or relinking
++/// blocks invalidates it and requires recomputing [`LoopInfo::compute`].
+ #[derive(Debug, Default)]
+ pub struct LoopInfo {
++    /// Natural loops in the order their headers appear in `region`.
+     loops: Vec<Loop>,
++    /// Indices into `loops` for outermost loops (those with `parent == None`).
+     top_level: Vec<LoopId>,
++    /// Map from each loop-member block to the smallest loop containing it.
+     innermost: FxHashMap<Ptr<BasicBlock>, LoopId>,
++    /// Zero-based position of each block in `region` when [`LoopInfo::compute`] ran.
++    block_rank: FxHashMap<Ptr<BasicBlock>, usize>,
+ }
+ 
+ impl LoopInfo {
+@@ -93,6 +101,12 @@ impl LoopInfo {
+         let mut latches_by_header: FxHashMap<Ptr<BasicBlock>, Vec<Ptr<BasicBlock>>> =
+             FxHashMap::default();
+         let all_blocks: Vec<Ptr<BasicBlock>> = region.nodes(ctx).collect();
++        let block_rank: FxHashMap<Ptr<BasicBlock>, usize> = all_blocks
++            .iter()
++            .copied()
++            .enumerate()
++            .map(|(rank, block)| (block, rank))
++            .collect();
+         for &block in &all_blocks {
+             for succ in region.successors(ctx, &block) {
+                 if dom.dominates(&succ, &block) {
+@@ -105,8 +119,13 @@ impl LoopInfo {
+         //    that can reach a latch without going through the header. We find it
+         //    by walking the CFG *backwards* from the latches (block -> its
+         //    predecessors), stopping at the header, which we never step past.
++        //    Visit headers in region order so loop IDs are independent of
++        //    the arena indices used to hash block pointers.
+         let mut loops: Vec<Loop> = Vec::with_capacity(latches_by_header.len());
+-        for (header, latches) in latches_by_header {
++        for header in all_blocks {
++            let Some(latches) = latches_by_header.remove(&header) else {
++                continue;
++            };
+             let mut blocks: FxHashSet<Ptr<BasicBlock>> = FxHashSet::default();
+             blocks.insert(header);
+             let mut worklist: Vec<Ptr<BasicBlock>> = Vec::new();
+@@ -171,14 +190,23 @@ impl LoopInfo {
+             loops,
+             top_level,
+             innermost,
++            block_rank,
+         }
+     }
+ 
+-    /// Every loop that was found, at any nesting depth.
++    /// Every loop at any nesting depth, in the order its header appears
++    /// in the region.
+     pub fn loops(&self) -> &[Loop] {
+         &self.loops
+     }
+ 
++    /// Every block belonging to loop `id`, ordered by its position in the region.
++    pub fn ordered_blocks(&self, id: LoopId) -> Vec<Ptr<BasicBlock>> {
++        let mut blocks: Vec<Ptr<BasicBlock>> = self.loops[id].blocks.iter().copied().collect();
++        blocks.sort_unstable_by_key(|b| self.block_rank.get(b).copied().unwrap_or(usize::MAX));
++        blocks
++    }
++
+     /// The outermost loops (the ones not nested inside any other loop).
+     pub fn top_level(&self) -> &[LoopId] {
+         &self.top_level
+@@ -227,45 +255,62 @@ impl LoopInfo {
+ 
+     /// The **exiting blocks**: blocks inside the loop that can branch to a block
+     /// outside it. These are the places the loop can leave from (in a `while`
+-    /// loop, the header, because its test can branch out).
++    /// loop, the header, because its test can branch out). Returned in region order.
+     pub fn exiting_blocks(
+         &self,
+         ctx: &Context,
+         region: Ptr<Region>,
+         id: LoopId,
+     ) -> Vec<Ptr<BasicBlock>> {
+         let l = &self.loops[id];
+-        l.blocks
++        let mut exiting: Vec<Ptr<BasicBlock>> = l
++            .blocks
+             .iter()
+             .copied()
+-            .filter(|&b| {
++            .filter(|b| {
+                 region
+-                    .successors(ctx, &b)
++                    .successors(ctx, b)
+                     .iter()
+                     .any(|s| !l.blocks.contains(s))
+             })
+-            .collect()
++            .collect();
++        if exiting.iter().all(|b| self.block_rank.contains_key(b)) {
++            exiting.sort_unstable_by_key(|b| self.block_rank[b]);
++            exiting
++        } else {
++            let exiting_set: FxHashSet<Ptr<BasicBlock>> = exiting.into_iter().collect();
++            region
++                .nodes(ctx)
++                .filter(|b| exiting_set.contains(b))
++                .collect()
 +        }
      }
  
-     if matches!(mode, RunMode::Bench | RunMode::Both) {
-@@ -1017,8 +1047,8 @@ fn run_correctness_test_clc_multicast_4_stage_pipeline(
-     Ok(())
- }
- 
--/// Validate `launch_kernel` at `4096 x 4096 x k` for short `K` multiples of `64`
--/// (`K = 64, 128, 192, 256, 512`) using 6-bit orthogonal Walsh codes.
-+/// Validate `launch_kernel` at `m x n x k` for short `K` multiples of `64`
-+/// (`K = 64, 128, 192, 256, 512` and edge-wave shapes) using 6-bit orthogonal Walsh codes.
- #[expect(
-     clippy::too_many_arguments,
-     reason = "validation runner takes the stream, module, launcher, labels, and M/N/K dimensions"
-@@ -1036,8 +1066,13 @@ fn run_short_k_correctness_test(
-     fixed_clusters: u32,
- ) -> Result<(), Box<dyn std::error::Error>> {
-     assert!(
--        m == 4096 && n == 4096 && k >= 64 && k.is_multiple_of(64),
--        "6-bit short-K Walsh validator expects 4096x4096xk with k >= 64 and k % 64 == 0"
-+        m >= 256
-+            && m.is_multiple_of(256)
-+            && n >= 256
-+            && n.is_multiple_of(256)
-+            && k >= 64
-+            && k.is_multiple_of(64),
-+        "6-bit short-K Walsh validator expects M, N >= 256 (% 256 == 0) and K >= 64 (% 64 == 0)"
-     );
-     let k_code = |kk: usize| -> u32 { ((kk as u32).wrapping_mul(37).wrapping_add(11)) & 0x3F };
-     let r_code = |r: usize| -> u32 { ((r as u32).wrapping_mul(29).wrapping_add(19)) & 0x3F };
-@@ -1084,7 +1119,12 @@ fn run_short_k_correctness_test(
-         shared_mem_bytes: 0,
-     };
-     let dev_output = DeviceBuffer::<u32>::zeroed(stream, m * n / 2)?;
--    let c_tma = encode_tma_2d_bf16_out(&dev_output, n as u64, m as u64, 64, 32)?;
-+    let (c_box_n, c_box_m) = if kernel_name.ends_with("_large") {
-+        (16, 16)
-+    } else {
-+        (64, 32)
-+    };
-+    let c_tma = encode_tma_2d_bf16_out(&dev_output, n as u64, m as u64, c_box_n, c_box_m)?;
- 
-     // SAFETY: `a_tma`, `b_tma`, `b_tma_tail`, and `c_tma` match `m x n x k` on `stream`.
-     unsafe {
-@@ -1116,7 +1156,8 @@ fn run_short_k_correctness_test(
-         }
+     /// The **exit blocks**: blocks outside the loop that the loop branches to.
+     /// These are where control lands after leaving the loop. (Exiting blocks are
+     /// the inside ends of those branches; exit blocks are the outside ends.)
++    /// Each target appears once, in region order.
+     pub fn exit_blocks(
+         &self,
+    
+```
+
+**File**: `cuda-oxide/crates/mir-transforms/src/auto_unroll.rs` (modified, +8/-3)
+```diff
+@@ -154,8 +154,12 @@ pub(crate) fn normalize_candidate_range_loops(
+     changed: &mut bool,
+ ) -> Result<()> {
+     let region = func_op.deref(ctx).get_region(0);
+-    for _ in 0..8 {
+-        let info = compute_loop_info(module, region, ctx)?;
++    let mut info = compute_loop_info(module, region, ctx)?;
++    // A CFG rewrite ends the round, and a checked range step can take a
++    // separate round before its exit test can be threaded. Allow eight
++    // rounds per original loop so siblings don't share a fixed limit.
++    let max_rounds = info.loops().len().saturating_mul(8);
++    for _ in 0..max_rounds {
+         let mut order: Vec<usize> = (0..info.loops().len()).collect();
+         order.sort_by_key(|&id| info.loops()[id].blocks.len());
+         let mut step_changed = false;
+@@ -175,7 +179,7 @@ pub(crate) fn normalize_candidate_range_loops(
+                 step_changed = true;
+                 break;
+             }
+-            if fold_branches_to_unreachable(ctx, &info.loops()[loop_id].blocks) {
++            if fold_branches_to_unreachable(ctx, &info.ordered_blocks(loop_id)) {
+                 step_changed = true;
+                 break;
+             }
+@@ -186,6 +190,7 @@ pub(crate) fn normalize_candidate_range_loops(
+         *function_changed = true;
+         *changed = true;
+         simplify_cfg(func_op, ctx)?;
++        info = compute_loop_info(module, region, ctx)?;
      }
-     println!(
--        "PASSED: {kernel_name} ({output_tile}) {m}x{n}x{k} (all 16,777,216 BF16 elements exact!)"
-+        "PASSED: {kernel_name} ({output_tile}) {m}x{n}x{k} (all {} BF16 elements exact!)",
-+        m * n
-     );
      Ok(())
  }
 ```
 
-**File**: `cuda-oxide/examples/gemm_sol_final/svg/01-two-cta-7stage-pipeline.svg` (modified, +4/-4)
+**File**: `cuda-oxide/crates/mir-transforms/src/canonicalize.rs` (modified, +1/-4)
 ```diff
-@@ -30,10 +30,10 @@
- <line class="arr" x1="340" y1="292" x2="340" y2="316" marker-end="url(#arrow-g1)"/>
- 
- <rect class="k-teal" x="60" y="320" width="560" height="82" rx="8" stroke-width="0.75"/>
--<text class="th tx-teal" x="340" y="342" text-anchor="middle" dominant-baseline="central">Warps 0..3: Register-Direct Vectorized Epilogue</text>
--<text class="ts tx-teal" x="340" y="363" text-anchor="middle" dominant-baseline="central">tcgen05.ld.16x256b.x8 → releases TMEM stage immediately for next tile's MMA</text>
--<text class="ts tx-teal" x="340" y="382" text-anchor="middle" dominant-baseline="central">cvt.rn.bf16x2.f32 → 128-bit vectorized global stores (U32x4 / STG.E.128)</text>
-+<text class="th tx-teal" x="340" y="342" text-anchor="middle" dominant-baseline="central">Warps 0..3: SMEM_EPI Staging &amp; 2D TMA S2G Epilogue</text>
-+<text class="ts tx-teal" x="340" y="363" text-anchor="middle" dominant-baseline="central">tcgen05.ld → early ACCUM_EMPTY release → cvt.rn.bf16x2.f32 into SMEM_EPI</text>
-+<text class="ts tx-teal" x="340" y="382" text-anchor="middle" dominant-baseline="central">cp.async.bulk.tensor.2d S2G + Programmatic Dependent Launch (PDL)</text>
- 
- <rect class="k-purple" x="60" y="416" width="560" height="36" rx="6" stroke-width="0.75"/>
--<text class="th tx-purple" x="340" y="434" text-anchor="middle" dominant-baseline="central">Sustains up to 2.121 PFLOP/s on NVIDIA B200 (102.7% of cuBLASLt top-8)</text>
-+<text class="th tx-purple" x="340" y="434" text-anchor="middle" dominant-baseline="central">Sustains up to 2.120 PFLOP/s on NVIDIA B200 (102.7% of cuBLASLt top-8)</text>
- </svg>
+@@ -128,10 +128,7 @@ fn is_unreachable_block(ctx: &Context, block: Ptr<BasicBlock>) -> bool {
+ /// enough to make partial unrolling decline the loop. `mir.unreachable` lowers
+ /// to LLVM `unreachable`, so taking that arm is undefined behavior and the
+ /// branch always goes the other way; LLVM folds the same branch later.
+-pub(crate) fn fold_branches_to_unreachable(
+-    ctx: &mut Context,
+-    blocks: &FxHashSet<Ptr<BasicBlock>>,
+-) -> bool {
++pub(crate) fn fold_branches_to_unreachable(ctx: &mut Context, blocks: &[Ptr<BasicBlock>]) -> bool {
+     let mut folds = Vec::new();
+     for &block in blocks {
+         let Some(term) = block.deref(ctx).get_terminator(ctx) else {
 ```
 
-**File**: `cuda-oxide/examples/gemm_sol_final/svg/02-size-specialized-family.svg` (modified, +28/-20)
+**File**: `cuda-oxide/crates/mir-transforms/src/unroll.rs` (modified, +16/-11)
 ```diff
-@@ -1,33 +1,41 @@
- <svg class="qtts" xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">
--<title>Size-Specialized KernelFamily: M256xN256 vs. M512xN256 Macro Tiles</title>
--<style>.qtts .bg { fill:#faf9f5 } .qtts .th { font-size:14px; font-weight:600; fill:#1e1e1e } .qtts .t { font-size:13px; fill:#2b2b2b } .qtts .ts { font-size:12px; fill:#5c5c5c } .qtts .k-box { fill:#f1efe9; stroke:#c8c5be } .qtts .tx-box { fill:#1e1e1e } .qtts .k-purple { fill:#ebe9fb; stroke:#7f77dd } .qtts .tx-purple { fill:#3a3490 } .qtts .k-teal { fill:#dff3ec; stroke:#3aa47f } .qtts .tx-teal { fill:#1f5c47 } .qtts .k-coral { fill:#fde7e2; stroke:#e0735c } .qtts .tx-coral { fill:#7d2f1f } .qtts .k-amber { fill:#fdeed3; stroke:#ef9f27 } .qtts .tx-amber { fill:#6b4100 } .qtts .k-gray { fill:#e8e6e0; stroke:#a9a69f } .qtts .tx-gray { fill:#2b2b2b } .qtts .dash { fill:none; stroke:#b8b4ac; stroke-dasharray:4 3 } .qtts .arr { fill:none; stroke:#7b7b7b; stroke-width:1.5 } .qtts .arrhead { fill:none; stroke:#7b7b7b; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round } @media (prefers-color-scheme: dark) { .qtts .bg { fill: #1b1d23 } .qtts .th { fill: #f5f6f8 } .qtts .t { fill: #eceef2 } .qtts .ts { fill: #cfd4de } .qtts .k-box { fill: #2e323c; stroke: #5c6375 } .qtts .tx-box { fill: #f5f6f8 } .qtts .dash { stroke: #606675 } .qtts .arr, .qtts .arrhead { stroke: #b6bcc8 } .qtts .k-purple { fill: #524e7d; stroke: #bab5f4 } .qtts .tx-purple { fill: #f6f5ff } .qtts .k-teal { fill: #346357; stroke: #7ed8bb } .qtts .tx-teal { fill: #f0fdf8 } .qtts .k-coral { fill: #6b443e; stroke: #f29b8a } .qtts .tx-coral { fill: #fff0ed } .qtts .k-amber { fill: #735a3c; stroke: #f4c474 } .qtts .tx-amber { fill: #fff8eb } .qtts .k-gray { fill: #414654; stroke: #7c8496 } .qtts .tx-gray { fill: #f2f4f7 } }</style>
-+<title>Size-Specialized KernelFamily: M128xN256, M256xN256, and M512xN256</title>
-+<style>.qtts .bg { fill:#faf9f5 } .qtts .th { font-size:14px; font-weight:600; fill:#1e1e1e } .qtts .t { font-size:13px; fill:#2b2b2b } .qtts .ts { font-size:11.5px; fill:#5c5c5c } .qtts .k-box { fill:#f1efe9; stroke:#c8c5be } .qtts .tx-box { fill:#1e1e1e } .qtts .k-purple { fill:#ebe9fb; stroke:#7f77dd } .qtts .tx-purple { fill:#3a3490 } .qtts .k-teal { fill:#dff3ec; stroke:#3aa47f } .qtts .tx-teal { fill:#1f5c47 } .qtts .k-coral { fill:#fde7e2; stroke:#e0735c } .qtts .tx-coral { fill:#7d2f1f } .qtts .k-amber { fill:#fdeed3; stroke:#ef9f27 } .qtts .tx-amber { fill:#6b4100 } .qtts .k-gray { fill:#e8e6e0; stroke:#a9a69f } .qtts .tx-gray { fill:#2b2b2b } .qtts .dash { fill:none; stroke:#b8b4ac; stroke-dasharray:4 3 } .qtts .arr { fill:none; stroke:#7b7b7b; stroke-width:1.5 } .qtts .arrhead { fill:none; stroke:#7b7b7b; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round } @media (prefers-color-scheme: dark) { .qtts .bg { fill: #1b1d23 } .qtts .th { fill: #f5f6f8 } .qtts .t { fill: #eceef2 } .qtts .ts { fill: #cfd4de } .qtts .k-box { fill: #2e323c; stroke: #5c6375 } .qtts .tx-box { fill: #f5f6f8 } .qtts .dash { stroke: #606675 } .qtts .arr, .qtts .arrhead { stroke: #b6bcc8 } .qtts .k-purple { fill: #524e7d; stroke: #bab5f4 } .qtts .tx-purple { fill: #f6f5ff } .qtts .k-teal { fill: #346357; stroke: #7ed8bb } .qtts .tx-teal { fill: #f0fdf8 } .qtts .k-coral { fill: #6b443e; stroke: #f29b8a } .qtts .tx-coral { fill: #fff0ed } .qtts .k-amber { fill: #735a3c; stroke: #f4c474 } .qtts .tx-amber { fill: #fff8eb } .qtts .k-gray { fill: #414654; stroke: #7c8496 } .qtts .tx-gray { fill: #f2f4f7 } }</style>
- <defs><marker id="arrow-g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrhead" d="M2 1L8 5L2 9"/></marker></defs>
- <rect class="bg" width="680" height="380" rx="10"/>
+@@ -80,7 +80,7 @@ use pliron::operation::Operation;
+ use pliron::opts::constants::sccp::sccp;
+ use pliron::opts::dce::{SideEffects, dce};
+ use pliron::opts::simplify_cfg::simplify_cfg;
+-use pliron::pass::AnalysisManager;
++use pliron::pass::{AnalysisManager, PassResult};
+ use pliron::region::Region;
+ use pliron::result::Result;
+ use pliron::r#type::{TypeHandle, Typed, TypedHandle};
+@@ -266,13 +266,9 @@ fn check_clone_budget(
+ pub fn unroll_annotated_loops(
+     module: Ptr<Operation>,
+     ctx: &mut Context,
+-    // The caller threads in the manager mem2reg used. We deliberately do not use
+-    // it: the CFG-normalization step below changes block structure, which would
+-    // stale that manager's cached dominator trees. We build a fresh manager
+-    // afterwards instead. (Kept in the signature to match pliron's pass shape.)
+-    _analyses: &mut AnalysisManager,
++    analyses: &mut AnalysisManager,
+ ) -> Result<Vec<HintWarning>> {
+-    unroll_hinted_loops(module, ctx, false)
++    unroll_hinted_loops(module, ctx, analyses, false)
+ }
  
--<text class="th" x="340" y="26" text-anchor="middle" dominant-baseline="central">KernelFamily: gemm_sol_final/output_tile@1 (Size-Specialized Dispatch)</text>
-+<text class="th" x="340" y="26" text-anchor="middle" dominant-baseline="central">KernelFamily: gemm_sol_final/output_tile@1 (3 Size-Specialized Entries)</text>
+ /// [`unroll_annotated_loops`], plus constant-trip loops whose unrolling promotes
+@@ -286,9 +282,9 @@ pub fn unroll_annotated_loops(
+ pub fn unroll_annotated_and_automatic_loops(
+     module: Ptr<Operation>,
+     ctx: &mut Context,
+-    _analyses: &mut AnalysisManager,
++    analyses: &mut AnalysisManager,
+ ) -> Result<Vec<HintWarning>> {
+-    unroll_hinted_loops(module, ctx, true)
++    unroll_hinted_loops(module, ctx, analyses, true)
+ }
  
- <rect class="k-box" x="180" y="48" width="320" height="52" rx="8" stroke-width="0.75"/>
- <text class="th tx-box" x="340" y="67" text-anchor="middle" dominant-baseline="central">Problem Shape (M × N × K)</text>
- <text class="ts tx-box" x="340" y="86" text-anchor="middle" dominant-baseline="central">Checked eligibility + automatic size selector</text>
+ /// Push `warning`, unless it is about an automatic hint: nobody asked for that
+@@ -306,6 +302,7 @@ fn report(warnings: &mut Vec<HintWarning>, automatic: bool, warning: HintWarning
+ fn unroll_hinted_loops(
+     module: Ptr<Operation>,
+     ctx: &mut Context,
++    analyses: &mut AnalysisManager,
+     allow_auto: bool,
+ ) -> Result<Vec<HintWarning>> {
+     // Nothing annotated or eligible => leave every function byte-for-byte untouched.
+@@ -335,7 +332,10 @@ fn unroll_hinted_loops(
+         // Normalize only the candidate function. The marker call often gets its
+         // own MIR block; `simplify_cfg` merges that block back into the loop body
+         // without changing unrelated functions in the module.
+-        simplify_cfg(func_op, ctx)?;
++        if simplify_cfg(func_op, ctx)? == IRStatus::Changed {
++            function_changed = true;
++            changed = true;
++        }
  
--<path class="arr" d="M340 100 V120 H190 V138" marker-end="url(#arrow-g2)"/>
--<path class="arr" d="M340 120 H490 V138" marker-end="url(#arrow-g2)"/>
-+<path class="arr" d="M340 100 V120 H126 V138" marker-end="url(#arrow-g2)"/>
-+<path class="arr" d="M340 100 V138" marker-end="url(#arrow-g2)"/>
-+<path class="arr" d="M340 120 H554 V138" marker-end="url(#arrow-g2)"/>
+         // Fold constant expressions before reading any trip count. A bound
+         // written `N / 8` with a const generic `N` arrives as a `mir.div` of
+@@ -500,7 +500,7 @@ fn unroll_hinted_loops(
+             // runs after the range `for` rewrite, which matches that branch,
+             // and `continue` recomputes `LoopInfo` so the exit check below
+             // never sees the folded branch.
+-            if fold_branches_to_unreachable(ctx, &info.loops()[loop_id].blocks) {
++            if fold_branches_to_unreachable(ctx, &info.ordered_blocks(loop_id)) {
+                 function_changed = true;
+                 changed = true;
+                 continue;
+@@ -648,6 +648,11 @@ fn unroll_hinted_loops(
+     }
  
--<rect class="k-teal" x="48" y="142" width="284" height="
+     if changed {
++        // Invalidate cached dominance/CFG analyses on the shared manager so
++        // downstream post-unroll passes never read pre-unroll block trees.
++        let mut pass_res = PassResult::default();
++        pass_res.ir_changed = IRStatus::Changed;
++        analyses.retain_preserved(&pass_res);
+         // The input was verified before this pass, so a failure here is a bug in
+         // the unroller. Verify after cleanup, when unreachable original loop
+         // blocks are gone and the dominator-based verifier sees the final CFG.
+```
+
+**File**: `cuda-oxide/crates/mir-transforms/tests/auto_unroll.rs` (modified, +76/-1)
+```diff
+@@ -8,7 +8,10 @@
+ 
+ mod common;
+ 
+-use common::{block, cond_br, func, goto, i1, iconst, mir_ctx, ret, u32t};
++use common::{
++    RangeBound, RangeForShape, append_range_for_loop, block, cond_br, func, goto, i1, iconst,
++    mir_ctx, ret, u32t,
++};
+ use dialect_mir::ops::{
+     MirAddOp, MirAllocaOp, MirArrayElementAddrOp, MirBitXorOp, MirLoadOp, MirLtOp,
+     MirNoUnrollHintOp, MirNotOp, MirStoreOp, MirUnrollHintOp,
+@@ -273,6 +276,78 @@ fn a_counter_indexed_small_array_loop_is_unrolled() {
+     );
+ }
+ 
++/// All nine range loops index one array. Until every iterator exit test
++/// is normalized, the remaining runtime index prevents promotion for all nine.
++#[test]
++fn nine_sibling_range_loops_unroll_together() {
++    let mut ctx = mir_ctx();
++    let ty = u32t(&mut ctx);
++    let array = MirArrayType::get(&mut ctx, ty.into(), 4);
++    let array_ptr = MirPtrType::get_generic(&mut ctx, array.into(), true);
++    let elem_ptr = MirPtrType::get_generic(&mut ctx, ty.into(), true);
++    let (module, region) = func(&mut ctx, vec![], vec![]);
++    let mut entry = block(&mut ctx, region, vec![]);
++    let arr = append!(&mut ctx, entry, MirAllocaOp, vec![array_ptr.into()], vec![]);
++    let shape = RangeForShape::new(RangeBound::Const(0), RangeBound::Const(4));
++    for _ in 0..9 {
++        let (body, exit, _, i) = append_range_for_loop(&mut ctx, ty, shape, region, entry);
++        let term = body.deref(&ctx).get_terminator(&ctx).unwrap();
++        let addr = Operation::new(
++            &mut ctx,
++            MirArrayElementAddrOp::get_concrete_op_info(),
++            vec![elem_ptr.into()],
++            vec![arr, i],
++            vec![],
++            0,
++        );
++        addr.insert_before(&ctx, term);
++        let ptr = addr.deref(&ctx).get_result(0);
++        Operation::new(
++            &mut ctx,
++            MirStoreOp::get_concrete_op_info(),
++            vec![],
++            vec![ptr, i],
++            vec![],
++            0,
++        )
++        .insert_before(&ctx, term);
++        entry = exit;
++    }
++    ret(&mut ctx, entry);
++    assert_eq!(loop_count(&ctx, region), 9);
++    let mut analyses = AnalysisManager::default();
++    // Seed a pre-unroll DomInfo entry on the shared manager so unrolling must
++    // invalidate it rather than leaving a stale block tree behind.
++    let _ = analyses.get_analysis_mut::<pliron::graph::dominance::DomInfo>(module, &ctx);
++    let warnings = unroll_annotated_and_automatic_loops(module, &mut ctx, &mut analyses).unwrap();
++    assert!(warnings.is_empty());
++    assert_eq!(loop_count(&ctx, region), 0);
++    assert!(
++        analyses
++            .try_get_analysis::<pliron::graph::dominance::DomInfo>(module)
++            .is_none(),
++        "unrolling must invalidate cached dominance after mutating the CFG"
++    );
++    for block in region.deref(&ctx).iter(&ctx) {
++        for op in block.deref(&ctx).iter(&ctx) {
++            if Operation::get_op::<MirArrayElementAddrOp>(op, &ctx).is_some() {
++                let idx_def = op
++                    .deref(&ctx)
++                    .get_operand(1)
++                    .defining_op()
++                    .expect("unrolled array index must have a defining op");
++                assert!(
++                    Operation::get_op::<dialect_mir::ops::MirConstantOp>(idx_def, &ctx).is_some(),
++                    "every unrolled array projection index must fold to a constant"
++                );
++            }
++        }
++    }
++    let second = unroll_annotated_and_automatic_loops(module, &mut ctx, &mut analyses).unwrap();
++    assert!(second.is_empty());
++    assert_eq!(loop_count(&ctx, region), 0);
++}
++
+ /// Runtime trip counts stay rolled silently.
+ #[test]
+ fn a_runtime_trip_count_stays_rolled_without_a_warning() {
+```
+
+**File**: `cuda-oxide/crates/mir-transforms/tests/common/mod.rs` (modified, +27/-15)
+```diff
+@@ -1717,6 +1717,32 @@ pub fn range_for_loop(
+     ty: TypedHandle<IntegerType>,
+     shape: RangeForShape,
+ ) -> RangeForLoop {
++    let params: Vec<TypeHandle> = [shape.start, shape.end]
++        .iter()
++        .filter(|bound| matches!(bound, RangeBound::Param))
++        .map(|_| ty.into())
++        .collect();
++    let (module, region) = func(ctx, params.clone(), vec![ty.into()]);
++
++    let entry = block(ctx, region, params);
++    let (body, exit, result, _) = append_range_for_loop(ctx, ty, shape, region, entry);
++    ret_values(ctx, exit, vec![result]);
++    RangeForLoop {
++        module,
++        region,
++        body,
++    }
++}
++
++/// Append a range loop starting in `entry`, leaving the exit unterminated
++/// so another loop can follow. Return the body, exit, result and counter.
++pub fn append_range_for_loop(
++    ctx: &mut Context,
++    ty: TypedHandle<IntegerType>,
++    shape: RangeForShape,
++    region: Ptr<Region>,
++    entry: Ptr<BasicBlock>,
++) -> (Ptr<BasicBlock>, Ptr<BasicBlock>, Value, Value) {
+     let i1 = i1(ctx);
+     let u64t = IntegerType::get(ctx, 64, Signedness::Unsigned);
+     let i64t = IntegerType::get(ctx, 64, Signedness::Signed);
+@@ -1730,14 +1756,6 @@ pub fn range_for_loop(
+             EnumVariant::new("Some".to_string(), vec![ty.into()]),
+         ],
+     );
+-    let params: Vec<TypeHandle> = [shape.start, shape.end]
+-        .iter()
+-        .filter(|bound| matches!(bound, RangeBound::Param))
+-        .map(|_| ty.into())
+-        .collect();
+-    let (module, region) = func(ctx, params.clone(), vec![ty.into()]);
+-
+-    let entry = block(ctx, region, params);
+     let header = block(ctx, region, vec![ty.into(), ty.into()]); // (acc, i)
+     let some = block(ctx, region, vec![]);
+     let none = block(ctx, region, vec![]);
+@@ -2012,11 +2030,5 @@ pub fn range_for_loop(
+             next
+         );
+     }
+-    ret_values(ctx, exit, vec![result]);
+-
+-    RangeForLoop {
+-        module,
+-        region,
+-        body,
+-    }
++    (body, exit, result, i)
+ }
+```
+
+**File**: `cuda-oxide/crates/mir-transforms/tests/loop_info.rs` (modified, +42/-12)
+```diff
+@@ -11,7 +11,7 @@ mod common;
+ 
+ use common::{
+     block, counted_loop, early_exit_counted_loop, empty_func, mir_ctx, multi_latch_counted_loop,
+-    multiple_exit_counted_loop, ret,
++    multiple_exit_counted_loop, nested_counted_loop, ret,
+ };
+ use mir_transforms::analyses::loop_info::LoopInfo;
+ use pliron::graph::dominance::DomInfo;
+@@ -33,6 +33,29 @@ fn finds_no_loop_in_a_straight_line_function() {
+     assert_eq!(info.loops().len(), 0);
+ }
+ 
++/// Relinking the same headers changes their region order without changing
++/// their arena indices, back-edges or nesting.
++#[test]
++fn loops_follow_header_order_in_the_region() {
++    let mut ctx = mir_ctx();
++    let lp = nested_counted_loop(&mut ctx, 4, 2);
++    for (first, second, outer_idx, inner_idx) in [
++        (lp.inner_header, lp.outer_header, 1usize, 0usize),
++        (lp.outer_header, lp.inner_header, 0usize, 1usize),
++    ] {
++        first.unlink(&ctx);
++        first.insert_before(&ctx, second);
++        let mut dom = DomInfo::default();
++        let info = LoopInfo::compute(&ctx, lp.region, dom.get_dom_tree(&ctx, lp.region));
++        let headers: Vec<_> = info.loops().iter().map(|lp| lp.header).collect();
++        assert_eq!(headers, [first, second]);
++        assert_eq!(info.top_level(), &[outer_idx]);
++        assert_eq!(info.loops()[outer_idx].parent, None);
++        assert_eq!(info.loops()[outer_idx].children, vec![inner_idx]);
++        assert_eq!(info.loops()[inner_idx].parent, Some(outer_idx));
++    }
++}
++
+ /// The canonical counted loop: one natural loop, header + latch, with the
+ /// preheader / exit / exiting blocks we built around it.
+ #[test]
+@@ -72,6 +95,7 @@ fn finds_a_single_counted_loop() {
+     assert_eq!(info.innermost_loop(lp.preheader), None);
+ }
+ 
++/// Both `continue` edges targeting the same header are recorded as latches of one loop.
+ #[test]
+ fn finds_both_continue_back_edges_as_latches() {
+     let mut ctx = mir_ctx();
+@@ -93,6 +117,7 @@ fn finds_both_continue_back_edges_as_latches() {
+     assert_eq!(info.exit_blocks(&ctx, lp.region, id), vec![lp.exit]);
+ }
+ 
++/// Both the header guard and an internal `break` block are reported as exiting blocks.
+ #[test]
+ fn reports_header_and_early_break_as_exiting_blocks() {
+     let mut ctx = mir_ctx();
+@@ -115,10 +140,18 @@ fn reports_header_and_early_break_as_exiting_blocks() {
+     assert_eq!(info.exit_blocks(&ctx, lp.region, id), vec![lp.exit]);
+ }
+ 
++/// Exiting blocks inside the loop and exit targets outside the loop both
++/// follow their current region order rather than block allocation order.
+ #[test]
+ fn reports_all_early_exit_targets() {
+     let mut ctx = mir_ctx();
+     let lp = multiple_exit_counted_loop(&mut ctx, 4);
++    // Relink both an exiting block inside the loop and an exit target outside
++    // the loop so neither matches its original arena allocation order.
++    lp.check_b.unlink(&ctx);
++    lp.check_b.insert_before(&ctx, lp.check_a);
++    lp.exit_a.unlink(&ctx);
++    lp.exit_a.insert_before(&ctx, lp.normal_exit);
+ 
+     let mut dom = DomInfo::default();
+     let info = {
+@@ -130,15 +163,12 @@ fn reports_all_early_exit_targets() {
+     let l = &info.loops()[id];
+     assert_eq!(l.latches, vec![lp.latch]);
+ 
+-    let exiting = info.exiting_blocks(&ctx, lp.region, id);
+-    assert_eq!(exiting.len(), 3);
+-    assert!(exiting.contains(&lp.header));
+-    assert!(exiting.contains(&lp.check_a));
+-    assert!(exiting.contains(&lp.check_b));
+-
+-    let exits = info.exit_blocks(&ctx, lp.region, id);
+-    assert_eq!(exits.len(), 3);
+-    assert!(exits.contains(&lp.normal_exit));
+-    assert!(exits.contains(&lp.exit_a));
+-    assert!(exits.contains(&lp.exit_b));
++    assert_eq!(
++        info.exiting_blocks(&ctx, lp.region, id),
++        [lp.header, lp.check_b, lp.check_a]
++    );
++    assert_eq!(
++        info.exit_blocks(&ctx, lp.region, id),
++        [lp.exit_a, lp.normal_exit, lp.exit_b]
++    );
+ }
+```
+
+---
+
+### Incident Patch 3: `b1b8e695` (2026-12-18)
+**Commit Message**: fix(mir-transforms): budget constant aggregate forwarding per function (#1972)
+
+## What This PR Does
+
+Scopes aggregate-projection forwarding per `MirFuncOp` and runs each
+function to its own fixed point so earlier kernels cannot starve later
+kernels out of register promotion:
+
+1. **Per-Function Fixed-Point Aggregate Forwarding (`mir-transforms`)**
+2. **Block-Ordered Array Store Erasure & Multi-Kernel / Post-Unroll
+Tests (`mir-transforms`)**
+
+---
+
+### 1. Why Kernels Past #64 Were Left in Stack Memory
+
+`forward_constant_projected_aggregates` promotes single-store local
+arrays and tile wrappers (`let tile = [a, b, c, d]; let out = tile[3];`
+-> `let out = d;`) into registers when scalar `mem2reg` skips
+element-address projections. Previously, it rewrote one candidate per
+round inside a single `0..64` loop shared across the **entire module**,
+starving later functions once 64 candidates had been rewritten.
+
+```text
+BEFORE (65+ kernels or >64 unrolled tiles in one kernel):
+  ModuleOp -> 1 shared 64-round cap (1 candidate/round)
+              kernel_0 .. kernel_63: promoted to registers (0 loads)
+              kernel_64+:            starved (left in stack memory)
+
+AFTER:
+  ModuleOp -> per-
+
+**File**: `cuda-oxide/crates/mir-transforms/src/forward_compiler_result_bundles.rs` (modified, +326/-35)
+```diff
+@@ -13,21 +13,22 @@
+ //! the original SSA results.  For wide operations this can become a large
+ //! insertvalue/store/GEP/load web and materially change register allocation.
+ //!
+-//! This pass is deliberately narrower than aggregate SROA.  It considers only
+-//! importer-marked `mir.compiler_result_bundle` constructors and rewrites only
+-//! after proving the complete boundary:
++//! This module provides two fail-closed aggregate-forwarding entry points, both
++//! deliberately narrower than general aggregate SROA:
+ //!
+-//! * the construct tree contains every result of exactly one producer, in order;
+-//! * the outer bundle has one non-volatile store to one local alloca;
+-//! * the alloca has no other stores, copies, escapes, or unknown pointer users;
+-//! * every read is a non-volatile load through constant projections, or through
+-//!   one terminal array projection whose unsigned runtime index is proven to be
+-//!   `value % C` or guarded by an exact `assert(index < C)` with a small constant
+-//!   candidate set;
+-//! * the producer/store dominate every rewritten load.
++//! 1. [`forward_compiler_result_bundles`] (`require_marker = true`): considers
++//!    only importer-marked `mir.compiler_result_bundle` constructors whose
++//!    construct tree captures every result of one producer in order, with reads
++//!    through constant projections or a proven bounded terminal array index.
++//! 2. [`forward_constant_projected_aggregates`] (`require_marker = false`):
++//!    collapses same-block element-populated local arrays, forwards single-store
++//!    aggregate copy chains, and forwards unmarked `MirConstruct*` aggregates
++//!    (such as `TmemFragment` and `RegisterTile`) whose reads are all constant
++//!    field/element projections dominated by the single store.
+ //!
+-//! Any failed proof leaves the IR untouched.  Ordinary Rust aggregates are
+-//! never candidates because only the importer can attach the marker.
++//! Both entry points require a single non-volatile store to a local alloca with
++//! no other writes, escapes, or unknown pointer users, and prove dominance for
++//! every rewritten load. Any failed proof leaves the IR untouched.
+ 
+ use dialect_mir::{
+     attributes::{COMPILER_RESULT_BUNDLE_ATTR_KEY, CompilerResultBundleAttr},
+@@ -40,7 +41,10 @@ use dialect_mir::{
+ };
+ use pliron::{
+     basic_block::BasicBlock,
+-    builtin::types::{IntegerType, Signedness},
++    builtin::{
++        ops::ModuleOp,
++        types::{IntegerType, Signedness},
++    },
+     context::{Context, Ptr},
+     graph::{ControlFlowGraph, dominance::DomInfo},
+     irbuild::{
+@@ -57,27 +61,36 @@ use pliron::{
+ };
+ use rustc_hash::FxHashSet;
+ 
++/// Proven bounded runtime array index for a terminal bundle projection.
+ #[derive(Clone, Copy)]
+ enum BoundedIndex {
++    /// Remainder-bounded index (`value % C`) already guaranteed in range.
+     Direct(Value),
++    /// Guarded index proven `< bound` by a dominating `mir.assert`.
+     Asserted { index: Value, bound: Value },
+ }
+ 
++/// SSA replacement chosen for one dominated aggregate load.
+ #[derive(Clone, Copy)]
+ enum LoadReplacement {
++    /// Direct leaf scalar or sub-aggregate operand from the construct tree.
+     Direct(Value),
++    /// Bounded runtime extraction from an array constructor value.
+     BoundedArrayElement {
+         array: Value,
+         index: BoundedIndex,
+         result_type: TypeHandle,
+     },
+ }
+ 
++/// Pairing of an original `MirLoadOp` with its proven SSA replacement.
+ #[derive(Clone, Copy)]
+ struct LoadForwarding {
+     load: Ptr<Operation>,
+     replacement: LoadReplacement,
+ }
++
++/// Complete validated rewrite plan for one single-store local aggregate slot.
+ struct ForwardingPlan {
+     store: Ptr<Operation>,
+     bundle_nodes: Vec<Ptr<Operation>>,
+@@ -109,27 +122,64 @@ pub fn forward_constant_projected_aggregates(
+     forward_bundles_inner(module, ctx, analyses, verbose, false)
+ }
+ 
++/// Partition `module` into per-function scopes (falling back to `module` itself
++/// for standalone function or region roots) and forward each scope to a fixed point.
+ fn forward_bundles_inner(
+     module: Ptr<Operation>,
+     ctx: &mut Context,
+     analyses: &mut AnalysisManager,
+     verbose: bool,
+     require_marker: bool,
++) -> Result<usize> {
++    let mut scopes = if Operation::get_op::<ModuleOp>(module, ctx).is_some() {
++        crate::unroll::collect_functions(module, ctx)
++    } else {
++        Vec::new()
++    };
++    if scopes.is_empty() {
++        scopes.push(module);
++    }
++
++    let mut forwarded_loads = 0;
++    for scope in scopes {
++        forwarded_loads += forward_in_scope(scope, module, ctx, analyses, require_marker)?;
++    }
++
++    if forwarded_loads > 0 && verbose {
++        eprintln!(
++            "compiler-result forwarding: replaced {forwarded_loads} aggregate projection load(s)"
++        );
++    }
++    Ok(forwarded_loads)
++}
++
++/// Forward eligible aggregates inside `scope` until no further rewrite applies.
++///
++/// Every non-empty round s
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1975** (2026-12-17): ci: move CUDA 13.5.0 lanes to 13.5.1 (@roivanov)
+- **PR #1974** (2026-12-18): fix(mir-transforms): order loops by region and scale prep rounds (@seddonm1)
+- **PR #1972** (2026-12-18): fix(mir-transforms): budget constant aggregate forwarding per function (@seddonm1)
+- **PR #1970** (2026-12-18): fix(collector): add device roots in an order independent of -C metadata (@seddonm1)
 - **PR #1966** (2026-12-10): fix(cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs (@nihalpasham)
 - **PR #1964** (2026-12-09): fix(cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips (@nihalpasham)
-- **PR #1955** (2026-12-08): test(cutile): backport AArch64 snapshot and autotune fixes to 0.5.1 (@elibol)
-- **PR #1954** (2026-12-08): fix(cutile): forward-port rank-zero folding and the serde_json minimum (@elibol)
-- **PR #1953** (2026-12-08): chore(deps): bump serde_json to 1.0.157 and pin-project-lite to 0.2.19 (@nihalpasham)
-- **PR #1950** (2026-12-08): release(cutile): prepare cuTile Rust and shared host crates for 0.5.1 (@elibol)
 
 ---
 
@@ -2702,31 +3183,73 @@ book pages for all three size-specialized kernels:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh R
+## X. collector): add device roots in an order independent of -C metadata
 
 **RULE**:
-When implementing operations in `cuda-oxide/cuda-oxide-book/gpu-safety/bounds-checks.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cuda-oxide/crates/rustc-codegen-cuda/src/collector.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6450374d`: cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9276b04a`: collector): add device roots in an order independent of -C metadata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/cuda-oxide-book/gpu-safety/bounds-checks.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/rustc-codegen-cuda/src/collector.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- On 2-CTA Blackwell GEMM (`safe_gemm_sol_final`), Lean 4 erases all 36 per-kernel (`95` total across 3 specialized entries) shared-memory and barrier-array checks (`2,120 TFLOPS` on B200, `100%+` of `--unchecked-indexing`).
+    GenericArgKind, GenericArgsRef, Instance, InstanceKind, ShimKind, Ty, TyCtxt, TyKind,
+    TypeVisitableExt, TypingEnv,
+    let mut kernel_roots = Vec::new();
+                let fqdn = collector.fqdn(*instance);
+                let structural_key = structural_instance_key(tcx, *instance);
+                kernel_roots.push(PendingKernelRoot {
+                    base_name,
+                    fqdn,
+                    structural_key,
+                    export_name,
+                    symbol: tcx.symbol_name(*instance).name,
+                    instance: *instance,
+                });
+    // CGU iteration order can change with -C metadata. Seed the worklist in
+    // name order so those changes don't reorder the device module. Sort by
+    // base name, then by the path with its generic arguments: a generic
+    // kernel's export name ends in a type hash, which itself changes with
+    // -C metadata. When display paths tie (for example, local closures in a
+    // generic helper only print their span), break ties with a structural
+    // key that walks parent substitutions without crate metadata hashes.
+    kernel_roots.sort_unstable_by(|a, b| {
+        (&a.base_name, &a.fqdn, &a
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- On 2-CTA Blackwell GEMM (`safe_gemm_sol_final`), Lean 4 erases all 27 shared-memory and barrier-array checks (`2,118 TFLOPS` on B200, `100%+` of `--unchecked-indexing`).
+    GenericArgsRef, Instance, InstanceKind, ShimKind, Ty, TyCtxt, TyKind, TypeVisitableExt,
+    TypingEnv,
+                collector.add_root(*instance, true, export_name);
+                found = true;
+    {
+        for cgu in cgus {
+            for (item, _data) in cgu.items() {
+                if let MonoItem::Fn(instance) = item
+                    // Host-only metadata, never device code (see the kernel scan).
+                    && !is_tile_export_meta_symbol(&tcx.def_path_str(instance.def_id()))
+                    && is_device_function(tcx, instance.def_id())
+                    && is_fully_monomorphized(tcx, *instance)
+                    && !collector.is_seen(*instance)
+                {
+                    let raw_name = tcx.def_path_str(instance.def_id());
+                    // Skip closures inside device functions
+                    if raw_name.contains("{closure") || raw_name.contains("::closure") {
+                        continue;
+                    }
+                    if has_kernels && !is_exported_device_symbol(&raw_name) {
+                        continue;
+                    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6450374d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9276b04a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

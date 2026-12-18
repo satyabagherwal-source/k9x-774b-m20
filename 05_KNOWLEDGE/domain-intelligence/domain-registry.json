@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T18:05:30.294Z",
+  "last_updated": "2026-12-18T18:19:56.103Z",
   "total_records": 4399,
   "domains": {
     "A": {
@@ -13127,8 +13127,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "27c95506f808398d808dd0aed56321926698e1d96aa8cb490a02c7ac783678aa",
-      "created_at": "2026-12-12T03:46:49.289Z"
+      "content_hash": "2656fa411c2d3c8b483df60529e64f4e7787b3d55f8f80d7bd3187f9b53697ff",
+      "created_at": "2026-12-18T18:19:33.915Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -13163,8 +13163,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "6f35c4da8aa131a893ce9fadda4d5ef2636f8b7432816e1463c246479bd86ccc",
-      "created_at": "2026-12-12T03:47:06.465Z"
+      "content_hash": "6ba8ac4d73cc614a4fc0d55d2cb4ba10903d2d7cb6602b2185e8883786c298d3",
+      "created_at": "2026-12-18T18:19:50.785Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -24308,8 +24308,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "28a9374d0d5009e899087fe0a9c2a5db988a77930f4169237c67389b75be1fb0",
-      "created_at": "2026-12-17T10:48:17.252Z"
+      "content_hash": "f6b1d2640fed7906499a0e772cba92a07a70f3a7d51d8e3da49c1db98911efd5",
+      "created_at": "2026-12-18T18:19:46.051Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -39904,8 +39904,8 @@
       "title": "Technical Construction Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkerd-linkerd2-technical-construction-intelligence-linkerd-linkerd2-core-invar.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "538bef1a6be2c37177cb06b24a726546981a3afbd87e1c51b174fb43c2549ac9",
-      "created_at": "2026-12-12T08:27:44.514Z"
+      "content_hash": "f2e2dc78665414cf86396221e22da35e984ead2ced911174cc51643acfaf7996",
+      "created_at": "2026-12-18T18:19:43.582Z"
     },
     "domain_intelligence-technical-construction-intelligence-linkerd-linkerd2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-linkerd-linkerd2-learnings-core-invariants",
@@ -39913,8 +39913,8 @@
       "title": "Technical Construction Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-linkerd-linkerd2-learnings-technical-construction-intelligence-linkerd-linkerd2-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "48070f6bc12c62a868ad1cd4606f888bd2a232694aca522db1d72fae7f757995",
-      "created_at": "2026-12-12T08:30:19.146Z"
+      "content_hash": "e66b78529f6722d0f8c008f365b3581c65e39402d97c6406fa1459df28dc33bc",
+      "created_at": "2026-12-18T18:19:56.103Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-core-invariants",
@@ -70128,8 +70128,8 @@
       "title": "Research & Knowledge Intelligence: SteelmanLabs/Dexter-1-0.8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-steelmanlabs-dexter-1-0-8b-research-knowledge-intelligence-steelmanlabs-dexte.md",
       "repository": "SteelmanLabs/Dexter-1-0.8B",
-      "content_hash": "09d0a4389443af08939352150c702ded09c162403f09a6267b9dbd4db0bb5f04",
-      "created_at": "2026-12-12T21:18:06.081Z"
+      "content_hash": "7b5c306f66f1f12509548cb1bf66269ffb5e920bf62e621799c603f34c9a0ec0",
+      "created_at": "2026-12-18T18:19:30.602Z"
     },
     "DOM-D-56C4E85B": {
       "record_id": "DOM-D-56C4E85B",
@@ -70179,8 +70179,8 @@
       "title": "Research & Knowledge Intelligence: hf-steelmanlabs-dexter-1-0.8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-steelmanlabs-dexter-1-0-8b-learnings-research-knowledge-intelligence-hf-steel.md",
       "repository": "hf-steelmanlabs-dexter-1-0.8b-learnings",
-      "content_hash": "609564ba1ae57b3b213ea532c3328535ca48cdcff2d17059a86aa95fb34531b5",
-      "created_at": "2026-12-12T21:18:58.979Z"
+      "content_hash": "fc3be08e365eb0360b1bedb0b13c4aaf68b84f983b02827f49827313d2e8a87f",
+      "created_at": "2026-12-18T18:19:51.732Z"
     },
     "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:05:29.988Z",
+  "last_updated": "2026-12-18T18:19:55.803Z",
   "directives": [
     {
       "id": "CD-001",
@@ -164798,6 +164798,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "A"
+    },
+    {
+      "id": "CD-BTK3",
+      "directive_title": "add device roots in an order independent of -C metadata",
+      "source_repo": "NVIDIA/cuda-rust",
+      "source_commit": "42786cc8",
+      "staged_file": "11_INBOX/candidate-directives/CD-BTK3-add-device-roots-in-an-order-independent-of-c-metadata.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CAOR",
+      "directive_title": "build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app",
+      "source_repo": "linkerd-linkerd2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CAOR-build-deps-dev-bump-babel-runtime-from-8-0-5-to-8-1-5-in-web-app.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-C2XS",
+      "directive_title": "Update the README: language selector, collapsed examples, pxtf imports",
+      "source_repo": "pixeltable/pixeltable",
+      "source_commit": "4363d67d",
+      "staged_file": "11_INBOX/candidate-directives/CD-C2XS-update-the-readme-language-selector-collapsed-examples-pxtf-imports.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-C6IW",
+      "directive_title": "collector): add device roots in an order independent of -C metadata",
+      "source_repo": "nvidia-cuda-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C6IW-collector-add-device-roots-in-an-order-independent-of-c-metadata.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-650E57",
+      "directive_title": "build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "linkerd-linkerd2",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-650E57-build-deps-dev-bump-babel-runtime-from-8.md",
+      "staged_date": "2026-12-18"
     }
   ]
 }

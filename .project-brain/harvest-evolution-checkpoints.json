@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:05:30.840Z",
+  "last_updated": "2026-12-18T18:19:56.587Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T16:01:23.527Z",
@@ -1003,7 +1003,7 @@
       "staged_for_review": 1
     },
     "nvidia-cuda-rust-learnings.md": {
-      "processed_at": "2026-12-12T03:47:05.650Z",
+      "processed_at": "2026-12-18T18:19:49.940Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2138,9 +2138,9 @@
       "staged_for_review": 0
     },
     "linkerd-linkerd2-learnings.md": {
-      "processed_at": "2026-12-12T08:30:12.261Z",
-      "promoted_canonical": 2,
-      "staged_for_review": 0
+      "processed_at": "2026-12-18T18:19:52.059Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-cloudflare-clef-flash-learnings.md": {
       "processed_at": "2026-12-13T17:30:21.414Z",
@@ -4803,8 +4803,8 @@
       "staged_for_review": 1
     },
     "hf-steelmanlabs-dexter-1-0.8b-learnings.md": {
-      "processed_at": "2026-12-12T21:18:58.426Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-18T18:19:51.341Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "vasu-devs-justhireme-learnings.md": {
@@ -5053,7 +5053,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11910,
+  "total_dossiers_evaluated": 11913,
   "total_canonical_promoted": 1069,
-  "total_staged_for_review": 8807
+  "total_staged_for_review": 8809
 }

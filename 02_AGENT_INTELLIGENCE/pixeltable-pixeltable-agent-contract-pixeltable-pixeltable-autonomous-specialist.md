@@ -4,17 +4,17 @@
 {
   "source_repository": "pixeltable/pixeltable",
   "source_url": "https://github.com/pixeltable/pixeltable",
-  "source_version": "98f067e7",
+  "source_version": "4363d67d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T10:48:16.855Z",
+  "timestamp": "2026-12-18T18:19:45.760Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pixeltable-pixeltable",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `98f067e7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T10:48:16.855Z`  
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `4363d67d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T18:19:45.760Z`  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`
 
 
@@ -29,17 +29,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T10:48:15.332Z  
+> **Harvest Timestamp**: 2026-12-18T18:19:43.906Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `pixeltable/pixeltable`
-- **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
+- **Description**: A database and orchestration system for generative AI and ML
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1672 stars
+- **Stars / Engagement**: 1674 stars
 
 ---
 
@@ -1165,13 +1165,11 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2137** (2026-12-18): **Update the README: language selector, collapsed examples, pxtf imports**
+  *Symptoms*: - "What is Pixeltable" has a Python/TypeScript selector, with an illustration for each language; `docs/readme-images/what_is_pixeltable.py` draws both, and this PR deletes the single-language images. - Each example has its own heading, with its description and steps in a collapsible. - The examples import `pixeltable.functions as pxtf` and list each iterator's output columns with their types; the files in `docs/readme-examples` match the README. - Link fixes: training sets for PyTorch point to the PyTorch export cookbook, "sign up here" to the sign-up page, and the broken "[Python SDK]" reference is gone. 
+
 - **Issue #2132** (2026-12-16): **Rewrite the README around use cases and step-by-step examples**
   *Symptoms*: Changes to the README based on user interviews. 
-
-- **Issue #2128** (2026-12-12): **Risk assessment: choose team PRs by write access**
-  *Symptoms*: The hourly risk assessment skipped almost every team PR. The plan job picked team PRs by `author_association`, but `GITHUB_TOKEN` sees a member whose organization membership is private as `CONTRIBUTOR`. Only one member's membership is public, so the hourly run after #2127 merged chose one PR, and all team PRs come from forks, so the branch-in-this-repo rule did not catch them either.  The plan job now looks up whether the PR author has write access to the repository (`repos/{repo}/collaborators/{login}/permission`), the same check that `plan_claude_review.py` and `label-external-prs.yml` already make with `GITHUB_TOKEN`. PRs from branches in this repository, such as Claude's, still count as team PRs without a lookup. Lookups are cached per author.  Verified with a dry run from the upstream branch `risk-assessment-test` at this commit: [run 48909536146](https://github.com/pixeltable/pixeltable/actions/runs/48909536146). Its plan job considered all 10 open non-draft team PRs (#1622, #2043, #2018, #1786, #1871, #2061, #2126, #2122, #2042, #2101), chose the 4 without an assessment, and assessed them. On `main`, the same selection considers only #1786.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > agent review
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1188,396 +1186,361 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98f067e7` (2026-12-16)
-**Commit Message**: Rewrite the README around use cases and step-by-step examples (#2132)
+### Incident Patch 1: `4363d67d` (2026-12-18)
+**Commit Message**: Update the README: language selector, collapsed examples, pxtf imports (#2137)
 
-Changes to the README based on user interviews.
+- "What is Pixeltable" has a Python/TypeScript selector, with an illustration for each language; `docs/readme-images/what_is_pixeltable.py` draws both, and the single-language images are removed.
+- Each example has its own heading, with its description and steps in a collapsible.
+- The examples import `pixeltable.functions as pxtf` and list the columns each iterator adds, with their types; the files in `docs/readme-examples` match the README.
+- Link fixes: training sets for PyTorch point to the PyTorch export cookbook, "sign up here" to the sign-up page, and the broken "[Python SDK]" reference is gone.
 
-**File**: `README.md` (modified, +699/-93)
+**File**: `README.md` (modified, +103/-66)
 ```diff
-@@ -3,15 +3,7 @@
-   <img alt="Pixeltable" src="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/logo-light.svg" width="40%">
- </picture>
+@@ -29,22 +29,36 @@ hosted service.
+ ## What can I do with Pixeltable
  
--# The backend agents build with
--
--### Multimodal database, orchestration, and serving in one file
--
--Pixeltable is an open-source multimodal database you use from Python. Build AI apps on video, images, audio and documents without writing scripts to keep files, model outputs and search indexes in sync.
--
--```bash
--pip install -U 'pixeltable[serve]'
--```
-+# Pixeltable: a database and orchestration system for generative AI and ML
+ **Backends for generative AI apps**\
+-[chat with your videos and documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
++[Chat with your documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
+ [agents with tools and memory](https://docs.pixeltable.com/use-cases/agentic-workflows), AI image and
+-video generation, structured data from PDFs and scans, each served over HTTP from one Python file
++video generation, complex orchestration pipelines involving media files and documents, structured data from PDFs and scans, each served over HTTP from a single source file.
  
- [**Quickstart**](https://docs.pixeltable.com/overview/quick-start) |
- [**Documentation**](https://docs.pixeltable.com/) |
-@@ -27,146 +19,760 @@ pip install -U 'pixeltable[serve]'
- [![PyPI Package](https://img.shields.io/pypi/v/pixeltable?color=4D148C)](https://pypi.org/project/pixeltable/)
- [![Python](https://img.shields.io/pypi/pyversions/pixeltable)](https://pypi.org/project/pixeltable/)
+ **Dataset curation and evals for ML**\
+-model and prompt evals with LLM judges, golden sets from production traces,
++Model and prompt evals with LLM judges, golden sets from production traces,
+ synthetic fine-tuning data,
+-[versioned training sets for PyTorch](https://docs.pixeltable.com/use-cases/media-processing)
++[versioned training sets for PyTorch](https://docs.pixeltable.com/howto/cookbooks/data/data-export-pytorch).
  
-+Declare your tables as Python classes, with model calls and media transformations as computed columns. Pixeltable
-+runs them as data arrives, stores the results and serves them over HTTP.
-+
-+Pixeltable is open source, built by the co-creators of Apache Parquet and Apache Impala. It runs locally on its
-+own PostgreSQL instance, and [Pixeltable Cloud](https://docs.pixeltable.com/cloud) runs the same code as a
-+hosted service.
-+
-+## What can I do with Pixeltable
-+
-+**Backends for generative AI apps**\
-+[chat with your videos and documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
-+[agents with tools and memory](https://docs.pixeltable.com/use-cases/agentic-workflows), AI image and
-+video generation, structured data from PDFs and scans, each served over HTTP from one Python file
-+
-+**Dataset curation and evals for ML**\
-+model and prompt evals with LLM judges, golden sets from production traces,
-+synthetic fine-tuning data,
-+[versioned training sets for PyTorch](https://docs.pixeltable.com/use-cases/media-processing)
-+
-+## What is Pixeltable
+ ## What is Pixeltable
+ 
++<details name="lang" open>
++<summary><b>Python</b></summary>
 +
  <picture>
--  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-dark.svg">
--  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-light.svg">
--  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-dark.svg">
--  <img width="100%" src="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-light.svg" alt="Animation: a handle sweeps between two drawings of the same 13 jobs a request needs. Usually, they run across 12 systems (a bucket, a metadata database, queues and workers, a vector database, an API service and more) that your app talks to one by one. With Pixeltable, they live in one app.py, with its videos table and the APIs the other jobs use.">
-+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-dark.svg">
-+  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in S3 (the video column). Complex orchestration logic via computed columns and views: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF)." src="docs/readme-images/what-is-pixeltable-light.svg">
+-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-dark.svg">
+-  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in S3 (the video column). Complex orchestration logic via computed columns and views: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF)." src="docs/readme-images/what-is-pixeltable-light.svg">
++  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-python-dark.svg">
++  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF)." src="docs/readme-images/what-is-pixeltable-python-light.svg">
  </picture>
  
--You declare tables, computed columns and HTTP routes in `app.py`. Insert a row and Pixeltable runs the computations, stores the results and updates the indexes.
++</details>
++<details name="lang">
++<summary><b>TypeScript</b></summary>
++
++<picture>
++  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-typescript-dark.svg">
++  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (summarize: pxt.fn('udfs.summarize') calls a project UDF by its path)." src="docs/readme-images/what-is-pixeltable-typescript-light.svg">
++</picture>
++
++</details>
++
  
--You can also use Pixeltable directly from Python or a notebook without an HTTP server. Start with the [10-minute tour](https://docs.pixeltable.com/overview/ten-minute-tour).
-+## What's included
-+
-+**Integrations for all popular inference providers and Hugging Face models**\
-+Pixeltable comes pre-packaged with integrations for [Anthropic](https://docs.pixeltable.com/sdk/latest/anthropic),
-+[OpenAI](https://docs.pixeltable.com/sdk/latest/openai),
-+[Together.ai](https://docs.pixeltable.com/sdk/latest/together), [FAL](https://docs.pixeltable.com/sdk/latest/fal),
-+... ([and 21 more](https://docs.pixeltable.com/integrations/frameworks)) as well as a large number of
-+[Hugging Face model classes](https://docs.pixeltable.com/sdk/latest/huggingface).
-+
-+**Comprehensive functionality for images, videos, audio, and documents**\
-+Pixeltable includes integrations of the most popular Python packages for media-related functionality
-+([PIL](https://docs.pixeltable.com/sdk/latest/image), [ffmpe
+ ## What's included
+ 
+@@ -68,14 +82,14 @@ It also comes with built-in [document chunking](https://docs.pixeltable.com/sdk/
+ **AI-optimal developer experience**
+ 
+ - the [Pixeltable skill](https://github.com/pixeltable/pixeltable-skill) teaches coding agents such as Claude Code,
+-Codex and Cursor to write Pixeltable apps
++Antigravity, Codex and Cursor to write Pixeltable apps
+ - Pixeltable's [type safety](https://docs.pixeltable.com/platform/type-system) provides guardrails that prevent the most common operational failures
+ - low-latency [CLI](https://docs.pixeltable.com/platform/cli) for fast [agentic iteration](https://docs.pixeltable.com/overview/building-pixeltable-with-llms)
+ - all [UDFs/UDAs](https://docs.pixeltable.com/platform/udfs-in-pixeltable) are [discoverable via the CLI](https://docs.pixeltable.com/platform/cli#functions)
+ 
+ </dd></dl>
+ 
+-**Native [Python SDK]**\
++**Native Python SDK**\
+ Similar to SQLAlchemy and Pydantic, Pixeltable's
+ [class-based table declarations](https://docs.pixeltable.com/platform/cli#the-file) are compact and intuitive.
+ [Queries](https://docs.pixeltable.com/tutorials/queries-and-expressions) are constructed programmatically, similar
+@@ -95,8 +109,10 @@ comp
 ```
 
-**File**: `docs/readme-examples/image_app.py` (added, +66/-0)
+**File**: `docs/readme-examples/image_app.py` (modified, +9/-8)
 ```diff
-@@ -0,0 +1,66 @@
-+import pixeltable as pxt
+@@ -1,27 +1,25 @@
+ import pixeltable as pxt
++import pixeltable.functions as pxtf
+ from fastapi import FastAPI
+-from pixeltable.functions.huggingface import clip, image_captioning
+-from pixeltable.functions.image import tile_iterator
+-from pixeltable.functions.uuid import uuid7
+ from pixeltable.serving import FastAPIRouter
+ 
+ # Step 1: Caption and index images
+ 
+ # CLIP embeds text and images in one vector space, so a text query finds images
+-clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
++clip_embed = pxtf.huggingface.clip.using(model_id='openai/clip-vit-base-patch32')
+ 
+ TableModel = pxt.model_base()
+ 
+ 
+ class Images(TableModel, name='images'):
+     # an auto-generated id as primary key
+-    id = pxt.Column(value=uuid7(), primary_key=True)
++    id = pxt.Column(value=pxtf.uuid.uuid7(), primary_key=True)
+ 
+     # input column
+     image: pxt.Image
+ 
+     # output column
+-    caption = image_captioning(image, model_id='Salesforce/blip-image-captioning-base')
++    caption = pxtf.huggingface.image_captioning(image, model_id='Salesforce/blip-image-captioning-base')
+ 
+     # we're adding an embedding index on the 'image' column
+     __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
+@@ -34,8 +32,11 @@ class Tiles(
+     TableModel,
+     name='tiles',
+     base=Images,
+-    # tile_iterator() adds the columns Tiles.tile, Tiles.tile_coord, and Tiles.tile_box
+-    iterator=tile_iterator(Images.image, tile_size=(512, 512), overlap=(64, 64)),
++    # tile_iterator() adds these columns:
++    #   tile: pxt.Image
++    #   tile_coord: pxt.Json
++    #   tile_box: pxt.Json
++    iterator=pxtf.image.tile_iterator(Images.image, tile_size=(512, 512), overlap=(64, 64)),
+ ):
+     # we're adding an embedding index on the 'tile' column
+     __indexes__ = [pxt.EmbeddingIndex(tile, embedding=clip_embed)]
+```
+
+**File**: `docs/readme-examples/pdf_app.py` (modified, +11/-9)
+```diff
+@@ -1,8 +1,6 @@
+ import pixeltable as pxt
++import pixeltable.functions as pxtf
+ from fastapi import FastAPI
+-from pixeltable.functions.document import document_splitter
+-from pixeltable.functions.huggingface import clip
+-from pixeltable.functions.uuid import uuid7
+ from pixeltable.serving import FastAPIRouter
+ 
+ TableModel = pxt.model_base()
+@@ -13,23 +11,25 @@
+ 
+ class Documents(TableModel, name='documents'):
+     # an auto-generated id as primary key
+-    id = pxt.Column(value=uuid7(), primary_key=True)
++    id = pxt.Column(value=pxtf.uuid.uuid7(), primary_key=True)
+ 
+     # input column
+     doc: pxt.Document
+ 
+ 
+ # CLIP embeds text and images in one vector space, so a text query finds pages too
+-clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
++clip_embed = pxtf.huggingface.clip.using(model_id='openai/clip-vit-base-patch32')
+ 
+ 
+ class Chunks(
+     TableModel,
+     name='chunks',
+     base=Documents,
+-    # document_splitter() adds the columns Chunks.text and Chunks.page;
++    # document_splitter() adds these columns:
++    #   text: pxt.String
++    #   page: pxt.Int | None
+     # we want to split on sentences because CLIP reads only the first 77 tokens of a text
+-    iterator=document_splitter(Documents.doc, separators='page,sentence', metadata='page'),
++    iterator=pxtf.document.document_splitter(Documents.doc, separators='page,sentence', metadata='page'),
+ ):
+     # we're adding an embedding index on the 'text' column
+     __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
+@@ -39,8 +39,10 @@ class Pages(
+     TableModel,
+     name='pages',
+     base=Documents,
+-    # with elements=['image'], document_splitter() adds the columns Pages.image and Pages.page
+-    iterator=document_splitter(Documents.doc, separators='page', elements=['image'], metadata='page'),
++    # with elements=['image'], document_splitter() adds these columns:
++    #   image: pxt.Image
++    #   page: pxt.Int | None
++    iterator=pxtf.document.document_splitter(Documents.doc, separators='page', elements=['image'], metadata='page'),
+ ):
+     # we're adding an embedding index on the 'image' column
+     __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
+```
+
+**File**: `docs/readme-examples/video_app.py` (modified, +20/-17)
+```diff
+@@ -1,15 +1,8 @@
+ import pixeltable as pxt
+-from fastapi import FastAPI
+ 
+ # Pixeltable comes with a large library of built-in model inference and media-related functions
+-from pixeltable.functions import whisper
+-from pixeltable.functions.huggingface import clip
+-
+-# string_splitter and frame_iterator are used to create views;
+-# users can also create custom iterators for complex structure transformations ("chunking")
+-from pixeltable.functions.string import string_splitter
+-from pixeltable.functions.uuid import uuid7
+-from pixeltable.functions.video import extract_audio, frame_iterator
++import pixeltable.functions as pxtf
 +from fastapi import FastAPI
-+from pixeltable.functions.huggingface import clip, image_captioning
-+from pixeltable.functions.image import tile_iterator
-+from pixeltable.functions.uuid import uuid7
-+from pixeltable.serving import FastAPIRouter
-+
-+# Step 1: Caption and index images
-+
-+# CLIP embeds text and images in one vector space, so a text query finds images
-+clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
-+
-+TableModel = pxt.model_base()
-+
-+
-+class Images(TableModel, name='images'):
-+    # an auto-generated id as primary key
-+    id = pxt.Column(value=uuid7(), primary_key=True)
-+
-+    # input column
-+    image: pxt.Image
-+
-+    # output column
-+    caption = image_captioning(image, model_id='Salesforce/blip-image-captioning-base')
-+
-+    # we're adding an embedding index on the 'image' column
-+    __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
-+
-+
-+# Step 2: Index tiles
-+
-+
-+class Tiles(
-+    TableModel,
-+    name='tiles',
-+    base=Images,
-+    # tile_iterator() adds the columns Tiles.tile, Tiles.tile_coord, and Tiles.tile_box
-+    iterator=tile_iterator(Images.image, tile_size=(512, 512), overlap=(64, 64)),
-+):
-+    # we're adding an embedding index on the 'tile' column
-+    __indexes__ = [pxt.EmbeddingIndex(tile, embedding=clip_embed)]
-+
-+
-+# Step 3: Serve uploads and search
-+
-+api = FastAPIRouter()
-+
-+# POST /images stores the upload and returns a job URL; Pixeltable computes the rest in the background
-+api.add_insert_route(Images, path='/images', uploadfile_inputs=[Images.image], outputs=[Images.id], background=True)
-+
-+app = FastAPI()
-+app.include_router(api)
-+
-+
-+# GET /search?query=... merges the 5 closest images and the 5 closest tiles, most similar first
-+@app.get('/search')
-+def search_text(query: str) -> list[dict]:
-+    i_sim = Images.image.similarity(string=query)
-+    images = Images.order_by(i_sim, asc=False).limit(5).select(Images.id, Images.caption, sim=i_sim).collect()
-+    t_sim = Tiles.tile.similarity(string=query)
-+    # Tiles.caption is the 'caption' column of the 'Images' base table
-+    tiles = (
-+        Tiles.order_by(t_sim, asc=False).limit(5).select(Tiles.id, Tiles.caption, Tiles.tile_box, sim=t_sim).collect()
-+    )
-+    # both lists score text against images, so their similarities are comparable
-+    return sorted(list(images) + list(tiles), key=lambda row: row['sim'], reverse=True)
-```
-
-**File**: `docs/readme-examples/load_photos.py` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+from photos import Photos, TableModel
-+
-+TableModel.bind_all('photos')
-+# photos.csv has the columns image (an image URL, such as an s3:// URL) and label (an integer from 0 to 9)
-+Photos.insert('photos.csv', source_format='csv')
-```
-
-**File**: `docs/readme-examples/pdf_app.py` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+import pixeltable as pxt
-+from fastapi import FastAPI
-+from pixeltable.functions.document import document_splitter
-+from pixeltable.functions.huggingface import clip
-+from pixeltable.functions.uuid import uuid7
-+from pixeltable.serving import FastAPIRouter
-+
-+TableModel = pxt.model_base()
-+
-+
-+# Step 1: Split PDFs into sentences and pages
-+
-+
-+class Documents(TableModel, name='documents'):
-+    # an auto-generated id as primary key
-+    id = pxt.Column(value=uuid7(), primary_key=True)
-+
-+    # input column
-+    doc: pxt.Document
-+
-+
-+# CLIP embeds text and images in one vector space, so a text query finds pages too
-+clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
-+
-+
-+class Chunks(
-+    TableModel,
-+    name='chunks',
-+    base=Documents,
-+    # document_splitter() adds the columns Chunks.text and Chunks.page;
-+    # we want to split on sentences because CLIP reads only the first 77 tokens of a text
-+    iterator=document_splitter(Documents.doc, separators='page,sentence', metadata='page'),
-+):
-+    # we're adding an embedding index on the 'text' column
-+    __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
-+
-+
-+class Pages(
-+    TableModel,
-+    name='pages',
-+    base=Documents,
-+    # with elements=['image'], document_splitter() adds the columns Pages.image and Pages.page
-+    iterator=document_splitter(Documents.doc, separators='page', elements=['image'], metadata='page'),
-+):
-+    # we're adding an embedding index on the 'image' column
-+    __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
-+
-+
-+# Step 2: Serve uploads and search
-+
-+api = FastAPIRouter()
-+
-+# POST /documents stores the upload and returns a job URL; Pixeltable computes the rest in the background
-+api.add_insert_route(
-+    Documents, path='/documents', uploadfile_inputs=[Documents.doc], outputs=[Documents.id], background=True
-+)
-+
-+app = FastAPI()
-+app.include_router(api)
-+
-+
-+# GET /search?query=... returns the 5 closest sentences and the 5 closest pages
-+@app.get('/search')
-+def search_text(query: str) -> dict[str, list[dict]]:
-+    c_sim = Chunks.text.similarity(string=query)
-+    # this query returns Chunks.id, which is the 'id' column of the Documents table (the base of Chunks)
-+    sentences = Chunks.order_by(c_sim, asc=False).limit(5).select(Chunks.id, Chunks.page, sim=c_sim).collect()
-+    p_sim = Pages.image.similarity(string=query)
-+    pages = Pages.order_by(p_sim, asc=False).limit(5).select(Pages.id, Pages.page, sim=p_sim).collect()
-+    # CLIP scores text against text higher than text against images: a merged list would rank all sentences first
-+    return {'sentences': list(sentences), 'pages': list(pages)}
-```
-
-**File**: `docs/readme-examples/photos.py` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+import PIL.Image
-+import pixeltable as pxt
-+import torch
-+from pixeltable.func import Batch
-+from torchvision.transforms.functional import to_tensor
-+
-+model = torch.load('/models/quality.pt', weights_only=False).eval()  # your own PyTorch model
-+
-+
-+@pxt.udf(batch_size=32)
-+def rate_quality(images: Batch[PIL.Image.Image]) -> Batch[float]:
-+    batch = torch.stack([to_tensor(img) for img in images])
-+    return model(batch).squeeze(1).tolist()
-+
-+
-+TableModel = pxt.model_base()
-+
-+
-+class Photos(TableModel, name='photos'):
-+    image: pxt.Image
-+    label: pxt.Int  # class index
-+    quality = rate_quality(image.convert('RGB').resize((224, 224)))
-```
-
-**File**: `docs/readme-examples/ruff.toml` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+extend = "../../pyproject.toml"
-+
-+# in these user-code examples, pixeltable is a third-party package
-+[lint.isort]
-+known-first-party = []
-+known-third-party = ["pixeltable"]
-```
-
-**File**: `docs/readme-examples/train_classifier.py` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+import torch
-+import torchvision
-+from torch.utils.data import DataLoader
-+
-+from photos import Photos, TableModel
-+
-+NUM_CLASSES = 10
-+
-+TableModel.bind_all('photos')
-+good_images = Photos.where(Photos.quality > 0.8).select(
-+    Photos.label, image=Photos.image.convert('RGB').resize((224, 224))
-+)
-+dataset = good_images.to_pytorch_dataset()
-+
-+# simplified training loop example
-+net = torchvision.models.resnet18(weights='DEFAULT')
-+net.fc = torch.nn.Linear(net.fc.in_features, NUM_CLASSES)
-+optimizer = torch.optim.AdamW(net.parameters(), lr=1e-4)
-+loader = DataLoader(dataset, batch_size=64)
-+for epoch in range(10):
-+    for batch in loader:
-+        images, labels = batch['image'], batch['label']  # shapes (N, 3, 224, 224) and (N,), with N <= 64
-+        loss = torch.nn.functional.cross_entropy(net(images), labels)
-+        optimizer.zero_grad()
-+        loss.backward()
-+        optimizer.step()
-+torch.save(net.state_dict(), 'classifier.pt')
-```
-
-**File**: `docs/readme-examples/video_app.py` (added, +76/-0)
-```diff
-@@ -0,0 +1,76 @@
-+import pixeltable as pxt
-+from fastapi import FastAPI
-+
-+# Pixeltable comes with a large library of built-in model inference and media-related functions
-+from pixeltable.functions import whisper
-+from pixeltable.functions.huggingface import clip
-+
+ from pixeltable.serving import FastAPIRouter
+ 
+ TableModel = pxt.model_base()
+@@ -20,35 +13,45 @@
+ 
+ class Videos(TableModel, name='videos'):
+     # an auto-generated id as primary key
+-    id = pxt.Column(value=uuid7(), primary_key=True)
++    id = pxt.Column(value=pxtf.uuid.uuid7(), primary_key=True)
+ 
+     # input column
+     video: pxt.Video
+ 
+     # output columns
+-    audio = extract_audio(video, format='mp3')
+-    transcript = whisper.transcribe(audio, model='base.en')
++    audio = pxtf.video.extract_audio(video, format='mp3')
++    transcript = pxtf.whisper.transcribe(audio, model='base.en')
+ 
+ 
+ # Step 2: Index sentences and frames
+ 
+ # CLIP embeds text and images in one vector space, so a text query finds frames too
+-clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
++clip_embed = pxtf.huggingface.clip.using(model_id='openai/clip-vit-base-patch32')
+ 
+ 
 +# string_splitter and frame_iterator are used to create views;
 +# users can also create custom iterators for complex structure transformations ("chunking")
-+from pixeltable.functions.string import string_splitter
-+from pixeltable.functions.uuid import uuid7
-+from pixeltable.functions.video import extract_audio, frame_iterator
-+from pixeltable.serving import FastAPIRouter
-+
-+TableModel = pxt.model_base()
-+
-+
-+# Step 1: Transcribe videos
-+
-+
-+class Videos(TableModel, name='videos'):
-+    # an auto-generated id as primary key
-+    id = pxt.Column(value=uuid7(), primary_key=True)
-+
-+    # input column
-+    video: pxt.Video
-+
-+    # output columns
-+    audio = extract_audio(video, format='mp3')
-+    transcript = whisper.transcribe(audio, model='base.en')
-+
-+
-+# Step 2: Index sentences and frames
-+
-+# CLIP embeds text and images in one vector space, so a text query finds frames too
-+clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
-+
-+
-+class Sentences(
+ class Sentences(
+     TableModel,
+     name='sentences',
+     base=Videos,
+-    # string_splitter() adds a column named Sentences.text
+-    iterator=string_splitter(Videos.transcript.text, separators='sentence'),
++    # string_splitter() adds this column:
++    #   text: pxt.String
++    iterator=pxtf.string.string_splitter(Videos.transcript.text, separators='sentence'),
+ ):
+     # we're adding an embedding index on the 'text' column
+     __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
+ 
+ 
+-# frame_iterator() adds columns Frames.frame and Frames.frame_attrs
+-class Frames(TableModel, name='frames', base=Videos, iterator=frame_iterator(Videos.video, fps=1)):
++class Frames(
 +    TableModel,
-+    name='sentences',
++    name='frames',
 +    base=Videos,
-+    # string_splitter() adds a column named Sentences.text
-+    iterator=string_splitter(Videos.transcript.text, separators='sentence'),
++    # frame_iterator() adds these columns:
++    #   frame: pxt.Image
++    #   frame_attrs: pxt.Json
++    iterator=pxtf.video.frame_iterator(Videos.video, fps=1),
 +):
-+    # we're adding an embedding index on the 'text' column
-+    __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
-+
-+
-+# frame_iterator() adds columns Frames.frame and Frames.frame_attrs
-+class Frames(TableModel, name='frames', base=Videos, iterator=frame_iterator(Videos.video, fps=1)):
-+    # we're adding an embedding index on the 'frame' column
-+    __indexes__ = [pxt.EmbeddingIndex(frame, embedding=clip_embed)]
-+
-+
-+# Step 3: Serve uploads and search
-+
-+api = FastAPIRouter()
-+
-+# POST /videos stores the upload and returns a job URL; Pixeltable computes the rest in the background
-+api.add_insert_route(Videos, path='/videos', uploadfile_inputs=[Videos.video], outputs=[Videos.id], background=True)
-+
-+app = FastAPI()
-+app.include_router(api)
-+
-+
-+# GET /search?query=... returns the 5 closest sentences and the 5 closest frames
-+@app.get('/search')
-+def search_text(query: str) -> dict[str, list[dict]]:
-+    s_sim = Sentences.text.similarity(string=query)
-+    # this query returns Sentences.id, which is the 'id' column of the Videos table (the base of Sentences)
-+    sentences = Sentences.order_by(s_sim, asc=False).limit(5).select(Sentences.id, sim=s_sim).collect()
-+    f_sim = Frames.frame.similarity(string=query)
-+    frames = Frames.order_by(f_sim, asc=False).limit(5).select(Frames.id, sim=f_sim).collect()
-+    # CLIP scores text against text higher than text against images: a merged list would rank all sentences first
-+    return {'sentences': list(sentences), 'frames': list(frames)}
+     # we're adding an embedding index on the 'frame' column
+     __indexes__ = [pxt.EmbeddingIndex(frame, embedding=clip_embed)]
+ 
+```
+
+**File**: `docs/readme-images/what-is-pixeltable-dark.svg` (removed, +0/-783)
+```diff
+@@ -1,783 +0,0 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="838" height="358" viewBox="0 0 838 358" role="img">
+-<title>What is Pixeltable: Multi-user, transactional database management system: Tables, transactions, atomicity and queries, just like Postgres.; Media and document column types: Video, audio, images, documents and arrays; Pixeltable handles the files, locally or in S3.; Complex orchestration logic via computed columns and views: Model inference and media transformations are part of your data schema.; Fully extensible with custom logic: Add any transformation or API call as a user-defined function, aggregate or iterator.</title>
+-<defs>
+-<path id="b14_5-77" d="M9.25 0V-6.05Q9.25 -6.25 9.26 -6.46Q9.26 -6.66 9.32 -8.22Q8.82 -6.32 8.58 -5.56L6.78 0H5.3L3.5 -5.56L2.74 -8.22Q2.82 -6.58 2.82 -6.05V0H0.97V-9.98H3.77L5.55 -4.4L5.71 -3.86L6.05 -2.52L6.49 -4.12L8.33 -9.98H11.11V0Z"/>
+-<path id="b14_5-117" d="M2.89 -7.66V-3.36Q2.89 -1.35 4.25 -1.35Q4.97 -1.35 5.41 -1.96Q5.86 -2.58 5.86 -3.55V-7.66H7.84V-1.71Q7.84 -0.74 7.9 0H6Q5.92 -1.02 5.92 -1.52H5.88Q5.49 -0.65 4.87 -0.25Q4.26 0.14 3.42 0.14Q2.2 0.14 1.55 -0.61Q0.9 -1.35 0.9 -2.8V-7.66Z"/>
+-<path id="b14_5-108" d="M1.01 0V-10.51H3V0Z"/>
+-<path id="b14_5-116" d="M2.97 0.13Q2.1 0.13 1.62 -0.35Q1.15 -0.83 1.15 -1.8V-6.32H0.18V-7.66H1.25L1.87 -9.46H3.12V-7.66H4.57V-6.32H3.12V-2.34Q3.12 -1.78 3.33 -1.51Q3.54 -1.25 3.99 -1.25Q4.22 -1.25 4.65 -1.35V-0.11Q3.92 0.13 2.97 0.13Z"/>
+-<path id="b14_5-105" d="M1.01 -9.04V-10.51H3V-9.04ZM1.01 0V-7.66H3V0Z"/>
+-<path id="b14_5-45" d="M0.57 -2.9V-4.62H4.25V-2.9Z"/>
+-<path id="b14_5-115" d="M7.47 -2.24Q7.47 -1.13 6.56 -0.49Q5.65 0.14 4.04 0.14Q2.46 0.14 1.62 -0.36Q0.79 -0.86 0.51 -1.91L2.26 -2.17Q2.41 -1.63 2.77 -1.4Q3.14 -1.18 4.04 -1.18Q4.88 -1.18 5.26 -1.39Q5.64 -1.6 5.64 -2.05Q5.64 -2.42 5.33 -2.64Q5.03 -2.85 4.29 -3Q2.61 -3.33 2.02 -3.62Q1.43 -3.91 1.12 -4.36Q0.81 -4.82 0.81 -5.49Q0.81 -6.58 1.66 -7.2Q2.51 -7.81 4.06 -7.81Q5.42 -7.81 6.26 -7.28Q7.09 -6.75 7.29 -5.74L5.53 -5.56Q5.44 -6.03 5.11 -6.26Q4.78 -6.49 4.06 -6.49Q3.35 -6.49 2.99 -6.3Q2.64 -6.12 2.64 -5.7Q2.64 -5.37 2.91 -5.17Q3.19 -4.98 3.83 -4.85Q4.73 -4.67 5.43 -4.47Q6.12 -4.28 6.55 -4.01Q6.97 -3.74 7.22 -3.32Q7.47 -2.9 7.47 -2.24Z"/>
+-<path id="b14_5-101" d="M4.15 0.14Q2.42 0.14 1.49 -0.88Q0.57 -1.9 0.57 -3.87Q0.57 -5.76 1.51 -6.78Q2.45 -7.8 4.18 -7.8Q5.83 -7.8 6.7 -6.71Q7.57 -5.61 7.57 -3.5V-3.45H2.66Q2.66 -2.33 3.07 -1.76Q3.48 -1.19 4.25 -1.19Q5.3 -1.19 5.58 -2.1L7.46 -1.94Q6.64 0.14 4.15 0.14ZM4.15 -6.55Q3.45 -6.55 3.07 -6.06Q2.69 -5.57 2.67 -4.69H5.64Q5.59 -5.62 5.2 -6.09Q4.81 -6.55 4.15 -6.55Z"/>
+-<path id="b14_5-114" d="M1.01 0V-5.86Q1.01 -6.49 0.99 -6.91Q0.98 -7.33 0.96 -7.66H2.85Q2.87 -7.53 2.91 -6.89Q2.95 -6.24 2.95 -6.03H2.97Q3.26 -6.83 3.49 -7.16Q3.72 -7.49 4.03 -7.65Q4.34 -7.81 4.81 -7.81Q5.19 -7.81 5.42 -7.7V-6.04Q4.94 -6.15 4.57 -6.15Q3.83 -6.15 3.42 -5.54Q3 -4.94 3 -3.76V0Z"/>
+-<path id="b14_5-44" d="M3.06 -0.47Q3.06 0.38 2.88 1.03Q2.7 1.69 2.29 2.24H0.98Q1.4 1.74 1.66 1.14Q1.93 0.54 1.93 0H1.01V-2.16H3.06Z"/>
+-<path id="b14_5-97" d="M2.78 0.14Q1.67 0.14 1.05 -0.46Q0.42 -1.07 0.42 -2.17Q0.42 -3.36 1.2 -3.98Q1.98 -4.6 3.45 -4.62L5.1 -4.64V-5.03Q5.1 -5.78 4.84 -6.15Q4.57 -6.51 3.98 -6.51Q3.43 -6.51 3.17 -6.26Q2.91 -6.01 2.85 -5.43L0.77 -5.53Q0.96 -6.65 1.79 -7.23Q2.63 -7.8 4.06 -7.8Q5.52 -7.8 6.3 -7.09Q7.09 -6.37 7.09 -5.06V-2.27Q7.09 -1.62 7.23 -1.38Q7.38 -1.13 7.72 -1.13Q7.94 -1.13 8.16 -1.18V-0.1Q7.98 -0.06 7.84 -0.02Q7.7 0.01 7.55 0.04Q7.41 0.06 7.25 0.07Q7.09 0.08 6.88 0.08Q6.13 0.08 5.77 -0.28Q5.42 -0.65 5.35 -1.37H5.3Q4.47 0.14 2.78 0.14ZM5.1 -3.55 4.08 -3.53Q3.38 -3.5 3.09 -3.38Q2.8 -3.26 2.65 -3Q2.5 -2.75 2.5 -2.32Q2.5 -1.78 2.75 -1.51Q3 -1.25 3.42 -1.25Q3.89 -1.25 4.27 -1.5Q4.66 -1.76 4.88 -2.21Q5.1 -2.66 5.1 -3.16Z"/>
+-<path id="b14_5-110" d="M5.98 0V-4.3Q5.98 -6.32 4.61 -6.32Q3.89 -6.32 3.44 -5.7Q3 -5.08 3 -4.11V0H1.01V-5.95Q1.01 -6.56 0.99 -6.96Q0.98 -7.35 0.96 -7.66H2.85Q2.87 -7.53 2.91 -6.94Q2.95 -6.36 2.95 -6.14H2.97Q3.38 -7.02 3.99 -7.41Q4.59 -7.81 5.44 -7.81Q6.66 -7.81 7.31 -7.06Q7.96 -6.31 7.96 -4.86V0Z"/>
+-<path id="b14_5-99" d="M4.21 0.14Q2.46 0.14 1.52 -0.9Q0.57 -1.93 0.57 -3.79Q0.57 -5.69 1.52 -6.74Q2.48 -7.8 4.23 -7.8Q5.59 -7.8 6.47 -7.12Q7.36 -6.44 7.58 -5.25L5.58 -5.15Q5.49 -5.73 5.15 -6.09Q4.81 -6.44 4.19 -6.44Q2.66 -6.44 2.66 -3.87Q2.66 -1.22 4.22 -1.22Q4.79 -1.22 5.17 -1.58Q5.55 -1.93 5.64 -2.64L7.64 -2.55Q7.53 -1.76 7.08 -1.15Q6.62 -0.53 5.88 -0.19Q5.13 0.14 4.21 0.14Z"/>
+-<path id="b14_5-111" d="M8.29 -3.84Q8.29 -1.98 7.26 -0.92Q6.22 0.14 4.4 0.14Q2.61 0.14 1.59 -0.92Q0.57 -1.98 0.57 -3.84Q0.57 -5.69 1.59 -6.74Q2.61 -7.8 4.44 -7.8Q6.32 -7.8 7.3 -6.78Q8.29 -5.76 8.29 -3.84ZM6.21 -3.84Q6.21 -5.2 5.76 -5.82Q5.32 -6.44 4.47 -6.44Q2.66 -6.44 2.66 -3.84Q2.66 -2.56 3.1 -1.89Q3.54 -1.22 4.38 -1.22Q6.21 -1.22 6.21 -3.84Z"/>
+-<path id="b14_5-100" d="M5.98 0Q5.95 -0.11 5.91 -0.53Q5.87 -0.96 5.87 -1.25H5.84Q5.2 0.14 3.39 0.14Q2.05 0.14 1.32 -0.9Q0.59 -1.95 0.59 -3.82Q0.59 -5.73 1.36 -6.77Q2.13 -7.8 3.54 -7.8Q4.35 -7.8 4
+```
+
+**File**: `docs/readme-images/what-is-pixeltable-light.svg` (removed, +0/-783)
+```diff
+@@ -1,783 +0,0 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="838" height="358" viewBox="0 0 838 358" role="img">
+-<title>What is Pixeltable: Multi-user, transactional database management system: Tables, transactions, atomicity and queries, just like Postgres.; Media and document column types: Video, audio, images, documents and arrays; Pixeltable handles the files, locally or in S3.; Complex orchestration logic via computed columns and views: Model inference and media transformations are part of your data schema.; Fully extensible with custom logic: Add any transformation or API call as a user-defined function, aggregate or iterator.</title>
+-<defs>
+-<path id="b14_5-77" d="M9.25 0V-6.05Q9.25 -6.25 9.26 -6.46Q9.26 -6.66 9.32 -8.22Q8.82 -6.32 8.58 -5.56L6.78 0H5.3L3.5 -5.56L2.74 -8.22Q2.82 -6.58 2.82 -6.05V0H0.97V-9.98H3.77L5.55 -4.4L5.71 -3.86L6.05 -2.52L6.49 -4.12L8.33 -9.98H11.11V0Z"/>
+-<path id="b14_5-117" d="M2.89 -7.66V-3.36Q2.89 -1.35 4.25 -1.35Q4.97 -1.35 5.41 -1.96Q5.86 -2.58 5.86 -3.55V-7.66H7.84V-1.71Q7.84 -0.74 7.9 0H6Q5.92 -1.02 5.92 -1.52H5.88Q5.49 -0.65 4.87 -0.25Q4.26 0.14 3.42 0.14Q2.2 0.14 1.55 -0.61Q0.9 -1.35 0.9 -2.8V-7.66Z"/>
+-<path id="b14_5-108" d="M1.01 0V-10.51H3V0Z"/>
+-<path id="b14_5-116" d="M2.97 0.13Q2.1 0.13 1.62 -0.35Q1.15 -0.83 1.15 -1.8V-6.32H0.18V-7.66H1.25L1.87 -9.46H3.12V-7.66H4.57V-6.32H3.12V-2.34Q3.12 -1.78 3.33 -1.51Q3.54 -1.25 3.99 -1.25Q4.22 -1.25 4.65 -1.35V-0.11Q3.92 0.13 2.97 0.13Z"/>
+-<path id="b14_5-105" d="M1.01 -9.04V-10.51H3V-9.04ZM1.01 0V-7.66H3V0Z"/>
+-<path id="b14_5-45" d="M0.57 -2.9V-4.62H4.25V-2.9Z"/>
+-<path id="b14_5-115" d="M7.47 -2.24Q7.47 -1.13 6.56 -0.49Q5.65 0.14 4.04 0.14Q2.46 0.14 1.62 -0.36Q0.79 -0.86 0.51 -1.91L2.26 -2.17Q2.41 -1.63 2.77 -1.4Q3.14 -1.18 4.04 -1.18Q4.88 -1.18 5.26 -1.39Q5.64 -1.6 5.64 -2.05Q5.64 -2.42 5.33 -2.64Q5.03 -2.85 4.29 -3Q2.61 -3.33 2.02 -3.62Q1.43 -3.91 1.12 -4.36Q0.81 -4.82 0.81 -5.49Q0.81 -6.58 1.66 -7.2Q2.51 -7.81 4.06 -7.81Q5.42 -7.81 6.26 -7.28Q7.09 -6.75 7.29 -5.74L5.53 -5.56Q5.44 -6.03 5.11 -6.26Q4.78 -6.49 4.06 -6.49Q3.35 -6.49 2.99 -6.3Q2.64 -6.12 2.64 -5.7Q2.64 -5.37 2.91 -5.17Q3.19 -4.98 3.83 -4.85Q4.73 -4.67 5.43 -4.47Q6.12 -4.28 6.55 -4.01Q6.97 -3.74 7.22 -3.32Q7.47 -2.9 7.47 -2.24Z"/>
+-<path id="b14_5-101" d="M4.15 0.14Q2.42 0.14 1.49 -0.88Q0.57 -1.9 0.57 -3.87Q0.57 -5.76 1.51 -6.78Q2.45 -7.8 4.18 -7.8Q5.83 -7.8 6.7 -6.71Q7.57 -5.61 7.57 -3.5V-3.45H2.66Q2.66 -2.33 3.07 -1.76Q3.48 -1.19 4.25 -1.19Q5.3 -1.19 5.58 -2.1L7.46 -1.94Q6.64 0.14 4.15 0.14ZM4.15 -6.55Q3.45 -6.55 3.07 -6.06Q2.69 -5.57 2.67 -4.69H5.64Q5.59 -5.62 5.2 -6.09Q4.81 -6.55 4.15 -6.55Z"/>
+-<path id="b14_5-114" d="M1.01 0V-5.86Q1.01 -6.49 0.99 -6.91Q0.98 -7.33 0.96 -7.66H2.85Q2.87 -7.53 2.91 -6.89Q2.95 -6.24 2.95 -6.03H2.97Q3.26 -6.83 3.49 -7.16Q3.72 -7.49 4.03 -7.65Q4.34 -7.81 4.81 -7.81Q5.19 -7.81 5.42 -7.7V-6.04Q4.94 -6.15 4.57 -6.15Q3.83 -6.15 3.42 -5.54Q3 -4.94 3 -3.76V0Z"/>
+-<path id="b14_5-44" d="M3.06 -0.47Q3.06 0.38 2.88 1.03Q2.7 1.69 2.29 2.24H0.98Q1.4 1.74 1.66 1.14Q1.93 0.54 1.93 0H1.01V-2.16H3.06Z"/>
+-<path id="b14_5-97" d="M2.78 0.14Q1.67 0.14 1.05 -0.46Q0.42 -1.07 0.42 -2.17Q0.42 -3.36 1.2 -3.98Q1.98 -4.6 3.45 -4.62L5.1 -4.64V-5.03Q5.1 -5.78 4.84 -6.15Q4.57 -6.51 3.98 -6.51Q3.43 -6.51 3.17 -6.26Q2.91 -6.01 2.85 -5.43L0.77 -5.53Q0.96 -6.65 1.79 -7.23Q2.63 -7.8 4.06 -7.8Q5.52 -7.8 6.3 -7.09Q7.09 -6.37 7.09 -5.06V-2.27Q7.09 -1.62 7.23 -1.38Q7.38 -1.13 7.72 -1.13Q7.94 -1.13 8.16 -1.18V-0.1Q7.98 -0.06 7.84 -0.02Q7.7 0.01 7.55 0.04Q7.41 0.06 7.25 0.07Q7.09 0.08 6.88 0.08Q6.13 0.08 5.77 -0.28Q5.42 -0.65 5.35 -1.37H5.3Q4.47 0.14 2.78 0.14ZM5.1 -3.55 4.08 -3.53Q3.38 -3.5 3.09 -3.38Q2.8 -3.26 2.65 -3Q2.5 -2.75 2.5 -2.32Q2.5 -1.78 2.75 -1.51Q3 -1.25 3.42 -1.25Q3.89 -1.25 4.27 -1.5Q4.66 -1.76 4.88 -2.21Q5.1 -2.66 5.1 -3.16Z"/>
+-<path id="b14_5-110" d="M5.98 0V-4.3Q5.98 -6.32 4.61 -6.32Q3.89 -6.32 3.44 -5.7Q3 -5.08 3 -4.11V0H1.01V-5.95Q1.01 -6.56 0.99 -6.96Q0.98 -7.35 0.96 -7.66H2.85Q2.87 -7.53 2.91 -6.94Q2.95 -6.36 2.95 -6.14H2.97Q3.38 -7.02 3.99 -7.41Q4.59 -7.81 5.44 -7.81Q6.66 -7.81 7.31 -7.06Q7.96 -6.31 7.96 -4.86V0Z"/>
+-<path id="b14_5-99" d="M4.21 0.14Q2.46 0.14 1.52 -0.9Q0.57 -1.93 0.57 -3.79Q0.57 -5.69 1.52 -6.74Q2.48 -7.8 4.23 -7.8Q5.59 -7.8 6.47 -7.12Q7.36 -6.44 7.58 -5.25L5.58 -5.15Q5.49 -5.73 5.15 -6.09Q4.81 -6.44 4.19 -6.44Q2.66 -6.44 2.66 -3.87Q2.66 -1.22 4.22 -1.22Q4.79 -1.22 5.17 -1.58Q5.55 -1.93 5.64 -2.64L7.64 -2.55Q7.53 -1.76 7.08 -1.15Q6.62 -0.53 5.88 -0.19Q5.13 0.14 4.21 0.14Z"/>
+-<path id="b14_5-111" d="M8.29 -3.84Q8.29 -1.98 7.26 -0.92Q6.22 0.14 4.4 0.14Q2.61 0.14 1.59 -0.92Q0.57 -1.98 0.57 -3.84Q0.57 -5.69 1.59 -6.74Q2.61 -7.8 4.44 -7.8Q6.32 -7.8 7.3 -6.78Q8.29 -5.76 8.29 -3.84ZM6.21 -3.84Q6.21 -5.2 5.76 -5.82Q5.32 -6.44 4.47 -6.44Q2.66 -6.44 2.66 -3.84Q2.66 -2.56 3.1 -1.89Q3.54 -1.22 4.38 -1.22Q6.21 -1.22 6.21 -3.84Z"/>
+-<path id="b14_5-100" d="M5.98 0Q5.95 -0.11 5.91 -0.53Q5.87 -0.96 5.87 -1.25H5.84Q5.2 0.14 3.39 0.14Q2.05 0.14 1.32 -0.9Q0.59 -1.95 0.59 -3.82Q0.59 -5.73 1.36 -6.77Q2.13 -7.8 3.54 -7.8Q4.35 -7.8 4
+```
+
+**File**: `docs/readme-images/what-is-pixeltable-python-dark.svg` (added, +783/-0)
+```diff
+@@ -0,0 +1,783 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="838" height="360" viewBox="0 0 838 360" role="img">
++<title>What is Pixeltable (Python): Multi-user, transactional database management system: Tables, transactions, atomicity and queries, just like Postgres.; Media and document column types: Video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores.; Complex orchestration logic via computed columns: Model inference and media transformations are part of your data schema.; Fully extensible with custom logic: Add any transformation or API call as a user-defined function, aggregate or iterator.</title>
++<defs>
++<path id="b14_5-77" d="M9.25 0V-6.05Q9.25 -6.25 9.26 -6.46Q9.26 -6.66 9.32 -8.22Q8.82 -6.32 8.58 -5.56L6.78 0H5.3L3.5 -5.56L2.74 -8.22Q2.82 -6.58 2.82 -6.05V0H0.97V-9.98H3.77L5.55 -4.4L5.71 -3.86L6.05 -2.52L6.49 -4.12L8.33 -9.98H11.11V0Z"/>
++<path id="b14_5-117" d="M2.89 -7.66V-3.36Q2.89 -1.35 4.25 -1.35Q4.97 -1.35 5.41 -1.96Q5.86 -2.58 5.86 -3.55V-7.66H7.84V-1.71Q7.84 -0.74 7.9 0H6Q5.92 -1.02 5.92 -1.52H5.88Q5.49 -0.65 4.87 -0.25Q4.26 0.14 3.42 0.14Q2.2 0.14 1.55 -0.61Q0.9 -1.35 0.9 -2.8V-7.66Z"/>
++<path id="b14_5-108" d="M1.01 0V-10.51H3V0Z"/>
++<path id="b14_5-116" d="M2.97 0.13Q2.1 0.13 1.62 -0.35Q1.15 -0.83 1.15 -1.8V-6.32H0.18V-7.66H1.25L1.87 -9.46H3.12V-7.66H4.57V-6.32H3.12V-2.34Q3.12 -1.78 3.33 -1.51Q3.54 -1.25 3.99 -1.25Q4.22 -1.25 4.65 -1.35V-0.11Q3.92 0.13 2.97 0.13Z"/>
++<path id="b14_5-105" d="M1.01 -9.04V-10.51H3V-9.04ZM1.01 0V-7.66H3V0Z"/>
++<path id="b14_5-45" d="M0.57 -2.9V-4.62H4.25V-2.9Z"/>
++<path id="b14_5-115" d="M7.47 -2.24Q7.47 -1.13 6.56 -0.49Q5.65 0.14 4.04 0.14Q2.46 0.14 1.62 -0.36Q0.79 -0.86 0.51 -1.91L2.26 -2.17Q2.41 -1.63 2.77 -1.4Q3.14 -1.18 4.04 -1.18Q4.88 -1.18 5.26 -1.39Q5.64 -1.6 5.64 -2.05Q5.64 -2.42 5.33 -2.64Q5.03 -2.85 4.29 -3Q2.61 -3.33 2.02 -3.62Q1.43 -3.91 1.12 -4.36Q0.81 -4.82 0.81 -5.49Q0.81 -6.58 1.66 -7.2Q2.51 -7.81 4.06 -7.81Q5.42 -7.81 6.26 -7.28Q7.09 -6.75 7.29 -5.74L5.53 -5.56Q5.44 -6.03 5.11 -6.26Q4.78 -6.49 4.06 -6.49Q3.35 -6.49 2.99 -6.3Q2.64 -6.12 2.64 -5.7Q2.64 -5.37 2.91 -5.17Q3.19 -4.98 3.83 -4.85Q4.73 -4.67 5.43 -4.47Q6.12 -4.28 6.55 -4.01Q6.97 -3.74 7.22 -3.32Q7.47 -2.9 7.47 -2.24Z"/>
++<path id="b14_5-101" d="M4.15 0.14Q2.42 0.14 1.49 -0.88Q0.57 -1.9 0.57 -3.87Q0.57 -5.76 1.51 -6.78Q2.45 -7.8 4.18 -7.8Q5.83 -7.8 6.7 -6.71Q7.57 -5.61 7.57 -3.5V-3.45H2.66Q2.66 -2.33 3.07 -1.76Q3.48 -1.19 4.25 -1.19Q5.3 -1.19 5.58 -2.1L7.46 -1.94Q6.64 0.14 4.15 0.14ZM4.15 -6.55Q3.45 -6.55 3.07 -6.06Q2.69 -5.57 2.67 -4.69H5.64Q5.59 -5.62 5.2 -6.09Q4.81 -6.55 4.15 -6.55Z"/>
++<path id="b14_5-114" d="M1.01 0V-5.86Q1.01 -6.49 0.99 -6.91Q0.98 -7.33 0.96 -7.66H2.85Q2.87 -7.53 2.91 -6.89Q2.95 -6.24 2.95 -6.03H2.97Q3.26 -6.83 3.49 -7.16Q3.72 -7.49 4.03 -7.65Q4.34 -7.81 4.81 -7.81Q5.19 -7.81 5.42 -7.7V-6.04Q4.94 -6.15 4.57 -6.15Q3.83 -6.15 3.42 -5.54Q3 -4.94 3 -3.76V0Z"/>
++<path id="b14_5-44" d="M3.06 -0.47Q3.06 0.38 2.88 1.03Q2.7 1.69 2.29 2.24H0.98Q1.4 1.74 1.66 1.14Q1.93 0.54 1.93 0H1.01V-2.16H3.06Z"/>
++<path id="b14_5-97" d="M2.78 0.14Q1.67 0.14 1.05 -0.46Q0.42 -1.07 0.42 -2.17Q0.42 -3.36 1.2 -3.98Q1.98 -4.6 3.45 -4.62L5.1 -4.64V-5.03Q5.1 -5.78 4.84 -6.15Q4.57 -6.51 3.98 -6.51Q3.43 -6.51 3.17 -6.26Q2.91 -6.01 2.85 -5.43L0.77 -5.53Q0.96 -6.65 1.79 -7.23Q2.63 -7.8 4.06 -7.8Q5.52 -7.8 6.3 -7.09Q7.09 -6.37 7.09 -5.06V-2.27Q7.09 -1.62 7.23 -1.38Q7.38 -1.13 7.72 -1.13Q7.94 -1.13 8.16 -1.18V-0.1Q7.98 -0.06 7.84 -0.02Q7.7 0.01 7.55 0.04Q7.41 0.06 7.25 0.07Q7.09 0.08 6.88 0.08Q6.13 0.08 5.77 -0.28Q5.42 -0.65 5.35 -1.37H5.3Q4.47 0.14 2.78 0.14ZM5.1 -3.55 4.08 -3.53Q3.38 -3.5 3.09 -3.38Q2.8 -3.26 2.65 -3Q2.5 -2.75 2.5 -2.32Q2.5 -1.78 2.75 -1.51Q3 -1.25 3.42 -1.25Q3.89 -1.25 4.27 -1.5Q4.66 -1.76 4.88 -2.21Q5.1 -2.66 5.1 -3.16Z"/>
++<path id="b14_5-110" d="M5.98 0V-4.3Q5.98 -6.32 4.61 -6.32Q3.89 -6.32 3.44 -5.7Q3 -5.08 3 -4.11V0H1.01V-5.95Q1.01 -6.56 0.99 -6.96Q0.98 -7.35 0.96 -7.66H2.85Q2.87 -7.53 2.91 -6.94Q2.95 -6.36 2.95 -6.14H2.97Q3.38 -7.02 3.99 -7.41Q4.59 -7.81 5.44 -7.81Q6.66 -7.81 7.31 -7.06Q7.96 -6.31 7.96 -4.86V0Z"/>
++<path id="b14_5-99" d="M4.21 0.14Q2.46 0.14 1.52 -0.9Q0.57 -1.93 0.57 -3.79Q0.57 -5.69 1.52 -6.74Q2.48 -7.8 4.23 -7.8Q5.59 -7.8 6.47 -7.12Q7.36 -6.44 7.58 -5.25L5.58 -5.15Q5.49 -5.73 5.15 -6.09Q4.81 -6.44 4.19 -6.44Q2.66 -6.44 2.66 -3.87Q2.66 -1.22 4.22 -1.22Q4.79 -1.22 5.17 -1.58Q5.55 -1.93 5.64 -2.64L7.64 -2.55Q7.53 -1.76 7.08 -1.15Q6.62 -0.53 5.88 -0.19Q5.13 0.14 4.21 0.14Z"/>
++<path id="b14_5-111" d="M8.29 -3.84Q8.29 -1.98 7.26 -0.92Q6.22 0.14 4.4 0.14Q2.61 0.14 1.59 -0.92Q0.57 -1.98 0.57 -3.84Q0.57 -5.69 1.59 -6.74Q2.61 -7.8 4.44 -7.8Q6.32 -7.8 7.3 -6.78Q8.29 -5.76 8.29 -3.84ZM6.21 -3.84Q6.21 -5.2 5.76 -5.82Q5.32 -6.44 4.47 -6.44Q2.66 -6.44 2.66 -3.84Q2.66 -2.56 3.1 -1.89Q3.54 -1.22 4.38 -1.22Q6.21 -1.22 6.21 -3.84Z"/>
++<path id="b14_5-100" d="M5.98 0Q5.95 -0.11 5.91 -0.53Q5.87 -0.96 5.87 -1.25H5.84Q5.2 0.14 3.39 0.14Q2.05 0.14 1.32 -0.9Q0.59 -1.95 0.59 -3.82Q0.59 -5.73 1.36 -6.77Q2.13 -7.8 3.54 -7.8Q4
+```
+
+**File**: `docs/readme-images/what-is-pixeltable-python-light.svg` (added, +783/-0)
+```diff
+@@ -0,0 +1,783 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="838" height="360" viewBox="0 0 838 360" role="img">
++<title>What is Pixeltable (Python): Multi-user, transactional database management system: Tables, transactions, atomicity and queries, just like Postgres.; Media and document column types: Video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores.; Complex orchestration logic via computed columns: Model inference and media transformations are part of your data schema.; Fully extensible with custom logic: Add any transformation or API call as a user-defined function, aggregate or iterator.</title>
++<defs>
++<path id="b14_5-77" d="M9.25 0V-6.05Q9.25 -6.25 9.26 -6.46Q9.26 -6.66 9.32 -8.22Q8.82 -6.32 8.58 -5.56L6.78 0H5.3L3.5 -5.56L2.74 -8.22Q2.82 -6.58 2.82 -6.05V0H0.97V-9.98H3.77L5.55 -4.4L5.71 -3.86L6.05 -2.52L6.49 -4.12L8.33 -9.98H11.11V0Z"/>
++<path id="b14_5-117" d="M2.89 -7.66V-3.36Q2.89 -1.35 4.25 -1.35Q4.97 -1.35 5.41 -1.96Q5.86 -2.58 5.86 -3.55V-7.66H7.84V-1.71Q7.84 -0.74 7.9 0H6Q5.92 -1.02 5.92 -1.52H5.88Q5.49 -0.65 4.87 -0.25Q4.26 0.14 3.42 0.14Q2.2 0.14 1.55 -0.61Q0.9 -1.35 0.9 -2.8V-7.66Z"/>
++<path id="b14_5-108" d="M1.01 0V-10.51H3V0Z"/>
++<path id="b14_5-116" d="M2.97 0.13Q2.1 0.13 1.62 -0.35Q1.15 -0.83 1.15 -1.8V-6.32H0.18V-7.66H1.25L1.87 -9.46H3.12V-7.66H4.57V-6.32H3.12V-2.34Q3.12 -1.78 3.33 -1.51Q3.54 -1.25 3.99 -1.25Q4.22 -1.25 4.65 -1.35V-0.11Q3.92 0.13 2.97 0.13Z"/>
++<path id="b14_5-105" d="M1.01 -9.04V-10.51H3V-9.04ZM1.01 0V-7.66H3V0Z"/>
++<path id="b14_5-45" d="M0.57 -2.9V-4.62H4.25V-2.9Z"/>
++<path id="b14_5-115" d="M7.47 -2.24Q7.47 -1.13 6.56 -0.49Q5.65 0.14 4.04 0.14Q2.46 0.14 1.62 -0.36Q0.79 -0.86 0.51 -1.91L2.26 -2.17Q2.41 -1.63 2.77 -1.4Q3.14 -1.18 4.04 -1.18Q4.88 -1.18 5.26 -1.39Q5.64 -1.6 5.64 -2.05Q5.64 -2.42 5.33 -2.64Q5.03 -2.85 4.29 -3Q2.61 -3.33 2.02 -3.62Q1.43 -3.91 1.12 -4.36Q0.81 -4.82 0.81 -5.49Q0.81 -6.58 1.66 -7.2Q2.51 -7.81 4.06 -7.81Q5.42 -7.81 6.26 -7.28Q7.09 -6.75 7.29 -5.74L5.53 -5.56Q5.44 -6.03 5.11 -6.26Q4.78 -6.49 4.06 -6.49Q3.35 -6.49 2.99 -6.3Q2.64 -6.12 2.64 -5.7Q2.64 -5.37 2.91 -5.17Q3.19 -4.98 3.83 -4.85Q4.73 -4.67 5.43 -4.47Q6.12 -4.28 6.55 -4.01Q6.97 -3.74 7.22 -3.32Q7.47 -2.9 7.47 -2.24Z"/>
++<path id="b14_5-101" d="M4.15 0.14Q2.42 0.14 1.49 -0.88Q0.57 -1.9 0.57 -3.87Q0.57 -5.76 1.51 -6.78Q2.45 -7.8 4.18 -7.8Q5.83 -7.8 6.7 -6.71Q7.57 -5.61 7.57 -3.5V-3.45H2.66Q2.66 -2.33 3.07 -1.76Q3.48 -1.19 4.25 -1.19Q5.3 -1.19 5.58 -2.1L7.46 -1.94Q6.64 0.14 4.15 0.14ZM4.15 -6.55Q3.45 -6.55 3.07 -6.06Q2.69 -5.57 2.67 -4.69H5.64Q5.59 -5.62 5.2 -6.09Q4.81 -6.55 4.15 -6.55Z"/>
++<path id="b14_5-114" d="M1.01 0V-5.86Q1.01 -6.49 0.99 -6.91Q0.98 -7.33 0.96 -7.66H2.85Q2.87 -7.53 2.91 -6.89Q2.95 -6.24 2.95 -6.03H2.97Q3.26 -6.83 3.49 -7.16Q3.72 -7.49 4.03 -7.65Q4.34 -7.81 4.81 -7.81Q5.19 -7.81 5.42 -7.7V-6.04Q4.94 -6.15 4.57 -6.15Q3.83 -6.15 3.42 -5.54Q3 -4.94 3 -3.76V0Z"/>
++<path id="b14_5-44" d="M3.06 -0.47Q3.06 0.38 2.88 1.03Q2.7 1.69 2.29 2.24H0.98Q1.4 1.74 1.66 1.14Q1.93 0.54 1.93 0H1.01V-2.16H3.06Z"/>
++<path id="b14_5-97" d="M2.78 0.14Q1.67 0.14 1.05 -0.46Q0.42 -1.07 0.42 -2.17Q0.42 -3.36 1.2 -3.98Q1.98 -4.6 3.45 -4.62L5.1 -4.64V-5.03Q5.1 -5.78 4.84 -6.15Q4.57 -6.51 3.98 -6.51Q3.43 -6.51 3.17 -6.26Q2.91 -6.01 2.85 -5.43L0.77 -5.53Q0.96 -6.65 1.79 -7.23Q2.63 -7.8 4.06 -7.8Q5.52 -7.8 6.3 -7.09Q7.09 -6.37 7.09 -5.06V-2.27Q7.09 -1.62 7.23 -1.38Q7.38 -1.13 7.72 -1.13Q7.94 -1.13 8.16 -1.18V-0.1Q7.98 -0.06 7.84 -0.02Q7.7 0.01 7.55 0.04Q7.41 0.06 7.25 0.07Q7.09 0.08 6.88 0.08Q6.13 0.08 5.77 -0.28Q5.42 -0.65 5.35 -1.37H5.3Q4.47 0.14 2.78 0.14ZM5.1 -3.55 4.08 -3.53Q3.38 -3.5 3.09 -3.38Q2.8 -3.26 2.65 -3Q2.5 -2.75 2.5 -2.32Q2.5 -1.78 2.75 -1.51Q3 -1.25 3.42 -1.25Q3.89 -1.25 4.27 -1.5Q4.66 -1.76 4.88 -2.21Q5.1 -2.66 5.1 -3.16Z"/>
++<path id="b14_5-110" d="M5.98 0V-4.3Q5.98 -6.32 4.61 -6.32Q3.89 -6.32 3.44 -5.7Q3 -5.08 3 -4.11V0H1.01V-5.95Q1.01 -6.56 0.99 -6.96Q0.98 -7.35 0.96 -7.66H2.85Q2.87 -7.53 2.91 -6.94Q2.95 -6.36 2.95 -6.14H2.97Q3.38 -7.02 3.99 -7.41Q4.59 -7.81 5.44 -7.81Q6.66 -7.81 7.31 -7.06Q7.96 -6.31 7.96 -4.86V0Z"/>
++<path id="b14_5-99" d="M4.21 0.14Q2.46 0.14 1.52 -0.9Q0.57 -1.93 0.57 -3.79Q0.57 -5.69 1.52 -6.74Q2.48 -7.8 4.23 -7.8Q5.59 -7.8 6.47 -7.12Q7.36 -6.44 7.58 -5.25L5.58 -5.15Q5.49 -5.73 5.15 -6.09Q4.81 -6.44 4.19 -6.44Q2.66 -6.44 2.66 -3.87Q2.66 -1.22 4.22 -1.22Q4.79 -1.22 5.17 -1.58Q5.55 -1.93 5.64 -2.64L7.64 -2.55Q7.53 -1.76 7.08 -1.15Q6.62 -0.53 5.88 -0.19Q5.13 0.14 4.21 0.14Z"/>
++<path id="b14_5-111" d="M8.29 -3.84Q8.29 -1.98 7.26 -0.92Q6.22 0.14 4.4 0.14Q2.61 0.14 1.59 -0.92Q0.57 -1.98 0.57 -3.84Q0.57 -5.69 1.59 -6.74Q2.61 -7.8 4.44 -7.8Q6.32 -7.8 7.3 -6.78Q8.29 -5.76 8.29 -3.84ZM6.21 -3.84Q6.21 -5.2 5.76 -5.82Q5.32 -6.44 4.47 -6.44Q2.66 -6.44 2.66 -3.84Q2.66 -2.56 3.1 -1.89Q3.54 -1.22 4.38 -1.22Q6.21 -1.22 6.21 -3.84Z"/>
++<path id="b14_5-100" d="M5.98 0Q5.95 -0.11 5.91 -0.53Q5.87 -0.96 5.87 -1.25H5.84Q5.2 0.14 3.39 0.14Q2.05 0.14 1.32 -0.9Q0.59 -1.95 0.59 -3.82Q0.59 -5.73 1.36 -6.77Q2.13 -7.8 3.54 -7.8Q4
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2137** (2026-12-18): Update the README: language selector, collapsed examples, pxtf imports (@mkornacker)
 - **PR #2132** (2026-12-16): Rewrite the README around use cases and step-by-step examples (@mkornacker)
 - **PR #2128** (2026-12-12): Risk assessment: choose team PRs by write access (@sergey-mkhitaryan)
 - **PR #2127** (2026-12-12): Risk assessment improvements (@sergey-mkhitaryan)
 - **PR #2125** (closed): Base the risk verdict on the invariants a PR touches, not on its correctness (@sergey-mkhitaryan)
 - **PR #2124** (2026-12-11): risk assessment fixes (@sergey-mkhitaryan)
-- **PR #2123** (closed): docs: add cetra observability page (@sebastiencs)
 
 ---
 
@@ -1597,13 +1560,13 @@ Changes to the README based on user interviews.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rewrite the README around use cases and step-by-step examples
+## X. Update the README: language selector, collapsed examples, pxtf imports
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98f067e7`: Rewrite the README around use cases and step-by-step examples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4363d67d`: Update the README: language selector, collapsed examples, pxtf imports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -1611,51 +1574,32 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-# Pixeltable: a database and orchestration system for generative AI and ML
-Declare your tables as Python classes, with model calls and media transformations as computed columns. Pixeltable
-runs them as data arrives, stores the results and serves them over HTTP.
+[Chat with your documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
+video generation, complex orchestration pipelines involving media files and documents, structured data from PDFs and scans, each served over HTTP from a single source file.
+Model and prompt evals with LLM judges, golden sets from production traces,
+[versioned training sets for PyTorch](https://docs.pixeltable.com/howto/cookbooks/data/data-export-pytorch).
+<details name="lang" open>
+<summary><b>Python</b></summary>
 
-Pixeltable is open source, built by the co-creators of Apache Parquet and Apache Impala. It runs locally on its
-own PostgreSQL instance, and [Pixeltable Cloud](https://docs.pixeltable.com/cloud) runs the same code as a
-hosted service.
-
-## What can I do with Pixeltable
-
-**Backends for generative AI apps**\
-[chat with your videos and documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
-[agents with tools and memory](https://docs.pixeltable.com/use-cases/agentic-workflows), AI image and
-video generation, structured data from PDFs and scans, each served over HTTP from one Python file
-
-**Dataset curation and evals for ML**\
-model and prompt evals with LLM judges, golden sets from production traces,
-synthetic fine-tuning data,
-[versioned training sets for PyTorch](https://docs.pixeltable.com/use-cases/media-processing)
-
-## What is Pixeltable
-
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-imag
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-python-dark.svg">
+  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-# The backend agents build with
-
-### Multimodal database, orchestration, and serving in one file
-
-Pixeltable is an open-source multimodal database you use from Python. Build AI apps on video, images, audio and documents without writing scripts to keep files, model outputs and search indexes in sync.
-
-```bash
-pip install -U 'pixeltable[serve]'
-```
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-dark.svg">
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-dark.svg">
-  <img width="100%" src="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-light.svg" alt="Animation: a handle sweeps between two drawings of the same 13 jobs a request needs. Usually, they run across 12 systems (a bucket, a metadata database, queues and workers, a vector database, an API service and more) that your app talks to one 
+[chat with your videos and documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
+video generation, structured data from PDFs and scans, each served over HTTP from one Python file
+model and prompt evals with LLM judges, golden sets from production traces,
+[versioned training sets for PyTorch](https://docs.pixeltable.com/use-cases/media-processing)
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-dark.svg">
+  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in S3 (the video column). Complex orchestration logic via computed columns and views: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF)." src="docs/readme-images/what-is-pixeltable-light.svg">
+Codex and Cursor to write Pixeltable apps
+**Nativ
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98f067e7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4363d67d` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

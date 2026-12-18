@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T18:05:22.043Z",
+  "last_updated": "2026-12-18T18:19:45.421Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "f3d178e196e66c1e6f5a213141252aa2176dd7fa6fb7f275e78b9f46f167eaf5",
-      "verified_at": "2026-12-17T10:48:16.418Z",
+      "content_hash": "0c8d15cd85dfab257c128e975854c26c7bf1d324546bbde2db4c1df282f31935",
+      "verified_at": "2026-12-18T18:19:45.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T10:48:16.418Z"
+      "last_updated": "2026-12-18T18:19:45.420Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",
@@ -8781,14 +8781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nvidia-cuda-rust",
-      "content_hash": "8260402a186d1cac88a9cb9bda93a3719112e3713daa513727a6aecb47b0a223",
-      "verified_at": "2026-12-12T03:46:48.651Z",
+      "content_hash": "47c7526a6c475448b68ef9d84d07dfb0d3790e9732cbf8c0d88cc92e1c7a569e",
+      "verified_at": "2026-12-18T18:19:33.252Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T03:46:48.651Z"
+      "last_updated": "2026-12-18T18:19:33.252Z"
     },
     "typestack/routing-controllers": {
       "repository": "typestack/routing-controllers",
@@ -9441,14 +9441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkerd-linkerd2",
-      "content_hash": "921ce09d0c6cfb9ebc2ef8e6b715733257eb2e755dbc1af5a7735e47365b0538",
-      "verified_at": "2026-12-12T08:27:42.928Z",
+      "content_hash": "9ad361ca02a87cd1254233d3233b041228ad7764ed9b490e19416a1d5ce03d4c",
+      "verified_at": "2026-12-18T18:19:42.932Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T08:27:42.928Z"
+      "last_updated": "2026-12-18T18:19:42.932Z"
     },
     "tursodatabase/libsql": {
       "repository": "tursodatabase/libsql",
@@ -22386,14 +22386,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
-      "content_hash": "5c3504a96f7e08d0155f6aa72cb19e594982e27dedae44e5f1825533ae659ce0",
-      "verified_at": "2026-12-12T21:18:05.757Z",
+      "content_hash": "5dfaa2b65ce9674cc956cbcc4df2d7c420dfb8d7cf9d5c0b1e430c6aa3c77ba2",
+      "verified_at": "2026-12-18T18:19:30.245Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T21:18:05.757Z"
+      "last_updated": "2026-12-18T18:19:30.245Z"
     },
     "facebook/grog3d": {
       "repository": "facebook/grog3d",
