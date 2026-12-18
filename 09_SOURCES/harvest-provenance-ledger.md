@@ -20025,3 +20025,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-medgemma-2-e4b-it` | `https://huggingface.co/google/medgemma-2-E4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-18T08:02:13.385Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `741e511b` | Multi-dimensional audit evidence | 2026-12-18T08:02:16.263Z |
 | `learn-dom-k-8fe7c3f3` | `project://hf-google-medgemma-2-e4b-it` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md` | 2026-12-18T08:02:50.000Z |
+| `learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-18T08:31:23.468Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `ddd7a848` | Multi-dimensional audit evidence | 2026-12-18T08:31:24.112Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `92e68bc8` | Multi-dimensional audit evidence | 2026-12-18T08:31:29.577Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `65a99e54` | Multi-dimensional audit evidence | 2026-12-18T08:31:47.258Z |
+| `learn-dom-k-ae980527` | `project://aquasecurity-trivy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-18T08:32:31.430Z |

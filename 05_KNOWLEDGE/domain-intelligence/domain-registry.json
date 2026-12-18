@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T08:02:56.815Z",
-  "total_records": 4357,
+  "last_updated": "2026-12-18T08:32:37.471Z",
+  "total_records": 4360,
   "domains": {
     "A": {
       "total": 47,
@@ -1768,7 +1768,7 @@
       ]
     },
     "G": {
-      "total": 667,
+      "total": 669,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2436,7 +2436,9 @@
         "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-core-invaria",
         "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-learnings-co",
         "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-core-invariants",
-        "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-freenet-freenet-core-core-invariants",
+        "domain_intelligence-architecture-intelligence-freenet-freenet-core-learnings-core-invariants"
       ]
     },
     "H": {
@@ -3978,7 +3980,7 @@
       ]
     },
     "K": {
-      "total": 359,
+      "total": 360,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4338,7 +4340,8 @@
         "domain_intelligence-quality-verification-intelligence-lapce-lapce-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-fossasia-arnstack-core-invariants",
         "domain_intelligence-quality-verification-intelligence-fossasia-arnstack-learnings-core-invariants",
-        "DOM-K-8FE7C3F3"
+        "DOM-K-8FE7C3F3",
+        "DOM-K-AE980527"
       ]
     },
     "L": {
@@ -19719,8 +19722,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "59a3bbed4669dd13dd43a35e8872bfd550a663b6564c45725c2f253fbdfbc290",
-      "created_at": "2026-12-17T05:11:19.183Z"
+      "content_hash": "6cff65c3a81582616c7d4876e0bb1a675ed177b084ade7cbfb0c17873a57eb71",
+      "created_at": "2026-12-18T08:31:25.998Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -19746,8 +19749,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "77e6684a75a7be9bdde3aaaab2f072e5ef6c370a9fb606c9d1fedf98cfaf5132",
-      "created_at": "2026-12-17T05:12:36.766Z"
+      "content_hash": "ae60af7ba04dcc96d4bf5d94269233cd5eaf928228e1583514b994b4d5f9a655",
+      "created_at": "2026-12-18T08:32:34.799Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -22851,8 +22854,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "6d5f0a87f90abd7a220827379fde724eab4703727722767b4f54c8f91de939ee",
-      "created_at": "2026-12-17T02:49:32.919Z"
+      "content_hash": "e187f235e4261336252343b518e9488b147023ead414f2a57c55ecef1ac02dc8",
+      "created_at": "2026-12-18T08:31:31.369Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -65249,8 +65252,8 @@
       "title": "Technical Construction Intelligence: orcarouter/Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-technical-construction-intelligence.md",
       "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-      "content_hash": "962638613f5bab0100806154339731e9da95d2d74f9a74b9617eae47ead58fb5",
-      "created_at": "2026-12-09T09:56:36.863Z"
+      "content_hash": "d7ef35d716db6dfd0fad8730435d052fb2c1f679c5b169e5c7961f55b6b38005",
+      "created_at": "2026-12-18T08:31:24.360Z"
     },
     "DOM-F-A5336A68": {
       "record_id": "DOM-F-A5336A68",
@@ -65292,8 +65295,8 @@
       "title": "Technical Construction Intelligence: hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings-technical-construction-in.md",
       "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
-      "content_hash": "9d118839e695a40a263e3f8cfe0fd0077216cfcb0b7f2a40198fa3bfa765c144",
-      "created_at": "2026-12-09T09:57:21.626Z"
+      "content_hash": "44d5c8e3eb946e956d416a4553d0f86d80d773cbf9ddb9e48bd6d1449a701d60",
+      "created_at": "2026-12-18T08:31:53.980Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sergiogmn-qwen4-35b-a3b-cyber-gguf-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sergiogmn-qwen4-35b-a3b-cyber-gguf-core-invarian",
@@ -77921,6 +77924,58 @@
       "repository": "hf-google-medgemma-2-e4b-it-learnings",
       "content_hash": "a67393896a457de24a30b9b6c6216229d1cbdc42c5a45da2ae7304207757b42a",
       "created_at": "2026-12-18T08:02:52.246Z"
+    },
+    "domain_intelligence-architecture-intelligence-freenet-freenet-core-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-freenet-freenet-core-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: freenet/freenet-core Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-freenet-freenet-core-architecture-intelligence-freenet-freenet-core-core-invaria.md",
+      "repository": "freenet/freenet-core",
+      "content_hash": "f80012683d60ed7d9bea1e690ad91855143b5990cdcbb3ada87c34d4d14a1062",
+      "created_at": "2026-12-18T08:31:48.965Z"
+    },
+    "DOM-K-AE980527": {
+      "record_id": "DOM-K-AE980527",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Silent Ignore Rule Failure in Client/Server Mode (BUG-RPC-02)",
+      "content": "Wire formats must be rigorously checked against domain struct definitions. A regression test verifying full-field serialization fidelity is necessary to prevent silent omission bugs across RPC boundaries.",
+      "content_hash": "eba954b3cbf87b96ee3bb13259f2eec15b08b1257b72ca5fdfb021a288a0967b",
+      "summary": "Misconfigurations were scanned on the client, packaged into a protobuf payload, and uploaded to the server for finding synthesis. `PolicyMet -> Wire formats must be rigorously checked against domain struct definitions. A regression test verifying full-field serialization fidelity is ",
+      "provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T08:31:54.686Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed Issue #11079 (Discussion #11052). Closed on 2026-08-12."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T08:32:31.341Z"
+    },
+    "domain_intelligence-architecture-intelligence-freenet-freenet-core-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-freenet-freenet-core-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: freenet-freenet-core-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-freenet-freenet-core-learnings-architecture-intelligence-freenet-freenet-core-le.md",
+      "repository": "freenet-freenet-core-learnings",
+      "content_hash": "90926e19b5ce84ea31a6c30c37002978408c2d9089252aa7cc495c269bc500a1",
+      "created_at": "2026-12-18T08:32:37.471Z"
     }
   }
 }

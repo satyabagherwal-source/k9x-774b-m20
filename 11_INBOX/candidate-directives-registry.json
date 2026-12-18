@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T08:02:56.478Z",
+  "last_updated": "2026-12-18T08:32:37.048Z",
   "directives": [
     {
       "id": "CD-001",
@@ -163515,6 +163515,116 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D337E5-variables-keep-overflowing-variant-colum.md",
       "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-CWFY",
+      "directive_title": "Dynamic Value State Guard Before Static Structure Projection",
+      "source_repo": "aquasecurity-trivy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CWFY-dynamic-value-state-guard-before-static-structure-projection.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CWG0",
+      "directive_title": "Protobuf Wire-Contract Parity for Domain Identifiers",
+      "source_repo": "aquasecurity-trivy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CWG0-protobuf-wire-contract-parity-for-domain-identifiers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BKLX",
+      "directive_title": "Delta-Patch Key-Level Metadata Updates Under Snapshot Isolation",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "92e68bc8",
+      "staged_file": "11_INBOX/candidate-directives/CD-BKLX-delta-patch-key-level-metadata-updates-under-snapshot-isolation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BKLY",
+      "directive_title": "Defensive Defensive Model-Copy on Mutable Query Builders",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "92e68bc8",
+      "staged_file": "11_INBOX/candidate-directives/CD-BKLY-defensive-defensive-model-copy-on-mutable-query-builders.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BKLZ",
+      "directive_title": "Subclass Hierarchy Guarding on Coercive Primitive Type Dispatch",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "92e68bc8",
+      "staged_file": "11_INBOX/candidate-directives/CD-BKLZ-subclass-hierarchy-guarding-on-coercive-primitive-type-dispatch.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-CZLV",
+      "directive_title": "Distinct Environmental Resource Conflict Exit Codes in Supervised Daemons",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CZLV-distinct-environmental-resource-conflict-exit-codes-in-supervised-daemons.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CZLW",
+      "directive_title": "Deterministic Monotone Loss Floors in Metric-Space DHT Eviction",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CZLW-deterministic-monotone-loss-floors-in-metric-space-dht-eviction.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-BY92",
+      "directive_title": "Deterministic Monotone Loss Floors in Metric-Space DHT Eviction",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "65a99e54",
+      "staged_file": "11_INBOX/candidate-directives/CD-BY92-deterministic-monotone-loss-floors-in-metric-space-dht-eviction.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-C2F8",
+      "directive_title": "Directional Projection Subspace Orthogonalization Invariant",
+      "source_repo": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C2F8-directional-projection-subspace-orthogonalization-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-CWFZ",
+      "directive_title": "Multi-Resource Stream Cleanup Aggregator",
+      "source_repo": "aquasecurity-trivy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CWFZ-multi-resource-stream-cleanup-aggregator.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
     }
   ]
 }

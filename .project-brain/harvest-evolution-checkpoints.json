@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T08:02:57.404Z",
+  "last_updated": "2026-12-18T08:32:38.239Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T07:48:41.790Z",
@@ -603,9 +603,9 @@
       "staged_for_review": 1
     },
     "freenet-freenet-core-learnings.md": {
-      "processed_at": "2026-12-18T02:06:27.982Z",
+      "processed_at": "2026-12-18T08:32:35.570Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "slatedb-slatedb-learnings.md": {
       "processed_at": "2026-12-15T02:21:54.115Z",
@@ -988,7 +988,7 @@
       "staged_for_review": 1
     },
     "aquasecurity-trivy-learnings.md": {
-      "processed_at": "2026-12-17T05:12:35.355Z",
+      "processed_at": "2026-12-18T08:32:31.430Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -4383,9 +4383,9 @@
       "staged_for_review": 0
     },
     "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md": {
-      "processed_at": "2026-12-09T09:57:19.974Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 1
+      "processed_at": "2026-12-18T08:31:52.556Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 0
     },
     "hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md": {
       "processed_at": "2026-12-09T10:12:41.118Z",
@@ -5033,7 +5033,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11817,
-  "total_canonical_promoted": 1055,
+  "total_dossiers_evaluated": 11820,
+  "total_canonical_promoted": 1056,
   "total_staged_for_review": 8750
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T08:02:16.273Z",
+  "last_updated": "2026-12-18T08:31:47.270Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "83bd8b760b9bd40fc65b4c7e7dbd326c78eba633722bfa041b01404464c06266",
-      "verified_at": "2026-12-18T02:06:22.266Z",
+      "content_hash": "bd3f5767efa656df53186b2d89691d0413ef6f0dd507c4c01f2113b17893f6b8",
+      "verified_at": "2026-12-18T08:31:47.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T02:06:22.266Z"
+      "last_updated": "2026-12-18T08:31:47.269Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "db78aa8b662acb7fe0f3dcec5d93fe7aaed3877f711b587d993ac505ca2c8f57",
-      "verified_at": "2026-12-17T05:11:18.529Z",
+      "content_hash": "aea853dd47e0cfa63d4ac50fd95a2e9f5e3028b4fed74a209dedc3e9732b54d4",
+      "verified_at": "2026-12-18T08:31:24.124Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T05:11:18.529Z"
+      "last_updated": "2026-12-18T08:31:24.124Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "b330cefd11b248b9468454fdb0094af17277b57036423f4826fefa802f33d815",
-      "verified_at": "2026-12-17T02:49:31.982Z",
+      "content_hash": "6e263f7ffab2af2b48cacb5898b6270f8f2208e8aef00fef198a456faa124375",
+      "verified_at": "2026-12-18T08:31:29.588Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:49:31.982Z"
+      "last_updated": "2026-12-18T08:31:29.588Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -21381,14 +21381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "13c4482693f8560193254af8281fb9505124f3389ad64450297c086f73b62e27",
-      "verified_at": "2026-12-09T09:56:35.981Z",
+      "content_hash": "58776e407e9ac78d7dc6a977b2f4b09e1bc57d4c28c8b5369178409ed84d0048",
+      "verified_at": "2026-12-18T08:31:23.479Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T09:56:35.981Z"
+      "last_updated": "2026-12-18T08:31:23.479Z"
     },
     "OpenUncensored/Qwen4-35B-A3B-Uncensored": {
       "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",

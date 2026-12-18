@@ -19992,3 +19992,8 @@
 | `CYCLE-20261218-9X50` | `2026-12-18T08:02:13.380Z` | `google/medgemma-2-E4B-it` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14749, Rule 14750` | Yes (`baf020c7...`) |
 | `CYCLE-20261218-9ZCY` | `2026-12-18T08:02:16.258Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14751, Rule 14752, Rule 14753` | Yes (`d651e29b...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T08:02:50.000Z` | `hf-google-medgemma-2-e4b-it` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-8FE7C3F3` [Domain K] | Yes (`0838d5a7...`) |
+| `CYCLE-20261218-BFIE` | `2026-12-18T08:31:23.462Z` | `orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14755, Rule 14757` | Yes (`58776e40...`) |
+| `CYCLE-20261218-BG0A` | `2026-12-18T08:31:24.106Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14754, Rule 14756, Rule 14758` | Yes (`aea853dd...`) |
+| `CYCLE-20261218-BK83` | `2026-12-18T08:31:29.571Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14759, Rule 14760, Rule 14761` | Yes (`6e263f7f...`) |
+| `CYCLE-20261218-BXV8` | `2026-12-18T08:31:47.252Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14762, Rule 14763, Rule 14764` | Yes (`bd3f5767...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T08:32:31.430Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-AE980527` [Domain K] | Yes (`eba954b3...`) |

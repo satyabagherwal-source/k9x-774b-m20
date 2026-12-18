@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T08:02:57.128Z",
+  "last_updated": "2026-12-18T08:32:37.877Z",
   "total_verified_learnings": 9352,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37688,
+  "total_items": 37712,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "d7f2a405",
-      "content_hash": "f0748c6553d94fe027975287029ce3adcf285956b3602137518b7c8d260a9556",
+      "source_version": "65a99e54",
+      "content_hash": "ffb9f58fd8be5a7e0cbe9c4d692c4630627801a1605603618fdcf5288dc914dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T02:06:23.673Z"
+      "persisted_at": "2026-12-18T08:31:49.417Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ffee3e4dec00a3785757e618ec0a7ed9baf34e68757815c4f78c0d269e2bdb2",
+      "content_hash": "c5ec665f132aeaef99997e9c13ca20de7c38800fc2ddf579c7a6327462130682",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T02:06:29.593Z"
+      "persisted_at": "2026-12-18T08:32:37.877Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -219573,8 +219573,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "08f16424",
-      "content_hash": "b330cefd11b248b9468454fdb0094af17277b57036423f4826fefa802f33d815",
+      "source_version": "92e68bc8",
+      "content_hash": "6e263f7ffab2af2b48cacb5898b6270f8f2208e8aef00fef198a456faa124375",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -219747,6 +219747,21 @@
           "number": 14521,
           "title": "reject invalid VoyageAI relevance scores",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14759,
+          "title": "Delta-Patch Key-Level Metadata Updates Under Snapshot Isolation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14760,
+          "title": "Defensive Defensive Model-Copy on Mutable Query Builders",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14761,
+          "title": "Subclass Hierarchy Guarding on Coercive Primitive Type Dispatch",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219754,7 +219769,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T02:49:31.491Z",
+      "verified_at": "2026-12-18T08:31:29.114Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219808,10 +219823,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "08f16424",
-      "content_hash": "a86fb4f457afb57445983c4e1f9799f1650b27efd8f349da18c0eaf027d18f99",
+      "source_version": "92e68bc8",
+      "content_hash": "2767f3f34313eecb915c33b9513882819bfd04a3e2cc7aa8d0b04ffbacc717b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:49:33.417Z"
+      "persisted_at": "2026-12-18T08:31:31.742Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -224794,8 +224809,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "d7f2a405",
-      "content_hash": "83bd8b760b9bd40fc65b4c7e7dbd326c78eba633722bfa041b01404464c06266",
+      "source_version": "65a99e54",
+      "content_hash": "bd3f5767efa656df53186b2d89691d0413ef6f0dd507c4c01f2113b17893f6b8",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -225318,6 +225333,21 @@
           "number": 14709,
           "title": "accept base58 gateway public keys alongside hex",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14762,
+          "title": "Distinct Environmental Resource Conflict Exit Codes in Supervised Daemons",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14763,
+          "title": "Empirical-Bayes Prior Isolation from Transient Admission Events & Tier Bias",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14764,
+          "title": "Deterministic Monotone Loss Floors in Metric-Space DHT Eviction",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225325,7 +225355,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T02:06:21.794Z",
+      "verified_at": "2026-12-18T08:31:46.802Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247859,8 +247889,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "cad0835b",
-      "content_hash": "db78aa8b662acb7fe0f3dcec5d93fe7aaed3877f711b587d993ac505ca2c8f57",
+      "source_version": "ddd7a848",
+      "content_hash": "aea853dd47e0cfa63d4ac50fd95a2e9f5e3028b4fed74a209dedc3e9732b54d4",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -247983,6 +248013,21 @@
           "number": 14541,
           "title": "pass the size to free() in WASM modules to stop a memory leak",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14754,
+          "title": "Dynamic Value State Guard Before Static Structure Projection",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14756,
+          "title": "Multi-Resource Stream Cleanup Aggregator",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14758,
+          "title": "Protobuf Wire-Contract Parity for Domain Identifiers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247990,7 +248035,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T05:11:18.109Z",
+      "verified_at": "2026-12-18T08:31:23.649Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248032,10 +248077,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "cad0835b",
-      "content_hash": "59a3bbed4669dd13dd43a35e8872bfd550a663b6564c45725c2f253fbdfbc290",
+      "source_version": "ddd7a848",
+      "content_hash": "6cff65c3a81582616c7d4876e0bb1a675ed177b084ade7cbfb0c17873a57eb71",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T05:11:19.183Z"
+      "persisted_at": "2026-12-18T08:31:25.998Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -248044,10 +248089,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "cad0835b",
-      "content_hash": "569661eba9dcbeb5d12b0346650facdea187da820b7253afe8b4a3dfdb0e2be0",
+      "source_version": "ddd7a848",
+      "content_hash": "21fe862bff16fac7d6a3e21cb072414f80a5a63c574833873412e8a2133646b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T05:11:19.464Z"
+      "persisted_at": "2026-12-18T08:31:26.445Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -248143,9 +248188,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "77e6684a75a7be9bdde3aaaab2f072e5ef6c370a9fb606c9d1fedf98cfaf5132",
+      "content_hash": "ae60af7ba04dcc96d4bf5d94269233cd5eaf928228e1583514b994b4d5f9a655",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T05:12:36.766Z"
+      "persisted_at": "2026-12-18T08:32:34.799Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -248155,9 +248200,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7d98dccdd79ac286d538f52e3b15f468b9b36edb202bfdb31c0f74ac87f519b",
+      "content_hash": "7e9a2a439df49d3a0b76adfa427cf1c65401fa7795c0725389ae69eee4960c03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T05:12:37.110Z"
+      "persisted_at": "2026-12-18T08:32:35.200Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -261572,10 +261617,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "08f16424",
-      "content_hash": "6d5f0a87f90abd7a220827379fde724eab4703727722767b4f54c8f91de939ee",
+      "source_version": "92e68bc8",
+      "content_hash": "e187f235e4261336252343b518e9488b147023ead414f2a57c55ecef1ac02dc8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T02:49:32.919Z"
+      "persisted_at": "2026-12-18T08:31:31.369Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -434382,7 +434427,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
       "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "13c4482693f8560193254af8281fb9505124f3389ad64450297c086f73b62e27",
+      "content_hash": "58776e407e9ac78d7dc6a977b2f4b09e1bc57d4c28c8b5369178409ed84d0048",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
       "promoted_rules": [
@@ -434400,6 +434445,16 @@
           "number": 13126,
           "title": "Special Token Vocabulary Invariant for Chat-Trained Architectures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14755,
+          "title": "Invariant Memory-Map Boundary and Alignment Verification for Quantized Tensors",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14757,
+          "title": "Directional Projection Subspace Orthogonalization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -434407,7 +434462,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T09:56:35.574Z",
+      "verified_at": "2026-12-18T08:31:22.996Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -466842,9 +466897,9 @@
       "title": "Technical Construction Intelligence: hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d118839e695a40a263e3f8cfe0fd0077216cfcb0b7f2a40198fa3bfa765c144",
+      "content_hash": "44d5c8e3eb946e956d416a4553d0f86d80d773cbf9ddb9e48bd6d1449a701d60",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T09:57:21.626Z"
+      "persisted_at": "2026-12-18T08:31:53.980Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hf-orcarouter-qwen4-35b-a3b-ab": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-orcarouter-qwen4-35b-a3b-ab",
@@ -466854,9 +466909,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
       "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c59326fc2fd37b6de60102f9616afa18cbbc3f4215dc1b560c5aaa5541e93dd",
+      "content_hash": "0244d8c2ee6938cee308e2a40a3cf153ceea1ad282386890de989779e933e915",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:57:21.989Z"
+      "persisted_at": "2026-12-18T08:31:54.352Z"
     },
     "candidate_directive-core-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness": {
       "item_id": "candidate_directive-core-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness",
@@ -528452,6 +528507,316 @@
       "content_hash": "88b72558478dbe3e70fcd39a335fcd05754d1f6005a6cdbfecdf7b056135795b",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T08:02:54.902Z"
+    },
+    "rule-14755": {
+      "learning_id": "rule-14755",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14755,
+      "title": "Invariant Memory-Map Boundary and Alignment Verification for Quantized Tensors",
+      "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:22.996Z"
+    },
+    "rule-14757": {
+      "learning_id": "rule-14757",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14757,
+      "title": "Directional Projection Subspace Orthogonalization Invariant",
+      "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:22.996Z"
+    },
+    "rule-14754": {
+      "learning_id": "rule-14754",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14754,
+      "title": "Dynamic Value State Guard Before Static Structure Projection",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "ddd7a848",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:23.649Z"
+    },
+    "rule-14756": {
+      "learning_id": "rule-14756",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14756,
+      "title": "Multi-Resource Stream Cleanup Aggregator",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "ddd7a848",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:23.649Z"
+    },
+    "rule-14758": {
+      "learning_id": "rule-14758",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14758,
+      "title": "Protobuf Wire-Contract Parity for Domain Identifiers",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "ddd7a848",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:23.649Z"
+    },
+    "candidate_directive-dynamic-value-state-guard-before-static-structure-projection": {
+      "item_id": "candidate_directive-dynamic-value-state-guard-before-static-structure-projection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CWFY-dynamic-value-state-guard-before-static-structure-projection.md",
+      "title": "Dynamic Value State Guard Before Static Structure Projection",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "36852d58fc49119851a3d251edeec80cef0b97f32e2cca4191e69bd1ded19768",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T08:32:32.064Z"
+    },
+    "candidate_directive-multi-resource-stream-cleanup-aggregator": {
+      "item_id": "candidate_directive-multi-resource-stream-cleanup-aggregator",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CWFZ-multi-resource-stream-cleanup-aggregator.md",
+      "title": "Multi-Resource Stream Cleanup Aggregator",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "244842d88953774694aa79b2ff0e2d1a98545a07a8a12b5e500002b0c899ba8f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T08:32:32.555Z"
+    },
+    "candidate_directive-protobuf-wire-contract-parity-for-domain-identifiers": {
+      "item_id": "candidate_directive-protobuf-wire-contract-parity-for-domain-identifiers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CWG0-protobuf-wire-contract-parity-for-domain-identifiers.md",
+      "title": "Protobuf Wire-Contract Parity for Domain Identifiers",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c5d8001221a23f4ed16e7d7c9d00d41d22ee8c83c2961fa0216403060ae849a6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T08:32:34.345Z"
+    },
+    "rule-14759": {
+      "learning_id": "rule-14759",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14759,
+      "title": "Delta-Patch Key-Level Metadata Updates Under Snapshot Isolation",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "92e68bc8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:29.114Z"
+    },
+    "rule-14760": {
+      "learning_id": "rule-14760",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14760,
+      "title": "Defensive Defensive Model-Copy on Mutable Query Builders",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "92e68bc8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:29.114Z"
+    },
+    "rule-14761": {
+      "learning_id": "rule-14761",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14761,
+      "title": "Subclass Hierarchy Guarding on Coercive Primitive Type Dispatch",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "92e68bc8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:29.114Z"
+    },
+    "candidate_directive-delta-patch-key-level-metadata-updates-under-snapshot-isolation": {
+      "item_id": "candidate_directive-delta-patch-key-level-metadata-updates-under-snapshot-isolation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BKLX-delta-patch-key-level-metadata-updates-under-snapshot-isolation.md",
+      "title": "Delta-Patch Key-Level Metadata Updates Under Snapshot Isolation",
+      "repository": "lancedb/lancedb",
+      "source_version": "92e68bc8",
+      "content_hash": "f1bdc004d984859c56f906d91a05794ad4594e01e37fde3edc930823e4d4211d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T08:31:30.072Z"
+    },
+    "candidate_directive-defensive-defensive-model-copy-on-mutable-query-builders": {
+      "item_id": "candidate_directive-defensive-defensive-model-copy-on-mutable-query-builders",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BKLY-defensive-defensive-model-copy-on-mutable-query-builders.md",
+      "title": "Defensive Defensive Model-Copy on Mutable Query Builders",
+      "repository": "lancedb/lancedb",
+      "source_version": "92e68bc8",
+      "content_hash": "7721bcb256c80ec0c37b290a9a30978aa5e67f3e7803c72ce0e0b225cd2f470a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T08:31:30.546Z"
+    },
+    "candidate_directive-subclass-hierarchy-guarding-on-coercive-primitive-type-dispatch": {
+      "item_id": "candidate_directive-subclass-hierarchy-guarding-on-coercive-primitive-type-dispatch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BKLZ-subclass-hierarchy-guarding-on-coercive-primitive-type-dispatch.md",
+      "title": "Subclass Hierarchy Guarding on Coercive Primitive Type Dispatch",
+      "repository": "lancedb/lancedb",
+      "source_version": "92e68bc8",
+      "content_hash": "29e9d9f41bfcf9c3b00fcd962e38e459c29604168e5fc80a6431ee62a037a046",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-18T08:31:30.950Z"
+    },
+    "rule-14762": {
+      "learning_id": "rule-14762",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14762,
+      "title": "Distinct Environmental Resource Conflict Exit Codes in Supervised Daemons",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "65a99e54",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:46.802Z"
+    },
+    "rule-14763": {
+      "learning_id": "rule-14763",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14763,
+      "title": "Empirical-Bayes Prior Isolation from Transient Admission Events & Tier Bias",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "65a99e54",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:46.802Z"
+    },
+    "rule-14764": {
+      "learning_id": "rule-14764",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14764,
+      "title": "Deterministic Monotone Loss Floors in Metric-Space DHT Eviction",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "65a99e54",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T08:31:46.802Z"
+    },
+    "candidate_directive-distinct-environmental-resource-conflict-exit-codes-in-supervised-daemons": {
+      "item_id": "candidate_directive-distinct-environmental-resource-conflict-exit-codes-in-supervised-daemons",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CZLV-distinct-environmental-resource-conflict-exit-codes-in-supervised-daemons.md",
+      "title": "Distinct Environmental Resource Conflict Exit Codes in Supervised Daemons",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8ddadf72ac37cacc9a7cc90b9f4aa4576833e554a0fb309b0544ecfb901688e2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T08:32:36.165Z"
+    },
+    "candidate_directive-empirical-bayes-prior-isolation-from-transient-admission-events-tier-bias": {
+      "item_id": "candidate_directive-empirical-bayes-prior-isolation-from-transient-admission-events-tier-bias",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CZLW-empirical-bayes-prior-isolation-from-transient-admission-events-tier-bias.md",
+      "title": "Empirical-Bayes Prior Isolation from Transient Admission Events & Tier Bias",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "618d2e4aa2858195e939512f662149643f60a1ca466e675def4efc61a8d421c0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T08:32:36.613Z"
+    },
+    "candidate_directive-deterministic-monotone-loss-floors-in-metric-space-dht-eviction": {
+      "item_id": "candidate_directive-deterministic-monotone-loss-floors-in-metric-space-dht-eviction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CZLW-deterministic-monotone-loss-floors-in-metric-space-dht-eviction.md",
+      "title": "Deterministic Monotone Loss Floors in Metric-Space DHT Eviction",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d507103adb5a50d642e4775aefcdde4a42e359b8c20fd44efe48a0dfe01f300c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T08:32:37.048Z"
+    },
+    "domain_intelligence-architecture-intelligence-freenet-freenet-core-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-freenet-freenet-core-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-freenet-freenet-core-architecture-intelligence-freenet-freenet-core-core-invaria.md",
+      "title": "Architecture Intelligence: freenet/freenet-core Core Invariants",
+      "repository": "freenet/freenet-core",
+      "source_version": "65a99e54",
+      "content_hash": "f80012683d60ed7d9bea1e690ad91855143b5990cdcbb3ada87c34d4d14a1062",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T08:31:48.965Z"
+    },
+    "candidate_directive-invariant-memory-map-boundary-and-alignment-verification-for-quantized-tensors": {
+      "item_id": "candidate_directive-invariant-memory-map-boundary-and-alignment-verification-for-quantized-tensors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C2F8-invariant-memory-map-boundary-and-alignment-verification-for-quantized-tensors.md",
+      "title": "Invariant Memory-Map Boundary and Alignment Verification for Quantized Tensors",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b0c369976ae54b8ec78e1530801b3b35ea4667dfd3ec07aee4bb7bd59798719",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T08:31:53.158Z"
+    },
+    "candidate_directive-directional-projection-subspace-orthogonalization-invariant": {
+      "item_id": "candidate_directive-directional-projection-subspace-orthogonalization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C2F8-directional-projection-subspace-orthogonalization-invariant.md",
+      "title": "Directional Projection Subspace Orthogonalization Invariant",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "10e68888b5d2869fb30918daee9b2cfa3c58334d7d15045e3dae24568006d4d0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T08:31:53.572Z"
+    },
+    "domain_intelligence-architecture-intelligence-freenet-freenet-core-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-freenet-freenet-core-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-freenet-freenet-core-learnings-architecture-intelligence-freenet-freenet-core-le.md",
+      "title": "Architecture Intelligence: freenet-freenet-core-learnings Core Invariants",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90926e19b5ce84ea31a6c30c37002978408c2d9089252aa7cc495c269bc500a1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T08:32:37.471Z"
     }
   },
   "ai-builder-brain": {
