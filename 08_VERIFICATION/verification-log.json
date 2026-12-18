@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-2SCN",
-    "timestamp": "2026-12-17T03:29:04.007Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "b3e47cde1a2f074d8f93c1ae7701ee9c3b4f33cefe9692b34919f31d7bf846b5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-MJCP",
-    "timestamp": "2026-12-17T03:44:25.465Z",
-    "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-    "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-    "contentHash": "8b0d561a969c1b866655b5004906244269ed2a438278d5507194c5ec2f30e38c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-MMCB",
-    "timestamp": "2026-12-17T03:44:29.339Z",
-    "repository": "u-root/u-root",
-    "learningId": "learn-github-u-root-u-root",
-    "contentHash": "bff6047f2ee1f7158d2491b5dce922310fbbfae336faf333172f9503fb87c45c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-MQL2",
-    "timestamp": "2026-12-17T03:44:34.838Z",
-    "repository": "czy0729/Bangumi",
-    "learningId": "learn-github-czy0729-bangumi",
-    "contentHash": "953e7cbc7f8a33bcd4a8b4cce264d31ee6196e78b125456b71823b517d5beb6c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-MTB9",
     "timestamp": "2026-12-17T03:44:38.373Z",
     "repository": "zarf-dev/zarf",
@@ -7492,6 +7432,66 @@
     "contentHash": "cdac4abf893f9a70b85d1bd0cf839a6ea2d021e95a5d1c1bc56da19c045f2df8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-CMRX",
+    "timestamp": "2026-12-18T23:56:06.861Z",
+    "repository": "meta-models/Muse-Glimmer-1.5-30B",
+    "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b",
+    "contentHash": "8b4308e6ed32abad932f9c9c6ebd965a3c8678d7c9eeb9f139259dbf27d59785",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-COOL",
+    "timestamp": "2026-12-18T23:56:09.333Z",
+    "repository": "SupersonicLabs/Julia-1",
+    "learningId": "learn-huggingface-supersoniclabs-julia-1",
+    "contentHash": "d3e773eb2204cb6bdd48e40d4414d3fc4c85acadbabb258cf23bc3ff99930693",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-CWYF",
+    "timestamp": "2026-12-18T23:56:20.055Z",
+    "repository": "zeromicro/go-zero",
+    "learningId": "learn-github-zeromicro-go-zero",
+    "contentHash": "f90dbbdb63b27d866d30a65f3282f43a753335438748f2756d9a4cbf6100f452",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-D1BL",
+    "timestamp": "2026-12-18T23:56:25.713Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "42a2d59dadc60df4722c20a8b47a9d2c7c57e8f750a92a800af4e82fd74a2845",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

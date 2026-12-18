@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T23:43:58.631Z",
-  "total_cycles_completed": 18956,
-  "total_learnings_persisted": 18956,
-  "total_rules_promoted": 16079,
+  "last_updated": "2026-12-18T23:56:25.722Z",
+  "total_cycles_completed": 18960,
+  "total_learnings_persisted": 18960,
+  "total_rules_promoted": 16081,
   "history": [
-    {
-      "timestamp": "2026-12-18T04:14:29.682Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T04:14:30.324Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T04:28:21.084Z",
-      "repository": "RightNowAI/duplex-v0",
-      "learningId": "learn-huggingface-rightnowai-duplex-v0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T04:28:24.520Z",
-      "repository": "Kuddev/pebrel",
-      "learningId": "learn-github-kuddev-pebrel",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T04:42:27.620Z",
       "repository": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -1403,6 +1375,34 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:56:06.873Z",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B",
+      "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:56:09.341Z",
+      "repository": "SupersonicLabs/Julia-1",
+      "learningId": "learn-huggingface-supersoniclabs-julia-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:56:20.064Z",
+      "repository": "zeromicro/go-zero",
+      "learningId": "learn-github-zeromicro-go-zero",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T23:56:25.722Z",
+      "repository": "apache/shardingsphere",
+      "learningId": "learn-github-apache-shardingsphere",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "ff5f38e0",
+  "source_version": "ccf73bdb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T04:14:34.708Z",
+  "timestamp": "2026-12-18T23:56:26.040Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `ff5f38e0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T04:14:34.708Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `ccf73bdb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T23:56:26.040Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/shardingsphere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T04:14:33.067Z  
+> **Harvest Timestamp**: 2026-12-18T23:56:24.322Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20847 stars
+- **Stars / Engagement**: 20848 stars
 
 ---
 
@@ -1448,15 +1448,11 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40631** (2026-12-15): **Replace dollar quote tag stacks with a single delimiter**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > ### Summary  In both dialects, the dollar-quoted string mode tracks one opening delimiter at a time. A single field is sufficient to preserve the existing matching behavior. The comparison between the baseline and updated lexers covered other tags in the string body, case mismatches, consecutive dollar-quoted strings, and unterminated input.  ### Result  Review Result: Mergeable  Both independent reviews found no blocking issues.  ### Evidence  Token types, text, channels, positions, and lexer errors matched across all 34 comparison scenarios. All 2,133 PostgreSQL and 981 openGauss parser integration tests passed.  ### Coverage  The review used the local `master` branch as the baseline and covered the full diff for both Java files and their lexer call paths. The conclusion applies to code correctness only. GitHub CI was outside the scope of this review.
+- **Issue #40642** (2026-12-18): **Fix incorrect BIT(1) values in MySQL server-side prepared statement results**
+  *Symptoms*: Fixes #40638.  Changes proposed in this pull request:   - Fix the MySQL binary result set encoding of `BIT(1)` values in ShardingSphere-Proxy. Previously, Boolean values were serialized as the strings `"false"` and `"true"`, causing MySQL Connector/J to return `true` for a stored `b'0'` when using server-side prepared statements.   - Encode Boolean values of MySQL `BIT` columns as a single byte (`0x00` or `0x01`) using the existing length-encoded binary protocol writer. Preserve the existing behavior for `NULL`, multi-bit values, other column types, and prepared statement parameter decoding.   - Add unit tests to verify the binary result set row encoding of `BIT(1)` values, including `0`, `1`, and `NULL`, as well as multi-bit values and non-`BIT` Boolean values.   - Add MySQL passthrough E2E regression tests covering `BIT(1)`, `BIT(8)`, `BIT(9)`, `BIT(16)`, and `BIT(64)` with regular statements and server-side prepared statements.  ### Verification  - Reproduced the issue with MySQL 8.0.37 and MySQL Connector/J 8.4.0. - Verified that ShardingSphere-Proxy returns the same Boolean values and raw bytes as native MySQL for `BIT(1)` values of `0`, `1`, and `NULL`. - Verified that the new E2E regression tests fail before the fix and pass after the fix. - All 48 MySQL passthrough DQL test executions passed locally with MySQL 8.0.40 and MySQL Connector/J 8.4.0, including 20 executions covering `BIT` columns.  ### AI Assistance Disclosure  OpenAI Codex assisted with root cause analysi
 
-- **Issue #40630** (2026-12-15): **Protect version-dependent ordered GROUP_CONCAT DISTINCT across shards**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > ### Summary  修复有序 DISTINCT 直接投影绕过版本注释路由保护的问题。参数边界沿用下游写法，版本判定和拒绝行为沿用 #40622。  ### Result  Review Result: Mergeable  两处 Java 排版问题已修正。复审确认阻塞项和建议修改均为 0。  ### Evidence  双方言的拒绝与放行场景均已验证，原有解析和改写用例通过。  ### Coverage  本地候选基于 d9af399bbc0，覆盖全部 5 个改动文件。结论限于代码正确性，GitHub CI 未审查。
+- **Issue #40638** (2026-12-18): **ShardingSphere-Proxy returns true for MySQL BIT(1) zero values with server-side prepared statements**
+  *Symptoms*: ## ShardingSphere version  5.5.4-SNAPSHOT, built from Apache ShardingSphere `master` at [9311d86e9dd](https://github.com/apache/shardingsphere/commit/9311d86e9ddbc78d96155d51bc5190d68a49396c).  - ShardingSphere-Proxy in Standalone mode with the MySQL frontend - MySQL Server 8.0.37 - MySQL Connector/J 8.4.0 - OpenJDK 21.0.10  ## ShardingSphere project  ShardingSphere-Proxy  ## Expected behavior  Reading a MySQL `BIT(1)` column through ShardingSphere-Proxy should produce the same Boolean values and bytes as a direct MySQL connection for both regular statements and server-side prepared statements.  ## Actual behavior  A server-side prepared query through ShardingSphere-Proxy silently returns `true` for a stored `b'0'`.  Both non-null values are returned as the bytes of the strings `"false"` and `"true"`. As a result, an application using `ResultSet.getBoolean()` cannot distinguish the two values.  The query succeeds without throwing any exception.  Each cell below shows `ResultSet.getObject()` and the hexadecimal bytes from `ResultSet.getBytes()`.  All four paths report column type `BIT` and precision `1`.  | Connection | Connector/J statement | `b'0'` | `b'1'` | SQL `NULL` | | --- | --- | --- | --- | --- | | Direct MySQL | StatementImpl | false / `00` | true / `01` | null / null | | Direct MySQL | ServerPreparedStatement | false / `00` | true / `01` | null / null | | ShardingSphere-Proxy | StatementImpl | false / `00` | true / `01` | null / null | | ShardingSphere-Proxy | Serve
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1473,395 +1469,471 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6931edf3` (2026-12-14)
-**Commit Message**: Fix SQL parsing and Proxy prepared statement registration (#40622)
+### Incident Patch 1: `ccf73bdb` (2026-12-18)
+**Commit Message**: Fix incorrect BIT(1) values in MySQL server-side prepared statement results (#40642)
 
-* Fix SQL parsing and Proxy prepared statement registration
+* Fix incorrect BIT(1) values in MySQL server-side prepared statement results
 
-* Fix MySQL executable comment rewrites and align Doris parsing
+* Update RELEASE-NOTES.md
 
-* Fix versioned MySQL GROUP_CONCAT DISTINCT rewrites
-
-**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/route/engine/checker/dml/ShardingSelectRouteContextChecker.java` (modified, +21/-1)
+**File**: `RELEASE-NOTES.md` (modified, +1/-0)
 ```diff
-@@ -17,6 +17,7 @@
- 
- package org.apache.shardingsphere.sharding.route.engine.checker.dml;
- 
+@@ -104,6 +104,7 @@
+ 1. Proxy: Send Firebird batch parameter version error arguments as numbers - [#40418](https://github.com/apache/shardingsphere/issues/40418)
+ 1. Proxy: Fix startup failure when storage units set `dataSourceClassName` to `com.zaxxer.hikari.HikariDataSource` - [#40303](https://github.com/apache/shardingsphere/issues/40303)
+ 1. Proxy: Fix Firebird system table schemas: add missing tables and columns and correct column types - [#40254](https://github.com/apache/shardingsphere/issues/40254)
++1. Proxy: Fix incorrect `BIT(1)` values in MySQL server-side prepared statement results - [#40642](https://github.com/apache/shardingsphere/pull/40642)
+ 1. JDBC & Proxy: Remove default MySQL prepared statement query properties when creating data sources - [#38593](https://github.com/apache/shardingsphere/pull/38593)
+ 1. JDBC & Proxy: Reject ordinary pushdown SELECT statements routed to different storage database types - [#40385](https://github.com/apache/shardingsphere/pull/40385)
+ 1. JDBC & Proxy: Reject ordinary pushdown DAL statements routed to different storage database types - [#40465](https://github.com/apache/shardingsphere/pull/40465)
+```
+
+**File**: `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/binary/execute/MySQLBinaryResultSetRowPacket.java` (modified, +9/-2)
+```diff
+@@ -20,9 +20,11 @@
+ import lombok.RequiredArgsConstructor;
+ import org.apache.shardingsphere.database.protocol.binary.BinaryCell;
+ import org.apache.shardingsphere.database.protocol.binary.BinaryRow;
++import org.apache.shardingsphere.database.protocol.mysql.constant.MySQLBinaryColumnType;
+ import org.apache.shardingsphere.database.protocol.mysql.packet.MySQLPacket;
+ import org.apache.shardingsphere.database.protocol.mysql.packet.command.query.binary.execute.protocol.MySQLBinaryProtocolValueFactory;
+ import org.apache.shardingsphere.database.protocol.mysql.payload.MySQLPacketPayload;
 +import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.infra.config.props.ConfigurationProperties;
- import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.infra.exception.generic.UnsupportedSQLOperationException;
-@@ -27,6 +28,7 @@
- import org.apache.shardingsphere.sharding.exception.syntax.SelectMultipleDataSourcesWithCombineException;
- import org.apache.shardingsphere.sharding.route.engine.checker.ShardingRouteContextChecker;
- import org.apache.shardingsphere.sharding.rule.ShardingRule;
-+import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.AggregationDistinctProjectionSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.AggregationProjectionSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.ProjectionSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.GroupBySegment;
-@@ -45,7 +47,15 @@ public void check(final ShardingRule shardingRule, final QueryContext queryConte
-         if (selectStatement.getCombine().isPresent() && !isRouteToSingleDataSource(routeContext)) {
-             throw new SelectMultipleDataSourcesWithCombineException(selectStatement.getCombine().get().getCombineType().name());
-         }
--        if (!"openGauss".equals(selectStatement.getDatabaseType().getType()) || routeContext.getRouteUnits().size() < 2) {
-+        String databaseType = selectStatement.getDatabaseType().getType();
-+        if (routeContext.getRouteUnits().size() < 2) {
-+            return;
-+        }
-+        if ("MySQL".equals(databaseType) || "MariaDB".equals(databaseType)) {
-+            ShardingSpherePreconditions.checkState(selectStatement.getComments().isEmpty() || !containsVersionDependentAggregation(selectStatement),
-+                    () -> new UnsupportedSQLOperationException("version-dependent GROUP_CONCAT DISTINCT query across multiple data nodes"));
-+        }
-+        if (!"openGauss".equals(databaseType)) {
-             return;
-         }
-         ShardingSpherePreconditions.checkState(!containsCube(selectStatement),
-@@ -71,6 +81,16 @@ private boolean isRouteToSingleDataSource(final RouteContext routeContext) {
+ 
+ /**
+  * Binary result set row packet for MySQL.
+@@ -63,12 +65,17 @@ private MySQLNullBitmap getNullBitmap() {
          return result;
      }
      
 +    @HighFrequencyInvocation
-+    private boolean containsVersionDependentAggregation(final SelectStatement selectStatement) {
-+        for (ProjectionSegment each : selectStatement.getProjections().getProjections()) {
-+            if (each instanceof AggregationDistinctProjectionSegment && ((AggregationDistinctProjectionSegment) each).isVersionDependent()) {
-+                return true;
+     private void writeValues(final MySQLPacketPayload payload) {
+         for (BinaryCell each : row.getCells()) {
+             Object data = each.getData();
+-            if (null != data) {
+-                MySQLBinaryProtocolValueFactory.getBinaryProtocolValue(each.getColumnType()).write(payload, data);
++            if (null == data) {
++                continue;
+             }
++            if (data instanceof Boolean && MySQLBinaryColumnType.BIT == each.getColumnType()) {
++                data = (boolean) data ? new byte[]{1} : new byte[]{0};
 +            }
-+        }
-+        return false;
-+    }
-+    
-     private boolean containsCube(final SelectStatement selectStatement) {
-         if (!selectStatement.getGroupBy().isPresent() || !selectStatement.getGroupBy().get().isContainsGroupingExtension()) {
-             return false;
++            MySQLBinaryProtocolValueFactory.getBinaryProtocolValue(each.getColumnType()).write(payload, data);
+         }
+     }
+ }
 ```
 
-**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/route/engine/checker/dml/ShardingSelectRouteContextCheckerTest.java` (modified, +64/-0)
+**File**: `database/protocol/dialect/mysql/src/test/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/binary/execute/MySQLBinaryResultSetRowPacketTest.java` (modified, +36/-0)
 ```diff
-@@ -19,12 +19,18 @@
+@@ -17,17 +17,29 @@
  
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
- import org.apache.shardingsphere.infra.binder.context.statement.type.dml.SelectStatementContext;
-+import org.apache.shardingsphere.infra.binder.engine.SQLBindEngine;
- import org.apache.shardingsphere.infra.exception.generic.UnsupportedSQLOperationException;
-+import org.apache.shardingsphere.infra.hint.HintValueContext;
-+import org.apache.shardingsphere.infra.metadata.ShardingSphereMetaData;
- import org.apache.shardingsphere.infra.metadata.database.ShardingSphereDatabase;
- import org.apache.shardingsphere.infra.route.context.RouteContext;
- import org.apache.shardingsphere.infra.route.context.RouteMapper;
- import org.apache.shardingsphere.infra.route.context.RouteUnit;
- import org.apache.shardingsphere.infra.session.query.QueryContext;
-+import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
-+import org.apache.shardingsphere.parser.rule.SQLParserRule;
-+import org.apache.shardingsphere.parser.rule.builder.DefaultSQLParserRuleConfigurationBuilder;
- import org.apache.shardingsphere.sharding.exception.syntax.SelectMultipleDataSourcesWithCombineException;
- import org.apache.shardingsphere.sharding.rule.ShardingRule;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.AggregationType;
-@@ -38,10 +44,13 @@
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.item.ExpressionOrderByItemSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.predicate.HavingSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.generic.WindowItemSegment;
-+import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.type.dml.SelectStatement;
- import org.apache.shardingsphere.sql.parser.statement.core.value.identifier.IdentifierValue;
+ package org.apache.shardingsphere.database.protocol.mysql.packet.command.query.binary.execute;
+ 
++import io.netty.buffer.ByteBuf;
++import io.netty.buffer.ByteBufUtil;
++import io.netty.buffer.Unpooled;
+ import org.apache.shardingsphere.database.protocol.binary.BinaryCell;
+ import org.apache.shardingsphere.database.protocol.binary.BinaryRow;
+ import org.apache.shardingsphere.database.protocol.mysql.constant.MySQLBinaryColumnType;
+ import org.apache.shardingsphere.database.protocol.mysql.payload.MySQLPacketPayload;
++import org.apache.shardingsphere.database.protocol.payload.PacketPayload;
  import org.junit.jupiter.api.Test;
  import org.junit.jupiter.api.extension.ExtendWith;
 +import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.ValueSource;
++import org.junit.jupiter.params.provider.Arguments;
++import org.junit.jupiter.params.provider.MethodSource;
  import org.mockito.Mock;
  import org.mockito.junit.jupiter.MockitoExtension;
  
-@@ -171,6 +180,61 @@ void assertOpenGaussSelectWithoutUnsupportedFeatureWithMultipleRouteUnits() {
-         assertDoesNotThrow(() -> new ShardingSelectRouteContextChecker().check(shardingRule, queryContext, database, mock(), routeContext));
-     }
-     
-+    @ParameterizedTest
-+    @ValueSource(strings = {"SELECT GROUP_CONCAT(/*!80400 DISTINCT */ 1)", "SELECT GROUP_CONCAT(DISTINCT 1 /*!80400 SEPARATOR ':' */)",
-+            "SELECT /*!80400 GROUP_CONCAT(DISTINCT */ 1 /*!80400 ) */", "SELECT GROUP_CONCAT(DISTINCT 1 /*!80400 SEPARATOR */ /*!80000 ',' */)",
-+            "SELECT GROUP_CONCAT(DISTINCT 1 /*!80000 , 2 */)", "SELECT GROUP_CONCAT(DISTINCT 1) /*!80400 AS foo */",
-+            "SELECT GROUP_CONCAT(DISTINCT /*!80400 CONCAT( */ 1, 2 /*!80400 ) */)",
-+            "SELECT GROUP_CONCAT(DISTINCT /*!80400 CONCAT( */ 1 /*!80000 , 2 */ /*!80400 ) */)",
-+            "SELECT GROUP_CONCAT(DISTINCT /*!80400 CONCAT( */ 1 /*!100000 , 2 */ /*!80400 ) */)",
-+            "SELECT GROUP_CONCAT(DISTINCT /*!100000 CONCAT( */ 1 + /*!100000+0, +2 */ +3 /*!100000 ) */)",
-+            "SELECT GROUP_CONCAT(DISTINCT CONCAT(/*!100000 CONCAT( */ 1 + /*!100000+0) */, 2 /*!100000 ) */ + /*!100000+(+0 */ ))"})
-+    void assertVersionDependentGroupConcatWithMultipleRouteUnits(final String sql) {
-+        mockBoundMySQLQueryContext(sql);
-+        when(routeContext.getRouteUnits()).thenReturn(Arrays.asList(createMockRouteUnit("ds1"), createMockRouteUnit("ds2")));
-+        UnsupportedSQLOperationException actual = assertThrows(UnsupportedSQLOperationException.class,
-+                () -> new ShardingSelectRouteContextChecker().check(shardingRule, queryContext, database, mock(), routeContext));
-+        assertThat(actual.getMessage(), is("Unsupported SQL operation: version-dependent GROUP_CONCAT DISTINCT query across multiple data nodes."));
-+    }
-+    
-+    @Test
-+    void assertVersionDependentGroupConcatWithSingleRouteUnit() {
-+        mockBoundMySQLQueryContext("SELECT GROUP_CONCAT(/*!80400 DISTINCT */ 1)");
-+        when(routeContext.getRouteUnits()).thenReturn(Collections.singleton(createMockRouteUnit("ds1")));
-+        assertDoesNotThrow(() -> new ShardingSelectRouteContextChecker().check(shardingRule, queryContext, database, mock(), routeContext));
-+    }
-+    
-+    @Test
-+    void assertGroupConcatWithDefaultSeparatorUnderEqualVersionGuards() {
-+        mockBoundMySQLQueryContext("SELECT GROUP_CONCAT(DISTINCT 1 /*!80000 SEPARATOR */ /*!80000 ',' */)");
-+        when(routeContext.getRouteUnits()).thenReturn(Arrays.asList(createMockRouteUnit("ds1"), createMockRouteUnit("ds2")));
-+        assertDoesNotThrow(() -> new ShardingSelectRouteContextChecker().check(shardingRule, queryContext, database, mock(), routeContext));
-+    }
-+    
-+    @ParameterizedTest
-+    @ValueSource(st
-```
-
-**File**: `infra/binder/core/src/main/java/org/apache/shardingsphere/infra/binder/engine/segment/dml/expression/type/AggregationDistinctProjectionSegmentBinder.java` (modified, +1/-0)
-```diff
-@@ -48,6 +48,7 @@ public static AggregationDistinctProjectionSegment bind(final AggregationDistinc
-                                                             final Multimap<CaseInsensitiveString, TableSegmentBinderContext> outerTableBinderContexts) {
-         AggregationDistinctProjectionSegment result = new AggregationDistinctProjectionSegment(
-                 segment.getStartIndex(), segment.getStopIndex(), segment.getType(), segment.getExpression(), segment.getDistinctInnerExpression(), segment.getSeparator().orElse(null));
-+        result.setVersionDependent(segment.isVersionDependent());
-         segment.getParameters().forEach(each -> result.getParameters().add(ExpressionSegmentBinder.bind(each, parentSegmentType, binderContext, tableBinderContexts, outerTableBinderContexts)));
-         segment.getWindow().ifPresent(optional -> result.setWindow(WindowItemSegmentBinder.bind(optional, parentSegmentType, binderContext, tableBinderContexts, outerTableBinderContexts)));
-         segment.getFilter().ifPresent(filter -> result.setFilter(ExpressionSegmentBinder.bind(filter, parentSegmentType, binderContext, tableBinderContexts, outerTableBinderContexts)));
-```
-
-**File**: `parser/sql/engine/dialect/doris/src/main/antlr4/imports/doris/Literals.g4` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ DOUBLE_QUOTED_TEXT
-     ;
++import java.nio.charset.StandardCharsets;
+ import java.util.Arrays;
++import java.util.Collections;
++import java.util.stream.Stream;
  
- BQUOTA_STRING
--    : BQ_ ( '\\'. | '``' | ~('`'|'\\'))* BQ_
-+    : BQ_ ('``' | ~'`')* BQ_
-     ;
++import static org.hamcrest.MatcherAssert.assertThat;
++import static org.hamcrest.Matchers.is;
+ import static org.mockito.Mockito.verify;
  
- NCHAR_TEXT
-```
-
-**File**: `parser/sql/engine/dialect/doris/src/main/java/org/apache/shardingsphere/sql/parser/engine/doris/visitor/statement/DorisStatementVisitor.java` (modified, +16/-5)
-```diff
-@@ -1090,14 +1090,29 @@ private ASTNode createAggregationSegment(final AggregationFunctionContext ctx, f
-         }
-         AggregationProjectionSegment result = null == ctx.distinct()
-                 ? new AggregationProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, getOriginalText(ctx), separator)
--                : new AggregationDistinctProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, getOriginalText(ctx), getDistinctExpression(ctx), separator);
-+                : new AggregationDistinctProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, getOriginalText(ctx), getDistinctExpression(ctx, type), separator);
-         result.getParameters().addAll(getExpressions(ctx.aggregationExpression().expr()));
-         if (null != ctx.overClause()) {
-             result.setWindow((WindowItemSegment) visit(ctx.overClause()));
-         }
-         return result;
+ @ExtendWith(MockitoExtension.class)
+@@ -45,4 +57,28 @@ void assertWrite() {
+         verify(payload).writeInt1(0x08);
+         verify(payload).writeStringLenenc("value");
      }
-     
-+    private String getDistinctExpression(final AggregationFunctionContext ctx, final AggregationType type) {
-+        // DORIS CHANGED BEGIN
-+        if (AggregationType.GROUP_CONCAT != type || null != ctx.overClause()) {
-+            return ctx.aggregationExpression().getText();
++    
++    @ParameterizedTest(name = "{argumentSetName}")
++    @MethodSource("singleColumnRows")
++    void assertWriteSingleColumn(final BinaryCell cell, final byte[] expected) {
++        BinaryRow row = new BinaryRow(Collections.singletonList(cell));
++        ByteBuf actual = Unpooled.buffer();
++        try {
++            PacketPayload actualPayload = new MySQLPacketPayload(actual, StandardCharsets.UTF_8);
++            new MySQLBinaryResultSetRowPacket(row).write(actualPayload);
++            assertThat(ByteBufUtil.getBytes(actual), is(expected));
++        } finally {
++            actual.release();
 +        }
-+        // DORIS CHANGED END
-+        String result = getOriginalText(ctx.aggregationExpression());
-+        int removedParentheses = result.length() - SQLUtils.getExpressionWithoutOutsideParentheses(result).length();
-+        if (0 == removedParentheses) {
-+            return result;
-+        }
-+        String visibleText = ctx.aggregationExpression().getText();
-+        return removedParentheses > visibleText.length() - SQLUtils.getExpressionWithoutOutsideParentheses(visibleText).length() ? result + ' ' : result;
 +    }
 +    
-     protected Collection<ExpressionSegment> getExpressions(final List<ExprContext> exprList) {
-         if (null == exprList) {
-             return Collections.emptyList();
-@@ -1109,10 +1124,6 @@ protected Collection<ExpressionSegment> getExpressions(final List<ExprContext> e
-         return result;
++    private static Stream<Arguments> singleColumnRows() {
++        return Stream.of(
++                Arguments.argumentSet("BIT(1) zero", new BinaryCell(MySQLBinaryColumnType.BIT, false), new byte[]{0, 0, 1, 0}),
++                Arguments.argumentSet("BIT(1) one", new BinaryCell(MySQLBinaryColumnType.BIT, true), new byte[]{0, 0, 1, 1}),
++                Arguments.argumentSet("BIT(1) null", new BinaryCell(MySQLBinaryColumnType.BIT, null), new byte[]{0, 4}),
++                Arguments.argumentSet("BIT(8) high bit", new BinaryCell(MySQLBinaryColumnType.BIT, new byte[]{(byte) 0x80}), new byte[]{0, 0, 1, (byte) 0x80}),
++                Arguments.argumentSet("BIT(64) leading zero", new BinaryCell(MySQLBinaryColumnType.BIT, new byte[]{0, 1, 2, 3, 4, 5, 6, 7}), new byte[]{0, 0, 8, 0, 1, 2, 3, 4, 5, 6, 7}),
++                Arguments.argumentSet("VARCHAR boolean", new BinaryCell(MySQLBinaryColumnType.VARCHAR, true), new byte[]{0, 0, 4, 't', 'r', 'u', 'e'}));
++    }
+ }
+```
+
+**File**: `test/e2e/sql/src/test/resources/cases/dql/cases/passthrough/e2e-dql-select-with-data-types-for-passthrough.xml` (modified, +8/-0)
+```diff
+@@ -28,4 +28,12 @@
+     <test-case sql="SELECT * FROM t_data_type_longblob WHERE id = ?" db-types="MySQL" scenario-types="passthrough">
+         <assertion parameters="1:int" expected-data-source-name="expected_dataset" />
+     </test-case>
++
++    <test-case sql="SELECT * FROM t_data_type_bit WHERE id = ?" db-types="MySQL" scenario-types="passthrough">
++        <assertion parameters="1:int" expected-data-source-name="expected_dataset" />
++        <assertion parameters="2:int" expected-data-source-name="expected_dataset" />
++        <assertion parameters="3:int" expected-data-source-name="expected_dataset" />
++        <assertion parameters="4:int" expected-data-source-name="expected_dataset" />
++        <assertion parameters="5:int" expected-data-source-name="expected_dataset" />
++    </test-case>
+ </e2e-test-cases>
+```
+
+**File**: `test/e2e/sql/src/test/resources/env/scenario/passthrough/data/actual/init-sql/mysql/50-scenario-actual-init.sql` (modified, +8/-0)
+```diff
+@@ -32,3 +32,11 @@ CREATE TABLE passthrough.t_data_type_uuid (id INT PRIMARY KEY, val VARCHAR(36) N
+ CREATE TABLE passthrough.t_data_type_binary (id INT PRIMARY KEY, val BINARY(10) NOT NULL);
+ CREATE TABLE passthrough.t_data_type_varbinary (id INT PRIMARY KEY, val VARBINARY(10) NOT NULL);
+ CREATE TABLE passthrough.t_data_type_longblob (id INT PRIMARY KEY, val LONGBLOB NOT NULL);
++CREATE TABLE passthrough.t_data_type_bit (id INT PRIMARY KEY, col_bit_1 BIT(1), col_bit_8 BIT(8), col_bit_9 BIT(9), col_bit_16 BIT(16), col_bit_64 BIT(64));
++
++INSERT INTO passthrough.t_data_type_bit (id, col_bit_1, col_bit_8, col_bit_9, col_bit_16, col_bit_64) VALUES
++    (1, 0, 0, 0, 0, 0),
++    (2, 1, 1, 1, 1, 1),
++    (3, 1, 255, 511, 65535, 18446744073709551615),
++    (4, 0, 128, 256, 32768, 9223372036854775808),
++    (5, NULL, NULL, NULL, NULL, NULL);
+```
+
+**File**: `test/e2e/sql/src/test/resources/env/scenario/passthrough/data/expected/init-sql/mysql/60-scenario-expected-init.sql` (modified, +8/-0)
+```diff
+@@ -32,3 +32,11 @@ CREATE TABLE expected_dataset.t_data_type_uuid (id INT PRIMARY KEY, val VARCHAR(
+ CREATE TABLE expected_dataset.t_data_type_binary (id INT PRIMARY KEY, val BINARY(10) NOT NULL);
+ CREATE TABLE expected_dataset.t_data_type_varbinary (id INT PRIMARY KEY, val VARBINARY(10) NOT NULL);
+ CREATE TABLE expected_dataset.t_data_type_longblob (id INT PRIMARY KEY, val LONGBLOB NOT NULL);
++CREATE TABLE expected_dataset.t_data_type_bit (id INT PRIMARY KEY, col_bit_1 BIT(1), col_bit_8 BIT(8), col_bit_9 BIT(9), col_bit_16 BIT(16), col_bit_64 BIT(64));
++
++INSERT INTO expected_dataset.t_data_type_bit (id, col_bit_1, col_bit_8, col_bit_9, col_bit_16, col_bit_64) VALUES
++    (1, 0, 0, 0, 0, 0),
++    (2, 1, 1, 1, 1, 1),
++    (3, 1, 255, 511, 65535, 18446744073709551615),
++    (4, 0, 128, 256, 32768, 9223372036854775808),
++    (5, NULL, NULL, NULL, NULL, NULL);
+```
+
+---
+
+### Incident Patch 2: `98e4759b` (2026-12-18)
+**Commit Message**: Fix MySQL window frame parsing, owner binding and DML test data reset (#40637)
+
+**File**: `infra/binder/core/src/main/java/org/apache/shardingsphere/infra/binder/engine/segment/dml/expression/type/ColumnSegmentBinder.java` (modified, +5/-2)
+```diff
+@@ -180,12 +180,15 @@ private static boolean isUnparenthesizedQualifiedFunction(final ColumnSegment se
      }
      
--    private String getDistinctExpression(final AggregationFunctionContext ctx) {
--        return ctx.aggregationExpression().getText();
--    }
--    
-     @Override
-     public ASTNode visitWindowSpecification(final WindowSpecificationContext ctx) {
-         WindowItemSegment result = new WindowItemSegment(ctx.start.getStartIndex(), ctx.stop.getStopIndex());
+     private static OwnerSegment bindOwnerTableContext(final OwnerSegment owner, final ColumnSegment inputColumnSegment) {
++        OwnerSegment result = new OwnerSegment(owner.getStartIndex(), owner.getStopIndex(), owner.getIdentifier());
++        owner.getOwner().ifPresent(result::setOwner);
++        owner.getTableBoundInfo().ifPresent(result::setTableBoundInfo);
+         IdentifierValue originalDatabase = null == inputColumnSegment ? null : inputColumnSegment.getColumnBoundInfo().getOriginalDatabase();
+         IdentifierValue originalSchema = null == inputColumnSegment ? null : inputColumnSegment.getColumnBoundInfo().getOriginalSchema();
+         if (null != originalDatabase && null != originalSchema) {
+-            owner.setTableBoundInfo(new TableSegmentBoundInfo(originalDatabase, originalSchema));
++            result.setTableBoundInfo(new TableSegmentBoundInfo(originalDatabase, originalSchema));
+         }
+-        return owner;
++        return result;
+     }
+     
+     private static Collection<TableSegmentBinderContext> getTableSegmentBinderContexts(final ColumnSegment segment, final SegmentType parentSegmentType,
 ```
 
-**File**: `parser/sql/engine/dialect/mysql/src/main/antlr4/imports/mysql/Literals.g4` (modified, +1/-1)
+**File**: `infra/binder/core/src/test/java/org/apache/shardingsphere/infra/binder/engine/segment/dml/expression/type/ColumnSegmentBinderTest.java` (modified, +24/-0)
 ```diff
-@@ -32,7 +32,7 @@ DOUBLE_QUOTED_TEXT
-     ;
- 
- BQUOTA_STRING
--    : BQ_ ( '\\'. | '``' | ~('`'|'\\'))* BQ_
-+    : BQ_ ('``' | ~'`')* BQ_
-     ;
- 
- NCHAR_TEXT
+@@ -63,6 +63,7 @@
+ import static org.hamcrest.Matchers.is;
+ import static org.hamcrest.Matchers.not;
+ import static org.hamcrest.Matchers.sameInstance;
++import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertNotNull;
+ import static org.junit.jupiter.api.Assertions.assertNull;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
+@@ -79,6 +80,29 @@ private SQLStatementBinderContext createBinderContext() {
+         return new SQLStatementBinderContext(mock(ShardingSphereMetaData.class), "foo_db", new HintValueContext(), selectStatement);
+     }
+     
++    @Test
++    void assertBindKeepsEarlierOwnerDatabase() {
++        OwnerSegment parsedOwner = new OwnerSegment(0, 4, new IdentifierValue("scope"));
++        ColumnSegment column = new ColumnSegment(6, 12, new IdentifierValue("user_id"));
++        column.setOwner(parsedOwner);
++        ColumnSegment first = ColumnSegmentBinder.bind(column, SegmentType.PROJECTION, createBinderContext(), createOwnerScope("foo_db"), LinkedHashMultimap.create());
++        ColumnSegment second = ColumnSegmentBinder.bind(column, SegmentType.PROJECTION, createBinderContext(), createOwnerScope("bar_db"), LinkedHashMultimap.create());
++        assertThat(first.getOwner().get().getTableBoundInfo().get().getOriginalDatabase().getValue(), is("foo_db"));
++        assertThat(second.getOwner().get().getTableBoundInfo().get().getOriginalDatabase().getValue(), is("bar_db"));
++        assertThat(first.getOwner().get().getIdentifier().getValue(), is("scope"));
++        assertThat(first.getOwner().get().getStartIndex(), is(0));
++        assertThat(first.getOwner().get().getStopIndex(), is(4));
++        assertFalse(parsedOwner.getTableBoundInfo().isPresent());
++    }
++    
++    private Multimap<CaseInsensitiveString, TableSegmentBinderContext> createOwnerScope(final String database) {
++        ColumnSegment column = new ColumnSegment(0, 0, new IdentifierValue("user_id"));
++        column.setColumnBoundInfo(new ColumnSegmentBoundInfo(new TableSegmentBoundInfo(new IdentifierValue(database), new IdentifierValue("foo_schema")),
++                new IdentifierValue("foo_table"), new IdentifierValue("user_id"), TableSourceType.PHYSICAL_TABLE));
++        return ImmutableMultimap.of(CaseInsensitiveString.of("scope"),
++                new SimpleTableSegmentBinderContext(Collections.singleton(new ColumnProjectionSegment(column)), TableSourceType.PHYSICAL_TABLE));
++    }
++    
+     @ParameterizedTest(name = "{0}")
+     @MethodSource("orderByScopeCases")
+     void assertBindWithOrderByScope(final String name, final SegmentType type, final String qualifier, final String projectionColumn, final String localColumn, final String localOwner,
 ```
 
-**File**: `parser/sql/engine/dialect/mysql/src/main/java/org/apache/shardingsphere/sql/parser/engine/mysql/visitor/statement/MySQLStatementVisitor.java` (modified, +302/-6)
+**File**: `parser/sql/engine/dialect/mysql/src/main/java/org/apache/shardingsphere/sql/parser/engine/mysql/visitor/statement/MySQLStatementVisitor.java` (modified, +18/-1)
 ```diff
-@@ -20,6 +20,10 @@
- import lombok.AccessLevel;
- import lombok.Getter;
- import lombok.RequiredArgsConstructor;
-+import org.antlr.v4.runtime.CharStream;
-+import org.antlr.v4.runtime.CodePointBuffer;
-+import org.antlr.v4.runtime.CodePointCharStream;
-+import org.antlr.v4.runtime.CommonTokenStream;
- import org.antlr.v4.runtime.ParserRuleContext;
- import org.antlr.v4.runtime.Token;
- import org.antlr.v4.runtime.misc.Interval;
-@@ -29,6 +33,7 @@
- import org.apache.shardingsphere.sql.parser.api.ASTNode;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementBaseVisitor;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser;
-+import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.AggregationExpressionContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.AggregationFunctionContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.AliasContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.AssignmentContext;
-@@ -171,6 +176,7 @@
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.WindowSpecificationContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.WindowingClauseContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.WithClauseContext;
-+import org.apache.shardingsphere.sql.parser.engine.mysql.parser.MySQLLexer;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.AggregationType;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.CombineType;
- import org.apache.shardingsphere.sql.parser.statement.core.enums.JoinType;
-@@ -275,11 +281,18 @@
- import org.apache.shardingsphere.sql.parser.statement.core.value.parametermarker.ParameterMarkerValue;
- 
- import java.math.BigDecimal;
-+import java.nio.CharBuffer;
-+import java.util.ArrayDeque;
+@@ -69,6 +69,8 @@
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.ExtractFunctionContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FieldLengthContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FieldsContext;
++import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FrameClauseContext;
++import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FrameStartContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FromClauseContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FunctionCallContext;
+ import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FunctionNameContext;
+@@ -284,6 +286,7 @@
+ import java.nio.CharBuffer;
+ import java.util.ArrayDeque;
  import java.util.ArrayList;
-+import java.util.BitSet;
++import java.util.Arrays;
+ import java.util.BitSet;
  import java.util.Collection;
  import java.util.Collections;
-+import java.util.Deque;
- import java.util.LinkedList;
- import java.util.List;
-+import java.util.Map.Entry;
-+import java.util.SortedMap;
-+import java.util.TreeMap;
- import java.util.stream.Collectors;
- 
- /**
-@@ -289,10 +302,20 @@
- @Getter(AccessLevel.PROTECTED)
- public abstract class MySQLStatementVisitor extends MySQLStatementBaseVisitor<ASTNode> {
-     
-+    private static final int MINIMUM_GROUP_CONCAT_VERSION = 40100;
-+    
-+    private static final int FIRST_MYSQL_SIX_DIGIT_COMMENT_VERSION = 80400;
-+    
-     private final DatabaseType databaseType;
-     
-     private final Collection<ParameterMarkerSegment> parameterMarkerSegments = new LinkedList<>();
-     
-+    @Getter(AccessLevel.NONE)
-+    private List<Token> executableCommentTokens;
-+    
-+    @Getter(AccessLevel.NONE)
-+    private BitSet versionedCommentTokenIndexes;
-+    
-     @Override
-     public final ASTNode visitParameterMarker(final ParameterMarkerContext ctx) {
-         return new ParameterMarkerValue(parameterMarkerSegments.size(), ParameterMarkerType.QUESTION);
-@@ -1110,8 +1133,13 @@ private ASTNode createAggregationSegment(final AggregationFunctionContext ctx, f
-             separator = new StringLiteralValue(ctx.separatorName().string_().getText()).getValue();
+@@ -1462,14 +1465,28 @@ public ASTNode visitWindowSpecification(final WindowSpecificationContext ctx) {
+             result.setOrderBySegment((OrderBySegment) visit(ctx.orderByClause()));
          }
-         if (null != ctx.distinct()) {
-+            String aggregationText = getOriginalText(ctx);
-             AggregationDistinctProjectionSegment result =
--                    new AggregationDistinctProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, getOriginalText(ctx), getDistinctExpression(ctx), separator);
-+                    new AggregationDistinctProjectionSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex(), type, aggregationText, getDistinctExpression(ctx, aggregationText),
-+                            separator);
-+            if (AggregationType.GROUP_CONCAT == type) {
-+                result.setVersionDependent(isVersionDependentGroupConcat(ctx, ",".equals(separator)));
-+            }
-             result.getParameters().addAll(getExpressions(ctx.aggregationExpression().expr()));
-             return result;
+         if (null != ctx.frameClause()) {
+-            result.setFrameClause(new CommonExpressionSegment(ctx.frameClause().start.getStartIndex(), ctx.frameClause().stop.getStopIndex(), ctx.frameClause().getText(), Collections.emptyList()));
++            result.setFrameClause((ExpressionSegment) visit(ctx.frameClause()));
          }
-@@ -1123,6 +1151,273 @@ private ASTNode createAggregationSegment(final AggregationFunctionContext ctx, f
+         if (null != ctx.identifier()) {
+             result.setWindowName(new IdentifierValue(ctx.identifier().getText()));
+         }
          return result;
      }
      
-+    private String getDistinctExpression(final AggregationFunctionContext ctx, final String aggregationText) {
-+        return null == ctx.aggregationFunctionName().GROUP_CONCAT() ? ctx.aggregationExpression().getText() : getDistinctGroupConcatExpression(ctx, aggregationText);
++    @Override
++    public ASTNode visitFrameClause(final FrameClauseContext ctx) {
++        Collection<FrameStartContext> bounds = null == ctx.frameStart()
++                ? Arrays.asList(ctx.frameBetween().frameStart(), ctx.frameBetween().frameEnd().frameStart())
++                : Collections.singletonList(ctx.frameStart());
++        Collection<ExpressionSegment> expressions = new ArrayList<>(bounds.size());
++        for (FrameStartContext each : bounds) {
++            if (null != each.expr()) {
++                expressions.add((ExpressionSegment) visit(each.expr()));
++            }
++        }
++        return new CommonExpressionSegment(ctx.start.getStartIndex(), ctx.stop.getStopIndex(), ctx.getText(), expressions);
 +    }
 +    
-+    private String getDistinctGroupConcatExpression(final AggregationFunctionContext ctx, final String aggregationText) {
-+        AggregationExpressionContext argument = ctx.aggregationExpression();
-+        String argumentText = getOriginalText(argument);
-+        CharStream input = ctx.getStart().getInputStream();
-+        List<Token> tokens = getExecutableCommentTokens(input);
-+        if (tokens.
+     @Override
+     public ASTNode visitOverClause(final OverClauseContext ctx) {
+         WindowItemSegment result = new WindowItemSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex());
 ```
 
-**File**: `parser/sql/engine/dialect/postgresql/src/main/java/org/apache/shardingsphere/sql/parser/engine/postgresql/visitor/statement/PostgreSQLStatementVisitor.java` (modified, +25/-0)
+**File**: `parser/sql/engine/dialect/mysql/src/main/java/org/apache/shardingsphere/sql/parser/engine/mysql/visitor/statement/type/MySQLDMLStatementVisitor.java` (modified, +1/-3)
 ```diff
-@@ -17,6 +17,7 @@
+@@ -45,7 +45,6 @@
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.ReturningSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.ExpressionSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.FunctionSegment;
+-import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.complex.CommonExpressionSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.simple.LiteralExpressionSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.simple.ParameterMarkerExpressionSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.ProjectionSegment;
+@@ -65,7 +64,6 @@
+ import org.apache.shardingsphere.sql.parser.statement.mysql.dml.MySQLLoadXMLStatement;
  
- package org.apache.shardingsphere.sql.parser.engine.postgresql.visitor.statement;
- 
-+import com.google.common.primitives.Ints;
- import lombok.AccessLevel;
- import lombok.Getter;
- import lombok.RequiredArgsConstructor;
-@@ -29,6 +30,7 @@
- import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
- import org.apache.shardingsphere.sql.parser.api.ASTNode;
-+import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser;
- import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.AExprContext;
- import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.AexprConstContext;
- import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.AliasClauseContext;
-@@ -40,6 +42,7 @@
- import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.BExprContext;
- import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.CExprContext;
- import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.CaseExprContext;
-+import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.CharacterWithLengthContext;
- import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.ColIdContext;
- import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.ColumnNameContext;
- import org.apache.shardingsphere.sql.parser.autogen.PostgreSQLStatementParser.ColumnNamesContext;
-@@ -1211,10 +1214,32 @@ public final ASTNode visitDataType(final DataTypeContext ctx) {
-         result.setStopIndex(ctx.stop.getStopIndex());
-         if (null != ctx.dataTypeLength()) {
-             result.setDataLength((DataTypeLengthSegment) visit(ctx.dataTypeLength()));
-+        } else if (null == ctx.LP_()) {
-+            setCharacterVaryingDataType(ctx.dataTypeName().typeName(), result);
+ import java.util.Collection;
+-import java.util.Collections;
+ import java.util.LinkedList;
+ import java.util.List;
+ import java.util.stream.Collectors;
+@@ -192,7 +190,7 @@ public ASTNode visitWindowSpecification(final WindowSpecificationContext ctx) {
+             result.setOrderBySegment((OrderBySegment) visit(ctx.orderByClause()));
          }
-         return result;
+         if (null != ctx.frameClause()) {
+-            result.setFrameClause(new CommonExpressionSegment(ctx.frameClause().start.getStartIndex(), ctx.frameClause().stop.getStopIndex(), ctx.frameClause().getText(), Collections.emptyList()));
++            result.setFrameClause((ExpressionSegment) visit(ctx.frameClause()));
+         }
+         if (null != ctx.identifier()) {
+             result.setWindowName(new IdentifierValue(ctx.identifier().getText()));
+```
+
+**File**: `test/e2e/sql/src/test/java/org/apache/shardingsphere/test/e2e/sql/env/DataSetResetScopeCalculator.java` (modified, +13/-0)
+```diff
+@@ -50,6 +50,9 @@
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.complex.CommonTableExpressionSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.subquery.SubqueryExpressionSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.subquery.SubquerySegment;
++import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.OrderBySegment;
++import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.item.ExpressionOrderByItemSegment;
++import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.item.OrderByItemSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.table.MultiTableConditionalIntoSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.table.MultiTableInsertIntoSegment;
+ import org.apache.shardingsphere.sql.parser.statement.core.segment.generic.WithSegment;
+@@ -250,11 +253,21 @@ private void addUpdateStatementTableNames(final Collection<String> tableNames, f
+         updateStatement.getFrom().ifPresent(optional -> addTableSegmentTableNames(tableNames, virtualTableNames, optional));
+         updateStatement.getWith().ifPresent(optional -> addWithTableNames(tableNames, virtualTableNames, optional));
+         updateStatement.getAssignment().ifPresent(optional -> addSetAssignmentTableNames(tableNames, virtualTableNames, optional));
++        updateStatement.getOrderBy().ifPresent(optional -> addOrderByTableNames(tableNames, virtualTableNames, optional));
      }
      
-+    private void setCharacterVaryingDataType(@Nullable final TypeNameContext typeName, final DataTypeSegment dataType) {
-+        if (null == typeName || PostgreSQLStatementParser.CHARACTER != typeName.getStart().getType()) {
-+            return;
-+        }
-+        CharacterWithLengthContext character = typeName.simpleTypeName().character().characterWithLength();
-+        if (null == character || null == character.characterClause().VARYING() || typeName.getStop() != character.getStop()) {
-+            return;
-+        }
-+        Integer precision = Ints.tryParse(character.NUMBER_().getText().replace("_", ""));
-+        if (null == precision) {
-+            return;
-+        }
-+        DataTypeLengthSegment dataLength = new DataTypeLengthSegment();
-+        dataLength.setStartIndex(character.LP_().getSymbol().getStartIndex());
-+        dataLength.setStopIndex(character.RP_().getSymbol().getStartIndex());
-+        dataLength.setPrecision(precision);
-+        dataType.setDataTypeName("VARCHAR");
-+        dataType.setDataLength(dataLength);
+     private void addDeleteStatementTableNames(final Collection<String> tableNames, final Collection<String> virtualTableNames, final DeleteStatement deleteStatement) {
+         addTableSegmentTableNames(tableNames, virtualTableNames, deleteStatement.getTable());
+         deleteStatement.getWith().ifPresent(optional -> addWithTableNames(tableNames, virtualTableNames, optional));
++        deleteStatement.getOrderBy().ifPresent(optional -> addOrderByTableNames(tableNames, virtualTableNames, optional));
 +    }
 +    
-     @Override
-     public final ASTNode visitDataTypeLength(final DataTypeLengthContext ctx) {
-         DataTypeLengthSegment result = new DataTypeLengthSegment();
++    private void addOrderByTableNames(final Collection<String> tableNames, final Collection<String> virtualTableNames, final OrderBySegment orderBy) {
++        for (OrderByItemSegment each : orderBy.getOrderByItems()) {
++            if (each instanceof ExpressionOrderByItemSegment) {
++                addExpressionTableNames(tableNames, virtualTableNames, ((ExpressionOrderByItemSegment) each).getExpr());
++            }
++        }
+     }
+     
+     private void addMergeStatementTableNames(final Collection<String> tableNames, final Collection<String> virtualTableNames, final MergeStatement mergeStatement) {
+```
+
+**File**: `test/it/parser/src/main/resources/case/dml/select.xml` (modified, +190/-0)
+```diff
+@@ -18199,4 +18199,194 @@
+             <simple-table name="t_order" start-index="17" stop-index="23" />
+         </from>
+     </select>
++    <select sql-case-id="select_mysql_window_rows_start_parameter" parameters="1, 1" parameter-marker-count="2">
++        <projections start-index="7" stop-index="57">
++            <expression-projection text="FIRST_VALUE(id) OVER (ORDER BY id ROWS ? PRECEDING)" start-index="7" stop-index="57">
++                <expr>
++                    <function function-name="FIRST_VALUE" text="FIRST_VALUE(id) OVER (ORDER BY id ROWS ? PRECEDING)" start-index="7" stop-index="57">
++                        <parameter>
++                            <column name="id" start-index="19" stop-index="20" />
++                        </parameter>
++                        <window-item start-index="23" stop-index="57">
++                            <order-by start-index="29" stop-index="39">
++                                <column-item name="id" order-direction="ASC" start-index="38" stop-index="39" />
++                            </order-by>
++                            <frame>
++                                <common-expression text="ROWS?PRECEDING" start-index="41" stop-index="56">
++                                    <children>
++                                        <expression>
++                                            <parameter-marker-expression parameter-index="0" start-index="46" stop-index="46" />
++                                        </expression>
++                                    </children>
++                                </common-expression>
++                            </frame>
++                        </window-item>
++                    </function>
++                </expr>
++            </expression-projection>
++        </projections>
++        <from>
++            <simple-table name="t_order" start-index="64" stop-index="70" />
++        </from>
++        <where start-index="72" stop-index="83">
++            <expr>
++                <binary-operation-expression start-index="78" stop-index="83">
++                    <left>
++                        <column name="id" start-index="78" stop-index="79" />
++                    </left>
++                    <operator>&gt;</operator>
++                    <right>
++                        <parameter-marker-expression parameter-index="1" start-index="83" stop-index="83" />
++                    </right>
++                </binary-operation-expression>
++            </expr>
++        </where>
++    </select>
++
++    <select sql-case-id="select_mysql_window_range_bound_parameters" parameters="1, 1, 1" parameter-marker-count="3">
++        <projections start-index="7" stop-index="82">
++            <expression-projection text="FIRST_VALUE(id) OVER (ORDER BY id RANGE BETWEEN ? PRECEDING AND ? FOLLOWING)" start-index="7" stop-index="82">
++                <expr>
++                    <function function-name="FIRST_VALUE" text="FIRST_VALUE(id) OVER (ORDER BY id RANGE BETWEEN ? PRECEDING AND ? FOLLOWING)" start-index="7" stop-index="82">
++                        <parameter>
++                            <column name="id" start-index="19" stop-index="20" />
++                        </parameter>
++                        <window-item start-index="23" stop-index="82">
++                            <order-by start-index="29" stop-index="39">
++                                <column-item name="id" order-direction="ASC" start-index="38" stop-index="39" />
++                            </order-by>
++                            <frame>
++                                <common-expression text="RANGEBETWEEN?PRECEDINGAND?FOLLOWING" start-index="41" stop-index="81">
++                                    <children>
++                                        <expression>
++                                            <parameter-marker-expression parameter-index="0" start-index="55" stop-index="55" />
++                                        </expression>
++                                        <expression>
++                                            <parameter-marker-expression parameter-index="1" start-index="71" stop-index="71" />
++                                        </expression>
++                                    </children>
++                                </common-expression>
++                            </frame>
++                        </window-item>
++                    </function>
++                </expr>
++            </expression-projection>
++        </projections>
++        <from>
++            <simple-table name="t_order" start-index="89" stop-index="95" />
++        </from>
++        <where start-index="97" stop-index="108">
++            <expr>
++                <binary-operation-expression start-index="103" stop-index="108">
++                    <left>
++                        <column name="id" start-index="103" stop-index="104" />
++                    </left>
++                    <operator>&gt;</operator>
++                    <right>
++                        <pa
+```
+
+**File**: `test/it/parser/src/main/resources/sql/supported/dml/select.xml` (modified, +4/-0)
+```diff
+@@ -724,4 +724,8 @@
+     <sql-case id="select_scientific_literal_1E20_firebird" value="SELECT 1E20 FROM RDB$DATABASE" db-types="Firebird" />
+     <sql-case id="select_identifier_e10_firebird" value="SELECT e10 FROM t_order" db-types="Firebird" />
+     <sql-case id="select_quoted_identifier_1e_firebird" value="SELECT &quot;1e&quot; FROM t_order" db-types="Firebird" />
++    <sql-case id="select_mysql_window_rows_start_parameter" value="SELECT FIRST_VALUE(id) OVER (ORDER BY id ROWS ? PRECEDING) FROM t_order WHERE id &gt; ?" db-types="MySQL" case-types="Placeholder" />
++    <sql-case id="select_mysql_window_range_bound_parameters" value="SELECT FIRST_VALUE(id) OVER (ORDER BY id RANGE BETWEEN ? PRECEDING AND ? FOLLOWING) FROM t_order WHERE id &gt; ?" db-types="MySQL" case-types="Placeholder" />
++    <sql-case id="select_mysql_window_rows_literal_bounds" value="SELECT FIRST_VALUE(id) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) FROM t_order WHERE id &gt; ?" db-types="MySQL" case-types="Placeholder" />
++    <sql-case id="select_mysql_named_window_frame_parameters" value="SELECT FIRST_VALUE(id) OVER foo_window FROM t_order WHERE id &gt; ? WINDOW foo_window AS (ORDER BY id ROWS BETWEEN ? PRECEDING AND ? FOLLOWING)" db-types="MySQL" case-types="Placeholder" />
+ </sql-cases>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40631** (2026-12-15): Replace dollar quote tag stacks with a single delimiter (@terrymanu)
-- **PR #40630** (2026-12-15): Protect version-dependent ordered GROUP_CONCAT DISTINCT across shards (@terrymanu)
-- **PR #40628** (2026-12-15): Recover open acceptance criteria and reuse valid verification evidence when resuming tasks (@terrymanu)
-- **PR #40625** (2026-12-14): Recover open acceptance criteria and reuse valid verification evidence when resuming tasks (@terrymanu)
-- **PR #40624** (2026-12-14): Preserve PostgreSQL scalar VARYING alias lengths in DDL parsing (@terrymanu)
-- **PR #40622** (2026-12-14): Fix SQL parsing and Proxy prepared statement registration (@terrymanu)
+- **PR #40642** (2026-12-18): Fix incorrect BIT(1) values in MySQL server-side prepared statement results (@RaigorJiang)
+- **PR #40637** (2026-12-18): Fix MySQL window frame parsing, owner binding and DML test data reset (@FlyingZC)
+- **PR #40635** (2026-12-15): Allow a fresh Checkstyle cache for complete XML reports (@terrymanu)
+- **PR #40634** (closed): Preserve exclusive lower bounds in Pipeline estimated integer splits (@terrymanu)
+- **PR #40633** (2026-12-15): Refine scoped agent and review handoffs (@terrymanu)
+- **PR #40632** (2026-12-15): Compose dollar quote delimiter handling in generated lexers (@terrymanu)
 
 ---
 
@@ -1881,49 +1953,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. SQL parsing and Proxy prepared statement registration
+## X. incorrect BIT values in MySQL server-side prepared statement results
 
 **RULE**:
-When implementing operations in `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/route/engine/checker/dml/ShardingSelectRouteContextChecker.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `RELEASE-NOTES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6931edf3`: SQL parsing and Proxy prepared statement registration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ccf73bdb`: incorrect BIT values in MySQL server-side prepared statement results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/route/engine/checker/dml/ShardingSelectRouteContextChecker.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `RELEASE-NOTES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
-import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.AggregationDistinctProjectionSegment;
-        String databaseType = selectStatement.getDatabaseType().getType();
-        if (routeContext.getRouteUnits().size() < 2) {
-            return;
-        }
-        if ("MySQL".equals(databaseType) || "MariaDB".equals(databaseType)) {
-            ShardingSpherePreconditions.checkState(selectStatement.getComments().isEmpty() || !containsVersionDependentAggregation(selectStatement),
-                    () -> new UnsupportedSQLOperationException("version-dependent GROUP_CONCAT DISTINCT query across multiple data nodes"));
-        }
-        if (!"openGauss".equals(databaseType)) {
-    @HighFrequencyInvocation
-    private boolean containsVersionDependentAggregation(final SelectStatement selectStatement) {
-        for (ProjectionSegment each : selectStatement.getProjections().getProjections()) {
-            if (each instanceof AggregationDistinctProjectionSegment && ((AggregationDistinctProjectionSegment) each).isVersionDependent()) {
-                return true;
-            }
-        }
-        retu
+1. Proxy: Fix incorrect `BIT(1)` values in MySQL server-side prepared statement results - [#40642](https://github.com/apache/shardingsphere/pull/40642)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        if (!"openGauss".equals(selectStatement.getDatabaseType().getType()) || routeContext.getRouteUnits().size() < 2) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6931edf3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ccf73bdb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

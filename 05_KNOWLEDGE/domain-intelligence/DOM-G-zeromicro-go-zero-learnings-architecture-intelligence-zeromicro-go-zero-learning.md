@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T13:28:31.211Z",
+  "timestamp": "2026-12-18T23:56:57.430Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeromicro-go-zero-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeromicro-go-zero-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T13:28:31.211Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T23:56:57.430Z`  
 > **Learning ID**: `LEARN-EVO-zeromicro-go-zero-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeromicro-go-zero-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `40cf0f2e`  
+> **Source Version**: `60b1d611`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T13:27:35.836Z  
+> **Timestamp**: 2026-12-18T23:56:18.610Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:27:35.827Z  
+> **Harvest Timestamp**: 2026-12-18T23:56:18.606Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33467 stars
+- **Stars / Engagement**: 33480 stars
 
 ---
 
@@ -1333,47 +1333,323 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40cf0f2e` (2026-12-15)
-**Commit Message**: chore(deps): bump github/codeql-action from 4.39.5 to 4.39.6 (#5944)
+### Incident Patch 1: `8ae47269` (2026-12-18)
+**Commit Message**: fix(core/proc): read shutdown times under lock in gracefulStop (#5964)
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: kevin <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +3/-3)
+**File**: `core/proc/shutdown.go` (modified, +7/-2)
 ```diff
-@@ -41,7 +41,7 @@ jobs:
+@@ -84,15 +84,20 @@ func gracefulStop(signals chan os.Signal, sig syscall.Signal) {
+ 	logx.Infof("Got signal %d, shutting down...", sig)
+ 	go wrapUpListeners.notifyListeners()
  
-     # Initializes the CodeQL tools for scanning.
-     - name: Initialize CodeQL
--      uses: github/codeql-action/init@v4.39.5
-+      uses: github/codeql-action/init@v4.39.6
-       with:
-         languages: ${{ matrix.language }}
-         # If you wish to specify custom queries, you can do so here or in a config file.
-@@ -52,7 +52,7 @@ jobs:
-     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
-     # If this step fails, then you should remove it and run the build manually (see below)
-     - name: Autobuild
--      uses: github/codeql-action/autobuild@v4.39.5
-+      uses: github/codeql-action/autobuild@v4.39.6
+-	time.Sleep(wrapUpTime)
++	shutdownLock.Lock()
++	delayTime := wrapUpTime
++	shutdownLock.Unlock()
++
++	time.Sleep(delayTime)
+ 	go shutdownListeners.notifyListeners()
  
-     # ℹ️ Command-line programs to run using the OS shell.
-     # 📚 https://git.io/JvXDl
-@@ -66,4 +66,4 @@ jobs:
-     #   make release
+ 	shutdownLock.Lock()
++	quitTime := waitTime
+ 	remainingTime := waitTime - wrapUpTime
+ 	shutdownLock.Unlock()
  
-     - name: Perform CodeQL Analysis
--      uses: github/codeql-action/analyze@v4.39.5
-+      uses: github/codeql-action/analyze@v4.39.6
+ 	time.Sleep(remainingTime)
+-	logx.Infof("Still alive after %v, going to force kill the process...", waitTime)
++	logx.Infof("Still alive after %v, going to force kill the process...", quitTime)
+ 	_ = syscall.Kill(syscall.Getpid(), sig)
+ }
+ 
+```
+
+**File**: `core/proc/shutdown_test.go` (modified, +30/-0)
+```diff
+@@ -3,7 +3,10 @@
+ package proc
+ 
+ import (
++	"os"
++	"os/exec"
+ 	"sync/atomic"
++	"syscall"
+ 	"testing"
+ 	"time"
+ 
+@@ -137,6 +140,33 @@ func TestSetup(t *testing.T) {
+ 	})
+ }
+ 
++func TestGracefulStopAfterSetup(t *testing.T) {
++	if os.Getenv("GO_ZERO_GRACEFUL_STOP") == "1" {
++		Setup(ShutdownConf{
++			WrapUpTime: time.Millisecond,
++			WaitTime:   time.Millisecond * 10,
++		})
++		// wait for the signal goroutine started in init to call signal.Notify
++		time.Sleep(time.Millisecond * 100)
++		_ = syscall.Kill(syscall.Getpid(), syscall.SIGTERM)
++		time.Sleep(time.Minute)
++		return
++	}
++
++	cmd := exec.Command(os.Args[0], "-test.run=^TestGracefulStopAfterSetup$")
++	cmd.Env = append(os.Environ(), "GO_ZERO_GRACEFUL_STOP=1", "GORACE=halt_on_error=1")
++	out, err := cmd.CombinedOutput()
++
++	// An unhandled SIGTERM would also terminate the child with the expected signal.
++	assert.Contains(t, string(out), "going to force kill the process")
++	var exitErr *exec.ExitError
++	if assert.ErrorAs(t, err, &exitErr, string(out)) {
++		status := exitErr.Sys().(syscall.WaitStatus)
++		assert.True(t, status.Signaled(), string(out))
++		assert.Equal(t, syscall.SIGTERM, status.Signal())
++	}
++}
++
+ func restoreSettings() {
+ 	shutdownLock.Lock()
+ 	defer shutdownLock.Unlock()
+```
+
+---
+
+### Incident Patch 2: `2e74ae5f` (2026-12-18)
+**Commit Message**: refactor(core): use WaitGroup.Go for workers with panic recovery (#5970)
+
+**File**: `core/fx/stream.go` (modified, +7/-18)
+```diff
+@@ -2,7 +2,6 @@ package fx
+ 
+ import (
+ 	"sort"
+-	"sync"
+ 
+ 	"github.com/zeromicro/go-zero/core/collection"
+ 	"github.com/zeromicro/go-zero/core/lang"
+@@ -473,25 +472,18 @@ func (s Stream) walkLimited(fn WalkFunc, option *rxOptions) Stream {
+ 	pipe := make(chan any, option.workers)
+ 
+ 	go func() {
+-		var wg sync.WaitGroup
++		group := threading.NewRoutineGroup()
+ 		pool := make(chan lang.PlaceholderType, option.workers)
+ 
+ 		for item := range s.source {
+ 			pool <- lang.Placeholder
+-			wg.Add(1)
+-
+-			// better to safely run caller defined method
+-			threading.GoSafe(func() {
+-				defer func() {
+-					wg.Done()
+-					<-pool
+-				}()
+-
++			group.RunSafe(func() {
++				defer func() { <-pool }()
+ 				fn(item, pipe)
+ 			})
+ 		}
+ 
+-		wg.Wait()
++		group.Wait()
+ 		close(pipe)
+ 	}()
+ 
+@@ -502,18 +494,15 @@ func (s Stream) walkUnlimited(fn WalkFunc, option *rxOptions) Stream {
+ 	pipe := make(chan any, option.workers)
+ 
+ 	go func() {
+-		var wg sync.WaitGroup
++		group := threading.NewRoutineGroup()
+ 
+ 		for item := range s.source {
+-			wg.Add(1)
+-			// better to safely run caller defined method
+-			threading.GoSafe(func() {
+-				defer wg.Done()
++			group.RunSafe(func() {
+ 				fn(item, pipe)
+ 			})
+ 		}
+ 
+-		wg.Wait()
++		group.Wait()
+ 		close(pipe)
+ 	}()
+ 
+```
+
+**File**: `core/mr/mapreduce.go` (modified, +2/-4)
+```diff
+@@ -237,19 +237,17 @@ func executeMappers[T, U any](mCtx mapperContext[T, U]) {
+ 				return
+ 			}
+ 
+-			wg.Add(1)
+-			go func() {
++			wg.Go(func() {
+ 				defer func() {
+ 					if r := recover(); r != nil {
+ 						atomic.AddInt32(&failed, 1)
+ 						mCtx.panicChan.write(buildPanicInfo(r, debug.Stack()))
+ 					}
+-					wg.Done()
+ 					<-pool
+ 				}()
+ 
+ 				mCtx.mapper(item, writer)
+-			}()
++			})
+ 		}
+ 	}
+ }
+```
+
+**File**: `core/threading/routinegroup.go` (modified, +3/-6)
+```diff
+@@ -2,7 +2,7 @@ package threading
+ 
+ import "sync"
+ 
+-// A RoutineGroup is used to group goroutines together and all wait all goroutines to be done.
++// A RoutineGroup is used to wait for a group of goroutines to finish.
+ type RoutineGroup struct {
+ 	waitGroup sync.WaitGroup
+ }
+@@ -28,11 +28,8 @@ func (g *RoutineGroup) Run(fn func()) {
+ // Don't reference the variables from outside,
+ // because outside variables can be changed by other goroutines
+ func (g *RoutineGroup) RunSafe(fn func()) {
+-	g.waitGroup.Add(1)
+-
+-	GoSafe(func() {
+-		defer g.waitGroup.Done()
+-		fn()
++	g.waitGroup.Go(func() {
++		RunSafe(fn)
+ 	})
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `60b1d611` (2026-12-18)
+**Commit Message**: fix(proc): close trace files on start failure and after tracing stops (#5972)
+
+**File**: `core/proc/profile.go` (modified, +2/-0)
+```diff
+@@ -140,13 +140,15 @@ func (p *Profile) startTraceProfile() {
+ 	}
+ 
+ 	if err := trace.Start(f); err != nil {
++		f.Close()
+ 		logx.Errorf("profile: could not start trace: %v", err)
+ 		return
+ 	}
+ 
+ 	logx.Infof("profile: trace enabled, %s", fn)
+ 	p.closers = append(p.closers, func() {
+ 		trace.Stop()
++		f.Close()
+ 		logx.Infof("profile: trace disabled, %s", fn)
+ 	})
+ }
+```
+
+**File**: `core/proc/profile_fd_test.go` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++//go:build darwin || linux || freebsd
++
++package proc
++
++import (
++	"io"
++	"os"
++	"path/filepath"
++	"runtime/debug"
++	"runtime/trace"
++	"strconv"
++	"syscall"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++	"github.com/zeromicro/go-zero/core/logx/logtest"
++)
++
++func TestTraceProfileClosesFile(t *testing.T) {
++	if trace.IsEnabled() {
++		t.Skip("test requires control of runtime tracing")
++	}
++	logtest.Discard(t)
++	// A garbage collection could otherwise close a leaked file before we check it.
++	defer debug.SetGCPercent(debug.SetGCPercent(-1))
++
++	t.Run("stop", func(t *testing.T) {
++		t.Setenv("TMPDIR", t.TempDir())
++		var p Profile
++		p.startTraceProfile()
++		defer p.Stop()
++		require.True(t, trace.IsEnabled())
++		require.True(t, traceFileOpen(t))
++
++		p.Stop()
++		require.False(t, traceFileOpen(t))
++	})
++
++	t.Run("start fails", func(t *testing.T) {
++		t.Setenv("TMPDIR", t.TempDir())
++		require.NoError(t, trace.Start(io.Discard))
++		defer trace.Stop()
++
++		var p Profile
++		p.startTraceProfile()
++		require.Empty(t, p.closers)
++		require.True(t, trace.IsEnabled())
++		require.False(t, traceFileOpen(t))
++	})
++}
++
++func traceFileOpen(t *testing.T) bool {
++	t.Helper()
++	files, err := os.ReadDir(os.TempDir())
++	require.NoError(t, err)
++	require.Len(t, files, 1)
++	var target syscall.Stat_t
++	require.NoError(t, syscall.Stat(filepath.Join(os.TempDir(), files[0].Name()), &target))
++
++	// Match only this trace file, ignoring unrelated descriptors opened by the runtime.
++	fds, err := os.ReadDir("/dev/fd")
++	if os.IsNotExist(err) {
++		t.Skip("descriptor directory unavailable")
++	}
++	require.NoError(t, err)
++	for _, entry := range fds {
++		fd, err := strconv.Atoi(entry.Name())
++		if err != nil {
++			continue
++		}
++		var st syscall.Stat_t
++		if syscall.Fstat(fd, &st) == nil && st.Dev == target.Dev && st.Ino == target.Ino {
++			return true
++		}
++	}
++	return false
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5948** (closed): chore(deps): bump google.golang.org/grpc from 1.84.0 to 1.86.0 in /tools/goctl (@dependabot[bot])
-- **PR #5947** (closed): chore(deps): bump github.com/redis/go-redis/v9 from 9.22.0 to 9.24.1 (@dependabot[bot])
-- **PR #5946** (closed): chore(deps): bump golang.org/x/text from 0.41.0 to 0.45.0 in /tools/goctl (@dependabot[bot])
-- **PR #5945** (closed): chore(deps): bump google.golang.org/grpc from 1.84.0 to 1.86.0 (@dependabot[bot])
-- **PR #5944** (2026-12-15): chore(deps): bump github/codeql-action from 4.39.5 to 4.39.6 (@dependabot[bot])
-- **PR #5943** (closed): chore(deps): bump go.opentelemetry.io/otel/exporters/stdout/stdouttrace from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5972** (2026-12-18): fix(proc): close trace files on start failure and after tracing stops (@kevwan)
+- **PR #5971** (2026-12-18): perf: avoid split slices when parsing the first separator (@kevwan)
+- **PR #5970** (2026-12-18): refactor(core): use WaitGroup.Go for workers with panic recovery (@kevwan)
+- **PR #5969** (2026-12-17): ci: run CodeQL scans for the root module and goctl in parallel (@kevwan)
+- **PR #5968** (2026-12-18): feat(threading): configure StableRunner concurrency with WithWorkers (@kevwan)
+- **PR #5967** (2026-12-17): feat(goctl): add --no-x-date to goctl api swagger (@iamurali)
 
 ---
 
@@ -1393,35 +1669,38 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump github/codeql-action from 4.39.5 to 4.39.6
+## X. core/proc): read shutdown times under lock in gracefulStop
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/proc/shutdown.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40cf0f2e`: deps): bump github/codeql-action from 4.39.5 to 4.39.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8ae47269`: core/proc): read shutdown times under lock in gracefulStop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/proc/shutdown.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      uses: github/codeql-action/init@v4.39.6
-      uses: github/codeql-action/autobuild@v4.39.6
-      uses: github/codeql-action/analyze@v4.39.6
+	shutdownLock.Lock()
+	delayTime := wrapUpTime
+	shutdownLock.Unlock()
+
+	time.Sleep(delayTime)
+	quitTime := waitTime
+	logx.Infof("Still alive after %v, going to force kill the process...", quitTime)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      uses: github/codeql-action/init@v4.39.5
-      uses: github/codeql-action/autobuild@v4.39.5
-      uses: github/codeql-action/analyze@v4.39.5
+	time.Sleep(wrapUpTime)
+	logx.Infof("Still alive after %v, going to force kill the process...", waitTime)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40cf0f2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8ae47269` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

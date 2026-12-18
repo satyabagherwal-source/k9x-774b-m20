@@ -20161,3 +20161,8 @@
 | `CYCLE-20261218-WX6P` | `2026-12-18T23:43:53.857Z` | `rustls/rustls` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustls-rustls-learnings.md` | Yes (`8b238cae...`) |
 | `CYCLE-20261218-X0S9` | `2026-12-18T23:43:58.521Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`cdac4abf...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T23:44:35.048Z` | `rustls-rustls` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-BD4F54CE` [Domain D] | Yes (`06333593...`) |
+| `CYCLE-20261218-CMRX` | `2026-12-18T23:56:06.861Z` | `meta-models/Muse-Glimmer-1.5-30B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md` | Yes (`8b4308e6...`) |
+| `CYCLE-20261218-COOL` | `2026-12-18T23:56:09.333Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`d3e773eb...`) |
+| `CYCLE-20261218-CWYF` | `2026-12-18T23:56:20.055Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14859` | Yes (`f90dbbdb...`) |
+| `CYCLE-20261218-D1BL` | `2026-12-18T23:56:25.713Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14860` | Yes (`42a2d59d...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T23:56:53.598Z` | `hf-meta-models-muse-glimmer-1.5-30b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-5F427B09` [Domain J] | Yes (`9d17e75b...`) |

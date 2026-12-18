@@ -4,24 +4,24 @@
 {
   "source_repository": "zeromicro/go-zero",
   "source_url": "https://github.com/zeromicro/go-zero",
-  "source_version": "88b7b695",
+  "source_version": "60b1d611",
   "license": "MIT",
-  "timestamp": "2026-12-17T20:12:49.040Z",
+  "timestamp": "2026-12-18T23:56:20.392Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeromicro-go-zero",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `88b7b695`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T20:12:49.040Z`  
+> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `60b1d611`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T23:56:20.392Z`  
 > **Learning ID**: `learn-github-zeromicro-go-zero`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeromicro/go-zero:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T20:12:46.294Z  
+> **Harvest Timestamp**: 2026-12-18T23:56:18.606Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33478 stars
+- **Stars / Engagement**: 33480 stars
 
 ---
 
@@ -1319,209 +1319,323 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8745d5b7` (2026-12-17)
-**Commit Message**: test: fix benchmark iteration counts and modernize Go tests (#5965)
+### Incident Patch 1: `8ae47269` (2026-12-18)
+**Commit Message**: fix(core/proc): read shutdown times under lock in gracefulStop (#5964)
 
-**File**: `core/breaker/breaker_test.go` (modified, +1/-1)
+Co-authored-by: kevin <[REDACTED_EMAIL]>
+
+**File**: `core/proc/shutdown.go` (modified, +7/-2)
 ```diff
-@@ -426,7 +426,7 @@ func TestPromiseWithReason(t *testing.T) {
+@@ -84,15 +84,20 @@ func gracefulStop(signals chan os.Signal, sig syscall.Signal) {
+ 	logx.Infof("Got signal %d, shutting down...", sig)
+ 	go wrapUpListeners.notifyListeners()
  
- func BenchmarkGoogleBreaker(b *testing.B) {
- 	br := NewBreaker()
--	for i := 0; i < b.N; i++ {
-+	for b.Loop() {
- 		_ = br.Do(func() error {
- 			return nil
- 		})
+-	time.Sleep(wrapUpTime)
++	shutdownLock.Lock()
++	delayTime := wrapUpTime
++	shutdownLock.Unlock()
++
++	time.Sleep(delayTime)
+ 	go shutdownListeners.notifyListeners()
+ 
+ 	shutdownLock.Lock()
++	quitTime := waitTime
+ 	remainingTime := waitTime - wrapUpTime
+ 	shutdownLock.Unlock()
+ 
+ 	time.Sleep(remainingTime)
+-	logx.Infof("Still alive after %v, going to force kill the process...", waitTime)
++	logx.Infof("Still alive after %v, going to force kill the process...", quitTime)
+ 	_ = syscall.Kill(syscall.Getpid(), sig)
+ }
+ 
 ```
 
-**File**: `core/breaker/googlebreaker_test.go` (modified, +2/-4)
+**File**: `core/proc/shutdown_test.go` (modified, +30/-0)
 ```diff
-@@ -290,8 +290,7 @@ func TestGoogleBreakerHistory(t *testing.T) {
+@@ -3,7 +3,10 @@
+ package proc
  
- func BenchmarkGoogleBreakerAllow(b *testing.B) {
- 	breaker := getGoogleBreaker()
--	b.ResetTimer()
--	for i := 0; i <= b.N; i++ {
-+	for i := 0; b.Loop(); i++ {
- 		_ = breaker.accept()
- 		if i%2 == 0 {
- 			breaker.markSuccess()
-@@ -303,8 +302,7 @@ func BenchmarkGoogleBreakerAllow(b *testing.B) {
+ import (
++	"os"
++	"os/exec"
+ 	"sync/atomic"
++	"syscall"
+ 	"testing"
+ 	"time"
  
- func BenchmarkGoogleBreakerDoReq(b *testing.B) {
- 	breaker := getGoogleBreaker()
--	b.ResetTimer()
--	for i := 0; i <= b.N; i++ {
-+	for b.Loop() {
- 		_ = breaker.doReq(func() error {
- 			return nil
- 		}, nil, defaultAcceptable)
+@@ -137,6 +140,33 @@ func TestSetup(t *testing.T) {
+ 	})
+ }
+ 
++func TestGracefulStopAfterSetup(t *testing.T) {
++	if os.Getenv("GO_ZERO_GRACEFUL_STOP") == "1" {
++		Setup(ShutdownConf{
++			WrapUpTime: time.Millisecond,
++			WaitTime:   time.Millisecond * 10,
++		})
++		// wait for the signal goroutine started in init to call signal.Notify
++		time.Sleep(time.Millisecond * 100)
++		_ = syscall.Kill(syscall.Getpid(), syscall.SIGTERM)
++		time.Sleep(time.Minute)
++		return
++	}
++
++	cmd := exec.Command(os.Args[0], "-test.run=^TestGracefulStopAfterSetup$")
++	cmd.Env = append(os.Environ(), "GO_ZERO_GRACEFUL_STOP=1", "GORACE=halt_on_error=1")
++	out, err := cmd.CombinedOutput()
++
++	// An unhandled SIGTERM would also terminate the child with the expected signal.
++	assert.Contains(t, string(out), "going to force kill the process")
++	var exitErr *exec.ExitError
++	if assert.ErrorAs(t, err, &exitErr, string(out)) {
++		status := exitErr.Sys().(syscall.WaitStatus)
++		assert.True(t, status.Signaled(), string(out))
++		assert.Equal(t, syscall.SIGTERM, status.Signal())
++	}
++}
++
+ func restoreSettings() {
+ 	shutdownLock.Lock()
+ 	defer shutdownLock.Unlock()
 ```
 
-**File**: `core/collection/fifo_test.go` (modified, +2/-4)
-```diff
-@@ -200,8 +200,7 @@ func BenchmarkQueueGrowth(b *testing.B) {
- 			}
- 
- 			b.ReportAllocs()
--			b.ResetTimer()
--			for i := 0; i < b.N; i++ {
-+			for b.Loop() {
- 				queue := NewQueue(test.size)
- 				for _, element := range elements {
- 					queue.Put(element)
-@@ -238,8 +237,7 @@ func BenchmarkQueueWrappedGrowth(b *testing.B) {
- 			}
- 
- 			b.ReportAllocs()
--			b.ResetTimer()
--			for i := 0; i < b.N; i++ {
-+			for b.Loop() {
- 				queue := NewQueue(test.size)
- 				for _, element := range elements {
- 					queue.Put(element)
-```
+---
 
-**File**: `core/collection/ring_test.go` (modified, +1/-3)
+### Incident Patch 2: `2e74ae5f` (2026-12-18)
+**Commit Message**: refactor(core): use WaitGroup.Go for workers with panic recovery (#5970)
+
+**File**: `core/fx/stream.go` (modified, +7/-18)
 ```diff
-@@ -51,9 +51,7 @@ func BenchmarkRingAdd(b *testing.B) {
- 	ring := NewRing(500)
- 	b.RunParallel(func(pb *testing.PB) {
- 		for pb.Next() {
--			for i := 0; i < b.N; i++ {
--				ring.Add(i)
--			}
-+			ring.Add(1)
+@@ -2,7 +2,6 @@ package fx
+ 
+ import (
+ 	"sort"
+-	"sync"
+ 
+ 	"github.com/zeromicro/go-zero/core/collection"
+ 	"github.com/zeromicro/go-zero/core/lang"
+@@ -473,25 +472,18 @@ func (s Stream) walkLimited(fn WalkFunc, option *rxOptions) Stream {
+ 	pipe := make(chan any, option.workers)
+ 
+ 	go func() {
+-		var wg sync.WaitGroup
++		group := threading.NewRoutineGroup()
+ 		pool := make(chan lang.PlaceholderType, option.workers)
+ 
+ 		for item := range s.source {
+ 			pool <- lang.Placeholder
+-			wg.Add(1)
+-
+-			// better to safely run caller defined method
+-			threading.GoSafe(func() {
+-				defer func() {
+-					wg.Done()
+-					<-pool
+-				}()
+-
++			group.RunSafe(func() {
++				defer func() { <-pool }()
+ 				fn(item, pipe)
+ 			})
  		}
+ 
+-		wg.Wait()
++		group.Wait()
+ 		close(pipe)
+ 	}()
+ 
+@@ -502,18 +494,15 @@ func (s Stream) walkUnlimited(fn WalkFunc, option *rxOptions) Stream {
+ 	pipe := make(chan any, option.workers)
+ 
+ 	go func() {
+-		var wg sync.WaitGroup
++		group := threading.NewRoutineGroup()
+ 
+ 		for item := range s.source {
+-			wg.Add(1)
+-			// better to safely run caller defined method
+-			threading.GoSafe(func() {
+-				defer wg.Done()
++			group.RunSafe(func() {
+ 				fn(item, pipe)
+ 			})
+ 		}
+ 
+-		wg.Wait()
++		group.Wait()
+ 		close(pipe)
+ 	}()
+ 
+```
+
+**File**: `core/mr/mapreduce.go` (modified, +2/-4)
+```diff
+@@ -237,19 +237,17 @@ func executeMappers[T, U any](mCtx mapperContext[T, U]) {
+ 				return
+ 			}
+ 
+-			wg.Add(1)
+-			go func() {
++			wg.Go(func() {
+ 				defer func() {
+ 					if r := recover(); r != nil {
+ 						atomic.AddInt32(&failed, 1)
+ 						mCtx.panicChan.write(buildPanicInfo(r, debug.Stack()))
+ 					}
+-					wg.Done()
+ 					<-pool
+ 				}()
+ 
+ 				mCtx.mapper(item, writer)
+-			}()
++			})
+ 		}
+ 	}
+ }
+```
+
+**File**: `core/threading/routinegroup.go` (modified, +3/-6)
+```diff
+@@ -2,7 +2,7 @@ package threading
+ 
+ import "sync"
+ 
+-// A RoutineGroup is used to group goroutines together and all wait all goroutines to be done.
++// A RoutineGroup is used to wait for a group of goroutines to finish.
+ type RoutineGroup struct {
+ 	waitGroup sync.WaitGroup
+ }
+@@ -28,11 +28,8 @@ func (g *RoutineGroup) Run(fn func()) {
+ // Don't reference the variables from outside,
+ // because outside variables can be changed by other goroutines
+ func (g *RoutineGroup) RunSafe(fn func()) {
+-	g.waitGroup.Add(1)
+-
+-	GoSafe(func() {
+-		defer g.waitGroup.Done()
+-		fn()
++	g.waitGroup.Go(func() {
++		RunSafe(fn)
+ 	})
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `60b1d611` (2026-12-18)
+**Commit Message**: fix(proc): close trace files on start failure and after tracing stops (#5972)
+
+**File**: `core/proc/profile.go` (modified, +2/-0)
+```diff
+@@ -140,13 +140,15 @@ func (p *Profile) startTraceProfile() {
+ 	}
+ 
+ 	if err := trace.Start(f); err != nil {
++		f.Close()
+ 		logx.Errorf("profile: could not start trace: %v", err)
+ 		return
+ 	}
+ 
+ 	logx.Infof("profile: trace enabled, %s", fn)
+ 	p.closers = append(p.closers, func() {
+ 		trace.Stop()
++		f.Close()
+ 		logx.Infof("profile: trace disabled, %s", fn)
  	})
  }
 ```
 
-**File**: `core/collection/set_test.go` (modified, +3/-3)
+**File**: `core/proc/profile_fd_test.go` (added, +77/-0)
 ```diff
-@@ -96,15 +96,15 @@ func TestTypedSetMultipleTypes(t *testing.T) {
- // Set benchmarks
- func BenchmarkTypedIntSet(b *testing.B) {
- 	s := NewSet[int]()
--	for i := 0; i < b.N; i++ {
-+	for i := 0; b.Loop(); i++ {
- 		s.Add(i)
- 		_ = s.Contains(i)
- 	}
- }
- 
- func BenchmarkTypedStringSet(b *testing.B) {
- 	s := NewSet[string]()
--	for i := 0; i < b.N; i++ {
-+	for i := 0; b.Loop(); i++ {
- 		s.Add(string(rune(i)))
- 		_ = s.Contains(string(rune(i)))
- 	}
-@@ -113,7 +113,7 @@ func BenchmarkTypedStringSet(b *testing.B) {
- // Legacy tests remain unchanged for backward compatibility
- func BenchmarkRawSet(b *testing.B) {
- 	m := make(map[any]struct{})
--	for i := 0; i < b.N; i++ {
-+	for i := 0; b.Loop(); i++ {
- 		m[i] = struct{}{}
- 		_ = m[i]
- 	}
-```
-
-**File**: `core/errorx/atomicerror_test.go` (modified, +10/-18)
-```diff
-@@ -37,45 +37,37 @@ func BenchmarkAtomicError(b *testing.B) {
- 
- 	b.Run("Load", func(b *testing.B) {
- 		var done uint32
--		go func() {
-+		wg.Go(func() {
- 			for {
- 				if atomic.LoadUint32(&done) != 0 {
- 					break
- 				}
--				wg.Add(1)
--				go func() {
-+				wg.Go(func() {
- 					aerr.Set(errDummy)
--					wg.Done()
--				}()
-+				})
- 			}
--		}()
--		b.ResetTimer()
--		for i := 0; i < b.N; i++ {
-+		})
-+		for b.Loop() {
- 			_ = aerr.Load()
- 		}
--		b.StopTimer()
- 		atomic.StoreUint32(&done, 1)
- 		wg.Wait()
- 	})
- 	b.Run("Set", func(b *testing.B) {
- 		var done uint32
--		go func() {
-+		wg.Go(func() {
- 			for {
- 				if atomic.LoadUint32(&done) != 0 {
- 					break
- 				}
--				wg.Add(1)
--				go func() {
-+				wg.Go(func() {
- 					_ = aerr.Load()
--					wg.Done()
--				}()
-+				})
- 			}
--		}()
--		b.ResetTimer()
--		for i := 0; i < b.N; i++ {
-+		})
-+		for b.Loop() {
- 			aerr.Set(errDummy)
- 		}
--		b.StopTimer()
- 		atomic.StoreUint32(&done, 1)
- 		wg.Wait()
- 	})
-```
-
-**File**: `core/executors/bulkexecutor_test.go` (modified, +1/-1)
-```diff
-@@ -95,7 +95,7 @@ func BenchmarkBulkExecutor(b *testing.B) {
- 	be := NewBulkExecutor(func(tasks []any) {
- 		time.Sleep(time.Millisecond * time.Duration(len(tasks)))
- 	})
--	for i := 0; i < b.N; i++ {
-+	for b.Loop() {
- 		time.Sleep(time.Microsecond * 200)
- 		be.Add(1)
- 	}
-```
-
-**File**: `core/executors/chunkexecutor_test.go` (modified, +1/-1)
-```diff
-@@ -73,7 +73,7 @@ func BenchmarkChunkExecutor(b *testing.B) {
- 	be := NewChunkExecutor(func(tasks []any) {
- 		time.Sleep(time.Millisecond * time.Duration(len(tasks)))
- 	})
--	for i := 0; i < b.N; i++ {
-+	for b.Loop() {
- 		time.Sleep(time.Microsecond * 200)
- 		be.Add(1, 1)
- 	}
+@@ -0,0 +1,77 @@
++//go:build darwin || linux || freebsd
++
++package proc
++
++import (
++	"io"
++	"os"
++	"path/filepath"
++	"runtime/debug"
++	"runtime/trace"
++	"strconv"
++	"syscall"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++	"github.com/zeromicro/go-zero/core/logx/logtest"
++)
++
++func TestTraceProfileClosesFile(t *testing.T) {
++	if trace.IsEnabled() {
++		t.Skip("test requires control of runtime tracing")
++	}
++	logtest.Discard(t)
++	// A garbage collection could otherwise close a leaked file before we check it.
++	defer debug.SetGCPercent(debug.SetGCPercent(-1))
++
++	t.Run("stop", func(t *testing.T) {
++		t.Setenv("TMPDIR", t.TempDir())
++		var p Profile
++		p.startTraceProfile()
++		defer p.Stop()
++		require.True(t, trace.IsEnabled())
++		require.True(t, traceFileOpen(t))
++
++		p.Stop()
++		require.False(t, traceFileOpen(t))
++	})
++
++	t.Run("start fails", func(t *testing.T) {
++		t.Setenv("TMPDIR", t.TempDir())
++		require.NoError(t, trace.Start(io.Discard))
++		defer trace.Stop()
++
++		var p Profile
++		p.startTraceProfile()
++		require.Empty(t, p.closers)
++		require.True(t, trace.IsEnabled())
++		require.False(t, traceFileOpen(t))
++	})
++}
++
++func traceFileOpen(t *testing.T) bool {
++	t.Helper()
++	files, err := os.ReadDir(os.TempDir())
++	require.NoError(t, err)
++	require.Len(t, files, 1)
++	var target syscall.Stat_t
++	require.NoError(t, syscall.Stat(filepath.Join(os.TempDir(), files[0].Name()), &target))
++
++	// Match only this trace file, ignoring unrelated descriptors opened by the runtime.
++	fds, err := os.ReadDir("/dev/fd")
++	if os.IsNotExist(err) {
++		t.Skip("descriptor directory unavailable")
++	}
++	require.NoError(t, err)
++	for _, entry := range fds {
++		fd, err := strconv.Atoi(entry.Name())
++		if err != nil {
++			continue
++		}
++		var st syscall.Stat_t
++		if syscall.Fstat(fd, &st) == nil && st.Dev == target.Dev && st.Ino == target.Ino {
++			return true
++		}
++	}
++	return false
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5972** (2026-12-18): fix(proc): close trace files on start failure and after tracing stops (@kevwan)
+- **PR #5971** (2026-12-18): perf: avoid split slices when parsing the first separator (@kevwan)
+- **PR #5970** (2026-12-18): refactor(core): use WaitGroup.Go for workers with panic recovery (@kevwan)
 - **PR #5969** (2026-12-17): ci: run CodeQL scans for the root module and goctl in parallel (@kevwan)
+- **PR #5968** (2026-12-18): feat(threading): configure StableRunner concurrency with WithWorkers (@kevwan)
 - **PR #5967** (2026-12-17): feat(goctl): add --no-x-date to goctl api swagger (@iamurali)
-- **PR #5965** (2026-12-17): test: fix benchmark iteration counts and modernize Go tests (@kevwan)
-- **PR #5963** (2026-12-17): chore(deps): bump github.com/modelcontextprotocol/go-sdk from 1.9.0 to 1.9.1 (@dependabot[bot])
-- **PR #5962** (closed): chore(deps): bump github.com/go-openapi/spec from 1.0.0 to 1.0.3 in /tools/goctl (@dependabot[bot])
-- **PR #5961** (closed): chore(deps): bump go.opentelemetry.io/otel/trace from 1.46.0 to 1.48.0 (@dependabot[bot])
 
 ---
 
@@ -1541,31 +1655,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: fix benchmark iteration counts and modernize Go tests
+## X. core/proc): read shutdown times under lock in gracefulStop
 
 **RULE**:
-When implementing operations in `core/breaker/breaker_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/proc/shutdown.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8745d5b7`: test: fix benchmark iteration counts and modernize Go tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8ae47269`: core/proc): read shutdown times under lock in gracefulStop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/breaker/breaker_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/proc/shutdown.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	for b.Loop() {
+	shutdownLock.Lock()
+	delayTime := wrapUpTime
+	shutdownLock.Unlock()
+
+	time.Sleep(delayTime)
+	quitTime := waitTime
+	logx.Infof("Still alive after %v, going to force kill the process...", quitTime)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	for i := 0; i < b.N; i++ {
+	time.Sleep(wrapUpTime)
+	logx.Infof("Still alive after %v, going to force kill the process...", waitTime)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8745d5b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8ae47269` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

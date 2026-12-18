@@ -20194,3 +20194,8 @@ Every entry in this ledger must capture:
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `8745f772` | Multi-dimensional audit evidence | 2026-12-18T23:43:53.862Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a8d70b61` | Multi-dimensional audit evidence | 2026-12-18T23:43:58.527Z |
 | `learn-dom-d-bd4f54ce` | `project://rustls-rustls` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md` | 2026-12-18T23:44:35.048Z |
+| `learn-huggingface-meta-models-muse-glimmer-1-5-30b` | `https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-18T23:56:06.868Z |
+| `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-18T23:56:09.337Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `60b1d611` | Multi-dimensional audit evidence | 2026-12-18T23:56:20.059Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ccf73bdb` | Multi-dimensional audit evidence | 2026-12-18T23:56:25.717Z |
+| `learn-dom-j-5f427b09` | `project://hf-meta-models-muse-glimmer-1.5-30b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md` | 2026-12-18T23:56:53.598Z |

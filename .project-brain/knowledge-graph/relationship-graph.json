@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T23:44:35.040Z",
+  "updated_at": "2026-12-18T23:56:53.594Z",
   "statistics": {
-    "total_nodes": 1085,
-    "total_edges": 381,
+    "total_nodes": 1086,
+    "total_edges": 383,
     "domain_distribution": {
       "D": 529,
       "M": 1,
       "H": 288,
-      "J": 33,
+      "J": 34,
       "K": 95,
       "L": 29,
       "G": 1,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 368,
+      "CONSTRAINED_BY_ARCHITECTURE": 370,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -24179,6 +24179,30 @@
       ],
       "created_at": "2026-12-18T23:44:35.039Z",
       "updated_at": "2026-12-18T23:44:35.039Z"
+    },
+    "DOM-J-5F427B09": {
+      "id": "DOM-J-5F427B09",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): meta-models/Muse-Glimmer-1.5-30B",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md`  \n> **Source**: huggingface ([http -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md`  \n> **Source**: huggingface ([http",
+      "confidence": 0.93,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-meta-models-muse-glimmer-1.5-30b/hf-meta-models-muse-glimmer-1.5-30b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T23:56:29.569Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-glimmer-1.5-30b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence",
+        "M",
+        "D"
+      ],
+      "created_at": "2026-12-18T23:56:53.594Z",
+      "updated_at": "2026-12-18T23:56:53.594Z"
     }
   },
   "edges": [
@@ -27991,6 +28015,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-D88EB7DB [H] with Domain G",
       "created_at": "2026-12-18T13:55:32.015Z"
+    },
+    {
+      "id": "EDGE-EA1EC77A1448",
+      "sourceId": "DOM-J-5F427B09",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-5F427B09 [J] with Domain M",
+      "created_at": "2026-12-18T23:56:53.594Z"
+    },
+    {
+      "id": "EDGE-9FA11513A04E",
+      "sourceId": "DOM-J-5F427B09",
+      "targetId": "NODE-D-domain-bridge-d",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-5F427B09 [J] with Domain D",
+      "created_at": "2026-12-18T23:56:53.594Z"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T23:44:39.556Z",
-  "total_records": 4408,
+  "last_updated": "2026-12-18T23:56:57.955Z",
+  "total_records": 4411,
   "domains": {
     "A": {
       "total": 49,
@@ -126,7 +126,7 @@
       ]
     },
     "D": {
-      "total": 1431,
+      "total": 1433,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1558,7 +1558,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-",
         "DOM-D-79D6066F",
         "DOM-D-E9C0B8FA",
-        "DOM-D-BD4F54CE"
+        "DOM-D-BD4F54CE",
+        "domain_intelligence-research-knowledge-intelligence-meta-models-muse-glimmer-1-5-30b-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-learnings-co"
       ]
     },
     "E": {
@@ -3921,7 +3923,7 @@
       ]
     },
     "J": {
-      "total": 94,
+      "total": 95,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4016,7 +4018,8 @@
         "DOM-J-E6D96751",
         "DOM-J-9E511092",
         "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-learnings-core-invariants",
+        "DOM-J-5F427B09"
       ]
     },
     "K": {
@@ -10232,8 +10235,8 @@
       "title": "Research & Knowledge Intelligence: SupersonicLabs/Julia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-research-knowledge-intelligence-supersoniclabs-julia-1.md",
       "repository": "SupersonicLabs/Julia-1",
-      "content_hash": "b5a3eee81fdf304c4a8a4dedd170df68b36b3dca86dbeef8c77224c68e5fca90",
-      "created_at": "2026-12-13T11:37:28.426Z"
+      "content_hash": "bc87cdc79096c946f15ab1e1db0d1ea19eba034edf795f2e4db6bd3de392bdc3",
+      "created_at": "2026-12-18T23:56:09.663Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -10250,8 +10253,8 @@
       "title": "Research & Knowledge Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-learnings-research-knowledge-intelligence-hf-supersoni.md",
       "repository": "hf-supersoniclabs-julia-1-learnings",
-      "content_hash": "5b82b7f4de06eb6a9e272115d105f0137b445f19c1aa4af8507843525025546a",
-      "created_at": "2026-12-13T11:37:41.782Z"
+      "content_hash": "eb99614a252939592cbf8d78a19fb8c0820cbcaf0b64d1b3eb3ab53b0fd9dfe8",
+      "created_at": "2026-12-18T23:56:54.895Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria",
@@ -14561,8 +14564,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "edb23bad0c4ecf0126401d4a4d04c5965dee14e7861603185ed07d89346242de",
-      "created_at": "2026-12-17T20:12:49.460Z"
+      "content_hash": "63bbe6af0cd9d6c66c6ed50e1121f054efb1b823f778fda13991f840523b692c",
+      "created_at": "2026-12-18T23:56:20.751Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -14630,8 +14633,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "a5c1c06f50c236bebfd98878956855db3012dd022c0925cedd008bb8b9491735",
-      "created_at": "2026-12-15T13:28:31.900Z"
+      "content_hash": "891dbcceda2691502a461a5844e52234d64663f5bb4429f6a374cedd90ec9fea",
+      "created_at": "2026-12-18T23:56:57.955Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -28661,8 +28664,8 @@
       "title": "Technical Construction Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-technical-construction-intelligence-apache-shardingsphere-.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "ea54cc5c4140d1432088002cc3b583ccfb1196e25544a75bd3081b0e8729fe82",
-      "created_at": "2026-12-15T04:14:34.964Z"
+      "content_hash": "4ba18e22eda1f21d985725cc60fd04e8f48ec59d1c115f25d561587a8b562b90",
+      "created_at": "2026-12-18T23:56:26.305Z"
     },
     "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants",
@@ -78918,6 +78921,72 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-18T23:44:34.957Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-meta-models-muse-glimmer-1-5-30b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-glimmer-1-5-30b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: meta-models/Muse-Glimmer-1.5-30B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-glimmer-1-5-30b-research-knowledge-intelligence-meta-models-.md",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B",
+      "content_hash": "11e886aa31de661ad648863eefd86c4f944851a8e38e6044508dd83bf8bf9525",
+      "created_at": "2026-12-18T23:56:07.218Z"
+    },
+    "DOM-J-5F427B09": {
+      "record_id": "DOM-J-5F427B09",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): meta-models/Muse-Glimmer-1.5-30B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B))  \n> **Source Version**: `hf-meta-mode`  \n> **Lice",
+      "content_hash": "9d17e75b2d056bec41dd232d247ec5d4a8fdfc43d64b672760c3839ab079fa71",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md`  \n> **Source**: huggingface ([http -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md`  \n> **Source**: huggingface ([http",
+      "provenance": {
+        "source_uri": "project://hf-meta-models-muse-glimmer-1.5-30b/hf-meta-models-muse-glimmer-1.5-30b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T23:56:29.569Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-glimmer-1.5-30b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-meta-models-muse-glimmer-1.5-30b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.93,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T23:56:53.543Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-learnings-co": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-learnings-co",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-meta-models-muse-glimmer-1.5-30b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-glimmer-1-5-30b-learnings-research-knowledge-intelligence-hf.md",
+      "repository": "hf-meta-models-muse-glimmer-1.5-30b-learnings",
+      "content_hash": "7bfe6000d2dadd94523e9707b35ac824413eaee0a44d75d94c317f43d89806fb",
+      "created_at": "2026-12-18T23:56:54.132Z"
     }
   }
 }

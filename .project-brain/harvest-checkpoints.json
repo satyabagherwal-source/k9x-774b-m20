@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T23:43:58.635Z",
+  "last_updated": "2026-12-18T23:56:25.725Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -470,14 +470,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
-      "content_hash": "daf9c13e57a0e773a1b331d98ee7b0889b09abadfe63b860716e85678feff76e",
-      "verified_at": "2026-12-13T11:37:28.109Z",
+      "content_hash": "d3e773eb2204cb6bdd48e40d4414d3fc4c85acadbabb258cf23bc3ff99930693",
+      "verified_at": "2026-12-18T23:56:09.351Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T11:37:28.109Z"
+      "last_updated": "2026-12-18T23:56:09.351Z"
     },
     "apple/LensVLM-9B": {
       "repository": "apple/LensVLM-9B",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "e799081b6869cde8f40107cd3b568583cc1396ffcad95385833e3fedf2d43181",
-      "verified_at": "2026-12-16T09:47:13.951Z",
+      "content_hash": "42a2d59dadc60df4722c20a8b47a9d2c7c57e8f750a92a800af4e82fd74a2845",
+      "verified_at": "2026-12-18T23:56:25.724Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T09:47:13.951Z"
+      "last_updated": "2026-12-18T23:56:25.724Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "17e01a465ba2d16cdd4509abbc278ecba13850912361c4989abb70c773389b70",
-      "verified_at": "2026-12-17T20:12:48.522Z",
+      "content_hash": "f90dbbdb63b27d866d30a65f3282f43a753335438748f2756d9a4cbf6100f452",
+      "verified_at": "2026-12-18T23:56:20.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:12:48.522Z"
+      "last_updated": "2026-12-18T23:56:20.067Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",
@@ -22814,6 +22814,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-18T14:29:12.570Z"
+    },
+    "meta-models/Muse-Glimmer-1.5-30B": {
+      "repository": "meta-models/Muse-Glimmer-1.5-30B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-meta-models-muse-glimmer-1-5-30b",
+      "content_hash": "8b4308e6ed32abad932f9c9c6ebd965a3c8678d7c9eeb9f139259dbf27d59785",
+      "verified_at": "2026-12-18T23:56:06.883Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-18T23:56:06.883Z"
     }
   },
   "repos": {

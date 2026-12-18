@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T23:44:40.342Z",
+  "last_updated": "2026-12-18T23:56:58.490Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T22:44:33.123Z",
@@ -1893,7 +1893,7 @@
       "staged_for_review": 1
     },
     "hf-supersoniclabs-julia-1-learnings.md": {
-      "processed_at": "2026-12-13T11:37:41.454Z",
+      "processed_at": "2026-12-18T23:56:54.475Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2308,7 +2308,7 @@
       "staged_for_review": 1
     },
     "zeromicro-go-zero-learnings.md": {
-      "processed_at": "2026-12-15T13:28:29.868Z",
+      "processed_at": "2026-12-18T23:56:56.553Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5056,9 +5056,14 @@
       "processed_at": "2026-12-18T21:20:42.038Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-meta-models-muse-glimmer-1.5-30b-learnings.md": {
+      "processed_at": "2026-12-18T23:56:53.598Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11979,
-  "total_canonical_promoted": 1072,
-  "total_staged_for_review": 8851
+  "total_dossiers_evaluated": 11982,
+  "total_canonical_promoted": 1073,
+  "total_staged_for_review": 8852
 }
