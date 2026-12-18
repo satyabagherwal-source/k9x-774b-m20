@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T17:22:08.716Z",
-  "total_records": 4392,
+  "last_updated": "2026-12-18T17:44:16.914Z",
+  "total_records": 4397,
   "domains": {
     "A": {
       "total": 49,
@@ -2457,7 +2457,7 @@
       ]
     },
     "H": {
-      "total": 1185,
+      "total": 1186,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3643,7 +3643,8 @@
         "DOM-H-53FCFEEF",
         "DOM-H-D23749F1",
         "DOM-H-D88EB7DB",
-        "DOM-H-E404788F"
+        "DOM-H-E404788F",
+        "DOM-H-B2202E85"
       ]
     },
     "I": {
@@ -4008,7 +4009,7 @@
       ]
     },
     "K": {
-      "total": 364,
+      "total": 368,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4373,7 +4374,11 @@
         "domain_intelligence-quality-verification-intelligence-touchlab-skie-core-invariants",
         "domain_intelligence-quality-verification-intelligence-touchlab-skie-learnings-core-invariants",
         "DOM-K-736000C0",
-        "DOM-K-B50AEC7D"
+        "DOM-K-B50AEC7D",
+        "domain_intelligence-quality-verification-intelligence-open-policy-agent-opa-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-ukisai-swift-qwen4-35b-a3b-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-i",
+        "domain_intelligence-quality-verification-intelligence-open-policy-agent-opa-learnings-core-invariant"
       ]
     },
     "L": {
@@ -76176,8 +76181,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0dbcf950c339344b3680e33398a6f34cade92a6d81719f2e2557595b0b7f79ca",
-      "created_at": "2026-12-18T16:18:24.736Z"
+      "content_hash": "766afc08f553f051f88a88d567b4294ce129e7459586a51bca015381958e30a0",
+      "created_at": "2026-12-18T17:44:16.914Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -78642,6 +78647,76 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-18T16:48:23.877Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-open-policy-agent-opa-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-opa-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: open-policy-agent/opa Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-opa-quality-verification-intelligence-open-policy-agent-opa-co.md",
+      "repository": "open-policy-agent/opa",
+      "content_hash": "280f481288e3d574fefafb36a26240c83a3c0839d30d544df61c5734b256bb0d",
+      "created_at": "2026-12-18T17:40:21.477Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-ukisai-swift-qwen4-35b-a3b-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-ukisai-swift-qwen4-35b-a3b-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: ukisai/Swift-Qwen4-35B-A3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-ukisai-swift-qwen4-35b-a3b-quality-verification-intelligence-ukisai-swift-qwe.md",
+      "repository": "ukisai/Swift-Qwen4-35B-A3B",
+      "content_hash": "d9cd4b1af420877459a7f447b8612b825671d507b3eca47f5f69ec4adf7ff232",
+      "created_at": "2026-12-18T17:43:25.224Z"
+    },
+    "DOM-H-B2202E85": {
+      "record_id": "DOM-H-B2202E85",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Double-EOS Token Termination Mismatch in Sampling Engine (BUG-SWIFT-01)",
+      "content": "Generation configs MUST normalize single-integer and list-of-integers `eos_token_id` fields into immutable hash sets before the autoregressive loop begins.",
+      "content_hash": "31592c19eb3277f4e879a4a223b629176b64dccf03cd188696841a8e396e71c9",
+      "summary": "Schema collision between top-level `config.json` defining a scalar `eos_token_id: 248044` and `generation_config.json` defining an array `[2 -> Generation configs MUST normalize single-integer and list-of-integers `eos_token_id` fields into immutable hash sets before the autoregressi",
+      "provenance": {
+        "source_uri": "project://hf-ukisai-swift-qwen4-35b-a3b/hf-ukisai-swift-qwen4-35b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T17:43:29.394Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ukisai-swift-qwen4-35b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`generation_config.json`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T17:44:09.455Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-i": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-i",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-ukisai-swift-qwen4-35b-a3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-ukisai-swift-qwen4-35b-a3b-learnings-quality-verification-intelligence-hf-uki.md",
+      "repository": "hf-ukisai-swift-qwen4-35b-a3b-learnings",
+      "content_hash": "9d336acbad3a9c35e193a3bf4d264126332a74d3781bd1bfc31e5520198cd841",
+      "created_at": "2026-12-18T17:44:11.712Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-open-policy-agent-opa-learnings-core-invariant": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-opa-learnings-core-invariant",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: open-policy-agent-opa-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-opa-learnings-quality-verification-intelligence-open-policy-ag.md",
+      "repository": "open-policy-agent-opa-learnings",
+      "content_hash": "687843a1ffbaf4f3300ed02e430f5604559b1d9f546b06861c022ebfe5d47d51",
+      "created_at": "2026-12-18T17:44:14.218Z"
     }
   }
 }

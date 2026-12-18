@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T16:48:23.973Z",
+  "updated_at": "2026-12-18T17:44:09.540Z",
   "statistics": {
-    "total_nodes": 1081,
+    "total_nodes": 1082,
     "total_edges": 381,
     "domain_distribution": {
       "D": 527,
       "M": 1,
-      "H": 287,
+      "H": 288,
       "J": 33,
       "K": 95,
       "L": 29,
@@ -24091,6 +24091,28 @@
       ],
       "created_at": "2026-12-18T16:48:23.972Z",
       "updated_at": "2026-12-18T16:48:23.972Z"
+    },
+    "DOM-H-B2202E85": {
+      "id": "DOM-H-B2202E85",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Double-EOS Token Termination Mismatch in Sampling Engine (BUG-SWIFT-01)",
+      "summary": "Schema collision between top-level `config.json` defining a scalar `eos_token_id: 248044` and `generation_config.json` defining an array `[2 -> Generation configs MUST normalize single-integer and list-of-integers `eos_token_id` fields into immutable hash sets before the autoregressi",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ukisai-swift-qwen4-35b-a3b/hf-ukisai-swift-qwen4-35b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T17:43:29.394Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ukisai-swift-qwen4-35b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-18T17:44:09.539Z",
+      "updated_at": "2026-12-18T17:44:09.539Z"
     }
   },
   "edges": [

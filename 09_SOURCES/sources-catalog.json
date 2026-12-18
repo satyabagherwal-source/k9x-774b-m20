@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "acc48fb7",
+    "sourceVersion": "3acfb66c",
     "license": "Apache-2.0",
-    "contentHash": "ffe06eb209bae309ea85b14396b06a725f84ea4d8236db70d2572b4c2e48a941",
-    "lastHarvestedAt": "2026-12-17T13:34:22.119Z",
+    "contentHash": "a73da356e5a48567cf22fa8b5b7d63c8ad640364b00560b03f44cfa725121876",
+    "lastHarvestedAt": "2026-12-18T17:40:20.541Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -14755,8 +14755,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
     "sourceVersion": "hf-ukisai-swift-qwen4-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "c690bb5340b42f865739d63f3150e980cc70a0c58a9a48df1fc14bda1c1eee23",
-    "lastHarvestedAt": "2026-12-12T08:59:34.643Z",
+    "contentHash": "97a0f14541ad42c1cfb3c79d14df26495e15d6e11b52eff02ea0491d0309e0ca",
+    "lastHarvestedAt": "2026-12-18T17:43:24.177Z",
     "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b"
   },
   "hf-thinkingmachines-inkling-2-mini-base": {

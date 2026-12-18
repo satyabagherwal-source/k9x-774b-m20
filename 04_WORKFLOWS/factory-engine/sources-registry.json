@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T17:22:04.447Z",
-    "lastVerified": "2026-12-18T17:22:04.447Z",
+    "lastChecked": "2026-12-18T17:43:29.136Z",
+    "lastVerified": "2026-12-18T17:43:29.136Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,12 +319,12 @@
     "lastVerified": "2026-12-18T03:49:55.910Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T16:32:04.865Z",
-    "lastVerified": "2026-12-18T16:32:04.865Z",
+    "lastChecked": "2026-12-18T17:40:22.383Z",
+    "lastVerified": "2026-12-18T17:40:22.383Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -333,7 +333,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "54b6d2a6"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1337,9 +1338,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-18T08:46:53.223Z",
+    "lastChecked": "2026-12-18T17:40:16.933Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-18T08:46:53.223Z"
+    "lastVerified": "2026-12-18T17:40:16.933Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3925,9 +3926,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-17T10:05:00.790Z",
+    "lastChecked": "2026-12-18T17:40:19.445Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-17T10:05:00.790Z"
+    "lastVerified": "2026-12-18T17:40:19.445Z"
   },
   "pimalaya-himalaya": {
     "name": "himalaya",
@@ -5081,9 +5082,9 @@
   "async-rs-async-std": {
     "name": "async-std",
     "officialUrl": "https://github.com/async-rs/async-std",
-    "lastChecked": "2026-12-17T01:36:36.026Z",
+    "lastChecked": "2026-12-18T17:40:06.970Z",
     "revisionIdentifier": "844b5525",
-    "lastVerified": "2026-12-17T01:36:36.026Z"
+    "lastVerified": "2026-12-18T17:40:06.970Z"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
     "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -6711,14 +6712,14 @@
     "officialUrl": "https://github.com/open-policy-agent/opa",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T13:34:20.398Z",
-    "lastVerified": "2026-12-17T13:34:20.398Z",
+    "lastChecked": "2026-12-18T17:40:18.252Z",
+    "lastVerified": "2026-12-18T17:40:18.252Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "ffe06eb209bae309ea85b14396b06a725f84ea4d8236db70d2572b4c2e48a941",
+    "contentHash": "a73da356e5a48567cf22fa8b5b7d63c8ad640364b00560b03f44cfa725121876",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10371,12 +10372,12 @@
     "lastVerified": "2026-12-15T07:10:01.623Z"
   },
   "touchlab-kermit": {
-    "name": "touchlab/Kermit",
+    "name": "Kermit",
     "officialUrl": "https://github.com/touchlab/Kermit",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-15T07:10:07.824Z",
-    "lastVerified": "2026-12-15T07:10:07.824Z",
+    "lastChecked": "2026-12-18T17:40:11.930Z",
+    "lastVerified": "2026-12-18T17:40:11.930Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-touchlab-kermit",
@@ -10385,7 +10386,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0529ac32"
   },
   "agamm-pseo-next": {
     "name": "pseo-next",
@@ -16716,6 +16718,23 @@
     "learningId": "learn-huggingface-ace-music-ace-music-v1-flash",
     "contentHash": "ff463254584bcbd0640dacc06fb9ea8556f2e6431f00a0ad5c33471d970b4361",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ukisai-swift-qwen4-35b-a3b": {
+    "name": "ukisai/Swift-Qwen4-35B-A3B",
+    "officialUrl": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T17:40:09.511Z",
+    "lastVerified": "2026-12-18T17:40:09.511Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
+    "contentHash": "97a0f14541ad42c1cfb3c79d14df26495e15d6e11b52eff02ea0491d0309e0ca",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

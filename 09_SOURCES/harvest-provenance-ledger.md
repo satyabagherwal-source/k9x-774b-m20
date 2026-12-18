@@ -20113,3 +20113,6 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7c97739d` | Multi-dimensional audit evidence | 2026-12-18T17:04:44.076Z |
 | `learn-huggingface-ace-music-ace-music-v1-flash` | `https://huggingface.co/ACE-Music/ACE-Music-V1-Flash` | `hf-ace-mus` | Multi-dimensional audit evidence | 2026-12-18T17:21:52.898Z |
 | `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `c4d3c80a` | Multi-dimensional audit evidence | 2026-12-18T17:22:00.238Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `3acfb66c` | Multi-dimensional audit evidence | 2026-12-18T17:40:20.541Z |
+| `learn-huggingface-ukisai-swift-qwen4-35b-a3b` | `https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-18T17:43:24.177Z |
+| `learn-dom-h-b2202e85` | `project://hf-ukisai-swift-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md` | 2026-12-18T17:44:09.549Z |

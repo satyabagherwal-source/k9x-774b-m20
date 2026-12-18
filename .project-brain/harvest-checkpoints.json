@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T17:22:00.247Z",
+  "last_updated": "2026-12-18T17:43:24.191Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "ffe06eb209bae309ea85b14396b06a725f84ea4d8236db70d2572b4c2e48a941",
-      "verified_at": "2026-12-17T13:34:22.128Z",
+      "content_hash": "a73da356e5a48567cf22fa8b5b7d63c8ad640364b00560b03f44cfa725121876",
+      "verified_at": "2026-12-18T17:40:20.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T13:34:22.128Z"
+      "last_updated": "2026-12-18T17:40:20.553Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",
@@ -22341,14 +22341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
-      "content_hash": "c690bb5340b42f865739d63f3150e980cc70a0c58a9a48df1fc14bda1c1eee23",
-      "verified_at": "2026-12-12T08:59:34.650Z",
+      "content_hash": "97a0f14541ad42c1cfb3c79d14df26495e15d6e11b52eff02ea0491d0309e0ca",
+      "verified_at": "2026-12-18T17:43:24.190Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T08:59:34.650Z"
+      "last_updated": "2026-12-18T17:43:24.190Z"
     },
     "thinkingmachines/Inkling-2-Mini-Base": {
       "repository": "thinkingmachines/Inkling-2-Mini-Base",

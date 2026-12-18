@@ -4,22 +4,22 @@
 {
   "source_repository": "open-policy-agent/opa",
   "source_url": "https://github.com/open-policy-agent/opa",
-  "source_version": "acc48fb7",
+  "source_version": "3acfb66c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T13:34:22.467Z",
+  "timestamp": "2026-12-18T17:40:21.048Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-policy-agent-opa",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `acc48fb7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T13:34:22.467Z`  
+> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `3acfb66c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T17:40:21.048Z`  
 > **Learning ID**: `learn-github-open-policy-agent-opa`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `open-policy-agent/opa` (Commit: `acc48fb7`)
+- **Target Repository**: `open-policy-agent/opa` (Commit: `3acfb66c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T13:34:20.398Z  
+> **Harvest Timestamp**: 2026-12-18T17:40:18.252Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12599 stars
+- **Stars / Engagement**: 12603 stars
 
 ---
 
@@ -1079,190 +1079,859 @@ func LookupEngine(name string) (Engine, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bbd1d7e8` (2026-12-16)
-**Commit Message**: v1/bundle: fix lazy validation of non-object data above manifest roots (#9787)
+### Incident Patch 1: `3acfb66c` (2026-12-17)
+**Commit Message**: v1/ast: reuse local bindings for repeated ground root refs (#9763)
 
-In Activate, lazy bundle validation already constructs the full root-to-file nested map chain inside dir before calling doDFS. Passing filepath.Dir(strings.Trim(path, /)) as the initial prefix caused doDFS to double-count the directory prefix and silently accept scalar or array data files outside manifest roots. Pass an empty prefix so doDFS validates the actual path.
+Fixes #9546
 
-Signed-off-by: liangzaihuanyv <[REDACTED_EMAIL]>
+Signed-off-by: Kirep-06 <[REDACTED_EMAIL]>
 
-**File**: `v1/bundle/store.go` (modified, +1/-1)
+**File**: `cmd/eval_jsonv2_test.go` (modified, +2/-5)
 ```diff
-@@ -555,7 +555,7 @@ func activateBundles(opts *ActivateOpts) error {
- 						}
- 						dir[p[0]] = value
- 
--						err = doDFS(dir, filepath.Dir(strings.Trim(path, "/")), *b.Manifest.Roots)
-+						err = doDFS(dir, "", *b.Manifest.Roots)
- 						if err != nil {
- 							return err
- 						}
+@@ -1989,18 +1989,15 @@ query:1 %.*%         | Index data.test.p (matched 1 rule, early exit)       {}
+ %.*%/test.rego:4     | | | Exit data.test.a early                           {}
+ %.*%/test.rego:7     | | Eval plus(__local2__, 1, __local0__)               {__local2__: 1}
+ %.*%/test.rego:7     | | Eval __local0__ = 2                                {__local0__: 2}
+-%.*%/test.rego:8     | | Eval __local3__ = data.test.a                      {data.test.a: 1}
+-%.*%/test.rego:8     | | Index data.test.a (matched 1 rule, early exit)     {data.test.a: 1}
+-%.*%/test.rego:8     | | Eval plus(__local3__, 2, __local1__)               {__local3__: 1}
++%.*%/test.rego:8     | | Eval plus(__local2__, 2, __local1__)               {__local2__: 1}
+ %.*%/test.rego:8     | | Eval __local1__ = 3                                {__local1__: 3}
+ %.*%/test.rego:6     | | Exit data.test.p early                             {}
+ query:1 %.*%         | Exit data.test.p = _                                 {_: true, data.test.p: true}
+ query:1 %.*%         Redo data.test.p = _                                   {_: true, data.test.p: true}
+ query:1 %.*%         | Redo data.test.p = _                                 {_: true, data.test.p: true}
+ %.*%/test.rego:6     | Redo data.test.p                                     {}
+ %.*%/test.rego:8     | | Redo __local1__ = 3                                {__local1__: 3}
+-%.*%/test.rego:8     | | Redo plus(__local3__, 2, __local1__)               {__local1__: 3, __local3__: 1}
+-%.*%/test.rego:8     | | Redo __local3__ = data.test.a                      {__local3__: 1, data.test.a: 1}
++%.*%/test.rego:8     | | Redo plus(__local2__, 2, __local1__)               {__local1__: 3, __local2__: 1}
+ %.*%/test.rego:7     | | Redo __local0__ = 2                                {__local0__: 2}
+ %.*%/test.rego:7     | | Redo plus(__local2__, 1, __local0__)               {__local0__: 2, __local2__: 1}
+ %.*%/test.rego:7     | | Redo __local2__ = data.test.a                      {__local2__: 1, data.test.a: 1}
 ```
 
-**File**: `v1/bundle/store_roots_test.go` (modified, +23/-17)
+**File**: `cmd/eval_test.go` (modified, +2/-5)
 ```diff
-@@ -25,21 +25,22 @@ func TestActivateKeepsDataOfOtherRoots(t *testing.T) {
- 		note, owner, other, file, content, otherPath string
- 		wantOtherMissing                             bool
- 		lazyOnly                                     bool
-+		wantErr                                      bool
- 	}{
--		{"control", "b", "mine", "/mine/data.json", `{"allow": true}`, "/mine/allow", false, false},
--		{"standard data path", "owner", "b", "/b/data.json", `{"allow": true}`, "/b/allow", false, false},
--		{"root with no data", "owner", "b", "", "", "/b/allow", true, false},
--		{"empty object under root", "owner", "mine", "/mine/data.json", `{}`, "/mine/allow", true, false},
--		{"delta under root", "owner", "b", "/patch.json", `{"data": [{"op": "upsert", "path": "/b/allow", "value": true}]}`, "/b/allow", false, false},
--		{"encoded root data", "b", "%62", "/%62/data.json", `{"allow": true}`, "/%62/allow", false, false},
--		{"encoded root with no data", "b", "%62", "", "", "/%62/allow", true, false},
--		{"encoded root delta", "b", "%62", "/patch.json", `{"data": [{"op": "upsert", "path": "/%2562/allow", "value": true}]}`, "/%62/allow", false, false},
--		{"file above sibling root", "a/c", "a/b", "/a/data.json", `{"b": {"allow": true}}`, "/a/b/allow", false, false},
--		{"string prefix of a root", "a/foo", "a/foobar", "/a/data.json", `{"foobar": {"allow": true}}`, "/a/foobar/allow", false, false},
--		{"non-object above root", "foo/bar", "foo/foo", "/foo/data.json", `"x"`, "/foo/foo/allow", true, true},
--		{"array above root", "foo/bar", "foo/foo", "/foo/data.json", `[]`, "/foo/foo/allow", true, true},
--		{"null above root", "foo/bar", "foo/foo", "/foo/data.json", `null`, "/foo/foo/allow", true, true},
--		{"nested object above root", "foo/bar", "foo/foo", "/foo/data.json", `{"foo": {"allow": true}}`, "/foo/foo/allow", false, true},
-+		{"control", "b", "mine", "/mine/data.json", `{"allow": true}`, "/mine/allow", false, false, false},
-+		{"standard data path", "owner", "b", "/b/data.json", `{"allow": true}`, "/b/allow", false, false, false},
-+		{"root with no data", "owner", "b", "", "", "/b/allow", true, false, false},
-+		{"empty object under root", "owner", "mine", "/mine/data.json", `{}`, "/mine/allow", true, false, false},
-+		{"delta under root", "owner", "b", "/patch.json", `{"data": [{"op": "upsert", "path": "/b/allow", "value": true}]}`, "/b/allow", false, false, false},
-+		{"encoded root data", "b", "%62", "/%62/data.json", `{"allow": true}`, "/%62/allow", false, false, false},
-+		{"encoded root with no data", "b", "%62", "", "", "/%62/allow", true, false, false},
-+		{"encoded root delta", "b", "%62", "/patch.json", `{"data": [{"op": "upsert", "path": "/%2562/allow", "value": true}]}`, "/%62/allow", false, false, false},
-+		{"file above sibling root", "a/c", "a/b", "/a/data.json", `{"b": {"allow": true}}`, "/a/b/allow", false, false, false},
-+		{"string prefix of a root", "a/foo", "a/foobar", "/a/data.json", `{"foobar": {"allow": true}}`, "/a/foobar/allow", false, false, false},
-+		{"non-object above root", "foo/bar", "foo/foo", "/foo/data.json", `"x"`, "/foo/foo/allow", true, false, true},
-+		{"array above root", "foo/bar", "foo/foo", "/foo/data.json", `[]`, "/foo/foo/allow", true, false, true},
-+		{"null above root", "foo/bar", "foo/foo", "/foo/data.json", `null`, "/foo/foo/allow", true, true, false},
-+		{"nested object above root", "foo/bar", "foo/foo", "/foo/data.json", `{"foo": {"allow": true}}`, "/foo/foo/allow", false, true, false},
+@@ -2196,18 +2196,15 @@ query:1 %.*%         | Index data.test.p (matched 1 rule, early exit)       {}
+ %.*%/test.rego:4     | | | Exit data.test.a early                           {}
+ %.*%/test.rego:7     | | Eval plus(__local2__, 1, __local0__)               {__local2__: 1}
+ %.*%/test.rego:7     | | Eval __local0__ = 2                                {__local0__: 2}
+-%.*%/test.rego:8     | | Eval __local3__ = data.test.a                      {data.test.a: 1}
+-%.*%/test.rego:8     | | Index data.test.a (matched 1 rule, early exit)     {data.test.a: 1}
+-%.*%/test.rego:8     | | Eval plus(__local3__, 2, __local1__)               {__local3__: 1}
++%.*%/test.rego:8     | | Eval plus(__local2__, 2, __local1__)               {__local2__: 1}
+ %.*%/test.rego:8     | | Eval __local1__ = 3                                {__local1__: 3}
+ %.*%/test.rego:6     | | Exit data.test.p early                             {}
+ query:1 %.*%         | Exit data.test.p = _                                 {_: true, data.test.p: true}
+ query:1 %.*%         Redo data.test.p = _                                   {_: true, data.test.p: true}
+ query:1 %.*%         | Redo data.test.p = _                                 {_: true, data.test.p: true}
+ %.*%/test.rego:6     | Redo data.test.p                                     {}
+ %.*%/test.rego:8     | | Redo __local1__ = 3                                {__local1__: 3}
+-%.*%/test.rego:8     | | Redo plus(__local3__, 2, __local1__)               {__local1__: 3, __local3__: 1}
+-%.*%/test.rego:8     | | Redo __local3__ = data.test.a                      {__local3__: 1, data.test.a: 1}
++%.*%/test.rego:8     | | Redo plus(__local2__, 2, __local1__)               {__local1__: 3, __local2__: 1}
+ %.*%/test.rego:7     | | Redo __local0__ = 2                                {__local0__: 2}
+ %.*%/test.rego:7     | | Redo plus(__local2__, 1, __local0__)               {__local0__: 2, __local2__: 1}
+ %.*%/test.rego:7     | | Redo __local2__ = data.test.a                      {__local2__: 1, data.test.a: 1}
+```
+
+**File**: `v1/ast/check.go` (modified, +40/-6)
+```diff
+@@ -46,6 +46,7 @@ type typeChecker struct {
+ 	replaced            map[*Rule]struct{}
+ 	funcRules           func(Ref) []*Rule
+ 	calls               *checkedCalls
++	dedupedRefs         map[*Expr][]Ref
+ 	// callArgs is set when checking a function body against the argument
+ 	// types of a call.
+ 	callArgs bool
+@@ -93,7 +94,7 @@ func (tc *typeChecker) newEnv(exist *TypeEnv) *TypeEnv {
+ // the compilation that produced them, and the builtins in those closures are
+ // already recorded by checkClosures.
+ func (tc *typeChecker) copyForEnv() *typeChecker {
+-	return tc.copy().WithRequiredCapabilities(nil)
++	return tc.copy().WithRequiredCapabilities(nil).WithDedupedRefs(nil)
+ }
+ 
+ func (tc *typeChecker) copy() *typeChecker {
+@@ -109,7 +110,8 @@ func (tc *typeChecker) copy() *typeChecker {
+ 		WithDependentsResolver(tc.dependentsResolver).
+ 		WithDependenciesResolver(tc.dependencies).
+ 		WithFunctionRules(tc.funcRules).
+-		WithRequiredCapabilities(tc.required)
++		WithRequiredCapabilities(tc.required).
++		WithDedupedRefs(tc.dedupedRefs)
+ 	// Closures are checked while CheckTypes runs, and need the rule
+ 	// environments it has recorded.
+ 	cpy.withTargets = tc.withTargets
+@@ -118,6 +120,11 @@ func (tc *typeChecker) copy() *typeChecker {
+ 	return cpy
+ }
+ 
++func (tc *typeChecker) WithDedupedRefs(refs map[*Expr][]Ref) *typeChecker {
++	tc.dedupedRefs = refs
++	return tc
++}
++
+ func (tc *typeChecker) WithRequiredCapabilities(c *Capabilities) *typeChecker {
+ 	tc.required = c
+ 	return tc
+@@ -236,10 +243,11 @@ func (tc *typeChecker) CheckBody(env *TypeEnv, body Body) (*TypeEnv, Errors) {
+ 	var errors []*Error
+ 
+ 	env = tc.newEnv(env)
+-	vis := newRefChecker(env, tc.varRewriter)
++	vis := newRefChecker(env, tc.varRewriter, tc.dedupedRefs)
+ 	gv := NewGenericVisitor(vis.Visit)
+ 
+ 	var withExprs []*Expr
++	hasDedupedErrs := false
+ 	for _, bexpr := range body {
+ 		WalkExprs(bexpr, func(expr *Expr) bool {
+ 			exprEnv, exprVis, exprGV := env, vis, gv
+@@ -249,7 +257,7 @@ func (tc *typeChecker) CheckBody(env *TypeEnv, body Body) (*TypeEnv, Errors) {
+ 
+ 				if withEnv := tc.withEnv(env, expr); withEnv != env {
+ 					exprEnv = withEnv
+-					exprVis = newRefChecker(withEnv, tc.varRewriter)
++					exprVis = newRefChecker(withEnv, tc.varRewriter, tc.dedupedRefs)
+ 					exprGV = NewGenericVisitor(exprVis.Visit)
+ 				}
+ 			}
+@@ -266,8 +274,13 @@ func (tc *typeChecker) CheckBody(env *TypeEnv, body Body) (*TypeEnv, Errors) {
+ 
+ 			// reset errors from previous iteration
+ 			exprVis.errs = nil
++			exprVis.dedupedErrs = nil
+ 			exprGV.Walk(expr)
+ 			if !negationHolds {
++				if len(exprVis.dedupedErrs) > 0 {
++					hasDedupedErrs = true
++					errors = append(errors, exprVis.dedupedErrs...)
++				}
+ 				errors = append(errors, exprVis.errs...)
+ 			}
+ 
+@@ -293,6 +306,10 @@ func (tc *typeChecker) CheckBody(env *TypeEnv, body Body) (*TypeEnv, Errors) {
+ 
+ 	errors = append(errors, tc.checkWithTargets(env, withExprs)...)
+ 
++	if hasDedupedErrs && len(errors) > 1 {
++		Errors(errors).Sort()
++	}
++
+ 	tc.err(errors...)
+ 	return env, errors
+ }
+@@ -320,6 +337,7 @@ func (tc *typeChecker) CheckTypes(env *TypeEnv, sorted []util.T, as *AnnotationS
+ 	// the recorded environments.
+ 	tc.withTargets = nil
+ 	tc.calls = nil
++	tc.dedupedRefs = nil
+ 	tc.errs.Sort()
+ 	return env, tc.errs
+ }
+@@ -1138,7 +1156,7 @@ func (tc *typeChecker) checkWithTarget(env *TypeEnv, ref Ref, exprs []*Expr) *Er
+ // otherwise whether env has a type for ref, for a prefix of it or for something
+ // below it.
+ func (tc *typeChecker) withTargetDefined(env *TypeEnv, ref Ref) (bool, *Error) {
+-	rc := newRefChecker(env, tc.varRewriter)
++	rc := newRefChecker(env, tc.varRewriter, nil)
+ 	if err := rc.checkRef(env, env.tree, ref, 0); err != nil {
+ 		return false, err
+ 	}
+@@ -1520,21 +1538,34 @@ func (tc *typeChecker) err(errors ...*Error) {
+ type refChecker struct {
+ 	env         *TypeEnv
+ 	errs        Errors
++	dedupedErrs Errors
+ 	varRewriter varRewriter
++	dedupedRefs map[*Expr][]Ref
+ }
+ 
+ func rewriteVarsNop(node Ref) Ref {
+ 	return node
+ }
+ 
+-func newRefChecker(env *TypeEnv, f varRewriter) *refChecker {
++func newRefChecker(env *TypeEnv, f varRewriter, dedupedRefs map[*Expr][]Ref) *refChecker {
+ 	if f == nil {
+ 		f = rewriteVarsNop
  	}
  
- 	for _, lazy := range []bool{false, true} {
-@@ -82,7 +83,12 @@ func TestActivateKeepsDataOfOtherRoots(t *testing.T) {
- 						t.Fatalf("owner data before second activation = (%v, %v), want (true, nil)", value, err)
- 					}
- 
--					if err := activate("other", tc.other, tc.file, tc.content); err != nil {
-+					err := activate("other", tc.other, tc.file, tc.content)
-+					if tc.wantErr {
-+						if err == nil || !strings.Contains(err.Error(), "do not permit data at path") {
-+							t.Fatalf("activate second bundle: got error %v, want root validation error", err)
-+						}
-+					} else if err != nil {
- 						t.Fatalf("activate second bundle: %v", err)
- 					}
- 
-@@ -137,8 +143,8 @@ func TestActivateDiskAndInmemAgreeOnOwnerPreservation(t *testing.T) {
- 			}
- 			activationErr := activate("other", "foo/foo", "/foo/data.json", `"x"`)
- 			t.Logf("second activation error: %v", activationErr)
--			if activationErr != nil {
--				t.Errorf("activate second bundle: %v", activationErr)
-+			if activationErr == nil || !strings.Contains(activationErr.Error(), "do not permit data at path") {
-+				t.Errorf("activate second bundle: got error %v, want root validation error", activationErr)
- 			}
- 			value, readErr := storage.ReadOne(ctx, store, storage.MustParsePath("/foo/bar/allow"))
- 			t.Logf("owner value after second activation = (%v, %v)", value, readErr)
-```
-
-**File**: `v1/bundle/store_test.go` (modified, +80/-0)
-```diff
-@@ -2391,6 +2391,86 @@ func TestBundleLazyModeActivateValidatesYAMLDataRoots(t *testing.T) {
+ 	return &refChecker{
+ 		env:         env,
+ 		varRewriter: f,
++		dedupedRefs: dedupedRefs,
++	}
++}
++
++func (rc *refChecker) checkDedupedRef(ref Ref) {
++	if err := rc.checkApply(rc.env, ref); err != nil {
++		rc.dedupedErrs = append(rc.dedupedErrs, err)
++		return
++	}
++	if err := rc.checkRef(rc.env, rc.env.tree, ref, 0); err != nil {
++		rc.dedupedErrs = append(rc.dedupedErrs, err)
  	}
  }
  
-+// TestBundleLazyModeActivateRejectsScalarAndArrayAboveRoots ensures non-object
-+// data files (scalars and arrays) above manifest roots are rejected in lazy
-+// loading mode with the same path validation as non-lazy mode (issue #9684).
-+func TestBundleLazyModeActivateRejectsScalarAndArrayAboveRoots(t *testing.T) {
-+	tests := map[string]struct {
-+		roots   string
-+		file    [2]string
-+		wantErr string
-+	}{
-+		"scalar above nested root with matching prefix": {
-+			roots:   `["foo/foo"]`,
-+			file:    [2]string{"/foo/data.json", `"x"`},
-+			wantErr: "manifest roots [foo/foo] do not permit data at path '/foo' (hint: check bundle directory structure)",
-+		},
-+		"scalar above nested root reports accurate path": {
-+			roots:   `["foo/bar"]`,
-+			file:    [2]string{"/foo/data.json", `"x"`},
-+			wantErr: "manifest roots [foo/bar] do not permit data at path '/foo' (hint: check bundle directory structure)",
-+		},
-+		"array above nested root with matching prefix": {
-+			roots:   `["foo/foo"]`,
-+			file:    [2]string{"/foo/data.json", `[1, 2]`},
-+			wantErr: "manifest roots [foo/foo] do not permit data at path '/foo' (hint: check bundle directory structure)",
-+		},
-+		"scalar within root is permitted": {
-+			roots:   `["foo"]`,
-+			file:    [2]string{"/foo/data.json", `"x"`},
-+			wantErr: "",
-+		},
-+		"array within root is permitted": {
-+			roots:   `["foo"]`,
-+			file:    [2]string{"/foo/data.json", `[1, 2]`},
-+			wantErr: "",
-+		},
+@@ -1543,6 +1574,9 @@ func (rc *refChecker) Visit(x any) bool {
+ 	case *ArrayComprehension, *ObjectComprehension, *SetComprehension:
+ 		return true
+ 	case *Expr:
++		for _, ref := range rc.dedupedRefs[x] {
++			rc.checkDedupedRef(ref)
++		}
+ 		switch terms := x.Terms.(type) {
+ 		case []*Term:
+ 			vis := NewGenericVisitor(rc.Visit)
+```
+
+**File**: `v1/ast/compile.go` (modified, +93/-24)
+```diff
+@@ -2364,6 +2364,7 @@ func (c *Compiler) checkTypes() {
+ 		WithBuiltins(c.builtins).
+ 		WithRequiredCapabilities(c.Required).
+ 		WithVarRewriter(rewriteRefErrVars(c.localvargen.subjects, c.RewrittenVars)).
++		WithDedupedRefs(c.localvargen.dedupedRefs).
+ 		WithDependentsResolver(c.dependentRuleRefs).
+ 		WithDependenciesResolver(c.ruleDependencies).
+ 		WithReplacedRules(c.replacedRules).
+@@ -2375,6 +2376,7 @@ func (c *Compiler) checkTypes() {
+ 		as = c.annotationSet
+ 	}
+ 	env, errs := checker.CheckTypes(env, sorted, as)
++	c.localvargen.dedupedRefs = nil
+ 	c.errRecoverable(errs...)
+ 	c.TypeEnv = env
+ 	c.checkLazyBuiltins()
+@@ -2498,6 +2500,11 @@ func (c *Compiler) compile() {
+ 	plan := c.getOrBuildPlan()
+ 
+ 	defer c.sortErrors()
++	defer func() {
++		if c.localvargen != nil {
++			c.localvargen.dedupedRefs = nil
++		}
++	}()
+ 
+ 	if c.metrics != nil {
+ 		for _, s := range plan.stages {
+@@ -4369,6 +4376,7 @@ type queryCompiler struct {
+ 	typeEnv               *TypeEnv
+ 	rewritten             map[Var]Var
+ 	refSubjects           map[Var]Value
++	dedupedRefs           map[*Expr][]Ref
+ 	after                 map[string][]QueryCompilerStageDefinition
+ 	unsafeBuiltins        map[string]struct{}
+ 	comprehensionIndices  map[*Term]*ComprehensionIndex
+@@ -4478,6 +4486,9 @@ func (qc *queryCompiler) Compile(query Body) (Body, error) {
+ 	}
+ 
+ 	qctx := qc.qctx.Copy()
++	defer func() {
++		qc.dedupedRefs = nil
++	}()
+ 
+ 	for _, s := range stages {
+ 		var err error
+@@ -4555,6 +4566,7 @@ func (qc *queryCompiler) rewriteDynamicTerms(_ *QueryContext, body Body) (Body,
+ 	f := newEqualityFactory(gen)
+ 	body = rewriteDynamics(f, body)
+ 	qc.refSubjects = mergeRefSubjects(qc.refSubjects, gen.subjects)
++	qc.dedupedRefs = gen.dedupedRefs
+ 	return body, nil
+ }
+ 
+@@ -4632,8 +4644,11 @@ func (qc *queryCompiler) checkTypes(_ *QueryContext, body Body) (Body, error) {
+ 		WithSchemaSet(qc.compiler.schemaSet).
+ 		WithInputType(qc.compiler.inputType).
+ 		WithDependentsResolver(qc.compiler.dependentRuleRefs).
+-		WithVarRewriter(rewriteRefErrVars(qc.refSubjects, qc.rewritten, qc.compiler.RewrittenVars))
++		WithVarRewriter(rewriteRefErrVars(qc.refSubjects, qc.rewritten, qc.compiler.RewrittenVars)).
++		WithDedupedRefs(qc.dedupedRefs)
+ 	qc.typeEnv, errs = checker.CheckBody(qc.compiler.TypeEnv, body)
++	checker.WithDedupedRefs(nil)
++	qc.dedupedRefs = nil
+ 	if len(errs) > 0 {
+ 		return nil, errs
+ 	}
+@@ -6906,6 +6921,11 @@ type localVarGenerator struct {
+ 	// so errors can render the original expression (e.g. [1, 2][i] instead of
+ 	// __local0__[i], or p[input.x] instead of p[__local0__]). Populated lazily.
+ 	subjects map[Var]Value
++
++	// dedupedRefs maps an expression to ground refs whose hoisted binding was
++	// reused in RewriteDynamicTerms, so CheckTypes still checks each occurrence.
++	// Populated lazily and cleared after CheckTypes.
++	dedupedRefs map[*Expr][]Ref
+ }
+ 
+ // recordSubject records that local stands in for value. The value is copied, as
+@@ -6935,6 +6955,13 @@ func (l *localVarGenerator) putSubject(local Var, value Value) {
+ 	l.subjects[local] = value
+ }
+ 
++func (l *localVarGenerator) recordDedupedRef(expr *Expr, ref Ref) {
++	if l.dedupedRefs == nil {
++		l.dedupedRefs = map[*Expr][]Ref{}
 +	}
++	l.dedupedRefs[expr] = append(l.dedupedRefs[expr], ref)
++}
 +
-+	for name, tc := range tests {
-+		for _, lazy := range []bool{false, true} {
-+			t.Run(fmt.Sprintf("%s/lazy=%v", name, lazy), func(t *testing.T) {
-+				files := [][2]string{
-+					{"/.manifest", fmt.Sprintf(`{"roots": %s}`, tc.roots)},
-+					tc.file,
-+				}
+ func newLocalVarGeneratorForModuleSet(sorted []string, modules map[string]*Module) *localVarGenerator {
+ 	vis := &VarVisitor{vars: NewVarSetOfSize(len(sorted) * 8)}
+ 	for _, key := range sorted {
+@@ -7503,6 +7530,29 @@ func rewriteDynamicsShallow(original *Expr, f *equalityFactory, term *Term, resu
+ 	return result, term
+ }
+ 
++type dynamicRefEntry struct {
++	hash  int
++	ref   Ref
++	local Var
++}
 +
-+				bundle, err := NewCustomReader(NewTarballLoaderWithBaseURL(archive.MustWriteTarGz(files), "")).
-+					WithBundleEtag("bar").
-+					WithLazyLoadingMode(lazy).
-+					Read()
++type dynamicRefCache struct {
++	entries []dynamicRefEntry
++}
 +
-+				if err == nil {
-+					mockStore := mock.New()
-+					txn := storage.NewTransactionOrDie(t.Context(), mockStore, storage.WriteParams)
++func (c *dynamicRefCache) lookup(ref Ref, hash int) (Var, bool) {
++	for _, entry := range c.entries {
++		if entry.hash == hash && entry.ref.Equal(ref) {
++			return entry.local, true
++		}
++	}
++	return "", false
++}
 +
-+					err = Activate(&ActivateOpts{
-+						Ctx:      t.Context(),
-+						Store:    mockStore,
-+						Txn:      txn,
-+						Compiler: ast.NewCompiler(),
-+						Metrics:  metrics.NoOp(),
-+						Bundles:  map[string]*Bundle{"bundle1": &bundle},
-+					})
-+				}
++func (c *dynamicRefCache) add(ref Ref, hash int, local Var) {
++	c.entries = append(c.entries, dynamicRefEntry{hash: hash, ref: ref, local: local})
++}
 +
-+				if tc.wantErr == "" {
-+					if err != nil {
-+						t.Fatalf("unexpected error: %v", err)
-+					}
-+					return
-+				}
-+				if err == nil {
-+					t.Fatal("expected error but got none")
-+				}
-+				if err.Error() != tc.wantErr {
-+					t.Fatalf("expected error %q but got %q", tc.wantErr, err.Error())
-+				}
+ // rewriteDynamics will rewrite the body so that dynamic terms (i.e., refs and
+ // comprehensions) are bound to vars earlier in the query. This translation
+ // results in eager evaluation.
+@@ -7515,49 +7565,51 @@ func rewriteDynamicsShallow(original *Expr, f *equalityFactory, term *Term, resu
+ //
+ // __local0__ = data.bar; foo(__local0__) = 1
+ func rewriteDynamics(f *equalityFactory, body Body) Body {
++	var stackBuf [4]dynamicRefEntry
++	cache := &dynamicRefCache{entries: stackBuf[:0]}
+ 	result := make(Body, 0, len(body))
+ 	for _, expr := range body {
+ 		switch {
+ 		case expr.IsEquality():
+-			result = rewriteDynamicsEqExpr(f, expr, result)
++			result = rewriteDynamicsEqExpr(f, cache, expr, result)
+ 		case expr.IsCall():
+-			result = rewriteDynamicsCallExpr(f, expr, result)
++			result = rewriteDynamicsCallExpr(f, cache, expr, result)
+ 		case expr.IsEvery():
+-			result = rewriteDynami
+```
+
+**File**: `v1/ast/compile_test.go` (modified, +254/-2)
+```diff
+@@ -15,6 +15,7 @@ import (
+ 	"slices"
+ 	"strconv"
+ 	"strings"
++	"sync"
+ 	"testing"
+ 
+ 	"github.com/google/go-cmp/cmp"
+@@ -7248,7 +7249,7 @@ func TestRewriteDeclaredVars(t *testing.T) {
+ 				package test
+ 				x = []
+ 				y = {}
+-				p if { __local1__ = data.test.y; __local2__ = data.test.y; walk(__local1__, [__local0__, __local2__]) }
++				p if { __local1__ = data.test.y; walk(__local1__, [__local0__, __local1__]) }
+ 			`,
+ 		},
+ 		{
+@@ -8647,7 +8648,7 @@ func TestCompilerRewriteDynamicTerms(t *testing.T) {
+ 		{`obj_compr if { {"a": "b" | [str]} }`, `{"a": "b" | __local0__ = data.test.str; [__local0__]}`},
+ 		{`obj_compr2 if { {"a": "b" | {"a": "b" | [str]}} }`, `{"a": "b" | {"a": "b" | __local0__ = data.test.str; [__local0__]}}`},
+ 		{`equality if { str = str }`, `data.test.str = data.test.str`},
+-		{`equality2 if { [str] = [str] }`, `__local0__ = data.test.str; __local1__ = data.test.str; [__local0__] = [__local1__]`},
++		{`equality2 if { [str] = [str] }`, `__local0__ = data.test.str; [__local0__] = [__local0__]`},
+ 		{`call if { startswith(str, "") }`, `__local0__ = data.test.str; startswith(__local0__, "")`},
+ 		{`call2 if { count([str], n) }`, `__local0__ = data.test.str; count([__local0__], n)`},
+ 		{`eq_with if { [str] = [1] with input as 1 }`, `__local0__ = data.test.str with input as 1; [__local0__] = [1] with input as 1`},
+@@ -8661,6 +8662,32 @@ func TestCompilerRewriteDynamicTerms(t *testing.T) {
+ 		{`every_domain_array_w_calls if { every _ in [1 / 2, "foo", abs(-1)] { true } }`, `div(1, 2, __local2__); abs(-1, __local3__); __local1__ = [__local2__, "foo", __local3__]; every __local0__, _ in __local1__ { true }`},
+ 		{`every_body if { every _ in [] { [str] } }`,
+ 			`__local1__ = []; every __local0__, _ in __local1__ { __local2__ = data.test.str; [__local2__] }`},
++		{`repeated_ref if { input.x > 0; input.x < 10; input.x != 5 }`,
++			`__local0__ = input.x; gt(__local0__, 0); lt(__local0__, 10); neq(__local0__, 5)`},
++		{`repeated_ref_with if { input.x > 0; input.x < 10 with input as {"x": 1} }`,
++			`__local0__ = input.x; gt(__local0__, 0); __local1__ = input.x with input as {"x": 1}; lt(__local1__, 10) with input as {"x": 1}`},
++		{`repeated_ref_with_first if { input.x > 0 with input as {"x": 1}; input.x < 10 }`,
++			`__local0__ = input.x with input as {"x": 1}; gt(__local0__, 0) with input as {"x": 1}; __local1__ = input.x; lt(__local1__, 10)`},
++		{`repeated_ref_non_ground if { some i; input.arr[i] > 0; input.arr[i] < 10 }`,
++			`__local1__ = input.arr[__local0__]; gt(__local1__, 0); __local2__ = input.arr[__local0__]; lt(__local2__, 10)`},
++		{`repeated_ref_local_var_not_reused if { tc := input.tc; tc.data > 0; tc.data > 4 }`,
++			`__local0__ = input.tc; __local1__ = __local0__.data; gt(__local1__, 0); __local2__ = __local0__.data; gt(__local2__, 4)`},
++		{`repeated_ref_compr_scope if { input.x > 0; [1 | input.x < 10] }`,
++			`__local0__ = input.x; gt(__local0__, 0); [1 | __local1__ = input.x; lt(__local1__, 10)]`},
++		{`repeated_ref_every_scope if { input.x > 0; every _ in [] { input.x < 10 } }`,
++			`__local2__ = input.x; gt(__local2__, 0); __local1__ = []; every __local0__, _ in __local1__ { __local3__ = input.x; lt(__local3__, 10) }`},
++		{`repeated_ref_in_head := input.x if { input.x > 0; input.x < 10 }`,
++			`__local1__ = input.x; gt(__local1__, 0); lt(__local1__, 10); __local0__ = input.x`},
++		{`repeated_ref_array_compr_term if { [input.x | input.x > 0; input.x < 10] }`,
++			`[__local0__ | __local1__ = input.x; gt(__local1__, 0); lt(__local1__, 10); __local0__ = input.x]`},
++		{`repeated_ref_obj_compr_kv if { {input.k: input.v | input.k != ""; input.v > 0; input.v < 10} }`,
++			`{__local0__: __local1__ | __local2__ = input.k; neq(__local2__, ""); __local3__ = input.v; gt(__local3__, 0); lt(__local3__, 10); __local0__ = input.k; __local1__ = input.v}`},
++		{`repeated_ref_nested_index if { input.arr[input.i] > 0; input.arr[input.i] < 10 }`,
++			`__local0__ = input.i; __local1__ = input.arr[__local0__]; gt(__local1__, 0); __local2__ = input.arr[__local0__]; lt(__local2__, 10)`},
++		{`repeated_ref_in_object_and_set if { input.k != ""; x := {input.k: {input.k}}; x != {} }`,
++			`__local1__ = input.k; neq(__local1__, ""); __local0__ = {__local1__: {__local1__}}; neq(__local0__, {})`},
++		{`repeated_ref_nested_compr_dedup if { [1 | input.x > 0; input.x < 10] }`,
++			`[1 | __local0__ = input.x; gt(__local0__, 0); lt(__local0__, 10)]`},
+ 	}
+ 
+ 	for _, tc := range tests {
+@@ -8679,6 +8706,231 @@ func TestCompilerRewriteDynamicTerms(t *testing.T) {
+ 	}
+ }
+ 
++func TestCompilerRewriteDynamicTermsReusedLocations(t *testing.T) {
++	c := NewCompiler()
++	c.Modules["test"] = MustParseModuleWithOpts(`package test
++
++r if {
++	input.x > 0
++	input.x < 10
++}
++`, ParserOptions{AllFutureKeywords: true})
++	compileStages(c, StageRewriteDynamicTerms)
++	assertNotFailed(t, c)
++
++	body := c.Modules["test"].Rules[0].Body
++	if len(body) != 3 {
++		t.Fatalf("expected 3 exprs, got %d: %v", len(body), body)
++	}
++	firstArg 
+```
+
+**File**: `v1/topdown/topdown_partial_test.go` (modified, +1/-1)
+```diff
+@@ -2363,7 +2363,7 @@ func partialEvalTestCases() []partialEvalTestCase {
+ 		{
+ 			note:        "copy propagation: tautology in query, input ref",
+ 			query:       "input.a == input.a",
+-			wantQueries: []string{`__localq1__ = input.a`},
++			wantQueries: []string{`__localq0__ = input.a`},
+ 		},
+ 		{
+ 			note:        "copy propagation: tautology in query, var ref, var is input",
+```
+
+---
+
+### Incident Patch 2: `4082b5cb` (2026-12-17)
+**Commit Message**: ast: unify against a view of the safe var set in output var helpers (#9811)
+
+This commit improves the performance of wrangling the safe var set when
+computing output vars for unplaced expressions.
+
+Previously, for every unplaced equality, safety reordering copied the
+whole safe set into a scratch buffer to build the unification basis, then
+diffed that buffer against the safe set again. Calls with output args
+iterated the whole safe set to filter their input vars. A body of N
+equalities or calls that each bind a new var could therefore cost O(N^2)
+CPU time per pass.
+
+The unifier only reads its basis, so we now give it a read-only view of
+the safe vars set instead of a copy. The read-only view covers the safe
+vars, plus the vars that safe refs in the expression would bind, minus the
+LHS vars of any `:=` assignment. The call helper checks each input var
+against the safe vars set and those ref-bound vars.
+
+Neither helper iterates over the safe vars set anymore, so the work per
+candidate no longer grows with the number of vars bound thus far. The
+results at the end are unchanged.
+
+New benchmarks exercise the pathological worst cases, and the new tests
+ensure the mechanics of this part o
+
+**File**: `v1/ast/compile.go` (modified, +20/-17)
+```diff
+@@ -6791,22 +6791,29 @@ func outputVarsForExprEq(expr *Expr, safe VarSet, output VarSet) VarSet {
+ 	// Clear the shared buffer before use. Callers of outputVarsForExpr reuse the
+ 	// same VarSet across candidate expressions in a single reorderBodyForSafety
+ 	// pass. Without this, leftover bindings from an earlier (not-yet-schedulable)
+-	// call expression can leak into Unify() via the safe basis and incorrectly
+-	// mark an equality as grounded. See issue #8302.
++	// call expression can leak into the unify basis (output is its added layer)
++	// and incorrectly mark an equality as grounded. See issue #8302.
+ 	clear(output)
+ 
+ 	output = outputVarsForTerms(expr, safe, output)
+-	output.Update(safe)
++
++	// We unify against a view of safe plus output, so the cost doesn't grow
++	// with the size of safe.
++	basis := safeVarsView{base: safe, added: output}
+ 	if expr.fromAssignment {
+-		// The LHS of `:=` is a pure output; excluding it from the safe basis
++		// The LHS of `:=` is a pure output. Excluding it from the safe basis
+ 		// stops the RHS being made safe by unifying backwards through the LHS.
+-		// See issue #3546.
++		// See issue #3546. We delete the LHS vars from output and mask them in
++		// safe through the view.
++		lhs := VarSet{}
+ 		WalkVars(expr.Operand(0), func(v Var) bool {
++			lhs.Add(v)
+ 			delete(output, v)
+ 			return false
+ 		})
++		basis.excluded = lhs
+ 	}
+-	output.Update(Unify(output, expr.Operand(0), expr.Operand(1)))
++	output.Update(unifyView(basis, expr.Operand(0), expr.Operand(1)))
+ 
+ 	diff := output.Diff(safe)
+ 
+@@ -6835,16 +6842,12 @@ func outputVarsForExprCall(expr *Expr, arity int, safe VarSet, terms []*Term, vi
+ 	vis = ClearOrNewVarVisitor(vis).WithParams(params)
+ 	vis.WalkArgs(Args(terms[:numInputTerms]))
+ 
+-	unsafe := vis.Vars()
+-	for i := range output {
+-		delete(unsafe, i)
+-	}
+-	for i := range safe {
+-		delete(unsafe, i)
+-	}
+-
+-	if len(unsafe) > 0 {
+-		return VarSet{}
++	// We return no outputs unless every input var is safe or bound by a ref in
++	// expr.
++	for v := range vis.Vars() {
++		if !safe.Contains(v) && !output.Contains(v) {
++			return VarSet{}
++		}
+ 	}
+ 
+ 	vis = vis.Clear().WithParams(params)
+@@ -6862,7 +6865,7 @@ func outputVarsForTerms(expr any, safe, output VarSet) VarSet {
+ 		case *SetComprehension, *ArrayComprehension, *ObjectComprehension, *TemplateString:
+ 			return true
+ 		case Ref:
+-			if !isRefSafe(r, safe) {
++			if !isRefSafe(r, safeVarsView{base: safe}) {
+ 				return true
+ 			}
+ 			if !r.IsGround() {
+```
+
+**File**: `v1/ast/compile_bench_test.go` (modified, +47/-18)
+```diff
+@@ -191,31 +191,60 @@ func BenchmarkCheckSafetyRuleBodiesClosures(b *testing.B) {
+ 	for _, tc := range tests {
+ 		for _, n := range tc.sizes {
+ 			b.Run(fmt.Sprintf("%s/%d", tc.note, n), func(b *testing.B) {
+-				base := MustParseModule("package bench\n\n" + tc.mod(n))
+-
+-				for b.Loop() {
+-					// We only time the safety check. The stages before it
+-					// rewrite the module in place, so every iteration needs its
+-					// own copy.
+-					b.StopTimer()
+-					c := NewCompiler()
+-					c.Modules = map[string]*Module{"mod.rego": base.Copy()}
+-					compileStages(c, StageCheckSafetyRuleHeads)
+-					if c.Failed() {
+-						b.Fatal(c.Errors)
+-					}
+-					b.StartTimer()
++				benchCheckSafetyRuleBodies(b, MustParseModule("package bench\n\n"+tc.mod(n)))
 +			})
 +		}
 +	}
 +}
+ 
+-					c.checkSafetyRuleBodies()
+-					if c.Failed() {
+-						b.Fatal(c.Errors)
+-					}
++// BenchmarkCheckSafetyRuleBodiesChains times only the body safety check, on
++// long chains where each expression binds a new var from the previous one.
++func BenchmarkCheckSafetyRuleBodiesChains(b *testing.B) {
++	tests := []struct {
++		note string
++		expr string // format for expression i, given i-1 and i
++	}{
++		{note: "eq", expr: "\tx%[2]d = x%[1]d\n"},
++		{note: "call", expr: "\tplus(x%[1]d, 1, x%[2]d)\n"},
++	}
 +
- func TestBundleLazyModeLifecycle(t *testing.T) {
- 	mockStore := mock.New()
- 	compiler := ast.NewCompiler()
++	for _, tc := range tests {
++		for _, n := range []int{500, 1000, 2000} {
++			b.Run(fmt.Sprintf("%s/%d", tc.note, n), func(b *testing.B) {
++				var sb strings.Builder
++				sb.WriteString("package bench\n\np if {\n\tx0 = input.v\n")
++				for i := 1; i < n; i++ {
++					fmt.Fprintf(&sb, tc.expr, i-1, i)
+ 				}
++				sb.WriteString("}")
++				benchCheckSafetyRuleBodies(b, MustParseModule(sb.String()))
+ 			})
+ 		}
+ 	}
+ }
+ 
++// benchCheckSafetyRuleBodies times only the body safety check on base.
++func benchCheckSafetyRuleBodies(b *testing.B, base *Module) {
++	b.Helper()
++	for b.Loop() {
++		// We only time the safety check. The stages before it rewrite the
++		// module in place, so every iteration needs its own copy.
++		b.StopTimer()
++		c := NewCompiler()
++		c.Modules = map[string]*Module{"mod.rego": base.Copy()}
++		compileStages(c, StageCheckSafetyRuleHeads)
++		if c.Failed() {
++			b.Fatal(c.Errors)
++		}
++		b.StartTimer()
++
++		c.checkSafetyRuleBodies()
++		if c.Failed() {
++			b.Fatal(c.Errors)
++		}
++	}
++}
++
+ func BenchmarkRewriteDynamics(b *testing.B) {
+ 	// The choice of query to use is somewhat arbitrary. This query is
+ 	// representative of the ones that result from partial evaluation on IAM
+```
+
+**File**: `v1/ast/compile_test.go` (modified, +91/-0)
+```diff
+@@ -182,6 +182,41 @@ func TestOutputVarsForNode(t *testing.T) {
+ 			query: "x = 1; y = x; z = y",
+ 			exp:   "{x, y, z}",
+ 		},
++		{
++			note:      "eq - safe vars bind others",
++			query:     "[x, y] = [z, 1]",
++			extraSafe: "{z}",
++			exp:       "{x, y}",
++		},
++		{
++			note:  "eq - ref vars bind others",
++			query: "[y, data.p[x]] = [x, z]",
++			exp:   "{x, y, z}",
++		},
++		{
++			note:  "eq - ref vars make ref heads safe",
++			query: "[data.p[x], x[0]] = [1, y]",
++			exp:   "{x, y}",
++		},
++		{
++			note:      "functions - safe input args",
++			query:     `f(z, y)`,
++			arities:   map[string]int{"f": 1},
++			extraSafe: "{z}",
++			exp:       "{y}",
++		},
++		{
++			note:    "functions - input args bound by embedded refs",
++			query:   `f(data.p[x], x, y)`,
++			arities: map[string]int{"f": 2},
++			exp:     "{x, y}",
++		},
++		{
++			note:    "functions - unsafe input args beside embedded refs",
++			query:   `f(data.p[x], w, y)`,
++			arities: map[string]int{"f": 2},
++			exp:     "set()",
++		},
+ 		{
+ 			note:  "composite head",
+ 			query: "{1, 2}[1] = x",
+@@ -264,6 +299,62 @@ func TestOutputVarsForNode(t *testing.T) {
+ 
+ }
+ 
++// TestOutputVarsForExprSharedSets checks that the output var helpers don't
++// modify safe, and that the equality and call helpers clear the shared output
++// buffer on entry. The equality helper also leaves it empty on return.
++func TestOutputVarsForExprSharedSets(t *testing.T) {
++	tests := []struct {
++		note   string
++		expr   string
++		arity  int
++		assign bool // the expression comes from `:=`
++		exp    string
++	}{
++		{note: "eq", expr: "[x, data.p[y]] = [z, w]", exp: "{w, x, y}"},
++		{note: "eq - unsafe", expr: "[x, y] = [w, v]", exp: "set()"},
++		{note: "eq - ref vars make arrays safe", expr: "y = [x, data.p[x]]", exp: "{x, y}"},
++		{note: "eq - safe lhs", expr: "[z, x] = [y, 1]", exp: "{x, y}"},
++		{note: "eq - safe lhs of assignment", expr: "[z, x] = [y, 1]", assign: true, exp: "{x}"},
++		{note: "eq - safe ref head", expr: "[z, w] = [1, z[0]]", exp: "{w}"},
++		{note: "eq - ref head in lhs of assignment", expr: "[z, w] = [1, z[0]]", assign: true, exp: "set()"},
++		{note: "call", expr: "f(z, data.p[y], y, x)", arity: 3, exp: "{x, y}"},
++		{note: "every", expr: "every v in data.p[y] { v > 0 }", exp: "{y}"},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.note, func(t *testing.T) {
++			expr := MustParseExpr(tc.expr)
++			expr.fromAssignment = tc.assign
++			safe := ReservedVars.Copy()
++			safe.Add("z")
++			want := safe.Copy()
++
++			// The every path reads output without clearing it, so we start it
++			// empty there.
++			output := NewVarSet()
++			if !expr.IsEvery() {
++				output.Add("stale")
++			}
++
++			got := outputVarsForExpr(expr, func(Ref) int { return tc.arity }, safe, output, nil)
++
++			vs := NewSet()
++			for v := range got {
++				vs.Add(NewTerm(v))
++			}
++			if exp := MustParseTerm(tc.exp); exp.Value.Compare(vs) != 0 {
++				t.Errorf("Expected %v but got %v", exp, vs)
++			}
++			if !safe.Equal(want) {
++				t.Errorf("Expected safe to stay %v but got %v", want, safe)
++			}
++			if output.Contains("stale") || (expr.IsEquality() && len(output) != 0) {
++				t.Errorf("Expected output buffer to be cleared but got %v", output)
++			}
++		})
++	}
++}
++
+ func TestModuleTree(t *testing.T) {
+ 
+ 	mods := getCompilerTestModules() // 7 modules
+```
+
+**File**: `v1/ast/unify.go` (modified, +44/-10)
+```diff
+@@ -4,7 +4,31 @@
+ 
+ package ast
+ 
+-func isRefSafe(ref Ref, safe VarSet) bool {
++// safeVarsView is a read-only view of the vars in base or added, minus those
++// in excluded. It lets us layer vars over a safe set without copying it. The
++// zero values of added and excluded add and remove nothing.
++type safeVarsView struct {
++	base     VarSet
++	added    VarSet
++	excluded VarSet
++}
++
++// Contains reports whether v is in the view.
++func (s safeVarsView) Contains(v Var) bool {
++	return (s.base.Contains(v) || s.added.Contains(v)) && !s.excluded.Contains(v)
++}
++
++// containsAll reports whether every var in vs is in the view.
++func (s safeVarsView) containsAll(vs VarSet) bool {
++	for v := range vs {
++		if !s.Contains(v) {
++			return false
++		}
++	}
++	return true
++}
++
++func isRefSafe(ref Ref, safe safeVarsView) bool {
+ 	switch head := ref[0].Value.(type) {
+ 	case Var:
+ 		return safe.Contains(head)
+@@ -13,16 +37,16 @@ func isRefSafe(ref Ref, safe VarSet) bool {
+ 	default:
+ 		vis := varVisitorPool.Get().WithParams(SafetyCheckVisitorParams)
+ 		vis.Walk(ref[0])
+-		isSafe := vis.Vars().DiffCount(safe) == 0
++		isSafe := safe.containsAll(vis.Vars())
+ 		varVisitorPool.Put(vis)
+ 		return isSafe
+ 	}
+ }
+ 
+-func isCallSafe(call Call, safe VarSet) bool {
++func isCallSafe(call Call, safe safeVarsView) bool {
+ 	vis := varVisitorPool.Get().WithParams(SafetyCheckVisitorParams)
+ 	vis.Walk(call)
+-	isSafe := vis.Vars().DiffCount(safe) == 0
++	isSafe := safe.containsAll(vis.Vars())
+ 	varVisitorPool.Put(vis)
+ 
+ 	return isSafe
+@@ -32,6 +56,12 @@ func isCallSafe(call Call, safe VarSet) bool {
+ // terms a and b is evaluated. The unifier assumes that variables in the VarSet safe are already
+ // unified.
+ func Unify(safe VarSet, a *Term, b *Term) VarSet {
++	return unifyView(safeVarsView{base: safe}, a, b)
++}
++
++// unifyView is like Unify, but assumes that the variables in the view safe are
++// already unified. We only read the view, so callers can keep using its sets.
++func unifyView(safe safeVarsView, a *Term, b *Term) VarSet {
+ 	u := &unifier{
+ 		safe:    safe,
+ 		unified: VarSet{},
+@@ -42,7 +72,7 @@ func Unify(safe VarSet, a *Term, b *Term) VarSet {
+ }
+ 
+ type unifier struct {
+-	safe    VarSet
++	safe    safeVarsView
+ 	unified VarSet
+ 	unknown map[Var]VarSet
+ }
+@@ -223,14 +253,18 @@ func (u *unifier) unifyAll(a Var, b Value) {
+ 			SkipClosures:   true,
+ 		})
+ 		vis.Walk(b)
+-		unsafe := vis.Vars().Diff(u.safe).Diff(u.unified)
+-		if len(unsafe) == 0 {
+-			u.markSafe(a)
+-		} else {
+-			for v := range unsafe {
++		// Marking a var unknown doesn't make any var safe, so we can mark them
++		// as we find them.
++		allSafe := true
++		for v := range vis.Vars() {
++			if !u.isSafe(v) {
++				allSafe = false
+ 				u.markUnknown(a, v)
+ 			}
+ 		}
++		if allSafe {
++			u.markSafe(a)
++		}
+ 		varVisitorPool.Put(vis)
+ 	}
+ }
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #9812** (2026-12-17): topdown: return operand if json.pointer_escape does nothing (@anderseknert)
+- **PR #9811** (2026-12-17): ast: unify against a view of the safe var set in output var helpers (@philipaconrad)
 - **PR #9806** (2026-12-16): release: Integrate v1.23.3 patch release (@johanfylling)
 - **PR #9805** (2026-12-16): Release v1.23.3 (@johanfylling)
+- **PR #9804** (2026-12-17): ast: don't report negated checks for missing fields in function bodies (@sspaink)
 - **PR #9803** (2026-12-16): docs: Update ecosystem rules for new submissions (@charlieegan3)
-- **PR #9802** (2026-12-16): advisory fixes (@srenatus)
-- **PR #9800** (2026-12-17): ast: index an element of a collection in a literal (@srenatus)
 
 ---
 
@@ -1282,31 +1951,36 @@ Signed-off-by: liangzaihuanyv <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. v1/bundle: fix lazy validation of non-object data above manifest roots
+## X. v1/ast: reuse local bindings for repeated ground root refs
 
 **RULE**:
-When implementing operations in `v1/bundle/store.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/eval_jsonv2_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bbd1d7e8`: v1/bundle: fix lazy validation of non-object data above manifest roots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3acfb66c`: v1/ast: reuse local bindings for repeated ground root refs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `v1/bundle/store.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/eval_jsonv2_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-						err = doDFS(dir, "", *b.Manifest.Roots)
+%.*%/test.rego:8     | | Eval plus(__local2__, 2, __local1__)               {__local2__: 1}
+%.*%/test.rego:8     | | Redo plus(__local2__, 2, __local1__)               {__local1__: 3, __local2__: 1}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-						err = doDFS(dir, filepath.Dir(strings.Trim(path, "/")), *b.Manifest.Roots)
+%.*%/test.rego:8     | | Eval __local3__ = data.test.a                      {data.test.a: 1}
+%.*%/test.rego:8     | | Index data.test.a (matched 1 rule, early exit)     {data.test.a: 1}
+%.*%/test.rego:8     | | Eval plus(__local3__, 2, __local1__)               {__local3__: 1}
+%.*%/test.rego:8     | | Redo plus(__local3__, 2, __local1__)               {__local1__: 3, __local3__: 1}
+%.*%/test.rego:8     | | Redo __local3__ = data.test.a                      {__local3__: 1, data.test.a: 1}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bbd1d7e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3acfb66c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

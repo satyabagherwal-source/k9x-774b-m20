@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T17:22:00.244Z",
-  "total_cycles_completed": 18879,
-  "total_learnings_persisted": 18879,
-  "total_rules_promoted": 16031,
+  "last_updated": "2026-12-18T17:43:24.186Z",
+  "total_cycles_completed": 18881,
+  "total_learnings_persisted": 18881,
+  "total_rules_promoted": 16035,
   "history": [
-    {
-      "timestamp": "2026-12-17T22:18:03.436Z",
-      "repository": "rtk-ai/rtk",
-      "learningId": "learn-github-rtk-ai-rtk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T22:18:11.918Z",
-      "repository": "fission/fission",
-      "learningId": "learn-github-fission-fission",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T22:18:13.600Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1403,6 +1389,20 @@
       "repository": "joreilly/Confetti",
       "learningId": "learn-github-joreilly-confetti",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T17:40:20.549Z",
+      "repository": "open-policy-agent/opa",
+      "learningId": "learn-github-open-policy-agent-opa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T17:43:24.186Z",
+      "repository": "ukisai/Swift-Qwen4-35B-A3B",
+      "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]
