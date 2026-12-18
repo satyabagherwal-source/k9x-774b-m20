@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-INTU",
-    "timestamp": "2026-12-16T23:29:28.098Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "c34dfd6f6e00228bbf9aeb289eb9ba7fea495b0535d499f676b3e9bbbd11a10f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-0SEW",
-    "timestamp": "2026-12-16T23:43:33.848Z",
-    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-    "contentHash": "e1e03ccbd779890c1cfb922b760726de6e682502eba3f1a40040f43c3712e9c8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-0U2D",
     "timestamp": "2026-12-16T23:43:35.989Z",
     "repository": "grpc/grpc-rust",
@@ -7490,6 +7460,36 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "a38fa355eeb7d087d57835144b311db583ddaa01374d3dd4024efdfd64f99370",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-5LU1",
+    "timestamp": "2026-12-18T20:06:42.121Z",
+    "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
+    "contentHash": "87e0ddbbd80d6d21cf79256bd14d9bce8f0c2868f7204bcb2602ed6542357d40",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-5ZT4",
+    "timestamp": "2026-12-18T20:07:00.232Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "ff053ab96c48e8322cf1ecf50773de9811d03604ec7f03879225a6e3053c5ee7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

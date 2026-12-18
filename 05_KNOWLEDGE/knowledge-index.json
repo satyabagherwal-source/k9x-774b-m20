@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T19:54:47.173Z",
+  "last_updated": "2026-12-18T20:07:09.570Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37939,
+  "total_items": 37941,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222196,8 +222196,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "fcfc47f2",
-      "content_hash": "7a95fe49b43df1effd36e2361deb59e8ad853c929ebe70d68abe91b3b03b3ace",
+      "source_version": "7465b056",
+      "content_hash": "ff053ab96c48e8322cf1ecf50773de9811d03604ec7f03879225a6e3053c5ee7",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222355,6 +222355,11 @@
           "number": 14707,
           "title": "Empirical Invariant Guard in ArtifactPanel.tsx",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "bump the cargo-minor-patch group",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222362,7 +222367,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:35:06.009Z",
+      "verified_at": "2026-12-18T20:06:59.894Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222417,9 +222422,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "55f56f80bf2599a0a5bc0d07aaa697cb820f44d32f6fabc5ff733b880f7ed407",
+      "content_hash": "f2ae9eef640cc1d098b77853ce9ef9049d4b2ebca21e4b3398ed1dedd0163ad9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:35:16.819Z"
+      "persisted_at": "2026-12-18T20:07:07.412Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -249346,9 +249351,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a0c2b68facbbe01e3909dfcd6df691e19cdf1ab9884e830236844312bd680f3",
+      "content_hash": "7a2f1f6c6d80ceeaf7a3fe40765993e18cbabbd9e88b9b6be2ca251f4a2c13a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T06:57:04.279Z"
+      "persisted_at": "2026-12-18T20:07:09.570Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -253049,10 +253054,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "64d766c8",
-      "content_hash": "76a4b4c1f8e4f08d5c8496cfbb1a4ff5214e9706779f33ede630947b1ea5d07d",
+      "source_version": "7465b056",
+      "content_hash": "affffe5942ba6595297b482a4403cd2a58776a19b55c5208d7b4e59de09adba5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T04:18:59.798Z"
+      "persisted_at": "2026-12-18T20:07:00.871Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -296863,9 +296868,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "96ec0e6c67962496a310dd5ffe182cd0abb21b6a330ed4137fd43fb86d3d02c7",
+      "content_hash": "0ff299b9db5b8c05f94ecd7c8c7d01fbc547214e1a7629e71f51bba6491abdc7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T04:19:04.692Z"
+      "persisted_at": "2026-12-18T20:07:07.139Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -301605,7 +301610,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
       "source_version": "hf-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "a10c7693e3510c20e515c8dffc8ee54994abd051954eb4494aebdcca10993609",
+      "content_hash": "87e0ddbbd80d6d21cf79256bd14d9bce8f0c2868f7204bcb2602ed6542357d40",
       "dossier_path": "07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md",
       "promoted_rules": [
@@ -301625,7 +301630,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T07:33:15.751Z",
+      "verified_at": "2026-12-18T20:06:41.779Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301642,9 +301647,9 @@
       "title": "Research & Knowledge Intelligence: cross-encoder/ms-marco-MiniLM-L6-v2 Core Invariants",
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
       "source_version": "hf-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "58c0e957bc5cf7ef2d289516cbcf7c586207971f331abc62a40459721a3ddca2",
+      "content_hash": "6230a30827f1db4023ed643956417549637dd874464df262ba263db37582456e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T07:33:16.696Z"
+      "persisted_at": "2026-12-18T20:06:42.488Z"
     },
     "rule-9066": {
       "learning_id": "rule-9066",
@@ -301718,9 +301723,9 @@
       "title": "Research & Knowledge Intelligence: hf-cross-encoder-ms-marco-minilm-l6-v2-learnings Core Invariants",
       "repository": "hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e149cb31f8b8a8749e75a16f9c37117cc71bb5056cebf85a6cf2ebb55ff9af7",
+      "content_hash": "5e4f0781cb099276050f5e2b1e0e5921cef5ab2b7d26d4a138119ac64b0d23e0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T07:33:35.591Z"
+      "persisted_at": "2026-12-18T20:07:04.575Z"
     },
     "learn-huggingface-baai-bge-small-en-v1-5": {
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
@@ -532134,6 +532139,30 @@
       "content_hash": "bffe7ad939ec542eba38785c530a09eb576b50c2ae65ebb3993577fbb2edea53",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T19:54:44.661Z"
+    },
+    "candidate_directive-bump-the-cargo-minor-patch-group": {
+      "item_id": "candidate_directive-bump-the-cargo-minor-patch-group",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-602S-bump-the-cargo-minor-patch-group.md",
+      "title": "bump the cargo-minor-patch group",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "7465b056",
+      "content_hash": "878c5e5bc81ae80cb5a00d127306e8ad6631f767033788836023c7f599fa7d57",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T20:07:00.581Z"
+    },
+    "candidate_directive-deps-bump-the-cargo-minor-patch-group": {
+      "item_id": "candidate_directive-deps-bump-the-cargo-minor-patch-group",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-64WJ-deps-bump-the-cargo-minor-patch-group.md",
+      "title": "deps): bump the cargo-minor-patch group",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "220eeb92b0bccbc5144b91367b91826e31ba624fa6f375c22c470c7cb7cbedd9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T20:07:06.836Z"
     }
   },
   "ai-builder-brain": {

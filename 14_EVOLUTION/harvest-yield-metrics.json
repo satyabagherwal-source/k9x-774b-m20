@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T19:54:39.287Z",
-  "total_cycles_completed": 18909,
-  "total_learnings_persisted": 18909,
-  "total_rules_promoted": 16055,
+  "last_updated": "2026-12-18T20:07:00.243Z",
+  "total_cycles_completed": 18911,
+  "total_learnings_persisted": 18911,
+  "total_rules_promoted": 16056,
   "history": [
-    {
-      "timestamp": "2026-12-18T00:24:58.744Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T00:38:26.358Z",
-      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T00:50:15.555Z",
       "repository": "inclusionAI/Ming-Image-0.2-Design",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T19:54:39.287Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T20:06:42.139Z",
+      "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T20:07:00.243Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

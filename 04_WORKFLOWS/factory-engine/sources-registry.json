@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T19:12:58.278Z",
-    "lastVerified": "2026-12-18T19:12:58.278Z",
+    "lastChecked": "2026-12-18T20:06:59.104Z",
+    "lastVerified": "2026-12-18T20:06:59.104Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "7a95fe49b43df1effd36e2361deb59e8ad853c929ebe70d68abe91b3b03b3ace",
+    "contentHash": "ff053ab96c48e8322cf1ecf50773de9811d03604ec7f03879225a6e3053c5ee7",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fcfc47f2"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T19:54:43.101Z",
-    "lastVerified": "2026-12-18T19:54:43.101Z",
+    "lastChecked": "2026-12-18T20:07:03.941Z",
+    "lastVerified": "2026-12-18T20:07:03.941Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -430,12 +429,12 @@
     "officialUrl": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T07:33:15.181Z",
-    "lastVerified": "2026-12-13T07:33:15.181Z",
+    "lastChecked": "2026-12-18T20:06:41.170Z",
+    "lastVerified": "2026-12-18T20:06:41.170Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-    "contentHash": "a10c7693e3510c20e515c8dffc8ee54994abd051954eb4494aebdcca10993609",
+    "contentHash": "87e0ddbbd80d6d21cf79256bd14d9bce8f0c2868f7204bcb2602ed6542357d40",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2102,8 +2101,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T11:50:16.846Z",
-    "lastVerified": "2026-12-18T11:50:16.846Z",
+    "lastChecked": "2026-12-18T20:06:48.372Z",
+    "lastVerified": "2026-12-18T20:06:48.372Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -4504,9 +4503,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-17T12:52:49.181Z",
+    "lastChecked": "2026-12-18T20:06:50.769Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-17T12:52:49.181Z"
+    "lastVerified": "2026-12-18T20:06:50.769Z"
   },
   "hf-cloudflare-clef-2": {
     "name": "Cloudflare/clef-2",
@@ -5670,12 +5669,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "u-root-u-root": {
-    "name": "u-root/u-root",
+    "name": "u-root",
     "officialUrl": "https://github.com/u-root/u-root",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T03:44:27.142Z",
-    "lastVerified": "2026-12-17T03:44:27.142Z",
+    "lastChecked": "2026-12-18T20:06:38.372Z",
+    "lastVerified": "2026-12-18T20:06:38.372Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-u-root-u-root",
@@ -5684,7 +5683,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e3e2f9b0"
   },
   "hf-naiveai-naive-n0.5-flash": {
     "name": "NaiveAI/Naive-N0.5-Flash",
@@ -7386,9 +7386,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-17T16:16:26.723Z",
+    "lastChecked": "2026-12-18T20:06:45.824Z",
     "revisionIdentifier": "afd392c9",
-    "lastVerified": "2026-12-17T16:16:26.723Z"
+    "lastVerified": "2026-12-18T20:06:45.824Z"
   },
   "open-source-legal-opencontracts": {
     "name": "OpenContracts",
@@ -10550,9 +10550,9 @@
   "krzysztofzablocki-inject": {
     "name": "Inject",
     "officialUrl": "https://github.com/krzysztofzablocki/Inject",
-    "lastChecked": "2026-12-15T09:56:13.020Z",
+    "lastChecked": "2026-12-18T20:06:43.413Z",
     "revisionIdentifier": "67e3ee9a",
-    "lastVerified": "2026-12-15T09:56:13.020Z"
+    "lastVerified": "2026-12-18T20:06:43.413Z"
   },
   "webrecorder-pywb": {
     "name": "webrecorder/pywb",

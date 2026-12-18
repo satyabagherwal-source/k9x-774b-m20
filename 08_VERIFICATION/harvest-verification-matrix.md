@@ -20112,3 +20112,5 @@
 | `CYCLE-20261218-9EST` | `2026-12-18T19:41:40.013Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14838` | Yes (`cf5c4f9e...`) |
 | `CYCLE-20261218-PU2S` | `2026-12-18T19:54:26.308Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`8a04f6f7...`) |
 | `CYCLE-20261218-Q42Y` | `2026-12-18T19:54:39.274Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14839` | Yes (`a38fa355...`) |
+| `CYCLE-20261218-5LU1` | `2026-12-18T20:06:42.121Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`87e0ddbb...`) |
+| `CYCLE-20261218-5ZT4` | `2026-12-18T20:07:00.232Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`ff053ab9...`) |

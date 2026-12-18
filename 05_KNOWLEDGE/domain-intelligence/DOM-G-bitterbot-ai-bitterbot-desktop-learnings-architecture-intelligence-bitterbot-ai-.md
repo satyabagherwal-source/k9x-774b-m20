@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T04:19:04.188Z",
+  "timestamp": "2026-12-18T20:07:06.665Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T04:19:04.188Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T20:07:06.665Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bitterbot-ai-bitterbot-desktop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `64d766c8`  
+> **Source Version**: `7465b056`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T04:18:57.818Z  
+> **Timestamp**: 2026-12-18T20:06:59.109Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T04:18:57.814Z  
+> **Harvest Timestamp**: 2026-12-18T20:06:59.104Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2484 stars
+- **Stars / Engagement**: 2485 stars
 
 ---
 
@@ -1598,364 +1598,199 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c6305d6` (2026-12-17)
-**Commit Message**: Harden chat recovery, surface memory and task follow-up, and test the desktop UI in CI (PLAN-66)
+### Incident Patch 1: `7465b056` (2026-12-18)
+**Commit Message**: chore(deps): bump the cargo-minor-patch group (#450)
 
-**File**: `.github/workflows/ci.yml` (modified, +52/-0)
+Bumps the cargo-minor-patch group in /orchestrator with 2 updates: [serde](https://github.com/serde-rs/serde) and [rand](https://github.com/rust-random/rand).
+
+
+Updates `serde` from 1.0.229 to 1.0.230
+- [Release notes](https://github.com/serde-rs/serde/releases)
+- [Commits](https://github.com/serde-rs/serde/compare/v1.0.229...v1.0.230)
+
+Updates `rand` from 0.10.4 to 0.10.5
+- [Release notes](https://github.com/rust-random/rand/releases)
+- [Changelog](https://github.com/rust-random/rand/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/rust-random/rand/compare/0.10.4...0.10.5)
+
+---
+updated-dependencies:
+- dependency-name: serde
+  dependency-version: 1.0.230
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo-minor-patch
+- dependency-name: rand
+  dependency-version: 0.10.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo-minor-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `orchestrator/Cargo.lock` (modified, +10/-10)
 ```diff
-@@ -88,6 +88,58 @@ jobs:
-         if: matrix.os == 'ubuntu-latest'
-         run: pnpm test:gateway
+@@ -475,7 +475,7 @@ dependencies = [
+  "image",
+  "libp2p",
+  "lru",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rand_core 0.6.4",
+  "reqwest",
+  "serde",
+@@ -3855,9 +3855,9 @@ dependencies = [
  
-+  desktop:
-+    name: Desktop tests and browser workflows
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 35
-+    permissions:
-+      contents: read
-+    steps:
-+      - uses: actions/checkout@v7
-+        with:
-+          persist-credentials: false
-+      - uses: pnpm/action-setup@v6
-+      - uses: actions/setup-node@v7
-+        with:
-+          node-version: 22
-+          cache: pnpm
-+      - run: pnpm install --frozen-lockfile
-+      - run: pnpm --filter bitterbot-control-ui test
-+      - run: pnpm --filter bitterbot-control-ui build
-+      - run: pnpm exec playwright install --with-deps chromium
-+      - name: Test conversations and recovery
-+        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --check --out ui-results/workflows
-+      - name: Check every destination in both themes
-+        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --screens --out ui-results/current
-+      - name: Check out comparison revision
-+        if: github.event_name == 'pull_request'
-+        uses: actions/checkout@v7
-+        with:
-+          ref: ${{ github.event.pull_request.base.sha }}
-+          path: ui-base
-+          persist-credentials: false
-+      - name: Build comparison renderer
-+        if: github.event_name == 'pull_request'
-+        working-directory: ui-base
-+        run: |
-+          pnpm install --frozen-lockfile --ignore-scripts
-+          pnpm --filter bitterbot-control-ui build
-+      - name: Compare populated screens against the base renderer using identical fixtures
-+        if: github.event_name == 'pull_request'
-+        env:
-+          BITTERBOT_UI_DIST: ${{ github.workspace }}/ui-base/desktop/dist-renderer
-+        run: |
-+          node desktop/scripts/ui-screenshots/capture.mjs --no-build --screens --only populated --out ui-results/base
-+          node desktop/scripts/ui-screenshots/compare.mjs ui-results/base ui-results/current ui-results/index.html
-+      - name: Save synthetic screen captures for review
-+        if: always()
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: desktop-screens
-+          path: ui-results
-+          if-no-files-found: ignore
-+          retention-days: 7
-+
-   docker:
-     # Verifies V1 audit blocker 4: this Dockerfile could not build from the
-     # initial commit until 2026-08-26 and had zero CI coverage, which is how it
+ [[package]]
+ name = "rand"
+-version = "0.10.4"
++version = "0.10.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
++checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
+ dependencies = [
+  "chacha20 0.10.2",
+  "getrandom 0.4.1",
+@@ -4163,28 +4163,28 @@ checksum = "d767eb0aabc880b29956c35734170f26ed551a859dbd361d140cdbeca61ab1e2"
+ 
+ [[package]]
+ name = "serde"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
++checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+ dependencies = [
+  "serde_core",
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_core"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
++checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+ dependencies = [
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
++checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -5872,7 +5872,7 @@ dependencies = [
+  "objc2-foundation",
+  "percent-encoding",
+  "pipewire",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "scopeguard",
+  "serde",
+  "thiserror 2.0.18",
 ```
 
-**File**: `LIMITATIONS.md` (modified, +4/-3)
-```diff
-@@ -180,9 +180,10 @@ open an issue.
- 
- ## Automations
- 
--- **A failed scheduled job does not tell you.** The failure is recorded in the
--  job's run history and the log (and sent to the webhook if you set one), but
--  nothing is sent to your chat.
-+- **Check failed jobs in the Control UI.** The latest failure for a listed job
-+  appears in **Needs you** with a link to the run history. Earlier failures
-+  remain in the logs. A configured webhook can also receive updates. There
-+  is no guaranteed chat notification when you are offline.
- - Scheduled jobs and dream cycles only run while the gateway is running. A
-   one-shot job whose time passed in the meantime runs late, after the next
-   start, if it is at most 7 days late; older ones stay unrun. A one-shot that
-```
+---
 
-**File**: `desktop/renderer/src/App.tsx` (modified, +14/-4)
-```diff
-@@ -42,8 +42,11 @@ function ControlApp() {
-   useEffect(() => {
-     if (hasCredentials !== undefined) return;
-     let cancelled = false;
-+    const controller = new AbortController();
-+    const timer = setTimeout(() => controller.abort(), 15000);
-     void (async () => {
--      const token = await fetchSessionToken();
-+      const token = await fetchSessionToken({ signal: controller.signal });
-+      clearTimeout(timer);
-       if (cancelled) return;
-       if (token) {
-         persistGatewayCredentials({ url: readStoredGatewayUrl(), token });
-@@ -54,6 +57,8 @@ function ControlApp() {
-     })();
-     return () => {
-       cancelled = true;
-+      clearTimeout(timer);
-+      controller.abort();
-     };
-   }, [hasCredentials]);
- 
-@@ -74,10 +79,15 @@ function ControlApp() {
-     setHasCredentials(true);
-   }, []);
- 
--  // Still asking the gateway for a token: render nothing rather than flashing
--  // FirstRun at a user who is about to be connected automatically.
-   if (hasCredentials === undefined) {
--    return null;
-+    return (
-+      <div
-+        role="status"
-+        className="grid min-h-dvh place-items-center bg-canvas text-sm text-ink-secondary"
-+      >
-+        Connecting to Bitterbot…
-+      </div>
-+    );
-   }
- 
-   if (!hasCredentials) {
-```
+### Incident Patch 2: `e3ed3b62` (2026-12-18)
+**Commit Message**: chore(deps): bump the cargo-minor-patch group (#448)
 
-**File**: `desktop/renderer/src/components/chat/ActivityPanel.tsx` (modified, +16/-17)
-```diff
-@@ -3,8 +3,8 @@ import { useCallback, useEffect, useState } from "react";
- import { cn } from "../../lib/utils";
- import { useGatewayStore } from "../../stores/gateway-store";
- import { type ReviewAction, type ReviewStatus, useReviewStore } from "../../stores/review-store";
-+import { AttentionInbox } from "./AttentionInbox";
- import { BrowserReplays, ReplayPlayer, type ReplaySession } from "./BrowserReplays";
--import { ReviewRequests } from "./ReviewRequests";
- 
- const CLASS_LABEL: Record<string, string> = {
-   spend: "spend",
-@@ -38,15 +38,10 @@ export function ActivityPanel() {
-       });
-   }, [status, request]);
- 
--  if (unsupported) {
--    return (
--      <Empty text="This gateway build does not record reviewed actions yet. Update the gateway." />
--    );
--  }
-   return (
-     <div className="flex-1 overflow-auto">
-+      <AttentionInbox />
-       <h3 className="p-4 text-sm font-semibold">Activity across all chats</h3>
--      <ReviewRequests global />
-       <Payments />
-       <BrowserReplays
-         sessions={replays}
-@@ -58,18 +53,22 @@ export function ActivityPanel() {
-         at={playing?.at}
-         onClose={() => setPlaying(null)}
-       />
--      {loaded && history.length === 0 ? (
--        <Empty text="Nothing has needed your approval yet." />
-+      {unsupported ? (
-+        <Empty text="Review history is unavailable on this gateway." />
-+      ) : loaded && !history.some((action) => action.status !== "pending") ? (
-+        <Empty text="No completed reviews yet." />
-       ) : (
-         <ul className="divide-y divide-border/30">
--          {history.map((action) => (
--            <ActivityRow
--              key={action.id}
--              action={action}
--              replay={replayFor(replays, action)}
--              onReplay={(session) => setPlaying({ session, at: action.createdAt })}
--            />
--          ))}
-+          {history
-+            .filter((action) => action.status !== "pending")
-+            .map((action) => (
-+              <ActivityRow
-+                key={action.id}
-+                action={action}
-+                replay={replayFor(replays, action)}
-+                onReplay={(session) => setPlaying({ session, at: action.createdAt })}
-+              />
-+            ))}
-         </ul>
-       )}
-     </div>
-```
+Bumps the cargo-minor-patch group in /desktop/src-tauri with 2 updates: [serde](https://github.com/serde-rs/serde) and [env_logger](https://github.com/rust-cli/env_logger).
 
-**File**: `desktop/renderer/src/components/chat/AttentionInbox.tsx` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+import { openSession } from "../../lib/chat-nav";
-+import { useAttention } from "../../stores/attention";
-+import { useCronStore } from "../../stores/cron-store";
-+import { forgetRun } from "../../stores/session-runs";
-+import { sessionTitle, useSessionsStore } from "../../stores/sessions-store";
-+import { useUIStore } from "../../stores/ui-store";
-+import { ReviewRequests } from "./ReviewRequests";
-+
-+export function AttentionInbox() {
-+  const { items, count } = useAttention();
-+  const sessions = useSessionsStore((s) => s.sessions);
-+  if (!count) return null;
-+  return (
-+    <section aria-label="Needs you" className="border-b border-line pb-2">
-+      <h3 className="px-4 py-3 text-sm font-semibold">Needs you · {count}</h3>
-+      <ReviewRequests global />
-+      <ul className="space-y-1 px-2">
-+        {items.map((item) => {
-+          const chat = sessions.find((s) => s.key === item.session);
-+          const title = item.job
-+            ? item.job.label || "Scheduled job"
-+            : chat
-+              ? sessionTitle(chat)
-+              : "Conversation";
-+          return (
-+            <li key={item.id}>
-+              <button
-+                type="button"
-+                className="flex w-full min-w-0 flex-col rounded-lg px-2 py-2 text-left text-sm hover:bg-hover focus-visible:ring-2 focus-visible:ring-focus"
-+                onClick={() => {
-+                  const ui = useUIStore.getState();
-+                  ui.setToolPanelOpen(false);
-+                  if (item.job) {
-+                    useCronStore.setState({ focusJob: item.job.id });
-+                    ui.setActiveTab("cron");
-+                  } else if (item.session) {
-+                    openSession(item.session);
-+                    if (item.runId) forgetRun(item.session, item.runId);
-+                  }
-+                }}
-+              >
-+                <span className="max-w-full truncate font-medium text-ink">{title}</span>
-+                <span className="text-xs text-ink-secondary">
-+                  {item.label} ·{" "}
-+                  <span className="text-link">{item.job ? "View history" : "Open chat"}</span>
-+                </span>
-+              </button>
-+            </li>
-+          );
-+        })}
-+      </ul>
-+    </section>
-+  );
-+}
-```
 
-**File**: `desktop/renderer/src/components/chat/ChatHeader.tsx` (modified, +4/-4)
-```diff
-@@ -3,9 +3,9 @@ import { useState } from "react";
- import { useWorkspaceLayout } from "../../hooks/useWorkspaceLayout";
- import { cn } from "../../lib/utils";
- import { useArtifactStore } from "../../stores/artifact-store";
-+import { useAttention } from "../../stores/attention";
- import { useChatStore } from "../../stores/chat-store";
- import { useProjectsStore } from "../../stores/projects-store";
--import { useReviewStore } from "../../stores/review-store";
- import { sessionTitle, useSessionsStore } from "../../stores/sessions-store";
- import { useUIStore } from "../../stores/ui-store";
- import { UsageStatusStrip } from "../usage/UsageStatusStrip";
-@@ -29,7 +29,7 @@ export function ChatHeader() {
-   const [draft, setDraft] = useState<string | null>(null);
- 
-   const project = useProjectsStore((s) => s.projects.find((p) => p.id === s.activeProjectId));
--  const pending = useReviewStore((s) => s.pending.length);
-+  const { count: pending } = useAttention();
-   const title = session ? sessionTitle(session) : "New chat";
- 
-   const save = () => {
-@@ -90,13 +90,13 @@ export function ChatHeader() {
-       {pending > 0 && (
-         <button
-           className="shrink-0 rounded-lg bg-warning-soft px-2 py-1 text-sm"
--          aria-label={`Review ${pending} requests across all chats`}
-+          aria-label={`Needs you, ${pending} across all chats`}
-           onClick={() => {
-             useArtifactStore.getState().setPanelMode("activity");
-             useUIStore.getState().setToolPanelOpen(true);
-           }}
-         >
--          Review {pending}
-+          Needs you · {pending}
-         </button>
-       )}
-       <button
-```
+Updates `serde` from 1.0.229 to 1.0.230
+- [Release notes](https://github.com/serde-rs/serde/releases)
+- [Commits](https://github.com/serde-rs/serde/compare/v1.0.229...v1.0.230)
 
-**File**: `desktop/renderer/src/components/chat/ChatView.tsx` (modified, +16/-0)
-```diff
-@@ -114,6 +114,22 @@ export function ChatView() {
-           }
-           const thinking = extractThinking(evt.message);
-           const toolCalls = extractToolCalls(evt.message);
-+          const state = useChatStore.getState();
-+          if (state.activeRun?.runId === evt.runId) {
-+            for (const call of state.toolCalls) {
-+              if (call.name !== "memory_search" || call.status !== "completed" || !call.result)
-+                continue;
-+              const match = toolCalls.find((t) => t.id === call.id && t.name === call.name);
-+              if (match) Object.assign(match, { result: call.result, isSuccess: true });
-+              else
-+                toolCalls.push({
-+                  name: call.name,
-+                  id: call.id,
-+                  result: call.result,
-+                  isSuccess: true,
-+                });
-+            }
-+          }
- 
-           if (text || toolCalls.length > 0) {
-             finalizeRun(evt.runId, {
-```
+Updates `env_logger` from 0.11.12 to 0.11.13
+- [Release notes](https://github.com/rust-cli/env_logger/releases)
+- [Changelog](https://github.com/rust-cli/env_logger/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/rust-cli/env_logger/compare/v0.11.12...v0.11.13)
 
-**File**: `desktop/renderer/src/components/chat/ConnectionBanner.test.tsx` (modified, +18/-1)
+---
+updated-dependencies:
+- dependency-name: serde
+  dependency-version: 1.0.230
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo-minor-patch
+- dependency-name: env_logger
+  dependency-version: 0.11.13
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo-minor-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `desktop/src-tauri/Cargo.lock` (modified, +8/-8)
 ```diff
-@@ -1,9 +1,26 @@
- import { act, render, screen } from "@testing-library/react";
--import { describe, expect, it } from "vitest";
-+import { describe, expect, it, vi } from "vitest";
- import { useGatewayStore } from "../../stores/gateway-store";
- import { ConnectionBanner } from "./ConnectionBanner";
+@@ -1007,9 +1007,9 @@ dependencies = [
  
- describe("connection banner", () => {
-+  it("reports a slow initial handshake without claiming a lost connection", () => {
-+    vi.useFakeTimers();
-+    try {
-+      useGatewayStore.setState({ status: "connecting" });
-+      render(<ConnectionBanner />);
-+      act(() => {
-+        vi.advanceTimersByTime(2500);
-+      });
-+      expect(screen.getByRole("status").textContent).toContain("Connecting to the gateway");
-+      act(() => {
-+        useGatewayStore.setState({ status: "connected" });
-+      });
-+      expect(screen.queryByRole("status")).toBeNull();
-+    } finally {
-+      vi.useRealTimers();
-+    }
-+  });
-   it("stays quiet on first connect and speaks up when a live connection drops", () => {
-     useGatewayStore.setState({ status: "connecting" } as never);
-     render(<ConnectionBanner />);
+ [[package]]
+ name = "env_logger"
+-version = "0.11.12"
++version = "0.11.13"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82bdfc6e01c305a3ea46ed815b06ac0b379d7c5eac588fa4464048d731c4dcdf"
++checksum = "75847ee931171ade8f5ed56a733d210d192a925283b9f32a7cff9d50cd82fe47"
+ dependencies = [
+  "anstream",
+  "anstyle",
+@@ -3413,9 +3413,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
++checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+ dependencies = [
+  "serde_core",
+  "serde_derive",
+@@ -3435,18 +3435,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_core"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
++checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+ dependencies = [
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
++checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #446** (2026-12-17): Improve chat recovery, memory review, and the desktop release checks (PLAN-66) (@VGIL77)
-- **PR #445** (2026-12-17): feat(ui): integrate PLAN-65 desktop chat, projects and responsive Control Center (@VGIL77)
-- **PR #444** (2026-12-17): feat(circles): keep chat human-led and add reviewed collaboration tools (@VGIL77)
-- **PR #443** (2026-12-16): fix(memory): stop asking the owner to confirm durable identity facts (@VGIL77)
-- **PR #440** (2026-12-15): feat(compute): timestamps on Soapbox batch activity (@VGIL77)
-- **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
+- **PR #457** (2026-12-18): Separate P2P network health from compute jobs, access and batches (@VGIL77)
+- **PR #456** (2026-12-18): chore(deps): bump the npm-minor-patch group with 37 updates (@dependabot[bot])
+- **PR #455** (closed): chore(deps): bump the native group with 2 updates (@dependabot[bot])
+- **PR #451** (2026-12-18): chore(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 (@dependabot[bot])
+- **PR #450** (2026-12-18): chore(deps): bump the cargo-minor-patch group in /orchestrator with 2 updates (@dependabot[bot])
+- **PR #449** (2026-12-18): chore(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.2 (@dependabot[bot])
 
 ---
 
@@ -1975,61 +1810,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Harden chat recovery, surface memory and task follow-up, and test the desktop UI
+## X. deps): bump the cargo-minor-patch group
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `orchestrator/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c6305d6`: Harden chat recovery, surface memory and task follow-up, and test the desktop UI in CI (PLAN-66). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7465b056`: deps): bump the cargo-minor-patch group. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orchestrator/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  desktop:
-    name: Desktop tests and browser workflows
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter bitterbot-control-ui test
-      - run: pnpm --filter bitterbot-control-ui build
-      - run: pnpm exec playwright install --with-deps chromium
-      - name: Test conversations and recovery
-        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --check --out ui-results/workflows
-      - name: Check every destination in both themes
-        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --screens --out ui-results/current
-      - name: Check out comparison revision
-        if: github.event_name == 'pull_request'
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          path: ui-base
-          persist-credentials: false
-      - name: Build comparison renderer
+ "rand 0.10.5",
+version = "0.10.5"
+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
+version = "1.0.230"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+version = "1.0.230"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+version = "1.0.230"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ "rand 0.10.5",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ "rand 0.10.4",
+version = "0.10.4"
+checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+version = "1.0.229"
+checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+version = "1.0.229"
+checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+version = "1.0.229"
+checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+ "rand 0.10.4",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c6305d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7465b056` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T19:54:39.290Z",
+  "last_updated": "2026-12-18T20:07:00.246Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -96,14 +96,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-      "content_hash": "a10c7693e3510c20e515c8dffc8ee54994abd051954eb4494aebdcca10993609",
-      "verified_at": "2026-12-13T07:33:16.320Z",
+      "content_hash": "87e0ddbbd80d6d21cf79256bd14d9bce8f0c2868f7204bcb2602ed6542357d40",
+      "verified_at": "2026-12-18T20:06:42.141Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T07:33:16.320Z"
+      "last_updated": "2026-12-18T20:06:42.141Z"
     },
     "epicweb-dev/advanced-react-patterns": {
       "repository": "epicweb-dev/advanced-react-patterns",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "7a95fe49b43df1effd36e2361deb59e8ad853c929ebe70d68abe91b3b03b3ace",
-      "verified_at": "2026-12-18T01:35:06.512Z",
+      "content_hash": "ff053ab96c48e8322cf1ecf50773de9811d03604ec7f03879225a6e3053c5ee7",
+      "verified_at": "2026-12-18T20:07:00.245Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:35:06.512Z"
+      "last_updated": "2026-12-18T20:07:00.245Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
