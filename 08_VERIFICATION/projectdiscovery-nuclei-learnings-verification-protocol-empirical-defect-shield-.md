@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T14:11:56.292Z",
+  "timestamp": "2026-12-18T04:14:36.474Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T14:11:56.292Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T04:14:36.474Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `9af48519`  
+> **Source Version**: `0a50d56e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T14:11:44.871Z  
+> **Timestamp**: 2026-12-18T04:14:28.286Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T14:11:44.864Z  
+> **Harvest Timestamp**: 2026-12-18T04:14:28.281Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33850 stars
+- **Stars / Engagement**: 33862 stars
 
 ---
 
@@ -1975,818 +1975,759 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bbe9baaa` (2026-12-17)
-**Commit Message**: fix(json): fall back to encoding/json on CPUs sonic cannot run on (#8922)
+### Incident Patch 1: `26557756` (2026-12-17)
+**Commit Message**: fix(tmplexec): share one block-values carrier across the executors so flow keeps them (#8806)
 
-sonic's amd64 native code runs PCLMULQDQ and SSSE3 instructions, and its
-AVX2 variant also POPCNT, without checking that the CPU has them
-(bytedance/sonic#983, still open). On a Nehalem or Core 2 the first
-stream decode dies with SIGILL in _skip_one_fast. On a CPU without
-SSSE3, such as AMD K10, Marshal of a large integer dies in _i64toa.
-
-The crash began in v3.10.0, when 4cabca06f moved MetaInput decoding
-onto this package. Every scan now decodes its targets through sonic's
-StreamDecoder, so a scan on these CPUs fails right after "Targets
-loaded".
-
-Check the CPU once at init with golang.org/x/sys/cpu and rebind the
-exported functions to encoding/json when amd64 lacks PCLMULQDQ, SSSE3,
-or POPCNT. encoding/json is already in the binary, unlike go-json,
-which would add about 1.3 MB. Supported CPUs keep the same function
-values, so they pay no per-call cost. The encoding/json body of
-UnmarshalUseNumber moves to std.go so both builds share it, and it
-returns encoding/json's errors unchanged.
-
-Under qemu-user, TestMetaInputMarshalStringWithReqRespRoundTrip dies on
-Nehalem, Conroe, and phenom before this change an
-
-**File**: `pkg/utils/json/doc.go` (modified, +2/-1)
+**File**: `pkg/tmplexec/generic/exec.go` (modified, +6/-17)
 ```diff
-@@ -3,7 +3,8 @@
- // On supported platforms; Linux, Darwin, or Windows on amd64, or on arm64 with
- // Go >= 1.20 and <= 1.26, the package uses the high-performance [sonic] library.
- // On any other systems, it gracefully falls back to using the [go-json]
--// implementation.
-+// implementation. On amd64 CPUs without PCLMULQDQ, SSSE3, or POPCNT, which
-+// sonic's native code requires, it uses the standard [encoding/json] package.
- //
- // This package acts as a wrapper around the underlying JSON APIs, offering
- // standard operations such as marshaling, unmarshalling, and working with JSON
-```
-
-**File**: `pkg/utils/json/json.go` (modified, +30/-0)
-```diff
-@@ -9,8 +9,11 @@ package json
+@@ -2,14 +2,12 @@ package generic
  
+ //nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
  import (
- 	stdjson "encoding/json"
-+	"io"
-+	"runtime"
+-	"sync"
+ 	"sync/atomic"
  
- 	"github.com/bytedance/sonic"
-+	"golang.org/x/sys/cpu" //nolint:depguard // CPU feature detection for sonic; already a direct dependency
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
+-	mapsutil "github.com/projectdiscovery/utils/maps"
  )
  
- var (
-@@ -48,3 +51,30 @@ type Decoder = sonic.Decoder
- func SetConfig(config *sonic.Config) {
- 	api = config.Froze()
- }
-+
-+// init falls back to encoding/json on a CPU that sonic's native code can't run
-+// on. That code executes PCLMULQDQ and SSSE3 instructions, and its AVX2 variant
-+// POPCNT, without checking for them, so on a Nehalem or Core 2 the first stream
-+// decode dies with SIGILL, and on a K10, which also lacks SSSE3, so does
-+// encoding a large integer (bytedance/sonic#983).
-+func init() { //nolint:gochecknoinits // rebinds the exported funcs once, before any importer runs
-+	if !sonicCPUSupported(runtime.GOARCH, cpu.X86.HasPCLMULQDQ, cpu.X86.HasSSSE3, cpu.X86.HasPOPCNT) {
-+		useEncodingJSON()
-+	}
-+}
-+
-+// useEncodingJSON rebinds the exported functions to encoding/json.
-+func useEncodingJSON() {
-+	Marshal = stdjson.Marshal
-+	Unmarshal = stdjson.Unmarshal
-+	UnmarshalUseNumber = stdUnmarshalUseNumber
-+	MarshalIndent = stdjson.MarshalIndent
-+	NewDecoder = func(r io.Reader) Decoder { return stdjson.NewDecoder(r) }
-+	NewEncoder = func(w io.Writer) Encoder { return stdjson.NewEncoder(w) }
-+}
-+
-+// sonicCPUSupported reports whether sonic's native code can run on a CPU with
-+// the given architecture and x86 features.
-+func sonicCPUSupported(goarch string, pclmulqdq, ssse3, popcnt bool) bool {
-+	return goarch != "amd64" || (pclmulqdq && ssse3 && popcnt)
-+}
-```
-
-**File**: `pkg/utils/json/json_fallback.go` (modified, +1/-17)
-```diff
-@@ -3,10 +3,7 @@
- package json
- 
- import (
--	"bytes"
- 	stdjson "encoding/json"
--	"fmt"
--	"io"
- 
- 	"github.com/goccy/go-json"
- )
-@@ -25,20 +22,7 @@ var (
- 
- // UnmarshalUseNumber parses JSON-encoded data while decoding numbers into
- // Number instead of float64, and rejects trailing tokens after the value.
--func UnmarshalUseNumber(data []byte, v interface{}) error {
--	dec := stdjson.NewDecoder(bytes.NewReader(data))
--	dec.UseNumber()
--	if err := dec.Decode(v); err != nil {
--		return err
--	}
--	if tok, err := dec.Token(); !(tok == nil && err == io.EOF) {
--		if err != nil && err != io.EOF {
--			return err
--		}
--		return fmt.Errorf("unexpected trailing JSON token %v", tok)
--	}
--	return nil
--}
-+var UnmarshalUseNumber = stdUnmarshalUseNumber
- 
- // Encoder is a JSON encoder.
- type Encoder = json.Encoder
-```
-
-**File**: `pkg/utils/json/json_sonic_internal_test.go` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+//go:build !gofuzz && (linux || darwin || windows) && (amd64 || arm64) && go1.17 && !go1.28
-+
-+package json
-+
-+import (
-+	stdjson "encoding/json"
-+	"strings"
-+	"testing"
-+)
-+
-+func TestSonicCPUSupported(t *testing.T) {
-+	t.Parallel()
-+
-+	const amd64 = "amd64"
-+
-+	tests := []struct {
-+		name      string
-+		goarch    string
-+		pclmulqdq bool
-+		ssse3     bool
-+		popcnt    bool
-+		want      bool
-+	}{
-+		{"amd64 Westmere or newer", amd64, true, true, true, true},
-+		{"amd64 Nehalem lacks PCLMULQDQ", amd64, false, true, true, false},
-+		{"amd64 Core 2 lacks PCLMULQDQ and POPCNT", amd64, false, true, false, false},
-+		{"amd64 K10 lacks PCLMULQDQ and SSSE3", amd64, false, false, true, false},
-+		{"amd64 VM masks SSSE3", amd64, true, false, true, false},
-+		{"amd64 VM masks POPCNT", amd64, true, true, false, false},
-+		{"arm64 ignores x86 features", "arm64", false, false, false, true},
-+	}
-+
-+	for _, test := range tests {
-+		got := sonicCPUSupported(test.goarch, test.pclmulqdq, test.ssse3, test.popcnt)
-+		if got != test.want {
-+			t.Errorf("%s: sonicCPUSupported(%q, %v, %v, %v) = %v, want %v",
-+				test.name, test.goarch, test.pclmulqdq, test.ssse3, test.popcnt, got, test.want)
-+		}
-+	}
-+}
-+
-+// bindEncodingJSON calls useEncodingJSON and restores the exported functions
-+// when the test ends. Tests that use it must not run in parallel.
-+func bindEncodingJSON(t *testing.T) {
-+	t.Helper()
-+
-+	marshal, unmarshal, unmarshalUseNumber := Marshal, Unmarshal, UnmarshalUseNumber
-+	marshalIndent, newDecoder, newEncoder := MarshalIndent, NewDecoder, NewEncoder
-+
-+	t.Cleanup(func() {
-+		Marshal, Unmarshal, UnmarshalUseNumber = marshal, unmarshal, unmarshalUseNumber
-+		MarshalIndent, NewDecoder, NewEncoder = marshalIndent, newDecoder, newEncoder
-+	})
-+
-+	useEncodingJSON()
-+}
-+
-+//nolint:paralleltest // rebinds the exported function variables
-+func TestUseEncodingJSONStreams(t *testing.T) {
-+	bindEncodingJSON(t)
-+
-+	if dec := NewDecoder(strings.NewReader("{}")); !isType[*stdjson.Decoder](dec) {
-+		t.Errorf("NewDecoder returned %T, want *encoding/json.Decoder", dec)
-+	}
-+
-+	if enc := NewEncoder(&strings.Builder{}); !isType[*stdjson.Encoder](enc) {
-+		t.Errorf("NewEncoder returned %T, want *encoding/json.Encoder", enc)
-+	}
-+}
-+
-+//nolint:paralleltest // rebinds the exported function variables
-+func TestUseEncodingJSONRoundTrip(t *testing.T) {
-+	bindEncodingJSON(t)
-+
-+	data, err := Marshal(map[string]any{"id": 1})
-+	if err != nil || string(data) != `{"id":1}` {
-+		t.Fatalf("Marshal = %q, %v, want {\"id\":1}", data, err)
-+	}
-+
-+	indented, err := MarshalIndent(map[string]any{"id": 1}, "", " ")
-+	if err != nil || string(indented) != "{\n \"id\": 1\n}" {
-+		t.Fatalf("MarshalIndent = %q, %v", indented, err)
-+	}
-+
-+	var decoded map[string]any
-+
-+	err = Unmarshal(data, &decoded)
-+	if err != nil || decoded["id"] != float64(1) {
-+		t.Fatalf("Unmarshal = %v, %v, want id 1", decoded, err)
-+	}
-+
-+	var withNumber map[string]any
-+
-+	err = UnmarshalUseNumber([]byte(`{"id":12345678901234567890}`), &withNumber)
-+	if err != nil || withNumber["id"] != Number("12345678901234567890") {
-+		t.Fatalf("UnmarshalUseNumber = %v, %v, want the exact number", withNumber, err)
-+	}
-+}
-+
-+//nolint:paralleltest // rebinds the exported function variables
-+func TestUseEncodingJSONRejectsTrailingData(t *testing.T) {
-+	bindEncodingJSON(t)
-+
-+	for _, input := range []string{`{"id":1} trailing`, `{"id":1}{}`} {
-+		var trailing map[string]any
-+
-+		err := UnmarshalUseNumber([]byte(input), &trailing)
-+		if err == nil {
-+			t.Errorf("UnmarshalUseNumber(%q) = nil, want a trailing-data error", input)
-+		}
-+	}
-+}
-+
-+// isType reports whether v holds a value of type T.
-+func isType[T any](v any) bool {
-+	_, ok := v.(T)
-+
-+	return ok
-+}
-```
-
-**File**: `pkg/utils/json/std.go` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+package json
-+
-+import (
-+	"bytes"
-+	stdjson "encoding/json"
-+	"errors"
-+	"fmt"
-+	"io"
-+)
-+
-+var errTrailingToken = errors.New("unexpected trailing JSON token")
-+
-+// stdUnmarshalUseNumber parses JSON-encoded data while decoding numbers into
-+// Number instead of float64, and rejects trailing tokens after the value.
-+func stdUnmarshalUseNumber(data []byte, v any) error {
-+	dec := stdjson.NewDecoder(bytes.NewReader(data))
-+	dec.UseNumber()
-+
-+	err := dec.Decode(v)
-+	if err != nil {
-+		return err //nolint:wrapcheck // pass encoding/json errors through unchanged, as before the move
-+	}
-+
-+	tok, err := dec.Token()
-+	if tok == nil && err == io.EOF {
-+		return nil
-+	}
-+
-+	if err != nil {
-+		return err //nolint:wrapcheck // pass encoding/json errors through unchanged, as before the move
-+	}
-+
-+	return fmt.Errorf("%w %v", errTrailingToken, tok)
-+}
-```
-
----
-
-### Incident Patch 2: `f827b41d` (2026-12-17)
-**Commit Message**: fix(config): update the version-check fields under the config lock (#8797)
-
-**File**: `pkg/catalog/config/nucleiconfig.go` (modified, +10/-2)
-```diff
-@@ -94,8 +94,16 @@ func (c *Config) IsCustomTemplate(templatePath string) bool {
- 	return !filepathutil.IsPathWithinDirectory(templatePath, c.TemplatesDirectory)
- }
- 
--// WriteVersionCheckData writes version check data to config file
-+// WriteVersionCheckData writes version check data to config file.
-+//
-+// The check runs beside the update decision it feeds, so the result fields are
-+// updated and persisted under the config lock: NeedsTemplateUpdate reads the
-+// templates version under that lock, and a string field written beside it can
-+// be read torn.
- func (c *Config) WriteVersionCheckData(ignoreHash, nucleiVersion, templatesVersion string) error {
-+	c.m.Lock()
-+	defer c.m.Unlock()
-+
- 	updated := false
- 
- 	if ignoreHash != "" && c.LatestNucleiIgnoreHash != ignoreHash {
-@@ -116,7 +124,7 @@ func (c *Config) WriteVersionCheckData(ignoreHash, nucleiVersion, templatesVersi
- 
- 	// write config to disk if any of the fields are updated
- 	if updated {
--		return c.WriteTemplatesConfig()
-+		return c.writeTemplatesConfigLocked(c.TemplateVersion)
+ // generic engine as name suggests is a generic template
+@@ -43,7 +41,7 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 			dynamicValues[key] = value
+ 		})
  	}
+-	previous := mapsutil.NewSyncLockMap[string, any]()
++	blockValues := utils.NewBlockValues()
  
- 	return nil
-```
-
-**File**: `pkg/catalog/config/state.go` (modified, +9/-0)
-```diff
-@@ -102,6 +102,15 @@ func (c *Config) GetTemplateVersion() string {
- 	return c.TemplateVersion
- }
- 
-+// GetLatestNucleiTemplatesVersion returns the latest templates version from
-+// the last version check, safe for concurrent use with WriteVersionCheckData.
-+func (c *Config) GetLatestNucleiTemplatesVersion() string {
-+	c.m.Lock()
-+	defer c.m.Unlock()
-+
-+	return c.LatestNucleiTemplatesVersion
-+}
-+
- // WriteTemplatesConfig atomically writes restart-persistent templates state.
- func (c *Config) WriteTemplatesConfig() error {
- 	c.m.Lock()
-```
-
-**File**: `pkg/catalog/config/state_test.go` (modified, +127/-0)
-```diff
-@@ -308,3 +308,130 @@ func TestTemplateVersionConcurrentReloadAndRead(t *testing.T) {
- 	close(stop)
- 	wg.Wait()
- }
-+
-+// TestVersionCheckDataConcurrentWithUpdateChecks is a regression test for a data
-+// race between the version check recording its results (WriteVersionCheckData)
-+// and the update decision and version read that run beside it
-+// (NeedsTemplateUpdate, GetTemplateVersion, both of which take the config
-+// lock). A string field written without the lock can be read torn, so the
-+// update decision can compare against a corrupt version. Run with -race.
-+func TestVersionCheckDataConcurrentWithUpdateChecks(t *testing.T) {
-+	dir := t.TempDir()
-+	cfg := &Config{stateDir: filepath.Join(dir, "state"), configDir: filepath.Join(dir, "config")}
-+	cfg.SetTemplatesDir(t.TempDir())
-+	cfg.TemplateVersion = "v10.2.0"
-+
-+	stop := make(chan struct{})
-+	var wg sync.WaitGroup
-+
-+	wg.Add(1)
-+	go func() {
-+		defer wg.Done()
-+		// alternate the version so every round records a change
-+		for i := 0; ; i++ {
-+			select {
-+			case <-stop:
-+				return
-+			default:
-+				version := "v10.1.0"
-+				if i%2 == 1 {
-+					version = "v10.1.1"
-+				}
-+				if err := cfg.WriteVersionCheckData("", "v3.0.0", version); err != nil {
-+					t.Errorf("write version check data: %v", err)
-+					return
-+				}
-+			}
-+		}
-+	}()
-+
-+	for i := 0; i < 2; i++ {
-+		wg.Add(1)
-+		go func() {
-+			defer wg.Done()
-+			for {
-+				select {
-+				case <-stop:
-+					return
-+				default:
-+					if cfg.NeedsTemplateUpdate() {
-+						t.Error("unexpected template update decision for installed v10.2.0 and latest v10.1.x")
-+						return
-+					}
-+					if version := cfg.GetTemplateVersion(); version != "v10.2.0" {
-+						t.Errorf("template version = %q, want v10.2.0", version)
-+						return
-+					}
-+					if latest := cfg.GetLatestNucleiTemplatesVersion(); latest != "" && latest != "v10.1.0" && latest != "v10.1.1" {
-+						t.Errorf("latest template version = %q, want v10.1.0 or v10.1.1", latest)
-+						return
-+					}
-+				}
-+			}
-+		}()
-+	}
-+
-+	time.Sleep(200 * time.Millisecond)
-+	close(stop)
-+	wg.Wait()
-+}
-+
-+func TestWriteVersionCheckDataPersistsState(t *testing.T) {
-+	dir := t.TempDir()
-+	cfg := &Config{stateDir: filepath.Join(dir, "state"), configDir: filepath.Join(dir, "config")}
-+	templatesDir := filepath.Join(dir, "templates")
-+	cfg.SetTemplatesDir(templatesDir)
-+	cfg.TemplateVersion = "v1.2.3"
-+
-+	if err := cfg.WriteVersionCheckData("hash-1", "v3.0.0", "v2.0.0"); err != nil {
-+		t.Fatalf("write version check data: %v", err)
-+	}
-+	statePath := filepath.Join(cfg.stateDir, TemplatesStateFileName)
-+	data, err := os.ReadFile(statePath)
-+	if err != nil {
-+		t.Fatalf("read persisted templates state: %v", err)
-+	}
-+	var state templatesState
-+	if err := json.Unmarshal(data, &state); err != nil {
-+		t.Fatalf("decode persisted templates state: %v", err)
-+	}
-+	if state.TemplatesDirectory != templatesDir {
-+		t.Fatalf("templates directory = %q, want %q", state.TemplatesDirectory, templatesDir)
-+	}
-+	if state.TemplateVersion != "v1.2.3" {
-+		t.Fatalf("template version = %q, want v1.2.3", state.TemplateVersion)
-+	}
-+	if state.LatestNucleiVersion != "v3.0.0" {
-+		t.Fatalf("latest nuclei version = %q, want v3.0.0", state.LatestNucleiVersion)
-+	}
-+	if state.LatestNucleiTemplatesVersion != "v2.0.0" {
-+		t.Fatalf("latest templates version = %q, want v2.0.0", state.LatestNucleiTemplatesVersion)
-+	}
-+	if cfg.LatestNucleiIgnoreHash != "hash-1" {
-+		t.Fatalf("latest ignore hash = %q, want hash-1", cfg.LatestNucleiIgnoreHash)
-+	}
-+
-+	// unchanged versions must not rewrite the state file; the ignore hash is
-+	// only kept in memory
-+	if err := os.Remove(statePath); err != nil {
-+		t.Fatalf("remove state file: %v", err)
-+	}
-+	if err := cfg.WriteVersionCheckData("hash-2", "v3.0.0", "v2.0.0"); err != nil {
-+		t.Fatalf("write unchanged version check data: %v", err)
-+	}
-+	if _, err := os.Stat(statePath); !errors.Is(err, os.ErrNotExist) {
-+		t.Fatalf("unchanged version check rewrote state file: stat error = %v", err)
-+	}
-+	if cfg.LatestNucleiIgnoreHash != "hash-2" {
-+		t.Fatalf("latest ignore hash = %q, want hash-2", cfg.LatestNucleiIgnoreHash)
-+	}
-+
-+	// empty inputs must not create a state file
-+	empty := &Config{stateDir: filepath.Join(dir, "empty-state"), configDir: filepath.Join(dir, "empty-config")}
-+	if err := empty.WriteVersionCheckData("", "", ""); err != nil {
-+		t.Fatalf("write empty version check data: %v", err)
-+	}
-+	if _, err := os.Stat(filepath.Join(empty.stateDir, TemplatesStateFileName)); !errors.Is(err, os.ErrNotExist) {
-+		t.Fatalf("empty version check wrote state file: stat error = %v", err)
-+	}
-+}
-```
-
-**File**: `pkg/installer/template.go` (modified, +11/-7)
-```diff
-@@ -156,13 +156,17 @@ func (t *TemplateManager) updateIfOutdatedLocked() error {
- 	// NOTE(dwisiswant0): if PDTM API data is not available
- 	// (LatestNucleiTemplatesVersion is empty) but we have a current template
- 	// version, so we MUST verify against GitHub directly.
--	if !needsUpdate && config.DefaultConfig.LatestNucleiTemplatesVersion == "" && config.DefaultConfig.TemplateVersion != "" {
--		release, err := t.latestRelease()
--		if err == nil {
--			latestVersion := release.Version()
--			if config.IsOutdatedVersion(config.DefaultConfig.TemplateVersion, latestVersion) {
--				needsUpdate = true
--				gologger.Debug().Msgf("PDTM API unavailable, verified update needed via GitHub API: %s -> %s", config.DefaultConfig.TemplateVersion, latestVersion)
-+	if !needsUpdate {
-+		latestVersion := config.DefaultConfig.GetLatestNucleiTemplatesVersion()
-+		currentVersion := config.DefaultConfig.GetTemplateVersion()
-+		if latestVersion == "" && currentVersion != "" {
-+			release, err := t.latestRelease()
-+			if err == nil {
-+				releaseVersion := release.Version()
-+				if config.IsOutdatedVersion(currentVersion, releaseVersion) {
-+					needsUpdate = true
-+					gologger.Debug().Msgf("PDTM API unavailable, verified update needed via GitHub API: %s -> %s", currentVersion, releaseVersion)
-+				}
+ 	// matched tracks a match of this execution (one target) only; the
+ 	// executer-wide g.results is shared across targets and stays set after
+@@ -64,19 +62,10 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
  			}
  		}
- 	}
+ 
+-		// the callback is not concurrent safe, and the scan context no longer
+-		// serializes it for us, so it carries its own lock
+-		var callbackMu sync.Mutex
+-		err := req.ExecuteWithResults(inputItem, dynamicValues, output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
+-			callbackMu.Lock()
+-			defer callbackMu.Unlock()
+-			if event == nil {
+-				// ideally this should never happen since protocol exits on error and callback is not called
+-				return
+-			}
+-
+-			utils.FillPreviousEvent(req.GetID(), event, previous)
+-
++		// the callback records the block's values for the next block, and the
++		// shared block values serialize it, since a block that sends in
++		// parallel calls it from several goroutines
++		err := req.ExecuteWithResults(inputItem, dynamicValues, blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
+ 			if event.HasOperatorResult() {
+ 				g.results.CompareAndSwap(false, true)
+ 				// only a real match counts for stop-at-first-match: extractor-only
+@@ -88,7 +77,7 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 			// for ExecuteWithResults : this callback will execute user defined callback and some error handling
+ 			// for Execute : this callback will print the result to output
+ 			ctx.LogEvent(event)
+-		})
++		}))
+ 		if err != nil {
+ 			utils.LogRequestError(ctx, g.options.TemplateID, err)
+ 		}
 ```
 
-**File**: `pkg/installer/template_test.go` (modified, +150/-0)
+**File**: `pkg/tmplexec/multiproto/multi.go` (modified, +6/-16)
 ```diff
-@@ -6,7 +6,10 @@ import (
- 	"os"
- 	"path/filepath"
- 	"strings"
-+	"sync"
-+	"sync/atomic"
- 	"testing"
-+	"time"
+@@ -2,15 +2,13 @@ package multiproto
  
- 	"github.com/projectdiscovery/gologger"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
-@@ -861,3 +864,150 @@ info:
- 		require.True(t, fileutil.FolderExists(filepath.Dir(templateFile)), "directory with template should not be purged")
+ import (
+ 	"strconv"
+-	"sync"
+ 	"sync/atomic"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
+-	mapsutil "github.com/projectdiscovery/utils/maps"
+ )
+ 
+ // Mutliprotocol is a template executer engine that executes multiple protocols
+@@ -78,7 +76,7 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 		m.options.GetTemplateCtx(ctx.Input.MetaInput).Set(key, value)
  	})
- }
+ 
+-	previous := mapsutil.NewSyncLockMap[string, any]()
++	blockValues := utils.NewBlockValues()
+ 
+ 	// matched tracks a match of this execution (one target) only; the
+ 	// executer-wide m.results must not gate the request loop, since it is
+@@ -106,16 +104,10 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 		}
+ 		// FIXME: this hack of using hash to get templateCtx has known issues scan context based approach should be adopted ASAP
+ 		values := m.options.GetTemplateCtx(inputItem.MetaInput).GetAll()
+-		// the callback is not concurrent safe, and the scan context no longer
+-		// serializes it for us, so it carries its own lock
+-		var callbackMu sync.Mutex
+-		err := req.ExecuteWithResults(inputItem, output.InternalEvent(values), output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
+-			callbackMu.Lock()
+-			defer callbackMu.Unlock()
+-			if event == nil {
+-				return
+-			}
+-
++		// the callback records the block's values for the next block, and the
++		// shared block values serialize it, since a block that sends in
++		// parallel calls it from several goroutines
++		err := req.ExecuteWithResults(inputItem, output.InternalEvent(values), blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
+ 			// only a real match counts for stop-at-first-match: extractor-only
+ 			// events (the login-flow pattern) must not stop the remaining requests
+ 			if event.HasOperatorResult() {
+@@ -125,8 +117,6 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 				}
+ 			}
+ 
+-			utils.FillPreviousEvent(req.GetID(), event, previous)
+-
+ 			// log event and generate result for the event
+ 			ctx.LogEvent(event)
+ 			// export dynamic values from operators (i.e internal:true)
+@@ -160,7 +150,7 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 			templateCtx := m.options.GetTemplateCtx(ctx.Input.MetaInput)
+ 			templateCtx.Merge(evaluation.Values)
+ 			templateCtx.MergeTemplateVariables(evaluation.TemplateValues)
+-		})
++		}))
+ 
+ 		// a protocol's error is logged and the next protocol still runs, so that it emits its events (#5995)
+ 		// a cancelled scan is the exception: the loop returns the context error
+```
+
+**File**: `pkg/tmplexec/utils/block_values.go` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++package utils
 +
-+// TestUpdateIfOutdatedConcurrentWithVersionCheck is a regression test for a data
-+// race between the version check recording the latest templates version
-+// (WriteVersionCheckData) and the update decision reading it. Run with -race.
-+func TestUpdateIfOutdatedConcurrentWithVersionCheck(t *testing.T) {
-+	cfg := &config.Config{
-+		TemplateVersion:              "v10.2.0",
-+		LatestNucleiTemplatesVersion: "v10.1.0",
-+		Logger:                       gologger.DefaultLogger,
-+	}
-+	cfg.SetStateDir(t.TempDir())
-+	cfg.SetTemplatesDir(t.TempDir())
-+	require.NoError(t, cfg.WriteTemplatesConfig())
-+	previousConfig := config.DefaultConfig
-+	config.DefaultConfig = cfg
-+	t.Cleanup(func() { config.DefaultConfig = previousConfig })
++//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
++import (
++	"sync"
 +
-+	var fetches atomic.Int64
-+	tm := &TemplateManager{fetchLatestRelease: func() (templateRelease, error) {
-+		fetches.Add(1)
-+		return fakeTemplateRelease{version: "v10.2.0"}, nil
-+	}}
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	mapsutil "github.com/projectdiscovery/utils/maps"
++)
 +
-+	// With no latest version recorded yet, the update check falls back to the
-+	// GitHub release.
-+	cfg.LatestNucleiTemplatesVersion = ""
-+	require.NoError(t, tm.updateIfOutdatedLocked())
-+	require.Equal(t, int64(1), fetches.Load())
-+	cfg.LatestNucleiTemplatesVersion = "v10.1.0"
-+
-+	stop := make(chan struct{})
-+	var wg sync.WaitGroup
-+
-+	wg.Add(1)
-+	go func() {
-+		defer wg.Done()
-+		for i := 0; ; i++ {
-+			select {
-+			case <-stop:
-+				return
-+			default:
-+				version := "v10.1.0"
-+				if i%2 == 1 {
-+					version = "v10.1.1"
-+				}
-+				if err := cfg.WriteVersionCheckData("", "v3.0.0", version); err != nil {
-+					t.Errorf("write version check data: %v", err)
-+					return
-+				}
-+			}
-+		}
-+	}()
-+
-+	wg.Add(8)
-+	for i := 0; i < 8; i++ {
-+		go func() {
-+			defer wg.Done()
-+			for {
-+				select {
-+				case <-stop:
-+					return
-+				default:
-+					if err := tm.updateIfOutdatedLocked(); err != nil {
-+						t.Errorf("update if outdated: %v", err)
-+						return
-+					}
-+					if version := cfg.GetTemplateVersion(); version != "v10.2.0" {
-+						t.Errorf("template version = %q, want v10.2.0", version)
-+						return
-+					}
-+				}
-+			}
-+		}()
-+	}
-+
-+	time.Sleep(200 * time.Millisecond)
-+	close(stop)
-+	wg.Wait()
-+
-+	require.Positive(t, fetches.Load(), "the fallback to the GitHub release was not exercised")
-+	require.Equal(t, "v10.2.0", cfg.GetTemplateVersion())
-+	require.Contains(t, []string{"v10.1.0", "v10.1.1"}, cfg.GetLatestNucleiTemplatesVersion())
++// BlockValues carries the values a template's blocks produced from one block to
++// the next, under the id of the block that produced them, and serializes the
++// result callback that records them.
++//
++// A block that sends in parallel (payload threads, race) calls the result
++// callback from several goroutines, so the callback of one block has to run one
++// result at a time: the values it records and the events it logs are shared.
++type BlockValues struct {
++	mu       sync.Mutex
++	previous *mapsutil.SyncLockMap[string, any]
 +}
 +
-+// TestUpdateIfOutdatedConcurrentWithTemplateVersionChange is a regression test
-+// for the fallback update decision reading the installed templates version
-+// while another process records a new one. Run with -race.
-+func TestUpdateIfOutdatedConcurrentWithTemplateVersionChange(t *testing.T) {
-+	cfg := &config.Config{TemplateVersion: "v10.2.0", Logger: gologger.DefaultLogger}
-+	cfg.SetStateDir(t.TempDir())
-+	cfg.SetTemplatesDir(t.TempDir())
-+	require.NoError(t, cfg.WriteTemplatesConfig())
-+	previousConfig := config.DefaultConfig
-+	config.DefaultConfig = cfg
-+	t.Cleanup(func() { config.DefaultConfig = previousConfig })
++// NewBlockValues returns an empty set of block values.
++func NewBlockValues() *BlockValues {
++	return &BlockValues{previous: mapsutil.NewSyncLockMap[string, any]()}
++}
 +
-+	tm := &TemplateManager{fetchLatestRelease: func() (templateRelease, error) {
-+		return fakeTemplateRelease{version: "v10.2.0"}, nil
-+	}}
++// Previous returns the values of the blocks that ran so far, for the previous
++// event of the next block.
++func (b *BlockValues) Previous() output.InternalEvent {
++	return output.InternalEvent(b.previous.GetAll())
++}
 +
-+	stop := make(chan struct{})
-+	var wg sync.WaitGroup
-+
-+	wg.Add(1)
-+	go func() {
-+		defer wg.Done()
-+		for i := 0; ; i++ {
-+			select {
-+			case <-stop:
-+				return
-+			default:
-+				version := "v10.2.0"
-+				if i%2 == 1 {
-+					version = "v10.2.1"
-+				}
-+				if err := cfg.SetTemplatesVersion(version); err != nil {
-+					t.Errorf("set templates version: %v", err)
-+					return
-+				}
-+			}
++// Callback wraps the result callback of a block: it records the values the
++// block produced under its id, then hands the event to onEvent, one result at
++// a time. The id is read from the request inside the callback, so a block that
++// emits no event never asks for it.
++func (b *BlockValues) Callback(req protocols.Request, onEvent func(*output.InternalWrappedEvent)) func(*output.InternalWrappedEvent) {
++	return func(event *output.InternalWrappedEvent) {
++		if event == nil {
++			// ideally this should never happen since the protocol exits on error
++			// and does not call the callback
++			return
 +		}
-+	}()
 +
-+	wg.Add(8)
-+	for i := 0; i < 8; i++ {
-+		go func() {
-+			defer wg.Done()
-+			for {
-+				select {
-+				case <-stop:
-+					return
-+				default:
-+					if err := tm.updateIfOutdatedLocked(); err != nil {
-+						t.Errorf("update if outdated: %v", err)
-+						return
-+					}
-+				}
-+			}
-+		}()
++		b.mu.Lock()
++		defer b.mu.Unlock()
++
++		FillPreviousEvent(req.GetID(), event, b.previous)
++		onEvent(event)
 +	}
-+
-+	time.Sleep(200 * time.Millisecond)
-+	close(stop)
-+	wg.Wait()
-+
-+	require.Contains(t, []string{"v10.2.0", "v10.2.1"}, cfg.GetTemplateVersion())
 +}
 ```
 
 ---
 
-### Incident Patch 3: `c4486ab7` (2026-12-17)
-**Commit Message**: fix(file): let a listed mime type match next to an extension list (#8790)
+### Incident Patch 2: `0a50d56e` (2026-12-18)
+**Commit Message**: fix(websocket): dial the input's escaped path (#8778)
 
-**File**: `pkg/protocols/file/find.go` (modified, +16/-2)
+**File**: `pkg/protocols/websocket/websocket.go` (modified, +38/-6)
 ```diff
-@@ -232,8 +232,16 @@ func (request *Request) validatePath(absPath, item string, inArchive bool) bool
- 	// extensions are matched case-insensitively, so IMG.JPG is treated like img.jpg
- 	extension := strings.ToLower(filepath.Ext(item))
- 	_, extensionListed := request.extensions[extension]
--	if len(request.extensions) > 0 && !extensionListed && !request.allExtensions {
--		return false
-+	// the list holds extensions and mime types, so a file whose extension is
-+	// not listed can still match a listed mime type below.
-+	extensionGateActive := false
-+	allowlistActive := len(request.extensions) > 0 || (!inArchive && request.MimeType && len(request.mimeTypesChecks) > 0)
-+	if allowlistActive && !extensionListed && !request.allExtensions {
-+		if !request.MimeType || len(request.mimeTypesChecks) == 0 || inArchive {
-+			return false
+@@ -175,21 +175,53 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
+ }
+ 
+ // resolveDialAddress turns the rendered template address into the address that
+-// is dialed. A template address without a path takes the input's path, and a
+-// fragment is dropped: it addresses client-side state, never a server path.
+-func resolveDialAddress(rendered, inputPath string) (string, error) {
++// is dialed. A template address without a path takes the input's path, raw
++// escapes included: %2F addresses a different resource than /, and the path is
++// dialed as the input spelled it. A fragment is dropped: it addresses
++// client-side state, never a server path.
++func resolveDialAddress(rendered, inputEscapedPath string) (string, error) {
+ 	parsedAddress, err := url.Parse(rendered)
+ 	if err != nil {
+ 		return "", err
+ 	}
+ 	if parsedAddress.Path == "" || parsedAddress.Path == "/" {
+-		parsedAddress.Path = inputPath
++		decodedPath, unescapeErr := url.PathUnescape(inputEscapedPath)
++		if unescapeErr != nil {
++			// EscapedPath only returns a path it escaped or a valid RawPath, so
++			// this does not happen for a parsed input; report it rather than
++			// dial a path that differs from the one asked for.
++			return "", unescapeErr
 +		}
-+
-+		extensionGateActive = true
++		parsedAddress.Path = decodedPath
++		parsedAddress.RawPath = inputEscapedPath
  	}
+ 	parsedAddress.Fragment = ""
+ 	parsedAddress.RawFragment = ""
+ 	return parsedAddress.String(), nil
+ }
  
- 	var (
-@@ -262,6 +270,12 @@ func (request *Request) validatePath(absPath, item string, inArchive bool) bool
- 		}
- 	}
- 
-+	if extensionGateActive {
-+		// the extension filter is active and neither the extension nor a mime
-+		// type matched, so the file is not a match
-+		return false
++// escapedInputVariables returns defaultVars with BaseURL and Input keeping the
++// input path's escapes. urlutil.URL.String writes the decoded path, so either
++// variable or a template variable built from it would otherwise lose escapes
++// such as %2F, %25, %3F and %23 before the address is parsed.
++func escapedInputVariables(defaultVars map[string]interface{}, parsed *urlutil.URL) map[string]interface{} {
++	escapedPath := parsed.EscapedPath()
++	if escapedPath == parsed.Path {
++		return defaultVars
 +	}
++	escaped := parsed.Clone()
++	escaped.Path = escapedPath
++	escaped.RawPath = ""
++	escaped.Params = urlutil.NewOrderedParams()
++	escaped.Fragment = ""
++	escaped.RawFragment = ""
++	escapedURL := escaped.String()
++	escapedVars := maps.Clone(defaultVars)
++	escapedVars[protocolutils.KnownVariables[protocolutils.BaseURL]] = escapedURL
++	escapedVars[protocolutils.KnownVariables[protocolutils.Input]] = escapedURL
++	return escapedVars
++}
 +
- 	if matchingRule, ok := request.isInExtensionDenyList(item); ok {
- 		gologger.Verbose().Msgf("Ignoring path %s due to denylist item %s\n", item, matchingRule)
- 		return false
+ // ExecuteWithResults executes the protocol requests and returns results instead of writing them.
+ func (request *Request) executeRequestWithPayloads(target *contextargs.Context, hostname string, dynamicValues, previous output.InternalEvent, callback protocols.OutputEventCallback) error {
+ 	header := http.Header{}
+@@ -204,7 +236,7 @@ func (request *Request) executeRequestWithPayloads(target *contextargs.Context,
+ 	parsed.Fragment = ""
+ 	parsed.RawFragment = ""
+ 
+-	defaultVars := protocolutils.GenerateVariables(parsed, false, nil)
++	defaultVars := escapedInputVariables(protocolutils.GenerateVariables(parsed, false, nil), parsed)
+ 	optionVars := generators.BuildPayloadFromOptions(request.options.Options)
+ 	// add templatecontext variables to varMap
+ 	scope := request.options.NewVariablesScope(defaultVars, optionVars, dynamicValues, previous)
+@@ -319,7 +351,7 @@ func (request *Request) executeRequestWithPayloads(target *contextargs.Context,
+ 		return errors.Wrap(dataErr, evaluateTemplateExpressionErrorMessage)
+ 	}
+ 
+-	addressToDial, err := resolveDialAddress(addressResult.Text, parsed.Path)
++	addressToDial, err := resolveDialAddress(addressResult.Text, parsed.EscapedPath())
+ 	if err != nil {
+ 		requestOptions.Output.Request(requestOptions.TemplateID, input, request.Type().String(), err)
+ 		requestOptions.Progress.IncrementFailedRequestsBy(1)
 ```
 
-**File**: `pkg/protocols/file/mimetype_mix_test.go` (added, +87/-0)
+**File**: `pkg/protocols/websocket/websocket_escaped_path_test.go` (added, +172/-0)
 ```diff
-@@ -0,0 +1,87 @@
-+package file
+@@ -0,0 +1,172 @@
++package websocket
 +
 +import (
-+	"os"
-+	"path/filepath"
++	"context"
++	"net/http"
++	"net/http/httptest"
++	"strings"
 +	"testing"
 +
++	"github.com/gobwas/ws"
++	"github.com/gobwas/ws/wsutil"
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/render"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/variables"
++	protocolutils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
++	urlutil "github.com/projectdiscovery/utils/url"
++)
++
++// A target path carries its own escapes, and %2F addresses a different resource
++// than /. A template address without a path takes the target's path, so it has
++// to take it raw: dialing /a/b instead of /a%2Fb sends the request to a resource
++// the target never named. BaseURL and Input render the decoded path unless the
++// address keeps the input escapes.
++func TestWebSocketInputEscapedPathIsDialed(t *testing.T) {
++	paths := make(chan string, 1)
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		select {
++		case paths <- r.RequestURI:
++		default:
++		}
++		conn, _, _, err := ws.HTTPUpgrader{}.Upgrade(r, w)
++		if err != nil {
++			return
++		}
++		go func() {
++			defer func() { _ = conn.Close() }()
++			if _, op, err := wsutil.ReadClientData(conn); err == nil {
++				_ = wsutil.WriteServerMessage(conn, op, []byte("ok"))
++			}
++		}()
++	}))
++	defer server.Close()
++
++	address := strings.Replace(server.URL, "http://", "ws://", 1)
++	input := address + "/a%2Fb"
++	for _, tc := range []struct {
++		name            string
++		templateAddress string
++		varName         string
++		varValue        string
++	}{
++		{"no path", address, "", ""},
++		{"base url", "{{BaseURL}}", "", ""},
++		{"input", "{{Input}}", "", ""},
++		{"base url template variable", "{{target}}", "target", "{{BaseURL}}"},
++		{"input template variable", "{{target}}", "target", "{{Input}}"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			options := testutils.DefaultOptions.Copy()
++			options.SetExecutionID(t.Name())
++			testutils.Init(options)
++			t.Cleanup(func() { testutils.Cleanup(options) })
++
++			request := &Request{ID: "escaped-path-ws", Address: tc.templateAddress, Inputs: []*Input{{Data: "ping", Name: "first"}}}
++			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "escaped-path-ws"})
++			if tc.varName != "" {
++				requestVars := variables.Variable{InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(1)}
++				requestVars.Set(tc.varName, tc.varValue)
++				executerOpts.Variables = requestVars
++			}
++			require.NoError(t, request.Compile(executerOpts))
++
++			require.NoError(t, request.ExecuteWithResults(contextargs.NewWithInput(context.Background(), input), nil, nil, func(*output.InternalWrappedEvent) {}))
++			require.Equal(t, "/a%2Fb", <-paths)
++		})
++	}
++}
++
++func TestResolveDialAddressEscapedInputPath(t *testing.T) {
++	tests := []struct {
++		name             string
++		rendered         string
++		inputEscapedPath string
++		expected         string
++	}{
++		{"rendered escaped path preserved", "ws://host/a%2Fb", "/a%2Fb", "ws://host/a%2Fb"},
++		{"explicit decoded path preserved", "ws://host/a/b", "/a%2Fb", "ws://host/a/b"},
++		{"rendered BaseURL path keeps query", "ws://host/a%2Fb?x=1", "/a%2Fb", "ws://host/a%2Fb?x=1"},
++		{"different template path preserved", "ws://host/ws", "/a%2Fb", "ws://host/ws"},
++		{"no template path keeps input escape", "ws://host", "/a%2Fb", "ws://host/a%2Fb"},
++		{"rendered escaped slash and space preserved", "ws://host/a%2Fb%20c", "/a%2Fb%20c", "ws://host/a%2Fb%20c"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			result, err := resolveDialAddress(tt.rendered, tt.inputEscapedPath)
++			require.NoError(t, err)
++			require.Equal(t, tt.expected, result)
++		})
++	}
++}
++
++func renderAndResolveAddress(t *testing.T, input, address string, requestVars map[string]interface{}, overrides ...map[string]interface{}) string {
++	t.Helper()
++	parsed, err := urlutil.ParseAbsoluteURL(input, false)
++	require.NoError(t, err)
++	parsed.Fragment = ""
++	parsed.RawFragment = ""
++	defaultVars := escapedInputVariables(protocolutils.GenerateVariables(parsed, false, nil), parsed)
++	executerOpts := testutils.NewMockExecuterOptions(testutils.DefaultOptions.Copy(), &testutils.TemplateInfo{ID: "escaped-address"})
++	scope := executerOpts.NewVariablesScope(defaultVars)
++	for _, override := range overrides {
++		scope.AddData(override)
++	}
++	vars := variables.Variable{InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(len(requestVars))}
++	for key, value := range requestVars {
++		vars.Set(key, value)
++	}
++	evaluated := vars.Eva
+```
+
+---
+
+### Incident Patch 3: `053f8f4f` (2026-12-18)
+**Commit Message**: fix(dns): default the trace recursion depth instead of querying nothing (#8815)
+
+**File**: `pkg/protocols/dns/dns.go` (modified, +5/-0)
+```diff
+@@ -147,6 +147,11 @@ func (request *Request) Compile(options *protocols.ExecutorOptions) error {
+ 		recursion := true
+ 		request.Recursion = &recursion
+ 	}
++	if request.Trace && request.TraceMaxRecursion <= 0 {
++		// a trace without a depth queries nothing at all, so default it the way
++		// retries and recursion are defaulted here
++		request.TraceMaxRecursion = 100
++	}
+ 	// Create a dns client for the class
+ 	client, err := request.getDnsClient(options, nil)
+ 	if err != nil {
+```
+
+**File**: `pkg/protocols/dns/trace.go` (modified, +55/-8)
+```diff
+@@ -17,6 +17,10 @@ import (
+ // traceNameServerPort is the port of the name servers that a trace queries.
+ var traceNameServerPort = "53"
+ 
++// maxTraceNameServerLookups bounds the glueless name server names a trace
++// resolves through the scan resolvers.
++const maxTraceNameServerLookups = 32
++
+ // isReferral reports whether a response delegates the name to another zone. A
+ // referral answers nothing and carries no SOA. A response that answers the
+ // question ends the trace even when it also lists its zone's name servers, and a
+@@ -68,6 +72,27 @@ func referralGlue(msg *dns.Msg) map[string][]string {
+ 	return glue
+ }
+ 
++// traceCallWithContext runs a call that takes no context and returns early
++// when the context is done. The call's own timeout bounds the goroutine.
++func traceCallWithContext[T any](ctx context.Context, call func() (T, error)) (T, error) {
++	type result struct {
++		value T
++		err   error
++	}
++	done := make(chan result, 1)
++	go func() {
++		value, err := call()
++		done <- result{value: value, err: err}
++	}()
++	select {
++	case <-ctx.Done():
++		var zero T
++		return zero, ctx.Err()
++	case res := <-done:
++		return res.value, res.err
++	}
++}
++
+ // trace follows the delegation of host from the root servers in the same way
+ // as retryabledns.Client.Trace, but it skips name server addresses that the
+ // network policy denies. The name servers come from the responses, so the owner
+@@ -78,11 +103,17 @@ func trace(ctx context.Context, executionID string, client *dnsclientpool.Client
+ 	servers := retryabledns.RootDNSServersIPv4
+ 	seenNS := make(map[string]struct{})
+ 	seenCName := make(map[string]int)
+-	for i := 1; i < maxRecursion; i++ {
++	resolvedNS := make(map[string][]string)
++	nsLookups := 0
++	// every round is one query to the root servers, so a depth of N runs N
++	// rounds; the depth the request sets is the number of queries
++	for range maxRecursion {
+ 		if err := ctx.Err(); err != nil {
+ 			return nil, err
+ 		}
+-		responses, err := client.QueryParallel(host, requestType, servers)
++		responses, err := traceCallWithContext(ctx, func() ([]*retryabledns.DNSData, error) {
++			return client.QueryParallel(host, requestType, servers)
++		})
+ 		if err != nil {
+ 			return nil, err
+ 		}
+@@ -121,14 +152,30 @@ func trace(ctx context.Context, executionID string, client *dnsclientpool.Client
+ 			if ctx.Err() != nil {
+ 				return nil, ctx.Err()
+ 			}
+-			addresses := glue[dns.CanonicalName(ns)]
++			key := dns.CanonicalName(ns)
++			addresses := glue[key]
+ 			if len(addresses) == 0 {
+-				// resolve through the scan resolvers (-r), not the system resolver
+-				nsData, err := client.A(ns)
+-				if err != nil || nsData == nil {
+-					continue
++				if cached, ok := resolvedNS[key]; ok {
++					addresses = cached
++				} else {
++					if nsLookups >= maxTraceNameServerLookups {
++						continue
++					}
++					nsLookups++
++					// resolve through the scan resolvers (-r), not the system resolver
++					nsData, err := client.QueryMultipleContext(ctx, ns, []uint16{dns.TypeA})
++					if err != nil {
++						if ctx.Err() != nil {
++							return nil, ctx.Err()
++						}
++						resolvedNS[key] = nil
++						continue
++					}
++					if nsData != nil {
++						addresses = nsData.A
++					}
++					resolvedNS[key] = addresses
+ 				}
+-				addresses = nsData.A
+ 			}
+ 			for _, ip := range addresses {
+ 				if !protocolstate.IsHostAllowed(executionID, ip) {
+```
+
+**File**: `pkg/protocols/dns/trace_default_depth_test.go` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
++package dns
++
++import (
++	"context"
++	"testing"
++
++	"github.com/miekg/dns"
 +	"github.com/stretchr/testify/require"
 +
 +	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/model"
 +	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/retryabledns"
 +)
 +
-+// TestValidatePathMimeTypeNextToExtension covers a template that names both an
-+// extension and a mime type to match. Extensions is documented as a list of
-+// "extensions or mime types", so a file of the listed mime type has to be
-+// accepted even though its extension is not in the list.
-+func TestValidatePathMimeTypeNextToExtension(t *testing.T) {
-+	options := testutils.DefaultOptions
-+	testutils.Init(options)
++// A template that turns on trace without setting trace-max-recursion still
++// traces: the request defaults the depth the same way it defaults retries and
++// recursion, instead of running a trace that queries nothing.
++func TestDNSTraceDefaultsRecursionDepth(t *testing.T) {
++	root := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
++		m := new(dns.Msg)
++		m.SetReply(q)
++		rr, _ := dns.NewRR(q.Question[0].Name + ` 0 IN TXT "public"`)
++		m.Answer = append(m.Answer, rr)
++		_ = w.WriteMsg(m)
++	})
++	previousRoots := retryabledns.RootDNSServersIPv4
++	retryabledns.RootDNSServersIPv4 = []string{root}
++	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
 +
-+	request := &Request{
-+		Extensions: []string{".txt", "application/pdf"},
-+		MimeType:   true,
-+	}
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	options.InternalResolversList = []string{root}
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
 +	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   "file-mime-mix",
++		ID:   "dns-trace-default-depth",
 +		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
 +	})
-+	request.Operators = operators.Operators{Matchers: []*matchers.Matcher{{
-+		Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
-+		Words: []string{"hello"},
-+	}}}
++
++	request := &Request{
++		RequestType: DNSRequestTypeHolder{DNSRequestType: TXT},
++		Class:       "INET",
++		Name:        "{{FQDN}}",
++		Retries:     1,
++		Trace:       true,
++	}
 +	require.NoError(t, request.Compile(executerOpts))
-+	require.Contains(t, request.mimeTypesChecks, "application/pdf")
++	require.Equal(t, 100, request.TraceMaxRecursion, "trace-max-recursion default is not 100")
 +
-+	dir := t.TempDir()
-+
-+	pdf := filepath.Join(dir, "report.pdf")
-+	require.NoError(t, os.WriteFile(pdf, []byte("%PDF-1.4\n1 0 obj\n<<>>\nendobj\n"), 0o600))
-+	require.True(t, request.validatePath(dir, pdf, false), "a listed mime type was ignored because the extension list also holds an extension")
-+
-+	text := filepath.Join(dir, "notes.txt")
-+	require.NoError(t, os.WriteFile(text, []byte("hello"), 0o600))
-+	require.True(t, request.validatePath(dir, text, false), "a listed extension was rejected")
-+
-+	// control: a file that matches neither the extension nor the mime list is
-+	// still rejected while the extension filter is active
-+	blob := filepath.Join(dir, "blob.bin")
-+	require.NoError(t, os.WriteFile(blob, []byte("hello"), 0o600))
-+	require.False(t, request.validatePath(dir, blob, false), "a file matching neither list was accepted")
++	var event output.InternalEvent
++	input := contextargs.NewWithInput(context.Background(), "trace.nuclei-test")
++	require.NoError(t, request.ExecuteWithResults(input, nil, nil, func(e *output.InternalWrappedEvent) {
++		event = e.InternalEvent
++	}))
++	require.NotEmpty(t, event["trace"], "the trace ran no queries")
 +}
 +
-+// TestValidatePathMimeOnlyRejectsNonMatching covers a template that lists only
-+// a mime type: a file whose content does not match it must be rejected even
-+// when its extension is not on the default denylist.
-+func TestValidatePathMimeOnlyRejectsNonMatching(t *testing.T) {
-+	options := testutils.DefaultOptions
++func TestDNSTraceDefaultsNegativeRecursionDepth(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
 +	testutils.Init(options)
-+
-+	request := &Request{
-+		Extensions: []string{"image/png"},
-+		MimeType:   true,
-+	}
++	t.Cleanup(func() { testutils.Cleanup(options) })
 +	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   "file-mime-only",
++		ID:   "dns-trace-negative-depth",
 +		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
 +	})
-+	request.Operators = operators.Operators{Matchers: []*matchers.Matcher{{
-+		Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
-+		Words: []string{"hello"},
-+	}}}
++
++	request := &Request{
++		RequestType:       DNSRequestTypeHolder{DNSRequestType: TXT},
++		Class:             "INET",
++		Name:              "{{FQDN}}",
++		Retries:           1,
++		Trace:             true,
++		TraceMaxRecursion: -1,
++	}
 +	require.NoError(t, request.Compile(executerOpts))
-+
-+	dir := t.TempDir()
-+
-+	text := filepath.Join(dir, "notes.txt")
-+	require.NoError(t, os.WriteFile(text, []byte("hello"), 0o600))
-+	require.False(t, request.validatePath(dir, text, false), "a mime-only list accepted a file of another type")
-+
-+	png := filepath.Join(dir, "logo.png")
-+	require.NoError(t, os.WriteFile(png, []byte{0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52}, 0o600))
-+	require.True(t, request.validatePath(dir, png, false), "a matching mime type was rejected")
++	require.Equal(t, 100, request.TraceMaxRecursion, "negative trace-max-recursion is not treated as unset")
 +}
 ```
 
+**File**: `pkg/protocols/dns/trace_test.go` (modified, +280/-0)
+```diff
+@@ -3,10 +3,12 @@ package dns
+ import (
+ 	"context"
+ 	"errors"
++	"fmt"
+ 	"net"
+ 	"strings"
+ 	"sync/atomic"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/miekg/dns"
+ 	"github.com/stretchr/testify/require"
+@@ -197,3 +199,281 @@ func TestDNSTraceStopsWhenContextIsDone(t *testing.T) {
+ 	require.ErrorIs(t, err, context.Canceled)
+ 	require.Zero(t, hits.Load(), "a canceled trace still queried name servers")
+ }
++
++func TestReferralNameServersIncludesAuthorityNS(t *testing.T) {
++	m := new(dns.Msg)
++	m.SetQuestion("trace.nuclei-test.", dns.TypeTXT)
++	rr, err := dns.NewRR("trace.nuclei-test. 0 IN NS ns.nuclei-test.")
++	require.NoError(t, err)
++	m.Ns = append(m.Ns, rr)
++
++	// dev reads the delegation from the authority section, so the name server
++	// of a referral is found there and the trailing dot is trimmed.
++	require.Equal(t, []string{"ns.nuclei-test"}, referralNameServers(m))
++}
++
++func TestDNSTraceDepthOneQueriesOnce(t *testing.T) {
++	var hits atomic.Int32
++	server := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
++		hits.Add(1)
++		m := new(dns.Msg)
++		m.SetReply(q)
++		rr, _ := dns.NewRR(q.Question[0].Name + ` 0 IN TXT "answer"`)
++		m.Answer = append(m.Answer, rr)
++		_ = w.WriteMsg(m)
++	})
++	previousRoots := retryabledns.RootDNSServersIPv4
++	retryabledns.RootDNSServersIPv4 = []string{server}
++	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
++	client, err := retryabledns.New([]string{server}, 1)
++	require.NoError(t, err)
++
++	traceData, err := trace(context.Background(), t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 1)
++	require.NoError(t, err)
++	require.Equal(t, int32(1), hits.Load(), "a depth of 1 did not send a query")
++	require.Len(t, traceData.DNSData, 1)
++}
++
++func TestDNSTraceFollowsAuthorityReferral(t *testing.T) {
++	var internalHits atomic.Int32
++	internal := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
++		internalHits.Add(1)
++		m := new(dns.Msg)
++		m.SetReply(q)
++		rr, _ := dns.NewRR(q.Question[0].Name + ` 0 IN TXT "internal"`)
++		m.Answer = append(m.Answer, rr)
++		_ = w.WriteMsg(m)
++	})
++	_, port, err := net.SplitHostPort(internal)
++	require.NoError(t, err)
++	previousPort := traceNameServerPort
++	traceNameServerPort = port
++	t.Cleanup(func() { traceNameServerPort = previousPort })
++
++	public := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
++		m := new(dns.Msg)
++		m.SetReply(q)
++		question := q.Question[0]
++		switch {
++		case question.Name == "ns.nuclei-test." && question.Qtype == dns.TypeA:
++			rr, _ := dns.NewRR("ns.nuclei-test. 0 IN A 127.0.0.1")
++			m.Answer = append(m.Answer, rr)
++		case question.Name == "trace.nuclei-test.":
++			rr, _ := dns.NewRR("trace.nuclei-test. 0 IN NS ns.nuclei-test.")
++			m.Ns = append(m.Ns, rr)
++		}
++		_ = w.WriteMsg(m)
++	})
++	previousRoots := retryabledns.RootDNSServersIPv4
++	retryabledns.RootDNSServersIPv4 = []string{public}
++	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
++	client, err := retryabledns.New([]string{public}, 1)
++	require.NoError(t, err)
++
++	traceData, err := trace(context.Background(), t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 2)
++	require.NoError(t, err)
++	require.NotZero(t, internalHits.Load(), "trace did not follow the authority referral")
++	require.Len(t, traceData.DNSData, 2)
++}
++
++// Every server of a zone answers with the same delegation, so the referral
++// arrives once per response. Each name server name must be looked up once, not
++// once per response: N servers repeating one referral used to cost N lookups.
++func TestDNSTraceResolvesARepeatedReferralOnce(t *testing.T) {
++	var nsLookups atomic.Int32
++	server := func(w dns.ResponseWriter, q *dns.Msg) {
++		m := new(dns.Msg)
++		m.SetReply(q)
++		question := q.Question[0]
++		switch {
++		case question.Name == "ns.nuclei-test." && question.Qtype == dns.TypeA:
++			nsLookups.Add(1)
++			rr, _ := dns.NewRR("ns.nuclei-test. 0 IN A 127.0.0.1")
++			m.Answer = append(m.Answer, rr)
++		case question.Name == "trace.nuclei-test.":
++			rr, _ := dns.NewRR("trace.nuclei-test. 0 IN NS ns.nuclei-test.")
++			m.Ns = append(m.Ns, rr)
++		}
++		_ = w.WriteMsg(m)
++	}
++	first := serveTraceDNS(t, "127.0.0.1:0", server)
++	second := serveTraceDNS(t, "127.0.0.1:0", server)
++
++	previousRoots := retryabledns.RootDNSServersIPv4
++	retryabledns.RootDNSServersIPv4 = []string{first, second}
++	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
++
++	client, err := retryabledns.New([]string{first, second}, 1)
++	require.NoError(t, err)
++
++	// one round: both servers answer, each with the same delegation
++	_, err = trace(context.Background(), t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 1)
++	require.NoError(t, err)
++	require.EqualValues(t, 1, nsLookups.Load(), "the repeated referral name was looked up once per round")
++}
++
++// A target can list many glueless name servers each round. The trace re
+```
+
 #### Recent Merged Pull Requests:
+- **PR #8995** (2026-12-18): test: cover empty XPath attribute-axis value with attribute filter (@bharatkumarthapa)
 - **PR #8922** (2026-12-17): fix(json): fall back to encoding/json on CPUs sonic cannot run on (@dwisiswant0)
 - **PR #8917** (2026-12-14): chore(deps): bump the modules group with 13 updates (@dependabot[bot])
 - **PR #8906** (closed): fix(fuzz): keep the equals sign of an empty parameter value (@hakarrr)
+- **PR #8880** (2026-12-17): fix(authprovider): scope multi-secret dynamic auth strategies to each secret's domains (@DevCop95)
 - **PR #8876** (2026-12-16): perf(input): replace numeric segment regexp with byte-wise digit check (@zzzZLRzzz)
-- **PR #8875** (closed): fix(file): report a failed cleanup of the decompressed copy instead of panicking (@hakarrr)
-- **PR #8874** (closed): fix(file): stop the decompressed copy at max-size instead of writing it all out (@hakarrr)
 
 ---
 
@@ -2806,32 +2747,52 @@ Nehalem, Conroe, and phenom before this change an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. json): fall back to encoding/json on CPUs sonic cannot run on
+## X. tmplexec): share one block-values carrier across the executors so flow keeps the
 
 **RULE**:
-When implementing operations in `pkg/utils/json/doc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/tmplexec/generic/exec.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bbe9baaa`: json): fall back to encoding/json on CPUs sonic cannot run on. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26557756`: tmplexec): share one block-values carrier across the executors so flow keeps them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/utils/json/doc.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/tmplexec/generic/exec.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// implementation. On amd64 CPUs without PCLMULQDQ, SSSE3, or POPCNT, which
-// sonic's native code requires, it uses the standard [encoding/json] package.
+	blockValues := utils.NewBlockValues()
+		// the callback records the block's values for the next block, and the
+		// shared block values serialize it, since a block that sends in
+		// parallel calls it from several goroutines
+		err := req.ExecuteWithResults(inputItem, dynamicValues, blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
+		}))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// implementation.
+	"sync"
+	mapsutil "github.com/projectdiscovery/utils/maps"
+	previous := mapsutil.NewSyncLockMap[string, any]()
+		// the callback is not concurrent safe, and the scan context no longer
+		// serializes it for us, so it carries its own lock
+		var callbackMu sync.Mutex
+		err := req.ExecuteWithResults(inputItem, dynamicValues, output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
+			callbackMu.Lock()
+			defer callbackMu.Unlock()
+			if event == nil {
+				// ideally this should never happen since protocol exits on error and callback is not called
+				return
+			}
+
+			utils.FillPreviousEvent(req.GetID(), event, previous)
+
+		})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bbe9baaa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26557756` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

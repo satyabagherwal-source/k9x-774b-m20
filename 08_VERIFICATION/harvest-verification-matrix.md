@@ -19938,3 +19938,7 @@
 | `CYCLE-20261218-RG73` | `2026-12-18T04:03:54.687Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14724` | Yes (`911f6186...`) |
 | `CYCLE-20261218-RJCQ` | `2026-12-18T04:03:58.778Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14725` | Yes (`53126577...`) |
 | `CYCLE-20261218-RJPL` | `2026-12-18T04:03:59.241Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/run-llama-llama_index-learnings.md` | Yes (`7b7968ec...`) |
+| `CYCLE-20261218-4PS2` | `2026-12-18T04:14:13.634Z` | `harness-hub/Inkling-2-Mini-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md` | Yes (`5a28371e...`) |
+| `CYCLE-20261218-50GW` | `2026-12-18T04:14:27.488Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | Yes (`569290df...`) |
+| `CYCLE-20261218-525L` | `2026-12-18T04:14:29.673Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14726` | Yes (`1c51a31f...`) |
+| `CYCLE-20261218-52MX` | `2026-12-18T04:14:30.297Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14727` | Yes (`481a6b94...`) |

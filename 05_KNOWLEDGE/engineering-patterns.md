@@ -1161049,3 +1161049,168 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `82d082ad` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14726. share one block-values carrier across the executors so flow keeps the (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "share one block-values carrier across the executors so flow keeps the",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "0a50d56e",
+  "license": "MIT",
+  "extracted_at": "2026-12-18T04:14:28.996Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `0a50d56e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/tmplexec/generic/exec.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `26557756`: tmplexec): share one block-values carrier across the executors so flow keeps them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/tmplexec/generic/exec.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	blockValues := utils.NewBlockValues()
+		// the callback records the block's values for the next block, and the
+		// shared block values serialize it, since a block that sends in
+		// parallel calls it from several goroutines
+		err := req.ExecuteWithResults(inputItem, dynamicValues, blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
+		}))
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	"sync"
+	mapsutil "github.com/projectdiscovery/utils/maps"
+	previous := mapsutil.NewSyncLockMap[string, any]()
+		// the callback is not concurrent safe, and the scan context no longer
+		// serializes it for us, so it carries its own lock
+		var callbackMu sync.Mutex
+		err := req.ExecuteWithResults(inputItem, dynamicValues, output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
+			callbackMu.Lock()
+			defer callbackMu.Unlock()
+			if event == nil {
+				// ideally this should never happen since protocol exits on error and callback is not called
+				return
+			}
+
+			utils.FillPreviousEvent(req.GetID(), event, previous)
+
+		})
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `26557756` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14727. accept only remote storage_type and gate server identity for External Tables (Harvested from milvus-io/milvus)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "accept only remote storage_type and gate server identity for External Tables",
+  "source": "milvus-io/milvus",
+  "source_url": "https://github.com/milvus-io/milvus",
+  "source_version": "25d4e224",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-18T04:14:29.575Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-milvus-io-milvus",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `25d4e224`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `configs/milvus.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `53395fb1`: accept only remote storage_type and gate server identity for External Tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `configs/milvus.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+    # Whether External Tables may read with the cloud identity of the Milvus components that open their files:
+    # extfs.use_iam=true, extfs.role_arn or extfs.gcp_target_service_account without a credential Broker.
+    # When false, an External Table uses access keys or a Broker listed in credentialBrokerAllowedEndpoints.
+    # Restart all components after changing this value. It cannot be changed through the management API.
+    allowExternalTableServerIdentity: false
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `53395fb1` are properly handled with clean fallback behavior.

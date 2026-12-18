@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T04:04:09.330Z",
+  "last_updated": "2026-12-18T04:14:36.965Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -11374,8 +11374,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "4fada0adfed5e2166e2e03cf9c286db5398151f403d8559057a159ce1ab92e6e",
-      "created_at": "2026-12-16T22:28:45.429Z"
+      "content_hash": "c23cc8dfc659d56ba6a0235983dc57cae5fbff8a59181d1a456273c64a3ed796",
+      "created_at": "2026-12-18T04:14:31.057Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -17696,8 +17696,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "24b57be632fb0314cf2c793448fadf439184428df54cad145495181e0708fcf6",
-      "created_at": "2026-12-17T21:19:38.493Z"
+      "content_hash": "57f92da616ad45b54db8fb2ad1ba69ab81adbf1b2fa55943b97f82914b44a372",
+      "created_at": "2026-12-18T04:14:30.378Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -17954,8 +17954,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "6ae4af8bfcae51571c0e87f4c869e17f454e3f775c52ad9a8ea42682891f075f",
-      "created_at": "2026-12-17T00:53:43.057Z"
+      "content_hash": "44ad8ce4dedb7e6258a58cd6006c37f9e97b4e4adc49041ff0e59d243ac8fedb",
+      "created_at": "2026-12-18T04:14:35.715Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -22245,8 +22245,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "9a672eefcff2f13c9df502c63e1a16fe159ca8c4d11af97a304e75b09324d838",
-      "created_at": "2026-12-17T14:11:56.980Z"
+      "content_hash": "0ef736b8bfa464bb12958bdb515848fe700a141c89d31b65c31588ebe59fd274",
+      "created_at": "2026-12-18T04:14:36.965Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -41049,10 +41049,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "a444e677ddeb27b803afc4d1b1e58e76c57e4baa77b1423158185c4dc8ee69cc",
-      "created_at": "2026-12-17T16:31:54.445Z"
+      "content_hash": "6a369e1d2b5815995399a320b59de2e7790b7386b7f03915e2cf2be7815e7d1f",
+      "created_at": "2026-12-18T04:14:28.257Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -53757,8 +53757,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-research-knowledge-intelligence-harness.md",
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-      "content_hash": "8a6942a527f4d174472ed72317fa8d86b32c2114c33b1b09b9741acb8db41d30",
-      "created_at": "2026-12-09T21:24:10.889Z"
+      "content_hash": "dee70ff31435879bedae2598c13829132b34e11337bbe6658bd5f5fae60fdf73",
+      "created_at": "2026-12-18T04:14:13.966Z"
     },
     "DOM-D-41170248": {
       "record_id": "DOM-D-41170248",
@@ -53808,8 +53808,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-learnings-research-knowledge-intelligen.md",
       "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
-      "content_hash": "de51b55ed670bb3b4d04504e8ac2f5a00cd004f212de029e5ff16a3277e3bca0",
-      "created_at": "2026-12-09T21:24:58.111Z"
+      "content_hash": "7484aad56f36f21b8d680d26f2def62e10fdda9c1418f2c0afe10b76e3e6fa7d",
+      "created_at": "2026-12-18T04:14:34.663Z"
     },
     "DOM-H-80E0B335": {
       "record_id": "DOM-H-80E0B335",

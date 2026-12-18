@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T04:03:59.256Z",
-  "total_cycles_completed": 18754,
-  "total_learnings_persisted": 18754,
-  "total_rules_promoted": 15935,
+  "last_updated": "2026-12-18T04:14:30.324Z",
+  "total_cycles_completed": 18758,
+  "total_learnings_persisted": 18758,
+  "total_rules_promoted": 15937,
   "history": [
-    {
-      "timestamp": "2026-12-17T13:13:23.634Z",
-      "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T13:13:26.110Z",
-      "repository": "atanunq/viu",
-      "learningId": "learn-github-atanunq-viu",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T13:13:36.426Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T13:34:12.955Z",
-      "repository": "apple/FastFrames-L",
-      "learningId": "learn-huggingface-apple-fastframes-l",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T13:34:22.125Z",
       "repository": "open-policy-agent/opa",
@@ -1403,6 +1375,34 @@
       "repository": "run-llama/llama_index",
       "learningId": "learn-github-run-llama-llama_index",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T04:14:13.643Z",
+      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+      "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T04:14:27.570Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T04:14:29.682Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T04:14:30.324Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "560a0919",
+  "source_version": "0a50d56e",
   "license": "MIT",
-  "timestamp": "2026-12-17T21:19:38.180Z",
+  "timestamp": "2026-12-18T04:14:30.014Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `560a0919`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T21:19:38.180Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `0a50d56e`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T04:14:30.014Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `560a0919`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `0a50d56e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:19:36.173Z  
+> **Harvest Timestamp**: 2026-12-18T04:14:28.281Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33853 stars
+- **Stars / Engagement**: 33862 stars
 
 ---
 
@@ -1961,626 +1961,759 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `560a0919` (2026-12-17)
-**Commit Message**: fix(templates): reject duplicate request ids outside flow as well (#8827)
+### Incident Patch 1: `26557756` (2026-12-17)
+**Commit Message**: fix(tmplexec): share one block-values carrier across the executors so flow keeps them (#8806)
 
-**File**: `pkg/templates/compile.go` (modified, +5/-0)
+**File**: `pkg/tmplexec/generic/exec.go` (modified, +6/-17)
 ```diff
-@@ -717,6 +717,11 @@ mainLoop:
- 		operatorsList = append(operatorsList, &req.Operators)
+@@ -2,14 +2,12 @@ package generic
+ 
+ //nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
+ import (
+-	"sync"
+ 	"sync/atomic"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
+-	mapsutil "github.com/projectdiscovery/utils/maps"
+ )
+ 
+ // generic engine as name suggests is a generic template
+@@ -43,7 +41,7 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 			dynamicValues[key] = value
+ 		})
  	}
- 	if len(operatorsList) > 0 {
-+		// offline requests have no id, so validate the original HTTP blocks
-+		// before conversion drops their ids
-+		if err := tmplexec.CheckDuplicateRequestIDs(template.convertRequestToProtocolsRequest(template.RequestsHTTP), options.Flow != ""); err != nil {
-+			return err
-+		}
- 		options.Operators = operatorsList
- 		requests := []protocols.Request{&offlinehttp.Request{}}
- 		if options.Flow != "" {
+-	previous := mapsutil.NewSyncLockMap[string, any]()
++	blockValues := utils.NewBlockValues()
+ 
+ 	// matched tracks a match of this execution (one target) only; the
+ 	// executer-wide g.results is shared across targets and stays set after
+@@ -64,19 +62,10 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 			}
+ 		}
+ 
+-		// the callback is not concurrent safe, and the scan context no longer
+-		// serializes it for us, so it carries its own lock
+-		var callbackMu sync.Mutex
+-		err := req.ExecuteWithResults(inputItem, dynamicValues, output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
+-			callbackMu.Lock()
+-			defer callbackMu.Unlock()
+-			if event == nil {
+-				// ideally this should never happen since protocol exits on error and callback is not called
+-				return
+-			}
+-
+-			utils.FillPreviousEvent(req.GetID(), event, previous)
+-
++		// the callback records the block's values for the next block, and the
++		// shared block values serialize it, since a block that sends in
++		// parallel calls it from several goroutines
++		err := req.ExecuteWithResults(inputItem, dynamicValues, blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
+ 			if event.HasOperatorResult() {
+ 				g.results.CompareAndSwap(false, true)
+ 				// only a real match counts for stop-at-first-match: extractor-only
+@@ -88,7 +77,7 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 			// for ExecuteWithResults : this callback will execute user defined callback and some error handling
+ 			// for Execute : this callback will print the result to output
+ 			ctx.LogEvent(event)
+-		})
++		}))
+ 		if err != nil {
+ 			utils.LogRequestError(ctx, g.options.TemplateID, err)
+ 		}
 ```
 
-**File**: `pkg/tmplexec/dup_request_id_test.go` (added, +195/-0)
+**File**: `pkg/tmplexec/multiproto/multi.go` (modified, +6/-16)
 ```diff
-@@ -0,0 +1,195 @@
-+package tmplexec_test
+@@ -2,15 +2,13 @@ package multiproto
+ 
+ import (
+ 	"strconv"
+-	"sync"
+ 	"sync/atomic"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
+-	mapsutil "github.com/projectdiscovery/utils/maps"
+ )
+ 
+ // Mutliprotocol is a template executer engine that executes multiple protocols
+@@ -78,7 +76,7 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 		m.options.GetTemplateCtx(ctx.Input.MetaInput).Set(key, value)
+ 	})
+ 
+-	previous := mapsutil.NewSyncLockMap[string, any]()
++	blockValues := utils.NewBlockValues()
+ 
+ 	// matched tracks a match of this execution (one target) only; the
+ 	// executer-wide m.results must not gate the request loop, since it is
+@@ -106,16 +104,10 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 		}
+ 		// FIXME: this hack of using hash to get templateCtx has known issues scan context based approach should be adopted ASAP
+ 		values := m.options.GetTemplateCtx(inputItem.MetaInput).GetAll()
+-		// the callback is not concurrent safe, and the scan context no longer
+-		// serializes it for us, so it carries its own lock
+-		var callbackMu sync.Mutex
+-		err := req.ExecuteWithResults(inputItem, output.InternalEvent(values), output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
+-			callbackMu.Lock()
+-			defer callbackMu.Unlock()
+-			if event == nil {
+-				return
+-			}
+-
++		// the callback records the block's values for the next block, and the
++		// shared block values serialize it, since a block that sends in
++		// parallel calls it from several goroutines
++		err := req.ExecuteWithResults(inputItem, output.InternalEvent(values), blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
+ 			// only a real match counts for stop-at-first-match: extractor-only
+ 			// events (the login-flow pattern) must not stop the remaining requests
+ 			if event.HasOperatorResult() {
+@@ -125,8 +117,6 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 				}
+ 			}
+ 
+-			utils.FillPreviousEvent(req.GetID(), event, previous)
+-
+ 			// log event and generate result for the event
+ 			ctx.LogEvent(event)
+ 			// export dynamic values from operators (i.e internal:true)
+@@ -160,7 +150,7 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 			templateCtx := m.options.GetTemplateCtx(ctx.Input.MetaInput)
+ 			templateCtx.Merge(evaluation.Values)
+ 			templateCtx.MergeTemplateVariables(evaluation.TemplateValues)
+-		})
++		}))
+ 
+ 		// a protocol's error is logged and the next protocol still runs, so that it emits its events (#5995)
+ 		// a cancelled scan is the exception: the loop returns the context error
+```
+
+**File**: `pkg/tmplexec/utils/block_values.go` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++package utils
 +
 +//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
 +import (
-+	"os"
-+	"path/filepath"
++	"sync"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	mapsutil "github.com/projectdiscovery/utils/maps"
++)
++
++// BlockValues carries the values a template's blocks produced from one block to
++// the next, under the id of the block that produced them, and serializes the
++// result callback that records them.
++//
++// A block that sends in parallel (payload threads, race) calls the result
++// callback from several goroutines, so the callback of one block has to run one
++// result at a time: the values it records and the events it logs are shared.
++type BlockValues struct {
++	mu       sync.Mutex
++	previous *mapsutil.SyncLockMap[string, any]
++}
++
++// NewBlockValues returns an empty set of block values.
++func NewBlockValues() *BlockValues {
++	return &BlockValues{previous: mapsutil.NewSyncLockMap[string, any]()}
++}
++
++// Previous returns the values of the blocks that ran so far, for the previous
++// event of the next block.
++func (b *BlockValues) Previous() output.InternalEvent {
++	return output.InternalEvent(b.previous.GetAll())
++}
++
++// Callback wraps the result callback of a block: it records the values the
++// block produced under its id, then hands the event to onEvent, one result at
++// a time. The id is read from the request inside the callback, so a block that
++// emits no event never asks for it.
++func (b *BlockValues) Callback(req protocols.Request, onEvent func(*output.InternalWrappedEvent)) func(*output.InternalWrappedEvent) {
++	return func(event *output.InternalWrappedEvent) {
++		if event == nil {
++			// ideally this should never happen since the protocol exits on error
++			// and does not call the callback
++			return
++		}
++
++		b.mu.Lock()
++		defer b.mu.Unlock()
++
++		FillPreviousEvent(req.GetID(), event, b.previous)
++		onEvent(event)
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `0a50d56e` (2026-12-18)
+**Commit Message**: fix(websocket): dial the input's escaped path (#8778)
+
+**File**: `pkg/protocols/websocket/websocket.go` (modified, +38/-6)
+```diff
+@@ -175,21 +175,53 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
+ }
+ 
+ // resolveDialAddress turns the rendered template address into the address that
+-// is dialed. A template address without a path takes the input's path, and a
+-// fragment is dropped: it addresses client-side state, never a server path.
+-func resolveDialAddress(rendered, inputPath string) (string, error) {
++// is dialed. A template address without a path takes the input's path, raw
++// escapes included: %2F addresses a different resource than /, and the path is
++// dialed as the input spelled it. A fragment is dropped: it addresses
++// client-side state, never a server path.
++func resolveDialAddress(rendered, inputEscapedPath string) (string, error) {
+ 	parsedAddress, err := url.Parse(rendered)
+ 	if err != nil {
+ 		return "", err
+ 	}
+ 	if parsedAddress.Path == "" || parsedAddress.Path == "/" {
+-		parsedAddress.Path = inputPath
++		decodedPath, unescapeErr := url.PathUnescape(inputEscapedPath)
++		if unescapeErr != nil {
++			// EscapedPath only returns a path it escaped or a valid RawPath, so
++			// this does not happen for a parsed input; report it rather than
++			// dial a path that differs from the one asked for.
++			return "", unescapeErr
++		}
++		parsedAddress.Path = decodedPath
++		parsedAddress.RawPath = inputEscapedPath
+ 	}
+ 	parsedAddress.Fragment = ""
+ 	parsedAddress.RawFragment = ""
+ 	return parsedAddress.String(), nil
+ }
+ 
++// escapedInputVariables returns defaultVars with BaseURL and Input keeping the
++// input path's escapes. urlutil.URL.String writes the decoded path, so either
++// variable or a template variable built from it would otherwise lose escapes
++// such as %2F, %25, %3F and %23 before the address is parsed.
++func escapedInputVariables(defaultVars map[string]interface{}, parsed *urlutil.URL) map[string]interface{} {
++	escapedPath := parsed.EscapedPath()
++	if escapedPath == parsed.Path {
++		return defaultVars
++	}
++	escaped := parsed.Clone()
++	escaped.Path = escapedPath
++	escaped.RawPath = ""
++	escaped.Params = urlutil.NewOrderedParams()
++	escaped.Fragment = ""
++	escaped.RawFragment = ""
++	escapedURL := escaped.String()
++	escapedVars := maps.Clone(defaultVars)
++	escapedVars[protocolutils.KnownVariables[protocolutils.BaseURL]] = escapedURL
++	escapedVars[protocolutils.KnownVariables[protocolutils.Input]] = escapedURL
++	return escapedVars
++}
++
+ // ExecuteWithResults executes the protocol requests and returns results instead of writing them.
+ func (request *Request) executeRequestWithPayloads(target *contextargs.Context, hostname string, dynamicValues, previous output.InternalEvent, callback protocols.OutputEventCallback) error {
+ 	header := http.Header{}
+@@ -204,7 +236,7 @@ func (request *Request) executeRequestWithPayloads(target *contextargs.Context,
+ 	parsed.Fragment = ""
+ 	parsed.RawFragment = ""
+ 
+-	defaultVars := protocolutils.GenerateVariables(parsed, false, nil)
++	defaultVars := escapedInputVariables(protocolutils.GenerateVariables(parsed, false, nil), parsed)
+ 	optionVars := generators.BuildPayloadFromOptions(request.options.Options)
+ 	// add templatecontext variables to varMap
+ 	scope := request.options.NewVariablesScope(defaultVars, optionVars, dynamicValues, previous)
+@@ -319,7 +351,7 @@ func (request *Request) executeRequestWithPayloads(target *contextargs.Context,
+ 		return errors.Wrap(dataErr, evaluateTemplateExpressionErrorMessage)
+ 	}
+ 
+-	addressToDial, err := resolveDialAddress(addressResult.Text, parsed.Path)
++	addressToDial, err := resolveDialAddress(addressResult.Text, parsed.EscapedPath())
+ 	if err != nil {
+ 		requestOptions.Output.Request(requestOptions.TemplateID, input, request.Type().String(), err)
+ 		requestOptions.Progress.IncrementFailedRequestsBy(1)
+```
+
+**File**: `pkg/protocols/websocket/websocket_escaped_path_test.go` (added, +172/-0)
+```diff
+@@ -0,0 +1,172 @@
++package websocket
++
++import (
++	"context"
++	"net/http"
++	"net/http/httptest"
++	"strings"
 +	"testing"
 +
++	"github.com/gobwas/ws"
++	"github.com/gobwas/ws/wsutil"
 +	"github.com/stretchr/testify/require"
 +
 +	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+	"github.com/projectdiscovery/ratelimit"
-+
-+	"context"
-+	"time"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/render"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/variables"
++	protocolutils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
++	urlutil "github.com/projectdiscovery/utils/url"
 +)
 +
-+// duplicateIDsTemplate has two http blocks of one protocol sharing a request id,
-+// and no flow.
-+const duplicateIDsTemplate = `id: multiproto-dup-request-id
++// A target path carries its own escapes, and %2F addresses a different resource
++// than /. A template address without a path takes the target's path, so it has
++// to take it raw: dialing /a/b instead of /a%2Fb sends the request to a resource
++// the target never named. BaseURL and Input render the decoded path unless the
++// address keeps the input escapes.
++func TestWebSocketInputEscapedPathIsDialed(t *testing.T) {
++	paths := make(chan string, 1)
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		select {
++		case paths <- r.RequestURI:
++		default:
++		}
++		conn, _, _, err := ws.HTTPUpgrader{}.Upgrade(r, w)
++		if err != nil {
++			return
++		}
++		go func() {
++			defer func() { _ = conn.Close() }()
++			if _, op, err := wsutil.ReadClientData(conn); err == nil {
++				_ = wsutil.WriteServerMessage(conn, op, []byte("ok"))
++			}
++		}()
++	}))
++	defer server.Close()
 +
-+info:
-+  name: multiproto dup request id
-+  author: test
-+  severity: info
++	address := strings.Replace(server.URL, "http://", "ws://", 1)
++	input := address + "/a%2Fb"
++	for _, tc := range []struct {
++		name            string
++		templateAddress string
++		varName         string
++		varValue        string
++	}{
++		{"no path", address, "", ""},
++		{"base url", "{{BaseURL}}", "", ""},
++		{"input", "{{Input}}", "", ""},
++		{"base url template variable", "{{target}}", "target", "{{BaseURL}}"},
++		{"input template variable", "{{target}}", "target", "{{Input}}"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			options := testutils.DefaultOptions.Copy()
++			options.SetExecutionID(t.Name())
++			testutils.Init(options)
++			t.Cleanup(func() { testutils.Cleanup(options) })
 +
-+http:
-+  - id: login
-+    method: GET
-+    path:
-+      - "{{BaseURL}}/a"
-+  - id: login
-+    method: GET
-+    path:
-+      - "{{BaseURL}}/b"
-+`
++			request := &Request{ID: "escaped-path-ws", Address: tc.templateAddress, Inputs: []*Input{{Data: "ping", Name: "first"}}}
++			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "escaped-path-ws"})
++			if tc.varName != "" {
++				requestVars := variables.Variable{InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(1)}
++				requestVars.Set(tc.varName, tc.varValue)
++				executerOpts.Variables = requestVars
++			}
++			require.NoError(t, request.Compile(executerOpts))
 +
-+func parseDuplicateIDTemplate(t *testing.T, content string, offline bool) error {
++			require.NoError(t, request.ExecuteWithResults(contextargs.NewWithInput(context.Background(), input), nil, nil, func(*output.InternalWrappedEvent) {}))
++			require.Equal(t, "/a%2Fb", <-paths)
++		})
++	}
++}
++
++func TestResolveDialAddressEscapedInputPath(t *testing.T) {
++	tests := []struct {
++		name             string
++		rendered         string
++		inputEscapedPath string
++		expected         string
++	}{
++		{"rendered escaped path preserved", "ws://host/a%2Fb", "/a%2Fb", "ws://host/a%2Fb"},
++		{"explicit decoded path preserved", "ws://host/a/b", "/a%2Fb", "ws://host/a/b"},
++		{"rendered BaseURL path keeps query", "ws://host/a%2Fb?x=1", "/a%2Fb", "ws://host/a%2Fb?x=1"},
++		{"different template path preserved", "ws://host/ws", "/a%2Fb", "ws://host/ws"},
++		{"no template path keeps input escape", "ws://host", "/a%2Fb", "ws://host/a%2Fb"},
++		{"rendered escaped slash and space preserved", "ws://host/a%2Fb%20c", "/a%2Fb%20c", "ws://host/a%2Fb%20c"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			result, err := resolveDialAddress(tt.rendered, tt.inputEscapedPath)
++			require.NoError(t, err)
++			require.Equal(t, tt.expected, result)
++		})
++	}
++}
++
++func renderAndResolveAddress(t *testing.T, input, address string, requestVars map[string]interface{}, overrides ...map[string]interface{}) string {
 +	t.Helper()
-+	options := testutils.DefaultOptions.Copy()
-+	options.SetExecutionID(t.Name())
-+	options.OfflineHTTP = offline
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) })
-+
-+	progressImpl, err := progress.NewStatsTicker(0, false, false, false, 0)
++	parsed, err := urlutil.ParseAbsoluteURL(input, false)
 +	require.NoError(t, err)
-+
-+	executerOpts := &protocols.ExecutorOptions{
-+		Output:      testutils.NewMockOutputWriter(options.OmitTemplate),
-+		Options:     options,
-+		Progress:    progressImpl,
-+		Catalog:     disk.NewCatalog(config.DefaultConfig.TemplatesDirectory),
-+		RateLimiter: ratelimit.New(context.Background(), uint(options.RateLimit), time.Second),
-+		Parser:      templates.NewParser(),
++	parsed.Fragment = ""
++	parsed.RawFragment = ""
++	defaultVars := escapedInputVariables(protocolutils.GenerateVariables(parsed, false, nil), parsed)
++	executerOpts := testutils.NewMockExecuterOptions(testutils.DefaultOptions.Copy(), &testutils.TemplateInfo{ID: "escaped-address"})
++	scope := executerOpts.NewVariablesScope(defaultVars)
++	for _, override := range overrides {
++		scope.AddData(override)
 +	}
-+
-+	path := filepath.Join(t.TempDir(), "template.yaml")
-+	require.NoError(t, os.WriteFile(path, []byte(content), 0o600))
-+
-+	_, err = templates.Parse(path, nil, executerOpts)
-+	return err
-+}
-+
-+// Two blocks of a protocol cannot share a request id in any template: the id
-+// names the values a block hands to the blocks after it, so the second block
-+// silently replaces the first. The flow engine rejected it already; a
-+// multiprotocol template used to parse and run with one block's values lost.
-+//
-+//nolint:paralleltest // protocolstate is initialized through the global options
-+func TestDuplicateRequestIDRejectedWithoutFlow(t *testing.T) {
-+	err := parseDuplicateIDTemplate(t, duplicateIDsTemplate, false)
-+	require.Error(t, err, "a duplicate request id must be rejected at parse time")
-+	require.Contains(t, err.Error(), `duplicate http request id "login" at blocks 1 and 2`)
-+}
-+
-+const crossProtocolDuplicateIDTemplate = `id: multiproto-cross-proto-duplicate-id
-+
-+info:
-+  name: multiproto cross protocol duplicate request id
-+  author: test
-+  severity: info
-+
-+http:
-+  - id: auth
-+    method: GET
-+    path:
-+      - "{{BaseURL}}/a"
-+
-+dns:
-+  - id: auth
-+    name: "{{FQDN}}"
-+    type: A
-+`
-+
-+// A request id shared by two protocols names the same template context prefix
-+// for both blocks outside flow, so the later block replaces the earlier one.
-+//
-+//nolint:paralleltest // protocolstate is initialized through the global options
-+func TestDuplicateRequestIDRejectedAcrossProtocolsWithoutFlow(t *testing.T) {
-+	err := parseDuplicateIDTemplate(t, crossProtocolDuplicateIDTemplate, false)
-+	require.Error(t, err, "an id shared across protocols must be rejected without flow")
-+	require.Contains(t, err.Error(), `duplicate request id "auth" at http block 1 and dns block 1`)
-+}
-+
-+const numericIDWithoutFlowTemplate = `id: multiproto-numeric-id-without-flow
-+
-+info:
-+  name: multiproto numeric request id without flow
-+  author: test
-+  severity: info
-+
-+http:
-+  - id: "2"
-+    method: GET
-+    path:
-+      - "{{BaseURL}}/a"
-+  - id: login
-+    method: GET
-+    path:
-+      - "{{BaseURL}}/b"
-+`
-+
-+// Without flow the executor does not fall back to request positions, so a
-+// numeric id that happens to equal another block's position is not ambiguous.
-+//
-+//nolint:paralleltest // protocolstate is initialized through the global options
-+func TestNumericRequestIDAllowedWithoutFlow(t *testing.T) {
-+	err := parseDuplicateIDTemplate(t, numericIDWithoutFlowTemplate, false)
-+	require.NoError(t, err, "a numeric request id must not collide with a position without flow")
-+}
-+
-+const crossProtocolDuplicateIDFlowTemplate = `id: flow-cross-proto-duplicate-id
-+
-+info:
-+  name: flow cross protocol duplicate request id
-+  author: test
-+  severity: info
-+
-+flow: http("auth") && dns("auth")
-+
-+http:
-+  - id: auth
-+    method: GET
-+    path:
-+      - "{{BaseURL}}/a"
-+
-+dns:
-+  - id: auth
-+    name: "{{FQDN}}"
-+    type: A
-+`
-+
-+// Flow stores a block's values under the same id-only prefix, so an id shared
-+// by two protocols replaces one block's values with the other's there too.
-+//
-+//nolint:paralleltest // protocolstate is initialized throug
++	vars := variables.Variable{InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(len(requestVars))}
++	for key, value := range requestVars {
++		vars.Set(key, value)
++	}
++	evaluated := vars.Eva
 ```
 
-**File**: `pkg/tmplexec/exec.go` (modified, +37/-16)
+---
+
+### Incident Patch 3: `053f8f4f` (2026-12-18)
+**Commit Message**: fix(dns): default the trace recursion depth instead of querying nothing (#8815)
+
+**File**: `pkg/protocols/dns/dns.go` (modified, +5/-0)
 ```diff
-@@ -42,13 +42,16 @@ var _ protocols.Executer = &TemplateExecuter{}
- // NewTemplateExecuter creates a new request TemplateExecuter for list of requests
- func NewTemplateExecuter(requests []protocols.Request, options *protocols.ExecutorOptions) (*TemplateExecuter, error) {
- 	e := &TemplateExecuter{requests: requests, options: options, results: &atomic.Bool{}}
-+	// a request id is how a flow addresses a request and how the values of one
-+	// block are named for the blocks after it, so two blocks of a protocol
-+	// cannot share one: the second would silently replace or lose the first
-+	if err := CheckDuplicateRequestIDs(requests, options.Flow != ""); err != nil {
-+		return nil, err
+@@ -147,6 +147,11 @@ func (request *Request) Compile(options *protocols.ExecutorOptions) error {
+ 		recursion := true
+ 		request.Recursion = &recursion
+ 	}
++	if request.Trace && request.TraceMaxRecursion <= 0 {
++		// a trace without a depth queries nothing at all, so default it the way
++		// retries and recursion are defaulted here
++		request.TraceMaxRecursion = 100
 +	}
- 	if options.Flow != "" {
- 		// we use a dummy input here because goal of flow executor at this point is to just check
- 		// syntax and other things are correct before proceeding to actual execution
- 		// during execution new instance of flow will be created as it is tightly coupled with lot of executor options
--		if err := checkDuplicateRequestIDs(requests); err != nil {
--			return nil, err
--		}
- 		p, err := compiler.SourceAutoMode(options.Flow, false)
+ 	// Create a dns client for the class
+ 	client, err := request.getDnsClient(options, nil)
+ 	if err != nil {
+```
+
+**File**: `pkg/protocols/dns/trace.go` (modified, +55/-8)
+```diff
+@@ -17,6 +17,10 @@ import (
+ // traceNameServerPort is the port of the name servers that a trace queries.
+ var traceNameServerPort = "53"
+ 
++// maxTraceNameServerLookups bounds the glueless name server names a trace
++// resolves through the scan resolvers.
++const maxTraceNameServerLookups = 32
++
+ // isReferral reports whether a response delegates the name to another zone. A
+ // referral answers nothing and carries no SOA. A response that answers the
+ // question ends the trace even when it also lists its zone's name servers, and a
+@@ -68,6 +72,27 @@ func referralGlue(msg *dns.Msg) map[string][]string {
+ 	return glue
+ }
+ 
++// traceCallWithContext runs a call that takes no context and returns early
++// when the context is done. The call's own timeout bounds the goroutine.
++func traceCallWithContext[T any](ctx context.Context, call func() (T, error)) (T, error) {
++	type result struct {
++		value T
++		err   error
++	}
++	done := make(chan result, 1)
++	go func() {
++		value, err := call()
++		done <- result{value: value, err: err}
++	}()
++	select {
++	case <-ctx.Done():
++		var zero T
++		return zero, ctx.Err()
++	case res := <-done:
++		return res.value, res.err
++	}
++}
++
+ // trace follows the delegation of host from the root servers in the same way
+ // as retryabledns.Client.Trace, but it skips name server addresses that the
+ // network policy denies. The name servers come from the responses, so the owner
+@@ -78,11 +103,17 @@ func trace(ctx context.Context, executionID string, client *dnsclientpool.Client
+ 	servers := retryabledns.RootDNSServersIPv4
+ 	seenNS := make(map[string]struct{})
+ 	seenCName := make(map[string]int)
+-	for i := 1; i < maxRecursion; i++ {
++	resolvedNS := make(map[string][]string)
++	nsLookups := 0
++	// every round is one query to the root servers, so a depth of N runs N
++	// rounds; the depth the request sets is the number of queries
++	for range maxRecursion {
+ 		if err := ctx.Err(); err != nil {
+ 			return nil, err
+ 		}
+-		responses, err := client.QueryParallel(host, requestType, servers)
++		responses, err := traceCallWithContext(ctx, func() ([]*retryabledns.DNSData, error) {
++			return client.QueryParallel(host, requestType, servers)
++		})
  		if err != nil {
- 			return nil, fmt.Errorf("could not compile flow: %s", err)
-@@ -354,18 +357,28 @@ func (e *TemplateExecuter) getTemplateType() string {
- 	return e.requests[0].Type().String()
- }
- 
--// checkDuplicateRequestIDs rejects a flow template in which two requests of
--// the same protocol share an id, or one request carries a numeric id that
--// collides with another request's position. The flow executor keys the
--// requests of one protocol in a map by id, falling back to the request's
--// 1-based position when no id is set, so both shapes silently replace one
--// request with another and make one of them unreachable.
--func checkDuplicateRequestIDs(requests []protocols.Request) error {
-+// CheckDuplicateRequestIDs rejects a template in which two requests share an
-+// id, or a flow template has a request with a numeric id that collides with
-+// another request's position. Every engine names the values a request hands to
-+// later requests by its id alone, so a shared id, including one shared across
-+// protocols, lets the second request's values replace the first's. The flow
-+// executor also keys requests by id, falling back to the 1-based position, so a
-+// numeric collision makes one request unreachable.
-+func CheckDuplicateRequestIDs(requests []protocols.Request, flow bool) error {
-+	kind := "template"
-+	if flow {
-+		kind = "flow template"
-+	}
-+
- 	counts := make(map[string]int, len(requests))
- 	for _, request := range requests {
- 		counts[request.Type().String()]++
- 	}
--	seen := make(map[string]struct{}, len(requests))
-+	type seenRequest struct {
-+		proto string
-+		block int
-+	}
-+	seen := make(map[string]seenRequest, len(requests))
- 	positions := make(map[string]int, len(requests))
- 	for _, request := range requests {
- 		proto := request.Type().String()
-@@ -374,16 +387,24 @@ func checkDuplicateRequestIDs(requests []protocols.Request) error {
- 		if id == "" {
- 			continue
+ 			return nil, err
  		}
--		key := proto + ":" + id
--		if _, dup := seen[key]; dup {
--			return fmt.Errorf("duplicate %s request id %q in flow template", proto, id)
-+		// Both engines store a request's values under its id alone, so an id
-+		// shared across protocols replaces one block's values in flow too.
-+		key := id
-+		if first, dup := seen[key]; dup {
-+			if first.proto != proto {
-+				return fmt.Errorf("duplicate request id %q at %s block %d and %s block %d in %s", id, first.proto, first.block, proto, positions[proto], kind)
-+			}
-+			return fmt.Errorf("duplicate %s request id %q at blocks %d and %d in %s", proto, id, first.block, positions[proto], kind)
-+		}
-+		seen[key] = seenRequest{proto: proto, block: positions[proto]}
-+		if !flow {
-+			continue
- 		}
--		seen[key] = struct{}{}
- 		// A numeric id equal to another request's position shadows it: an
- 		// earlier position is overwritten when the id is registered, a later
- 		// one overwrites the id when the position is registered.
- 		if n, err := strconv.Atoi(id); err == nil && strconv.Itoa(n) == id && n >= 1 && n <= counts[proto] && n != positions[proto] {
--			return fmt.Errorf("numeric %s request id %q collides with the request at position %d in flow template", proto, id, n)
-+			return fmt.Errorf("numeric %s request id %q at block %d collides with the request at position %d in %s", proto, id, positions[proto], n, kind)
- 		}
- 	}
- 	return nil
-```
-
----
-
-### Incident Patch 2: `084fdfd6` (2026-12-17)
-**Commit Message**: fix(catalog): validate workflow steps, subtemplates and tags-only steps (#8773)
-
-**File**: `pkg/catalog/loader/loader.go` (modified, +119/-14)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/index"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/keys"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-@@ -779,7 +780,7 @@ func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string
- 		// A workflow is validated through the templates it names, whichever
- 		// flag handed it over: a workflow step runs the same way whether the
- 		// file came from -w or from a directory given to -t.
--		if !areWorkflowTemplatesValid(store, template.Workflows) {
-+		if !areWorkflowTemplatesValid(store, template.Workflows, false) {
- 			areTemplatesValid = false
- 			continue
- 		}
-@@ -788,33 +789,77 @@ func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string
- 	return areTemplatesValid
- }
- 
--func areWorkflowTemplatesValid(store *Store, workflows []*workflows.WorkflowTemplate) bool {
-+func areWorkflowTemplatesValid(store *Store, workflows []*workflows.WorkflowTemplate, nested bool) bool {
- 	for _, workflow := range workflows {
--		if !areWorkflowTemplatesValid(store, workflow.Subtemplates) {
-+		// A workflow file can carry an empty entry, which the scan cannot run.
-+		// Validation reports it rather than dereferencing it.
-+		if workflow == nil {
-+			store.logger.Error().Msgf("Workflow step is empty\n")
-+			return false
-+		}
-+
-+		// A step that selects its templates by tag names no path. The tags are
-+		// resolved against the templates directory when the workflow loads.
-+		// A step with neither is one the scan rejects, so it fails validation
-+		// here as well, before anything below reads the step.
-+		if workflow.Template == "" && workflow.Tags.IsEmpty() {
-+			store.logger.Error().Msgf("Workflow step has neither a template nor tags\n")
-+			return false
-+		}
-+
-+		if !areWorkflowTemplatesValid(store, workflow.Subtemplates, true) {
- 			return false
- 		}
- 
- 		// A matcher's subtemplates run once the step matched, so they are part
- 		// of the workflow and are resolved like the step's own subtemplates.
- 		for _, matcher := range workflow.Matchers {
--			if !areWorkflowTemplatesValid(store, matcher.Subtemplates) {
-+			if matcher == nil {
-+				store.logger.Error().Msgf("Workflow matcher is empty\n")
-+				return false
-+			}
-+			if !areWorkflowTemplatesValid(store, matcher.Subtemplates, true) {
- 				return false
+@@ -121,14 +152,30 @@ func trace(ctx context.Context, executionID string, client *dnsclientpool.Client
+ 			if ctx.Err() != nil {
+ 				return nil, ctx.Err()
  			}
- 		}
- 
--		// A step that selects its templates by tag names no path. The tags are
--		// resolved against the templates directory when the workflow loads, and
--		// an empty path would otherwise resolve to the working directory, which
--		// then has to hold templates for validation to pass.
--		if workflow.Template == "" {
--			// The scan rejects a step with neither a template nor tags
--			// (parseWorkflow) and only logs it, so validation has to fail here
--			// or it calls a workflow valid that the scan drops.
--			if workflow.Tags.IsEmpty() {
--				store.logger.Error().Msgf("Error occurred loading workflow step with no templates or tags\n")
-+		// A step that names its templates by tag runs those templates, and the
-+		// path it also carries is not used, so there is nothing to resolve.
-+		// Resolve the tags as the workflow loader does, so a tag that selects
-+		// no template fails validation instead of running nothing.
-+		if !workflow.Tags.IsEmpty() {
-+			tagLoader := store.config.ExecutorOptions.WorkflowLoader
-+			// A step whose children run is selected by exclusion only, the way
-+			// compilation treats it: the child runs whatever the parent's tags
-+			// select, so the parent's tags must not drop it. Compilation grants
-+			// that only when a child actually has executers, so validation
-+			// resolves the children through the same filters rather than reading
-+			// their names: a child the filters drop leaves the step with nothing
-+			// to run, and its own tags then have to match.
-+			noValidate := tagLoader != nil && workflowHasLoadableSubtemplates(tagLoader, workflow)
-+			if tagLoader != nil && len(tagLoader.GetTemplatePathsByTags(workflow.Tags.ToSlice(), noValidate)) == 0 {
-+				// Compilation skips a nested step whose tags select nothing: the
-+				// workflow still runs the templates its own step loaded, and only
-+				// this step's children are lost, which compilation reports as a
-+				// warning. Validation says the same rather than failing a workflow
-+				// the scan would run. The workflow's own step is still an error,
-+				// because nothing in that file would run.
-+				if nested {
-+					store.logger.Warning().Msgf("Workflow step tags %s matched no templates\n", workflow.Tags.String())
-+					continue
-+				}
-+				store.logger.Error().Msgf("Workflow step tags %s matched no templates\n", workflow.Tags.String())
- 				return false
- 		
-```
-
-**File**: `pkg/catalog/loader/loader_test.go` (modified, +457/-44)
-```diff
-@@ -21,11 +21,14 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
- 	metadataindex "github.com/projectdiscovery/nuclei/v3/pkg/catalog/index"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/loader/workflow"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
- 	templatesigner "github.com/projectdiscovery/nuclei/v3/pkg/templates/signer"
-+	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/workflows"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -248,6 +251,15 @@ func TestLoadTemplatesOnlyMetadataLogsCachedTemplateParseErrors(t *testing.T) {
- func newValidateStore(t *testing.T, executionID, templatePath string) (*Store, *bytes.Buffer) {
- 	t.Helper()
- 
-+	return newValidateStoreFor(t, executionID, []string{templatePath}, nil)
-+}
-+
-+// newValidateStoreFor builds the validating store both helpers need. A template
-+// path and a workflow path reach it the same way; only the option they land in
-+// differs.
-+func newValidateStoreFor(t *testing.T, executionID string, templatePaths, workflowPaths []string) (*Store, *bytes.Buffer) {
-+	t.Helper()
-+
- 	options := testutils.DefaultOptions.Copy()
- 	var output bytes.Buffer
- 	logger := &gologger.Logger{}
-@@ -256,7 +268,8 @@ func newValidateStore(t *testing.T, executionID, templatePath string) (*Store, *
- 	logger.SetMaxLevel(levels.LevelDebug)
- 	options.Logger = logger
- 	options.ExecutionId = executionID
--	options.Templates = []string{templatePath}
-+	options.Templates = templatePaths
-+	options.Workflows = workflowPaths
- 	options.Validate = true
- 	options.TemplateLoadingConcurrency = 1
- 	testutils.Init(options)
-@@ -1113,37 +1126,7 @@ http:
- func newWorkflowValidateStore(t *testing.T, executionID string, workflowPaths []string) (*Store, *bytes.Buffer) {
- 	t.Helper()
- 
--	options := testutils.DefaultOptions.Copy()
--	var output bytes.Buffer
--	logger := &gologger.Logger{}
--	logger.SetFormatter(formatter.NewCLI(false))
--	logger.SetWriter(&utils.CaptureWriter{Buffer: &output})
--	logger.SetMaxLevel(levels.LevelDebug)
--	options.Logger = logger
--	options.ExecutionId = executionID
--	options.Workflows = workflowPaths
--	options.Validate = true
--	options.TemplateLoadingConcurrency = 1
--	testutils.Init(options)
--	t.Cleanup(func() {
--		testutils.Cleanup(options)
--	})
--
--	catalog := disk.NewCatalog("")
--	executerOpts := testutils.NewMockExecuterOptions(options, nil)
--	executerOpts.Catalog = catalog
--	parser := templates.NewParser()
--	parser.ShouldValidate = true
--	executerOpts.Parser = parser
--	executerOpts.Logger = options.Logger
--
--	workflowLoader, err := workflow.NewLoader(executerOpts)
--	require.NoError(t, err)
--	executerOpts.WorkflowLoader = workflowLoader
--
--	store, err := New(NewConfig(options, catalog, executerOpts))
--	require.NoError(t, err)
--	return store, &output
-+	return newValidateStoreFor(t, executionID, nil, workflowPaths)
- }
- 
- const validateWorkflowBaseTemplate = `id: base-template
-@@ -1170,6 +1153,20 @@ func writeValidateFile(t *testing.T, path, contents string) string {
- 	return path
- }
- 
-+func writeValidateTaggedTemplate(t *testing.T, dir, tag string) string {
-+	t.Helper()
-+	contents := strings.Replace(validateWorkflowBaseTemplate, "  severity: info\n", "  severity: info\n  tags: "+tag+"\n", 1)
-+	return writeValidateFile(t, filepath.Join(dir, "tagged.yaml"), contents)
-+}
-+
-+func setValidateTemplatesDirectory(t *testing.T, dir string) {
-+	t.Helper()
-+	cfg := config.DefaultConfig
-+	oldRoot := cfg.TemplatesDirectory
-+	t.Cleanup(func() { cfg.SetTemplatesDir(oldRoot) })
-+	cfg.SetTemplatesDir(dir)
-+}
-+
- // TestValidateTemplatesRejectsMissingMatcherSubtemplate covers a subtemplate
- // nested under a matcher: the step's own subtemplates were validated, the
- // matcher's were not, so a workflow that names a template that does not exist
-@@ -1260,7 +1257,32 @@ workflows:
- // its templates by tag: it names no path, and an empty path resolved to the
- // working directory, which was then walked and had to contain templates for
- // validation to pass.
-+// A step with neither a template nor tags is rejected by the scan, so -validate
-+// rejects it too, whatever the working directory holds.
-+func TestValidateTemplatesRejectsWorkflowStepWithNeitherTemplateNorTags(t *testing.T) {
-+	workflowPath := writeValidateFile(t, filepath.Join(t.TempDir(), "empty-step.yaml"), `id: empty-step-workflow
-+
-+info:
-+  name: Empty Step Workflow
-+  author: pdteam
-+  severity: info
-+
-+workflows:
-+  - matchers:
-+      - name: never
-+`)
-+
-+	t.Chdir(t.TempDir())
-+
-+	store, output := newWorkflowValidateStore(t, "loader-validate-empty-step", []string{workflowPath})
-+	require.Error(t, store.ValidateTemplates(), output.String())
-+}
-+
- func TestValidateTemplatesAcceptsTagsOnlyWorkflowStep(t *testing.T) {
-```
-
-**File**: `pkg/templates/workflows.go` (modified, +10/-0)
-```diff
-@@ -24,6 +24,12 @@ func compileWorkflow(path string, preprocessor Preprocessor, options *protocols.
- // parseWorkflow parses and compiles all templates of the workflow at path
- // recursively.
- func parseWorkflow(path string, preprocessor Preprocessor, workflow *workflows.WorkflowTemplate, options *protocols.ExecutorOptions, loader model.WorkflowLoader) error {
-+	// A workflow file can carry an empty step or an empty subtemplate, which
-+	// the scan cannot run. Report it rather than dereferencing it.
-+	if workflow == nil {
-+		return errors.New("invalid empty workflow step")
-+	}
-+
- 	if workflow.Template == "" && workflow.Tags.IsEmpty() {
- 		return errors.New("invalid workflow with no templates or tags")
- 	}
-@@ -41,6 +47,10 @@ func parseWorkflow(path string, preprocessor Preprocessor, workflow *workflows.W
- 	}
- 	var matcherErr error
- 	for _, matcher := range workflow.Matchers {
-+		if matcher == nil {
-+			matcherErr = errors.New("invalid empty workflow matcher")
-+			break
-+		}
- 		if len(matcher.Name.ToSlice()) > 0 {
- 			if err := matcher.Compile(); err != nil {
- 				matcherErr = errors.Wrap(err, "could not compile workflow matcher")
-```
-
----
-
-### Incident Patch 3: `807549d6` (2026-12-17)
-**Commit Message**: fix(output): log the request address without an empty port (#8784)
-
-**File**: `pkg/output/output.go` (modified, +6/-1)
-```diff
-@@ -649,7 +649,12 @@ func getJSONLogRequestFromError(templatePath, input, requestType string, request
- 				port = "443"
+-			addresses := glue[dns.CanonicalName(ns)]
++			key := dns.CanonicalName(ns)
++			addresses := glue[key]
+ 			if len(addresses) == 0 {
+-				// resolve through the scan resolvers (-r), not the system resolver
+-				nsData, err := client.A(ns)
+-				if err != nil || nsData == nil {
+-					continue
++				if cached, ok := resolvedNS[key]; ok {
++					addresses = cached
++				} else {
++					if nsLookups >= maxTraceNameServerLookups {
++						continue
++					}
++					nsLookups++
++					// resolve through the scan resolvers (-r), not the system resolver
++					nsData, err := client.QueryMultipleContext(ctx, ns, []uint16{dns.TypeA})
++					if err != nil {
++						if ctx.Err() != nil {
++							return nil, ctx.Err()
++						}
++						resolvedNS[key] = nil
++						continue
++					}
++					if nsData != nil {
++						addresses = nsData.A
++					}
++					resolvedNS[key] = addresses
+ 				}
+-				addresses = nsData.A
  			}
- 		}
--		request.Address += ":" + port
-+		if port != "" {
-+			if strings.Contains(request.Address, ":") {
-+				request.Address = "[" + request.Address + "]"
-+			}
-+			request.Address += ":" + port
-+		}
- 	}
- 	errX := errkit.FromError(requestErr)
- 	if errX == nil {
+ 			for _, ip := range addresses {
+ 				if !protocolstate.IsHostAllowed(executionID, ip) {
 ```
 
-**File**: `pkg/output/output_test.go` (modified, +1/-1)
+**File**: `pkg/protocols/dns/trace_default_depth_test.go` (added, +81/-0)
 ```diff
-@@ -35,7 +35,7 @@ func TestStandardWriterRequest(t *testing.T) {
- 		require.NoError(t, err)
- 		w.Request("path", "input", "http", nil)
- 
--		require.Equal(t, `{"template":"path","type":"http","input":"input","address":"input:","error":"none"}`, traceWriter.String())
-+		require.Equal(t, `{"template":"path","type":"http","input":"input","address":"input","error":"none"}`, traceWriter.String())
- 		require.Empty(t, errorWriter.String())
- 	})
- 
-```
-
-**File**: `pkg/output/request_log_address_test.go` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+package output
+@@ -0,0 +1,81 @@
++package dns
 +
 +import (
-+	"errors"
++	"context"
 +	"testing"
 +
++	"github.com/miekg/dns"
 +	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/retryabledns"
 +)
 +
-+// The trace and error logs record the request address. A scheme-less input
-+// (the usual form for dns, network and ssl templates) has no port to name, and
-+// an address of "example.com:" is not a host and port: tools that group the log
-+// by address read a bogus one.
-+func TestRequestLogAddressHasNoEmptyPort(t *testing.T) {
-+	for _, tc := range []struct{ input, want string }{
-+		{"https://example.com/x", "example.com:443"},
-+		{"http://example.com:8080/x", "example.com:8080"},
-+		{"example.com:22", "example.com:22"},
-+		{"example.com", "example.com"},
-+		{"ftp://example.com/file", "example.com"},
-+		{"https://[::1]/x", "[::1]:443"},
-+		{"https://[2001:db8::1]:8443/x", "[2001:db8::1]:8443"},
-+		{"[::1]:443", "[::1]:443"},
-+		{"ftp://[::1]/file", "::1"},
-+		{"ws://[::1]/ws", "::1"},
-+		{"[::1]", "::1"},
-+	} {
-+		request := getJSONLogRequestFromError("tpl.yaml", tc.input, "http", errors.New("boom"))
-+		require.Equal(t, tc.want, request.Address, "input %s", tc.input)
++// A template that turns on trace without setting trace-max-recursion still
++// traces: the request defaults the depth the same way it defaults retries and
++// recursion, instead of running a trace that queries nothing.
++func TestDNSTraceDefaultsRecursionDepth(t *testing.T) {
++	root := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
++		m := new(dns.Msg)
++		m.SetReply(q)
++		rr, _ := dns.NewRR(q.Question[0].Name + ` 0 IN TXT "public"`)
++		m.Answer = append(m.Answer, rr)
++		_ = w.WriteMsg(m)
++	})
++	previousRoots := retryabledns.RootDNSServersIPv4
++	retryabledns.RootDNSServersIPv4 = []string{root}
++	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
++
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	options.InternalResolversList = []string{root}
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++		ID:   "dns-trace-default-depth",
++		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
++	})
++
++	request := &Request{
++		RequestType: DNSRequestTypeHolder{DNSRequestType: TXT},
++		Class:       "INET",
++		Name:        "{{FQDN}}",
++		Retries:     1,
++		Trace:       true,
 +	}
++	require.NoError(t, request.Compile(executerOpts))
++	require.Equal(t, 100, request.TraceMaxRecursion, "trace-max-recursion default is not 100")
++
++	var event output.InternalEvent
++	input := contextargs.NewWithInput(context.Background(), "trace.nuclei-test")
++	require.NoError(t, request.ExecuteWithResults(input, nil, nil, func(e *output.InternalWrappedEvent) {
++		event = e.InternalEvent
++	}))
++	require.NotEmpty(t, event["trace"], "the trace ran no queries")
 +}
++
++func TestDNSTraceDefaultsNegativeRecursionDepth(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++		ID:   "dns-trace-negative-depth",
++		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
++	})
++
++	request := &Request{
++		RequestType:       DNSRequestTypeHolder{DNSRequestType: TXT},
++		Class:             "INET",
++		Name:              "{{FQDN}}",
++		Retries:           1,
++		Trace:             true,
++		TraceMaxRecursion: -1,
++	}
++	require.NoError(t, request.Compile(executerOpts))
++	require.Equal(t, 100, request.TraceMaxRecursion, "negative trace-max-recursion is not treated as unset")
++}
+```
+
+**File**: `pkg/protocols/dns/trace_test.go` (modified, +280/-0)
+```diff
+@@ -3,10 +3,12 @@ package dns
+ import (
+ 	"context"
+ 	"errors"
++	"fmt"
+ 	"net"
+ 	"strings"
+ 	"sync/atomic"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/miekg/dns"
+ 	"github.com/stretchr/testify/require"
+@@ -197,3 +199,281 @@ func TestDNSTraceStopsWhenContextIsDone(t *testing.T) {
+ 	require.ErrorIs(t, err, context.Canceled)
+ 	require.Zero(t, hits.Load(), "a canceled trace still queried name servers")
+ }
++
++func TestReferralNameServersIncludesAuthorityNS(t *testing.T) {
++	m := new(dns.Msg)
++	m.SetQuestion("trace.nuclei-test.", dns.TypeTXT)
++	rr, err := dns.NewRR("trace.nuclei-test. 0 IN NS ns.nuclei-test.")
++	require.NoError(t, err)
++	m.Ns = append(m.Ns, rr)
++
++	// dev reads the delegation from the authority section, so the name server
++	// of a referral is found there and the trailing dot is trimmed.
++	require.Equal(t, []string{"ns.nuclei-test"}, referralNameServers(m))
++}
++
++func TestDNSTraceDepthOneQueriesOnce(t *testing.T) {
++	var hits atomic.Int32
++	server := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
++		hits.Add(1)
++		m := new(dns.Msg)
++		m.SetReply(q)
++		rr, _ := dns.NewRR(q.Question[0].Name + ` 0 IN TXT "answer"`)
++		m.Answer = append(m.Answer, rr)
++		_ = w.WriteMsg(m)
++	})
++	previousRoots := retryabledns.RootDNSServersIPv4
++	retryabledns.RootDNSServersIPv4 = []string{server}
++	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
++	client, err := retryabledns.New([]string{server}, 1)
++	require.NoError(t, err)
++
++	traceData, err := trace(context.Background(), t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 1)
++	require.NoError(t, err)
++	require.Equal(t, int32(1), hits.Load(), "a depth of 1 did not send a query")
++	require.Len(t, traceData.DNSData, 1)
++}
++
++func TestDNSTraceFollowsAuthorityReferral(t *testing.T) {
++	var internalHits atomic.Int32
++	internal := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
++		internalHits.Add(1)
++		m := new(dns.Msg)
++		m.SetReply(q)
++		rr, _ := dns.NewRR(q.Question[0].Name + ` 0 IN TXT "internal"`)
++		m.Answer = append(m.Answer, rr)
++		_ = w.WriteMsg(m)
++	})
++	_, port, err := net.SplitHostPort(internal)
++	require.NoError(t, err)
++	previousPort := traceNameServerPort
++	traceNameServerPort = port
++	t.Cleanup(func() { traceNameServerPort = previousPort })
++
++	public := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
++		m := new(dns.Msg)
++		m.SetReply(q)
++		question := q.Question[0]
++		switch {
++		case question.Name == "ns.nuclei-test." && question.Qtype == dns.TypeA:
++			rr, _ := dns.NewRR("ns.nuclei-test. 0 IN A 127.0.0.1")
++			m.Answer = append(m.Answer, rr)
++		case question.Name == "trace.nuclei-test.":
++			rr, _ := dns.NewRR("trace.nuclei-test. 0 IN NS ns.nuclei-test.")
++			m.Ns = append(m.Ns, rr)
++		}
++		_ = w.WriteMsg(m)
++	})
++	previousRoots := retryabledns.RootDNSServersIPv4
++	retryabledns.RootDNSServersIPv4 = []string{public}
++	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
++	client, err := retryabledns.New([]string{public}, 1)
++	require.NoError(t, err)
++
++	traceData, err := trace(context.Background(), t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 2)
++	require.NoError(t, err)
++	require.NotZero(t, internalHits.Load(), "trace did not follow the authority referral")
++	require.Len(t, traceData.DNSData, 2)
++}
++
++// Every server of a zone answers with the same delegation, so the referral
++// arrives once per response. Each name server name must be looked up once, not
++// once per response: N servers repeating one referral used to cost N lookups.
++func TestDNSTraceResolvesARepeatedReferralOnce(t *testing.T) {
++	var nsLookups atomic.Int32
++	server := func(w dns.ResponseWriter, q *dns.Msg) {
++		m := new(dns.Msg)
++		m.SetReply(q)
++		question := q.Question[0]
++		switch {
++		case question.Name == "ns.nuclei-test." && question.Qtype == dns.TypeA:
++			nsLookups.Add(1)
++			rr, _ := dns.NewRR("ns.nuclei-test. 0 IN A 127.0.0.1")
++			m.Answer = append(m.Answer, rr)
++		case question.Name == "trace.nuclei-test.":
++			rr, _ := dns.NewRR("trace.nuclei-test. 0 IN NS ns.nuclei-test.")
++			m.Ns = append(m.Ns, rr)
++		}
++		_ = w.WriteMsg(m)
++	}
++	first := serveTraceDNS(t, "127.0.0.1:0", server)
++	second := serveTraceDNS(t, "127.0.0.1:0", server)
++
++	previousRoots := retryabledns.RootDNSServersIPv4
++	retryabledns.RootDNSServersIPv4 = []string{first, second}
++	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
++
++	client, err := retryabledns.New([]string{first, second}, 1)
++	require.NoError(t, err)
++
++	// one round: both servers answer, each with the same delegation
++	_, err = trace(context.Background(), t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 1)
++	require.NoError(t, err)
++	require.EqualValues(t, 1, nsLookups.Load(), "the repeated referral name was looked up once per round")
++}
++
++// A target can list many glueless name servers each round. The trace re
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8995** (2026-12-18): test: cover empty XPath attribute-axis value with attribute filter (@bharatkumarthapa)
 - **PR #8922** (2026-12-17): fix(json): fall back to encoding/json on CPUs sonic cannot run on (@dwisiswant0)
 - **PR #8917** (2026-12-14): chore(deps): bump the modules group with 13 updates (@dependabot[bot])
 - **PR #8906** (closed): fix(fuzz): keep the equals sign of an empty parameter value (@hakarrr)
 - **PR #8880** (2026-12-17): fix(authprovider): scope multi-secret dynamic auth strategies to each secret's domains (@DevCop95)
 - **PR #8876** (2026-12-16): perf(input): replace numeric segment regexp with byte-wise digit check (@zzzZLRzzz)
-- **PR #8875** (closed): fix(file): report a failed cleanup of the decompressed copy instead of panicking (@hakarrr)
 
 ---
 
@@ -2600,35 +2733,52 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. templates): reject duplicate request ids outside flow as well
+## X. tmplexec): share one block-values carrier across the executors so flow keeps the
 
 **RULE**:
-When implementing operations in `pkg/templates/compile.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/tmplexec/generic/exec.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `560a0919`: templates): reject duplicate request ids outside flow as well. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26557756`: tmplexec): share one block-values carrier across the executors so flow keeps them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/templates/compile.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/tmplexec/generic/exec.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// offline requests have no id, so validate the original HTTP blocks
-		// before conversion drops their ids
-		if err := tmplexec.CheckDuplicateRequestIDs(template.convertRequestToProtocolsRequest(template.RequestsHTTP), options.Flow != ""); err != nil {
-			return err
-		}
+	blockValues := utils.NewBlockValues()
+		// the callback records the block's values for the next block, and the
+		// shared block values serialize it, since a block that sends in
+		// parallel calls it from several goroutines
+		err := req.ExecuteWithResults(inputItem, dynamicValues, blockValues.Previous(), blockValues.Callback(req, func(event *output.InternalWrappedEvent) {
+		}))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	"sync"
+	mapsutil "github.com/projectdiscovery/utils/maps"
+	previous := mapsutil.NewSyncLockMap[string, any]()
+		// the callback is not concurrent safe, and the scan context no longer
+		// serializes it for us, so it carries its own lock
+		var callbackMu sync.Mutex
+		err := req.ExecuteWithResults(inputItem, dynamicValues, output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
+			callbackMu.Lock()
+			defer callbackMu.Unlock()
+			if event == nil {
+				// ideally this should never happen since protocol exits on error and callback is not called
+				return
+			}
+
+			utils.FillPreviousEvent(req.GetID(), event, previous)
+
+		})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `560a0919` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26557756` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T04:03:59.272Z",
+  "last_updated": "2026-12-18T04:14:30.327Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "42019a284372ced399fafc203cbb01866fd5e55b5d5894cfb5c9f277d440376f",
-      "verified_at": "2026-12-17T21:19:37.832Z",
+      "content_hash": "1c51a31f478c45efb9d3ac10f8a32a8760c5426026e754acd189830b048ecb7e",
+      "verified_at": "2026-12-18T04:14:29.685Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:19:37.832Z"
+      "last_updated": "2026-12-18T04:14:29.685Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "6ca53f1d3f4b24591b4cd91cf0914e5b9d7770487c0a77a4dbbe6f23d160fb70",
-      "verified_at": "2026-12-16T22:28:44.754Z",
+      "content_hash": "481a6b94b18bedf35bb77a743fe950baaf632e1bf6390b9a43e3ac6ec4039e62",
+      "verified_at": "2026-12-18T04:14:30.326Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:28:44.754Z"
+      "last_updated": "2026-12-18T04:14:30.326Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "4c2a6f6f1a422edf445736b362395532f12e56cf3d4184ba293c4b10f80681d0",
-      "verified_at": "2026-12-17T16:31:53.530Z",
+      "content_hash": "569290dfa609cc75eb88c94f939c31b4faeab36a9de950469e941709fea14ff5",
+      "verified_at": "2026-12-18T04:14:27.572Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T16:31:53.530Z"
+      "last_updated": "2026-12-18T04:14:27.572Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",
@@ -20871,14 +20871,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "366a42312a191b2005c780f949ce263ff83846405332f6a68c3418b084cd5b8e",
-      "verified_at": "2026-12-09T21:24:10.565Z",
+      "content_hash": "5a28371e100f522df7f8cee6d9080a0d2dd3158ec667c795790b9a14ac5d280d",
+      "verified_at": "2026-12-18T04:14:13.652Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:24:10.565Z"
+      "last_updated": "2026-12-18T04:14:13.652Z"
     },
     "netease-youdao/LobsterAI": {
       "repository": "netease-youdao/LobsterAI",

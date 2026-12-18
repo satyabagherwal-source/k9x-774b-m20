@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
   "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T21:24:10.889Z",
+  "timestamp": "2026-12-18T04:14:13.965Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [harness-hub/Inkling-2-Mini-pi-adapted](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted) (Revision: `hf-harness`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T21:24:10.889Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T04:14:13.965Z`  
 > **Learning ID**: `learn-huggingface-harness-hub-inkling-2-mini-pi-adapted`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T21:24:09.695Z  
+> **Harvest Timestamp**: 2026-12-18T04:14:12.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1335 downloads | 321 likes
+- **Stars / Engagement**: 1605 downloads | 332 likes
 
 ---
 

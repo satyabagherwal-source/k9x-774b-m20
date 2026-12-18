@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "560a0919",
+    "sourceVersion": "0a50d56e",
     "license": "MIT",
-    "contentHash": "42019a284372ced399fafc203cbb01866fd5e55b5d5894cfb5c9f277d440376f",
-    "lastHarvestedAt": "2026-12-17T21:19:37.824Z",
+    "contentHash": "1c51a31f478c45efb9d3ac10f8a32a8760c5426026e754acd189830b048ecb7e",
+    "lastHarvestedAt": "2026-12-18T04:14:29.677Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "11d46ecc",
+    "sourceVersion": "cc5a0218",
     "license": "Apache-2.0",
-    "contentHash": "248453f89ba9d8054c234e05e22f7a491a84e2f11e34129e2ebfcc0a60b4f76e",
-    "lastHarvestedAt": "2026-12-17T00:53:34.623Z",
+    "contentHash": "569290dfa609cc75eb88c94f939c31b4faeab36a9de950469e941709fea14ff5",
+    "lastHarvestedAt": "2026-12-18T04:14:27.492Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "e361b9e9",
+    "sourceVersion": "25d4e224",
     "license": "Apache-2.0",
-    "contentHash": "6ca53f1d3f4b24591b4cd91cf0914e5b9d7770487c0a77a4dbbe6f23d160fb70",
-    "lastHarvestedAt": "2026-12-16T22:28:44.746Z",
+    "contentHash": "481a6b94b18bedf35bb77a743fe950baaf632e1bf6390b9a43e3ac6ec4039e62",
+    "lastHarvestedAt": "2026-12-18T04:14:30.319Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -13805,8 +13805,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
     "sourceVersion": "hf-harness-hub-inkling-2-mini-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "366a42312a191b2005c780f949ce263ff83846405332f6a68c3418b084cd5b8e",
-    "lastHarvestedAt": "2026-12-09T21:24:10.555Z",
+    "contentHash": "5a28371e100f522df7f8cee6d9080a0d2dd3158ec667c795790b9a14ac5d280d",
+    "lastHarvestedAt": "2026-12-18T04:14:13.638Z",
     "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted"
   },
   "netease-youdao-lobsterai": {

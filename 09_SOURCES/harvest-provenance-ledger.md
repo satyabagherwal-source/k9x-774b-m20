@@ -19971,3 +19971,7 @@ Every entry in this ledger must capture:
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `f3bda8c2` | Multi-dimensional audit evidence | 2026-12-18T04:03:54.693Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `290ba647` | Multi-dimensional audit evidence | 2026-12-18T04:03:58.787Z |
 | `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `7735c135` | Multi-dimensional audit evidence | 2026-12-18T04:03:59.248Z |
+| `learn-huggingface-harness-hub-inkling-2-mini-pi-adapted` | `https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-18T04:14:13.638Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `cc5a0218` | Multi-dimensional audit evidence | 2026-12-18T04:14:27.492Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `0a50d56e` | Multi-dimensional audit evidence | 2026-12-18T04:14:29.677Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `25d4e224` | Multi-dimensional audit evidence | 2026-12-18T04:14:30.319Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T04:04:09.761Z",
+  "last_updated": "2026-12-18T04:14:37.201Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37606,
+  "total_items": 37611,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114182,10 +114182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "e361b9e9",
-      "content_hash": "4fada0adfed5e2166e2e03cf9c286db5398151f403d8559057a159ce1ab92e6e",
+      "source_version": "25d4e224",
+      "content_hash": "c23cc8dfc659d56ba6a0235983dc57cae5fbff8a59181d1a456273c64a3ed796",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T22:28:45.429Z"
+      "persisted_at": "2026-12-18T04:14:31.057Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "e361b9e9",
-      "content_hash": "b7c02a70076d9734dfaa71687e0c5354e5ce5ede7e9a164339e4f23dcb5838b7",
+      "source_version": "25d4e224",
+      "content_hash": "d9218b20e84f9a3d86161cabf9519f03797dc71b32010f045bffb91d38b8044c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T22:28:45.798Z"
+      "persisted_at": "2026-12-18T04:14:31.369Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -239416,8 +239416,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "560a0919",
-      "content_hash": "42019a284372ced399fafc203cbb01866fd5e55b5d5894cfb5c9f277d440376f",
+      "source_version": "0a50d56e",
+      "content_hash": "1c51a31f478c45efb9d3ac10f8a32a8760c5426026e754acd189830b048ecb7e",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -239650,6 +239650,11 @@
           "number": 14671,
           "title": "reject duplicate request ids outside flow as well",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14726,
+          "title": "share one block-values carrier across the executors so flow keeps the",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239657,7 +239662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T21:19:37.485Z",
+      "verified_at": "2026-12-18T04:14:29.375Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239699,10 +239704,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "560a0919",
-      "content_hash": "24b57be632fb0314cf2c793448fadf439184428df54cad145495181e0708fcf6",
+      "source_version": "0a50d56e",
+      "content_hash": "57f92da616ad45b54db8fb2ad1ba69ab81adbf1b2fa55943b97f82914b44a372",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T21:19:38.493Z"
+      "persisted_at": "2026-12-18T04:14:30.378Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -239711,10 +239716,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "560a0919",
-      "content_hash": "21d015d487e15f9a40d10258b9eabccfba33c1a6023c264550bac51f90d4e5d2",
+      "source_version": "0a50d56e",
+      "content_hash": "fcf590dfe4733552dec2b510e7a38c717d82f8d581df0ae1f0debcb3ecbbee8c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T21:19:38.874Z"
+      "persisted_at": "2026-12-18T04:14:30.749Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -240063,9 +240068,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ae4af8bfcae51571c0e87f4c869e17f454e3f775c52ad9a8ea42682891f075f",
+      "content_hash": "44ad8ce4dedb7e6258a58cd6006c37f9e97b4e4adc49041ff0e59d243ac8fedb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T00:53:43.057Z"
+      "persisted_at": "2026-12-18T04:14:35.715Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -240075,9 +240080,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "f441026c5d7dc1f0266e42b7972a4a9524f75743101b024cc509a6b1aaf4553f",
+      "content_hash": "74e9ceed4a63feea780103f92e942f8e6a1496f4cc99e77596fa35706858bfad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T00:53:43.552Z"
+      "persisted_at": "2026-12-18T04:14:35.952Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -259207,9 +259212,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a672eefcff2f13c9df502c63e1a16fe159ca8c4d11af97a304e75b09324d838",
+      "content_hash": "0ef736b8bfa464bb12958bdb515848fe700a141c89d31b65c31588ebe59fd274",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T14:11:56.980Z"
+      "persisted_at": "2026-12-18T04:14:36.965Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -259219,9 +259224,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c329a531706acc32c74c86fe6bbac129e98fd7635cb8461b65a869807bf3c30",
+      "content_hash": "af1bbf8482dbeb7d1c6d14a6017d03f5acae119dbd47b220bd1129612d41b560",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T14:11:57.417Z"
+      "persisted_at": "2026-12-18T04:14:37.201Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -332381,13 +332386,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "6354bbbf",
-      "content_hash": "4c2a6f6f1a422edf445736b362395532f12e56cf3d4184ba293c4b10f80681d0",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "cc5a0218",
+      "content_hash": "569290dfa609cc75eb88c94f939c31b4faeab36a9de950469e941709fea14ff5",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -332545,7 +332550,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T16:31:53.040Z",
+      "verified_at": "2026-12-18T04:14:27.142Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -332570,13 +332575,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "6354bbbf",
-      "content_hash": "c550bc4fad5d4ae1fc21bec7c48ae047a0180bc420a2257db6aabca556601182",
+      "source_version": "cc5a0218",
+      "content_hash": "34298aff1c9be4e42ab30e7bfb28535fa9a895530da6eb12283e9b3109faae06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T16:31:54.927Z"
+      "persisted_at": "2026-12-18T04:14:28.503Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -340556,13 +340561,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "6354bbbf",
-      "content_hash": "a444e677ddeb27b803afc4d1b1e58e76c57e4baa77b1423158185c4dc8ee69cc",
+      "source_version": "cc5a0218",
+      "content_hash": "6a369e1d2b5815995399a320b59de2e7790b7386b7f03915e2cf2be7815e7d1f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:31:54.445Z"
+      "persisted_at": "2026-12-18T04:14:28.257Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -405796,7 +405801,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
       "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "366a42312a191b2005c780f949ce263ff83846405332f6a68c3418b084cd5b8e",
+      "content_hash": "5a28371e100f522df7f8cee6d9080a0d2dd3158ec667c795790b9a14ac5d280d",
       "dossier_path": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
       "promoted_rules": [],
@@ -405805,7 +405810,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T21:24:10.216Z",
+      "verified_at": "2026-12-18T04:14:13.235Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -405822,9 +405827,9 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
       "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "8a6942a527f4d174472ed72317fa8d86b32c2114c33b1b09b9741acb8db41d30",
+      "content_hash": "dee70ff31435879bedae2598c13829132b34e11337bbe6658bd5f5fae60fdf73",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:24:10.889Z"
+      "persisted_at": "2026-12-18T04:14:13.966Z"
     },
     "rule-11517": {
       "learning_id": "rule-11517",
@@ -405886,9 +405891,9 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
       "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
       "source_version": "HEAD",
-      "content_hash": "de51b55ed670bb3b4d04504e8ac2f5a00cd004f212de029e5ff16a3277e3bca0",
+      "content_hash": "7484aad56f36f21b8d680d26f2def62e10fdda9c1418f2c0afe10b76e3e6fa7d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:24:58.111Z"
+      "persisted_at": "2026-12-18T04:14:34.663Z"
     },
     "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates": {
       "item_id": "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates",
@@ -527243,6 +527248,68 @@
       "content_hash": "b927c8e37ec54368aff95d0cb196c9e5c8360b63ca84ffe617294d16b58459c0",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T04:04:08.917Z"
+    },
+    "candidate_directive-distinguish-company-specific-tuning-from-cross-company-transfer-tests": {
+      "item_id": "candidate_directive-distinguish-company-specific-tuning-from-cross-company-transfer-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-50SA-distinguish-company-specific-tuning-from-cross-company-transfer-tests.md",
+      "title": "distinguish company-specific tuning from cross-company transfer tests",
+      "repository": "dosco/deeporg",
+      "source_version": "cc5a0218",
+      "content_hash": "72e0f757c2a31077909ee44e24b2377a787359dc4d1c05279ceedcc22775e1b9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-18T04:14:27.899Z"
+    },
+    "rule-14726": {
+      "learning_id": "rule-14726",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14726,
+      "title": "share one block-values carrier across the executors so flow keeps the",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "0a50d56e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T04:14:29.375Z"
+    },
+    "candidate_directive-share-one-block-values-carrier-across-the-executors-so-flow-keeps-the": {
+      "item_id": "candidate_directive-share-one-block-values-carrier-across-the-executors-so-flow-keeps-the",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-52F2-share-one-block-values-carrier-across-the-executors-so-flow-keeps-the.md",
+      "title": "share one block-values carrier across the executors so flow keeps the",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "0a50d56e",
+      "content_hash": "5a758550282c360a1500a602d6df19281be811acca905a012caf791fadc531bb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T04:14:30.015Z"
+    },
+    "candidate_directive-docs-distinguish-company-specific-tuning-from-cross-company-transfer-tests": {
+      "item_id": "candidate_directive-docs-distinguish-company-specific-tuning-from-cross-company-transfer-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-56LW-docs-distinguish-company-specific-tuning-from-cross-company-transfer-tests.md",
+      "title": "docs: distinguish company-specific tuning from cross-company transfer tests",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eaebea7254e999f7f0a0b0db0e7fdb2c560f401afe1aa2b09d70a2872cdebc5b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-18T04:14:35.445Z"
+    },
+    "candidate_directive-tmplexec-share-one-block-values-carrier-across-the-executors-so-flow-keeps-the": {
+      "item_id": "candidate_directive-tmplexec-share-one-block-values-carrier-across-the-executors-so-flow-keeps-the",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-57I9-tmplexec-share-one-block-values-carrier-across-the-executors-so-flow-keeps-the.md",
+      "title": "tmplexec): share one block-values carrier across the executors so flow keeps the",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dcddbd3f26082fc21564a707d49daf7e159bc11341e7635357e1e75ebbf21d1e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T04:14:36.609Z"
     }
   },
   "ai-builder-brain": {
