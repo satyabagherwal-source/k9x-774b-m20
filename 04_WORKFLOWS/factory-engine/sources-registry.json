@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T23:59:20.108Z",
-    "lastVerified": "2026-12-17T23:59:20.108Z",
+    "lastChecked": "2026-12-18T00:13:00.223Z",
+    "lastVerified": "2026-12-18T00:13:00.223Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,13 +323,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T23:15:55.315Z",
-    "lastVerified": "2026-12-17T23:15:55.315Z",
+    "lastChecked": "2026-12-18T00:12:53.967Z",
+    "lastVerified": "2026-12-18T00:12:53.967Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "aa9b15222edad54b5a2e7e1c149f1ad1dd8422eff9742e73301eb9fa9d7bc670",
-    "promotedRulesCount": 0,
+    "contentHash": "54e085f09f90ae91deae21c06da0b02d53ccefdc1fd8fa91d020dac7ee2d3ba1",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -758,12 +758,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "defguard-defguard": {
-    "name": "DefGuard/defguard",
+    "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T17:24:29.816Z",
-    "lastVerified": "2026-12-17T17:24:29.816Z",
+    "lastChecked": "2026-12-18T00:12:44.667Z",
+    "lastVerified": "2026-12-18T00:12:44.667Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -772,7 +772,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b6322f7e"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -876,9 +877,9 @@
   "ducaale-xh": {
     "name": "xh",
     "officialUrl": "https://github.com/ducaale/xh",
-    "lastChecked": "2026-12-16T07:39:30.629Z",
+    "lastChecked": "2026-12-18T00:12:34.633Z",
     "revisionIdentifier": "086015df",
-    "lastVerified": "2026-12-16T07:39:30.629Z"
+    "lastVerified": "2026-12-18T00:12:34.633Z"
   },
   "hf-moonshotai-kimi-k3": {
     "name": "moonshotai/Kimi-K3",
@@ -2680,11 +2681,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "easegress-io-easegress": {
-    "name": "easegress",
+    "name": "easegress-io/easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-16T21:22:08.371Z",
-    "revisionIdentifier": "c8c3cdf6",
-    "lastVerified": "2026-12-16T21:22:08.371Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-18T00:12:45.549Z",
+    "lastVerified": "2026-12-18T00:12:45.549Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-easegress-io-easegress",
+    "contentHash": "f75d6f85a524d49e8e064f08b8d9832b4060d834b397c44e3be597738d9687b1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -7304,9 +7315,9 @@
   "open-source-legal-opencontracts": {
     "name": "OpenContracts",
     "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "lastChecked": "2026-12-16T18:55:58.190Z",
+    "lastChecked": "2026-12-18T00:12:47.152Z",
     "revisionIdentifier": "5ae9e6d9",
-    "lastVerified": "2026-12-16T18:55:58.190Z"
+    "lastVerified": "2026-12-18T00:12:47.152Z"
   },
   "bgreenwell-doxx": {
     "name": "doxx",
@@ -9135,9 +9146,9 @@
   "nalexn-clean-architecture-swiftui": {
     "name": "clean-architecture-swiftui",
     "officialUrl": "https://github.com/nalexn/clean-architecture-swiftui",
-    "lastChecked": "2026-12-14T17:13:42.980Z",
+    "lastChecked": "2026-12-18T00:12:40.031Z",
     "revisionIdentifier": "9eca97b8",
-    "lastVerified": "2026-12-14T17:13:42.980Z"
+    "lastVerified": "2026-12-18T00:12:40.031Z"
   },
   "1password-typeshare": {
     "name": "typeshare",
@@ -15430,6 +15441,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sand-ai-magi-2-preview",
     "contentHash": "87ace6583c7395bc013a8c895e3e34842147e494307f2557e9408db26dace7d8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-llamaindex-ocria-1": {
+    "name": "llamaindex/OCRia-1",
+    "officialUrl": "https://huggingface.co/llamaindex/OCRia-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T00:12:37.522Z",
+    "lastVerified": "2026-12-18T00:12:37.522Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-llamaindex-ocria-1",
+    "contentHash": "976f91ad6cf6c1c3c531b6a2c7a9d0b6793f913c86806505163d8cdec07a3a2d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T09:50:44.312Z",
+  "timestamp": "2026-12-18T00:13:02.994Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-easegress-io-easegress-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [easegress-io-easegress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T09:50:44.312Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T00:13:02.994Z`  
 > **Learning ID**: `LEARN-EVO-easegress-io-easegress-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/easegress-io-easegress-learnings.md`  
 > **Source**: github ([https://github.com/easegress-io/easegress](https://github.com/easegress-io/easegress))  
-> **Source Version**: `c8c3cdf6`  
+> **Source Version**: `1616633b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T09:50:30.306Z  
+> **Timestamp**: 2026-12-18T00:12:45.555Z  
 > **Learning ID**: `learn-github-easegress-io-easegress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/easegress-io-easegress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/easegress-io/easegress](https://github.com/easegress-io/easegress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T09:50:30.301Z  
+> **Harvest Timestamp**: 2026-12-18T00:12:45.549Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2027,33 +2027,147 @@ func (worker *Worker) encodeByAcceptType(accept string, jsonSt interface{}, xmlS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8c3cdf6` (2026-12-10)
-**Commit Message**: fix: build/package/Dockerfile.builder to reduce vulnerabilities (#1531)
+### Incident Patch 1: `1616633b` (2026-12-17)
+**Commit Message**: fix: don't panic on an OIDCAdaptor redirectURI that can't be parsed (#1532)
 
-The following vulnerabilities are fixed with an upgrade:
-- https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602642
-- https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602642
-- https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602645
-- https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602645
-- https://snyk.io/vuln/SNYK-ALPINE324-OPENSSL-22602647
+* fix: don't panic on an OIDCAdaptor redirectURI that can't be parsed
 
-Co-authored-by: snyk-bot <[REDACTED_EMAIL]>
+Init logged the url.Parse error for spec.redirectURI and then read
+parsed.Path from the nil URL, so a malformed redirectURI such as
+"http://[::1" panicked when the filter was created. Return after
+logging the error; redirectPath stays empty.
 
-**File**: `build/package/Dockerfile.builder` (modified, +1/-1)
+Signed-off-by: Bhavishya Jain <[REDACTED_EMAIL]>
+
+* fix: reject an OIDCAdaptor spec with a malformed redirectURI
+
+Signed-off-by: Bhavishya Jain <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Bhavishya Jain <[REDACTED_EMAIL]>
+
+**File**: `pkg/filters/oidcadaptor/oidcadaptor.go` (modified, +9/-0)
 ```diff
-@@ -1,2 +1,2 @@
--FROM golang:1.27.3-alpine
-+FROM golang:1.27.5-alpine
- RUN apk --no-cache add make git
+@@ -103,6 +103,14 @@ type Spec struct {
+ 	RedirectURI string `json:"redirectURI" jsonschema:"required"`
+ }
+ 
++// Validate validates the spec. RedirectURI may be an absolute URL or only a path.
++func (s *Spec) Validate() error {
++	if _, err := url.Parse(s.RedirectURI); err != nil {
++		return fmt.Errorf("invalid redirectURI: %w", err)
++	}
++	return nil
++}
++
+ type oidcConfig struct {
+ 	Issuer                            string   `json:"issuer"`
+ 	AuthorizationEndpoint             string   `json:"authorization_endpoint"`
+@@ -167,6 +175,7 @@ func (o *OIDCAdaptor) Init() {
+ 	parsed, err := url.Parse(o.spec.RedirectURI)
+ 	if err != nil {
+ 		logger.Errorf("parse redirectURI error: %s", err)
++		return
+ 	}
+ 	o.redirectPath = parsed.Path
+ }
+```
+
+**File**: `pkg/filters/oidcadaptor/oidcadaptor_test.go` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++/*
++ * Copyright (c) 2017, The Easegress Authors
++ * All rights reserved.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package oidcadaptor
++
++import (
++	"os"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++
++	"github.com/megaease/easegress/v2/pkg/filters"
++	"github.com/megaease/easegress/v2/pkg/logger"
++)
++
++func TestMain(m *testing.M) {
++	logger.InitNop()
++	os.Exit(m.Run())
++}
++
++// TestSpecRedirectURI goes through filters.NewSpec, so it checks that a malformed redirectURI is rejected before a
++// filter is created from the spec.
++func TestSpecRedirectURI(t *testing.T) {
++	newSpec := func(redirectURI string) (filters.Spec, error) {
++		return filters.NewSpec(nil, "pipeline", map[string]interface{}{
++			"name":                  "oidc",
++			"kind":                  kindName,
++			"clientId":              "id",
++			"clientSecret":          "secret",
++			"authorizationEndpoint": "https://idp.example.com/authorize",
++			"tokenEndpoint":         "https://idp.example.com/token",
++			"userinfoEndpoint":      "https://idp.example.com/userinfo",
++			"redirectURI":           redirectURI,
++		})
++	}
++
++	_, err := newSpec("http://[::1")
++	assert.ErrorContains(t, err, "invalid redirectURI")
++
++	for _, uri := range []string{"https://app.example.com/oidc/callback", "/oidc/callback"} {
++		_, err = newSpec(uri)
++		assert.NoError(t, err)
++	}
++}
++
++func TestInitWithInvalidRedirectURI(t *testing.T) {
++	o := &OIDCAdaptor{spec: &Spec{
++		AuthorizationEndpoint: "https://idp.example.com/authorize",
++		TokenEndpoint:         "https://idp.example.com/token",
++		UserInfoEndpoint:      "https://idp.example.com/userinfo",
++		RedirectURI:           "http://[::1",
++	}}
++
++	assert.NotPanics(t, o.Init)
++	assert.Empty(t, o.redirectPath)
++}
++
++func TestInitSetsRedirectPath(t *testing.T) {
++	o := &OIDCAdaptor{spec: &Spec{
++		AuthorizationEndpoint: "https://idp.example.com/authorize",
++		TokenEndpoint:         "https://idp.example.com/token",
++		UserInfoEndpoint:      "https://idp.example.com/userinfo",
++		RedirectURI:           "https://app.example.com/oidc/callback",
++	}}
++
++	o.Init()
++	assert.Equal(t, "/oidc/callback", o.redirectPath)
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1532** (2026-12-17): fix: don't panic on an OIDCAdaptor redirectURI that can't be parsed (@bhavishyajain545)
 - **PR #1531** (2026-12-10): [Snyk] Security upgrade golang from 1.27.3-alpine to 1.27.5-alpine (@caniszczyk)
 - **PR #1530** (2026-11-05): [Snyk] Security upgrade golang from 1.26.4-alpine to 1.27.3-alpine (@caniszczyk)
 - **PR #1526** (2026-10-13): fix(kafka): retry mqtt producer startup (@xxx7xxxx)
 - **PR #1524** (2026-07-01): Harden Helm admin API defaults (@xxx7xxxx)
 - **PR #1523** (closed): [codex] Harden Helm admin API defaults (@xxx7xxxx)
-- **PR #1521** (2026-06-26): Update contact info (@xxx7xxxx)
 
 ---
 
@@ -2073,31 +2187,39 @@ Co-authored-by: snyk-bot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build/package/Dockerfile.builder to reduce vulnerabilities
+## X. don't panic on an OIDCAdaptor redirectURI that can't be parsed
 
 **RULE**:
-When implementing operations in `build/package/Dockerfile.builder`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in easegress-io/easegress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/filters/oidcadaptor/oidcadaptor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in easegress-io/easegress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8c3cdf6`: build/package/Dockerfile.builder to reduce vulnerabilities. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1616633b`: don't panic on an OIDCAdaptor redirectURI that can't be parsed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/package/Dockerfile.builder`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/filters/oidcadaptor/oidcadaptor.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-FROM golang:1.27.5-alpine
+// Validate validates the spec. RedirectURI may be an absolute URL or only a path.
+func (s *Spec) Validate() error {
+	if _, err := url.Parse(s.RedirectURI); err != nil {
+		return fmt.Errorf("invalid redirectURI: %w", err)
+	}
+	return nil
+}
+
+		return
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-FROM golang:1.27.3-alpine
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8c3cdf6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1616633b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

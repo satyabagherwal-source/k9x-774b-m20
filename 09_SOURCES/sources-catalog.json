@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "5d4b1dc8",
+    "sourceVersion": "5dcc6993",
     "license": "Apache-2.0",
-    "contentHash": "aa9b15222edad54b5a2e7e1c149f1ad1dd8422eff9742e73301eb9fa9d7bc670",
-    "lastHarvestedAt": "2026-12-17T23:15:56.038Z",
+    "contentHash": "54e085f09f90ae91deae21c06da0b02d53ccefdc1fd8fa91d020dac7ee2d3ba1",
+    "lastHarvestedAt": "2026-12-18T00:12:55.998Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2743,10 +2743,10 @@
     "repository": "easegress-io/easegress",
     "platform": "github",
     "sourceUrl": "https://github.com/easegress-io/easegress",
-    "sourceVersion": "c8c3cdf6",
+    "sourceVersion": "1616633b",
     "license": "Apache-2.0",
-    "contentHash": "5aaae0c6ee3af42ae4fdb3d3adf9306c8f3e19e2f2bb013035ac0027cbfee1d5",
-    "lastHarvestedAt": "2026-12-11T09:50:31.471Z",
+    "contentHash": "f75d6f85a524d49e8e064f08b8d9832b4060d834b397c44e3be597738d9687b1",
+    "lastHarvestedAt": "2026-12-18T00:12:47.581Z",
     "learningId": "learn-github-easegress-io-easegress"
   },
   "mimblewimble-grin": {
@@ -13555,8 +13555,8 @@
     "sourceUrl": "https://huggingface.co/llamaindex/OCRia-1",
     "sourceVersion": "hf-llamaindex-ocria-1",
     "license": "Open-Source",
-    "contentHash": "3521e52d213c4b5b1e9dbaf37f3e34d22cf5ac2d8aff8c12052c1cb39ac062e3",
-    "lastHarvestedAt": "2026-12-09T18:06:15.210Z",
+    "contentHash": "976f91ad6cf6c1c3c531b6a2c7a9d0b6793f913c86806505163d8cdec07a3a2d",
+    "lastHarvestedAt": "2026-12-18T00:12:38.716Z",
     "learningId": "learn-huggingface-llamaindex-ocria-1"
   },
   "open-wa-wa-automate-nodejs": {

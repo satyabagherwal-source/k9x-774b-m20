@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T23:59:21.079Z",
+  "updated_at": "2026-12-18T00:13:02.610Z",
   "stats": {
-    "total_discovered": 19860,
-    "approved_pending_harvest": 18893,
+    "total_discovered": 19864,
+    "approved_pending_harvest": 18897,
     "harvested_count": 0,
     "rejected_count": 967,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18854,
+      "COMMUNITY_AND_EXPERT": 18858,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -430181,6 +430181,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
         "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-508197927B75": {
+      "id": "SRC-508197927B75",
+      "url": "https://idp.example.com/authorize",
+      "title": "https://idp.example.com/authorize",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T00:13:01.990Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-77BB9833FFB9": {
+      "id": "SRC-77BB9833FFB9",
+      "url": "https://idp.example.com/token",
+      "title": "https://idp.example.com/token",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T00:13:02.238Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-371CC909BE7F": {
+      "id": "SRC-371CC909BE7F",
+      "url": "https://idp.example.com/userinfo",
+      "title": "https://idp.example.com/userinfo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T00:13:02.414Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
+      }
+    },
+    "SRC-0A4A6AC3A778": {
+      "id": "SRC-0A4A6AC3A778",
+      "url": "https://app.example.com/oidc/callback",
+      "title": "https://app.example.com/oidc/callback",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T00:13:02.610Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
+        "fileName": "easegress-io-easegress-learnings.md"
       }
     }
   }

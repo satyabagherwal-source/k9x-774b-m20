@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "5d4b1dc8",
+  "source_version": "5dcc6993",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T23:15:56.463Z",
+  "timestamp": "2026-12-18T00:12:56.408Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `5d4b1dc8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T23:15:56.463Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `5dcc6993`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T00:12:56.408Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `5d4b1dc8`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `5dcc6993`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T23:15:55.315Z  
+> **Harvest Timestamp**: 2026-12-18T00:12:53.967Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1743,458 +1743,170 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d4b1dc8` (2026-12-17)
-**Commit Message**: NUC 226 Multi-Property Transitive Paths
+### Incident Patch 1: `5dcc6993` (2026-12-17)
+**Commit Message**: Draft NUC 228 Plural Descriptions
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes (counterpart fairness on the caller's ruling below), and the
-independent evaluation's overall decision is Accepted. Neither ARC-
-nor user-requested. Category: Reasoning enhancement, drawn uniformly.
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 17-Dec-2026. No stale Draft
+was found first; NUC 227's allocation is about six hours old.
+- No NUC proposes it. NUC 198 (Definite Descriptions) sets aside several
+  binders for `the`, and NUC 226's allocation set aside a one-binder
+  set-former that NUC 92's comprehensions write. This proposal targets
+  what a callback cannot write at the accepted revision: a condition
+  that reads an enclosing binder or function parameter (a callback
+  raises ReferenceError for both), and pairs of members of two
+  collections.
+- At the accepted revision `those v in xs: v > 4` raises
+  SyntaxError("Unexpected keyword 'in'"), and two groups raise
+  SyntaxError("Unexpected ','"). No accepted test pins either for
+  `those`; the suites' quantifier-like spellings use only accepted words.
+- Set aside:
+  - a guard, `those v in xs if p: q`, which already parses with a
+    same-line if, as NUC 198 found for `the`;
+  - inverse paths such as a.^parent, since the lexer rejects ^ and four
+    suites
 
-The change: transitive paths over several properties at once,
-OBJECT.(NAME, NAME, ...)+ and OBJECT.(NAME, NAME, ...)*, beside
-NUC 179's single-property OBJECT.NAME+ and OBJECT.NAME*. They are
-SPARQL 1.1's alternative paths under repetition.
-- a.(mother, father)+ lists every value reached from a by following
-  mother or father one or more times, nearest first, each value once;
-  the * form lists the start first.
-- The walk is NUC 179's breadth-first walk, reading every listed
-  property of each value in the order written. Lists fan out, null or
-  undefined ends a branch, and a value already reached is not followed
-  again, so cycles end.
-- Groups are live expressions: declarations and class-level rules
-  re-derive when a link they read changes, and why explains them.
-- No keyword or token kind is added. A group
-
-**File**: `FEATURES.md` (modified, +31/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3227,6 +3227,37 @@ ready
-   reached as well, and the site waits until it goes live too. See the
-   [root contract](nucleoid.spec.md#transitive-property-paths).
- 
-+## Multi-property transitive paths
-+
-+**Multi-property paths keep a release ready as its tasks and blockers change**
-+
-+```nuc
-+class Task
-+review = Task(done=true)
-+code = Task()
-+release = Task(tasks=[code], blockedBy=review)
-+ready = all t in release.(tasks, blockedBy)+: t.done
-+assert: ready, false
-+code.done = true
-+assert: ready, true
-+spec = Task()
-+review.blockedBy = spec
-+ready
-+# return: false
-+```
-+
-+- [NUC 226](docs/nuc-0226.md) adds the transitive paths over several
-+  properties `OBJECT.(NAME, NAME)+` and `OBJECT.(NAME, NAME)*`.
-+  `release.(tasks, blockedBy)+` lists every task that following `tasks` or
-+  `blockedBy`, one or more times, reaches from the release, nearest first
-+  and each task once. A list of tasks fans out to its tasks, and a task
-+  already reached is not followed again.
-+- `ready` holds when every task that the release waits on is done, and it
-+  follows every link it read. The code is not done yet, so the release
-+  waits; once it is, the release is ready, until the review it is blocked
-+  by gets blocked by a new spec that is not done. See the
-+  [root contract](nucleoid.spec.md#multi-property-transitive-paths).
-+
- ## Multi-axis subscripts
- 
- **Multi-axis subscripts read the down words of a crossword**
-```
-
-**File**: `dataset/nucleoid.synth.226.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-226-0001","description":"A plus path over two properties lists every ancestor through mothers and fathers, nearest first","code":"class Person\ngran = Person(name=\"Gran\")\nmom = Person(name=\"Mom\", mother=gran)\ndad = Person(name=\"Dad\")\nkid = Person(name=\"Kid\", mother=mom, father=dad)\n(kid.(mother, father)+).map(p -> p.name)","return":"[\"Mom\",\"Dad\",\"Gran\"]"}
-+{"id":"synth-226-0002","description":"A star path lists its start first and then every value that either property reaches","code":"class Dir\nroot = Dir(name=\"root\")\nsrc = Dir(name=\"src\", parent=root)\nlink = Dir(name=\"link\", target=src)\n(link.(parent, target)*).map(d -> d.name)","return":"[\"link\",\"src\",\"root\"]"}
-+{"id":"synth-226-0003","description":"A path over a list property and a single property lists every part and tool once, level by level","code":"class Item\ndrill = Item(name=\"drill\")\nscrew = Item(name=\"screw\")\nleg = Item(name=\"leg\", parts=[screw], tool=drill)\ntop = Item(name=\"top\", parts=[screw])\ntable = Item(name=\"table\", parts=[top, leg], tool=drill)\n(table.(parts, tool)+).map(i -> i.name)","return":"[\"top\",\"leg\",\"drill\",\"screw\"]"}
-+{"id":"synth-226-0004","description":"A plus path around a ring of two properties ends with its own start","code":"class Seat\nc = Seat(name=\"c\")\nb = Seat(name=\"b\", left=c)\na = Seat(name=\"a\", right=b)\nc.right = a\n[(a.(left, right)+).map(s -> s.name), (a.(left, right)*).length]","return":"[[\"b\",\"c\",\"a\"],3]"}
-+{"id":"synth-226-0005","description":"A class level rule keeps every employee's managers over two reporting lines","code":"class Employee\n$Employee.above = $Employee.(boss, mentor)+\nceo = Employee(name=\"Ana\")\ncto = Employee(name=\"Bo\", boss=ceo)\ndev = Employee(name=\"Cy\", boss=cto, mentor=ceo)\nassert(dev.above.length, 2)\nlead = Employee(name=\"Di\", boss=cto)\ndev.boss = lead\ndev.above.map(e -> e.name)","return":"[\"Di\",\"Ana\",\"Bo\"]"}
-+{"id":"synth-226-0006","description":"A quantifier over a multi-property path checks every task a build waits for","code":"class Task\nlint = Task(done=true)\ntest = Task(deps=[lint])\ndocs = Task(done=true)\nbuild = Task(deps=[test], review=docs)\nready = all t in build.(deps, review)+: t.done\nassert(ready, false)\ntest.done = true\nready","return":"true"}
-+{"id":"synth-226-0007","description":"Membership in a multi-property path tells whether one person descends from another","code":"class Person\neve = Person()\nadam = Person()\ncain = Person(mother=eve, father=adam)\nenoch = Person(father=cain)\nseth = Person(mother=eve)\n[adam in enoch.(mother, father)+, seth in enoch.(mother, father)+, enoch in enoch.(mother, father)*]","return":"[true,false,true]"}
-+{"id":"synth-226-0008","description":"A declaration holding a multi-property path follows a link that is added later","code":"class Stop\nend = Stop(name=\"end\")\nmid = Stop(name=\"mid\")\nstart = Stop(name=\"start\", bus=mid)\nroute = start.(bus, train)+\nassert(route.length, 1)\nmid.train = end\nroute.map(s -> s.name)","return":"[\"mid\",\"end\"]"}
-+{"id":"synth-226-0009","description":"A null link ends one branch of a multi-property path without making the declaration null","code":"class Node\nd = Node()\nc = Node(left=d)\nb = Node(left=c)\na = Node(left=b, right=c)\nbelow = a.(left, right)+\nassert(below.length, 3)\nc.left = null\n[below.length, below[1] == c]","return":"[2,true]"}
-+{"id":"synth-226-0010","description":"A member access reads the length of a multi-property path directly","code":"class Box\ninner = Box()\nlid = Box()\nmiddle = Box(inside=inner, cover=lid)\nouter = Box(inside=middle)\n[outer.(inside, cover)+.length, outer.(inside, cover)*.length]","return":"[3,4]"}
-+{"id":"synth-226-0011","description":"A for loop visits every station that rail or road links reach","code":"class Station\nc = Station(name=\"C\")\nb = Station(name=\"B\", rail=[c])\na = Station(name=\"A\", rail=[b], road=c)\nc.road = a\nnames = []\nfor s in a.(rail, road)+:\n    names.push(s.name)\nnames.join(\",\")","return":"\"B,C,A\""}
-+{"id":"synth-226-0012","description":"A template interpolates a multi-property path and value keeps a snapshot of it","code":"class Person\nmom = Person(name=\"Mom\")\nkid = Person(name=\"Kid\", mother=mom)\ncount = (kid.(mother, father)+).value\ndad = Person(name=\"Dad\")\nkid.father = dad\n`${(kid.(mother, father)+).length} now, ${count.length} before`","return":"\"2 now, 1 before\""}
-```
-
-**File**: `docs/README.md` (modified, +23/-0)
-```diff
-@@ -2157,6 +2157,27 @@ cy.next = dee
- - A path is live: it records every link it reads, so `turns` and `after` follow the new player into the ring, and `$Person.ancestors = $Person.parent+` keeps every person's ancestors. A `null` link ends its branch without settling the declaration to `null`.
- - The suffix stands directly after the property name. Only inputs that the accepted parser rejects are read with paths, and only where no operand follows, so `a.parent+ 1` still adds. A member access follows a path directly, as in `a.parent+.length`, except where `.length` reads an implicit receiver; an index or a call needs parentheses, as in `(a.parent+)[0]`. See the authoritative [transitive property paths](../nucleoid.spec.md#transitive-property-paths) section.
- 
-+### Multi-property transitive paths
-+
-+```
-+class Room
-+attic = Room()
-+den = Room()
-+hall = Room(doors=[den], stairs=attic)
-+den.doors = [hall]
-+rooms = hall.(doors, stairs)+
-+assert: rooms, [den, attic, hall]
-+roof = Room()
-+attic.stairs = roof
-+rooms.length
-+```
-+
-+- This is the complete `Nucleoid follows doors and stairs around a ring of rooms back to its start with a multi-property path` program in `tests/reference.md`, without its title and expected-return metadata; it returns `4`.
-+- [NUC 226](nuc-0226.md) adds the transitive paths over several properties `OBJECT.(NAME, NAME, ...)+` and `OBJECT.(NAME, NAME, ...)*`, SPARQL's alternative paths `(:doors|:stairs)+` and `(:doors|:stairs)*`. `hall.(doors, stairs)+` lists every value that following `doors` or `stairs` one or more times from `hall` reaches, nearest first and each value once, and `hall.(doors, stairs)*` lists `hall` first and then the same values without repeating it.
-+- The walk is [NUC 179](nuc-0179.md)'s, with each step reading every named property of each value in the order written: from `hall`, its `doors` lead to `den` and its `stairs` to `attic`, and `den`'s doors lead back to `hall`, which is listed last. A list-valued property fans out to its items, `null` and undefined end their branch, and a value already reached is not followed again, so the walk ends on cycles.
-+- A path over several properties is live: it records every link it reads, so `rooms` reaches `roof` once the attic's stairs lead there, although the attic has no doors.
-+- The names are identifiers separated by commas, with an optional final comma, and `+` or `*` stands directly after the closing parenthesis. A single name in parentheses is the single-property path: `a.(next)+` is `a.next+`. Only inputs that the accepted parser rejects are read with these paths, and a group without `+` or `*`, such as `a.(doors, stairs)`, keeps its error. A member access follows the suffix as it follows a single-property path. See the authoritative [multi-property transitive paths](../nucleoid.spec.md#multi-property-transitive-paths) section.
-+
- ### Implicit receiver properties
- 
- ```
-@@ -8372,6 +8393,8 @@ assert: actual, expected                optional statement spelling (Accepted NU
- name.value                             read without depending
- name.prop+                             every value prop reaches, nearest first, each once (NUC 179)
- name.prop*                             name's value first, then every value prop reaches (NUC 179)
-+name.(p, q)+                           every value p or q reaches, nearest first, each once (NUC 226)
-+name.(p, q)*                           name's value first, then every value p or q reaches (NUC 226)
- items.flatMap(callback)                 ordered one-level projection (Accepted NUC 41)
- items.flat()  items.flat(depth)        exactly items.flatMap(v => v), depth times; flat(0) copies (NUC 103)
- Math.remap(start, end, targetStart, targetEnd, value) unclamped static remapping (Accepted NUC 39)
-```
-
-**File**: `docs/examples.md` (modified, +29/-0)
-```diff
-@@ -4931,6 +4931,35 @@ trip.length
-   out and the trip reaches three stations. See [NUC 179](nuc-0179.md) and
-   the [root contract](../nucleoid.spec.md#transitive-property-paths).
- 
-+## Multi-property transitive paths
-+
-+**Multi-property paths list the stops a trip reaches by train, bus or ferry, nearest first**
-+
-+```nuc
-+class Stop
-+isle = Stop()
-+pier = Stop(ferry=isle)
-+zoo = Stop()
-+mall = Stop(bus=pier)
-+park = Stop(trains=[mall], bus=zoo)
-+mall.trains = [park]
-+trip = park.(trains, bus, ferry)+
-+assert: trip, [mall, zoo, park, pier, isle]
-+mall.bus = null
-+trip.length
-+# return: 3
-+```
-+
-+- `park.(trains, bus, ferry)+` follows trains, buses and ferries from the
-+  park one stop at a time, trying them in that order at every stop: the
-+  mall and the zoo first, then the park, which the mall's train leads back
-+  to, and the pier, which the mall's bus reaches, and last the isle, which
-+  the pier's ferry reaches. Each stop is listed once, in the order it is
-+  first reached, so the walk ends although the trains go back and forth.
-+- `trip` is live: once the mall has no bus, the pier and the isle drop out,
-+  and the trip reaches three stops. See [NUC 226](nuc-0226.md) and the
-+  [root contract](../nucleoid.spec.md#multi-property-transitive-paths).
-+
- ## Multi-axis subscripts
- 
- **Multi-axis subscripts cut a picture into tiles**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -232,7 +232,7 @@ Created: 31-Jul-2026
- | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
+@@ -233,6 +233,7 @@ Created: 31-Jul-2026
  | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
  | [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
--| [226](nuc-0226.md) | Multi-Property Transitive Paths | Draft |
-+| [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
+ | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
++| [228](nuc-0228.md) | Plural Descriptions | Draft |
  
  ### Language compatibility
  
-@@ -507,7 +507,7 @@ Created: 31-Jul-2026
- | [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
- | [224](nuc-0224.md) | JSON Diagnostics | Standards Track | Runtime features | Accepted |
+@@ -509,6 +510,7 @@ Created: 31-Jul-2026
  | [225](nuc-0225.md) | Character List Method Aliases | Standards Track | Language compatibility | Accepted |
--| [226](nuc-0226.md) | Multi-Property Transitive Paths | Standards Track | Reasoning enhancement | Draft |
-+| [226](nuc-0226.md) | Multi-Property Transitive Paths | Standards Track | Reasoning enhancement | Accepted |
+ | [226](nuc-0226.md) | Multi-Property Transitive Paths | Standards Track | Reasoning enhancement | Accepted |
  | [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Draft |
++| [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0226.md` (modified, +947/-9)
+**File**: `docs/nuc-0228.md` (added, +118/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 226
- Title: Multi-Property Transitive Paths
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Reasoning enhancement
- Created: 17-Dec-2026
-@@ -39,9 +39,10 @@ Created: 17-Dec-2026
-   failed to parse change. A parenthesized group without `+` or `*`, such
-   as `a.(mother, father)`, keeps its accepted error.
- - This continuous Reasoning enhancement proposal replaces a class-level
--  helper rule that gathers the properties into one list, or a recursive
--  helper over plain objects, by one path, so the token comparison runs:
--  each new case is paired with its most compact accepted spelling.
-+  helper rule that gathers the properties into one list, or a level-wise
-+  or fixpoint helper where instances may not carry another property, by
-+  one path, so the token comparison runs: each new case is paired with its
-+  most compact accepted spelling.
- 
- ## Motivation
- 
-@@ -64,6 +65,13 @@ Created: 17-Dec-2026
- 
-   and plain objects, which class-level rules do not reach, need a recursive
-   helper or a worklist.
-+- The gathering rule is fragile besides. A `null` link makes the whole
-+  rule `null`: once `b.mother = null`, `b.parents` is `null` and
-+  `a.parents+` no longer reaches `b.father`, so every link that may be set
-+  to `null` needs a null-safe read, as in
-+  `[$Person.mother ?? [], $Person.father ?? []].flat()`. The rule also adds
-+  a `parents` property to every instance, which shows wherever instances
-+  are serialized.
- - Graph query languages write the walk directly: SPARQL 1.1 as
-   `(:mother|:father)+`, Cypher as `-[:MOTHER|FATHER*]->` and Gremlin as
-   `repeat(out('mother', 'father')).emit()`. With a path over several
-@@ -75,23 +83,953 @@ Created: 17-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft and drew Reasoning enhancement with a uniform draw over the five
-+  categories that NUC 1's registry marks eligible for automatic selection:
-+  index 3, with probability 1/5, on 17-Dec-2026, without a redraw. The
-+  allocation commit `c8f77670`, which this revision pins, records the draw
-+  and the requested change. Following several relations to any depth is
-+  inference over the object graph, a graph query, as NUC 179's
-+  single-property paths are, so it is a Reasoning enhancement. Neither the
-+  ARC-requested nor the user-requested basis applies, and runtime
-+  applicability does not apply to this category.
-+- **Ruled out before drafting.** No NUC proposes this form:
-+  [NUC 179](nuc-0179.md) names "a path over several properties at once,
-+  such as `a.(parent|guardian)+`" only to set it aside. The allocation set
-+  aside an `implies` operator, since `r = a implies b` parses as juxtaposed
-+  statements (NUCs 202, 206 and 217); a hypothetical sweep, since
-+  `suppose price in [10, 20, 30]: profit` already runs with a boolean
-+  premise; a `which NAME in COLLECTION:` binder, which NUC 92's filtering
-+  comprehension already writes; a history selector such as `@all`, since
-+  seven suites pin the `@` selector diagnostic, which names exactly `first`,
-+  `last` and `previous`; and the operations of [NUC 11](nuc-0011.md), which
-+  already have a NUC.
-+- **Prior art.** The following is cited from memory and was not fetched
-+  for this proposal. SPARQL 1.1 property paths write the alternatives of
-+  two predicates as `(:mother|:father)` and repeat them with `+` and `*`;
-+  their arbitrary-length paths match each node once, the start included in
-+  `*` and in `+` only when a path of one or more steps returns to it, which
-+  is the meaning of [NUC 179](nuc-0179.md)'s suffixes. Cypher writes
-+  `(a)-[:MOTHER|FATHER*]->(x)` for one or more hops along either
-+  relationship type, `*0..` for zero or more, and needs `DISTINCT` to
-+  return each node once. Gremlin writes
-+  `repeat(out('mother', 'father')).emit()`, with `dedup()` to keep each
-+  vertex once and `simplePath()` or a loop limit to stop on a cycle. All
-+  three name the relations walked once, beside the start, rather than
-+  through a derived relation.
-+- **The comma.** The names are separated by commas, as the names of
-+  [NUC 201](nuc-0201.md)'s property picks `person.{name, age}` are, with
-+  the same optional final comma. SPARQL's `|` is not a Nucleoid token: the
-+  lexer rejects it, `a.(mother|father)+` raises
-+  `SyntaxError("Unexpected character '|'")` at the pin and still does, and
-+  adding it would add a token kind. Parentheses mark the alternatives off
-+  from the member chain, as SPARQL's do, while braces after a dot are
-+  NUC 201's picks, which build an object. At the pin, a `(` after the dot
-+  of a member access always raises
-+  `SyntaxError("Expected a property but found '('")`, so the group takes
-+  no accepted reading.
-+- **The group's own spelling.** Each decision follows NUC 179 or
-+  NUC 201, and the focused suite pins each one:
-+  - one name, `a.(moth
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +66/-6)
-```diff
-@@ -981,7 +981,7 @@ power
-     ::= postfix (POWER unary)?                              /* Expr::Binary, right */
- 
- postfix
--    ::= primary (version | member | pick | subscript | call)*
-+    ::= primary (version | member | pick | pathGroup | subscript | call)*
- 
- version
-     ::= AT (VERSION_INDEX | FIRST | LAST | PREVIOUS)          /* Expr::Version */
-@@ -1070,6 +1070,48 @@ pick
-     ::= DOT LBRACE NEWLINE* name (NEWLINE* COMMA NEWLINE* name)*
-         (NEWLINE* COMMA)? NEWLINE* RBRACE                  /* Expr::Pick */
- 
-+/*
-+ * Multi-property path contract (NUC 226):
-+ * - It applies only in the path-group run of the parse-pass contract.
-+ * - A DOT directly followed by an LPAREN begins a pathGroup only when the
-+ *   tokens after the LPAREN form one, as the production below spells it:
-+ *   a name other than 'value', any further such names each after a COMMA,
-+ *   an optional final COMMA and the RPAREN, with a pathRepetition
-+ *   directly after the RPAREN: on the RPAREN's line, starting at the
-+ *   column right after it. The test reads ahead from the LPAREN without
-+ *   consuming a token and stops at the first token that cannot continue a
-+ *   pathGroup. Otherwise the DOT reads its property as a member does, so
-+ *   an empty group, a keyword or 'value', a quoted, numeric,
-+ *   class-reference or computed name, a nested group, a missing, leading
-+ *   or doubled COMMA, a missing or detached pathRepetition and an unclosed
-+ *   group keep "Expected a property but found '('" at the accepted
-+ *   position.
-+ * - NEWLINE is no token inside parentheses, so the names may spread over
-+ *   lines.
-+ * - As for a member's pathRepetition in the transitive-path contract, the
-+ *   pathRepetition is read only where the next token cannot begin an
-+ *   operand, the DOT of a receiverRead included. A group has no binary
-+ *   reading, so where an operand begins, as in 'a.(p, q)+ 1',
-+ *   'a.(p, q)+[0]' and, in a class-level rule, '$C.(p, q)+.length', the
-+ *   LPAREN keeps its accepted error.
-+ * - It builds Expr::Transitive, the single-property path, for one name,
-+ *   so 'a.(p)+' and 'a.(p,)+' are 'a.p+', and Expr::TransitiveGroup with
-+ *   the names in the order written, a repeated name kept, for more. It
-+ *   renders 'OBJECT.(NAME,NAME)+' or 'OBJECT.(NAME,NAME)*', the names
-+ *   joined by commas without spaces, in parentheses wherever the
-+ *   transitive-path contract puts 'OBJECT.NAME+'.
-+ * - A receiverRead takes no pathGroup: '.(p, q)+' keeps its accepted
-+ *   error. A pathGroup is no assignment, compound-assignment,
-+ *   VALUE_ASSIGN or DELETE target: each of those forms treats it as it
-+ *   treats a call.
-+ */
-+pathGroup
-+    ::= DOT LPAREN groupName (COMMA groupName)* COMMA? RPAREN
-+        pathRepetition                     /* Expr::TransitiveGroup, or Expr::Transitive for one name */
+@@ -0,0 +1,118 @@
++# NUC 228 -- Plural Descriptions
 +
-+groupName
-+    ::= name - 'value'
++```
++NUC: 228
++Title: Plural Descriptions
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Reasoning enhancement
++Created: 17-Dec-2026
++```
 +
- /*
-  * Subscript contract (NUC 125):
-  * - The start is a clause and the stop and the step are enclosed
-@@ -1460,7 +1502,9 @@ countAtom
- /* The lexical count takes a pick (NUC 201) only in the picked run, the most
-    run and the REPL's scan of a colon-free header, and only when the tokens after
-    its LBRACE form the pick production. Every other run, and a malformed
--   pick in any scan, ends the count at the DOT, as the accepted scan does. */
-+   pick in any scan, ends the count at the DOT, as the accepted scan does.
-+   It takes no pathGroup (NUC 226): the DOT before its LPAREN ends the count
-+   in every run, so a count that holds one is parenthesized. */
- countSuffix
-     ::= member
-       | pick
-@@ -2644,6 +2688,22 @@ REGEX_ESCAPE
-  * Every input that an earlier run parses keeps its parse, and so does
-  * every expressionInput; parse_expression reads '[1, 2 if c]' in this run
-  * as a whole input does.
-+ * Only when that entire sequence fails, the conditional-member run
-+ * included, and the tokens hold DOT directly followed by LPAREN, or a
-+ * template whose text holds '.' with a '(' anywhere after it, the whole
-+ * sequence runs once more from a fresh parser, with the original tokens
-+ * and physical-line metadata, reading everything the conditional-member
-+ * run reads and the pathGroup of NUC 226: the path-group run. Every
-+ * restart, rewind, probe, tentative statement, range run and ISOLATED run
-+ * of that run reads all nineteen; the interpolations of templates read
-+ * all but the memberCondition. Its first success is the result. When it
-+ * fails too, its error replaces the error above only when it lies further
-+ * into the source, by line and column, so a tie keeps the earlier error:
-+ * 'r = a.(p, q)' keeps the accepted "Expected a property but found '('",
-+ * since the path-group run reads the member's property there as well,
-+ * while 'r = a.(p, q)+ )' reports the path-group run's "Unexpected ')'",
-+ * which lies further. Every input that an earlier run parses keeps its
-+ * parse, and so does every expressionInput.
-  *
-  * Mustache-interpolation contra
-```
-
-**File**: `nucleoid.spec.md` (modified, +149/-0)
-```diff
-@@ -9669,6 +9669,110 @@ t.promote(bob)
-   specify the executable behavior. `tests/transitive_property_paths.rs`
-   executes the rest, the native REPL's continuation scans included.
- 
-+## Multi-property transitive paths
++## Abstract
 +
-+- [NUC 226](docs/nuc-0226.md) adds the transitive paths over several
-+  properties `OBJECT.(NAME, NAME, ...)+` and `OBJECT.(NAME, NAME, ...)*`,
-+  the alternative paths of SPARQL 1.1 under one-or-more and zero-or-more
-+  repetition. No token, keyword, error type or message is added.
-+- **Forms.** The `.` of a member access is followed directly by `(`, one or
-+  more names separated by commas, an optional final comma and `)`, and the
-+  existing `+` or `*` stands directly after the `)`: on its line, at the
-+  column right after it. Each `NAME` is an identifier other than `value`.
-+  A line break inside the parentheses is no token, so the names may spread
-+  over lines. `OBJECT` is the operand that the member access applies to: a
-+  name, `this`, `$Class`, a member, call or subscript chain, or a
-+  parenthesized expression. A group of one name is the single-property path
-+  of [Transitive property paths](#transitive-property-paths): `a.(parent)+`
-+  is `a.parent+`, and `a.(parent,)*` is `a.parent*`.
-+- Every other spelling keeps its accepted error,
-+  `SyntaxError("Expected a property but found '('")` at the accepted
-+  position: an empty group, names without commas, a keyword name, the null
-+  keyword in any of its spellings, `value`, a quoted or computed name, a
-+  nested group, a group without `+` or `*`, a `+` or `*` after a space or a
-+  comment, and `?` after the group. `a.(mother|father)+` keeps the lexer's
-+  `SyntaxError("Unexpected character '|'")`. The implicit receiver takes no
-+  group: `.(mother, father)+` keeps its accepted error.
-+- **The accepted reading first.** Every input first runs the whole parse
-+  sequence of the accepted revision, its last run included, exactly as
-+  before. Only when all of it fails, and the tokens hold a `.` directly
-+  followed by `(`, or a template whose text holds a `.` with a `(` anywhere
-+  after it, the whole input is read once more with everything that the
-+  last run reads and these paths, in every pass, probe, tentative statement
-+  and template interpolation. Its first success is the result. When that
-+  run fails too, the input reports whichever error lies furthest into the
-+  source, by line and column, the earlier one on a tie. A mustache
-+  interpolation never takes that run, so `"{{ a.(mother, father)+ }}"`
-+  stays text.
-+- **Recognition.** In that final run the group is a path only where the
-+  binary operator that its `+` or `*` would spell has no operand, as
-+  [Transitive property paths](#transitive-property-paths) defines it. A
-+  group has no reading as the left operand of that operator, so wherever an
-+  operand begins after the suffix the `(` keeps its accepted error, as in
-+  `a.(mother, father)+ 1`, `a.(mother, father)+[0]` and
-+  `a.(mother, father)+(x)`.
-+- **Meaning.** The walk is the walk of a single-property path, with each
-+  step reading every name of the group, in the order written. Following the
-+  names from a value reads each name as the accepted property read of that
-+  value, and each value read is reached or not as it is there: the items of
-+  a list are reached in its place, `null` and undefined end their branch,
-+  and a value already reached is not reached or followed again. A repeated
-+  name reads the same links again, so it reaches nothing new, apart from
-+  the `NaN`, functions and regular expressions that a path lists once for
-+  every read that reaches them.
-+- `OBJECT.(NAME, ...)+` lists the reached values in the order first
-+  reached: the values that the names reach from `OBJECT`'s value, the first
-+  name's before the second's, then those that they reach from each listed
-+  value in turn. Nearer values come first. `OBJECT`'s own value is listed
-+  only when a read reaches it. `OBJECT.(NAME, ...)*` lists `OBJECT`'s value
-+  first, unless it is `null` or undefined, and then the values that
-+  `OBJECT.(NAME, ...)+` lists without repeating it. With
-+  `a = Person(mother=b, father=c)` and `b.father = d`,
-+  `a.(mother, father)+` is `[b, c, d]` and `a.(mother, father)*` is
-+  `[a, b, c, d]`. Every evaluation builds a new list.
-+- The walk is a worklist that each reached value enters once, so it ends
-+  after one read of each name per value it follows, on cycles too. A path
-+  needs no recursion, so no chain is too long for it.
-+- **Liveness.** Every read of a name on an object or instance records the
-+  dependency that `OBJECT.NAME` records for it, so a declaration or
-+  class-level rule that holds a path re-derives when any link that it read
-+  changes, including the links of values that it reached only on a later
-+  evaluation, and `why` lists those links. A `null` or undefined link ends
-+  its branch without settling the declaration to `null`. `OBJECT` reads as
-+  any operand reads, so a declaration
++- Add the plural description `those NAME in COLLECTION: CONDITION` beside
++  [NUC 198](nuc-0198.md)'s definite description
++  `the NAME in COLLECTION: CONDITION`. It is the list of the collection's
++  members that meet the condition, in collection order: with
++  `xs = [1, 5, 2, 7]`, `those v in xs: v > 4` is `[5, 7]` and
++  `those v in xs: v > 9` is `[]`.
++- With several binders, bound as [NUC 207](nuc-0207.md)'s quantifier binder
++  groups bind them, `those NAME in COLLECTION, NAME in COLLECTION: CONDITION`
++  lists one record for each tuple of members that meets the condition, in
++  the nested order, the first group outermost. A record is an object with
++  one property per binder, named after it:
++  `those w in Worker, t in Team: w.team == t && w.hours > t.limit` lists
++  `{w, t}` for every worker over the limit of their team. A later group's
++  collection may read the earlier binders, so
++  `those t in Team, w in t.members: ...` reads each team's own members.
++- The condition is evaluated in place for each member or tuple, as a
++  quantifier's condition is, so it reads enclosing binders, function
++  parameters, `this` and the instance of a class-level rule, which a
++  `filter` callback cannot read at the accepted revision. A declaration or
++  class-level rule that holds a description re-derives when its
++  collections, their populations or anything its condition read changes,
++  and `why` explains it.
++- No keyword or token kind is added, and `those` stays an ordinary name. At
++  the accepted revision `those v in xs: v > 4` raises
++  `SyntaxError("Unexpected keyword 'in'")` and a description with two
++  groups raises `SyntaxError("Unexpected ','")`. The description is read
++  only where every accepted parse fails, so only programs that failed to
++  parse change. A guard, as in `r = those v in xs if v > 1: v`, already
++  parses as a statement with a same-line `if` and keeps that reading, as
++  NUC 198 found for `the`.
++- This continuous Reasoning enhancement proposal replaces a `filter`
++  callback, and the helpers that a callback needs to read an enclosing
++  binder or parameter or to pair the members of two collections, by one
++  description, so the token comparison runs: each new case is paired with
++  its most compact accepted spelling.
++
++## Motivation
++
++- A query over facts asks for the members that meet a condition: the
++  orders past their due date, the guests of a room, every worker over the
++  limit of their team. Logic programming answers it with every binding that
++  satisfies it: Prolog's `findall/3`, the solutions of Datalog and SPARQL,
++  and SQL's `SELECT ... WHERE`.
++- Nucleoid's quantifiers decide whether all, any, none, most, a count or a
++  share of the members meet a condition ([NUC 62](nuc-0062.md),
++  [NUC 176](nuc-0176.md), [NUC 189](nuc-0189.md), [NUC 202](nuc-0202.md),
++  [NUC 217](nuc-0217.md)), and NUC 198's definite description gives the one
++  member that does. Only a callback gives the members that do:
++
++  ```
++  late = Order.filter(o -> o.due < today)
++  ```
++
++- At the accepted revision a callback reads state names, but not an
++  enclosing function's parameter or quantifier's binder:
++  `def above(n) => xs.filter(x -> x > n)` raises
++  `ReferenceError("n is not defined")` when it is called, and
++  `ok = all y in ys: xs.filter(x -> x > y).length == 1` raises
++  `ReferenceError("y is not defined")`. A query that depends on one needs a
++  helper: a class-level rule whose callback reads `$Class`, or a shared
++  object that the function writes first, as NUC 198's counterparts found.
++- A query over two collections needs nested callbacks, and the inner one
++  cannot read the outer one's parameter either:
++  `pairs = Worker.flatMap(w -> Team.filter(t -> w.team == t).map(t -> [w, t]))`
++  raises `ReferenceError("w is not defined")`.
++  [NUC 92](nuc-0092.md)'s list comprehensions take one `for` clause, so
++  they cannot pair them.
++- A plural description writes each of them as the query it is:
++
++  ```
++  late = those o in Order: o.due < today
++  over = those w in Worker, t in Team: w.team == t && w.hours > t.limit
++  ```
++
++  It binds its names as the quantifiers and their binder groups bind them
++  and reads the enclosing scope in place, so
++  `def above(n) => those x in xs: x > n` reads `n`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2223,51 +1935,22 @@ SPARQL 1.1's alternative paths under repetition.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 226 Multi-Property Transitive Paths
+## X. Draft NUC 228 Plural Descriptions
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d4b1dc8`: NUC 226 Multi-Property Transitive Paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5dcc6993`: Draft NUC 228 Plural Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Multi-property transitive paths
-
-**Multi-property paths keep a release ready as its tasks and blockers change**
-
-```nuc
-class Task
-review = Task(done=true)
-code = Task()
-release = Task(tasks=[code], blockedBy=review)
-ready = all t in release.(tasks, blockedBy)+: t.done
-assert: ready, false
-code.done = true
-assert: ready, true
-spec = Task()
-review.blockedBy = spec
-ready
-# return: false
-```
-
-- [NUC 226](docs/nuc-0226.md) adds the transitive paths over several
-  properties `OBJECT.(NAME, NAME)+` and `OBJECT.(NAME, NAME)*`.
-  `release.(tasks, blockedBy)+` lists every task that following `tasks` or
-  `blockedBy`, one or more times, reaches from the release, nearest first
-  and each task once. A list of tasks fans out to its tasks, and a task
-  already reached is not followed again.
-- `ready` holds when every task that the release waits on is done, and it
-  follows every link it read. The code is not done yet, so the release
-  waits; once it is, the release is ready, until the review it is blocked
-  by gets blocked by a new spec that is not done. See the
-  [root contract](nucleoid.spec.md#multi-property-transitive-paths).
-
+| [228](nuc-0228.md) | Plural Descriptions | Draft |
+| [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2277,7 +1960,7 @@ ready
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d4b1dc8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5dcc6993` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

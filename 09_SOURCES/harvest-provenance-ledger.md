@@ -19920,3 +19920,6 @@ Every entry in this ledger must capture:
 | `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `86ff47d2` | Multi-dimensional audit evidence | 2026-12-17T23:59:05.874Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `0171dfd0` | Multi-dimensional audit evidence | 2026-12-17T23:59:15.907Z |
 | `learn-dom-d-540cbb4b` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-18T00:00:02.297Z |
+| `learn-huggingface-llamaindex-ocria-1` | `https://huggingface.co/llamaindex/OCRia-1` | `hf-llamain` | Multi-dimensional audit evidence | 2026-12-18T00:12:38.716Z |
+| `learn-github-easegress-io-easegress` | `https://github.com/easegress-io/easegress` | `1616633b` | Multi-dimensional audit evidence | 2026-12-18T00:12:47.581Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5dcc6993` | Multi-dimensional audit evidence | 2026-12-18T00:12:55.998Z |

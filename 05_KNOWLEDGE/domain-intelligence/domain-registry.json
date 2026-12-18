@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T00:00:03.023Z",
+  "last_updated": "2026-12-18T00:13:06.533Z",
   "total_records": 4341,
   "domains": {
     "A": {
@@ -17420,8 +17420,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f350fc5ab0c8e62092ad17ea853f939b945d0b6a4bd9ee050352453f6025f919",
-      "created_at": "2026-12-17T23:15:56.760Z"
+      "content_hash": "aa0d5c2e16dedf3539ee7dc3be8d1d396e120a7a7a225f434e7671de536ef8b9",
+      "created_at": "2026-12-18T00:12:56.836Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17870,8 +17870,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "5d2983a22c041f2e571b1593bb776d2fd2dd2aceb6c9389f0ba83de47c9f4eb0",
-      "created_at": "2026-12-17T01:26:22.795Z"
+      "content_hash": "bad3bfee2e47739dc0d39e43b53082d37a5317573a9d4edad52290aa5567aa49",
+      "created_at": "2026-12-18T00:13:06.533Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -48141,8 +48141,8 @@
       "title": "Research & Knowledge Intelligence: llamaindex/OCRia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-1-research-knowledge-intelligence-llamaindex-ocria-1-core-in.md",
       "repository": "llamaindex/OCRia-1",
-      "content_hash": "0ade817334c729a2090d02c1be6a749d651613491eb4a3f91a2d29a127a909f2",
-      "created_at": "2026-12-09T18:06:15.572Z"
+      "content_hash": "311e7cafd34d74546488e3eaa56deb04ce90b30324a611a9e29d90971fb8015c",
+      "created_at": "2026-12-18T00:12:39.146Z"
     },
     "DOM-D-2C3FC3C9": {
       "record_id": "DOM-D-2C3FC3C9",
@@ -48192,8 +48192,8 @@
       "title": "Research & Knowledge Intelligence: hf-llamaindex-ocria-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-1-learnings-research-knowledge-intelligence-hf-llamaindex-oc.md",
       "repository": "hf-llamaindex-ocria-1-learnings",
-      "content_hash": "74cb6e1afbb6d5075eb4da722a83911249adc1eebc0012ce819722e771ddf74a",
-      "created_at": "2026-12-09T18:06:36.274Z"
+      "content_hash": "3add9eda32e05bf42f81fdd47e1a44193066d90a2ecf1c12d5f2e5a79656fcf0",
+      "created_at": "2026-12-18T00:13:00.977Z"
     },
     "domain_intelligence-search-distribution-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-appwrite-appwrite-core-invariants",
@@ -67583,8 +67583,8 @@
       "title": "Architecture Intelligence: easegress-io/easegress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-architecture-intelligence-easegress-io-easegress-core-inv.md",
       "repository": "easegress-io/easegress",
-      "content_hash": "754cb1de4f0ea1e246184135b4375b1de4880340f49854b8ad71242506d92b4a",
-      "created_at": "2026-12-11T09:50:32.067Z"
+      "content_hash": "1e432234c0e797cca97a734612d217c3a61657f13e29f2026b6aa66cae19ed92",
+      "created_at": "2026-12-18T00:12:48.436Z"
     },
     "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants",
@@ -67592,8 +67592,8 @@
       "title": "Architecture Intelligence: easegress-io-easegress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-learnings-architecture-intelligence-easegress-io-easegres.md",
       "repository": "easegress-io-easegress-learnings",
-      "content_hash": "27f4fcbe77722c50a837a99ba50c3642fe63bcc54397f494050cf73c050e5d4f",
-      "created_at": "2026-12-11T09:50:44.752Z"
+      "content_hash": "de39aa9173c935f64f6f95f6ad530690fb89e3b8614c7b705fd9eb710f08d5d1",
+      "created_at": "2026-12-18T00:13:03.671Z"
     },
     "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants",

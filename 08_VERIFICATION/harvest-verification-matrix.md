@@ -19887,3 +19887,6 @@
 | `CYCLE-20261217-0M89` | `2026-12-17T23:59:05.865Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | Yes (`f410dfb1...`) |
 | `CYCLE-20261217-0TZ0` | `2026-12-17T23:59:15.900Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14697` | Yes (`f7ea069b...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T00:00:02.297Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-540CBB4B` [Domain D] | Yes (`c730a846...`) |
+| `CYCLE-20261218-I1F8` | `2026-12-18T00:12:38.708Z` | `llamaindex/OCRia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-1-learnings.md` | Yes (`976f91ad...`) |
+| `CYCLE-20261218-I89I` | `2026-12-18T00:12:47.574Z` | `easegress-io/easegress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14698` | Yes (`f75d6f85...`) |
+| `CYCLE-20261218-IERA` | `2026-12-18T00:12:55.990Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14699` | Yes (`54e085f0...`) |

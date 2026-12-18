@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-8VPT",
-    "timestamp": "2026-12-16T07:02:05.201Z",
-    "repository": "alejandrobujan/tendedero",
-    "learningId": "learn-github-alejandrobujan-tendedero",
-    "contentHash": "4b7c58f85967d6d861257beac1514f21e059ec4ed0efb7f26b40fbb7432c2582",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-NS85",
-    "timestamp": "2026-12-16T07:13:40.517Z",
-    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf",
-    "contentHash": "9a48eaf1c24f80ae0420a940df324d6cbab806a1b8658c8d2d6cc28a68a4e324",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-NUCF",
-    "timestamp": "2026-12-16T07:13:43.263Z",
-    "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-    "contentHash": "54070750eb109d44d7a696a0cf37857a11de918cdb4ea09b9242409fe33caff2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-NZX1",
     "timestamp": "2026-12-16T07:13:50.485Z",
     "repository": "oshai/kotlin-logging",
@@ -7490,6 +7445,51 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "f7ea069bd43d0db9aae32762bf565a31cafe868db1840fe356f59fab44de5c94",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-I1F8",
+    "timestamp": "2026-12-18T00:12:38.708Z",
+    "repository": "llamaindex/OCRia-1",
+    "learningId": "learn-huggingface-llamaindex-ocria-1",
+    "contentHash": "976f91ad6cf6c1c3c531b6a2c7a9d0b6793f913c86806505163d8cdec07a3a2d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-I89I",
+    "timestamp": "2026-12-18T00:12:47.574Z",
+    "repository": "easegress-io/easegress",
+    "learningId": "learn-github-easegress-io-easegress",
+    "contentHash": "f75d6f85a524d49e8e064f08b8d9832b4060d834b397c44e3be597738d9687b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-IERA",
+    "timestamp": "2026-12-18T00:12:55.990Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "54e085f09f90ae91deae21c06da0b02d53ccefdc1fd8fa91d020dac7ee2d3ba1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

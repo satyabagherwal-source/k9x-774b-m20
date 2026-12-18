@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T23:59:15.915Z",
-  "total_cycles_completed": 18705,
-  "total_learnings_persisted": 18705,
-  "total_rules_promoted": 15904,
+  "last_updated": "2026-12-18T00:12:56.008Z",
+  "total_cycles_completed": 18708,
+  "total_learnings_persisted": 18708,
+  "total_rules_promoted": 15906,
   "history": [
-    {
-      "timestamp": "2026-12-17T07:20:32.828Z",
-      "repository": "laion/clap-htsat-fused",
-      "learningId": "learn-huggingface-laion-clap-htsat-fused",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T07:20:43.020Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T07:20:47.049Z",
-      "repository": "neuron-core/neuron-ai",
-      "learningId": "learn-github-neuron-core-neuron-ai",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T07:34:18.608Z",
       "repository": "adventists-ai/Sophon-Realtime-v1",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T23:59:15.915Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T00:12:38.725Z",
+      "repository": "llamaindex/OCRia-1",
+      "learningId": "learn-huggingface-llamaindex-ocria-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T00:12:47.589Z",
+      "repository": "easegress-io/easegress",
+      "learningId": "learn-github-easegress-io-easegress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T00:12:56.008Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T23:59:15.919Z",
+  "last_updated": "2026-12-18T00:12:56.013Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "aa9b15222edad54b5a2e7e1c149f1ad1dd8422eff9742e73301eb9fa9d7bc670",
-      "verified_at": "2026-12-17T23:15:56.125Z",
+      "content_hash": "54e085f09f90ae91deae21c06da0b02d53ccefdc1fd8fa91d020dac7ee2d3ba1",
+      "verified_at": "2026-12-18T00:12:56.012Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T23:15:56.125Z"
+      "last_updated": "2026-12-18T00:12:56.012Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4251,14 +4251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-easegress-io-easegress",
-      "content_hash": "5aaae0c6ee3af42ae4fdb3d3adf9306c8f3e19e2f2bb013035ac0027cbfee1d5",
-      "verified_at": "2026-12-11T09:50:31.480Z",
+      "content_hash": "f75d6f85a524d49e8e064f08b8d9832b4060d834b397c44e3be597738d9687b1",
+      "verified_at": "2026-12-18T00:12:47.593Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T09:50:31.480Z"
+      "last_updated": "2026-12-18T00:12:47.593Z"
     },
     "mimblewimble/grin": {
       "repository": "mimblewimble/grin",
@@ -20451,14 +20451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-llamaindex-ocria-1",
-      "content_hash": "3521e52d213c4b5b1e9dbaf37f3e34d22cf5ac2d8aff8c12052c1cb39ac062e3",
-      "verified_at": "2026-12-09T18:06:15.220Z",
+      "content_hash": "976f91ad6cf6c1c3c531b6a2c7a9d0b6793f913c86806505163d8cdec07a3a2d",
+      "verified_at": "2026-12-18T00:12:38.738Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T18:06:15.220Z"
+      "last_updated": "2026-12-18T00:12:38.738Z"
     },
     "open-wa/wa-automate-nodejs": {
       "repository": "open-wa/wa-automate-nodejs",
