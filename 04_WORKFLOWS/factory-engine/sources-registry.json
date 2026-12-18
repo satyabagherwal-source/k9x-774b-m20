@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T14:57:12.333Z",
-    "lastVerified": "2026-12-18T14:57:12.333Z",
+    "lastChecked": "2026-12-18T15:15:53.177Z",
+    "lastVerified": "2026-12-18T15:15:53.177Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T13:54:44.325Z",
+    "lastChecked": "2026-12-18T15:15:53.164Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T13:54:44.325Z"
+    "lastVerified": "2026-12-18T15:15:53.164Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -666,9 +666,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-18T06:32:58.403Z",
+    "lastChecked": "2026-12-18T15:15:48.383Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-18T06:32:58.403Z"
+    "lastVerified": "2026-12-18T15:15:48.383Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -3386,9 +3386,9 @@
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
     "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
-    "lastChecked": "2026-12-17T07:08:38.907Z",
+    "lastChecked": "2026-12-18T15:15:50.678Z",
     "revisionIdentifier": "2b290b34",
-    "lastVerified": "2026-12-17T07:08:38.907Z"
+    "lastVerified": "2026-12-18T15:15:50.678Z"
   },
   "nasiko-labs-nasiko": {
     "name": "nasiko",
@@ -4457,11 +4457,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "transact-rs-sqlx": {
-    "name": "sqlx",
+    "name": "transact-rs/sqlx",
     "officialUrl": "https://github.com/transact-rs/sqlx",
-    "lastChecked": "2026-12-16T23:29:12.607Z",
-    "revisionIdentifier": "8d44fea7",
-    "lastVerified": "2026-12-16T23:29:12.607Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-18T15:15:42.243Z",
+    "lastVerified": "2026-12-18T15:15:42.243Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-transact-rs-sqlx",
+    "contentHash": "5ab4ef85b8618bbf1ec951a91b86dfaa574947368c7d72a4359745ba1f88938d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -6164,9 +6174,9 @@
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
     "officialUrl": "https://github.com/pytest-dev/pytest-testinfra",
-    "lastChecked": "2026-12-17T10:48:03.988Z",
+    "lastChecked": "2026-12-18T15:15:46.081Z",
     "revisionIdentifier": "04cccc39",
-    "lastVerified": "2026-12-17T10:48:03.988Z"
+    "lastVerified": "2026-12-18T15:15:46.081Z"
   },
   "ydb-platform-ydb": {
     "name": "ydb-platform/ydb",
@@ -10187,9 +10197,9 @@
   "seabdulbasit-musicapp-kmp": {
     "name": "MusicApp-KMP",
     "officialUrl": "https://github.com/SEAbdulbasit/MusicApp-KMP",
-    "lastChecked": "2026-12-15T05:26:24.562Z",
+    "lastChecked": "2026-12-18T15:15:43.673Z",
     "revisionIdentifier": "3048f024",
-    "lastVerified": "2026-12-15T05:26:24.562Z"
+    "lastVerified": "2026-12-18T15:15:43.673Z"
   },
   "nometria-sitemap-generator": {
     "name": "sitemap-generator",
@@ -16542,6 +16552,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
     "contentHash": "8776f42392388ea550eb9bfcaab0c12e19b10d750d18d73d7e1889effb1158c0",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf": {
+    "name": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "officialUrl": "https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T15:15:40.751Z",
+    "lastVerified": "2026-12-18T15:15:40.751Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
+    "contentHash": "49d841aa0f82936a5496cb7445bdc1194b45bb79ad4851bbb0bb8a35342c4da1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

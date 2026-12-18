@@ -3,7 +3,7 @@
 > **Source Version**: `hf-sergiogmn`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T11:00:53.369Z  
+> **Timestamp**: 2026-12-18T15:15:40.880Z  
 > **Learning ID**: `learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T11:00:46.604Z  
+> **Harvest Timestamp**: 2026-12-18T15:15:40.751Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 249 downloads | 130 likes
+- **Stars / Engagement**: 1794919 downloads | 642 likes
 
 ---
 

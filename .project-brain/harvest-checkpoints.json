@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T14:57:01.035Z",
+  "last_updated": "2026-12-18T15:15:44.497Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8046,14 +8046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-transact-rs-sqlx",
-      "content_hash": "2a42da87198e155315a5c71cdf15eb09930d94f39c60ec2301afdf1a12a93f2d",
-      "verified_at": "2026-12-05T12:29:05.256Z",
+      "content_hash": "5ab4ef85b8618bbf1ec951a91b86dfaa574947368c7d72a4359745ba1f88938d",
+      "verified_at": "2026-12-18T15:15:44.496Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T12:29:05.256Z"
+      "last_updated": "2026-12-18T15:15:44.496Z"
     },
     "bergside/typeui": {
       "repository": "bergside/typeui",
@@ -21981,14 +21981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
-      "content_hash": "d045d1e432552e6fc32c97fbe1e002b9bbf44fdc6c3e969fe4353dc9ff109fe6",
-      "verified_at": "2026-12-09T11:00:54.108Z",
+      "content_hash": "49d841aa0f82936a5496cb7445bdc1194b45bb79ad4851bbb0bb8a35342c4da1",
+      "verified_at": "2026-12-18T15:15:41.975Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T11:00:54.108Z"
+      "last_updated": "2026-12-18T15:15:41.975Z"
     },
     "SyzygyResearch/Majorana-1": {
       "repository": "SyzygyResearch/Majorana-1",

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-R0OO",
-    "timestamp": "2026-12-16T18:56:01.848Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "f185d72fe8bdfc65571bcb394d081cf3547d4985b7817c5af0db263e06f5ac8e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-894S",
-    "timestamp": "2026-12-16T19:09:25.948Z",
-    "repository": "speridlabs/idol",
-    "learningId": "learn-huggingface-speridlabs-idol",
-    "contentHash": "9ab58473632f7b7ac6ce5f42f1f2698fadf4cfe000a6b8b380322daa767849a4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-8HAS",
     "timestamp": "2026-12-16T19:09:36.532Z",
     "repository": "moby/buildkit",
@@ -7492,6 +7462,36 @@
     "contentHash": "8776f42392388ea550eb9bfcaab0c12e19b10d750d18d73d7e1889effb1158c0",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-RDH6",
+    "timestamp": "2026-12-18T15:15:41.946Z",
+    "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
+    "contentHash": "49d841aa0f82936a5496cb7445bdc1194b45bb79ad4851bbb0bb8a35342c4da1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-RFFI",
+    "timestamp": "2026-12-18T15:15:44.478Z",
+    "repository": "transact-rs/sqlx",
+    "learningId": "learn-github-transact-rs-sqlx",
+    "contentHash": "5ab4ef85b8618bbf1ec951a91b86dfaa574947368c7d72a4359745ba1f88938d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

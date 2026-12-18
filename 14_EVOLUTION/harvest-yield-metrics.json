@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T14:57:01.022Z",
-  "total_cycles_completed": 18853,
-  "total_learnings_persisted": 18853,
-  "total_rules_promoted": 16015,
+  "last_updated": "2026-12-18T15:15:44.492Z",
+  "total_cycles_completed": 18855,
+  "total_learnings_persisted": 18855,
+  "total_rules_promoted": 16016,
   "history": [
-    {
-      "timestamp": "2026-12-17T20:40:59.254Z",
-      "repository": "meshtastic/Meshtastic-Android",
-      "learningId": "learn-github-meshtastic-meshtastic-android",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T20:41:03.606Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T20:53:04.051Z",
       "repository": "strata-engine/Inkling-2-Mini-Strata",
@@ -1403,6 +1389,20 @@
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",
       "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:15:41.962Z",
+      "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T15:15:44.492Z",
+      "repository": "transact-rs/sqlx",
+      "learningId": "learn-github-transact-rs-sqlx",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

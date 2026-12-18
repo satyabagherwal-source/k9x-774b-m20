@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T14:57:17.380Z",
+  "last_updated": "2026-12-18T15:16:00.756Z",
   "total_records": 4389,
   "domains": {
     "A": {
@@ -28597,8 +28597,8 @@
       "title": "Technical Construction Intelligence: transact-rs/sqlx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-transact-rs-sqlx-technical-construction-intelligence-transact-rs-sqlx-core-invar.md",
       "repository": "transact-rs/sqlx",
-      "content_hash": "c22a7e9af843b64d1e4f561950c8a38434d3fa7dbedb68dc12ec1ef35df85f65",
-      "created_at": "2026-11-20T12:15:16.053Z"
+      "content_hash": "e8e1bb1da3d5294a747d1c0bec1d0753c347d20d6631847a82e1eaf6662dfb6e",
+      "created_at": "2026-12-18T15:15:45.431Z"
     },
     "domain_intelligence-technical-construction-intelligence-transact-rs-sqlx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-transact-rs-sqlx-learnings-core-invariants",
@@ -28606,8 +28606,8 @@
       "title": "Technical Construction Intelligence: transact-rs-sqlx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-transact-rs-sqlx-learnings-technical-construction-intelligence-transact-rs-sqlx-.md",
       "repository": "transact-rs-sqlx-learnings",
-      "content_hash": "7ba2cc550ca28d312809ea7c7f63fff64a0043cdd0a6a70223baa278a48ab509",
-      "created_at": "2026-11-20T12:15:32.863Z"
+      "content_hash": "73bfe6249ce5df3235535bc903ac8ba6d616459610f26793751ce47db15fd795",
+      "created_at": "2026-12-18T15:15:57.653Z"
     },
     "domain_intelligence-quality-verification-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-appwrite-appwrite-core-invariants",
@@ -33485,8 +33485,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d5734a741e022b92c27af5ee2f18e3f8e9102d1b85a2ea699be7b53386b76165",
-      "created_at": "2026-12-18T14:57:17.380Z"
+      "content_hash": "45c346dc3bbca2b0106c8ba004ef4f6ef4e6dfc09618a072f00d67a5593b6bb9",
+      "created_at": "2026-12-18T15:16:00.756Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -65333,8 +65333,8 @@
       "title": "Research & Knowledge Intelligence: sergiogmn/Qwen4-35B-A3B-Cyber-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-research-knowledge-intelligence-sergiogmn-.md",
       "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
-      "content_hash": "88b9a0854f324af60b0a2f23188385ebcd5ae44558208e3a6a80b30a1a6d2232",
-      "created_at": "2026-12-09T11:00:54.397Z"
+      "content_hash": "015da1ff5cfa03f861f2a897f91f1c603a62521b2dc34d24269a0cafe7155cb1",
+      "created_at": "2026-12-18T15:15:42.498Z"
     },
     "domain_intelligence-quality-verification-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-expo-expo-core-invariants",
@@ -65393,8 +65393,8 @@
       "title": "Research & Knowledge Intelligence: hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings",
-      "content_hash": "7a3adc579155b710d4ba0d8321c2074284b392c9ecb42715a7ecd6c20ad121e4",
-      "created_at": "2026-12-09T11:01:37.829Z"
+      "content_hash": "09994274322332a87f0cad0a119d51c6b1794cc19189c2b91fb09ee6ea3ab2ec",
+      "created_at": "2026-12-18T15:15:58.998Z"
     },
     "DOM-K-060CCD83": {
       "record_id": "DOM-K-060CCD83",
