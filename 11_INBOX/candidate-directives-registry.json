@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T06:43:47.770Z",
+  "last_updated": "2026-12-18T07:07:51.878Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1885,14 +1885,14 @@
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop"
     },
     {
-      "id": "CD-G7FC",
+      "id": "CD-BXYP",
       "directive_title": "Empirical Invariant Guard in README.md",
-      "source_repo": "defguard-defguard-learnings",
+      "source_repo": "fossasia-arnstack-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-G7FC-empirical-invariant-guard-in-readme-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BXYP-empirical-invariant-guard-in-readme-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-14",
+      "date_staged": "2026-12-18",
       "domain_letter": "D"
     },
     {
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-W1OD",
+      "id": "CD-C0JP",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-W1OD-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C0JP-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -163310,6 +163310,24 @@
       "source_repo": "t8y2-dbx",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-23A48A-revert-duckdb-roll-back-the-default-duck.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-1A9258",
+      "directive_title": "Empirical Invariant Guard in README.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "fossasia-arnstack",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1A9258-empirical-invariant-guard-in-readme-md.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-8CDF59",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8CDF59-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-18"
     }
   ]

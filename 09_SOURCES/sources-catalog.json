@@ -14075,8 +14075,8 @@
     "sourceUrl": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
     "sourceVersion": "hf-google-medgemma-2-26b-a4b-it",
     "license": "Open-Source",
-    "contentHash": "f45a9e12fd4214a583fd1e60efc33d7922bb4b622583da802364b7e23911826d",
-    "lastHarvestedAt": "2026-12-08T16:14:56.967Z",
+    "contentHash": "373ed6e79dd86a248a4990f696a04ae66cfd00d6a1c1328e5d381141c4c75d52",
+    "lastHarvestedAt": "2026-12-18T07:07:31.426Z",
     "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it"
   },
   "hf-qwen-qwen4-35b-a3b": {
@@ -15048,5 +15048,15 @@
     "contentHash": "1965cc438d5de4431ecf57bb5fe63f60ba77fdb27ea552f2d1b62ec643d1d69e",
     "lastHarvestedAt": "2026-12-18T06:19:57.552Z",
     "learningId": "learn-huggingface-apple-flito"
+  },
+  "fossasia-arnstack": {
+    "repository": "fossasia/arnstack",
+    "platform": "github",
+    "sourceUrl": "https://github.com/fossasia/arnstack",
+    "sourceVersion": "b503ce98",
+    "license": "MIT",
+    "contentHash": "e6e5d5efd1c962b044bf05f80b607ae26d55287a93173d09e2f05873b9093cf9",
+    "lastHarvestedAt": "2026-12-18T07:07:27.511Z",
+    "learningId": "learn-github-fossasia-arnstack"
   }
 }

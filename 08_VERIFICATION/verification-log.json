@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-SWQS",
-    "timestamp": "2026-12-16T14:45:33.508Z",
-    "repository": "ccore/Qwen3.5-4B-3D-Coder",
-    "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-    "contentHash": "4ad34603bc2bc0f901f30218b620e3ca52e8c17a172793ba4f96f5d8c4a9d65e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-T4C3",
-    "timestamp": "2026-12-16T14:45:43.347Z",
-    "repository": "NervJS/taro",
-    "learningId": "learn-github-nervjs-taro",
-    "contentHash": "017ca60cd94cb4ad5c028ba0b789448e6e0df8f50cf9b9e2615c707c6573459f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-TAVI",
     "timestamp": "2026-12-16T14:45:51.822Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "gravitl/netmaker",
     "learningId": "learn-github-gravitl-netmaker",
     "contentHash": "a6a4ec429105d08324af686c012fe9628fde2c376e05280959430c3d8bb9444c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-BHQP",
+    "timestamp": "2026-12-18T07:07:27.505Z",
+    "repository": "fossasia/arnstack",
+    "learningId": "learn-github-fossasia-arnstack",
+    "contentHash": "e6e5d5efd1c962b044bf05f80b607ae26d55287a93173d09e2f05873b9093cf9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-BKRH",
+    "timestamp": "2026-12-18T07:07:31.421Z",
+    "repository": "google/medgemma-2-26B-A4B-it",
+    "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it",
+    "contentHash": "373ed6e79dd86a248a4990f696a04ae66cfd00d6a1c1328e5d381141c4c75d52",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

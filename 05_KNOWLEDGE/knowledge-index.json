@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T06:55:02.738Z",
-  "total_verified_learnings": 9351,
+  "last_updated": "2026-12-18T07:07:52.699Z",
+  "total_verified_learnings": 9352,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37652,
+  "total_items": 37661,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "902d7541cdc4d48384c243700612a95c7a4710c3b2b83b53b14d0158bfb63f48",
+      "content_hash": "945032432cf6374fa1aaddd576fb4b2bd0f0583fd0a03365677ac96456f37b38",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:31:28.578Z"
+      "persisted_at": "2026-12-18T07:07:52.699Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -259209,26 +259209,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/DefGuard/defguard",
-      "source_version": "d042184f",
+      "source_url": "https://github.com/fossasia/arnstack",
+      "source_version": "b503ce98",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-14T18:16:06.780Z"
+      "verified_at": "2026-12-18T07:07:27.004Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-G7FC-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BXYP-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "defguard-defguard-learnings",
+      "repository": "fossasia-arnstack-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fd699bb5e8570029c905a65302eabc21b592ee10f62dac9ffbbadbad8409d28",
+      "content_hash": "0fba7a32977589f46eb2f3ce215d41271d494cfa492f84f96a10345a08d9ce76",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T18:16:17.313Z"
+      "persisted_at": "2026-12-18T07:07:48.534Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -310592,9 +310592,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d1208a2c0a65cc257c0ee7bcc7e8ac31369b590967a0ab7e8f1671166e1d185",
+      "content_hash": "45c5b669630f5ea065f779b99a2d77d99bc30ea445fe077d8482331ab9e3c6c6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T05:31:28.316Z"
+      "persisted_at": "2026-12-18T07:07:52.298Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -428988,7 +428988,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
       "source_version": "hf-google-medgemma-2-26b-a4b-it",
-      "content_hash": "f45a9e12fd4214a583fd1e60efc33d7922bb4b622583da802364b7e23911826d",
+      "content_hash": "373ed6e79dd86a248a4990f696a04ae66cfd00d6a1c1328e5d381141c4c75d52",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md",
       "promoted_rules": [],
@@ -428997,7 +428997,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T16:14:56.535Z",
+      "verified_at": "2026-12-18T07:07:30.959Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -429014,9 +429014,9 @@
       "title": "Research & Knowledge Intelligence: google/medgemma-2-26B-A4B-it Core Invariants",
       "repository": "google/medgemma-2-26B-A4B-it",
       "source_version": "hf-google-medgemma-2-26b-a4b-it",
-      "content_hash": "12946d09c8c84565d24e462390df3335f207fa076893c5fbb29939c15c776be8",
+      "content_hash": "59b8fe8ff29bd1d850be128a73105df5e3ce8625f24a6a5f0a853e9ccb94fcf2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T16:14:57.399Z"
+      "persisted_at": "2026-12-18T07:07:31.868Z"
     },
     "rule-12140": {
       "learning_id": "rule-12140",
@@ -429130,9 +429130,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-medgemma-2-26b-a4b-it-learnings Core Invariants",
       "repository": "hf-google-medgemma-2-26b-a4b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2c677e04a739351a8ef6cf6c4bffe5e5a8c5f4bb59c73361187d7cc3a508d3c",
+      "content_hash": "1865e877d521c56d3a3db55ef8c85d20264d8e69935b7e904db02fd39a322e8d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T16:15:17.948Z"
+      "persisted_at": "2026-12-18T07:07:50.684Z"
     },
     "rule-12144": {
       "learning_id": "rule-12144",
@@ -516461,13 +516461,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W1OD-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C0JP-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "11985a5ce81a860d2d6f9fdcef17a02eaceb23678356d0bb37c50ddc41e0dfd4",
+      "content_hash": "b62584373eb04d8e1d2dfdfa2d149c0edce4ce068c48333b7771a43912bb7591",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T05:31:27.997Z"
+      "persisted_at": "2026-12-18T07:07:51.878Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -527936,6 +527936,135 @@
       "content_hash": "8f803495a3c3f87fb7e64514ec57e7b379e25c0eef4da7050f4dacce6c513cae",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T06:43:47.770Z"
+    },
+    "learn-github-fossasia-arnstack": {
+      "learning_id": "learn-github-fossasia-arnstack",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "fossasia/arnstack",
+      "repository": "fossasia/arnstack",
+      "slug": "fossasia-arnstack",
+      "platform": "github",
+      "source_url": "https://github.com/fossasia/arnstack",
+      "source_version": "b503ce98",
+      "content_hash": "e6e5d5efd1c962b044bf05f80b607ae26d55287a93173d09e2f05873b9093cf9",
+      "dossier_path": "07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 7277,
+          "title": "Empirical Invariant Guard in README.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-18T07:07:27.004Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-quality-verification-intelligence-fossasia-arnstack-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-fossasia-arnstack-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fossasia-arnstack-quality-verification-intelligence-fossasia-arnstack-core-invar.md",
+      "title": "Quality & Verification Intelligence: fossasia/arnstack Core Invariants",
+      "repository": "fossasia/arnstack",
+      "source_version": "b503ce98",
+      "content_hash": "e8f30b16e2c80b2280f93fcd4ccb7721d04dbe86d76647d8bce95f1a8b0c6555",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T07:07:28.367Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-fossasia-arnstack": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-fossasia-arnstack",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/fossasia-arnstack-skill-operational-integration-playbook-for-fossasia-arnstack.md",
+      "title": "Skill: Operational & Integration Playbook for fossasia/arnstack",
+      "repository": "fossasia/arnstack",
+      "source_version": "b503ce98",
+      "content_hash": "ba462e8647941ec98c8a04d9a1aaffa28d3de2474e23698033e50ad921c1ddab",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T07:07:28.685Z"
+    },
+    "agent_contract-agent-contract-fossasia-arnstack-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-fossasia-arnstack-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/fossasia-arnstack-agent-contract-fossasia-arnstack-autonomous-specialist-persona.md",
+      "title": "Agent Contract: fossasia/arnstack Autonomous Specialist Persona",
+      "repository": "fossasia/arnstack",
+      "source_version": "b503ce98",
+      "content_hash": "73a92cf1020517cbea0a7b301cf0b0a86ab89a3c0fa83120258ade8a342febee",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T07:07:29.084Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-fossasia-arnstack": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fossasia-arnstack",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/fossasia-arnstack-verification-protocol-empirical-defect-shield-for-fossasia-arn.md",
+      "title": "Verification Protocol: Empirical Defect Shield for fossasia/arnstack",
+      "repository": "fossasia/arnstack",
+      "source_version": "b503ce98",
+      "content_hash": "a340ff6cf74df8a0d9e08b2ffd1fbac335b91a57d10707b68ee5adf39aa1e478",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T07:07:29.370Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-fossasia-arnstack-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-fossasia-arnstack-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fossasia-arnstack-learnings-quality-verification-intelligence-fossasia-arnstack-.md",
+      "title": "Quality & Verification Intelligence: fossasia-arnstack-learnings Core Invariants",
+      "repository": "fossasia-arnstack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "445033a80872666619a05b7fed3d962b8c6082ff9a30d73ddc868529e60957f7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T07:07:48.910Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-fossasia-arnstack-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-fossasia-arnstack-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/fossasia-arnstack-learnings-skill-operational-integration-playbook-for-fossasia-.md",
+      "title": "Skill: Operational & Integration Playbook for fossasia-arnstack-learnings",
+      "repository": "fossasia-arnstack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8791bac842cb6616e334afed5b9fd3fc6f378712cac10046c78915ce88944618",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T07:07:49.313Z"
+    },
+    "agent_contract-agent-contract-fossasia-arnstack-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-fossasia-arnstack-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/fossasia-arnstack-learnings-agent-contract-fossasia-arnstack-learnings-autonomou.md",
+      "title": "Agent Contract: fossasia-arnstack-learnings Autonomous Specialist Persona",
+      "repository": "fossasia-arnstack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7590d51c6161a7b82dce5b72cbe5fa973e0f7b439bb06ecc581cc9081350006d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T07:07:49.596Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-fossasia-arnstack-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fossasia-arnstack-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/fossasia-arnstack-learnings-verification-protocol-empirical-defect-shield-for-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for fossasia-arnstack-learnings",
+      "repository": "fossasia-arnstack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aece1c5004c83bf8ce729af5bdeb81724304bb35e3b40c7c3ee561129bea397d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T07:07:49.878Z"
     }
   },
   "ai-builder-brain": {

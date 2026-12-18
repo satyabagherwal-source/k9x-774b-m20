@@ -20013,3 +20013,5 @@ Every entry in this ledger must capture:
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `d10b8ca1` | Multi-dimensional audit evidence | 2026-12-18T06:54:01.725Z |
 | `learn-dom-d-edc48575` | `project://o2sh-onefetch` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md` | 2026-12-18T06:54:28.883Z |
 | `learn-dom-d-fb4cedc1` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-18T06:55:01.358Z |
+| `learn-github-fossasia-arnstack` | `https://github.com/fossasia/arnstack` | `b503ce98` | Multi-dimensional audit evidence | 2026-12-18T07:07:27.511Z |
+| `learn-huggingface-google-medgemma-2-26b-a4b-it` | `https://huggingface.co/google/medgemma-2-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-18T07:07:31.426Z |

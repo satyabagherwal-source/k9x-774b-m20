@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T06:55:02.245Z",
+  "updated_at": "2026-12-18T07:07:47.956Z",
   "stats": {
-    "total_discovered": 19957,
-    "approved_pending_harvest": 18985,
+    "total_discovered": 19985,
+    "approved_pending_harvest": 19013,
     "harvested_count": 0,
     "rejected_count": 972,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18946,
+      "COMMUNITY_AND_EXPERT": 18974,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -432280,6 +432280,622 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
         "fileName": "gravitl-netmaker-learnings.md"
+      }
+    },
+    "SRC-B930C68A0451": {
+      "id": "SRC-B930C68A0451",
+      "url": "https://github.com/fossasia/arnstack",
+      "title": "https://github.com/fossasia/arnstack",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:42.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-DBFF7A884BCA": {
+      "id": "SRC-DBFF7A884BCA",
+      "url": "https://fossasia.github.io/arnstack",
+      "title": "https://fossasia.github.io/arnstack",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:43.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-9CFDDEFCF4CB": {
+      "id": "SRC-9CFDDEFCF4CB",
+      "url": "https://angarkar.tech/arnstack/explainers/brd-to-production.html",
+      "title": "https://angarkar.tech/arnstack/explainers/brd-to-production.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:43.238Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-7578083E03A4": {
+      "id": "SRC-7578083E03A4",
+      "url": "https://fossasia.github.io/arnstack/explainers/brd-to-production.html",
+      "title": "https://fossasia.github.io/arnstack/explainers/brd-to-production.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:43.427Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-E6CBF57D6A97": {
+      "id": "SRC-E6CBF57D6A97",
+      "url": "https://angarkar.tech/arnstack",
+      "title": "https://angarkar.tech/arnstack",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:43.609Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-8CE5E86FE4F5": {
+      "id": "SRC-8CE5E86FE4F5",
+      "url": "https://angarkar.tech/arnstack/quick-start",
+      "title": "https://angarkar.tech/arnstack/quick-start",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:43.791Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-159B9AE835CC": {
+      "id": "SRC-159B9AE835CC",
+      "url": "https://angarkar.tech/arnstack/workflows",
+      "title": "https://angarkar.tech/arnstack/workflows",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:43.973Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-0E6773D404FF": {
+      "id": "SRC-0E6773D404FF",
+      "url": "https://angarkar.tech/arnstack/commands",
+      "title": "https://angarkar.tech/arnstack/commands",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:44.159Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-799BBF19F011": {
+      "id": "SRC-799BBF19F011",
+      "url": "https://fossasia.github.io/arnstack/quick-start",
+      "title": "https://fossasia.github.io/arnstack/quick-start",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:44.368Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-C17910D70C5A": {
+      "id": "SRC-C17910D70C5A",
+      "url": "https://fossasia.github.io/arnstack/workflows",
+      "title": "https://fossasia.github.io/arnstack/workflows",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:44.546Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-DCD208435A94": {
+      "id": "SRC-DCD208435A94",
+      "url": "https://fossasia.github.io/arnstack/commands",
+      "title": "https://fossasia.github.io/arnstack/commands",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:44.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-C6DD0915B974": {
+      "id": "SRC-C6DD0915B974",
+      "url": "https://angarkar.tech/arnstack/explainers/issue-triage.html",
+      "title": "https://angarkar.tech/arnstack/explainers/issue-triage.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:44.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-C6333BAE600B": {
+      "id": "SRC-C6333BAE600B",
+      "url": "https://fossasia.github.io/arnstack/explainers/issue-triage.html",
+      "title": "https://fossasia.github.io/arnstack/explainers/issue-triage.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:45.099Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-8A700D5D2C4C": {
+      "id": "SRC-8A700D5D2C4C",
+      "url": "https://angarkar.tech/arnstack/privacy",
+      "title": "https://angarkar.tech/arnstack/privacy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:45.284Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-B7C7245A07DB": {
+      "id": "SRC-B7C7245A07DB",
+      "url": "https://github.com/ArnavBallinCode/arnstack/releases/tag/v0.3.1",
+      "title": "https://github.com/ArnavBallinCode/arnstack/releases/tag/v0.3.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:45.471Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-C9B9097BC3C0": {
+      "id": "SRC-C9B9097BC3C0",
+      "url": "https://github.com/fossasia/arnstack/releases/tag/v0.3.1",
+      "title": "https://github.com/fossasia/arnstack/releases/tag/v0.3.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:45.660Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-359066075C03": {
+      "id": "SRC-359066075C03",
+      "url": "https://github.com/ArnavBallinCode/arnstack.git",
+      "title": "https://github.com/ArnavBallinCode/arnstack.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:45.867Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-8BED7373BFA6": {
+      "id": "SRC-8BED7373BFA6",
+      "url": "https://github.com/fossasia/arnstack.git",
+      "title": "https://github.com/fossasia/arnstack.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:46.030Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-BD5FA6C3F8EE": {
+      "id": "SRC-BD5FA6C3F8EE",
+      "url": "https://github.com/ArnavBallinCode/arnstack/issues",
+      "title": "https://github.com/ArnavBallinCode/arnstack/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:46.214Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-A4566D732B67": {
+      "id": "SRC-A4566D732B67",
+      "url": "https://github.com/fossasia/arnstack/issues",
+      "title": "https://github.com/fossasia/arnstack/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:46.397Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-5D3425BD9F88": {
+      "id": "SRC-5D3425BD9F88",
+      "url": "https://github.com/ArnavBallinCode/arnstack",
+      "title": "https://github.com/ArnavBallinCode/arnstack",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:46.580Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-F244DEA5804B": {
+      "id": "SRC-F244DEA5804B",
+      "url": "https://github.com/t3dotgg/tstack/tree/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills",
+      "title": "https://github.com/t3dotgg/tstack/tree/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:46.762Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-68F5B8B83E7F": {
+      "id": "SRC-68F5B8B83E7F",
+      "url": "https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills",
+      "title": "https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:46.945Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-8BD61B38DE1F": {
+      "id": "SRC-8BD61B38DE1F",
+      "url": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/in-your-own-words",
+      "title": "https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/in-your-own-words",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:47.129Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-637C99109AF3": {
+      "id": "SRC-637C99109AF3",
+      "url": "https://github.com/mattpocock/skills",
+      "title": "https://github.com/mattpocock/skills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:47.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-F13BEF832503": {
+      "id": "SRC-F13BEF832503",
+      "url": "https://github.com/shadcn/improve",
+      "title": "https://github.com/shadcn/improve",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:47.513Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-441D02BF7C44": {
+      "id": "SRC-441D02BF7C44",
+      "url": "https://fossasia/",
+      "title": "https://fossasia/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:47.771Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
+      }
+    },
+    "SRC-CB3F1E5347C7": {
+      "id": "SRC-CB3F1E5347C7",
+      "url": "https://angarkar.tech/arnstack/workflo",
+      "title": "https://angarkar.tech/arnstack/workflo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T07:07:47.956Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fossasia-arnstack-learnings.md",
+        "fileName": "fossasia-arnstack-learnings.md"
       }
     }
   }

@@ -24409,5 +24409,20 @@
     "downloads": 0,
     "qualityScore": 2110,
     "discoveredAt": "2026-12-18T06:17:42.412Z"
+  },
+  {
+    "name": "arnstack",
+    "fullName": "fossasia/arnstack",
+    "url": "https://github.com/fossasia/arnstack",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Portable software engineering system for coding agents: curated skills, phased multi-agent orchestration, private project learning. Works with Codex, Claude Code and Antigravity.",
+    "stars": 1490,
+    "forks": 19,
+    "openIssues": 0,
+    "language": "JavaScript",
+    "qualityScore": 1001,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-18T07:03:49.329Z"
   }
 ]

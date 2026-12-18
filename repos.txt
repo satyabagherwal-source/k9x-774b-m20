@@ -6032,3 +6032,7 @@ https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
 # --- Automatically Discovered by AI Scout Engine [2026-12-18T06:19:50.430Z] ---
 # [HUGGINGFACE-AI-MODELS] apple/FLiTo (2110 score) - Verified Hugging Face Model: apple/FLiTo (211 likes, 0 downloads)
 https://huggingface.co/apple/FLiTo
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-18T07:07:21.856Z] ---
+# [AI-AGENTS] fossasia/arnstack (1001 score) - Portable software engineering system for coding agents: curated skills, phased m
+https://github.com/fossasia/arnstack
