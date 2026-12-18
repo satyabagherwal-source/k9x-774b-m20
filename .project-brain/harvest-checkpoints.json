@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T02:06:22.267Z",
+  "last_updated": "2026-12-18T02:20:57.799Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20691,14 +20691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-sage-gigaam-v4",
-      "content_hash": "bf6e34c30608dcc487566897823c0664245632b7c13f2ca540cd64484532feac",
-      "verified_at": "2026-12-09T19:47:26.652Z",
+      "content_hash": "eaa5039b3b386ce1fde31412526f0b1141f4111305eec2f92845a40d956ef1cc",
+      "verified_at": "2026-12-18T02:20:42.975Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:47:26.652Z"
+      "last_updated": "2026-12-18T02:20:42.975Z"
     },
     "atuinsh/atuin": {
       "repository": "atuinsh/atuin",
@@ -21261,14 +21261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-datalevin-datalevin",
-      "content_hash": "ec961fe3f469790b4c4da0e31337a9f5e56dc1e309840c79a352e8340ddc3eb5",
-      "verified_at": "2026-12-16T20:48:46.185Z",
+      "content_hash": "79b85d0e793c4ebab144793dbcd82f858deafe516aa0e8eba2b47fc1e2552bd6",
+      "verified_at": "2026-12-18T02:20:57.798Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T20:48:46.185Z"
+      "last_updated": "2026-12-18T02:20:57.798Z"
     },
     "google/medgemma-2-26B-A4B-it": {
       "repository": "google/medgemma-2-26B-A4B-it",

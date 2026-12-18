@@ -19941,3 +19941,5 @@ Every entry in this ledger must capture:
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `213de5f5` | Multi-dimensional audit evidence | 2026-12-18T01:50:29.108Z |
 | `learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-18T02:06:09.727Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `d7f2a405` | Multi-dimensional audit evidence | 2026-12-18T02:06:22.254Z |
+| `learn-huggingface-ai-sage-gigaam-v4` | `https://huggingface.co/ai-sage/GigaAM-v4` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-18T02:20:42.958Z |
+| `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `6d0b822b` | Multi-dimensional audit evidence | 2026-12-18T02:20:57.788Z |

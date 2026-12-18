@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T02:06:31.200Z",
+  "last_updated": "2026-12-18T02:21:04.906Z",
   "directives": [
     {
       "id": "CD-001",
@@ -159825,14 +159825,14 @@
       "staged_date": "2026-12-17"
     },
     {
-      "id": "CD-HVVU",
+      "id": "CD-373R",
       "directive_title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HVVU-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-373R-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-17",
+      "date_staged": "2026-12-18",
       "domain_letter": "K"
     },
     {
@@ -159869,14 +159869,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-DY7G",
+      "id": "CD-373R",
       "directive_title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DY7G-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-373R-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-17",
+      "date_staged": "2026-12-18",
       "domain_letter": "G"
     },
     {
@@ -160735,14 +160735,14 @@
       "staged_date": "2026-12-17"
     },
     {
-      "id": "CD-HVVT",
+      "id": "CD-373Q",
       "directive_title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HVVT-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-373Q-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-17",
+      "date_staged": "2026-12-18",
       "domain_letter": "G"
     },
     {
@@ -162535,6 +162535,26 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E14EB7-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-366D",
+      "directive_title": "#398 and update docs",
+      "source_repo": "datalevin-datalevin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-366D-398-and-update-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-506E60",
+      "directive_title": "#398 and update docs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "datalevin-datalevin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-506E60--398-and-update-docs.md",
       "staged_date": "2026-12-18"
     }
   ]

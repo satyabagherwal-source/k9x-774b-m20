@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T02:06:22.262Z",
-  "total_cycles_completed": 18726,
-  "total_learnings_persisted": 18726,
-  "total_rules_promoted": 15917,
+  "last_updated": "2026-12-18T02:20:57.795Z",
+  "total_cycles_completed": 18728,
+  "total_learnings_persisted": 18728,
+  "total_rules_promoted": 15918,
   "history": [
-    {
-      "timestamp": "2026-12-17T10:07:21.972Z",
-      "repository": "zvec-ai/zvec-grep",
-      "learningId": "learn-github-zvec-ai-zvec-grep",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T10:09:34.019Z",
-      "repository": "amir1376/ab-download-manager",
-      "learningId": "learn-github-amir1376-ab-download-manager",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T10:27:49.749Z",
       "repository": "ouch-org/ouch",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T02:06:22.262Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:20:42.965Z",
+      "repository": "ai-sage/GigaAM-v4",
+      "learningId": "learn-huggingface-ai-sage-gigaam-v4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:20:57.795Z",
+      "repository": "datalevin/datalevin",
+      "learningId": "learn-github-datalevin-datalevin",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T02:06:26.560Z",
-    "lastVerified": "2026-12-18T02:06:26.560Z",
+    "lastChecked": "2026-12-18T02:21:01.582Z",
+    "lastVerified": "2026-12-18T02:21:01.582Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,12 +319,12 @@
     "lastVerified": "2026-12-16T22:03:44.727Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T01:20:08.163Z",
-    "lastVerified": "2026-12-18T01:20:08.163Z",
+    "lastChecked": "2026-12-18T02:20:53.942Z",
+    "lastVerified": "2026-12-18T02:20:53.942Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -333,7 +333,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6c4d0280"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1340,9 +1341,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-17T19:30:06.689Z",
+    "lastChecked": "2026-12-18T02:20:48.982Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-17T19:30:06.689Z"
+    "lastVerified": "2026-12-18T02:20:48.982Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1519,12 +1520,12 @@
     "lastVerified": "2026-12-17T01:22:23.975Z"
   },
   "watchexec-watchexec": {
-    "name": "watchexec/watchexec",
+    "name": "watchexec",
     "officialUrl": "https://github.com/watchexec/watchexec",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T10:43:16.154Z",
-    "lastVerified": "2026-12-16T10:43:16.154Z",
+    "lastChecked": "2026-12-18T02:20:39.054Z",
+    "lastVerified": "2026-12-18T02:20:39.054Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-watchexec-watchexec",
@@ -1533,7 +1534,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "779c9f69"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
     "name": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -3170,9 +3172,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-16T23:06:29.022Z",
+    "lastChecked": "2026-12-18T02:20:46.443Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-16T23:06:29.022Z"
+    "lastVerified": "2026-12-18T02:20:46.443Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -7753,14 +7755,14 @@
     "officialUrl": "https://github.com/datalevin/datalevin",
     "sourceType": "github",
     "technology": "Clojure",
-    "lastChecked": "2026-12-16T20:48:44.059Z",
-    "lastVerified": "2026-12-16T20:48:44.059Z",
+    "lastChecked": "2026-12-18T02:20:56.015Z",
+    "lastVerified": "2026-12-18T02:20:56.015Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-datalevin-datalevin",
-    "contentHash": "ec961fe3f469790b4c4da0e31337a9f5e56dc1e309840c79a352e8340ddc3eb5",
+    "contentHash": "79b85d0e793c4ebab144793dbcd82f858deafe516aa0e8eba2b47fc1e2552bd6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9318,9 +9320,9 @@
   "apppear-chartview": {
     "name": "ChartView",
     "officialUrl": "https://github.com/AppPear/ChartView",
-    "lastChecked": "2026-12-14T19:14:57.985Z",
+    "lastChecked": "2026-12-18T02:20:44.289Z",
     "revisionIdentifier": "df0b2641",
-    "lastVerified": "2026-12-14T19:14:57.985Z"
+    "lastVerified": "2026-12-18T02:20:44.289Z"
   },
   "serpapi-google-search-results-python": {
     "name": "google-search-results-python",
@@ -15592,6 +15594,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
     "contentHash": "7bd2812f4190fb69fa9d3085b5ef0b08965bd6aaae9cbf8bd5c1b5641bd7e715",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ai-sage-gigaam-v4": {
+    "name": "ai-sage/GigaAM-v4",
+    "officialUrl": "https://huggingface.co/ai-sage/GigaAM-v4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T02:20:41.992Z",
+    "lastVerified": "2026-12-18T02:20:41.992Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ai-sage-gigaam-v4",
+    "contentHash": "eaa5039b3b386ce1fde31412526f0b1141f4111305eec2f92845a40d956ef1cc",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

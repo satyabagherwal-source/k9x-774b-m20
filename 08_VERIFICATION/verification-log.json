@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-JEKA",
-    "timestamp": "2026-12-16T08:34:15.034Z",
-    "repository": "anymorph-ai/morph-code",
-    "learningId": "learn-github-anymorph-ai-morph-code",
-    "contentHash": "4f1eca4ad1bff1ff33010c659accfaf84bb95d6160a34a8b9a95858f9a0efa3c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-JGE6",
-    "timestamp": "2026-12-16T08:34:17.406Z",
-    "repository": "sfu-db/connector-x",
-    "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "f076660079ba5d9265243b96ca9bbf287390a386eed087112655158f102eb720",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-KI1C",
     "timestamp": "2026-12-16T08:35:06.192Z",
     "repository": "Qwen/Qwen3-14B",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "83bd8b760b9bd40fc65b4c7e7dbd326c78eba633722bfa041b01404464c06266",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-2QMF",
+    "timestamp": "2026-12-18T02:20:42.951Z",
+    "repository": "ai-sage/GigaAM-v4",
+    "learningId": "learn-huggingface-ai-sage-gigaam-v4",
+    "contentHash": "eaa5039b3b386ce1fde31412526f0b1141f4111305eec2f92845a40d956ef1cc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-322E",
+    "timestamp": "2026-12-18T02:20:57.782Z",
+    "repository": "datalevin/datalevin",
+    "learningId": "learn-github-datalevin-datalevin",
+    "contentHash": "79b85d0e793c4ebab144793dbcd82f858deafe516aa0e8eba2b47fc1e2552bd6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T02:06:31.604Z",
+  "last_updated": "2026-12-18T02:21:05.180Z",
   "total_records": 4341,
   "domains": {
     "A": {
@@ -35471,8 +35471,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c6102ea381c24a7d6f7340108dc3d5c449b54a021ea5d18dae7c2ee99c0f4663",
-      "created_at": "2026-12-17T16:16:39.303Z"
+      "content_hash": "0e21ea2fe2f78774e7b0d622e01a001554bbb2ac0517976328a46e10c08230cd",
+      "created_at": "2026-12-18T02:21:05.180Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -52331,8 +52331,8 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaAM-v4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigaam-v4-research-knowledge-intelligence-ai-sage-gigaam-v4-core-inva.md",
       "repository": "ai-sage/GigaAM-v4",
-      "content_hash": "bd7df0ce59e7438a2c7ecc49f1728833219964c2b9c91043dfc5d2ebd1e34a1b",
-      "created_at": "2026-12-09T19:47:27.000Z"
+      "content_hash": "66cc512707a269e0ec8b7db68c4cba75e0cbd4eca1133d809512cd6ad50cf87a",
+      "created_at": "2026-12-18T02:20:43.323Z"
     },
     "DOM-D-CE27DBB4": {
       "record_id": "DOM-D-CE27DBB4",
@@ -52382,8 +52382,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigaam-v4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigaam-v4-learnings-research-knowledge-intelligence-hf-ai-sage-gigaam.md",
       "repository": "hf-ai-sage-gigaam-v4-learnings",
-      "content_hash": "f24c1e0cb0d576d8f8f0ead4a63fb6fd4d63c273591f68a3a166ad04f2c1ae08",
-      "created_at": "2026-12-09T19:47:43.935Z"
+      "content_hash": "29cc16748d22b45914a6d9d347ce10287805370b87b456040bbedce67961a50e",
+      "created_at": "2026-12-18T02:21:02.205Z"
     },
     "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva": {
       "record_id": "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva",
@@ -57355,8 +57355,8 @@
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "repository": "datalevin/datalevin",
-      "content_hash": "3fb6c8e4ba29a3bebf2f591be379ae2f03ef18cf20a279113a80290e0d5762af",
-      "created_at": "2026-12-16T20:48:47.074Z"
+      "content_hash": "c1fadf3ad347c6954fd0ad05c1a8febda3ae88cf9bce596da510931a5bc46ae2",
+      "created_at": "2026-12-18T02:20:58.452Z"
     },
     "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",
@@ -57364,8 +57364,8 @@
       "title": "Technical Construction Intelligence: datalevin-datalevin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-learnings-technical-construction-intelligence-datalevin-data.md",
       "repository": "datalevin-datalevin-learnings",
-      "content_hash": "76accf1cbbd7025478ae792b24521febe67d63db6885cdb75f6e5cd2c71134f7",
-      "created_at": "2026-12-12T12:36:23.659Z"
+      "content_hash": "37b2dcac8023b43ff251f5339d2452d207c3270c05854fc08ff5b8d9f109f0ac",
+      "created_at": "2026-12-18T02:21:03.396Z"
     },
     "DOM-I-E2E7E848": {
       "record_id": "DOM-I-E2E7E848",

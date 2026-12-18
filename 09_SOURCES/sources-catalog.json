@@ -13685,8 +13685,8 @@
     "sourceUrl": "https://huggingface.co/ai-sage/GigaAM-v4",
     "sourceVersion": "hf-ai-sage-gigaam-v4",
     "license": "Open-Source",
-    "contentHash": "bf6e34c30608dcc487566897823c0664245632b7c13f2ca540cd64484532feac",
-    "lastHarvestedAt": "2026-12-09T19:47:26.642Z",
+    "contentHash": "eaa5039b3b386ce1fde31412526f0b1141f4111305eec2f92845a40d956ef1cc",
+    "lastHarvestedAt": "2026-12-18T02:20:42.958Z",
     "learningId": "learn-huggingface-ai-sage-gigaam-v4"
   },
   "atuinsh-atuin": {
@@ -14063,10 +14063,10 @@
     "repository": "datalevin/datalevin",
     "platform": "github",
     "sourceUrl": "https://github.com/datalevin/datalevin",
-    "sourceVersion": "bab63d28",
+    "sourceVersion": "6d0b822b",
     "license": "EPL-2.0",
-    "contentHash": "ec961fe3f469790b4c4da0e31337a9f5e56dc1e309840c79a352e8340ddc3eb5",
-    "lastHarvestedAt": "2026-12-16T20:48:46.172Z",
+    "contentHash": "79b85d0e793c4ebab144793dbcd82f858deafe516aa0e8eba2b47fc1e2552bd6",
+    "lastHarvestedAt": "2026-12-18T02:20:57.788Z",
     "learningId": "learn-github-datalevin-datalevin"
   },
   "hf-google-medgemma-2-26b-a4b-it": {
