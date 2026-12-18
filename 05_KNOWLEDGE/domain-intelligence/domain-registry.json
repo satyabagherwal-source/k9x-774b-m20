@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T21:05:31.101Z",
-  "total_records": 4403,
+  "last_updated": "2026-12-18T21:20:43.617Z",
+  "total_records": 4405,
   "domains": {
     "A": {
       "total": 49,
@@ -3654,7 +3654,7 @@
       ]
     },
     "I": {
-      "total": 257,
+      "total": 259,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3912,7 +3912,9 @@
         "domain_intelligence-content-information-intelligence-mrkai77-loop-core-invariants",
         "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-indexable-inc-blaze-core-invariants",
-        "domain_intelligence-content-information-intelligence-indexable-inc-blaze-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-indexable-inc-blaze-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-microsoft-security-101-core-invariants",
+        "domain_intelligence-content-information-intelligence-microsoft-security-101-learnings-core-invariant"
       ]
     },
     "J": {
@@ -26652,8 +26654,8 @@
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "6ab5dbbad0625e16c06fb1569ed60db0ffba5786fca445faf158c43803dbb13b",
-      "created_at": "2026-12-17T17:24:30.556Z"
+      "content_hash": "c187a30419e899baf9d1e714614bd30a7a9b26d1bb2a1110b83f3242217f21fd",
+      "created_at": "2026-12-18T21:20:33.039Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants",
@@ -26670,8 +26672,8 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-learnings-architecture-intelligence-nginx-kubernetes-in.md",
       "repository": "nginx-kubernetes-ingress-learnings",
-      "content_hash": "49db53585ea5790bf5c04316a21bc285cddb295b42bcad68552263c410f85186",
-      "created_at": "2026-12-16T14:07:25.161Z"
+      "content_hash": "71e382d1a3bd8bcc4848bcce78a215d1a3d7ff47ef2431e2f26a694c981d9fe0",
+      "created_at": "2026-12-18T21:20:41.461Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -31443,8 +31445,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-research-knowledge-intelligence-moonshotai-kimi-k3-core-in.md",
       "repository": "moonshotai/Kimi-K3",
-      "content_hash": "4ec5d30ca9f6510c5f08fd39f55f37d9007650c80daf6070c1947bb98e7e8410",
-      "created_at": "2026-12-11T14:37:15.312Z"
+      "content_hash": "4222465d31992a4199725c9425af2011b92f3855e7e4fb1d48b89a700929d879",
+      "created_at": "2026-12-18T21:20:23.672Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
@@ -31452,8 +31454,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-learnings-research-knowledge-intelligence-hf-moonshotai-ki.md",
       "repository": "hf-moonshotai-kimi-k3-learnings",
-      "content_hash": "23496b9f0ca204351e09ee1e99ec4d4cf34eaa2d618376f60ec4c7acfc3983ae",
-      "created_at": "2026-12-11T14:37:34.038Z"
+      "content_hash": "499da3d97cc3d5748c837bc9bf29ff4ae36fe2519f859702eefa41249237e832",
+      "created_at": "2026-12-18T21:20:39.938Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria",
@@ -78835,6 +78837,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-18T21:05:28.532Z"
+    },
+    "domain_intelligence-content-information-intelligence-microsoft-security-101-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-microsoft-security-101-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: microsoft/Security-101 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-microsoft-security-101-content-information-intelligence-microsoft-security-101-c.md",
+      "repository": "microsoft/Security-101",
+      "content_hash": "91bfb633cb48f3dab633320da25f940025aceb3ab4831c5c6e185aed99ae75ed",
+      "created_at": "2026-12-18T21:20:36.250Z"
+    },
+    "domain_intelligence-content-information-intelligence-microsoft-security-101-learnings-core-invariant": {
+      "record_id": "domain_intelligence-content-information-intelligence-microsoft-security-101-learnings-core-invariant",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: microsoft-security-101-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-microsoft-security-101-learnings-content-information-intelligence-microsoft-secu.md",
+      "repository": "microsoft-security-101-learnings",
+      "content_hash": "4a3c1c49e10534739193eabacfbade275368b1236f6bf6c9afa9170f60e060d6",
+      "created_at": "2026-12-18T21:20:43.617Z"
     }
   }
 }

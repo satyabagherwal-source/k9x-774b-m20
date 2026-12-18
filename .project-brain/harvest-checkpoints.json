@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T21:04:38.447Z",
+  "last_updated": "2026-12-18T21:20:35.615Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -305,14 +305,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-moonshotai-kimi-k3",
-      "content_hash": "9f9ad8bb08ec621542c2c1291c711c38848560e77cc9b365205e6aa3620393d8",
-      "verified_at": "2026-12-13T08:42:36.631Z",
+      "content_hash": "7882c3dc9a60e6ada527a36e1bce34de108fd5e42a023be02461babdc045a412",
+      "verified_at": "2026-12-18T21:20:23.340Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T08:42:36.631Z"
+      "last_updated": "2026-12-18T21:20:23.340Z"
     },
     "stabilityai/stable-diffusion-xl-base-1.0": {
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -5766,14 +5766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-security-101",
-      "content_hash": "08fc1c2d8cdf0af6fc2dbe2ebf863b2c99dd48b81aa97805288eb7fe225ba29d",
-      "verified_at": "2026-10-18T23:51:49.703Z",
+      "content_hash": "8dba188f22e55b8ff9748937781f93a6145654d2cfc4a76c11e5c3cca58b92d0",
+      "verified_at": "2026-12-18T21:20:35.615Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-18T23:51:49.703Z"
+      "last_updated": "2026-12-18T21:20:35.615Z"
     },
     "risingwavelabs/risingwave": {
       "repository": "risingwavelabs/risingwave",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "74e2cee170f6d7f1eb187532d3d35aba35145757e9ef245cdcc5e10fe451e7ac",
-      "verified_at": "2026-12-17T17:24:29.599Z",
+      "content_hash": "2772a33c3a63c580f6bab36b433d574f79b0cceee66f312390363455d180541f",
+      "verified_at": "2026-12-18T21:20:32.409Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:24:29.599Z"
+      "last_updated": "2026-12-18T21:20:32.409Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",

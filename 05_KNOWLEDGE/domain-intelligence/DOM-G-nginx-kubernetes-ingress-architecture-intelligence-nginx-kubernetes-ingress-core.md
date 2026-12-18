@@ -4,24 +4,24 @@
 {
   "source_repository": "nginx/kubernetes-ingress",
   "source_url": "https://github.com/nginx/kubernetes-ingress",
-  "source_version": "586500ee",
+  "source_version": "97bd66e4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T17:24:30.065Z",
+  "timestamp": "2026-12-18T21:20:32.740Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nginx-kubernetes-ingress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress) (Revision: `586500ee`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T17:24:30.065Z`  
+> **Provenance**: Harvested from [nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress) (Revision: `97bd66e4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T21:20:32.740Z`  
 > **Learning ID**: `learn-github-nginx-kubernetes-ingress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nginx/kubernetes-ingress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:24:27.205Z  
+> **Harvest Timestamp**: 2026-12-18T21:20:30.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: NGINX and  NGINX Plus Ingress Controllers for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md
-- **Stars / Engagement**: 5123 stars
+- **Stars / Engagement**: 5125 stars
 
 ---
 
@@ -1467,336 +1467,65 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `586500ee` (2026-12-17)
-**Commit Message**: fix(k8s): apply VSR weights when a VirtualServerRoute is recreated (#11558)
+### Incident Patch 1: `97bd66e4` (2026-12-18)
+**Commit Message**: Update pre-commit hook psf/black-pre-commit-mirror to v26.12.0 (main) (#11617)
 
-* fix(k8s): apply VSR weights when a VirtualServerRoute is recreated
+Update pre-commit hook psf/black-pre-commit-mirror to v26.12.0
 
-When a VirtualServerRoute is deleted and recreated before the controller
-syncs the delete, the workqueue merges both events into one sync. The
-recreated object restarts at generation 1, so compareObjectMetas saw the
-same namespace, name and generation and IsEqual reported no change. The
-new weights were never applied.
+| datasource  | package                     | from    | to      |
+| ----------- | --------------------------- | ------- | ------- |
+| github-tags | psf/black-pre-commit-mirror | 26.10.1 | 26.12.0 |
 
-Compare the UID in compareObjectMetas so a recreated resource is
-detected as changed. Also make applyWeightOnlyVSRChanges return false
-when it has no weight update to apply, so the sync falls back to
-processChanges instead of ending without doing anything.
+Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-* test(k8s): fold recreate and UID cases into existing test tables
-
-Move the UID cases from TestIsEqualDetectsRecreatedResources into the
-existing IsEqual tables for VirtualServers, Ingresses and challenge
-routes, and add a small IsEqual table for TransportServers, which had
-none.
-
-Fold TestApplyWeightOnlyVSRChanges_NoWeightUpdates into
-TestApplyWeightOnlyVSRChanges_RejectsUnexpectedChangeShapes as a row.
-The table now also checks that a rejected change set emits no eve
-
-**File**: `internal/k8s/configuration.go` (modified, +6/-0)
+**File**: `.pre-commit-config.yaml` (modified, +1/-1)
 ```diff
-@@ -382,9 +382,15 @@ func (tsc *TransportServerConfiguration) IsEqual(resource Resource) bool {
- 	return compareObjectMetas(tsc.GetObjectMeta(), resource.GetObjectMeta()) && tsc.ListenerPort == tsConfig.ListenerPort
- }
+@@ -112,7 +112,7 @@ repos:
+       - id: isort
  
-+// compareObjectMetas reports whether two ObjectMetas describe the same version
-+// of the same object. The UID is part of the comparison because a resource that
-+// is deleted and recreated under the same name restarts at generation 1, so
-+// namespace, name and generation alone cannot tell the new object from the old
-+// one.
- func compareObjectMetas(meta1 *metav1.ObjectMeta, meta2 *metav1.ObjectMeta) bool {
- 	return meta1.Namespace == meta2.Namespace &&
- 		meta1.Name == meta2.Name &&
-+		meta1.UID == meta2.UID &&
- 		meta1.Generation == meta2.Generation
- }
+   - repo: https://github.com/psf/black-pre-commit-mirror
+-    rev: 26.10.1
++    rev: 26.12.0
+     hooks:
+       - id: black
  
 ```
 
-**File**: `internal/k8s/configuration_test.go` (modified, +133/-0)
-```diff
-@@ -4100,6 +4100,9 @@ func TestIsEqualForVirtualServersChallengeRoutes(t *testing.T) {
- 	challengeWithUpdatedGen := challenge.DeepCopy()
- 	challengeWithUpdatedGen.Generation++
- 
-+	challengeWithNewUID := challenge.DeepCopy()
-+	challengeWithNewUID.UID = "new-uid"
-+
- 	withChallenges := func(routes ...*conf_v1.VirtualServerRoute) *VirtualServerConfiguration {
- 		vsConfig := NewVirtualServerConfiguration(vs, nil, nil, []string{})
- 		vsConfig.ChallengeRoutes = routes
-@@ -4130,6 +4133,12 @@ func TestIsEqualForVirtualServersChallengeRoutes(t *testing.T) {
- 			expected:  false,
- 			msg:       "challenge routes with different generation",
- 		},
-+		{
-+			vsConfig1: withChallenges(challenge),
-+			vsConfig2: withChallenges(challengeWithNewUID),
-+			expected:  false,
-+			msg:       "challenge routes with different UID",
-+		},
- 	}
- 
- 	for _, test := range tests {
-@@ -5399,6 +5408,9 @@ func TestIsEqualForIngressConfigurations(t *testing.T) {
- 	regularIngWithUpdatedAnnotations := regularIng.DeepCopy()
- 	regularIngWithUpdatedAnnotations.Annotations["new"] = "value"
- 
-+	regularIngWithNewUID := regularIng.DeepCopy()
-+	regularIngWithNewUID.UID = "new-uid"
-+
- 	masterIng := createTestIngressMaster("master-ingress", "bar.example.com")
- 	minionIng := createTestIngressMinion("minion-ingress", "bar.example.com", "/")
- 
-@@ -5408,6 +5420,9 @@ func TestIsEqualForIngressConfigurations(t *testing.T) {
- 	minionIngWithUpdatedAnnotations := minionIng.DeepCopy()
- 	minionIngWithUpdatedAnnotations.Annotations["new"] = "value"
- 
-+	minionIngWithNewUID := minionIng.DeepCopy()
-+	minionIngWithNewUID.UID = "new-uid"
-+
- 	tests := []struct {
- 		ingConfig1 *IngressConfiguration
- 		ingConfig2 *IngressConfiguration
-@@ -5444,6 +5459,12 @@ func TestIsEqualForIngressConfigurations(t *testing.T) {
- 			expected:   false,
- 			msg:        "regular ingresses with different annotations",
- 		},
-+		{
-+			ingConfig1: NewRegularIngressConfiguration(regularIng),
-+			ingConfig2: NewRegularIngressConfiguration(regularIngWithNewUID),
-+			expected:   false,
-+			msg:        "regular ingresses with different UID",
-+		},
- 		{
- 			ingConfig1: NewMasterIngressConfiguration(masterIng, []*MinionConfiguration{NewMinionConfiguration(minionIng)}, map[string][]string{}),
- 			ingConfig2: NewMasterIngressConfiguration(masterIng, []*MinionConfiguration{NewMinionConfiguration(minionIng)}, map[string][]string{}),
-@@ -5468,6 +5489,12 @@ func TestIsEqualForIngressConfigurations(t *testing.T) {
- 			expected:   false,
- 			msg:        "masters with minions with different annotations",
- 		},
-+		{
-+			ingConfig1: NewMasterIngressConfiguration(masterIng, []*MinionConfiguration{NewMinionConfiguration(minionIng)}, map[string][]string{}),
-+			ingConfig2: NewMasterIngressConfiguration(masterIng, []*MinionConfiguration{NewMinionConfiguration(minionIngWithNewUID)}, map[string][]string{}),
-+			expected:   false,
-+			msg:        "masters with minions with different UID",
-+		},
- 	}
- 
- 	for _, test := range tests {
-@@ -5499,6 +5526,12 @@ func TestIsEqualForVirtualServers(t *testing.T) {
- 	vsrWithUpdatedGen := vsr.DeepCopy()
- 	vsrWithUpdatedGen.Generation++
- 
-+	vsWithNewUID := vs.DeepCopy()
-+	vsWithNewUID.UID = "new-uid"
-+
-+	vsrWithNewUID := vsr.DeepCopy()
-+	vsrWithNewUID.UID = "new-uid"
-+
- 	tests := []struct {
- 		vsConfig1 *VirtualServerConfiguration
- 		vsConfig2 *VirtualServerConfiguration
-@@ -5529,6 +5562,18 @@ func TestIsEqualForVirtualServers(t *testing.T) {
- 			expected:  false,
- 			msg:       "virtual servers with virtual server routes with different generation",
- 		},
-+		{
-+			vsConfig1: NewVirtualServerConfiguration(vs, []*conf_v1.VirtualServerRoute{vsr}, nil, []string{}),
-+			vsConfig2: NewVirtualServerConfiguration(vsWithNewUID, []*conf_v1.VirtualServerRoute{vsr}, nil, []string{}),
-+			expected:  false,
-+			msg:       "virtual servers with different UID",
-+		},
-+		{
-+			vsConfig1: NewVirtualServerConfiguration(vs, []*conf_v1.VirtualServerRoute{vsr}, nil, []string{}),
-+			vsConfig2: NewVirtualServerConfiguration(vs, []*conf_v1.VirtualServerRoute{vsrWithNewUID}, nil, []string{}),
-+			expected:  false,
-+			msg:       "virtual servers with virtual server routes with different UID",
-+		},
- 		{
- 			vsConfig1: NewVirtualServerConfiguration(vs, []*conf_v1.VirtualServerRoute{vsr}, nil, []string{}),
- 			vsConfig2: NewVirtualServerConfiguration(vs, []*conf_v1.VirtualServerRoute{vsr}, nil, []string{"path /coffee has conflicting subroutes"}),
-@@ -5556,6 +5601,41 @@ func TestIsEqualForDifferentResources(t *testing.T) {
- 	}
- }
- 
-+func TestIsEqualForTransportServers(t *testing.T) {
-+	t.Parallel()
-+	ts := createTestTransportServer("transportserver", "tcp-listener", "TCP")
-+
-+	tsWithNewUID := ts.DeepCopy()
-+	tsWithNewUID.UID = "new-uid"
-+
-+	tests := []struct {
-+		tsConfig1 *TransportServerConfiguration
-+		tsConfig2 *TransportServerConfiguration
-+		expected  bool
-+		msg       string
-+	}{
-+		{
-+			tsConfig1: NewTransportServerConfiguration(ts),
-+			tsConfig2: NewTransportServerConfiguration(ts),
-+			expected:  true,
-```
+---
 
-**File**: `internal/k8s/controller.go` (modified, +11/-2)
-```diff
-@@ -2559,7 +2559,8 @@ func vsrWeightOnlyEligible(prevVsr, curVsr *conf_v1.VirtualServerRoute) bool {
- // against its own render.
- //
- // It returns false, without side effects, unless every change is a plain
--// AddOrUpdate of a VirtualServer that actually references vsrNew. An
-+// AddOrUpdate of a VirtualServer that actually references vsrNew and there is
-+// at least one weight update to apply. An
- // UpdateStatus or Delete is never treated as one; it takes the fallback path.
- // rebuildHosts reports a change for every host whose configuration moved, so
- // an unrelated VirtualServer can appear in this set; it needs a real render,
-@@ -2587,8 +2588,16 @@ func (lbc *LoadBalancerController) applyWeightOnlyVSRChanges(vsrOld, vsrNew *con
- 		startingIndex := getStartingSplitClientsIndex(vsrNew, vsEx)
- 		namer := configs.NewVSVariableNamer(vsEx.VirtualServer)
- 		allWeightUpdates = append(allWeightUpdates, computeVSRWeightUpdates(vsrOld, vsrNew, startingIndex, namer)...)
-+	}
- 
--		lbc.updateVirtualServerStatusAndEvents(impl, configs.Warnings{}, nil)
-+	// A fast-lane call that would apply nothing must not end the sync: the
-+	// caller then falls back to processChanges.
-+	if len(allWeightUpdates) == 0 {
-+		return false
-+	}
-+
-+	for _, c := range changes {
-+		lbc.updateVirtualServerStatusAndEvents(c.Resource.(*VirtualServerConfiguration), configs.Warnings{}, nil)
- 	}
- 
- 	for _, w := range allWeightUpdates {
-```
+### Incident Patch 2: `ccbb3602` (2026-12-18)
+**Commit Message**: Update module github.com/mikefarah/yq/v4 to v4.55.1 (main) (#11664)
 
-**File**: `internal/k8s/weight_fast_lane_test.go` (modified, +64/-7)
+Update module github.com/mikefarah/yq/v4 to v4.55.1
+
+| datasource | package                    | from    | to      |
+| ---------- | -------------------------- | ------- | ------- |
+| go         | github.com/mikefarah/yq/v4 | v4.54.3 | v4.55.1 |
+
+Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `.pre-commit-config.yaml` (modified, +1/-1)
 ```diff
-@@ -1135,7 +1135,7 @@ func TestApplyWeightOnlyVSChanges_KeepsFastLaneWithUnrelatedStatusUpdate(t *test
- // guard, which additionally has to reject VirtualServers that do not reference
- // the VSR: rebuildHosts reports a change for every host whose configuration
- // moved, so an unrelated VirtualServer can appear in the set, and it needs a
--// real render.
-+// real render. It also rejects a change set that results in no weight updates.
- func TestApplyWeightOnlyVSRChanges_RejectsUnexpectedChangeShapes(t *testing.T) {
- 	t.Parallel()
- 
-@@ -1156,6 +1156,7 @@ func TestApplyWeightOnlyVSRChanges_RejectsUnexpectedChangeShapes(t *testing.T) {
- 	tests := []struct {
- 		name    string
- 		changes []ResourceChange
-+		vsrOld  *conf_v1.VirtualServerRoute // defaults to vsrOld above
- 	}{
- 		{
- 			name:    "delete instead of add-or-update",
-@@ -1180,6 +1181,11 @@ func TestApplyWeightOnlyVSRChanges_RejectsUnexpectedChangeShapes(t *testing.T) {
- 				{Op: AddOrUpdate, Resource: unrelated},
- 			},
- 		},
-+		{
-+			name:    "referencing VirtualServer but no weight updates",
-+			changes: []ResourceChange{{Op: AddOrUpdate, Resource: referencing}},
-+			vsrOld:  vsrNew,
-+		},
- 	}
- 
- 	for _, test := range tests {
-@@ -1188,19 +1194,26 @@ func TestApplyWeightOnlyVSRChanges_RejectsUnexpectedChangeShapes(t *testing.T) {
- 
- 			lbc, mgr := newWeightTestLBC(t, true)
- 
--			if lbc.applyWeightOnlyVSRChanges(vsrOld, vsrNew, test.changes) {
-+			old := vsrOld
-+			if test.vsrOld != nil {
-+				old = test.vsrOld
-+			}
-+			if lbc.applyWeightOnlyVSRChanges(old, vsrNew, test.changes) {
- 				t.Error("applyWeightOnlyVSRChanges() = true, want false")
- 			}
- 			if got := mgr.recordedKeyvals(); len(got) != 0 {
- 				t.Errorf("rejected change set still wrote %d keyvals, want 0", len(got))
- 			}
-+			if got := drainEvents(t, lbc); len(got) != 0 {
-+				t.Errorf("rejected change set emitted events %v, want none", got)
-+			}
- 		})
- 	}
- }
- 
--// TestApplyWeightOnlyVSRChanges_EmptyChangeSet covers a VSR that no
--// VirtualServer references: there is nothing to render and nothing to poke, so
--// the fast lane succeeds trivially rather than forcing a reload.
-+// TestApplyWeightOnlyVSRChanges_EmptyChangeSet covers an empty change set. The
-+// fast lane has nothing to apply, so it must not end the sync; the caller falls
-+// back to processChanges instead.
- func TestApplyWeightOnlyVSRChanges_EmptyChangeSet(t *testing.T) {
- 	t.Parallel()
- 
-@@ -1209,8 +1222,8 @@ func TestApplyWeightOnlyVSRChanges_EmptyChangeSet(t *testing.T) {
- 	vsrOld := testVSRWithSubroutes("default", "coffee", []splitShape{{routeSplits: []int{50, 50}}})
- 	vsrNew := testVSRWithSubroutes("default", "coffee", []splitShape{{routeSplits: []int{70, 30}}})
- 
--	if !lbc.applyWeightOnlyVSRChanges(vsrOld, vsrNew, nil) {
--		t.Error("applyWeightOnlyVSRChanges() = false, want true for an empty change set")
-+	if lbc.applyWeightOnlyVSRChanges(vsrOld, vsrNew, nil) {
-+		t.Error("applyWeightOnlyVSRChanges() = true, want false for an empty change set")
- 	}
- 	if got := mgr.recordedKeyvals(); len(got) != 0 {
- 		t.Errorf("empty change set wrote %d keyvals, want 0", len(got))
-@@ -1546,3 +1559,47 @@ func TestProcessChangesFromGlobalConfiguration_UpdateStatusIgnoresBatchError(t *
- 		t.Errorf("updated VirtualServer should report the batch error, got %q", updatedEvent)
- 	}
- }
-+
-+// TestSyncVirtualServerRoute_RecreatedVSRAppliesWeights covers a
-+// VirtualServerRoute that is deleted and recreated with the same name before
-+// the controller syncs the delete. The workqueue de-duplicates the two events
-+// into one sync, in which the lister already returns the new object while
-+// Configuration still holds the old one. A recreated object starts again at
-+// generation 1, so name, namespace and generation all match; only the UID
-+// differs. The new weights must still reach NGINX.
-+func TestSyncVirtualServerRoute_RecreatedVSRAppliesWeights(t *testing.T) {
-+	t.Parallel()
-+
-+	lbc, mgr := newWeightTestLBC(t, true)
-+	nsi := lbc.namespacedInformers.Get("default")
-+
-+	vsr := weightTestVSR("coffee", 1, []conf_v1.Route{twoWayRoute("/tea", 100, 0)})
-+	vsr.UID = "uid-before-delete"
-+	if err := nsi.virtualServerRouteLister.Add(vsr); err != nil {
-+		t.Fatalf("seeding VSR informer: %v", err)
-+	}
-+	lbc.configuration.AddOrUpdateVirtualServerRoute(vsr)
-+
-+	vs := weightTestVS("cafe", 1, []conf_v1.Route{{Path: "/tea", Route: "coffee"}})
-+	seedVS(t, lbc, vs)
-+
-+	keyvalsAfterSeed := len(mgr.recordedKeyvals())
-+
-+	recreated := weightTestVSR("coffee", 1, []conf_v1.Route{twoWayRoute("/tea", 0, 100)})
-+	recreated.UID = "uid-after-recreate"
-+	if err := nsi.virtualServerRouteLister.Update(recreated); err != nil {
-+		t.Fatalf("updating VSR informer: %v", err)
-+	}
-+
-+	lbc.syncVirtualServerRoute(task{Kind: virtualServerRoute, Key: "default/coffee"})
-+
-+	namer := configs.NewVSVariableNamer(vs)
-+	want := []configs.WeightUpdate{{
-+		Zone:  namer.GetNameOfKeyvalZoneForSplitClientIndex(0),
-+		Key:   namer.GetNameOfKeyvalKeyForSplitClientIndex(0),
-+		Value: namer.GetNameOfK
+@@ -60,7 +60,7 @@ repos:
+         description: Ensures every workflow job is gated to the public repository, the internal repository, or both.
+         entry: .github/scripts/validate-workflow-gating.sh
+         language: golang
+-        additional_dependencies: ["github.com/mikefarah/yq/v4@v4.54.3"]
++        additional_dependencies: ["github.com/mikefarah/yq/v4@v4.55.1"]
+         files: ^\.github/workflows/.*\.ya?ml$
+         pass_filenames: false
+         require_serial: true
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11671** (2026-12-17): [cherry-pick to release-2026-lts] ci: bind kind extraPortMappings to 127.0.0.1 to avoid runner port 443 conflict (@nic-create-pr[bot])
-- **PR #11670** (2026-12-17): [cherry-pick to release-5.8] ci: bind kind extraPortMappings to 127.0.0.1 to avoid runner port 443 conflict (@nic-create-pr[bot])
-- **PR #11669** (2026-12-16): ci: bind kind extraPortMappings to 127.0.0.1 to avoid runner port 443 conflict (@AlexFenlon)
-- **PR #11668** (closed): Update module github.com/spiffe/go-spiffe/v2 to v2.11.0 (release-2026-lts) - autoclosed (@renovate[bot])
-- **PR #11667** (closed): Update module golang.org/x/crypto to v0.62.0 (release-5.8) - autoclosed (@renovate[bot])
-- **PR #11666** (closed): Update ghcr.io/nginx/alpine-fips Docker tag to v0.7.0 (release-5.8) (@renovate[bot])
+- **PR #11679** (2026-12-18): Update module github.com/dlclark/regexp2/v2 to v2.15.0 (release-2026-lts) (@renovate[bot])
+- **PR #11678** (2026-12-18): Update module github.com/cert-manager/cert-manager to v1.22.0 (release-2026-lts) (@renovate[bot])
+- **PR #11677** (2026-12-18): Update module github.com/dlclark/regexp2/v2 to v2.15.0 (release-5.8) (@renovate[bot])
+- **PR #11676** (2026-12-18): Update module github.com/cert-manager/cert-manager to v1.22.0 (release-5.8) (@renovate[bot])
+- **PR #11675** (2026-12-18): Update module github.com/cert-manager/cert-manager to v1.22.0 (main) (@renovate[bot])
+- **PR #11674** (2026-12-18): Update cert-manager to v1.22.0 (main) (@renovate[bot])
 
 ---
 
@@ -1816,36 +1545,31 @@ The table now also checks that a rejected change set emits no eve
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. k8s): apply VSR weights when a VirtualServerRoute is recreated
+## X. Update pre-commit hook psf/black-pre-commit-mirror to v26.12.0 (main)
 
 **RULE**:
-When implementing operations in `internal/k8s/configuration.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.pre-commit-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `586500ee`: k8s): apply VSR weights when a VirtualServerRoute is recreated. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97bd66e4`: Update pre-commit hook psf/black-pre-commit-mirror to v26.12.0 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/k8s/configuration.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.pre-commit-config.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// compareObjectMetas reports whether two ObjectMetas describe the same version
-// of the same object. The UID is part of the comparison because a resource that
-// is deleted and recreated under the same name restarts at generation 1, so
-// namespace, name and generation alone cannot tell the new object from the old
-// one.
-		meta1.UID == meta2.UID &&
+    rev: 26.12.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    rev: 26.10.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `586500ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97bd66e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

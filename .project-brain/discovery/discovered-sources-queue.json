@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T21:05:30.255Z",
+  "updated_at": "2026-12-18T21:20:42.899Z",
   "stats": {
-    "total_discovered": 20149,
-    "approved_pending_harvest": 19169,
+    "total_discovered": 20157,
+    "approved_pending_harvest": 19177,
     "harvested_count": 0,
     "rejected_count": 980,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19136,
+      "COMMUNITY_AND_EXPERT": 19144,
       "OFFICIAL_DOCUMENTATION": 586,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -436448,6 +436448,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
         "fileName": "actions-actions-runner-controller-learnings.md"
+      }
+    },
+    "SRC-C73752DA486A": {
+      "id": "SRC-C73752DA486A",
+      "url": "https://github.com/actions/runner-images/issues/15496",
+      "title": "https://github.com/actions/runner-images/issues/15496",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T21:20:40.508Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-9FE0C76C970E": {
+      "id": "SRC-9FE0C76C970E",
+      "url": "https://github.com/psf/black-pre-commit-mirror",
+      "title": "https://github.com/psf/black-pre-commit-mirror",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T21:20:40.724Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-219E1A57DEFC": {
+      "id": "SRC-219E1A57DEFC",
+      "url": "https://github.com/microsoft/Security-101",
+      "title": "https://github.com/microsoft/Security-101",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T21:20:42.102Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-FFDCF14C7026": {
+      "id": "SRC-FFDCF14C7026",
+      "url": "https://github.com/Azure/co-op-translator",
+      "title": "https://github.com/Azure/co-op-translator",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T21:20:42.256Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-A2417C0D9BC4": {
+      "id": "SRC-A2417C0D9BC4",
+      "url": "https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md",
+      "title": "https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T21:20:42.432Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-9D2AF9F0E9F0": {
+      "id": "SRC-9D2AF9F0E9F0",
+      "url": "https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md",
+      "title": "https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T21:20:42.577Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-376CD2756656": {
+      "id": "SRC-376CD2756656",
+      "url": "https://dcbadge.limes.pink/api/server/nTYy5BXMWG",
+      "title": "https://dcbadge.limes.pink/api/server/nTYy5BXMWG",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T21:20:42.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-2F5BF87AF318": {
+      "id": "SRC-2F5BF87AF318",
+      "url": "https://discord.gg/nTYy5BXMWG",
+      "title": "https://discord.gg/nTYy5BXMWG",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T21:20:42.899Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
+        "fileName": "microsoft-security-101-learnings.md"
       }
     }
   }

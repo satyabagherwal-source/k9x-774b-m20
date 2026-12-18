@@ -20163,3 +20163,6 @@ Every entry in this ledger must capture:
 | `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `98a91128` | Multi-dimensional audit evidence | 2026-12-18T21:04:31.150Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b659e206` | Multi-dimensional audit evidence | 2026-12-18T21:04:38.433Z |
 | `learn-dom-d-e9c0b8fa` | `project://actions-actions-runner-controller` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md` | 2026-12-18T21:05:28.619Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-18T21:20:23.326Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `97bd66e4` | Multi-dimensional audit evidence | 2026-12-18T21:20:32.401Z |
+| `learn-github-microsoft-security-101` | `https://github.com/microsoft/Security-101` | `a197597e` | Multi-dimensional audit evidence | 2026-12-18T21:20:35.606Z |

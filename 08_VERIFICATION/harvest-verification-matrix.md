@@ -20130,3 +20130,6 @@
 | `CYCLE-20261218-7YJR` | `2026-12-18T21:04:31.143Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md` | Yes (`3f121fe6...`) |
 | `CYCLE-20261218-8462` | `2026-12-18T21:04:38.426Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`10cec6a3...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T21:05:28.619Z` | `actions-actions-runner-controller` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E9C0B8FA` [Domain D] | Yes (`2630e8bf...`) |
+| `CYCLE-20261218-SD94` | `2026-12-18T21:20:23.320Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`7882c3dc...`) |
+| `CYCLE-20261218-SK97` | `2026-12-18T21:20:32.395Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14845` | Yes (`2772a33c...`) |
+| `CYCLE-20261218-SMQ8` | `2026-12-18T21:20:35.600Z` | `microsoft/Security-101` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14846` | Yes (`8dba188f...`) |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T21:04:38.442Z",
-  "total_cycles_completed": 18926,
-  "total_learnings_persisted": 18926,
-  "total_rules_promoted": 16064,
+  "last_updated": "2026-12-18T21:20:35.612Z",
+  "total_cycles_completed": 18929,
+  "total_learnings_persisted": 18929,
+  "total_rules_promoted": 16066,
   "history": [
-    {
-      "timestamp": "2026-12-18T02:20:42.965Z",
-      "repository": "ai-sage/GigaAM-v4",
-      "learningId": "learn-huggingface-ai-sage-gigaam-v4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T02:20:57.795Z",
-      "repository": "datalevin/datalevin",
-      "learningId": "learn-github-datalevin-datalevin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T02:39:58.842Z",
-      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
-      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T02:40:01.841Z",
       "repository": "FalkorDB/FalkorDB",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T21:04:38.442Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T21:20:23.337Z",
+      "repository": "moonshotai/Kimi-K3",
+      "learningId": "learn-huggingface-moonshotai-kimi-k3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T21:20:32.407Z",
+      "repository": "nginx/kubernetes-ingress",
+      "learningId": "learn-github-nginx-kubernetes-ingress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T21:20:35.612Z",
+      "repository": "microsoft/Security-101",
+      "learningId": "learn-github-microsoft-security-101",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

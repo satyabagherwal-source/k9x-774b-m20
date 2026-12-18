@@ -275,8 +275,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3",
     "sourceVersion": "hf-moonshotai-kimi-k3",
     "license": "Open-Source",
-    "contentHash": "9f9ad8bb08ec621542c2c1291c711c38848560e77cc9b365205e6aa3620393d8",
-    "lastHarvestedAt": "2026-12-13T08:42:36.623Z",
+    "contentHash": "7882c3dc9a60e6ada527a36e1bce34de108fd5e42a023be02461babdc045a412",
+    "lastHarvestedAt": "2026-12-18T21:20:23.326Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
@@ -3763,10 +3763,10 @@
     "repository": "microsoft/Security-101",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/Security-101",
-    "sourceVersion": "b0a31ff7",
+    "sourceVersion": "a197597e",
     "license": "CC0-1.0",
-    "contentHash": "08fc1c2d8cdf0af6fc2dbe2ebf863b2c99dd48b81aa97805288eb7fe225ba29d",
-    "lastHarvestedAt": "2026-10-18T23:51:49.696Z",
+    "contentHash": "8dba188f22e55b8ff9748937781f93a6145654d2cfc4a76c11e5c3cca58b92d0",
+    "lastHarvestedAt": "2026-12-18T21:20:35.606Z",
     "learningId": "learn-github-microsoft-security-101"
   },
   "risingwavelabs-risingwave": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "586500ee",
+    "sourceVersion": "97bd66e4",
     "license": "Apache-2.0",
-    "contentHash": "74e2cee170f6d7f1eb187532d3d35aba35145757e9ef245cdcc5e10fe451e7ac",
-    "lastHarvestedAt": "2026-12-17T17:24:29.587Z",
+    "contentHash": "2772a33c3a63c580f6bab36b433d574f79b0cceee66f312390363455d180541f",
+    "lastHarvestedAt": "2026-12-18T21:20:32.401Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {
