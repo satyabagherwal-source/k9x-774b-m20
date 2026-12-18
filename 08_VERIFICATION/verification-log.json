@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-2DX8",
-    "timestamp": "2026-12-17T02:04:46.460Z",
-    "repository": "NousResearch/Arete-27B",
-    "learningId": "learn-huggingface-nousresearch-arete-27b",
-    "contentHash": "e882a8500fa39640e7809eae9ab067658032ed758d331aca6bd290bf5c75f9fa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-2LE2",
-    "timestamp": "2026-12-17T02:04:56.138Z",
-    "repository": "argoproj/argo-events",
-    "learningId": "learn-github-argoproj-argo-events",
-    "contentHash": "33dd2aee6914c07f9ccad74900503977c535bdfddef2cc802fe39aa2f2f6cdaa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-2P0B",
     "timestamp": "2026-12-17T02:05:00.827Z",
     "repository": "alibaba/zvec",
@@ -7490,6 +7460,36 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "133ec08b8b5e30251dc106e3a4bbd3a6d9ec9915aa83e649ac55fc0d58eb0664",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TG6N",
+    "timestamp": "2026-12-18T22:17:13.007Z",
+    "repository": "Qwen/Qwen-Image-2.1",
+    "learningId": "learn-huggingface-qwen-qwen-image-2-1",
+    "contentHash": "54c8b854cb0608f6b8b4a350837627759c9e7689a4906a924975b20d58fadf03",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TLQO",
+    "timestamp": "2026-12-18T22:17:20.208Z",
+    "repository": "0xCUB3/wBlock",
+    "learningId": "learn-github-0xcub3-wblock",
+    "contentHash": "761c5d39629e2fe9d7415592f7a00eee51c0136d0ab77480c63ac28bd36ecf9f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

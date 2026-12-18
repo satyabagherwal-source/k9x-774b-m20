@@ -20174,3 +20174,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-18T22:02:49.464Z |
 | `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `e2c5e78d` | Multi-dimensional audit evidence | 2026-12-18T22:02:59.714Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `76b41457` | Multi-dimensional audit evidence | 2026-12-18T22:03:06.126Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-18T22:17:13.012Z |
+| `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `f23c6139` | Multi-dimensional audit evidence | 2026-12-18T22:17:20.213Z |

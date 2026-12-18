@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T22:03:06.140Z",
+  "last_updated": "2026-12-18T22:17:20.225Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -365,14 +365,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1",
-      "content_hash": "0f9d7b742ebba06ceb587c8be7341328c6bcd29d0968436b035e50d8f788e076",
-      "verified_at": "2026-12-13T09:47:18.475Z",
+      "content_hash": "54c8b854cb0608f6b8b4a350837627759c9e7689a4906a924975b20d58fadf03",
+      "verified_at": "2026-12-18T22:17:13.031Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T09:47:18.475Z"
+      "last_updated": "2026-12-18T22:17:13.031Z"
     },
     "Contrastive-LM/CLM-v0.1-8B": {
       "repository": "Contrastive-LM/CLM-v0.1-8B",
@@ -13956,14 +13956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-0xcub3-wblock",
-      "content_hash": "c644fbddd972ae8ee421950d358568745cf851997a73bde50af9136cb76d25a5",
-      "verified_at": "2026-12-15T13:00:12.021Z",
+      "content_hash": "761c5d39629e2fe9d7415592f7a00eee51c0136d0ab77480c63ac28bd36ecf9f",
+      "verified_at": "2026-12-18T22:17:20.224Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T13:00:12.021Z"
+      "last_updated": "2026-12-18T22:17:20.224Z"
     },
     "ArchiveBox/ArchiveBox": {
       "repository": "ArchiveBox/ArchiveBox",

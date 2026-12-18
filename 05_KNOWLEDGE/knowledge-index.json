@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T22:03:19.409Z",
+  "last_updated": "2026-12-18T22:17:33.255Z",
   "total_verified_learnings": 9358,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37971,
+  "total_items": 37974,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f7e2f59e6afdbaa59900f8dc46542e2f8ad5d975191a1ef91446a7382c4dcb6",
+      "content_hash": "886c6e5b0e94e392b014fdad0ca2366b8881ebed350e09ffd7ba67434036f586",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T19:54:47.173Z"
+      "persisted_at": "2026-12-18T22:17:33.255Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -276756,8 +276756,8 @@
       "slug": "0xcub3-wblock",
       "platform": "github",
       "source_url": "https://github.com/0xCUB3/wBlock",
-      "source_version": "fa5c136b",
-      "content_hash": "c644fbddd972ae8ee421950d358568745cf851997a73bde50af9136cb76d25a5",
+      "source_version": "f23c6139",
+      "content_hash": "761c5d39629e2fe9d7415592f7a00eee51c0136d0ab77480c63ac28bd36ecf9f",
       "dossier_path": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "promoted_rules": [
@@ -276805,6 +276805,11 @@
           "number": 14169,
           "title": "roll back partial content-blocking pause outputs on failed resume",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14851,
+          "title": "validate filter-list redirects and absolute Diff-Path URLs against SS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276812,7 +276817,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T13:00:11.650Z",
+      "verified_at": "2026-12-18T22:17:19.756Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276854,10 +276859,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "repository": "0xCUB3/wBlock",
-      "source_version": "fa5c136b",
-      "content_hash": "6c333a6fa0baefe57276d7f8583350699aa4d42ca545105ef6b8fac329f7670c",
+      "source_version": "f23c6139",
+      "content_hash": "78b7f1039ceaca6836264adc5ff65e080987f0093aae7ea12dd0cc0a606e9cc1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T13:00:12.689Z"
+      "persisted_at": "2026-12-18T22:17:21.117Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock",
@@ -276866,10 +276871,10 @@
       "relative_path": "08_VERIFICATION/0xcub3-wblock-verification-protocol-empirical-defect-shield-for-0xcub3-wblock.md",
       "title": "Verification Protocol: Empirical Defect Shield for 0xCUB3/wBlock",
       "repository": "0xCUB3/wBlock",
-      "source_version": "fa5c136b",
-      "content_hash": "cb461e2c090eba4b206cc89227001074cad74a9fcde6333b0d6100c0c9fb6e77",
+      "source_version": "f23c6139",
+      "content_hash": "c506a3eea6ea3bfce1395d0e91c6821286becadf429b99f9a197ffe62fe2c7ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:00:13.092Z"
+      "persisted_at": "2026-12-18T22:17:21.445Z"
     },
     "candidate_directive-update-cilium-runtime-builder": {
       "item_id": "candidate_directive-update-cilium-runtime-builder",
@@ -277096,9 +277101,9 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "4536bcc93828bafd4d3ff97085daa6babbcff565f2078fd37c81ea0f0b6c95f0",
+      "content_hash": "38d8551809b002e3d322867f5e75816f792c44d710051fabb11ef8f35e82246d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T13:00:33.080Z"
+      "persisted_at": "2026-12-18T22:17:30.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings",
@@ -277108,9 +277113,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 0xcub3-wblock-learnings",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad7590f72fb7ab48d11082b441604995ad38058dd438a6778b70b6bd01f045b5",
+      "content_hash": "e4d63c1a6962b1af235464069f67cc75dc24a00f86004d13b2b8c9bf5f883c87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:00:33.349Z"
+      "persisted_at": "2026-12-18T22:17:31.195Z"
     },
     "learn-github-louis-cfm-coucou": {
       "learning_id": "learn-github-louis-cfm-coucou",
@@ -303258,7 +303263,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "0f9d7b742ebba06ceb587c8be7341328c6bcd29d0968436b035e50d8f788e076",
+      "content_hash": "54c8b854cb0608f6b8b4a350837627759c9e7689a4906a924975b20d58fadf03",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "promoted_rules": [
@@ -303298,7 +303303,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T09:47:18.112Z",
+      "verified_at": "2026-12-18T22:17:12.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -310733,9 +310738,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "repository": "Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "9b101ef316ed3124dbde3ce70e97104b0106463831de43e1bc1e31582071ca12",
+      "content_hash": "38a41761473e209a54b3c77d7fb680861de5e645b60bf3c21ffdb55713899b85",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T15:26:50.032Z"
+      "persisted_at": "2026-12-18T22:17:13.459Z"
     },
     "rule-9214": {
       "learning_id": "rule-9214",
@@ -310771,9 +310776,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b3c1eab9f72e8e0cc5384b8c9426a114b4b7ca140117e21d8a96ed1ae95903e",
+      "content_hash": "74647688dec2fe1fdde542306cb3f5bbd74fe1aa0de7ff7dc817475792b0c517",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T15:27:15.068Z"
+      "persisted_at": "2026-12-18T22:17:25.123Z"
     },
     "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message": {
       "item_id": "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message",
@@ -520177,13 +520182,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q9P6-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TVA9-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5ea72d5dbdec01e60eaa43b54bdb38a40bb25c734a0177cb0114e40ed864101",
+      "content_hash": "4627de63d62ff40deb6752d44d5f62de41958b29d5c701d37ea7dfc3094fa753",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T19:54:46.555Z"
+      "persisted_at": "2026-12-18T22:17:32.578Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -520193,9 +520198,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa67f3a164f8fbf4d6c7f429311a095df1ea0ac69743b1a2b4cc520f80804814",
+      "content_hash": "63076365b421f0024a29c1bfa203b98bb52364ffdf99346956d4fca02d1e082d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T19:54:46.876Z"
+      "persisted_at": "2026-12-18T22:17:32.935Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -532621,6 +532626,44 @@
       "content_hash": "8d3e400e0607d7733c55ed5d8284aed88bb52e2f23888564a4282f31565b86b5",
       "domain_letter": "I",
       "persisted_at": "2026-12-18T22:03:14.656Z"
+    },
+    "rule-14851": {
+      "learning_id": "rule-14851",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14851,
+      "title": "validate filter-list redirects and absolute Diff-Path URLs against SS",
+      "source_url": "https://github.com/0xCUB3/wBlock",
+      "source_version": "f23c6139",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T22:17:19.756Z"
+    },
+    "candidate_directive-validate-filter-list-redirects-and-absolute-diff-path-urls-against-ss": {
+      "item_id": "candidate_directive-validate-filter-list-redirects-and-absolute-diff-path-urls-against-ss",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TM30-validate-filter-list-redirects-and-absolute-diff-path-urls-against-ss.md",
+      "title": "validate filter-list redirects and absolute Diff-Path URLs against SS",
+      "repository": "0xCUB3/wBlock",
+      "source_version": "f23c6139",
+      "content_hash": "03e9704cce3238c98f2cca21ca05265b656d14812e9519246ee6f08074ca1856",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T22:17:20.653Z"
+    },
+    "candidate_directive-security-validate-filter-list-redirects-and-absolute-diff-path-urls-against-ss": {
+      "item_id": "candidate_directive-security-validate-filter-list-redirects-and-absolute-diff-path-urls-against-ss",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TTM4-security-validate-filter-list-redirects-and-absolute-diff-path-urls-against-ss.md",
+      "title": "security): validate filter-list redirects and absolute Diff-Path URLs against SS",
+      "repository": "0xcub3-wblock-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75c1841260711ae5944dc66722d9a46db5dee4be78cddd03cfb9ec946ab378d1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T22:17:30.413Z"
     }
   },
   "ai-builder-brain": {

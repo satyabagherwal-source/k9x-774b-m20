@@ -4,24 +4,24 @@
 {
   "source_repository": "0xCUB3/wBlock",
   "source_url": "https://github.com/0xCUB3/wBlock",
-  "source_version": "fa5c136b",
+  "source_version": "f23c6139",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-15T13:00:12.356Z",
+  "timestamp": "2026-12-18T22:17:20.652Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-0xcub3-wblock",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [0xCUB3/wBlock](https://github.com/0xCUB3/wBlock) (Revision: `fa5c136b`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-15T13:00:12.356Z`  
+> **Provenance**: Harvested from [0xCUB3/wBlock](https://github.com/0xCUB3/wBlock) (Revision: `f23c6139`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-18T22:17:20.652Z`  
 > **Learning ID**: `learn-github-0xcub3-wblock`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 0xCUB3/wBlock:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:00:10.233Z  
+> **Harvest Timestamp**: 2026-12-18T22:17:18.337Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, open-source Safari ad blocker for macOS, iOS, iPadOS and visionOS. Up to 750,000 rules, custom filter lists, userscripts and userstyles. No subscription.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3428 stars
+- **Stars / Engagement**: 3456 stars
 
 ---
 
@@ -2174,11 +2174,13 @@ fn just_origin(r: &NetworkRule) -> bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1267** (2026-12-14): **[BUG] YouTube detects ad blocker**
-  *Symptoms*: ### Describe the bug  I have wBlock on my iPad, iPhone, and Mac with Tube Cleaner turned on. It’s worked smoothly most of the time,  but the past few days, YouTube.com is detecting the ad blocker unless I turn off Tube Cleaner.  ### To reproduce  Steps to reproduce the behavior:  1. Turn on Tube Cleaner in wBlock Extras. 2. Go to YouTube.com. 3. Click on any video that usually has ads.  ### Expected behavior  _No response_  ### Screenshot or video  <img width="1660" height="1068" alt="image" src="https://github.com/user-attachments/assets/3f82e672-ec50-4869-8036-300fddc1ddf1" />  ### Environment  - OS: iOS 27.2.1 - wBlock Version: 4.0.1   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [x] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [x] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [x] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
+- **Issue #1281** (2026-12-18): **[BUG] Leeres Feld in Safari Webview**
+  *Symptoms*: ### Describe the bug  I don't know if this is related to d’iOS 27.3 or woblock 4.0.1, but when I browse using NetNewsWire, blank spaces appear on the generation-nt.com website, even though I never had this problem before! And I can't use the “Zapper” feature because they're firmly blocked in the Safari browser.   <img width="603" height="1311" alt="IMG_8083" src="https://github.com/user-attachments/assets/d262ef02-6623-4a70-b6b4-b37082d681df" /> <img width="603" height="1311" alt="IMG_8084" src="https://github.com/user-attachments/assets/3b37e966-5728-4896-ba16-c4befe411cd8" />
+  **Post-Mortem & Fix Analysis**:
+  > Thanks! `generation-nt.com` has an inline script that inserts a `div.pub` element at least 250px high before Google Publisher Tag loads. `wBlock Scripts` runs a GPT redirect shim that collapses those down, which only works in Safari. In an app's Safari webview (including NetNewsWire), only the native Safari Content Blocker runs (which is why Element Zapper isn't available there).  I added native Content Blocker rules for `generation-nt.com` to hide `div.pub` and `div[id^="gam-"]`. This fix is scheduled for wBlock 4.0.2.
 
-- **Issue #1264** (2026-12-14): **[BUG] Ads on Facebook Reals aren't blocking**
-  *Symptoms*: ### Describe the bug  https://www.facebook.com/watch/?ref=saved&v=1156824053468284  ### To reproduce  Steps to reproduce the behavior: 1. Go to '...' 2. Click on '....' 3. Scroll down to '....' 4. See error   ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [ ] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [ ] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
+- **Issue #1279** (2026-12-18): **[BUG] script viewer**
+  *Symptoms*: ### Describe the bug  <img width="1179" height="2349" alt="image" src="https://github.com/user-attachments/assets/719be3be-c459-4e1a-a315-75452840fc29" /> Hard to read colors on dark mode  ### To reproduce  Steps to reproduce the behavior: 1. Go to '...' 2. Click on '....' 3. Scroll down to '....' 4. See error   ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [ ] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [ ] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2195,1103 +2197,528 @@ fn just_origin(r: &NetworkRule) -> bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75da185e` (2026-12-14)
-**Commit Message**: fix(app): roll back partial content-blocking pause outputs on failed resume
+### Incident Patch 1: `f23c6139` (2026-12-18)
+**Commit Message**: fix(security): validate filter-list redirects and absolute Diff-Path URLs against SSRF
 
-**File**: `wBlock/AppFilterManager+ApplyPipeline.swift` (modified, +16/-4)
+**File**: `scripts/test_filter_downloads_and_validation.swift` (modified, +90/-3)
 ```diff
-@@ -1192,16 +1192,28 @@ extension AppFilterManager {
-                 isBlockingPaused = false
-                 statusDescription = LocalizedStrings.text("Blocking resumed", comment: "Apply pipeline resume status")
-             } else {
-+                let failureDescription = statusDescription
-                 BlockingPauseStore.setPausedComponents(priorPaused)
-                 UserScriptManager.invalidateDocumentStartExecutionCache()
-                 ZapperRuleManager.notifySafariRulesChanged()
--                if wasContentBlockingPaused { _ = await clearAllExtensionsAndEngine(ignoringCancellation: true) }
-+                if wasContentBlockingPaused {
-+                    _ = await clearAllExtensionsAndEngine(ignoringCancellation: true)
-+                } else if priorPaused.contains(.filters) || priorPaused.contains(.elementZapper) {
-+                    if !Task.isCancelled && !ApplyCancellation.isCancelled {
-+                        await applyChangesUnlocked(allowUserInteraction: false, prepareState: false, skipPreApplyUpdates: true, allowPausedResume: false)
-+                    }
-+                    if !lastApplySucceeded {
-+                        _ = await clearAllExtensionsAndEngine(ignoringCancellation: true)
-+                        markNonSelectionChangesPending(persist: false)
-+                    }
-+                }
-                 lastApplySucceeded = false
-+                hasError = true
-                 pausedComponents = priorPaused
-                 isBlockingPaused = !priorPaused.isEmpty
--                if statusDescription.isEmpty {
--                    statusDescription = LocalizedStrings.text("Failed to resume blocking.", comment: "Apply pipeline resume failure status")
--                }
-+                statusDescription = failureDescription.isEmpty
-+                    ? LocalizedStrings.text("Failed to resume blocking.", comment: "Apply pipeline resume failure status")
-+                    : failureDescription
-             }
-         }
-         let resumed = started && lastApplySucceeded && !BlockingPauseStore.isPaused()
-```
-
----
-
-### Incident Patch 2: `e525be08` (2026-12-14)
-**Commit Message**: fix(app): harden iCloud sync, apply/backup pipelines, and consolidate UI and tests
-
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-0CJ80U89.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-1V8N62AU.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-2JH0VFDU.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-2QRGMSOE.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-5QQD1JD0.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-6IOL32IZ.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-6QZCA3TG.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-7H3HH17N.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-8MV7TKST.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-8TLINTXA.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-9A06W0A4.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-9SQEKCTS.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-AM6FHVT6.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-AWO9D8ZD.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-B
-
-**File**: `scripts/test_auto_update_and_locks.swift` (modified, +51/-117)
-```diff
-@@ -9,85 +9,49 @@ import Foundation
- // PendingFilterUpdateRevisions, StagedFilterDownloads, SharedAutoUpdateLease,
- // and FileLock / SuspensionGuard / SuspensionShield.
- 
--private func fail(_ message: String) -> Never {
--    fputs("FAIL: \(message)\n", stderr)
--    exit(1)
--}
--
--private func expect(_ condition: Bool, _ message: String) {
--    if !condition { fail(message) }
--}
--
-+private func fail(_ message: String) -> Never { fputs("FAIL: \(message)\n", stderr); exit(1) }
-+private func expect(_ condition: Bool, _ message: String) { if !condition { fail(message) } }
- private func expectEqual<T: Equatable>(_ actual: T, _ expected: T, _ message: String) {
-     if actual != expected { fail("\(message): actual=\(String(describing: actual)) expected=\(String(describing: expected))") }
- }
--
- private final class EventLog: @unchecked Sendable {
--    private let lock = NSLock()
--    private var events: [String] = []
--    func record(_ e: String) { lock.lock(); events.append(e); lock.unlock() }
--    func snapshot() -> [String] { lock.lock(); defer { lock.unlock() }; return events }
-+    private let lock = NSLock(); private var events: [String] = []
-+    func record(_ e: String) { lock.withLock { events.append(e) } }
-+    func snapshot() -> [String] { lock.withLock { events } }
- }
--
- private actor Gate {
--    private var opened = false
--    private var cont: CheckedContinuation<Void, Never>?
--    func wait() async { if opened { return }; await withCheckedContinuation { cont = $0 } }
-+    private var opened = false, cont: CheckedContinuation<Void, Never>?
-+    func wait() async { if !opened { await withCheckedContinuation { cont = $0 } } }
-     func release() { opened = true; cont?.resume(); cont = nil }
- }
--
--private actor CompletionFlag {
--    private(set) var completed = false
--    func mark() { completed = true }
--}
--
-+private actor CompletionFlag { private(set) var completed = false; func mark() { completed = true } }
- private final class AtomicCounter: @unchecked Sendable {
--    private let lock = NSLock()
--    private var count = 0
--    func increment() { lock.lock(); count += 1; lock.unlock() }
--    var value: Int { lock.lock(); defer { lock.unlock() }; return count }
-+    private let lock = NSLock(); private var count = 0
-+    func increment() { lock.withLock { count += 1 } }
-+    var value: Int { lock.withLock { count } }
- }
--
- private final class FakeActivitySystem: @unchecked Sendable {
-     private let serialQueue: DispatchQueue?
-     let condition = NSCondition()
--    var bodies: [@Sendable (Bool) -> Void] = []
--    var openActivities = 0
--    var totalStarted = 0
--    var noBackgroundTime = false
--
--    init(serial: Bool = false) {
--        self.serialQueue = serial ? DispatchQueue(label: "test.serial.expiring-activity") : nil
--    }
--
-+    var bodies: [@Sendable (Bool) -> Void] = [], openActivities = 0, totalStarted = 0, noBackgroundTime = false
-+    init(serial: Bool = false) { self.serialQueue = serial ? DispatchQueue(label: "test.serial.expiring-activity") : nil }
-     func begin(_ body: @escaping @Sendable (Bool) -> Void) {
--        condition.lock()
--        let expiredAtOnce = noBackgroundTime
--        bodies.append(body); openActivities += 1; totalStarted += 1
--        condition.broadcast()
--        condition.unlock()
--        let work: @Sendable () -> Void = { [self] in
--            body(expiredAtOnce)
--            condition.lock(); openActivities -= 1; condition.broadcast(); condition.unlock()
--        }
-+        condition.lock(); let expiredAtOnce = noBackgroundTime; bodies.append(body); openActivities += 1; totalStarted += 1; condition.broadcast(); condition.unlock()
-+        let work: @Sendable () -> Void = { [self] in body(expiredAtOnce); condition.lock(); openActivities -= 1; condition.broadcast(); condition.unlock() }
-         if let q = serialQueue { q.async(execute: work) } else { Thread.detachNewThread(work) }
-     }
--
-     func expire() {
-         condition.lock(); let body = bodies.last!; openActivities += 1; condition.unlock()
--        Thread.detachNewThread { [self] in
--            body(true)
--            condition.lock(); openActivities -= 1; condition.broadcast(); condition.unlock()
--        }
-+        Thread.detachNewThread { [self] in body(true); condition.lock(); openActivities -= 1; condition.broadcast(); condition.unlock() }
-     }
--
-     func waitForActivities(_ count: Int, timeout: TimeInterval = 2) -> Bool {
--        condition.lock(); defer { condition.unlock() }
--        let deadline = Date().addingTimeInterval(timeout)
--        while openActivities != count { if !condition.wait(until: deadline) { return false } }
--        return true
-+        condition.lock(); defer { condition.unlock() }; let deadline = Date().addingTimeInterval(timeout)
-+        while openActivities != count { if !condition.wait(until: deadline) { return false } }; return true
-     }
- }
-+@MainActor private func openStore(_ dir: URL) async -> ProtobufDataManager {
-+    let m = ProtobufDataManager.make
-```
-
-**File**: `scripts/test_background_config_cache.mjs` (modified, +313/-228)
-```diff
-@@ -7,29 +7,79 @@ import assert from "node:assert/strict";
- import vm from "node:vm";
- import { readFileSync } from "node:fs";
- import {
--  BACKGROUND_FILES,
--  createSuite,
--  deferred,
--  makeBackgroundHarness,
--  readRepo,
--  settle,
--  sleep,
-+  BACKGROUND_FILES, createSuite, deferred, makeBackgroundHarness, readRepo, settle, sleep,
- } from "./helpers/extension-harness.mjs";
- 
- const suite = createSuite("background config cache, retention, and frame-style checks");
- const { check } = suite;
--
- const canonicalSource = readRepo("extension-src", "background.js");
- const bundleSource = readRepo("wBlock Scripts (iOS)", "Resources", "background.js");
--
- const CACHE_KEY = "wblockConfigCacheV2";
- const WARMUP_URL = "https://warmup.wblock.invalid/";
--const makeConfig = (css, engineTimestamp, procedural = [], scriptlets = [], extra = {}) => ({
--  css, procedural, scriptlets, engineTimestamp, ...extra,
--});
-+const makeConfig = (css, engineTimestamp, procedural = [], scriptlets = [], extra = {}) => ({ css, procedural, scriptlets, engineTimestamp, ...extra });
- const topFrameSender = (url) => ({ url, frameId: 0, tab: { id: 7, url } });
--const frameSender = (url, topUrl, frameId = 1) => ({ url, frameId, tab: { id: 7, url: topUrl } });
--const loadBg = (opts = {}) => makeBackgroundHarness({ source: bundleSource, tabs: [{ id: 7 }], ...opts });
-+const frameSender = (url, topUrl, frameId = 1, extra = {}) => ({ url, frameId, tab: { id: 7, url: topUrl }, ...extra });
-+const initTop = (st, url, extra = {}) => st.onMessage({ type: "InitContentScript", ...extra }, topFrameSender(url));
-+const hasCss = (st, s) => st.cssInserted.some((i) => String(i.css).includes(s));
-+const makeFakeIDB = (initial = {}) => {
-+  const dbs = new Map(Object.entries(initial).map(([db, st]) => [db, new Map(Object.entries(st).map(([s, o]) => [s, new Map(Object.entries(o))]))]));
-+  return {
-+    dbs,
-+    open(name) {
-+      const req = { result: null, onupgradeneeded: null, onsuccess: null, onerror: null };
-+      queueMicrotask(() => {
-+        const created = !dbs.has(name);
-+        const stores = dbs.get(name) || dbs.set(name, new Map()).get(name);
-+        req.result = {
-+          objectStoreNames: { contains: (s) => stores.has(s) },
-+          createObjectStore: (s) => { if (!stores.has(s)) stores.set(s, new Map()); },
-+          transaction(s) {
-+            const map = stores.get(s) || stores.set(s, new Map()).get(s);
-+            const tx = { oncomplete: null, onerror: null, onabort: null };
-+            const done = (r = {}) => { queueMicrotask(() => tx.oncomplete?.()); return r; };
-+            tx.objectStore = () => ({
-+              get: (k) => done({ result: map.get(k) }),
-+              put: (v, k) => (map.set(k, structuredClone(v)), done()),
-+              delete: (k) => (map.delete(k), done()),
-+            });
-+            return tx;
-+          },
-+          close() {},
-+        };
-+        if (created) req.onupgradeneeded?.();
-+        req.onsuccess?.();
-+      });
-+      return req;
-+    },
-+    getConfigCache: () => dbs.get("wblockConfigCache")?.get("cache")?.get("topFrames"),
-+    getZapperSite: (host) => dbs.get("wblockZapperState")?.get("sites")?.get(host),
-+  };
-+};
-+const withFakeIDB = async (initial, fn) => {
-+  const orig = globalThis.indexedDB;
-+  const idb = makeFakeIDB(initial);
-+  globalThis.indexedDB = idb;
-+  try { return await fn(idb); }
-+  finally { if (orig === undefined) delete globalThis.indexedDB; else globalThis.indexedDB = orig; }
-+};
-+const loadBg = (opts = {}) => {
-+  const frameOrigins = new Map(), userExec = opts.executeScript;
-+  const h = makeBackgroundHarness({
-+    source: bundleSource, tabs: [{ id: 7 }], ...opts,
-+    executeScript: async (inj) => typeof inj.func === "function" && (!inj.args?.length) && /location\.origin/.test(String(inj.func))
-+      ? [{ result: frameOrigins.get(`${inj.target?.tabId}:${inj.target?.frameIds?.[0] ?? 0}`) }]
-+      : (userExec ? userExec(inj) : [{}]),
-+  });
-+  const orig = h.onMessage;
-+  h.onMessage = (msg, sender) => {
-+    if (sender?.tab?.id && typeof sender.url === "string" && /^https?:\/\//i.test(sender.url)) {
-+      try { frameOrigins.set(`${sender.tab.id}:${sender.frameId ?? 0}`, new URL(sender.url).origin); } catch {}
-+    }
-+    return orig(msg, sender);
-+  };
-+  h.setFrameOrigin = (tabId, frameId, origin) => frameOrigins.set(`${tabId}:${frameId}`, origin);
-+  return h;
-+};
- 
- // 1. Native userscript relays use authenticated frame/site metadata, never content-supplied fields.
- {
-@@ -116,77 +166,60 @@ const loadBg = (opts = {}) => makeBackgroundHarness({ source: bundleSource, tabs
-   check("cached frame config follows its tab's site state", disabledResult.disabled === true && frameState.cssInserted.length === cssBefore);
+@@ -30,8 +30,9 @@ private final class FilterDownloadProtocol: URLProtocol, @unchecked Sendable {
  }
  
--// 3. Persistent cache: cold-start hydration while native hangs, engine invalidation, re-persist, clearCache, first-run miss.
-+// 3. Persistent cache (extension-origin IndexedDB): cold-start hydration while native hangs, engine inval
-```
-
-**File**: `scripts/test_background_dnr_and_tabs.mjs` (modified, +135/-184)
-```diff
-@@ -8,23 +8,33 @@ import { existsSync, readFileSync } from "node:fs";
- import path from "node:path";
- import vm from "node:vm";
- import {
--  BACKGROUND_FILES,
--  createSuite,
--  deferred,
--  makeBackgroundHarness,
--  readRepo,
--  resDir,
--  settle,
--  sleep,
--  withMockEnv,
-+  BACKGROUND_FILES, createSuite, deferred, makeBackgroundHarness, readRepo, resDir, settle, sleep, withMockEnv,
- } from "./helpers/extension-harness.mjs";
- 
- const suite = createSuite("background DNR, GPC, action-state, shut-out tab, and $popup checks");
- const { check } = suite;
--
- const canonicalSource = readRepo("extension-src", "background.js");
- const bundleSource = readRepo("wBlock Scripts (iOS)", "Resources", "background.js");
- const emptyPayload = { payload: { css: [], procedural: [], scriptlets: [], engineTimestamp: 1 } };
-+const mkRP = (id, param, condition = { urlFilter: `^${param}=` }, priority = 1) => ({
-+  id, priority, action: { type: "redirect", redirect: { transform: { queryTransform: { removeParams: [param] } } } }, condition,
-+});
-+const mkAllow = (id, condition = {}, priority = 10000) => ({ id, priority, action: { type: "allow" }, condition });
-+const mkExtRedir = (id, extensionPath, priority = 15000, condition = {}) => ({ id, priority, action: { type: "redirect", redirect: { extensionPath } }, condition });
-+const rpPage = (version, rules, extra = {}) => (m) => ({
-+  ok: true, version, count: rules.length, rules: m.offset === 0 ? rules : [], ruleIdBase: 1500000, ruleIdLimit: 1650000, ...extra,
-+});
-+const paged = (version, list) => (m) => ({
-+  ok: true, version, count: list.length, rules: list.slice(m.offset, m.offset + (m.limit || 250)), ruleIdBase: 1500000, ruleIdLimit: 1650000,
-+});
-+const mkStartupResp = (extra = {}) => ({
-+  ok: true,
-+  dynamicScripts: { userScriptsActive: false, zapperActive: false, zapperHosts: [], zapperPaused: false, hasAnyZapperHostState: false },
-+  noAutoplay: { active: false }, globalPrivacyControl: { enabled: false },
-+  removeParamDNR: { ok: true, version: "rp-combo", count: 1, rules: [], unchanged: true, ruleIdBase: 1500000, ruleIdLimit: 1650000 },
-+  blockedCountDNR: { ok: true, enabled: false, version: "", count: 0, rules: [], unchanged: true },
-+  ...extra,
-+});
- 
- // 1. RemoveParam DNR compatibility, capacity, atomicity, isolation, and Safari 17 regexSubstitution.
- {
-@@ -33,20 +43,20 @@ const emptyPayload = { payload: { css: [], procedural: [], scriptlets: [], engin
-       source,
-       nativeHandler: (m) => (m.action === "getCleanPageURL" ? { ok: true, cleanUrl: "https://docs.example/?keep=1" } : emptyPayload),
-     });
--    const res = await st.onMessage({ action: "wblock:getCleanURL", url: "https://docs.example/?utm_new=x&keep=1" });
--    check(`[${label}] wblock:getCleanURL uses native source selectors`, res.cleanUrl === "https://docs.example/?keep=1");
-+    const sender = { tab: { id: 7, url: "https://docs.example/?utm_new=x&keep=1" }, frameId: 0, url: "https://docs.example/?utm_new=x&keep=1" };
-+    const res = await st.onMessage({ action: "wblock:getCleanURL", url: "https://docs.example/?utm_new=x&keep=1" }, sender);
-+    const cross = await st.onMessage({ action: "wblock:getCleanURL", url: "https://other.example/?utm_new=x" }, sender);
-+    check(`[${label}] wblock:getCleanURL uses native source selectors and rejects cross-origin URLs`,
-+      res.cleanUrl === "https://docs.example/?keep=1" && cross.cleanUrl === "https://other.example/?utm_new=x");
-   }
- 
-   // Legacy Safari rule downgrades & atomic replacement
-   const legacyRules = [
--    { id: 1500000, priority: 20000, action: { type: "allow" }, condition: { requestDomains: ["disabled.example"], resourceTypes: ["main_frame"] } },
--    { id: 1500001, priority: 1, action: { type: "redirect", redirect: { transform: { queryTransform: { removeParams: ["utm"] } } } }, condition: { initiatorDomains: ["page.example"], urlFilter: "^utm=" } },
--    { id: 1500002, priority: 1, action: { type: "redirect", redirect: { transform: { queryTransform: { removeParams: ["id"] } } } }, condition: { requestDomains: ["target.example"], urlFilter: "^id=" } },
-+    mkAllow(1500000, { requestDomains: ["disabled.example"], resourceTypes: ["main_frame"] }, 20000),
-+    mkRP(1500001, "utm", { initiatorDomains: ["page.example"], urlFilter: "^utm=" }),
-+    mkRP(1500002, "id", { requestDomains: ["target.example"], urlFilter: "^id=" }),
-   ];
--  const leg = makeBackgroundHarness({
--    source: canonicalSource, dnrLimit: null,
--    removeParamHandler: (m) => ({ ok: true, version: "legacy", count: legacyRules.length, rules: m.offset === 0 ? legacyRules : [], ruleIdBase: 1500000, ruleIdLimit: 1650000 }),
--  });
-+  const leg = makeBackgroundHarness({ source: canonicalSource, dnrLimit: null, removeParamHandler: rpPage("legacy", legacyRules) });
-   await settle(20);
-   const up = leg.dnrUpdates[0];
-   check("old Safari DNR uses one atomic replacement with host URL filters and drops initiator rules",
-@@ -56,131 +66,91 @@ const emptyPayload = { payload: {
-```
-
-**File**: `scripts/test_backup_restore.swift` (modified, +201/-414)
-```diff
-@@ -1,92 +1,54 @@
- import Foundation
- import wBlockCoreService
- 
--// Keep export/restore preference side effects entirely in memory.
- @MainActor final class UserDefaults {
--    static let standard = UserDefaults()
--    var values: [String: Any] = [:]
-+    static let standard = UserDefaults(); var values: [String: Any] = [:]
-     func string(forKey key: String) -> String? { nil }
-     func bool(forKey key: String) -> Bool { values[key] as? Bool ?? false }
-     func set(_ value: Any?, forKey key: String) { values[key] = value }
- }
--enum ListDisplayOrder {
--    static let filtersEnabledOnlyKey = "filtersShowEnabledOnly"
--}
-+enum ListDisplayOrder { static let filtersEnabledOnlyKey = "filtersShowEnabledOnly" }
- enum CosmeticFilteringPreference {
-     typealias Sites = wBlockCoreService.CosmeticFilteringPreference.Sites
--    static func isEnabled() -> Bool { true }
--    static func sites() -> Sites { .all }
--    static func setEnabled(_ value: Bool) {}
--    static func setSites(_ value: Sites) {}
-+    static func isEnabled() -> Bool { true }; static func sites() -> Sites { .all }
-+    static func setEnabled(_ value: Bool) {}; static func setSites(_ value: Sites) {}
- }
- enum TubeCleanerDeArrowPreference {
-     typealias Features = wBlockCoreService.TubeCleanerDeArrowPreference.Features
-     typealias Settings = wBlockCoreService.TubeCleanerDeArrowPreference.Settings
--    static func features() -> Features { .init() }
--    static func settings() -> Settings { .init() }
-+    static func features() -> Features { .init() }; static func settings() -> Settings { .init() }
- }
- enum PlayerCleanerPreference {
-     typealias Features = wBlockCoreService.PlayerCleanerPreference.Features
-     static func features() -> Features { .init() }
- }
--
--// Compile the production BackupManager with in-memory service doubles. Only
--// the identity-derived inline files are real, and live inside a unique temp dir.
--// The address and replacement tables are seams the test sets; the real tables
--// are covered by test_filter_catalog_migrations.
- struct FilterListLoader {
--    nonisolated(unsafe) static var directory: URL!
--    nonisolated(unsafe) static var unavailableIDs: Set<UUID> = []
--    nonisolated(unsafe) static var migrations: [String: URL] = [:]
--    nonisolated(unsafe) static var replacedNames: Set<String> = []
--    nonisolated(unsafe) static var retiredURLs: Set<String> = []
--    nonisolated(unsafe) static var withdrawnReplacements: [String: [String]] = [:]
-+    nonisolated(unsafe) static var directory: URL!, unavailableIDs: Set<UUID> = [], migrations: [String: URL] = [:], replacedNames: Set<String> = [], retiredURLs: Set<String> = [], withdrawnReplacements: [String: [String]] = [:]
-     func localFileURL(for filter: FilterList) -> URL? {
--        guard !Self.unavailableIDs.contains(filter.id) else { return nil }
--        return Self.directory.appendingPathComponent(ContentBlockerIncrementalCache.localFilename(for: filter))
-+        Self.unavailableIDs.contains(filter.id) ? nil : Self.directory.appendingPathComponent(ContentBlockerIncrementalCache.localFilename(for: filter))
-     }
-     static func migratedURL(for urlString: String) -> URL? { migrations[urlString] }
--    static func canonicalFilterURLString(_ urlString: String) -> String {
--        migratedURL(for: urlString)?.absoluteString ?? urlString
--    }
-+    static func canonicalFilterURLString(_ urlString: String) -> String { migratedURL(for: urlString)?.absoluteString ?? urlString }
-     static func isReplacedList(_ list: FilterList) -> Bool { !list.isCustom && replacedNames.contains(list.name) }
-     static func isRetiredBuiltInURL(_ url: URL) -> Bool { retiredURLs.contains(url.absoluteString) }
-     static func withdrawnReplacementNames(forURL urlString: String) -> [String]? { withdrawnReplacements[urlString] }
- }
--actor ConcurrentLogManager {
--    static let shared = ConcurrentLogManager()
--    func operation(_ event: String, fields: [String: String]) {}
--}
-+actor ConcurrentLogManager { static let shared = ConcurrentLogManager(); func operation(_ event: String, fields: [String: String]) {} }
- @MainActor final class CloudSyncManager {
--    static let shared = CloudSyncManager()
--    var clearedURLs: [String] = []
-+    static let shared = CloudSyncManager(); var clearedURLs: [String] = []
-     func clearDeletedCustomListURL(_ url: String) { clearedURLs.append(url) }
- }
- @MainActor final class ProtobufDataManager {
-     static let shared = ProtobufDataManager()
--    var lastError: Error?
--    var disabledSites: [String] = []
--    var filterDisabledSites: [String] = []
--    var isNoAutoplayEnabled = false
--    var noAutoplayAllowedSites: [String] = []
--    var noAutoplayBlockedSites: [String] = []
--    var isGlobalPrivacyControlEnabled = false
--    var userScriptsDisabledSites: [String] = []
--    var autoUpdateEnabled = true
--    var autoUpdateFiltersDisabled = false
--    var autoUpdateUserScriptsDisabled = false
--    var autoUpdateIntervalHours = 6.0
--    var disabledHo
-```
-
-**File**: `scripts/test_catalog_and_app_presentation.swift` (modified, +33/-56)
-```diff
-@@ -11,38 +11,19 @@ import wBlockCoreService
- // Consolidated catalog, setup, migrations, presentation, duplicates, basic mode,
- // apply baseline/progress, Safari setup query isolation, and AdGuard syntax highlighter suite.
- 
--private func fail(_ message: String) -> Never {
--    fputs("FAIL: \(message)\n", stderr)
--    exit(1)
--}
--
--private func expect(_ condition: Bool, _ message: String) {
--    if !condition { fail(message) }
--}
--
-+private func fail(_ message: String) -> Never { fputs("FAIL: \(message)\n", stderr); exit(1) }
-+private func expect(_ condition: Bool, _ message: String) { if !condition { fail(message) } }
- private func expectEqual<T: Equatable>(_ actual: T, _ expected: T, _ message: String) {
-     if actual != expected { fail("\(message)\nactual: \(actual)\nexpected: \(expected)") }
- }
--
- private final class TestCatalogLoader: FilterListLoader {
--    let container: URL
--    init(container: URL) { self.container = container }
-+    let container: URL; init(container: URL) { self.container = container }
-     override func getSharedContainerURL() -> URL? { container }
- }
--
- private final class SafariQueryProbe: @unchecked Sendable {
--    private let lock = NSLock()
--    private var calls = 0
--    private var offMainCalls = 0
--    func record() {
--        lock.lock(); defer { lock.unlock() }
--        calls += 1
--        if !Thread.isMainThread { offMainCalls += 1 }
--    }
--    func verify(expected: Int) -> Bool {
--        lock.lock(); defer { lock.unlock() }
--        return calls == expected && offMainCalls == 0
--    }
-+    private let lock = NSLock(); private var calls = 0, offMainCalls = 0
-+    func record() { lock.withLock { calls += 1; if !Thread.isMainThread { offMainCalls += 1 } } }
-+    func verify(expected: Int) -> Bool { lock.withLock { calls == expected && offMainCalls == 0 } }
- }
- 
- @main
-@@ -96,6 +77,10 @@ struct CatalogAndAppPresentationSuite {
-         let named = FilterList(name: "🔒 Mine", url: URL(string: "https://example.com/mine.txt")!, category: .custom, isCustom: true, hasUserProvidedName: true)
-         expectEqual(FilterListSetup.hydrate([locked, named], defaults: defaults).map(\.name), ["Privacy Essentials", "🔒 Mine"], "emoji strip policy")
-         expectEqual(FilterListContentProcessing.parseMetadata(from: "! Title: 🔒 Privacy Essentials 2\n").title, "Privacy Essentials 2", "metadata emoji strip")
-+        for hidden in [FilterListCategory.all, .scripts, .scriptOther] {
-+            var bad = inline; bad.category = hidden
-+            expectEqual(FilterListSetup.hydrate([bad], defaults: defaults).map(\.category), [.custom], "hidden custom category normalizes to Custom")
-+        }
-     }
- 
-     // MARK: - 2. ForeignFilterGroups & Regional Fallbacks
-@@ -254,20 +239,13 @@ struct CatalogAndAppPresentationSuite {
-         let loader = TestCatalogLoader(container: container)
- 
-         for (url, trusted) in [
--            ("https://filters.adtidy.org/extension/chromium/filters/2.txt", true),
--            ("https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt", true),
--            ("https://filters.adtidy.org/extension/ublock/filters/4.txt", true),
--            ("https://filters.adtidy.org/ios/filters/20.txt", true),
--            ("https://filters.adtidy.org/ios/filters/101.txt", false),
--            ("https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/extension/safari/filters/17_optimized.txt", true),
--            ("https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/general.txt", true),
--            ("https://filters.adtidy.org/extension/chromium/filters/101.txt", false),
--            ("https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/extension/safari/filters/118_optimized.txt", false),
--            ("https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt", true),
--            ("https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/filters/filters.txt", true),
--            ("http://ublockorigin.github.io/uAssets/filters/filters.txt", false),
--            ("https://raw.githubusercontent.com/uBlockOrigin/../other/repo/main/list.txt", false),
--            ("https://raw.githubusercontent.com/uBlockOrigin/%2e%2e/other/repo/main/list.txt", false),
-+            ("https://filters.adtidy.org/extension/chromium/filters/2.txt", true), ("https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt", true),
-+            ("https://filters.adtidy.org/extension/ublock/filters/4.txt", true), ("https://filters.adtidy.org/ios/filters/20.txt", true),
-+            ("https://filters.adtidy.org/ios/filters/101.txt", false), ("https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/extension/safari/filters/17_optimized.txt", true),
-+            ("https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/general.txt", true), ("https://filters.adtidy.org/extension/chromium/filters/101.txt",
-```
-
-**File**: `scripts/test_cloud_sync.swift` (modified, +81/-66)
-```diff
-@@ -6,18 +6,8 @@ import SwiftProtobuf
- // local/remote userscript reconciliation & policies, status policy, regex
- // redirect policy/merge/notifications, and duplicate userscript resolution & repair.
- 
--private func expect(_ condition: Bool, _ message: String) {
--    if !condition { fputs("FAIL: \(message)\n", stderr); exit(1) }
--}
--
--private func makeRedirectRule(
--    id: UUID = UUID(),
--    pattern: String,
--    replacement: String,
--    excludePattern: String? = nil,
--    isEnabled: Bool = true,
--    isDocumentOnly: Bool = true
--) -> RegexRedirectPreference.Rule {
-+private func expect(_ condition: Bool, _ message: String) { if !condition { fputs("FAIL: \(message)\n", stderr); exit(1) } }
-+private func makeRedirectRule(id: UUID = UUID(), pattern: String, replacement: String, excludePattern: String? = nil, isEnabled: Bool = true, isDocumentOnly: Bool = true) -> RegexRedirectPreference.Rule {
-     .init(id: id, pattern: pattern, replacement: replacement, excludePattern: excludePattern, isEnabled: isEnabled, isDocumentOnly: isDocumentOnly)
- }
- 
-@@ -76,6 +66,31 @@ struct CloudSyncSuite {
-             canonicalize: { $0 == reg118 ? ep4 : $0 }, olderVersionsReconcile: { _ in false }, adoptLegacyAddresses: true
-         )
-         expect(adopted.selected == [ep4] && adopted.known == [ep4], "fresh 4.0 adopts moved 3.x lists")
-+
-+        // Mirror copies of built-in lists are refused by isImportable (ANT-2026-KYGS1H2N).
-+        let uBlockAds = "https://ublockorigin.github.io/uAssetsCDN/filters/filters.min.txt"
-+        let uBlockAdsMirror = "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt"
-+        for copy in [uBlockAds, uBlockAdsMirror, uBlockAdsMirror + "/#copy"] {
-+            expect(!CloudSyncCustomFilterReconciler.isImportable(copy, builtInURLs: [uBlockAds], canonicalize: { $0 }), "mirror copy rejected: \(copy)")
-+        }
-+        expect(CloudSyncCustomFilterReconciler.isImportable(uBlockAdsMirror, builtInURLs: [], canonicalize: { $0 }), "mirror importable without built-in")
-+        expect(CloudSyncCustomFilterReconciler.isImportable("https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/other.txt", builtInURLs: [uBlockAds], canonicalize: { $0 }), "sibling on mirror host importable")
-+
-+        // Custom list folded into built-in enters baseline so remote deselection holds (ANT-2026-0CJ80U89).
-+        let folded = CloudSyncCustomFilterReconciler.foldedBuiltInBaselineURLs(
-+            baselineSelectedCustomURLs: [uBlockAdsMirror], currentCustomURLs: [], currentDeletedURLs: [],
-+            remoteSelectedCustomURLs: [], builtInURLs: [URL(string: uBlockAds)!], canonicalize: { $0 }
-+        )
-+        expect(folded == [uBlockAds], "folded custom list included in built-in baseline")
-+        let afterFoldDeselect = CloudSyncCustomFilterReconciler.remoteBuiltInSelection(
-+            local: [uBlockAds], baseline: folded, remote: [], remoteKnown: [uBlockAds], remoteCustomURLs: [],
-+            canonicalize: { $0 }, olderVersionsReconcile: { _ in false }
-+        )
-+        expect(afterFoldDeselect.selected.isEmpty, "folded built-in honors remote deselection")
-+        expect(CloudSyncCustomFilterReconciler.foldedBuiltInBaselineURLs(
-+            baselineSelectedCustomURLs: [uBlockAdsMirror], currentCustomURLs: [], currentDeletedURLs: [uBlockAdsMirror],
-+            remoteSelectedCustomURLs: [], builtInURLs: [URL(string: uBlockAds)!], canonicalize: { $0 }
-+        ).isEmpty, "locally deleted custom copy excluded from folded baseline")
-     }
- 
-     // MARK: - 2. Local UserScripts
-@@ -111,6 +126,11 @@ struct CloudSyncSuite {
-         expect(CloudSyncLocalUserScriptReconciler.localScriptsNeverSyncedToUpload(localScripts: [a, b], remoteScripts: [b], deletedNames: [], deletedIdentities: [], lastSyncedNames: [], lastSyncedIdentities: []) == [a], "never synced upload")
-         expect(CloudSyncLocalUserScriptReconciler.localScriptsToDeleteDuringRemoteApply(localScripts: [a, b], remoteScripts: [b], deletedNames: ["duplicate"], lastSyncedNames: ["duplicate"]).isEmpty, "identity protects from name tombstone")
- 
-+        // Identity tombstone blocks matching legacy identity-less remote by content hash or deletedIdentityNames (ANT-2026-2JH0VFDU).
-+        let contentHashID = UserScriptImportIdentity.forContent(named.content)
-+        expect(CloudSyncLocalUserScriptReconciler.remoteScriptsAllowedAfterTombstones([named], deletedNames: [], deletedIdentities: [contentHashID]).isEmpty, "content identity tombstone blocks legacy remote")
-+        expect(CloudSyncLocalUserScriptReconciler.remoteScriptsAllowedAfterTombstones([named], deletedNames: [], deletedIdentities: ["file:/old.js"], deletedIdentityNames: ["legacy name"]).isEmpty, "deleted identity name blocks legacy remote")
-+
-         let suite = "CloudSyncSuite.LocalUserScript.\(UUID().uuidString)"
-         let defaults = UserDefaults(suiteName: suite)!
-         defer { defaults.removePersistentDomain(forName: suite) }
-@@
-```
-
-**File**: `scripts/test_content_blocker_cache_fast_paths.swift` (modified, +3/-2)
-```diff
-@@ -85,7 +85,8 @@ struct ContentBlockerCacheFastPathsTests {
-         let updatedDisabled = ["allowed.example", "second.example"]
-         let updatedRun = try fastUpdate(updatedDisabled)
-         let updatedText = String(decoding: try Data(contentsOf: outputURL), as: UTF8.self)
--        check(updatedRun.outputChanged && updatedRun.safariRulesCount == compiled.safariRulesCount && updatedText.contains("*second.example"),
-+        check(updatedRun.outputChanged && updatedRun.safariRulesCount == compiled.safariRulesCount
-+              && updatedText.contains("if-top-url") && updatedText.contains("second\\\\.example"),
-               "changed disabledSites updates output and batches into single ignore rule")
-         let updatedRepeat = try fastUpdate(updatedDisabled)
-         check(!updatedRepeat.outputChanged && updatedRepeat.safariRulesCount == updatedRun.safariRulesCount,
-@@ -136,7 +137,7 @@ struct ContentBlockerCacheFastPathsTests {
-         check(largePrimed.outputChanged && largePrimed.safariRulesCount == 50_001, "50k base primes PublishedOutputState")
-         let largeToggled = try fastUpdate(updatedDisabled + ["third.example"])
-         let largeToggledText = String(decoding: try Data(contentsOf: outputURL), as: UTF8.self)
--        check(largeToggled.outputChanged && largeToggled.safariRulesCount == 50_001 && largeToggledText.contains("*third.example"),
-+        check(largeToggled.outputChanged && largeToggled.safariRulesCount == 50_001 && largeToggledText.contains("third\\\\.example"),
-               "verified 50k base toggles site without re-counting")
- 
-         try smallBase.write(to: baseURL, options: .atomic)
-```
-
-**File**: `scripts/test_content_blocker_pipeline.swift` (modified, +114/-319)
-```diff
-@@ -32,43 +32,30 @@ struct ContentBlockerPipelineTests {
-         print("PASS: content blocker pipeline suite")
-     }
- 
--    // MARK: - Shared Helpers
--
--    private static func check(_ condition: Bool, _ message: String) {
--        guard condition else { fputs("FAIL: \(message)\n", stderr); exit(1) }
--    }
--
-+    private static func check(_ condition: Bool, _ message: String) { guard condition else { fputs("FAIL: \(message)\n", stderr); exit(1) } }
-     private static func checkEqual<T: Equatable>(_ actual: T, _ expected: T, _ message: String) {
--        guard actual == expected else {
--            fputs("FAIL: \(message)\nactual: \(actual)\nexpected: \(expected)\n", stderr)
--            exit(1)
--        }
-+        guard actual == expected else { fputs("FAIL: \(message)\nactual: \(actual)\nexpected: \(expected)\n", stderr); exit(1) }
-     }
--
--    private static func withTempContainer<T>(_ name: String, _ body: (URL, String) throws -> T) throws -> T {
-+    private static func makeTempDir(_ name: String) throws -> (URL, String) {
-         let group = "group.wblock.test.\(name).\(UUID().uuidString.prefix(8))"
--        let dir = FileManager.default.temporaryDirectory
--            .appendingPathComponent("wblock-\(name)-\(UUID().uuidString)", isDirectory: true)
-+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("wblock-\(name)-\(UUID().uuidString)", isDirectory: true)
-         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
--        defer {
--            try? FileManager.default.removeItem(at: dir)
--            UserDefaults().removePersistentDomain(forName: group)
--        }
-+        return (dir, group)
-+    }
-+    private static func withTempContainer<T>(_ name: String, _ body: (URL, String) throws -> T) throws -> T {
-+        let (dir, group) = try makeTempDir(name)
-+        defer { try? FileManager.default.removeItem(at: dir); UserDefaults().removePersistentDomain(forName: group) }
-         return try body(dir, group)
-     }
--
-     private static func withTempContainerAsync<T>(_ name: String, _ body: (URL, String) async throws -> T) async throws -> T {
--        let group = "group.wblock.test.\(name).\(UUID().uuidString.prefix(8))"
--        let dir = FileManager.default.temporaryDirectory
--            .appendingPathComponent("wblock-\(name)-\(UUID().uuidString)", isDirectory: true)
--        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
--        defer {
--            try? FileManager.default.removeItem(at: dir)
--            UserDefaults().removePersistentDomain(forName: group)
--        }
-+        let (dir, group) = try makeTempDir(name)
-+        defer { try? FileManager.default.removeItem(at: dir); UserDefaults().removePersistentDomain(forName: group) }
-         return try await body(dir, group)
-     }
--
-+    private static func mkFilter(_ name: String, url: String? = nil, cat: FilterListCategory = .ads, custom: Bool = false, selected: Bool = true, rules: Int? = nil, updated: TimeInterval? = nil) -> FilterList {
-+        FilterList(name: name, url: URL(string: url ?? "https://example.com/\(name).txt")!, category: cat, isCustom: custom, isSelected: selected,
-+                   sourceRuleCount: rules, lastUpdated: updated.map { Date(timeIntervalSince1970: $0) })
-+    }
-     private static func writeFilter(_ filter: FilterList, _ text: String, in container: URL, bumpMtime: Bool = false) throws {
-         let url = container.appendingPathComponent(ContentBlockerIncrementalCache.localFilename(for: filter))
-         try text.write(to: url, atomically: true, encoding: .utf8)
-@@ -77,116 +64,50 @@ struct ContentBlockerPipelineTests {
-             try FileManager.default.setAttributes([.modificationDate: next], ofItemAtPath: url.path)
-         }
-     }
--
-     private static func readRules(_ filename: String, in container: URL) throws -> [[String: Any]] {
--        let data = try Data(contentsOf: container.appendingPathComponent(filename))
--        return try JSONSerialization.jsonObject(with: data) as? [[String: Any]] ?? []
-+        try JSONSerialization.jsonObject(with: Data(contentsOf: container.appendingPathComponent(filename))) as? [[String: Any]] ?? []
-+    }
-+    private static func compileTarget(_ filters: [FilterList], ordered: [FilterList]? = nil, target: ContentBlockerTargetInfo, all: [ContentBlockerTargetInfo]? = nil,
-+                                      disabled: [String] = [], extra: String? = nil, group: String, container: URL) throws -> ContentBlockerService.ContentBlockerTargetOutcome {
-+        try ContentBlockerService.compileTargetRules(
-+            filters: filters, orderedSelectedFilters: ordered ?? ContentBlockerMappingService.orderedForCompilation(filters),
-+            targetInfo: target, allTargets: all ?? [target], disabledSites: disabled, extraRulesText: extra, groupIdentifier: group, containerURL: container)
-     }
--
--    // MARK: - Rule Analysis & AppliedRuleCounts (#675, #1169, #1199)
-```
-
----
-
-### Incident Patch 3: `6d715619` (2026-12-14)
-**Commit Message**: fix(core): harden filter trust, DNR/removeparam bounds, userscripts, and core services
-
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-0EYJ2DVK.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-0HX49HUT.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-0WGQEJYE.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-1UJJWS8W.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-2KY2MYH7.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-30VGZFR5.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-35MO4NNE.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-37W0RU3H.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-3A2X8CMP.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-3MYNIHU2.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-4H6XVYKU.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-4PGLOOZT.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-55YICUFK.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-2026-5UASFCGE.
-Discovered by Anthropic's OSS Scanner, as vulnerability ANT-20
-
-**File**: `wBlockCoreService/BlockedCountDNRRules.swift` (modified, +62/-38)
-```diff
-@@ -24,7 +24,7 @@ extension RemoveParamDNRRuleGenerator {
-     /// Removeparam, redirects, GPC and the CSP rule must stay above this.
-     public static let blockedCountPriority = 1
-     /// Bump when `extractBlockedCountLines` changes, so cached lists rescan.
--    static let blockedCountExtractionFormat = 4
-+    static let blockedCountExtractionFormat = 5
- 
-     /// Exception options that lift every block on the page, not just one host.
-     private static let pageWideExceptionOptions: Set<String> = ["document", "doc", "urlblock", "genericblock", "all"]
-@@ -66,24 +66,19 @@ extension RemoveParamDNRRuleGenerator {
-         let isException = line.hasPrefix("@@")
-         let body = isException ? String(line.dropFirst(2)) : line
-         // A regex may contain `$`, and `$uritransform` replacements may contain `/$1/`.
--        // Find `/$` where the `/` is not escaped by a backslash, or fall back to last `$`.
-+        // Single forward UTF-8 pass finds the last unescaped `/$` in O(n) without Substring copies.
-         let regexOptionsStart: String.Index? = body.hasPrefix("/") ? {
--            var searchEnd = body.endIndex
--            while let range = body[..<searchEnd].range(of: "/$", options: .backwards) {
--                var backslashes = 0
--                var cursor = range.lowerBound
--                while cursor > body.startIndex {
--                    let prev = body.index(before: cursor)
--                    guard body[prev] == "\\" else { break }
--                    backslashes += 1
--                    cursor = prev
--                }
--                if backslashes % 2 == 0 {
--                    return body.index(before: range.upperBound)
--                }
--                searchEnd = range.lowerBound
-+            let utf8 = body.utf8
-+            var found: String.Index?
-+            var escaped = false
-+            var afterSlash = false
-+            for index in utf8.indices {
-+                let byte = utf8[index]
-+                if afterSlash, byte == UInt8(ascii: "$") { found = index }
-+                afterSlash = byte == UInt8(ascii: "/") && !escaped
-+                escaped = byte == UInt8(ascii: "\\") && !escaped
-             }
--            return nil
-+            return found
-         }() : nil
-         let isRegex = body.hasPrefix("/") && (regexOptionsStart != nil
-             || body.hasSuffix("/") && body.count > 1)
-@@ -103,22 +98,25 @@ extension RemoveParamDNRRuleGenerator {
-         if !names.isDisjoint(with: modifierExceptionOptions) { return [] }
-         let sites = options.first { $0.name == "domain" }.flatMap { $0.value }
-             .map { $0.split(separator: "|").map { $0.trimmingCharacters(in: .whitespaces).lowercased() } }
--        let includedSites = sites?.filter { !$0.hasPrefix("~") && isCountableHost($0) } ?? []
-+        let includedSites = sites?.compactMap { site -> String? in
-+            guard !site.hasPrefix("~"), let ascii = asciiDomain(site), isCountableHost(ascii) else { return nil }
-+            return ascii
-+        } ?? []
-         // DNR cannot express negated or `name.*` sites. Widening such an
-         // exception to everywhere only means fewer requests get counted.
-         let scopedSites = sites != nil && includedSites.count == sites?.count ? includedSites : []
- 
-         if !names.isDisjoint(with: pageWideExceptionOptions) {
-             if !includedSites.isEmpty { return includedSites.map { ["S", $0] } }
--            return anchoredHost(pattern).flatMap { isCountableHost($0) ? [["S", $0]] : nil } ?? []
-+            return pageWideHost(from: pattern, isRegex: isRegex).map { [["S", $0]] } ?? []
-         }
-         if !names.isDisjoint(with: nonBlockingExceptionOptions) { return [] }
- 
--        let host = isRegex ? nil : anchoredHost(pattern).flatMap { isCountableHost($0) ? $0 : nil }
-+        let host = isRegex ? nil : anchoredHost(pattern).flatMap { asciiDomain($0) }.flatMap { isCountableHost($0) ? $0 : nil }
-         let urlFilter = !isRegex && isCountableURLFilter(pattern) ? pattern : ""
-         if host == nil, isCatchAll(pattern) || isRegex,
-            let targets = options.first(where: { $0.name == "to" })?.value {
--            let hosts = targets.split(separator: "|").map { $0.lowercased() }.filter(isCountableHost)
-+            let hosts = targets.split(separator: "|").compactMap { asciiDomain(String($0)) }.filter(isCountableHost)
-             if !hosts.isEmpty { return hosts.map { ["E", $0, "", scopedSites.joined(separator: "|")] } }
-         }
-         // Widened to everywhere, a catch-all like `*` or `|http` would
-@@ -155,8 +153,42 @@ extension RemoveParamDNRRuleGenerator {
-         return ["P", host, pattern, Set(types).sorted().joined(separator: ","), flag]
-     }
- 
-+    /// Extracts a countable ASCII host from `||host`, URL-form (`|https://host/`, `https://host/`, `://host/`),
-+    /// or simple anchored regex (`/^https?:\/\/host\//`) `$document` exceptions so counting copies never override them.
-+    private static func pageWideHo
-```
-
-**File**: `wBlockCoreService/BuiltInUserScripts.swift` (modified, +6/-0)
-```diff
-@@ -56,6 +56,12 @@ enum BuiltInUserScripts {
-     static let popupBlockerName = "AdGuard Popup Blocker"
-     static let popupBlockerStableURL =
-         "https://userscripts.adtidy.org/release/popup-blocker/2.5/popupblocker.user.js"
-+    /// Release and beta builds, which the extension runs in the page itself. Keep in
-+    /// step with POPUP_BLOCKER_URLS in userscript-injector.js.
-+    static let popupBlockerURLs: Set<String> = [
-+        popupBlockerStableURL,
-+        "https://userscripts.adtidy.org/beta/popup-blocker/2.5/popupblocker.user.js"
-+    ]
-     static let adGuardExtraURL =
-         "https://userscripts.adtidy.org/release/adguard-extra/1.0/adguard-extra.user.js"
-     static let adGuardExtraHostManifestURL =
-```
-
-**File**: `wBlockCoreService/CompilationScope.swift` (modified, +18/-0)
-```diff
-@@ -69,6 +69,24 @@ final class CompilationScope: @unchecked Sendable {
-         return entries.count
-     }
- 
-+    private final class Reading<Value> {
-+        let value: Value
-+        init(_ value: Value) { self.value = value }
-+    }
-+
-+    /// Reads external plan state (list files, file keys, carve-outs, cosmetic sites)
-+    /// once per active scope so concurrent edits cannot split blockers across plans.
-+    /// Does not affect `entryCount`, caches `nil` optionals, and runs directly outside a scope.
-+    static func reading<Value>(_ key: String, _ read: () -> Value) -> Value {
-+        guard let scope = current else { return read() }
-+        scope.lock.lock()
-+        defer { scope.lock.unlock() }
-+        if let known = scope.auxValues[key] as? Reading<Value> { return known.value }
-+        let value = read()
-+        scope.auxValues[key] = Reading(value)
-+        return value
-+    }
-+
-     func cachedAux<Key: Hashable, Value>(_ key: Key, _ compute: () -> Value) -> Value {
-         lock.lock()
-         if let existing = auxValues[key] as? Value {
-```
-
-**File**: `wBlockCoreService/ConditionalEvaluator.swift` (modified, +13/-10)
-```diff
-@@ -61,54 +61,57 @@ public enum ConditionalEvaluator {
-         return result
-     }
- 
--    /// Strips the `!#if ` prefix and delegates to `evaluateExpression(_:)`.
-+    private static let maxConditionLength = 4096
-+    private static let maxExpressionDepth = 64
-+
-+    /// Strips the `!#if ` prefix and delegates to `evaluateExpression(_:depth:)`.
-     private static func evaluateCondition(_ ifLine: String) -> Bool {
-         let prefix = "!#if "
-         guard ifLine.hasPrefix(prefix) else { return false }
-         let expression = String(ifLine.dropFirst(prefix.count))
-             .trimmingCharacters(in: .whitespaces)
--        guard !expression.isEmpty else { return false }
--        return evaluateExpression(expression)
-+        guard !expression.isEmpty, expression.utf8.count <= maxConditionLength else { return false }
-+        return evaluateExpression(expression, depth: 0)
-     }
- 
-     /// Recursively evaluates a boolean expression.
-     ///
-     /// Precedence (lowest to highest): `||`, `&&`, `!`, parentheses.
-     /// Parentheses are resolved first by substituting the innermost group, then recursing.
--    private static func evaluateExpression(_ raw: String) -> Bool {
-+    private static func evaluateExpression(_ raw: String, depth: Int) -> Bool {
-         let expr = raw.trimmingCharacters(in: .whitespaces)
--        guard !expr.isEmpty else { return false }
-+        guard !expr.isEmpty, depth < maxExpressionDepth else { return false }
- 
-         // Step 1: Resolve innermost parenthesized group first (highest precedence)
-         if let openIdx = expr.lastIndex(of: "("),
-            let afterOpen = expr.index(openIdx, offsetBy: 1, limitedBy: expr.endIndex),
-            let closeIdx = expr[afterOpen...].firstIndex(of: ")") {
-             let inner = String(expr[afterOpen..<closeIdx])
--            let innerResult = evaluateExpression(inner)
-+            let innerResult = evaluateExpression(inner, depth: depth + 1)
-             let before = expr[..<openIdx]
-             let after = expr[expr.index(after: closeIdx)...]
-             let rebuilt = before + (innerResult ? "true" : "false") + after
--            return evaluateExpression(String(rebuilt))
-+            return evaluateExpression(String(rebuilt), depth: depth + 1)
-         }
- 
-         // Step 2: OR has lowest precedence — split on first occurrence
-         if let orRange = expr.range(of: "||") {
-             let left = String(expr[..<orRange.lowerBound]).trimmingCharacters(in: .whitespaces)
-             let right = String(expr[orRange.upperBound...]).trimmingCharacters(in: .whitespaces)
--            return evaluateExpression(left) || evaluateExpression(right)
-+            return evaluateExpression(left, depth: depth + 1) || evaluateExpression(right, depth: depth + 1)
-         }
- 
-         // Step 3: AND
-         if let andRange = expr.range(of: "&&") {
-             let left = String(expr[..<andRange.lowerBound]).trimmingCharacters(in: .whitespaces)
-             let right = String(expr[andRange.upperBound...]).trimmingCharacters(in: .whitespaces)
--            return evaluateExpression(left) && evaluateExpression(right)
-+            return evaluateExpression(left, depth: depth + 1) && evaluateExpression(right, depth: depth + 1)
-         }
- 
-         // Step 4: NOT — only recognised at position 0
-         if expr.hasPrefix("!") {
-             let operand = String(expr.dropFirst()).trimmingCharacters(in: .whitespaces)
--            return !evaluateExpression(operand)
-+            return !evaluateExpression(operand, depth: depth + 1)
-         }
- 
-         // wbe supports both AdGuard and uBO syntax. Unknown flags are false.
-```
-
-**File**: `wBlockCoreService/ContentBlockerReloadPolicy.swift` (modified, +3/-1)
-```diff
-@@ -47,6 +47,7 @@ public enum ContentBlockerReloadPolicy {
-         _ targets: [ContentBlockerTargetInfo],
-         groupIdentifier: String,
-         maxConcurrent: Int = 1,
-+        failIfPaused: Bool = false,
-         reload: (@Sendable (ContentBlockerTargetInfo) async -> ContentBlockerService.ReloadAttemptResult)? = nil,
-         onResult: (TargetReload) async -> Void = { _ in }
-     ) async -> (results: [TargetReload], durationMs: Int) {
-@@ -55,7 +56,8 @@ public enum ContentBlockerReloadPolicy {
-             await ContentBlockerService.reloadIfNeeded(
-                 identifier: target.bundleIdentifier,
-                 targetRulesFilename: target.rulesFilename,
--                groupIdentifier: groupIdentifier
-+                groupIdentifier: groupIdentifier,
-+                failIfPaused: failIfPaused
-             )
-         }
-         var results: [TargetReload] = []
-```
-
-**File**: `wBlockCoreService/CosmeticFilteringPreference.swift` (modified, +13/-1)
-```diff
-@@ -9,6 +9,7 @@
- //
- 
- import Foundation
-+internal import WBEngine
- 
- public enum CosmeticFilteringPreference {
-     public static let storageKey = "cosmeticFilteringEnabled"
-@@ -110,7 +111,8 @@ public enum CosmeticFilteringPreference {
-                 hostUTF8.formIndex(after: &hostIndex)
-                 prefixUTF8.formIndex(after: &prefixIndex)
-             }
--            if matched, hostUTF8[hostIndex] == UInt8(ascii: ".") {
-+            if matched, hostUTF8[hostIndex] == UInt8(ascii: "."),
-+               isDomainEnding(normalizedHost[hostUTF8.index(after: hostIndex)...], of: normalizedHost) {
-                 return true
-             }
- 
-@@ -124,6 +126,16 @@ public enum CosmeticFilteringPreference {
-         return false
-     }
- 
-+    /// Whether `ending` is exactly the public suffix of `host`. What follows
-+    /// the name in a `name.*` entry is a domain ending and nothing more:
-+    /// `name.co.uk` is covered, `name.evil.com` is not.
-+    private static func isDomainEnding(_ ending: Substring, of host: String) -> Bool {
-+        guard let root = WBEngine.registrableDomain(of: host),
-+              let dot = root.firstIndex(of: ".")
-+        else { return false }
-+        return root[root.index(after: dot)...] == ending
-+    }
-+
-     public enum OverrideState: String, Sendable, Equatable {
-         case none
-         case included
-```
-
-**File**: `wBlockCoreService/DisabledSitesNormalizer.swift` (modified, +7/-0)
-```diff
-@@ -20,6 +20,13 @@ public enum DisabledSitesNormalizer {
-         if let portStart = candidate.firstIndex(of: ":") {
-             candidate = String(candidate[..<portStart])
-         }
-+        // Strip a single trailing ASCII DNS root dot on hostnames ("example.com." -> "example.com").
-+        if candidate.hasSuffix(".") {
-+            let withoutDot = String(candidate.dropLast())
-+            if !isIPv4Address(withoutDot) {
-+                candidate = withoutDot
+ private final class ChainProtocol: URLProtocol, @unchecked Sendable {
+-    nonisolated(unsafe) static var statuses: [Int] = [], bodies: [Data?] = [], requests: [URLRequest] = [], holdHosts: Set<String> = [], held: [ChainProtocol] = [], stopped = 0
++    nonisolated(unsafe) static var statuses: [Int] = [], bodies: [Data?] = [], redirects: [URL?] = [], requests: [URLRequest] = [], holdHosts: Set<String> = [], held: [ChainProtocol] = [], stopped = 0
+     private static let lock = NSLock()
++    private var isStopped = false
+     override class func canInit(with request: URLRequest) -> Bool { true }
+     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+     override func startLoading() {
+@@ -42,10 +43,24 @@ private final class ChainProtocol: URLProtocol, @unchecked Sendable {
+         if hold { return }
+         let status = Self.statuses.isEmpty ? 500 : Self.statuses.removeFirst()
+         let body = Self.bodies.isEmpty ? (status == 200 ? Data("||example.com^".utf8) : Data()) : (Self.bodies.removeFirst() ?? Data())
++        let redirect = Self.redirects.isEmpty ? nil : Self.redirects.removeFirst()
++        if let target = redirect {
++            let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: ["Location": target.absoluteString])!
++            client?.urlProtocol(self, wasRedirectedTo: URLRequest(url: target), redirectResponse: response)
++            DispatchQueue.global().asyncAfter(deadline: .now() + 0.02) { [weak self] in
++                guard let self, !Self.lock.withLock({ self.isStopped }) else { return }
++                self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
++                self.client?.urlProtocolDidFinishLoading(self)
 +            }
++            return
 +        }
-         // Every site entry already covers its subdomains, so "*.example.com"
-         // means the same as "example.com" (#870).
-         if candidate.hasPrefix("*.") {
+         respond(status: status, body: body)
+     }
+     override func stopLoading() {
+-        Self.lock.withLock { if let idx = Self.held.firstIndex(where: { $0 === self }) { Self.held.remove(at: idx); Self.stopped += 1 } }
++        Self.lock.withLock {
++            self.isStopped = true
++            if let idx = Self.held.firstIndex(where: { $0 === self }) { Self.held.remove(at: idx); Self.stopped += 1 }
++        }
+     }
+     private func respond(status: Int, body: Data) {
+         client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+@@ -196,6 +211,21 @@ struct FilterDownloadsAndValidationSuite {
+         expectEqual(FilterDiffUpdater.resolvePatchURL(metadata: meta, listURL: listURL)?.absoluteString, "https://cdn.example/patches/2025.11.10.1.patch", "absolute patch URL")
+         let rel = FilterDiffMetadata(diffPath: "../patches/2025.11.10.1.patch", diffName: "easylist", diffExpiresSeconds: 0, raw: .init(diffPath: nil, diffName: nil, diffExpires: nil))
+         expectEqual(FilterDiffUpdater.resolvePatchURL(metadata: rel, listURL: listURL)?.absoluteString, "https://subscribe.example.com/patches/2025.11.10.1.patch", "relative patch URL")
++        let disallowedPatches = [
++            "http://127.0.0.1:18081/patch", "https://127.0.0.1:18081/patch", "//127.0.0.1:18081/patch",
++            "https://[::1]:18081/patch", "https://localhost:18081/patch", "https://printer.local/patch",
++            "https://169.254.169.254/latest/meta-data/", "https://10.0.0.1/patch", "https://192.168.1.1/patch",
++            "http://cdn.example/patches/a.patch", "http://subscribe.example.com/patches/a.patch",
++            "https://user:pass@cdn.example/patches/a.patch", "file:///etc/passwd",
++        ]
++        for badPath in disallowedPatches {
++            let badMeta = FilterDiffMetadata(diffPath: badPath, diffName: "poc", diffExpiresSeconds: 0, raw: .init(diffPath: nil, diffName: nil, diffExpires: nil))
++            expect(FilterDiffUpdater.resolvePatchURL(metadata: badMeta, listURL: listURL) == nil, "rejected Diff-Path \(badPath)")
++        }
++        let localList = URL(string: "http://127.0.0.1:8080/lists/dev.txt")!
++        let portHop = FilterDiffMetadata(diffPath: "http://127.0.0.1:18081/admin", diffName: "poc", diffExpiresSeconds: 0, raw: .init(diffPath: nil, diffName: nil, diffExpires: nil))
++        expect(FilterDiffUpdater.resolvePatchURL(metadata: portHop, listURL: localList) == nil, "rejected local port-hop Diff-Path")
++        expectEqual(FilterDiffUpdater.resolvePatchURL(metadata: rel, listURL: localList)?.absoluteString, "http://127.0.0.1:8080/patches/2025.11.10.1.patch", "same-origin local relative patch URL")
+ 
+         var comps = DateComponents(year: 2025, month: 11, day: 10, hour: 0, minute: 0, second: 0)
+         comps.timeZone = TimeZone(identifier: "UTC")
+@@ -350,7 +380,9 @@ struct FilterDownloadsAndValidationSuite {
+         let session = URLSession(configuration: config)
+         defer
 ```
 
-**File**: `wBlockCoreService/FilterDiffUpdater.swift` (modified, +20/-8)
+**File**: `wBlockCoreService/FilterDiffUpdater.swift` (modified, +11/-3)
 ```diff
-@@ -79,6 +79,8 @@ public struct FilterDiffPatchBlock: Sendable, Equatable {
+@@ -132,14 +132,22 @@ public enum FilterDiffUpdater {
+     }
  
- /// Pure parser + applier for uBlock-Origin-style differential updates.
- public enum FilterDiffUpdater {
-+    /// Upper bound on lines in a baseline or patch (2x maxRules) so line-feed bodies cannot exhaust memory.
-+    public static let maxLines = 2_000_000
-     /// Parses `! Diff-Path:`, `! Diff-Name:` and `! Diff-Expires:` from the first
-     /// ~1 KB of a filter list's raw text.
-     ///
-@@ -179,7 +181,7 @@ public enum FilterDiffUpdater {
-     /// Parses a `.patch` file into a map of `diff-name` -> block. Returns `nil`
-     /// if the file contains no valid block (or any block is structurally invalid).
-     public static func parsePatchFile(_ patchText: String) -> [String: FilterDiffPatchBlock]? {
--        let diffLines = splitLF(patchText)
-+        guard let diffLines = splitLF(patchText) else { return nil }
-         let lineCount = diffLines.count
-         var index = 0
-         var result: [String: FilterDiffPatchBlock] = [:]
-@@ -189,11 +191,15 @@ public enum FilterDiffUpdater {
-             index += 1
-             if !line.hasPrefix("diff ") { continue }
- 
--            let tokens = line.split(omittingEmptySubsequences: true, whereSeparator: { $0.isWhitespace })
-             var name: String?
-             var checksum: String?
-             var declaredLines = 0
--            for token in tokens {
-+            // Stream tokens in place so an overlong diff header cannot allocate an array of Substrings.
-+            var rest = line
-+            while let start = rest.firstIndex(where: { !$0.isWhitespace }) {
-+                let end = rest[start...].firstIndex(where: { $0.isWhitespace }) ?? rest.endIndex
-+                let token = rest[start..<end]
-+                rest = rest[end...]
-                 guard let colonIndex = token.firstIndex(of: ":") else { continue }
-                 let key = token[..<colonIndex]
-                 if key.isEmpty { continue }
-@@ -225,7 +231,8 @@ public enum FilterDiffUpdater {
-             } else {
-                 blockText = ""
-             }
--            index += declaredLines
-+            // Advance by the clamped count so an attacker-supplied `lines:` value cannot overflow Int.
-+            index += available
- 
-             if result[resolvedName] == nil {
-                 result[resolvedName] = FilterDiffPatchBlock(
-@@ -245,8 +252,7 @@ public enum FilterDiffUpdater {
-     public static func applyRCSDiff(_ rcsDiff: String, to baseline: String) -> String? {
-         // Match uBO: split on `\n` only (preserves a trailing empty element when
-         // the baseline ends with a newline, which acts as a sentinel for appends).
--        let baseLines = splitLF(baseline)
--        let diffLines = splitLF(rcsDiff)
-+        guard let baseLines = splitLF(baseline), let diffLines = splitLF(rcsDiff) else { return nil }
-         let diffCount = diffLines.count
- 
-         var output: [Substring] = []
-@@ -350,16 +356,22 @@ public enum FilterDiffUpdater {
-         return try! NSRegularExpression(pattern: pattern, options: [])
-     }()
- 
--    private static func splitLF(_ text: String) -> [Substring] {
-+    /// Splits `text` on `\n` only. Returns nil when it has more than `maxLines` lines.
-+    private static func splitLF(_ text: String) -> [Substring]? {
-         var text = text
-         text.makeContiguousUTF8()
-         let utf8 = text.utf8
-+        var lineFeeds = 0
-+        for byte in utf8 where byte == 0x0A {
-+            lineFeeds += 1
-+            guard lineFeeds < maxLines else { return nil }
-+        }
-         func line(_ from: Int, _ to: Int) -> Substring {
-             text[utf8.index(utf8.startIndex, offsetBy: from)..<utf8.index(utf8.startIndex, offsetBy: to)]
+     /// Resolves `diffPath` (relative or absolute) against the filter list URL,
+-    /// mirroring uBO's `new URL(path, cdnURL)`.
++    /// mirroring uBO's `new URL(path, cdnURL)`, while rejecting non-public,
++    /// credentialed, non-HTTP(S), or protocol-downgraded destinations.
+     public static func resolvePatchURL(metadata: FilterDiffMetadata, listURL: URL) -> URL? {
+         let trimmed = metadata.diffPath.trimmingCharacters(in: .whitespaces)
+         guard !trimmed.isEmpty else { return nil }
++        let resolved: URL?
+         if let absolute = URL(string: trimmed), absolute.scheme != nil {
+-            return absolute
++            resolved = absolute
++        } else {
++            resolved = URL(string: trimmed, relativeTo: listURL)?.absoluteURL
          }
-         return utf8.withContiguousStorageIfAvailable { bytes in
-             var result: [Substring] = []
--            result.reserveCapacity(max(16, bytes.count / 48))
-+            result.reserveCapacity(lineFeeds + 1)
-             var start = 0
-             for i in 0..<bytes.count where bytes[i] == 0x0A {
-                 result.append(line(start, i))
+-        return URL(string: trimmed, relativeTo: listURL)?.absoluteURL
++        guard let patchURL = resolved,
++              UserScriptDownloadRedirectDelegate.allowsDestination(patchURL, from: listURL) else {
++            return nil
++        }
++        return patchURL
+     }
+ 
+     /// Extracts the embedded `YYYY.M.D.H` date-version from the patch path, if any,
+```
+
+**File**: `wBlockCoreService/FilterListFetchChain.swift` (modified, +72/-12)
+```diff
+@@ -28,7 +28,10 @@ public actor FilterPatchCache {
+ 
+     public init() {}
+ 
+-    func download(_ url: URL, session: URLSession, timeout: TimeInterval) async throws -> (Data, URLResponse) {
++    func download(_ url: URL, session: URLSession, timeout: TimeInterval, requirePublicHTTPS: Bool = false) async throws -> (Data, URLResponse) {
++        if requirePublicHTTPS, !UserScriptDownloadRedirectDelegate.isPublicHTTPS(url) {
++            throw URLError(.unsupportedURL)
++        }
+         let task: Task<(Data, URLResponse), Error>
+         if let existing = downloads[url] {
+             downloads[url]?.waiters += 1
+@@ -37,7 +40,8 @@ public actor FilterPatchCache {
+             task = Task {
+                 let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: timeout)
+                 let (data, response) = try await FilterListFetchChain.loadBounded(
+-                    request, session: session, maxBytes: FilterListTooLargeError.maxBytes
++                    request, session: session, maxBytes: FilterListTooLargeError.maxBytes,
++                    requirePublicHTTPS: requirePublicHTTPS
+                 )
+                 return (data, response as URLResponse)
+             }
+@@ -303,15 +307,26 @@ public enum FilterListFetchChain {
+     }
+ 
+     /// Streams a response in chunks and aborts the transfer immediately if the
+-    /// declared or received size exceeds `maxBytes`. When `allowRedirect` is set,
+-    /// any redirect hop it rejects is declined before being requested.
++    /// declared or received size exceeds `maxBytes`. Redirect hops are always
++    /// validated: custom `allowRedirect` if supplied, otherwise public-HTTPS /
++    /// same-origin rules via `UserScriptDownloadRedirectDelegate` (plus peer-IP
++    /// checks on cross-host or public-HTTPS fetches).
+     public static func loadBounded(
+         _ request: URLRequest,
+         session: URLSession,
+         maxBytes: Int,
++        requirePublicHTTPS: Bool = false,
+         allowRedirect: (@Sendable (URL) -> Bool)? = nil
+     ) async throws -> (Data, HTTPURLResponse) {
+-        let delegate = BoundedDownloadDelegate(maxBytes: maxBytes, allowRedirect: allowRedirect)
++        if requirePublicHTTPS, let url = request.url, !UserScriptDownloadRedirectDelegate.isPublicHTTPS(url) {
++            throw URLError(.unsupportedURL)
++        }
++        let delegate = BoundedDownloadDelegate(
++            requestedURL: request.url,
++            maxBytes: maxBytes,
++            requirePublicHTTPS: requirePublicHTTPS,
++            allowRedirect: allowRedirect
++        )
+         let task = session.dataTask(with: request)
+         task.delegate = delegate
+         return try await withTaskCancellationHandler {
+@@ -328,16 +343,27 @@ public enum FilterListFetchChain {
+     }
+ 
+     final class BoundedDownloadDelegate: NSObject, URLSessionDataDelegate, @unchecked Sendable {
++        private static let maxRedirects = 10
+         private let maxBytes: Int
++        private let redirectGuard: UserScriptDownloadRedirectDelegate?
+         private let allowRedirect: (@Sendable (URL) -> Bool)?
+         private let lock = NSLock()
+         private var continuation: CheckedContinuation<(Data, HTTPURLResponse), Error>?
+         private var response: HTTPURLResponse?
+         private var buffer = Data()
++        private var redirectCount = 0
+         private var settled = false
+ 
+-        init(maxBytes: Int, allowRedirect: (@Sendable (URL) -> Bool)? = nil) {
++        init(
++            requestedURL: URL? = nil,
++            maxBytes: Int,
++            requirePublicHTTPS: Bool = false,
++            allowRedirect: (@Sendable (URL) -> Bool)? = nil
++        ) {
+             self.maxBytes = maxBytes
++            self.redirectGuard = requestedURL.map {
++                UserScriptDownloadRedirectDelegate(requestedURL: $0, requirePublicHTTPS: requirePublicHTTPS)
++            }
+             self.allowRedirect = allowRedirect
+         }
+ 
+@@ -348,15 +374,39 @@ public enum FilterListFetchChain {
+             newRequest request: URLRequest,
+             completionHandler: @escaping (URLRequest?) -> Void
+         ) {
+-            guard let allowRedirect else {
+-                completionHandler(request)
++            lock.lock()
++            redirectCount += 1
++            let exceeded = redirectCount > Self.maxRedirects
++            lock.unlock()
++            guard !exceeded, let url = request.url, url.user == nil, url.password == nil else {
++                completionHandler(nil)
+                 return
+             }
+-            guard let url = request.url, allowRedirect(url) else {
++            let allowed: Bool
++            if let allowRedirect {
++                allowed = allowRedirect(url)
++            } else if let redirectGuard {
++                allowed = redirectGuard.allows(url)
++            } else {
++                allowed = UserScriptDownloadRedirectDelegate.isPublicHTTPS(url)
++            }
++            guard allowed else {
+       
+```
+
+**File**: `wBlockCoreService/UserScript.swift` (modified, +20/-6)
+```diff
+@@ -485,17 +485,31 @@ final class UserScriptDownloadRedirectDelegate: NSObject, URLSessionTaskDelegate
+     }
+ 
+     static func isPublicHTTPS(_ url: URL) -> Bool {
+-        url.scheme?.lowercased() == "https" && url.host.map(isPublicHost) == true
++        url.scheme?.lowercased() == "https"
++            && url.user == nil && url.password == nil
++            && url.host.map(isPublicHost) == true
+     }
+ 
+-    func allows(_ url: URL) -> Bool {
++    static func allowsDestination(_ url: URL, from requestedURL: URL, requirePublicHTTPS: Bool = false) -> Bool {
+         guard let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme),
++              url.user == nil, url.password == nil,
+               let host = url.host else { return false }
+-        if requirePublicHTTPS { return scheme == "https" && Self.isPublicHost(host) }
+-        if Self.normalizedHost(host) == requestedURL.host.map(Self.normalizedHost) {
+-            return requestedURL.scheme?.lowercased() != "https" || scheme == "https"
++        if requirePublicHTTPS { return scheme == "https" && isPublicHost(host) }
++        if normalizedHost(host) == requestedURL.host.map(normalizedHost) {
++            let requestedScheme = requestedURL.scheme?.lowercased()
++            guard requestedScheme != "https" || scheme == "https" else { return false }
++            if !isPublicHost(host) {
++                let targetPort = url.port ?? (scheme == "https" ? 443 : 80)
++                let sourcePort = requestedURL.port ?? (requestedScheme == "https" ? 443 : 80)
++                guard targetPort == sourcePort else { return false }
++            }
++            return true
+         }
+-        return scheme == "https" && Self.isPublicHost(host)
++        return scheme == "https" && isPublicHost(host)
++    }
++
++    func allows(_ url: URL) -> Bool {
++        Self.allowsDestination(url, from: requestedURL, requirePublicHTTPS: requirePublicHTTPS)
+     }
+ 
+     func urlSession(_ session: URLSession, task: URLSessionTask,
+```
+
+---
+
+### Incident Patch 2: `8e48afd8` (2026-12-16)
+**Commit Message**: fix(scripts): re-register dynamic content scripts on Safari restart and self-heal missed userscript injections (#1275)
+
+**File**: `extension-src/background.js` (modified, +59/-18)
+```diff
+@@ -1137,7 +1137,21 @@
+       : await readNativeRecently({ action: "getNoAutoplayState" }).catch(() => null);
+     return typeof response?.active === "boolean" ? response.active : (cachedEnabled || null);
+   };
+-  const injectFiles = (target, files) => browser.scripting.executeScript({ target, files, injectImmediately: true }).catch(() => {});
++  const injectFiles = async (target, files) => {
++    if (typeof browser.scripting?.executeScript !== "function") return false;
++    try {
++      await browser.scripting.executeScript({ target, files, injectImmediately: true });
++      return true;
++    } catch (_) {
++      if (typeof target?.tabId === "number" && Array.isArray(target.frameIds) && target.frameIds.length === 1 && target.frameIds[0] === 0) {
++        try {
++          await browser.scripting.executeScript({ target: { tabId: target.tabId }, files, injectImmediately: true });
++          return true;
++        } catch (_) {}
++      }
++      return false;
++    }
++  };
+   const injectNoAutoplay = target => injectFiles(target, NO_AUTOPLAY_SCRIPT.js);
+   const FEATURE_SYNC_REVALIDATE_INTERVAL_MS = 30000;
+   let noAutoplaySync = Promise.resolve();
+@@ -1210,6 +1224,8 @@
+   const DYNAMIC_SCRIPTS_RETRY_INTERVAL_MS = 2000;
+   let dynamicScriptsSync = Promise.resolve();
+   let lastDynamicScriptsSync = 0;
++  let lastUserscriptReRegisterAt = 0;
++  let userscriptReRegisterPromise = null;
+   let dynamicScriptsSyncEpoch = 0;
+   let lastSyncedDynamicScriptsSignature = null;
+   let zapperAllUrlsFallbackKey = null;
+@@ -1238,8 +1254,25 @@
+     && sameStringList(existing.excludeMatches, spec.excludeMatches)
+     && (!checkRuntime || (existing.world === spec.world && existing.allFrames === spec.allFrames && existing.runAt === spec.runAt))
+   ));
+-  const syncDynamicContentScripts = (force = false, preloaded = null) => {
+-    if (!force && !preloaded && Date.now() - lastDynamicScriptsSync < FEATURE_SYNC_REVALIDATE_INTERVAL_MS) return dynamicScriptsSync;
++  const reRegisterUserscriptsScript = () => {
++    if (!canRegisterNoAutoplay || userScriptsActiveState !== true) return Promise.resolve(false);
++    const now = Date.now();
++    if (userscriptReRegisterPromise || now - lastUserscriptReRegisterAt < 10000) return userscriptReRegisterPromise || Promise.resolve(false);
++    lastUserscriptReRegisterAt = now;
++    userscriptReRegisterPromise = (async () => {
++      await browser.scripting.unregisterContentScripts({ ids: [USERSCRIPTS_SCRIPT.id] }).catch(() => {});
++      if (userScriptsActiveState !== true) return false;
++      await browser.scripting.registerContentScripts([USERSCRIPTS_SCRIPT]);
++      return true;
++    })().catch(error => {
++      console.warn("[wBlock] Userscript content script re-registration failed:", error);
++      return false;
++    }).finally(() => { userscriptReRegisterPromise = null; });
++    return userscriptReRegisterPromise;
++  };
++  const syncDynamicContentScripts = (force = false, preloaded = null, options = null) => {
++    const reRegister = options?.reRegister === true;
++    if (!force && !reRegister && !preloaded && Date.now() - lastDynamicScriptsSync < FEATURE_SYNC_REVALIDATE_INTERVAL_MS) return dynamicScriptsSync;
+     lastDynamicScriptsSync = Date.now();
+     const epoch = dynamicScriptsSyncEpoch, mutationEpoch = dynamicMutationEpoch;
+     dynamicScriptsSync = dynamicScriptsSync.then(async () => {
+@@ -1317,29 +1350,29 @@
+       }
+       const sigObj = matches => JSON.stringify({ userScriptsActive, redirectGuardActive, redirectGuardMatches, redirectGuardExcludeMatches, zapperActive, zapperMatches: matches });
+       const initialSignature = sigObj(effectiveZapperMatches);
+-      if (!force && lastSyncedDynamicScriptsSignature === initialSignature) return;
++      if (!force && !reRegister && lastSyncedDynamicScriptsSignature === initialSignature) return;
+       if (canRegisterNoAutoplay) {
+         const ids = [USERSCRIPTS_SCRIPT.id, REDIRECT_GUARD_SCRIPT_ID, ZAPPER_SCRIPT_ID];
+         const installed = await browser.scripting.getRegisteredContentScripts({ ids }).catch(() => []);
+         const byId = new Map((installed || []).filter(s => typeof s?.id === "string").map(s => [s.id, s]));
+         const existingUS = byId.get(USERSCRIPTS_SCRIPT.id);
+-        if (!isRegisteredScriptCurrent(existingUS, userScriptsActive, USERSCRIPTS_SCRIPT)) {
++        if ((reRegister && userScriptsActive) || !isRegisteredScriptCurrent(existingUS, userScriptsActive, USERSCRIPTS_SCRIPT)) {
+           await browser.scripting.unregisterContentScripts({ ids: [USERSCRIPTS_SCRIPT.id] }).catch(() => {});
+           if (userScriptsActive) {
+             await browser.scripting.registerContentScripts([USERSCRIPTS_SCRIPT]).catch(error => console.warn("[wBlock] Userscript content script registration failed:", error));
+           }
+         }
+         const existingRG = byId.get(REDIRECT_GUARD_SCRIPT_ID);
+         const rgSpec = { id: REDIRECT_GUARD_SCRIPT_ID, js: ["redirect-guard.js"], matches: redirectGuardMatches, excludeMatches
+```
+
+**File**: `extension-src/content.js` (modified, +9/-2)
+```diff
+@@ -186,8 +186,15 @@
+     const configPromise = requestInitialization();
+     initializationStatePromise = configPromise.then(stateFromInitResponse);
+     const response = await configPromise;
+-    if (response?.userScriptsActive === true && !window.wBlockUserscriptInjectorHasRun && /^https?:$/.test(location.protocol) && !isCloudflareChallenge()) {
+-      void browser.runtime.sendMessage({ action: "wblock:ensureUserscriptInjector" }).catch(() => {});
++    if (response?.userScriptsActive !== false && !window.wBlockUserscriptInjectorHasRun && /^https?:$/.test(location.protocol) && !isCloudflareChallenge()) {
++      void (async () => {
++        for (const delay of [0, 150, 500, 1500]) {
++          if (delay) await sleep(delay);
++          if (window.wBlockUserscriptInjectorHasRun || isCloudflareChallenge()) return;
++          const reply = await browser.runtime.sendMessage({ action: "wblock:ensureUserscriptInjector" }).catch(() => null);
++          if (reply?.injected === true || reply?.active === false) return;
++        }
++      })();
+     }
+     if (await initializationStatePromise) {
+       if (window.top === window && (response?.disabled === true || response?.paused === true)) {
+```
+
+**File**: `scripts/test_dynamic_content_scripts.mjs` (modified, +56/-1)
+```diff
+@@ -15,14 +15,15 @@ const { check } = suite;
+ const defaultDynamicState = { userScriptsActive: false, zapperActive: false, zapperHosts: [], zapperPaused: false, hasAnyZapperHostState: false };
+ const loadDynamicBg = ({
+   source, canRegister = true, dynamicState = defaultDynamicState, storage = {}, tabs = [], initialRegisteredScripts = [],
+-  rejectHostMatches = false, rejectMatchOriginAsFallback = false, rejectUserscriptRegister = false, removeParamHandler = null, nativeHandler = null,
++  rejectHostMatches = false, rejectMatchOriginAsFallback = false, rejectUserscriptRegister = false, removeParamHandler = null, nativeHandler = null, onRegister = null,
+ }) => {
+   let cur = { ...defaultDynamicState, ...dynamicState };
+   const h = makeBackgroundHarness({
+     source, canRegister, storage, tabs, removeParamHandler, initialRegisteredScripts, isAllowedIncognito: true,
+     tabsGet: (id) => tabs.find((t) => t.id === id) || { id, url: "https://example.com/" },
+     executeScript: async () => [{ result: false }],
+     registerScriptValidator: (s) => {
++      if (onRegister) onRegister(s);
+       if (rejectMatchOriginAsFallback && Object.hasOwn(s, "matchOriginAsFallback")) throw new Error("matchOriginAsFallback unsupported");
+       if (rejectUserscriptRegister && s.id === "wblock-userscripts") throw new Error("userscript registration failed");
+       if (rejectHostMatches && s.id === "wblock-zapper" && !s.matches.includes("<all_urls>")) throw new Error("invalid host pattern");
+@@ -330,6 +331,60 @@ for (const [label, bgPath] of BACKGROUND_FILES) {
+       hadWarmInitially && clearedByDnrPort && rgAfterDnr?.excludeMatches?.includes("*://*.news.example/*")
+         && clearedOnPausedWake && !hManyRG.getRegistered().some((s) => s.id === "wblock-redirect-guard"));
+   }
++
++  // 5f. Safari 17.4 restart recovery: onStartup re-registers stale dynamic scripts and
++  // wblock:ensureUserscriptInjector self-heals stale registration + falls back when native sync failed (#1275)
++  {
++    const staleUS = {
++      id: "wblock-userscripts",
++      js: ["userscript-injector.js"],
++      matches: ["<all_urls>"],
++      excludeMatches: [
++        "*://challenges.cloudflare.com/*",
++        "*://*.challenges.cloudflare.com/*",
++        "*://*/cdn-cgi/challenge*",
++      ],
++      allFrames: true,
++      runAt: "document_start",
++    };
++    let registerCalls = 0;
++    const h = loadDynamicBg({
++      source,
++      storage: { "wblock.userScriptsActive.v1": true },
++      dynamicState: { userScriptsActive: true },
++      initialRegisteredScripts: [staleUS],
++      tabs: [{ id: 91, url: "https://restart.example/" }],
++      onRegister: (s) => { if (s.id === "wblock-userscripts") registerCalls += 1; },
++    });
++    await settle(20);
++    // Initial wake sees staleUS as matching, so 0 re-registers before onStartup or ensureUserscriptInjector.
++    const sender = { tab: { id: 91, url: "https://restart.example/" }, frameId: 0, url: "https://restart.example/" };
++    h.executed.length = 0;
++    const ensureHeal = await h.onMessage({ action: "wblock:ensureUserscriptInjector" }, sender);
++    await settle(20);
++    const healedByEnsure = ensureHeal?.ok === true && ensureHeal?.injected === true && registerCalls === 1
++      && h.executed.some((c) => c.target?.tabId === 91 && c.files?.includes("userscript-injector.js"));
++
++    registerCalls = 0; h.executed.length = 0;
++    await Promise.all(h.events.onStartup.emit());
++    await settle(25);
++    const reregisteredOnStartup = registerCalls === 1
++      && h.executed.some((c) => c.target?.tabId === 91 && c.files?.includes("userscript-injector.js"));
++
++    // Even when startup native state fails completely, persisted userScriptsActive still injects on demand.
++    const hNativeFail = loadDynamicBg({
++      source,
++      storage: { "wblock.userScriptsActive.v1": true },
++      nativeHandler: (m) => (m.action === "getExtensionStartupState" || m.action === "getDynamicScriptsState" ? { ok: false } : undefined),
++    });
++    await settle(20);
++    const failInit = await hNativeFail.onMessage({ type: "InitContentScript", includeUserScripts: false }, sender);
++    const failEnsure = await hNativeFail.onMessage({ action: "wblock:ensureUserscriptInjector" }, sender);
++    check(`[${label}] Safari 17.4 restart recovery re-registers onStartup, self-heals on ensure, and honors persisted state (#1275)`,
++      healedByEnsure && reregisteredOnStartup
++        && failInit?.userScriptsActive === true && failEnsure?.ok === true && failEnsure?.injected === true
++        && hNativeFail.executed.some((c) => c.target?.tabId === 91 && c.files?.includes("userscript-injector.js")));
++  }
+ }
+ 
+ // 6. content.js wblock:pageSupportProbe & contextmenu target capture (canonical & minified)
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/content.js` (modified, +19/-19)
+```diff
+@@ -1,20 +1,20 @@
+ /*! Generated artifact — do not edit. Edit extension-src/content.js and run scripts/minify-extension-js.sh */
+-(function(u){"use strict";const S={InitContentScript:"InitContentScript"};if(!u||!u.runtime||!u.runtime.sendMessage)return;const m=t=>new Promise(e=>setTimeout(e,t));let h=!1;const x=/just a moment|verifying you are human|attention required|enable cookies/i,k=()=>{h||(h=!0,console.info("[wBlock] Cloudflare challenge context detected \u2014 skipping content script."))},L=()=>{try{const t=typeof window.location?.hostname=="string"?window.location.hostname:"",e=typeof window.location?.pathname=="st\
+-ring"?window.location.pathname:"";return t==="challenges.cloudflare.com"||t.endsWith(".challenges.cloudflare.com")||e.startsWith("/cdn-cgi/challenge")}catch{return!1}};if(L()){k();return}const f=(t=!1)=>(!h&&(L()||x.test(document.title||"")||t&&document.querySelector("#challenge-form,#challenge-stage,#challenge-runner"))&&k(),h),v=[0,50,150,400,1e3,2500],P=/"type"\s*:\s*"matches-(?:prop|property)"/,C=async(t,e,n,i)=>{for(const o of v){o&&await m(o);const a=await u.runtime.sendMessage({action:t,[e]:n}).
+-catch(()=>null);if(a?.injected)return;i&&(n=i(a,n))}};let E=!1;const T=async()=>{for(const t of v){if(t&&await m(t),M()||f(!0))return!0;const e=await u.runtime.sendMessage({action:"wblock:restoreFrameStyles"}).catch(()=>null);if(e?.restored||e?.state==="empty"||e?.state==="inactive")return!0}if(document.visibilityState&&document.visibilityState!=="visible"){const t=e=>{!e||!e.isTrusted||document.visibilityState!=="visible"||(document.removeEventListener("visibilitychange",t),_())};document.addEventListener(
+-"visibilitychange",t)}return!1},R=t=>{if(typeof t!="string")return null;const e=t.trim(),n=e.indexOf("{"),i=e.lastIndexOf("}");if(n<=0||i<=n)return null;const o=e.slice(0,n).trim(),a=e.slice(n+1,i).trim();if(o.startsWith("@")){const c=R(a);return c?{...c,prefix:`${o} { ${c.prefix}`,suffix:`${c.suffix} }`}:null}const r=o.match(/^(.*?)(::[a-z-]+(?:\([^)]*\))?)$/i),s=(r?r[1]:o).trim(),l=r?r[2]:"";return s&&a?{prefix:"",suffix:"",selector:s,pseudo:l,decl:a}:null},$=(t,e)=>{const n=[...e.map(R).filter(
+-Boolean),...t.filter(r=>typeof r=="string"&&r.trim()).map(r=>({prefix:"",suffix:"",selector:r.trim(),pseudo:"",decl:"display: none !important;"}))];if(n.length===0)return;let i=null;const o=new Set,a=()=>{let r=!1;for(let s=0;s<n.length;s+=1){const l=`data-wblock-r-${s}`;let c=[];try{c=document.querySelectorAll(n[s].selector)}catch{continue}for(let d=0;d<c.length;d+=1)typeof c[d].setAttribute=="function"&&c[d].setAttribute(l,"1");c.length>0&&!o.has(s)&&(o.add(s),r=!0)}r&&(i||(i=document.createElement(
+-"style"),i.setAttribute("type","text/css"),(document.head||document.documentElement).appendChild(i),E=!0),i.textContent=[...o].map(s=>{const l=n[s];return`${l.prefix}[data-wblock-r-${s}="1"]${l.pseudo} { ${l.decl} }${l.suffix}`}).join(`
+-`))};a(),typeof MutationObserver=="function"&&(document.documentElement||document)&&new MutationObserver(a).observe(document.documentElement||document,{childList:!0,subtree:!0})},U=t=>{try{const e=location.protocol.startsWith("http"),n=t.css||[],i=t.styles||[];(n.length>0||i.length>0)&&(e?T():$(n,i));const o=t.procedural||[];if(o.length>0){const r=[],s=[];for(const d of o)(P.test(d)?s:r).push(d);const l=typeof window.wbeProcedural?.apply=="function";l&&r.length>0&&window.wbeProcedural.apply(r);const c=l?
+-s:o;c.length>0&&e&&C("wblock:injectProcedural","procedural",c)}const a=t.scriptlets||[];a.length>0&&e&&C("wblock:injectScriptlets","scriptlets",a,(r,s)=>Array.isArray(r?.failedScriptlets)?r.failedScriptlets:s)}catch(e){console.error(`[wBlock] Failed to apply configuration in content script: ${e&&e.stack||e}`)}};let w;const y=[250,1e3,3e3,6e3],A=t=>Promise.resolve(t?.state==="error"||!(t&&typeof t.disabled=="boolean"&&typeof t.paused=="boolean")||t.disabled||t.paused),I=async()=>{if(f())return;const t={
+-type:S.InitContentScript,includeUserScripts:!1,origin:window.origin},n=(async()=>{for(let o=0;;o+=1){const a=await u.runtime.sendMessage(t).catch(r=>({type:S.InitContentScript,state:"error",error:String(r?.message||r)}));if(a?.state!=="error"||o>=y.length||f())return a;await m(y[o])}})();w=n.then(A);const i=await n;if(i?.userScriptsActive===!0&&!window.wBlockUserscriptInjectorHasRun&&/^https?:$/.test(location.protocol)&&!f()&&u.runtime.sendMessage({action:"wblock:ensureUserscriptInjector"}).catch(
+-()=>{}),await w){if(window.top===window&&(i?.disabled===!0||i?.paused===!0))try{localStorage.removeItem("__wblock_scriptlets_v1")}catch{}return}if(window.top===window&&/(^|\.)youtube\.com$/.test(window.location.hostname)){const o=()=>{u.runtime.sendMessage({action:"wblock:youtubeQuality"}).catch(()=>{})};document.addEventListener("playing",a=>{a.target.matches?.("video.html5-main-video")&&o()},!0),document.addEventListener("yt-navigate-finish",o),document.querySelector("video.html5-main-video")?.
+-readyState>=2&&o()}i?.payload&&!f(!0)&&U(i.payload)};let g;const M=
+```
+
+---
+
+### Incident Patch 3: `e8398812` (2026-12-18)
+**Commit Message**: fix(blocking): hide Generation-NT reserved ad slots in Safari Content Blockers (#1281)
+
+**File**: `scripts/test_content_blocker_pipeline.swift` (modified, +12/-0)
+```diff
+@@ -491,6 +491,18 @@ struct ContentBlockerPipelineTests {
+             check(!safariBlocks("https://adservice.google.com/adsid/integrator.js", on: "www.paramountplus.com", type: "script", in: blockers), "Paramount adservice integrator allowed")
+             check(safariBlocks("https://pubads.g.doubleclick.net/ondemand/hls/content/123/vid/456/streams/789/time-events.json", on: "www.paramountplus.com", type: "raw", in: blockers), "Paramount DAI time-events.json still blocked")
+             check(safariBlocks("https://pubads.g.doubleclick.net/ondemand/hls/content/123/vid/456/streams/789/master.m3u8", on: "example.com", type: "media", in: blockers), "Unrelated site pubads still blocked")
++
++            // 4. Generation-NT GAM ad wrappers compile to native css-display-none rules for SFSafariViewController (#1281).
++            let gntCssSelectors = blockers.flatMap { $0 }.compactMap { rule -> String? in
++                guard (rule["action"] as? [String: Any])?["type"] as? String == "css-display-none",
++                      let trigger = rule["trigger"] as? [String: Any],
++                      let domains = trigger["if-domain"] as? [String],
++                      domains.contains(where: { $0 == "*generation-nt.com" || $0 == "generation-nt.com" })
++                else { return nil }
++                return (rule["action"] as? [String: Any])?["selector"] as? String
++            }
++            check(gntCssSelectors.contains(where: { $0.contains("div.pub") })
++                  && gntCssSelectors.contains(where: { $0.contains("div[id^=\"gam-\"]") }), "Generation-NT native css-display-none rules emitted (#1281)")
+         }
+     }
+ 
+```
+
+**File**: `wBlockCoreService/wBlockCoreService.swift` (modified, +7/-1)
+```diff
+@@ -173,7 +173,8 @@ private struct StoredTargetSourceRuleProvenance: Codable, Equatable {
+     // 24: strip Facebook Watch/Reels ad breaks and sponsored entries and close ghost_owl DOM iframe bypasses (#1264).
+     // 25: block sgalinski TYPO3 Cookie Optin (sg_cookie_optin / cookieOptin.js) when AdGuard Cookie Notices is enabled so hiding #SgCookieOptin does not leave pages inert (#1209).
+     // 26: block Admiral's rotated truescuba.com CDN, disable uBlock's broad .mp4 media redirect on tubitv.com for Safari native HLS fMP4 playback, and restore Paramount+ Google DAI compatibility rules (#1278).
+-    public static let embeddedCompatibilityRulesVersion = "26"
++    // 27: hide Generation-NT's reserved-height GAM ad slots via native Content Blocker CSS so SFSafariViewController leaves no blank gaps (#1281).
++    public static let embeddedCompatibilityRulesVersion = "27"
+     /// The engine and Safari level outputs are compiled for; see SafariVersionDetection.
+     public static var compilerIdentity: String { SafariVersionDetection.compilerIdentity }
+     public static var upgradeSignature: String {
+@@ -290,6 +291,11 @@ pornhub.*##div:has(> ins.adsbytrafficjunky)
+ xnxx.*,xvideos.*###content-ad-top-zone-contener
+ xnxx.*,xvideos.*###content-ad-top-zone
+ 
++! Generation-NT reserves 250px min-height on inline GAM ad slots before gpt.js loads (#1281).
++! Collapse them with native Content Blocker CSS so SFSafariViewController (no Web Extension GPT shim) leaves no blank gaps.
++generation-nt.com##div.pub
++generation-nt.com##div[id^="gam-"]
++
+ ! NameMC Ad-Shield/Network N compatibility
+ ||html-load.com^$script,domain=namemc.com
+ ||kumo.network-n.com^$script,domain=namemc.com
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1280** (2026-12-18): Translate the YouTube video quality strings (@mountaa)
 - **PR #1269** (2026-12-15): perf(extension): cut iOS DNR/userscript memory spikes and cold-start storms (@huseyinbal05)
 - **PR #1268** (2026-12-14): fix: address Anthropic OSS Scanner findings across engine, extension, core, and app (-10.7k LOC) (@0xCUB3)
 - **PR #1263** (2026-12-13): Reduce iOS apply memory, eliminate double compiles, and make background scans no-compile (@huseyinbal05)
 - **PR #1261** (2026-12-13): perf(dnr): isolate disabled-site rules and skip advanced rules on site toggles (@huseyinbal05)
 - **PR #1260** (2026-12-13): perf(extension): host-key rule cache and eliminate double XPC on stale hits (@huseyinbal05)
-- **PR #1253** (2026-12-12): Replace the redundant Apply Now button with inline redirect save feedback (@0xCUB3)
 
 ---
 
@@ -3311,49 +2738,49 @@ Discovered by Anthropic's OSS Scanner, as vulnerability ANT-20
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. app): roll back partial content-blocking pause outputs on failed resume
+## X. security): validate filter-list redirects and absolute Diff-Path URLs against SS
 
 **RULE**:
-When implementing operations in `wBlock/AppFilterManager+ApplyPipeline.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/test_filter_downloads_and_validation.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `75da185e`: app): roll back partial content-blocking pause outputs on failed resume. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f23c6139`: security): validate filter-list redirects and absolute Diff-Path URLs against SSRF. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `wBlock/AppFilterManager+ApplyPipeline.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/test_filter_downloads_and_validation.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-                let failureDescription = statusDescription
-                if wasContentBlockingPaused {
-                    _ = await clearAllExtensionsAndEngine(ignoringCancellation: true)
-                } else if priorPaused.contains(.filters) || priorPaused.contains(.elementZapper) {
-                    if !Task.isCancelled && !ApplyCancellation.isCancelled {
-                        await applyChangesUnlocked(allowUserInteraction: false, prepareState: false, skipPreApplyUpdates: true, allowPausedResume: false)
-                    }
-                    if !lastApplySucceeded {
-                        _ = await clearAllExtensionsAndEngine(ignoringCancellation: true)
-                        markNonSelectionChangesPending(persist: false)
-                    }
-                }
-                hasError = true
-                statusDescription = failureDescription.isEmpty
-                    ? LocalizedStrings.text("Failed to resume blocking.", comment: "Apply pipeline resume failure status")
-                    : failureDescription
+    nonisolated(unsafe) static var statuses: [Int] = [], bodies: [Data?] = [], redirects: [URL?] = [], requests: [URLRequest] = [], holdHosts: Set<String> = [], held: [ChainProtocol] = [], stopped = 0
+    private var isStopped = false
+        let redirect = Self.redirects.isEmpty ? nil : Self.redirects.removeFirst()
+        if let target = redirect {
+            let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: ["Location": target.absoluteString])!
+            client?.urlProtocol(self, wasRedirectedTo: URLRequest(url: target), redirectResponse: response)
+            DispatchQueue.global().asyncAfter(deadline: .now() + 0.02) { [weak self] in
+                guard let self, !Self.lock.withLock({ self.isStopped }) else { return }
+                self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+                self.client?.urlProtocolDidFinishLoading(self)
+            }
+            return
+        }
+        Self.lock.withLock {
+            self.isStopped = true
+            if let idx = Self.held.firstIndex(where: { $0 === self }) { Self.held.remove(at: idx); Self.stopped += 1 }
+        }
+        let
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                if wasContentBlockingPaused { _ = await clearAllExtensionsAndEngine(ignoringCancellation: true) }
-                if statusDescription.isEmpty {
-                    statusDescription = LocalizedStrings.text("Failed to resume blocking.", comment: "Apply pipeline resume failure status")
-                }
+    nonisolated(unsafe) static var statuses: [Int] = [], bodies: [Data?] = [], requests: [URLRequest] = [], holdHosts: Set<String> = [], held: [ChainProtocol] = [], stopped = 0
+        Self.lock.withLock { if let idx = Self.held.firstIndex(where: { $0 === self }) { Self.held.remove(at: idx); Self.stopped += 1 } }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75da185e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f23c6139` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

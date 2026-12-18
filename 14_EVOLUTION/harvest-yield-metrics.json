@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T22:03:06.135Z",
-  "total_cycles_completed": 18937,
-  "total_learnings_persisted": 18937,
-  "total_rules_promoted": 16071,
+  "last_updated": "2026-12-18T22:17:20.220Z",
+  "total_cycles_completed": 18939,
+  "total_learnings_persisted": 18939,
+  "total_rules_promoted": 16072,
   "history": [
-    {
-      "timestamp": "2026-12-18T03:08:40.419Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T03:08:45.958Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T03:22:30.340Z",
       "repository": "ibm-granite/granite-docling-v2-2b",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T22:03:06.135Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T22:17:13.019Z",
+      "repository": "Qwen/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-qwen-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T22:17:20.220Z",
+      "repository": "0xCUB3/wBlock",
+      "learningId": "learn-github-0xcub3-wblock",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
