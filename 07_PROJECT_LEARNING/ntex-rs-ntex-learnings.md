@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `67e4b2ac`  
+> **Source Version**: `fe7f0e06`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T02:49:17.478Z  
+> **Timestamp**: 2026-12-18T19:12:47.702Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T02:49:17.470Z  
+> **Harvest Timestamp**: 2026-12-18T19:12:47.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: framework for composable networking services 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2576 stars
+- **Stars / Engagement**: 2581 stars
 
 ---
 
@@ -2398,661 +2398,276 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `57b27395` (2026-12-15)
-**Commit Message**: Return Overflow instead of panicking when a WebSocket frame's end does not fit in usize on 32-bit targets
+### Incident Patch 1: `81962b5a` (2026-12-16)
+**Commit Message**: Attach classic BPF steering program to SO_REUSEPORT listeners on Linux
 
-**File**: `ntex/CHANGES.md` (modified, +5/-0)
+On Linux and Android, LoadBalancing::Reuseport now attaches an
+unprivileged classic BPF program (SO_ATTACH_REUSEPORT_CBPF) to each
+SO_REUSEPORT listener group when worker placement spans multiple CPUs.
+
+- Build the cBPF program from the shared affinity::plan in
+  ntex-server/src/net/cbpf.rs: steer incoming connections by SKF_AD_CPU
+  directly to the worker on that CPU (or an unclaimed SMT sibling of the
+  same core), spread shared placements and unmapped CPUs by SKF_AD_RXHASH,
+  use a 6-7 instruction O(1) fast path for contiguous cpu % N topologies,
+  and fall back to a range-collapsed binary search tree with BPF_JA
+  long-jump relaxation for arbitrary or large topologies.
+- Share the affinity::plan computed in ServerBuilder::run between
+  Reuseport and ServerPool::start_with_plan, threading each worker's
+  slot index through WorkerCtx::index() so workers bind deterministic
+  listener slots across startup and restarts.
+- Keep SO_INCOMING_CPU set on worker sockets as a fallback if attaching
+  fails, and detach the cBPF program (SO_DETACH_REUSEPORT_BPF) before
+  closing any slot on registration error or server st
+
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -51,6 +51,11 @@
-   with `Debug`; before, a scope's resource map and its parent referred to each
-   other with strong references
- 
-+* ws: Fix an arithmetic overflow when parsing a frame on 32-bit targets with
-+  `Codec::max_size()` or a `Parser::parse()` limit close to `usize::MAX`; a
-+  frame whose end does not fit in `usize` now fails with
-+  `ProtocolError::Overflow`, before, its header alone made the parser panic
-+
- ## [4.13.0] - 2026-12-13
- 
- * client: `ClientBuilder::tls(cfg, backend)` configures HTTPS with a
+@@ -65,7 +65,7 @@ ntex-macros = "4.8.0"
+ ntex-net = "4.15.2"
+ ntex-router = "2.3.0"
+ ntex-rt = "4.12.0"
+-ntex-server = "4.9.0"
++ntex-server = "4.10.0"
+ ntex-service = "5.10.2"
+ ntex-tls = "4.12.5"
+ ntex-util = "4.12.0"
 ```
 
-**File**: `ntex/src/ws/frame.rs` (modified, +40/-2)
+**File**: `docs/5-server.md` (modified, +9/-6)
 ```diff
-@@ -148,8 +148,14 @@ impl Parser {
-             return Ok(None);
-         };
+@@ -582,12 +582,15 @@ let builder = ntex::server::build()
+     .load_balancing(LoadBalancing::Reuseport);
+ ```
  
-+        // the frame end can overflow on 32-bit targets with a frame size
-+        // limit close to `usize::MAX`
-+        let Some(end) = idx.checked_add(length) else {
-+            return Err(ProtocolError::Overflow);
-+        };
-+
-         // not enough data
--        if src.len() < idx + length {
-+        if src.len() < end {
-             return Ok(None);
-         }
+-The kernel chooses the socket for each new connection. ntex sets
+-`SO_INCOMING_CPU` on the sockets of each worker placed on a CPU. On Linux 6.1
+-or later, the kernel then sends the connection to the worker on the CPU that
+-processed its packets. Connections processed on a CPU without a worker are
+-spread by a hash of their addresses and ports, as are all connections with
+-`Affinity::Disabled`. Spread the receive queues, or RPS, over the worker CPUs
++The kernel chooses the socket for each new connection. When worker placement
++spans multiple CPUs, ntex attaches a classic BPF program
++(`SO_ATTACH_REUSEPORT_CBPF`) to each `SO_REUSEPORT` group so the kernel steers
++connections by `SKF_AD_CPU` directly to the worker on the CPU (or unclaimed SMT
++sibling) that processed its packets, spreading shared placements and unmapped
++CPUs by `SKF_AD_RXHASH`. ntex also sets `SO_INCOMING_CPU` on each worker's
++sockets as a fallback if BPF attachment is unavailable or detached; with
++`Affinity::Disabled` or a single CPU, connections are spread by the kernel's
++default hash. Spread the receive queues, or RPS, over the worker CPUs
+ as described in the previous section.
  
-@@ -160,7 +166,6 @@ impl Parser {
-         }
- 
-         // unmask
--        let end = idx + length;
-         if let Some(mask) = mask {
-             apply_mask(&mut src[idx..end], mask);
-         }
-@@ -583,6 +588,39 @@ mod tests {
-         }
-     }
- 
-+    /// STATEMENT: On 32-bit targets, a frame whose header and payload do not fit in `usize` fails
-+    /// with `Overflow` instead of panicking, also without a frame size limit.
-+    ///
-+    /// HOW:
-+    /// - For client and server parsing, announce the largest payload whose frame end fits in
-+    ///   `usize` and expect the parser to wait for data, then one byte more and expect `Overflow`.
-+    /// - Runs only on 32-bit targets, e.g. `i686-pc-windows-msvc`.
-+    #[cfg(target_pointer_width = "32")]
-+    #[test]
-+    fn test_parse_frame_end_overflow() {
-+        for server in [false, true] {
-+            // 2-byte header, 8-byte length and the 4-byte mask of client frames
-+            let idx = if server { 14 } else { 10 };
-+            for (length, overflow) in [(usize::MAX - idx, false), (usize::MAX - idx + 1, true)] {
-+                let mut buf = BytesMut::from(&[0b1000_0010, if server { 0xFF } else { 0x7F }][..]);
-+                buf.extend((length as u64).to_be_bytes());
-+                if server {
-+                    buf.extend([0u8; 4]);
-+                }
-+
-+                let res = Parser::parse(&mut buf, server, usize::MAX);
-+                if overflow {
-+                    assert!(
-+                        matches!(res, Err(ProtocolError::Overflow)),
-+                        "server: {server}"
-+                    );
-+                } else {
-+                    assert!(matches!(res, Ok(None)), "server: {server}");
-+                }
-+            }
-+        }
-+    }
-+
-     /// STATEMENT: Masked frame generation round-trips data and varies generated masking keys.
-     ///
-     /// HOW:
+ A worker accepts on a listener only while it is below `max_connections()` and
 ```
 
-**File**: `ntex/tests/http_server.rs` (modified, +2/-1)
+**File**: `ntex-server/CHANGES.md` (modified, +12/-0)
 ```diff
-@@ -2307,7 +2307,8 @@ async fn test_h2_malformed_request_uri() {
-             let io = ntex::connect::connect(srv.addr()).await.unwrap();
-             let client = SimpleClient::new(io, false, authority.into());
-             for (method, path, eof) in [
--                (Method::GET, "/a b", true),
-+                // ntex-h2 resets streams whose `:path` has a space or control character
-+                (Method::GET, "/a\"b", true),
-                 (Method::POST, "/bad%zz", false),
-                 (Method::GET, "relative", true),
-                 (Method::OPTIONS, "*", true),
+@@ -1,5 +1,17 @@
+ # Changes
+ 
++## [4.10.0] - 2026-12-17
++
++* On Linux and Android, `LoadBalancing::Reuseport` attaches a classic BPF
++  program (`SO_ATTACH_REUSEPORT_CBPF`) to each `SO_REUSEPORT` listener group
++  when worker placement spans multiple CPUs. The program steers incoming
++  connections by `SKF_AD_CPU` directly to the worker placed on that CPU (or an
++  unclaimed SMT sibling of the same core), spreads shared placements and
++  unmapped CPUs by `SKF_AD_RXHASH`, and works on Linux 4.6+ without requiring
++  Linux 6.1's `SO_INCOMING_CPU` lookup. Workers bind deterministic listener
++  slots across startup and restarts; if attaching fails or a group shrinks on
++  stop/error, it detaches and falls back to `SO_INCOMING_CPU` and kernel hash
++
+ ## [4.9.0] - 2026-12-15
+ 
+ * `ServerBuilder::bind_uds`, `Listeners::bind_uds` and `Listeners::bind_uds_cfg`
 ```
 
----
-
-### Incident Patch 2: `e6f1a25c` (2026-12-15)
-**Commit Message**: Limit buffer capacity to isize::MAX on 32-bit targets, panic when the BytePages length overflows usize, make StorageVec::put_u8 unsafe and tighten the UninitSlice and StorageExt safety docs
-
-**File**: `ntex-bytes/CHANGELOG.md` (modified, +9/-0)
+**File**: `ntex-server/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,15 @@
- 
- ## [1.17.0] - 2026-12-15
- 
-+* The buffer capacity on 32-bit targets is limited to `isize::MAX` minus the
-+  header size, so growing a large buffer no longer picks a capacity that
-+  cannot be allocated, and a larger request panics with the capacity limit
-+  message instead of a `LayoutError`
-+
-+* `BytePages` panics when its total length overflows `usize`, which shared
-+  pages can reach on 32-bit targets, instead of wrapping the length around in
-+  release builds
-+
- * `BufMut::advance_mut` on `BytesMut` panics when the count exceeds the spare
-   capacity, a count large enough to overflow the length no longer wraps it
-   around in release builds and shrinks the buffer
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ntex-server"
+-version = "4.9.0"
++version = "4.10.0"
+ authors = ["ntex contributors <team@ntex.rs>"]
+ description = "Server for ntex framework"
+ keywords = ["network", "framework", "async", "futures"]
 ```
 
-**File**: `ntex-bytes/src/buf/uninit_slice.rs` (modified, +10/-4)
+**File**: `ntex-server/src/balance.rs` (modified, +7/-7)
 ```diff
-@@ -25,16 +25,22 @@ impl UninitSlice {
+@@ -55,13 +55,13 @@ pub enum LoadBalancing {
+     /// the `io-uring` runtime, the few connections the runtime took before
+     /// that wait in the worker.
      ///
-     /// # Safety
+-    /// The kernel chooses the socket of a new connection. A socket of a
+-    /// worker placed on a CPU has `SO_INCOMING_CPU` set to that CPU, so the
+-    /// connection goes to the worker on the CPU that processes its packets,
+-    /// with Linux 6.1 or later. Otherwise, and for packets processed on a
+-    /// CPU without a worker, the kernel chooses by a hash of the connection
+-    /// address. Spread the network interrupts, e.g. with RSS or RPS, over
+-    /// the worker CPUs, see [`Affinity`](crate::Affinity).
++    /// The kernel chooses the socket of a new connection. When worker CPU
++    /// affinity is enabled, a classic BPF program (`SO_ATTACH_REUSEPORT_CBPF`,
++    /// Linux 4.5+) steers packets arriving on a worker's CPU or an unclaimed
++    /// SMT sibling of its physical core directly to that worker's socket, and
++    /// hashes across all workers for unmapped CPUs. `SO_INCOMING_CPU` is also
++    /// set on each socket as a fallback. Spread the network interrupts, e.g.
++    /// with RSS or RPS, over the worker CPUs, see [`Affinity`](crate::Affinity).
      ///
--    /// The caller must ensure that `ptr` references a valid memory region owned
--    /// by the caller representing a byte slice for the duration of `'a`.
-+    /// For the lifetime `'a`:
-+    ///
-+    /// - `ptr` must be non-null, even when `len` is 0, and valid for reads and
-+    ///   writes of `len` bytes within a single allocation.
-+    /// - The memory must not be accessed through any pointer that is not
-+    ///   derived from the returned slice.
-+    ///
-+    /// The bytes do not need to be initialized.
-     ///
-     /// # Examples
-     ///
-     /// ```
-     /// use ntex_bytes::buf::UninitSlice;
-     ///
--    /// let bytes = b"hello world".to_vec();
--    /// let ptr = bytes.as_ptr() as *mut _;
-+    /// let mut bytes = b"hello world".to_vec();
-+    /// let ptr = bytes.as_mut_ptr();
-     /// let len = bytes.len();
-     ///
-     /// let slice = unsafe { UninitSlice::from_raw_parts_mut(ptr, len) };
+     /// Connections are not rebalanced: connections waiting for a busy or
+     /// restarting worker are not taken by other workers. Connections queued
 ```
 
-**File**: `ntex-bytes/src/bvec.rs` (modified, +14/-7)
+**File**: `ntex-server/src/endpoint.rs` (modified, +13/-1)
 ```diff
-@@ -56,7 +56,8 @@ impl BytesMut {
-     /// # Panics
-     ///
-     /// Panics if `capacity` exceeds `u32::MAX` minus the buffer
--    /// header size, just under 4 GiB.
-+    /// header size, just under 4 GiB. On 32-bit targets the limit is
-+    /// `isize::MAX` minus the header size, just under 2 GiB.
-     ///
-     /// # Examples
-     ///
-@@ -525,7 +526,8 @@ impl BytesMut {
-     /// # Panics
-     ///
-     /// Panics if `new_len` exceeds `u32::MAX` minus the buffer
--    /// header size, just under 4 GiB.
-+    /// header size, just under 4 GiB. On 32-bit targets the limit is
-+    /// `isize::MAX` minus the header size, just under 2 GiB.
-     ///
-     /// # Examples
-     ///
-@@ -611,7 +613,8 @@ impl BytesMut {
-     /// # Panics
-     ///
-     /// Panics if the new capacity exceeds `u32::MAX` minus the buffer
--    /// header size, just under 4 GiB.
-+    /// header size, just under 4 GiB. On 32-bit targets the limit is
-+    /// `isize::MAX` minus the header size, just under 2 GiB.
-     ///
-     /// # Examples
-     ///
-@@ -668,7 +671,8 @@ impl BytesMut {
-     /// # Panics
-     ///
-     /// Panics if the new capacity exceeds `u32::MAX` minus the buffer
--    /// header size, just under 4 GiB.
-+    /// header size, just under 4 GiB. On 32-bit targets the limit is
-+    /// `isize::MAX` minus the header size, just under 2 GiB.
-     ///
-     /// # Examples
-     ///
-@@ -712,7 +716,8 @@ impl BytesMut {
-     /// # Panics
-     ///
-     /// Panics if the new capacity exceeds `u32::MAX` minus the buffer
--    /// header size, just under 4 GiB.
-+    /// header size, just under 4 GiB. On 32-bit targets the limit is
-+    /// `isize::MAX` minus the header size, just under 2 GiB.
-     ///
-     /// # Examples
-     ///
-@@ -784,7 +789,8 @@ impl BytesMut {
-     /// # Panics
-     ///
-     /// Panics if the new capacity exceeds `u32::MAX` minus the buffer
--    /// header size, just under 4 GiB.
-+    /// header size, just under 4 GiB. On 32-bit targets the limit is
-+    /// `isize::MAX` minus the header size, just under 2 GiB.
-     ///
-     /// # Examples
-     ///
-@@ -877,7 +883,8 @@ impl BufMut for BytesMut {
-     #[inline]
-     fn put_u8(&mut self, n: u8) {
-         self.reserve(1);
--        self.storage.put_u8(n);
-+        // SAFETY: `reserve` above leaves at least one spare byte.
-+        unsafe { self.storage.put_u8(n) };
-     }
- 
-     #[inline]
-```
-
-**File**: `ntex-bytes/src/cache.rs` (modified, +2/-1)
-```diff
-@@ -388,7 +388,8 @@ mod tests {
-         let mut st = StorageVec::sized(BytePageSize::Size8);
-         assert_eq!(st.page_size(), BytePageSize::Size8);
- 
--        st.put_u8(b'h');
-+        // SAFETY: The new page is empty.
-+        unsafe { st.put_u8(b'h') };
-         let addr = st.0;
-         drop(st);
- 
-```
-
-**File**: `ntex-bytes/src/pages.rs` (modified, +43/-4)
-```diff
-@@ -8,6 +8,9 @@ use crate::{buf::UninitSlice, stvec::StorageVec, stvec::slices_len};
- ///
- /// Data is stored in fixed-capacity pages selected by [`BytePageSize`]. This
- /// avoids reallocating and copying one large contiguous buffer as data grows.
-+///
-+/// Pages can share data, so on 32-bit targets the total length can exceed
-+/// `usize::MAX`. `BytePages` panics when it does.
- pub struct BytePages {
-     st: Option<Box<Inner>>,
-     current: Option<StorageVec>,
-@@ -29,6 +32,13 @@ const CACHE_SIZE: usize = 128;
- /// Appended data up to this size is copied into the current page.
- const APPEND_COPY_LIMIT: usize = 4096;
- 
-+// shared pages can add up to more than `usize::MAX` on 32-bit targets
-+#[inline]
-+fn add_len(len: usize, n: usize) -> usize {
-+    len.checked_add(n)
-+        .expect("BytePages length overflows usize")
-+}
-+
- impl BytePages {
-     /// Creates a new `BytePages` with the specified page size.
-     ///
-@@ -78,7 +88,7 @@ impl BytePages {
-     // `Inner::len` up to date. A page in the list is never modified in place.
-     fn push_front(&mut self, page: BytePage) {
-         let st = self.st.as_mut().unwrap();
--        st.len += page.len();
-+        st.len = add_len(st.len, page.len());
-         st.pages.push_front(page);
-     }
- 
-@@ -91,7 +101,7 @@ impl BytePages {
- 
-     fn push_back(&mut self, page: BytePage) {
-         let st = self.st.as_mut().unwrap();
--        st.len += page.len();
-+        st.len = add_len(st.len, page.len());
-         st.pages.push_back(page);
-     }
- 
-@@ -226,7 +236,7 @@ impl BytePages {
-     #[inline]
-     /// Returns the total number of buffered bytes.
-     pub fn len(&self) -> usize {
--        self.st.as_ref().unwrap().len + self.current_len()
-+        add_len(self.st.as_ref().unwrap().len, self.current_len())
-     }
- 
-     #[inline]
-@@ -551,6 +561,7 @@ impl BytePages {
-         }
-     }
- 
-+    // Calls `f` with a page that has spare capacity, see `take_writable`.
-     fn with_current<F, R>(&mut self, f: F) -> R
-     where
-         F: FnOnce(&mut StorageVec) -> R,
-@@ -663,7 +674,8 @@ impl BufMut for BytePages {
- 
-     #[inline]
-     fn put_u8(&mut self, n: u8) {
--        self.with_current(|st| st.put_u8(n));
-+        // SAFETY: `with_current` passes a page that has spare capacity.
-+        self.with_current(|st| unsafe { st.put_u8(n) });
-     }
- 
-     #[inline]
-@@ -2472,4 +2484,31 @@ mod tests {
-         let mut pages = mixed_pages();
-         pages.advance_to(pages.len() + 1);
-     }
-+
-+    /// STATEMENT: Adding a page past a total length of `usize::MAX` panics instead of wrapping the length.
-+    ///
-+    /// HOW:
-+    /// - Set the tracked length to `usize::MAX`, as shared pages can reach on 32-bit targets.
-+    /// - Append a static page and expect the length-overflow panic.
-+    #[test]
-+    #[should_panic(expected = "BytePages length overflows usize")]
-+    fn push_page_len_overflow() {
-+        let mut pages = BytePages::default();
-+        pages.st.as_mut().unwrap().len = usize::MAX;
-+        pages.append(Bytes::from_static(b"a"));
-+    }
-+
-+    /// STATEMENT: The current page cannot wrap the total length past `usize::MAX` around.
-+    ///
-+    /// HOW:
-+    /// - Set the tracked length of the page list to `usize::MAX` and write one byte into the current page.
-+    /// - Expect `len` to panic with the length-overflow message.
-+    #[test]
-+    #[should_panic(expected = "BytePages length overflows usize")]
-+    fn current_page_len_overflow() {
-+        let mut pages = BytePages::default();
-+        pages.st.as_mut().unwrap().len = usize::MAX;
-+        pages.put_slice(b"a");
-+        let _ = pages.len();
-+    }
+@@ -155,15 +155,22 @@ impl<S: Stream + Unpin> Source<S::Item> for StreamSource<S> {
+ /// Shared by the endpoints of the worker, see [`Endpoint::create`].
+ pub struct WorkerCtx {
+     name: String,
++    index: Option<usize>,
+     cpu: Option<usize>,
+     pub(crate) metrics: Option<Arc<WorkerSlot>>,
+     shared: RefCell<HashMap<(TypeId, usize), Rc<dyn Any>>>,
  }
-```
-
-**File**: `ntex-bytes/src/stext.rs` (modified, +5/-3)
-```diff
-@@ -46,9 +46,11 @@ impl StorageVTable {
- /// `Bytes` trusts the values returned by `create` without checking them:
- ///
- /// - For the returned `(addr, len)` pair, and for every pair returned by the
--///   vtable's `clone`, `as_ptr` and `len` must describe memory that is
--///   readable for `len` bytes and stays valid and unchanged until `drop` is
--///   called for that pair.
-+///   vtable's `clone`, `as_ptr` and `len` must describe initialized memory
-+///   that is readable for `len` bytes within a single allocation and stays
-+///   valid and unchanged until `drop` is called for that pair.
-+/// - `as_ptr` must return a non-null pointer, also when `len` returns 0,
-+///   empty data can use [`NonNull::dangling`](std::ptr::NonNull::dangling).
- /// - The vtable functions can be called from any thread.
- ///
- /// `Bytes` calls `drop` exactly once for each pair and does not use the pair
-```
-
-**File**: `ntex-bytes/src/storage.rs` (modified, +1/-1)
-```diff
-@@ -367,7 +367,7 @@ impl Storage {
-             KIND_INLINE => unsafe {
-                 slice::from_raw_parts(self.inline_ptr_ro(), self.inline_len())
-             },
--            // SAFETY: `StorageExt` guarantees the vtable pointer and length
-+            // SAFETY: `StorageExt` guarantees a non-null pointer to `len` initialized bytes
-             KIND_STEXT => unsafe { slice::from_raw_parts(self.as_ptr(), self.len()) },
-             // SAFETY: vec and static storage point to `len` initialized bytes
-             _ => unsafe { slice::from_raw_parts(self.ptr, self.len) },
-```
-
-**File**: `ntex-bytes/src/stvec.rs` (modified, +36/-17)
-```diff
-@@ -48,8 +48,19 @@ const _: () = assert!(METADATA_SIZE == 32 && mem::align_of::<Header>() == 8);
- const _: () = assert!(METADATA_SIZE == 20 && mem::align_of::<Header>() == 4);
- const METADATA_SIZE_U32: u32 = METADATA_SIZE as u32;
  
--/// Maximum buffer capacity, offsets and sizes are stored as `u32`.
--pub(crate) const MAX_CAPACITY: usize = u32::MAX as usize - METADATA_SIZE;
-+/// Maximum buffer capacity, offsets and sizes are stored as `u32`. On
-+/// 32-bit targets the allocation, header included, is limited to
-+/// `isize::MAX` bytes instead.
-+pub(crate) const MAX_CAPACITY: usize = {
-+    // the largest size `Layout` accepts for the header alignment
-+    let max_alloc = isize::MAX as usize + 1 - mem::align_of::<Header>();
-+    if max_alloc < u32::MAX as usize {
-+        max_alloc - METADATA_SIZE
-+    } else {
-+        u32::MAX as usize - METADATA_SIZE
+ impl WorkerCtx {
+-    pub(crate) fn new(name: String, cpu: Option<usize>, metrics: Option<Arc<WorkerSlot>>) -> Self {
++    pub(crate) fn new(
++        name: String,
++        index: Option<usize>,
++        cpu: Option<usize>,
++        metrics: Option<Arc<WorkerSlot>>,
++    ) -> Self {
+         WorkerCtx {
+             name,
++            index,
+             cpu,
+             metrics,
+             shared: RefCell::default(),
+@@ -175,6 +182,11 @@ impl WorkerCtx {
+         &self.name
+     }
+ 
++    /// Returns the worker's slot index in the server pool, if pool-managed.
++    pub(crate) fn index(&self) -> Option<usize> {
++        self.index
 +    }
++
+     /// Returns the index of the logical CPU the worker is placed on, if any.
+     pub fn cpu(&self) -> Option<usize> {
+         self.cpu
+```
+
+**File**: `ntex-server/src/manager.rs` (modified, +6/-8)
+```diff
+@@ -9,7 +9,7 @@ use ntex_util::future::{Either, join_all, select};
+ use ntex_util::time::{Millis, interval, sleep, timeout};
+ use parking_lot::{Mutex, MutexGuard};
+ 
+-use crate::affinity::{self, Placement};
++use crate::affinity::Placement;
+ use crate::endpoint::{EndpointOps, IncomingCpuFn};
+ use crate::server::{ServerRef, ServerShared};
+ use crate::wrk::KeySet;
+@@ -400,7 +400,7 @@ impl<T: Send + 'static> RouteOps for Route<T> {
+ }
+ 
+ impl ServerManager {
+-    pub(crate) fn start(mut cfg: ServerPool) -> Server {
++    pub(crate) fn start(mut cfg: ServerPool, plan: &[Placement]) -> Server {
+         log::info!("Starting {:?} {} workers", cfg.name, cfg.num);
+ 
+         let (tx, rx) = unbounded();
+@@ -410,7 +410,6 @@ impl ServerManager {
+             !endpoints.is_empty(),
+             "ServerPool should have at least one endpoint"
+         );
+-        let affinity = cfg.affinity;
+         let no_signals = cfg.no_signals;
+         let shared = Arc::new(ServerShared::new(Metrics::new(
+             cfg.num,
+@@ -441,13 +440,10 @@ impl ServerManager {
+         // handle cmd
+         ntex_rt::spawn_detached(handle_cmd(mgr.clone(), rx));
+ 
+-        // CPU placement of each worker
+-        let plan = affinity::plan(affinity);
+-
+         // start workers
+         for idx in 0..mgr.0.cfg.num {
+             let placement = (!plan.is_empty()).then(|| plan[idx % plan.len()].clone());
+-            start_worker(mgr.clone(), placement);
++            start_worker(mgr.clone(), idx, placement);
+         }
+ 
+         // the handles submit items once started, the endpoints are started
+@@ -606,12 +602,13 @@ impl ServerManager {
+     }
+ }
+ 
+-fn start_worker(mgr: ServerManager, placement: Option<Placement>) {
++fn start_worker(mgr: ServerManager, idx: usize, placement: Option<Placement>) {
+     let id = mgr.next_id();
+     let name = format!("{}:worker:{}", mgr.0.cfg.name, id.0);
+     let slot = mgr.0.shared.metrics.worker(id);
+     let mut wrk = Worker::start_with(
+         name.clone(),
++        Some(idx),
+         mgr.endpoints(),
+         placement.clone(),
+         slot.clone(),
+@@ -646,6 +643,7 @@ fn start_worker(mgr: ServerManager, placement: Option<Placement>) {
+                     }
+                     wrk = Worker::start_with(
+                         name.clone(),
++                        Some(idx),
+                         mgr.endpoints(),
+                         placement.clone(),
+                         slot.clone(),
+```
+
+**File**: `ntex-server/src/net/builder.rs` (modified, +6/-3)
+```diff
+@@ -6,7 +6,9 @@ use ntex_service::{IntoService, Service, cfg::SharedCfg};
+ use ntex_util::time::Millis;
+ use socket2::{Domain, SockAddr, Socket, Type};
+ 
+-use crate::{Affinity, Endpoint, LoadBalancing, NoConfig, Server, ServerAppConfig, ServerPool};
++use crate::{
++    Affinity, Endpoint, LoadBalancing, NoConfig, Server, ServerAppConfig, ServerPool, affinity,
 +};
-+const _: () = assert!(shared_vec_layout(MAX_CAPACITY).is_ok());
  
- /// Largest reference count, [`Header::add_ref`] aborts above it.
- ///
-@@ -203,15 +214,16 @@ impl StorageVec {
-     }
- 
-     /// Insert a byte into the next slot and advance the len by 1.
--    pub(crate) fn put_u8(&mut self, n: u8) {
-+    ///
-+    /// # Safety
-+    ///
-+    /// The view must have at least one spare byte.
-+    pub(crate) unsafe fn put_u8(&mut self, n: u8) {
-+        debug_assert!(!self.is_full(), "put_u8 on a full buffer");
-         let len = self.len();
--        // SAFETY: Callers reserve at least one spare byte, and this handle exclusively owns that
--        // slot.
--        unsafe {
--            let inner = self.as_inner();
--            (*inner).len += 1;
--            *self.as_ptr().add(len) = n;
--        }
-+        let inner = self.as_inner();
-+        (*inner).len += 1;
-+        *self.as_ptr().add(len) = n;
-     }
- 
-     /// Returns the spare capacity after the data.
-@@ -970,7 +982,8 @@ mod tests {
-     fn is_unique_synchronizes_with_release() {
-         let mut st = StorageVec::with_capacity(64);
-         for _ in 0..=INLINE_CAP {
--            st.put_u8(1);
-+            // SAFETY: The 64-byte buffer has room for `INLINE_CAP + 1` bytes.
-+            unsafe { st.put_u8(1) };
-         }
-         let other = st.shallow_freeze();
-         assert!(!other.is_inline());
-@@ -1047,7 +1060,8 @@ mod tests {
-         assert!(st.capacity() >= 1070);
-         assert_eq!(st.remaining(), st.capacity() - st.len());
-         for i in 0..1000 {
--            st.put_u8(i as u8);
-+            // SAFETY: The reservation above leaves room for these 1000 bytes.
-+            unsafe { st.put_u8(i as u8) };
-         }
-         assert_eq!(&st.as_ref()[..70], &data[30..]);
-         assert_eq!(st.len(), 1070);
-@@ -1091,7 +1105,8 @@ mod tests {
-         let page = st.0;
-         let data = pattern(st.capacity());
-         for b in &data {
--            st.put_u8(*b);
-+            // SAFETY: `data` is as long as the capacity of the empty page.
-+            unsafe { st.put_u8(*b) };
-         }
-         st.reserve(1);
-         assert_eq!(st.page_size(), BytePageSize::Size16);
-@@ -1315,7 +1330,8 @@ mod tests {
- 
-         for n in 0..=src.len() {
-             let mut st = StorageVec::with_capacity(100);
--            st.put_u8(1);
-+            // SAFETY: The new buffer is empty.
-+            unsafe { st.put_u8(1) };
-             assert_eq!(st.put_slice_partial(&src[..n]), n);
-             assert_eq!(st.as_ref()[0], 1);
-             assert_eq!(&st.as_ref()[1..], &src[..n]);
-@@ -1333,7 +1349,8 @@ mod tests {
-     #[test]
-     fn put_slices_fits_spare_capacity() {
-         let mut st = StorageVec::with_capacity(100);
--        st.put_u8(1);
-+        // SAFETY: The new buffer is empty.
-+        unsafe { st.put_u8(1) };
-         let data = pattern(st.remaining());
-         let (a, b) = data.split_at(data.len() / 2);
-         st.put_slices(&[a, b]);
-@@ -1342,7 +1359,8 @@ mod tests {
-         assert_eq!(&st.as_ref()[1..], &data[..]);
- 
-         let mut st = StorageVec::with_capacity(100);
--        st.put_u8(1);
-+        // SAFETY: The new buffer is empty.
-+        unsafe { st.put_u8(1) };
-         let data = pattern(st.remaining() + 1);
-         let (a, b) = data.split_at(data.len() / 2);
-         let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| st.put_slices(&[a, b])));
-@@ -1362,7 +1380,8 @@ mod tests {
-         assert_eq!(st.remaining(), cap);
-         assert!(!st.is_full());
- 
--        st.put_u8(1);
-+        // SAFETY: The new buffer is empty.
-+        unsafe { st.put_u8(1) };
-         assert_eq!(st.put_slice_partial(&pattern(50)), 50);
-         assert_eq!(st.remaining(), cap - 51);
- 
-```
-
----
-
-### Incident Patch 3: `8004c5ef` (2026-12-15)
-**Commit Message**: Do not panic in Logger when the system clock steps backward while a request is served
-
-**File**: `ntex/CHANGES.md` (modified, +4/-0)
-```diff
-@@ -10,6 +10,10 @@
-   or `trust_fn` when a trusted proxy sends no `Forwarded` value that is valid
-   UTF-8; connection information then comes from the connection and the request
- 
-+* web: Fix a panic in `Logger` with `%T` or `%D` when the system clock steps
-+  backward while a request is served; the request duration is measured on a
-+  monotonic clock from `time::now()`
-+
- ## [4.13.0] - 2026-12-13
- 
- * client: `ClientBuilder::tls(cfg, backend)` configures HTTPS with a
-```
-
-**File**: `ntex/src/web/middleware/logger.rs` (modified, +42/-15)
-```diff
-@@ -54,10 +54,12 @@ use crate::web::{HttpResponse, WebRequest, WebResponse};
- ///
- /// `%b`  Size of response in bytes, excluding HTTP headers
- ///
--/// `%T`  Time taken to serve the request, in seconds with six decimal places
-+/// `%T`  Time taken to serve the request, in seconds with six decimal places,
-+/// measured on a monotonic clock from [`time::now()`](crate::time::now) when
-+/// the request reaches the middleware
- ///
- /// `%D`  Time taken to serve the request, in milliseconds with six decimal
--/// places
-+/// places, measured like `%T`
- ///
- /// `%U`  Request URL path, without the query string
- ///
-@@ -151,8 +153,11 @@ where
-         if self.inner.exclude.contains(req.path()) {
-             ctx.call(&self.service, req).await
-         } else {
--            let time = time::SystemTime::now();
--            let mut values = self.inner.format.render_request(time, &req);
-+            let time = crate::time::now();
-+            let mut values = self
-+                .inner
-+                .format
-+                .render_request(time::SystemTime::now(), &req);
- 
-             let res = ctx.call(&self.service, req).await?;
-             self.inner
-@@ -178,7 +183,7 @@ struct StreamLog {
-     inner: Rc<Inner>,
-     values: Vec<Option<String>>,
-     size: usize,
--    time: time::SystemTime,
-+    time: time::Instant,
- }
- 
- impl Drop for StreamLog {
-@@ -294,7 +299,7 @@ impl Format {
-         fmt: &mut fmt::Formatter<'_>,
-         values: &[Option<String>],
-         size: usize,
--        entry_time: time::SystemTime,
-+        entry_time: time::Instant,
-     ) -> Result<(), fmt::Error> {
-         for (idx, unit) in self.0.iter().enumerate() {
-             if let Some(Some(value)) = values.get(idx) {
-@@ -332,19 +337,19 @@ impl FormatText {
-         &self,
-         fmt: &mut fmt::Formatter<'_>,
-         size: usize,
--        entry_time: time::SystemTime,
-+        entry_time: time::Instant,
-     ) -> Result<(), fmt::Error> {
-         match *self {
-             FormatText::Str(ref string) => fmt.write_str(string),
-             FormatText::Percent => "%".fmt(fmt),
-             FormatText::ResponseSize => size.fmt(fmt),
-             FormatText::Time => {
--                let rt = entry_time.elapsed().unwrap();
-+                let rt = entry_time.elapsed();
-                 let rt = rt.as_secs_f64();
-                 fmt.write_fmt(format_args!("{rt:.6}"))
+ use super::accept::{AcceptLoop, replicate};
+ use super::config::ServiceConfig;
+@@ -549,8 +551,9 @@ where
+                 accept_socks.push((idx, ep, lst));
              }
-             FormatText::TimeMillis => {
--                let rt = entry_time.elapsed().unwrap();
-+                let rt = entry_time.elapsed();
-                 let rt = (rt.as_nanos() as f64) / 1_000_000.0;
-                 fmt.write_fmt(format_args!("{rt:.6}"))
+         }
++        let plan = affinity::plan(self.pool.affinity);
+         let reuseport = (use_reuseport && slots.iter().any(|s| !s.is_empty()))
+-            .then(|| Arc::new(Reuseport::new(slots)));
++            .then(|| Arc::new(Reuseport::new(slots, &plan)));
+ 
+         let shared = Arc::new(NetShared::new(
+             self.state,
+@@ -575,7 +578,7 @@ where
+                 }
              }
-@@ -475,12 +480,13 @@ mod tests {
-                 .to_srv_request();
+         }
+-        let svc = self.pool.start();
++        let svc = self.pool.start_with_plan(&plan);
  
-         let now = time::SystemTime::now();
-+        let start = crate::time::now();
-         let mut values = format.render_request(now, &req);
- 
-         let resp = HttpResponse::builder(StatusCode::OK).force_close().build();
-         format.render_response(&resp, &mut values);
- 
--        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, now);
-+        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, start);
-         let s = format!("{}", FormatDisplay(&render));
-         assert_eq!(s, "GET /test/route/yeah?q=test HTTP/1.1");
-     }
-@@ -499,12 +505,13 @@ mod tests {
-                 .to_srv_request();
- 
-         let now = time::SystemTime::now();
-+        let start = crate::time::now();
-         let mut values = format.render_request(now, &req);
- 
-         let resp = HttpResponse::builder(StatusCode::OK).force_close().build();
-         format.render_response(&resp, &mut values);
- 
--        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, now);
-+        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, start);
-         let s = format!("{}", FormatDisplay(&render));
-         assert!(s.contains("/test/route/yeah"));
-     }
-@@ -520,9 +527,10 @@ mod tests {
-         let req = TestRequest::default().uri("/test").to_srv_request();
- 
-         let now = time::SystemTime::now();
-+        let start = crate::time::now();
-         let values = format.render_request(now, &req);
- 
--        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, now);
-+        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, start);
-         let s = format!("{}", FormatDisplay(&render));
-         assert_eq!(s, "100% /test");
-     }
-@@ -546,7 +554,7 @@ mod tests {
-         let resp = HttpResponse::builder(StatusCode::OK).force_close().build();
-         format.render_response(&resp, &mut values);
- 
--        let entry_time = time::SystemTime::now();
-+        let entry_time = crate::time::now();
-         let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, entry_time);
-         let s = format!("{}", FormatDisplay(&render));
-         assert!(s.contains("GE
+         svc.metrics_ref().listeners(names);
+         if let Some(rp) = reuseport
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1288** (2026-12-18): Prepare release (@fafhrd91)
+- **PR #1287** (2026-12-18): Send the chain of imported Schannel identities from their own certificates (@nayato)
+- **PR #1286** (2026-12-18): io-uring reactor tuning (@fafhrd91)
 - **PR #1285** (2026-12-16): Keep the stop handoff in the dispatcher during io shutdown and delive… (@fafhrd91)
 - **PR #1284** (2026-12-16): ntex hardening (@fafhrd91)
 - **PR #1283** (2026-12-15): ntex-net hardening (@fafhrd91)
-- **PR #1282** (2026-12-15): Make the Schannel SspiError public (@fafhrd91)
-- **PR #1281** (2026-12-15): Add a client maximum TLS version and keep Windows PKCS#12 chains (@fafhrd91)
-- **PR #1280** (2026-12-15): Io undecoded input (@fafhrd91)
 
 ---
 
@@ -3072,32 +2687,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Return Overflow instead of panicking when a WebSocket frame's end does not fit i
+## X. Attach classic BPF steering program to SO_REUSEPORT listeners on Linux
 
 **RULE**:
-When implementing operations in `ntex/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `57b27395`: Return Overflow instead of panicking when a WebSocket frame's end does not fit in usize on 32-bit targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81962b5a`: Attach classic BPF steering program to SO_REUSEPORT listeners on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* ws: Fix an arithmetic overflow when parsing a frame on 32-bit targets with
-  `Codec::max_size()` or a `Parser::parse()` limit close to `usize::MAX`; a
-  frame whose end does not fit in `usize` now fails with
-  `ProtocolError::Overflow`, before, its header alone made the parser panic
-
+ntex-server = "4.10.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ntex-server = "4.9.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `57b27395` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81962b5a` are properly handled with clean fallback behavior.

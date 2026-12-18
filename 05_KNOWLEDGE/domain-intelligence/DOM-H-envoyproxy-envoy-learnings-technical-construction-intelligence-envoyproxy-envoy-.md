@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T10:44:09.395Z",
+  "timestamp": "2026-12-18T19:13:08.442Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T10:44:09.395Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T19:13:08.442Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy-envoy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `f647fd79`  
+> **Source Version**: `04e8114e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T10:43:24.516Z  
+> **Timestamp**: 2026-12-18T19:12:56.967Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T10:43:24.511Z  
+> **Harvest Timestamp**: 2026-12-18T19:12:56.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29390 stars
+- **Stars / Engagement**: 29405 stars
 
 ---
 
@@ -1077,704 +1077,760 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28d93d80` (2026-12-15)
-**Commit Message**: eds: add graceful_host_removal option for single-priority active health check warmup (#48980)
+### Incident Patch 1: `e2598550` (2026-12-18)
+**Commit Message**: tcp_proxy: fix double counting of tunnel bytes (#48644)
 
-When active health checking is configured on an EDS cluster and Envoy
-receives an EDS update that removes endpoints, older healthy endpoints
-are currently either retained indefinitely until an active health check
-fails (when `ignore_health_on_host_removal` is false) or dropped
-immediately before newly added replacement hosts have warmed up (when
-`ignore_health_on_host_removal` is true). Dropping removed hosts
-immediately during an endpoint rotation can reduce healthy capacity
-below `healthy_panic_threshold` or leave the cluster with zero usable
-hosts while replacement endpoints complete their initial active health
-check.
+fixes: https://github.com/envoyproxy/envoy/issues/48643
 
-Add `graceful_host_removal` to
-`envoy.config.cluster.v3.Cluster.EdsClusterConfig` (implying
-`ignore_health_on_host_removal` and, when active health checking is
-configured, `ignore_new_hosts_until_first_hc`). When enabled, Envoy
-retains strictly healthy actively health-checked removed hosts
-(`PENDING_DYNAMIC_REMOVAL`) in a priority while replacement endpoints in
-that priority are warming up until at least
-`common_lb_config.healthy_panic_threshold`% (default 50%, overridab
+Relevant filter config (`connect` is an HTTP/1.1 upstream):
 
-**File**: `api/envoy/config/cluster/v3/BUILD` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ api_proto_package(
-         "//envoy/type/metadata/v3:pkg",
-         "//envoy/type/v3:pkg",
-         "@xds//udpa/annotations:pkg",
-+        "@xds//xds/annotations/v3:pkg",
-         "@xds//xds/core/v3:pkg",
-         "@xds//xds/type/matcher/v3:pkg",
-     ],
+```yaml
+name: envoy.filters.network.tcp_proxy
+typed_config:
+  "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+  stat_prefix: tcp
+  cluster: connect
+  tunneling_config:
+    hostname: database.example:1433
+  access_log:
+    - name: envoy.access_loggers.stdout
+      typed_config:
+        "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
+        log_format:
+          json_format:
+            upstream_sent: "%UPSTREAM_WIRE_BYTES_SENT%"
+            upstream_received: "%UPSTREAM_WIRE_BYTES_RECEIVED%"
+            downstream_received: "%DOWNSTREAM_WIRE_BYTES_RECEIVED%"
+            downstream_sent: "%DOWNSTREAM_WIRE_BYTES_SENT%"
 ```
 
-**File**: `api/envoy/config/cluster/v3/cluster.proto` (modified, +75/-0)
+[Reproducer](https://github.com/AntonKanug/connect-double-count): **100
+payload bytes each way**, plus **71 request-header bytes** and **39
+response-header bytes**.
+
+| Counter | Envoy 1.40.0 | With this fix (matches expected) |
+|---|---:|---:|
+| `upstream_sent` | 271 | 171 |
+| `upstream_received` | 239 | 139 |
+| `downs
+
+**File**: `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst` (added, +2/-0)
 ```diff
-@@ -23,6 +23,7 @@ import "google/protobuf/duration.proto";
- import "google/protobuf/struct.proto";
- import "google/protobuf/wrappers.proto";
- 
-+import "xds/annotations/v3/status.proto";
- import "xds/core/v3/collection_entry.proto";
- import "xds/type/matcher/v3/matcher.proto";
- 
-@@ -209,6 +210,80 @@ message Cluster {
-     // have the same restrictions as cluster name, i.e. it may be arbitrary
-     // length. This may be a xdstp:// URL.
-     string service_name = 2;
-+
-+    // [#not-implemented-hide:]
-+    // If set to ``true``, when active health checking is configured, Envoy will retain healthy
-+    // hosts removed by service discovery while newly added endpoints await their initial active
-+    // health check and fewer than :ref:`healthy_panic_threshold
-+    // <envoy_v3_api_field_config.cluster.v3.Cluster.CommonLbConfig.healthy_panic_threshold>`
-+    // percent (defaulting to 50%, or runtime key ``upstream.healthy_panic_threshold``; at least one
-+    // endpoint when set to 0%) of the priority's eligible advertised endpoints are healthy.
-+    // Retained hosts are marked ``PENDING_DYNAMIC_REMOVAL`` and dropped once the priority reaches
-+    // ``healthy_panic_threshold`` or all warming endpoints complete their initial active health
-+    // check.
-+    //
-+    // Setting this option implies :ref:`ignore_health_on_host_removal
-+    // <envoy_v3_api_field_config.cluster.v3.Cluster.ignore_health_on_host_removal>` and, when
-+    // active health checking is configured, :ref:`ignore_new_hosts_until_first_hc
-+    // <envoy_v3_api_field_config.cluster.v3.Cluster.CommonLbConfig.ignore_new_hosts_until_first_hc>`,
-+    // so that newly added or recreated hosts (across all updates, not only replacements) are
-+    // :ref:`excluded <arch_overview_load_balancing_excluded>` from load balancing weights,
-+    // priority and locality availability, and load balancer :ref:`panic mode
-+    // <arch_overview_load_balancing_panic_threshold>` calculations until their initial active
-+    // health check completes. Warming hosts are, however, included in the eligible endpoint total
-+    // when evaluating ``healthy_panic_threshold`` to retain or drop ``PENDING_DYNAMIC_REMOVAL``
-+    // hosts (whereas endpoints marked ``DRAINING`` by EDS or excluded via immediate health check
-+    // failure are not), so that the threshold is measured against the full set of incoming and
-+    // existing endpoints rather than only those that have already completed their initial active
-+    // health check.
-+    //
-+    // .. attention::
-+    //
-+    //   This option does not apply to endpoints whose :ref:`locality
-+    //   <envoy_v3_api_field_config.endpoint.v3.LocalityLbEndpoints.locality>`, :ref:`hostname
-+    //   <envoy_v3_api_field_config.endpoint.v3.Endpoint.hostname>` or :ref:`health check
-+    //   configuration <envoy_v3_api_field_config.endpoint.v3.Endpoint.health_check_config>`
-+    //   changes, since Envoy replaces the host of such an
-+    //   endpoint with a new host at the same address. As with
-+    //   :ref:`ignore_health_on_host_removal
-+    //   <envoy_v3_api_field_config.cluster.v3.Cluster.ignore_health_on_host_removal>`, the previous
-+    //   host is removed immediately, even if it is healthy and the new host is awaiting its initial
-+    //   active health check. The new host keeps the active health check status of the previous host
-+    //   unless the health check address or ``disable_active_health_check`` changed, in which case
-+    //   it awaits its initial active health check like a newly added host (so that other removed
-+    //   hosts may be retained while it warms up).
-+    //
-+    // .. note::
-+    //
-+    //   * Retention and removal are evaluated per priority (rather than per locality or
-+    //     :ref:`lb_subset_config <envoy_v3_api_field_config.cluster.v3.Cluster.lb_subset_config>`
-+    //     subset): a priority retains removed hosts while it has warming endpoints and has not yet
-+    //     reached ``healthy_panic_threshold``.
-+    //   * Removed hosts are only retained if they are actively health checked and healthy (neither
-+    //     unhealthy nor degraded—i.e., not failing or degraded by active health checking or
-+    //     outlier detection, not marked unhealthy, degraded, or draining by EDS, and not excluded
-+    //     via immediate health check failure). Any retained host that subsequently fails active
-+    //     health checking, becomes degraded, or is ejected by outlier detection is removed without
-+    //     waiting for warming to complete.
-+    //   * Only healthy (not degraded) advertised endpoints count toward reaching
-+    //     ``healthy_panic_threshold``. Actively health checked advertised endpoints that are not
-+    //     marked unhealthy or draining by EDS, ejected by outlier detection, or excluded via
-+    //     immediate health check failure (including ``DEGRADED`` endpoints) are treated as warming
-+    //     up while awaiting their initial active health check (``PENDING_ACTIV
+@@ -0,0 +1,2 @@
++Fixed double counting of upstream wire bytes for TCP-over-HTTP tunnels. The HTTP codec now owns
++upstream byte accounting, including buffered early data, while raw TCP accounting is unchanged.
 ```
 
-**File**: `envoy/upstream/upstream.h` (modified, +6/-0)
+**File**: `envoy/tcp/upstream.h` (modified, +8/-0)
 ```diff
-@@ -1579,6 +1579,12 @@ class ClusterInfo : public Http::FilterChainFactory {
+@@ -146,6 +146,14 @@ class GenericUpstream : public Event::DeferredDeletable {
     */
-   virtual bool drainConnectionsOnHostRemoval() const PURE;
+   virtual void encodeData(Buffer::Instance& data, bool end_stream) PURE;
  
 +  /**
-+   * @return whether to retain healthy removed hosts while newly added hosts await their initial
-+   *         active health check, and remove them once warming completes.
++   * Whether the upstream updates the upstream bytes meter in the downstream StreamInfo.
++   * Implementations returning true must account for both sent and received bytes in that meter.
++   * The TCP proxy will then only update its downstream bytes meter. Implementations returning
++   * false rely on the TCP proxy to account for upstream payload bytes.
 +   */
-+  virtual bool gracefulHostRemoval() const PURE;
++  virtual bool accountsForUpstreamBytes() const { return false; }
 +
    /**
-    *  @return whether to create a new connection pool for each downstream connection routed to
-    *          the cluster
+    * Adds a callback to be called when the data is sent to the kernel.
+    * @param cb supplies the callback to be called
 ```
 
-**File**: `source/common/upstream/upstream_impl.cc` (modified, +15/-2)
+**File**: `source/common/tcp_proxy/tcp_proxy.cc` (modified, +8/-3)
 ```diff
-@@ -1545,11 +1545,18 @@ ClusterInfoImpl::ClusterInfoImpl(
-             return runtime_val;
-           }())),
-       type_(config.type()),
--      drain_connections_on_host_removal_(config.ignore_health_on_host_removal()),
-+      drain_connections_on_host_removal_(config.ignore_health_on_host_removal() ||
-+                                         config.eds_cluster_config().graceful_host_removal()),
-+      graceful_host_removal_(config.eds_cluster_config().graceful_host_removal()),
-       connection_pool_per_downstream_connection_(
-           config.connection_pool_per_downstream_connection()),
-+      // With graceful host removal, when active health checking is configured, newly added hosts
-+      // are excluded until their first active health check completes, so that hosts awaiting their
-+      // first active health check do not count towards the panic threshold, priority and locality
-+      // availability while the removed hosts they replace are retained.
-       warm_hosts_(!config.health_checks().empty() &&
--                  common_lb_config_->ignore_new_hosts_until_first_hc()),
-+                  (common_lb_config_->ignore_new_hosts_until_first_hc() ||
-+                   config.eds_cluster_config().graceful_host_removal())),
-       wait_for_warm_on_init_(PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, wait_for_warm_on_init, true)),
-       set_local_interface_name_on_upstream_connections_(
-           config.upstream_connection_options().set_local_interface_name_on_upstream_connections()),
-@@ -1565,6 +1572,12 @@ ClusterInfoImpl::ClusterInfoImpl(
+@@ -952,6 +952,7 @@ void Filter::onGenericPoolReady(StreamInfo::StreamInfo* info,
+         upstream_timing.upstream_connect_complete_;
    }
- #endif
+   upstream_ = std::move(upstream);
++  upstream_accounts_for_bytes_ = upstream_->accountsForUpstreamBytes();
+   generic_conn_pool_.reset();
+   read_callbacks_->upstreamHost(host);
+   // No need to set information using address_provider in case routing via Router::UpstreamRequest
+@@ -1146,7 +1147,9 @@ Network::FilterStatus Filter::onData(Buffer::Instance& data, bool end_stream) {
+   }
  
-+  if (graceful_host_removal_ && common_lb_config_->close_connections_on_host_set_change()) {
-+    creation_status = absl::InvalidArgumentError(
-+        "graceful_host_removal cannot be combined with close_connections_on_host_set_change");
-+    return;
+   if (upstream_) {
+-    getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(data.length());
++    if (!upstream_accounts_for_bytes_) {
++      getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(data.length());
++    }
+     upstream_->encodeData(data, end_stream);
+     resetIdleTimer(); // TODO(ggreenway) PERF: do we need to reset timer on both send and receive?
+   } else if (receive_before_connect_) {
+@@ -1364,7 +1367,9 @@ void Filter::onDownstreamEvent(Network::ConnectionEvent event) {
+ void Filter::onUpstreamData(Buffer::Instance& data, bool end_stream) {
+   ENVOY_CONN_LOG(trace, "upstream connection received {} bytes, end_stream={}",
+                  read_callbacks_->connection(), data.length(), end_stream);
+-  getStreamInfo().getUpstreamBytesMeter()->addWireBytesReceived(data.length());
++  if (!upstream_accounts_for_bytes_) {
++    getStreamInfo().getUpstreamBytesMeter()->addWireBytesReceived(data.length());
 +  }
+   getStreamInfo().getDownstreamBytesMeter()->addWireBytesSent(data.length());
+   read_callbacks_->connection().write(data, end_stream);
+   ASSERT(0 == data.length());
+@@ -1482,7 +1487,7 @@ void Filter::onUpstreamConnection() {
+     // Early data should only happen when receive_before_connect is enabled.
+     ASSERT(receive_before_connect_);
+ 
+-    if (early_data_buffer_.length() > 0) {
++    if (early_data_buffer_.length() > 0 && !upstream_accounts_for_bytes_) {
+       getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(early_data_buffer_.length());
+     }
+     upstream_->encodeData(early_data_buffer_, early_data_end_stream_);
+```
+
+**File**: `source/common/tcp_proxy/tcp_proxy.h` (modified, +2/-0)
+```diff
+@@ -782,6 +782,8 @@ class Filter : public Network::ReadFilter,
+   // The upstream handle (either TCP or HTTP). This is set in onGenericPoolReady and should persist
+   // until either the upstream or downstream connection is terminated.
+   std::unique_ptr<GenericUpstream> upstream_;
++  // HTTP upstreams account for bytes through their codec; raw TCP upstreams rely on this filter.
++  bool upstream_accounts_for_bytes_{false};
+   // The connection pool used to set up |upstream_|.
+   // This will be non-null from when an upstream connection is attempted until
+   // it either succeeds or fails.
+```
+
+**File**: `source/common/tcp_proxy/upstream.h` (modified, +2/-0)
+```diff
+@@ -218,6 +218,7 @@ class HttpUpstream : public GenericUpstream, protected Http::StreamCallbacks {
+   // GenericUpstream
+   bool readDisable(bool disable) override;
+   void encodeData(Buffer::Instance& data, bool end_stream) override;
++  bool accountsForUpstreamBytes() const override { return true; }
+   void addBytesSentCallback(Network::Connection::BytesSentCb cb) override;
+   Tcp::ConnectionPool::ConnectionData* onDownstreamEvent(Network::ConnectionEvent event,
+                                                          absl::string_view details = "") override;
+@@ -323,6 +324,7 @@ class CombinedUpstream : public GenericUpstream, public Envoy::Router::RouterFil
+   void setRouterUpstreamRequest(UpstreamRequestPtr);
+   void newStream(GenericConnectionPoolCallbacks& callbacks);
+   void encodeData(Buffer::Instance& data, bool end_stream) override;
++  bool accountsForUpstreamBytes() const override { return true; }
+   Tcp::ConnectionPool::ConnectionData* onDownstreamEvent(Network::ConnectionEvent event,
+                                                          absl::string_view details = "") override;
+   bool isValidResponse(const Http::ResponseHeaderMap&);
+```
+
+**File**: `test/common/tcp_proxy/BUILD` (modified, +1/-0)
+```diff
+@@ -93,6 +93,7 @@ envoy_cc_test(
+     deps = [
+         ":tcp_proxy_test_base",
+         "//source/common/router:string_accessor_lib",
++        "//test/mocks/http:http_mocks",
+         "//test/mocks/server:factory_context_mocks",
+         "@envoy_api//envoy/config/accesslog/v3:pkg_cc_proto",
+         "@envoy_api//envoy/extensions/access_loggers/file/v3:pkg_cc_proto",
+```
+
+**File**: `test/common/tcp_proxy/tcp_proxy_test.cc` (modified, +70/-0)
+```diff
+@@ -27,11 +27,13 @@
+ #include "source/common/stream_info/bool_accessor_impl.h"
+ #include "source/common/stream_info/uint64_accessor_impl.h"
+ #include "source/common/tcp_proxy/tcp_proxy.h"
++#include "source/common/tcp_proxy/upstream.h"
+ #include "source/common/upstream/upstream_impl.h"
+ 
+ #include "test/common/tcp_proxy/tcp_proxy_test_base.h"
+ #include "test/common/upstream/utility.h"
+ #include "test/mocks/buffer/mocks.h"
++#include "test/mocks/http/stream_encoder.h"
+ #include "test/mocks/network/mocks.h"
+ #include "test/mocks/server/factory_context.h"
+ #include "test/mocks/ssl/mocks.h"
+@@ -1058,6 +1060,13 @@ TEST_P(TcpProxyTest, ReceiveBeforeConnectBuffersOnEarlyData) {
+   Buffer::OwnedImpl response("world");
+   EXPECT_CALL(filter_callbacks_.connection_, write(BufferEqual(&response), _));
+   upstream_callbacks_->onUpstreamData(response, false);
 +
-   // Both LoadStatsReporter interface implementations and per_endpoint_stats need to `latch()` the
-   // counters, so if both are
-   // configured they will interfere with each other and both get incorrect values.
++  EXPECT_EQ(early_data.size() + 5,
++            filter_->getStreamInfo().getUpstreamBytesMeter()->wireBytesSent());
++  EXPECT_EQ(5, filter_->getStreamInfo().getUpstreamBytesMeter()->wireBytesReceived());
++  EXPECT_EQ(5, filter_->getStreamInfo().getDownstreamBytesMeter()->wireBytesSent());
++  EXPECT_EQ(early_data.size() + 5,
++            filter_->getStreamInfo().getDownstreamBytesMeter()->wireBytesReceived());
+ }
+ 
+ TEST_P(TcpProxyTest, ReceiveBeforeConnectEarlyDataWithEndStream) {
+@@ -1830,6 +1839,67 @@ TEST_P(TcpProxyTest, AccessLogBytesMeterData) {
+   EXPECT_EQ(access_log_data_, "4 3 3 4");
+ }
+ 
++TEST_P(TcpProxyTest, AccessLogBytesMeterDataWithHttpUpstream) {
++  setup(1, false, true,
++        accessLogConfig("%UPSTREAM_WIRE_BYTES_SENT% %UPSTREAM_WIRE_BYTES_RECEIVED% "
++                        "%DOWNSTREAM_WIRE_BYTES_SENT% %DOWNSTREAM_WIRE_BYTES_RECEIVED%"));
++  auto tunnel_config = defaultConfig();
++  tunnel_config.mutable_tunneling_config()->set_hostname("host.com:80");
++  TunnelingConfigHelperImpl tunnel_helper(factory_context_.scope(), tunnel_config,
++                                          factory_context_);
++  Filter::UpstreamCallbacks callbacks(filter_.get());
++  testing::StrictMock<Http::MockRequestEncoder> encoder;
++  EXPECT_CALL(encoder, getStream()).WillRepeatedly(ReturnRef(encoder.stream_));
++  EXPECT_CALL(encoder, encodeHeaders(_, false));
++  EXPECT_CALL(encoder, encodeData(_, false))
++      .Times(2)
++      .WillRepeatedly(Invoke([](Buffer::Instance& data, bool) { data.drain(data.length()); }));
++  auto upstream = std::make_unique<HttpUpstream>(callbacks, tunnel_helper, filter_->getStreamInfo(),
++                                                 Http::CodecType::HTTP2);
++  auto* http_upstream = upstream.get();
++  upstream->setRequestEncoder(encoder, false);
++
++  // The HTTP codec owns the shared upstream meter, including framing bytes.
++  const auto& codec_meter = encoder.stream_.bytesMeter();
++  filter_->getStreamInfo().setUpstreamBytesMeter(codec_meter);
++  codec_meter->addWireBytesSent(100);
++  codec_meter->addWireBytesReceived(200);
++
++  Buffer::OwnedImpl early_data("early");
++  filter_->onData(early_data, false);
++  Upstream::HostDescriptionConstSharedPtr host = upstream_hosts_.at(0);
++  filter_->onGenericPoolReady(nullptr, std::move(upstream), host,
++                              upstream_connections_.at(0)->connectionInfoProvider(), nullptr);
++  Buffer::OwnedImpl request("hello");
++  filter_->onData(request, false);
++  Buffer::OwnedImpl response("world");
++  http_upstream->responseDecoder().decodeData(response, false);
++
++  filter_callbacks_.connection_.raiseEvent(Network::ConnectionEvent::RemoteClose);
++  filter_.reset();
++  EXPECT_EQ(access_log_data_, "100 200 5 10");
++}
++
++TEST_P(TcpProxyTest, AccessLogBytesMeterDataWithTunnelingDisabled) {
++  auto config = accessLogConfig("%UPSTREAM_WIRE_BYTES_SENT% %UPSTREAM_WIRE_BYTES_RECEIVED% "
++                                "%DOWNSTREAM_WIRE_BYTES_SENT% %DOWNSTREAM_WIRE_BYTES_RECEIVED%");
++  config.mutable_tunneling_config()->set_hostname("host.com:80");
++  filter_callbacks_.connection_.streamInfo().filterState()->setData(
++      DisableTunnelingFilterStateKey, std::make_shared<StreamInfo::BoolAccessorImpl>(true),
++      StreamInfo::FilterState::LifeSpan::Connection);
++  setup(1, config);
++  raiseEventUpstreamConnected(0);
++
++  Buffer::OwnedImpl request("hello");
++  filter_->onData(request, false);
++  Buffer::OwnedImpl response("response");
++  upstream_callbacks_->onUpstreamData(response, false);
++
++  filter_callbacks_.connection_.raiseEvent(Network::ConnectionEvent::RemoteClose);
++  filter_.reset();
++  EXPECT_EQ(access_log_data_, "5 8 8 5");
++}
++
+ // Test that access log fields %UPSTREAM_HOST% and %UPSTREAM_CLUSTER% are correctly logged with the
+ // observability name.
+ TEST_P(TcpProxyTest, AccessLogUpstreamHost) {
 ```
 
-**File**: `source/common/upstream/upstream_impl.h` (modified, +2/-0)
+---
+
+### Incident Patch 2: `a4c3a751` (2026-12-17)
+**Commit Message**: fix otlp grpc buffer config, request timeout, and export logging (#50138)
+
+Fixes three configuration and observability bugs in
+`OpenTelemetry::GrpcAccessLoggerImpl` (aligning it with
+`OpenTelemetry::HttpAccessLoggerImpl` and the documented
+`OpenTelemetryAccessLogConfig` proto fields):
+
+1. **Honor top-level `buffer_flush_interval` and `buffer_size_bytes`:**
+- *Before:* `GrpcAccessLoggerImpl` passed `config.common_config()`
+directly to `Common::GrpcAccessLogger`, silently ignoring top-level
+`OpenTelemetryAccessLogConfig.buffer_flush_interval` and
+`buffer_size_bytes` (always falling back to the 1s / 16 KiB defaults
+when `common_config` was unset).
+- *After:* `GrpcAccessLoggerImpl` reads top-level
+`buffer_flush_interval` and `buffer_size_bytes`, falling back to the
+deprecated `common_config` equivalents only when top-level fields are
+unset (HTTP configs continue to ignore `common_config` buffer settings).
+`AccessLogFactory::createAccessLogInstance` also rejects `0s` and
+sub-millisecond `buffer_flush_interval` values (`< 1ms`) at config load
+time so a `0ms` periodic flush timer cannot busy-loop worker threads
+(negative/out-of-range durations are already rejected by
+`MessageUtil::downcas
+
+**File**: `changelogs/current/bug_fixes/access_log__otel-grpc-buffer-timeout-logging.rst` (added, +9/-0)
 ```diff
-@@ -1109,6 +1109,7 @@ class ClusterInfoImpl : public ClusterInfo,
-   }
- 
-   bool drainConnectionsOnHostRemoval() const override { return drain_connections_on_host_removal_; }
-+  bool gracefulHostRemoval() const override { return graceful_host_removal_; }
-   bool connectionPoolPerDownstreamConnection() const override {
-     return connection_pool_per_downstream_connection_;
-   }
-@@ -1281,6 +1282,7 @@ class ClusterInfoImpl : public ClusterInfo,
-   const std::optional<uint16_t> max_response_headers_kb_;
-   const envoy::config::cluster::v3::Cluster::DiscoveryType type_;
-   const bool drain_connections_on_host_removal_ : 1;
-+  const bool graceful_host_removal_ : 1;
-   const bool connection_pool_per_downstream_connection_ : 1;
-   const bool warm_hosts_ : 1;
-   const bool wait_for_warm_on_init_ : 1;
+@@ -0,0 +1,9 @@
++Fixed the OpenTelemetry gRPC access logger to honor top-level :ref:`buffer_flush_interval
++<envoy_v3_api_field_extensions.access_loggers.open_telemetry.v3.OpenTelemetryAccessLogConfig.buffer_flush_interval>`,
++:ref:`buffer_size_bytes
++<envoy_v3_api_field_extensions.access_loggers.open_telemetry.v3.OpenTelemetryAccessLogConfig.buffer_size_bytes>`,
++and :ref:`grpc_service.timeout
++<envoy_v3_api_field_config.core.v3.GrpcService.timeout>` (falling back to the deprecated
++``common_config`` equivalents when top-level fields are unset), reject zero or sub-millisecond
++flush intervals at config load time, and emit per-logger throttled warning logs on export failures
++and ``partial_success`` responses.
 ```
 
-**File**: `source/extensions/clusters/eds/eds.cc` (modified, +551/-0)
+**File**: `source/extensions/access_loggers/common/grpc_access_logger.h` (modified, +13/-3)
 ```diff
-@@ -1,5 +1,16 @@
- #include "source/extensions/clusters/eds/eds.h"
+@@ -1,5 +1,7 @@
+ #pragma once
  
-+#include <algorithm>
-+#include <cmath>
-+#include <cstddef>
++#include <chrono>
 +#include <cstdint>
-+#include <limits>
-+#include <memory>
-+#include <optional>
-+#include <string>
-+#include <utility>
-+#include <vector>
-+
- #include "envoy/common/exception.h"
- #include "envoy/config/cluster/v3/cluster.pb.h"
- #include "envoy/config/core/v3/config_source.pb.h"
-@@ -10,11 +21,117 @@
- #include "source/common/config/api_version.h"
- #include "source/common/config/decoded_resource_impl.h"
- #include "source/common/grpc/common.h"
-+#include "source/common/protobuf/utility.h"
- #include "source/common/runtime/runtime_features.h"
+ #include <memory>
+ #include <optional>
  
- namespace Envoy {
- namespace Upstream {
- 
-+namespace {
+@@ -109,13 +111,21 @@ class GrpcAccessLogger : public Detail::GrpcAccessLogger<HttpLogProto, TcpLogPro
+       Event::Dispatcher& dispatcher, Stats::Scope& scope,
+       std::optional<std::string> access_log_prefix,
+       std::unique_ptr<GrpcAccessLogClient<LogRequest, LogResponse>> client)
+-      : client_(std::move(client)), buffer_flush_interval_msec_(PROTOBUF_GET_MS_OR_DEFAULT(
+-                                        config, buffer_flush_interval, 1000)),
++      : GrpcAccessLogger(std::chrono::milliseconds(
++                             PROTOBUF_GET_MS_OR_DEFAULT(config, buffer_flush_interval, 1000)),
++                         PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, buffer_size_bytes, 16384),
++                         dispatcher, scope, std::move(access_log_prefix), std::move(client)) {}
 +
-+// With graceful host removal, returns whether a host removed by service discovery can be retained
-+// with PENDING_DYNAMIC_REMOVAL, i.e. whether it is actively health checked and strictly healthy.
-+bool canRetainHost(const Host& host) {
-+  return !host.disableActiveHealthCheck() && !HostSetImpl::excludedByHealthFlags(host) &&
-+         host.coarseHealth() == Host::Health::Healthy;
-+}
-+
-+// Scales locality weights proportionally into <= UINT32_MAX when combining retained and configured
-+// locality weights pushes their sum above the per-priority UINT32_MAX bound enforced by
-+// validateEndpoints() for hash-based load balancers. Returns true if scaling was applied.
-+bool scaleLocalityWeightsIfNeeded(LocalityWeightsMap& locality_weights_map) {
-+  constexpr uint64_t max_weight = std::numeric_limits<uint32_t>::max();
-+  uint64_t total_weight = 0;
-+  uint64_t positive_count = 0;
-+  for (const auto& [_, weight] : locality_weights_map) {
-+    if (weight != 0) {
-+      total_weight += weight;
-+      ++positive_count;
-+    }
-+  }
-+  if (total_weight <= max_weight) {
-+    return false;
-+  }
-+  if (positive_count >= max_weight) {
-+    // Even assigning the minimum positive weight (1) to every positively weighted locality cannot
-+    // fit within UINT32_MAX, so clamp each positive weight to 1.
-+    for (auto& [_, weight] : locality_weights_map) {
-+      if (weight != 0) {
-+        weight = 1;
-+      }
-+    }
-+    return true;
-+  }
-+  // Reserve weight 1 for each positively weighted locality so no non-zero locality rounds down to
-+  // 0 and loses traffic, then distribute the remaining (max_weight - positive_count) budget
-+  // proportionally to each locality's excess weight (weight - 1) out of
-+  // (total_weight - positive_count). Since both factors are < 2^32, the uint64_t product cannot
-+  // overflow and the floor-rounded sum is guaranteed <= UINT32_MAX.
-+  for (auto& [_, weight] : locality_weights_map) {
-+    if (weight != 0) {
-+      weight = 1 + static_cast<uint32_t>(
-+                       (static_cast<uint64_t>(weight - 1) * (max_weight - positive_count)) /
-+                       (total_weight - positive_count));
-+    }
-+  }
-+  return true;
-+}
-+
-+struct PriorityWarmupState {
-+  bool has_warming_host{};
-+  bool meets_panic_threshold{};
-+  size_t max_retained_hosts{};
-+};
-+
-+// Evaluates whether a priority has warming hosts, whether its healthy non-retained hosts meet the
-+// cluster's healthy panic threshold, and how many healthy removed hosts may be retained. Including
-+// warming (PENDING_ACTIVE_HC) hosts in eligible_hosts ensures that dropping retained hosts never
-+// leaves the priority below the load balancer's healthy panic threshold even if all remaining
-+// warming hosts fail their initial active health check. Capping retained hosts to
-+// eligible_hosts - healthy_hosts bounds retained state during rapid EDS churn while keeping healthy
-+// capacity up to 100% of the priority's eligible advertised size.
-+PriorityWarmupState evaluatePriorityWarmupState(const HostVector& hosts,
-+                                                uint64_t panic_threshold_percent) {
-+  PriorityWarmupState state;
-+  size_t eligible_hosts = 0;
-+  size_t healthy_hosts = 0;
-+  for (const HostSharedPtr& host : hosts) {
-+    if (host->healthFlagGet(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL)) {
-+      continue;
-+    }
-+    if (HostSetImpl::excludedByHealthFlags(*host)) {
-+      // Hosts excluded by immediate HC failure or EDS draining (or any other non-warming
-+      // exclusion) are omitted from panic threshold and warm-up calculations, whereas
-+      // PENDING_ACTIVE_HC hosts are warming up and remain in eligible_hosts.
-+      if (!host->healthFlagGet(Host::HealthFlag::PENDING_ACTIVE_HC) ||
-+          host->healthFlagGet(Host::HealthFlag::EXCLUDED_VIA_IMMEDIATE_HC_FAIL) ||
-+          host->healthFlagGet(Host::HealthFlag::EDS_STATUS_DRAINING)) {
-+        continue;
-+      }
-+      if (!host->disableActiveHealthCheck() &&
-+          !host->healthFlagGet(Host::HealthFlag::FAILED_OUTLIER_CHECK) &&
-+          !host->healthFlagGet(Host::HealthFlag::FAILED_EDS_HEALTH)) {
-+        state.has_warming_host = true;
-+      }
-+      ++eligible_hosts;
-+      continue;
-+    }
-+    ++eligible_hosts;
-+    if (host->coarseHealth() =
++  GrpcAccessLogger(std::chrono::milliseconds buffer_flush_interval, uint64_t max_buffer_size_bytes,
++                   Event::Dispatcher& dispatcher, Stats::Scope& scope,
++                   std::optional<std::string> access_log_prefix,
++                   std::unique_ptr<GrpcAccessLogClient<LogRequest, LogResponse>> client)
++      : client_(std::move(client)), buffer_flush_interval_msec_(buffer_flush_interval),
+         flush_timer_(dispatcher.createTimer([this]() {
+           flush();
+           flush_timer_->enableTimer(buffer_flush_interval_msec_);
+         })),
+-        max_buffer_size_bytes_(PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, buffer_size_bytes, 16384)) {
++        max_buffer_size_bytes_(max_buffer_size_bytes) {
+     flush_timer_->enableTimer(buffer_flush_interval_msec_);
+     if (access_log_prefix.has_value()) {
+       stats_ = std::make_unique<GrpcAccessLoggerStats>(GrpcAccessLoggerStats{
 ```
 
-**File**: `source/extensions/clusters/eds/eds.h` (modified, +31/-0)
+**File**: `source/extensions/access_loggers/common/grpc_access_logger_clients.h` (modified, +12/-5)
 ```diff
 @@ -1,5 +1,6 @@
  #pragma once
  
-+#include <cstdint>
++#include <chrono>
  #include <memory>
+ #include <optional>
  
- #include "envoy/config/cluster/v3/cluster.pb.h"
-@@ -73,6 +74,12 @@ class EdsClusterImpl : public BaseDynamicClusterImpl,
-                               PriorityStateManager& priority_state_manager,
-                               const HostLookupMap& all_hosts,
-                               const absl::flat_hash_set<std::string>& all_new_hosts);
-+  // Updates the priorities when graceful_host_removal is enabled. Returns whether any priority was
-+  // rebuilt.
-+  bool updatePrioritiesWithGracefulHostRemoval(
-+      bool weighted_priority_health, uint32_t overprovisioning_factor,
-+      PriorityStateManager& priority_state_manager, const HostLookupMap& all_hosts,
-+      const absl::flat_hash_set<std::string>& all_new_hosts);
-   bool validateUpdateSize(int num_resources);
-   const std::string& edsServiceName() const {
-     const std::string& name = info_->edsServiceName();
-@@ -89,6 +96,18 @@ class EdsClusterImpl : public BaseDynamicClusterImpl,
-   void reloadHealthyHostsHelper(const HostSharedPtr& host) override;
-   void startPreInit() override;
-   void onAssignmentTimeout();
-+  // Reloads the healthy hosts when graceful_host_removal is enabled. The hosts retained with
-+  // PENDING_DYNAMIC_REMOVAL that are not needed anymore are only removed if remove_hosts is true,
-+  // and otherwise on a later event loop iteration (see scheduleGracefulHostRemoval()). If
-+  // changed_host is not null, the healthy hosts are reloaded because its health changed.
-+  void reloadHealthyHostsWithGracefulHostRemoval(bool remove_hosts,
-+                                                 const HostSharedPtr& changed_host = nullptr);
-+  // Schedules a reload of the healthy hosts that removes the hosts retained with
-+  // PENDING_DYNAMIC_REMOVAL that are not needed anymore on a later event loop iteration.
-+  void scheduleGracefulHostRemoval();
-+  // Returns the effective healthy panic threshold percentage in [0, 100], honoring runtime
-+  // overrides of upstream.healthy_panic_threshold.
-+  uint64_t healthyPanicThresholdPercent() const;
+@@ -33,18 +34,23 @@ template <typename LogRequest, typename LogResponse> class GrpcAccessLogClient {
+ protected:
+   GrpcAccessLogClient(const Grpc::RawAsyncClientSharedPtr& client,
+                       const Protobuf::MethodDescriptor& service_method,
+-                      OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy)
++                      OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
++                      std::optional<std::chrono::milliseconds> timeout = std::nullopt)
+       : client_(client), service_method_(service_method),
+-        opts_(createRequestOptionsForRetry(retry_policy)) {}
++        opts_(createRequestOptions(retry_policy, timeout)) {}
  
-   // Returns true iff all the LEDS based localities were updated.
-   bool validateAllLedsUpdated() const;
-@@ -119,7 +138,19 @@ class EdsClusterImpl : public BaseDynamicClusterImpl,
-   Config::SubscriptionPtr subscription_;
-   const LocalInfo::LocalInfo& local_info_;
-   std::vector<LocalityWeightsMap> locality_weights_map_;
-+  // Tracks whether each priority's HostSet currently holds proportionally scaled locality weights
-+  // (while locality_weights_map_ keeps the unscaled weights to restore once retained hosts drop).
-+  std::vector<bool> locality_weights_scaled_;
-   Event::TimerPtr assignment_timeout_;
-+  Event::Dispatcher& main_thread_dispatcher_;
-+  // Created on first use by scheduleGracefulHostRemoval().
-+  Event::TimerPtr graceful_host_removal_timer_;
-+  // Whether a reload of the healthy hosts was deferred to graceful_host_removal_timer_ because it
-+  // was requested during a batch update.
-+  bool graceful_host_removal_reload_pending_{};
-+  // Whether any priority currently holds hosts retained with PENDING_DYNAMIC_REMOVAL.
-+  bool has_retained_hosts_{};
-+  uint32_t default_healthy_panic_percent_{50};
-   InitializePhase initialize_phase_;
-   using LedsConfigSet = absl::flat_hash_set<envoy::config::endpoint::v3::LedsClusterLocalityConfig,
-                                             MessageUtil, MessageUtil>;
-```
-
-**File**: `test/common/upstream/upstream_impl_test.cc` (modified, +15/-0)
-```diff
-@@ -5957,6 +5957,21 @@ TEST_P(ParametrizedClusterInfoImplTest, EdsServiceNamePopulation) {
-   )EOF";
-   EXPECT_THROW_WITH_MESSAGE(makeCluster(unexpected_eds_config_yaml), EnvoyException,
-                             "eds_cluster_config set in a non-EDS cluster");
-+
-+  const std::string conflicting_graceful_removal_yaml = R"EOF(
-+    name: name
-+    connect_timeout: 0.25s
-+    type: EDS
-+    lb_policy: ROUND_ROBIN
-+    eds_cluster_config:
-+      service_name: service_foo
-+      graceful_host_removal: true
-+    common_lb_config:
-+      close_connections_on_host_set_change: true
-+  )EOF";
-+  EXPECT_THROW_WITH_MESSAGE(
-+      makeCluster(conflicting_graceful_removal_yaml), EnvoyException,
-+      "graceful_host_removal cannot be combined with close_connections_on_host_set_change");
- }
- 
- // Typed metadata loading throws exception.
-```
-
----
-
-### Incident Patch 2: `15ab90b2` (2026-12-15)
-**Commit Message**: router: inline prefix and exact path matchers on route entries (#50057)
-
-`PrefixRouteEntryImpl`, `PathRouteEntryImpl`, and
-`PathSeparatedPrefixRouteEntryImpl` previously wrapped their match
-string in a heap-allocated `Matchers::PathMatcher` held via
-`std::shared_ptr` (64 B `PathMatcher` + 24 B `shared_ptr` control block
-= 96 B per non-trivial route), and constructed a temporary
-`envoy::type::matcher::v3::StringMatcher` proto during route creation.
-
-Since `RouteEntryImplBase` already stores `case_sensitive()` and each
-subclass knows its fixed match type, this change replaces
-`Matchers::PathMatcherConstSharedPtr` on these three subclasses with an
-inline `const std::string` and matches directly with
-`absl::StartsWith[IgnoreCase]` / `==` / `absl::EqualsIgnoreCase`.
-
-Memory & CPU savings:
-- Eliminates a 96 B heap allocation per
-prefix/exact/path-separated-prefix route (at a cost of +8 B inline
-replacing the 16 B `shared_ptr` with a 24 B `std::string`, saving ~1.7
-MiB on a 22k-route benchmark).
-- Avoids constructing a temporary `StringMatcher` proto on RDS load and
-eliminates pointer indirection and `absl::variant` dispatch on every
-route evaluation.
-
-Per the generative AI policy: this c
-
-**File**: `source/common/router/config_impl.cc` (modified, +18/-20)
-```diff
-@@ -1620,11 +1620,7 @@ PrefixRouteEntryImpl::PrefixRouteEntryImpl(
-     ProtobufMessage::ValidationVisitor& validator, Init::Manager& init_manager,
-     absl::Status& creation_status)
-     : RouteEntryImplBase(vhost, route, factory_context, validator, init_manager, creation_status),
--      path_matcher_(Matchers::PathMatcher::createPrefix(route.match().prefix(), !case_sensitive(),
--                                                        factory_context)) {
--  // The createPrefix function never returns nullptr.
--  ASSERT(path_matcher_ != nullptr);
--}
-+      prefix_(route.match().prefix()) {}
- 
- void PrefixRouteEntryImpl::rewritePathHeader(Http::RequestHeaderMap& headers,
-                                              bool insert_envoy_original_path) const {
-@@ -1642,7 +1638,10 @@ bool PrefixRouteEntryImpl::matches(const RouteMatchContext& route_match_context,
-                                    const StreamInfo::StreamInfo& stream_info,
-                                    uint64_t random_value) const {
-   // Compare the path first, since it is cheaper than the other matchers and every check must pass.
--  return path_matcher_->matchPathWithoutQuery(route_match_context.sanitizedPathWithoutQuery()) &&
-+  const absl::string_view sanitized_path = route_match_context.sanitizedPathWithoutQuery();
-+  const bool path_matched = case_sensitive() ? absl::StartsWith(sanitized_path, prefix_)
-+                                             : absl::StartsWithIgnoreCase(sanitized_path, prefix_);
-+  return path_matched &&
-          RouteEntryImplBase::matchRoute(route_match_context, stream_info, random_value);
- }
- 
-@@ -1652,11 +1651,7 @@ PathRouteEntryImpl::PathRouteEntryImpl(const CommonVirtualHostSharedPtr& vhost,
-                                        ProtobufMessage::ValidationVisitor& validator,
-                                        Init::Manager& init_manager, absl::Status& creation_status)
-     : RouteEntryImplBase(vhost, route, factory_context, validator, init_manager, creation_status),
--      path_matcher_(Matchers::PathMatcher::createExact(route.match().path(), !case_sensitive(),
--                                                       factory_context)) {
--  // The createExact function never returns nullptr.
--  ASSERT(path_matcher_ != nullptr);
--}
-+      path_(route.match().path()) {}
- 
- void PathRouteEntryImpl::rewritePathHeader(Http::RequestHeaderMap& headers,
-                                            bool insert_envoy_original_path) const {
-@@ -1674,7 +1669,10 @@ bool PathRouteEntryImpl::matches(const RouteMatchContext& route_match_context,
-                                  const StreamInfo::StreamInfo& stream_info,
-                                  uint64_t random_value) const {
-   // Compare the path first, since it is cheaper than the other matchers and every check must pass.
--  return path_matcher_->matchPathWithoutQuery(route_match_context.sanitizedPathWithoutQuery()) &&
-+  const absl::string_view sanitized_path = route_match_context.sanitizedPathWithoutQuery();
-+  const bool path_matched =
-+      case_sensitive() ? sanitized_path == path_ : absl::EqualsIgnoreCase(sanitized_path, path_);
-+  return path_matched &&
-          RouteEntryImplBase::matchRoute(route_match_context, stream_info, random_value);
- }
- 
-@@ -1759,11 +1757,7 @@ PathSeparatedPrefixRouteEntryImpl::PathSeparatedPrefixRouteEntryImpl(
-     ProtobufMessage::ValidationVisitor& validator, Init::Manager& init_manager,
-     absl::Status& creation_status)
-     : RouteEntryImplBase(vhost, route, factory_context, validator, init_manager, creation_status),
--      path_matcher_(Matchers::PathMatcher::createPrefix(route.match().path_separated_prefix(),
--                                                        !case_sensitive(), factory_context)) {
--  // The createPrefix function never returns nullptr.
--  ASSERT(path_matcher_ != nullptr);
--}
-+      path_separated_prefix_(route.match().path_separated_prefix()) {}
- 
- void PathSeparatedPrefixRouteEntryImpl::rewritePathHeader(Http::RequestHeaderMap& headers,
-                                                           bool insert_envoy_original_path) const {
-@@ -1782,9 +1776,13 @@ bool PathSeparatedPrefixRouteEntryImpl::matches(const RouteMatchContext& route_m
-   // Compare the path first, since it is cheaper than the other matchers and every check must pass.
-   const absl::string_view sanitized_path = route_match_context.sanitizedPathWithoutQuery();
-   const size_t sanitized_size = sanitized_path.size();
--  const size_t matcher_size = matcher().size();
--  return sanitized_size >= matcher_size && path_matcher_->matchPathWithoutQuery(sanitized_path) &&
--         (sanitized_size == matcher_size || sanitized_path[matcher_size] == '/') &&
-+  const size_t matcher_size = path_separated_prefix_.size();
-+  const bool path_matched =
-+      sanitized_size >= matcher_size &&
-+      (case_sensitive() ? absl::StartsWith(sanitized_path, path_separated_prefix_)
-+                        : absl::StartsWithIgnoreCase(sanitized_pat
-```
-
-**File**: `source/common/router/config_impl.h` (modified, +6/-6)
-```diff
-@@ -1191,7 +1191,7 @@ class UriTemplateMatcherRouteEntryImpl : public RouteEntryImplBase {
- class PrefixRouteEntryImpl : public RouteEntryImplBase {
- public:
-   // Router::PathMatchCriterion
--  const std::string& matcher() const override { return path_matcher_->stringRepresentation(); }
-+  const std::string& matcher() const override { return prefix_; }
-   PathMatchType matchType() const override { return PathMatchType::Prefix; }
- 
-   // Router::Matchable
-@@ -1216,7 +1216,7 @@ class PrefixRouteEntryImpl : public RouteEntryImplBase {
-                        absl::Status& creation_status);
+   Grpc::AsyncClient<LogRequest, LogResponse> client_;
+   const Protobuf::MethodDescriptor& service_method_;
+   const Http::AsyncClient::RequestOptions opts_;
  
  private:
--  const Matchers::PathMatcherConstSharedPtr path_matcher_;
-+  const std::string prefix_;
- };
+   Http::AsyncClient::RequestOptions
+-  createRequestOptionsForRetry(OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy) {
++  createRequestOptions(OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
++                       std::optional<std::chrono::milliseconds> timeout) {
+     auto opt = Http::AsyncClient::RequestOptions();
++    if (timeout.has_value()) {
++      opt.setTimeout(timeout);
++    }
  
- /**
-@@ -1225,7 +1225,7 @@ class PrefixRouteEntryImpl : public RouteEntryImplBase {
- class PathRouteEntryImpl : public RouteEntryImplBase {
- public:
-   // Router::PathMatchCriterion
--  const std::string& matcher() const override { return path_matcher_->stringRepresentation(); }
-+  const std::string& matcher() const override { return path_; }
-   PathMatchType matchType() const override { return PathMatchType::Exact; }
+     if (!retry_policy) {
+       return opt;
+@@ -66,8 +72,9 @@ class UnaryGrpcAccessLogClient : public GrpcAccessLogClient<LogRequest, LogRespo
+   UnaryGrpcAccessLogClient(const Grpc::RawAsyncClientSharedPtr& client,
+                            const Protobuf::MethodDescriptor& service_method,
+                            OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
+-                           AsyncRequestCallbacksFactory callback_factory)
+-      : GrpcAccessLogClient<LogRequest, LogResponse>(client, service_method, retry_policy),
++                           AsyncRequestCallbacksFactory callback_factory,
++                           std::optional<std::chrono::milliseconds> timeout = std::nullopt)
++      : GrpcAccessLogClient<LogRequest, LogResponse>(client, service_method, retry_policy, timeout),
+         callbacks_factory_(callback_factory) {}
  
-   // Router::Matchable
-@@ -1250,7 +1250,7 @@ class PathRouteEntryImpl : public RouteEntryImplBase {
-                      absl::Status& creation_status);
- 
- private:
--  const Matchers::PathMatcherConstSharedPtr path_matcher_;
-+  const std::string path_;
- };
- 
- /**
-@@ -1325,7 +1325,7 @@ class ConnectRouteEntryImpl : public RouteEntryImplBase {
- class PathSeparatedPrefixRouteEntryImpl : public RouteEntryImplBase {
- public:
-   // Router::PathMatchCriterion
--  const std::string& matcher() const override { return path_matcher_->stringRepresentation(); }
-+  const std::string& matcher() const override { return path_separated_prefix_; }
-   PathMatchType matchType() const override { return PathMatchType::PathSeparatedPrefix; }
- 
-   // Router::Matchable
-@@ -1350,7 +1350,7 @@ class PathSeparatedPrefixRouteEntryImpl : public RouteEntryImplBase {
-                                     Init::Manager& init_manager, absl::Status& creation_status);
- 
- private:
--  const Matchers::PathMatcherConstSharedPtr path_matcher_;
-+  const std::string path_separated_prefix_;
- };
- 
- // Contextual information used to construct the route actions for a match tree.
+   bool isConnected() override { return false; }
 ```
 
----
-
-### Incident Patch 3: `6370292c` (2026-12-15)
-**Commit Message**: http: fix stale lazy map key after HeaderMap::removeIf() (#49847)
-
-With 3 or more headers, lookups build `lazy_map_`, keyed by a
-`string_view` into the first entry with each name. If `removeIf()`
-removes that entry but keeps a later duplicate, the map key points into
-freed memory and the next `get()`, `remove()` or insert for that name
-reads it. A maintainer asked for this fix in public after private
-triage. No in-tree caller hits it, since `removePrefix()` and header
-mutation rules match on the name and remove every duplicate. It needs a
-predicate that keeps some duplicates, for example one that matches on
-the value.
-
-The fix notes when a removed entry owned the key of a surviving map
-entry and then clears `lazy_map_`, so `maybeMakeMap()` rebuilds it from
-live entries on the next lookup. That reuses existing code instead of
-re-keying the map in place.
-
-Risk Level: Low
-
-Testing: Added `HeaderMapImplTest.RemoveIfFirstDuplicateWithOwnedKey`
-and ran `bazel test --config=asan
-//test/common/http:header_map_impl_test` on Linux x86_64. Without the
-fix ASan reports `heap-use-after-free ... READ of size 42` in
-`HeaderMapImpl::getExisting()`, freed by `HeaderList::removeIf()`. With
-it, all 3
-
-**File**: `changelogs/current/bug_fixes/http__header-map-remove-if-stale-key.rst` (added, +3/-0)
+**File**: `source/extensions/access_loggers/open_telemetry/BUILD` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+Fixed a stale lookup key in the HTTP header map after ``removeIf()`` removed the first of several
-+headers with the same name while keeping others. Later lookups of that name could read freed
-+memory. No built-in caller removes headers this way.
+@@ -46,11 +46,14 @@ envoy_cc_library(
+     hdrs = ["grpc_access_log_impl.h"],
+     deps = [
+         ":otlp_log_utils_lib",
++        "//envoy/common:time_interface",
+         "//envoy/event:dispatcher_interface",
+         "//envoy/grpc:async_client_manager_interface",
+         "//envoy/local_info:local_info_interface",
+         "//envoy/thread_local:thread_local_interface",
++        "//source/common/common:minimal_logger_lib",
+         "//source/common/config:utility_lib",
++        "//source/common/grpc:status_lib",
+         "//source/common/grpc:typed_async_client_lib",
+         "//source/common/protobuf",
+         "//source/extensions/access_loggers/common:grpc_access_logger",
+@@ -145,6 +148,7 @@ envoy_cc_extension(
+         "//source/extensions/access_loggers/open_telemetry:access_log_proto_descriptors_lib",
+         "//source/extensions/access_loggers/open_telemetry:grpc_access_log_lib",
+         "//source/extensions/access_loggers/open_telemetry:http_access_log_lib",
++        "//source/extensions/access_loggers/open_telemetry:otlp_log_utils_lib",
+         "//source/extensions/tracers/opentelemetry/resource_detectors:resource_detector_lib",
+         "@envoy_api//envoy/extensions/access_loggers/open_telemetry/v3:pkg_cc_proto",
+     ],
 ```
 
-**File**: `source/common/http/header_map_impl.h` (modified, +10/-0)
+**File**: `source/extensions/access_loggers/open_telemetry/config.cc` (modified, +7/-0)
 ```diff
-@@ -242,13 +242,18 @@ class HeaderMapImpl : NonCopyable {
-       if (!lazy_map_.empty()) {
-         // Lazy map is used, iterate over its elements and remove those that satisfy the predicate
-         // from the map and from the list.
-+        // Each map key is a view into the key of the first entry inserted for it. If that entry is
-+        // removed while other entries with the same key remain, the map key would dangle.
-+        bool removed_map_key_owner = false;
-         for (auto map_it = lazy_map_.begin(); map_it != lazy_map_.end();) {
-           auto& values_vec = map_it->second;
-           ASSERT(!values_vec.empty());
-           // The following call to absl::erase_if removes the elements that satisfy the
-           // UnaryPredicate and resizes the vector.
-+          bool removed_key_owner = false;
-           absl::erase_if(values_vec, [&](HeaderNode it) {
-             if (p(*(it->entry_))) {
-+              removed_key_owner |= map_it->first.data() == it->key().getStringView().data();
-               // Remove the element from the list.
-               if (pseudo_headers_end_ == it->entry_) {
-                 pseudo_headers_end_++;
-@@ -263,9 +268,14 @@ class HeaderMapImpl : NonCopyable {
-           if (values_vec.empty()) {
-             lazy_map_.erase(map_it++);
-           } else {
-+            removed_map_key_owner |= removed_key_owner;
-             map_it++;
-           }
-         }
-+        // Drop the map so that the next lookup rebuilds it with keys that point into live entries.
-+        if (removed_map_key_owner) {
-+          lazy_map_.clear();
-+        }
-       } else {
-         // The lazy map isn't used, iterate over the list elements and remove elements that satisfy
-         // the predicate.
-```
-
-**File**: `test/common/http/header_map_impl_test.cc` (modified, +42/-0)
-```diff
-@@ -290,6 +290,48 @@ TEST(HeaderMapImplTest, RemoveIf) {
+@@ -13,6 +13,7 @@
+ #include "source/extensions/access_loggers/open_telemetry/access_log_impl.h"
+ #include "source/extensions/access_loggers/open_telemetry/access_log_proto_descriptors.h"
+ #include "source/extensions/access_loggers/open_telemetry/http_access_log_impl.h"
++#include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
+ 
+ namespace Envoy {
+ namespace Extensions {
+@@ -71,6 +72,12 @@ ::Envoy::AccessLog::InstanceSharedPtr AccessLogFactory::createAccessLogInstance(
+         "Specify exactly one of: grpc_service, http_service, or common_config.grpc_service.");
    }
+ 
++  // MessageUtil::downcastAndValidate rejects negative/out-of-range durations, but accepts 0s and
++  // sub-millisecond durations that truncate to 0ms and would spin the periodic flush timer.
++  if (getBufferFlushInterval(proto_config).count() == 0) {
++    throw EnvoyException("OpenTelemetry access logger buffer_flush_interval must be at least 1ms.");
++  }
++
+   auto commands =
+       THROW_OR_RETURN_VALUE(Formatter::SubstitutionFormatStringUtils::parseFormatters(
+                                 proto_config.formatters(), context, std::move(command_parsers)),
+```
+
+**File**: `source/extensions/access_loggers/open_telemetry/grpc_access_log_impl.cc` (modified, +52/-5)
+```diff
+@@ -6,8 +6,8 @@
+ #include "envoy/local_info/local_info.h"
+ 
+ #include "source/common/config/utility.h"
++#include "source/common/grpc/status.h"
+ #include "source/common/grpc/typed_async_client.h"
+-#include "source/common/protobuf/utility.h"
+ #include "source/extensions/access_loggers/common/grpc_access_logger_clients.h"
+ #include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
+ 
+@@ -24,6 +24,8 @@ namespace OpenTelemetry {
+ namespace {
+ using opentelemetry::proto::collector::logs::v1::ExportLogsServiceRequest;
+ using opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse;
++
++constexpr std::chrono::seconds ExportWarningLogInterval{10};
+ } // namespace
+ 
+ GrpcAccessLoggerImpl::GrpcAccessLoggerImpl(
+@@ -43,23 +45,68 @@ GrpcAccessLoggerImpl::GrpcAccessLoggerImpl(
+     Server::Configuration::ServerFactoryContext& context,
+     const ::Envoy::Extensions::Tracers::OpenTelemetry::ResourceProvider& resource_provider)
+     : GrpcAccessLogger(
+-          config.common_config(), dispatcher, scope, std::nullopt,
++          getBufferFlushInterval(config), getBufferSizeBytes(config), dispatcher, scope,
++          std::nullopt,
+           std::make_unique<Common::UnaryGrpcAccessLogClient<ExportLogsServiceRequest,
+                                                             ExportLogsServiceResponse>>(
+               client,
+               *Protobuf::DescriptorPool::generated_pool()->FindMethodByName(
+                   "opentelemetry.proto.collector.logs.v1.LogsService.Export"),
+-              GrpcCommon::optionalRetryPolicy(config.common_config()), genOTelCallbacksFactory())),
++              GrpcCommon::optionalRetryPolicy(config.common_config()), genOTelCallbacksFactory(),
++              getGrpcRequestTimeout(config))),
+       stats_({ALL_GRPC_ACCESS_LOGGER_STATS(POOL_COUNTER_PREFIX(
+-          scope, absl::StrCat(OtlpAccessLogStatsPrefix, config.stat_prefix())))}) {
++          scope, absl::StrCat(OtlpAccessLogStatsPrefix, config.stat_prefix())))}),
++      failure_log_throttle_(dispatcher.timeSource(), ExportWarningLogInterval),
++      partial_success_log_throttle_(dispatcher.timeSource(), ExportWarningLogInterval) {
+   root_ = initOtlpMessageRoot(message_, config, context, resource_provider);
  }
  
-+// Regression test for removeIf() removing the first of several entries with the same key when the
-+// keys are owned by the entries. The lazy map key is a view into the first entry's key, so it must
-+// not be left pointing into the removed entry.
-+TEST(HeaderMapImplTest, RemoveIfFirstDuplicateWithOwnedKey) {
-+  TestRequestHeaderMapImpl headers;
-+  const std::string duplicate_name = "x-duplicate-header-name-with-owned-storage";
-+  const LowerCaseString duplicate_key(duplicate_name);
++void GrpcAccessLoggerImpl::OTelLogRequestCallbacks::onSuccess(
++    Grpc::ResponsePtr<ExportLogsServiceResponse>&& resp, Tracing::Span&) {
++  const int64_t rejected_log_records =
++      (resp && resp->has_partial_success()) ? resp->partial_success().rejected_log_records() : 0;
++  if (resp && resp->has_partial_success()) {
++    const std::string& error_message = resp->partial_success().error_message();
++    if ((rejected_log_records != 0 || !error_message.empty()) &&
++        partial_success_log_throttle_.shouldLog()) {
++      ENVOY_LOG(warn,
++                "OTLP gRPC access log export partial success: {} of {} log records rejected: {}",
++                rejected_log_records, sending_log_entries_,
++                error_message.empty() ? "empty message" : error_message);
++    }
++  }
++  if (rejected_log_records <= 0) {
++    stats_.logs_written_.add(sending_log_entries_);
++  } else if (static_cast<uint64_t>(rejected_log_records) > sending_log_entries_) {
++    // For the unexpected case where partial rejected log entries are more than
++    // sending log entries, we just regard all of them are dropped.
++    stats_.logs_dropped_.add(sending_log_entries_);
++  } else {
++    const uint64_t rejected = static_cast<uint64_t>(rejected_log_records);
++    stats_.logs_dropped_.add(rejected);
++    stats_.logs_written_.add(sending_log_entries_ - rejected);
++  }
 +
-+  const auto add_owned = [&headers](absl::string_view key, absl::string_view value) {
-+    HeaderString key_string;
-+    key_string.setCopy(key);
-+    HeaderString value_string;
-+    value_string.setCopy(value);
-+    headers.addViaMove(std::move(key_string), std::move(value_string));
-+  };
-+  add_owned(duplicate_name, "drop");
-+  add_owned(duplicate_name, "keep");
-+  add_owned("x-third-header-name-with-owned-storage", "third");
-+
-+  // This lookup builds the lazy map.
-+  ASSERT_EQ(2, headers.get(duplicate_key).size());
-+  EXPECT_EQ(1, headers.removeIf([&duplicate_name](const HeaderEntry& entry) {
-+    return entry.key().getStringView() == duplicate_name && entry.value().getStringView() == "drop";
-+  }));
-+
-+  // Add a header whose key has the same length as the removed one. Without sanitizers this tends
-+  // to reuse the freed key storage, which changes what a dangling map key reads as. Under ASan the
-+  // lookup below reports a heap-use-after-free.
-+  std::string other_name = duplicate_name;
-+  other_name[0] = 'y';
-+  add_owned(other_name, "other");
-+
-+  const auto surviving = headers.get(duplicate_key);
-+  ASSERT_EQ(1, surviving.size());
-+  EXPECT_EQ("keep", surviving[0]->value().getStringView());
-+
-+  // Entries added after the removal are still found under the same key.
-+  add_owned(duplicate_name, "added");
-+  EXPECT_EQ(2, headers.get(duplicate_key).size());
-+  EXPECT_EQ(1, headers.get(LowerCaseString(other_name)).size());
++  deletion_(this);
 +}
 +
- TEST(HeaderMapImplTest, RemovePrefix) {
-   // These will match.
-   LowerCaseString key1 = LowerCaseString("X-prefix-foo");
++void GrpcAccessLoggerImpl::OTelLogRequestCallbacks::onFailure(Grpc::Status::GrpcStatus status,
++                                                              const std::string& message,
++                                                              Tracing::Span&) {
++  if (failure_log_throttle_.shouldLog()) {
++    ENVOY_LOG(warn, "OTLP gRPC access log export failed (status={}, dropped={}): {}",
++              Grpc::Utility::grpcStatusToString(status), sending_log_entries_, message);
++  }
++  stats_.logs_dropped_.add(sending_log_entries_);
++  deletion_(this);
++}
++
+ std::function<GrpcAccessLoggerImpl::OTelLogRequestCallbacks&()>
+ GrpcAccessLoggerImpl::genOTelCallbacksFactory() {
+   return [this]() -> OTelLogRequestCallbacks& {
+     auto callback = std::make_unique<OTelLogRequestCallbacks>(
+-        this->stats_, this->batched_log_entries_, [this](OTelLogRequestCallbacks* p) {
++        this->stats_, this->failure_log_throttle_, this->partial_success_log_throttle_,
++        this->batched_log_entries_, [this](OTelLogRequestCallbacks* p) {
+           if (this->callbacks_.contains(p)) {
+             this->callbacks_.erase(p);
+           }
+```
+
+**File**: `source/extensions/access_loggers/open_telemetry/grpc_access_log_impl.h` (modified, +41/-22)
+```diff
+@@ -1,7 +1,10 @@
+ #pragma once
+ 
++#include <chrono>
+ #include <memory>
++#include <optional>
+ 
++#include "envoy/common/time.h"
+ #include "envoy/event/dispatcher.h"
+ #include "envoy/extensions/access_loggers/grpc/v3/als.pb.h"
+ #include "envoy/extensions/access_loggers/open_telemetry/v3/logs_service.pb.h"
+@@ -10,6 +13,7 @@
+ #include "envoy/server/factory_context.h"
+ #include "envoy/thread_local/thread_local.h"
+ 
++#include "source/common/common/logger.h"
+ #include "source/common/protobuf/protobuf.h"
+ #include "source/extensions/access_loggers/common/grpc_access_logger.h"
+ #include "source/extensions/tracers/opentelemetry/resource_detectors/resource_provider.h"
+@@ -56,40 +60,53 @@ class GrpcAccessLoggerImpl
+       const ::Envoy::Extensions::Tracers::OpenTelemetry::ResourceProvider& resource_provider);
+ 
+ private:
++  // Per-logger periodic throttle backed by the worker dispatcher's TimeSource.
++  class WarningLogThrottle {
++  public:
++    WarningLogThrottle(TimeSource& time_source, std::chrono::milliseconds interval)
++        : time_source_(time_source), interval_(interval) {}
++
++    bool shouldLog() {
++      const MonotonicTime now = time_source_.monotonicTime();
++      if (!last_log_time_.has_value() || (now - *last_log_time_) >= interval_) {
++        last_log_time_ = now;
++        return true;
++      }
++      return false;
++    }
++
++  private:
++    TimeSource& time_source_;
++    const std::chrono::milliseconds interval_;
++    std::optional<MonotonicTime> last_log_time_;
++  };
++
+   class OTelLogRequestCallbacks
+       : public Grpc::AsyncRequestCallbacks<
+-            opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse> {
++            opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse>,
++        public Logger::Loggable<Logger::Id::misc> {
+   public:
+-    OTelLogRequestCallbacks(Common::GrpcAccessLoggerStats& stats, uint32_t sending_log_entries,
++    OTelLogRequestCallbacks(Common::GrpcAccessLoggerStats& stats,
++                            WarningLogThrottle& failure_log_throttle,
++                            WarningLogThrottle& partial_success_log_throttle,
++                            uint32_t sending_log_entries,
+                             std::function<void(OTelLogRequestCallbacks*)> deletion)
+-        : stats_(stats), sending_log_entries_(sending_log_entries), deletion_(deletion) {}
++        : stats_(stats), failure_log_throttle_(failure_log_throttle),
++          partial_success_log_throttle_(partial_success_log_throttle),
++          sending_log_entries_(sending_log_entries), deletion_(deletion) {}
+ 
+     void onCreateInitialMetadata(Http::RequestHeaderMap&) override {}
+ 
+     void onSuccess(Grpc::ResponsePtr<
+                        opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse>&& resp,
+-                   Tracing::Span&) override {
+-      const uint32_t partial_rejected_log_entries =
+-          (resp && resp->has_partial_success()) ? resp->partial_success().rejected_log_records()
+-                                                : 0;
+-      // For the unexpected case where partial rejected log entries are more than
+-      // sending log entries, we just regard all of them are dropped.
+-      if (sending_log_entries_ < partial_rejected_log_entries) {
+-        stats_.logs_dropped_.add(sending_log_entries_);
+-      } else {
+-        stats_.logs_dropped_.add(partial_rejected_log_entries);
+-        stats_.logs_written_.add(sending_log_entries_ - partial_rejected_log_entries);
+-      }
++                   Tracing::Span&) override;
+ 
+-      deletion_(this);
+-    }
+-
+-    void onFailure(Grpc::Status::GrpcStatus, const std::string&, Tracing::Span&) override {
+-      stats_.logs_dropped_.add(sending_log_entries_);
+-      deletion_(this);
+-    }
++    void onFailure(Grpc::Status::GrpcStatus status, const std::string& message,
++                   Tracing::Span&) override;
+ 
+     Common::GrpcAccessLoggerStats& stats_;
++    WarningLogThrottle& failure_log_throttle_;
++    WarningLogThrottle& partial_success_log_throttle_;
+     const uint32_t sending_log_entries_;
+     std::function<void(OTelLogRequestCallbacks*)> deletion_;
+   };
+@@ -107,6 +124,8 @@ class GrpcAccessLoggerImpl
+ 
+   opentelemetry::proto::logs::v1::ScopeLogs* root_;
+   Common::GrpcAccessLoggerStats stats_;
++  WarningLogThrottle failure_log_throttle_;
++  WarningLogThrottle partial_success_log_throttle_;
+ 
+   // Hold the ownership of `OTelLogRequestCallbacks` and `OTelLogRequestCallbacks.deletion_` called
+   // in the callback time will be responsible to remove itself from map for deletion. If
+```
+
+**File**: `source/extensions/access_loggers/open_telemetry/otlp_log_utils.cc` (modified, +31/-0)
+```diff
+@@ -1,6 +1,9 @@
+ #include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
+ 
++#include <algorithm>
+ #include <chrono>
++#include <cstdint>
++#include <optional>
+ #include <string>
+ 
+ #include "envoy/data/accesslog/v3/accesslog.pb.h"
+@@ -84,22 +87,50 @@ const envoy::config::core::v3::GrpcService& getGrpcService(
+   return config.common_config().grpc_service();
+ }
+ 
++std::optional<std::chrono::milliseconds> getGrpcRequestTimeout(
++    const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
++        config) {
++  const auto& grpc_service = getGrpcService(config);
++  if (!grpc_service.has_timeout()) {
++    return std::nullopt;
++  }
++  const auto& timeout = grpc_service.timeout();
++  // An explicit timeout of 0 means no timeout.
++  if (timeout.seconds() == 0 && timeout.nanos() == 0) {
++    return std::nullopt;
++  }
++  const uint64_t timeout_ms = DurationUtil::durationToMilliseconds(timeout);
++  // Positive sub-millisecond timeouts round up to 1ms rather than disabling the timeout.
++  return std::chrono::milliseconds(std::max<uint64_t>(1, timeout_ms));
++}
++
+ std::chrono::milliseconds getBufferFlushInterval(
+     const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
+         config) {
++  // Prefer top-level buffer_flush_interval, fall back to common_config.buffer_flush_interval
++  // (deprecated) for gRPC configs.
+   if (config.has_buffer_flush_interval()) {
+     return std::chrono::milliseconds(
+         DurationUtil::durationToMilliseconds(config.buffer_flush_interval()));
+   }
++  if (!config.has_http_service() && config.common_config().has_buffer_flush_interval()) {
++    return std::chrono::milliseconds(
++        DurationUtil::durationToMilliseconds(config.common_config().buffer_flush_interval()));
++  }
+   return DefaultBufferFlushInterval;
+ }
+ 
+ uint64_t getBufferSizeBytes(
+     const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
+         config) {
++  // Prefer top-level buffer_size_bytes, fall back to common_config.buffer_size_bytes
++  // (deprecated) for gRPC configs.
+   if (config.has_buffer_size_bytes()) {
+     return config.buffer_size_bytes().value();
+   }
++  if (!config.has_http_service() && config.common_config().has_buffer_size_bytes()) {
++    return config.common_config().buffer_size_bytes().value();
++  }
+   return DefaultMaxBufferSizeBytes;
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `4b69656b` (2026-12-18)
+**Commit Message**: test: Leave room above a fill in the labeled metric cache memory test (#50286)
+
+LabeledMetricCacheMemory measured the heap of filling a cache against
+400 KiB, and failed about 1
+in 10 runs under GCC. A fill takes 409600 bytes, which is the whole
+limit. The total is of the
+whole process, so it also counts what is allocated elsewhere at the
+time: 7888 bytes at a time, and
+up to two of them in the runs seen. Any one of them took the fill over
+the limit.
+
+Set the limit to 432 KiB: 32 KiB above a fill, which is four of those
+allocations, where there was
+no room for one.
+
+The test is from #50130.
+
+Reproduced and validated with `Envoy/deflake`, `--config=gcc-ci`, the
+case `ABIImpl.LabeledMetricCacheMemory` of
+`//test/extensions/dynamic_modules/http:abi_impl_test`:
+
+- Before, on `58f4282cf9` (where it failed in CI), 1000x: 103 failures,
+94 at 417488 and 9 at 425376 bytes:
+https://github.com/envoyproxy/envoy/actions/runs/50275875334
+- After, with this change, 1000x: no failures:
+https://github.com/envoyproxy/envoy/actions/runs/50280894690
+
+Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
+
+**File**: `test/extensions/dynamic_modules/http/abi_impl_test.cc` (modified, +4/-1)
+```diff
+@@ -5099,7 +5099,10 @@ TEST(ABIImpl, LabeledMetricCacheMemory) {
+   }
+   const size_t full_bytes = full_memory.consumedBytes();
+   EXPECT_EQ(cache->sizeForTest(), ThreadLocalMetricVecCache::MaxEntries);
+-  EXPECT_MEMORY_LE(full_bytes, 400 * 1024);
++  // A fill takes 409600 bytes. The total is of the whole process, so it also holds what is
++  // allocated elsewhere while the cache is filled, which was 7888 bytes at a time, up to two of
++  // them in a run. The limit is above all of that.
++  EXPECT_MEMORY_LE(full_bytes, 432 * 1024);
+ }
+ 
+ // A cached entry serves the record. A counter of another store, planted under a tuple's key, takes
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50166** (2026-12-15): health_check: report exclusion changes from the multi health checker (@botengyao)
-- **PR #50143** (2026-12-15): ai_protocol_manager: gate request parsing on holdable JSON, simplify RequestMode, and skip request-only response filtering (@botengyao)
-- **PR #50135** (2026-12-14): zstd: bump to 1.6.0 (@sschepens)
-- **PR #50131** (2026-12-15): Revert "apm: rename BufferManager to IngestionBufferManager" (@tyxia)
-- **PR #50130** (2026-12-16): dynamic_modules: cache labeled metric children per thread in the HTTP filter (@agrawroh)
-- **PR #50129** (2026-12-15): http: reserve the filter chain vectors from the factory count (@agrawroh)
+- **PR #50299** (closed): deps: Bump `bazel-registry` -> 98f58b1 (@dependency-envoy[bot])
+- **PR #50298** (2026-12-18): deps: Bump `bazel-registry` -> 42aa598 (+2 deps) (@dependency-envoy[bot])
+- **PR #50297** (2026-12-18): deps: Bump `opentelemetry-cpp` -> 1.30.0 (@dependency-envoy[bot])
+- **PR #50296** (closed): [WIP] deps: Bump `gperftools` -> 2.19.3 (@dependency-envoy[bot])
+- **PR #50294** (2026-12-18): deps: Bump `boringssl` -> 0.20261208.0 (+2 deps) (@dependency-envoy[bot])
+- **PR #50293** (2026-12-18): deps: Bump `proxy-wasm-cpp-host` -> 0.0.0-260704-f2db56a.envoy.2 (@dependency-envoy[bot])
 
 ---
 
@@ -1794,21 +1850,22 @@ it, all 3
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. eds: add graceful_host_removal option for single-priority active health check wa
+## X. tcp_proxy: fix double counting of tunnel bytes
 
 **RULE**:
-When implementing operations in `api/envoy/config/cluster/v3/BUILD`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28d93d80`: eds: add graceful_host_removal option for single-priority active health check warmup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2598550`: tcp_proxy: fix double counting of tunnel bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/envoy/config/cluster/v3/BUILD`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        "@xds//xds/annotations/v3:pkg",
+Fixed double counting of upstream wire bytes for TCP-over-HTTP tunnels. The HTTP codec now owns
+upstream byte accounting, including buffered early data, while raw TCP accounting is unchanged.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1818,7 +1875,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28d93d80` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2598550` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

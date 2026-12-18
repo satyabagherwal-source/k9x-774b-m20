@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-CG2S",
-    "timestamp": "2026-12-16T22:28:38.884Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "8ba5be45930b0ea1386edc24c7472e3965f71169d015b69d20b06c055f83c810",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-CKLH",
-    "timestamp": "2026-12-16T22:28:44.741Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "6ca53f1d3f4b24591b4cd91cf0914e5b9d7770487c0a77a4dbbe6f23d160fb70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-S0KZ",
-    "timestamp": "2026-12-16T22:40:45.299Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-    "contentHash": "88d3b88b90fb959f276abdb3412a484955e603f2b1abf61368c2f30d1b3e1404",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-SDMY",
-    "timestamp": "2026-12-16T22:41:02.218Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "808427f1859f5350214a9e799551bc4f0318420972689c96e9775c8b68d16e7a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-9S41",
     "timestamp": "2026-12-16T22:54:34.129Z",
     "repository": "microsoft/Mage-VL-Cowork",
@@ -7492,6 +7432,66 @@
     "contentHash": "3565dd60f0d6ad3aadaade9f75af585f44a4b69ab4ca279686d73aaf1d503b1a",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-89MK",
+    "timestamp": "2026-12-18T19:12:47.036Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "e5bf5c602c6a609d7d9965754fe319f538f5f286709d2f6304a0ffded77a53c2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-8BZX",
+    "timestamp": "2026-12-18T19:12:50.109Z",
+    "repository": "ntex-rs/ntex",
+    "learningId": "learn-github-ntex-rs-ntex",
+    "contentHash": "32f92e6ead7667839ff7e44643add0734f9990be437a6cf5210215ce17645e8e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-8IZR",
+    "timestamp": "2026-12-18T19:12:59.175Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "b5bc013b8f401a8e3a22ba6df4a214b551682c3e171ebadf7d89ce41c2604a2c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-8JFN",
+    "timestamp": "2026-12-18T19:12:59.747Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "1330eae162f26967e6d3f98076fb0ba94e2520b2a0e95d973568a3dc6a9d3796",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

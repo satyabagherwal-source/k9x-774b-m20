@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:54:50.173Z",
+  "last_updated": "2026-12-18T19:13:08.644Z",
   "directives": [
     {
       "id": "CD-001",
@@ -164957,6 +164957,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F56B5F-draft-nuc-234-python-style-true-and-fals.md",
       "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-8NC7",
+      "directive_title": "Attach classic BPF steering program to SO_REUSEPORT listeners on Linux",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8NC7-attach-classic-bpf-steering-program-to-so_reuseport-listeners-on-linux.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8JF8",
+      "directive_title": "fix double counting of tunnel bytes",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "04e8114e",
+      "staged_file": "11_INBOX/candidate-directives/CD-8JF8-fix-double-counting-of-tunnel-bytes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-06F409",
+      "directive_title": "Attach classic BPF steering program to SO_REUSEPORT listeners on Linux",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ntex-rs-ntex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-06F409-attach-classic-bpf-steering-program-to-s.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-8QAR",
+      "directive_title": "tcp_proxy: fix double counting of tunnel bytes",
+      "source_repo": "envoyproxy-envoy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8QAR-tcp_proxy-fix-double-counting-of-tunnel-bytes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
     }
   ]
 }

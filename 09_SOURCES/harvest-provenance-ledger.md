@@ -20130,3 +20130,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a1512cbb` | Multi-dimensional audit evidence | 2026-12-18T18:52:31.026Z |
 | `learn-huggingface-bilgem-ai-bilge-9b-base` | `https://huggingface.co/BILGEM-AI/Bilge-9B-base` | `hf-bilgem-` | Multi-dimensional audit evidence | 2026-12-18T18:54:06.886Z |
 | `learn-dom-f-6f1a27e3` | `project://hf-bilgem-ai-bilge-9b-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md` | 2026-12-18T18:54:42.987Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-18T19:12:47.042Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `fe7f0e06` | Multi-dimensional audit evidence | 2026-12-18T19:12:50.116Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `04e8114e` | Multi-dimensional audit evidence | 2026-12-18T19:12:59.181Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `de9af10f` | Multi-dimensional audit evidence | 2026-12-18T19:12:59.754Z |

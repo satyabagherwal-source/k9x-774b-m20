@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T18:54:50.542Z",
+  "last_updated": "2026-12-18T19:13:09.078Z",
   "total_records": 4402,
   "domains": {
     "A": {
@@ -12251,8 +12251,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "e3f78c01c0da21162be2cbd1abb5563d3e2ed179af2cb1e6530dbbb3a629d5cb",
-      "created_at": "2026-12-17T20:41:04.578Z"
+      "content_hash": "f4d94e1787f563536685b2993e9a740c16b7171b6fa3a226735331f776bada77",
+      "created_at": "2026-12-18T19:13:00.332Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -12854,8 +12854,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "77789dff36fca63d0cf492bdd079a37cd2273fc589dcd57944817598a726f7ef",
-      "created_at": "2026-12-17T15:07:58.862Z"
+      "content_hash": "55df12c927cea7b8e8bbc19040d80ad9d3073e422dc5e6a804b1ea4526fe4989",
+      "created_at": "2026-12-18T19:13:00.206Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -12974,8 +12974,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "4e1a8b4da29e4a94db19c3477d0d3a33bf23dfcdad91fce38fe76d8ad3ff432e",
-      "created_at": "2026-12-16T10:44:11.008Z"
+      "content_hash": "58daa5963a15d5834bf7f87796ab2694c5891e70e9eac0513d7cfdbbb10f75e5",
+      "created_at": "2026-12-18T19:13:09.078Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -13373,8 +13373,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "d14ea41bfa1a6d0bf5341a0d2ef82d4615e1859d4bd5f93df76377d309f190a7",
-      "created_at": "2026-12-17T02:49:20.703Z"
+      "content_hash": "c3122b1b59cec01f5918bffb843d3e5c5bcd96bb4d781d9a730ed03caf57a954",
+      "created_at": "2026-12-18T19:12:51.244Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -13409,8 +13409,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "ce239786609d1c228cc5f2d88b98f02658e67eb6655431b0f8b0e99d1c436ab1",
-      "created_at": "2026-12-17T02:49:38.021Z"
+      "content_hash": "cf4698b73b2d6be18f49da6400b0fb57283633f26e8d0762b95a106d2f785194",
+      "created_at": "2026-12-18T19:13:05.226Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -31079,8 +31079,8 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-research-knowledge-intelligence-convaiinnovations-laya.md",
       "repository": "convaiinnovations/laya",
-      "content_hash": "9f07fd6fe62c21119f63920423cb4b15b90a3db7aa5ea4c5ca3aaf1568f81127",
-      "created_at": "2026-12-13T06:46:40.938Z"
+      "content_hash": "af94e2b66736666786a96c1626912820b14d3a0e13214bda2165311f26e8a137",
+      "created_at": "2026-12-18T19:12:47.608Z"
     },
     "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants",
@@ -31106,8 +31106,8 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-learnings-research-knowledge-intelligence-hf-convaiinn.md",
       "repository": "hf-convaiinnovations-laya-learnings",
-      "content_hash": "5b32c1b2001b27446c422f18371ec0082deeae16312ce8e09bc8802dbb8f4509",
-      "created_at": "2026-12-13T06:46:52.864Z"
+      "content_hash": "97ff7405e53eb04c93a59f5585db4556eab91ce74c38c3b5072db6339861a80c",
+      "created_at": "2026-12-18T19:13:06.548Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants",

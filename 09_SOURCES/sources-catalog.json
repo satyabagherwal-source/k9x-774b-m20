@@ -115,8 +115,8 @@
     "sourceUrl": "https://huggingface.co/convaiinnovations/laya",
     "sourceVersion": "hf-convaiinnovations-laya",
     "license": "Open-Source",
-    "contentHash": "4d95548a0d753ca86219ab8822dd097aab76ef677890ac4bad52535fac58c1e7",
-    "lastHarvestedAt": "2026-12-13T06:46:40.635Z",
+    "contentHash": "e5bf5c602c6a609d7d9965754fe319f538f5f286709d2f6304a0ffded77a53c2",
+    "lastHarvestedAt": "2026-12-18T19:12:47.042Z",
     "learningId": "learn-huggingface-convaiinnovations-laya"
   },
   "hf-edge0-audio8-asr-infinite": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "fe726d77",
+    "sourceVersion": "de9af10f",
     "license": "NOASSERTION",
-    "contentHash": "1844040b5d3bc1b5eee78d96274858f18fbd1cf0aa253c9bda91f432087b56e3",
-    "lastHarvestedAt": "2026-12-17T20:41:03.597Z",
+    "contentHash": "1330eae162f26967e6d3f98076fb0ba94e2520b2a0e95d973568a3dc6a9d3796",
+    "lastHarvestedAt": "2026-12-18T19:12:59.754Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "67e4b2ac",
+    "sourceVersion": "fe7f0e06",
     "license": "Apache-2.0",
-    "contentHash": "ad8b59105b4a52b9d5d94c5c34f87c0591a1d54719c6a8e4f0c3eaad434184c7",
-    "lastHarvestedAt": "2026-12-17T02:49:19.715Z",
+    "contentHash": "32f92e6ead7667839ff7e44643add0734f9990be437a6cf5210215ce17645e8e",
+    "lastHarvestedAt": "2026-12-18T19:12:50.116Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "2f4c7493",
+    "sourceVersion": "04e8114e",
     "license": "Apache-2.0",
-    "contentHash": "8be9a65e9cdc2288e8d38a65fe848136fb38730ef51c293f073fda430ffb943f",
-    "lastHarvestedAt": "2026-12-17T15:07:57.999Z",
+    "contentHash": "b5bc013b8f401a8e3a22ba6df4a214b551682c3e171ebadf7d89ce41c2604a2c",
+    "lastHarvestedAt": "2026-12-18T19:12:59.181Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {

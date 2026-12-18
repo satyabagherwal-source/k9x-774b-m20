@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:54:51.159Z",
+  "last_updated": "2026-12-18T19:13:09.806Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T16:01:23.527Z",
@@ -228,7 +228,7 @@
       "staged_for_review": 0
     },
     "envoyproxy-envoy-learnings.md": {
-      "processed_at": "2026-12-16T10:44:09.015Z",
+      "processed_at": "2026-12-18T19:13:07.025Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1028,7 +1028,7 @@
       "staged_for_review": 1
     },
     "ntex-rs-ntex-learnings.md": {
-      "processed_at": "2026-12-17T02:49:36.634Z",
+      "processed_at": "2026-12-18T19:13:03.853Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1703,7 +1703,7 @@
       "staged_for_review": 1
     },
     "hf-convaiinnovations-laya-learnings.md": {
-      "processed_at": "2026-12-13T06:46:52.515Z",
+      "processed_at": "2026-12-18T19:13:05.983Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5053,7 +5053,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11919,
+  "total_dossiers_evaluated": 11922,
   "total_canonical_promoted": 1070,
-  "total_staged_for_review": 8813
+  "total_staged_for_review": 8815
 }

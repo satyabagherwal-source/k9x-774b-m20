@@ -20097,3 +20097,7 @@
 | `CYCLE-20261218-I7CD` | `2026-12-18T18:52:31.021Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14827` | Yes (`10696592...`) |
 | `CYCLE-20261218-K9B4` | `2026-12-18T18:54:06.880Z` | `BILGEM-AI/Bilge-9B-base` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14828, Rule 14829, Rule 14830` | Yes (`3565dd60...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T18:54:42.987Z` | `hf-bilgem-ai-bilge-9b-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-6F1A27E3` [Domain F] | Yes (`26119050...`) |
+| `CYCLE-20261218-89MK` | `2026-12-18T19:12:47.036Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`e5bf5c60...`) |
+| `CYCLE-20261218-8BZX` | `2026-12-18T19:12:50.109Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14831` | Yes (`32f92e6e...`) |
+| `CYCLE-20261218-8IZR` | `2026-12-18T19:12:59.175Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14832` | Yes (`b5bc013b...`) |
+| `CYCLE-20261218-8JFN` | `2026-12-18T19:12:59.747Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md` | Yes (`1330eae1...`) |

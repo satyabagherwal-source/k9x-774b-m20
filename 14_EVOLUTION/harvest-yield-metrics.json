@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:54:06.893Z",
-  "total_cycles_completed": 18894,
-  "total_learnings_persisted": 18894,
-  "total_rules_promoted": 16046,
+  "last_updated": "2026-12-18T19:12:59.762Z",
+  "total_cycles_completed": 18898,
+  "total_learnings_persisted": 18898,
+  "total_rules_promoted": 16048,
   "history": [
-    {
-      "timestamp": "2026-12-17T23:15:54.698Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T23:15:56.122Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T23:30:13.063Z",
-      "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
-      "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T23:30:16.213Z",
-      "repository": "iii-hq/iii",
-      "learningId": "learn-github-iii-hq-iii",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T23:30:29.940Z",
       "repository": "ClickHouse/ClickHouse",
@@ -1403,6 +1375,34 @@
       "repository": "BILGEM-AI/Bilge-9B-base",
       "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T19:12:47.050Z",
+      "repository": "convaiinnovations/laya",
+      "learningId": "learn-huggingface-convaiinnovations-laya",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T19:12:50.124Z",
+      "repository": "ntex-rs/ntex",
+      "learningId": "learn-github-ntex-rs-ntex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T19:12:59.190Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T19:12:59.762Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

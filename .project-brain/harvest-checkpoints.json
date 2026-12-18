@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T18:54:06.897Z",
+  "last_updated": "2026-12-18T19:12:59.778Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -37,14 +37,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-convaiinnovations-laya",
-      "content_hash": "4d95548a0d753ca86219ab8822dd097aab76ef677890ac4bad52535fac58c1e7",
-      "verified_at": "2026-12-13T06:46:40.643Z",
+      "content_hash": "e5bf5c602c6a609d7d9965754fe319f538f5f286709d2f6304a0ffded77a53c2",
+      "verified_at": "2026-12-18T19:12:47.063Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T06:46:40.643Z"
+      "last_updated": "2026-12-18T19:12:47.063Z"
     },
     "Edge0/Audio8-ASR-Infinite": {
       "repository": "Edge0/Audio8-ASR-Infinite",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "1844040b5d3bc1b5eee78d96274858f18fbd1cf0aa253c9bda91f432087b56e3",
-      "verified_at": "2026-12-17T20:41:03.611Z",
+      "content_hash": "1330eae162f26967e6d3f98076fb0ba94e2520b2a0e95d973568a3dc6a9d3796",
+      "verified_at": "2026-12-18T19:12:59.777Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:41:03.611Z"
+      "last_updated": "2026-12-18T19:12:59.777Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "ad8b59105b4a52b9d5d94c5c34f87c0591a1d54719c6a8e4f0c3eaad434184c7",
-      "verified_at": "2026-12-17T02:49:19.729Z",
+      "content_hash": "32f92e6ead7667839ff7e44643add0734f9990be437a6cf5210215ce17645e8e",
+      "verified_at": "2026-12-18T19:12:50.128Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:49:19.729Z"
+      "last_updated": "2026-12-18T19:12:50.128Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "8be9a65e9cdc2288e8d38a65fe848136fb38730ef51c293f073fda430ffb943f",
-      "verified_at": "2026-12-17T15:07:58.011Z",
+      "content_hash": "b5bc013b8f401a8e3a22ba6df4a214b551682c3e171ebadf7d89ce41c2604a2c",
+      "verified_at": "2026-12-18T19:12:59.194Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T15:07:58.011Z"
+      "last_updated": "2026-12-18T19:12:59.194Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",

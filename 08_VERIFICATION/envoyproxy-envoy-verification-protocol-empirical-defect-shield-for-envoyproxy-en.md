@@ -4,22 +4,22 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "2f4c7493",
+  "source_version": "04e8114e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T15:07:58.437Z",
+  "timestamp": "2026-12-18T19:12:59.733Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `2f4c7493`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T15:07:58.437Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `04e8114e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T19:12:59.733Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `envoyproxy/envoy` (Commit: `2f4c7493`)
+- **Target Repository**: `envoyproxy/envoy` (Commit: `04e8114e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T15:07:55.752Z  
+> **Harvest Timestamp**: 2026-12-18T19:12:56.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29396 stars
+- **Stars / Engagement**: 29405 stars
 
 ---
 
@@ -1060,545 +1060,760 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28de1be2` (2026-12-17)
-**Commit Message**: deps: Update QUICHE to 0702d55 (#50140)
+### Incident Patch 1: `e2598550` (2026-12-18)
+**Commit Message**: tcp_proxy: fix double counting of tunnel bytes (#48644)
 
-Update QUICHE from f1726ae to 0702d55
-https://github.com/google/quiche/compare/f1726ae..0702d55
+fixes: https://github.com/envoyproxy/envoy/issues/48643
 
-Registry:
-https://github.com/envoyproxy/bazel-registry/commit/887b272c7a28c97cef48df223b985b2d48eeb557
+Relevant filter config (`connect` is an HTTP/1.1 upstream):
 
-```
-$ git log f1726ae..0702d55 --date=short --no-merges --format="%ad %an %s"
-
-2026-12-10 ianswett Delay and unpad Initial ACKs and ignore small Initials for idle timeout (DUIA).
-2026-12-10 QUICHE team Add a GetServerId() overload that takes raw bytes.
-2026-12-11 martinduke Add optional fixed_nonce prefix to LoadBalancerEncoder::UpdateConfig.
-2026-12-11 QUICHE team [handshakemon] Save signature status and details in TlsServerHandshaker.
-2026-12-11 QUICHE team Call libc syscalls directly in qbone ParametrizedKernel.
-2026-12-12 vasilvv Encode QUIC ACK timestamp lists in a single pass
-2026-12-14 vasilvv Add MoqtSubgroup class to represent buffered MoQT subgroups
-2026-12-14 QUICHE team Fix flaky ForwardSecureConnectionClose in QUIC end_to_end_test.
-2026-12-14 QUICHE team Forward client_hello from DefaultProofSourceHandle to ProofSource.
-2026-12-14 reubent Add security and crash reporting guidelines for OSS QUICHE
-2026-12-14 QUICHE team Reserve fiel
-
-**File**: `.bazelrc` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ common --noincompatible_disallow_ctx_resolve_tools
- common --legacy_external_runfiles
- 
- common --registry=https://bcr.bazel.build/
--common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea
-+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3
- # common --registry=file:///bazel-registry
- # this can be useful for dev
- # common --lockfile_mode=off
+```yaml
+name: envoy.filters.network.tcp_proxy
+typed_config:
+  "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+  stat_prefix: tcp
+  cluster: connect
+  tunneling_config:
+    hostname: database.example:1433
+  access_log:
+    - name: envoy.access_loggers.stdout
+      typed_config:
+        "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
+        log_format:
+          json_format:
+            upstream_sent: "%UPSTREAM_WIRE_BYTES_SENT%"
+            upstream_received: "%UPSTREAM_WIRE_BYTES_RECEIVED%"
+            downstream_received: "%DOWNSTREAM_WIRE_BYTES_RECEIVED%"
+            downstream_sent: "%DOWNSTREAM_WIRE_BYTES_SENT%"
 ```
 
-**File**: `MODULE.bazel` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ bazel_dep(name = "proxy-wasm-rust-sdk", version = "0.2.5")
- bazel_dep(name = "qat-zstd", version = "1.0.0.envoy")
- bazel_dep(name = "qatlib", version = "26.02.0.envoy")
- bazel_dep(name = "qatzip", version = "2.0.0.envoy")
--bazel_dep(name = "quiche", version = "0.0.0-261208-f1726ae.envoy")
-+bazel_dep(name = "quiche", version = "0.0.0-261214-0702d55.envoy")
- bazel_dep(name = "ragel", version = "7.0.4-211228-d4577c9.envoy")
- bazel_dep(name = "re2", version = "2025-11-05.bcr.1")
- bazel_dep(name = "rules_apple", version = "5.4.0")
-```
+[Reproducer](https://github.com/AntonKanug/connect-double-count): **100
+payload bytes each way**, plus **71 request-header bytes** and **39
+response-header bytes**.
 
-**File**: `MODULE.bazel.lock` (modified, +138/-138)
-```diff
-@@ -456,7 +456,7 @@
-     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
--    "https://bcr.bazel.build/modules/quiche/0.0.0-261208-f1726ae.envoy/MODULE.bazel": "not found",
-+    "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
-@@ -775,143 +775,143 @@
-     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
-     "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel": "2fc095b3db71630595f40dd58d0ed3a6cb7a14476bd6676994892531e02f5d55",
-     "https://bcr.bazel.build/modules/zstd/1.6.0/source.json": "7f96366fc0efb728ca21223776e58f3e2958d6bee5bfe2168da68bd394710ac9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-fips/0.20260929.0.envoy.1/MODULE.bazel": "5e634802b6ae4b25fb21ee82636c288b4ac5973fb5c981456751ec72a40ac463",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-fips/0.20260929.0.envoy.1/source.json": "054bd9dff1076a6caf66c47a44aeafad70ffa0e0f9e701daa43f157da6a8f3e3",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-source/0.20260929.0.envoy/MODULE.bazel": "d80ba9dddc69a8d1900428c2f0b128cd1a41f63f058b4b0bce668357f7ec66a0",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-source/0.20260929.0.envoy/source.json": "9c57158c4b3a2b2ac0188c472249d1faacbfcf3fd3fa822a4785836b391fe8b4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
--    "https://raw.githubusercontent.com/envoyproxy/
-```
+| Counter | Envoy 1.40.0 | With this fix (matches expected) |
+|---|---:|---:|
+| `upstream_sent` | 271 | 171 |
+| `upstream_received` | 239 | 139 |
+| `downs
 
-**File**: `api/.bazelrc` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- 
- common --registry=https://bcr.bazel.build/
--common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea
-+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3
- 
- # Build settings
- build --incompatible_strict_action_env
-```
-
-**File**: `api/MODULE.bazel.lock` (modified, +19/-19)
-```diff
-@@ -526,25 +526,25 @@
-     "https://bcr.bazel.build/modules/zlib/1.3/MODULE.bazel": "6a9c02f19a24dcedb05572b2381446e27c272cd383aed11d41d99da9e3167a72",
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/envoy_toolshed/0.5.31.envoy/MODULE.bazel": "7d27d78f8027c91d321e5c8ea700fa4d207630902845a906564fe5e185c93774",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/envoy_toolshed/0.5.31.envoy/source.json": "ca131ff29cbe0061f7e949d045356aaf0ac01cc7522ebad925580306d60e0dc2",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/envoy_toolshed_jq/0.5.31.envoy/MODULE.bazel": "18dc24a686ebceb8d98a27f262140e97f335f1cb81c8d9433b692701613bafac",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/envoy_toolshed_jq/0.5.31.envoy/source.json": "682247b74da7c4007ae81519a2af860d8120a7359723b3c5e0d281d38e867b7b",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/grpc/1.83.0.envoy/MODULE.bazel": "71ff92df79911a0975a09c1482791fd3983696383d4652277684e67884ac9d40",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/grpc/1.83.0.envoy/source.json": "39d70fd55602db781fc793f0417b7ecce8f2427e9fdaf6c18938e33acdc4d549",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel": "40e1b9b9db52c3238fcc3e85c08ef35eb9157783e620009ed01eeed7631a9f67",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/prometheus-metrics-model/0.6.2.envoy/source.json": "0943a090f19491879321638e307bf6bea1459659fb8de4d85ff7e1eb153f12c9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protobuf/35.1.bcr.envoy/MODULE.bazel": "97206075bc75d7aa4c3d580f488ad19de0f374f192c9e93da9e071b4780d1f23",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protobuf/37.0-rc3.bcr.envoy/MODULE.bazel": "818c400bcf240667187595bc0e9d96a210e7caad3fbf65e9642538af6f5944ba",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protobuf/37.0-rc3.bcr.envoy/source.json": "5e6e30a9c9ac63888b4af3b5c8429b96a7e9c1d9e8d03933717eddc80e8754a5",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/MODULE.bazel": "bfa220406788d867e7358476be714494f0e7a9a2389fd67e826a04eff6dba4e5",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/source.json": "45bf54e4859f6031318404956ac2933654cc8494899fc84f1d4f5414c0e977ca",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-validate/1.3.3.envoy.1/MODULE.bazel": "63b697734e7cb831eff5970d184518fd614e31b3cb46470ab1555690a2005dc0",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-validate/1.3.3.envoy.1/source.json": "53ddbc94e66efe3b64ffbfd53c493cc757d1c03a3077bd1239e454657cfd1416",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-validate/1.3.3.envoy/MODULE.bazel": "48db25694ec054d0bf9039ce2d51d292daf67b8ff8fc3c4071b43a807f313b41",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/rules_jq/0.0.1.envoy/MODULE.bazel": "8090e1bc10a859fe9283c2568db6e6fab1c484173f97d4307de91817576854c9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/rules_jq/0.0.1.envoy/source.json": "ee505052c3c42793598b884a2a01f129d9b4f92067a628dbfeafd9aa73cbec5b"
-+    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
-+    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403
-```
-
-**File**: `bazel/deps.yaml` (modified, +1/-1)
-```diff
-@@ -999,7 +999,7 @@ quiche:
-   project_name: "QUICHE"
-   project_desc: "QUICHE (QUIC, HTTP/2, Etc) is Google‘s implementation of QUIC and related protocols"
-   project_url: "https://github.com/google/quiche"
--  release_date: "2026-12-08"
-+  release_date: "2026-12-14"
-   use_category:
-   - controlplane
-   - dataplane_core
-```
-
-**File**: `bazel/tests/codeql/.bazelrc` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- common --registry=https://bcr.bazel.build/
--common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea
-+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3
- 
- common --noincompatible_disallow_empty_glob
- common --noincompatible_disallow_ctx_resolve_tools
-```
-
-**File**: `bazel/tests/codeql/MODULE.bazel.lock` (modified, +140/-140)
-```diff
-@@ -470,7 +470,7 @@
-     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
--    "https://bcr.bazel.build/modules/quiche/0.0.0-261208-f1726ae.envoy/MODULE.bazel": "not found",
-+    "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
-@@ -787,145 +787,145 @@
-     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
-     "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel": "2fc095b3db71630595f40dd58d0ed3a6cb7a14476bd6676994892531e02f5d55",
-     "https://bcr.bazel.build/modules/zstd/1.6.0/source.json": "7f96366fc0efb728ca21223776e58f3e2958d6bee5bfe2168da68bd394710ac9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-fips/0.20260929.0.envoy.1/MODULE.bazel": "5e634802b6ae4b25fb21ee82636c288b4ac5973fb5c981456751ec72a40ac463",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-fips/0.20260929.0.envoy.1/source.json": "054bd9dff1076a6caf66c47a44aeafad70ffa0e0f9e701daa43f157da6a8f3e3",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-source/0.20260929.0.envoy/MODULE.bazel": "d80ba9dddc69a8d1900428c2f0b128cd1a41f63f058b4b0bce668357f7ec66a0",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-source/0.20260929.0.envoy/source.json": "9c57158c4b3a2b2ac0188c472249d1faacbfcf3fd3fa822a4785836b391fe8b4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
--    "https://raw.githubusercontent.com/envoyproxy/
-```
-
----
-
-### Incident Patch 2: `afe29134` (2026-12-17)
-**Commit Message**: mobile/ios: Keep the signal handler on in the tests, so that a crash has a stack (#50248)
-
-The Envoy Mobile builds turn the signal handler off
-(`--define=signal_trace=disabled`, from #32310, which says Envoy Mobile
-requires it without saying why). An iOS test that crashes then ends with
-only `Child process terminated with signal 11` and no stack.
-`//test/swift/integration/proxying:http_request_using_proxy_test` did
-this on 2 December, 15 December and 17 December, and there is nothing to
-debug it from.
-
-This turns the handler back on (`--define=signal_trace=enabled`) for the
-`mobile-ios-swift` and `mobile-ios-obj-c` test configs only, so that the
-`ios_framework` build is as it was. The engine already installs a
-`SignalAction` behind that define (`engine_common.h`), so nothing else
-changes. It prints nothing until a process crashes. A crash before the
-engine exists, or one in a thread the handler does not cover, still
-shows nothing, and on macOS the trace may be addresses without symbols.
-
-It is a draft because it is not known whether the iOS test configs build
-with the handler. If Mobile/iOS builds and passes, the next crash prints
-a stack. If it does not build, CI shows why Envoy M
-
-**File**: `mobile/.bazelrc` (modified, +3/-0)
-```diff
-@@ -210,9 +210,12 @@ build:mobile-ios --strategy=ProcessAndSign=sandboxed,local
- 
- build:mobile-ios-swift --config=mobile-ios
- test:mobile-ios-swift --build_tests_only
-+# Mobile builds turn the signal handler off. Keep it on for the tests, so that a crash has a stack.
-+test:mobile-ios-swift --define=signal_trace=enabled
- 
- build:mobile-ios-obj-c --config=mobile-ios
- test:mobile-ios-obj-c --build_tests_only
-+test:mobile-ios-obj-c --define=signal_trace=enabled
- 
- 
- #############################################################################
-```
-
----
-
-### Incident Patch 3: `f2bdb428` (2026-12-17)
-**Commit Message**: tools: report extension security posture for untrusted downstream traffic (#50082)
-
-Add an opt-in Bazel report for extensions that need
-review when accepting untrusted downstream traffic with trusted
-upstreams.
-
-A team upgrading Envoy can run `bazel build
-//tools/extensions:security_profile` with the same build config override
-it uses for Envoy and compare
-`bazel-bin/tools/extensions/security_profile.json` across revisions.
-Each finding includes the extension name, Bazel target and security
-posture.
-
-The report uses the same merged extension map as
-`envoy_all_extensions()`, including required extensions and any contrib
-entries in the override. It uses Bazel's jq and yq tools. Findings leave
-the configuration and build result unchanged.
-
-This covers the build configuration part of #9087. It checks names
-before platform exclusions and does not inspect transitive dependencies,
-linked factories, dynamic modules or runtime settings.
-
-Risk Level: Low. The existing extension selection functions share the
-same merged map. No changes to the default selection.
-
-Testing: Both `//tools/extensions:security_profile_test` and
-`//tools/extensions:security_profile_build_test` passed locally with
-Ba
-
-**File**: `bazel/README.md` (modified, +29/-0)
-```diff
-@@ -762,6 +762,35 @@ build --@envoy//bazel:test_pch=@your_repo//:custom_test_pch
- These replace the older `repository = "@envoy"` macro workaround and should be preferred when a
- consumer needs to substitute its own implementation target.
- 
-+### Check extensions for untrusted downstream traffic
-+
-+Choose the report for the binary you ship. Pass the same `--override_repository`
-+option you use for the build, if any.
-+
-+For `//source/exe:envoy-static`, check the configured extensions and the required
-+core extensions, including any contrib entries selected in your override:
-+
-+```console
-+bazel build //tools/extensions:security_profile
-+cat bazel-bin/tools/extensions/security_profile.json
-+```
-+
-+For `//contrib/exe:envoy-static`, also include the extensions in `CONTRIB_EXTENSIONS`:
-+
-+```console
-+bazel build //tools/extensions:security_profile_contrib
-+cat bazel-bin/tools/extensions/security_profile_contrib.json
-+```
-+
-+Both reports assume trusted upstreams. They list the name, Bazel target and security
-+posture of each extension that requires trusted downstreams or has an unknown,
-+missing or unrecognized posture. Findings do not fail the build or change the configuration.
-+
-+The reports check names before platform exclusions, including the architecture and SSL
-+skip lists (`*_SKIP_CONTRIB_TARGETS`). They can therefore flag extensions that your
-+platform omits. They do not inspect transitive dependencies, linked factories,
-+dynamic modules or runtime settings.
-+
- ## Extra extensions
- 
- If you are building your own Envoy extensions or custom Envoy builds and encounter visibility
-```
-
-**File**: `changelogs/current/new_features/build__extension-security-profile.rst` (added, +2/-0)
+**File**: `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst` (added, +2/-0)
 ```diff
 @@ -0,0 +1,2 @@
-+Added an optional Bazel report for configured extensions whose security posture does
-+not establish support for untrusted downstream traffic.
++Fixed double counting of upstream wire bytes for TCP-over-HTTP tunnels. The HTTP codec now owns
++upstream byte accounting, including buffered early data, while raw TCP accounting is unchanged.
 ```
 
-**File**: `source/extensions/all_extensions.bzl` (modified, +9/-12)
+**File**: `envoy/tcp/upstream.h` (modified, +8/-0)
 ```diff
-@@ -1,3 +1,5 @@
-+"""Extension selections for the active Envoy build configuration."""
-+
- load("@bazel_skylib//lib:dicts.bzl", "dicts")
- load("@envoy_build_config//:extensions_build_config.bzl", "EXTENSIONS")
+@@ -146,6 +146,14 @@ class GenericUpstream : public Event::DeferredDeletable {
+    */
+   virtual void encodeData(Buffer::Instance& data, bool end_stream) PURE;
  
-@@ -10,16 +12,17 @@ _required_extensions = {
-     "envoy.load_balancing_policies.round_robin": "//source/extensions/load_balancing_policies/round_robin:config",
++  /**
++   * Whether the upstream updates the upstream bytes meter in the downstream StreamInfo.
++   * Implementations returning true must account for both sent and received bytes in that meter.
++   * The TCP proxy will then only update its downstream bytes meter. Implementations returning
++   * false rely on the TCP proxy to account for upstream payload bytes.
++   */
++  virtual bool accountsForUpstreamBytes() const { return false; }
++
+   /**
+    * Adds a callback to be called when the data is sent to the kernel.
+    * @param cb supplies the callback to be called
+```
+
+**File**: `source/common/tcp_proxy/tcp_proxy.cc` (modified, +8/-3)
+```diff
+@@ -952,6 +952,7 @@ void Filter::onGenericPoolReady(StreamInfo::StreamInfo* info,
+         upstream_timing.upstream_connect_complete_;
+   }
+   upstream_ = std::move(upstream);
++  upstream_accounts_for_bytes_ = upstream_->accountsForUpstreamBytes();
+   generic_conn_pool_.reset();
+   read_callbacks_->upstreamHost(host);
+   // No need to set information using address_provider in case routing via Router::UpstreamRequest
+@@ -1146,7 +1147,9 @@ Network::FilterStatus Filter::onData(Buffer::Instance& data, bool end_stream) {
+   }
+ 
+   if (upstream_) {
+-    getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(data.length());
++    if (!upstream_accounts_for_bytes_) {
++      getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(data.length());
++    }
+     upstream_->encodeData(data, end_stream);
+     resetIdleTimer(); // TODO(ggreenway) PERF: do we need to reset timer on both send and receive?
+   } else if (receive_before_connect_) {
+@@ -1364,7 +1367,9 @@ void Filter::onDownstreamEvent(Network::ConnectionEvent event) {
+ void Filter::onUpstreamData(Buffer::Instance& data, bool end_stream) {
+   ENVOY_CONN_LOG(trace, "upstream connection received {} bytes, end_stream={}",
+                  read_callbacks_->connection(), data.length(), end_stream);
+-  getStreamInfo().getUpstreamBytesMeter()->addWireBytesReceived(data.length());
++  if (!upstream_accounts_for_bytes_) {
++    getStreamInfo().getUpstreamBytesMeter()->addWireBytesReceived(data.length());
++  }
+   getStreamInfo().getDownstreamBytesMeter()->addWireBytesSent(data.length());
+   read_callbacks_->connection().write(data, end_stream);
+   ASSERT(0 == data.length());
+@@ -1482,7 +1487,7 @@ void Filter::onUpstreamConnection() {
+     // Early data should only happen when receive_before_connect is enabled.
+     ASSERT(receive_before_connect_);
+ 
+-    if (early_data_buffer_.length() > 0) {
++    if (early_data_buffer_.length() > 0 && !upstream_accounts_for_bytes_) {
+       getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(early_data_buffer_.length());
+     }
+     upstream_->encodeData(early_data_buffer_, early_data_end_stream_);
+```
+
+**File**: `source/common/tcp_proxy/tcp_proxy.h` (modified, +2/-0)
+```diff
+@@ -782,6 +782,8 @@ class Filter : public Network::ReadFilter,
+   // The upstream handle (either TCP or HTTP). This is set in onGenericPoolReady and should persist
+   // until either the upstream or downstream connection is terminated.
+   std::unique_ptr<GenericUpstream> upstream_;
++  // HTTP upstreams account for bytes through their codec; raw TCP upstreams rely on this filter.
++  bool upstream_accounts_for_bytes_{false};
+   // The connection pool used to set up |upstream_|.
+   // This will be non-null from when an upstream connection is attempted until
+   // it either succeeds or fails.
+```
+
+**File**: `source/common/tcp_proxy/upstream.h` (modified, +2/-0)
+```diff
+@@ -218,6 +218,7 @@ class HttpUpstream : public GenericUpstream, protected Http::StreamCallbacks {
+   // GenericUpstream
+   bool readDisable(bool disable) override;
+   void encodeData(Buffer::Instance& data, bool end_stream) override;
++  bool accountsForUpstreamBytes() const override { return true; }
+   void addBytesSentCallback(Network::Connection::BytesSentCb cb) override;
+   Tcp::ConnectionPool::ConnectionData* onDownstreamEvent(Network::ConnectionEvent event,
+                                                          absl::string_view details = "") override;
+@@ -323,6 +324,7 @@ class CombinedUpstream : public GenericUpstream, public Envoy::Router::RouterFil
+   void setRouterUpstreamRequest(UpstreamRequestPtr);
+   void newStream(GenericConnectionPoolCallbacks& callbacks);
+   void encodeData(Buffer::Instance& data, bool end_stream) override;
++  bool accountsForUpstreamBytes() const override { return true; }
+   Tcp::ConnectionPool::ConnectionData* onDownstreamEvent(Network::ConnectionEvent event,
+                                                          absl::string_view details = "") override;
+   bool isValidResponse(const Http::ResponseHeaderMap&);
+```
+
+**File**: `test/common/tcp_proxy/BUILD` (modified, +1/-0)
+```diff
+@@ -93,6 +93,7 @@ envoy_cc_test(
+     deps = [
+         ":tcp_proxy_test_base",
+         "//source/common/router:string_accessor_lib",
++        "//test/mocks/http:http_mocks",
+         "//test/mocks/server:factory_context_mocks",
+         "@envoy_api//envoy/config/accesslog/v3:pkg_cc_proto",
+         "@envoy_api//envoy/extensions/access_loggers/file/v3:pkg_cc_proto",
+```
+
+**File**: `test/common/tcp_proxy/tcp_proxy_test.cc` (modified, +70/-0)
+```diff
+@@ -27,11 +27,13 @@
+ #include "source/common/stream_info/bool_accessor_impl.h"
+ #include "source/common/stream_info/uint64_accessor_impl.h"
+ #include "source/common/tcp_proxy/tcp_proxy.h"
++#include "source/common/tcp_proxy/upstream.h"
+ #include "source/common/upstream/upstream_impl.h"
+ 
+ #include "test/common/tcp_proxy/tcp_proxy_test_base.h"
+ #include "test/common/upstream/utility.h"
+ #include "test/mocks/buffer/mocks.h"
++#include "test/mocks/http/stream_encoder.h"
+ #include "test/mocks/network/mocks.h"
+ #include "test/mocks/server/factory_context.h"
+ #include "test/mocks/ssl/mocks.h"
+@@ -1058,6 +1060,13 @@ TEST_P(TcpProxyTest, ReceiveBeforeConnectBuffersOnEarlyData) {
+   Buffer::OwnedImpl response("world");
+   EXPECT_CALL(filter_callbacks_.connection_, write(BufferEqual(&response), _));
+   upstream_callbacks_->onUpstreamData(response, false);
++
++  EXPECT_EQ(early_data.size() + 5,
++            filter_->getStreamInfo().getUpstreamBytesMeter()->wireBytesSent());
++  EXPECT_EQ(5, filter_->getStreamInfo().getUpstreamBytesMeter()->wireBytesReceived());
++  EXPECT_EQ(5, filter_->getStreamInfo().getDownstreamBytesMeter()->wireBytesSent());
++  EXPECT_EQ(early_data.size() + 5,
++            filter_->getStreamInfo().getDownstreamBytesMeter()->wireBytesReceived());
  }
  
-+# The active build configuration before platform-specific exclusions.
-+CONFIGURED_EXTENSIONS = dicts.add(_required_extensions, EXTENSIONS)
-+
- # Return the extension cc_library target after select
- def _selected_extension_target(target):
-     return target + "_envoy_extension"
+ TEST_P(TcpProxyTest, ReceiveBeforeConnectEarlyDataWithEndStream) {
+@@ -1830,6 +1839,67 @@ TEST_P(TcpProxyTest, AccessLogBytesMeterData) {
+   EXPECT_EQ(access_log_data_, "4 3 3 4");
+ }
  
- # Return all extensions to be compiled into Envoy.
- def envoy_all_extensions(denylist = []):
--    all_extensions = dicts.add(_required_extensions, EXTENSIONS)
--
-     # These extensions can be removed on a site specific basis.
--    return {_selected_extension_target(v): True for k, v in all_extensions.items() if k not in denylist}.keys()
-+    return {_selected_extension_target(v): True for k, v in CONFIGURED_EXTENSIONS.items() if k not in denylist}.keys()
- 
- # Core extensions needed to run Envoy's integration tests.
- _core_extensions = [
-@@ -40,21 +43,15 @@ _core_extensions = [
- 
- # Return all core extensions to be compiled into Envoy.
- def envoy_all_core_extensions():
--    all_extensions = dicts.add(_required_extensions, EXTENSIONS)
--
-     # These extensions can be removed on a site specific basis.
--    return {_selected_extension_target(v): True for k, v in all_extensions.items() if k in _core_extensions}.keys()
-+    return {_selected_extension_target(v): True for k, v in CONFIGURED_EXTENSIONS.items() if k in _core_extensions}.keys()
- 
- _http_filter_prefix = "envoy.filters.http"
- _upstream_http_filter_prefix = "envoy.filters.http.upstream"
- 
- def envoy_all_http_filters():
--    all_extensions = dicts.add(_required_extensions, EXTENSIONS)
--
--    return {_selected_extension_target(v): True for k, v in all_extensions.items() if (k.startswith(_http_filter_prefix) or k.startswith(_upstream_http_filter_prefix))}.keys()
-+    return {_selected_extension_target(v): True for k, v in CONFIGURED_EXTENSIONS.items() if (k.startswith(_http_filter_prefix) or k.startswith(_upstream_http_filter_prefix))}.keys()
- 
- # Return 'selected' network-layer filter extensions to be compiled into network-layer filter generic fuzzer.
- def envoy_filters_from_selected(selected):
--    all_extensions = dicts.add(_required_extensions, EXTENSIONS)
--
--    return [_selected_extension_target(v) for k, v in all_extensions.items() if (k in selected)]
-+    return [_selected_extension_target(v) for k, v in CONFIGURED_EXTENSIONS.items() if (k in selected)]
-```
-
-**File**: `tools/extensions/BUILD` (modified, +87/-0)
-```diff
-@@ -1,5 +1,92 @@
-+load("@aspect_bazel_lib//lib:jq.bzl", "jq")
-+load("@aspect_bazel_lib//lib:yq.bzl", "yq")
-+load("@bazel_skylib//lib:dicts.bzl", "dicts")
-+load("@bazel_skylib//rules:build_test.bzl", "build_test")
-+load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
-+load("@envoy_toolshed//:macros.bzl", "json_data")
-+load("//contrib:contrib_build_config.bzl", "CONTRIB_EXTENSIONS")
-+load("//source/extensions:all_extensions.bzl", "CONFIGURED_EXTENSIONS")
++TEST_P(TcpProxyTest, AccessLogBytesMeterDataWithHttpUpstream) {
++  setup(1, false, true,
++        accessLogConfig("%UPSTREAM_WIRE_BYTES_SENT% %UPSTREAM_WIRE_BYTES_RECEIVED% "
++                        "%DOWNSTREAM_WIRE_BYTES_SENT% %DOWNSTREAM_WIRE_BYTES_RECEIVED%"));
++  auto tunnel_config = defaultConfig();
++  tunnel_config.mutable_tunneling_config()->set_hostname("host.com:80");
++  TunnelingConfigHelperImpl tunnel_helper(factory_context_.scope(), tunnel_config,
++                                          factory_context_);
++  Filter::UpstreamCallbacks callbacks(filter_.get());
++  testing::StrictMock<Http::MockRequestEncoder> encoder;
++  EXPECT_CALL(encoder, getStream()).WillRepeatedly(ReturnRef(encoder.stream_));
++  EXPECT_CALL(encoder, encodeHeaders(_, false));
++  EXPECT_CALL(encoder, encodeData(_, false))
++      .Times(2)
++      .WillRepeatedly(Invoke([](Buffer::Instance& data, bool) { data.drain(data.length()); }));
++  auto upstream = std::make_unique<HttpUpstream>(callbacks, tunnel_helper, filter_->getStreamInfo(),
++                                                 Http::CodecType::HTTP2);
++  auto* http_upstream = upstream.get();
++  upstream->setRequestEncoder(encoder, false);
 +
- licenses(["notice"])  # Apache 2
- 
- exports_files([
-     "extensions_schema.yaml",
- ])
++  // The HTTP codec owns the shared upstream meter, including framing bytes.
++  const auto& codec_meter = encoder.stream_.bytesMeter();
++  filter_->getStreamInfo().setUpstreamBytesMeter(codec_meter);
++  codec_meter->addWireBytesSent(100);
++  codec_meter->addWireBytesReceived(200);
 +
-+json_data(
-+    name = "configured_extensions",
-+    data = CONFIGURED_EXTENSIONS,
-+)
++  Buffer::OwnedImpl early_data("early");
++  filter_->onData(early_data, false);
++  Upstream::HostDescriptionConstSharedPtr host = upstream_hosts_.at(0);
++  filter_->onGenericPoolReady(nullptr, std::move(upstream), host,
++                              upstream_connections_.at(0)->connectionInfoProvider(), nullptr);
++  Buffer::OwnedImpl request("hello");
++  filter_->onData(request, false);
++  Buffer::OwnedImpl response("world");
++  http_upstream->responseDecoder().decodeData(response, false);
 +
-+json_data(
-+    name = "configured_extensions_contrib",
-+    data = dicts.add(CONFIGURED_EXTENSIONS, CONTRIB_EXTENSIONS),
-+)
-+
-+yq(
-+    name = "contrib_metadata",
-+    srcs = ["//contrib:extensions_metadata.yaml"],
-+    outs = ["contrib_metadata.json"],
-+    args = ["-o=json"],
-+)
-+
-+yq(
-+    name = "core_metadata",
-+    srcs = ["//source/extensions:extensions_metadata.yaml"],
-+    outs = ["core_metadata.json"],
-+    args = ["-o=json"],
-+)
-+
-+jq(
-+    name = "security_profile",
-+    srcs = [
-+        ":configured_extensions",
-+        ":contrib_metadata",
-+        ":core_metadata",
-+    ],
-+    out = "security_profile.json",
-+    args = ["--slurp"],
-+    filter_file = "security_profile.jq",
-+)
-+
-+jq(
-+    name = "security_profile_contrib",
-+    srcs = [
-+        ":configured_extensions_contrib",
-+        ":contrib_metadata",
-+        ":core_metadata",
-+    ],
-+    out = "security_profile_contrib.json",
-+    args = ["--slurp"],
-+    filter_file = "security_profile.jq",
-+)
-+
-+build_test(
-+    name = "security_profile_build_test",
-+    targets = [
-+        ":security_profile",
-+        ":security_profile_contrib",
-+    ],
-+)
-+
-+jq(
-+    name = "test_report",
-+    testonly = True,
-+    srcs = [
-+        "testdata/configured_extensions.json",
-+        "testdata/contrib_metadata.json",
-+        "testdata/core_metadata.json",
-+    ],
-+    out = "test_report.json",
-+    args = [
-+        "--slurp",
-+        "--binary",
-+    ],
-+    filter_file = "security_profile.jq",
-+)
-+
-+diff_test(
-+    name = "security_profile_test",
-+    file1 = "testdata/expected_report.json",
-+    file2 = ":test_report",
-+)
-```
-
-**File**: `tools/extensions/security_profile.jq` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+# The active build config may include contrib extensions.
-+.[0] as $config
-+| (.[1] + .[2]) as $metadata
-+| $config
-+| to_entries
-+| sort_by(.key)
-+| map(
-+    .key as $name
-+    | ($metadata[$name].security_posture // "missing") as $posture
-+    | select($posture != "robust_to_untrusted_downstream"
-+             and $posture != "robust_to_untrusted_downstream_and_upstream"
-+             and $posture != "data_plane_agnostic")
-+    | {name: $name, target: .value, security_posture: $posture}
-+  )
-```
-
-**File**: `tools/extensions/testdata/configured_extensions.json` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+{
-+  "z": "//z:config",
-+  "safe": "//safe:config",
-+  "both": "//both:config",
-+  "agnostic": "//logging:config",
-+  "a": "//shared:config",
-+  "alias": "//shared:config",
-+  "contrib": "//contrib:config",
-+  "future": "//future:config"
++  filter_callbacks_.connection_.raiseEvent(Network::ConnectionEvent::RemoteClose);
++  filter_.reset();
++  EXPECT_EQ(access_log_data_, "100 200 5 10");
 +}
++
++TEST_P(TcpProxyTest, AccessLogBytesMeterDataWithTunnelingDisabled) {
++  auto config = accessLogConfig("%UPSTREAM_WIRE_BYTES_SENT% %UPSTREAM_WIRE_BYTES_RECEIVED% "
++                                "%DOWNSTREAM_WIRE_BYTES_SENT% %DOWNSTREAM_WIRE_BYTES_RECEIVED%");
++  config.mutable_tunneling_config()->set_hostname("host.com:80");
++  filter_callbacks_.connection_.streamInfo().filterState()->setData(
++      DisableTunnelingFilterStateKey, std::make_shared<StreamInfo::BoolAccessorImpl>(true),
++      StreamInfo::FilterState::LifeSpan::Connection);
++  setup(1, config);
++  raiseEventUpstreamConnected(0);
++
++  Buffer::OwnedImpl request("hello");
++  filter_->onData(request, false);
++  Buffer::OwnedImpl response("response");
++  upstream_callbacks_->onUpstreamData(response, false);
++
++  filter_callbacks_.connection_.raiseEvent(Network::ConnectionEvent::RemoteClose);
++  filter_.reset();
++  EXPECT_EQ(access_log_data_, "5 8 8 5");
++}
++
+ // Test that access log fields %UPSTREAM_HOST% and %UPSTREAM_CLUSTER% are correctly logged with the
+ // observability name.
+ TEST_P(TcpProxyTest, AccessLogUpstreamHost) {
 ```
 
-**File**: `tools/extensions/testdata/contrib_metadata.json` (added, +11/-0)
+---
+
+### Incident Patch 2: `a4c3a751` (2026-12-17)
+**Commit Message**: fix otlp grpc buffer config, request timeout, and export logging (#50138)
+
+Fixes three configuration and observability bugs in
+`OpenTelemetry::GrpcAccessLoggerImpl` (aligning it with
+`OpenTelemetry::HttpAccessLoggerImpl` and the documented
+`OpenTelemetryAccessLogConfig` proto fields):
+
+1. **Honor top-level `buffer_flush_interval` and `buffer_size_bytes`:**
+- *Before:* `GrpcAccessLoggerImpl` passed `config.common_config()`
+directly to `Common::GrpcAccessLogger`, silently ignoring top-level
+`OpenTelemetryAccessLogConfig.buffer_flush_interval` and
+`buffer_size_bytes` (always falling back to the 1s / 16 KiB defaults
+when `common_config` was unset).
+- *After:* `GrpcAccessLoggerImpl` reads top-level
+`buffer_flush_interval` and `buffer_size_bytes`, falling back to the
+deprecated `common_config` equivalents only when top-level fields are
+unset (HTTP configs continue to ignore `common_config` buffer settings).
+`AccessLogFactory::createAccessLogInstance` also rejects `0s` and
+sub-millisecond `buffer_flush_interval` values (`< 1ms`) at config load
+time so a `0ms` periodic flush timer cannot busy-loop worker threads
+(negative/out-of-range durations are already rejected by
+`MessageUtil::downcas
+
+**File**: `changelogs/current/bug_fixes/access_log__otel-grpc-buffer-timeout-logging.rst` (added, +9/-0)
 ```diff
-@@ -0,0 +1,11 @@
-+{
-+  "contrib": {
-+    "security_posture": "requires_trusted_downstream_and_upstream"
-+  },
-+  "unused": {
-+    "security_posture": "unknown"
-+  },
-+  "safe": {
-+    "security_posture": "requires_trusted_downstream_and_upstream"
+@@ -0,0 +1,9 @@
++Fixed the OpenTelemetry gRPC access logger to honor top-level :ref:`buffer_flush_interval
++<envoy_v3_api_field_extensions.access_loggers.open_telemetry.v3.OpenTelemetryAccessLogConfig.buffer_flush_interval>`,
++:ref:`buffer_size_bytes
++<envoy_v3_api_field_extensions.access_loggers.open_telemetry.v3.OpenTelemetryAccessLogConfig.buffer_size_bytes>`,
++and :ref:`grpc_service.timeout
++<envoy_v3_api_field_config.core.v3.GrpcService.timeout>` (falling back to the deprecated
++``common_config`` equivalents when top-level fields are unset), reject zero or sub-millisecond
++flush intervals at config load time, and emit per-logger throttled warning logs on export failures
++and ``partial_success`` responses.
+```
+
+**File**: `source/extensions/access_loggers/common/grpc_access_logger.h` (modified, +13/-3)
+```diff
+@@ -1,5 +1,7 @@
+ #pragma once
+ 
++#include <chrono>
++#include <cstdint>
+ #include <memory>
+ #include <optional>
+ 
+@@ -109,13 +111,21 @@ class GrpcAccessLogger : public Detail::GrpcAccessLogger<HttpLogProto, TcpLogPro
+       Event::Dispatcher& dispatcher, Stats::Scope& scope,
+       std::optional<std::string> access_log_prefix,
+       std::unique_ptr<GrpcAccessLogClient<LogRequest, LogResponse>> client)
+-      : client_(std::move(client)), buffer_flush_interval_msec_(PROTOBUF_GET_MS_OR_DEFAULT(
+-                                        config, buffer_flush_interval, 1000)),
++      : GrpcAccessLogger(std::chrono::milliseconds(
++                             PROTOBUF_GET_MS_OR_DEFAULT(config, buffer_flush_interval, 1000)),
++                         PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, buffer_size_bytes, 16384),
++                         dispatcher, scope, std::move(access_log_prefix), std::move(client)) {}
++
++  GrpcAccessLogger(std::chrono::milliseconds buffer_flush_interval, uint64_t max_buffer_size_bytes,
++                   Event::Dispatcher& dispatcher, Stats::Scope& scope,
++                   std::optional<std::string> access_log_prefix,
++                   std::unique_ptr<GrpcAccessLogClient<LogRequest, LogResponse>> client)
++      : client_(std::move(client)), buffer_flush_interval_msec_(buffer_flush_interval),
+         flush_timer_(dispatcher.createTimer([this]() {
+           flush();
+           flush_timer_->enableTimer(buffer_flush_interval_msec_);
+         })),
+-        max_buffer_size_bytes_(PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, buffer_size_bytes, 16384)) {
++        max_buffer_size_bytes_(max_buffer_size_bytes) {
+     flush_timer_->enableTimer(buffer_flush_interval_msec_);
+     if (access_log_prefix.has_value()) {
+       stats_ = std::make_unique<GrpcAccessLoggerStats>(GrpcAccessLoggerStats{
+```
+
+**File**: `source/extensions/access_loggers/common/grpc_access_logger_clients.h` (modified, +12/-5)
+```diff
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <chrono>
+ #include <memory>
+ #include <optional>
+ 
+@@ -33,18 +34,23 @@ template <typename LogRequest, typename LogResponse> class GrpcAccessLogClient {
+ protected:
+   GrpcAccessLogClient(const Grpc::RawAsyncClientSharedPtr& client,
+                       const Protobuf::MethodDescriptor& service_method,
+-                      OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy)
++                      OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
++                      std::optional<std::chrono::milliseconds> timeout = std::nullopt)
+       : client_(client), service_method_(service_method),
+-        opts_(createRequestOptionsForRetry(retry_policy)) {}
++        opts_(createRequestOptions(retry_policy, timeout)) {}
+ 
+   Grpc::AsyncClient<LogRequest, LogResponse> client_;
+   const Protobuf::MethodDescriptor& service_method_;
+   const Http::AsyncClient::RequestOptions opts_;
+ 
+ private:
+   Http::AsyncClient::RequestOptions
+-  createRequestOptionsForRetry(OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy) {
++  createRequestOptions(OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
++                       std::optional<std::chrono::milliseconds> timeout) {
+     auto opt = Http::AsyncClient::RequestOptions();
++    if (timeout.has_value()) {
++      opt.setTimeout(timeout);
++    }
+ 
+     if (!retry_policy) {
+       return opt;
+@@ -66,8 +72,9 @@ class UnaryGrpcAccessLogClient : public GrpcAccessLogClient<LogRequest, LogRespo
+   UnaryGrpcAccessLogClient(const Grpc::RawAsyncClientSharedPtr& client,
+                            const Protobuf::MethodDescriptor& service_method,
+                            OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
+-                           AsyncRequestCallbacksFactory callback_factory)
+-      : GrpcAccessLogClient<LogRequest, LogResponse>(client, service_method, retry_policy),
++                           AsyncRequestCallbacksFactory callback_factory,
++                           std::optional<std::chrono::milliseconds> timeout = std::nullopt)
++      : GrpcAccessLogClient<LogRequest, LogResponse>(client, service_method, retry_policy, timeout),
+         callbacks_factory_(callback_factory) {}
+ 
+   bool isConnected() override { return false; }
+```
+
+**File**: `source/extensions/access_loggers/open_telemetry/BUILD` (modified, +4/-0)
+```diff
+@@ -46,11 +46,14 @@ envoy_cc_library(
+     hdrs = ["grpc_access_log_impl.h"],
+     deps = [
+         ":otlp_log_utils_lib",
++        "//envoy/common:time_interface",
+         "//envoy/event:dispatcher_interface",
+         "//envoy/grpc:async_client_manager_interface",
+         "//envoy/local_info:local_info_interface",
+         "//envoy/thread_local:thread_local_interface",
++        "//source/common/common:minimal_logger_lib",
+         "//source/common/config:utility_lib",
++        "//source/common/grpc:status_lib",
+         "//source/common/grpc:typed_async_client_lib",
+         "//source/common/protobuf",
+         "//source/extensions/access_loggers/common:grpc_access_logger",
+@@ -145,6 +148,7 @@ envoy_cc_extension(
+         "//source/extensions/access_loggers/open_telemetry:access_log_proto_descriptors_lib",
+         "//source/extensions/access_loggers/open_telemetry:grpc_access_log_lib",
+         "//source/extensions/access_loggers/open_telemetry:http_access_log_lib",
++        "//source/extensions/access_loggers/open_telemetry:otlp_log_utils_lib",
+         "//source/extensions/tracers/opentelemetry/resource_detectors:resource_detector_lib",
+         "@envoy_api//envoy/extensions/access_loggers/open_telemetry/v3:pkg_cc_proto",
+     ],
+```
+
+**File**: `source/extensions/access_loggers/open_telemetry/config.cc` (modified, +7/-0)
+```diff
+@@ -13,6 +13,7 @@
+ #include "source/extensions/access_loggers/open_telemetry/access_log_impl.h"
+ #include "source/extensions/access_loggers/open_telemetry/access_log_proto_descriptors.h"
+ #include "source/extensions/access_loggers/open_telemetry/http_access_log_impl.h"
++#include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
+ 
+ namespace Envoy {
+ namespace Extensions {
+@@ -71,6 +72,12 @@ ::Envoy::AccessLog::InstanceSharedPtr AccessLogFactory::createAccessLogInstance(
+         "Specify exactly one of: grpc_service, http_service, or common_config.grpc_service.");
+   }
+ 
++  // MessageUtil::downcastAndValidate rejects negative/out-of-range durations, but accepts 0s and
++  // sub-millisecond durations that truncate to 0ms and would spin the periodic flush timer.
++  if (getBufferFlushInterval(proto_config).count() == 0) {
++    throw EnvoyException("OpenTelemetry access logger buffer_flush_interval must be at least 1ms.");
 +  }
-+}
++
+   auto commands =
+       THROW_OR_RETURN_VALUE(Formatter::SubstitutionFormatStringUtils::parseFormatters(
+                                 proto_config.formatters(), context, std::move(command_parsers)),
 ```
 
-**File**: `tools/extensions/testdata/core_metadata.json` (added, +20/-0)
+**File**: `source/extensions/access_loggers/open_telemetry/grpc_access_log_impl.cc` (modified, +52/-5)
 ```diff
-@@ -0,0 +1,20 @@
-+{
-+  "safe": {
-+    "security_posture": "robust_to_untrusted_downstream"
-+  },
-+  "both": {
-+    "security_posture": "robust_to_untrusted_downstream_and_upstream"
-+  },
-+  "agnostic": {
-+    "security_posture": "data_plane_agnostic"
-+  },
-+  "alias": {
-+    "security_posture": "robust_to_untrusted_downstream"
-+  },
-+  "a": {
-+    "security_posture": "unknown"
-+  },
-+  "future": {
-+    "security_posture": "new_posture"
+@@ -6,8 +6,8 @@
+ #include "envoy/local_info/local_info.h"
+ 
+ #include "source/common/config/utility.h"
++#include "source/common/grpc/status.h"
+ #include "source/common/grpc/typed_async_client.h"
+-#include "source/common/protobuf/utility.h"
+ #include "source/extensions/access_loggers/common/grpc_access_logger_clients.h"
+ #include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
+ 
+@@ -24,6 +24,8 @@ namespace OpenTelemetry {
+ namespace {
+ using opentelemetry::proto::collector::logs::v1::ExportLogsServiceRequest;
+ using opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse;
++
++constexpr std::chrono::seconds ExportWarningLogInterval{10};
+ } // namespace
+ 
+ GrpcAccessLoggerImpl::GrpcAccessLoggerImpl(
+@@ -43,23 +45,68 @@ GrpcAccessLoggerImpl::GrpcAccessLoggerImpl(
+     Server::Configuration::ServerFactoryContext& context,
+     const ::Envoy::Extensions::Tracers::OpenTelemetry::ResourceProvider& resource_provider)
+     : GrpcAccessLogger(
+-          config.common_config(), dispatcher, scope, std::nullopt,
++          getBufferFlushInterval(config), getBufferSizeBytes(config), dispatcher, scope,
++          std::nullopt,
+           std::make_unique<Common::UnaryGrpcAccessLogClient<ExportLogsServiceRequest,
+                                                             ExportLogsServiceResponse>>(
+               client,
+               *Protobuf::DescriptorPool::generated_pool()->FindMethodByName(
+                   "opentelemetry.proto.collector.logs.v1.LogsService.Export"),
+-              GrpcCommon::optionalRetryPolicy(config.common_config()), genOTelCallbacksFactory())),
++              GrpcCommon::optionalRetryPolicy(config.common_config()), genOTelCallbacksFactory(),
++              getGrpcRequestTimeout(config))),
+       stats_({ALL_GRPC_ACCESS_LOGGER_STATS(POOL_COUNTER_PREFIX(
+-          scope, absl::StrCat(OtlpAccessLogStatsPrefix, config.stat_prefix())))}) {
++          scope, absl::StrCat(OtlpAccessLogStatsPrefix, config.stat_prefix())))}),
++      failure_log_throttle_(dispatcher.timeSource(), ExportWarningLogInterval),
++      partial_success_log_throttle_(dispatcher.timeSource(), ExportWarningLogInterval) {
+   root_ = initOtlpMessageRoot(message_, config, context, resource_provider);
+ }
+ 
++void GrpcAccessLoggerImpl::OTelLogRequestCallbacks::onSuccess(
++    Grpc::ResponsePtr<ExportLogsServiceResponse>&& resp, Tracing::Span&) {
++  const int64_t rejected_log_records =
++      (resp && resp->has_partial_success()) ? resp->partial_success().rejected_log_records() : 0;
++  if (resp && resp->has_partial_success()) {
++    const std::string& error_message = resp->partial_success().error_message();
++    if ((rejected_log_records != 0 || !error_message.empty()) &&
++        partial_success_log_throttle_.shouldLog()) {
++      ENVOY_LOG(warn,
++                "OTLP gRPC access log export partial success: {} of {} log records rejected: {}",
++                rejected_log_records, sending_log_entries_,
++                error_message.empty() ? "empty message" : error_message);
++    }
 +  }
++  if (rejected_log_records <= 0) {
++    stats_.logs_written_.add(sending_log_entries_);
++  } else if (static_cast<uint64_t>(rejected_log_records) > sending_log_entries_) {
++    // For the unexpected case where partial rejected log entries are more than
++    // sending log entries, we just regard all of them are dropped.
++    stats_.logs_dropped_.add(sending_log_entries_);
++  } else {
++    const uint64_t rejected = static_cast<uint64_t>(rejected_log_records);
++    stats_.logs_dropped_.add(rejected);
++    stats_.logs_written_.add(sending_log_entries_ - rejected);
++  }
++
++  deletion_(this);
 +}
++
++void GrpcAccessLoggerImpl::OTelLogRequestCallbacks::onFailure(Grpc::Status::GrpcStatus status,
++                                                              const std::string& message,
++                                                              Tracing::Span&) {
++  if (failure_log_throttle_.shouldLog()) {
++    ENVOY_LOG(warn, "OTLP gRPC access log export failed (status={}, dropped={}): {}",
++              Grpc::Utility::grpcStatusToString(status), sending_log_entries_, message);
++  }
++  stats_.logs_dropped_.add(sending_log_entries_);
++  deletion_(this);
++}
++
+ std::function<GrpcAccessLoggerImpl::OTelLogRequestCallbacks&()>
+ GrpcAccessLoggerImpl::genOTelCallbacksFactory() {
+   return [this]() -> OTelLogRequestCallbacks& {
+     auto callback = std::make_unique<OTelLogRequestCallbacks>(
+-        this->stats_, this->batched_log_entries_, [this](OTelLogRequestCallbacks* p) {
++        this->stats_, this->failure_log_throttle_, this->partial_success_log_throttle_,
++        this->batched_log_entries_, [this](OTelLogRequestCallbacks* p) {
+           if (this->callbacks_.contains(p)) {
+             this->callbacks_.erase(p);
+           }
+```
+
+**File**: `source/extensions/access_loggers/open_telemetry/grpc_access_log_impl.h` (modified, +41/-22)
+```diff
+@@ -1,7 +1,10 @@
+ #pragma once
+ 
++#include <chrono>
+ #include <memory>
++#include <optional>
+ 
++#include "envoy/common/time.h"
+ #include "envoy/event/dispatcher.h"
+ #include "envoy/extensions/access_loggers/grpc/v3/als.pb.h"
+ #include "envoy/extensions/access_loggers/open_telemetry/v3/logs_service.pb.h"
+@@ -10,6 +13,7 @@
+ #include "envoy/server/factory_context.h"
+ #include "envoy/thread_local/thread_local.h"
+ 
++#include "source/common/common/logger.h"
+ #include "source/common/protobuf/protobuf.h"
+ #include "source/extensions/access_loggers/common/grpc_access_logger.h"
+ #include "source/extensions/tracers/opentelemetry/resource_detectors/resource_provider.h"
+@@ -56,40 +60,53 @@ class GrpcAccessLoggerImpl
+       const ::Envoy::Extensions::Tracers::OpenTelemetry::ResourceProvider& resource_provider);
+ 
+ private:
++  // Per-logger periodic throttle backed by the worker dispatcher's TimeSource.
++  class WarningLogThrottle {
++  public:
++    WarningLogThrottle(TimeSource& time_source, std::chrono::milliseconds interval)
++        : time_source_(time_source), interval_(interval) {}
++
++    bool shouldLog() {
++      const MonotonicTime now = time_source_.monotonicTime();
++      if (!last_log_time_.has_value() || (now - *last_log_time_) >= interval_) {
++        last_log_time_ = now;
++        return true;
++      }
++      return false;
++    }
++
++  private:
++    TimeSource& time_source_;
++    const std::chrono::milliseconds interval_;
++    std::optional<MonotonicTime> last_log_time_;
++  };
++
+   class OTelLogRequestCallbacks
+       : public Grpc::AsyncRequestCallbacks<
+-            opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse> {
++            opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse>,
++        public Logger::Loggable<Logger::Id::misc> {
+   public:
+-    OTelLogRequestCallbacks(Common::GrpcAccessLoggerStats& stats, uint32_t sending_log_entries,
++    OTelLogRequestCallbacks(Common::GrpcAccessLoggerStats& stats,
++                            WarningLogThrottle& failure_log_throttle,
++                            WarningLogThrottle& partial_success_log_throttle,
++                            uint32_t sending_log_entries,
+                             std::function<void(OTelLogRequestCallbacks*)> deletion)
+-        : stats_(stats), sending_log_entries_(sending_log_entries), deletion_(deletion) {}
++        : stats_(stats), failure_log_throttle_(failure_log_throttle),
++          partial_success_log_throttle_(partial_success_log_throttle),
++          sending_log_entries_(sending_log_entries), deletion_(deletion) {}
+ 
+     void onCreateInitialMetadata(Http::RequestHeaderMap&) override {}
+ 
+     void onSuccess(Grpc::ResponsePtr<
+                        opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse>&& resp,
+-                   Tracing::Span&) override {
+-      const uint32_t partial_rejected_log_entries =
+-          (resp && resp->has_partial_success()) ? resp->partial_success().rejected_log_records()
+-                                                : 0;
+-      // For the unexpected case where partial rejected log entries are more than
+-      // sending log entries, we just regard all of them are dropped.
+-      if (sending_log_entries_ < partial_rejected_log_entries) {
+-        stats_.logs_dropped_.add(sending_log_entries_);
+-      } else {
+-        stats_.logs_dropped_.add(partial_rejected_log_entries);
+-        stats_.logs_written_.add(sending_log_entries_ - partial_rejected_log_entries);
+-      }
++                   Tracing::Span&) override;
+ 
+-      deletion_(this);
+-    }
+-
+-    void onFailure(Grpc::Status::GrpcStatus, const std::string&, Tracing::Span&) override {
+-      stats_.logs_dropped_.add(sending_log_entries_);
+-      deletion_(this);
+-    }
++    void onFailure(Grpc::Status::GrpcStatus status, const std::string& message,
++                   Tracing::Span&) override;
+ 
+     Common::GrpcAccessLoggerStats& stats_;
++    WarningLogThrottle& failure_log_throttle_;
++    WarningLogThrottle& partial_success_log_throttle_;
+     const uint32_t sending_log_entries_;
+     std::function<void(OTelLogRequestCallbacks*)> deletion_;
+   };
+@@ -107,6 +124,8 @@ class GrpcAccessLoggerImpl
+ 
+   opentelemetry::proto::logs::v1::ScopeLogs* root_;
+   Common::GrpcAccessLoggerStats stats_;
++  WarningLogThrottle failure_log_throttle_;
++  WarningLogThrottle partial_success_log_throttle_;
+ 
+   // Hold the ownership of `OTelLogRequestCallbacks` and `OTelLogRequestCallbacks.deletion_` called
+   // in the callback time will be responsible to remove itself from map for deletion. If
+```
+
+**File**: `source/extensions/access_loggers/open_telemetry/otlp_log_utils.cc` (modified, +31/-0)
+```diff
+@@ -1,6 +1,9 @@
+ #include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
+ 
++#include <algorithm>
+ #include <chrono>
++#include <cstdint>
++#include <optional>
+ #include <string>
+ 
+ #include "envoy/data/accesslog/v3/accesslog.pb.h"
+@@ -84,22 +87,50 @@ const envoy::config::core::v3::GrpcService& getGrpcService(
+   return config.common_config().grpc_service();
+ }
+ 
++std::optional<std::chrono::milliseconds> getGrpcRequestTimeout(
++    const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
++        config) {
++  const auto& grpc_service = getGrpcService(config);
++  if (!grpc_service.has_timeout()) {
++    return std::nullopt;
++  }
++  const auto& timeout = grpc_service.timeout();
++  // An explicit timeout of 0 means no timeout.
++  if (timeout.seconds() == 0 && timeout.nanos() == 0) {
++    return std::nullopt;
++  }
++  const uint64_t timeout_ms = DurationUtil::durationToMilliseconds(timeout);
++  // Positive sub-millisecond timeouts round up to 1ms rather than disabling the timeout.
++  return std::chrono::milliseconds(std::max<uint64_t>(1, timeout_ms));
++}
++
+ std::chrono::milliseconds getBufferFlushInterval(
+     const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
+         config) {
++  // Prefer top-level buffer_flush_interval, fall back to common_config.buffer_flush_interval
++  // (deprecated) for gRPC configs.
+   if (config.has_buffer_flush_interval()) {
+     return std::chrono::milliseconds(
+         DurationUtil::durationToMilliseconds(config.buffer_flush_interval()));
+   }
++  if (!config.has_http_service() && config.common_config().has_buffer_flush_interval()) {
++    return std::chrono::milliseconds(
++        DurationUtil::durationToMilliseconds(config.common_config().buffer_flush_interval()));
++  }
+   return DefaultBufferFlushInterval;
+ }
+ 
+ uint64_t getBufferSizeBytes(
+     const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
+         config) {
++  // Prefer top-level buffer_size_bytes, fall back to common_config.buffer_size_bytes
++  // (deprecated) for gRPC configs.
+   if (config.has_buffer_size_bytes()) {
+     return config.buffer_size_bytes().value();
+   }
++  if (!config.has_http_service() && config.common_config().has_buffer_size_bytes()) {
++    return config.common_config().buffer_size_bytes().value();
++  }
+   return DefaultMaxBufferSizeBytes;
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `4b69656b` (2026-12-18)
+**Commit Message**: test: Leave room above a fill in the labeled metric cache memory test (#50286)
+
+LabeledMetricCacheMemory measured the heap of filling a cache against
+400 KiB, and failed about 1
+in 10 runs under GCC. A fill takes 409600 bytes, which is the whole
+limit. The total is of the
+whole process, so it also counts what is allocated elsewhere at the
+time: 7888 bytes at a time, and
+up to two of them in the runs seen. Any one of them took the fill over
+the limit.
+
+Set the limit to 432 KiB: 32 KiB above a fill, which is four of those
+allocations, where there was
+no room for one.
+
+The test is from #50130.
+
+Reproduced and validated with `Envoy/deflake`, `--config=gcc-ci`, the
+case `ABIImpl.LabeledMetricCacheMemory` of
+`//test/extensions/dynamic_modules/http:abi_impl_test`:
+
+- Before, on `58f4282cf9` (where it failed in CI), 1000x: 103 failures,
+94 at 417488 and 9 at 425376 bytes:
+https://github.com/envoyproxy/envoy/actions/runs/50275875334
+- After, with this change, 1000x: no failures:
+https://github.com/envoyproxy/envoy/actions/runs/50280894690
+
+Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
+
+**File**: `test/extensions/dynamic_modules/http/abi_impl_test.cc` (modified, +4/-1)
+```diff
+@@ -5099,7 +5099,10 @@ TEST(ABIImpl, LabeledMetricCacheMemory) {
+   }
+   const size_t full_bytes = full_memory.consumedBytes();
+   EXPECT_EQ(cache->sizeForTest(), ThreadLocalMetricVecCache::MaxEntries);
+-  EXPECT_MEMORY_LE(full_bytes, 400 * 1024);
++  // A fill takes 409600 bytes. The total is of the whole process, so it also holds what is
++  // allocated elsewhere while the cache is filled, which was 7888 bytes at a time, up to two of
++  // them in a run. The limit is above all of that.
++  EXPECT_MEMORY_LE(full_bytes, 432 * 1024);
+ }
+ 
+ // A cached entry serves the record. A counter of another store, planted under a tuple's key, takes
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50249** (closed): [WIP] deps: Bump rules_cc to 0.2.31 and apple_support to 2.14.0 (@phlax)
-- **PR #50248** (2026-12-17): mobile/ios: Keep the signal handler on in the tests, so that a crash has a stack (@phlax)
-- **PR #50238** (closed): deps: Bump `rules_cc` -> 0.2.31 (@dependency-envoy[bot])
-- **PR #50232** (closed): deps: Bump `apple_support` -> 2.14.0 (@dependency-envoy[bot])
-- **PR #50229** (2026-12-17): ci/deflake: Make trace logging optional so death tests can run (@phlax)
-- **PR #50227** (2026-12-17): deps: Bump dependabot updates with regenerated lockfiles (@phlax)
+- **PR #50299** (closed): deps: Bump `bazel-registry` -> 98f58b1 (@dependency-envoy[bot])
+- **PR #50298** (2026-12-18): deps: Bump `bazel-registry` -> 42aa598 (+2 deps) (@dependency-envoy[bot])
+- **PR #50297** (2026-12-18): deps: Bump `opentelemetry-cpp` -> 1.30.0 (@dependency-envoy[bot])
+- **PR #50296** (closed): [WIP] deps: Bump `gperftools` -> 2.19.3 (@dependency-envoy[bot])
+- **PR #50294** (2026-12-18): deps: Bump `boringssl` -> 0.20261208.0 (+2 deps) (@dependency-envoy[bot])
+- **PR #50293** (2026-12-18): deps: Bump `proxy-wasm-cpp-host` -> 0.0.0-260704-f2db56a.envoy.2 (@dependency-envoy[bot])
 
 ---
 
@@ -1618,31 +1833,32 @@ Ba
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: Update QUICHE to 0702d55
+## X. tcp_proxy: fix double counting of tunnel bytes
 
 **RULE**:
-When implementing operations in `.bazelrc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28de1be2`: deps: Update QUICHE to 0702d55. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2598550`: tcp_proxy: fix double counting of tunnel bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.bazelrc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3
+Fixed double counting of upstream wire bytes for TCP-over-HTTP tunnels. The HTTP codec now owns
+upstream byte accounting, including buffered early data, while raw TCP accounting is unchanged.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28de1be2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2598550` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

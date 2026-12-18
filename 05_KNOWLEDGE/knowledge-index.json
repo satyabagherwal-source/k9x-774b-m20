@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T18:54:50.871Z",
+  "last_updated": "2026-12-18T19:13:09.464Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37919,
+  "total_items": 37924,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -214147,8 +214147,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "fe726d77",
-      "content_hash": "1844040b5d3bc1b5eee78d96274858f18fbd1cf0aa253c9bda91f432087b56e3",
+      "source_version": "de9af10f",
+      "content_hash": "1330eae162f26967e6d3f98076fb0ba94e2520b2a0e95d973568a3dc6a9d3796",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214413,7 +214413,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T20:41:03.084Z",
+      "verified_at": "2026-12-18T19:12:59.278Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217885,8 +217885,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "f647fd79",
-      "content_hash": "6bd342b4632463497c5a54c9babd1ea6bbc6858b79dae55efd97f09ee7080401",
+      "source_version": "04e8114e",
+      "content_hash": "b5bc013b8f401a8e3a22ba6df4a214b551682c3e171ebadf7d89ce41c2604a2c",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -218039,6 +218039,11 @@
           "number": 14393,
           "title": "add graceful_host_removal option for single-priority active health check wa",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14832,
+          "title": "fix double counting of tunnel bytes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218046,7 +218051,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:43:25.776Z",
+      "verified_at": "2026-12-18T19:12:58.617Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218088,10 +218093,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "2f4c7493",
-      "content_hash": "77789dff36fca63d0cf492bdd079a37cd2273fc589dcd57944817598a726f7ef",
+      "source_version": "04e8114e",
+      "content_hash": "55df12c927cea7b8e8bbc19040d80ad9d3073e422dc5e6a804b1ea4526fe4989",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T15:07:58.862Z"
+      "persisted_at": "2026-12-18T19:13:00.206Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -218100,10 +218105,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "2f4c7493",
-      "content_hash": "996f2bb598aaf82d4d733066be5af599843fbc5974a6c221c0757542d11e15df",
+      "source_version": "04e8114e",
+      "content_hash": "abd730cbd8aea2849b88a9384d930d2f60c4937fcb8b24c52b884c2ce5e31c63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:07:59.200Z"
+      "persisted_at": "2026-12-18T19:13:00.611Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -218634,9 +218639,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e1a8b4da29e4a94db19c3477d0d3a33bf23dfcdad91fce38fe76d8ad3ff432e",
+      "content_hash": "58daa5963a15d5834bf7f87796ab2694c5891e70e9eac0513d7cfdbbb10f75e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T10:44:11.008Z"
+      "persisted_at": "2026-12-18T19:13:09.078Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -218646,9 +218651,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d3b675828e3dae816b3ef7e1b84a25e6cff158c9d79aa0afc78736fcfefbde9",
+      "content_hash": "8b73f05fa4b21ac582a4ba8740805de1f87595cd1d942784b2bfde7b57c003f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:44:11.323Z"
+      "persisted_at": "2026-12-18T19:13:09.464Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -220331,8 +220336,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "67e4b2ac",
-      "content_hash": "ad8b59105b4a52b9d5d94c5c34f87c0591a1d54719c6a8e4f0c3eaad434184c7",
+      "source_version": "fe7f0e06",
+      "content_hash": "32f92e6ead7667839ff7e44643add0734f9990be437a6cf5210215ce17645e8e",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -220395,6 +220400,11 @@
           "number": 14519,
           "title": "Return Overflow instead of panicking when a WebSocket frame's end does not fit i",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14831,
+          "title": "Attach classic BPF steering program to SO_REUSEPORT listeners on Linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220402,7 +220412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T02:49:19.215Z",
+      "verified_at": "2026-12-18T19:12:49.552Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220444,10 +220454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "67e4b2ac",
-      "content_hash": "d14ea41bfa1a6d0bf5341a0d2ef82d4615e1859d4bd5f93df76377d309f190a7",
+      "source_version": "fe7f0e06",
+      "content_hash": "c3122b1b59cec01f5918bffb843d3e5c5bcd96bb4d781d9a730ed03caf57a954",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T02:49:20.703Z"
+      "persisted_at": "2026-12-18T19:12:51.244Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex",
@@ -220456,10 +220466,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "67e4b2ac",
-      "content_hash": "a57b24f3474b8a0a2f737207a4781b28898cca87e41f8d701b2856fa6b1733f0",
+      "source_version": "fe7f0e06",
+      "content_hash": "7697a6ebd75e4370a941385c2c130e74fcf6779534111c1214634cb7039e0ec7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:49:21.215Z"
+      "persisted_at": "2026-12-18T19:12:51.648Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -220886,9 +220896,9 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce239786609d1c228cc5f2d88b98f02658e67eb6655431b0f8b0e99d1c436ab1",
+      "content_hash": "cf4698b73b2d6be18f49da6400b0fb57283633f26e8d0762b95a106d2f785194",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T02:49:38.021Z"
+      "persisted_at": "2026-12-18T19:13:05.226Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings",
@@ -220898,9 +220908,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "d67b98e11daef8b8df862715e4f039b65baa3954eb992302c217572547a92b21",
+      "content_hash": "c92c4d46fa0dd2930cbb2164348f6dbfc25a1153cdad0de8a63f1799f1b66255",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:49:38.418Z"
+      "persisted_at": "2026-12-18T19:13:05.608Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -300922,7 +300932,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "4d95548a0d753ca86219ab8822dd097aab76ef677890ac4bad52535fac58c1e7",
+      "content_hash": "e5bf5c602c6a609d7d9965754fe319f538f5f286709d2f6304a0ffded77a53c2",
       "dossier_path": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "promoted_rules": [
@@ -300947,7 +300957,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T06:46:40.335Z",
+      "verified_at": "2026-12-18T19:12:46.586Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300964,9 +300974,9 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "repository": "convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "9f07fd6fe62c21119f63920423cb4b15b90a3db7aa5ea4c5ca3aaf1568f81127",
+      "content_hash": "af94e2b66736666786a96c1626912820b14d3a0e13214bda2165311f26e8a137",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T06:46:40.938Z"
+      "persisted_at": "2026-12-18T19:12:47.608Z"
     },
     "rule-9054": {
       "learning_id": "rule-9054",
@@ -301090,9 +301100,9 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "repository": "hf-convaiinnovations-laya-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b32c1b2001b27446c422f18371ec0082deeae16312ce8e09bc8802dbb8f4509",
+      "content_hash": "97ff7405e53eb04c93a59f5585db4556eab91ce74c38c3b5072db6339861a80c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T06:46:52.864Z"
+      "persisted_at": "2026-12-18T19:13:06.548Z"
     },
     "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case": {
       "item_id": "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case",
@@ -531838,6 +531848,70 @@
       "content_hash": "1cc85b553efcf9c6c65f3c172da7b82c3ec03c57b37cc0c5f9c3312b7a800362",
       "domain_letter": "K",
       "persisted_at": "2026-12-18T18:54:46.431Z"
+    },
+    "rule-14831": {
+      "learning_id": "rule-14831",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14831,
+      "title": "Attach classic BPF steering program to SO_REUSEPORT listeners on Linux",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "fe7f0e06",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T19:12:49.552Z"
+    },
+    "candidate_directive-attach-classic-bpf-steering-program-to-so_reuseport-listeners-on-linux": {
+      "item_id": "candidate_directive-attach-classic-bpf-steering-program-to-so_reuseport-listeners-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8NC7-attach-classic-bpf-steering-program-to-so_reuseport-listeners-on-linux.md",
+      "title": "Attach classic BPF steering program to SO_REUSEPORT listeners on Linux",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ca2fb19881e992aa81f5e7d79028d206412d9ce91cf49acd0078d05f86bea9e3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T19:13:04.809Z"
+    },
+    "rule-14832": {
+      "learning_id": "rule-14832",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14832,
+      "title": "fix double counting of tunnel bytes",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "04e8114e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T19:12:58.617Z"
+    },
+    "candidate_directive-fix-double-counting-of-tunnel-bytes": {
+      "item_id": "candidate_directive-fix-double-counting-of-tunnel-bytes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8JF8-fix-double-counting-of-tunnel-bytes.md",
+      "title": "fix double counting of tunnel bytes",
+      "repository": "envoyproxy/envoy",
+      "source_version": "04e8114e",
+      "content_hash": "6edd7e4e20f88ed00d4e38c688427228661613c751f3fb36add7d91a1d244b27",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T19:12:59.733Z"
+    },
+    "candidate_directive-tcp_proxy-fix-double-counting-of-tunnel-bytes": {
+      "item_id": "candidate_directive-tcp_proxy-fix-double-counting-of-tunnel-bytes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8QAR-tcp_proxy-fix-double-counting-of-tunnel-bytes.md",
+      "title": "tcp_proxy: fix double counting of tunnel bytes",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4d12783fa589cd9037fba1b6abbc85981fd745731c95a7b1e42277956872b444",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T19:13:08.644Z"
     }
   },
   "ai-builder-brain": {
