@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T20:48:15.620Z",
+  "last_updated": "2026-12-18T21:04:38.447Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -290,14 +290,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "content_hash": "784c943f02ce2c445423fa2d8240e8c7c3d9e7f7282ad97cd0eee6399642db34",
-      "verified_at": "2026-12-13T08:25:50.092Z",
+      "content_hash": "7b2fc5ca560bfd9a60af86b3cb6536d56e6ce73005b986b8b1a9a3b547642e87",
+      "verified_at": "2026-12-18T21:04:20.510Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T08:25:50.092Z"
+      "last_updated": "2026-12-18T21:04:20.510Z"
     },
     "moonshotai/Kimi-K3": {
       "repository": "moonshotai/Kimi-K3",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "ff053ab96c48e8322cf1ecf50773de9811d03604ec7f03879225a6e3053c5ee7",
-      "verified_at": "2026-12-18T20:07:00.245Z",
+      "content_hash": "10cec6a306fe19cb88fc75013c1f9f81a70cb727fdc1bef44ce9f492d3c99b2e",
+      "verified_at": "2026-12-18T21:04:38.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T20:07:00.245Z"
+      "last_updated": "2026-12-18T21:04:38.446Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "0f243d64e5e878aaa8514683db4ff0edf587b96b7842e1ae3864c2a10568ecf6",
-      "verified_at": "2026-12-17T04:33:19.028Z",
+      "content_hash": "9ae3b71b97936839b24e3c0ace37e6873825dfddc44141f25026c1f1e04d5e4b",
+      "verified_at": "2026-12-18T21:04:22.651Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:33:19.028Z"
+      "last_updated": "2026-12-18T21:04:22.651Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
@@ -9981,14 +9981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actions-actions-runner-controller",
-      "content_hash": "90c29d1baf4f0c0e1081cc5c56bf16d7b2535cef963a1fd961682b331d94ee97",
-      "verified_at": "2026-12-17T17:09:34.363Z",
+      "content_hash": "3f121fe6e9dcca9a5cd52d0ad26bd0071a21ec58a496ca289e4a7fe5802095cc",
+      "verified_at": "2026-12-18T21:04:31.177Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:09:34.363Z"
+      "last_updated": "2026-12-18T21:04:31.177Z"
     },
     "VectifyAI/PageIndex": {
       "repository": "VectifyAI/PageIndex",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source**: github ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
-> **Source Version**: `13ba955a`  
+> **Source Version**: `98a91128`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T17:09:32.879Z  
+> **Timestamp**: 2026-12-18T21:04:29.993Z  
 > **Learning ID**: `learn-github-actions-actions-runner-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:09:32.875Z  
+> **Harvest Timestamp**: 2026-12-18T21:04:29.987Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1501,81 +1501,383 @@ func (s *server) Errorf(format string, args ...interface{}) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13ba955a` (2026-12-17)
-**Commit Message**: Updates: runner to v2.339.1 container-hooks to v0.9.1 (#4774)
+### Incident Patch 1: `98a91128` (2026-12-18)
+**Commit Message**: Remove actionsglob package orphaned by #2001 (#4759)
 
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-
-**File**: `Makefile` (modified, +2/-2)
+**File**: `pkg/actionsglob/README.md` (removed, +0/-8)
 ```diff
-@@ -6,7 +6,7 @@ endif
- DOCKER_USER ?= $(shell echo ${DOCKER_IMAGE_NAME} | cut -d / -f1)
- VERSION ?= dev
- COMMIT_SHA = $(shell git rev-parse HEAD)
--RUNNER_VERSION ?= 2.339.0
-+RUNNER_VERSION ?= 2.339.1
- TARGETPLATFORM ?= $(shell arch)
- RUNNER_NAME ?= ${DOCKER_USER}/actions-runner
- RUNNER_TAG  ?= ${VERSION}
-@@ -312,7 +312,7 @@ github-release: release
- # Otherwise we get errors like the below:
- #   Error: failed to install CRD crds/actions.summerwind.dev_runnersets.yaml: CustomResourceDefinition.apiextensions.k8s.io "runnersets.actions.summerwind.dev" is invalid: [spec.validation.openAPIV3Schema.properties[spec].properties[template].properties[spec].properties[containers].items.properties[ports].items.properties[protocol].default: Required value: this property is in x-kubernetes-list-map-keys, so it must have a default or be a required property, spec.validation.openAPIV3Schema.properties[spec].properties[template].properties[spec].properties[initContainers].items.properties[ports].items.properties[protocol].default: Required value: this property is in x-kubernetes-list-map-keys, so it must have a default or be a required property]
- #
--# Note that controller-gen newer than 0.9.0 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
-+# Note that controller-gen newer than 0.9.1 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
- # Otherwise ObjectMeta embedded in Spec results in empty on the storage.
- 
- # find or download shellcheck
+@@ -1,8 +0,0 @@
+-This package is an implementation of glob that is intended to simulate the behaviour of 
+-https://github.com/actions/toolkit/tree/master/packages/glob in many cases.
+-
+-This isn't a complete reimplementation of the referenced nodejs package.
+-
+-Differences:
+-
+-- This package doesn't implement `**`
 ```
 
-**File**: `runner/Makefile` (modified, +2/-2)
+**File**: `pkg/actionsglob/actionsglob.go` (removed, +0/-78)
 ```diff
-@@ -6,8 +6,8 @@ DIND_ROOTLESS_RUNNER_NAME ?= ${DOCKER_USER}/actions-runner-dind-rootless
- OS_IMAGE ?= ubuntu-22.04
- TARGETPLATFORM ?= $(shell arch)
- 
--RUNNER_VERSION ?= 2.339.0
--RUNNER_CONTAINER_HOOKS_VERSION ?= 0.9.0
-+RUNNER_VERSION ?= 2.339.1
-+RUNNER_CONTAINER_HOOKS_VERSION ?= 0.9.1
- DOCKER_VERSION ?= 28.0.4
- 
- # default list of platforms for which multiarch image is built
+@@ -1,78 +0,0 @@
+-package actionsglob
+-
+-import (
+-	"fmt"
+-	"strings"
+-)
+-
+-func Match(pat string, s string) bool {
+-	if len(pat) == 0 {
+-		panic(fmt.Sprintf("unexpected length of pattern: %d", len(pat)))
+-	}
+-
+-	var inverse bool
+-
+-	if pat[0] == '!' {
+-		pat = pat[1:]
+-		inverse = true
+-	}
+-
+-	tokens := strings.SplitAfter(pat, "*")
+-
+-	var wildcardInHead bool
+-
+-	for i := 0; i < len(tokens); i++ {
+-		p := tokens[i]
+-
+-		if p == "" {
+-			s = ""
+-			break
+-		}
+-
+-		if p == "*" {
+-			if i == len(tokens)-1 {
+-				s = ""
+-				break
+-			}
+-
+-			wildcardInHead = true
+-
+-			continue
+-		}
+-
+-		wildcardInTail := p[len(p)-1] == '*'
+-		if wildcardInTail {
+-			p = p[:len(p)-1]
+-		}
+-
+-		subs := strings.SplitN(s, p, 2)
+-
+-		if len(subs) == 0 {
+-			break
+-		}
+-
+-		if subs[0] != "" {
+-			if !wildcardInHead {
+-				break
+-			}
+-		}
+-
+-		if subs[1] != "" {
+-			if !wildcardInTail {
+-				break
+-			}
+-		}
+-
+-		s = subs[1]
+-
+-		wildcardInHead = wildcardInTail
+-	}
+-
+-	r := s == ""
+-
+-	if inverse {
+-		r = !r
+-	}
+-
+-	return r
+-}
 ```
 
-**File**: `runner/VERSION` (modified, +2/-2)
+**File**: `pkg/actionsglob/match_test.go` (removed, +0/-214)
 ```diff
-@@ -1,2 +1,2 @@
--RUNNER_VERSION=2.339.0
--RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
-\ No newline at end of file
-+RUNNER_VERSION=2.339.1
-+RUNNER_CONTAINER_HOOKS_VERSION=0.9.1
-\ No newline at end of file
+@@ -1,214 +0,0 @@
+-package actionsglob
+-
+-import (
+-	"testing"
+-)
+-
+-func TestMatch(t *testing.T) {
+-	type testcase struct {
+-		Pattern, Target string
+-		Want            bool
+-	}
+-
+-	run := func(t *testing.T, tc testcase) {
+-		t.Helper()
+-
+-		got := Match(tc.Pattern, tc.Target)
+-
+-		if got != tc.Want {
+-			t.Errorf("%s against %s: want %v, got %v", tc.Pattern, tc.Target, tc.Want, got)
+-		}
+-	}
+-
+-	t.Run("foo == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo",
+-			Target:  "foo",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!foo == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo",
+-			Target:  "foo",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("foo == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo",
+-			Target:  "foo1",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("!foo == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo",
+-			Target:  "foo1",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("*foo == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo",
+-			Target:  "foo",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!*foo == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo",
+-			Target:  "foo",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("*foo == 1foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo",
+-			Target:  "1foo",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!*foo == 1foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo",
+-			Target:  "1foo",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("*foo == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo",
+-			Target:  "foo1",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("!*foo == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo",
+-			Target:  "foo1",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("*foo* == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo*",
+-			Target:  "foo1",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!*foo* == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo*",
+-			Target:  "foo1",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("*foo == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo",
+-			Target:  "foobar",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("!*foo == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo",
+-			Target:  "foobar",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("*foo* == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo*",
+-			Target:  "foobar",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!*foo* == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo*",
+-			Target:  "foobar",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("foo* == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo*",
+-			Target:  "foo",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!foo* == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo*",
+-			Target:  "foo",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("foo* == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo*",
+-			Target:  "foobar",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!foo* == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo*",
+-			Target:  "foobar",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("foo (* == foo ( 1 / 2 )", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo (*",
+-			Target:  "foo ( 1 / 2 )",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!foo (* == foo ( 1 / 2 )", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo (*",
+-			Target:  "foo ( 1 / 2 )",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("actions-*-metrics == actions-workflow-metrics", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "actions-*-metrics",
+-			Target:  "actions-workflow-metrics",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!actions-*-metrics == actions-workflow-metrics", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!actions-*-metrics",
+-			Target:  "actions-workflow-metrics",
+-			Want:    false,
+-		})
+-	})
+-}
 ```
 
-**File**: `test/e2e/e2e_test.go` (modified, +2/-2)
+---
+
+### Incident Patch 2: `7acc3a56` (2026-12-18)
+**Commit Message**: Copy dind externals from the runner image in the experimental chart (#4773)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `charts/gha-runner-scale-set-experimental/templates/_mode_dind.tpl` (modified, +1/-1)
 ```diff
-@@ -37,8 +37,8 @@ var (
+@@ -89,7 +89,7 @@ volumeMounts:
  
- 	testResultCMNamePrefix = "test-result-"
- 
--	RunnerVersion               = "2.339.0"
--	RunnerContainerHooksVersion = "0.9.0"
-+	RunnerVersion               = "2.339.1"
-+	RunnerContainerHooksVersion = "0.9.1"
- )
- 
- // If you're willing to run this test via VS Code "run test" or "debug test",
+ {{- define "runner-mode-dind.copy-externals" -}}
+ name: init-dind-externals
+-image: ghcr.io/actions/actions-runner:latest
++image: {{ include "runner.image" . | quote }}
+ command: ["cp", "-r", "/home/runner/externals/.", "/home/runner/tmpDir/"]
+ volumeMounts:
+   - name: dind-externals
+```
+
+**File**: `charts/gha-runner-scale-set-experimental/tests/autoscaling_runner_set_dind_mode_spec_test.yaml` (modified, +24/-0)
+```diff
+@@ -420,3 +420,27 @@ tests:
+     asserts:
+       - failedTemplate:
+           errorMessage: runner.dind.container.volumes is not supported; use runner.pod.spec.volumes
++  - it: should copy externals from the runner container image
++    set:
++      scaleset.name: "test"
++      auth.url: "https://github.com/org"
++      auth.githubToken: "gh_token12345"
++      controllerServiceAccount.name: "arc"
++      controllerServiceAccount.namespace: "arc-system"
++      runner:
++        mode: "dind"
++        container:
++          image: "registry.example.com/actions-runner:2.339.0"
++    release:
++      name: "test-name"
++      namespace: "test-namespace"
++    asserts:
++      - equal:
++          path: spec.template.spec.initContainers[0].name
++          value: init-dind-externals
++      - equal:
++          path: spec.template.spec.initContainers[0].image
++          value: registry.example.com/actions-runner:2.339.0
++      - equal:
++          path: spec.template.spec.containers[0].image
++          value: registry.example.com/actions-runner:2.339.0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4775** (2026-12-18): Wait for the rate-limit reset in the listener instead of exiting (@favoretti)
 - **PR #4774** (2026-12-17): Updates: runner to v2.339.1 container-hooks to v0.9.1 (@github-actions[bot])
+- **PR #4773** (2026-12-18): Copy dind externals from the runner image in the experimental chart (@Akais24)
 - **PR #4769** (2026-12-15): Updates: runner to v2.339.0 container-hooks to v0.9.0 (@github-actions[bot])
 - **PR #4765** (closed): Reclaim surplus idle runners at a positive scale target (@cswenor)
 - **PR #4763** (2026-12-14): Updates: container-hooks to v0.9.0 (@github-actions[bot])
-- **PR #4755** (closed): Bump the gomod group across 1 directory with 11 updates (@dependabot[bot])
-- **PR #4746** (2026-11-19): Bump the actions group across 1 directory with 8 updates (@dependabot[bot])
 
 ---
 
@@ -1589,36 +1891,3 @@ Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Updates: runner to v2.339.1 container-hooks to v0.9.1
-
-**RULE**:
-When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `13ba955a`: Updates: runner to v2.339.1 container-hooks to v0.9.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-RUNNER_VERSION ?= 2.339.1
-# Note that controller-gen newer than 0.9.1 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-RUNNER_VERSION ?= 2.339.0
-# Note that controller-gen newer than 0.9.0 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13ba955a` are properly handled with clean fallback behavior.

@@ -20158,3 +20158,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-18T20:48:03.105Z |
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `5b303df1` | Multi-dimensional audit evidence | 2026-12-18T20:48:14.325Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `7c97739d` | Multi-dimensional audit evidence | 2026-12-18T20:48:15.609Z |
+| `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-18T21:04:20.488Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `bd4e123f` | Multi-dimensional audit evidence | 2026-12-18T21:04:22.509Z |
+| `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `98a91128` | Multi-dimensional audit evidence | 2026-12-18T21:04:31.150Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b659e206` | Multi-dimensional audit evidence | 2026-12-18T21:04:38.433Z |
+| `learn-dom-d-e9c0b8fa` | `project://actions-actions-runner-controller` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md` | 2026-12-18T21:05:28.619Z |

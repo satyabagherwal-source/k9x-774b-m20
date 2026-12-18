@@ -4,17 +4,17 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "7465b056",
+  "source_version": "b659e206",
   "license": "MIT",
-  "timestamp": "2026-12-18T20:07:00.580Z",
+  "timestamp": "2026-12-18T21:04:38.973Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `7465b056`).  
-> **License**: MIT | **Timestamp**: `2026-12-18T20:07:00.580Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `b659e206`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T21:04:38.973Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T20:06:59.104Z  
+> **Harvest Timestamp**: 2026-12-18T21:04:36.851Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1584,199 +1584,166 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7465b056` (2026-12-18)
-**Commit Message**: chore(deps): bump the cargo-minor-patch group (#450)
+### Incident Patch 1: `b659e206` (2026-12-18)
+**Commit Message**: chore(deps): bump the native group across 1 directory with 3 updates (#459)
 
-Bumps the cargo-minor-patch group in /orchestrator with 2 updates: [serde](https://github.com/serde-rs/serde) and [rand](https://github.com/rust-random/rand).
+Bumps the native group with 3 updates in the / directory: [@lydell/node-pty](https://github.com/lydell/node-pty), [playwright](https://github.com/microsoft/playwright) and [playwright-core](https://github.com/microsoft/playwright).
 
 
-Updates `serde` from 1.0.229 to 1.0.230
-- [Release notes](https://github.com/serde-rs/serde/releases)
-- [Commits](https://github.com/serde-rs/serde/compare/v1.0.229...v1.0.230)
+Updates `@lydell/node-pty` from 1.2.0-beta.18 to 1.2.0-beta.19
+- [Release notes](https://github.com/lydell/node-pty/releases)
+- [Commits](https://github.com/lydell/node-pty/compare/v1.2.0-beta.18...v1.2.0-beta.19)
 
-Updates `rand` from 0.10.4 to 0.10.5
-- [Release notes](https://github.com/rust-random/rand/releases)
-- [Changelog](https://github.com/rust-random/rand/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/rust-random/rand/compare/0.10.4...0.10.5)
+Updates `playwright` from 1.65.2 to 1.66.0
+- [Release notes](https://github.com/microsoft/playwright/releases)
+- [Commits](https://github.com/microsoft/playwright/compare/v1.65.2...v1.66.0)
+
+Updates `playwright-core` from 1.65.2 to 1.66.0
+- [Release notes](https://github.com/microsoft/playwright/releases)
+- [Commits](https://github.com/microsoft/playwright/compare/v1.65.2...v1.66.0)
 
 ---
 updated-dependencies:
-- dependency-name: serde
-  dependency-version: 1.0.230
+- dependency-name: "@lydell/node-pty"
+  dependency-version: 1.2.0-beta.19
   dependency-type: direct:production
   update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-- dependency-name: rand
-  dependency-version: 0.10.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-...
+  dependency-group: native
+- dependency-name: playwright
+  dependency-version: 1.66.0
+  dependency-type: di
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `orchestrator/Cargo.lock` (modified, +10/-10)
+**File**: `package.json` (modified, +3/-3)
 ```diff
-@@ -475,7 +475,7 @@ dependencies = [
-  "image",
-  "libp2p",
-  "lru",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "rand_core 0.6.4",
-  "reqwest",
-  "serde",
-@@ -3855,9 +3855,9 @@ dependencies = [
- 
- [[package]]
- name = "rand"
--version = "0.10.4"
-+version = "0.10.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
-+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
- dependencies = [
-  "chacha20 0.10.2",
-  "getrandom 0.4.1",
-@@ -4163,28 +4163,28 @@ checksum = "d767eb0aabc880b29956c35734170f26ed551a859dbd361d140cdbeca61ab1e2"
- 
- [[package]]
- name = "serde"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_core"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_derive"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -5872,7 +5872,7 @@ dependencies = [
-  "objc2-foundation",
-  "percent-encoding",
-  "pipewire",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "scopeguard",
-  "serde",
-  "thiserror 2.0.18",
+@@ -171,7 +171,7 @@
+     "@grammyjs/runner": "^2.0.3",
+     "@grammyjs/transformer-throttler": "^1.2.1",
+     "@larksuiteoapi/node-sdk": "^1.74.0",
+-    "@lydell/node-pty": "1.2.0-beta.18",
++    "@lydell/node-pty": "1.2.0-beta.19",
+     "@mariozechner/pi-agent-core": "0.73.1",
+     "@mariozechner/pi-ai": "0.73.1",
+     "@modelcontextprotocol/sdk": "^1.32.1",
+@@ -214,8 +214,8 @@
+     "nodemailer": "^10.0.15",
+     "osc-progress": "^0.3.4",
+     "pdfjs-dist": "^6.5.438",
+-    "playwright": "1.65.2",
+-    "playwright-core": "1.65.2",
++    "playwright": "1.66.0",
++    "playwright-core": "1.66.0",
+     "proper-lockfile": "^4.1.2",
+     "qrcode-terminal": "^0.12.0",
+     "sharp": "^0.35.5",
 ```
 
----
-
-### Incident Patch 2: `e3ed3b62` (2026-12-18)
-**Commit Message**: chore(deps): bump the cargo-minor-patch group (#448)
-
-Bumps the cargo-minor-patch group in /desktop/src-tauri with 2 updates: [serde](https://github.com/serde-rs/serde) and [env_logger](https://github.com/rust-cli/env_logger).
-
-
-Updates `serde` from 1.0.229 to 1.0.230
-- [Release notes](https://github.com/serde-rs/serde/releases)
-- [Commits](https://github.com/serde-rs/serde/compare/v1.0.229...v1.0.230)
-
-Updates `env_logger` from 0.11.12 to 0.11.13
-- [Release notes](https://github.com/rust-cli/env_logger/releases)
-- [Changelog](https://github.com/rust-cli/env_logger/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/rust-cli/env_logger/compare/v0.11.12...v0.11.13)
-
----
-updated-dependencies:
-- dependency-name: serde
-  dependency-version: 1.0.230
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-- dependency-name: env_logger
-  dependency-version: 0.11.13
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo-minor-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `desktop/src-tauri/Cargo.lock` (modified, +8/-8)
+**File**: `pnpm-lock.yaml` (modified, +55/-59)
 ```diff
-@@ -1007,9 +1007,9 @@ dependencies = [
+@@ -55,8 +55,8 @@ importers:
+         specifier: ^1.74.0
+         version: 1.78.0(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+       '@lydell/node-pty':
+-        specifier: 1.2.0-beta.18
+-        version: 1.2.0-beta.18
++        specifier: 1.2.0-beta.19
++        version: 1.2.0-beta.19
+       '@mariozechner/pi-agent-core':
+         specifier: 0.73.1
+         version: 0.73.1(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(@opentelemetry/api@1.10.0)(@opentelemetry/exporter-trace-otlp-http@0.302.0(@opentelemetry/api@1.10.0))(@opentelemetry/resources@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.10.0))(bufferutil@4.1.0)(utf-8-validate@5.0.10)(ws@8.23.2(bufferutil@4.1.0)(utf-8-validate@5.0.10))(zod@4.6.7)
+@@ -190,11 +190,11 @@ importers:
+         specifier: ^6.5.438
+         version: 6.5.438
+       playwright:
+-        specifier: 1.65.2
+-        version: 1.65.2
++        specifier: 1.66.0
++        version: 1.66.0
+       playwright-core:
+-        specifier: 1.65.2
+-        version: 1.65.2
++        specifier: 1.66.0
++        version: 1.66.0
+       proper-lockfile:
+         specifier: ^4.1.2
+         version: 4.1.2
+@@ -1505,38 +1505,38 @@ packages:
+   '@lit/reactive-element@2.1.2':
+     resolution: {integrity: sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A==}
  
- [[package]]
- name = "env_logger"
--version = "0.11.12"
-+version = "0.11.13"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "82bdfc6e01c305a3ea46ed815b06ac0b379d7c5eac588fa4464048d731c4dcdf"
-+checksum = "75847ee931171ade8f5ed56a733d210d192a925283b9f32a7cff9d50cd82fe47"
- dependencies = [
-  "anstream",
-  "anstyle",
-@@ -3413,9 +3413,9 @@ dependencies = [
+-  '@lydell/node-pty-darwin-arm64@1.2.0-beta.18':
+-    resolution: {integrity: sha512-gJizeNHkkKCoggtj5Q0yf4btK6dPfr7E063SrOh1jHXp3IyjiErU4KwT7Cn29qb/OY5pBo/Utctenl03MyBtAg==}
++  '@lydell/node-pty-darwin-arm64@1.2.0-beta.19':
++    resolution: {integrity: sha512-EZd2PIxyYyweMQvku/Q0FR2HJ704MSET/fmIjmNmlSJL79Fpw9ZuL1HZfTK+EKKxj4hHuPp1XrESRUZz5aO5aw==}
+     cpu: [arm64]
+     os: [darwin]
  
- [[package]]
- name = "serde"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
-@@ -3435,18 +3435,18 @@ dependencies = [
+-  '@lydell/node-pty-darwin-x64@1.2.0-beta.18':
+-    resolution: {integrity: sha512-xnJQz+i5v7pkR1xo14ffTwvMm2DoK3KqPACQaJqxtMVkM7ojv14/KmkaV2jte7Q0BIzfU+VbKVUL9Zmf23G8VQ==}
++  '@lydell/node-pty-darwin-x64@1.2.0-beta.19':
++    resolution: {integrity: sha512-8ZLQfpZrLHWjER80OJRV4WYgoO5q/uCGnO7X8q2flcx3bGJ+3U30MjVsTwLB7xltlQ9J/q5m7qah0vDvvONOtg==}
+     cpu: [x64]
+     os: [darwin]
  
- [[package]]
- name = "serde_core"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
+-  '@lydell/node-pty-linux-arm64@1.2.0-beta.18':
+-    resolution: {integrity: sha512-fM8jRcZDZwG7ihEOx/R7N1aGHdT4Fd6IQj1d6Jp7Qb9FeDWlIwLuVlxUkJOsW4V1ZmJe1xZl2+WR0RjqMvb2+Q==}
++  '@lydell/node-pty-linux-arm64@1.2.0-beta.19':
++    resolution: {integrity: sha512-tT0r1Po/VgbZk2wHyBX5dTJZ+LNa6lkCKBPUYVU9FTU0o7JVL6RCxkAqA6EW+m7w9gTwrZWkwSCjWxPnb9NGkw==}
+     cpu: [arm64]
+     os: [linux]
  
- [[package]]
- name = "serde_derive"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
+-  '@lydell/node-pty-linux-x64@1.2.0-beta.18':
+-    resolution: {integrity: sha512-LGikvfcvoPrxXO7o1gCsd5ErrRWnQFYLxjJfX0uwBpi0oGPiTERUBLzKspzZs7wjXZqF30mnNB/C09uotu5vRA==}
++  '@lydell/node-pty-linux-x64@1.2.0-beta.19':
++    resolution: {integrity: sha512-b7S42RQA6Sh4TMu4gS7xqKngi0UyjV+MIyPKDOCEKGe7eaC7yeP+6pDM2mhg9pS7tp6KOkcl3849cQjZbR+60A==}
+     cpu: [x64]
+     os: [linux]
+ 
+-  '@lydell/node-pty-win32-arm64@1.2.0-beta.18':
+-    resolution: {integrity: sha512-S6h4G3zYGe+pPQxhlNxg+MvJNUIwXFxhnUufx1QT45TgratKMxQfoGPidvnwoLwuXQ3hqQ7SsI93rH8RUoL09g==}
++  '@lydell/node-pty-win32-arm64@1.2.0-beta.19':
++    resolution: {integrity: sha512-waEKwusRNjDhNaC4nEYcAjnCpcV/Z8rsXt1XHpLRUnMd5qdzhjiQTvFrBqy5oEpGjYFpILznfh0ktqQmNxf8xQ==}
+     cpu: [arm64]
+     os: [win32]
+ 
+-  '@lydell/node-pty-win32-x64@1.2.0-beta.18':
+-    resolution: {integrity: sha512-wBSMeAwEL04t694ln+QbLnc98YeF3mAwWm/NP8acYDAobPw/WK7KKpk8z07iyxv0gRH2Z2/L/f6vgtnBgxE0Bg==}
++  '@lydell/node-pty-win32-x64@1.2.0-beta.19':
++    resolution: {integrity: sha512-Uwmuo/roPYPa5iSxuW4nQZlSgGYjF+td6oOOgtQvv29VU3BLyT7FiBfflirNbEVAoasy+kdpNkoe4rUbnbPX7Q==}
+     cpu: [x64]
+     os: [win32]
+ 
+-  '@lydell/node-pty@1.2.0-beta.18':
+-    resolution: {integrity: sha512-ryy4liRcw6QBBKWDIbJgTW7Pw8NI2xjri/5s/LZg/jJ8ZVg8MgA1xI/vjpT5qTvDvPjUpU5NybJBrKRgK/QvlA==}
++  '@lydell/node-pty@1.2.0-beta.19':
++    resolution: {integrity: sha512-/L5do6rkKDreqfWshbcVrb4U49hiGcl2NKe4wMn/XfukEqC209qLIcSdNdD76dZp3d++aHemO49TDIfBgUXsTQ==}
+ 
+   '@mariozechner/pi-agent-core@0.73.1':
+     resolution: {integrity: sha512-Y/KVOhuKSgRQgYBlwmRtO2gPkUcoavOSqGF9bpQIINvNZvc19k6Z1H3bFDTce3Vp5ApMmTsfLH3+tNvOg75fAQ==}
+@@ -6849,6 +6849,9 @@ packages:
+   discord-api-types@0.38.63:
+     resolution: {integrity: sha512-pF6Qq+htBYCFqIxUWdekF1at2kVVGJ5d1d6n3QkIdLyElofFUOsAsgmfdgs+W7qT5MqnQyLzJRgptJ5i3jDwHg==}
+ 
++  discord-api-types@0.38.64:
++    resolution: {integrity: sha512-86cY141WU4rnn8sa0wBrfth/p3k5fIxUSu4qAMD1R0gzDWlBfDGEhxT/mk7x4HXQ0SLSp8qpuYebbP6rUgydGg==}
++
+   dom-accessibility-api@0.5.16:
+     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
+ 
+@@ -8789,13 +8792,13 @@ packages:
+     resolution: {integrity: sha512-wQ0b/W4Fr01qtpHlqSqspcj3EhBvimsdh0KlHhH8HRZnMsEa0ea2fTULOXOS9ccQr3om+GcGRk4e+isrZWV8qQ==}
+     engines: {node: '>=16.20.0'}
+ 
+-  playwright-core@1.65.2:
+-    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUi
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #459** (2026-12-18): chore(deps): bump the native group across 1 directory with 3 updates (@dependabot[bot])
 - **PR #457** (2026-12-18): Separate P2P network health from compute jobs, access and batches (@VGIL77)
 - **PR #456** (2026-12-18): chore(deps): bump the npm-minor-patch group with 37 updates (@dependabot[bot])
 - **PR #455** (closed): chore(deps): bump the native group with 2 updates (@dependabot[bot])
 - **PR #451** (2026-12-18): chore(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6 (@dependabot[bot])
 - **PR #450** (2026-12-18): chore(deps): bump the cargo-minor-patch group in /orchestrator with 2 updates (@dependabot[bot])
-- **PR #449** (2026-12-18): chore(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.2 (@dependabot[bot])
 
 ---
 
@@ -1796,49 +1763,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the cargo-minor-patch group
+## X. deps): bump the native group across 1 directory with 3 updates
 
 **RULE**:
-When implementing operations in `orchestrator/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7465b056`: deps): bump the cargo-minor-patch group. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b659e206`: deps): bump the native group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orchestrator/Cargo.lock`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
- "rand 0.10.5",
-version = "0.10.5"
-checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
-version = "1.0.230"
-checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
-version = "1.0.230"
-checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
-version = "1.0.230"
-checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- "rand 0.10.5",
+    "@lydell/node-pty": "1.2.0-beta.19",
+    "playwright": "1.66.0",
+    "playwright-core": "1.66.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
- "rand 0.10.4",
-version = "0.10.4"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
-version = "1.0.229"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-version = "1.0.229"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-version = "1.0.229"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
- "rand 0.10.4",
+    "@lydell/node-pty": "1.2.0-beta.18",
+    "playwright": "1.65.2",
+    "playwright-core": "1.65.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7465b056` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b659e206` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T20:48:24.618Z",
-  "total_records": 4402,
+  "last_updated": "2026-12-18T21:05:31.101Z",
+  "total_records": 4403,
   "domains": {
     "A": {
       "total": 49,
@@ -126,7 +126,7 @@
       ]
     },
     "D": {
-      "total": 1429,
+      "total": 1430,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1556,7 +1556,8 @@
         "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-cor",
         "DOM-D-3F68AB97",
         "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-",
-        "DOM-D-79D6066F"
+        "DOM-D-79D6066F",
+        "DOM-D-E9C0B8FA"
       ]
     },
     "E": {
@@ -20680,8 +20681,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "affffe5942ba6595297b482a4403cd2a58776a19b55c5208d7b4e59de09adba5",
-      "created_at": "2026-12-18T20:07:00.871Z"
+      "content_hash": "f431f7b75df1e3032f554eb9e1d81b2f658f6a463c008338832fd8113acce9d1",
+      "created_at": "2026-12-18T21:04:39.410Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -31406,8 +31407,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-R1",
-      "content_hash": "b25590c2318996e4e052651c8f31b2e44292f71faa045e5ac33b032afbbe9c41",
-      "created_at": "2026-12-11T14:24:04.459Z"
+      "content_hash": "237f84897e43d74d18e83d32941c4101f9db366d24eec774adf927663a243d3c",
+      "created_at": "2026-12-18T21:04:21.061Z"
     },
     "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants",
@@ -31424,8 +31425,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
-      "content_hash": "8ee8c9a40ac48d60c3fb4023be57450062b5d618aebd2442b62997413075a7cf",
-      "created_at": "2026-12-11T14:25:03.878Z"
+      "content_hash": "a7e64d23ba643b805f854526b27dc6b8f0cca576cdc13dbd6d4359c34105b785",
+      "created_at": "2026-12-18T21:04:46.635Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -42832,8 +42833,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "f414df57fe9183586e18e326ab4b0c2a5e5184520b6f8f8b3349fb72d8ea6e68",
-      "created_at": "2026-12-15T15:07:02.221Z"
+      "content_hash": "637ad41ff16b6725b1ab3b4385bc7e5cacdea025bfe5cf5354d9c223a2967aa8",
+      "created_at": "2026-12-18T21:04:23.648Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -42841,8 +42842,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "84948a52b903b94f5bf258217f653dbf2bb400c3424398144b3c77e527c0e01a",
-      "created_at": "2026-12-15T15:07:21.226Z"
+      "content_hash": "81ebdd35ee818e0c82b881e46a88e507337d62de1795dae2217958b90b84e81f",
+      "created_at": "2026-12-18T21:04:45.247Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",
@@ -44301,8 +44302,8 @@
       "title": "Content & Information Intelligence: actions/actions-runner-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-actions-actions-runner-controller-content-information-intelligence-actions-actio.md",
       "repository": "actions/actions-runner-controller",
-      "content_hash": "ab84302adbfe746473e4d846f2d9f89344ae28a77f0b5f389ef4f5d62d9f095c",
-      "created_at": "2026-11-24T14:05:43.420Z"
+      "content_hash": "cd6e8c37c91c83862699383f857d437cb3ecbf3489f9630fae029f1b0d8b611c",
+      "created_at": "2026-12-18T21:04:31.719Z"
     },
     "DOM-D-5E40C2C7": {
       "record_id": "DOM-D-5E40C2C7",
@@ -44352,8 +44353,8 @@
       "title": "Content & Information Intelligence: actions-actions-runner-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-actions-actions-runner-controller-learnings-content-information-intelligence-act.md",
       "repository": "actions-actions-runner-controller-learnings",
-      "content_hash": "41854869cf3e19f9bc1b031464a241847ac1021f9c6760ba68122a59e601b195",
-      "created_at": "2026-11-24T14:06:34.216Z"
+      "content_hash": "c5481b133a6ad649413f8ef021da221ef7f4f934ec07bd37eeb5272323f94067",
+      "created_at": "2026-12-18T21:05:31.101Z"
     },
     "DOM-K-3AEE5D3A": {
       "record_id": "DOM-K-3AEE5D3A",
@@ -78792,6 +78793,48 @@
       "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
       "content_hash": "e866a7f061c9a8c1268ff8a7242c4d1ad1accb52662bd4bb118c06f885cda775",
       "created_at": "2026-12-18T18:54:45.796Z"
+    },
+    "DOM-D-E9C0B8FA": {
+      "record_id": "DOM-D-E9C0B8FA",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): actions/actions-runner-controller",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  \n> **Source**: github ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  \n> **Source Version**: `98a91128`  \n> **License**: Apache-2.0",
+      "content_hash": "2630e8bf2e403c1e2745c95e5d2d9fc77a8558f481ea31354fd211a4081a89de",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  \n> **Source**: github ([https://git -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  \n> **Source**: github ([https://git",
+      "provenance": {
+        "source_uri": "project://actions-actions-runner-controller/actions-actions-runner-controller-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T21:04:47.071Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (actions-actions-runner-controller)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of actions-actions-runner-controller"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T21:05:28.532Z"
     }
   }
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "actions/actions-runner-controller",
   "source_url": "https://github.com/actions/actions-runner-controller",
-  "source_version": "50f96097",
+  "source_version": "98a91128",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T14:05:43.419Z",
+  "timestamp": "2026-12-18T21:04:31.718Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actions-actions-runner-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `50f96097`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T14:05:43.419Z`  
+> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `98a91128`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T21:04:31.718Z`  
 > **Learning ID**: `learn-github-actions-actions-runner-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actions/actions-runner-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T14:05:42.456Z  
+> **Harvest Timestamp**: 2026-12-18T21:04:29.987Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kubernetes controller for GitHub Actions self-hosted runners
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6684 stars
+- **Stars / Engagement**: 6716 stars
 
 ---
 
@@ -1515,81 +1515,383 @@ func (s *server) Errorf(format string, args ...interface{}) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50f96097` (2026-11-24)
-**Commit Message**: Remove ProxyConfig.ProxyFunc orphaned by #4090 (#4743)
+### Incident Patch 1: `98a91128` (2026-12-18)
+**Commit Message**: Remove actionsglob package orphaned by #2001 (#4759)
 
-**File**: `apis/actions.github.com/v1alpha1/autoscalingrunnerset_types.go` (modified, +0/-14)
+**File**: `pkg/actionsglob/README.md` (removed, +0/-8)
 ```diff
-@@ -19,7 +19,6 @@ package v1alpha1
- import (
- 	"crypto/x509"
- 	"fmt"
--	"net/http"
- 	"net/url"
- 	"strings"
- 
-@@ -245,19 +244,6 @@ func (c *ProxyConfig) ToSecretData(secretFetcher func(string) (*corev1.Secret, e
- 	return data, nil
- }
- 
--func (c *ProxyConfig) ProxyFunc(secretFetcher func(string) (*corev1.Secret, error)) (func(*http.Request) (*url.URL, error), error) {
--	config, err := c.ToHTTPProxyConfig(secretFetcher)
--	if err != nil {
--		return nil, err
--	}
+@@ -1,8 +0,0 @@
+-This package is an implementation of glob that is intended to simulate the behaviour of 
+-https://github.com/actions/toolkit/tree/master/packages/glob in many cases.
 -
--	proxyFunc := func(req *http.Request) (*url.URL, error) {
--		return config.ProxyFunc()(req.URL)
--	}
+-This isn't a complete reimplementation of the referenced nodejs package.
 -
--	return proxyFunc, nil
--}
+-Differences:
 -
- type ProxyServerConfig struct {
- 	// Required
- 	Url string `json:"url,omitempty"`
+-- This package doesn't implement `**`
 ```
 
-**File**: `apis/actions.github.com/v1alpha1/proxy_config_test.go` (modified, +4/-3)
+**File**: `pkg/actionsglob/actionsglob.go` (removed, +0/-78)
 ```diff
-@@ -45,7 +45,7 @@ func TestProxyConfig_ToSecret(t *testing.T) {
- 	assert.Equal(t, "noproxy.example.com,noproxy2.example.com", string(result["no_proxy"]))
- }
+@@ -1,78 +0,0 @@
+-package actionsglob
+-
+-import (
+-	"fmt"
+-	"strings"
+-)
+-
+-func Match(pat string, s string) bool {
+-	if len(pat) == 0 {
+-		panic(fmt.Sprintf("unexpected length of pattern: %d", len(pat)))
+-	}
+-
+-	var inverse bool
+-
+-	if pat[0] == '!' {
+-		pat = pat[1:]
+-		inverse = true
+-	}
+-
+-	tokens := strings.SplitAfter(pat, "*")
+-
+-	var wildcardInHead bool
+-
+-	for i := 0; i < len(tokens); i++ {
+-		p := tokens[i]
+-
+-		if p == "" {
+-			s = ""
+-			break
+-		}
+-
+-		if p == "*" {
+-			if i == len(tokens)-1 {
+-				s = ""
+-				break
+-			}
+-
+-			wildcardInHead = true
+-
+-			continue
+-		}
+-
+-		wildcardInTail := p[len(p)-1] == '*'
+-		if wildcardInTail {
+-			p = p[:len(p)-1]
+-		}
+-
+-		subs := strings.SplitN(s, p, 2)
+-
+-		if len(subs) == 0 {
+-			break
+-		}
+-
+-		if subs[0] != "" {
+-			if !wildcardInHead {
+-				break
+-			}
+-		}
+-
+-		if subs[1] != "" {
+-			if !wildcardInTail {
+-				break
+-			}
+-		}
+-
+-		s = subs[1]
+-
+-		wildcardInHead = wildcardInTail
+-	}
+-
+-	r := s == ""
+-
+-	if inverse {
+-		r = !r
+-	}
+-
+-	return r
+-}
+```
+
+**File**: `pkg/actionsglob/match_test.go` (removed, +0/-214)
+```diff
+@@ -1,214 +0,0 @@
+-package actionsglob
+-
+-import (
+-	"testing"
+-)
+-
+-func TestMatch(t *testing.T) {
+-	type testcase struct {
+-		Pattern, Target string
+-		Want            bool
+-	}
+-
+-	run := func(t *testing.T, tc testcase) {
+-		t.Helper()
+-
+-		got := Match(tc.Pattern, tc.Target)
+-
+-		if got != tc.Want {
+-			t.Errorf("%s against %s: want %v, got %v", tc.Pattern, tc.Target, tc.Want, got)
+-		}
+-	}
+-
+-	t.Run("foo == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo",
+-			Target:  "foo",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!foo == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo",
+-			Target:  "foo",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("foo == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo",
+-			Target:  "foo1",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("!foo == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo",
+-			Target:  "foo1",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("*foo == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo",
+-			Target:  "foo",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!*foo == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo",
+-			Target:  "foo",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("*foo == 1foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo",
+-			Target:  "1foo",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!*foo == 1foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo",
+-			Target:  "1foo",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("*foo == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo",
+-			Target:  "foo1",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("!*foo == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo",
+-			Target:  "foo1",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("*foo* == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo*",
+-			Target:  "foo1",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!*foo* == foo1", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo*",
+-			Target:  "foo1",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("*foo == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo",
+-			Target:  "foobar",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("!*foo == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo",
+-			Target:  "foobar",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("*foo* == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "*foo*",
+-			Target:  "foobar",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!*foo* == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!*foo*",
+-			Target:  "foobar",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("foo* == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo*",
+-			Target:  "foo",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!foo* == foo", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo*",
+-			Target:  "foo",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("foo* == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo*",
+-			Target:  "foobar",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!foo* == foobar", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo*",
+-			Target:  "foobar",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("foo (* == foo ( 1 / 2 )", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "foo (*",
+-			Target:  "foo ( 1 / 2 )",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!foo (* == foo ( 1 / 2 )", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!foo (*",
+-			Target:  "foo ( 1 / 2 )",
+-			Want:    false,
+-		})
+-	})
+-
+-	t.Run("actions-*-metrics == actions-workflow-metrics", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "actions-*-metrics",
+-			Target:  "actions-workflow-metrics",
+-			Want:    true,
+-		})
+-	})
+-
+-	t.Run("!actions-*-metrics == actions-workflow-metrics", func(t *testing.T) {
+-		run(t, testcase{
+-			Pattern: "!actions-*-metrics",
+-			Target:  "actions-workflow-metrics",
+-			Want:    false,
+-		})
+-	})
+-}
+```
+
+---
+
+### Incident Patch 2: `7acc3a56` (2026-12-18)
+**Commit Message**: Copy dind externals from the runner image in the experimental chart (#4773)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `charts/gha-runner-scale-set-experimental/templates/_mode_dind.tpl` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ volumeMounts:
  
--func TestProxyConfig_ProxyFunc(t *testing.T) {
-+func TestProxyConfig_ToHTTPProxyConfig(t *testing.T) {
- 	config := &v1alpha1.ProxyConfig{
- 		HTTP: &v1alpha1.ProxyServerConfig{
- 			Url:                 "http://proxy.example.com:8080",
-@@ -70,8 +70,9 @@ func TestProxyConfig_ProxyFunc(t *testing.T) {
- 		}, nil
- 	}
- 
--	result, err := config.ProxyFunc(secretFetcher)
-+	proxyConfig, err := config.ToHTTPProxyConfig(secretFetcher)
- 	require.NoError(t, err)
-+	result := proxyConfig.ProxyFunc()
- 
- 	tests := []struct {
- 		name string
-@@ -104,7 +105,7 @@ func TestProxyConfig_ProxyFunc(t *testing.T) {
- 		t.Run(test.name, func(t *testing.T) {
- 			req, err := http.NewRequest("GET", test.in, nil)
- 			require.NoError(t, err)
--			u, err := result(req)
-+			u, err := result(req.URL)
- 			require.NoError(t, err)
- 
- 			if test.out == "" {
+ {{- define "runner-mode-dind.copy-externals" -}}
+ name: init-dind-externals
+-image: ghcr.io/actions/actions-runner:latest
++image: {{ include "runner.image" . | quote }}
+ command: ["cp", "-r", "/home/runner/externals/.", "/home/runner/tmpDir/"]
+ volumeMounts:
+   - name: dind-externals
+```
+
+**File**: `charts/gha-runner-scale-set-experimental/tests/autoscaling_runner_set_dind_mode_spec_test.yaml` (modified, +24/-0)
+```diff
+@@ -420,3 +420,27 @@ tests:
+     asserts:
+       - failedTemplate:
+           errorMessage: runner.dind.container.volumes is not supported; use runner.pod.spec.volumes
++  - it: should copy externals from the runner container image
++    set:
++      scaleset.name: "test"
++      auth.url: "https://github.com/org"
++      auth.githubToken: "gh_token12345"
++      controllerServiceAccount.name: "arc"
++      controllerServiceAccount.namespace: "arc-system"
++      runner:
++        mode: "dind"
++        container:
++          image: "registry.example.com/actions-runner:2.339.0"
++    release:
++      name: "test-name"
++      namespace: "test-namespace"
++    asserts:
++      - equal:
++          path: spec.template.spec.initContainers[0].name
++          value: init-dind-externals
++      - equal:
++          path: spec.template.spec.initContainers[0].image
++          value: registry.example.com/actions-runner:2.339.0
++      - equal:
++          path: spec.template.spec.containers[0].image
++          value: registry.example.com/actions-runner:2.339.0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4746** (2026-11-19): Bump the actions group across 1 directory with 8 updates (@dependabot[bot])
-- **PR #4745** (closed): Bump the gomod group across 1 directory with 10 updates (@dependabot[bot])
-- **PR #4743** (2026-11-24): Remove ProxyConfig.ProxyFunc orphaned by #4090 (@Okabe-Junya)
-- **PR #4741** (closed): Bump the gomod group across 1 directory with 9 updates (@dependabot[bot])
-- **PR #4733** (closed): Bump the actions group across 1 directory with 7 updates (@dependabot[bot])
-- **PR #4732** (closed): Bump the gomod group with 5 updates (@dependabot[bot])
+- **PR #4775** (2026-12-18): Wait for the rate-limit reset in the listener instead of exiting (@favoretti)
+- **PR #4774** (2026-12-17): Updates: runner to v2.339.1 container-hooks to v0.9.1 (@github-actions[bot])
+- **PR #4773** (2026-12-18): Copy dind externals from the runner image in the experimental chart (@Akais24)
+- **PR #4769** (2026-12-15): Updates: runner to v2.339.0 container-hooks to v0.9.0 (@github-actions[bot])
+- **PR #4765** (closed): Reclaim surplus idle runners at a positive scale target (@cswenor)
+- **PR #4763** (2026-12-14): Updates: container-hooks to v0.9.0 (@github-actions[bot])
 
 ---
 

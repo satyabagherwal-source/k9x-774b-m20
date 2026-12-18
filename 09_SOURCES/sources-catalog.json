@@ -265,8 +265,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
     "sourceVersion": "hf-deepseek-ai-deepseek-r1",
     "license": "Open-Source",
-    "contentHash": "784c943f02ce2c445423fa2d8240e8c7c3d9e7f7282ad97cd0eee6399642db34",
-    "lastHarvestedAt": "2026-12-13T08:25:50.080Z",
+    "contentHash": "7b2fc5ca560bfd9a60af86b3cb6536d56e6ce73005b986b8b1a9a3b547642e87",
+    "lastHarvestedAt": "2026-12-18T21:04:20.488Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-r1"
   },
   "hf-moonshotai-kimi-k3": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "7465b056",
+    "sourceVersion": "b659e206",
     "license": "MIT",
-    "contentHash": "ff053ab96c48e8322cf1ecf50773de9811d03604ec7f03879225a6e3053c5ee7",
-    "lastHarvestedAt": "2026-12-18T20:07:00.237Z",
+    "contentHash": "10cec6a306fe19cb88fc75013c1f9f81a70cb727fdc1bef44ce9f492d3c99b2e",
+    "lastHarvestedAt": "2026-12-18T21:04:38.433Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "0ec3c713",
+    "sourceVersion": "bd4e123f",
     "license": "Apache-2.0",
-    "contentHash": "0f243d64e5e878aaa8514683db4ff0edf587b96b7842e1ae3864c2a10568ecf6",
-    "lastHarvestedAt": "2026-12-17T04:33:18.919Z",
+    "contentHash": "9ae3b71b97936839b24e3c0ace37e6873825dfddc44141f25026c1f1e04d5e4b",
+    "lastHarvestedAt": "2026-12-18T21:04:22.509Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {
@@ -6603,10 +6603,10 @@
     "repository": "actions/actions-runner-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/actions/actions-runner-controller",
-    "sourceVersion": "13ba955a",
+    "sourceVersion": "98a91128",
     "license": "Apache-2.0",
-    "contentHash": "90c29d1baf4f0c0e1081cc5c56bf16d7b2535cef963a1fd961682b331d94ee97",
-    "lastHarvestedAt": "2026-12-17T17:09:34.355Z",
+    "contentHash": "3f121fe6e9dcca9a5cd52d0ad26bd0071a21ec58a496ca289e4a7fe5802095cc",
+    "lastHarvestedAt": "2026-12-18T21:04:31.150Z",
     "learningId": "learn-github-actions-actions-runner-controller"
   },
   "vectifyai-pageindex": {

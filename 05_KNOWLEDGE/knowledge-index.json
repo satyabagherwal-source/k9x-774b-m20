@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T20:48:25.399Z",
+  "last_updated": "2026-12-18T21:05:31.101Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37953,
+  "total_items": 37954,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222196,8 +222196,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "7465b056",
-      "content_hash": "ff053ab96c48e8322cf1ecf50773de9811d03604ec7f03879225a6e3053c5ee7",
+      "source_version": "b659e206",
+      "content_hash": "10cec6a306fe19cb88fc75013c1f9f81a70cb727fdc1bef44ce9f492d3c99b2e",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222358,7 +222358,7 @@
         },
         {
           "number": "EXISTING",
-          "title": "bump the cargo-minor-patch group",
+          "title": "bump the native group across 1 directory with 3 updates",
           "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
@@ -222367,7 +222367,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T20:06:59.894Z",
+      "verified_at": "2026-12-18T21:04:37.947Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222418,13 +222418,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
-      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "source_version": "HEAD",
-      "content_hash": "f2ae9eef640cc1d098b77853ce9ef9049d4b2ebca21e4b3398ed1dedd0163ad9",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "b659e206",
+      "content_hash": "586c849c2b227d3bde7e9b5797edf455dce91b26a0aebaf940d11cbf0d81a593",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T20:07:07.412Z"
+      "persisted_at": "2026-12-18T21:04:39.812Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -224660,8 +224660,8 @@
       "slug": "yvgude-lean-ctx",
       "platform": "github",
       "source_url": "https://github.com/yvgude/lean-ctx",
-      "source_version": "0ec3c713",
-      "content_hash": "0f243d64e5e878aaa8514683db4ff0edf587b96b7842e1ae3864c2a10568ecf6",
+      "source_version": "bd4e123f",
+      "content_hash": "9ae3b71b97936839b24e3c0ace37e6873825dfddc44141f25026c1f1e04d5e4b",
       "dossier_path": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "promoted_rules": [
@@ -224711,7 +224711,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T04:33:18.582Z",
+      "verified_at": "2026-12-18T21:04:22.029Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224724,13 +224724,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DSX0-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8937-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "08a82a307fbf76f579208cd4277e409a36c6ce808e51c0ccc541d7db023fcf28",
+      "content_hash": "ae0b9781334260df5272330abaf61352619ae224f23be70bcef2e4ebd702fbac",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T04:33:37.190Z"
+      "persisted_at": "2026-12-18T21:04:44.805Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -224763,10 +224763,10 @@
       "relative_path": "08_VERIFICATION/yvgude-lean-ctx-verification-protocol-empirical-defect-shield-for-yvgude-lean-ct.md",
       "title": "Verification Protocol: Empirical Defect Shield for yvgude/lean-ctx",
       "repository": "yvgude/lean-ctx",
-      "source_version": "0ec3c713",
-      "content_hash": "da656d7e2b1c7f8a9cbffda502a9b14d4ae722bd56365462dd140832f1830b5c",
+      "source_version": "bd4e123f",
+      "content_hash": "985ff4667987f7086d29abceb77be53dfde23513ad55ce943eb653ce0165ed5a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:33:19.935Z"
+      "persisted_at": "2026-12-18T21:04:24.052Z"
     },
     "learn-github-invertase-react-native-firebase": {
       "learning_id": "learn-github-invertase-react-native-firebase",
@@ -225517,9 +225517,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yvgude-lean-ctx-learnings",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1b645e41ac4932ba4ba161199391339c6f8abd2fff44d26abd3773dd4b15399",
+      "content_hash": "33a438f4f567dd06770c92cd45bcfc745280a8b8f3f25e2a83426b5ff0fed5dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:33:37.733Z"
+      "persisted_at": "2026-12-18T21:04:45.646Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core",
@@ -253069,10 +253069,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "7465b056",
-      "content_hash": "affffe5942ba6595297b482a4403cd2a58776a19b55c5208d7b4e59de09adba5",
+      "source_version": "b659e206",
+      "content_hash": "f431f7b75df1e3032f554eb9e1d81b2f658f6a463c008338832fd8113acce9d1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T20:07:00.871Z"
+      "persisted_at": "2026-12-18T21:04:39.410Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -302387,7 +302387,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
       "source_version": "hf-deepseek-ai-deepseek-r1",
-      "content_hash": "784c943f02ce2c445423fa2d8240e8c7c3d9e7f7282ad97cd0eee6399642db34",
+      "content_hash": "7b2fc5ca560bfd9a60af86b3cb6536d56e6ce73005b986b8b1a9a3b547642e87",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md",
       "promoted_rules": [
@@ -302412,7 +302412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T08:25:49.611Z",
+      "verified_at": "2026-12-18T21:04:20.000Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302429,9 +302429,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-R1",
       "source_version": "hf-deepseek-ai-deepseek-r1",
-      "content_hash": "b25590c2318996e4e052651c8f31b2e44292f71faa045e5ac33b032afbbe9c41",
+      "content_hash": "237f84897e43d74d18e83d32941c4101f9db366d24eec774adf927663a243d3c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T14:24:04.459Z"
+      "persisted_at": "2026-12-18T21:04:21.061Z"
     },
     "rule-9077": {
       "learning_id": "rule-9077",
@@ -302606,9 +302606,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ee8c9a40ac48d60c3fb4023be57450062b5d618aebd2442b62997413075a7cf",
+      "content_hash": "a7e64d23ba643b805f854526b27dc6b8f0cca576cdc13dbd6d4359c34105b785",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T14:25:03.878Z"
+      "persisted_at": "2026-12-18T21:04:46.635Z"
     },
     "rule-9078": {
       "learning_id": "rule-9078",
@@ -327262,8 +327262,8 @@
       "slug": "actions-actions-runner-controller",
       "platform": "github",
       "source_url": "https://github.com/actions/actions-runner-controller",
-      "source_version": "13ba955a",
-      "content_hash": "90c29d1baf4f0c0e1081cc5c56bf16d7b2535cef963a1fd961682b331d94ee97",
+      "source_version": "98a91128",
+      "content_hash": "3f121fe6e9dcca9a5cd52d0ad26bd0071a21ec58a496ca289e4a7fe5802095cc",
       "dossier_path": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "promoted_rules": [
@@ -327298,7 +327298,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T17:09:33.923Z",
+      "verified_at": "2026-12-18T21:04:30.626Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350082,10 +350082,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "repository": "yvgude/lean-ctx",
-      "source_version": "74f0abce",
-      "content_hash": "f414df57fe9183586e18e326ab4b0c2a5e5184520b6f8f8b3349fb72d8ea6e68",
+      "source_version": "bd4e123f",
+      "content_hash": "637ad41ff16b6725b1ab3b4385bc7e5cacdea025bfe5cf5354d9c223a2967aa8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:07:02.221Z"
+      "persisted_at": "2026-12-18T21:04:23.648Z"
     },
     "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0": {
       "item_id": "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0",
@@ -350145,9 +350145,9 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "84948a52b903b94f5bf258217f653dbf2bb400c3424398144b3c77e527c0e01a",
+      "content_hash": "81ebdd35ee818e0c82b881e46a88e507337d62de1795dae2217958b90b84e81f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:07:21.226Z"
+      "persisted_at": "2026-12-18T21:04:45.247Z"
     },
     "rule-10084": {
       "learning_id": "rule-10084",
@@ -357687,10 +357687,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-actions-actions-runner-controller-content-information-intelligence-actions-actio.md",
       "title": "Content & Information Intelligence: actions/actions-runner-controller Core Invariants",
       "repository": "actions/actions-runner-controller",
-      "source_version": "50f96097",
-      "content_hash": "ab84302adbfe746473e4d846f2d9f89344ae28a77f0b5f389ef4f5d62d9f095c",
+      "source_version": "98a91128",
+      "content_hash": "cd6e8c37c91c83862699383f857d437cb3ecbf3489f9630fae029f1b0d8b611c",
       "domain_letter": "I",
-      "persisted_at": "2026-11-24T14:05:43.420Z"
+      "persisted_at": "2026-12-18T21:04:31.719Z"
     },
     "rule-10273": {
       "learning_id": "rule-10273",
@@ -357752,9 +357752,9 @@
       "title": "Content & Information Intelligence: actions-actions-runner-controller-learnings Core Invariants",
       "repository": "actions-actions-runner-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "41854869cf3e19f9bc1b031464a241847ac1021f9c6760ba68122a59e601b195",
+      "content_hash": "c5481b133a6ad649413f8ef021da221ef7f4f934ec07bd37eeb5272323f94067",
       "domain_letter": "I",
-      "persisted_at": "2026-11-24T14:06:34.216Z"
+      "persisted_at": "2026-12-18T21:05:31.101Z"
     },
     "rule-10275": {
       "learning_id": "rule-10275",
@@ -532347,6 +532347,18 @@
       "content_hash": "ae01d5b50dac1e420d544fccead246e4bb9553617245ec0a741804f7d7ee506b",
       "domain_letter": "G",
       "persisted_at": "2026-12-18T20:48:22.037Z"
+    },
+    "candidate_directive-bump-the-native-group-across-1-directory-with-3-updates": {
+      "item_id": "candidate_directive-bump-the-native-group-across-1-directory-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-84L8-bump-the-native-group-across-1-directory-with-3-updates.md",
+      "title": "bump the native group across 1 directory with 3 updates",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "b659e206",
+      "content_hash": "8cdc376b2bb91f2c3f57198a71d19f1d578c273a05481577fc6f3f79aaeff7aa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T21:04:38.974Z"
     }
   },
   "ai-builder-brain": {

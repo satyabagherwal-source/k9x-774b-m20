@@ -20125,3 +20125,8 @@
 | `CYCLE-20261218-MS63` | `2026-12-18T20:48:03.099Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`0192fa99...`) |
 | `CYCLE-20261218-N0TR` | `2026-12-18T20:48:14.319Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14844` | Yes (`f04c0012...`) |
 | `CYCLE-20261218-N1SO` | `2026-12-18T20:48:15.576Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`1f40f5a0...`) |
+| `CYCLE-20261218-7QBL` | `2026-12-18T21:04:20.481Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`7b2fc5ca...`) |
+| `CYCLE-20261218-7RVQ` | `2026-12-18T21:04:22.502Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`9ae3b71b...`) |
+| `CYCLE-20261218-7YJR` | `2026-12-18T21:04:31.143Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md` | Yes (`3f121fe6...`) |
+| `CYCLE-20261218-8462` | `2026-12-18T21:04:38.426Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`10cec6a3...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T21:05:28.619Z` | `actions-actions-runner-controller` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E9C0B8FA` [Domain D] | Yes (`2630e8bf...`) |
