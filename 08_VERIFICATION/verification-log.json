@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-SFY0",
-    "timestamp": "2026-12-16T18:01:09.048Z",
-    "repository": "LiconStudio/Minimax-H3-VBVR",
-    "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr",
-    "contentHash": "e2bf8d82c82b2fc7b680fa4df43d2e235ec7e8fd96f97641b8506a857c5b1c94",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-SOC7",
-    "timestamp": "2026-12-16T18:01:19.927Z",
-    "repository": "callstack/react-native-paper",
-    "learningId": "learn-github-callstack-react-native-paper",
-    "contentHash": "49b610e3ff0c43a9a2f88c4d05c385e5b70aecd61df7d6d79fe6939af61963c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-SV9J",
     "timestamp": "2026-12-16T18:01:28.903Z",
     "repository": "duckdb/duckdb",
@@ -7492,6 +7462,36 @@
     "contentHash": "576e0727a4aeac074b4444f2c2d2520e551901532f0d5252b98ace128b6e4058",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-F7ZW",
+    "timestamp": "2026-12-18T12:46:16.892Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "84b0ae6a63e5d9b0165e0c6ac5155ac04c84181abbb2f30cfee238fb58f7a9e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-HS1V",
+    "timestamp": "2026-12-18T12:48:16.195Z",
+    "repository": "Blackfrost-AI/Cyber-Frost-35B",
+    "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
+    "contentHash": "1cb9333623f36584e8fab8ca371fa4b7fe176a4ab8b0f5e565362914bc048bf6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

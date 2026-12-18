@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T12:26:34.525Z",
+  "last_updated": "2026-12-18T12:48:16.212Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "adaee9725dcecc2711c163745f26bf697129052677667394a33451c69498e500",
-      "verified_at": "2026-12-18T10:02:36.001Z",
+      "content_hash": "84b0ae6a63e5d9b0165e0c6ac5155ac04c84181abbb2f30cfee238fb58f7a9e9",
+      "verified_at": "2026-12-18T12:46:16.908Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T10:02:36.001Z"
+      "last_updated": "2026-12-18T12:46:16.908Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -21756,14 +21756,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
-      "content_hash": "6dc6612526ff185da7fdb5dd12957df3466921761aa862abf46896d9be057830",
-      "verified_at": "2026-12-07T19:03:24.721Z",
+      "content_hash": "1cb9333623f36584e8fab8ca371fa4b7fe176a4ab8b0f5e565362914bc048bf6",
+      "verified_at": "2026-12-18T12:48:16.211Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T19:03:24.721Z"
+      "last_updated": "2026-12-18T12:48:16.211Z"
     },
     "mhss1/MyBrain": {
       "repository": "mhss1/MyBrain",

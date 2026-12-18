@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T12:26:43.566Z",
+  "last_updated": "2026-12-18T12:49:04.205Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T11:29:04.345Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 0
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-17T06:57:01.962Z",
+      "processed_at": "2026-12-18T12:49:01.216Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-18T10:02:42.795Z",
+      "processed_at": "2026-12-18T12:48:58.481Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4558,9 +4558,9 @@
       "staged_for_review": 1
     },
     "hf-blackfrost-ai-cyber-frost-35b-learnings.md": {
-      "processed_at": "2026-12-07T19:04:12.866Z",
+      "processed_at": "2026-12-18T12:48:54.329Z",
       "promoted_canonical": 1,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "mhss1-mybrain-learnings.md": {
       "processed_at": "2026-12-07T23:33:48.324Z",
@@ -5048,7 +5048,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11856,
-  "total_canonical_promoted": 1062,
-  "total_staged_for_review": 8775
+  "total_dossiers_evaluated": 11859,
+  "total_canonical_promoted": 1063,
+  "total_staged_for_review": 8778
 }

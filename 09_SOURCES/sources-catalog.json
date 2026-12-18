@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "0aa53912",
+    "sourceVersion": "b2677f71",
     "license": "Apache-2.0",
-    "contentHash": "adaee9725dcecc2711c163745f26bf697129052677667394a33451c69498e500",
-    "lastHarvestedAt": "2026-12-18T10:02:35.992Z",
+    "contentHash": "84b0ae6a63e5d9b0165e0c6ac5155ac04c84181abbb2f30cfee238fb58f7a9e9",
+    "lastHarvestedAt": "2026-12-18T12:46:16.897Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -14375,8 +14375,8 @@
     "sourceUrl": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
     "sourceVersion": "hf-blackfrost-ai-cyber-frost-35b",
     "license": "Open-Source",
-    "contentHash": "6dc6612526ff185da7fdb5dd12957df3466921761aa862abf46896d9be057830",
-    "lastHarvestedAt": "2026-12-07T19:03:24.712Z",
+    "contentHash": "1cb9333623f36584e8fab8ca371fa4b7fe176a4ab8b0f5e565362914bc048bf6",
+    "lastHarvestedAt": "2026-12-18T12:48:16.201Z",
     "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b"
   },
   "mhss1-mybrain": {

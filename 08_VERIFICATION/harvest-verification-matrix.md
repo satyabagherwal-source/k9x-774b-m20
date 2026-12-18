@@ -20032,3 +20032,6 @@
 | `CYCLE-20261218-6UFH` | `2026-12-18T12:11:46.445Z` | `SC117/Qwen4-35B-A3B-abliterated-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-strata-learnings.md` | Yes (`cb63f908...`) |
 | `CYCLE-20261218-PL6X` | `2026-12-18T12:26:20.937Z` | `dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-qwen4-35b-a3b-uncensored-gguf-learnings.md` | Yes (`1532ac9e...`) |
 | `CYCLE-20261218-PVLB` | `2026-12-18T12:26:34.415Z` | `pinecone-io/examples` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/pinecone-io-examples-learnings.md` | Yes (`576e0727...`) |
+| `CYCLE-20261218-F7ZW` | `2026-12-18T12:46:16.892Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14793` | Yes (`84b0ae6a...`) |
+| `CYCLE-20261218-HS1V` | `2026-12-18T12:48:16.195Z` | `Blackfrost-AI/Cyber-Frost-35B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14794, Rule 14795, Rule 14796` | Yes (`1cb93336...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T12:48:54.328Z` | `hf-blackfrost-ai-cyber-frost-35b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E8ACF7C9` [Domain H] | Yes (`e8657a6c...`) |

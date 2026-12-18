@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T12:26:43.023Z",
-  "total_records": 4382,
+  "last_updated": "2026-12-18T12:49:03.795Z",
+  "total_records": 4385,
   "domains": {
     "A": {
       "total": 49,
@@ -2451,7 +2451,7 @@
       ]
     },
     "H": {
-      "total": 1182,
+      "total": 1185,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3634,7 +3634,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-ai-coustics-quail-voice-focus-learnings-c",
         "domain_intelligence-technical-construction-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-i",
         "domain_intelligence-technical-construction-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-lea",
-        "DOM-H-53FCFEEF"
+        "DOM-H-53FCFEEF",
+        "domain_intelligence-technical-construction-intelligence-blackfrost-ai-cyber-frost-35b-core-invariant",
+        "DOM-H-E8ACF7C9",
+        "domain_intelligence-technical-construction-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-c"
       ]
     },
     "I": {
@@ -17461,8 +17464,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "5af4259c669475e7d53686748f3e36e79fcf4e475d4efaa8817894df42706717",
-      "created_at": "2026-12-18T10:02:36.686Z"
+      "content_hash": "ce488d59817343ab38e542df9e46f6166989713ca2a5be79c15a065c575c09ef",
+      "created_at": "2026-12-18T12:46:17.776Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17911,8 +17914,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "9a80a5850e3ba6289fa9d03c7909fba2526c307280284e73fac8b584aeab193f",
-      "created_at": "2026-12-18T10:02:44.391Z"
+      "content_hash": "d2d4ecb4dd5a32daf559002a9ecb34e99ecd6c719fe97074302a515d87663747",
+      "created_at": "2026-12-18T12:49:00.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -20032,8 +20035,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "9a0c2b68facbbe01e3909dfcd6df691e19cdf1ab9884e830236844312bd680f3",
-      "created_at": "2026-12-17T06:57:04.279Z"
+      "content_hash": "afba4324f88deaa2fae4202bc829445e3139db05dea1b08726249df462756af7",
+      "created_at": "2026-12-18T12:49:03.795Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -78354,6 +78357,58 @@
       "repository": "pinecone-io-examples-learnings",
       "content_hash": "56c47325890d585ce0021f22069158cc62e906d5268b7c085172ab6e1b8c0e77",
       "created_at": "2026-12-18T12:26:41.467Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-blackfrost-ai-cyber-frost-35b-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-blackfrost-ai-cyber-frost-35b-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Blackfrost-AI/Cyber-Frost-35B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-blackfrost-ai-cyber-frost-35b-technical-construction-intelligence-blackfrost-.md",
+      "repository": "Blackfrost-AI/Cyber-Frost-35B",
+      "content_hash": "91167f397e8ac9bd1cfce30aa83860fdd68660f82fb9e55b6495c2b97529079f",
+      "created_at": "2026-12-18T12:48:17.136Z"
+    },
+    "DOM-H-E8ACF7C9": {
+      "record_id": "DOM-H-E8ACF7C9",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Dual EOS Parser Desynchronization Causing Agent Runaway (BUG-CYBERFROST-02)",
+      "content": "Generation configs must supersede base model configs, and inference loops must normalize scalar/list representations into a unified evaluation set.",
+      "content_hash": "e8657a6c431267c4071da2f3cbe456480135b68d25c4aee17d6af3e38b22752f",
+      "summary": "Desynchronization between `config.json` (pointing to `<|endoftext|>`) and `generation_config.json` (containing both turn and sequence termin -> Generation configs must supersede base model configs, and inference loops must normalize scalar/list representations into a unified evaluati",
+      "provenance": {
+        "source_uri": "project://hf-blackfrost-ai-cyber-frost-35b/hf-blackfrost-ai-cyber-frost-35b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T12:48:21.288Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-blackfrost-ai-cyber-frost-35b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`generation_config.json`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T12:48:54.269Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-c": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-c",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-blackfrost-ai-cyber-frost-35b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-blackfrost-ai-cyber-frost-35b-learnings-technical-construction-intelligence-h.md",
+      "repository": "hf-blackfrost-ai-cyber-frost-35b-learnings",
+      "content_hash": "14fa2a00bd9ce727266312f3666d3723796a68469082b7ffff50ef2a4231e17d",
+      "created_at": "2026-12-18T12:48:57.558Z"
     }
   }
 }

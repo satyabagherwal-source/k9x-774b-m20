@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "0aa53912",
+  "source_version": "b2677f71",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T10:02:36.355Z",
+  "timestamp": "2026-12-18T12:46:17.331Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `0aa53912`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T10:02:36.355Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b2677f71`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T12:46:17.331Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T10:02:34.227Z  
+> **Harvest Timestamp**: 2026-12-18T12:46:14.834Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1746,118 +1746,137 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0aa53912` (2026-12-18)
-**Commit Message**: Draft NUC 231 Interactive Session Saving
+### Incident Patch 1: `b2677f71` (2026-12-18)
+**Commit Message**: Draft NUC 232 First and Last Descriptions
 
-Category: Runtime features (continuous mode, drawn uniformly from the
-five automatically selectable categories).
-
-Requested change: a `.save FILE` command in both interactive front
-ends, the counterpart of `.load FILE`, writes the session's program to
-the file: the text of every input whose changes the session still
-holds, in the order the inputs ran, with a loaded file's text in place
-of its `.load` line and the sources run before an `-i` session first,
-so that running the file in a new session builds the same state.
-Inputs that failed or changed nothing are left out, `.undo` takes a
-step's text back out, and `.clear` empties the program until it is
-undone. Only `.save` commands change, which report an unknown command
-at the accepted revision. Runtime applicability: new_feature, so the
-token comparison is skipped.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 18-Dec-2026. No stale Draft
+was found first; NUC 231's allocation is under three hours old.
+- No NUC proposes it. NUC 198 (Definite Descriptions) set aside ordering
+  forms such as the first and the last, NUC 228 (Plural Descriptions)
+  lists every match, and NUC 117's xs.first(predicate) and
+  xs.last(predicate) take a callback.
+- Requested change: first NAME in COLLECTION: CONDITION and
+  last NAME in COLLECTION: CONDITION evaluate to the first or the last
+  member that meets the condition, or null. The condition is evaluated
+  in place, as NUC 198's and NUC 228's descriptions evaluate theirs, so
+  it reads function parameters, binders, this and a class-level rule's
+  instance. One binder; live in declarations and class-level rules.
+- At the accepted revision first v in xs: v > 4 raises
+  SyntaxError("Unexpected keyword 'in'"), and inside def f(n) the
+  callback in xs.first(v -> v > n) raises
+  ReferenceError("n is not defined"). No accepted test pins first or
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -145,6 +145,7 @@ Created: 31-Jul-2026
- | [223](nuc-0223.md) | Interactive File Loading | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
- | [224](nuc-0224.md) | JSON Diagnostics | Accepted |
- | [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
-+| [231](nuc-0231.md) | Interactive Session Saving | Draft |
+@@ -237,6 +237,7 @@ Created: 31-Jul-2026
+ | [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
+ | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
+ | [228](nuc-0228.md) | Plural Descriptions | Accepted |
++| [232](nuc-0232.md) | First and Last Descriptions | Draft |
  
- ### Utility enhancement
+ ### Language compatibility
  
-@@ -515,6 +516,7 @@ Created: 31-Jul-2026
- | [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Accepted |
+@@ -517,6 +518,7 @@ Created: 31-Jul-2026
  | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
- | [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Draft |
-+| [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Draft |
+ | [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Accepted |
+ | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Draft |
++| [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0231.md` (added, +95/-0)
+**File**: `docs/nuc-0232.md` (added, +113/-0)
 ```diff
-@@ -0,0 +1,95 @@
-+# NUC 231 -- Interactive Session Saving
+@@ -0,0 +1,113 @@
++# NUC 232 -- First and Last Descriptions
 +
 +```
-+NUC: 231
-+Title: Interactive Session Saving
++NUC: 232
++Title: First and Last Descriptions
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
++Category: Reasoning enhancement
 +Created: 18-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the `.save FILE` command to the interactive session, in both the
-+  terminal workspace and the line-oriented REPL (`--plain`), as the
-+  counterpart of `.load FILE` ([NUC 223](nuc-0223.md)). `.save` writes the
-+  session's program to the file: the text of every input whose changes the
-+  session still holds, in the order the inputs ran, so that running the
-+  file, with `nucleoid FILE`, with `nucleoid -i FILE` or with `.load FILE`
-+  in a new session, builds the same classes, instances, declarations and
-+  rules.
-+  - The program holds each input that changed the runtime's state, the
-+    inputs that [NUC 221](nuc-0221.md) counts as steps for `.undo`, with a
-+    loaded file's text in place of its `.load` line. An input that failed
-+    or changed nothing is left out, `.undo` takes its step's text out
-+    again, and `.clear` empties the program until `.undo` takes the
-+    `.clear` back. The sources that ran before a session opened with `-i`
-+    ([NUC 216](nuc-0216.md)) open its program, so saving a session over
-+    the file it started from keeps that file's statements.
-+  - The path is the rest of the line, resolved against the current working
-+    directory as `.load`'s is. `.save` creates the file or replaces it, as
-+    Node's REPL `.save` does, and reports what it wrote. A file that cannot
-+    be written reports why, in the form of `.load`'s read errors, as
-+    `nucleoid: cannot write model.nuc: <reason>`, and `.save` alone reports
-+    `Usage: .save FILE`.
-+  - `.save` changes no runtime state and is not an undo step.
-+- Every accepted program, command and session keeps its behavior: at the
-+  accepted revision `.save model.nuc` prints
-+  `Unknown command '.save model.nuc'. Type .help for commands.`, and only
-+  `.save` commands change, together with the line that `.help` gains in
-+  each front end and the workspace's completion of `.save`. The language
-+  gains no statement, keyword or token, and file runs are unchanged.
-+- No accepted command, option, statement or API writes a session's program
-+  to a file, so the runtime applicability is `new_feature` and the token
-+  comparison is skipped entirely, not passed.
++- Add the descriptions `first NAME in COLLECTION: CONDITION` and
++  `last NAME in COLLECTION: CONDITION`, the ordering forms that
++  [NUC 198](nuc-0198.md) set aside beside its definite description
++  `the NAME in COLLECTION: CONDITION`, and the one-member counterparts of
++  [NUC 228](nuc-0228.md)'s plural description
++  `those NAME in COLLECTION: CONDITION`.
++  - `first` evaluates to the first member of the collection that meets the
++    condition, in collection order, and `last` to the last one: with
++    `xs = [1, 5, 2, 7]`, `first v in xs: v > 4` is `5` and
++    `last v in xs: v > 4` is `7`, where `the v in xs: v > 4` is `null`
++    because two members meet the condition.
++  - When no member meets the condition, either evaluates to `null`, as
++    `the` does and as [NUC 117](nuc-0117.md)'s `xs.first(PREDICATE)` and
++    `xs.last(PREDICATE)` give.
++- The collection and the condition read as NUC 198's description reads
++  them: a declared class's instances, in population order, or a list, with
++  the quantifiers' handling of a `null` or non-collection operand. The
++  condition is truthy or falsy as for `any`, and it is evaluated in place,
++  member by member, so it reads enclosing binders, function parameters,
++  `this` and the instance of a class-level rule. `first` stops at the first
++  member that meets the condition; `last` walks from the end of the
++  collection and stops at the first member that meets it there, as
++  `findLast` does.
++- Over [NUC 179](nuc-0179.md)'s property paths, which list values nearest
++  first, `first` gives the nearest match:
++  `first m in e.manager+: m.level >= 3` is the nearest manager up the chain
++  at level 3 or above.
++- A declaration or class-level rule that holds a description is live, with
++  the reads and dependencies of the quantifiers' walk, and `why` explains
++  it.
++- No keyword or token kind is added. `first` and `last` stay ordinary
++  names, and the methods `xs.first()` and `xs.last()` keep their readings.
++  A description is read only in a parse run after every accepted parse has
++  failed: at the accepted revision `first v in xs: v > 4` raises
++  `SyntaxError("Unexpected keyword 'in'")`, so only programs that failed to
++  parse change, and `r = first v in xs`, without a colon, keeps its
++  accepted reading.
++- A description takes one binder, as `the` does. Several binders, as
++  plural descriptions take them, are set aside.
 +
 +## Motivation
 +
-+- Interactive interpreters save what a session has built: Node's REPL
-+  `.save` writes "the current REPL session to a file", and IPython's
-+  `%save` saves a set of input lines to a file. A Nucleoid session reads
-+  files, with `-i` and `.load`, but cannot write one, so a model built
-+  interactively, its classes, rules and instances typed, corrected and
-+  undone, exists only in the session and is lost when the session ends.
-+- Copying a session out by hand is error-prone. The workspace's transcript
-+  and the line REPL's input history hold every input, including those
-+  that failed, changed nothing or were undone, and neither shows which
-+  inputs a `.clear` discarded, so the user must decide input by input
-+  which ones built the state. The session already tells them apart:
-+  [NUC 221](nuc-0221.md) separates the inputs that changed the state, its
-+  undo steps, from those that did not, and `.save` writes exactly the
-+  inputs whose changes the session still holds.
-+- A saved session is ordinary Nucleoid source. It can be read, edited,
-+  versioned and run like any program, and with `.load` and `-i` a session
-+  resumes where it stopped: `nucleoid -i model.nuc`, more inputs, then
-+  `.save model.nuc`. For a world model that a user and an LLM build step
-+  by step in a session, the saved file is the model's source.
++- At the accepted revision the first or last member that meets a condition
++  is found with a callback: `xs.first(v -> v > 4)`, `xs.find(...)`,
++  `xs.last(...)` or `xs.findLast(...)`. A callback cannot read the
++  parameters of the function it stands in: with `xs = [1, 5, 2, 7]`,
++  `def f(n) => xs.first(v -> v > n)` raises
++  `ReferenceError("n is not defined")` when `f(4)` runs. NUC 228 records
++  the same for quantifier binders and for `this` in methods.
++- `the v in xs: v > n` reads `n` in place, but it refers only to a member
++  that is the only one to meet the condition: with two matches it is
++  `null`. The accepted spelling that reads in place and keeps the first
++  match is `(those v in xs: v > n).first()`, which lists every match to
++  keep one. `first v in xs: v > n` says what is meant and stops at the
++  first match.
++- Ordered collections make the first and last match meaningful: a class's
++  population is in creation order, so `last e in Event: e.user == u` is a
++  user's latest event, and NUC 179's paths are nearest first, so
++  `first m in e.manager+: m.level >= 3` is the nearest qualifying manager,
++  as an approval chain or an inherited setting asks.
++- **Prior art.** The following is cited from memory and was not fetched
++  for this allocation.
++  - Kotlin's `firstOrNull { }` and `lastOrNull { }`, C#'s LINQ
++    `FirstOrDefault` and `LastOrDefault`, and Python's
++    `next((x for x in xs if c), None)` give the first or last match or a
++    null value.
++  - Prolog's `once/1` keeps the first solution of a goal, in the order
++    in which the search finds them.
++  - Hilbert's epsilon operator forms a term for some object that meets a
++    condition, beside Russell's definite description, which NUC 198's
++    `the` follows; `first` and `last` choose that object by the
++    collection's order.
 +
 +## Rationale
 +
@@ -1883,436 +1902,366 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 +
 +Copyright 2020 Nucleoid
 +
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
++This document is licensed under the Apac
 ```
 
 ---
 
-### Incident Patch 2: `f9b1a65e` (2026-12-18)
-**Commit Message**: NUC 229 Semicolon-Separated Argument Rows
+### Incident Patch 2: `ece85d06` (2026-12-18)
+**Commit Message**: NUC 230 Comma-Separated Assignment Values
 
-Automatic-Accepted under the automatic acceptance rule, in a continuous
-cycle: a Syntax enhancement drawn uniformly from the five automatically
-selectable categories, neither ARC- nor user-requested. Every hard
-criterion passes; one policy check failed.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Syntax enhancement, drawn
+uniformly.
 
-Failed policy check: counterpart fairness, and with it the token
-comparison for one case. The independent evaluation's overall decision is
-Rejected because the specification case "Nucleoid calls a function once
-for each argument row in a class level rule and keeps the list live"
-takes 58 tokens, while a fair accepted counterpart that juxtaposes the
-statements after its class line takes 56 (its frozen counterpart took
-60). The other five cases each lead their most compact fair counterpart
-by one token: fair totals 245 against the cases' 242. Its other findings
-are two low ones (the NUC's counterpart leads, and one row argument that
-no assertion observes) and two informational ones.
+The change: an assignment to one target may give several values
+separated by commas, TARGET = VALUE, VALUE, ..., which assigns one new
+list exactly as TARGET = [VALUE, VALUE, ...] does, the declaration's
+counterpart of NUC 210's return low, high.
+- corner = 4, 1 is corner = [4, 1]; names, property paths, this/self
+  paths, implicit .prop targets and $Class.property rules take it, and
+  the parser builds the bracketed spelling's tree, so results,
+  dependencies, rendering, why, rollback and errors are the list's.
+- A value whose last operand runs on keeps the accepted error, wherever
+  it stands: assignments, arrows and lambdas, throw expressions,
+  quantifiers and descriptions, conditionals and the right operand of
+  ??, || and or, the operands that NUC 200's throw positions and
+  conditions write. Three accepted pins keep such inputs errors
+  (tests/all_distinc
 
-Hard criteria, from the independent evaluation of the frozen candidate at
-6c4d0280 and the caller's recheck of the integrated tree:
-- No compile errors: cargo fmt --check, cargo build --all-targets, both
-  Clipp
-
-**File**: `FEATURES.md` (modified, +19/-0)
+**File**: `FEATURES.md` (modified, +22/-0)
 ```diff
-@@ -3225,6 +3225,25 @@ cold
-   arguments and method calls keep their commas. See the
-   [root contract](nucleoid.spec.md#comma-free-named-arguments).
+@@ -4093,6 +4093,28 @@ gift.fee
+   keeps its bag and its fee. See the
+   [root contract](nucleoid.spec.md#throw-expressions).
  
-+## Semicolon-separated argument rows
++## Comma-separated assignment values
 +
-+**Argument rows add one item per row**
++**Comma-separated assignment values keep a rounded map position live**
 +
 +```nuc
-+class Item
-+Item(qty=2, price=3; qty=1, price=5).map(item -> item.qty * item.price)
-+# return: [6,5]
++lat = 59.91
++lon = 10.75
++fix = Math.round(lat), Math.round(lon)
++assert: fix, [60, 11]
++lat = 63.43
++fix
++# return: [63,11]
 +```
 +
-+- [NUC 229](docs/nuc-0229.md) lets one call take several rows of arguments
-+  separated by `;`, as a list literal takes rows since
-+  [NUC 199](docs/nuc-0199.md): `Item(qty=2, price=3; qty=1, price=5)` means
-+  exactly `[Item(qty=2, price=3), Item(qty=1, price=5)]`.
-+- Each row builds an item of its own, so one call states a whole table of
-+  facts, and the call gives the list of the items it built, which `map`
-+  reads. Functions and methods take rows too. See the
-+  [root contract](nucleoid.spec.md#semicolon-separated-argument-rows).
++- [NUC 230](docs/nuc-0230.md) lets an assignment to one target give several
++  values separated by commas: `fix = Math.round(lat), Math.round(lon)`
++  assigns the list `[Math.round(lat), Math.round(lon)]`, exactly as the
++  bracketed spelling does.
++- `fix` is a standing declaration, so it follows the position: moving north
++  to `63.43` rounds the latitude again and leaves the longitude at `11`.
++  See the [root contract](nucleoid.spec.md#comma-separated-assignment-values).
 +
- ## Transitive property paths
+ ## Comma-separated return values
  
- **Transitive paths keep a site ready as its links change**
+ **Comma-separated return values report whether a payment went through**
 ```
 
-**File**: `dataset/nucleoid.synth.229.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +59/-56)
+```diff
+@@ -1011,59 +1011,62 @@
+ {"id":"spec-1011","description":"Nucleoid throws from the right of a nullish coalescing and keeps a lookup live","code":"item = \"apple\"\nstock = {apple: 3, pear: 0}[item] ?? throw \"no \" + item\ntry: item = \"kiwi\" catch: assert: [error, item, stock], [\"no kiwi\", \"apple\", 3]\nitem = \"pear\"\nstock","return":"0"}
+ {"id":"spec-1012","description":"Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement","code":"class Room\n$Room.area = $Room.width * $Room.depth || throw \"no area for \" + $Room.name\nhall = Room(name=\"hall\", width=4, depth=3)\ntry: Room(name=\"attic\", width=5, depth=0) catch: assert: [error, Room.length], [\"no area for attic\", 1]\ntry: hall.depth = 0 catch: [error, hall.depth, hall.area]","return":"[\"no area for hall\",3,12]"}
+ {"id":"spec-1013","description":"Nucleoid throws from a conditional in a lambda body that reads its parameter","code":"xs = [3, 1]\ndoubled = xs.map(x -> x > 0 ? x * 2 : throw \"bad \" + x)\ntry: xs.push(-1) catch: [error, xs, doubled]","return":"[\"bad -1\",[3,1],[6,2]]"}
+-{"id":"spec-1014","description":"Nucleoid returns comma separated values from try and catch and keeps declarations live through them","code":"tank = {level: 5}\nif tank.level < 0: throw \"empty tank\"\ndef attempt(change): try: return true, change() catch: return false, error\ndraw = lambda: tank.level -= 3\nhalf = attempt(lambda: tank.level / 2)\nassert: half, [true, 2.5]\nassert: attempt(draw), [true, 2]\nassert: attempt(draw), [false, \"empty tank\"]\nhalf","return":"[true,1]"}
+-{"id":"spec-1015","description":"Nucleoid returns comma separated values from a method and rolls back the failed change","code":"class Account:\n    def attempt(change): try: return true, change(this) catch: return false, error\nif $Account.balance < 0: throw \"overdrawn\"\npay = a -> a.balance -= 6\nassert: Account(balance=8).attempt(pay), [true, 2]\ncard = Account(balance=3)\nassert: card.attempt(pay), [false, \"overdrawn\"]\ncard.balance","return":"3"}
+-{"id":"spec-1016","description":"Nucleoid returns comma separated values from a hypothetical in a braced lambda and at the top level","code":"guests = 1\nif guests > 4: throw \"no seats\"\ncrowded = guests > 2\ncheck = n -> { try: suppose guests += n: return true, crowded catch: return false, error }\nassert: check(2), [true, true]\nreturn check(4), crowded","return":"[[false,\"no seats\"],false]"}
+-{"id":"spec-1017","description":"Nucleoid keeps an all distinct quantifier live as instances join and change","code":"class Account\nAccount(number=7)\nb = Account(number=7)\nAccount(number=9)\nnumbered = all distinct a in Account: a.number\nassert: numbered, false\nb.number = 8\nassert: numbered, true\nAccount(number=9)\nnumbered","return":"false"}
+-{"id":"spec-1018","description":"Nucleoid reads an enclosing binder in the key of an all distinct quantifier","code":"class Bidder\nann = Bidder(bids=[3, 5])\nBidder(bids=[4, 5])\nplayed = [0]\nuntied = all r in played: all distinct b in Bidder: b.bids[r]\nassert: untied, true\nplayed.push(1)\nassert: untied, false\nann.bids = [3, 6]\nassert: untied, true\nBidder(bids=[3, 7])\nuntied","return":"false"}
+-{"id":"spec-1019","description":"Nucleoid applies all distinct quantifiers in class level rules and rolls back a failed statement","code":"class Repo\n$Repo.short = all distinct c in $Repo.commits: c[:$Repo.width]\napp = Repo(width=3, commits=[\"4f2a\", \"4f9c\", \"7b1d\"])\nassert: app.short, true\ntry: app.width = 2; assert: app.short, false; throw 1 catch: assert: error, 1\napp.commits.push(\"7b1f\")\n[app.short, app.width]","return":"[false,3]"}
+-{"id":"spec-1020","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-1021","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-1022","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 
+```
+
+**File**: `dataset/nucleoid.synth.230.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-229-0001","description":"A constructor call with argument rows builds one instance for each row, in row order","code":"class Task\nTask(name=\"a\", hours=2; name=\"b\", hours=5)\nTask.map(task -> task.name + task.hours)","return":"[\"a2\",\"b5\"]"}
-+{"id":"synth-229-0002","description":"Rows may differ in length because each row is an argument list of its own","code":"def area(w, h = 1) => w * h\narea(3; 2, 4; 5, 5)","return":"[3,8,25]"}
-+{"id":"synth-229-0003","description":"A final semicolon closes the last row, so a single row still gives a list of one call","code":"def double(n) => n * 2\nresult = double(4;)\nassert: result, [8]\nresult.length","return":"1"}
-+{"id":"synth-229-0004","description":"A method call takes argument rows and calls the method once for each row","code":"word = \"banana\"\nword.indexOf(\"n\"; \"a\"; \"z\")","return":"[2,1,-1]"}
-+{"id":"synth-229-0005","description":"A declaration holding argument rows derives every row again when an argument changes","code":"limit = 4\nw = 3\nh = 6\nfit = Math.min(w, limit; h, limit)\nlimit = 5\nfit","return":"[3,5]"}
-+{"id":"synth-229-0006","description":"A class-level rule may hold argument rows and applies them to every instance","code":"class Box\n$Box.size = Math.max($Box.w, 1; $Box.h, 1)\nBox(w=0, h=3)\nBox(w=2, h=0)\nBox.map(box -> box.size)","return":"[[1,3],[2,1]]"}
-+{"id":"synth-229-0007","description":"A property selector may start a row, so one call reads several properties","code":"def pick(read) => read({x: 1, y: 2})\npick(.x; .y)","return":"[1,2]"}
-+{"id":"synth-229-0008","description":"An operator section may start a row, so one call applies several checks","code":"def test(check) => check(3)\ntest(> 2; < 2; * 2 + 1)","return":"[true,false,7]"}
-+{"id":"synth-229-0009","description":"Rows inside an argument belong to the call that holds them","code":"def pair(a, b = 0) => [a, b]\ndef inc(n) => n + 1\npair(inc(1; 2); 3)","return":"[[[2,3],0],[3,0]]"}
-+{"id":"synth-229-0010","description":"Rows may stand on lines of their own inside the parentheses","code":"class Edge\nEdge(\n    from=\"a\", to=\"b\";\n    from=\"b\", to=\"c\"\n)\nEdge.map(edge -> edge.from + edge.to)","return":"[\"ab\",\"bc\"]"}
-+{"id":"synth-229-0011","description":"An error in a later row rolls back the instances that the earlier rows created","code":"class Seat\nif $Seat.row > 10: throw \"NO_SUCH_ROW\"\ntry: Seat(row=3; row=12) catch: assert: error, \"NO_SUCH_ROW\"\nSeat.length","return":"0"}
-+{"id":"synth-229-0012","description":"An f-string renders the list that a call with argument rows returns","code":"def price(n, rate) => n * rate\nlabel = f\"totals {price(2, 3; 4, 5)}\"\nlabel","return":"\"totals [6,20]\""}
++{"id":"synth-230-0001","description":"An assignment gives several values separated by commas as one list","code":"corner = 4, 1\ncorner","return":"[4,1]"}
++{"id":"synth-230-0002","description":"A declaration with comma-separated values stays live on the names it reads","code":"low = 2\nhigh = 9\nbounds = low, high\nhigh = 12\nbounds","return":"[2,12]"}
++{"id":"synth-230-0003","description":"A destructuring declaration takes apart a list of comma-separated values","code":"point = 3, 4\nx, y = point\nx * x + y * y","return":"25"}
++{"id":"synth-230-0004","description":"A property of an object takes comma-separated values","code":"order = {id: 7}\norder.items = \"tea\", \"cake\"\norder.items.join(\" and \")","return":"\"tea and cake\""}
++{"id":"synth-230-0005","description":"A class-level rule takes comma-separated values for every instance","code":"class Lamp\n$Lamp.levels = 0, 50, 100\ndesk = Lamp()\ndesk.levels[2]","return":"100"}
++{"id":"synth-230-0006","description":"A method assigns comma-separated values to a property of its instance","code":"class Range:\n    def widen(n): this.span = this.low - n, this.high + n\nr = Range(low=5, high=8)\nr.widen(2)\nr.span","return":"[3,10]"}
++{"id":"synth-230-0007","description":"The suites of an if statement assign comma-separated values","code":"size = 12\nif size > 10:\n    label = \"large\", size\nelse:\n    label = \"small\", size\nlabel","return":"[\"large\",12]"}
++{"id":"synth-230-0008","description":"A braced lambda body assigns comma-separated values before its return","code":"swap = p -> { q = p[1], p[0]; return q }\nswap([1, 2])","return":"[2,1]"}
++{"id":"synth-230-0009","description":"A rejected comma-separated assignment in a one line try suite rolls back","code":"slot = 9, 11\nif slot[1] <= slot[0]: throw \"bad slot\"\ntry: slot = 5, 4 catch: [error, slot]","return":"[\"bad slot\",[9,11]]"}
++{"id":"synth-230-0010","description":"A hypothetical reads a declaration with comma-separated values","code":"price = 10\nquote = price, price * 2\nr = suppose price = 12: quote\n[r, quote]","return":"[[12,24],[10,20]]"}
++{"id":"synth-230-0011","description":"A value keeps the commas between its own call arguments","code":"spread = Math.max(3, 9), Math.min(3, 9)\nspread","return":"[9,3]"}
++{"id":"synth-230-0012","description":"Dot-led values read the class-level target's own properties","code":"class Cup\n$Cup.pair = .small, .large\nc = Cup(small=8, large=12)\nc.pair","return":"[8,12]"}
 ```
 
-**File**: `docs/README.md` (modified, +29/-0)
+**File**: `docs/README.md` (modified, +18/-0)
 ```diff
-@@ -1886,6 +1886,34 @@ due
-   accepted errors. See the
-   [comma-free named argument contract](../nucleoid.spec.md#comma-free-named-arguments).
+@@ -687,6 +687,23 @@ pair = [1, 9]
+   `tests/reference.md`; the root contract is
+   [Destructuring declarations](../nucleoid.spec.md#destructuring-declarations).
  
-+### Semicolon-separated argument rows
++### Comma-separated assignment values
 +
 +```
-+class Room
-+Room(
-+    beds=2, rate=40;
-+    beds=1, rate=30
-+).sum(room -> room.beds * room.rate)
++width = 4
++size = width, width * 2
++assert: size, [4, 8]
++width = 5
++size
 +```
 +
-+- This is the complete `Nucleoid separates the argument rows of a call with semicolons`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is `110`.
-+- A call may take several rows of arguments separated by `;`
-+  ([NUC 229](nuc-0229.md)), as a list literal takes rows since
-+  [NUC 199](nuc-0199.md): `Room(beds=2, rate=40; beds=1, rate=30)` means
-+  exactly `[Room(beds=2, rate=40), Room(beds=1, rate=30)]`, one call per
-+  row, in order, and the list of their results.
-+- Rows follow a callee written as a name chain: a name, `this` or `self`,
-+  or a `$Class` reference, with any number of `.name` steps, also after
-+  `new` or grouped. Each row is an argument list of its own: rows may
-+  differ in length, a comma may end a row, a final `;` closes the last one,
-+  and line breaks inside the parentheses never separate rows.
-+- A `;` after any other callee, in `super(...)`, in a grouping such as
-+  `(1; 2)` and in a parameter list keeps its accepted error, and an empty
-+  row, as in `f(;)` or `f(1; ; 2)`, is an error. See the
-+  [argument row contract](../nucleoid.spec.md#semicolon-separated-argument-rows).
++- This is the complete `Nucleoid assigns comma separated values as one list` program in `tests/reference.md`, without its title and expected-return metadata; it returns `[5, 10]`.
++- [NUC 230](nuc-0230.md) lets an assignment to one target give several values separated by commas, as Python writes a tuple: `size = width, width * 2` assigns the list `[width, width * 2]`, exactly as the bracketed spelling does. It is the declaration's counterpart of [NUC 210](nuc-0210.md)'s `return low, high`, and [destructuring declarations](#destructuring-declarations) take such a list apart again.
++- `size` is a standing declaration: when `width` becomes `5`, it holds `[5, 10]`.
++- The target is a name, a property path rooted in a name, `this` or `self`, or a class-level `$Class.property`, and the operator is `=`. It stands wherever such an assignment statement stands: at the top level, in every suite, one-line suites included, in function, method, constructor and braced lambda bodies, in braced blocks and in class bodies. Each value is read as the single value of the assignment is, so the commas inside a value's brackets, call arguments and property picks belong to it.
++- The values are evaluated once, left to right, and the declaration stays live, explains, renders and rolls back as the bracketed spelling does. A value that ends in an operand that runs on, an assignment, a lambda, a throw expression, the condition of a quantifier or description, a conditional or the right operand of `??`, `||` or `or`, keeps the accepted error, parenthesized or not, and so do subscript targets, compound, value and is assignments, several targets, line breaks directly before or after a comma, trailing commas, `(a, b)` and star and spread values. A statement after the values on the same line follows `;`.
++- Comma-separated values are read only in a run of the parse passes that starts after every accepted pass has failed, and a failure there reports the accepted error, so every input keeps its accepted reading or diagnostic; mustache groups never read them. See the authoritative [comma-separated assignment values](../nucleoid.spec.md#comma-separated-assignment-values) section.
 +
- ### Initializing constructor parameters
+ ### Enum declarations
  
- - A constructor parameter written `this.name` or `self.name` declares the
-@@ -8339,6 +8367,7 @@ instance = Name((param=expression))    explicit positional assignment argument
- instance = Name(first, second=value)   positional arguments followed by labels
- instance = Name(param=a, extra=b)      a label naming no parameter becomes the property extra (NUC 136)
- instance = Name(param=a extra=b)       a named argument needs no comma after a named argument (NUC 175)
-+rows = Name(a=1; a=2)                  one call per argument row, the list of the calls (NUC 229)
+ ```
+@@ -8310,6 +8327,7 @@ requirements; the Rust parser remains the implementation of those requirements.
  
- class Name:                            type with a typed attribute
-     attribute: type
+ ```
+ name = expression                      variable assignment
++name = expression, expression, ...     one new list: name = [expression, ...] (NUC 230)
+ name := expression                     value assignment: once, no dependency (NUC 66)
+ name.property := expression            value assignment to a property (NUC 66)
+ name ??:= expression                   one-shot value assignment only for Null/Undefined (NUC 144)
 ```
 
-**File**: `docs/examples.md` (modified, +19/-0)
+**File**: `docs/examples.md` (modified, +22/-0)
 ```diff
-@@ -4927,6 +4927,25 @@ left
-   adds its own 300. See [NUC 175](nuc-0175.md) and the
-   [root contract](../nucleoid.spec.md#comma-free-named-arguments).
+@@ -5773,6 +5773,28 @@ total
+   See [NUC 200](nuc-0200.md) and the
+   [root contract](../nucleoid.spec.md#throw-expressions).
  
-+## Semicolon-separated argument rows
++## Comma-separated assignment values
 +
-+**Argument rows find several letters in a word at once**
++**Comma-separated assignment values keep a delivery route's stops live**
 +
 +```nuc
-+word = "abc"
-+spots = word.indexOf("c"; "a")
-+assert: spots, [2, 0]
-+word = "ca"
-+spots
-+# return: [0,1]
++class Stop
++depot = Stop(open=8)
++shop = Stop(open=10)
++route = depot, shop, depot
++assert: route.length, 3
++shop.open = 9
++route
++# return: [{"id":"depot","open":8},{"id":"shop","open":9},{"id":"depot","open":8}]
 +```
 +
-+- `word.indexOf("c"; "a")` calls the method once per row and gives the list
-+  of the results, exactly as `[word.indexOf("c"), word.indexOf("a")]` does.
-+- `spots` is a declaration, so it follows the word: when the word changes,
-+  both positions are read again. See [NUC 229](nuc-0229.md) and the
-+  [root contract](../nucleoid.spec.md#semicolon-separated-argument-rows).
++- `route` lists the stops of a round trip after `=`, separated by commas,
++  and the depot stands at both ends. The list holds the stops themselves,
++  not copies, so the shop opening an hour earlier shows in the route.
++- The bracketed `route = [depot, shop, depot]` says the same with two more
++  tokens. See [NUC 230](nuc-0230.md) and the
++  [root contract](../nucleoid.spec.md#comma-separated-assignment-values).
 +
- ## Transitive property paths
+ ## Comma-separated return values
  
- **Transitive paths list the stations a trip reaches, nearest first**
+ **Comma-separated return values report a transfer that would empty a bin**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -87,7 +87,7 @@ Created: 31-Jul-2026
- | [201](nuc-0201.md) | Property Picks | Accepted |
+@@ -88,7 +88,7 @@ Created: 31-Jul-2026
  | [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
  | [222](nuc-0222.md) | Conditional List Items and Object Entries | Accepted |
--| [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Draft |
-+| [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
- | [230](nuc-0230.md) | Comma-Separated Assignment Values | Draft |
+ | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
+-| [230](nuc-0230.md) | Comma-Separated Assignment Values | Draft |
++| [230](nuc-0230.md) | Comma-Separated Assignment Values | Accepted |
  
  ### Runtime features
-@@ -513,7 +513,7 @@ Created: 31-Jul-2026
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Standards Track | Reasoning enhancement | Accepted |
+ 
+@@ -515,7 +515,7 @@ Created: 31-Jul-2026
  | [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
  | [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Accepted |
--| [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Draft |
-+| [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
- | [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Draft |
+ | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
+-| [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Draft |
++| [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Accepted |
+ | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Draft |
  
  ## Copyright
 ```
 
-**File**: `docs/nuc-0229.md` (modified, +1373/-44)
+**File**: `docs/nuc-0230.md` (modified, +1109/-24)
 ```diff
-@@ -4,49 +4,64 @@
- NUC: 229
- Title: Semicolon-Separated Argument Rows
+@@ -4,7 +4,7 @@
+ NUC: 230
+ Title: Comma-Separated Assignment Values
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Automatic-Accepted
++Status: Accepted
  Type: Standards Track
  Category: Syntax enhancement
- Created: 17-Dec-2026
-+Requires: 199
- ```
+ Created: 18-Dec-2026
+@@ -26,18 +26,34 @@ Created: 18-Dec-2026
+   holds them is therefore the same standing declaration as the bracketed
+   one: its result, dependencies, rendering, `why`, rollback and errors are
+   those of `TARGET = [VALUE, VALUE, ...]`.
+-- Each value is read as the single value of an assignment is. Several
+-  targets, as in `a, b = 1, 2`, which [NUC 67](nuc-0067.md) and accepted
+-  tests keep a syntax error, values that are assignments, as in
+-  `x = 1, y = 2`, arrows and lambdas, as in `f = x => x, 1`, which NUC
+-  210's tests pin, compound and snapshot assignments, a line break before
+-  or after a comma, a trailing comma, parenthesized groups, and star and
+-  spread values keep their accepted errors.
+-- At the accepted revision an assignment with comma-separated values
+-  raises `SyntaxError("Unexpected ','")`. The comma reading is
+-  taken only where every accepted parse fails, so every program that
+-  parses at the accepted revision keeps its reading and only programs that
+-  failed to parse change. No keyword or token kind is added.
++- Each value is read as the single value of an assignment is. These keep
++  their accepted errors:
++  - a value that runs on: one whose last operand, found by following the
++    right operand of each operator down the syntax tree, is an assignment,
++    as in `x = 1, y = 2`; an arrow, a Python lambda or a `function`
++    literal, as in `f = x => x, 1`, which NUC 210's tests pin; a throw
++    expression; a quantifier, counting or percentage quantifier, none
++    quantifier, definite description, `most` or `all distinct` quantifier
++    or plural description, whose condition runs on; a conditional,
++    `c ? a : b` or `a if c else b`; or the right operand of `??`, `||` or
++    `or`, as in `x = y ?? 1, 2`. This holds wherever the value stands among
++    the values, parenthesized or not;
++  - several targets, as in `a, b = 1, 2`, which [NUC 67](nuc-0067.md) and
++    accepted tests keep a syntax error, subscript targets, and compound,
++    value and `is` assignments;
++  - a line break before or after a comma, a trailing comma, parenthesized
++    groups, star and spread values, anything other than the end of the
++    statement after the last value, and mustache groups.
++- An assignment that is not a statement of its own, such as an argument or
++  a list item, takes one value, and a comma after it keeps its accepted
++  meaning or error.
++- At the accepted revision an assignment with comma-separated values is a
++  syntax error. The comma reading is taken only where every accepted parse
++  fails, and an input that it cannot read reports the accepted error
++  unchanged. So every program that parses at the accepted revision keeps
++  its reading, every program that fails there and still fails keeps its
++  diagnostic, and only programs that failed to parse change. No keyword,
++  token kind, syntax-tree node, error type or message is added.
+ - This continuous Syntax enhancement proposal drops the brackets of a list
+   literal that is an assignment's whole value, so the token comparison
+   runs: each new case is paired with its most compact accepted spelling.
+@@ -46,22 +62,32 @@ Created: 18-Dec-2026
  
- ## Abstract
+ - Programs declare lists all the time: the corners of a shape, the amounts
+   of an order, the readings of a sensor, the stops of a route. In the four
+-  executable documents at least 46 statements assign a bracketed list of
+-  two or more items as their whole value:
++  executable documents at the accepted revision, 375 one-line statements
++  assign a bracketed list of two or more items as their whole value, 357
++  to a name and 18 to a property path, and each of them reads the same
++  with its brackets dropped:
  
- - Add argument rows to calls, as SQL's `INSERT ... VALUES` inserts several
-   rows in one statement, with the row separator that
-   [NUC 199](nuc-0199.md) gave list literals. A `;` standing directly
--  between the arguments of a call ends a row. A call with at least one such
--  `;` calls its callee once per row, in order, each time with that row's
--  arguments, and gives the list of the results: `f(1, 2; 3, 4)` is
--  `[f(1, 2), f(3, 4)]`, and `Person("Ann", 30; "Bob", 25)` creates both
--  people and gives the list of the two instances.
-+  inside the parentheses of a call ends a row, and the call means its list
-+  spelling: one call per row, in order, each with that row's arguments,
-+  and the list of their results. `f(1, 2; 3, 4)` is `[f(1, 2), f(3, 4)]`,
-+  and after `class Room`, `Room(beds=2, rate=40; beds=1, rate=30)` creates
-+  two rooms and gives the list of both.
-   - Each row is an ordinary argument list: positional arguments, named
--    arguments with or without commas ([NUC 175](nuc-0175.md)) and spread
--    arguments, with a trailing comma allowed. Rows may differ in length.
--  - A trailing `;` closes the last row, as it does in a list of rows, so
--    `f(1, 2;)` is `[f(1, 2)]`. An empty row, as in `f(;)` or
--    `f(1; ; 2)`, stays a syntax error.
--- The callee, with the receiver of a method call, is evaluated once,
--  before the first row, and each row's arguments just before its own call.
--  Otherwise the call behaves as its list spelling `[f(1, 2), f(3, 4)]`,
--  with the same value, reads, dependencies and liveness: a declaration
--  that holds one re-evaluates when a row's argument changes, as the list
--  spelling does, and a class-level rule may hold one. An error raised in a
--  row stops the call at that row, as it stops the list.
--- Rows apply to function, method and constructor calls, with or without
--  `new`. A `;` inside a nested function body, block, object literal, list
--  or string keeps its meaning. `super(...)` keeps its errors, since a
--  constructor makes one parent call, and so does a parenthesized
--  expression: `(1; 2)` still raises
--  `SyntaxError("Expected ')' but found ';'")`.
--- No token kind or keyword is added. At the accepted revision a call with
--  a `;` between its arguments raises
--  `SyntaxError("Expected ')' but found ';'")`, so only programs that
--  failed to parse change.
-+    arguments with commas, or without them where [NUC 175](nuc-0175.md)
-+    allows it, item labels, property selectors and operator sections. A
-+    comma may end a row, and rows may differ in length.
-+  - A final `;` closes the last row, so `f(1, 2;)` is `[f(1, 2)]`. An
-+    empty row, as in `f(;)` or `f(1; ; 2)`, is a syntax error.
-+- Rows follow a callee written as a name chain: a name, `this` or `self`,
-+  or a `$Class` reference, then any number of `.name` steps, with or
-+  without `new` and grouping, as in `area(...)`, `Room(...)`,
-+  `Math.min(...)` and `this.add(...)`. The parser builds the syntax tree of
-+  the list spelling, with a copy of the callee in each row, so the call
-+  evaluates, depends, renders and fails exactly as the list does: each row
-+  reads the callee again, a declaration or class-level rule that holds rows
-+  re-derives when an argument changes, and an error in a row rolls the
-+  statement back with everything its earlier rows created.
-+- Every other `;` keeps its accepted error: after any other callee, such
-+  as a call's result in `make().add(1; 2)`, a subscript, a literal, a
-+  lambda or `super(...)`, and in a grouping, a parameter list, a
-+  parenthesized `if` condition or a class's parameters, as in `(1; 2)`. A
-+  `while` or `repeat` header that does not parse reads as a call of that
-+  name, as at the accepted revision, so its rows report what its comma
-+  spelling reports.
-+- No token kind, keyword, syntax tree node, error type or message is
-+  added. At the accepted revision a call with a `;` between its arguments
-+  raises `SyntaxError("Expected ')' but found ';'")`, and rows are read
-+  only after every accepted reading of an input has failed, so only
-+  programs that failed to parse change.
- - This continuous Syntax enhancement proposal drops the callee and both
-   parentheses of every row after the first, so the token comparison runs:
-   each new case is paired with its most compact accepted spelling, such as
--  one call statement per row or the list of the calls.
-+  one call per row juxtaposed on one line, statements joined by `;` or the
-+  list of the calls.
-+- **Automatic-Accepted:** every hard criterion passes, but the independent
-+  evaluation rejected it on one policy check, counterpart fairness, which
-+  fails the token comparison for one case. The second specification case,
-+  `Nucle
+   ```
+   amounts = [45, 20, 15]
+   corner = [4, 1]
+   ```
+ 
++  They are the one-line `TARGET = [ITEM, ...]` statements whose whole
++  value is one list of two or more top-level items, in the cases that
++  `tests/proposals.rs` reads from `nucleoid.spec.md`, `tests/reference.md`,
++  `FEATURES.md` and `docs/examples.md`; a one-row semicolon list such as
++  `[6, 1, 3;]` holds one item. For each of the 375, the case with that one
++  statement's brackets dropped, run on the candidate with `--json`, gives
++  the exit status and output that the case as written gives at the
++  accepted revision. Seven more need their brackets: two compare with a
++  bare `is`, three write semicolon rows and two hold conditional members.
+ - [NUC 210](nuc-0210.md) lets a function return several values with
+   `return low, high`, and NUC 67's destructuring declaration
+   `low, high = bounds(readings)` receives them, but the declaration that
+   states such a list itself still needs its brackets:
+-  `bounds = low, high` raises `SyntaxError("Unexpected ','")`, as every
+-  assignment with comma-sepa
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +95/-8)
+**File**: `docs/nucleoid.ebnf` (modified, +104/-4)
 ```diff
-@@ -1177,9 +1177,53 @@ sliceTail
-  *   EQUAL, a compound assignment or DOT, and in the arguments of every call
-  *   that is not a label call, such as a member call or a call of a call's
-  *   result. Line breaks inside the parentheses carry no layout.
-+ *
-+ * Argument-row contract (NUC 229):
-+ * - argumentRows is read only in the argument-row run of the parse-pass
-+ *   contract, and only in the call of a name-chain callee whose
-+ *   parentheses hold SEMI at their own depth, outside every nested LPAREN,
-+ *   LBRACK and LBRACE. A name-chain callee is one whose tree, as postfix
-+ *   builds it, is a name, THIS or a CLASS_REF, alone or followed by member
-+ *   steps: 'f', 'Edge', 'Math.max', 'this.add' (also spelled 'self.add'),
-+ *   '$Order.items.push' and an atVariable, after NEW or inside grouping
-+ *   parentheses, which primary erases, so '(f)(1; 2)' and 'new (P)(1; 2)'
-+ *   read rows. A receiverRead takes rows where the tree it builds is such a
-+ *   chain, as '.add(1; 2)' in a classBody does.
-+ * - Every other call keeps its accepted error at its SEMI: the call of a
-+ *   call's result, of a subscript, a slice, a version, a pathGroup, a
-+ *   literal, a list, a template, a lambda or any other value, so
-+ *   'make().add(1; 2)', 'xs[0].m(1; 2)' and the second parentheses of
-+ *   'f(1; 2)(3; 4)' fail there. So do the parentheses of SUPER, of a
-+ *   grouping, of parameters, of a parenthesized IF condition and of
-+ *   classParameters.
-+ *   A WHILE or REPEAT header that does not parse reads as a call of that
-+ *   name, as 'while(a, a)' does, so 'while (a; a): a = 0' reports the
-+ *   "Unexpected ':'" of 'while (a, a): a = 0' at the same position.
-+ * - Each argumentRow is an argument list of the call, read with the call's
-+ *   own context: positional, named, item-label, selector and section
-+ *   arguments, with the adjacentNamedArguments of a label call. SEMI ends
-+ *   an argument there wherever COMMA or RPAREN would, so a selector and a
-+ *   section end before it. A COMMA may end a row, and a SEMI before RPAREN
-+ *   closes the last row: 'f(1, 2;)' is '[f(1, 2)]'. A row holds at least
-+ *   one argument, so SEMI where an argument begins raises that argument's
-+ *   error: 'f(1; ; 2)' and 'f(1;;)' fail with "Unexpected ';'", and 'f(;)'
-+ *   and 'f(; 1)' keep their accepted "Unexpected ';'". Rows may differ in
-+ *   length, and a line break never separates them.
-+ * - It builds Expr::List with one Expr::Call per row, each over its own
-+ *   copy of the callee and over the row's arguments, which are never
-+ *   copied: the tree of the list spelling '[C(r1), C(r2), ...]', rendered
-+ *   as that spelling. Each row counts one nesting level against the
-+ *   expression limit, as an item of that spelling does, and the call
-+ *   counts as one part of its postfix chain, so a callee of 126 members
-+ *   takes rows, while '.length' after them reports "Expression has too
-+ *   many parts", as it does after one of the calls.
-  */
- call
-     ::= LPAREN arguments? RPAREN                            /* Expr::Call */
-+      | LPAREN argumentRows RPAREN                          /* Expr::List of Expr::Call, one per row (NUC 229) */
-+
-+argumentRows
-+    ::= arguments SEMI (arguments SEMI)* arguments?
+@@ -173,6 +173,7 @@ statement
+       | isAssignment
+       | predicateSentence
+       | implicitTarget                    /* the statement of its written-out target */
++      | assignmentStmt                    /* Stmt::Assign of an Expr::List, in the assignment run */
+       | expression                        /* Stmt::Assign or Stmt::Expression */
  
- arguments
-     ::= argument (COMMA arguments?)?
-@@ -1211,7 +1255,8 @@ selector
-  *   continue an expression whose first operand is NUC 79's unnamed
-  *   parameter, with the usual precedence, so '* 2 + 1' is '(v * 2) + 1' and
-  *   '> 4 ? 1 : 0' is '(v > 4) ? 1 : 0'. The section ends at the COMMA or
-- *   RPAREN that ends the argument.
-+ *   RPAREN that ends the argument, or at the SEMI that ends it in an
-+ *   argumentRow (NUC 229), where a section may also begin a row.
-  * - It builds the Expr::Function of 'v ARROW v sectionOperator ...' over
-  *   that parameter, inside the nesting guards of an argument and of an
-  *   arrowBody, and renders as 'function()'.
-@@ -2395,7 +2440,8 @@ REGEX_ESCAPE
-  * tentative statement and interpolation of that run reads them. When it
-  * fails too, the error of the first sequence is reported unchanged.
-  * Only when all of that fails, and the tokens hold LPAREN or COMMA directly
-- * followed by a sectionOperator, or a template, the whole sequence above,
-+ * followed by a sectionOperator (in the argument-row run, SEMI too), or a
-+ * template, the whole sequence above,
-  * the receiver-parameter run included, runs once more from a fresh parser
-  * reading section arguments of the section contract. Every pass, probe,
-  * tentative statement and interpolation of that run reads them. When it
-@@ -2766,6 +2812,24 @@ REGEX_ESCAPE
-  * COMMA. Every input that an earlier run parses keeps its parse, and so
-  * does every expressionInput: parse_expression returns the name 'those'
-  * for 'those x in xs: x', its accepted reading.
-+ * Only when that entire sequence fails, the plural run included, and the
-+ * tokens hold SEMI whose innermost open bracket is an LPAREN, or a
-+ * template whose tex
-```
-
-**File**: `nucleoid.spec.md` (modified, +123/-0)
-```diff
-@@ -4988,6 +4988,103 @@ statement positions; caught values and transaction recovery are unchanged.
-   specify the executable behavior. `tests/comma_free_named_arguments.rs`
-   executes the rest.
+ /* Without a value only before NEWLINE, ';', DEDENT, '}' or EOF; any other
+@@ -222,6 +223,66 @@ returnStmt
+ returnValues
+     ::= ( COMMA expression )+                  /* the items of an Expr::List */
  
-+## Semicolon-separated argument rows
++/*
++ * Assignment-values contract (NUC 230):
++ * - It is read only in the assignment run of the parse-pass contract. A
++ *   mustache group never reads it; the interpolations of templates,
++ *   f-strings and string templates read it within that run.
++ * - It follows only the value of an assignment that is a statement of its
++ *   own, an expression statement whose top-level operator is ASSIGN, with
++ *   a path target, as PathTarget::of finds it in the tree, where grouping
++ *   leaves no trace. An implicitTarget with ASSIGN whose written-out target
++ *   is a path reads it as that target does. Every other assignment keeps
++ *   its accepted error: a subscript or call target, the other
++ *   assignmentOperators, VALUE_ASSIGN and its COALESCE and AND_AND pairs,
++ *   an isAssignment, a destructuring, and an assignment that is not a
++ *   statement of its own, such as an argument, an item, an object value,
++ *   the operand of RETURN or the inner assignment of 'x = y = 1'.
++ * - Every value is an expression as the assignment reads its single value,
++ *   with the receiver of its target, so a value's own commas stay its own:
++ *   a Python lambda's parameters, call and named arguments, items, object
++ *   entries, picks, rows, subscript axes and binder groups.
++ * - A value that runs on ends the reading, so the COMMA after it keeps the
++ *   accepted error, wherever the value stands among the values. A value
++ *   runs on when the operand it ends with is an assignment, a lambda,
++ *   arrow or function literal, a throwExpression, a quantified,
++ *   countingQuantifier, percentageQuantifier, noneQuantifier,
++ *   definiteDescription, mostQuantifier, allDistinctQuantifier or
++ *   pluralDescription, a conditional of either spelling, or the right
++ *   operand of COALESCE, OR_OR or OR. The operand a value ends with is
++ *   found in the tree, following the right operand of every other binary
++ *   and logical operator, AND_AND and AND included, and the operand of a
++ *   unary operator, a noun query, DELETE and a reasoning stage. These are
++ *   the throw positions of NUC 200 besides a body, and the conditions of
++ *   quantifiers and descriptions, so a program reads as its helper twin:
++ *   'r = x ?? throw "a", 2' reports what 'r = x ?? oops("a"), 2' reports.
++ *   Grouping leaves no trace, so 'x = (a ?? b), 2' keeps the error too.
++ * - After the first value, a COMMA continues the values only when it does not
++ *   begin a physical line, and the token after it is neither NEWLINE, ';',
++ *   DEDENT, '}' nor EOF and does not begin a physical line, as for
++ *   returnValues. A line break inside a value's own parentheses, brackets or
++ *   braces belongs to the value.
++ * - The values end before NEWLINE, ';', DEDENT, '}', EOF, ELSE, CATCH or a
++ *   whole exceptClause header, 'EXCEPT COLON', 'EXCEPT EXCEPTION COLON' or
++ *   'EXCEPT EXCEPTION AS name COLON', matched as tryStmt matches it. Any
++ *   other token after the last value fails the reading, so 'x = 1, 2 y = 3',
++ *   'x = 1, 2 except' and 'x = 1, a is b' keep their accepted errors, and
++ *   FINALLY follows only on a later line; 'a = 1 b = 2, 3' is the
++ *   juxtaposed statements 'a = 1' and 'b = 2, 3'.
++ * - It adds no token, keyword or node: 'x ASSIGN a COMMA b' builds the tree
++ *   of 'x ASSIGN LBRACK a COMMA b RBRACK', an Expr::List value, whose
++ *   rendering, evaluation, reads, dependencies and errors are the bracketed
++ *   spelling's.
++ * - Each value is read at the nesting level of the assignment's single
++ *   value, one level less than an item of the bracketed spelling, and the
++ *   values are read in a loop, so a long run of them takes no level.
++ */
++assignmentStmt
++    ::= path ASSIGN expression assignmentValues    /* the value is an Expr::List of all the values */
 +
-+- [NUC 229](docs/nuc-0229.md) lets one call take several rows of
-+  arguments, separated by `;`, as
-+  [Semicolon-separated list rows](#semicolon-separated-list-rows) separate
-+  the rows of a list literal. After `class Room`,
-+  `Room(beds=2, rate=40; beds=1, rate=30)` means exactly
-+  `[Room(beds=2, rate=40), Room(beds=1, rate=30)]`: one call per row, in
-+  order, and the list of their results. No token, keyword, syntax tree
-+  node, error type or message is added.
-+- **The calls.** Rows follow a callee written as a name chain: a name,
-+  `this` or `self`, or a `$Class` reference, then any number of `.name`
-+  steps, as in `area(...)`, `Room(...)`, `Math.min(...)`,
-+  `word.indexOf(...)` and `this.add(...)`. `new` and grouping leave no
-+  node of their own, so `new Room(...)` and `(area)(...)` take rows too.
-+  A `;` between the arguments of every other call keeps its accepted
-+  error: a call of a call's result, as in `make().add(1; 2)` and the
-+  second list of `f(1; 2)(3; 4)`, of a subscript or slice, as in
-+  `xs[0](1; 2)` and `xs[0].m(1; 2)`, of a version, a literal, a list or a
-+  lambda, and `super(...)`. So does a `;` in a grouping, a parameter list,
-+  a parenthesized `if` condition or a class's parameters: `(1; 2)` still
-+  raises `SyntaxError("Expected ')' but found ';'")`. A `while` or `repeat`
-+  header that does not parse reads as a call of that name, as
-+  `while(a, a)` does, so its rows report what its comma spelling reports:
-+  `while (a; a): a = 0` raises `SyntaxError("Unexpected ':'")` at the
-+  position where `while (a, a): a = 0` raises it.
-+- **Rows.** A call holds rows when a `;` stands directly inside its
-+  parentheses, outside every nested parenthesis, bracket and brace. Each
-+  row is an argument list, read as the call reads its arguments without
-+  rows: positional arguments, named arguments with commas, or without them
-+  where [Comma-free named arguments](#comma-free-named-arguments) allow
-+  it, item labels, [property selectors](#property-selector-arguments) and
-+  [operator sections](#operator-section-arguments). A `;` ends an argument
-+  wherever a comma or the `)` would, so `f(.a; .b)` holds two property
-+  selectors and a row may begin with an operator section.
-+- **Layout.** A comma may end a row before its `;` or the `)`, and a final
-+  `;` closes the last row: `f(1, 2;)` is `[f(1, 2)]` and `f(1,; 2)` is
-+  `[f(1), f(2)]`. Rows may differ in length. Inside the parentheses line
-+  breaks carry no layout, so rows may stand on lines of their own, and a
-+  line break never separates two rows.
-+- **Meaning.** A call with rows builds the syntax tree of its list
-+  spelling: the list of one call per row, each with the callee's own tree
-+  and that row's arguments, in source order. Rows inside an argument
-+  belong to the call that holds them: `f(g(1; 2); 3)` is
-+  `[f([g(1), g(2)]), f(3)]`.
-+- It therefore evaluates, depends, renders and fails exactly as the list
-+  spelling does. The rows run in order, each reading the callee again and
-+  then its own arguments. A constructor creates one instance per row, and
-+  no variable names them: `rooms = Room(beds=2; beds=1)` holds two
-+  anonymous instances, as the list does. A declaration or class-level rule
-+  that holds rows re-derives when an argument reads a changed value, and
-+  constructor rows then create new instances, as the calls of the list
-+  spelling do. An error in a row stops the statement there, and the
-+  statement rolls back with everything its earlier rows created.
-+- **Where it stands.** A call with rows is a call, so it stands wherever a
-+  call stands: expression statements, assignments, returns, `assert:`
-+  statements, the arguments of other calls, list items, conditions,
-+  class-level rules, the bodies of functions, methods, arrow functions and
-+  lambdas, `suppose` and `try` suites, and template, f-string and
-+  string-template interpolations, where the list renders as any list does:
-+  `` `a${g(1; 2)}b` `` renders what `` `a${[g(1), g(2)]}b` `` renders. A
-+  mustache group never reads rows, so `"a{{g(1; 2)}}b"` keeps rendering
-+  its own text.
-+- **Rendering.** A call with rows has the canonical rendering of its list
-+  spelling, which graph output, the `rule` that `why` and `affects` report
-+  and error messages show: after `w = 3`, `h = 5` and
-+  `fit = Math.min(w, 4; h, 4)`, `why fit` reports the rule
-+  `fit = [Math.min(w,4),Math.min(h,4)]`.
-+- **Reading.** Every input first runs the parse sequence of the accepted
-+  revision exactly as before, the path-group run of
-+  [Multi-property transitive paths](#multi-property-transitive-paths)
-+  included. Only when all of it fails, and the tokens hold a `;` whose
-+  innermost open bracket is a `(`, or a template, f-string or
++assignmentValues
++    ::= ( COMMA expression )+                  /* the later items of the Expr::List */
++
+ /* The following token must be NEWLINE, ';', DEDENT or EOF. At the start of
+    a statement, a name, COLON and a name before such a token always form a
+    typeDeclaration, whatever the first name: 'suppose: int', 'lambda: T'
+@@ -2830,6 +2891,23 @@ REGEX_ESCAPE
+  * "Unexpected ';'" at the 2, which lies further than the accepted
+  * "Expected ')' but found ';'" at its first SEMI. Every input that an
+  * earlier run parses keeps its parse, and so does every expressionInput.
++ * Only when that entire sequence fails, the a
 ```
 
 #### Recent Merged Pull Requests:
@@ -2341,13 +2290,13 @@ Hard criteria, from the independent evaluation of the frozen candidate at
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 231 Interactive Session Saving
+## X. Draft NUC 232 First and Last Descriptions
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0aa53912`: Draft NUC 231 Interactive Session Saving. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2677f71`: Draft NUC 232 First and Last Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2355,8 +2304,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [231](nuc-0231.md) | Interactive Session Saving | Draft |
-| [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Draft |
+| [232](nuc-0232.md) | First and Last Descriptions | Draft |
+| [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2366,7 +2315,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0aa53912` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2677f71` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

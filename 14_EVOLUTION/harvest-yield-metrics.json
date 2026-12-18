@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T12:26:34.521Z",
-  "total_cycles_completed": 18837,
-  "total_learnings_persisted": 18837,
-  "total_rules_promoted": 16004,
+  "last_updated": "2026-12-18T12:48:16.208Z",
+  "total_cycles_completed": 18839,
+  "total_learnings_persisted": 18839,
+  "total_rules_promoted": 16008,
   "history": [
-    {
-      "timestamp": "2026-12-17T19:46:01.776Z",
-      "repository": "pointfreeco/swift-composable-architecture",
-      "learningId": "learn-github-pointfreeco-swift-composable-architecture",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T19:46:14.980Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T19:58:14.768Z",
       "repository": "Qwen/Qwen3-4B-Instruct-2507",
@@ -1403,6 +1389,20 @@
       "repository": "pinecone-io/examples",
       "learningId": "learn-github-pinecone-io-examples",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T12:46:16.904Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T12:48:16.208Z",
+      "repository": "Blackfrost-AI/Cyber-Frost-35B",
+      "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]
