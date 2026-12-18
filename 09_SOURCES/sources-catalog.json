@@ -14395,8 +14395,8 @@
     "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
     "sourceVersion": "hf-coherelabs-cohere-transcribe-2.0",
     "license": "Open-Source",
-    "contentHash": "16d472223c57ddceb89e24c439cb26e36290753772e9da3c18124605413c0229",
-    "lastHarvestedAt": "2026-12-07T23:42:52.728Z",
+    "contentHash": "277519308b2b8400812a421b31f57682f79966b1942514c28cfa0c679012f752",
+    "lastHarvestedAt": "2026-12-18T13:21:41.862Z",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0"
   },
   "arnasdon-wacrm": {

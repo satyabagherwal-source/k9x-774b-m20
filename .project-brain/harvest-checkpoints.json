@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T13:02:57.853Z",
+  "last_updated": "2026-12-18T13:21:41.885Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -21786,14 +21786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
-      "content_hash": "16d472223c57ddceb89e24c439cb26e36290753772e9da3c18124605413c0229",
-      "verified_at": "2026-12-07T23:42:52.737Z",
+      "content_hash": "277519308b2b8400812a421b31f57682f79966b1942514c28cfa0c679012f752",
+      "verified_at": "2026-12-18T13:21:41.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T23:42:52.737Z"
+      "last_updated": "2026-12-18T13:21:41.884Z"
     },
     "ArnasDon/wacrm": {
       "repository": "ArnasDon/wacrm",

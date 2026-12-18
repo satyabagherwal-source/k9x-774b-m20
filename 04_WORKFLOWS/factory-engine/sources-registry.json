@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T11:50:21.754Z",
-    "lastVerified": "2026-12-18T11:50:21.754Z",
+    "lastChecked": "2026-12-18T13:21:53.028Z",
+    "lastVerified": "2026-12-18T13:21:53.028Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T13:03:02.072Z",
-    "lastVerified": "2026-12-18T13:03:02.072Z",
+    "lastChecked": "2026-12-18T13:21:53.043Z",
+    "lastVerified": "2026-12-18T13:21:53.043Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2436,9 +2436,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-18T05:20:39.315Z",
+    "lastChecked": "2026-12-18T13:21:48.036Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-18T05:20:39.315Z"
+    "lastVerified": "2026-12-18T13:21:48.036Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3042,9 +3042,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-17T05:55:20.119Z",
+    "lastChecked": "2026-12-18T13:21:50.531Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-17T05:55:20.119Z"
+    "lastVerified": "2026-12-18T13:21:50.531Z"
   },
   "o2sh-onefetch": {
     "name": "o2sh/onefetch",
@@ -4131,9 +4131,9 @@
   "sharkdp-pastel": {
     "name": "pastel",
     "officialUrl": "https://github.com/sharkdp/pastel",
-    "lastChecked": "2026-12-16T22:28:25.578Z",
+    "lastChecked": "2026-12-18T13:21:38.041Z",
     "revisionIdentifier": "01d4252a",
-    "lastVerified": "2026-12-16T22:28:25.578Z"
+    "lastVerified": "2026-12-18T13:21:38.041Z"
   },
   "hf-hexgrad-kokoro-82m": {
     "name": "hexgrad/Kokoro-82M",
@@ -5760,9 +5760,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-17T08:31:24.337Z",
+    "lastChecked": "2026-12-18T13:21:45.558Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-17T08:31:24.337Z"
+    "lastVerified": "2026-12-18T13:21:45.558Z"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -10065,9 +10065,9 @@
   "shifthackz-stable-diffusion-kmp": {
     "name": "Stable-Diffusion-KMP",
     "officialUrl": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
-    "lastChecked": "2026-12-15T04:04:15.294Z",
+    "lastChecked": "2026-12-18T13:21:43.495Z",
     "revisionIdentifier": "83f38992",
-    "lastVerified": "2026-12-15T04:04:15.294Z"
+    "lastVerified": "2026-12-18T13:21:43.495Z"
   },
   "berkaycubuk-kitsune": {
     "name": "kitsune",
@@ -16414,6 +16414,23 @@
     "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
     "contentHash": "e2be60f4841a0af926e9ddd413c0cead18ee0765cf5fde8367bdd61a34cba0bd",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-coherelabs-cohere-transcribe-2.0": {
+    "name": "CohereLabs/cohere-transcribe-2.0",
+    "officialUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T13:21:40.648Z",
+    "lastVerified": "2026-12-18T13:21:40.648Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
+    "contentHash": "277519308b2b8400812a421b31f57682f79966b1942514c28cfa0c679012f752",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

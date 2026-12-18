@@ -20035,3 +20035,4 @@
 | `CYCLE-20261218-YL8I` | `2026-12-18T13:01:20.514Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14793` | Yes (`cf6cd533...`) |
 | `CYCLE-20261218-0OBY` | `2026-12-18T13:02:57.838Z` | `Blackfrost-AI/Cyber-Frost-35B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14794, Rule 14795, Rule 14796` | Yes (`e2be60f4...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T13:03:30.674Z` | `hf-blackfrost-ai-cyber-frost-35b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D23749F1` [Domain H] | Yes (`6e9fde13...`) |
+| `CYCLE-20261218-ORMO` | `2026-12-18T13:21:41.856Z` | `CohereLabs/cohere-transcribe-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-learnings.md` | Yes (`27751930...`) |

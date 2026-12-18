@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T13:02:57.849Z",
-  "total_cycles_completed": 18839,
-  "total_learnings_persisted": 18839,
+  "last_updated": "2026-12-18T13:21:41.871Z",
+  "total_cycles_completed": 18840,
+  "total_learnings_persisted": 18840,
   "total_rules_promoted": 16008,
   "history": [
-    {
-      "timestamp": "2026-12-17T19:58:14.768Z",
-      "repository": "Qwen/Qwen3-4B-Instruct-2507",
-      "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T19:58:17.830Z",
       "repository": "kubai087/kubai-icons",
@@ -1403,6 +1396,13 @@
       "repository": "Blackfrost-AI/Cyber-Frost-35B",
       "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T13:21:41.871Z",
+      "repository": "CohereLabs/cohere-transcribe-2.0",
+      "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

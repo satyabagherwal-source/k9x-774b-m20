@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-SV9J",
-    "timestamp": "2026-12-16T18:01:28.903Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "f5df0bddd25ca955c4fe6b294429c070ac436d99174662d6f278572eb9a8b41a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-91V9",
     "timestamp": "2026-12-16T18:14:03.957Z",
     "repository": "Pika-Labs/Pika-H3-Flex",
@@ -7492,6 +7477,21 @@
     "contentHash": "e2be60f4841a0af926e9ddd413c0cead18ee0765cf5fde8367bdd61a34cba0bd",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-ORMO",
+    "timestamp": "2026-12-18T13:21:41.856Z",
+    "repository": "CohereLabs/cohere-transcribe-2.0",
+    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
+    "contentHash": "277519308b2b8400812a421b31f57682f79966b1942514c28cfa0c679012f752",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
