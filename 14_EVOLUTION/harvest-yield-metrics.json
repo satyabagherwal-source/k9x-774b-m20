@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T05:20:35.485Z",
-  "total_cycles_completed": 18772,
-  "total_learnings_persisted": 18772,
-  "total_rules_promoted": 15945,
+  "last_updated": "2026-12-18T05:31:21.238Z",
+  "total_cycles_completed": 18774,
+  "total_learnings_persisted": 18774,
+  "total_rules_promoted": 15946,
   "history": [
-    {
-      "timestamp": "2026-12-17T15:07:50.120Z",
-      "repository": "zed-industries/zed",
-      "learningId": "learn-github-zed-industries-zed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T15:07:55.947Z",
-      "repository": "Tencent-TDS/KuiklyUI",
-      "learningId": "learn-github-tencent-tds-kuiklyui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T15:07:58.007Z",
       "repository": "envoyproxy/envoy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T05:20:35.485Z",
       "repository": "1jehuang/jcode",
       "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:31:06.314Z",
+      "repository": "Ekam/Libra-TTS",
+      "learningId": "learn-huggingface-ekam-libra-tts",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T05:31:21.238Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

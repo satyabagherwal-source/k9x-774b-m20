@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `7e47152f`  
+> **Source Version**: `edbde32c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T23:43:46.770Z  
+> **Timestamp**: 2026-12-18T05:31:19.632Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:43:46.763Z  
+> **Harvest Timestamp**: 2026-12-18T05:31:19.627Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16997 stars
+- **Stars / Engagement**: 17001 stars
 
 ---
 
@@ -1733,652 +1733,302 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d02e0a73` (2026-12-16)
-**Commit Message**: security: bump golang.org/x/net lib to v0.65.0
+### Incident Patch 1: `6196944d` (2026-12-17)
+**Commit Message**: Merge pull request #14168 from weaviate/fix/security-anonymous-cors
 
-**File**: `go.mod` (modified, +7/-7)
+fix: Verify request Host and tighten CORS policy for anonymous access
+
+**File**: `adapters/handlers/grpc/grpcweb/deadline_test.go` (modified, +6/-1)
 ```diff
-@@ -99,12 +99,12 @@ require (
- 	go.opentelemetry.io/otel/sdk v1.44.0
- 	go.opentelemetry.io/otel/trace v1.44.0
- 	go.uber.org/automaxprocs v1.6.0
--	golang.org/x/mod v0.41.0
--	golang.org/x/net v0.62.0
-+	golang.org/x/mod v0.43.0
-+	golang.org/x/net v0.65.0
- 	golang.org/x/oauth2 v0.36.0
--	golang.org/x/sync v0.24.0
--	golang.org/x/sys v0.49.0
--	golang.org/x/text v0.43.0
-+	golang.org/x/sync v0.25.0
-+	golang.org/x/sys v0.51.0
-+	golang.org/x/text v0.45.0
- 	golang.org/x/time v0.15.0
- 	gonum.org/v1/gonum v0.17.0
- 	google.golang.org/api v0.295.0
-@@ -274,8 +274,8 @@ require (
- 	go.opentelemetry.io/proto/otlp v1.10.0 // indirect
- 	go.uber.org/mock v0.4.0 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
--	golang.org/x/crypto v0.58.0 // indirect
--	golang.org/x/tools v0.51.0 // indirect
-+	golang.org/x/crypto v0.61.0 // indirect
-+	golang.org/x/tools v0.53.0 // indirect
- 	google.golang.org/genproto v0.0.0-20260715232425-e75dac1f907d // indirect
- 	google.golang.org/genproto/googleapis/api v0.0.0-20260715232425-e75dac1f907d // indirect
- 	gopkg.in/ini.v1 v1.67.2 // indirect
-```
-
-**File**: `go.sum` (modified, +16/-16)
-```diff
-@@ -774,8 +774,8 @@ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8U
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
- golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
- golang.org/x/crypto v0.14.0/go.mod h1:MVFd36DqK4CsrnJYDkBA3VC4m2GkXAM0PvzMCn4JQf4=
--golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
--golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
-+golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
-+golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
- golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
- golang.org/x/lint v0.0.0-20181026193005-c67002cb31c3/go.mod h1:UVdnD1Gm6xHRNCYTkRU2/jEulfH38KcIWyp/GAMgvoE=
- golang.org/x/lint v0.0.0-20190227174305-5b3e6a55c961/go.mod h1:wehouNa3lNwaWXcvxsM5YxQ5yQlVC4a0KAMCusXpPoU=
-@@ -785,8 +785,8 @@ golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
- golang.org/x/mod v0.3.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
- golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
- golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
--golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
--golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
-+golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
-+golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
- golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20180826012351-8a410e7b638d/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20180906233101-161cd47e91fd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
-@@ -807,8 +807,8 @@ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug
- golang.org/x/net v0.1.0/go.mod h1:Cx3nUiGt4eDBEyega/BKRp+/AlGL8hYe7U9odMt2Cco=
- golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
- golang.org/x/net v0.10.0/go.mod h1:0qNGK6F8kojg2nk9dLZ2mShWaEBan6FAoqfSigmmuDg=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
- golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
- golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
-@@ -822,8 +822,8 @@ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJ
- golang.org/x/sync v0.0.0-20201207232520-09787c993a3a/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.1.0/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
--golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
--golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.0.0-20180830151530-49385e6e1522/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20180905080454-ebe1bf3edb33/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20180909124046-d0be0721c37e/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
-@@ -862,16 +862,16 @@ golang.org/x/sys v0.5.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.8.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.13.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
--golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
--golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
- golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
- golang.org/x/term v0.1.0/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8
-```
-
-**File**: `test/acceptance_with_go_client/go.mod` (modified, +7/-7)
-```diff
-@@ -13,7 +13,7 @@ require (
- 	github.com/tailor-platform/graphql v0.6.0
- 	github.com/weaviate/weaviate v1.38.16-0.20260915093746-7ecf175277a5
- 	github.com/weaviate/weaviate-go-client/v5 v5.7.4-0.20260915114333-a2d4b0937103
--	golang.org/x/sync v0.24.0
-+	golang.org/x/sync v0.25.0
- 	google.golang.org/grpc v1.83.2
- )
- 
-@@ -221,14 +221,14 @@ require (
- 	go.uber.org/mock v0.4.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.3 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
--	golang.org/x/crypto v0.58.0 // indirect
--	golang.org/x/mod v0.41.0 // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/crypto v0.61.0 // indirect
-+	golang.org/x/mod v0.43.0 // indirect
-+	golang.org/x/net v0.65.0 // indirect
- 	golang.org/x/oauth2 v0.36.0 // indirect
--	golang.org/x/sys v0.49.0 // indirect
--	golang.org/x/text v0.43.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
- 	golang.org/x/time v0.15.0 // indirect
--	golang.org/x/tools v0.51.0 // indirect
-+	golang.org/x/tools v0.53.0 // indirect
- 	gonum.org/v1/gonum v0.17.0 // indirect
- 	google.golang.org/api v0.295.0 // indirect
- 	google.golang.org/genproto v0.0.0-20260715232425-e75dac1f907d // indirect
-```
-
-**File**: `test/acceptance_with_go_client/go.sum` (modified, +16/-16)
-```diff
-@@ -619,12 +619,12 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
- golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
- golang.org/x/crypto v0.14.0/go.mod h1:MVFd36DqK4CsrnJYDkBA3VC4m2GkXAM0PvzMCn4JQf4=
--golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
--golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
-+golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
-+golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
- golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
- golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
--golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
--golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
-+golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
-+golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
- golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20181114220301-adae6a3d119a/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20190108225652-1e06a53dbb7e/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
-@@ -638,8 +638,8 @@ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug
- golang.org/x/net v0.1.0/go.mod h1:Cx3nUiGt4eDBEyega/BKRp+/AlGL8hYe7U9odMt2Cco=
- golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
- golang.org/x/net v0.10.0/go.mod h1:0qNGK6F8kojg2nk9dLZ2mShWaEBan6FAoqfSigmmuDg=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
- golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
- golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
-@@ -650,8 +650,8 @@ golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJ
- golang.org/x/sync v0.0.0-20201207232520-09787c993a3a/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.1.0/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
--golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
--golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.0.0-20180905080454-ebe1bf3edb33/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20181116152217-5ac8a444bdc5/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
-@@ -681,16 +681,16 @@ golang.org/x/sys v0.5.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.8.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.13.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
--golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
--golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
- golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
- golang.org/x/term v0.1.0/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
- golang.org/x/term v0.5.0/go.mod h1:jMB1sMXY+tzblOD4FWmEbocvup2/aLOaQEp7JmGp78k=
- golang.org/x/term v0.8.0/go.mod h1:xPskH00ivmX89bAKVGSKKtLOWNx2+17Eiy94tnKShWo=
- golang.org/x/term v0.13.0/go.mod h1:LTmsnFJwVN6bCy1rVCoS+qHT1HhALEFxKncY3WNNh4U=
--golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
--golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
-+golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
-+golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56If
-```
-
-**File**: `test/benchmark_bm25/go.mod` (modified, +6/-6)
-```diff
-@@ -97,13 +97,13 @@ require (
- 	go.opentelemetry.io/proto/otlp v1.10.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.3 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
--	golang.org/x/mod v0.41.0 // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/mod v0.43.0 // indirect
-+	golang.org/x/net v0.65.0 // indirect
- 	golang.org/x/oauth2 v0.36.0 // indirect
--	golang.org/x/sync v0.24.0 // indirect
--	golang.org/x/sys v0.49.0 // indirect
--	golang.org/x/text v0.43.0 // indirect
--	golang.org/x/tools v0.51.0 // indirect
-+	golang.org/x/sync v0.25.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
-+	golang.org/x/tools v0.53.0 // indirect
- 	google.golang.org/genproto/googleapis/api v0.0.0-20260715232425-e75dac1f907d // indirect
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260831171406-18b4a7587f8a // indirect
- 	google.golang.org/grpc v1.83.2 // indirect
-```
-
-**File**: `test/benchmark_bm25/go.sum` (modified, +12/-12)
-```diff
-@@ -329,25 +329,25 @@ go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
- golang.org/x/crypto v0.0.0-20180904163835-0709b304e793/go.mod h1:6SG95UA2DQfeDnfUPMdvaQW0Q7yPrPDi9nlGo2tz2b4=
- golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
--golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
--golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
-+golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
-+golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
- golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20181114220301-adae6a3d119a/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20190108225652-1e06a53dbb7e/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
- golang.org/x/net v0.0.0-20190613194153-d28f0bde5980/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
- golang.org/x/net v0.0.0-20200625001655-4c5254603344/go.mod h1:/O7V0waA8r7cgGh81Ro3o1hOxt32SMVPicZroKQ2sZA=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
- golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
- golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
- golang.org/x/sync v0.0.0-20181108010431-42b317875d0f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20181221193216-37e7f081c4d4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20201207232520-09787c993a3a/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
--golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
--golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.0.0-20180905080454-ebe1bf3edb33/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20181116152217-5ac8a444bdc5/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
-@@ -360,15 +360,15 @@ golang.org/x/sys v0.0.0-20200615200032-f1bc736245b1/go.mod h1:h1NjWce9XRLGQEsW7w
- golang.org/x/sys v0.0.0-20200625212154-ddb9806d33ae/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
- golang.org/x/sys v0.0.0-20210124154548-22da62e12c0c/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
- golang.org/x/sys v0.0.0-20210603081109-ebe580a85c40/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
--golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
--golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
- golang.org/x/text v0.3.2/go.mod h1:bEr9sfX3Q8Zfm5fL9x+3itogRgK3+ptLWKqgva+5dAk=
--golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
--golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
-+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
-+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
- golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
--golang.org/x/tools v0.51.0 h1:k4Xc/1Om9jwkBJBo4NVLMSARBoWtK10mx+W5BnXCeAI=
--golang.org/x/tools v0.51.0/go.mod h1:9eEncMayCV6zRMGhR5eZEC2iBx98qWcF1HZ9Z7wJOoA=
-+golang.org/x/tools v0.53.0 h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=
-+golang.org/x/tools v0.53.0/go.mod h1:vg+Vrb7y5mTTtxZLTdbTK8G745wcaLcsCtgCWgQONCI=
- golang.org/x/xerrors v0.0.0-20191204190536-9bdfabe68543/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
- gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
- gonum.org/v1/gonum v0.17.0/go.mod h1:El3tOrEuMpv2UdMrbNlKEh9vd86bmQ6vqIcDwxEOc1E=
-```
-
----
-
-### Incident Patch 2: `78055156` (2026-12-16)
-**Commit Message**: fix(cluster): rename schema.db once RAFT holds the schema
-
-Every node migrated from v1.24 kept its classes in schema.db, so removing only raft/ made it refuse to start. The startup check now renames the file to schema.db.pre-raft whenever it does not block the node, so only data that never migrated can trip ErrPreRaftSchema.
-
-**File**: `adapters/handlers/rest/configure_api.go` (modified, +4/-1)
-```diff
-@@ -617,6 +617,9 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
- 	namespacesController := appState.NamespacesController
- 
- 	dropVectorDetector := db.NewDropVectorIndexDetector(appState.Logger)
-+	retirePreRaftSchema := func(hasRaftState bool) (bool, error) {
-+		return schemarepo.RetirePreRaftSchema(dataPath, hasRaftState, appState.Logger)
-+	}
- 	rConfig := rCluster.Config{
- 		WorkDir:                     filepath.Join(dataPath, config.DefaultRaftDir),
- 		NodeID:                      nodeName,
-@@ -646,7 +649,7 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
- 		NodeSelector:                appState.Cluster,
- 		Logger:                      appState.Logger,
- 		IsLocalHost:                 appState.ServerConfig.Config.Cluster.Localhost,
--		HasPreRaftSchema:            func() (bool, error) { return schemarepo.HasPreRaftSchema(dataPath) },
-+		RetirePreRaftSchema:         retirePreRaftSchema,
- 		TelemetryEnabled:            telemetryEnabled(appState),
- 		RBAC:                        appState.RBAC,
- 		DynamicUserController:       appState.APIKey.Dynamic,
-```
-
-**File**: `adapters/repos/schema/preraft.go` (modified, +33/-2)
-```diff
-@@ -20,7 +20,10 @@ import (
- 	"path/filepath"
+@@ -20,6 +20,7 @@ import (
+ 	"testing"
  	"time"
  
-+	"github.com/sirupsen/logrus"
- 	bolt "go.etcd.io/bbolt"
-+
-+	"github.com/weaviate/weaviate/entities/diskio"
- )
- 
- var (
-@@ -32,9 +35,37 @@ var (
- // eTypeClass prefixes the bucket of each class in the per-class layout.
- const eTypeClass byte = 2
- 
--// HasPreRaftSchema reports whether dataPath/schema.db holds any class.
--func HasPreRaftSchema(dataPath string) (bool, error) {
-+// RetirePreRaftSchema renames dataPath/schema.db to schema.db.pre-raft, never
-+// over an earlier one. Without RAFT state it first reads the file: when the file
-+// holds classes it reports unmigrated and renames nothing. A failed rename is
-+// only logged.
-+func RetirePreRaftSchema(dataPath string, hasRaftState bool, logger logrus.FieldLogger) (unmigrated bool, err error) {
- 	path := filepath.Join(dataPath, "schema.db")
-+	if !hasRaftState {
-+		if found, err := hasClasses(path); err != nil || found {
-+			return found, err
-+		}
-+	}
-+	if renamed, err := rename(path); err != nil {
-+		logger.Warnf("rename %s, which RAFT replaced: %v", path, err)
-+	} else if renamed {
-+		logger.Infof("renamed %s, which RAFT replaced, to schema.db.pre-raft", path)
-+	}
-+	return false, nil
-+}
-+
-+func rename(from string) (bool, error) {
-+	to := from + ".pre-raft"
-+	if exists, err := diskio.FileExists(from); err != nil || !exists {
-+		return false, err
-+	}
-+	if exists, err := diskio.FileExists(to); err != nil || exists {
-+		return false, err
-+	}
-+	return true, os.Rename(from, to)
-+}
-+
-+func hasClasses(path string) (bool, error) {
- 	info, err := os.Stat(path)
- 	if err != nil {
- 		if errors.Is(err, fs.ErrNotExist) {
-```
-
-**File**: `adapters/repos/schema/preraft_test.go` (modified, +99/-2)
-```diff
-@@ -16,11 +16,12 @@ import (
- 	"path/filepath"
- 	"testing"
- 
-+	logrustest "github.com/sirupsen/logrus/hooks/test"
++	"github.com/sirupsen/logrus/hooks/test"
+ 	"github.com/stretchr/testify/assert"
  	"github.com/stretchr/testify/require"
- 	bolt "go.etcd.io/bbolt"
- )
- 
--func TestHasPreRaftSchema(t *testing.T) {
-+func TestHasClasses(t *testing.T) {
- 	var (
- 		keyConfig = []byte{1, 0}
- 		keyMeta   = []byte{5, 0}
-@@ -109,7 +110,7 @@ func TestHasPreRaftSchema(t *testing.T) {
- 				require.NoError(t, db.Close())
- 			}
- 
--			got, err := HasPreRaftSchema(dir)
-+			got, err := hasClasses(filepath.Join(dir, "schema.db"))
- 			if tt.wantErr {
- 				require.Error(t, err)
- 				return
-@@ -119,3 +120,99 @@ func TestHasPreRaftSchema(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestRetirePreRaftSchema(t *testing.T) {
-+	writeText := func(name, content string) func(t *testing.T, dir string) {
-+		return func(t *testing.T, dir string) {
-+			require.NoError(t, os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600))
-+		}
-+	}
-+	writeBolt := func(withClass bool) func(t *testing.T, dir string) {
-+		return func(t *testing.T, dir string) {
-+			db, err := bolt.Open(filepath.Join(dir, "schema.db"), 0o600, nil)
-+			require.NoError(t, err)
-+			require.NoError(t, db.Update(func(tx *bolt.Tx) error {
-+				b, err := tx.CreateBucket(schemaBucket)
-+				if err != nil || !withClass {
-+					return err
-+				}
-+				_, err = b.CreateBucket(append([]byte{eTypeClass}, "Article"...))
-+				return err
-+			}))
-+			require.NoError(t, db.Close())
-+		}
-+	}
-+
-+	tests := []struct {
-+		name           string
-+		hasRaftState   bool
-+		setup          []func(t *testing.T, dir string)
-+		wantUnmigrated bool
-+		wantErr        bool
-+		wantFiles      []string
-+		wantContent    map[string]string
-+	}{
-+		{name: "RAFT state, no schema.db", hasRaftState: true},
-+		{
-+			name:         "RAFT state, schema.db is renamed unread",
-+			hasRaftState: true,
-+			setup:        []func(*testing.T, string){writeText("schema.db", "v1.24")},
-+			wantFiles:    []string{"schema.db.pre-raft"},
-+			wantContent:  map[string]string{"schema.db.pre-raft": "v1.24"},
-+		},
-+		{
-+			name:         "RAFT state, an earlier schema.db.pre-raft is never overwritten",
-+			hasRaftState: true,
-+			setup:        []func(*testing.T, string){writeText("schema.db", "v1.41"), writeText("schema.db.pre-raft", "v1.24")},
-+			wantFiles:    []string{"schema.db", "schema.db.pre-raft"},
-+			wantContent:  map[string]string{"schema.db": "v1.41", "schema.db.pre-raft": "v1.24"},
-+		},
-+		{
-+			name:           "no RAFT state, schema.db with classes stays",
-+			setup:          []func(*testing.T, string){writeBolt(true)},
-+			wantUnmigrated: true,
-+			wantFiles:      []string{"schema.db"},
-+		},
-+		{
-+			name:      "no RAFT state, schema.db without classes is renamed",
-+			setup:     []func(*testing.T, string){writeBolt(false)},
-+			wantFiles: []string{"schema.db.pre-raft"},
-+		},
-+		{
-+			name:      "no RAFT state, unreadable schema.db stays",
-+			setup:     []func(*testing.T, string){writeText("schema.db", "not bolt")},
-+			wantErr:   true,
-+			wantFiles: []string{"schema.db"},
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			dir := t.TempDir()
-+			for _, setup := range tt.setup {
-+				setup(t, dir)
-+			}
-+			logger, _ := logrustest.NewNullLogger()
-+
-+			unmigrated, err := RetirePreRaftSchema(dir, tt.hasRaftState, logger)
-+			if tt.wantErr {
-+				require.Error(t, err)
-+			} else {
-+				require.NoError(t, err)
-+			}
-+			require.Equal(t, tt.wantUnmigrated, unmigrated)
-+
-+			entries, err := os.ReadDir(dir)
-+			require.NoError(t, err)
-+			var files []string
-+			for _, e := range entries {
-+				files = append(files, e.Name())
-+			}
-+			require.ElementsMatch(t, tt.wantFiles, files)
-+			for name, want := range tt.wantContent {
-+				got, err := os.ReadFile(filepath.Join(dir, name))
-+				require.NoError(t, err)
-+				require.Equal(t, want, string(got))
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `cluster/store.go` (modified, +6/-5)
-```diff
-@@ -160,8 +160,9 @@ type Config struct {
- 	DB schema.Indexer
- 	// Parser parses class field after deserialization
- 	Parser schema.Parser
--	// HasPreRaftSchema reports whether schema.db holds classes of a pre-v1.25 release, which this release no longer migrates.
--	HasPreRaftSchema func() (bool, error)
-+	// RetirePreRaftSchema renames schema.db, which RAFT replaced. Without RAFT state it reports unmigrated instead
-+	// while the file holds classes of a pre-v1.25 release, which this release no longer migrates.
-+	RetirePreRaftSchema func(hasRaftState bool) (unmigrated bool, err error)
- 	// IsLocalHost only required when running Weaviate from the console in localhost
- 	IsLocalHost bool
- 
-@@ -574,12 +575,12 @@ func (st *Store) Open(ctx context.Context) (err error) {
+ 	"google.golang.org/grpc"
+@@ -79,13 +80,17 @@ func TestGrpcWebQueryDeadline(t *testing.T) {
+ 		{name: "aggregate without a write timeout", method: pb.Weaviate_Aggregate_FullMethodName},
  	}
  
- 	li := st.lastIndex()
--	if li == 0 && st.cfg.HasPreRaftSchema != nil {
--		found, err := st.cfg.HasPreRaftSchema()
-+	if st.cfg.RetirePreRaftSchema != nil {
-+		unmigrated, err := st.cfg.RetirePreRaftSchema(li > 0)
- 		if err != nil {
- 			return fmt.Errorf("check for a pre-v1.25 schema: %w", err)
- 		}
--		if found {
-+		if unmigrated {
- 			return ErrPreRaftSchema
- 		}
- 	}
-```
-
-**File**: `cluster/store_preraft_test.go` (modified, +22/-8)
-```diff
-@@ -31,24 +31,35 @@ func TestOpenWithoutRaftStateChecksPreRaftSchema(t *testing.T) {
- 	errUnreadable := errors.New("schema.db unreadable")
- 	tests := []struct {
- 		name    string
--		check   func() (bool, error)
-+		check   func(hasRaftState bool) (bool, error)
- 		wantErr error
- 	}{
- 		{name: "no check configured"},
--		{name: "schema.db without classes", check: func() (bool, error) { return false, nil }},
--		{name: "schema.db with classes", check: func() (bool, error) { return true, nil }, wantErr: ErrPreRaftSchema},
--		{name: "schema.db unreadable", check: func() (bool, error) { return false, errUnreadable }, wantErr: errUnreadable},
-+		{name: "schema.db without classes", check: func(bool) (bool, error) { return false, nil }},
-+		{name: "schema.db with classes", check: func(bool) (bool, error) { return true, nil }, wantErr: ErrPreRaftSchema},
-+		{name: "schema.db unreadable", check: func(bool) (bool, error) { return false, errUnreadable }, wantErr: errUnreadable},
- 	}
++	logger, _ := test.NewNullLogger()
  	for _, tt := range tests {
  		t.Run(tt.name, func(t *testing.T) {
- 			ctx := context.Background()
--			m := NewMockStore(t, "Node-1", utils.MustGetFreeTCPPort(), func(c *Config) { c.HasPreRaftSchema = tt.check })
-+			var calls []bool
-+			m := NewMockStore(t, "Node-1", utils.MustGetFreeTCPPort(), func(c *Config) {
-+				if tt.check != nil {
-+					c.RetirePreRaftSchema = func(hasRaftState bool) (bool, error) {
-+						calls = append(calls, hasRaftState)
-+						return tt.check(hasRaftState)
-+					}
-+				}
-+			})
- 			m.indexer.On("Open", mock.Anything).Return(nil).Maybe()
- 			m.indexer.On("Close", mock.Anything).Return(nil).Maybe()
- 			m.indexer.On("TriggerSchemaUpdateCallbacks").Return().Maybe()
- 			srv := NewRaft(mocks.NewMockNodeSelector(), m.store, nil)
- 
- 			err := srv.Open(ctx, m.indexer)
-+			if tt.check != nil {
-+				require.Equal(t, []bool{false}, calls, "a node without RAFT state must be checked once")
-+			}
- 			if tt.wantErr == nil {
- 				require.NoError(t, err)
- 				require.NoError(t, srv.Close(ctx))
-@@ -66,9 +77,12 @@ func TestOpenWithoutRaftStateChecksPreRaftSchema(t *testing.T) {
- // RAFT state it must start, and the classes must not come back.
- func TestRestartWithRaftStateIgnoresPreRaftSchema(t *testing.T) {
- 	ctx := context.Background()
--	preRaftClasses := false
-+	var calls []bool
- 	m := NewMockStore(t, "Node-1", utils.MustGetFreeTCPPort(), func(c *Config) {
--		c.HasPreRaftSchema = func() (bool, error) { return preRaftClasses, nil }
-+		c.RetirePreRaftSchema = func(hasRaftState bool) (bool, error) {
-+			calls = append(calls, hasRaftState)
-+			return false, nil
-+		}
- 	})
- 	addr := fmt.Sprintf("%s:%d", m.cfg.Host, m.cfg.RaftPort)
- 	m.indexer.On("Open", mock.Anything).Return(nil)
-@@ -83,7 +97,6 @@ func TestRestartWithRaftStateIgnoresPreRaftSchema(t *testing.T) {
- 		"no RAFT entry committed")
- 	require.NoError(t, srv.Close(ctx))
- 
--	preRaftClasses = true
- 	s := NewFSM(m.cfg, prometheus.NewPedanticRegistry())
- 	s.schemaManager.SetReplicationFSM(m.replicationFSM)
- 	m.store = &s
-@@ -97,6 +110,7 @@ func TestRestartWithRaftStateIgnoresPreRaftSchema(t *testing.T) {
- 	srv = NewRaft(mocks.NewMockNodeSelector(), m.store, nil)
- 	require.NoError(t, srv.Open(ctx, m.indexer))
- 	defer srv.Close(ctx)
-+	require.Equal(t, []bool{false, true}, calls, "the restart must report RAFT state")
- 	require.NoError(t, srv.store.Notify(m.cfg.NodeID, addr))
- 	require.True(t, tryNTimesWithWait(25, 200*time.Millisecond, srv.store.IsLeader))
+ 			svc := &deadlineRecorder{}
+ 			grpcServer := grpc.NewServer()
+ 			pb.RegisterWeaviateServer(grpcServer, svc)
+ 			handler, err := NewHandler(grpcServer, &state.State{
+-				ServerConfig: &config.WeaviateConfig{Config: config.Config{}},
++				Logger: logger,
++				ServerConfig: &config.WeaviateConfig{Config: config.Config{
++					AllowHosts: "*",
++				}},
+ 			}, &Tracker{})
+ 			require.NoError(t, err)
  
 ```
 
----
-
-### Incident Patch 3: `c5218bad` (2026-12-16)
-**Commit Message**: fix(test): guard test/docker endpoints and skip unreachable survivors in StopAt
-
-StartAt and RestartAt replace a container's endpoints while StopAt on another
-goroutine reads them to find a survivor, a data race TestRecovery hits.
-StopAt also polled only the first survivor; when that node was itself
-restarting, a failed request or error response ended the wait at once.
-
-**File**: `test/docker/container.go` (modified, +17/-1)
+**File**: `adapters/handlers/grpc/grpcweb/server.go` (modified, +39/-36)
 ```diff
-@@ -16,6 +16,7 @@ import (
- 	"math/rand"
- 	"os"
- 	"strconv"
-+	"sync"
+@@ -27,6 +27,7 @@ import (
+ 	"github.com/rs/cors"
+ 	"google.golang.org/grpc"
  
- 	"github.com/moby/moby/api/types/network"
- 	"github.com/testcontainers/testcontainers-go"
-@@ -113,12 +114,27 @@ func (d *DockerContainer) ClusterURI() string {
- }
- 
- func (d *DockerContainer) GetEndpoint(name EndpointName) string {
--	if endpoint, ok := d.endpoints[name]; ok {
-+	if endpoint, ok := d.getEndpoints()[name]; ok {
- 		return endpoint.uri
++	"github.com/weaviate/weaviate/adapters/handlers/internal"
+ 	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
+ 	pb "github.com/weaviate/weaviate/grpc/generated/protocol/v1"
+ 	"github.com/weaviate/weaviate/usecases/config"
+@@ -39,13 +40,17 @@ import (
+ // layer, so the 503 it returns while draining carries CORS headers. A query is
+ // bounded by the server's write timeout; see withQueryDeadline.
+ func NewHandler(grpcServer *grpc.Server, state *state.State, tracker *Tracker) (http.Handler, error) {
+-	opts := []vanguard.ServiceOption{}
+-	opts = append(opts, vanguard.WithMaxMessageBufferBytes(msgBufferLimit(state.ServerConfig.Config.GRPC.MaxMsgSize)))
+-	transcoder, err := vanguardgrpc.NewTranscoder(grpcServer, vanguard.WithDefaultServiceOptions(opts...))
++	transcoder, err := vanguardgrpc.NewTranscoder(grpcServer, vanguard.WithDefaultServiceOptions(
++		vanguard.WithMaxMessageBufferBytes(msgBufferLimit(state.ServerConfig.Config.GRPC.MaxMsgSize)),
++	))
+ 	if err != nil {
+ 		return nil, fmt.Errorf("build grpc-web transcoder: %w", err)
  	}
- 	return ""
+-	return cors.New(corsOptions(state.ServerConfig.Config.CORS)).Handler(tracker.wrap(withQueryDeadline(transcoder))), nil
++	handler := withQueryDeadline(transcoder)
++	handler = tracker.handler(handler)
++	handler = cors.New(corsOptions(state.ServerConfig.Config.CORS)).Handler(handler)
++	handler = internal.VerifyHost(handler, state)
++	return handler, nil
  }
  
-+// endpointsMu guards DockerContainer.endpoints. A published map is replaced, never modified.
-+var endpointsMu sync.RWMutex
-+
-+func (d *DockerContainer) getEndpoints() map[EndpointName]endpoint {
-+	endpointsMu.RLock()
-+	defer endpointsMu.RUnlock()
-+	return d.endpoints
-+}
-+
-+func (d *DockerContainer) setEndpoints(endpoints map[EndpointName]endpoint) {
-+	endpointsMu.Lock()
-+	defer endpointsMu.Unlock()
-+	d.endpoints = endpoints
-+}
-+
- func (d *DockerContainer) Container() testcontainers.Container {
- 	return d.container
+ // withQueryDeadline bounds a Search or Aggregate request by the write timeout
+@@ -71,28 +76,40 @@ func isQueryMethod(urlPath string) bool {
+ 	return urlPath == pb.Weaviate_Search_FullMethodName || urlPath == pb.Weaviate_Aggregate_FullMethodName
  }
+ 
++var (
++	// grpc-web/Connect protocol headers not present in the general REST
++	// allowlist. Connect-Protocol-Version is mandatory for Connect-JSON clients.
++	allowedHeaders = []string{
++		"X-Grpc-Web",
++		"X-User-Agent",
++		"Grpc-Timeout",
++		"Connect-Protocol-Version",
++		"Connect-Timeout-Ms",
++		"X-Weaviate-Client",
++	}
++	exposedHeaders = []string{
++		"Grpc-Status",
++		"Grpc-Message",
++		"Grpc-Status-Details-Bin",
++	}
++)
++
+ // corsOptions builds the CORS config for the grpc-web handler: the
+ // operator-configured allowlists plus the grpc-web protocol headers browsers
+ // send, with the gRPC trailers exposed so the browser can read the RPC status.
+ func corsOptions(cfg config.CORS) cors.Options {
+-	// grpc-web/Connect protocol headers not present in the general REST
+-	// allowlist. Connect-Protocol-Version is mandatory for Connect-JSON clients
+-	headers := append([]string{
+-		"X-Grpc-Web", "X-User-Agent", "Grpc-Timeout",
+-		"Connect-Protocol-Version", "Connect-Timeout-Ms",
+-		"X-Weaviate-Client",
+-	}, splitTrim(cfg.AllowHeaders)...)
+-	return cors.Options{
+-		AllowedOrigins: splitTrim(cfg.AllowOrigin),
+-		AllowedMethods: []string{http.MethodPost}, // grpc-web is POST-only
+-		AllowedHeaders: headers,
+-		ExposedHeaders: []string{"Grpc-Status", "Grpc-Message", "Grpc-Status-Details-Bin"},
+-		// No CORS credentials mode: Weaviate auth is a bearer token in the
+-		// Authorization header (not cookies), so it buys nothing, and
+-		// Allow-Credentials:true with a wildcard Allow-Origin is a combo
+-		// browsers reject. Matches the REST handler's posture.
+-		AllowCredentials: false,
+-	}
++	opt := cfg.Options()
++	opt.AllowedMethods = []string{http.MethodPost} // grpc-web has only POST
++	opt.AllowedHeaders = append(opt.AllowedHeaders, allowedHeaders...)
++	opt.ExposedHeaders = append([]string(nil), exposedHeaders...)
++
++	// No CORS credentials mode: Weaviate auth is a bearer token in the
++	// Authorization header (not cookies), so it buys nothing, and
++	// Allow-Credentials:true with a wildcard Allow-Origin is a combo
++	// browsers reject. Matches the REST handler's posture.
++	opt.AllowCredentials = false
++
++	return opt
+ }
+ 
+ func msgBufferLimit(maxMsgSize int) uint32 {
+@@ -102,20 +119,6 @@ func msgBufferLimit(maxMsgSize int) uint32 {
+ 	return uint32(maxMsgSize)
+ }
+ 
+-// splitTrim splits a comma-separated config value and trims each element.
+-// The trim is critical: DefaultCORSAllowHeaders is ", "-separated and
+-// rs/cors matches header names verbatim, so a leading space on " Authorization"
+-// would silently fail the browser's preflight and block authenticated requests.
+-func splitTrim(s string) []string {
+-	var out []string
+-	for _, p := range strings.Split(s, ",") {
+-		if p = strings.TrimSpace(p); p != "" {
+-			out = append(out, p)
+-		}
+-	}
+-	return out
+-}
+-
+ // Mount routes requests under prefix to grpcWeb (with prefix stripped, so the
+ // transcoder sees the canonical /<pkg>.<Service>/<Method> path) and everything
+ // else to next. The grpc-web branch deliberately sits outside the REST
 ```
 
-**File**: `test/docker/container_endpoints_test.go` (added, +77/-0)
+**File**: `adapters/handlers/grpc/grpcweb/server_test.go` (modified, +0/-67)
 ```diff
-@@ -0,0 +1,77 @@
+@@ -16,78 +16,11 @@ import (
+ 	"net/http/httptest"
+ 	"testing"
+ 
+-	"github.com/rs/cors"
+ 	"github.com/stretchr/testify/require"
+ 
+-	"github.com/weaviate/weaviate/usecases/config"
+ 	"github.com/weaviate/weaviate/usecases/config/runtime"
+ )
+ 
+-// TestCORSPreflightAllowsConfiguredHeaders pins the trim bug across several
+-// CORS_ALLOW_HEADERS separator styles: an untrimmed split leaves " Authorization"
+-// for the default ", "-separated value, which rs/cors rejects, blocking
+-// authenticated browser grpc-web requests. Every shape must allow Authorization
+-// (and the grpc-web protocol headers) regardless of separator whitespace.
+-func TestCORSPreflightAllowsConfiguredHeaders(t *testing.T) {
+-	shapes := []struct {
+-		name         string
+-		allowHeaders string
+-	}{
+-		{`default ", "-separated`, config.DefaultCORSAllowHeaders},
+-		{"comma-only, no spaces", "Content-Type,Authorization"},
+-		{"irregular whitespace", "Content-Type ,  Authorization ,Batch"},
+-	}
+-	// Allowed in every shape: Content-Type/Authorization are present in all the
+-	// configured values above, and X-Grpc-Web is always appended by corsOptions.
+-	requestHeaderCases := []string{
+-		"authorization", // the header the bug silently dropped
+-		"content-type",
+-		// grpc-web protocol + Weaviate client headers an unmodified browser
+-		// client sends; appended by corsOptions, not part of CORS_ALLOW_HEADERS.
+-		"x-grpc-web",
+-		"x-user-agent",
+-		"grpc-timeout",
+-		"x-weaviate-client",
+-		// Connect protocol headers a connect-es JSON client sends: the version
+-		// header is mandatory for the JSON path (vanguard classifies a bare JSON
+-		// POST as REST without it), so a preflight rejecting it blocks every
+-		// Connect-JSON browser call; the timeout header accompanies it whenever
+-		// the client sets a deadline.
+-		"connect-protocol-version",
+-		"connect-timeout-ms",
+-		"authorization,content-type",
+-		// the full unmodified-client preflight, all at once.
+-		"authorization,content-type,x-user-agent,grpc-timeout,x-weaviate-client",
+-		// the full Connect-JSON browser preflight, all at once.
+-		"authorization,content-type,connect-protocol-version,connect-timeout-ms",
+-	}
+-	for _, sh := range shapes {
+-		t.Run(sh.name, func(t *testing.T) {
+-			handler := cors.New(corsOptions(config.CORS{
+-				AllowOrigin:  config.DefaultCORSAllowOrigin,
+-				AllowMethods: config.DefaultCORSAllowMethods,
+-				AllowHeaders: sh.allowHeaders,
+-			})).Handler(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+-			for _, reqHeaders := range requestHeaderCases {
+-				t.Run(reqHeaders, func(t *testing.T) {
+-					req := httptest.NewRequest(http.MethodOptions, "/v1/grpc-web/weaviate.v1.Weaviate/Search", nil)
+-					req.Header.Set("Origin", "http://localhost:3000")
+-					req.Header.Set("Access-Control-Request-Method", http.MethodPost)
+-					req.Header.Set("Access-Control-Request-Headers", reqHeaders)
+-					rec := httptest.NewRecorder()
+-					handler.ServeHTTP(rec, req)
+-
+-					// rs/cors signals "allowed" by echoing Access-Control-Allow-Origin;
+-					// a rejected preflight omits it entirely.
+-					require.NotEmpty(t, rec.Header().Get("Access-Control-Allow-Origin"),
+-						"preflight for %q rejected (ACAH=%q)", reqHeaders,
+-						rec.Header().Get("Access-Control-Allow-Headers"))
+-				})
+-			}
+-		})
+-	}
+-}
+-
+ func TestMount(t *testing.T) {
+ 	const prefix = "/v1/grpc-web"
+ 	tests := []struct {
+```
+
+**File**: `adapters/handlers/grpc/grpcweb/tracker.go` (modified, +2/-2)
+```diff
+@@ -29,8 +29,8 @@ type Tracker struct {
+ 	zero chan struct{}
+ }
+ 
+-// wrap serves h while not draining and refuses with 503 once Drain has started.
+-func (t *Tracker) wrap(h http.Handler) http.Handler {
++// handler returns a tracker refuses requests with HTTP 503 once Drain has started.
++func (t *Tracker) handler(h http.Handler) http.Handler {
+ 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+ 		if !t.enter() {
+ 			http.Error(w, "server is shutting down", http.StatusServiceUnavailable)
+```
+
+**File**: `adapters/handlers/grpc/grpcweb/tracker_test.go` (modified, +6/-2)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/sirupsen/logrus/hooks/test"
+ 	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc"
+ 
+@@ -26,6 +27,7 @@ import (
+ )
+ 
+ func TestTracker(t *testing.T) {
++	logger, _ := test.NewNullLogger()
+ 	tests := []struct {
+ 		name     string
+ 		inFlight int  // requests held inside the wrapped handler when Drain starts
+@@ -44,7 +46,7 @@ func TestTracker(t *testing.T) {
+ 			var tracker Tracker
+ 			entered := make(chan struct{}, tt.inFlight)
+ 			release := make(chan struct{})
+-			handler := tracker.wrap(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++			handler := tracker.handler(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+ 				entered <- struct{}{}
+ 				<-release
+ 				w.WriteHeader(http.StatusOK)
+@@ -117,12 +119,14 @@ func TestTracker(t *testing.T) {
+ 		var tracker Tracker
+ 		require.True(t, tracker.Drain(nil))
+ 		handler, err := NewHandler(grpc.NewServer(), &state.State{
++			Logger: logger,
+ 			ServerConfig: &config.WeaviateConfig{Config: config.Config{
+ 				CORS: config.CORS{
+-					AllowOrigin:  config.DefaultCORSAllowOrigin,
++					AllowOrigins: config.DefaultCORSAllowOrigin,
+ 					AllowMethods: config.DefaultCORSAllowMethods,
+ 					AllowHeaders: config.DefaultCORSAllowHeaders,
+ 				},
++				AllowHosts: "*",
+ 			}},
+ 		}, &tracker)
+ 		require.NoError(t, err)
+```
+
+**File**: `adapters/handlers/internal/http_middleware.go` (added, +98/-0)
+```diff
+@@ -0,0 +1,98 @@
 +//                           _       _
 +// __      _____  __ ___   ___  __ _| |_ ___
 +// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
@@ -2390,214 +2040,757 @@ restarting, a failed request or error response ended the wait at once.
 +//  CONTACT: hello@weaviate.io
 +//
 +
-+package docker
++package internal
 +
 +import (
-+	"context"
-+	"fmt"
++	"encoding/json"
++	"net"
 +	"net/http"
-+	"net/http/httptest"
-+	"sync"
-+	"testing"
++	"strings"
 +
-+	"github.com/stretchr/testify/assert"
++	"github.com/sirupsen/logrus"
++	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
++	"github.com/weaviate/weaviate/entities/models"
 +)
 +
-+// StartAt republishes a node's endpoints while StopAt on another goroutine reads them.
-+func TestContainerEndpointsConcurrentAccess(t *testing.T) {
-+	c := &DockerContainer{endpoints: map[EndpointName]endpoint{HTTP: {"8080/tcp", "localhost:1"}}}
-+
-+	var wg sync.WaitGroup
-+	wg.Go(func() {
-+		for range 1000 {
-+			c.setEndpoints(map[EndpointName]endpoint{HTTP: {"8080/tcp", "localhost:2"}})
++// VerityHost returns a handler that checks that the Host header matches
++// the server's host, or one of the allowed hosts. Requests with invalid
++// Host are rejected with HTTP 400 Bad Request.
++func VerifyHost(next http.Handler, appState *state.State) http.Handler {
++	var allowAll bool
++	var allowHosts []string
++	var allowSuffix []string
++	for _, v := range strings.Split(appState.ServerConfig.Config.AllowHosts, ",") {
++		h := strings.ToLower(strings.TrimSpace(v))
++		if h == "*" {
++			allowAll = true
++			allowHosts = nil
++			allowSuffix = nil
++			break
++		} else if strings.HasPrefix(h, "*.") && strings.Count(h, "*") == 1 {
++			allowSuffix = append(allowSuffix, h[1:])
++		} else if strings.Contains(h, "*") {
++			appState.Logger.
++				WithField("pattern", h).
++				Warn(`ALLOW_HOSTS: pattern ignored, only a leading "*." is supported`)
++		} else if h != "" {
++			allowHosts = append(allowHosts, h)
 +		}
-+	})
-+	wg.Go(func() {
-+		for range 1000 {
-+			_ = c.URI()
-+		}
-+	})
-+	wg.Wait()
-+}
-+
-+// A survivor that is itself restarting must not end StopAt's wait for the stopped node.
-+func TestIsNodeHealthySkipsUnreachableSurvivor(t *testing.T) {
-+	down := httptest.NewServer(http.NotFoundHandler())
-+	downURI := down.Listener.Addr().String()
-+	down.Close()
-+
-+	starting := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+		w.WriteHeader(http.StatusInternalServerError)
-+		fmt.Fprint(w, `{"error":[{"message":"not ready"}]}`)
-+	}))
-+	defer starting.Close()
-+	startingURI := starting.Listener.Addr().String()
-+
-+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+		fmt.Fprint(w, `{"nodes":[{"name":"weaviate-1","status":"HEALTHY"}]}`)
-+	}))
-+	defer up.Close()
-+	upURI := up.Listener.Addr().String()
-+
-+	tests := []struct {
-+		name      string
-+		survivors []string
-+		want      bool
-+	}{
-+		{name: "first survivor down", survivors: []string{downURI, upURI}, want: true},
-+		{name: "first survivor errors", survivors: []string{startingURI, upURI}, want: true},
-+		{name: "first survivor up", survivors: []string{upURI, downURI}, want: true},
-+		{name: "no survivor answers", survivors: []string{downURI}, want: false},
 +	}
-+	for _, tt := range tests {
++
++	brackets := strings.NewReplacer("[", "", "]", "")
++	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		reqHost := brackets.Replace(r.Host)
++		if h, _, err := net.SplitHostPort(r.Host); err == nil {
++			reqHost = h
++		}
++		reqHost = strings.ToLower(reqHost)
++
++		// A host whose address is known in advance does not need public DNS resolution
++		// and, as such, cannot be used in a DNS rebinding attack. An IP address and hosts
++		// on TLDs reserved for private/internal use are safe to accept.
++		knownHost := net.ParseIP(reqHost) != nil ||
++			(reqHost != "" && !strings.Contains(reqHost, ".")) ||
++			strings.HasSuffix(reqHost, ".localhost") ||
++			strings.HasSuffix(reqHost, ".local") ||
++			strings.HasSuffix(reqHost, ".internal")
++
++		if !allowAll && !knownHost {
++			var ok bool
++			for _, h := range allowHosts {
++				if h == reqHost {
++					ok = true
++				}
++			}
++			if !ok {
++				for _, s := range allowSuffix {
++					if strings.HasSuffix(reqHost, s) {
++						ok = true
++					}
++				}
++			}
++			if !ok {
++				appState.Logger.WithFields(logrus.Fields{
++					"Host":       r.Host,
++					"allowAll":   allowAll,
++					"allowHosts": allowHosts,
++				}).Warn("request Host header not allowed, env: ALLOW_HOSTS")
++				herr, _ := json.Marshal(models.ErrorResponse{
++					Error: []*models.ErrorResponseErrorItems0{
++						{Message: "invalid host"},
++					},
++				})
++				http.Error(w, string(herr), http.StatusBadRequest)
++				return
++			}
++		}
++		next.ServeHTTP(w, r)
++	})
++}
+```
+
+**File**: `adapters/handlers/internal/http_middleware_test.go` (added, +137/-0)
+```diff
+@@ -0,0 +1,137 @@
++//                           _       _
++// __      _____  __ ___   ___  __ _| |_ ___
++// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
++//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
++//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
++//
++//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
++//
++//  CONTACT: hello@weaviate.io
++//
++
++package internal_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/sirupsen/logrus/hooks/test"
++	"github.com/stretchr/testify/require"
++	"github.com/weaviate/weaviate/adapters/handlers/internal"
++	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
++	"github.com/weaviate/weaviate/usecases/config"
++)
++
++func TestVerifyHost(t *testing.T) {
++	logger, _ := test.NewNullLogger()
++	for _, tt := range []struct {
++		name        string
++		requestHost string // Value of the Host header.
++		allowHosts  string // AllowHosts config value.
++		wantCode    int    // Expected status code.
++	}{
++		{
++			name:        "on the local network",
++			requestHost: "127.0.0.1",
++			allowHosts:  "localhost,127.0.0.1,::1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "localhost with port",
++			requestHost: "127.0.0.1:80",
++			allowHosts:  "localhost,127.0.0.1,::1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "allow all",
++			requestHost: "example.com",
++			allowHosts:  "*",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "IPv6 address without a port",
++			requestHost: "[::1]",
++			allowHosts:  "localhost,127.0.0.1,::1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "cAsE sEnsiTivitY",
++			requestHost: "LOCALHOST:8080",
++			allowHosts:  "localhost,127.0.0.1,::1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "glob pattern",
++			requestHost: "app.example.com:80",
++			allowHosts:  "locahost,*.example.com",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "single-label hostname",
++			requestHost: "weaviate:80",
++			allowHosts:  "locahost,127.0.0.1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "IP address",
++			requestHost: "105.46.0.13",
++			allowHosts:  "localhost",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        ".local host",
++			requestHost: "app.local",
++			allowHosts:  "foo.bar",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        ".localhost",
++			requestHost: "app.localhost",
++			allowHosts:  "foo.bar",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        ".internal host",
++			requestHost: "app.internal",
++			allowHosts:  "foo.bar",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "unknown host",
++			requestHost: "example.com",
++			allowHosts:  "foo.bar",
++			wantCode:    http.StatusBadRequest,
++		},
++	} {
 +		t.Run(tt.name, func(t *testing.T) {
-+			assert.Equal(t, tt.want, isNodeHealthy(context.Background(), tt.survivors, "weaviate-1"))
++			handler := internal.VerifyHost(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				if tt.wantCode != http.StatusOK {
++					require.Failf(t, "request reached the server",
++						"expected error code %d", tt.wantCode,
++					)
++				}
++			}), &state.State{
++				Logger: logger,
++				ServerConfig: &config.WeaviateConfig{
++					Config: config.Config{
++						Authentication: config.Authentication{
++							AnonymousAccess: config.AnonymousAccess{
++								Enabled: true,
++							},
++						},
++						AllowHosts: tt.allowHosts,
++					},
++				},
++			})
++
++			req := httptest.NewRequest(http.MethodGet, "/v1/schema", nil)
++			req.Host = tt.requestHost
++
++			resp := httptest.NewRecorder()
++			handler.ServeHTTP(resp, req)
++
++			require.Equal(t, tt.wantCode, resp.Code, "unexpected status")
 +		})
 +	}
 +}
 ```
 
-**File**: `test/docker/docker.go` (modified, +37/-25)
+**File**: `adapters/handlers/rest/configure_server.go` (modified, +3/-0)
 ```diff
-@@ -63,7 +63,7 @@ func (d *DockerCompose) DumpWeaviateLogs(ctx context.Context, w io.Writer, tail
- 		}
- 
- 		header := fmt.Sprintf("--- %s", c.name)
--		if ep, ok := c.endpoints[HTTP]; ok {
-+		if ep, ok := c.getEndpoints()[HTTP]; ok {
- 			header += fmt.Sprintf(" (http %s)", ep.uri)
- 		}
- 		if state, err := c.container.State(ctx); err != nil {
-@@ -186,25 +186,24 @@ func (d *DockerCompose) StopAt(ctx context.Context, nodeIndex int, timeout *time
- 	// longer reported as HEALTHY. This replaces a hardcoded 3s sleep and adapts
- 	// to the actual memberlist failure detection speed.
- 	stoppedHostname := stoppedNode.name
--	var survivorURI string
-+	var survivorURIs []string
- 	for i, c := range d.containers {
- 		// Sidecars such as MinIO have an HTTP endpoint too, but no /v1/nodes.
- 		if i != nodeIndex && strings.HasPrefix(c.name, "weaviate") {
--			if uri, ok := c.endpoints[HTTP]; ok {
--				survivorURI = uri.uri
--				break
-+			if uri, ok := c.getEndpoints()[HTTP]; ok {
-+				survivorURIs = append(survivorURIs, uri.uri)
- 			}
- 		}
+@@ -195,6 +195,9 @@ func configureAuthorizer(appState *state.State) error {
+ 	} else if appState.ServerConfig.Config.Authorization.AdminList.Enabled {
+ 		appState.Authorizer = adminlist.New(appState.ServerConfig.Config.Authorization.AdminList)
+ 	} else {
++		if appState.ServerConfig.Config.Authentication.AnonymousAccess.Enabled {
++			appState.Logger.Warn("Anonymous access is enabled and no authorization is configured. Server will grant full admin permissions for unauthenticated requests.")
++		}
+ 		appState.Authorizer = &authorization.DummyAuthorizer{}
  	}
--	if survivorURI != "" {
-+	if len(survivorURIs) > 0 {
- 		pollCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
- 		defer cancel()
- 		for {
- 			if pollCtx.Err() != nil {
--				return fmt.Errorf("StopAt[%s]: timed out after 30s waiting for node to be detected as down (polled via %s, ctx err: %w)",
--					stoppedHostname, survivorURI, pollCtx.Err())
-+				return fmt.Errorf("StopAt[%s]: timed out after 30s waiting for node to be detected as down (polled via %v, ctx err: %w)",
-+					stoppedHostname, survivorURIs, pollCtx.Err())
- 			}
--			if !isNodeHealthy(pollCtx, survivorURI, stoppedHostname) {
-+			if !isNodeHealthy(pollCtx, survivorURIs, stoppedHostname) {
- 				if pollCtx.Err() != nil {
- 					continue // cut off by the timeout, not detected as down
- 				}
-@@ -217,23 +216,36 @@ func (d *DockerCompose) StopAt(ctx context.Context, nodeIndex int, timeout *time
+ 
+```
+
+---
+
+### Incident Patch 2: `edbde32c` (2026-12-17)
+**Commit Message**: fix(backups): require explicit permissions to back up and restore users and roles (#13342)
+
+* Allow backups without collections:
+- Accept create requests with no collections when selected users or roles remain.
+- Reject create requests whose resolved selection contains no collections, users, or roles.
+- Restore users or roles from backups without collections while preserving the leader node.
+- Reject collection filters and empty restores for backups without collections.
+- Return immediately when `commitAll` receives no participants.
+- Skip collection authorization for empty inputs and preserve denial when nonempty inputs leave no allowed collection.
+- Document the selection and restore rules for backups without collections.
+
+* Fix unit test of changed behaviour
+
+* Require explicit permissions to back up and restore users and roles:
+- Add `backups/users/<id>` and `backups/roles/<name>` permission resources in the backups domain.
+- Check named users and roles per ID on backup create, and return 403 when one is denied.
+- Narrow an unnamed selection the caller may not export, and record the skip on the descriptor.
+- Require the matching wildcard for each subsystem a restore applies, be
+
+**File**: `adapters/handlers/rest/authz/handlers_authz.go` (modified, +113/-10)
+```diff
+@@ -358,6 +358,69 @@ func (h *authZHandlers) authorizeAssignRolePermissions(ctx context.Context, prin
  	return nil
  }
  
--// isNodeHealthy checks whether a node is reported as HEALTHY via /v1/nodes on
--// a surviving node. Returns false if the node is missing, unhealthy, or the
--// request fails.
--func isNodeHealthy(ctx context.Context, survivorURI, nodeName string) bool {
-+// isNodeHealthy reports whether the first survivor that answers lists nodeName
-+// as HEALTHY on /v1/nodes. It returns false if no survivor answers.
-+func isNodeHealthy(ctx context.Context, survivorURIs []string, nodeName string) bool {
-+	for _, uri := range survivorURIs {
-+		if healthy, answered := nodeStatus(ctx, uri, nodeName); answered {
-+			return healthy
++// withBackupPrincipalGrants maintains legacy behaviour with clients on create. In short,
++// it adds the users and roles backup wildcards for each backups collections policy
++// in the input on role insert, ensuring that the role is given the derived backup grants
++// when they don't request them due to their outdated client.
++//
++// TODO: remove the legacy view three releases after the
++// X-Weaviate-Accept-Backup-Principals header was introduced.
++func withBackupPrincipalGrants(policies []authorization.Policy) []authorization.Policy {
++	out := slices.Clone(policies)
++	for _, p := range policies {
++		for _, grant := range conv.BackupPrincipalGrants(p) {
++			if !slices.Contains(out, grant) {
++				out = append(out, grant)
++			}
 +		}
 +	}
-+	return false
++	return out
 +}
 +
-+// nodeStatus reports whether survivorURI lists nodeName as HEALTHY on
-+// /v1/nodes. answered is false if the survivor gave no valid answer.
-+func nodeStatus(ctx context.Context, survivorURI, nodeName string) (healthy, answered bool) {
- 	u := url.URL{Scheme: "http", Host: survivorURI, Path: "/v1/nodes"}
- 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
- 	if err != nil {
--		return false
-+		return false, false
- 	}
- 	resp, err := http.DefaultClient.Do(req)
- 	if err != nil {
--		return false
-+		return false, false
- 	}
- 	defer resp.Body.Close()
-+	if resp.StatusCode != http.StatusOK {
-+		return false, false
++// backupPrincipalRemovals maintains legacy behaviour with clients on remove. In short,
++// it returns the users and roles backup wildcards that should also be removed when
++// a backups collections policy is removed, ensuring that the role loses the derived
++// backup grants even if the client does not explicitly request them. The result
++// includes wildcards the role does not store, because Store.Execute can run the
++// migration that adds them just before it applies the removal. Removing an
++// absent row is a no-op.
++//
++// TODO: remove the legacy view three releases after the
++// X-Weaviate-Accept-Backup-Principals header was introduced.
++func backupPrincipalRemovals(removed, stored []authorization.Policy) []authorization.Policy {
++	var extras []authorization.Policy
++	for _, p := range removed {
++		grants := conv.BackupPrincipalGrants(p)
++		if grants == nil || !slices.Contains(stored, p) {
++			continue
++		}
++		if slices.ContainsFunc(stored, func(s authorization.Policy) bool {
++			return s.Verb == p.Verb && conv.BackupPrincipalGrants(s) != nil && !slices.Contains(removed, s)
++		}) {
++			continue
++		}
++		for _, grant := range grants {
++			if !slices.Contains(removed, grant) && !slices.Contains(extras, grant) {
++				extras = append(extras, grant)
++			}
++		}
 +	}
- 	body, err := io.ReadAll(resp.Body)
- 	if err != nil {
--		return false
-+		return false, false
++	return extras
++}
++
++// loggedPermissions appends extras to requested, so a role-change log line
++// names every row the write was asked to store or remove. A removal can name
++// rows the role does not hold.
++func (h *authZHandlers) loggedPermissions(requested []*models.Permission, extras []authorization.Policy) []*models.Permission {
++	if len(extras) == 0 {
++		return requested
++	}
++	// PoliciesToPermission always returns a nil error. It skips any policy it
++	// cannot convert.
++	perms, _ := conv.PoliciesToPermission(h.logger, true, extras...)
++	return slices.Concat(requested, perms)
++}
++
+ // logUnstorableInput names who sent a value the policy file cannot store, since
+ // the handlers refuse it before Authorize writes an audit line. It cuts the value
+ // to conv.MaxTargetLength bytes, so a long request cannot make a long log line.
+@@ -432,6 +495,13 @@ func (h *authZHandlers) createRole(params authz.CreateRoleParams, principal *mod
+ 		return authz.NewCreateRoleUnprocessableEntity().WithPayload(cerrors.ErrPayloadFromSingleErr(principal, err))
  	}
- 	var result struct {
- 		Nodes []struct {
-@@ -242,14 +254,14 @@ func isNodeHealthy(ctx context.Context, survivorURI, nodeName string) bool {
- 		} `json:"nodes"`
+ 
++	// Derived rows are authorized below like requested rows. They are appended
++	// after the requested rows.
++	requestedRows := len(rolePolicies)
++	if !conv.AcceptsBackupPrincipals(params.HTTPRequest) {
++		rolePolicies = withBackupPrincipalGrants(rolePolicies)
++	}
++
+ 	// On NS clusters no role may carry ALL-scoped role management; cluster-wide
+ 	// role management exists only as root's wildcard.
+ 	if h.namespacesEnabled && conv.HasAllScopedRolePermission(rolePolicies) {
+@@ -462,7 +532,7 @@ func (h *authZHandlers) createRole(params authz.CreateRoleParams, principal *mod
+ 		"component":   authorization.ComponentName,
+ 		"user":        principal.Username,
+ 		"roleName":    roleName,
+-		"permissions": params.Body.Permissions,
++		"permissions": h.loggedPermissions(params.Body.Permissions, rolePolicies[requestedRows:]),
+ 	}).Info("role created")
+ 
+ 	return authz.NewCreateRoleCreated()
+@@ -501,6 +571,13 @@ func (h *authZHandlers) addPermissions(params authz.AddPermissionsParams, princi
+ 		return authz.NewAddPermissionsUnprocessableEntity().WithPayload(cerrors.ErrPayloadFromSingleErr(principal, err))
  	}
- 	if err := json.Unmarshal(body, &result); err != nil {
--		return false
-+		return false, false
- 	}
- 	for _, n := range result.Nodes {
- 		if n.Name == nodeName {
--			return n.Status == "HEALTHY"
-+			return n.Status == "HEALTHY", true
- 		}
- 	}
--	return false // node not in list = not healthy
-+	return false, true // node not in list = not healthy
+ 
++	// Derived rows are authorized below like requested rows. They are appended
++	// after the requested rows.
++	requestedRows := len(rolePolicies)
++	if !conv.AcceptsBackupPrincipals(params.HTTPRequest) {
++		rolePolicies = withBackupPrincipalGrants(rolePolicies)
++	}
++
+ 	// On NS clusters no role may carry ALL-scoped role management; cluster-wide
+ 	// role management exists only as root's wildcard.
+ 	if h.namespacesEnabled && conv.HasAllScopedRolePermission(rolePolicies) {
+@@ -544,7 +621,7 @@ func (h *authZHandlers) addPermissions(params authz.AddPermissionsParams, princi
+ 		"component":   authorization.ComponentName,
+ 		"user":        princ
+```
+
+**File**: `adapters/handlers/rest/authz/handlers_authz_backup_principals_test.go` (added, +812/-0)
+```diff
+@@ -0,0 +1,812 @@
++//                           _       _
++// __      _____  __ ___   ___  __ _| |_ ___
++// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
++//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
++//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
++//
++//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
++//
++//  CONTACT: hello@weaviate.io
++//
++
++package authz
++
++import (
++	"context"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"slices"
++	"strings"
++	"testing"
++
++	"github.com/go-openapi/runtime/middleware"
++	"github.com/sirupsen/logrus/hooks/test"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/mock"
++	"github.com/stretchr/testify/require"
++
++	"github.com/weaviate/weaviate/adapters/handlers/rest/operations/authz"
++	"github.com/weaviate/weaviate/entities/models"
++	"github.com/weaviate/weaviate/usecases/auth/authentication"
++	"github.com/weaviate/weaviate/usecases/auth/authorization"
++	"github.com/weaviate/weaviate/usecases/auth/authorization/conv"
++	authzerrors "github.com/weaviate/weaviate/usecases/auth/authorization/errors"
++	"github.com/weaviate/weaviate/usecases/auth/authorization/rbac/rbacconf"
++	"github.com/weaviate/weaviate/usecases/config"
++)
++
++var fullRoles = true
++
++// legacyHeaders are the header values that select the legacy view. An empty
++// value sends no header.
++var legacyHeaders = []struct {
++	name   string
++	header string
++}{
++	{name: "no header", header: ""},
++	{name: "header false", header: "false"},
++}
++
++func withHeader(value string) *http.Request {
++	r := httptest.NewRequest(http.MethodGet, "/v1/authz/roles", nil)
++	if value != "" {
++		r.Header.Set(conv.AcceptBackupPrincipalsHeader, value)
++	}
++	return r
++}
++
++var backupsCaller = &models.Principal{Username: "caller", UserType: models.UserTypeInputDb}
++
++// backupsAuthorizer allows every check that deny does not match and records
++// each Authorize call as "<verb> <resources>".
++type backupsAuthorizer struct {
++	deny       func(verb, resource string) bool
++	authorized []string
++}
++
++func (a *backupsAuthorizer) check(principal *models.Principal, verb string, resources []string) error {
++	for _, r := range resources {
++		if a.deny != nil && a.deny(verb, r) {
++			return authzerrors.NewForbidden(principal, verb, r)
++		}
++	}
++	return nil
++}
++
++func (a *backupsAuthorizer) Authorize(_ context.Context, principal *models.Principal, verb string, resources ...string) error {
++	a.authorized = append(a.authorized, verb+" "+strings.Join(resources, ","))
++	return a.check(principal, verb, resources)
++}
++
++func (a *backupsAuthorizer) AuthorizeAndRequireActiveNamespace(_ context.Context, principal *models.Principal, verb string, _ string, resources ...string) error {
++	return a.check(principal, verb, resources)
++}
++
++func (a *backupsAuthorizer) AuthorizeSilent(_ context.Context, principal *models.Principal, verb string, resources ...string) error {
++	return a.check(principal, verb, resources)
++}
++
++func (a *backupsAuthorizer) FilterAuthorizedResources(_ context.Context, principal *models.Principal, verb string, resources ...string) ([]string, error) {
++	var allowed []string
++	for _, r := range resources {
++		if a.check(principal, verb, []string{r}) == nil {
++			allowed = append(allowed, r)
++		}
++	}
++	return allowed, nil
++}
++
++// matchScopeCaller manages roleName only at MATCH scope and lacks every
++// resource in lacking.
++func matchScopeCaller(roleName string, lacking ...string) *backupsAuthorizer {
++	return &backupsAuthorizer{deny: func(verb, resource string) bool {
++		if resource == authorization.Roles(roleName)[0] && strings.HasSuffix(verb, "_"+authorization.ROLE_SCOPE_ALL) {
++			return true
++		}
++		return slices.Contains(lacking, resource)
++	}}
++}
++
++func backupsPermission(action string, target *models.PermissionBackups) *models.Permission {
++	return &models.Permission{Action: &action, Backups: target}
++}
++
++func backupsCollection(action, collection string) *models.Permission {
++	return backupsPermission(action, &models.PermissionBackups{Collection: &collection})
++}
++
++func toPolicies(t *testing.T, perms ...*models.Permission) []authorization.Policy {
++	t.Helper()
++	ptrs, err := conv.PermissionToPolicies(perms...)
++	require.NoError(t, err)
++	out := make([]authorization.Policy, len(ptrs))
++	for i, p := range ptrs {
++		out[i] = *p
++	}
++	return out
++}
++
++// backupsGrants names each backups permission as "<action> <target>=<id>".
++func backupsGrants(perms []*models.Permission) []string {
++	var out []string
++	for _, p := range perms {
++		if p.Action == nil || !strings.HasSuffix(*p.Action, "_backups") || p.Backups == nil {
++			continue
++		}
++		switch b := p.Backups; {
++		case b.User != nil:
++			out = append(out, *p.Action+" user="+*b.User)
++		case b.Role != nil:
++			out = append(out, *p.Action+" role="+*b.Role)
++		case b.Collection != nil:
++			out = append(out, *p.Action+" collection="+*b.Collection)
++		}
++	}
++	return out
++}
++
++func grantsByRole(roles []*models.Role) map[string][]string {
++	out := map[string][]stri
+```
+
+**File**: `adapters/handlers/rest/authz/handlers_authz_delete_role_test.go` (modified, +26/-0)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	"github.com/weaviate/weaviate/adapters/handlers/rest/operations/authz"
+ 	"github.com/weaviate/weaviate/entities/models"
+ 	"github.com/weaviate/weaviate/usecases/auth/authorization"
++	"github.com/weaviate/weaviate/usecases/auth/authorization/conv"
+ )
+ 
+ func TestDeleteRoleSuccess(t *testing.T) {
+@@ -50,6 +51,31 @@ func TestDeleteRoleSuccess(t *testing.T) {
+ 	assert.NotNil(t, parsed)
  }
  
- func (d *DockerCompose) StartAt(ctx context.Context, nodeIndex int) error {
-@@ -263,7 +275,7 @@ func (d *DockerCompose) StartAt(ctx context.Context, nodeIndex int) error {
++func TestDeleteRoleMarker(t *testing.T) {
++	t.Run("deleting the marker name returns 204 and calls no DeleteRoles", func(t *testing.T) {
++		authorizer := authorization.NewMockAuthorizer(t)
++		controller := NewMockControllerAndGetUsers(t)
++		logger, _ := test.NewNullLogger()
++		// These mocks let a handler without the guard reach DeleteRoles. Such a
++		// handler finds the hidden marker absent, passes authorization, and
++		// deletes it.
++		controller.On("GetRoles", mock.Anything).Return(map[string][]authorization.Policy{}, nil).Maybe()
++		authorizer.On("Authorize", mock.Anything, mock.Anything, mock.Anything, mock.Anything).Return(nil).Maybe()
++		controller.On("DeleteRoles", mock.Anything).Return(nil).Maybe()
++		h := &authZHandlers{
++			authorizer: authorizer,
++			controller: controller,
++			logger:     logger,
++		}
++
++		res := h.deleteRole(authz.DeleteRoleParams{ID: conv.BackupPrincipalsMigratedRole, HTTPRequest: req}, &models.Principal{Username: "user1"})
++
++		_, ok := res.(*authz.DeleteRoleNoContent)
++		assert.True(t, ok, "got %T", res)
++		controller.AssertNotCalled(t, "DeleteRoles", mock.Anything)
++	})
++}
++
+ func TestDeleteRoleBadRequest(t *testing.T) {
+ 	type testCase struct {
+ 		name          string
+```
+
+**File**: `adapters/handlers/rest/authz/handlers_authz_get_role_test.go` (modified, +1/-1)
+```diff
+@@ -44,7 +44,7 @@ func TestGetRoleSuccess(t *testing.T) {
+ 		},
  	}
  
- 	endPoints := map[EndpointName]endpoint{}
--	for name, e := range c.endpoints {
-+	for name, e := range c.getEndpoints() {
- 		newURI, err := c.container.PortEndpoint(context.Background(), e.port, "")
- 		if err != nil {
- 			return fmt.Errorf("failed to get new uri for container %q: %w", c.name, err)
-@@ -272,7 +284,7 @@ func (d *DockerCompose) StartAt(ctx context.Context, nodeIndex int) error {
- 	}
- 	// Published before the readiness wait: a wait that times out must not leave
- 	// callers holding the ports the container had before it was stopped.
--	c.endpoints = endPoints
-+	c.setEndpoints(endPoints)
+-	expectedPermissions, err := conv.PoliciesToPermission(logger, policies...)
++	expectedPermissions, err := conv.PoliciesToPermission(logger, false, policies...)
+ 	assert.Nil(t, err)
  
- 	if e, ok := endPoints[HTTP]; ok {
- 		waitStrategy := wait.ForHTTP("/v1/.well-known/ready").WithPort(e.port).
-@@ -317,7 +329,7 @@ func (d *DockerCompose) RestartAt(ctx context.Context, nodeIndex int, timeout *t
- 	}
+ 	returnedPolices := map[string][]authorization.Policy{
+```
+
+**File**: `adapters/handlers/rest/authz/handlers_authz_get_roles_for_group_test.go` (modified, +1/-1)
+```diff
+@@ -111,7 +111,7 @@ func TestGetRolesForGroupSuccess(t *testing.T) {
+ 			assert.True(t, ok)
+ 			assert.NotNil(t, parsed)
  
- 	endPoints := map[EndpointName]endpoint{}
--	for name, e := range c.endpoints {
-+	for name, e := range c.getEndpoints() {
- 		newURI, err := c.container.PortEndpoint(ctx,
+-			permissions, err := conv.PoliciesToPermission(logger, policies...)
++			permissions, err := conv.PoliciesToPermission(logger, false, policies...)
+ 			assert.Nil(t, err)
+ 
+ 			roles := []*models.Role{
+```
+
+**File**: `adapters/handlers/rest/authz/handlers_authz_get_roles_for_user_test.go` (modified, +1/-1)
+```diff
+@@ -111,7 +111,7 @@ func TestGetRolesForUserSuccess(t *testing.T) {
+ 			assert.True(t, ok)
+ 			assert.NotNil(t, parsed)
+ 
+-			permissions, err := conv.PoliciesToPermission(logger, policies...)
++			permissions, err := conv.PoliciesToPermission(logger, false, policies...)
+ 			assert.Nil(t, err)
+ 
+ 			roles := []*models.Role{
+```
+
+**File**: `adapters/handlers/rest/backup_principals_header_test.go` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++//                           _       _
++// __      _____  __ ___   ___  __ _| |_ ___
++// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
++//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
++//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
++//
++//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
++//
++//  CONTACT: hello@weaviate.io
++//
++
++package rest
++
++import (
++	"encoding/json"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++// specRefs returns every "$ref" value in node and its descendants.
++func specRefs(node any) []string {
++	var refs []string
++	switch n := node.(type) {
++	case map[string]any:
++		for k, v := range n {
++			if s, ok := v.(string); ok && k == "$ref" {
++				refs = append(refs, s)
++				continue
++			}
++			refs = append(refs, specRefs(v)...)
++		}
++	case []any:
++		for _, v := range n {
++			refs = append(refs, specRefs(v)...)
++		}
++	}
++	return refs
++}
++
++func TestPermissionReturningOperations(t *testing.T) {
++	var spec struct {
++		Definitions map[string]any            `json:"definitions"`
++		Paths       map[string]map[string]any `json:"paths"`
++	}
++	require.NoError(t, json.Unmarshal(SwaggerJSON, &spec))
++
++	// reachesPermission reports whether refs lead to Permission, directly or
++	// through other definitions. visited breaks reference cycles.
++	var reachesPermission func(refs []string, visited map[string]bool) bool
++	reachesPermission = func(refs []string, visited map[string]bool) bool {
++		for _, ref := range refs {
++			name, ok := strings.CutPrefix(ref, "#/definitions/")
++			if !ok || visited[name] {
++				continue
++			}
++			if name == "Permission" {
++				return true
++			}
++			visited[name] = true
++			if reachesPermission(specRefs(spec.Definitions[name]), visited) {
++				return true
++			}
++		}
++		return false
++	}
++
++	var returningPermissions []string
++	for _, methods := range spec.Paths {
++		for _, item := range methods {
++			op, ok := item.(map[string]any)
++			if !ok {
++				continue
++			}
++			responses, _ := op["responses"].(map[string]any)
++			var successRefs []string
++			for code, response := range responses {
++				if strings.HasPrefix(code, "2") {
++					successRefs = append(successRefs, specRefs(response)...)
++				}
++			}
++			if reachesPermission(successRefs, map[string]bool{}) {
++				id, _ := op["operationId"].(string)
++				returningPermissions = append(returningPermissions, id)
++			}
++		}
++	}
++
++	assert.ElementsMatch(t, []string{
++		"getRoles", "getRole", "getRolesForUser", "getRolesForUserDeprecated", "getRolesForGroup", "getOwnInfo",
++	}, returningPermissions,
++		"the operations returning permissions changed: a new one must pass its request to "+
++			"conv.AcceptsBackupPrincipals and the result to conv.PoliciesToPermission")
++}
+```
+
+**File**: `adapters/handlers/rest/embedded_spec.go` (modified, +44/-14)
+```diff
+@@ -8775,14 +8775,14 @@ func init() {
+           }
+         },
+         "includeRoles": {
+-          "description": "List of RBAC roles to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole RBAC state is captured, including built-in roles and assignments. An empty list or wildcards matching nothing omit the RBAC snapshot; restoring it leaves existing roles untouched. Otherwise, only matching roles are captured. An exact role name that does not exist is rejected. Explicit selectors cannot select built-in roles: exact names are rejected and wildcards exclude them. Selected roles, including built-in roles selected by omission, permit a backup with zero collections. No per-role permission check is applied.",
++          "description": "List of RBAC roles to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole RBAC state is captured, including built-in roles and assignments; this requires permission on all roles (` + "`" + `backups/roles/*` + "`" + `), and the request is refused with 403 otherwise. An empty list or wildcards matching nothing omit the RBAC snapshot, though the backed-up users' built-in role assignments are still carried: restoring such a backup with rolesOptions ` + "`" + `all` + "`" + ` applies those assignments as the whole RBAC state, deleting every existing custom role. When no assignments were carried, the restore leaves existing roles untouched. Send an empty list to back up collections without roles. Otherwise, the matching custom roles are captured. An exact role name that does not exist is rejected. Explicit selectors cannot select built-in roles: exact names are rejected and wildcards exclude them. Selected roles, including built-in roles selected by omission, permit a backup with zero collections. Each named role requires permission on ` + "`" + `backups/roles/\u003cname\u003e` + "`" + `. A wildcard selector expands over every existing custom role and requires one permission that covers everything it could match, whether or not a match exists, or the request is refused with 403: with namespaces enabled, permission on ` + "`" + `ns1:*` + "`" + ` covers ` + "`" + `ns1:*` + "`" + ` and ` + "`" + `ns1:e*` + "`" + `, but permission on ` + "`" + `ns1:editor` + "`" + ` does not cover ` + "`" + `ns1:ed*` + "`" + `. A permission written as a regex, e.g. ` + "`" + `.+` + "`" + `, covers no wildcard selector and no omitted list; use ` + "`" + `*` + "`" + `.",
+           "type": "array",
+           "items": {
+             "type": "string"
+           }
+         },
+         "includeUsers": {
+-          "description": "List of dynamic DB users to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole dynamic-user store is captured. An empty list or wildcards matching nothing omit the user snapshot; restoring it leaves existing users untouched. Otherwise, only matching users are captured. An exact user name that does not exist is rejected. Selected users, including those selected by omission, permit a backup with zero collections. No per-user permission check is applied.",
++          "description": "List of dynamic DB users to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole dynamic-user store is captured; this requires permission on all users (` + "`" + `backups/users/*` + "`" + `), and the request is refused with 403 otherwise. An empty list or wildcards matching nothing omit the user snapshot; restoring it leaves existing users untouched. Send an empty list to back up collections without users. Otherwise, the matching users are captured. An exact user name that does not exist is rejected. Selected users, including those selected by omission, permit a backup with zero collections. Each named user requires permission on ` + "`" + `backups/users/\u003cid\u003e` + "`" + `. A wildcard selector expands over every existing user and requires one permission that covers everything it could match, whether or not a match exists, or the request is refused with 403: with namespaces enabled, permission on ` + "`" + `ns1:*` + "`" + ` covers ` + "`" + `ns1:*` + "`" + ` and ` + "`" + `ns1:a*` + "`" + `, but permission on ` + "`" + `ns1:alice` + "`" + ` does not cover ` + "`" + `ns1:al*` + "`" + `. A permission written as a regex, e.g. ` + "`" + `.+` + "`" + `, covers no wildcard selector and no omitted list; use ` + "`" + `*` + "`" + `.",
+           "type": "array",
+           "items": {
+             "type": "string"
+@@ -10769,13 +10769,23 @@ func init() {
+           }
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14324** (2026-12-16): Merge stable/v1.41 into main (@antas-marcin)
-- **PR #14321** (2026-12-16): fix(test): guard test/docker endpoints and skip unreachable survivors in StopAt (@moogacs)
-- **PR #14319** (closed): feat!: remove classification (@moogacs)
-- **PR #14315** (2026-12-16): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
-- **PR #14312** (2026-12-16): Stop segment cleanup leaving the old .db beside the new one (@dirkkul)
-- **PR #14311** (2026-12-16): refactor(cluster)!: remove the pre-RAFT schema migration (@moogacs)
+- **PR #14343** (closed): Match an OIDC group claim only to the group with that exact name (@dirkkul)
+- **PR #14338** (2026-12-17): Stop callers handing out access to namespaced users they cannot reach (@dirkkul)
+- **PR #14336** (2026-12-17): Allow a desiredCount above 1 on namespaced clusters (@dirkkul)
+- **PR #14333** (2026-12-17): prepare release v1.38.26 (@antas-marcin)
+- **PR #14332** (2026-12-17): chore: remove release template tool (@antas-marcin)
+- **PR #14331** (2026-12-17): Merge stable/v1.41 into main (@antas-marcin)
 
 ---
 
@@ -2617,40 +2810,33 @@ restarting, a failed request or error response ended the wait at once.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security: bump golang.org/x/net lib to v0.65.0
+## X. Empirical Invariant Guard in deadline_test.go
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/handlers/grpc/grpcweb/deadline_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d02e0a73`: security: bump golang.org/x/net lib to v0.65.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6196944d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/grpc/grpcweb/deadline_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	golang.org/x/mod v0.43.0
-	golang.org/x/net v0.65.0
-	golang.org/x/sync v0.25.0
-	golang.org/x/sys v0.51.0
-	golang.org/x/text v0.45.0
-	golang.org/x/crypto v0.61.0 // indirect
-	golang.org/x/tools v0.53.0 // indirect
+	"github.com/sirupsen/logrus/hooks/test"
+	logger, _ := test.NewNullLogger()
+				Logger: logger,
+				ServerConfig: &config.WeaviateConfig{Config: config.Config{
+					AllowHosts: "*",
+				}},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	golang.org/x/mod v0.41.0
-	golang.org/x/net v0.62.0
-	golang.org/x/sync v0.24.0
-	golang.org/x/sys v0.49.0
-	golang.org/x/text v0.43.0
-	golang.org/x/crypto v0.58.0 // indirect
-	golang.org/x/tools v0.51.0 // indirect
+				ServerConfig: &config.WeaviateConfig{Config: config.Config{}},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d02e0a73` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6196944d` are properly handled with clean fallback behavior.

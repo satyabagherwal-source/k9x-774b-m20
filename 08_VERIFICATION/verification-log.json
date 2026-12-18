@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-OETU",
-    "timestamp": "2026-12-16T12:22:05.586Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "038ecdcbcd40dd563df93926f6ce87654c3a52588e735becbe7d54377afd1742",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-OKEQ",
-    "timestamp": "2026-12-16T12:22:12.818Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "a331cbcd1ee49ecd99ed69972612490966135a8dbf64b8650f5ebc1720f7ee09",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-T5HJ",
     "timestamp": "2026-12-16T12:25:46.759Z",
     "repository": "Nanbeige/Nanbeige4.3-33B",
@@ -7490,6 +7460,36 @@
     "repository": "1jehuang/jcode",
     "learningId": "learn-github-1jehuang-jcode",
     "contentHash": "594bf1ce7f29973a63a7fb322013f0dde71fcabcbcb9eeb19f6a093dcbb4112c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-VKXR",
+    "timestamp": "2026-12-18T05:31:06.303Z",
+    "repository": "Ekam/Libra-TTS",
+    "learningId": "learn-huggingface-ekam-libra-tts",
+    "contentHash": "8006f1e8018274f99727cf8308597f6ca785533436024d017887f1cc66d3d413",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-VWGD",
+    "timestamp": "2026-12-18T05:31:21.229Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "df54205734cacd0753d8e7b74de83deb71ec6670d48a02b4938ed3b5bdf28f73",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

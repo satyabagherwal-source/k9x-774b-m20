@@ -19989,3 +19989,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c698526a` | Multi-dimensional audit evidence | 2026-12-18T05:08:36.534Z |
 | `learn-huggingface-google-cellgemma-e4b` | `https://huggingface.co/google/cellgemma-e4b` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-18T05:20:33.028Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `517fc665` | Multi-dimensional audit evidence | 2026-12-18T05:20:35.479Z |
+| `learn-huggingface-ekam-libra-tts` | `https://huggingface.co/Ekam/Libra-TTS` | `hf-ekam-li` | Multi-dimensional audit evidence | 2026-12-18T05:31:06.308Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `edbde32c` | Multi-dimensional audit evidence | 2026-12-18T05:31:21.233Z |

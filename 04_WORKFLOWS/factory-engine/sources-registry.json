@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T05:20:44.146Z",
-    "lastVerified": "2026-12-18T05:20:44.146Z",
+    "lastChecked": "2026-12-18T05:31:25.049Z",
+    "lastVerified": "2026-12-18T05:31:25.049Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T04:42:38.536Z",
-    "lastVerified": "2026-12-18T04:42:38.536Z",
+    "lastChecked": "2026-12-18T05:31:17.762Z",
+    "lastVerified": "2026-12-18T05:31:17.762Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -208,9 +208,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-17T22:44:40.123Z",
+    "lastChecked": "2026-12-18T05:31:12.635Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-17T22:44:40.123Z"
+    "lastVerified": "2026-12-18T05:31:12.635Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -923,14 +923,14 @@
     "officialUrl": "https://github.com/weaviate/weaviate",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T23:43:46.763Z",
-    "lastVerified": "2026-12-16T23:43:46.763Z",
+    "lastChecked": "2026-12-18T05:31:19.627Z",
+    "lastVerified": "2026-12-18T05:31:19.627Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "ff9b7c4035099a2eb713cc4234060df70a9d64d537b57a9f79f3cc7e13f6812f",
+    "contentHash": "df54205734cacd0753d8e7b74de83deb71ec6670d48a02b4938ed3b5bdf28f73",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2646,9 +2646,9 @@
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
     "officialUrl": "https://github.com/Rigellute/spotify-tui",
-    "lastChecked": "2026-12-16T15:52:20.247Z",
+    "lastChecked": "2026-12-18T05:31:02.705Z",
     "revisionIdentifier": "c4dcf6b9",
-    "lastVerified": "2026-12-16T15:52:20.247Z"
+    "lastVerified": "2026-12-18T05:31:02.705Z"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
     "name": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -4017,12 +4017,12 @@
     "lastVerified": "2026-12-17T00:53:25.610Z"
   },
   "krakend-krakend-ce": {
-    "name": "krakend/krakend-ce",
+    "name": "krakend-ce",
     "officialUrl": "https://github.com/krakend/krakend-ce",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T02:18:36.287Z",
-    "lastVerified": "2026-12-17T02:18:36.287Z",
+    "lastChecked": "2026-12-18T05:31:10.186Z",
+    "lastVerified": "2026-12-18T05:31:10.187Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-krakend-krakend-ce",
@@ -4031,7 +4031,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f6a2e260"
   },
   "pixeltable-pixeltable": {
     "name": "pixeltable/pixeltable",
@@ -9571,12 +9572,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "maziyarpanahi-openmed": {
-    "name": "maziyarpanahi/openmed",
+    "name": "openmed",
     "officialUrl": "https://github.com/maziyarpanahi/openmed",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-14T22:29:38.147Z",
-    "lastVerified": "2026-12-14T22:29:38.147Z",
+    "lastChecked": "2026-12-18T05:31:07.957Z",
+    "lastVerified": "2026-12-18T05:31:07.957Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-maziyarpanahi-openmed",
@@ -9585,7 +9586,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d107fec6"
   },
   "seobserver-crawlobserver": {
     "name": "crawlobserver",
@@ -15852,6 +15854,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-google-cellgemma-e4b",
     "contentHash": "290509ec5459ba554d137718ef4c868d335b24aab0885af544db0c60cf96aab7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ekam-libra-tts": {
+    "name": "Ekam/Libra-TTS",
+    "officialUrl": "https://huggingface.co/Ekam/Libra-TTS",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T05:31:05.339Z",
+    "lastVerified": "2026-12-18T05:31:05.339Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ekam-libra-tts",
+    "contentHash": "8006f1e8018274f99727cf8308597f6ca785533436024d017887f1cc66d3d413",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

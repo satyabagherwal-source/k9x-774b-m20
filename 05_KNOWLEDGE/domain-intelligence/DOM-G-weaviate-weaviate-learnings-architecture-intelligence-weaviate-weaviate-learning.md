@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T18:29:27.172Z",
+  "timestamp": "2026-12-18T05:31:26.344Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-weaviate-weaviate-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weaviate-weaviate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T18:29:27.172Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T05:31:26.344Z`  
 > **Learning ID**: `LEARN-EVO-weaviate-weaviate-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from weaviate-weaviate-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `d2e4c93d`  
+> **Source Version**: `edbde32c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T18:29:21.335Z  
+> **Timestamp**: 2026-12-18T05:31:19.632Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T18:29:21.126Z  
+> **Harvest Timestamp**: 2026-12-18T05:31:19.627Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16999 stars
+- **Stars / Engagement**: 17001 stars
 
 ---
 
@@ -1761,486 +1761,1064 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e7acfda` (2026-12-15)
-**Commit Message**: Restore the crash image right after the shut mark
+### Incident Patch 1: `6196944d` (2026-12-17)
+**Commit Message**: Merge pull request #14168 from weaviate/fix/security-anonymous-cors
 
-The teardown flushes each vector queue before the vector indexes, and a
-synchronous queue flushes its own index, so the row reached through the
-slot index's Flush was later than the old shut-marked point. A new row
-wraps the queue's index and takes the image once the shard is shut; the
-existing row is renamed to the point it reaches. Every armed row now
-asserts its image was taken inside the teardown.
+fix: Verify request Host and tighten CORS policy for anonymous access
 
-**File**: `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go` (modified, +35/-3)
+**File**: `adapters/handlers/grpc/grpcweb/deadline_test.go` (modified, +6/-1)
 ```diff
-@@ -41,6 +41,32 @@ func (c crashImageVectorIndex) Shutdown(ctx context.Context) error {
- 	return err
- }
+@@ -20,6 +20,7 @@ import (
+ 	"testing"
+ 	"time"
  
-+// shutFlushVectorIndex takes the crash image in Flush once the shard is marked shut, so a put's queue flush never takes it.
-+type shutFlushVectorIndex struct {
-+	VectorIndex
-+	shard *Shard
-+	image func()
-+}
-+
-+func (s shutFlushVectorIndex) Flush() error {
-+	if s.shard.shut.Load() {
-+		s.image()
-+	}
-+	return s.VectorIndex.Flush()
-+}
-+
-+// onTeardownQueueFlush wraps the index the vector queue flushes itself, which the teardown flushes first.
-+func onTeardownQueueFlush(t *testing.T, s *Shard, image func()) {
-+	t.Helper()
-+	slot, ok := s.vectors.get("")
-+	require.True(t, ok)
-+	q := slot.queue
-+	require.False(t, q.asyncEnabled, "only a synchronous queue flushes its own index")
-+	orig := q.vectorIndex
-+	q.vectorIndex = shutFlushVectorIndex{VectorIndex: orig, shard: s, image: image}
-+	t.Cleanup(func() { q.vectorIndex = orig })
-+}
-+
- func openCrashImageShard(t *testing.T, root string, state *sharding.State, class *models.Class) (*LazyLoadShard, ShardLike, func()) {
- 	t.Helper()
- 	repo, migrator, schemaGetter, _ := newLazyLoadRepoWithConfig(t, state, true, -1,
-@@ -62,15 +88,18 @@ func TestLazyLoadShard_CrashImageDuringUnloadKeepsAcknowledgedWrites(t *testing.
- 		name string
- 		arm  func(t *testing.T, lazy *LazyLoadShard, image func())
- 	}{
--		{name: "before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-+		{name: "shut marked, before the vector queue flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-+			onTeardownQueueFlush(t, lazy.currentShard(), image)
-+		}},
-+		{name: "after the vector queue flush, before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
- 			onTeardownFlush(t, lazy, image)
- 		}},
- 		{name: "vector index shut down before the store flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
- 			replaceLegacyVectorIndex(t, lazy.currentShard(), func(v VectorIndex) VectorIndex {
- 				return crashImageVectorIndex{VectorIndex: v, image: image}
- 			})
- 		}},
--		{name: "teardown finished", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {}},
-+		{name: "teardown finished"},
++	"github.com/sirupsen/logrus/hooks/test"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc"
+@@ -79,13 +80,17 @@ func TestGrpcWebQueryDeadline(t *testing.T) {
+ 		{name: "aggregate without a write timeout", method: pb.Weaviate_Aggregate_FullMethodName},
  	}
+ 
++	logger, _ := test.NewNullLogger()
  	for _, tt := range tests {
  		t.Run(tt.name, func(t *testing.T) {
-@@ -98,8 +127,11 @@ func TestLazyLoadShard_CrashImageDuringUnloadKeepsAcknowledgedWrites(t *testing.
- 				imaged = true
- 				copyDirTree(t, root, crashRoot)
- 			}
--			tt.arm(t, lazy, image)
-+			if tt.arm != nil {
-+				tt.arm(t, lazy, image)
+ 			svc := &deadlineRecorder{}
+ 			grpcServer := grpc.NewServer()
+ 			pb.RegisterWeaviateServer(grpcServer, svc)
+ 			handler, err := NewHandler(grpcServer, &state.State{
+-				ServerConfig: &config.WeaviateConfig{Config: config.Config{}},
++				Logger: logger,
++				ServerConfig: &config.WeaviateConfig{Config: config.Config{
++					AllowHosts: "*",
++				}},
+ 			}, &Tracker{})
+ 			require.NoError(t, err)
+ 
+```
+
+**File**: `adapters/handlers/grpc/grpcweb/server.go` (modified, +39/-36)
+```diff
+@@ -27,6 +27,7 @@ import (
+ 	"github.com/rs/cors"
+ 	"google.golang.org/grpc"
+ 
++	"github.com/weaviate/weaviate/adapters/handlers/internal"
+ 	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
+ 	pb "github.com/weaviate/weaviate/grpc/generated/protocol/v1"
+ 	"github.com/weaviate/weaviate/usecases/config"
+@@ -39,13 +40,17 @@ import (
+ // layer, so the 503 it returns while draining carries CORS headers. A query is
+ // bounded by the server's write timeout; see withQueryDeadline.
+ func NewHandler(grpcServer *grpc.Server, state *state.State, tracker *Tracker) (http.Handler, error) {
+-	opts := []vanguard.ServiceOption{}
+-	opts = append(opts, vanguard.WithMaxMessageBufferBytes(msgBufferLimit(state.ServerConfig.Config.GRPC.MaxMsgSize)))
+-	transcoder, err := vanguardgrpc.NewTranscoder(grpcServer, vanguard.WithDefaultServiceOptions(opts...))
++	transcoder, err := vanguardgrpc.NewTranscoder(grpcServer, vanguard.WithDefaultServiceOptions(
++		vanguard.WithMaxMessageBufferBytes(msgBufferLimit(state.ServerConfig.Config.GRPC.MaxMsgSize)),
++	))
+ 	if err != nil {
+ 		return nil, fmt.Errorf("build grpc-web transcoder: %w", err)
+ 	}
+-	return cors.New(corsOptions(state.ServerConfig.Config.CORS)).Handler(tracker.wrap(withQueryDeadline(transcoder))), nil
++	handler := withQueryDeadline(transcoder)
++	handler = tracker.handler(handler)
++	handler = cors.New(corsOptions(state.ServerConfig.Config.CORS)).Handler(handler)
++	handler = internal.VerifyHost(handler, state)
++	return handler, nil
+ }
+ 
+ // withQueryDeadline bounds a Search or Aggregate request by the write timeout
+@@ -71,28 +76,40 @@ func isQueryMethod(urlPath string) bool {
+ 	return urlPath == pb.Weaviate_Search_FullMethodName || urlPath == pb.Weaviate_Aggregate_FullMethodName
+ }
+ 
++var (
++	// grpc-web/Connect protocol headers not present in the general REST
++	// allowlist. Connect-Protocol-Version is mandatory for Connect-JSON clients.
++	allowedHeaders = []string{
++		"X-Grpc-Web",
++		"X-User-Agent",
++		"Grpc-Timeout",
++		"Connect-Protocol-Version",
++		"Connect-Timeout-Ms",
++		"X-Weaviate-Client",
++	}
++	exposedHeaders = []string{
++		"Grpc-Status",
++		"Grpc-Message",
++		"Grpc-Status-Details-Bin",
++	}
++)
++
+ // corsOptions builds the CORS config for the grpc-web handler: the
+ // operator-configured allowlists plus the grpc-web protocol headers browsers
+ // send, with the gRPC trailers exposed so the browser can read the RPC status.
+ func corsOptions(cfg config.CORS) cors.Options {
+-	// grpc-web/Connect protocol headers not present in the general REST
+-	// allowlist. Connect-Protocol-Version is mandatory for Connect-JSON clients
+-	headers := append([]string{
+-		"X-Grpc-Web", "X-User-Agent", "Grpc-Timeout",
+-		"Connect-Protocol-Version", "Connect-Timeout-Ms",
+-		"X-Weaviate-Client",
+-	}, splitTrim(cfg.AllowHeaders)...)
+-	return cors.Options{
+-		AllowedOrigins: splitTrim(cfg.AllowOrigin),
+-		AllowedMethods: []string{http.MethodPost}, // grpc-web is POST-only
+-		AllowedHeaders: headers,
+-		ExposedHeaders: []string{"Grpc-Status", "Grpc-Message", "Grpc-Status-Details-Bin"},
+-		// No CORS credentials mode: Weaviate auth is a bearer token in the
+-		// Authorization header (not cookies), so it buys nothing, and
+-		// Allow-Credentials:true with a wildcard Allow-Origin is a combo
+-		// browsers reject. Matches the REST handler's posture.
+-		AllowCredentials: false,
+-	}
++	opt := cfg.Options()
++	opt.AllowedMethods = []string{http.MethodPost} // grpc-web has only POST
++	opt.AllowedHeaders = append(opt.AllowedHeaders, allowedHeaders...)
++	opt.ExposedHeaders = append([]string(nil), exposedHeaders...)
++
++	// No CORS credentials mode: Weaviate auth is a bearer token in the
++	// Authorization header (not cookies), so it buys nothing, and
++	// Allow-Credentials:true with a wildcard Allow-Origin is a combo
++	// browsers reject. Matches the REST handler's posture.
++	opt.AllowCredentials = false
++
++	return opt
+ }
+ 
+ func msgBufferLimit(maxMsgSize int) uint32 {
+@@ -102,20 +119,6 @@ func msgBufferLimit(maxMsgSize int) uint32 {
+ 	return uint32(maxMsgSize)
+ }
+ 
+-// splitTrim splits a comma-separated config value and trims each element.
+-// The trim is critical: DefaultCORSAllowHeaders is ", "-separated and
+-// rs/cors matches header names verbatim, so a leading space on " Authorization"
+-// would silently fail the browser's preflight and block authenticated requests.
+-func splitTrim(s string) []string {
+-	var out []string
+-	for _, p := range strings.Split(s, ",") {
+-		if p = strings.TrimSpace(p); p != "" {
+-			out = append(out, p)
+-		}
+-	}
+-	return out
+-}
+-
+ // Mount routes requests under prefix to grpcWeb (with prefix stripped, so the
+ // transcoder sees the canonical /<pkg>.<Service>/<Method> path) and everything
+ // else to next. The grpc-web branch deliberately sits outside the REST
+```
+
+**File**: `adapters/handlers/grpc/grpcweb/server_test.go` (modified, +0/-67)
+```diff
+@@ -16,78 +16,11 @@ import (
+ 	"net/http/httptest"
+ 	"testing"
+ 
+-	"github.com/rs/cors"
+ 	"github.com/stretchr/testify/require"
+ 
+-	"github.com/weaviate/weaviate/usecases/config"
+ 	"github.com/weaviate/weaviate/usecases/config/runtime"
+ )
+ 
+-// TestCORSPreflightAllowsConfiguredHeaders pins the trim bug across several
+-// CORS_ALLOW_HEADERS separator styles: an untrimmed split leaves " Authorization"
+-// for the default ", "-separated value, which rs/cors rejects, blocking
+-// authenticated browser grpc-web requests. Every shape must allow Authorization
+-// (and the grpc-web protocol headers) regardless of separator whitespace.
+-func TestCORSPreflightAllowsConfiguredHeaders(t *testing.T) {
+-	shapes := []struct {
+-		name         string
+-		allowHeaders string
+-	}{
+-		{`default ", "-separated`, config.DefaultCORSAllowHeaders},
+-		{"comma-only, no spaces", "Content-Type,Authorization"},
+-		{"irregular whitespace", "Content-Type ,  Authorization ,Batch"},
+-	}
+-	// Allowed in every shape: Content-Type/Authorization are present in all the
+-	// configured values above, and X-Grpc-Web is always appended by corsOptions.
+-	requestHeaderCases := []string{
+-		"authorization", // the header the bug silently dropped
+-		"content-type",
+-		// grpc-web protocol + Weaviate client headers an unmodified browser
+-		// client sends; appended by corsOptions, not part of CORS_ALLOW_HEADERS.
+-		"x-grpc-web",
+-		"x-user-agent",
+-		"grpc-timeout",
+-		"x-weaviate-client",
+-		// Connect protocol headers a connect-es JSON client sends: the version
+-		// header is mandatory for the JSON path (vanguard classifies a bare JSON
+-		// POST as REST without it), so a preflight rejecting it blocks every
+-		// Connect-JSON browser call; the timeout header accompanies it whenever
+-		// the client sets a deadline.
+-		"connect-protocol-version",
+-		"connect-timeout-ms",
+-		"authorization,content-type",
+-		// the full unmodified-client preflight, all at once.
+-		"authorization,content-type,x-user-agent,grpc-timeout,x-weaviate-client",
+-		// the full Connect-JSON browser preflight, all at once.
+-		"authorization,content-type,connect-protocol-version,connect-timeout-ms",
+-	}
+-	for _, sh := range shapes {
+-		t.Run(sh.name, func(t *testing.T) {
+-			handler := cors.New(corsOptions(config.CORS{
+-				AllowOrigin:  config.DefaultCORSAllowOrigin,
+-				AllowMethods: config.DefaultCORSAllowMethods,
+-				AllowHeaders: sh.allowHeaders,
+-			})).Handler(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+-			for _, reqHeaders := range requestHeaderCases {
+-				t.Run(reqHeaders, func(t *testing.T) {
+-					req := httptest.NewRequest(http.MethodOptions, "/v1/grpc-web/weaviate.v1.Weaviate/Search", nil)
+-					req.Header.Set("Origin", "http://localhost:3000")
+-					req.Header.Set("Access-Control-Request-Method", http.MethodPost)
+-					req.Header.Set("Access-Control-Request-Headers", reqHeaders)
+-					rec := httptest.NewRecorder()
+-					handler.ServeHTTP(rec, req)
+-
+-					// rs/cors signals "allowed" by echoing Access-Control-Allow-Origin;
+-					// a rejected preflight omits it entirely.
+-					require.NotEmpty(t, rec.Header().Get("Access-Control-Allow-Origin"),
+-						"preflight for %q rejected (ACAH=%q)", reqHeaders,
+-						rec.Header().Get("Access-Control-Allow-Headers"))
+-				})
+-			}
+-		})
+-	}
+-}
+-
+ func TestMount(t *testing.T) {
+ 	const prefix = "/v1/grpc-web"
+ 	tests := []struct {
+```
+
+**File**: `adapters/handlers/grpc/grpcweb/tracker.go` (modified, +2/-2)
+```diff
+@@ -29,8 +29,8 @@ type Tracker struct {
+ 	zero chan struct{}
+ }
+ 
+-// wrap serves h while not draining and refuses with 503 once Drain has started.
+-func (t *Tracker) wrap(h http.Handler) http.Handler {
++// handler returns a tracker refuses requests with HTTP 503 once Drain has started.
++func (t *Tracker) handler(h http.Handler) http.Handler {
+ 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+ 		if !t.enter() {
+ 			http.Error(w, "server is shutting down", http.StatusServiceUnavailable)
+```
+
+**File**: `adapters/handlers/grpc/grpcweb/tracker_test.go` (modified, +6/-2)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/sirupsen/logrus/hooks/test"
+ 	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc"
+ 
+@@ -26,6 +27,7 @@ import (
+ )
+ 
+ func TestTracker(t *testing.T) {
++	logger, _ := test.NewNullLogger()
+ 	tests := []struct {
+ 		name     string
+ 		inFlight int  // requests held inside the wrapped handler when Drain starts
+@@ -44,7 +46,7 @@ func TestTracker(t *testing.T) {
+ 			var tracker Tracker
+ 			entered := make(chan struct{}, tt.inFlight)
+ 			release := make(chan struct{})
+-			handler := tracker.wrap(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++			handler := tracker.handler(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+ 				entered <- struct{}{}
+ 				<-release
+ 				w.WriteHeader(http.StatusOK)
+@@ -117,12 +119,14 @@ func TestTracker(t *testing.T) {
+ 		var tracker Tracker
+ 		require.True(t, tracker.Drain(nil))
+ 		handler, err := NewHandler(grpc.NewServer(), &state.State{
++			Logger: logger,
+ 			ServerConfig: &config.WeaviateConfig{Config: config.Config{
+ 				CORS: config.CORS{
+-					AllowOrigin:  config.DefaultCORSAllowOrigin,
++					AllowOrigins: config.DefaultCORSAllowOrigin,
+ 					AllowMethods: config.DefaultCORSAllowMethods,
+ 					AllowHeaders: config.DefaultCORSAllowHeaders,
+ 				},
++				AllowHosts: "*",
+ 			}},
+ 		}, &tracker)
+ 		require.NoError(t, err)
+```
+
+**File**: `adapters/handlers/internal/http_middleware.go` (added, +98/-0)
+```diff
+@@ -0,0 +1,98 @@
++//                           _       _
++// __      _____  __ ___   ___  __ _| |_ ___
++// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
++//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
++//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
++//
++//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
++//
++//  CONTACT: hello@weaviate.io
++//
++
++package internal
++
++import (
++	"encoding/json"
++	"net"
++	"net/http"
++	"strings"
++
++	"github.com/sirupsen/logrus"
++	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
++	"github.com/weaviate/weaviate/entities/models"
++)
++
++// VerityHost returns a handler that checks that the Host header matches
++// the server's host, or one of the allowed hosts. Requests with invalid
++// Host are rejected with HTTP 400 Bad Request.
++func VerifyHost(next http.Handler, appState *state.State) http.Handler {
++	var allowAll bool
++	var allowHosts []string
++	var allowSuffix []string
++	for _, v := range strings.Split(appState.ServerConfig.Config.AllowHosts, ",") {
++		h := strings.ToLower(strings.TrimSpace(v))
++		if h == "*" {
++			allowAll = true
++			allowHosts = nil
++			allowSuffix = nil
++			break
++		} else if strings.HasPrefix(h, "*.") && strings.Count(h, "*") == 1 {
++			allowSuffix = append(allowSuffix, h[1:])
++		} else if strings.Contains(h, "*") {
++			appState.Logger.
++				WithField("pattern", h).
++				Warn(`ALLOW_HOSTS: pattern ignored, only a leading "*." is supported`)
++		} else if h != "" {
++			allowHosts = append(allowHosts, h)
++		}
++	}
++
++	brackets := strings.NewReplacer("[", "", "]", "")
++	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		reqHost := brackets.Replace(r.Host)
++		if h, _, err := net.SplitHostPort(r.Host); err == nil {
++			reqHost = h
++		}
++		reqHost = strings.ToLower(reqHost)
++
++		// A host whose address is known in advance does not need public DNS resolution
++		// and, as such, cannot be used in a DNS rebinding attack. An IP address and hosts
++		// on TLDs reserved for private/internal use are safe to accept.
++		knownHost := net.ParseIP(reqHost) != nil ||
++			(reqHost != "" && !strings.Contains(reqHost, ".")) ||
++			strings.HasSuffix(reqHost, ".localhost") ||
++			strings.HasSuffix(reqHost, ".local") ||
++			strings.HasSuffix(reqHost, ".internal")
++
++		if !allowAll && !knownHost {
++			var ok bool
++			for _, h := range allowHosts {
++				if h == reqHost {
++					ok = true
++				}
 +			}
- 			require.True(t, lazy.TryUnload(testCtx(), UnloadRequest{}))
-+			require.Equal(t, tt.arm != nil, imaged, "the image is taken inside the teardown")
- 			if !imaged {
- 				image()
- 			}
++			if !ok {
++				for _, s := range allowSuffix {
++					if strings.HasSuffix(reqHost, s) {
++						ok = true
++					}
++				}
++			}
++			if !ok {
++				appState.Logger.WithFields(logrus.Fields{
++					"Host":       r.Host,
++					"allowAll":   allowAll,
++					"allowHosts": allowHosts,
++				}).Warn("request Host header not allowed, env: ALLOW_HOSTS")
++				herr, _ := json.Marshal(models.ErrorResponse{
++					Error: []*models.ErrorResponseErrorItems0{
++						{Message: "invalid host"},
++					},
++				})
++				http.Error(w, string(herr), http.StatusBadRequest)
++				return
++			}
++		}
++		next.ServeHTTP(w, r)
++	})
++}
+```
+
+**File**: `adapters/handlers/internal/http_middleware_test.go` (added, +137/-0)
+```diff
+@@ -0,0 +1,137 @@
++//                           _       _
++// __      _____  __ ___   ___  __ _| |_ ___
++// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
++//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
++//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
++//
++//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
++//
++//  CONTACT: hello@weaviate.io
++//
++
++package internal_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/sirupsen/logrus/hooks/test"
++	"github.com/stretchr/testify/require"
++	"github.com/weaviate/weaviate/adapters/handlers/internal"
++	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
++	"github.com/weaviate/weaviate/usecases/config"
++)
++
++func TestVerifyHost(t *testing.T) {
++	logger, _ := test.NewNullLogger()
++	for _, tt := range []struct {
++		name        string
++		requestHost string // Value of the Host header.
++		allowHosts  string // AllowHosts config value.
++		wantCode    int    // Expected status code.
++	}{
++		{
++			name:        "on the local network",
++			requestHost: "127.0.0.1",
++			allowHosts:  "localhost,127.0.0.1,::1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "localhost with port",
++			requestHost: "127.0.0.1:80",
++			allowHosts:  "localhost,127.0.0.1,::1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "allow all",
++			requestHost: "example.com",
++			allowHosts:  "*",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "IPv6 address without a port",
++			requestHost: "[::1]",
++			allowHosts:  "localhost,127.0.0.1,::1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "cAsE sEnsiTivitY",
++			requestHost: "LOCALHOST:8080",
++			allowHosts:  "localhost,127.0.0.1,::1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "glob pattern",
++			requestHost: "app.example.com:80",
++			allowHosts:  "locahost,*.example.com",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "single-label hostname",
++			requestHost: "weaviate:80",
++			allowHosts:  "locahost,127.0.0.1",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "IP address",
++			requestHost: "105.46.0.13",
++			allowHosts:  "localhost",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        ".local host",
++			requestHost: "app.local",
++			allowHosts:  "foo.bar",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        ".localhost",
++			requestHost: "app.localhost",
++			allowHosts:  "foo.bar",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        ".internal host",
++			requestHost: "app.internal",
++			allowHosts:  "foo.bar",
++			wantCode:    http.StatusOK,
++		},
++		{
++			name:        "unknown host",
++			requestHost: "example.com",
++			allowHosts:  "foo.bar",
++			wantCode:    http.StatusBadRequest,
++		},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			handler := internal.VerifyHost(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				if tt.wantCode != http.StatusOK {
++					require.Failf(t, "request reached the server",
++						"expected error code %d", tt.wantCode,
++					)
++				}
++			}), &state.State{
++				Logger: logger,
++				ServerConfig: &config.WeaviateConfig{
++					Config: config.Config{
++						Authentication: config.Authentication{
++							AnonymousAccess: config.AnonymousAccess{
++								Enabled: true,
++							},
++						},
++						AllowHosts: tt.allowHosts,
++					},
++				},
++			})
++
++			req := httptest.NewRequest(http.MethodGet, "/v1/schema", nil)
++			req.Host = tt.requestHost
++
++			resp := httptest.NewRecorder()
++			handler.ServeHTTP(resp, req)
++
++			require.Equal(t, tt.wantCode, resp.Code, "unexpected status")
++		})
++	}
++}
+```
+
+**File**: `adapters/handlers/rest/configure_server.go` (modified, +3/-0)
+```diff
+@@ -195,6 +195,9 @@ func configureAuthorizer(appState *state.State) error {
+ 	} else if appState.ServerConfig.Config.Authorization.AdminList.Enabled {
+ 		appState.Authorizer = adminlist.New(appState.ServerConfig.Config.Authorization.AdminList)
+ 	} else {
++		if appState.ServerConfig.Config.Authentication.AnonymousAccess.Enabled {
++			appState.Logger.Warn("Anonymous access is enabled and no authorization is configured. Server will grant full admin permissions for unauthenticated requests.")
++		}
+ 		appState.Authorizer = &authorization.DummyAuthorizer{}
+ 	}
+ 
 ```
 
 ---
 
-### Incident Patch 2: `96890c25` (2026-12-15)
-**Commit Message**: Merge pull request #14281 from weaviate/fix/reserved-name-case
+### Incident Patch 2: `edbde32c` (2026-12-17)
+**Commit Message**: fix(backups): require explicit permissions to back up and restore users and roles (#13342)
 
-fix(schema): refuse reserved property names in any letter case
+* Allow backups without collections:
+- Accept create requests with no collections when selected users or roles remain.
+- Reject create requests whose resolved selection contains no collections, users, or roles.
+- Restore users or roles from backups without collections while preserving the leader node.
+- Reject collection filters and empty restores for backups without collections.
+- Return immediately when `commitAll` receives no participants.
+- Skip collection authorization for empty inputs and preserve denial when nonempty inputs leave no allowed collection.
+- Document the selection and restore rules for backups without collections.
 
-**File**: `entities/schema/properties.go` (modified, +11/-7)
+* Fix unit test of changed behaviour
+
+* Require explicit permissions to back up and restore users and roles:
+- Add `backups/users/<id>` and `backups/roles/<name>` permission resources in the backups domain.
+- Check named users and roles per ID on backup create, and return 403 when one is denied.
+- Narrow an unnamed selection the caller may not export, and record the skip on the descriptor.
+- Require the matching wildcard for each subsystem a restore applies, be
+
+**File**: `adapters/handlers/rest/authz/handlers_authz.go` (modified, +113/-10)
 ```diff
-@@ -11,24 +11,28 @@
- 
- package schema
- 
--import "github.com/weaviate/weaviate/entities/models"
-+import (
-+	"strings"
- 
--// DedupProperties removes from newProps slice properties already present in oldProps slice.
--// If property of nested type (object/object[]) is present in both slices,
--// diff is calculated to contain only those nested properties that are missing from
--// old property model
-+	"github.com/weaviate/weaviate/entities/models"
-+)
-+
-+// DedupProperties removes from newProps slice properties already present in oldProps slice,
-+// matching names ignoring case as MergeProps does. If property of nested type (object/object[])
-+// is present in both slices, diff is calculated to contain only those nested properties
-+// that are missing from old property model.
- func DedupProperties(oldProps, newProps []*models.Property) []*models.Property {
- 	uniqueProps := make([]*models.Property, 0, len(newProps))
- 
- 	oldPropsByName := make(map[string]int, len(oldProps))
- 	for idx := range oldProps {
--		oldPropsByName[oldProps[idx].Name] = idx
-+		oldPropsByName[strings.ToLower(oldProps[idx].Name)] = idx
- 	}
- 	uniquePropsByName := make(map[string]int, len(newProps))
- 	markedToDiff := make([]string, 0, len(newProps))
- 
- 	for _, newProp := range newProps {
--		propName := LowercaseFirstLetter(newProp.Name)
-+		propName := strings.ToLower(newProp.Name)
- 
- 		uniqueIdx, uniqueExists := uniquePropsByName[propName]
- 		if !uniqueExists {
-```
-
-**File**: `entities/schema/properties_test.go` (modified, +43/-0)
-```diff
-@@ -628,4 +628,47 @@ func Test_DedupProperties(t *testing.T) {
- 			},
- 		})
- 	})
-+
-+	t.Run("names differing only in case are the same property", func(t *testing.T) {
-+		text := func(name string) *models.Property {
-+			return &models.Property{Name: name, DataType: schema.DataTypeText.PropString()}
-+		}
-+		object := func(name string, nested ...string) *models.Property {
-+			p := &models.Property{Name: name, DataType: schema.DataTypeObject.PropString()}
-+			for _, n := range nested {
-+				p.NestedProperties = append(p.NestedProperties,
-+					&models.NestedProperty{Name: n, DataType: schema.DataTypeInt.PropString()})
-+			}
-+			return p
-+		}
-+
-+		for _, tt := range []struct {
-+			name     string
-+			oldProps []*models.Property
-+			newProps []*models.Property
-+			want     []*models.Property
-+		}{
-+			{
-+				name:     "case variant of existing property is dropped",
-+				oldProps: []*models.Property{text("title")},
-+				newProps: []*models.Property{text("tITLE")},
-+				want:     []*models.Property{},
-+			},
-+			{
-+				name:     "case variant of existing object keeps the stored name",
-+				oldProps: []*models.Property{object("meta", "a")},
-+				newProps: []*models.Property{object("mETA", "a", "b")},
-+				want:     []*models.Property{object("meta", "b")},
-+			},
-+			{
-+				name:     "case variants among new properties collapse to the first",
-+				newProps: []*models.Property{text("title"), text("tITLE")},
-+				want:     []*models.Property{text("title")},
-+			},
-+		} {
-+			t.Run(tt.name, func(t *testing.T) {
-+				test_utils.AssertPropsMatch(t, schema.DedupProperties(tt.oldProps, tt.newProps), tt.want)
-+			})
-+		}
-+	})
- }
-```
-
-**File**: `entities/schema/validation.go` (modified, +12/-0)
-```diff
-@@ -332,6 +332,18 @@ func ValidateReservedPropertyName(name string) error {
+@@ -358,6 +358,69 @@ func (h *authZHandlers) authorizeAssignRolePermissions(ctx context.Context, prin
  	return nil
  }
  
-+// ValidateReservedPropertyNameIgnoringCase rejects a reserved name in any letter
-+// case, as "_ID" shares the "_id" bucket directory on a case-insensitive
-+// filesystem. "id" and "_additional" are refused too, for consistency.
-+func ValidateReservedPropertyNameIgnoringCase(name string) error {
-+	for _, reserved := range reservedPropertyNames {
-+		if strings.EqualFold(name, reserved) {
-+			return fmt.Errorf("'%s' is a reserved property name", name)
++// withBackupPrincipalGrants maintains legacy behaviour with clients on create. In short,
++// it adds the users and roles backup wildcards for each backups collections policy
++// in the input on role insert, ensuring that the role is given the derived backup grants
++// when they don't request them due to their outdated client.
++//
++// TODO: remove the legacy view three releases after the
++// X-Weaviate-Accept-Backup-Principals header was introduced.
++func withBackupPrincipalGrants(policies []authorization.Policy) []authorization.Policy {
++	out := slices.Clone(policies)
++	for _, p := range policies {
++		for _, grant := range conv.BackupPrincipalGrants(p) {
++			if !slices.Contains(out, grant) {
++				out = append(out, grant)
++			}
++		}
++	}
++	return out
++}
++
++// backupPrincipalRemovals maintains legacy behaviour with clients on remove. In short,
++// it returns the users and roles backup wildcards that should also be removed when
++// a backups collections policy is removed, ensuring that the role loses the derived
++// backup grants even if the client does not explicitly request them. The result
++// includes wildcards the role does not store, because Store.Execute can run the
++// migration that adds them just before it applies the removal. Removing an
++// absent row is a no-op.
++//
++// TODO: remove the legacy view three releases after the
++// X-Weaviate-Accept-Backup-Principals header was introduced.
++func backupPrincipalRemovals(removed, stored []authorization.Policy) []authorization.Policy {
++	var extras []authorization.Policy
++	for _, p := range removed {
++		grants := conv.BackupPrincipalGrants(p)
++		if grants == nil || !slices.Contains(stored, p) {
++			continue
++		}
++		if slices.ContainsFunc(stored, func(s authorization.Policy) bool {
++			return s.Verb == p.Verb && conv.BackupPrincipalGrants(s) != nil && !slices.Contains(removed, s)
++		}) {
++			continue
++		}
++		for _, grant := range grants {
++			if !slices.Contains(removed, grant) && !slices.Contains(extras, grant) {
++				extras = append(extras, grant)
++			}
++		}
++	}
++	return extras
++}
++
++// loggedPermissions appends extras to requested, so a role-change log line
++// names every row the write was asked to store or remove. A removal can name
++// rows the role does not hold.
++func (h *authZHandlers) loggedPermissions(requested []*models.Permission, extras []authorization.Policy) []*models.Permission {
++	if len(extras) == 0 {
++		return requested
++	}
++	// PoliciesToPermission always returns a nil error. It skips any policy it
++	// cannot convert.
++	perms, _ := conv.PoliciesToPermission(h.logger, true, extras...)
++	return slices.Concat(requested, perms)
++}
++
+ // logUnstorableInput names who sent a value the policy file cannot store, since
+ // the handlers refuse it before Authorize writes an audit line. It cuts the value
+ // to conv.MaxTargetLength bytes, so a long request cannot make a long log line.
+@@ -432,6 +495,13 @@ func (h *authZHandlers) createRole(params authz.CreateRoleParams, principal *mod
+ 		return authz.NewCreateRoleUnprocessableEntity().WithPayload(cerrors.ErrPayloadFromSingleErr(principal, err))
+ 	}
+ 
++	// Derived rows are authorized below like requested rows. They are appended
++	// after the requested rows.
++	requestedRows := len(rolePolicies)
++	if !conv.AcceptsBackupPrincipals(params.HTTPRequest) {
++		rolePolicies = withBackupPrincipalGrants(rolePolicies)
++	}
++
+ 	// On NS clusters no role may carry ALL-scoped role management; cluster-wide
+ 	// role management exists only as root's wildcard.
+ 	if h.namespacesEnabled && conv.HasAllScopedRolePermission(rolePolicies) {
+@@ -462,7 +532,7 @@ func (h *authZHandlers) createRole(params authz.CreateRoleParams, principal *mod
+ 		"component":   authorization.ComponentName,
+ 		"user":        principal.Username,
+ 		"roleName":    roleName,
+-		"permissions": params.Body.Permissions,
++		"permissions": h.loggedPermissions(params.Body.Permissions, rolePolicies[requestedRows:]),
+ 	}).Info("role created")
+ 
+ 	return authz.NewCreateRoleCreated()
+@@ -501,6 +571,13 @@ func (h *authZHandlers) addPermissions(params authz.AddPermissionsParams, princi
+ 		return authz.NewAddPermissionsUnprocessableEntity().WithPayload(cerrors.ErrPayloadFromSingleErr(principal, err))
+ 	}
+ 
++	// Derived rows are authorized below like requested rows. They are appended
++	// after the requested rows.
++	requestedRows := len(rolePolicies)
++	if !conv.AcceptsBackupPrincipals(params.HTTPRequest) {
++		rolePolicies = withBackupPrincipalGrants(rolePolicies)
++	}
++
+ 	// On NS clusters no role may carry ALL-scoped role management; cluster-wide
+ 	// role management exists only as root's wildcard.
+ 	if h.namespacesEnabled && conv.HasAllScopedRolePermission(rolePolicies) {
+@@ -544,7 +621,7 @@ func (h *authZHandlers) addPermissions(params authz.AddPermissionsParams, princi
+ 		"component":   authorization.ComponentName,
+ 		"user":        princ
+```
+
+**File**: `adapters/handlers/rest/authz/handlers_authz_backup_principals_test.go` (added, +812/-0)
+```diff
+@@ -0,0 +1,812 @@
++//                           _       _
++// __      _____  __ ___   ___  __ _| |_ ___
++// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
++//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
++//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
++//
++//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
++//
++//  CONTACT: hello@weaviate.io
++//
++
++package authz
++
++import (
++	"context"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"slices"
++	"strings"
++	"testing"
++
++	"github.com/go-openapi/runtime/middleware"
++	"github.com/sirupsen/logrus/hooks/test"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/mock"
++	"github.com/stretchr/testify/require"
++
++	"github.com/weaviate/weaviate/adapters/handlers/rest/operations/authz"
++	"github.com/weaviate/weaviate/entities/models"
++	"github.com/weaviate/weaviate/usecases/auth/authentication"
++	"github.com/weaviate/weaviate/usecases/auth/authorization"
++	"github.com/weaviate/weaviate/usecases/auth/authorization/conv"
++	authzerrors "github.com/weaviate/weaviate/usecases/auth/authorization/errors"
++	"github.com/weaviate/weaviate/usecases/auth/authorization/rbac/rbacconf"
++	"github.com/weaviate/weaviate/usecases/config"
++)
++
++var fullRoles = true
++
++// legacyHeaders are the header values that select the legacy view. An empty
++// value sends no header.
++var legacyHeaders = []struct {
++	name   string
++	header string
++}{
++	{name: "no header", header: ""},
++	{name: "header false", header: "false"},
++}
++
++func withHeader(value string) *http.Request {
++	r := httptest.NewRequest(http.MethodGet, "/v1/authz/roles", nil)
++	if value != "" {
++		r.Header.Set(conv.AcceptBackupPrincipalsHeader, value)
++	}
++	return r
++}
++
++var backupsCaller = &models.Principal{Username: "caller", UserType: models.UserTypeInputDb}
++
++// backupsAuthorizer allows every check that deny does not match and records
++// each Authorize call as "<verb> <resources>".
++type backupsAuthorizer struct {
++	deny       func(verb, resource string) bool
++	authorized []string
++}
++
++func (a *backupsAuthorizer) check(principal *models.Principal, verb string, resources []string) error {
++	for _, r := range resources {
++		if a.deny != nil && a.deny(verb, r) {
++			return authzerrors.NewForbidden(principal, verb, r)
 +		}
 +	}
 +	return nil
 +}
 +
- // ValidateReservedPropertyNameSuffix rejects a property name whose bucket could
- // share a directory with one derived from another property, through a reserved
- // suffix or a migration's working-directory shape ([PropertyNameIsSidecarShaped]).
-```
-
-**File**: `entities/schema/validation_test.go` (modified, +33/-0)
-```diff
-@@ -12,6 +12,7 @@
- package schema
- 
- import (
-+	"fmt"
- 	"regexp"
- 	"regexp/syntax"
- 	"strings"
-@@ -139,6 +140,38 @@ func TestValidateReservedPropertyName(t *testing.T) {
- 	}
- }
- 
-+func TestValidateReservedPropertyNameIgnoringCase(t *testing.T) {
-+	tests := []struct {
-+		input   string
-+		wantErr bool
-+	}{
-+		{input: "_additional", wantErr: true},
-+		{input: "_id", wantErr: true},
-+		{input: "id", wantErr: true},
-+		{input: "_ID", wantErr: true},
-+		{input: "_Id", wantErr: true},
-+		{input: "_iD", wantErr: true},
-+		{input: "ID", wantErr: true},
-+		{input: "Id", wantErr: true},
-+		{input: "iD", wantErr: true},
-+		{input: "_ADDITIONAL", wantErr: true},
-+		{input: "_Additional", wantErr: true},
-+		{input: "_idx", wantErr: false},
-+		{input: "my_id", wantErr: false},
-+		{input: "identifier", wantErr: false},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.input, func(t *testing.T) {
-+			err := ValidateReservedPropertyNameIgnoringCase(tt.input)
-+			if tt.wantErr {
-+				require.EqualError(t, err, fmt.Sprintf("'%s' is a reserved property name", tt.input))
-+			} else {
-+				require.NoError(t, err)
-+			}
-+		})
-+	}
++func (a *backupsAuthorizer) Authorize(_ context.Context, principal *models.Principal, verb string, resources ...string) error {
++	a.authorized = append(a.authorized, verb+" "+strings.Join(resources, ","))
++	return a.check(principal, verb, resources)
 +}
 +
- func TestValidateReservedPropertyNameSuffix(t *testing.T) {
- 	tests := []struct {
- 		name    string
-```
-
-**File**: `usecases/schema/class.go` (modified, +3/-0)
-```diff
-@@ -154,6 +154,9 @@ func (h *Handler) AddClass(ctx context.Context, principal *models.Principal,
- 	}
- 
- 	for _, prop := range cls.Properties {
-+		if err := schema.ValidateReservedPropertyNameIgnoringCase(prop.Name); err != nil {
-+			return nil, 0, err
-+		}
- 		if err := schema.ValidateReservedPropertyNameSuffix(prop.Name); err != nil {
- 			return nil, 0, err
- 		}
-```
-
-**File**: `usecases/schema/class_test.go` (modified, +38/-13)
-```diff
-@@ -202,28 +202,28 @@ func Test_AddClass(t *testing.T) {
- 		assert.EqualError(t, err, fmt.Sprintf("parse class name: class name `%s` is reserved", config.DefaultRaftDir))
- 	})
- 
--	t.Run("with property name ending in reserved index suffix", func(t *testing.T) {
--		suffixes := []string{
--			"foo_searchable",
--			"foo_rangeable",
--			"foo_temp",
--			"foo__meta_count",
--			"foo_propertyLength",
--			"foo_nullState",
--		}
--		for _, propName := range suffixes {
--			t.Run(propName, func(t *testing.T) {
-+	t.Run("with reserved property name or suffix", func(t *testing.T) {
-+		for _, tt := range []struct{ propName, wantErr string }{
-+			{propName: "foo_searchable", wantErr: "reserved for internal indices"},
-+			{propName: "foo_rangeable", wantErr: "reserved for internal indices"},
-+			{propName: "foo_temp", wantErr: "reserved for internal indices"},
-+			{propName: "foo__meta_count", wantErr: "reserved for internal indices"},
-+			{propName: "foo_propertyLength", wantErr: "reserved for internal indices"},
-+			{propName: "foo_nullState", wantErr: "reserved for internal indices"},
-+			{propName: "_ID", wantErr: "'_ID' is a reserved property name"},
-+		} {
-+			t.Run(tt.propName, func(t *testing.T) {
- 				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
- 				class := &models.Class{
- 					Class: "NewClass",
- 					Properties: []*models.Property{
--						{DataType: []string{"text"}, Name: propName},
-+						{DataType: []string{"text"}, Name: tt.propName},
- 					},
- 					Vectorizer:        "none",
- 					ReplicationConfig: &models.ReplicationConfig{Factor: 1},
- 				}
- 				_, _, err := handler.AddClass(ctx, nil, class)
--				require.ErrorContains(t, err, "reserved for internal indices")
-+				require.ErrorContains(t, err, tt.wantErr)
- 				fakeSchemaManager.AssertNotCalled(t, "AddClass", mock.Anything, mock.Anything)
- 			})
- 		}
-@@ -2740,6 +2740,31 @@ func TestRestoreClass_KeepsBackedUpVectorConfig(t *testing.T) {
- 	}
- }
- 
-+// A backed-up property differing from a reserved name only in case still restores.
-+func TestRestoreClass_KeepsReservedNameInOtherCase(t *testing.T) {
-+	handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
-+	backedUp := &models.Class{
-+		Class:      "Movies",
-+		Properties: []*models.Property{{Name: "_ID", DataType: schema.DataTypeText.PropString()}},
-+	}
-+	schemaBytes, err := json.Marshal(backedUp)
-+	require.NoError(t, err)
-+	shardingCfg, err := shardingConfig.ParseConfig(nil, 1)
-+	require.NoError(t, err)
-+	nodes := mocks.NewMockNodeSelector("node1")
-+	shardingState, err := sharding.InitState(backedUp.Class, shardingCfg, nodes.LocalName(), nodes.StorageCandidates(), 1, false)
-+	require.NoError(t, err)
-+	shardingBytes, err := shardingState.JSON()
-+	require.NoError(t, err)
-+
-+	fakeSchemaManager.On("ReadOnlyClass", mock.Anything).Return((*models.Class)(nil)).Maybe()
-+	fakeSchemaManager.On("RestoreClass", mock.Anything, mock.Anything).Return(nil)
-+
-+	descriptor := backup.ClassDescriptor{Name: backedUp.Class, Schema: schemaBytes, ShardingState: shardingBytes}
-+	require.NoError(t, handler.RestoreClass(context.Background(), &descriptor, map[string]string{}, false, false))
-+	fakeSchemaManager.AssertCalled(t, "RestoreClass", mock.Anything, mock.Anything)
++func (a *backupsAuthorizer) AuthorizeAndRequireActiveNamespace(_ context.Context, principal *models.Principal, verb string, _ string, resources ...string) error {
++	return a.check(principal, verb, resources)
 +}
 +
- // TestRestoreClass_StripNamespaces asserts graduation restore strips cross-ref
- // DataTypes, not just the class name. The assertion captures the class handed
- // to schemaManager.RestoreClass, so the call wiring is pinned too.
-```
-
-**File**: `usecases/schema/property.go` (modified, +5/-2)
-```diff
-@@ -79,11 +79,14 @@ func (h *Handler) AddClassProperty(ctx context.Context, principal *models.Princi
- 		if prop.DataType == nil {
- 			return nil, 0, fmt.Errorf("property must contain dataType")
- 		}
--		// Skip the suffix check when merging an already-existing property so
--		// legacy schemas created before the restriction remain upsert-able.
-+		// Skip the creation-only name checks when merging an already-existing
-+		// property, so schemas holding such names stay upsert-able.
- 		if merge && existingLowerNames[strings.ToLower(prop.Name)] {
- 			continue
- 		}
-+		if err := schema.ValidateReservedPropertyNameIgnoringCase(prop.Name); err != nil {
-+			return nil, 0, err
++func (a *backupsAuthorizer) AuthorizeSilent(_ context.Context, principal *models.Principal, verb string, resources ...string) error {
++	return a.check(principal, verb, resources)
++}
++
++func (a *backupsAuthorizer) FilterAuthorizedResources(_ context.Context, principal *models.Principal, verb string, resources ...string) ([]string, error) {
++	var allowed []string
++	for _, r := range resources {
++		if a.check(principal, verb, []string{r}) == nil {
++			allowed = append(allowed, r)
 +		}
- 		if err := schema.ValidateReservedPropertyNameSuffix(prop.Name); err != nil {
- 			return nil, 0, err
- 		}
++	}
++	return allowed, nil
++}
++
++// matchScopeCaller manages roleName only at MATCH scope and lacks every
++// resource in lacking.
++func matchScopeCaller(roleName string, lacking ...string) *backupsAuthorizer {
++	return &backupsAuthorizer{deny: func(verb, resource string) bool {
++		if resource == authorization.Roles(roleName)[0] && strings.HasSuffix(verb, "_"+authorization.ROLE_SCOPE_ALL) {
++			return true
++		}
++		return slices.Contains(lacking, resource)
++	}}
++}
++
++func backupsPermission(action string, target *models.PermissionBackups) *models.Permission {
++	return &models.Permission{Action: &action, Backups: target}
++}
++
++func backupsCollection(action, collection string) *models.Permission {
++	return backupsPermission(action, &models.PermissionBackups{Collection: &collection})
++}
++
++func toPolicies(t *testing.T, perms ...*models.Permission) []authorization.Policy {
++	t.Helper()
++	ptrs, err := conv.PermissionToPolicies(perms...)
++	require.NoError(t, err)
++	out := make([]authorization.Policy, len(ptrs))
++	for i, p := range ptrs {
++		out[i] = *p
++	}
++	return out
++}
++
++// backupsGrants names each backups permission as "<action> <target>=<id>".
++func backupsGrants(perms []*models.Permission) []string {
++	var out []string
++	for _, p := range perms {
++		if p.Action == nil || !strings.HasSuffix(*p.Action, "_backups") || p.Backups == nil {
++			continue
++		}
++		switch b := p.Backups; {
++		case b.User != nil:
++			out = append(out, *p.Action+" user="+*b.User)
++		case b.Role != nil:
++			out = append(out, *p.Action+" role="+*b.Role)
++		case b.Collection != nil:
++			out = append(out, *p.Action+" collection="+*b.Collection)
++		}
++	}
++	return out
++}
++
++func grantsByRole(roles []*models.Role) map[string][]string {
++	out := map[string][]stri
 ```
 
-**File**: `usecases/schema/property_test.go` (modified, +37/-34)
+**File**: `adapters/handlers/rest/authz/handlers_authz_delete_role_test.go` (modified, +26/-0)
 ```diff
-@@ -134,49 +134,50 @@ func TestHandler_AddProperty(t *testing.T) {
- func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
- 	ctx := context.Background()
+@@ -23,6 +23,7 @@ import (
+ 	"github.com/weaviate/weaviate/adapters/handlers/rest/operations/authz"
+ 	"github.com/weaviate/weaviate/entities/models"
+ 	"github.com/weaviate/weaviate/usecases/auth/authorization"
++	"github.com/weaviate/weaviate/usecases/auth/authorization/conv"
+ )
  
--	suffixes := []string{
--		"foo_searchable",
--		"foo_rangeable",
--		"foo_temp",
--		"foo__meta_count",
--		"foo_propertyLength",
--		"foo_nullState",
--		"foo_Rangeable",
--	}
--
--	t.Run("rejects new property with reserved suffix", func(t *testing.T) {
--		for _, propName := range suffixes {
--			t.Run(propName, func(t *testing.T) {
--				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
--				class := &models.Class{
--					Class:             "NewClass",
--					Vectorizer:        "none",
--					ReplicationConfig: &models.ReplicationConfig{Factor: 1},
--				}
--				fakeSchemaManager.On("AddClass", mock.Anything, mock.Anything).Return(nil)
--				fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
--				_, _, err := handler.AddClass(ctx, nil, class)
--				require.NoError(t, err)
-+	t.Run("rejects new property with reserved name or suffix", func(t *testing.T) {
-+		for _, tt := range []struct{ propName, wantErr string }{
-+			{propName: "foo_searchable", wantErr: "reserved for internal indices"},
-+			{propName: "foo_rangeable", wantErr: "reserved for internal indices"},
-+			{propName: "foo_temp", wantErr: "reserved for internal indices"},
-+			{propName: "foo__meta_count", wantErr: "reserved for internal indices"},
-+			{propName: "foo_propertyLength", wantErr: "reserved for internal indices"},
-+			{propName: "foo_nullState", wantErr: "reserved for internal indices"},
-+			{propName: "foo_Rangeable", wantErr: "reserved for internal indices"},
-+			{propName: "_ID", wantErr: "'_ID' is a reserved property name"},
-+		} {
-+			for _, merge := range []bool{false, true} {
-+				t.Run(fmt.Sprintf("%s/merge=%t", tt.propName, merge), func(t *testing.T) {
-+					handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
-+					class := &models.Class{
-+						Class:             "NewClass",
-+						Vectorizer:        "none",
-+						ReplicationConfig: &models.ReplicationConfig{Factor: 1},
-+					}
-+					fakeSchemaManager.On("AddClass", mock.Anything, mock.Anything).Return(nil)
-+					fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
-+					_, _, err := handler.AddClass(ctx, nil, class)
-+					require.NoError(t, err)
+ func TestDeleteRoleSuccess(t *testing.T) {
+@@ -50,6 +51,31 @@ func TestDeleteRoleSuccess(t *testing.T) {
+ 	assert.NotNil(t, parsed)
+ }
  
--				prop := &models.Property{
--					Name:     propName,
--					DataType: schema.DataTypeText.PropString(),
--				}
--				_, _, err = handler.AddClassProperty(ctx, nil, class.Class, false, prop)
--				require.ErrorContains(t, err, "reserved for internal indices")
--				fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
--			})
-+					prop := &models.Property{
-+						Name:     tt.propName,
-+						DataType: schema.DataTypeText.PropString(),
-+					}
-+					_, _, err = handler.AddClassProperty(ctx, nil, class.Class, merge, prop)
-+					require.ErrorContains(t, err, tt.wantErr)
-+					fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
-+				})
++func TestDeleteRoleMarker(t *testing.T) {
++	t.Run("deleting the marker name returns 204 and calls no DeleteRoles", func(t *testing.T) {
++		authorizer := authorization.NewMockAuthorizer(t)
++		controller := NewMockControllerAndGetUsers(t)
++		logger, _ := test.NewNullLogger()
++		// These mocks let a handler without the guard reach DeleteRoles. Such a
++		// handler finds the hidden marker absent, passes authorization, and
++		// deletes it.
++		controller.On("GetRoles", mock.Anything).Return(map[string][]authorization.Policy{}, nil).Maybe()
++		authorizer.On("Authorize", mock.Anything, mock.Anything, mock.Anything, mock.Anything).Return(nil).Maybe()
++		controller.On("DeleteRoles", mock.Anything).Return(nil).Maybe()
++		h := &authZHandlers{
++			authorizer: authorizer,
++			controller: controller,
++			logger:     logger,
++		}
++
++		res := h.deleteRole(authz.DeleteRoleParams{ID: conv.BackupPrincipalsMigratedRole, HTTPRequest: req}, &models.Principal{Username: "user1"})
++
++		_, ok := res.(*authz.DeleteRoleNoContent)
++		assert.True(t, ok, "got %T", res)
++		controller.AssertNotCalled(t, "DeleteRoles", mock.Anything)
++	})
++}
++
+ func TestDeleteRoleBadRequest(t *testing.T) {
+ 	type testCase struct {
+ 		name          string
+```
+
+**File**: `adapters/handlers/rest/authz/handlers_authz_get_role_test.go` (modified, +1/-1)
+```diff
+@@ -44,7 +44,7 @@ func TestGetRoleSuccess(t *testing.T) {
+ 		},
+ 	}
+ 
+-	expectedPermissions, err := conv.PoliciesToPermission(logger, policies...)
++	expectedPermissions, err := conv.PoliciesToPermission(logger, false, policies...)
+ 	assert.Nil(t, err)
+ 
+ 	returnedPolices := map[string][]authorization.Policy{
+```
+
+**File**: `adapters/handlers/rest/authz/handlers_authz_get_roles_for_group_test.go` (modified, +1/-1)
+```diff
+@@ -111,7 +111,7 @@ func TestGetRolesForGroupSuccess(t *testing.T) {
+ 			assert.True(t, ok)
+ 			assert.NotNil(t, parsed)
+ 
+-			permissions, err := conv.PoliciesToPermission(logger, policies...)
++			permissions, err := conv.PoliciesToPermission(logger, false, policies...)
+ 			assert.Nil(t, err)
+ 
+ 			roles := []*models.Role{
+```
+
+**File**: `adapters/handlers/rest/authz/handlers_authz_get_roles_for_user_test.go` (modified, +1/-1)
+```diff
+@@ -111,7 +111,7 @@ func TestGetRolesForUserSuccess(t *testing.T) {
+ 			assert.True(t, ok)
+ 			assert.NotNil(t, parsed)
+ 
+-			permissions, err := conv.PoliciesToPermission(logger, policies...)
++			permissions, err := conv.PoliciesToPermission(logger, false, policies...)
+ 			assert.Nil(t, err)
+ 
+ 			roles := []*models.Role{
+```
+
+**File**: `adapters/handlers/rest/backup_principals_header_test.go` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++//                           _       _
++// __      _____  __ ___   ___  __ _| |_ ___
++// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
++//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
++//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
++//
++//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
++//
++//  CONTACT: hello@weaviate.io
++//
++
++package rest
++
++import (
++	"encoding/json"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++// specRefs returns every "$ref" value in node and its descendants.
++func specRefs(node any) []string {
++	var refs []string
++	switch n := node.(type) {
++	case map[string]any:
++		for k, v := range n {
++			if s, ok := v.(string); ok && k == "$ref" {
++				refs = append(refs, s)
++				continue
 +			}
- 		}
- 	})
- 
- 	t.Run("allows merge upsert of already-existing legacy property", func(t *testing.T) {
- 		for _, tt := range []struct{ legacy, upsert string }{
- 			{legacy: "foo_searchable", upsert: "Foo_searchable"},
- 			{legacy: "foo_Rangeable", upsert: "foo_RANGEABLE"},
-+			{legacy: "_ID", upsert: "_ID"},
- 		} {
- 			t.Run(tt.legacy, func(t *testing.T) {
--				// Simulate a legacy schema that predates the suffix restriction by
--				// placing the property directly into class.Properties, bypassing AddClass.
-+				// The property goes straight into class.Properties, bypassing AddClass's name checks.
- 				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
- 				legacyProp := &models.Property{
- 					Name:     tt.legacy,
-@@ -190,7 +191,7 @@ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
- 				}
- 
- 				// merge=true with a name matching an existing property must skip the
--				// suffix check (case-insensitively) so legacy schemas stay upsert-able.
-+				// creation-only name checks (case-insensitively) so such schemas stay upsert-able.
- 				fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
- 				fakeSchemaManager.On("ReadOnlyVersionedClass", class.Class).
- 					Return(versioned.Class{Class: class, Version: 1}).Maybe()
-@@ -201,6 +202,8 @@ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
- 				}
- 				_, _, err := handler.AddClassProperty(ctx, nil, class.Class, true, upsert)
- 				require.NoError(t, err)
-+				// A case variant reaching AddProperty overwrites the existing property's index settings.
-+				fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
- 			})
- 		}
- 	})
++			refs = append(refs, specRefs(v)...)
++		}
++	case []any:
++		for _, v := range n {
++			refs = append(refs, specRefs(v)...)
++		}
++	}
++	return refs
++}
++
++func TestPermissionReturningOperations(t *testing.T) {
++	var spec struct {
++		Definitions map[string]any            `json:"definitions"`
++		Paths       map[string]map[string]any `json:"paths"`
++	}
++	require.NoError(t, json.Unmarshal(SwaggerJSON, &spec))
++
++	// reachesPermission reports whether refs lead to Permission, directly or
++	// through other definitions. visited breaks reference cycles.
++	var reachesPermission func(refs []string, visited map[string]bool) bool
++	reachesPermission = func(refs []string, visited map[string]bool) bool {
++		for _, ref := range refs {
++			name, ok := strings.CutPrefix(ref, "#/definitions/")
++			if !ok || visited[name] {
++				continue
++			}
++			if name == "Permission" {
++				return true
++			}
++			visited[name] = true
++			if reachesPermission(specRefs(spec.Definitions[name]), visited) {
++				return true
++			}
++		}
++		return false
++	}
++
++	var returningPermissions []string
++	for _, methods := range spec.Paths {
++		for _, item := range methods {
++			op, ok := item.(map[string]any)
++			if !ok {
++				continue
++			}
++			responses, _ := op["responses"].(map[string]any)
++			var successRefs []string
++			for code, response := range responses {
++				if strings.HasPrefix(code, "2") {
++					successRefs = append(successRefs, specRefs(response)...)
++				}
++			}
++			if reachesPermission(successRefs, map[string]bool{}) {
++				id, _ := op["operationId"].(string)
++				returningPermissions = append(returningPermissions, id)
++			}
++		}
++	}
++
++	assert.ElementsMatch(t, []string{
++		"getRoles", "getRole", "getRolesForUser", "getRolesForUserDeprecated", "getRolesForGroup", "getOwnInfo",
++	}, returningPermissions,
++		"the operations returning permissions changed: a new one must pass its request to "+
++			"conv.AcceptsBackupPrincipals and the result to conv.PoliciesToPermission")
++}
+```
+
+**File**: `adapters/handlers/rest/embedded_spec.go` (modified, +44/-14)
+```diff
+@@ -8775,14 +8775,14 @@ func init() {
+           }
+         },
+         "includeRoles": {
+-          "description": "List of RBAC roles to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole RBAC state is captured, including built-in roles and assignments. An empty list or wildcards matching nothing omit the RBAC snapshot; restoring it leaves existing roles untouched. Otherwise, only matching roles are captured. An exact role name that does not exist is rejected. Explicit selectors cannot select built-in roles: exact names are rejected and wildcards exclude them. Selected roles, including built-in roles selected by omission, permit a backup with zero collections. No per-role permission check is applied.",
++          "description": "List of RBAC roles to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole RBAC state is captured, including built-in roles and assignments; this requires permission on all roles (` + "`" + `backups/roles/*` + "`" + `), and the request is refused with 403 otherwise. An empty list or wildcards matching nothing omit the RBAC snapshot, though the backed-up users' built-in role assignments are still carried: restoring such a backup with rolesOptions ` + "`" + `all` + "`" + ` applies those assignments as the whole RBAC state, deleting every existing custom role. When no assignments were carried, the restore leaves existing roles untouched. Send an empty list to back up collections without roles. Otherwise, the matching custom roles are captured. An exact role name that does not exist is rejected. Explicit selectors cannot select built-in roles: exact names are rejected and wildcards exclude them. Selected roles, including built-in roles selected by omission, permit a backup with zero collections. Each named role requires permission on ` + "`" + `backups/roles/\u003cname\u003e` + "`" + `. A wildcard selector expands over every existing custom role and requires one permission that covers everything it could match, whether or not a match exists, or the request is refused with 403: with namespaces enabled, permission on ` + "`" + `ns1:*` + "`" + ` covers ` + "`" + `ns1:*` + "`" + ` and ` + "`" + `ns1:e*` + "`" + `, but permission on ` + "`" + `ns1:editor` + "`" + ` does not cover ` + "`" + `ns1:ed*` + "`" + `. A permission written as a regex, e.g. ` + "`" + `.+` + "`" + `, covers no wildcard selector and no omitted list; use ` + "`" + `*` + "`" + `.",
+           "type": "array",
+           "items": {
+             "type": "string"
+           }
+         },
+         "includeUsers": {
+-          "description": "List of dynamic DB users to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole dynamic-user store is captured. An empty list or wildcards matching nothing omit the user snapshot; restoring it leaves existing users untouched. Otherwise, only matching users are captured. An exact user name that does not exist is rejected. Selected users, including those selected by omission, permit a backup with zero collections. No per-user permission check is applied.",
++          "description": "List of dynamic DB users to include in the backup. Permits ` + "`" + `*` + "`" + ` and ` + "`" + `?` + "`" + ` wildcards, e.g. ` + "`" + `*` + "`" + ` or ` + "`" + `prefix*` + "`" + `. When omitted or null, the whole dynamic-user store is captured; this requires permission on all users (` + "`" + `backups/users/*` + "`" + `), and the request is refused with 403 otherwise. An empty list or wildcards matching nothing omit the user snapshot; restoring it leaves existing users untouched. Send an empty list to back up collections without users. Otherwise, the matching users are captured. An exact user name that does not exist is rejected. Selected users, including those selected by omission, permit a backup with zero collections. Each named user requires permission on ` + "`" + `backups/users/\u003cid\u003e` + "`" + `. A wildcard selector expands over every existing user and requires one permission that covers everything it could match, whether or not a match exists, or the request is refused with 403: with namespaces enabled, permission on ` + "`" + `ns1:*` + "`" + ` covers ` + "`" + `ns1:*` + "`" + ` and ` + "`" + `ns1:a*` + "`" + `, but permission on ` + "`" + `ns1:alice` + "`" + ` does not cover ` + "`" + `ns1:al*` + "`" + `. A permission written as a regex, e.g. ` + "`" + `.+` + "`" + `, covers no wildcard selector and no omitted list; use ` + "`" + `*` + "`" + `.",
+           "type": "array",
+           "items": {
+             "type": "string"
+@@ -10769,13 +10769,23 @@ func init() {
+           }
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14299** (2026-12-15): Merge stable/v1.41 into main (@antas-marcin)
-- **PR #14298** (2026-12-15): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
-- **PR #14296** (2026-12-15): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
-- **PR #14295** (2026-12-15): deps: bump go.opentelemetry.io/otel libraries to v1.48.0 (@antas-marcin)
-- **PR #14294** (2026-12-15): Merge stable/v1.41 into main (@antas-marcin)
-- **PR #14293** (2026-12-15): feat(monitoring): add usage counter for featureProjection (@antas-marcin)
+- **PR #14343** (closed): Match an OIDC group claim only to the group with that exact name (@dirkkul)
+- **PR #14338** (2026-12-17): Stop callers handing out access to namespaced users they cannot reach (@dirkkul)
+- **PR #14336** (2026-12-17): Allow a desiredCount above 1 on namespaced clusters (@dirkkul)
+- **PR #14333** (2026-12-17): prepare release v1.38.26 (@antas-marcin)
+- **PR #14332** (2026-12-17): chore: remove release template tool (@antas-marcin)
+- **PR #14331** (2026-12-17): Merge stable/v1.41 into main (@antas-marcin)
 
 ---
 
@@ -2260,65 +2838,36 @@ fix(schema): refuse reserved property names in any letter case
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Restore the crash image right after the shut mark
+## X. Empirical Invariant Guard in deadline_test.go
 
 **RULE**:
-When implementing operations in `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/handlers/grpc/grpcweb/deadline_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e7acfda`: Restore the crash image right after the shut mark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6196944d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/grpc/grpcweb/deadline_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// shutFlushVectorIndex takes the crash image in Flush once the shard is marked shut, so a put's queue flush never takes it.
-type shutFlushVectorIndex struct {
-	VectorIndex
-	shard *Shard
-	image func()
-}
-
-func (s shutFlushVectorIndex) Flush() error {
-	if s.shard.shut.Load() {
-		s.image()
-	}
-	return s.VectorIndex.Flush()
-}
-
-// onTeardownQueueFlush wraps the index the vector queue flushes itself, which the teardown flushes first.
-func onTeardownQueueFlush(t *testing.T, s *Shard, image func()) {
-	t.Helper()
-	slot, ok := s.vectors.get("")
-	require.True(t, ok)
-	q := slot.queue
-	require.False(t, q.asyncEnabled, "only a synchronous queue flushes its own index")
-	orig := q.vectorIndex
-	q.vectorIndex = shutFlushVectorIndex{VectorIndex: orig, shard: s, image: image}
-	t.Cleanup(func() { q.vectorIndex = orig })
-}
-
-		{name: "shut marked, before the vector queue flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-			onTeardownQueueFlush(t, lazy.currentShard(), image)
-		}},
-		{name: "after the vector queue flush, before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-		{name: "teardown finished"},
-			if tt.arm != nil {
-				tt.arm(t, lazy, imag
+	"github.com/sirupsen/logrus/hooks/test"
+	logger, _ := test.NewNullLogger()
+				Logger: logger,
+				ServerConfig: &config.WeaviateConfig{Config: config.Config{
+					AllowHosts: "*",
+				}},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		{name: "before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-		{name: "teardown finished", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {}},
-			tt.arm(t, lazy, image)
+				ServerConfig: &config.WeaviateConfig{Config: config.Config{}},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e7acfda` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6196944d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

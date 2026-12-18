@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T05:20:48.573Z",
+  "last_updated": "2026-12-18T05:31:28.818Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-18T04:54:03.759Z",
+      "processed_at": "2026-12-18T05:31:27.423Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1158,7 +1158,7 @@
       "staged_for_review": 1
     },
     "weaviate-weaviate-learnings.md": {
-      "processed_at": "2026-12-15T18:29:26.934Z",
+      "processed_at": "2026-12-18T05:31:26.051Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4223,7 +4223,7 @@
       "staged_for_review": 1
     },
     "hf-ekam-libra-tts-learnings.md": {
-      "processed_at": "2026-12-11T03:00:40.299Z",
+      "processed_at": "2026-12-18T05:31:25.246Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11778,
+  "total_dossiers_evaluated": 11781,
   "total_canonical_promoted": 1051,
-  "total_staged_for_review": 8728
+  "total_staged_for_review": 8730
 }

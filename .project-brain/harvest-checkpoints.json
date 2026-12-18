@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T05:20:35.489Z",
+  "last_updated": "2026-12-18T05:31:21.242Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "ff9b7c4035099a2eb713cc4234060df70a9d64d537b57a9f79f3cc7e13f6812f",
-      "verified_at": "2026-12-16T23:43:48.742Z",
+      "content_hash": "df54205734cacd0753d8e7b74de83deb71ec6670d48a02b4938ed3b5bdf28f73",
+      "verified_at": "2026-12-18T05:31:21.241Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:43:48.742Z"
+      "last_updated": "2026-12-18T05:31:21.241Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",
@@ -21006,14 +21006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ekam-libra-tts",
-      "content_hash": "b61e1ce14e5eb8ea486048240a7cd7bc63f1cb3240c95ca0aec65390e73fb556",
-      "verified_at": "2026-12-11T03:00:19.363Z",
+      "content_hash": "8006f1e8018274f99727cf8308597f6ca785533436024d017887f1cc66d3d413",
+      "verified_at": "2026-12-18T05:31:06.324Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:00:19.363Z"
+      "last_updated": "2026-12-18T05:31:06.324Z"
     },
     "oracomputing/Inkling-2-Mini-Ora-GGUF": {
       "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",

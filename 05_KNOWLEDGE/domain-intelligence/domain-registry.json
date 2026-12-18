@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T05:20:48.025Z",
+  "last_updated": "2026-12-18T05:31:28.316Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -11881,8 +11881,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "6d9a6d89eb04e308ee415407e1157bb76edcfad5912a5baf458eb2d3750db596",
-      "created_at": "2026-12-16T23:43:49.488Z"
+      "content_hash": "ab643366db0aaf4ab3bee7bb511696c48d159f1a89a4f88458e526b33522b11e",
+      "created_at": "2026-12-18T05:31:21.936Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -30567,8 +30567,8 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-learnings-architecture-intelligence-weaviate-weaviate-learning.md",
       "repository": "weaviate-weaviate-learnings",
-      "content_hash": "3d3fb0e038e936d219c60ae7fd72932ad2376ac0c15252c7f9e394842d0ffa22",
-      "created_at": "2026-12-15T18:29:27.655Z"
+      "content_hash": "979ec75ec3a6ae78e03d233b30eb8ea4dd67bbc1a0433fd06e4fb0adf1eb4157",
+      "created_at": "2026-12-18T05:31:26.830Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants",
@@ -33443,8 +33443,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b8bffead152a1f662c65c61e7f05a291b1686cca42f7272dff851f6574a969ae",
-      "created_at": "2026-12-18T04:54:04.678Z"
+      "content_hash": "6d1208a2c0a65cc257c0ee7bcc7e8ac31369b590967a0ab7e8f1671166e1d185",
+      "created_at": "2026-12-18T05:31:28.316Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -54893,8 +54893,8 @@
       "title": "Research & Knowledge Intelligence: Ekam/Libra-TTS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-research-knowledge-intelligence-ekam-libra-tts-core-invariants.md",
       "repository": "Ekam/Libra-TTS",
-      "content_hash": "14a499b2663fd932105f055d106bf91655122c835f05ab202624afafb08c61b0",
-      "created_at": "2026-12-11T03:00:19.672Z"
+      "content_hash": "90dc32de184be2b800c6982d95c55bb406de4e224615a43d9a788112ee505d61",
+      "created_at": "2026-12-18T05:31:06.676Z"
     },
     "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants",
@@ -54953,8 +54953,8 @@
       "title": "Research & Knowledge Intelligence: hf-ekam-libra-tts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-learnings-research-knowledge-intelligence-hf-ekam-libra-tts-le.md",
       "repository": "hf-ekam-libra-tts-learnings",
-      "content_hash": "3e2769a6eb3b3f02eda0fc305d11e1910f5cda4a849222f40a083a71ef6d51bb",
-      "created_at": "2026-12-11T03:00:40.633Z"
+      "content_hash": "57f2c08c69ebd63e479bc32d60c358caf8f8071ad1794ac731ea44940493a9d7",
+      "created_at": "2026-12-18T05:31:25.660Z"
     },
     "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari",

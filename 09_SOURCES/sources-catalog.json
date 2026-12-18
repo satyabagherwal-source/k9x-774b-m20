@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "7e47152f",
+    "sourceVersion": "edbde32c",
     "license": "NOASSERTION",
-    "contentHash": "ff9b7c4035099a2eb713cc4234060df70a9d64d537b57a9f79f3cc7e13f6812f",
-    "lastHarvestedAt": "2026-12-16T23:43:48.731Z",
+    "contentHash": "df54205734cacd0753d8e7b74de83deb71ec6670d48a02b4938ed3b5bdf28f73",
+    "lastHarvestedAt": "2026-12-18T05:31:21.233Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -13895,8 +13895,8 @@
     "sourceUrl": "https://huggingface.co/Ekam/Libra-TTS",
     "sourceVersion": "hf-ekam-libra-tts",
     "license": "Open-Source",
-    "contentHash": "b61e1ce14e5eb8ea486048240a7cd7bc63f1cb3240c95ca0aec65390e73fb556",
-    "lastHarvestedAt": "2026-12-11T03:00:19.354Z",
+    "contentHash": "8006f1e8018274f99727cf8308597f6ca785533436024d017887f1cc66d3d413",
+    "lastHarvestedAt": "2026-12-18T05:31:06.308Z",
     "learningId": "learn-huggingface-ekam-libra-tts"
   },
   "hf-oracomputing-inkling-2-mini-ora-gguf": {
