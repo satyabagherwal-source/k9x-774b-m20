@@ -20119,3 +20119,6 @@
 | `CYCLE-20261218-JNOX` | `2026-12-18T20:17:37.713Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-deeporg-learnings.md` | Yes (`3d9d0c1e...`) |
 | `CYCLE-20261218-JPYC` | `2026-12-18T20:17:40.644Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14840` | Yes (`5a455d90...`) |
 | `CYCLE-20261218-JSGT` | `2026-12-18T20:17:43.901Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14841` | Yes (`201e40a9...`) |
+| `CYCLE-20261218-6FFF` | `2026-12-18T20:35:20.091Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`1a6e201e...`) |
+| `CYCLE-20261218-6HFE` | `2026-12-18T20:35:22.682Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14842` | Yes (`9a577336...`) |
+| `CYCLE-20261218-6PDU` | `2026-12-18T20:35:32.994Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14843` | Yes (`15038cbb...`) |

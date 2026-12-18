@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-IJAI",
-    "timestamp": "2026-12-16T23:57:21.834Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "baaea78f2943474aef8480219f82375d48bb5a76f6770b16e36210f0cebbe72f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-IPKT",
-    "timestamp": "2026-12-16T23:57:29.981Z",
-    "repository": "okteto/okteto",
-    "learningId": "learn-github-okteto-okteto",
-    "contentHash": "c8403f4d2c7c0e24cfb6dbeabd68108678b1f3d787db3162274a549c330c82d6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-IPW3",
-    "timestamp": "2026-12-16T23:57:30.387Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "d9e519f02e7a6f1179fbc676eb8a777548599168b3acee33ac485413e381926a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-6QYU",
     "timestamp": "2026-12-17T00:16:11.526Z",
     "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
@@ -7490,6 +7445,51 @@
     "repository": "typedb/typedb",
     "learningId": "learn-github-typedb-typedb",
     "contentHash": "201e40a9269264d791e6007fbcb7d49b4d654ab11ffd05ab6c0d2d3990d5db90",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-6FFF",
+    "timestamp": "2026-12-18T20:35:20.091Z",
+    "repository": "Qwen/Qwen3.8-27B",
+    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+    "contentHash": "1a6e201eb64bac8f0d834b089a5cbf78384053508864c6e77c3b1f38e85e60b9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-6HFE",
+    "timestamp": "2026-12-18T20:35:22.682Z",
+    "repository": "Dicklesworthstone/destructive_command_guard",
+    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+    "contentHash": "9a577336b2a0f19a97bcd037026bfe1b38a933a19160c1d172ac14c8cbdf3b40",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-6PDU",
+    "timestamp": "2026-12-18T20:35:32.994Z",
+    "repository": "mitmproxy/mitmproxy",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "15038cbb284fccdf98c9005fd6a89611fc5a1704cee6f8a48203e5008e04ece2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

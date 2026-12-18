@@ -20152,3 +20152,6 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `cc5a0218` | Multi-dimensional audit evidence | 2026-12-18T20:17:37.717Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `6a54b4c4` | Multi-dimensional audit evidence | 2026-12-18T20:17:40.648Z |
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `50123e71` | Multi-dimensional audit evidence | 2026-12-18T20:17:43.905Z |
+| `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-18T20:35:20.097Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `f2adafde` | Multi-dimensional audit evidence | 2026-12-18T20:35:22.687Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `484d8a5b` | Multi-dimensional audit evidence | 2026-12-18T20:35:32.999Z |

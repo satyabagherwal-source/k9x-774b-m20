@@ -205,8 +205,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "sourceVersion": "hf-qwen-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "a760baa421d2d80b97441627b676ecdfacdd0b197639b5bc7cc7f9083a3b7d31",
-    "lastHarvestedAt": "2026-12-13T07:56:37.776Z",
+    "contentHash": "1a6e201eb64bac8f0d834b089a5cbf78384053508864c6e77c3b1f38e85e60b9",
+    "lastHarvestedAt": "2026-12-18T20:35:20.097Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-27b"
   },
   "hf-black-forest-labs-flux.1-dev": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "b2d225a7",
+    "sourceVersion": "484d8a5b",
     "license": "MIT",
-    "contentHash": "94e2f778e7f55c3d1ca58a1d7ce40762083f90dc2dc22158e3d95981e312faa1",
-    "lastHarvestedAt": "2026-12-16T02:18:01.243Z",
+    "contentHash": "15038cbb284fccdf98c9005fd6a89611fc5a1704cee6f8a48203e5008e04ece2",
+    "lastHarvestedAt": "2026-12-18T20:35:32.999Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "5ff91d1c",
+    "sourceVersion": "f2adafde",
     "license": "NOASSERTION",
-    "contentHash": "01c56a534ab93829896b603d7eac0966bb14e5f259662fc60e4728d397740fe7",
-    "lastHarvestedAt": "2026-12-17T04:08:28.829Z",
+    "contentHash": "9a577336b2a0f19a97bcd037026bfe1b38a933a19160c1d172ac14c8cbdf3b40",
+    "lastHarvestedAt": "2026-12-18T20:35:22.687Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {

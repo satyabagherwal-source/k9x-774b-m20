@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T20:17:43.913Z",
+  "last_updated": "2026-12-18T20:35:33.010Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -215,14 +215,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8-27b",
-      "content_hash": "a760baa421d2d80b97441627b676ecdfacdd0b197639b5bc7cc7f9083a3b7d31",
-      "verified_at": "2026-12-13T07:56:37.785Z",
+      "content_hash": "1a6e201eb64bac8f0d834b089a5cbf78384053508864c6e77c3b1f38e85e60b9",
+      "verified_at": "2026-12-18T20:35:20.115Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T07:56:37.785Z"
+      "last_updated": "2026-12-18T20:35:20.115Z"
     },
     "black-forest-labs/FLUX.1-dev": {
       "repository": "black-forest-labs/FLUX.1-dev",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "94e2f778e7f55c3d1ca58a1d7ce40762083f90dc2dc22158e3d95981e312faa1",
-      "verified_at": "2026-12-16T02:18:01.252Z",
+      "content_hash": "15038cbb284fccdf98c9005fd6a89611fc5a1704cee6f8a48203e5008e04ece2",
+      "verified_at": "2026-12-18T20:35:33.010Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:18:01.252Z"
+      "last_updated": "2026-12-18T20:35:33.010Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "01c56a534ab93829896b603d7eac0966bb14e5f259662fc60e4728d397740fe7",
-      "verified_at": "2026-12-17T04:08:28.838Z",
+      "content_hash": "9a577336b2a0f19a97bcd037026bfe1b38a933a19160c1d172ac14c8cbdf3b40",
+      "verified_at": "2026-12-18T20:35:22.698Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:08:28.838Z"
+      "last_updated": "2026-12-18T20:35:22.698Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",

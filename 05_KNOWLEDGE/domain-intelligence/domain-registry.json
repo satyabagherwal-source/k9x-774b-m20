@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T20:17:51.720Z",
+  "last_updated": "2026-12-18T20:35:41.091Z",
   "total_records": 4402,
   "domains": {
     "A": {
@@ -10394,8 +10394,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "e4b850ea90f98461fd59845a7fdd2f4c5e924d761615b12039d7481ce732f98b",
-      "created_at": "2026-12-16T02:18:01.902Z"
+      "content_hash": "cb1dd28f8e13c77c410d77452ba401497344306a424dda800c00584519132104",
+      "created_at": "2026-12-18T20:35:33.838Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -10472,8 +10472,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "303f1cb3107ee426ac2718bcd323b9258ba58ca696b9e78863dda5103d021766",
-      "created_at": "2026-12-16T02:18:17.172Z"
+      "content_hash": "2afd8c8c4c9ec9c1c6d27ae57e61876ec4361324049eafd33c50e53bea4fe544",
+      "created_at": "2026-12-18T20:35:39.288Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -24833,8 +24833,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "7f941dee7fcf4fa291f621cc552fdc969a0466118e13edbdfb1f816b2993e961",
-      "created_at": "2026-12-17T04:08:29.504Z"
+      "content_hash": "47d62568a6e88029b300be421eba4553e258b45f050294967c6950259d37bba2",
+      "created_at": "2026-12-18T20:35:23.718Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -24851,8 +24851,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "92f9e90cb52a56b0cdae6d8713f176c2c4f6af930ebc84b3b1aa35d19e7ebc65",
-      "created_at": "2026-12-15T14:07:29.262Z"
+      "content_hash": "955bb8b5709d9251f1fee9377beddf711e5e860f947c24a109472d8f74b0aaaa",
+      "created_at": "2026-12-18T20:35:41.091Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",
@@ -31256,8 +31256,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invari.md",
       "repository": "Qwen/Qwen3.8-27B",
-      "content_hash": "664cd21d40b43d9de4610d458be20020d551de543d9317f34ca68267299c6eab",
-      "created_at": "2026-12-13T07:56:38.087Z"
+      "content_hash": "a6f5783755de22e1075fc31d731210fbbacca5f5c729ddd14f2acb57e014dca7",
+      "created_at": "2026-12-18T20:35:20.535Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants",
@@ -31274,8 +31274,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8-27.md",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
-      "content_hash": "29cf386c7def8ce7987e1f845e860ece1a434c240b2196c45f9d6a979322ec3a",
-      "created_at": "2026-12-13T07:56:49.986Z"
+      "content_hash": "89a9da7fc1bf15b074eb3e84cda074c5044c2363d8a4144098cc5035c40d3b14",
+      "created_at": "2026-12-18T20:35:37.791Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",

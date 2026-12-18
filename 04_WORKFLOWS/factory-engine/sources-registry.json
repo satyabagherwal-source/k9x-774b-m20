@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T20:17:47.738Z",
-    "lastVerified": "2026-12-18T20:17:47.738Z",
+    "lastChecked": "2026-12-18T20:35:37.055Z",
+    "lastVerified": "2026-12-18T20:35:37.055Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -99,9 +99,9 @@
   "stakater-reloader": {
     "name": "Reloader",
     "officialUrl": "https://github.com/stakater/Reloader",
-    "lastChecked": "2026-12-17T16:44:48.094Z",
+    "lastChecked": "2026-12-18T20:35:23.782Z",
     "revisionIdentifier": "627abc28",
-    "lastVerified": "2026-12-17T16:44:48.094Z"
+    "lastVerified": "2026-12-18T20:35:23.782Z"
   },
   "gravitl-netmaker": {
     "name": "gravitl/netmaker",
@@ -230,9 +230,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T19:41:34.064Z",
+    "lastChecked": "2026-12-18T20:35:31.024Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T19:41:34.064Z"
+    "lastVerified": "2026-12-18T20:35:31.024Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -616,12 +616,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T07:56:36.927Z",
-    "lastVerified": "2026-12-13T07:56:36.927Z",
+    "lastChecked": "2026-12-18T20:35:18.997Z",
+    "lastVerified": "2026-12-18T20:35:18.997Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-    "contentHash": "a760baa421d2d80b97441627b676ecdfacdd0b197639b5bc7cc7f9083a3b7d31",
+    "contentHash": "1a6e201eb64bac8f0d834b089a5cbf78384053508864c6e77c3b1f38e85e60b9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2242,22 +2242,21 @@
     "lastVerified": "2026-12-17T22:44:37.993Z"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy",
+    "name": "mitmproxy/mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-18T12:26:27.419Z",
-    "lastVerified": "2026-12-18T12:26:27.419Z",
+    "lastChecked": "2026-12-18T20:35:31.084Z",
+    "lastVerified": "2026-12-18T20:35:31.084Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "94e2f778e7f55c3d1ca58a1d7ce40762083f90dc2dc22158e3d95981e312faa1",
+    "contentHash": "15038cbb284fccdf98c9005fd6a89611fc5a1704cee6f8a48203e5008e04ece2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b2d225a7"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -4654,9 +4653,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-17T13:34:21.984Z",
+    "lastChecked": "2026-12-18T20:35:28.557Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-17T13:34:21.984Z"
+    "lastVerified": "2026-12-18T20:35:28.557Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -5813,14 +5812,14 @@
     "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T04:08:27.016Z",
-    "lastVerified": "2026-12-17T04:08:27.016Z",
+    "lastChecked": "2026-12-18T20:35:20.720Z",
+    "lastVerified": "2026-12-18T20:35:20.720Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-    "contentHash": "01c56a534ab93829896b603d7eac0966bb14e5f259662fc60e4728d397740fe7",
+    "contentHash": "9a577336b2a0f19a97bcd037026bfe1b38a933a19160c1d172ac14c8cbdf3b40",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10607,9 +10606,9 @@
   "johnbean393-sidekick": {
     "name": "Sidekick",
     "officialUrl": "https://github.com/johnbean393/Sidekick",
-    "lastChecked": "2026-12-15T10:35:48.388Z",
+    "lastChecked": "2026-12-18T20:35:21.410Z",
     "revisionIdentifier": "83b3e6e0",
-    "lastVerified": "2026-12-15T10:35:48.388Z"
+    "lastVerified": "2026-12-18T20:35:21.410Z"
   },
   "archivebox-archivebox": {
     "name": "ArchiveBox/ArchiveBox",

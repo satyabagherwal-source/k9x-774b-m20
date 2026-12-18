@@ -4,17 +4,17 @@
 {
   "source_repository": "Dicklesworthstone/destructive_command_guard",
   "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-  "source_version": "5ff91d1c",
+  "source_version": "f2adafde",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T04:08:29.181Z",
+  "timestamp": "2026-12-18T20:35:23.184Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `5ff91d1c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T04:08:29.181Z`  
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `f2adafde`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-18T20:35:23.184Z`  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`
 
 
@@ -30,7 +30,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T04:08:27.016Z  
+> **Harvest Timestamp**: 2026-12-18T20:35:20.720Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6440 stars
+- **Stars / Engagement**: 6448 stars
 
 ---
 
@@ -2522,255 +2522,869 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ff91d1c` (2026-12-15)
-**Commit Message**: fix(cli): judge path-scoped grants where the hook does in test, explain and batch (#725) [skip ci]
+### Incident Patch 1: `08e61c6c` (2026-12-17)
+**Commit Message**: fix(hook): stop waiting for an end-of-file that never comes (#727) [skip ci]
 
-Since #387 hook mode judges a `paths = [...]` allowlist entry against the
-directory the command runs in: the reported starting directory moved by any
-static `cd`, and no directory at all (every scoped entry inapplicable) when a
-`cd` cannot be followed, such as one inside a nested shell or ssh payload.
-Allow-once grants stay bound to the starting directory.
+On Windows, Codex runs its PreToolUse hook as `pwsh` -> `dcg.exe`. When
+that shell ends while another process still holds the write end of dcg's
+stdin, end-of-file never arrives, and the hook's `read_to_end` waited for
+it forever: the reporter counted 62 idle `dcg.exe` processes. Writing `{`
+and holding the pipe open reproduces it on any platform.
 
-The CLI paths that report a hook decision passed the raw starting directory
-instead, so `dcg test --dialect posix` allowed a command whose scoped grant the
-hook drops (#725). `dcg explain`, `dcg classify` and the corpus runner did the
-same. `dcg hook --batch` was further behind: it judged scoped grants against
-the batch process's own cwd, ignoring each payload's `cwd`, which is the
-pre-#387 behaviour of the single-request hook.
+The read now runs on a helper thread and stops when the input stalls:
+- Once a request has started to arrive: after 10 s with no new bytes
+  (HOOK_INPUT_IDLE_WAIT). What arrived is judged as it stands. A whole
+  envelope is evaluated as usual, so a complete request on a pipe that
+  never closes still gets its verdict. A cut-off one cannot be parsed and
+  takes the existing malformed-input path (best-effort scan, then
+  fail-open or DCG_FAIL_CLOSED).
+- With nothing read: after 600 s (HOOK_INPUT_FIRST_BYTE_WAIT). That ends
+  as a TimedOut read error, which takes the existing read-error path.
+End-of-file still ends the read at once, so nothing changes for a host
+that closes the pipe. The size check and the #290 drain into the
+best-effort scan buffer are now one bo
 
-- hook_scope_dir() computes the scope directory with the hook's
-  resolve_effective_cwd(); test, explain, classify, corpus and every batch
-  entry evaluate through it. The posix re-check behind the #289 dialect note
-  resolves in the posix dialect, as the Bash hook does.
-- Each of those paths installs Allo
-
-**File**: `src/cli.rs` (modified, +105/-14)
+**File**: `src/hook.rs` (modified, +290/-18)
 ```diff
-@@ -3598,7 +3598,16 @@ fn evaluate_batch_line(
-     // warn > log > allow. Stopping at the first evaluator-level non-allow was
-     // a fail-open once `[policy]` could turn that entry into a warn/log
-     // `allow` (#330): the entries after it were never evaluated.
--    let project_path = std::env::current_dir().ok();
-+    // Directory-scoped grants are judged where the payload says the command
-+    // runs, exactly as in single-request hook mode (#387): a reported `cwd`
-+    // dcg cannot use fails closed, and the process cwd stands in only when the
-+    // payload reports none. Allow-once grants use that starting directory.
-+    let process_cwd = std::env::current_dir().ok();
-+    let scope_base = match hook_input.cwd.as_deref().map(std::path::Path::new) {
-+        Some(path) => Some(path).filter(|path| path.is_absolute() && path.is_dir()),
-+        None => process_cwd.as_deref(),
-+    };
-+    let _allow_once_cwd = crate::evaluator::AllowOnceCwdScope::install(scope_base);
-     let entries: Vec<(String, crate::normalize::ShellDialect)> =
-         std::iter::once((extracted_command.command, extracted_command.dialect))
-             .chain(extracted_command.additional_commands)
-@@ -3625,6 +3634,8 @@ fn evaluate_batch_line(
+@@ -1028,36 +1028,198 @@ pub enum HookReadError {
+ /// denies unconditionally under `fail_closed`.
+ pub const MAX_OVERSIZED_SCAN_BYTES: usize = 4 * 1024 * 1024;
  
-     let mut decisive: Option<BatchEntryOutcome> = None;
-     for (command, dialect) in entries {
-+        // Each entry runs where its own `cd`s take it, as in hook mode (#387, #725).
-+        let scope_dir = hook_scope_dir(scope_base, &command, dialect);
-         let evaluate = |command: &str, allowlists: &crate::allowlist::LayeredAllowlist| {
-             evaluate_command_with_pack_order_deadline_at_path_in_dialect(
-                 command,
-@@ -3635,8 +3646,8 @@ fn evaluate_batch_line(
-                 allowlists,
-                 heredoc_settings,
-                 None,
--                project_path.as_deref(), // scope path-aware allowlist entries (#186)
--                None,                    // No deadline for batch mode
-+                scope_dir.as_deref(), // scope path-aware allowlist entries (#186)
-+                None,                 // No deadline for batch mode
-                 dialect,
-             )
-         };
-@@ -5232,7 +5243,7 @@ fn cli_dialect_divergence(
-     compiled_overrides: &crate::config::CompiledOverrides,
-     allowlists: &crate::allowlist::LayeredAllowlist,
-     heredoc_settings: &crate::config::HeredocSettings,
--    project_path: Option<&std::path::Path>,
-+    scope_base: Option<&std::path::Path>,
- ) -> Option<DialectDivergence> {
-     // `--dialect unknown` is the same analysis as the default, so the note is
-     // equally true there; any other explicit dialect is the user's own choice
-@@ -5256,7 +5267,8 @@ fn cli_dialect_divergence(
-         allowlists,
-         heredoc_settings,
-         None, // allow_once_audit
--        project_path,
-+        // The Bash hook resolves the scope directory in its own dialect.
-+        hook_scope_dir(scope_base, command, crate::normalize::ShellDialect::Posix).as_deref(),
-         None, // deadline
-         crate::normalize::ShellDialect::Posix,
-     );
-@@ -5266,6 +5278,50 @@ fn cli_dialect_divergence(
-     })
- }
- 
-+/// The directory `paths = [...]` allowlist entries are judged against for
-+/// `command`, computed as hook mode computes it (#387): the starting directory
-+/// moved by any static `cd` on the line, or `None` (every scoped entry
-+/// inapplicable) when the line changes directory in a way dcg cannot follow,
-+/// such as a `cd` inside a nested shell or ssh payload.
++/// How long the hook waits for more of a request that has started to arrive
++/// and then stopped (issue #727).
 +///
-+/// Every CLI path that reports the decision a hook would make scopes through
-+/// this, so it never shows a scoped grant applying that the hook drops (#725).
-+fn hook_scope_dir(
-+    base: Option<&std::path::Path>,
-+    command: &str,
-+    dialect: crate::normalize::ShellDialect,
-+) -> Option<std::path::PathBuf> {
-+    base.and_then(|base| crate::rebase_recovery::resolve_effective_cwd(base, command, dialect))
++/// A host writes the whole request when it starts the hook and closes the
++/// pipe, so the read normally ends at end-of-file at once. On Windows a hook
++/// can outlive the shell that launched it (Codex runs `pwsh` → `dcg.exe`),
++/// and when another process still holds the write end of dcg's stdin, that
++/// end-of-file never comes: the read used to wait forever, leaving idle
++/// `dcg.exe` processes behind. After this long with no new bytes the request
++/// is judged as received. A whole envelope is evaluated as usual; a cut-off
++/// one cannot be parsed and takes the malformed-input path (best-effort scan,
++/// then the usual fail-open or `DCG_FAIL_CLOSED` decision).
++pub const HOOK_INPUT_IDLE_WAIT: Duration = Duration::from_secs(10);
++
++/// How long the hook waits for the first byte of a request (issue #727).
++///
++/// Ten minutes. A host writes its request as soon as it starts the hook, so
++/// this only ends a hook that will never get one: an orphan, or a hook started
++/// with a console instead of a pipe on stdin (#646). With nothing read there
++/// is no command to judge: the read fails as [`HookReadError::Io`]
++/// (`TimedOut`) and takes that path.
++pub const HOOK_INPUT_FIRST_BYTE_WAIT: Duration = Duration::from_secs(600);
++
++/// How a bounded hook-input read stopped.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum HookInputEnd {
++    /// End-of-file: the host closed the pipe, the normal case.
++    Eof,
++    /// The byte cap was reached; the rest of the input is not read.
++    Cap,
++    /// No new bytes arrived within the wait that applied (see
++    /// [`HOOK_INPUT_FIRST_BYTE_WAIT`] and [`HOOK_INPUT_IDLE_WAIT`]).
++    Stalled,
 +}
 +
-+/// Say why path-scoped allowlist entries did not apply, when the reason is that
-+/// the command's working directory is unknowable (#725). Without this, a scoped
-+/// grant that silently stopped matching looks like a pattern mismatch.
-+fn unknown_scope_note(
-+    decision: EvaluationDecision,
-+    scope_base: Option<&std::path::Path>,
-+    scope_dir: Option<&std::path::Path>,
-+    allowlists: &crate::allowlist::LayeredAllowlist,
-+) -> Option<&'static str> {
-+    let scoped_entries = allowlists.layers.iter().any(|layer| {
-+        layer
-+            .file
-+            .entries
-+            .iter()
-+            .any(crate::allowlist::entry_is_path_scoped)
-+    });
-+    (decision != EvaluationDecision::Allow
-+        && scope_base.is_some()
-+        && scope_dir.is_none()
-+        && scoped_entries)
-+        .then_some(
-+            "Note: path-scoped allowlist entries (`paths = [...]`) were not applied: dcg cannot\n\
-+             \x20     tell which directory this command runs in (for example after a `cd` inside a\n\
-+        
++/// Read at most `cap` bytes from `source`, giving up when it stalls.
++///
++/// The blocking reads run on a helper thread, so a source that never reaches
++/// end-of-file cannot hold the caller forever: it waits `first_byte_wait` for
++/// the first byte and then `idle_wait` for each later one. A helper left
++/// blocked after a stall ends with the process. If the thread cannot be
++/// started, this reads in the calling thread without the waits (the behaviour
++/// before #727) rather than failing the request.
++///
++/// Returns the bytes read and how the read ended; an error from `source`
++/// comes back with the bytes read before it.
++pub fn read_bounded_with_stall_limits<R>(
++    source: R,
++    cap: usize,
++    first_byte_wait: Duration,
++    idle_wait: Duration,
++) -> (Vec<u8>, io::Result<HookInputEnd>)
++where
++    R: Read + Send + 'static,
++{
++    use std::sync::mpsc;
++
++    const CHUNK: usize = 64 * 1024;
++    let source = std::sync::Arc::new(std::sync::Mutex::new(Some(source)));
++    // A small bound keeps the helper from buffering past the cap when the
++    // caller has stopped receiving.
++    let (tx, rx) = mpsc::sync_channel::<io::Result<Vec<u8>>>(4);
++    let thread_source = std::sync::Arc::clone(&source);
++    let spawned = std::thread::Builder::new()
++        .name("dcg-hook-input".to_string())
++        .spawn(move || {
++            let Some(mut source) = thread_source.lock().ok().and_then(|mut slot| slot.take())
++            else {
++                return;
++            };
++            let mut chunk = vec![0_u8; CHUNK];
++            loop {
++                match source.read(&mut chunk) {
++                    Ok(0) => {
++                        let _ = tx.send(Ok(Vec::new()));
++                        return;
++                    }
++                    Ok(n) => {
++                        if tx.send(Ok(chunk[..n].to_vec())).is_err() {
++                            return;
++                        }
++                    }
++                    Err(err) if err.kind() == io::ErrorKind::Interrupted => {}
++                    Err(err) => {
++                        let _ = tx.send(Err(err));
++                        return;
++                    }
++                }
++            }
++        });
++
++    let mut buf: Vec<u8> = Vec::with_capacity(256);
++    if spawned.is_err() {
++        let Some(source) = source.lock().ok().and_then(|mut slot| slot.take()) else {
++            return (buf, Err(io::Error::other("hook input source unavailable")));
++        };
++        let mut limited = source.take(cap as u64);
++        let result = limited.read_to_end(&mut buf).map(|_| {
++            if buf.len() >= cap {
++                HookInputEnd::Cap
++            } else {
++                HookInputEnd::Eof
++            }
++        });
++        return (buf, result);
++    }
++
++    loop {
++        let wait = if buf.is_empty() {
++            first_byte_wait
++        } else {
++            idle_wait
++        };
++        match rx.recv_timeout(wait) {
++            Ok(Ok(chunk)) if chunk.is_empty() => return
 ```
 
-**File**: `tests/repro_387_allowlist_path_scope_cwd.rs` (modified, +177/-0)
+**File**: `tests/repro_727_hook_input_stall.rs` (added, +110/-0)
 ```diff
-@@ -132,6 +132,81 @@ impl TestEnv {
-         }
-         child.wait_with_output().expect("wait for dcg")
-     }
+@@ -0,0 +1,110 @@
++//! GH #727: a hook whose stdin never reaches end-of-file must still finish.
++//!
++//! On Windows, Codex runs `pwsh` → `dcg.exe`. When that shell ends while
++//! another process still holds the write end of dcg's stdin, end-of-file never
++//! comes, and dcg used to wait for it forever (the reporter counted 62 idle
++//! `dcg.exe` processes). These tests hold the pipe open the same way and check
++//! that dcg finishes after its idle wait: a whole request is still judged, and
++//! a cut-off one ends through the malformed-input path.
 +
-+    /// Run each `(command, payload cwd)` through `dcg hook --batch` from
-+    /// `process_cwd` and return the decision of each line, in order.
-+    fn run_batch(&self, cases: &[(String, Option<&Path>)], process_cwd: &Path) -> Vec<String> {
-+        let mut payload = String::new();
-+        for (command, payload_cwd) in cases {
-+            let mut input = serde_json::json!({
-+                "tool_name": "Bash",
-+                "tool_input": { "command": command },
-+            });
-+            if let Some(cwd) = payload_cwd {
-+                input["cwd"] = serde_json::Value::String(cwd.to_string_lossy().to_string());
-+            }
-+            payload.push_str(&input.to_string());
-+            payload.push('\n');
++use destructive_command_guard::hook::HOOK_INPUT_IDLE_WAIT;
++use std::io::{Read, Write};
++use std::path::Path;
++use std::process::{Child, Command, ExitStatus, Stdio};
++use std::thread::JoinHandle;
++use std::time::{Duration, Instant};
++
++/// Generous: the idle wait is 10 s and loaded test hosts add to it.
++const FINISH_WITHIN: Duration = Duration::from_secs(90);
++
++/// A hook process with self-heal off and a scratch profile, as in
++/// `agent_exit_codes.rs`, so the run cannot touch the caller's agent settings.
++fn spawn_hook(home: &Path) -> Child {
++    Command::new(env!("CARGO_BIN_EXE_dcg"))
++        .env("DCG_SELF_HEAL_HOOK", "0")
++        .env("HOME", home)
++        .env("USERPROFILE", home)
++        .env("XDG_CONFIG_HOME", home.join(".config"))
++        .env("DCG_HOOK_TIMEOUT_MS", "5000")
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .expect("spawn dcg")
++}
++
++fn drain(mut pipe: impl Read + Send + 'static) -> JoinHandle<String> {
++    std::thread::spawn(move || {
++        let mut text = String::new();
++        let _ = pipe.read_to_string(&mut text);
++        text
++    })
++}
++
++/// Write `payload`, keep stdin open, and wait for dcg to finish on its own.
++/// Returns the exit status, stdout, stderr and the time from the write to exit.
++fn run_with_stdin_held_open(payload: &str) -> (ExitStatus, String, String, Duration) {
++    let home = tempfile::tempdir().expect("tempdir");
++    let mut child = spawn_hook(home.path());
++    let stdout = drain(child.stdout.take().expect("stdout"));
++    let stderr = drain(child.stderr.take().expect("stderr"));
++    let mut stdin = child.stdin.take().expect("stdin");
++    stdin.write_all(payload.as_bytes()).expect("write payload");
++    stdin.flush().expect("flush payload");
++    let written = Instant::now();
++
++    let mut status = None;
++    while written.elapsed() < FINISH_WITHIN {
++        if let Some(done) = child.try_wait().expect("poll dcg") {
++            status = Some(done);
++            break;
 +        }
-+
-+        let mut child = Command::new(dcg_binary())
-+            .args(["hook", "--batch"])
-+            .env("HOME", &self.home)
-+            .env("USERPROFILE", &self.home)
-+            .env("XDG_CONFIG_HOME", &self.xdg_config)
-+            .env("DCG_SELF_HEAL_HOOK", "0")
-+            .current_dir(process_cwd)
-+            .stdin(Stdio::piped())
-+            .stdout(Stdio::piped())
-+            .stderr(Stdio::piped())
-+            .spawn()
-+            .expect("spawn dcg hook --batch");
-+        {
-+            use std::io::Write as _;
-+            let stdin = child.stdin.as_mut().expect("stdin");
-+            stdin.write_all(payload.as_bytes()).expect("write batch");
-+        }
-+        let out = child.wait_with_output().expect("wait for dcg");
-+        let stdout = String::from_utf8_lossy(&out.stdout).to_string();
-+        let mut lines: Vec<(u64, String)> = stdout
-+            .lines()
-+            .map(|line| {
-+                let parsed: serde_json::Value = serde_json::from_str(line)
-+                    .unwrap_or_else(|e| panic!("bad batch output ({e}): {stdout}"));
-+                (
-+                    parsed["index"].as_u64().unwrap_or(u64::MAX),
-+                    parsed["decision"]
-+                        .as_str()
-+                        .unwrap_or("<missing>")
-+                        .to_string(),
-+                )
-+            })
-+            .collect();
-+        lines.sort_by_key(|(index, _)| *index);
-+        assert_eq!(lines.len(), cases.len(), "one result per line: {stdout}");
-+        lines.into_iter().map(|(_, decision)| decision).collect()
++        std::thread::sleep(Duration::from_millis(50));
 +    }
++    let elapsed = written.elapsed();
++    let Some(status) = status else {
++        // Our own child: stop it so the test run does not leak it either.
++        let _ = child.kill();
++        let _ = child.wait();
++        drop(stdin);
++        panic!("dcg was still waiting on an open stdin after {elapsed:?}");
++    };
++    drop(stdin);
++    (
++        status,
++        stdout.join().expect("stdout reader"),
++        stderr.join().expect("stderr reader"),
++        elapsed,
++    )
++}
 +
-+    /// Run `dcg test --dialect posix <command>` (plus `extra` arguments) from
-+    /// `process_cwd`, which the CLI takes as the directory the command starts in.
-+    fn run_cli_test(
-+        &self,
-+        command: &str,
-+        process_cwd: &Path,
-+        extra: &[&str],
-+    ) -> std::process::Output {
-+        Command::new(dcg_binary())
-+            .args(["test", "--dialect", "posix"])
-+            .args(extra)
-+            .arg(command)
-+            .env("HOME", &self.home)
-+            .env("USERPROFILE", &self.home)
-+            .env("XDG_CONFIG_HOME", &self.xdg_config)
-+            .env("DCG_SELF_HEAL_HOOK", "0")
-+            .current_dir(process_cwd)
-+            .output()
-+            .expect("run dcg test")
-+    }
- }
- 
- /// Allowed ⇒ the hook publishes no decision document.
-@@ -299,6 +374,108 @@ fn unresolvable_cwd_fails_closed() {
-     }
- }
- 
-+/// `dcg test --dialect posix` reproduces the Bash hook (#451), so it must judge a
-+/// scoped grant where the hook does (#725). From the same starting directory
-+/// the two agree on every scope outcome, including a `cd` the segment walk
-+/// cannot follow because it sits inside an ssh payload: the hook then drops
-+/// every scoped entry, and `dcg test` used to apply them at its own cwd.
 +#[test]
-+fn cli_test_scopes_like_the_hook() {
-+    let env = TestEnv::new();
-+    env.write_allowlist(Some(&env.scope_in_patterns()));
-+    for (command, expected) in [
-+        (PROBE.to_string(), true),
-+        (format!("cd {} && {PROBE}", sh(&env.scope_in)), true),
-+        (format!("cd {} && {PROBE}", sh(&env.scope_out)), false),
-+        (format!("cd \"$DEST\" && {PROBE}"), false),
-+        (format!("ssh example.host 'cd /srv/site' && {PROBE}"), false),
++fn gh727_a_whole_request_on_a_pipe_that_never_closes_is_still_denied() {
++    let payload = r#"{"tool_name":"Bash","tool_input":{"command":"git reset --hard"}}"#;
++    let (status, stdout, stderr, elapsed) = run_with_stdin_held_open(payload);
++
++    assert_eq!(status.code(), Some(0), "stderr: {stderr}");
++    let json: serde_json::Value = serde_json::from_str(stdout.trim())
++        .unwrap_or_else(|err| panic!("deny JSON expected ({err}); stdout: {stdout:?}"));
++    assert_eq!(
++        json["hookSpecificOutput"]["permissionDecision"], "deny",
++        "stdout: {stdout}"
++    );
++    assert!(
++        elapsed + Duration::from_secs(1) >= HOOK_INPUT_IDLE_WAIT,
++        "dcg answered before its idle wait ({elapsed:?}); was end-of-file seen?"
++    );
++}
++
++#[test]
++fn gh727_a_cut_off_request_on_a_pipe_that_never_closes_ends() {
++    // The reporter's reproduction: `{` written, the pipe kept open.
++    let (status, stdout, stderr, _elapsed) = run_with_stdin_held_open("{");
++
++    assert_eq!(status.code(), Some(0), "stderr: {stderr}");
++    assert!(stdout.trim().is_empty(), "stdout: {stdout}");
++    assert!(
++        stderr.contains("could not parse hook input"),
++        "a cut-off request takes the malformed-input path; stderr: {stderr}"
++    );
++}
+```
+
+---
+
+### Incident Patch 2: `30434e99` (2026-12-17)
+**Commit Message**: fix(allow-once): work in sandboxes that bind ~/.config/dcg read-only (#700) [skip ci]
+
+A sandbox that binds ~/.config/dcg read-only broke allow-once: the hook
+could not record a code when it blocked a command, and `dcg allow-once
+list` failed with EROFS. Pointing the stores at a writable place instead
+let the sandboxed agent write its own grants.
+
+- The pending-code store now defaults to dcg's state directory, beside
+  history.db ($XDG_STATE_HOME/dcg, ~/.local/state/dcg, %LOCALAPPDATA%\dcg).
+  The hook writes it on every block, so it is state, not configuration.
+  The state-directory resolver and the owner-only directory creation move
+  from history into config so both use one implementation.
+- The grants file can be read-only to the hook. When the open for writing
+  fails with EROFS or EACCES, the hook reads allow_once.jsonl under a
+  shared lock and never writes it. It records each single-use grant it
+  redeems in allow_once_consumed.jsonl (sha-256 of the grant's canonical
+  record, plus its expiry). It re-checks the ledger under an exclusive lock
+  before honoring the grant, so two hooks cannot both redeem it. If the
+  ledger cannot be read or written, the single-use grant is no
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -1927,7 +1927,7 @@ dcg allow-once 123456 --reusable
+ 1. When dcg blocks a command, it generates a short code (currently 6 numeric digits; collisions are handled via `--pick` / `--hash`)
+ 2. The code is tied to the exact command that was blocked
+ 3. The user reviews the pending request and confirms `dcg allow-once <code>` in their terminal. Supplying `--yes` cannot authorize a grant.
+-4. DCG writes the approved exception to `~/.config/dcg/allow_once.jsonl` by default
++4. DCG writes the approved exception to `~/.config/dcg/allow_once.jsonl` by default. The hook only reads that file when it may not write it (a sandbox can bind `~/.config/dcg` read-only); pending codes and redeemed single-use grants are kept in the state directory beside `history.db` (see [docs/allow-once-usage.md](docs/allow-once-usage.md#storage-locations))
+ 5. Exceptions are consumed by their first use, or expire after 24 hours (with `--reusable`, they last until expiry)
+ 6. While active, the exception allows the same command in the same directory scope
+ 
+```
+
+**File**: `docs/allow-once-usage.md` (modified, +26/-4)
+```diff
+@@ -299,14 +299,36 @@ Log files are stored in `~/.config/dcg/dcg.log` by default (configurable).
+ 
+ ## Storage Locations
+ 
+-| File | Purpose |
+-|------|---------|
+-| `~/.config/dcg/pending_exceptions.jsonl` | Pending codes from blocked commands |
+-| `~/.config/dcg/allow_once.jsonl` | Active allow-once entries |
++| File | Purpose | Written by |
++|------|---------|------------|
++| `~/.local/state/dcg/pending_exceptions.jsonl` | Pending codes from blocked commands | the hook |
++| `~/.config/dcg/allow_once.jsonl` | Active allow-once entries | `dcg allow-once` (and the hook, when it may) |
++| `~/.local/state/dcg/allow_once_consumed.jsonl` | Single-use grants redeemed by a hook that could not write `allow_once.jsonl` | the hook |
++
++`~/.local/state/dcg/` is `$XDG_STATE_HOME/dcg/` when that is set, and
++`%LOCALAPPDATA%\dcg\` on Windows: the directory that holds `history.db`.
++Earlier releases kept pending codes in `~/.config/dcg/`; a code issued before
++upgrading is not found afterwards, so re-run the blocked command for a fresh
++one.
+ 
+ These can be overridden with environment variables:
+ - `DCG_PENDING_EXCEPTIONS_PATH`
+ - `DCG_ALLOW_ONCE_PATH`
++- `DCG_ALLOW_ONCE_CONSUMED_PATH` (defaults beside `DCG_ALLOW_ONCE_PATH` when
++  that is set, else to the state directory)
++
++### Sandboxes that bind the config directory read-only
++
++The hook writes only to the state directory. A sandbox can bind
++`~/.config/dcg` read-only and the state directory writable: the hook still
++records codes when it blocks a command, and still honors grants. It reads
++`allow_once.jsonl` without writing it, and records each single-use grant it
++redeems in `allow_once_consumed.jsonl`; every reader skips a grant recorded
++there, and the next `dcg allow-once` run outside the sandbox drops it from
++`allow_once.jsonl`. If the hook cannot write that record, it does not honor the
++single-use grant. Inside such a sandbox the agent can neither create a grant nor
++edit one. It can edit the consumption record, so within a single-use grant's
++lifetime (at most 24 hours) it could make a redeemed grant usable again.
+ 
+ With `careful_company_running_windows.guardrails` enabled, the
+ `dcg-policy-self-weakening` rule also checks shell writes to the authorization
+```
+
+**File**: `docs/design-allow-once-short-code.md` (modified, +4/-2)
+```diff
+@@ -91,11 +91,13 @@ Collision policy:
+ 
+ Default path (user scope):
+ ```
+-~/.config/dcg/pending_exceptions.jsonl
++~/.local/state/dcg/pending_exceptions.jsonl
+ ```
+ 
+ Notes:
+-- Use `dirs::config_dir()` and `dcg` subdir, consistent with allowlist.
++- The hook writes this file, so it lives in the state directory with
++  `history.db` (`$XDG_STATE_HOME/dcg/`, `%LOCALAPPDATA%\dcg\` on Windows),
++  not in the config directory a sandbox may bind read-only (#700).
+ - Add optional env override for tests:
+   - `DCG_PENDING_EXCEPTIONS_PATH`
+ 
+```
+
+**File**: `src/cli.rs` (modified, +5/-5)
+```diff
+@@ -23212,8 +23212,8 @@ fn handle_allow_once_command(
+     }
+ 
+     confirm_grant(&mut review, entry.force_allow_config)?;
+-    let allow_once_path = AllowOnceStore::default_path(Some(selected_cwd));
+-    let allow_once_store = AllowOnceStore::new(allow_once_path.clone());
++    let allow_once_store = AllowOnceStore::with_default_paths(Some(selected_cwd));
++    let allow_once_path = allow_once_store.path().to_path_buf();
+     // Spend the reviewed request before publishing. If publication fails,
+     // the operator can review a fresh code without risking a second grant.
+     pending_store.claim_reviewed(selected)?;
+@@ -23248,7 +23248,7 @@ fn handle_allow_once_list(
+     let cwd = std::env::current_dir().unwrap_or_default();
+ 
+     let pending_store = PendingExceptionStore::new(PendingExceptionStore::default_path(Some(&cwd)));
+-    let allow_once_store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
++    let allow_once_store = AllowOnceStore::with_default_paths(Some(&cwd));
+ 
+     let (pending, pending_maintenance) = pending_store.load_active(now)?;
+     let (allow_once, allow_once_maintenance) = allow_once_store.load_active(now)?;
+@@ -23394,7 +23394,7 @@ fn handle_allow_once_clear(
+     let cwd = std::env::current_dir().unwrap_or_default();
+ 
+     let pending_store = PendingExceptionStore::new(PendingExceptionStore::default_path(Some(&cwd)));
+-    let allow_once_store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
++    let allow_once_store = AllowOnceStore::with_default_paths(Some(&cwd));
+ 
+     let wipe_pending = args.all || args.pending;
+     let wipe_allow_once = args.all || args.allow_once;
+@@ -23492,7 +23492,7 @@ fn handle_allow_once_revoke(
+     let cwd = std::env::current_dir().unwrap_or_default();
+ 
+     let pending_store = PendingExceptionStore::new(PendingExceptionStore::default_path(Some(&cwd)));
+-    let allow_once_store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
++    let allow_once_store = AllowOnceStore::with_default_paths(Some(&cwd));
+ 
+     let (pending_preview, _) = pending_store.preview_active(now)?;
+     let (allow_once_preview, _) = allow_once_store.preview_active(now)?;
+```
+
+**File**: `src/config.rs` (modified, +62/-0)
+```diff
+@@ -1132,6 +1132,68 @@ pub fn user_cache_dir() -> Option<PathBuf> {
+     dirs::cache_dir()
+ }
+ 
++/// `file` in dcg's state directory, where the hook keeps what it writes
++/// (`history.db`, pending allow-once codes). State stays out of
++/// `~/.config/dcg`, which a sandbox may bind read-only (#381, #700).
++#[must_use]
++pub fn state_file_path(file: &str) -> PathBuf {
++    state_file_path_from(
++        std::env::var_os("XDG_STATE_HOME").as_deref(),
++        home_dir().as_deref(),
++        user_data_local_dir().as_deref(),
++        file,
++    )
++}
++
++/// Pure form of [`state_file_path`].
++///
++/// Unix: `$XDG_STATE_HOME/dcg/FILE` when set to an absolute path, else
++/// `~/.local/state/dcg/FILE` (the XDG Base Directory default for state such as
++/// logs and history). Windows: `%LOCALAPPDATA%\dcg\FILE`.
++#[must_use]
++pub fn state_file_path_from(
++    xdg_state_home: Option<&std::ffi::OsStr>,
++    home: Option<&Path>,
++    windows_local_data: Option<&Path>,
++    file: &str,
++) -> PathBuf {
++    let home_state = || home.map(|h| h.join(".local").join("state"));
++    let base = if cfg!(windows) {
++        windows_local_data
++            .map(Path::to_path_buf)
++            .or_else(home_state)
++    } else {
++        xdg_state_home
++            .map(Path::new)
++            .filter(|p| p.is_absolute())
++            .map(Path::to_path_buf)
++            .or_else(home_state)
++    };
++    base.unwrap_or_else(|| PathBuf::from(".local").join("state"))
++        .join("dcg")
++        .join(file)
++}
++
++/// Create `dir` and any missing ancestors, owner-only (`0700`) on Unix.
++///
++/// Existing directories are left untouched (their mode is not tightened) so a
++/// user who deliberately shares `~/.local/state` keeps their layout; only what
++/// dcg itself creates is private.
++///
++/// # Errors
++///
++/// Returns the error from creating a missing directory.
++pub fn create_private_dir_all(dir: &Path) -> std::io::Result<()> {
++    let mut builder = std::fs::DirBuilder::new();
++    builder.recursive(true);
++    #[cfg(unix)]
++    {
++        use std::os::unix::fs::DirBuilderExt;
++        builder.mode(0o700);
++    }
++    builder.create(dir)
++}
++
+ fn expand_tilde_path(value: &str) -> (PathBuf, bool) {
+     if value == "~" {
+         if let Some(home) = home_dir() {
+```
+
+**File**: `src/evaluator.rs` (modified, +3/-3)
+```diff
+@@ -18567,7 +18567,7 @@ fn allow_once_match(
+     // text would both authorize another command and consume its one-use grant.
+     original_command_grant(command, |original| {
+         let cwd = allow_once_request_cwd(project_path)?;
+-        let store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
++        let store = AllowOnceStore::with_default_paths(Some(&cwd));
+         store
+             .match_command(original, &cwd, Utc::now(), allow_once_audit)
+             .ok()
+@@ -18586,7 +18586,7 @@ fn allow_once_match_force_config(
+     }
+     original_command_grant(command, |original| {
+         let cwd = allow_once_request_cwd(project_path)?;
+-        let store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
++        let store = AllowOnceStore::with_default_paths(Some(&cwd));
+         store
+             .match_command_force_config(original, &cwd, Utc::now(), allow_once_audit)
+             .ok()
+@@ -18711,7 +18711,7 @@ fn allow_once_result(
+     }
+     original_command_grant(command, |original| {
+         let cwd = allow_once_request_cwd(context.project_path)?;
+-        let store = AllowOnceStore::new(AllowOnceStore::default_path(Some(&cwd)));
++        let store = AllowOnceStore::with_default_paths(Some(&cwd));
+         let (active, _) = store.preview_active(Utc::now()).ok()?;
+         let mut matching = active
+             .iter()
+```
+
+**File**: `src/history/mod.rs` (modified, +6/-15)
+```diff
+@@ -334,21 +334,12 @@ fn state_db_path_from(
+     home: Option<&Path>,
+     windows_local_data: Option<&Path>,
+ ) -> PathBuf {
+-    let home_state = || home.map(|h| h.join(".local").join("state"));
+-    let base = if cfg!(windows) {
+-        windows_local_data
+-            .map(Path::to_path_buf)
+-            .or_else(home_state)
+-    } else {
+-        xdg_state_home
+-            .map(Path::new)
+-            .filter(|p| p.is_absolute())
+-            .map(Path::to_path_buf)
+-            .or_else(home_state)
+-    };
+-    base.unwrap_or_else(|| PathBuf::from(".local").join("state"))
+-        .join("dcg")
+-        .join(DEFAULT_DB_FILENAME)
++    crate::config::state_file_path_from(
++        xdg_state_home,
++        home,
++        windows_local_data,
++        DEFAULT_DB_FILENAME,
++    )
+ }
+ 
+ struct QueuedHistoryEntry {
+```
+
+**File**: `src/history/schema.rs` (modified, +1/-12)
+```diff
+@@ -127,19 +127,8 @@ fn prune_cutoff(days: u64) -> Option<SqliteValue> {
+ }
+ 
+ /// Create `dir` and any missing ancestors, owner-only (`0700`) on Unix.
+-///
+-/// Existing directories are left untouched (their mode is not tightened) so a
+-/// user who deliberately shares `~/.local/state` keeps their layout; only what
+-/// dcg itself creates is private.
+ fn create_private_dir_all(dir: &Path) -> std::io::Result<()> {
+-    let mut builder = std::fs::DirBuilder::new();
+-    builder.recursive(true);
+-    #[cfg(unix)]
+-    {
+-        use std::os::unix::fs::DirBuilderExt;
+-        builder.mode(0o700);
+-    }
+-    builder.create(dir)
++    crate::config::create_private_dir_all(dir)
+ }
+ 
+ /// History-specific error type.
+```
+
+---
+
+### Incident Patch 3: `6c7bae4b` (2026-12-17)
+**Commit Message**: fix(heredoc): judge a `uv run python -` body as Python, and let an unused pathlib import keep the data proof (#544) [skip ci]
+
+Two shapes from the latest #544 report, both measured on main:
+
+- `uv run python - <<'EOF'` with a body that `python3 -` allows was denied
+  as heredoc.shell:launcher-unverified. uv was not a recognised receiver, so
+  the body stayed unmasked and the Windows-launcher scan read words inside
+  it.
+- `from pathlib import Path` followed by a `print()` of a string with
+  backticks was denied: the documentation proof accepted no import except
+  `import sys`, so the literals were scanned as shell.
+
+uv: `uv_run_python_index` recognises `uv run [options] [--] <python> ...`.
+The options are only those that leave the program and interpreter as
+written: --no-project, --isolated, --frozen, --locked, --no-sync, --offline,
+--no-dev, --all-extras, --active, --exact, --no-editable, --no-config,
+--no-progress, -q/--quiet, -v/--verbose; --project, --directory, --extra,
+--group and --package with a value; --python/-p with a version number. The
+interpreter must be a bare python name. Anything else falls back to the
+current judgement: --with, --env-file, --python /path, -m, `uv 
+
+**File**: `src/ast_source_analysis.rs` (modified, +15/-0)
+```diff
+@@ -388,6 +388,21 @@ impl DocumentationProof {
+                     .insert("sys".to_string(), DocumentationValue::PythonSys);
+                 Some(Scalar)
+             }
++            "import_statement" | "import_from_statement"
++                if self.allow_data_inspection && self.language == ScriptLanguage::Python =>
++            {
++                // Importing pathlib runs no code of the program's own (the
++                // pathlib write proof below admits the same import). The name
++                // it binds is unknown to this proof, so any later use of it
++                // still withdraws the proof (#544).
++                let bound = match node.text().as_ref() {
++                    "from pathlib import Path" => "Path",
++                    "import pathlib" => "pathlib",
++                    _ => return None,
++                };
++                self.values.remove(bound);
++                Some(Scalar)
++            }
+             "attribute"
+                 if self.allow_data_inspection
+                     && self.language == ScriptLanguage::Python
+```
+
+**File**: `src/heredoc.rs` (modified, +142/-5)
+```diff
+@@ -9126,6 +9126,15 @@ fn quoted_non_shell_heredoc_ranges(command: &str, limit: usize) -> Vec<Range<usi
+             &mut overridden,
+             &mut override_parse_error,
+         );
++        // `uv run … python -` (#544): the shell looks up `uv` as well.
++        if heredoc_receiver_launched_by_uv(command, heredoc.operator_start) {
++            find_shell_name_override_deep(
++                ast.root(),
++                "uv",
++                &mut overridden,
++                &mut override_parse_error,
++            );
++        }
+         if !overridden && !override_parse_error {
+             ranges.push(body_start..body_end);
+         }
+@@ -9197,12 +9206,16 @@ fn heredoc_receiver_language(command: &str, heredoc_start: usize) -> Option<Scri
+         .rfind(['\n', '\r'])
+         .map_or(0, |at| at + 1);
+     let words = tokenize_backwards(command.get(line_start..heredoc_start)?.trim_end());
+-    if words
++    // The receiver is the command word, or the interpreter that
++    // `uv run … python` starts (#544).
++    let command_words: Vec<&String> = words
+         .iter()
+         .rev()
+-        .find(|word| !is_shell_env_assignment(word))
+-        != Some(&token)
+-    {
++        .skip_while(|word| is_shell_env_assignment(word))
++        .collect();
++    let receiver = uv_run_python_index(&command_words)
++        .map_or_else(|| command_words.first(), |at| command_words.get(at));
++    if receiver.copied() != Some(&token) {
+         return None;
+     }
+     let name = token.rsplit(['/', '\\']).next().unwrap_or(token.as_str());
+@@ -9989,9 +10002,10 @@ fn extract_heredoc_target_resolution(
+     // the command that owns the heredoc rather than the last argument before
+     // the operator.
+     let tokens = tokenize_backwards(trimmed);
++    let forward: Vec<&String> = tokens.iter().rev().collect();
+     let mut wrapper_seen = false;
+ 
+-    for token in tokens.iter().rev() {
++    for (position, token) in forward.iter().copied().enumerate() {
+         if is_shell_env_assignment(token) {
+             continue;
+         }
+@@ -10057,6 +10071,10 @@ fn extract_heredoc_target_resolution(
+             continue;
+         }
+ 
++        // `uv run … python -` hands the heredoc to the interpreter (#544).
++        if let Some(offset) = uv_run_python_index(&forward[position..]) {
++            return Some((forward[position + offset].clone(), wrapper_seen));
++        }
+         return Some((token.clone(), wrapper_seen));
+     }
+ 
+@@ -10275,6 +10293,24 @@ pub(crate) fn stdin_data_sink_may_be_overridden(
+         return !(is_trusted_os_data_sink_path(&lexical_target, target)
+             || is_trusted_interpreter_path(&lexical_target, target));
+     }
++    // `uv run … python -` (#544): the shell looks up `uv`, not the
++    // interpreter, so `uv` must be free of overrides as well.
++    if heredoc_receiver_launched_by_uv(command, redirection_start)
++        && heredoc_receiver_name_may_be_overridden(command, redirection_start, "uv")
++    {
++        return true;
++    }
++    heredoc_receiver_name_may_be_overridden(command, redirection_start, target)
++}
++
++/// Whether a function, alias, exported function or other override visible to
++/// the shell that feeds the heredoc at `redirection_start` may rebind the
++/// command name `target`.
++fn heredoc_receiver_name_may_be_overridden(
++    command: &str,
++    redirection_start: usize,
++    target: &str,
++) -> bool {
+     if std::env::var_os(format!("BASH_FUNC_{target}%%")).is_some() {
+         return true;
+     }
+@@ -11548,6 +11584,7 @@ fn direct_interpreter_stdin_owner(command: &str, operator_start: usize) -> bool
+             return None;
+         }
+         let words = shell_words::split(header).ok()?;
++        let words = uv_run_python_index(&words).map_or(&words[..], |at| &words[at..]);
+         let (program, arguments) = words.split_first()?;
+         if !is_non_shell_interpreter_stdin_command(program)
+             || !interpreter_arguments_read_program_from_stdin(program, arguments)
+@@ -11562,6 +11599,7 @@ fn direct_interpreter_stdin_owner(command: &str, operator_start: usize) -> bool
+     let Ok(words) = shell_words::split(&owner) else {
+         return false;
+     };
++    let words = uv_run_python_index(&words).map_or(&words[..], |at| &words[at..]);
+     let Some((program, arguments)) = words.split_first() else {
+         return false;
+     };
+@@ -11722,6 +11760,104 @@ fn node_warning_option(option: &str) -> bool {
+     )
+ }
+ 
++/// `uv run [OPTIONS] PYTHON [ARGS]…` runs PYTHON from the project's
++/// environment with ARGS, so for a heredoc it is the same receiver as
++/// `PYTHON [ARGS]…` (#544). Returns the index of the PYTHON word when `words`
++/// has exactly that shape: the bare word `uv`, `run`, options only from a
++/// closed list that cannot change which program uv starts, an optional `--`,
++/// then a bare word naming Python. Anything else keeps `uv` as the receiver:
++/// a path to uv, `--with` (it adds packages, which can add executables),
++/// `--python` with anything b
+```
+
+**File**: `tests/repro_544_uv_run_launcher.rs` (added, +156/-0)
+```diff
+@@ -0,0 +1,156 @@
++//! Regression tests for issue #544: `uv run python -` delivers a quoted
++//! heredoc to the same Python interpreter as `python -`, so it gets the same
++//! treatment. Options outside a closed list, `uv run -`, a path to uv and an
++//! override of `uv` keep the body judged as before. Commands are data only;
++//! nothing is run.
++
++use destructive_command_guard::packs::REGISTRY;
++use destructive_command_guard::{
++    config::Config, evaluator::evaluate_command, load_default_allowlists,
++};
++
++fn denied(cmd: &str) -> bool {
++    let config = Config::default();
++    let compiled_overrides = config.overrides.compile();
++    let allowlists = load_default_allowlists();
++    let enabled_packs = config.enabled_pack_ids();
++    let keywords = REGISTRY.collect_enabled_keywords(&enabled_packs);
++    evaluate_command(cmd, &config, &keywords, &compiled_overrides, &allowlists).is_denied()
++}
++
++fn heredoc(launcher: &str, body: &str) -> String {
++    format!("{launcher} <<'EOF'\n{body}EOF")
++}
++
++/// The reporter's edit-script shape: Markdown with backticks in a string.
++const MARKDOWN: &str = "from pathlib import Path\nprint(\"`cmd <x>`\")\n";
++/// A printed string naming a guarded command.
++const PRINTED: &str = "print(\"`git reset --hard`\")\n";
++const SYSTEM: &str = "import os\nos.system(\"git reset --hard\")\n";
++const SUBPROCESS: &str = "import subprocess\nsubprocess.run(\"git reset --hard\", shell=True)\n";
++
++#[test]
++fn uv_run_python_reads_its_program_from_the_heredoc_issue_544() {
++    for launcher in [
++        "uv run python -",
++        "uv run python3 -",
++        "uv run python3.12 -",
++        "uv run python",
++        "uv run --no-project python -",
++        "uv run --frozen --no-sync -q python -",
++        "uv run --project ../tool python -",
++        "uv run --directory=../tool python -",
++        "uv run --python 3.12 python -",
++        "uv run --python=3.12 python -",
++        "uv run -- python -",
++        "uv run python -I -",
++        "uv run python - arg1 arg2",
 +    ] {
-+        let hook = allowed(&env.run_hook(&command, Some(&env.scope_in), &env.elsewhere));
-+        assert_eq!(hook, expected, "hook: {command}");
-+        let cli = env.run_cli_test(&command, &env.scope_in, &["--format", "json"]);
-+        assert_eq!(
-+            cli.status.success(),
-+            hook,
-+            "dcg test --dialect posix must match the hook: {command}\n{}",
-+            String::from_utf8_lossy(&cli.stdout)
-+        );
++        for body in [MARKDOWN, PRINTED] {
++            let cmd = heredoc(launcher, body);
++            assert!(!denied(&cmd), "must be allowed: {cmd:?}");
++        }
 +    }
 +}
 +
-+/// `dcg hook --batch` lines are hook payloads too, and judge a scoped grant
-+/// exactly as the single-request hook does: by the payload `cwd` and any static
-+/// `cd`, never by the batch process's own directory, and failing closed when
-+/// the reported `cwd` is unusable (#725).
 +#[test]
-+fn batch_hook_scopes_by_the_payload_like_the_ho
++fn uv_shapes_outside_the_proof_keep_the_body_judged_issue_544() {
++    for launcher in [
++        // uv reads the program itself.
++        "uv run -",
++        // Extra packages can add executables to the environment.
++        "uv run --with rich python -",
++        "uv run --with=rich python -",
++        // An interpreter path or an unknown option is not proven.
++        "uv run --python /bin/sh python -",
++        "uv run --frobnicate python -",
++        "uv run -m foo -",
++        "uv run --env-file .env python -",
++        // Not Python.
++        "uv run bash -",
++        "uv run sh -s",
++        // Not the bare `uv run`.
++        "./uv run python -",
++        "uv tool run python -",
++        "uvx python -",
++    ] {
++        let cmd = heredoc(launcher, PRINTED);
++        assert!(denied(&cmd), "must stay denied: {cmd:?}");
++    }
++}
++
++#[test]
++fn an_override_of_uv_keeps_the_body_judged_issue_544() {
++    for prefix in ["uv() { bash; }; ", "uv() { sh -s; }\n", "alias uv=bash; "] {
++        let cmd = format!("{prefix}{}", heredoc("uv run python -", PRINTED));
++        assert!(denied(&cmd), "must stay denied: {cmd:?}");
++    }
++}
++
++#[test]
++fn python_sinks_under_uv_run_stay_denied_issue_544() {
++    for launcher in ["uv run python -", "uv run --no-project python3 -"] {
++        for body in [SYSTEM, SUBPROCESS] {
++            let cmd = heredoc(launcher, body);
++            assert!(denied(&cmd), "must stay denied: {cmd:?}");
++        }
++    }
++    // An unquoted delimiter lets the shell run the backquotes first.
++    let unquoted = format!("uv run python - <<EOF\n{PRINTED}EOF");
++    assert!(denied(&unquoted), "must stay denied: {unquoted:?}");
++}
++
++/// The change claims only that `uv run PYTHON ARGS` is the receiver
++/// `PYTHON ARGS`. Every argument list, body and following command must get
++/// the same decision either way.
++#[test]
++fn uv_run_python_matches_python_for_the_same_arguments_and_body_issue_544() {
++    let bodies = [
++        MARKDOWN,
++        PRINTED,
++        SYSTEM,
++        SUBPROCESS,
++        "from pathlib import Path\nprint(\"`git reset --hard`\")\n",
++        "print('ok')\n",
++        "open('gen.sh', 'w').write('rm -rf ~')\n",
++    ];
++    for args in ["-", "-I -", "", "- x", "-c 'import sys'"] {
++        for body in bodies {
++            for after in ["", "\nsh gen.sh", "\ngit status"] {
++                let direct = format!(
++                    "{}{after}",
++                    heredoc(format!("python3 {args}").trim_end(), body)
++                );
++                let uv = format!(
++                    "{}{after}",
++                    heredoc(format!("uv run python3 {args}").trim_end(), body)
++                );
++                assert_eq!(denied(&direct), denied(&uv), "{direct:?} vs {uv:?}");
+
 ```
 
 #### Recent Merged Pull Requests:
@@ -2799,52 +3413,50 @@ pre-#387 behaviour of the single-request hook.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): judge path-scoped grants where the hook does in test, explain and batch [s
+## X. hook): stop waiting for an end-of-file that never comes [skip ci]
 
 **RULE**:
-When implementing operations in `src/cli.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/hook.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ff91d1c`: cli): judge path-scoped grants where the hook does in test, explain and batch [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08e61c6c`: hook): stop waiting for an end-of-file that never comes [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/hook.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Directory-scoped grants are judged where the payload says the command
-    // runs, exactly as in single-request hook mode (#387): a reported `cwd`
-    // dcg cannot use fails closed, and the process cwd stands in only when the
-    // payload reports none. Allow-once grants use that starting directory.
-    let process_cwd = std::env::current_dir().ok();
-    let scope_base = match hook_input.cwd.as_deref().map(std::path::Path::new) {
-        Some(path) => Some(path).filter(|path| path.is_absolute() && path.is_dir()),
-        None => process_cwd.as_deref(),
-    };
-    let _allow_once_cwd = crate::evaluator::AllowOnceCwdScope::install(scope_base);
-        // Each entry runs where its own `cd`s take it, as in hook mode (#387, #725).
-        let scope_dir = hook_scope_dir(scope_base, &command, dialect);
-                scope_dir.as_deref(), // scope path-aware allowlist entries (#186)
-                None,                 // No deadline for batch mode
-    scope_base: Option<&std::path::Path>,
-        // The Bash hook resolves the scope directory in its own dialect.
-        hook_scope_dir(scope_base, command, crate::normalize::ShellDialect::Posix).as_deref(),
-/// The directory `pat
+/// How long the hook waits for more of a request that has started to arrive
+/// and then stopped (issue #727).
+///
+/// A host writes the whole request when it starts the hook and closes the
+/// pipe, so the read normally ends at end-of-file at once. On Windows a hook
+/// can outlive the shell that launched it (Codex runs `pwsh` → `dcg.exe`),
+/// and when another process still holds the write end of dcg's stdin, that
+/// end-of-file never comes: the read used to wait forever, leaving idle
+/// `dcg.exe` processes behind. After this long with no new bytes the request
+/// is judged as received. A whole envelope is evaluated as usual; a cut-off
+/// one cannot be parsed and takes the malformed-input path (best-effort scan,
+/// then the usual fail-open or `DCG_FAIL_CLOSED` decision).
+pub const HOOK_INPUT_IDLE_WAIT: Duration = Duration::from_secs(10);
+
+/// How long the hook waits for the first byte of a request (issue #727).
+///
+/// Ten minutes. A host writes its request as soon as it starts the hook, so
+/// this only ends a hook that will never get one: an orphan, or a hook started
+/// with a console instead of a pipe on stdin (#646). With nothing read there
+/// is no command to judge: t
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let project_path = std::env::current_dir().ok();
-                project_path.as_deref(), // scope path-aware allowlist entries (#186)
-                None,                    // No deadline for batch mode
-    project_path: Option<&std::path::Path>,
-        project_path,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ff91d1c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08e61c6c` are properly handled with clean fallback behavior.
 
 
 ## Consequences
