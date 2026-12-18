@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T17:04:48.571Z",
-    "lastVerified": "2026-12-18T17:04:48.571Z",
+    "lastChecked": "2026-12-18T17:22:04.447Z",
+    "lastVerified": "2026-12-18T17:22:04.447Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T16:17:36.237Z",
+    "lastChecked": "2026-12-18T17:22:04.438Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T16:17:36.237Z"
+    "lastVerified": "2026-12-18T17:22:04.438Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1242,12 +1242,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
-    "name": "freenet/freenet-core",
+    "name": "freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T08:29:50.474Z",
-    "lastVerified": "2026-12-18T08:29:50.474Z",
+    "lastChecked": "2026-12-18T17:21:59.448Z",
+    "lastVerified": "2026-12-18T17:21:59.448Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
@@ -1256,7 +1256,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "65a99e54"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -3879,9 +3880,9 @@
   "llphant-llphant": {
     "name": "LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
-    "lastChecked": "2026-12-17T09:39:46.200Z",
+    "lastChecked": "2026-12-18T17:22:02.101Z",
     "revisionIdentifier": "9f03e7de",
-    "lastVerified": "2026-12-17T09:39:46.200Z"
+    "lastVerified": "2026-12-18T17:22:02.101Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -5015,9 +5016,9 @@
   "ekzhang-rustpad": {
     "name": "rustpad",
     "officialUrl": "https://github.com/ekzhang/rustpad",
-    "lastChecked": "2026-12-17T01:22:11.142Z",
+    "lastChecked": "2026-12-18T17:21:49.460Z",
     "revisionIdentifier": "54e4a938",
-    "lastVerified": "2026-12-17T01:22:11.142Z"
+    "lastVerified": "2026-12-18T17:21:49.460Z"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {
     "name": "meta-llama/Llama-2-7b-chat-hf",
@@ -6631,9 +6632,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-17T13:13:27.493Z",
+    "lastChecked": "2026-12-18T17:21:56.925Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-17T13:13:27.493Z"
+    "lastVerified": "2026-12-18T17:21:56.925Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -10350,14 +10351,14 @@
     "officialUrl": "https://github.com/joreilly/Confetti",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-15T06:59:45.491Z",
-    "lastVerified": "2026-12-15T06:59:45.491Z",
+    "lastChecked": "2026-12-18T17:21:58.553Z",
+    "lastVerified": "2026-12-18T17:21:58.553Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-joreilly-confetti",
-    "contentHash": "b4cee485d781ca14ba0f7490dfd387bc8c962a4877ce146da6e168fd47a52c2c",
+    "contentHash": "7a887a7f8c95b0d34825074902ade417742d5bf0aedf83c2ab0b1397b71f89d9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16697,6 +16698,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-universal-brain-base",
     "contentHash": "c65e1d934a5d4355ddff4981a7b6fc495f1c969ae53b0382ba46c304f1313bec",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ace-music-ace-music-v1-flash": {
+    "name": "ACE-Music/ACE-Music-V1-Flash",
+    "officialUrl": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T17:21:51.954Z",
+    "lastVerified": "2026-12-18T17:21:51.954Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ace-music-ace-music-v1-flash",
+    "contentHash": "ff463254584bcbd0640dacc06fb9ea8556f2e6431f00a0ad5c33471d970b4361",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

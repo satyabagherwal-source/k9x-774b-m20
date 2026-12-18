@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T17:04:53.863Z",
+  "updated_at": "2026-12-18T17:22:06.110Z",
   "stats": {
-    "total_discovered": 20099,
-    "approved_pending_harvest": 19120,
+    "total_discovered": 20102,
+    "approved_pending_harvest": 19123,
     "harvested_count": 0,
     "rejected_count": 979,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19087,
+      "COMMUNITY_AND_EXPERT": 19090,
       "OFFICIAL_DOCUMENTATION": 585,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -435355,6 +435355,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
         "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-5725C26DEA8D": {
+      "id": "SRC-5725C26DEA8D",
+      "url": "https://claude.ai/code/session_017xSuvoJg9kMnM3fUA4iTVo",
+      "title": "https://claude.ai/code/session_017xSuvoJg9kMnM3fUA4iTVo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T17:22:05.576Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-BF05E46A7258": {
+      "id": "SRC-BF05E46A7258",
+      "url": "https://claude.ai/code/session_017xSuvp8BeWRWVRDqgd8etS",
+      "title": "https://claude.ai/code/session_017xSuvp8BeWRWVRDqgd8etS",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T17:22:05.910Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-B9325893478B": {
+      "id": "SRC-B9325893478B",
+      "url": "https://claude.ai/code/session_01XcDRQmXT8LMnckPLnD9n48",
+      "title": "https://claude.ai/code/session_01XcDRQmXT8LMnckPLnD9n48",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T17:22:06.110Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
       }
     }
   }

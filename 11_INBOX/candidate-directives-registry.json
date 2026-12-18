@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T17:04:54.463Z",
+  "last_updated": "2026-12-18T17:22:08.397Z",
   "directives": [
     {
       "id": "CD-001",
@@ -159825,11 +159825,11 @@
       "staged_date": "2026-12-17"
     },
     {
-      "id": "CD-4LU1",
+      "id": "CD-9YQV",
       "directive_title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4LU1-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9YQV-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -159869,11 +159869,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-4LU1",
+      "id": "CD-9YQU",
       "directive_title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4LU1-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9YQU-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -160735,11 +160735,11 @@
       "staged_date": "2026-12-17"
     },
     {
-      "id": "CD-4LU0",
+      "id": "CD-9YQU",
       "directive_title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4LU0-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9YQU-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -164664,6 +164664,26 @@
       "source_repo": "rook-rook",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C09388-empirical-invariant-guard-in-spec-go.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-9XS5",
+      "directive_title": "Fold sduiDebug into the phone and Wear apps behind one Remote Config switch; sig",
+      "source_repo": "joreilly-confetti-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9XS5-fold-sduidebug-into-the-phone-and-wear-apps-behind-one-remote-config-switch-sig.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-CB9CF5",
+      "directive_title": "Fold sduiDebug into the phone and Wear apps behind one Remote Config switch; sig",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "joreilly-confetti",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CB9CF5-fold-sduidebug-into-the-phone-and-wear-a.md",
       "staged_date": "2026-12-18"
     }
   ]

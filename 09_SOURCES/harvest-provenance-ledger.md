@@ -20111,3 +20111,5 @@ Every entry in this ledger must capture:
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `def6498c` | Multi-dimensional audit evidence | 2026-12-18T17:04:32.906Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `c3be58c3` | Multi-dimensional audit evidence | 2026-12-18T17:04:40.513Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7c97739d` | Multi-dimensional audit evidence | 2026-12-18T17:04:44.076Z |
+| `learn-huggingface-ace-music-ace-music-v1-flash` | `https://huggingface.co/ACE-Music/ACE-Music-V1-Flash` | `hf-ace-mus` | Multi-dimensional audit evidence | 2026-12-18T17:21:52.898Z |
+| `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `c4d3c80a` | Multi-dimensional audit evidence | 2026-12-18T17:22:00.238Z |

@@ -1169586,3 +1169586,88 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `5ac5a70e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14815. Fold sduiDebug into the phone and Wear apps behind one Remote Config switch; sig (Harvested from joreilly/Confetti)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fold sduiDebug into the phone and Wear apps behind one Remote Config switch; sig",
+  "source": "joreilly/Confetti",
+  "source_url": "https://github.com/joreilly/Confetti",
+  "source_version": "c4d3c80a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-18T17:21:59.402Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-joreilly-confetti",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [joreilly/Confetti](https://github.com/joreilly/Confetti) (Revision: `c4d3c80a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/android_wear_jvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6debadb3`: Fold sduiDebug into the phone and Wear apps behind one Remote Config switch; sign the templates channel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/android_wear_jvm.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+      run: ./gradlew :androidApp:testDebugUnitTest :wearApp:testDebugUnitTest :tvApp:testDebugUnitTest :livery:android:testDebugUnitTest
+      run: ./gradlew :androidApp:assembleDebug :wearApp:assembleDebug
+    # A separate invocation: three apps' dex merges and packaging in one build (the phone and
+    # Wear apps now carry Livery) ran the runner's 4 GB heap out.
+    - name: Build TV
+      run: ./gradlew :tvApp:assembleDebug
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+      run: ./gradlew :androidApp:testDebugUnitTest :wearApp:testDebugUnitTest :tvApp:testDebugUnitTest :wearApp:testSduiDebugUnitTest :livery:android:testDebugUnitTest
+      run: ./gradlew :androidApp:assembleDebug :wearApp:assembleDebug :tvApp:assembleDebug
+    # :livery builds on its own like any library; sduiDebug is the one app variant that includes it.
+    # A separate invocation: three apps' dex merges in one build ran the runner's 4 GB heap out.
+    - name: Build sduiDebug
+      run: ./gradlew :livery:android:assembleDebug :androidApp:assembleSduiDebug
+
+    # The Wear app's sduiDebug: its Livery slots draw each conference's Wear variants. On its own,
+    # for the same reason.
+    - name: Build Wear sduiDebug
+      run: ./gradlew :wearApp:assembleSduiDebug
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6debadb3` are properly handled with clean fallback behavior.

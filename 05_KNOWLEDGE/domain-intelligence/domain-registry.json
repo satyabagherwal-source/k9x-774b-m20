@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T17:04:54.877Z",
+  "last_updated": "2026-12-18T17:22:08.716Z",
   "total_records": 4392,
   "domains": {
     "A": {
@@ -35522,8 +35522,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "442fed16c81b7b434a502b03e2105e7cd442cb8f34a9ed0be5d8c85b0dabd9ba",
-      "created_at": "2026-12-18T14:30:01.157Z"
+      "content_hash": "2c4d1a5be6da7a0e2be244151158594f98a34c76bb2c3e86b2d2be6eb84fb5a8",
+      "created_at": "2026-12-18T17:22:08.716Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -37894,8 +37894,8 @@
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "repository": "joreilly/Confetti",
-      "content_hash": "5123ad4cec2267630efb2f195c22df92257ccaa08d5c0b0180447b845b0390d2",
-      "created_at": "2026-12-15T06:59:48.035Z"
+      "content_hash": "0943d7df360e1c1aa0a5812427d1ba80721a9756078d79df732cb826bb779c06",
+      "created_at": "2026-12-18T17:22:00.892Z"
     },
     "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants",
@@ -37912,8 +37912,8 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-learnings-architecture-intelligence-joreilly-confetti-learning.md",
       "repository": "joreilly-confetti-learnings",
-      "content_hash": "07b462d3094a6534b227a0b05646468ac650b3379c7795a2bfc26b079002ebe0",
-      "created_at": "2026-12-15T06:59:58.870Z"
+      "content_hash": "979116355f8ccd9978a2c44f2c4c4ece080db43bce49f5ca67816d2eef55d78a",
+      "created_at": "2026-12-18T17:22:06.852Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants",
@@ -68651,8 +68651,8 @@
       "title": "Research & Knowledge Intelligence: ACE-Music/ACE-Music-V1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ace-music-ace-music-v1-flash-research-knowledge-intelligence-ace-music-ace-mu.md",
       "repository": "ACE-Music/ACE-Music-V1-Flash",
-      "content_hash": "f3931a973e353facfa787aee0adcdd1981f2c0446bccaaf2546b6a5af32fd7cc",
-      "created_at": "2026-12-12T04:36:36.189Z"
+      "content_hash": "9ff99896593fb1a3fc958c8029e3b4698474587ab23eefde37408b46cfa0f15c",
+      "created_at": "2026-12-18T17:21:53.252Z"
     },
     "domain_intelligence-architecture-intelligence-anshpay-simbox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-anshpay-simbox-core-invariants",
@@ -68711,8 +68711,8 @@
       "title": "Research & Knowledge Intelligence: hf-ace-music-ace-music-v1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ace-music-ace-music-v1-flash-learnings-research-knowledge-intelligence-hf-ace.md",
       "repository": "hf-ace-music-ace-music-v1-flash-learnings",
-      "content_hash": "d86e830ca173457c720e0041aa075558356b41810a2cfde72d5ae8821d4b17ee",
-      "created_at": "2026-12-12T04:37:41.235Z"
+      "content_hash": "52906914b96cfc9c915bbc918770740fac9a85f209d04888a1ea65fb0abf772b",
+      "created_at": "2026-12-18T17:22:05.063Z"
     },
     "domain_intelligence-architecture-intelligence-anshpay-simbox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-anshpay-simbox-learnings-core-invariants",
