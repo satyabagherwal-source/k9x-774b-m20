@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T08:51:58.787Z",
-  "total_cycles_completed": 18811,
-  "total_learnings_persisted": 18811,
-  "total_rules_promoted": 15978,
+  "last_updated": "2026-12-18T09:09:49.192Z",
+  "total_cycles_completed": 18812,
+  "total_learnings_persisted": 18812,
+  "total_rules_promoted": 15980,
   "history": [
-    {
-      "timestamp": "2026-12-17T17:54:41.696Z",
-      "repository": "CrossPaste/crosspaste-desktop",
-      "learningId": "learn-github-crosspaste-crosspaste-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T17:54:47.759Z",
       "repository": "apple/foundationdb",
@@ -1403,6 +1396,13 @@
       "repository": "pulumi/pulumi",
       "learningId": "learn-github-pulumi-pulumi",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T09:09:49.192Z",
+      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

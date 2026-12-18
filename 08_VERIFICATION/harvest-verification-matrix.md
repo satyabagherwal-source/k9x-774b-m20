@@ -20000,3 +20000,5 @@
 | `CYCLE-20261218-VBDU` | `2026-12-18T08:46:51.234Z` | `OpenUncensored/Qwen4-35B-A3B-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md` | Yes (`6cd91f25...`) |
 | `CYCLE-20261218-VDZI` | `2026-12-18T08:46:54.606Z` | `touchlab/SKIE` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14765` | Yes (`7e8ee49f...`) |
 | `CYCLE-20261218-1WOM` | `2026-12-18T08:51:58.774Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14766` | Yes (`b7c25bce...`) |
+| `CYCLE-20261218-OUM1` | `2026-12-18T09:09:49.177Z` | `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14767, Rule 14768` | Yes (`b9224900...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T09:10:33.024Z` | `hf-atomicchat-qwen4-35b-a3b-uncensored-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-72CA00B5` [Domain F] | Yes (`a0a09520...`) |

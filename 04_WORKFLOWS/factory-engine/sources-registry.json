@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T07:48:30.296Z",
-    "lastVerified": "2026-12-18T07:48:30.296Z",
+    "lastChecked": "2026-12-18T09:06:42.945Z",
+    "lastVerified": "2026-12-18T09:06:42.945Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T08:52:02.987Z",
-    "lastVerified": "2026-12-18T08:52:02.987Z",
+    "lastChecked": "2026-12-18T09:09:54.239Z",
+    "lastVerified": "2026-12-18T09:09:54.239Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1423,8 +1423,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T02:40:05.137Z",
-    "lastVerified": "2026-12-18T02:40:05.137Z",
+    "lastChecked": "2026-12-18T09:06:37.936Z",
+    "lastVerified": "2026-12-18T09:06:37.936Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2203,9 +2203,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-17T03:17:17.688Z",
+    "lastChecked": "2026-12-18T09:06:40.413Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-17T03:17:17.688Z"
+    "lastVerified": "2026-12-18T09:06:40.413Z"
   },
   "tach-org-tach": {
     "name": "tach",
@@ -3436,9 +3436,9 @@
   "mfontanini-presenterm": {
     "name": "presenterm",
     "officialUrl": "https://github.com/mfontanini/presenterm",
-    "lastChecked": "2026-12-16T19:32:22.430Z",
+    "lastChecked": "2026-12-18T09:06:27.955Z",
     "revisionIdentifier": "aa667f91",
-    "lastVerified": "2026-12-16T19:32:22.430Z"
+    "lastVerified": "2026-12-18T09:06:27.955Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -4969,9 +4969,9 @@
   "saltstack-salt": {
     "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
-    "lastChecked": "2026-12-17T05:41:49.870Z",
+    "lastChecked": "2026-12-18T09:06:35.542Z",
     "revisionIdentifier": "e25996f4",
-    "lastVerified": "2026-12-17T05:41:49.870Z"
+    "lastVerified": "2026-12-18T09:06:35.542Z"
   },
   "tako8ki-gobang": {
     "name": "gobang",
@@ -9834,9 +9834,9 @@
   "dimillian-redditos": {
     "name": "RedditOS",
     "officialUrl": "https://github.com/Dimillian/RedditOS",
-    "lastChecked": "2026-12-15T01:34:47.136Z",
+    "lastChecked": "2026-12-18T09:06:32.902Z",
     "revisionIdentifier": "525cd241",
-    "lastVerified": "2026-12-15T01:34:47.136Z"
+    "lastVerified": "2026-12-18T09:06:32.902Z"
   },
   "alfa546-crawler": {
     "name": "Crawler",
@@ -16163,6 +16163,23 @@
     "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
     "contentHash": "6cd91f254dbfbb8371ea558a6bf579dcbf5c667dff3df4b6c01857206db8876f",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf": {
+    "name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T09:06:30.508Z",
+    "lastVerified": "2026-12-18T09:06:30.508Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+    "contentHash": "b92249005018107e32af39941f638e0d16f524a1033b44277927592f57808494",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

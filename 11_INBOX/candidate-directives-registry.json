@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T08:52:10.848Z",
+  "last_updated": "2026-12-18T09:10:40.588Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-SJKI",
+      "id": "CD-PYA3",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SJKI-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PYA3-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -158830,11 +158830,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-AUE5",
+      "id": "CD-PWHS",
       "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-AUE5-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PWHS-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -163664,6 +163664,55 @@
       "source_repo": "pulumi-pulumi",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5845A0-update-dependency-semver-to-v7-8-6-secur.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-EA4A31",
+      "directive_title": "Incompatible Multi-Shard File Clashing on Single Directory Ingestion (BUG-ATOMIC-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EA4A31-incompatible-multi-shard-file-clashing-o.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-PTNY",
+      "directive_title": "Decoupled Repair Adapter Invariant for Weight-Modified Quantized LLMs",
+      "source_repo": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PTNY-decoupled-repair-adapter-invariant-for-weight-modified-quantized-llms.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-PTNZ",
+      "directive_title": "Multi-Shard GGUF Invariant Directory Segregation Rule",
+      "source_repo": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PTNZ-multi-shard-gguf-invariant-directory-segregation-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-57045F",
+      "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-57045F-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-7220EC",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7220EC-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-18"
     }
   ]

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T08:52:11.731Z",
+  "last_updated": "2026-12-18T09:10:41.540Z",
   "total_verified_learnings": 9353,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37721,
+  "total_items": 37731,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2d082470bec05e0d48a1ae90f595211a43fcee3846ab08f6d7cbaf90a32cf41",
+      "content_hash": "3149fe0e38f88da09c51d6ff6f468dc2a0ff113a188de48319ff53672ecb255e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T07:48:43.473Z"
+      "persisted_at": "2026-12-18T09:10:41.540Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b749842ba059590a7d6e5d41fdcc171e42382f34bb054d0beff59bb63242f2ee",
+      "content_hash": "c6b0d97200827d76f0807c827073844d4a9c621053be0e536f6bbf035a411167",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T08:02:57.128Z"
+      "persisted_at": "2026-12-18T09:10:39.237Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -310677,9 +310677,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "360825aaf7766f7d5a8cdb0b45b85e2a48684744a9d2c0ddda3ac34ae0877d19",
+      "content_hash": "b5ce83ad1afa37223562acf0df45ccbd9b9284a3d012571c73490f5275e9278c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T07:48:43.083Z"
+      "persisted_at": "2026-12-18T09:10:41.109Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -434780,16 +434780,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-      "content_hash": "54f01a9558821973fb482b071ae1230ee0f7f33999ffc6ad4a74f320c5d7f15c",
+      "content_hash": "b92249005018107e32af39941f638e0d16f524a1033b44277927592f57808494",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14767,
+          "title": "Decoupled Repair Adapter Invariant for Weight-Modified Quantized LLMs",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14768,
+          "title": "Multi-Shard GGUF Invariant Directory Segregation Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T11:00:49.541Z",
+      "verified_at": "2026-12-18T09:09:48.638Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -516566,13 +516577,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SJKI-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PYA3-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c981c738d49f42053bb89b39510c257376b383ca8fe4622ef075237cc385bcd8",
+      "content_hash": "6704cf71e79d6624fa68d81d4a120eec623d900c9f6a2e9d5af29f6c734b6b84",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T07:48:42.643Z"
+      "persisted_at": "2026-12-18T09:10:40.588Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -519760,13 +519771,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AUE5-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PWHS-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e3d6fb3716b90c89f6e468a5391430c76b9be25250b22ca4848fdc11164510b",
+      "content_hash": "392a3ea9cbefee456b3fe7daff4579026ceda5afa743805647e3716e28c89b5d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T08:02:56.478Z"
+      "persisted_at": "2026-12-18T09:10:38.273Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -519776,9 +519787,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d5bd0142704931bef6af7fa197c3242cdf610c597f60eef293b67e88939278e",
+      "content_hash": "7bb59920aafa069a5f0b3fecec33421f4b204e4e2229d6553d93a8cc86b581e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T08:02:56.815Z"
+      "persisted_at": "2026-12-18T09:10:38.771Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -528955,6 +528966,130 @@
       "content_hash": "4f78dae145eb46df5e541172387b0336c7936018c529b5af63a49a904b4afb5e",
       "domain_letter": "K",
       "persisted_at": "2026-12-18T08:52:05.979Z"
+    },
+    "rule-14767": {
+      "learning_id": "rule-14767",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14767,
+      "title": "Decoupled Repair Adapter Invariant for Weight-Modified Quantized LLMs",
+      "source_url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T09:09:48.638Z"
+    },
+    "rule-14768": {
+      "learning_id": "rule-14768",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14768,
+      "title": "Multi-Shard GGUF Invariant Directory Segregation Rule",
+      "source_url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T09:09:48.638Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-cor": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-cor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-technical-construction-intelligence-.md",
+      "title": "Technical Construction Intelligence: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF Core Invariants",
+      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "content_hash": "d597b89c2bace0b2825c882c5fecefa003382fe1e0d8f9800cd94ad401665cba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T09:09:50.009Z"
+    },
+    "agent_contract-agent-contract-atomicchat-qwen4-35b-a3b-uncensored-gguf-autonomous-specialist-pe": {
+      "item_id": "agent_contract-agent-contract-atomicchat-qwen4-35b-a3b-uncensored-gguf-autonomous-specialist-pe",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-agent-contract-atomicchat-qwen4-35b-.md",
+      "title": "Agent Contract: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF Autonomous Specialist Persona",
+      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "content_hash": "48e055b2698912533c97b81e5989a3cfdb48f56c2bb541d4df1d8a59f7a6f762",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T09:09:50.551Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-atomicchat-qwen4-35b-a3b-uncen": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-atomicchat-qwen4-35b-a3b-uncen",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "content_hash": "1f592a9b6067d6173b9cf1baa490e0cec83fe5fae04463e44c1d7ba7d15f5a40",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T09:09:50.951Z"
+    },
+    "candidate_directive-decoupled-repair-adapter-invariant-for-weight-modified-quantized-llms": {
+      "item_id": "candidate_directive-decoupled-repair-adapter-invariant-for-weight-modified-quantized-llms",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PTNY-decoupled-repair-adapter-invariant-for-weight-modified-quantized-llms.md",
+      "title": "Decoupled Repair Adapter Invariant for Weight-Modified Quantized LLMs",
+      "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8cbac9b4b0643fe833ace734c09ee29cc02409b15e596e75ad669cf3f608259e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T09:10:34.608Z"
+    },
+    "candidate_directive-multi-shard-gguf-invariant-directory-segregation-rule": {
+      "item_id": "candidate_directive-multi-shard-gguf-invariant-directory-segregation-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PTNZ-multi-shard-gguf-invariant-directory-segregation-rule.md",
+      "title": "Multi-Shard GGUF Invariant Directory Segregation Rule",
+      "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a3d611f0c8f5d9fe6a36659d52a8297d80773becaf2b62d339476742bf61ea36",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T09:10:35.094Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings-technical-construction-int.md",
+      "title": "Technical Construction Intelligence: hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings Core Invariants",
+      "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed403ffb4306b2970e6ac992d727a6e121b56f233e5fbfa8fe65a727688edc57",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T09:10:35.569Z"
+    },
+    "agent_contract-agent-contract-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings-autonomous-": {
+      "item_id": "agent_contract-agent-contract-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings-autonomous-",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings-agent-contract-hf-atomicch.md",
+      "title": "Agent Contract: hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings Autonomous Specialist Persona",
+      "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d2a1e6aa9828a7a443b7f72fb44879c75aa5d6c6ad961338d024572869aa53f0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T09:10:36.068Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-atomicchat-qwen4-35b-a3b-un": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-atomicchat-qwen4-35b-a3b-un",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings-verification-protocol-empi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "824e7d01ce2d447b96504f623aeb0fdb6e17e9faab08bd86608a6bee3344f231",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T09:10:36.494Z"
     }
   },
   "ai-builder-brain": {

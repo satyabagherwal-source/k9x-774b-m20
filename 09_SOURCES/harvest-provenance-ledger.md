@@ -20033,3 +20033,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored` | `https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-18T08:46:51.239Z |
 | `learn-github-touchlab-skie` | `https://github.com/touchlab/SKIE` | `573bcae6` | Multi-dimensional audit evidence | 2026-12-18T08:46:54.612Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `a73dc7e7` | Multi-dimensional audit evidence | 2026-12-18T08:51:58.780Z |
+| `learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-18T09:09:49.184Z |
+| `learn-dom-f-72ca00b5` | `project://hf-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md` | 2026-12-18T09:10:33.024Z |

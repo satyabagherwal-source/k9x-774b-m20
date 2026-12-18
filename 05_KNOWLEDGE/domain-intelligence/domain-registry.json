@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T08:52:11.249Z",
-  "total_records": 4362,
+  "last_updated": "2026-12-18T09:10:41.109Z",
+  "total_records": 4365,
   "domains": {
     "A": {
       "total": 47,
@@ -1560,7 +1560,7 @@
       ]
     },
     "F": {
-      "total": 203,
+      "total": 204,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1764,7 +1764,8 @@
         "DOM-F-B2512E73",
         "domain_intelligence-design-intelligence-hf-inclusionai-lingsante-3-1-air-vl-learnings-core-invariant",
         "domain_intelligence-design-intelligence-igorescodro-alkaa-core-invariants",
-        "domain_intelligence-design-intelligence-igorescodro-alkaa-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-igorescodro-alkaa-learnings-core-invariants",
+        "DOM-F-72CA00B5"
       ]
     },
     "G": {
@@ -2442,7 +2443,7 @@
       ]
     },
     "H": {
-      "total": 1174,
+      "total": 1176,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3617,7 +3618,9 @@
         "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-learnings-core-invariants",
         "DOM-H-F72558DF",
         "domain_intelligence-technical-construction-intelligence-google-medgemma-2-e4b-it-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-i"
+        "domain_intelligence-technical-construction-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-i",
+        "domain_intelligence-technical-construction-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-cor",
+        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-"
       ]
     },
     "I": {
@@ -33458,8 +33461,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "360825aaf7766f7d5a8cdb0b45b85e2a48684744a9d2c0ddda3ac34ae0877d19",
-      "created_at": "2026-12-18T07:48:43.083Z"
+      "content_hash": "b5ce83ad1afa37223562acf0df45ccbd9b9284a3d012571c73490f5275e9278c",
+      "created_at": "2026-12-18T09:10:41.109Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -76146,8 +76149,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9d5bd0142704931bef6af7fa197c3242cdf610c597f60eef293b67e88939278e",
-      "created_at": "2026-12-18T08:02:56.815Z"
+      "content_hash": "7bb59920aafa069a5f0b3fecec33421f4b204e4e2229d6553d93a8cc86b581e2",
+      "created_at": "2026-12-18T09:10:38.771Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -77996,6 +77999,58 @@
       "repository": "touchlab-skie-learnings",
       "content_hash": "9857b418773bc52d4f5f62654be19c04d07e9cd1873ef606f5361fae99819ed9",
       "created_at": "2026-12-18T08:52:05.541Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-cor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-cor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-technical-construction-intelligence-.md",
+      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "content_hash": "d597b89c2bace0b2825c882c5fecefa003382fe1e0d8f9800cd94ad401665cba",
+      "created_at": "2026-12-18T09:09:50.009Z"
+    },
+    "DOM-F-72CA00B5": {
+      "record_id": "DOM-F-72CA00B5",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Post-Abliteration Generation Entropy Bloat & Repetition Drift (BUG-ATOMIC-01)",
+      "content": "Destructive activation steering (abliteration) requires compensatory low-rank adapters (Repair LoRAs) or importance matrix (`imatrix`) recalibration to re-stabilize categorical cross-entropy around EOS tokens and eliminate token inflation.",
+      "content_hash": "a0a095204f1a22fec0aa36602c022cc999aec4b4589e05a21224223492d73503",
+      "summary": "Directional ablation removes refusal activation components by projecting target weights along an empirical refusal vector $v$. However, the  -> Destructive activation steering (abliteration) requires compensatory low-rank adapters (Repair LoRAs) or importance matrix (`imatrix`) recal",
+      "provenance": {
+        "source_uri": "project://hf-atomicchat-qwen4-35b-a3b-uncensored-gguf/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T09:09:54.466Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-atomicchat-qwen4-35b-a3b-uncensored-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T09:10:32.941Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings-technical-construction-int.md",
+      "repository": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings",
+      "content_hash": "ed403ffb4306b2970e6ac992d727a6e121b56f233e5fbfa8fe65a727688edc57",
+      "created_at": "2026-12-18T09:10:35.569Z"
     }
   }
 }

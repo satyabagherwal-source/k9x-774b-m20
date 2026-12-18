@@ -14165,8 +14165,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "54f01a9558821973fb482b071ae1230ee0f7f33999ffc6ad4a74f320c5d7f15c",
-    "lastHarvestedAt": "2026-12-09T11:00:49.860Z",
+    "contentHash": "b92249005018107e32af39941f638e0d16f524a1033b44277927592f57808494",
+    "lastHarvestedAt": "2026-12-18T09:09:49.184Z",
     "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf"
   },
   "hf-paddlepaddle-paddleocr-vl-1.8": {

@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T08:52:12.157Z",
+  "last_updated": "2026-12-18T09:10:41.941Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-18T07:48:41.790Z",
+      "processed_at": "2026-12-18T09:10:39.723Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-18T08:02:55.521Z",
+      "processed_at": "2026-12-18T09:10:36.974Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4393,9 +4393,9 @@
       "staged_for_review": 0
     },
     "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-09T11:01:38.214Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 0
+      "processed_at": "2026-12-18T09:10:33.120Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 1
     },
     "hf-paddlepaddle-paddleocr-vl-1.8-learnings.md": {
       "processed_at": "2026-12-09T11:19:34.589Z",
@@ -5038,7 +5038,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11823,
-  "total_canonical_promoted": 1056,
-  "total_staged_for_review": 8752
+  "total_dossiers_evaluated": 11826,
+  "total_canonical_promoted": 1057,
+  "total_staged_for_review": 8755
 }

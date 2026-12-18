@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T08:32:31.423Z",
+  "updated_at": "2026-12-18T09:10:33.016Z",
   "statistics": {
-    "total_nodes": 1069,
+    "total_nodes": 1070,
     "total_edges": 380,
     "domain_distribution": {
       "D": 524,
@@ -14,7 +14,7 @@
       "K": 93,
       "L": 29,
       "G": 1,
-      "F": 67,
+      "F": 68,
       "B": 12,
       "E": 3,
       "I": 22,
@@ -23826,6 +23826,28 @@
       ],
       "created_at": "2026-12-18T08:32:31.423Z",
       "updated_at": "2026-12-18T08:32:31.423Z"
+    },
+    "DOM-F-72CA00B5": {
+      "id": "DOM-F-72CA00B5",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Post-Abliteration Generation Entropy Bloat & Repetition Drift (BUG-ATOMIC-01)",
+      "summary": "Directional ablation removes refusal activation components by projecting target weights along an empirical refusal vector $v$. However, the  -> Destructive activation steering (abliteration) requires compensatory low-rank adapters (Repair LoRAs) or importance matrix (`imatrix`) recal",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-atomicchat-qwen4-35b-a3b-uncensored-gguf/hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T09:09:54.466Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-atomicchat-qwen4-35b-a3b-uncensored-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-18T09:10:33.016Z",
+      "updated_at": "2026-12-18T09:10:33.016Z"
     }
   },
   "edges": [
