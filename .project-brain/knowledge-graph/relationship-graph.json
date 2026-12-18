@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T12:48:54.323Z",
+  "updated_at": "2026-12-18T13:03:30.669Z",
   "statistics": {
     "total_nodes": 1076,
     "total_edges": 380,
@@ -23959,18 +23959,18 @@
       "created_at": "2026-12-18T11:09:32.095Z",
       "updated_at": "2026-12-18T11:09:32.095Z"
     },
-    "DOM-H-E8ACF7C9": {
-      "id": "DOM-H-E8ACF7C9",
+    "DOM-H-D23749F1": {
+      "id": "DOM-H-D23749F1",
       "domain": "H",
       "type": "CANONICAL_DIRECTIVE",
-      "title": "Dual EOS Parser Desynchronization Causing Agent Runaway (BUG-CYBERFROST-02)",
-      "summary": "Desynchronization between `config.json` (pointing to `<|endoftext|>`) and `generation_config.json` (containing both turn and sequence termin -> Generation configs must supersede base model configs, and inference loops must normalize scalar/list representations into a unified evaluati",
+      "title": "Sigmoid Top-K Normalization Inversion in MoE Expert Router (BUG-CF35B-02)",
+      "summary": "Failure to apply an explicit L1-normalization step over the selected Top-$k$ expert gates when transitioning from softmax routing to sigmoid -> Changing router gating functions from softmax to sigmoid requires explicit gate renormalization across the top-$k$ partition to maintain con",
       "confidence": 1,
       "epistemic_state": "CANONICAL",
       "source_provenance": {
         "source_uri": "project://hf-blackfrost-ai-cyber-frost-35b/hf-blackfrost-ai-cyber-frost-35b-learnings.md",
         "source_version": "1.0.0",
-        "observed_at": "2026-12-18T12:48:21.288Z",
+        "observed_at": "2026-12-18T13:03:02.247Z",
         "author_or_entity": "AI-Builder-Brain Project Learning (hf-blackfrost-ai-cyber-frost-35b)",
         "license": "Proprietary-Universal"
       },
@@ -23978,8 +23978,8 @@
         "H",
         "Technical Construction Intelligence"
       ],
-      "created_at": "2026-12-18T12:48:54.323Z",
-      "updated_at": "2026-12-18T12:48:54.323Z"
+      "created_at": "2026-12-18T13:03:30.669Z",
+      "updated_at": "2026-12-18T13:03:30.669Z"
     }
   },
   "edges": [

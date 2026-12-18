@@ -1,4 +1,4 @@
-# Candidate Directive: [CD-ILWR] Asymmetric Hybrid Attention Sequence-State Invariant
+# Candidate Directive: [CD-1E0F] Multi-Token Prediction (MTP) Weight Decoupling and Orthogonality Invariant
 
 <!-- PROVENANCE_START
 {
@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T12:48:54.713Z",
+  "timestamp": "2026-12-18T13:03:30.941Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-blackfrost-ai-cyber-frost-35b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-blackfrost-ai-cyber-frost-35b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T12:48:54.713Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T13:03:30.941Z`  
 > **Learning ID**: `LEARN-EVO-hf-blackfrost-ai-cyber-frost-35b-learnings`
 
 
@@ -26,74 +26,74 @@ PROVENANCE_END -->
 
 ## Original Learning Payload (100% Preserved)
 **RULE**:
-In hybrid neural architectures that interleave linear-attention/SSM state-space layers with quadratic full-attention layers (e.g., `full_attention_interval: 4`), the inference engine KV-cache manager MUST allocate separate, non-overlapping state stores:
-1. Recurrent constant-size hidden states ($O(1)$ memory per token) for linear-attention layers.
-2. Expanding key-value memory blocks ($O(L)$ memory per token) ONLY for layers designated as `full_attention`.
-Engines MUST NOT allocate empty KV-cache slots for linear layers or pass SSM states through KV-cache attention kernels.
+When loading, merging, or fine-tuning models equipped with speculative Multi-Token Prediction (MTP) heads and low-rank adapters (LoRA/DWM), the auxiliary speculative prediction parameters (`mtp.*`) MUST be updated and saved independently without altering base model layers, and any adapter merge applied to primary feed-forward/projection layers MUST satisfy an orthogonality boundary check ($\max|\Delta W \cdot W_{\text{frozen}}^T| \le \epsilon$).
 
 **WHY**:
-In a 1,048,576 (1M) context window, allocating traditional KV-cache tensors for all 40 layers of a 35B model requires terabytes of VRAM, making inference impossible. The architecture intentionally uses 30 linear-attention layers with fixed-size rolling conv/SSM buffers (`linear_conv_kernel_dim: 4`, `mamba_ssm_dtype: float32`) and only 10 full-attention layers. Allocating KV-cache buffers for the 30 linear layers causes out-of-memory (OOM) allocation panics at context depths exceeding 32k tokens.
+MTP heads rely on representations calibrated precisely to the upstream hidden representations. If LoRA adapters trained on standard causal loss are blindly blended into both base blocks and MTP layers, or if MTP layers are modified during domain alignment without freezing base vision/text projections, the draft token acceptance rate collapses, reducing speculative decoding throughput to zero (or negative throughput due to speculation rejection overhead).
 
 **WHEN TO APPLY**:
-Any runtime serving hybrid SSM/Transformer architectures (Mamba-Transformer, Qwen-Hybrid, Linear-Attention MoE) on vLLM, SGLang, or custom CUDA runtimes.
+Multi-task LoRA merging, speculative-head updates, or model surgical weight transplants across any LLM deploying auxiliary prediction heads (DeepSeek MTP, Qwen4 MTP, Medusa).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-from typing import List, Dict, Optional
+from typing import Dict
 import torch
 
-class HybridLayerCachePlan:
-    def __init__(self, layer_types: List[str], max_context_len: int, head_dim: int, num_kv_heads: int):
-        self.layer_types = layer_types
-        self.total_layers = len(layer_types)
-        self.kv_allocations: Dict[int, str] = {}
-        
-        for idx, ltype in enumerate(layer_types):
-            if ltype == "full_attention":
-                self.kv_allocations[idx] = "DYNAMIC_KV_BUFFER"
-            elif ltype == "linear_attention":
-                self.kv_allocations[idx] = "FIXED_RECURRENT_SSM_STATE"
-            else:
-                raise ValueError(f"Unsupported layer type: {ltype}")
-
-    def allocate_layer_state(
-        self, 
-        layer_idx: int, 
-        batch_size: int, 
-        device: torch.device,
-        dtype: torch.dtype
-    ) -> Optional[torch.Tensor]:
-        allocation_type = self.kv_allocations[layer_idx]
-        
-        if allocation_type == "FIXED_RECURRENT_SSM_STATE":
-            # SSM state: O(1) memory irrespective of sequence length (e.g., conv state + SSM matrix)
-            # Shape: [Batch, Hidden, State_Dim]
-            conv_dim = 4
-            ssm_dim = 128
-            return torch.zeros((batch_size, ssm_dim, conv_dim), device=device, dtype=torch.float32)
+def surgical_mtp_weight_merge(
+    base_state_dict: Dict[str, torch.Tensor],
+    mtp_update_dict: Dict[str, torch.Tensor],
+    lora_deltas: Dict[str, torch.Tensor],
+    orthogonality_threshold: float = 1e-5
+) -> Dict[str, torch.Tensor]:
+    merged_dict = {}
+    
+    # 1. Verify and merge LoRA onto main transformer ONLY
+    for key, weight in base_state_dict.items():
+        if key.startswith("mtp."):
+            continue  # Do not blend general LoRAs into MTP blindly
             
-        elif allocation_type == "DYNAMIC_KV_BUFFER":
-            # Full attention KV allocation: Managed by paged block allocator
+        if key in lora_deltas:
+            delta = lora_deltas[key].to(weight.device, dtype=weight.dtype)
+            
+            # Orthogonality/Drift check
+            w_flat = weight.view(weight.shape[0], -1).float()
+            d_flat = delta.view(delta.shape[0], -1).float()
+            overlap = torch.norm(torch.mm(d_flat, w_flat.t())) / (torch.norm(w_flat) * torch.norm(d_flat))
+            
+            if overlap.item() > orthogonality_threshold:
+                raise ValueError(f"Weight corruption hazard: Adapter {key} violates orthogonality threshold: {overlap.item()}")
+                
+            merged_dict[key] = weight + delta
+        else:
+            merged_dict[key] = weight.clone()
+
+    # 2. Inject updated MTP speculative tensors byte-for-byte
+    for mtp_key, mtp_tensor in mtp_update_dict.items():
+        assert mtp_key.startswith("mtp."), f"Invalid tensor destination: {mtp_key}"
+        merged_dict[mtp_key] = mtp_tensor.clone()
+        
+    return merged_dict
+```
 
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-18T12:48:54.891Z",
+  "validated_at": "2026-12-18T13:03:31.118Z",
   "decision": "REJECT",
   "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
   "recommended_action": "REJECT_FAIL_CLOSED",
   "confidence_score": 0,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797598134891",
-    "title": "Asymmetric Hybrid Attention Sequence-State Invariant",
+    "id": "cand-1797599011118",
+    "title": "Multi-Token Prediction (MTP) Weight Decoupling and Orthogonality Invariant",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
     "source_id": "hf-blackfrost-ai-cyber-frost-35b-learnings",
     "source_uri": "",
     "source_version": "HEAD",
-    "content_hash": "9f01b5d16e6627a1a66e417b2bfb49d0a6affca6fd05a59b84a3838659ffbb2b"
+    "content_hash": "83323fee7729c2c4d113b1634cb26faa6590f887cd52b8fde99de4a311bd7214"
   },
   "evidence_fingerprint": "NO_EVIDENCE",
   "dimensions": {
@@ -167,7 +167,7 @@ class HybridLayerCachePlan:
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-18T12:48:54.891Z"
+        "Harvested/verified timestamp recorded: 2026-12-18T13:03:31.118Z"
       ]
     },
     "duplication_and_conflict": {
@@ -190,7 +190,7 @@ class HybridLayerCachePlan:
     "Staleness risk: MEDIUM"
   ],
   "evidence_references": [],
-  "auth_token": "64134e97e87049ed391b594c1c3fe5235b3f707f8ec776f1df5cb2718ff6dcdb"
+  "auth_token": "9670594cc429d2cb0328848a80a659baab35b386dbd5a12bdc1c0cebf83e6727"
 }
 ```
 

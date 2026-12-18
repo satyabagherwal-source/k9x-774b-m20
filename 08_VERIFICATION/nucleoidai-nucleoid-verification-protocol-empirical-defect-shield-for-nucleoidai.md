@@ -6,7 +6,7 @@
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
   "source_version": "b2677f71",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T12:46:17.331Z",
+  "timestamp": "2026-12-18T13:01:20.874Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b2677f71`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T12:46:17.331Z`  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T13:01:20.874Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T12:46:14.834Z  
+> **Harvest Timestamp**: 2026-12-18T13:01:18.738Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

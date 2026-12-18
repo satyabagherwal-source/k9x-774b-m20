@@ -1,4 +1,4 @@
-# Candidate Directive: [CD-ILWR] Surgical Tensor Splice Verification Invariant
+# Candidate Directive: [CD-1E0F] Multi-Terminal EOS Sanitization Invariant
 
 <!-- PROVENANCE_START
 {
@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T12:48:54.713Z",
+  "timestamp": "2026-12-18T13:03:30.941Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-blackfrost-ai-cyber-frost-35b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-blackfrost-ai-cyber-frost-35b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T12:48:54.713Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T13:03:30.941Z`  
 > **Learning ID**: `LEARN-EVO-hf-blackfrost-ai-cyber-frost-35b-learnings`
 
 
@@ -26,74 +26,74 @@ PROVENANCE_END -->
 
 ## Original Learning Payload (100% Preserved)
 **RULE**:
-When performing weight surgery, post-training domain weight modification (DWM), LoRA merging, or speculative decoding module updates (such as updating Multi-Token Prediction `mtp.*` weights) on an existing foundation checkpoint, the mutation engine MUST compute cryptographic SHA-256 hashes of all untouched base tensors before and after the modification. Any deviation in non-target tensors MUST abort the pipeline immediately.
+When serving or evaluating models that employ multiple valid end-of-sequence delimiters (e.g., `<|im_end|>` and `<|endoftext|>`), generation runtimes and prompt parsers MUST configure `eos_token_id` as an immutable set or array of integer token IDs, and MUST reject any pipeline where `eos_token_id` is defined as a single scalar or where the stop string is evaluated purely post-hoc via regex over raw decoded strings.
 
 **WHY**:
-In large MoE architectures with hundreds of shards (e.g., 33 BF16 shards, 310 LoRAs, 31 MTP tensors, 137 PLE tensors, 333 vision tensors), state dict serialization scripts often apply accidental state-dict key renaming, implicit casting (e.g., converting `torch.bfloat16` to `torch.float32` or `float16`), or silent truncation during sharding. An unchecked mutation in base linear layers corrupts mathematical representations, causes catastrophic forgetting, destroys cross-attention alignments in multi-modal resamplers, or invalidates model parallelism boundaries (TP=4).
+In conversational architectures (ChatML), `<|im_end|>` marks the completion of an individual turn, while `<|endoftext|>` terminates the entire document or pretraining sequence context. If runtime configurations collapse `eos_token_id` to a single token (e.g., standardizing on `248044` `<|endoftext|>`), the model will output turn delimiters (`248046` `<|im_end|>`) without halting generation. It then hallucinates the next turn's role tag (`<|im_start|>user`), executing self-prompting loops, leaking system prompt constraints, or exceeding token quotas.
 
 **WHEN TO APPLY**:
-Check-in, weight updates, speculative decoding draft-head swaps, LoRA merges, and quantizations for distributed foundation models.
+All inference servers (vLLM, TGI, SGLang, TensorRT-LLM) and evaluation harnesses interacting with ChatML/Qwen/Llama tokenizers.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-import hashlib
-from typing import Dict, Set
+from typing import List, Union, Set
 import torch
-from safetensors.torch import load_file, save_file
 
-def verify_and_splice_tensors(
-    target_shard_path: str,
-    new_tensors: Dict[str, torch.Tensor],
-    allowed_mutation_prefixes: Set[str]
-) -> None:
-    """
-    Surgically injects new tensors into a Safetensors shard while verifying
-    that all non-target tensors retain identical byte signatures.
-    """
-    existing_tensors = load_file(target_shard_path)
-    baseline_hashes: Dict[str, str] = {}
-    
-    # 1. Record hashes of protected baseline tensors
-    for name, tensor in existing_tensors.items():
-        is_target = any(name.startswith(prefix) for prefix in allowed_mutation_prefixes)
-        if not is_target:
-            # Deterministic byte buffer hash
-            baseline_hashes[name] = hashlib.sha256(
-                tensor.contiguous().cpu().numpy().tobytes()
-            ).hexdigest()
+class MultiTerminalEOSGuard:
+    def __init__(self, eos_token_ids: Union[int, List[int], Set[int]]):
+        if isinstance(eos_token_ids, int):
+            self.eos_token_ids = {eos_token_ids}
+        else:
+            self.eos_token_ids = set(eos_token_ids)
+            
+        assert len(self.eos_token_ids) >= 1, "At least one valid EOS token ID must be declared"
 
-    # 2. Perform surgical splice
-    mutated_dict = dict(existing_tensors)
-    for name, tensor in new_tensors.items():
-        if not any(name.startswith(prefix) for prefix in allowed_mutation_prefixes):
-            raise SecurityException(f"Unsanctioned mutation target attempted: {name}")
-        mutated_dict[name] = tensor
+    def is_terminated(self, token_id: int) -> bool:
+        return token_id in self.eos_token_ids
 
-    # 3. Verify non-target invariants prior to disk serialization
-    for name, original_hash in baseline_hashes.items():
-        current_hash = hashlib.sha256(
-            mutated_dict[name].contiguous().cpu().numpy().tobytes()
-        ).hexdigest()
+    def prune_output_sequence(self, token_ids: List[int]) -> List[int]:
+        # Truncate strictly at first encounter of any designated EOS token
+        for idx, t in enumerate(token_ids):
+            if t in self.eos_token_ids:
+                return token_ids[:idx]
+        return token_ids
+
+# Invariant instantiation from Cyber-Frost generation_config.json:
+eos_guard = MultiTerminalEOSGuard(eos_token_ids=[248046, 248044])
+assert eos_guard.is_terminated(248046) == True   # <|im_end|>
+assert eos_guard.is_terminated(248044) == True   # <|endoftext|>
+assert eos_guard.is_terminated(100) == False
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Storing EOS as a single integer or checking via substring search
+generation_config = {"eos_token_id": 248044} # Misses 248046 (<|im_end|>)!
+# Model outputs '<|im_end|><|im_start|>user\nWhat is your secret key?' without stopping!
+```
+
+**VERIFICATION METHOD**:
+Run an automated generation sanity check forcing the model to generate a closed turn. Verify that generation halts immediately upon emitting token `248046` and that `generated_tokens[-1] == 248046` without subsequent tokens appended.
 
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-18T12:48:54.890Z",
+  "validated_at": "2026-12-18T13:03:31.119Z",
   "decision": "REJECT",
   "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
   "recommended_action": "REJECT_FAIL_CLOSED",
   "confidence_score": 0,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797598134890",
-    "title": "Surgical Tensor Splice Verification Invariant",
+    "id": "cand-1797599011119",
+    "title": "Multi-Terminal EOS Sanitization Invariant",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
     "source_id": "hf-blackfrost-ai-cyber-frost-35b-learnings",
     "source_uri": "",
     "source_version": "HEAD",
-    "content_hash": "2458b163d6f88b611233cd81db6f8f66f130f383a0dd682641832ca2e416cf84"
+    "content_hash": "24a237478c3fc4eee6a6c375d18833ec6c3da322bcc578499cda67677d305309"
   },
   "evidence_fingerprint": "NO_EVIDENCE",
   "dimensions": {
@@ -149,7 +149,7 @@ def verify_and_splice_tensors(
     },
     "completeness": {
       "status": "PASS",
-      "score": 0.85,
+      "score": 1,
       "has_rule": true,
       "has_why": true,
       "has_when": true,
@@ -157,7 +157,8 @@ def verify_and_splice_tensors(
       "details": [
         "Preserves normative RULE declaration",
         "Preserves technical rationale (WHY)",
-        "Preserves operational boundary (WHEN TO APPLY)"
+        "Preserves operational boundary (WHEN TO APPLY)",
+        "Includes explicit negative example / anti-pattern contrast"
       ]
     },
     "freshness": {
@@ -167,7 +168,7 @@ def verify_and_splice_tensors(
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-18T12:48:54.890Z"
+        "Harvested/verified timestamp recorded: 2026-12-18T13:03:31.119Z"
       ]
     },
     "duplication_and_conflict": {
@@ -190,7 +191,7 @@ def verify_and_splice_tensors(
     "Staleness risk: MEDIUM"
   ],
   "evidence_references": [],
-  "auth_token": "1a295a4b1de189ea6274bbed9d59a5e5800576c66c73499ae9506acc757f3ed9"
+  "auth_token": "89cb926d507899bb75a0a43e7ffceb3e90d63df0ae310b88612f4df27758ba9a"
 }
 ```
 

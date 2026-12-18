@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T12:49:01.190Z",
+  "last_updated": "2026-12-18T13:03:36.645Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-74XF",
+      "id": "CD-1I9W",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-74XF-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1I9W-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
@@ -164181,63 +164181,63 @@
       "staged_date": "2026-12-18"
     },
     {
-      "id": "CD-IPR6",
+      "id": "CD-1GY6",
       "directive_title": "Draft NUC 232 First and Last Descriptions",
       "source_repo": "nucleoidai-nucleoid-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IPR6-draft-nuc-232-first-and-last-descriptions.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1GY6-draft-nuc-232-first-and-last-descriptions.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "G"
     },
     {
-      "id": "CD-REV-139C80",
-      "directive_title": "December 7, 2026 Multi-Token Prediction (MTP) Speculative Drift (BUG-CYBERFROST-01)",
+      "id": "CD-REV-5A3DFC",
+      "directive_title": "MTP Speculative Token Drift After DWM Domain Fine-Tuning (BUG-CF35B-01)",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "source_repo": "hf-blackfrost-ai-cyber-frost-35b",
       "domain_letter": "M",
-      "staged_file": "11_INBOX/candidate-directives/CD-REV-139C80-december-7-2026-multi-token-prediction-m.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5A3DFC-mtp-speculative-token-drift-after-dwm-do.md",
       "staged_date": "2026-12-18"
     },
     {
-      "id": "CD-ILWQ",
-      "directive_title": "Invariant Multi-EOS Sequence Termination Contract",
+      "id": "CD-1E0E",
+      "directive_title": "Hybrid Linear-Attention State Accumulation Precision Guard",
       "source_repo": "hf-blackfrost-ai-cyber-frost-35b-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ILWQ-invariant-multi-eos-sequence-termination-contract.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1E0E-hybrid-linear-attention-state-accumulation-precision-guard.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "G"
     },
     {
-      "id": "CD-ILWR",
-      "directive_title": "Asymmetric Hybrid Attention Sequence-State Invariant",
+      "id": "CD-1E0F",
+      "directive_title": "Multi-Terminal EOS Sanitization Invariant",
       "source_repo": "hf-blackfrost-ai-cyber-frost-35b-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ILWR-asymmetric-hybrid-attention-sequence-state-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1E0F-multi-terminal-eos-sanitization-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "K"
     },
     {
-      "id": "CD-REV-815279",
+      "id": "CD-REV-0E4D36",
       "directive_title": "Draft NUC 232 First and Last Descriptions",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
-      "staged_file": "11_INBOX/candidate-directives/CD-REV-815279-draft-nuc-232-first-and-last-description.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0E4D36-draft-nuc-232-first-and-last-description.md",
       "staged_date": "2026-12-18"
     },
     {
-      "id": "CD-REV-10BD9C",
-      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "id": "CD-REV-BF74AE",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "status": "STAGED_FOR_HUMAN_REVIEW",
-      "source_repo": "zleap-ai-sag",
-      "domain_letter": "M",
-      "staged_file": "11_INBOX/candidate-directives/CD-REV-10BD9C-forensic-learning-record-deep-inspection.md",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BF74AE-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-18"
     }
   ]

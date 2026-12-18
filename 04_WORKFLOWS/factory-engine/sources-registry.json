@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T12:48:21.089Z",
-    "lastVerified": "2026-12-18T12:48:21.089Z",
+    "lastChecked": "2026-12-18T13:03:02.072Z",
+    "lastVerified": "2026-12-18T13:03:02.072Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,12 +323,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T12:46:14.834Z",
-    "lastVerified": "2026-12-18T12:46:14.834Z",
+    "lastChecked": "2026-12-18T13:01:18.738Z",
+    "lastVerified": "2026-12-18T13:01:18.738Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "84b0ae6a63e5d9b0165e0c6ac5155ac04c84181abbb2f30cfee238fb58f7a9e9",
+    "contentHash": "cf6cd53367321e2ee7efd6c6735537122c17f893bb73a30c02486bbe065d99be",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -2345,8 +2345,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T12:46:05.355Z",
-    "lastVerified": "2026-12-18T12:46:05.355Z",
+    "lastChecked": "2026-12-18T13:01:09.141Z",
+    "lastVerified": "2026-12-18T13:01:09.141Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2987,9 +2987,9 @@
   "pingcap-autoflow": {
     "name": "autoflow",
     "officialUrl": "https://github.com/pingcap/autoflow",
-    "lastChecked": "2026-12-18T12:46:07.873Z",
+    "lastChecked": "2026-12-18T13:01:11.500Z",
     "revisionIdentifier": "bea6675e",
-    "lastVerified": "2026-12-18T12:46:07.873Z"
+    "lastVerified": "2026-12-18T13:01:11.500Z"
   },
   "orf-gping": {
     "name": "gping",
@@ -4076,9 +4076,9 @@
   "aome510-spotify-player": {
     "name": "spotify-player",
     "officialUrl": "https://github.com/aome510/spotify-player",
-    "lastChecked": "2026-12-18T12:45:55.354Z",
+    "lastChecked": "2026-12-18T13:00:58.993Z",
     "revisionIdentifier": "8d17edec",
-    "lastVerified": "2026-12-18T12:45:55.354Z"
+    "lastVerified": "2026-12-18T13:00:58.993Z"
   },
   "hf-compvis-stable-diffusion-v1-4": {
     "name": "CompVis/stable-diffusion-v1-4",
@@ -5695,9 +5695,9 @@
   "diggerhq-digger": {
     "name": "digger",
     "officialUrl": "https://github.com/diggerhq/digger",
-    "lastChecked": "2026-12-18T12:46:02.928Z",
+    "lastChecked": "2026-12-18T13:01:06.586Z",
     "revisionIdentifier": "46af362b",
-    "lastVerified": "2026-12-18T12:46:02.928Z"
+    "lastVerified": "2026-12-18T13:01:06.586Z"
   },
   "arangodb-arangodb": {
     "name": "arangodb/arangodb",
@@ -10051,9 +10051,9 @@
   "hi-manshu-charty": {
     "name": "charty",
     "officialUrl": "https://github.com/hi-manshu/charty",
-    "lastChecked": "2026-12-18T12:46:00.360Z",
+    "lastChecked": "2026-12-18T13:01:04.020Z",
     "revisionIdentifier": "c7ba0b05",
-    "lastVerified": "2026-12-18T12:46:00.360Z"
+    "lastVerified": "2026-12-18T13:01:04.020Z"
   },
   "crawlcove-crawlcove-sitemap-validator": {
     "name": "crawlcove-sitemap-validator",
@@ -16407,12 +16407,12 @@
     "officialUrl": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-18T12:45:58.467Z",
-    "lastVerified": "2026-12-18T12:45:58.467Z",
+    "lastChecked": "2026-12-18T13:01:01.955Z",
+    "lastVerified": "2026-12-18T13:01:01.955Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
-    "contentHash": "1cb9333623f36584e8fab8ca371fa4b7fe176a4ab8b0f5e565362914bc048bf6",
+    "contentHash": "e2be60f4841a0af926e9ddd413c0cead18ee0765cf5fde8367bdd61a34cba0bd",
     "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

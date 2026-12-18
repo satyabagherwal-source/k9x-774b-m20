@@ -1,26 +1,26 @@
-# Candidate Directive: [CD-F8C3] Draft NUC 232 First and Last Descriptions
+# Candidate Directive: [CD-1GY6] Draft NUC 232 First and Last Descriptions
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "NucleoidAI/Nucleoid",
-  "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "b2677f71",
-  "license": "Apache-2.0",
-  "timestamp": "2026-12-18T12:46:17.331Z",
-  "ai_provider": "zero-clone-structural-synthesizer",
+  "source_repository": "nucleoidai-nucleoid-learnings",
+  "source_url": "unknown",
+  "source_version": "HEAD",
+  "license": "Open-Source",
+  "timestamp": "2026-12-18T13:03:34.750Z",
+  "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
   "canonical_classification": "candidate_directive"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b2677f71`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T12:46:17.331Z`  
-> **Learning ID**: `learn-github-nucleoidai-nucleoid`
+> **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T13:03:34.750Z`  
+> **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## Lifecycle Status
-- **Current Status**: `STAGED_FOR_REVIEW`
-- **Rejection / Holding Reason**: Quarantined for review: Incomplete rule definition or ungrounded evidence ()
+- **Current Status**: `QUARANTINED_REJECT`
+- **Rejection / Holding Reason**: Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records
 - **Retry Eligibility**: `YES`
 - **Candidate Domain**: Domain G
 
@@ -54,45 +54,46 @@ Automated regression test asserting that input states reproducing defect `b2677f
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-18T12:46:17.329Z",
-  "decision": "NEEDS_REVIEW",
-  "decision_reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-  "recommended_action": "QUARANTINE_FOR_REVIEW",
-  "confidence_score": 0.69,
-  "confidence_justification": "Evaluated across 7 dimensions (Score: 69%). Source=PASS (TIER_3_COMMUNITY_OPEN), Evidence=FAIL (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
+  "validated_at": "2026-12-18T13:03:34.925Z",
+  "decision": "REJECT",
+  "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+  "recommended_action": "REJECT_FAIL_CLOSED",
+  "confidence_score": 0,
+  "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797597977329",
+    "id": "cand-1797599014925",
     "title": "Draft NUC 232 First and Last Descriptions",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
-    "source_id": "NucleoidAI/Nucleoid",
-    "source_uri": "https://github.com/NucleoidAI/Nucleoid",
+    "source_id": "nucleoidai-nucleoid-learnings",
+    "source_uri": "",
     "source_version": "HEAD",
     "content_hash": "1b9445875db8d5e5f7eea85084c41b3d9099487b1b26d97b69c25262bdc7a14e"
   },
-  "evidence_fingerprint": "94110ab92c61e587",
+  "evidence_fingerprint": "NO_EVIDENCE",
   "dimensions": {
     "source_reliability": {
-      "status": "PASS",
-      "score": 0.6,
-      "tier": "TIER_3_COMMUNITY_OPEN",
-      "findings": [],
+      "status": "FAIL",
+      "score": 0,
+      "tier": "UNTRUSTED_EXTERNAL",
+      "findings": [
+        "MISSING_SOURCE_URI: Knowledge has no source URL or locator"
+      ],
       "details": [
-        "Source originates from community open repository",
-        "Source version unpinned (HEAD), subject to upstream drift",
-        "Cryptographic SHA-256 payload integrity hash present"
+        "Source is completely untraceable; origin cannot be verified."
       ]
     },
     "evidence_quality": {
-      "status": "FAIL",
-      "score": 0,
+      "status": "WARN",
+      "score": 0.2,
       "corroboration_tier": "INDEPENDENCE_UNVERIFIED",
       "effective_sources": 0,
       "direct_evidence_ratio": 0,
-      "findings": [],
+      "findings": [
+        "NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records"
+      ],
       "details": [
-        "Direct empirical evidence ratio: 0% (0/2)",
-        "Evidence-to-claim lexical alignment: 0%"
+        "Claim is uncorroborated; relies solely on raw unverified source text."
       ]
     },
     "technical_correctness": {
@@ -142,7 +143,7 @@ Automated regression test asserting that input states reproducing defect `b2677f
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-18T12:46:17.329Z"
+        "Harvested/verified timestamp recorded: 2026-12-18T13:03:34.925Z"
       ]
     },
     "duplication_and_conflict": {
@@ -158,16 +159,14 @@ Automated regression test asserting that input states reproducing defect `b2677f
   },
   "detected_contradictions": [],
   "missing_information": [
+    "Source provenance",
     "Empirical evidence records"
   ],
   "limitations": [
     "Staleness risk: MEDIUM"
   ],
-  "evidence_references": [
-    "EVID-UNSPECIFIED",
-    "EVID-UNSPECIFIED"
-  ],
-  "auth_token": "ce5822c1ff45d432b81624d7b3f760646d47e9c804a766afb66a0034b11e50bc"
+  "evidence_references": [],
+  "auth_token": "653648b1fc6134e639773e064604aebcebc842987e542a0ffd24942d67f3d2bc"
 }
 ```
 

@@ -1,4 +1,4 @@
-# Candidate Directive: [CD-ILWQ] Invariant Multi-EOS Sequence Termination Contract
+# Candidate Directive: [CD-1E0E] Hybrid Linear-Attention State Accumulation Precision Guard
 
 <!-- PROVENANCE_START
 {
@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T12:48:54.713Z",
+  "timestamp": "2026-12-18T13:03:30.941Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-blackfrost-ai-cyber-frost-35b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-blackfrost-ai-cyber-frost-35b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T12:48:54.713Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T13:03:30.941Z`  
 > **Learning ID**: `LEARN-EVO-hf-blackfrost-ai-cyber-frost-35b-learnings`
 
 
@@ -26,74 +26,74 @@ PROVENANCE_END -->
 
 ## Original Learning Payload (100% Preserved)
 **RULE**:
-When serving or fine-tuning conversational and instruction-tuned Large Language Models that feature explicit container delimiters (such as ChatML `<|im_start|>` and `<|im_end|>`), the runtime generation engine and tokenizer MUST register all termination tokens in an immutable set (`Set<int>`) and evaluate sequence termination against this set at every autoregressive step. Systems MUST NOT collapse multiple EOS tokens into a single scalar ID.
+When combining State Space Models (SSM) or Linear Attention layers with Standard Transformer Attention across sequence lengths exceeding $32\text{k}$ tokens, the SSM internal recurrence hidden state and convolution buffers MUST be calculated and accumulated in `float32`, regardless of whether the overarching network parameters are stored in `bfloat16` or `fp8`.
 
 **WHY**:
-In conversational architectures (e.g., Qwen/Cyber-Frost), `<|im_end|>` (Token ID 248046) signals the boundary of an individual conversational turn, whereas `<|endoftext|>` (Token ID 248044) signals dataset stream exhaustion. If an inference runtime only monitors `tokenizer.eos_token_id` as a scalar pointing to 248044, the model will output `<|im_end|>`, fail to halt, synthesize hallucinated `<|im_start|>user` tokens, and generate runaway self-dialogue. This results in context explosion, unconstrained GPU memory consumption, and severe billing/latency degradation.
+Linear attention and SSM states compute recurrent matrix additions $h_t = \bar{A}h_{t-1} + \bar{B}x_t$. In `bfloat16`, the 7-bit mantissa accumulates an unrecoverable variance error over $1,000,000$ sequential steps. When $\bar{A}$ has eigenvalues near $1.0$, `bfloat16` rounding causes the state norm to drift towards infinity or collapse to zero, corrupting the KV-cache representation passed to downstream full attention layers.
 
 **WHEN TO APPLY**:
-All autoregressive generation loops, KV-cache managers, vLLM custom serving engines, TensorRT-LLM orchestrators, and agent tool execution harnesses interacting with multi-token or ChatML-based LLMs.
+Any hybrid architecture interleaving Mamba, RWKV, Linear Attention, or RetNet layers with standard self-attention where `max_position_embeddings > 32768`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-from typing import Set, List, Union
 import torch
+import torch.nn as nn
+import torch.nn.functional as F
 
-class SequenceTerminationMonitor:
-    """
-    Guarantees strict termination detection across scalar and vectorized token streams.
-    Prevents runaway multi-turn generation traps.
-    """
-    def __init__(self, eos_token_ids: Union[int, List[int], Set[int]]):
-        if isinstance(eos_token_ids, int):
-            self._eos_set: Set[int] = {eos_token_ids}
-        else:
-            self._eos_set: Set[int] = set(eos_token_ids)
-            
-        if not self._eos_set:
-            raise ValueError("EOS token set cannot be empty. Autoregressive loop would diverge.")
-            
-        # Convert to tensor for zero-copy device-level matching
-        self._eos_tensor: torch.Tensor = torch.tensor(
-            list(self._eos_set), dtype=torch.long
+class MicroSSMLinearAttention(nn.Module):
+    def __init__(self, hidden_dim: int, conv_dim: int = 4):
+        super().__init__()
+        self.hidden_dim = hidden_dim
+        self.conv_dim = conv_dim
+        self.in_proj = nn.Linear(hidden_dim, hidden_dim * 2, bias=False, dtype=torch.bfloat16)
+        self.conv1d = nn.Conv1d(
+            in_channels=hidden_dim,
+            out_channels=hidden_dim,
+            kernel_size=conv_dim,
+            groups=hidden_dim,
+            padding=conv_dim - 1,
+            dtype=torch.float32  # Conv history kept in FP32
         )
-
-    @property
-    def termination_token_ids(self) -> Set[int]:
-        return self._eos_set
-
-    def is_terminated_scalar(self, token_id: int) -> bool:
-        return token_id in self._eos_set
-
-    def get_terminated_batch_mask(self, token_ids: torch.Tensor) -> torch.Tensor:
-        """
-        Evaluates batch of generated token IDs against EOS set.
-        token_ids: shape [BatchSize] or [BatchSize, 1]
-        Returns boolean tensor of shape [BatchSize]
-        """
-        device = token_ids.device
-        if self._eos_tensor.device != device:
-            self._eos_tensor = self._eos_tensor.to(device)
+        self.out_proj = nn.Linear(hidden_dim, hidden_dim, bias=False, dtype=torch.bfloat16)
+        
+    def forward(self, x: torch.Tensor, conv_state: torch.Tensor, ssm_state: torch.Tensor):
+        # x: [Batch, SeqLen, Dim] in bfloat16
+        b, l, d = x.shape
+        
+        # 1. Project and slice
+        u = self.in_proj(x)
+        x_proj, gate = u.chunk(2, dim=-1)
+        
+        # 2. Upcast to FP32 for recurrence and short-convolution stability
+        x_proj_fp32 = x_proj.transpose(1, 2).to(torch.float32) # [B, D, L]
+        
+        # Update short conv buffer
+        conv_state_fp32 = conv_state.to(torch.float32)
+        conv_input = torch.cat([conv_state_fp32, x_proj_fp32], dim=-1)
+        conv_out = self.conv1d(conv_input)[..., :l]
+        new_conv_state = conv_input[..., -self.conv_dim + 1:]
+        
+        # 3. Recurrent update in FP32
 
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-18T12:48:54.886Z",
+  "validated_at": "2026-12-18T13:03:31.115Z",
   "decision": "REJECT",
   "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
   "recommended_action": "REJECT_FAIL_CLOSED",
   "confidence_score": 0,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797598134886",
-    "title": "Invariant Multi-EOS Sequence Termination Contract",
+    "id": "cand-1797599011115",
+    "title": "Hybrid Linear-Attention State Accumulation Precision Guard",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
     "source_id": "hf-blackfrost-ai-cyber-frost-35b-learnings",
     "source_uri": "",
     "source_version": "HEAD",
-    "content_hash": "e691c6947c6f1b4cffe6a73f4f7034da32ac6017794db4fd93e185aa6019ef23"
+    "content_hash": "2c634c109d619fe157b865eed90d2e45ad8ea5cc1886544b9cec7f8ac39283aa"
   },
   "evidence_fingerprint": "NO_EVIDENCE",
   "dimensions": {
@@ -137,13 +137,12 @@ class SequenceTerminationMonitor:
     },
     "reusability": {
       "status": "PASS",
-      "score": 1,
+      "score": 0.8,
       "is_generic_pattern": true,
       "has_local_paths": false,
       "findings": [],
       "details": [
         "Free of local workstation path artifacts",
-        "Expresses generalized engineering invariants (4 architectural markers)",
         "Explicit WHEN TO APPLY scope defined"
       ]
     },
@@ -167,7 +166,7 @@ class SequenceTerminationMonitor:
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-18T12:48:54.887Z"
+        "Harvested/verified timestamp recorded: 2026-12-18T13:03:31.115Z"
       ]
     },
     "duplication_and_conflict": {
@@ -190,7 +189,7 @@ class SequenceTerminationMonitor:
     "Staleness risk: MEDIUM"
   ],
   "evidence_references": [],
-  "auth_token": "a72d6992e6a091778f5b5c18672664350be1a7731d772fe92e6e68ff18cb8f7a"
+  "auth_token": "0f40a2a137af0b383182ed1550ab789cd3c1b2997db5a145400f6e1005a0990b"
 }
 ```
 

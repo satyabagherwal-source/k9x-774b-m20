@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T12:49:03.795Z",
+  "last_updated": "2026-12-18T13:03:37.289Z",
   "total_verified_learnings": 9355,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -236391,9 +236391,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5a7d62ae4dfac77f900b653f7ec5b028531972ed4bff157748b3a259ca44e4a",
+      "content_hash": "963a5d28fbdda48032bd2536ec214ae229b264d58cf33ac88c7cb80e7af8dd09",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T12:12:00.483Z"
+      "persisted_at": "2026-12-18T13:03:36.976Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -236403,9 +236403,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "509be7a7b90b34e020bf112d845746e31555ff0f21b6a42b190a34aa3d7ce019",
+      "content_hash": "e316edffb606864a4b3425402875b7a8998c0ab7f397b48c7152a07be4acd8d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:12:00.860Z"
+      "persisted_at": "2026-12-18T13:03:37.289Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -237728,7 +237728,7 @@
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
       "source_version": "b2677f71",
-      "content_hash": "84b0ae6a63e5d9b0165e0c6ac5155ac04c84181abbb2f30cfee238fb58f7a9e9",
+      "content_hash": "cf6cd53367321e2ee7efd6c6735537122c17f893bb73a30c02486bbe065d99be",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238408,7 +238408,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T12:46:16.336Z",
+      "verified_at": "2026-12-18T13:01:20.164Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238451,9 +238451,9 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
       "source_version": "b2677f71",
-      "content_hash": "ce488d59817343ab38e542df9e46f6166989713ca2a5be79c15a065c575c09ef",
+      "content_hash": "185b2acbd9f537c7b33f54039003e3bc4b7aa111402652e1a845354558626659",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T12:46:17.776Z"
+      "persisted_at": "2026-12-18T13:01:21.183Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238463,9 +238463,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
       "source_version": "b2677f71",
-      "content_hash": "928368a2815a3071eb6ebeb974ccc7390d408b4e45d3aa77f35312d837631bcc",
+      "content_hash": "1225299a2a64c7d9bb18eddedbddbd92a5687e80dddd3af74dad381432b20b6b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:46:18.179Z"
+      "persisted_at": "2026-12-18T13:01:21.521Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240008,9 +240008,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2d4ecb4dd5a32daf559002a9ecb34e99ecd6c719fe97074302a515d87663747",
+      "content_hash": "d481b24c91bacc1e9e2a7c3fcf451de97b82a61469e77b60850098ce4d035824",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T12:49:00.309Z"
+      "persisted_at": "2026-12-18T13:03:35.263Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -240020,9 +240020,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "48ddcf9ba7a561967683ce0a988d2af4c7423743e4092908927dc4ec899d3673",
+      "content_hash": "18108e94acb0679b4060b8fae054da7e8abce7364c55f974870f8a992efda4d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:49:00.737Z"
+      "persisted_at": "2026-12-18T13:03:35.566Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -249231,9 +249231,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "afba4324f88deaa2fae4202bc829445e3139db05dea1b08726249df462756af7",
+      "content_hash": "9a0c2b68facbbe01e3909dfcd6df691e19cdf1ab9884e830236844312bd680f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T12:49:03.795Z"
+      "persisted_at": "2026-12-17T06:57:04.279Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -455823,23 +455823,23 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
       "source_version": "hf-blackfrost-ai-cyber-frost-35b",
-      "content_hash": "1cb9333623f36584e8fab8ca371fa4b7fe176a4ab8b0f5e565362914bc048bf6",
+      "content_hash": "e2be60f4841a0af926e9ddd413c0cead18ee0765cf5fde8367bdd61a34cba0bd",
       "dossier_path": "07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md",
       "promoted_rules": [
         {
           "number": 14794,
-          "title": "Invariant Multi-EOS Sequence Termination Contract",
+          "title": "Hybrid Linear-Attention State Accumulation Precision Guard",
           "status": "PROMOTED_AND_VERIFIED"
         },
         {
           "number": 14795,
-          "title": "Surgical Tensor Splice Verification Invariant",
+          "title": "Multi-Token Prediction (MTP) Weight Decoupling and Orthogonality Invariant",
           "status": "PROMOTED_AND_VERIFIED"
         },
         {
           "number": 14796,
-          "title": "Asymmetric Hybrid Attention Sequence-State Invariant",
+          "title": "Multi-Terminal EOS Sanitization Invariant",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -455848,7 +455848,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T12:48:15.716Z",
+      "verified_at": "2026-12-18T13:02:57.505Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -458950,13 +458950,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-74XF-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1I9W-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fbbad7b4e2500318f3884c60332b11ed7f166451d67f67bbee22f135ce6f9b4",
+      "content_hash": "cabbde5f9517401faaf970bbf88d72fcee425089072677b106fe2b6da1da2b59",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T12:12:00.051Z"
+      "persisted_at": "2026-12-18T13:03:36.645Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -530272,25 +530272,25 @@
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T12:46:16.336Z"
+      "verified_at": "2026-12-18T13:01:20.164Z"
     },
     "candidate_directive-draft-nuc-232-first-and-last-descriptions": {
       "item_id": "candidate_directive-draft-nuc-232-first-and-last-descriptions",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IPR6-draft-nuc-232-first-and-last-descriptions.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1GY6-draft-nuc-232-first-and-last-descriptions.md",
       "title": "Draft NUC 232 First and Last Descriptions",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c0a8013fe3ae807946eef63bea8819c30cf0db602d76559979bfc2a0e357ed9",
+      "content_hash": "22b71b24ce2e69dc9a353c9a2a69bd1a4ee2907a7fd0bff5096240c8407fc56b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T12:48:59.875Z"
+      "persisted_at": "2026-12-18T13:03:34.927Z"
     },
     "rule-14794": {
       "learning_id": "rule-14794",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 14794,
-      "title": "Invariant Multi-EOS Sequence Termination Contract",
+      "title": "Hybrid Linear-Attention State Accumulation Precision Guard",
       "source_url": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
       "source_version": "hf-blackfrost-ai-cyber-frost-35b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
@@ -530298,13 +530298,13 @@
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T12:48:15.716Z"
+      "verified_at": "2026-12-18T13:02:57.505Z"
     },
     "rule-14795": {
       "learning_id": "rule-14795",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 14795,
-      "title": "Surgical Tensor Splice Verification Invariant",
+      "title": "Multi-Token Prediction (MTP) Weight Decoupling and Orthogonality Invariant",
       "source_url": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
       "source_version": "hf-blackfrost-ai-cyber-frost-35b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
@@ -530312,13 +530312,13 @@
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T12:48:15.716Z"
+      "verified_at": "2026-12-18T13:02:57.505Z"
     },
     "rule-14796": {
       "learning_id": "rule-14796",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 14796,
-      "title": "Asymmetric Hybrid Attention Sequence-State Invariant",
+      "title": "Multi-Terminal EOS Sanitization Invariant",
       "source_url": "https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B",
       "source_version": "hf-blackfrost-ai-cyber-frost-35b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
@@ -530326,19 +530326,19 @@
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T12:48:15.716Z"
+      "verified_at": "2026-12-18T13:02:57.505Z"
     },
-    "domain_intelligence-technical-construction-intelligence-blackfrost-ai-cyber-frost-35b-core-invariant": {
-      "item_id": "domain_intelligence-technical-construction-intelligence-blackfrost-ai-cyber-frost-35b-core-invariant",
+    "domain_intelligence-architecture-intelligence-blackfrost-ai-cyber-frost-35b-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-blackfrost-ai-cyber-frost-35b-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-blackfrost-ai-cyber-frost-35b-technical-construction-intelligence-blackfrost-.md",
-      "title": "Technical Construction Intelligence: Blackfrost-AI/Cyber-Frost-35B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-blackfrost-ai-cyber-frost-35b-architecture-intelligence-blackfrost-ai-cyber-f.md",
+      "title": "Architecture Intelligence: Blackfrost-AI/Cyber-Frost-35B Core Invariants",
       "repository": "Blackfrost-AI/Cyber-Frost-35B",
       "source_version": "hf-blackfrost-ai-cyber-frost-35b",
-      "content_hash": "91167f397e8ac9bd1cfce30aa83860fdd68660f82fb9e55b6495c2b97529079f",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-18T12:48:17.136Z"
+      "content_hash": "973dbff01481a953200d4cb7406bca3e05bc1ecc93e757c743693cbe0789aa99",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T13:02:58.585Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-blackfrost-ai-cyber-frost-35b": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-blackfrost-ai-cyber-frost-35b",
@@ -530348,57 +530348,57 @@
       "title": "Verification Protocol: Empirical Defect Shield for Blackfrost-AI/Cyber-Frost-35B",
       "repository": "Blackfrost-AI/Cyber-Frost-35B",
       "source_version": "hf-blackfrost-ai-cyber-frost-35b",
-      "content_hash": "a9c76b7e3008aeb23601fa402f980da3b321a0529fdeda2c7b50c98e5834a636",
+      "content_hash": "45b9a6b6d74105b46ee7f705c56db392cbd94cb95750a47329fcfda8b8390791",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:48:17.657Z"
+      "persisted_at": "2026-12-18T13:02:58.895Z"
     },
-    "candidate_directive-invariant-multi-eos-sequence-termination-contract": {
-      "item_id": "candidate_directive-invariant-multi-eos-sequence-termination-contract",
+    "candidate_directive-hybrid-linear-attention-state-accumulation-precision-guard": {
+      "item_id": "candidate_directive-hybrid-linear-attention-state-accumulation-precision-guard",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ILWQ-invariant-multi-eos-sequence-termination-contract.md",
-      "title": "Invariant Multi-EOS Sequence Termination Contract",
+      "relative_path": "11_INBOX/candidate-directives/CD-1E0E-hybrid-linear-attention-state-accumulation-precision-guard.md",
+      "title": "Hybrid Linear-Attention State Accumulation Precision Guard",
       "repository": "hf-blackfrost-ai-cyber-frost-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "157a5bfc3e5b7c612d471b6a36ecd7ead40c6dbe679f26084e81ae7ccc549d5c",
+      "content_hash": "59474485ed21a2e83319b14cc572b84460fa79523fd48b85c2efef0ffa7ddd2c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T12:48:54.892Z"
+      "persisted_at": "2026-12-18T13:03:31.120Z"
     },
-    "candidate_directive-surgical-tensor-splice-verification-invariant": {
-      "item_id": "candidate_directive-surgical-tensor-splice-verification-invariant",
+    "candidate_directive-multi-token-prediction-mtp-weight-decoupling-and-orthogonality-invariant": {
+      "item_id": "candidate_directive-multi-token-prediction-mtp-weight-decoupling-and-orthogonality-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ILWR-surgical-tensor-splice-verification-invariant.md",
-      "title": "Surgical Tensor Splice Verification Invariant",
+      "relative_path": "11_INBOX/candidate-directives/CD-1E0F-multi-token-prediction-mtp-weight-decoupling-and-orthogonality-invariant.md",
+      "title": "Multi-Token Prediction (MTP) Weight Decoupling and Orthogonality Invariant",
       "repository": "hf-blackfrost-ai-cyber-frost-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "711a9badac51eda91e3760817344155f6ebfa2eff9d57aa99aa2d2aefdf43cda",
+      "content_hash": "7f2ae4568933c3bd6c18870191209912e50e87343109f44a46d278268e9cd844",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:48:55.425Z"
+      "persisted_at": "2026-12-18T13:03:31.471Z"
     },
-    "candidate_directive-asymmetric-hybrid-attention-sequence-state-invariant": {
-      "item_id": "candidate_directive-asymmetric-hybrid-attention-sequence-state-invariant",
+    "candidate_directive-multi-terminal-eos-sanitization-invariant": {
+      "item_id": "candidate_directive-multi-terminal-eos-sanitization-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ILWR-asymmetric-hybrid-attention-sequence-state-invariant.md",
-      "title": "Asymmetric Hybrid Attention Sequence-State Invariant",
+      "relative_path": "11_INBOX/candidate-directives/CD-1E0F-multi-terminal-eos-sanitization-invariant.md",
+      "title": "Multi-Terminal EOS Sanitization Invariant",
       "repository": "hf-blackfrost-ai-cyber-frost-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ceea3636fec10905ad39df6898f8268a1fa3143fa1fa635da01b3537a4e7bc7",
+      "content_hash": "cf0716efa4b27a3a74343e9cd113abbd2fa07a59811475996990028e4d1f1dac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:48:57.103Z"
+      "persisted_at": "2026-12-18T13:03:32.856Z"
     },
-    "domain_intelligence-technical-construction-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-c": {
-      "item_id": "domain_intelligence-technical-construction-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-c",
+    "domain_intelligence-architecture-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-invari": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-invari",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-blackfrost-ai-cyber-frost-35b-learnings-technical-construction-intelligence-h.md",
-      "title": "Technical Construction Intelligence: hf-blackfrost-ai-cyber-frost-35b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-blackfrost-ai-cyber-frost-35b-learnings-architecture-intelligence-hf-blackfro.md",
+      "title": "Architecture Intelligence: hf-blackfrost-ai-cyber-frost-35b-learnings Core Invariants",
       "repository": "hf-blackfrost-ai-cyber-frost-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "14fa2a00bd9ce727266312f3666d3723796a68469082b7ffff50ef2a4231e17d",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-18T12:48:57.558Z"
+      "content_hash": "9bcc6d5b4b0f8a3bf798ec885a4d21c21f4ba694af92e00bc33c74c899afe79d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T13:03:33.210Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hf-blackfrost-ai-cyber-frost-3": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-blackfrost-ai-cyber-frost-3",
@@ -530408,9 +530408,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-blackfrost-ai-cyber-frost-35b-learnings",
       "repository": "hf-blackfrost-ai-cyber-frost-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1839c737fd81f4c013d534da4d095f7d64f4fbd728aa419b3037881578d82dc1",
+      "content_hash": "f92ecda135f0819aa9355aeb13c571a017cee8b93fa89d579c55cbe7a9ec2b28",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:48:58.002Z"
+      "persisted_at": "2026-12-18T13:03:33.503Z"
     }
   },
   "ai-builder-brain": {

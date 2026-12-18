@@ -20065,6 +20065,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata` | `https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-18T12:11:46.451Z |
 | `learn-huggingface-dealignai-qwen4-35b-a3b-uncensored-gguf` | `https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-18T12:26:20.944Z |
 | `learn-github-pinecone-io-examples` | `https://github.com/pinecone-io/examples` | `4c993412` | Multi-dimensional audit evidence | 2026-12-18T12:26:34.421Z |
-| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b2677f71` | Multi-dimensional audit evidence | 2026-12-18T12:46:16.897Z |
-| `learn-huggingface-blackfrost-ai-cyber-frost-35b` | `https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B` | `hf-blackfr` | Multi-dimensional audit evidence | 2026-12-18T12:48:16.201Z |
-| `learn-dom-h-e8acf7c9` | `project://hf-blackfrost-ai-cyber-frost-35b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md` | 2026-12-18T12:48:54.328Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b2677f71` | Multi-dimensional audit evidence | 2026-12-18T13:01:20.520Z |
+| `learn-huggingface-blackfrost-ai-cyber-frost-35b` | `https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B` | `hf-blackfr` | Multi-dimensional audit evidence | 2026-12-18T13:02:57.843Z |
+| `learn-dom-h-d23749f1` | `project://hf-blackfrost-ai-cyber-frost-35b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-blackfrost-ai-cyber-frost-35b-learnings.md` | 2026-12-18T13:03:30.674Z |

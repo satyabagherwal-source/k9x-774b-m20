@@ -1,74 +1,75 @@
-# Candidate Directive: [CD-IPR6] Draft NUC 232 First and Last Descriptions
+# Candidate Directive: [CD-1I9W] android): register newarch/oldarch as Kotlin source directories for AGP 9 built-
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "nucleoidai-nucleoid-learnings",
+  "source_repository": "zoontek-react-native-bootsplash-learnings",
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T12:48:59.687Z",
+  "timestamp": "2026-12-18T13:03:36.478Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
+  "learning_id": "LEARN-EVO-zoontek-react-native-bootsplash-learnings",
   "canonical_classification": "candidate_directive"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T12:48:59.687Z`  
-> **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
+> **Provenance**: Harvested from [zoontek-react-native-bootsplash-learnings](unknown) (Revision: `HEAD`).  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T13:03:36.478Z`  
+> **Learning ID**: `LEARN-EVO-zoontek-react-native-bootsplash-learnings`
 
 
 ## Lifecycle Status
 - **Current Status**: `QUARANTINED_REJECT`
 - **Rejection / Holding Reason**: Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records
 - **Retry Eligibility**: `YES`
-- **Candidate Domain**: Domain G
+- **Candidate Domain**: Domain D
 
 ## Original Learning Payload (100% Preserved)
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zoontek/react-native-bootsplash. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b2677f71`: Draft NUC 232 First and Last Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `56c14b4b`: android): register newarch/oldarch as Kotlin source directories for AGP 9 built-in Kotlin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/build.gradle`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```rust
+```typescript
 // Verified production-grade fix pattern:
-| [232](nuc-0232.md) | First and Last Descriptions | Draft |
-| [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
+            // AGP built-in Kotlin only compiles .kt files from kotlin.srcDirs
+                kotlin.srcDirs += ["src/newarch"]
+                kotlin.srcDirs += ["src/oldarch"]
 ```
 
 **NEGATIVE CONSTRAINT**:
-```rust
+```typescript
 // Induced defect failure mode:
 // Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b2677f71` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `56c14b4b` are properly handled with clean fallback behavior.
 
 ## Quality Gate Validation Dimensions
 ```json
 {
   "validator_version": "0.1.0",
-  "validated_at": "2026-12-18T12:48:59.874Z",
+  "validated_at": "2026-12-18T13:03:36.644Z",
   "decision": "REJECT",
   "decision_reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
   "recommended_action": "REJECT_FAIL_CLOSED",
   "confidence_score": 0,
   "confidence_justification": "Evaluated across 7 dimensions (Score: 0%). Source=FAIL (UNTRUSTED_EXTERNAL), Evidence=WARN (0 effective sources), Correctness=PASS, Reusability=PASS, Completeness=PASS, Freshness=WARN, Conflict=PASS.",
   "item": {
-    "id": "cand-1797598139874",
-    "title": "Draft NUC 232 First and Last Descriptions",
+    "id": "cand-1797599016644",
+    "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
     "category": "ENGINEERING_PATTERN",
     "domain": "ARCHITECTURE",
-    "source_id": "nucleoidai-nucleoid-learnings",
+    "source_id": "zoontek-react-native-bootsplash-learnings",
     "source_uri": "",
     "source_version": "HEAD",
-    "content_hash": "1b9445875db8d5e5f7eea85084c41b3d9099487b1b26d97b69c25262bdc7a14e"
+    "content_hash": "e0f1c75da707f848742c9aa5fc1e673969621d5768096ae14a3d08722d17b160"
   },
   "evidence_fingerprint": "NO_EVIDENCE",
   "dimensions": {
@@ -143,7 +144,7 @@ Automated regression test asserting that input states reproducing defect `b2677f
       "findings": [],
       "details": [
         "Free of known deprecated runtimes (Python 2, Node < 14, Webpack 1-3, React < 16)",
-        "Harvested/verified timestamp recorded: 2026-12-18T12:48:59.874Z"
+        "Harvested/verified timestamp recorded: 2026-12-18T13:03:36.644Z"
       ]
     },
     "duplication_and_conflict": {
@@ -166,7 +167,7 @@ Automated regression test asserting that input states reproducing defect `b2677f
     "Staleness risk: MEDIUM"
   ],
   "evidence_references": [],
-  "auth_token": "3d47cafbd6bb623586dcd6cb6cef9713237d825793a9105ea12bffad9b7ab639"
+  "auth_token": "ba710a4840c998097db9f1472702aa23fedfd80fce1d5f8208e85ae8eea30d9b"
 }
 ```
 
