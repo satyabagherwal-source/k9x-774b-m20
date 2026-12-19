@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T03:49:20.263Z",
+  "last_updated": "2026-12-19T04:02:45.116Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38083,
+  "total_items": 38090,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212356,7 +212356,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "1dbdfbe1579690a48c7c46c7d3803f290a8797698936f62903205d8add8817f3",
+      "content_hash": "6b47a05aa482cbd56231fae7299a4afc910037f699a279609ba247653b0190ff",
       "dossier_path": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "promoted_rules": [
@@ -212376,7 +212376,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T16:09:10.029Z",
+      "verified_at": "2026-12-19T04:02:21.327Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212393,9 +212393,9 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "repository": "PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "5cc413a2adeae8ee737bf187407d90fbdf5b024f6fee821f200a5b09c505aa07",
+      "content_hash": "909c1c71004e0db9e1545e4549414dfcee19611c46772da175e2c742eaa77215",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T20:26:24.810Z"
+      "persisted_at": "2026-12-19T04:02:22.043Z"
     },
     "learn-github-argoproj-argo-workflows": {
       "learning_id": "learn-github-argoproj-argo-workflows",
@@ -212613,9 +212613,9 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "repository": "hf-psrben-visionhope-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b8b74063da39598c74c270b0b636a9ddb30ddff54fa897f31edae1ef329dcf9",
+      "content_hash": "d28df619fdecf2cc8d0d234629c6ead250d528435dea637462ec4eb644b734bb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T20:26:43.132Z"
+      "persisted_at": "2026-12-19T04:02:43.771Z"
     },
     "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet": {
       "item_id": "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet",
@@ -239393,8 +239393,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "9ff0e434",
-      "content_hash": "7e40e485028d147591e2c3f227e3b400e064bd43f05a1cb50426d71213894359",
+      "source_version": "c53df8e8",
+      "content_hash": "03f7fa4d21eeed24e9914e064de02899519d2fe32be0453264200c5253e7154b",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -239512,6 +239512,11 @@
           "number": 14597,
           "title": "open live send after a request error",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14890,
+          "title": "preserve terminal input ownership",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239519,7 +239524,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T12:29:35.206Z",
+      "verified_at": "2026-12-19T04:02:24.894Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239561,10 +239566,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "0ea1a192",
-      "content_hash": "3ca57260f59ea0c8cbe99200ca966a1468171fb07eb0d572b0bc88ed16c7d872",
+      "source_version": "c53df8e8",
+      "content_hash": "57e84fee67bcf48a62dde1c8322ae5c319de22299e8912f6b2cd752948a196c2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T07:20:34.849Z"
+      "persisted_at": "2026-12-19T04:02:25.969Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi",
@@ -239574,9 +239579,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "836625b94bd144b6f1f41a43e9e26214d4435b35910c2936e57a7815b1585994",
+      "content_hash": "4722822a51a7767d4b46b094aca1b5e2614763be6f50999f4565c9b27193f275",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T12:29:53.556Z"
+      "persisted_at": "2026-12-19T04:02:43.112Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -240086,9 +240091,9 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cf9081cf2973e0edf917f5c3513481a8560ae31bb040bd62b0b8b70ad39a28b",
+      "content_hash": "02afddcb49cb1d01915132b148047d58296653e286b7bfce02513f228ae918ee",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T07:20:43.743Z"
+      "persisted_at": "2026-12-19T04:02:42.826Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core",
@@ -273418,8 +273423,8 @@
       "slug": "mariadb-server",
       "platform": "github",
       "source_url": "https://github.com/MariaDB/server",
-      "source_version": "3527e3bc",
-      "content_hash": "8ad1e113429b2b0430e26ce8701a2c190eadbe5c59641fce3f201c67c4fcc8d5",
+      "source_version": "852f8fbf",
+      "content_hash": "57dc007b4f0f48a631348c42ab842d9fab523f7bc77258bfc4d5da068fbed7ae",
       "dossier_path": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "promoted_rules": [
@@ -273487,6 +273492,11 @@
           "number": 13630,
           "title": "MDEV-43176 Fix my_time_compare() for negative TIME values",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14891,
+          "title": "Server audit: Included ALTER USER statements in event class QUERY_DCL",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273494,7 +273504,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T08:05:05.894Z",
+      "verified_at": "2026-12-19T04:02:36.824Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273548,10 +273558,10 @@
       "relative_path": "08_VERIFICATION/mariadb-server-verification-protocol-empirical-defect-shield-for-mariadb-server.md",
       "title": "Verification Protocol: Empirical Defect Shield for MariaDB/server",
       "repository": "MariaDB/server",
-      "source_version": "3527e3bc",
-      "content_hash": "7a6083fdc7e210011a5bf17b13b6ed6a947df0ae572ee9dbd6c2504a60039142",
+      "source_version": "852f8fbf",
+      "content_hash": "44735e396099b4ccbc737a47ad1acc85e7c2b9996ccdc3aac20ec370c7249f46",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T08:05:07.262Z"
+      "persisted_at": "2026-12-19T04:02:38.155Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -273597,9 +273607,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mariadb-server-learnings",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "feb2668cca19b712d05deef9541331f72ebde535fac767e7da5ef2299b2a7249",
+      "content_hash": "b0c5ca126bfb8b645b862d37b39171dbb70170ddfe32deec1361a8560ccf7a17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T08:05:43.919Z"
+      "persisted_at": "2026-12-19T04:02:45.116Z"
     },
     "rule-8714": {
       "learning_id": "rule-8714",
@@ -534276,6 +534286,94 @@
       "content_hash": "2fce1b85bcfcce9ae55aa5b7c874065419c953b345a0dd4174d0f21bb1b91d55",
       "domain_letter": "I",
       "persisted_at": "2026-12-19T03:49:16.219Z"
+    },
+    "rule-14890": {
+      "learning_id": "rule-14890",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14890,
+      "title": "preserve terminal input ownership",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "c53df8e8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T04:02:24.894Z"
+    },
+    "candidate_directive-preserve-terminal-input-ownership": {
+      "item_id": "candidate_directive-preserve-terminal-input-ownership",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5E5U-preserve-terminal-input-ownership.md",
+      "title": "preserve terminal input ownership",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "c53df8e8",
+      "content_hash": "e2c9761e251d100647814fc0493db1c7f054e958913882eea8e3c2a9c8e4e57c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T04:02:25.652Z"
+    },
+    "rule-14891": {
+      "learning_id": "rule-14891",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14891,
+      "title": "Server audit: Included ALTER USER statements in event class QUERY_DCL",
+      "source_url": "https://github.com/MariaDB/server",
+      "source_version": "852f8fbf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T04:02:36.824Z"
+    },
+    "candidate_directive-server-audit-included-alter-user-statements-in-event-class-query_dcl": {
+      "item_id": "candidate_directive-server-audit-included-alter-user-statements-in-event-class-query_dcl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5SPF-server-audit-included-alter-user-statements-in-event-class-query_dcl.md",
+      "title": "Server audit: Included ALTER USER statements in event class QUERY_DCL",
+      "repository": "mariadb-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "07873793103748389667893d6d45e11bd6c5dc5aa818bbb9708b63d677e803e2",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-19T04:02:44.500Z"
+    },
+    "domain_intelligence-human-need-intelligence-mariadb-server-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-mariadb-server-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-mariadb-server-human-need-intelligence-mariadb-server-core-invariants.md",
+      "title": "Human & Need Intelligence: MariaDB/server Core Invariants",
+      "repository": "MariaDB/server",
+      "source_version": "852f8fbf",
+      "content_hash": "9fede70072746631a1781d0d7d6ef8d7d43e1d10fbc6d1950cde7d64a86f4b53",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-19T04:02:37.832Z"
+    },
+    "candidate_directive-session-preserve-terminal-input-ownership": {
+      "item_id": "candidate_directive-session-preserve-terminal-input-ownership",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5R6G-session-preserve-terminal-input-ownership.md",
+      "title": "session): preserve terminal input ownership",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "02d9937f6910105b2bf5954c8c0aa09090ff3eac55164df8764ca4a8990f13e7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T04:02:42.521Z"
+    },
+    "domain_intelligence-human-need-intelligence-mariadb-server-learnings-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-mariadb-server-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-mariadb-server-learnings-human-need-intelligence-mariadb-server-learnings-core-i.md",
+      "title": "Human & Need Intelligence: mariadb-server-learnings Core Invariants",
+      "repository": "mariadb-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "828145128480f74ab4f6b11ba728d5afba95354861985b98948618d8d8c52fd1",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-19T04:02:44.798Z"
     }
   },
   "ai-builder-brain": {

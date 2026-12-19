@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T03:49:19.070Z",
+  "last_updated": "2026-12-19T04:02:44.500Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166412,6 +166412,48 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EA8432-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-5E5U",
+      "directive_title": "preserve terminal input ownership",
+      "source_repo": "agent-of-empires/agent-of-empires",
+      "source_commit": "c53df8e8",
+      "staged_file": "11_INBOX/candidate-directives/CD-5E5U-preserve-terminal-input-ownership.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-5SPF",
+      "directive_title": "Server audit: Included ALTER USER statements in event class QUERY_DCL",
+      "source_repo": "mariadb-server-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5SPF-server-audit-included-alter-user-statements-in-event-class-query_dcl.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-5R6G",
+      "directive_title": "session): preserve terminal input ownership",
+      "source_repo": "agent-of-empires-agent-of-empires-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5R6G-session-preserve-terminal-input-ownership.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-CA77F8",
+      "directive_title": "Server audit: Included ALTER USER statements in event class QUERY_DCL",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mariadb-server",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CA77F8-server-audit-included-alter-user-stateme.md",
       "staged_date": "2026-12-19"
     }
   ]

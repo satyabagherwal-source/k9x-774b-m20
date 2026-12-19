@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-X7ZS",
-    "timestamp": "2026-12-17T08:04:40.504Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "411c7ea996190c1deb7a1cbec8005606fd47ad5a67362f3f6aa67857df3eae55",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-XG7D",
-    "timestamp": "2026-12-17T08:04:51.145Z",
-    "repository": "higurashi-ai/Haru-4B",
-    "learningId": "learn-huggingface-higurashi-ai-haru-4b",
-    "contentHash": "e3d901017f2b9252be54ed58c2929f350d48958239f36864fbaf65835f2f82a4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-ZS5N",
-    "timestamp": "2026-12-17T08:06:39.947Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "cf8f2f32476f75ba76ce1094c65ddebfdd714909afafffb55ad7495dae5a3b64",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-XUOC",
     "timestamp": "2026-12-17T08:33:09.516Z",
     "repository": "ConceptCountry/qwen-concept-27b",
@@ -7490,6 +7445,51 @@
     "repository": "microsoft/Security-101",
     "learningId": "learn-github-microsoft-security-101",
     "contentHash": "861f007ac7aa63f8ed2488281db3a260b44e547d7cb5ddfe18b5c8f65beef52a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-5B3M",
+    "timestamp": "2026-12-19T04:02:21.682Z",
+    "repository": "PSRben/VisionHOPE",
+    "learningId": "learn-huggingface-psrben-visionhope",
+    "contentHash": "6b47a05aa482cbd56231fae7299a4afc910037f699a279609ba247653b0190ff",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-5DVA",
+    "timestamp": "2026-12-19T04:02:25.271Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "03f7fa4d21eeed24e9914e064de02899519d2fe32be0453264200c5253e7154b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-5N1V",
+    "timestamp": "2026-12-19T04:02:37.171Z",
+    "repository": "MariaDB/server",
+    "learningId": "learn-github-mariadb-server",
+    "contentHash": "57dc007b4f0f48a631348c42ab842d9fab523f7bc77258bfc4d5da068fbed7ae",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

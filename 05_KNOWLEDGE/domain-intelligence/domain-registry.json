@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T03:49:19.514Z",
-  "total_records": 4419,
+  "last_updated": "2026-12-19T04:02:44.798Z",
+  "total_records": 4421,
   "domains": {
     "A": {
-      "total": 49,
+      "total": 51,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -55,7 +55,9 @@
         "domain_intelligence-human-need-intelligence-goharbor-harbor-core-invariants",
         "domain_intelligence-human-need-intelligence-gravitl-netmaker-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-thebaselab-codeapp-core-invariants",
-        "domain_intelligence-human-need-intelligence-thebaselab-codeapp-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-thebaselab-codeapp-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-mariadb-server-core-invariants",
+        "domain_intelligence-human-need-intelligence-mariadb-server-learnings-core-invariants"
       ]
     },
     "B": {
@@ -12082,8 +12084,8 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-research-knowledge-intelligence-psrben-visionhope-core-inva.md",
       "repository": "PSRben/VisionHOPE",
-      "content_hash": "5cc413a2adeae8ee737bf187407d90fbdf5b024f6fee821f200a5b09c505aa07",
-      "created_at": "2026-12-11T20:26:24.810Z"
+      "content_hash": "909c1c71004e0db9e1545e4549414dfcee19611c46772da175e2c742eaa77215",
+      "created_at": "2026-12-19T04:02:22.043Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants",
@@ -12142,8 +12144,8 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-learnings-research-knowledge-intelligence-hf-psrben-visionh.md",
       "repository": "hf-psrben-visionhope-learnings",
-      "content_hash": "4b8b74063da39598c74c270b0b636a9ddb30ddff54fa897f31edae1ef329dcf9",
-      "created_at": "2026-12-11T20:26:43.132Z"
+      "content_hash": "d28df619fdecf2cc8d0d234629c6ead250d528435dea637462ec4eb644b734bb",
+      "created_at": "2026-12-19T04:02:43.771Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -17750,8 +17752,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "3ca57260f59ea0c8cbe99200ca966a1468171fb07eb0d572b0bc88ed16c7d872",
-      "created_at": "2026-12-14T07:20:34.849Z"
+      "content_hash": "57e84fee67bcf48a62dde1c8322ae5c319de22299e8912f6b2cd752948a196c2",
+      "created_at": "2026-12-19T04:02:25.969Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -17777,8 +17779,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "7cf9081cf2973e0edf917f5c3513481a8560ae31bb040bd62b0b8b70ad39a28b",
-      "created_at": "2026-12-14T07:20:43.743Z"
+      "content_hash": "02afddcb49cb1d01915132b148047d58296653e286b7bfce02513f228ae918ee",
+      "created_at": "2026-12-19T04:02:42.826Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",
@@ -79133,6 +79135,24 @@
       "repository": "hf-naklecha-caramel-2-learnings",
       "content_hash": "3335b05cbbc5e2ae312f204282a588c871810793e88bc1b1e6790593cc728ed9",
       "created_at": "2026-12-19T02:43:31.244Z"
+    },
+    "domain_intelligence-human-need-intelligence-mariadb-server-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-mariadb-server-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: MariaDB/server Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-mariadb-server-human-need-intelligence-mariadb-server-core-invariants.md",
+      "repository": "MariaDB/server",
+      "content_hash": "9fede70072746631a1781d0d7d6ef8d7d43e1d10fbc6d1950cde7d64a86f4b53",
+      "created_at": "2026-12-19T04:02:37.832Z"
+    },
+    "domain_intelligence-human-need-intelligence-mariadb-server-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-mariadb-server-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: mariadb-server-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-mariadb-server-learnings-human-need-intelligence-mariadb-server-learnings-core-i.md",
+      "repository": "mariadb-server-learnings",
+      "content_hash": "828145128480f74ab4f6b11ba728d5afba95354861985b98948618d8d8c52fd1",
+      "created_at": "2026-12-19T04:02:44.798Z"
     }
   }
 }

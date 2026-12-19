@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `9ff0e434`  
+> **Source Version**: `c53df8e8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T12:29:33.926Z  
+> **Timestamp**: 2026-12-19T04:02:23.550Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T12:29:33.921Z  
+> **Harvest Timestamp**: 2026-12-19T04:02:23.544Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5504 stars
+- **Stars / Engagement**: 5510 stars
 
 ---
 
@@ -437,6 +437,7 @@ export function elideOldToolOutput<T extends StoredMessage>(
       };
     }
     if (message.role === "assistant" && elideCallAssistants.has(index)) {
+      if (!Array.isArray(message.content)) return message;
       const parts = message.content as AssistantHistoryPart[];
       if (!parts.some((part) => part.type === "tool-call")) return message;
       return {
@@ -529,7 +530,7 @@ import {
   type StoppedBy,
 } from "ai";
 import { z } from "zod";
-import { appendTurn, createTranscript, loadTranscript } from "./transcript.ts";
+import { appendHistory, createTranscript, loadTranscript } from "./transcript.ts";
 import { toolCallMeta } from "./aoeMeta.ts";
 import { classifyKind } from "./toolKind.ts";
 import { acpFailure } from "./acpError.ts";
@@ -589,9 +590,30 @@ async function handlePrompt(
     .map((c) => c.text)
     .join("\n");
 
-  session.messages.push({ role: "user", content: userText });
+  const userMessage: StoredMessage = { role: "user", content: userText };
+  session.messages.push(userMessage as unknown as ModelMessage);
 
   const tools = buildTools(params.sessionId, client, session, abortSignal);
+  const committed: StoredMessage[] = [];
+  let turnPersisted = false;
+  const persistTurn = async () => {
+    if (turnPersisted) return;
+    turnPersisted = true;
+    const artifactDir = process.env.AOE_ARTIFACT_DIR;
+    if (!artifactDir) return;
+    try {
+      const records = committed.length
+        ? [userMessage, ...committed]
+        : [{ ...userMessage, complete: true }];
+      await appendHistory(
+        artifactDir,
+        params.sessionId,
+        records as unknown as ModelMessage[],
+      );
+    } catch (err) {
+      process.stderr.write(`[aoe-agent] transcript persist failed: ${err}\n`);
+    }
+  };
 
   try {
     const model = pickModel(session.modelId);
@@ -613,7 +635,6 @@ async function handlePrompt(
     const update = (update: Record<string, unknown>) =>
       client.notify("session/update", { sessionId: params.sessionId, update });
 
-    let assistantBuffer = "";
     let finishReason: FinishReason | undefined;
     let stoppedBy: StoppedBy | undefined;
     const turnEvents: TurnEvent[] = [];
@@ -632,6 +653,7 @@ async function handlePrompt(
       // calls are dropped.
       for (const message of turnMessages(turnEvents)) {
         session.messages.push(message as unknown as ModelMessage);
+        committed.push(message as unknown as StoredMessage);
       }
       session.messages = elideOldToolOutput(
         session.messages as unknown as StoredMessage[],
@@ -652,7 +674,6 @@ async function handlePrompt(
               (part as { textDelta?: string }).textDelta ??
               "";
             if (!delta) break;
-            assistantBuffer += delta;
             turnEvents.push({ kind: "text", step, text: delta });
             await update({
               sessionUpdate: "agent_message_chunk",
@@ -723,30 +744,15 @@ async function handlePrompt(
         }
       }
     } finally {
-      // A later stream error must not drop the tool calls that already ran.
+      // A later stream error must not drop the tool calls that already ran,
+      // and a failed or cancelled turn must reach the transcript before the
+      // next load, or a resume loses that turn's context.
       commitHistory();
+      await persistTurn();
     }
 
     if (abortSignal.aborted) {
       return { stopReason: "cancelled" };
-    }
-
-    // Persist only completed text exchanges, so the on-disk transcript stays
-    // strictly alternating and never carries a dangling user turn across a
-    // restart. Cancelled/errored and tool-only turns are skipped. Non-fatal:
-    // a failed write must not fail the turn.
-    const artifactDir = process.env.AOE_ARTIFACT_DIR;
-    if (artifactDir && assistantBuffer) {
-      try {
-        await appendTurn(
-          artifactDir,
-          params.sessionId,
-          userText,
-          assistantBuffer,
-        );
-      } catch (err) {
-        process.stderr.write(`[aoe-agent] transcript persist failed: ${err}\n`);
-      }
     }
 
     session.pendingPrompt = null;
@@ -763,6 +769,7 @@ async function handlePrompt(
     }
     return { stopReason: "end_turn" };
   } catch (err) {
+    await persistTurn();
     session.pendingPrompt = null;
     if (abortSignal.aborted) {
       return { stopReason: "cancelled" };
@@ -783,18 +790,7 @@ async function handlePrompt(
 
 /**
  * Issue one ACP request, naming the method and the daemon's reason on
- * failure. Throwing keeps the tool result an error the model can read.
- */
-async function call<T>(method: string, run: () => Promise<T>): Promise<T> {
-  try {
-    return await run();
-  } catch (err) {
-    throw acpFailure(method, err);
-  }
-}
-
-/**
- * Tool palette: Read, Write, Edit, Bash,
+ * failure. Throwing keeps the tool result an 
 ```
 
 ### Core Architecture Module: `acp-worker/aoe-agent/src/model.ts`
@@ -1340,13 +1336,16 @@ export function budgetExhausted(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7085** (2026-12-16): **Lib test binary can fail to link with GNU ld on aarch64 Linux**
-  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  ## Problem  On aarch64 Linux, the debug lib test binary (`cargo nextest run --lib`) can fail to link with the system GNU ld:  ``` relocation truncated to fit: R_AARCH64_CALL26 against `.text._RINv...hash_one...String...'   (from .text.unlikely.<hashbrown RawTable::reserve_rehash ...>, hashbrown-0.17.1/src/map.rs:241) ```  It is not a size threshold that a branch crosses. The binary's `.text` is already far past the 128 MiB range of an aarch64 `bl`, and GNU ld bridges that with range-extension stubs. The failure happens when a layout leaves a call where ld places no stub. Here that was two calls from `.text.unlikely.*` cold paths, which ld's default script puts at the start of `.text`. Whether a given commit hits it depends on layout, so any change can start or stop failing without touching the code involved.  CI is not affected. The cargo test jobs in `ci.yml` run on linux-x64, where Rust 1.90 made rust-lld the default linker, and the only aarch64 Linux job (`build-binaries.yml`) is a release build. Contributors and agents building tests on aarch64 Linux (Graviton, Ampere, ARM dev VMs, Asahi) are affected.  ## Evidence (aarch64 Ubuntu VM, GNU ld 2.46, Rust 1.100.1, `-j1`, debug test profile)  | Commit | Linker | Result | `.text` | | --- | --- | --- | --- | | main 1bb4ed3c1 | GNU ld | links | 196.61 MiB | | a feature branch (#6422 at 085574eb8) | GNU ld | fails, 2 x R_AARCH64_CALL26 | not kept | | the same branch 
-
-- **Issue #7069** (2026-12-16): **Resume deferred ACP prompts after a Clear refusal during reconnect**
-  *Symptoms*: ### What happened?  A dashboard tab can strand a saved ACP prompt that it skipped while another tab's Clear was in flight. If Clear is definitively refused while the first tab's ACP connection is closed, the storage listener misses the pause release. On reconnect the hook reuses its completed migration, so the draft remains visible and unsent. The same retry can be lost when another Clear pauses it again before the replay starts.  Reconcile skipped prompt IDs when ACP reconnects. Keep an ID eligible for retry if it is deferred again, and honor terminal Clear markers before posting. Cover a refusal during reconnect and a second overlapping pause with deterministic browser cases.  This follows the [review of #6813](https://github.com/agent-of-empires/agent-of-empires/pull/6813#discussion_r4935327877). #6722 concerns the Daemon's scope and deduplication contract. This issue concerns browser replay.  ### aoe version and OS  `main` at `332627ae5022`. Source-derived Web dashboard scenario.  ### AI usage  AI assisted with static verification, duplicate search and drafting. 
+- **Issue #7405** (2026-12-18): **Daemon child still inherits AOE_DAEMON_TOKEN, AOE_DAEMON_PASSPHRASE and AOE_CITYHALL_BUNDLE_TOKEN into spawned agents**
+  *Symptoms*: Raised in review of #7343: these secrets are inherited by spawned agents the same way `AOE_SERVE_PASSPHRASE` was. Decide per variable whether to strip it before the runtime starts.  Follow-up to #6463 / PR #7343.
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6813 - fix(acp): scope queue clears to selected prompt ids [closed] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have f
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#7343 - fix(serve): strip AOE_SERVE_PASSPHRASE from the daemon child environment (`#6463`) [open] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd
+  > Folded into #7403. All three variables get stripped: the Daemon needs `AOE_CITYHALL_BUNDLE_TOKEN` once at startup and never needs the other two.  _Note: this comment was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
+
+- **Issue #7404** (2026-12-18): **Old tmux server keeps AOE_SERVE_PASSPHRASE until it restarts**
+  *Symptoms*: A tmux server started by a daemon from before #7343 holds `AOE_SERVE_PASSPHRASE` in its global environment, and new panes inherit it until the server restarts. Consider unsetting it in the tmux global environment on daemon start.  Follow-up to #6463 / PR #7343.
+  **Post-Mortem & Fix Analysis**:
+  > Folded into #7403: one fix clears the Daemon's own environment and the tmux server's global environment for all four secrets.  _Note: this comment was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1363,799 +1362,1644 @@ export function budgetExhausted(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3aa02c0d` (2026-12-17)
-**Commit Message**: fix(tui): open live send after a request error (#6535)
+### Incident Patch 1: `a65a96bb` (2026-12-18)
+**Commit Message**: fix(session): preserve terminal input ownership (#5083)
 
-* fix(tui): open live send after a request error
+* fix(acp): reconcile operation failures with retained control
 
-Allow a matching live pane after an error without weakening the pane identity or lifecycle checks.
+- Preserve ordered completion publication and supervisor-owned live recovery.
+- Block queued prompts until retained callbacks resolve.
+- Retain verified launch ownership and current main diagnostics.
 
-* fix(tui): confirm agent identity before resuming live input
+* fix(session): reconcile evidence-bound native recovery
 
-Require foreground process evidence and the selected generation when preparing input after an error.
-Cover stale hooks and replaced generations, and exercise the real Live Send path in tmux.
+- Preserve physical input targeting and current-main lifecycle gates.
+- Keep same-server absence proofs and declared-agent permission responses fenced.
+- Migrate existing takeover, WebSocket and OMP fixtures to current contracts.
 
-* fix(tui): accept a daemon restart after an error
+* fix(session): preserve revival across admission
 
-Fence reuse of an existing agent without rejecting a restart performed by the same preparation request. Cover a new generation in Starting and Idle while keeping Error and stale existing receipts refused.
+- Keep canonical executable tracking and upstream sandbox admission.
+- Resolve implicit revival hooks without replacing captured ownership.
+- Surface uncertain conversion restarts without discarding runtime state.
 
-* fix(tui): recheck the agent before resuming input
+* fix(session): reconcile terminal handoff ownership
 
-After applying the daemon receipt, check the foreground process of the recovered tmux target before continuing with input. Keep the existing refusal and draft handling if only a shell is left.
+Preserve physical launch receipts while allowing a selector refusal
+to finish without adopting a pane.
 
-* fix(tui): fence recovery generation at input handoff
+* fix(acp): preserve failure evidence across close
 
-* fix(tui): deliver recovered input to the confirmed pane
+Preserve rejected prompt recovery and hand delivered runner outcomes
+to the terminal publisher before allowing EO
 
-Carry the physical pane ID from Ensure through handoff and input delivery. Keep recovered sends under the selected life
-
-**File**: `aoe-daemon-client/src/wire.rs` (modified, +21/-0)
+**File**: `aoe-daemon-client/src/wire.rs` (modified, +3/-0)
 ```diff
-@@ -1097,6 +1097,18 @@ pub enum TerminalTargetStatus {
-     Restarted,
- }
- 
-+/// Host-local foreground process observed in the agent pane.
-+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-+pub struct AgentPaneIdentity {
-+    pub pane_id: String,
-+    pub pane_pid: u32,
-+    pub foreground_pid: u32,
-+    pub foreground_birth: crate::ProcessBirthIdentity,
+@@ -1155,6 +1155,9 @@ pub struct TerminalTarget {
+     /// Foreground identity captured for an already-running, process-confirmed agent.
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub agent_pane_identity: Option<AgentPaneIdentity>,
++    /// Physical pane confirmed by Ensure, independent of foreground recovery.
 +    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub foreground_image: Option<String>,
-+    pub foreground_command: String,
-+}
-+
- #[derive(Debug, Serialize, Deserialize)]
- pub struct TerminalTarget {
-     pub tmux_session: String,
-@@ -1107,6 +1119,15 @@ pub struct TerminalTarget {
-     /// Source profile observed under the same lock.
-     #[serde(default)]
-     pub profile: String,
-+    /// The agent pane's foreground command did not indicate a leftover shell.
-+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-+    pub agent_process_confirmed: bool,
-+    /// Exact tmux pane ID observed for an already-running, process-confirmed agent.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub agent_pane_id: Option<String>,
-+    /// Foreground identity captured for an already-running, process-confirmed agent.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub agent_pane_identity: Option<AgentPaneIdentity>,
++    pub input_pane: Option<crate::LegacyToolObservation>,
  }
  
  #[derive(Serialize, Deserialize)]
 ```
 
-**File**: `docs/guides/live-mode.md` (modified, +5/-0)
+**File**: `docs/guides/configuration.md` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,11 @@ and current canonical state is applied. Changing context or authority cancels
- the continuation. Other pending lifecycle changes still refuse preparation;
- failed or unknown writes are not retried.
+@@ -496,7 +496,7 @@ vt_live = true
  
-+If an agent reports a request error but is still running, Live Send can reopen
-+that same agent without restarting it. The status bar shows **Pinned**:
-+the preview and input stay on that one pane, even in a split window.
-+Agent clipboard writes are not forwarded until you leave pinned Live Send.
-+
- Mouse input is forwarded when the pane on screen is a full-screen app that asked for it, so clicks, drags, and the wheel reach tools like lazygit and yazi, and an agent that tracks the pointer receives hover motion. Hold `Shift` to bypass forwarding and use AoE's own selection and copy.
+ Detection for the per-option modes (`mouse`, `clipboard`) reads `~/.tmux.conf`, `$XDG_CONFIG_HOME/tmux/tmux.conf`, and `~/.config/tmux/tmux.conf`, looking for a `set` / `setw` of the option. It is deliberately conservative: an option reached via `source-file`, wrapped in `if-shell`, guarded by a false `%if`, or set from inside a key binding (`bind m set -g mouse`) is not detected, and aoe applies its own value. Set the mode to `"disabled"` if you keep yours in one of those places. `/etc/tmux.conf` is not consulted; it is not your file.
+ | `socket_name` | unset | Private tmux server name (`tmux -L <name>`), separating AoE from hand-managed sessions. Leave unset to share the default server. Bare names only; `/` or `\` is ignored. Applied at the next AoE start. Global/profile only. |
+-| `vt_live` | `true` | Render agent previews and the web dashboard's agent terminal from a persistent VT channel: `tmux pipe-pane` streams the pane into an in-process terminal grid, and on tmux 3.8 or newer keystrokes go back over the same socket (older tmux keeps `send-keys`). The paired host and container shells and every fallback keep tmux's rendered `capture-pane` snapshots to avoid prompt-paint races; there a raw observer retains OSC 52 clipboard forwarding and wakes the capture loop on pane output, without affecting rendering. A split window is composited from `capture-pane` snapshots, with the TUI preview keeping pane 0 on its VT grid. Disabling this setting puts every surface on the slower `capture-pane` / `send-keys` path. Applies in place on the next TUI capture cycle. |
++| `vt_live` | `true` | Stream agent terminal output through a persistent [VT channel](live-mode.md#the-vt-live-transport). Disabling it switches rendering to `capture-pane` snapshots; it does not change managed input delivery. Applies on the next TUI capture cycle and when a web terminal reconnects. |
  
- Links in the preview are underlined, and a plain click opens one in your browser, ahead of that forwarding, whenever the preview is on screen. Both a marked-up hyperlink and a bare URL count. Only web links open unless you allow more with [`preview_link_prefixes`](configuration.md#session): with `vscode://file/` allowed, a marked-up hyperlink to `vscode://file/<absolute path>` (optionally `:line` or `:line:column`) opens that file in VS Code. Resting the pointer on one shows its target in the status bar, which is worth a glance: a link's visible text is chosen by whatever is running in the pane. AoE also passes the link to your terminal, so hovering highlights it and your terminal's own gesture still works (and emulators that claim shifted clicks, such as WezTerm and iTerm2, take those before AoE sees them).
+ ## systemd
+ 
 ```
 
-**File**: `src/process/linux.rs` (modified, +47/-0)
+**File**: `docs/guides/live-mode.md` (modified, +1/-1)
 ```diff
-@@ -3266,6 +3266,37 @@ pub(super) fn boot_id() -> Option<String> {
-         .filter(|s| !s.is_empty())
- }
+@@ -68,7 +68,7 @@ If the session's tmux window is split, by hand or by an agent that spawns a pane
  
-+pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
-+    let stat = match fs::read(format!("/proc/{pane_pid}/stat")) {
-+        Ok(stat) => stat,
-+        Err(error) if process_disappeared(&error) => return Ok(None),
-+        Err(error) => return Err(error).context("reading pane process stat"),
-+    };
-+    stat_foreground_group(&stat)
-+}
-+
-+pub(super) fn foreground_image_identity(pid: u32) -> anyhow::Result<Option<String>> {
-+    let metadata = match fs::metadata(format!("/proc/{pid}/exe")) {
-+        Ok(metadata) => metadata,
-+        Err(error) if process_disappeared(&error) => return Ok(None),
-+        Err(error) => return Err(error).context("reading foreground executable identity"),
-+    };
-+    let (device, inode) = metadata_identity(&metadata);
-+    Ok(Some(format!("{device}:{inode}")))
-+}
-+
-+fn stat_foreground_group(stat: &[u8]) -> anyhow::Result<Option<u32>> {
-+    // stat_fields starts at state (field 3); tty_nr and tpgid are fields 7 and 8.
-+    let mut fields = stat_fields(stat)?;
-+    let tty = fields
-+        .nth(4)
-+        .context("missing controlling terminal")?
-+        .parse::<i32>()
-+        .context("invalid controlling terminal")?;
-+    let group = parse_process_group(fields.next().context("missing foreground process group")?)?;
-+    Ok(group.filter(|&pid| tty != 0 && pid > 0))
-+}
-+
- pub fn get_foreground_pid(shell_pid: u32) -> Option<u32> {
-     let stat_path = format!("/proc/{}/stat", shell_pid);
-     let stat_content = fs::read_to_string(&stat_path).ok()?;
-@@ -3456,6 +3487,22 @@ impl super::SleepInhibit for SystemdInhibitor {
- mod tests {
-     use super::*;
+ ## The VT live transport
  
-+    #[test]
-+    fn foreground_group_requires_a_terminal_and_positive_group() {
-+        assert_eq!(
-+            stat_foreground_group(b"20 (odd) \xff name) S 19 20 20 34819 42 0").unwrap(),
-+            Some(42)
-+        );
-+        for stat in [
-+            &b"20 (shell) S 19 20 20 0 42 0"[..],
-+            &b"20 (shell) S 19 20 20 34819 -1 0"[..],
-+            &b"20 (shell) S 19 20 20 34819 0 0"[..],
-+        ] {
-+            assert_eq!(stat_foreground_group(stat).unwrap(), None);
-+        }
-+        assert!(stat_foreground_group(b"20 (shell) S 19 20 20 34819").is_err());
-+    }
-+
-     #[test]
-     fn a_reaped_process_is_gone_not_unreadable() {
-         for (errno, gone) in [
+-The TUI's agent preview and the dashboard's agent terminal render through a persistent VT channel by default: `tmux pipe-pane` streams the agent's raw output into an in-process terminal grid, and on tmux 3.8 or newer your keystrokes travel back over the same socket (on older tmux that socket can crash the server when the agent has just exited, so keystrokes stay on `send-keys`). Compared to the polling path (`capture-pane` scrapes plus a `send-keys` fork per keystroke), echo and streaming output land with near-attach latency, agent clipboard writes (OSC 52) reach your clipboard, and a full-screen agent that brackets its repaints in synchronized output is shown only between brackets, never mid-redraw.
++The TUI's agent preview and the dashboard's agent terminal render through a persistent VT channel by default. `tmux pipe-pane` streams the agent's raw output into an in-process terminal grid instead of polling `capture-pane`. Agent clipboard writes (OSC 52) reach your clipboard, and synchronized output keeps partial repaints off screen. Managed terminal input uses separate tmux commands that check the original pane identity before delivering keys or paste.
+ 
+ The channel needs tmux 3.4 or newer. A pane that cannot arm one, a grid that could not be seeded or is catching up with a resize, an older tmux, or a non-Unix host falls back to polling automatically: everything still works, with more latency and no synchronized-output hold. A split window is composited from `capture-pane` snapshots, with the TUI preview keeping pane 0 on its VT grid. The paired host and container shells always render from `capture-pane` snapshots, which avoids prompt-paint races. On Unix they arm a raw `pipe-pane` observer that wakes the capture loop on pane output and forwards OSC 52, so an idle shell is not captured repeatedly. If the observer cannot arm, dies, or the pane already has a `pipe-pane` of your own, or the window is split into several panes, they poll on a timer instead.
+ 
 ```
 
-**File**: `src/process/macos.rs` (modified, +9/-0)
+**File**: `docs/guides/web/terminal.md` (modified, +3/-1)
 ```diff
-@@ -2493,6 +2493,15 @@ pub(super) fn process_parent(pid: u32) -> anyhow::Result<Option<u32>> {
-     Ok(process_membership(pid)?.map(|info| info.pbi_ppid))
- }
+@@ -8,7 +8,7 @@ For tmux-backed sessions the dashboard renders the agent's pane as a live termin
  
-+pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
-+    let Some(info) = process_membership(pane_pid)? else {
-+        return Ok(None);
-+    };
-+    // e_tdev is NODEV (-1) without a controlling tty; e_tpgid stores a signed
-+    // process group ID in an unsigned field, including the no-group sentinel.
-+    Ok((info.e_tdev != u32::MAX && (info.e_tpgid as i32) > 0).then_some(info.e_tpgid))
-+}
+ The agent pane is streamed the same way on desktop and on a phone. The server renders the pane and pushes its rows over a WebSocket; the dashboard draws them as real text, so scrolling, selection and zoom are the browser's own. There is no xterm.js and no PTY attach.
+ 
+-Where it can, the server renders from the [VT live transport](../live-mode.md#the-vt-live-transport): the pane's output streams through `tmux pipe-pane` into an in-process terminal grid, a frame is published the moment the grid changes, and on tmux 3.8 or newer keystrokes travel back over the same socket (older tmux keeps `send-keys`). Full-screen agents that bracket each repaint in synchronized output (Claude Code's fullscreen renderer, for example) are published only between brackets, so the page never paints a half-drawn screen. Only rows that changed are sent after the first frame. When the transport is unavailable (tmux older than 3.4, `[tmux] vt_live = false`, a split window, or a pane whose grid could not be seeded), the server falls back to `tmux capture-pane` snapshots on a 50 ms cadence (paired shells capture on pane output instead when their observer is armed) and delivers input with `tmux send-keys`. The fallback cannot withhold a half-drawn repaint. The terminal debug overlay shows which transport a session is using.
++The server uses the [VT live transport](../live-mode.md#the-vt-live-transport) for output where available. It sends changed rows and withholds partial repaints from agents that use synchronized output. Otherwise it sends `tmux capture-pane` snapshots, which cannot withhold a partial repaint. In either mode, managed keystrokes and paste use tmux commands that check the pane identity. The terminal debug overlay shows which output transport is in use.
+ 
+ Scrolling up into history widens the window the server sends and surfaces a **Back to live** button; scrolling back to the bottom (or clicking it) returns to the live tail. The agent keeps running while you read.
+ 
+@@ -51,6 +51,8 @@ For a sandboxed session, a **Host** / **Container** control on the dock's tab st
+ 
+ If the WebSocket drops (network blip, tunnel re-auth, daemon restart), the terminal reconnects on a fast-start retry ladder (200ms, 400ms, 800ms, 1.5s, 3s, 6s, 10s) so transient warm-up failures recover in well under five seconds. A **Reconnecting…** banner shows only once a drop outlasts two seconds, so a phone resuming from the background redials quietly, and not while the dashboard's Daemon unreachable banner already says so. Once the ladder is spent, **Connection lost** offers **Retry**; an exited agent shows **Agent exited** with **Restart** instead of looping.
+ 
++Keystrokes typed during a redial are not queued for the new pane.
 +
- fn process_membership(pid: u32) -> anyhow::Result<Option<libc::proc_bsdinfo>> {
-     let mut info = std::mem::MaybeUninit::<libc::proc_bsdinfo>::uninit();
-     let size = std::mem::size_of::<libc::proc_bsdinfo>() as i32;
+ ### Terminal WebSocket close codes
+ 
+ When the browser fails to reach a working terminal, the disconnect banner shows the close code returned by the server:
 ```
 
-**File**: `src/process/mod.rs` (modified, +28/-0)
+**File**: `src/daemon/live.rs` (modified, +3/-0)
 ```diff
-@@ -2611,6 +2611,34 @@ pub fn parent_and_argv0(pid: u32) -> Option<(u32, String)> {
-     }
- }
- 
-+/// Read the controlling terminal's foreground group ID, which is its leader's PID.
-+/// A group can outlive its leader; callers needing a live process must verify it.
-+pub(crate) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    {
-+        platform::foreground_group_leader(pane_pid)
-+    }
-+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
-+    {
-+        let _ = pane_pid;
-+        Ok(None)
-+    }
-+}
-+
-+/// Read Linux's executable file identity, independent of the process's birth.
-+/// On macOS the birth identity already changes across exec.
-+pub(crate) fn foreground_image_identity(pid: u32) -> anyhow::Result<Option<String>> {
-+    #[cfg(target_os = "linux")]
-+    {
-+        linux::foreground_image_identity(pid)
-+    }
-+    #[cfg(not(target_os = "linux"))]
-+    {
-+        let _ = pid;
-+        Ok(None)
-+    }
-+}
-+
- /// Get the foreground process group leader PID for a given shell PID
- /// This finds the actual process that has the terminal foreground
- pub fn get_foreground_pid(shell_pid: u32) -> Option<u32> {
+@@ -126,6 +126,9 @@ pub enum LiveServerMessage {
+         #[cfg_attr(feature = "typescript", ts(optional))]
+         owner: Option<LiveOwnerKind>,
+     },
++    /// The Daemon could not confirm delivery of all bytes in an input frame.
++    #[serde(rename = "input_unconfirmed")]
++    InputUnconfirmed,
+     /// An OSC 52 copy from the pane, for the viewer's own clipboard.
+     #[serde(rename = "clipboard")]
+     Clipboard { text: String },
 ```
 
-**File**: `src/server/api/sessions/ensure.rs` (modified, +131/-29)
+**File**: `src/server/api/sessions/ensure.rs` (modified, +19/-6)
 ```diff
-@@ -182,6 +182,9 @@ pub async fn ensure_tool(
-             },
-             lifecycle_generation,
-             profile,
-+            agent_process_confirmed: false,
-+            agent_pane_id: None,
-+            agent_pane_identity: None,
+@@ -135,13 +135,14 @@ pub async fn ensure_tool(
+                 &state,
+                 instance,
+                 crate::session::AuxiliaryTarget::Tool { tool_name },
++                tool.session_name().to_owned(),
+             )
+             .await
+-            .map(|cursor| (tool, created, cursor, identity))
++            .map(|(cursor, receipt)| (tool, created, cursor, identity, receipt))
+         }
+         Err(error) => Err(error),
+     };
+-    let (tool, created, cursor, (lifecycle_generation, profile)) = match result {
++    let (tool, created, cursor, (lifecycle_generation, profile), receipt) = match result {
+         Ok(tool) => tool,
+         Err(error) => {
+             if let Some(response) = lifecycle_rejection(&state, &error) {
+@@ -185,6 +186,7 @@ pub async fn ensure_tool(
+             agent_process_confirmed: false,
+             agent_pane_id: None,
+             agent_pane_identity: None,
++            input_pane: Some(receipt),
          }),
      )
  }
-@@ -205,7 +208,7 @@ pub async fn ensure_session(
- }
- 
- pub(crate) fn ready_agent_session(instance: &Instance) -> anyhow::Result<Option<String>> {
--    agent_session_in_pane(instance, true)
-+    agent_pane_in(instance, true, |name, _, _| name.to_owned())
- }
- 
- /// Like [`ready_agent_session`] but never trusts a hook status file: an agent
-@@ -214,29 +217,22 @@ pub(crate) fn ready_agent_session(instance: &Instance) -> anyhow::Result<Option<
- pub(crate) fn ready_agent_session_for_automatic_input(
-     instance: &Instance,
- ) -> anyhow::Result<Option<String>> {
--    agent_session_in_pane(instance, false)
-+    agent_pane_in(instance, false, |name, _, _| name.to_owned())
- }
- 
- /// [`ready_agent_session_for_automatic_input`], as the `#{pane_id}` the check
- /// saw, so a later capture and send address that pane and no other.
- pub(crate) fn ready_agent_pane_for_automatic_input(
-     instance: &Instance,
- ) -> anyhow::Result<Option<String>> {
--    Ok(agent_pane_in(instance, false)?.map(|(_, pane_id)| pane_id))
-+    agent_pane_in(instance, false, |_, pane, _| pane.pane_id.clone())
- }
- 
--fn agent_session_in_pane(
-+fn agent_pane_in<T>(
-     instance: &Instance,
-     trust_hook_status: bool,
--) -> anyhow::Result<Option<String>> {
--    Ok(agent_pane_in(instance, trust_hook_status)?.map(|(name, _)| name))
--}
--
--/// The agent pane's session name and `#{pane_id}`.
--fn agent_pane_in(
--    instance: &Instance,
--    trust_hook_status: bool,
--) -> anyhow::Result<Option<(String, String)>> {
-+    ready: impl FnOnce(&str, &crate::tmux::PaneMetadata, bool) -> T,
-+) -> anyhow::Result<Option<T>> {
-     anyhow::ensure!(
-         instance.terminal_handoff.is_none(),
-         crate::session::LaunchIndeterminateCause::OwnershipUnproven
-@@ -250,7 +246,14 @@ fn agent_pane_in(
-     if !instance.pane_is_ready(pane, trust_hook_status)? {
-         return Ok(None);
-     }
--    Ok(Some((name.to_owned(), pane.pane_id.clone())))
-+    let agent_process_confirmed = !instance.expects_shell()
-+        && pane.pane_current_command.as_deref().is_some_and(|command| {
-+            !crate::tmux::utils::is_pane_running_shell_command(
-+                command,
-+                pane.pane_start_command_is_protected,
-+            )
-+        });
-+    Ok(Some(ready(name, pane, agent_process_confirmed)))
- }
- 
- #[derive(Debug, thiserror::Error)]
-@@ -276,6 +279,7 @@ pub(super) async fn agent_target_response(
-     outcome: Option<crate::session::StartOutcome>,
- ) -> axum::response::Response {
-     use crate::session::StartOutcome;
-+    let already_running = outcome.is_none();
-     let (resume_outcome, prior_session_id) = match outcome {
-         None => (None, None),
-         Some(StartOutcome::Resumed) => (Some("resumed"), None),
-@@ -331,7 +335,33 @@ pub(super) async fn agent_target_response(
+@@ -335,7 +337,7 @@ pub(super) async fn agent_target_response(
          );
          anyhow::ensure!(!instance.is_structured(), AgentTargetUnavailable);
          native.configuration(Some(&instance.source_profile))?;
--        let name = ready_agent_session(&instance)?.ok_or(AgentTargetUnavailable)?;
-+        let (name, agent_process_confirmed, agent_pane_id, agent_pane_identity) =
-+            agent_pane_in(&instance, true, |name, pane, confirmed| {
-+                let eligible = already_running && confirmed;
-+                let identity = if eligible && pane.pane_pid.is_some() {
-+                    crate::tmux::Session::from_name(name)
-+                        .agent_pane_identity(
-+                            &pane.pane_id,
-+                            &crate::tmux::TmuxCommandDeadline::new(),
-+                        )
-+                        .ok()
-+                        .flatten()
-+                        .filter(|identity| {
-+                            Some(identity.pane_pid) == pane.pane_pid
-+                                && Some(identity.foreground_command.as_str())
-+                                    == pane.pane_current_command.as_deref()
-+                        })
-+                } else {
-+                    None
-+                };
-+                (
-+                    name.to_owned(),
-+                    confirmed,
-+                    eligible.then(|| pane.pane_id.clone()),
-+                    identity,
-+                )
-+            })?
-+            .ok_or(AgentTargetUnavailable)?;
-         native.adopt_agent_observation(
-             &instance,
-             crate::session::PaneObservation {
-@@ -340,22 +370,38 @@ pub(super) async fn agent_target_response(
-                 legacy_tool: None,
+-        let (name, agent_process_confirmed, agent_pane_id, agent_pane_identity) =
++        let (name, agent_process_confirmed, agent_pane_id, agent_pane_identity, input_pane) =
+             agent_pane_in(&instance, true, |name, pane, confirmed| {
+                 let eligible = already_running && confirmed;
+                 let identity = if eligible && pane.pane_pid.is_some() {
+@@ -354,11 +356,16 @@ pub(super) async fn agent_target_response(
+                 } else {
+                     None
+                 };
++                let input_pane = crate::tmux::Session::from_name(name)
++                    .observe_input_pane(&pane.pane_id)
++                    .ok()
++                    .filter(|receipt| receipt.identity.pane_pid == pane.pane_pid);
+                 (
+                     name.to_owned(),
+                     confirmed,
+                     eligible.then(|| pane.pane_id.clone()),
+                     identity,
++                    input_pane,
+                 )
+             })?
+             .ok_or(AgentTargetUnavailable)?;
+@@ -384,6 +391,7 @@ pub(super) async fn agent_target_response(
+                 agent_process_confirmed,
+                 agent_pane_id,
+                 agent_pane_identity,
++                input_pane,
              },
+             ownership,
+         ))
+@@ -526,6 +534,7 @@ pub async fn ensure_terminal(
+             index,
+             body.size.map(|size| (size.cols.get(), size.rows.get())),
+             &native,
++            None,
          )?;
--        Ok((instance, name, ownership))
-+        Ok((
-+            title,
-+            crate::daemon::TerminalTarget {
-+                tmux_session: name,
-+                status: if already_running {
-+                    crate::daemon::T
-```
-
-**File**: `src/server/api/sessions/lifecycle.rs` (modified, +3/-0)
-```diff
-@@ -4894,6 +4894,9 @@ async fn prepare_agent_session_inner(
-                 status: crate::daemon::TerminalTargetStatus::Restarted,
-                 lifecycle_generation: generation,
-                 profile: profile.clone(),
-+                agent_process_confirmed: false,
-+                agent_pane_id: None,
-+                agent_pane_identity: None,
-             })
-         };
-         drop(rows);
-```
-
-**File**: `src/server/api/sessions/tests.rs` (modified, +6/-1)
-```diff
-@@ -10718,7 +10718,12 @@ fn archive_persist_waits_for_an_in_flight_send() {
-         .unwrap();
-     let stored_archived = || storage.load().unwrap()[0].is_archived();
- 
--    let sending = inst.lock_for_input().unwrap();
-+    assert!(inst
-+        .lock_for_input(Some(inst.lifecycle_generation + 1))
-+        .is_err());
-+    let sending = inst
-+        .lock_for_input(Some(inst.lifecycle_generation))
-+        .unwrap();
-     let (contended_tx, contended_rx) = std::sync::mpsc::channel();
-     let archive = std::thread::spawn(move || {
-         let _observer = crate::session::observe_lock_contention_for_test(contended_tx);
-```
-
----
-
-### Incident Patch 2: `8498b751` (2026-12-17)
-**Commit Message**: fix(status): accept a status hook only from the pane's own agent (#7082)
-
-* fix(status): accept a status hook only from the pane's own agent
-
-Grok runs the installed Claude and Cursor hooks after its own, so a failed
-request showed Idle and a pending question showed Running. Status hooks now
-carry the same agent check as the session id hooks. Codex's hook text stays
-as it was, because Codex stops running an approved hook that changes.
-
-Fixes #7067
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(status): let the Codex installer skip the owner check, and check path commands
-
-The shared hook generator exempted Codex by name. The Codex hook installer now
-asks for status commands without the owner check instead, because Codex stops
-running an approved hook whose text changes. Its installed text stays as it was.
-
-A status-only plugin may launch a path such as /opt/my-agent. The publisher
-filter dropped it because of the slash, which left its status hooks without the
-check. Status hooks now accept path characters that need no shell quoting.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(hooks): check the pane's agent for a plugin launched from a path with any letter
-
-**File**: `src/agents.rs` (modified, +2/-3)
-```diff
-@@ -328,9 +328,8 @@ pub struct ResolvedHookEvent {
-     pub status: Option<HookStatus>,
-     pub identity_field: Option<HookIdentityField>,
-     pub waiting_tools: Vec<String>,
--    /// Binary of the agent whose config declares this event. The identity publisher carries it
--    /// so a nested agent of another kind cannot publish into the pane's sidecar, and Claude's
--    /// status writers use it to bind to the pane's `session_id`.
-+    /// Binary of the agent whose config declares this event. The hooks carry it so they write only
-+    /// in that agent's pane, and Claude's status writers also bind to the pane's `session_id`.
-     pub publisher: Option<String>,
- }
- 
-```
-
-**File**: `src/hooks/codex.rs` (modified, +3/-1)
-```diff
-@@ -12,6 +12,7 @@ use super::command::{hook_command, is_aoe_hook_command};
- use super::config_io::{
-     log_installed, log_removed, log_unchanged, with_config_lock_policy, SymlinkPolicy,
- };
-+use super::json_settings::install_hooks_without_owner_check;
- use super::HookInstallTarget;
- 
- pub(super) const CODEX_HOOK_EVENT_NAMES: &[&str] = &[
-@@ -80,7 +81,8 @@ pub(crate) fn install_codex_json_hooks(
-         super::install_hooks(hooks_path, &[], target)?;
-         return Ok(false);
-     }
--    super::install_hooks(hooks_path, events, target)?;
-+    // Codex stops running an approved hook whose text changes.
-+    install_hooks_without_owner_check(hooks_path, events, target)?;
-     Ok(true)
- }
- 
-```
-
-**File**: `src/hooks/command.rs` (modified, +174/-31)
-```diff
-@@ -53,13 +53,14 @@ pub(crate) fn hook_command(status: &str, target: HookInstallTarget) -> String {
- }
- 
- /// The status writer for one event. `waiting_tools` adds the tool gate when it can change the
--/// outcome (it only ever rewrites to `waiting`). `bound` drops events from another conversation,
--/// see [`session_binding_guard`].
-+/// outcome (it only ever rewrites to `waiting`). `publisher` is the agent whose config fires the
-+/// hook: events from another agent's pane are dropped ([`publisher_guard`]), and Claude's also
-+/// those from another conversation ([`session_binding_guard`]).
- pub(crate) fn status_command_for_event(
-     status: HookStatus,
-     waiting_tools: &[String],
-     target: HookInstallTarget,
--    bound: bool,
-+    publisher: Option<&str>,
- ) -> String {
-     let waiting_tools = if status == HookStatus::Waiting {
-         &[]
-@@ -69,7 +70,7 @@ pub(crate) fn status_command_for_event(
-     status_command_with_base(
-         status.as_str(),
-         waiting_tools,
--        bound,
-+        publisher,
-         &hook_base_for_target(target),
-         target,
-     )
-@@ -97,15 +98,46 @@ fn session_binding_guard(bound: bool) -> String {
-     read
- }
- 
-+/// Exits when the pane runs another agent than `publisher`: Grok runs Claude's and Cursor's hooks
-+/// after its own, and a nested agent inherits the pane's `AOE_*` environment. A pane an earlier
-+/// release launched under a retired name is the publisher's too, and one that names no agent keeps
-+/// the write.
-+fn publisher_guard(publisher: Option<&str>) -> String {
-+    publisher.map_or_else(String::new, |name| {
-+        let names = or_equals_any("$AOE_AGENT_BIN", &publisher_names(name));
-+        format!("[ -z \"${{AOE_AGENT_BIN:-}}\" ]{names} || exit 0; ")
-+    })
-+}
-+
-+/// The publisher's binary and the names earlier releases launched it as.
-+fn publisher_names(publisher: &str) -> Vec<&str> {
-+    std::iter::once(publisher)
-+        .chain(crate::agents::retired_binaries(publisher).iter().copied())
-+        .collect()
-+}
-+
-+/// Quotes only what is not a bare name, so the built-in agents' installed text stays the same.
-+fn or_equals_any(value: &str, names: &[&str]) -> String {
-+    names
-+        .iter()
-+        .map(|name| {
-+            let quote = installable_publisher(Some(name)).map_or("\"", |_| "");
-+            format!(" || [ \"{value}\" = {quote}{name}{quote} ]")
-+        })
-+        .collect()
-+}
-+
- /// Matches the compact `"tool_name":"X"` bytes, which an escaped mention inside a JSON string
- /// value cannot produce.
- fn status_command_with_base(
-     status: &str,
-     waiting_tools: &[String],
--    bound: bool,
-+    publisher: Option<&str>,
-     base: &str,
-     target: HookInstallTarget,
- ) -> String {
-+    let bound = publisher == Some("claude");
-+    let owner = publisher_guard(status_publisher(publisher));
-     let read_stdin = if bound || !waiting_tools.is_empty() {
-         "IN=$(cat 2>/dev/null); "
-     } else {
-@@ -139,14 +171,14 @@ fn status_command_with_base(
-         ""
+         Ok((terminal, created, instance))
+     })
+@@ -544,13 +553,14 @@ pub async fn ensure_terminal(
+                 &state,
+                 instance,
+                 crate::session::AuxiliaryTarget::Host { index },
++                terminal.name().to_owned(),
+             )
+             .await
+-            .map(|cursor| (terminal, created, cursor, identity))
++            .map(|(cursor, receipt)| (terminal, created, cursor, identity, receipt))
+         }
+         Err(error) => Err(error),
      };
-     hook_command_with_write(
--        &format!("{read_stdin}{guard}{write}{qualified_write}"),
-+        &format!("{read_stdin}{owner}{guard}{write}{qualified_write}"),
-         base,
-         target,
+-    let (terminal, created, cursor, (lifecycle_generation, profile)) = match result {
++    let (terminal, created, cursor, (lifecycle_generation, profile), receipt) = match result {
+         Ok(result) => result,
+         Err(error) => {
+             if let Some(response) = lifecycle_rejection(&state, &error) {
+@@ -583,6 +593,7 @@ pub async fn ensure_terminal(
+                 agent_process_confirmed: false,
+                 agent_pane_id: None,
+                 agent_pane_identity: None,
++                input_pane: Some(receipt),
+             }),
+         ),
      )
+@@ -626,7 +637,9 @@ pub async fn ensure_container_terminal(
+     let size = body.size.map(|size| (size.cols.get(), size.rows.get()));
+     drop(guard);
+     drop(namespace);
+-    match crate::server::pane::ensure_native_container_terminal(&state, &id, q.index, size).await {
++    match crate::server::pane::ensure_native_container_terminal(&state, &id, q.index, size, None)
++        .await
++    {
+         Ok((target, cursor)) => {
+             let status = if matches!(&target.status, crate::daemon::TerminalTargetStatus::Created) {
+                 StatusCode::CREATED
+```
+
+**File**: `src/server/api/sessions/lifecycle.rs` (modified, +99/-5)
+```diff
+@@ -2489,6 +2489,7 @@ pub async fn start_session(
+                     None,
+                     RestartOrigin::Explicit,
+                     None,
++                    None,
+                 ))
+                 .await;
+             }
+@@ -2575,6 +2576,7 @@ async fn explicit_restart(
+         expected_generation,
+         RestartOrigin::Explicit,
+         swap.as_ref().map(|(_, claim)| claim.clone()),
++        None,
+     ))
+     .await;
+     if response.status().is_success() {
+@@ -3853,6 +3855,27 @@ pub(super) async fn prepare_agent_session(
+         None,
+         RestartOrigin::Explicit,
+         None,
++        None,
++    ))
++    .await
++}
++
++pub(super) async fn prepare_agent_session_for_send(
++    state: Arc<AppState>,
++    id: String,
++    admission: Arc<super::send::SendAdmission>,
++) -> axum::response::Response {
++    Box::pin(prepare_agent_session_inner(
++        state,
++        id,
++        Ok(None),
++        None,
++        AgentPreparation::Ensure,
++        None,
++        None,
++        RestartOrigin::Explicit,
++        None,
++        Some(admission),
+     ))
+     .await
+ }
+@@ -3951,6 +3974,7 @@ pub(super) async fn failover_account_swap_with(
+             generation,
+         },
+         Some(claim.clone()),
++        None,
+     )
+     .await;
+     after_restart.await;
+@@ -4091,6 +4115,7 @@ pub(crate) async fn recovery_restart(
+         Some(expected_generation),
+         RestartOrigin::StartupRecovery,
+         None,
++        None,
+     )
+     .await
+ }
+@@ -4155,6 +4180,7 @@ async fn prepare_agent_session_inner(
+     expected_generation: Option<u64>,
+     restart_origin: RestartOrigin,
+     failover_claim: Option<Arc<FailoverClaim>>,
++    send_admission: Option<Arc<super::send::SendAdmission>>,
+ ) -> axum::response::Response {
+     let report_start = guarded_start.is_some();
+     let local_start_owner = guarded_start
+@@ -4422,6 +4448,7 @@ async fn prepare_agent_session_inner(
+     let explicit_restart = matches!(restart_origin, RestartOrigin::Explicit);
+     let worker_state = state.clone();
+     let worker_claim = failover_claim.clone();
++    let worker_send = send_admission.clone();
+     let result = tokio::task::spawn_blocking(move || -> anyhow::Result<_> {
+         use crate::session::SessionStore;
+         let profile = instance.source_profile.clone();
+@@ -4652,6 +4679,9 @@ async fn prepare_agent_session_inner(
+                     .into_iter()
+                     .find(|row| row.id == instance.id)
+                     .ok_or(LifecycleTargetError::Missing)?;
++                if let Some(admission) = &worker_send {
++                    admission.check(&native, &snapshot)?;
++                }
+                 if expected_terminal_profile.is_some() {
+                     snapshot.ensure_startable()?;
+                     check_terminal_start_target(
+@@ -4694,6 +4724,13 @@ async fn prepare_agent_session_inner(
+                         Some(outcome)
+                     } else {
+                         Some(snapshot.capture_revival_target().and_then(|target| {
++                            if let Some(admission) = &worker_send {
++                                anyhow::ensure!(
++                                    target.as_ref().map(|target| target.observation())
++                                        == admission.pane.as_ref(),
++                                    crate::session::LifecycleReservationError::Superseded
++                                );
++                            }
+                             if target.as_ref().is_some_and(|target| {
+                                 target.state != crate::tmux::utils::PaneProbe::Dead
+                             }) {
+@@ -4723,6 +4760,9 @@ async fn prepare_agent_session_inner(
+                 if worker_state.cityhall_mode && !row.is_structured() {
+                     return Err(LifecycleTargetError::CityHall.into());
+                 }
++                if let Some(admission) = &worker_send {
++                    admission.check(&native, row)?;
++                }
+                 if let Some(body) = &worker_restart {
+                     restart_before = (!row.is_structured()).then(|| Box::new(row.clone()));
+                     row.source_profile.clone_from(&profile);
+@@ -4935,6 +4975,8 @@ async fn prepare_agent_session_inner(
+         .await;
+     let guard = lock.lock().await;
+     let mut restart_identity = None;
++    let mut send_launch_pane = None;
++    let final_send_admission = send_admission.clone();
+     let result = match hooked {
+         Ok(Ok(Some((reservation, mut started, native, hooks, conversation_carry)))) => {
+             tokio::task::spawn_blocking(move || -> anyhow::Result<_> {
+@@ -4956,12 +4998,26 @@ async fn prepare_agent_session_inner(
+                     conversation_carry: conversation_carry.1,
+                 };
+                 let mut prior_session_id = None;
+-                let outcome = if report_start {
++                let finalized = if let Some(admission) = &final_send_admission {
++                   
+```
+
+**File**: `src/server/api/sessions/send.rs` (modified, +315/-47)
+```diff
+@@ -48,11 +48,73 @@ pub(crate) struct TerminalSendError {
+ 
+ /// Which pane a terminal send types into, and how long it waits there for a draft to clear.
+ pub(crate) struct SendPane {
+-    /// A pane the caller already checked (MCP's dialog check), addressed instead of the live one.
+-    pub checked: Option<String>,
++    pub checked: Option<CheckedSendPane>,
+     pub draft_wait: std::time::Duration,
  }
  
- fn hook_command_with_base(status: &str, base: &str, target: HookInstallTarget) -> String {
--    status_command_with_base(status, &[], false, base, target)
-+    status_command_with_base(status, &[], None, base, target)
- }
- 
- /// Host commands check the base's mode and owner (the Rust `dir_guard` is the
-@@ -233,6 +265,17 @@ fn installable_publisher(publisher: Option<&str>) -> Option<&str> {
++#[derive(Debug)]
++pub(crate) struct CheckedSendPane {
++    id: String,
++    created: crate::time::Timestamp,
++    generation: u64,
++    profile: String,
++    profile_identity: Option<(u64, u64)>,
++    physical: crate::session::LegacyToolObservation,
++}
++
++impl CheckedSendPane {
++    pub(crate) fn capture(
++        instance: &Instance,
++        session: &crate::tmux::Session,
++        pane: &str,
++    ) -> anyhow::Result<Self> {
++        let profile_identity = crate::session::Storage::open_reference(&instance.source_profile)
++            .and_then(|storage| storage.bound_profile_identity())
++            .ok();
++        Ok(Self {
++            id: instance.id.clone(),
++            created: instance.created_at,
++            generation: instance.lifecycle_generation,
++            profile: instance.source_profile.clone(),
++            profile_identity,
++            physical: session.observe_input_pane(pane)?,
++        })
++    }
++
++    #[cfg(test)]
++    pub(crate) fn pane_id(&self) -> &str {
++        &self.physical.identity.pane_id
++    }
++
++    fn check(
++        &self,
++        native: &crate::server::session_store::NativeSessionStore,
++        row: &Instance,
++    ) -> anyhow::Result<()> {
++        anyhow::ensure!(
++            self.generation == row.lifecycle_generation,
++            crate::session::LifecycleReservationError::Superseded
++        );
++        self.check_scope(native, row)
++    }
++
++    fn check_scope(
++        &self,
++        native: &crate::server::session_store::NativeSessionStore,
++        row: &Instance,
++    ) -> anyhow::Result<()> {
++        use crate::session::SessionStore;
++        anyhow::ensure!(
++            self.id == row.id
++                && self.created == row.created_at
++                && self.profile == row.source_profile
++                && self.profile_identity == Some(native.storage().bound_profile_identity()?),
++            crate::session::LifecycleReservationError::Superseded
++        );
++        Ok(())
++    }
++}
++
+ impl SendPane {
+     /// The session's live pane, with [`INPUT_LINE_WAIT`] for a draft.
+     pub(crate) const LIVE: SendPane = SendPane {
+@@ -88,6 +150,103 @@ pub(crate) async fn send_terminal_message(
      })
  }
  
-+/// A status-only plugin's command may launch any path, which double quotes carry unless it holds a
-+/// character special to them or to the body's single quotes. `launch_prefix` accepts none of those.
-+fn status_publisher(publisher: Option<&str>) -> Option<&str> {
-+    publisher.filter(|name| {
-+        !name.is_empty()
-+            && !name
-+                .chars()
-+                .any(|c| c.is_control() || matches!(c, '\'' | '"' | '\\' | '$' | '`'))
-+    })
++pub(super) struct SendAdmission {
++    row: Instance,
++    profile_identity: (u64, u64),
++    pub(super) pane: Option<crate::session::LegacyToolObservation>,
++    pub(super) live_pane: Option<crate::session::LegacyToolObservation>,
 +}
 +
- fn hook_command_session_id_host(field: HookIdentityField, publisher: Option<&str>) -> String {
-     let field = identity_field_name(field);
-     let agent = identity_publisher_arg(publisher);
-@@ -253,26 +296,11 @@ fn hook_command_session_id_sandbox(
-     field: HookIdentityField,
-     publisher: Option<&str>,
- ) -> String {
--    let family = publisher.map_or_else(Vec::new, |name| {
--        std::iter::once(name)
--            .chain(crate::agents::retired_binaries(name).iter().copied())
--            .collect()
--    });
--    let any_of = |value: &str| {
--        family
--            .iter()
--            .map(|name| format!(" || [ \"{value}\" = {name} ]"))
--            .collect::<String>()
--    };
--    let publisher_guard = if family.is_empty() {
--        String::new()
--    } else {
--        let names = any_of("$AOE_AGENT_BIN");
--        format!("[ -z \"${{AOE_AGENT_BIN:
-```
-
-**File**: `src/hooks/json_settings.rs` (modified, +36/-11)
-```diff
-@@ -16,24 +16,36 @@ use super::config_io::{
- use super::HookInstallTarget;
- 
- /// Commands for one event: the identity extractor first (it must see stdin
--/// first), then the status writer.
--fn event_commands(event: &ResolvedHookEvent, target: HookInstallTarget) -> Vec<String> {
-+/// first), then the status writer, which checks the pane's agent when `owner_checked`.
-+fn event_commands(
-+    event: &ResolvedHookEvent,
-+    target: HookInstallTarget,
-+    owner_checked: bool,
-+) -> Vec<String> {
-     let identity = event
-         .identity_field
-         .map(|field| hook_command_session_id(target, field, event.publisher.as_deref()));
-     let status = event.status.map(|status| {
--        let bound = event.publisher.as_deref() == Some("claude");
--        status_command_for_event(status, &event.waiting_tools, target, bound)
-+        status_command_for_event(
-+            status,
-+            &event.waiting_tools,
-+            target,
-+            event.publisher.as_deref().filter(|_| owner_checked),
-+        )
-     });
-     identity.into_iter().chain(status).collect()
- }
- 
- /// One matcher group per event, appended under the event name so events that
- /// share a name with different matchers coexist.
--fn build_aoe_hooks(events: &[ResolvedHookEvent], target: HookInstallTarget) -> Map<String, Value> {
-+fn build_aoe_hooks(
-+    events: &[ResolvedHookEvent],
-+    target: HookInstallTarget,
-+    owner_checked: bool,
-+) -> Map<String, Value> {
-     let mut hooks = Map::new();
-     for event in events {
--        let commands = event_commands(event, target);
-+        let commands = event_commands(event, target, owner_checked);
-         if commands.is_empty() {
-             continue;
-         }
-@@ -87,7 +99,16 @@ pub fn install_hooks(
-     events: impl AsRef<[ResolvedHookEvent]>,
-     target: HookInstallTarget,
- ) -> Result<()> {
--    install_hooks_with(settings_path, events, target, false)
-+    install_hooks_with(settings_path, events, target, false, true)
-+}
++impl SendAdmission {
++    fn capture(row: Instance) -> anyhow::Result<Self> {
++        let storage = crate::session::Storage::open_reference(&row.source_profile)?;
++        let pane = row.capture_revival_target()?;
++        let live_pane = if pane
++            .as_ref()
++            .is_some_and(|target| target.state == crate::tmux::utils::PaneProbe::Alive)
++        {
++            let session = row.tmux_session()?;
++            let target =
++                session.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
++            Some(session.observe_input_pane(&target)?)
++        } else {
++            None
++        };
++        Ok(Self {
++            profile_identity: storage.bound_profile_identity()?,
++            pane: pane.map(|target| target.observation().clone()),
++            live_pane,
++            row,
++        })
++    }
 +
-+/// As [`install_hooks`], with status writers that do not check which agent the pane runs.
-+pub(super) fn install_hooks_without_owner_check(
-+    settings_path: &Path,
-+    events: &[ResolvedHookEvent],
-+    target: HookInstallTarget,
-+) -> Result<()> {
-+    install_hooks_with(settings_path, events, target, false, false)
- }
- 
- /// As [`install_hooks`], for a plugin-declared file: content that is not a JSON
-@@ -98,14 +119,15 @@ pub fn install_declared_hooks(
-     events: impl AsRef<[ResolvedHookEvent]>,
-     target: HookInstallTarget,
- ) -> Result<()> {
--    install_hooks_with(settings_path, events, target, true)
-+    install_hooks_with(settings_path, events, target, true, true)
- }
- 
- fn install_hooks_with(
-     settings_path: &Path,
-     events: impl AsRef<[ResolvedHookEvent]>,
-     target: HookInstallTarget,
-     strict: bool,
-+    owner_checked: bool,
- ) -> Result<()> {
-     if events.as_ref().is_empty() && !settings_path.exists() {
-         return Ok(());
-@@ -152,7 +174,8 @@ fn install_hooks_with(
-                 remove_aoe_entries(groups);
-             }
-             remove_empty_events(settings_hooks);
--            for (event_name, aoe_groups) in build_aoe_hooks(events.as_ref(), target) {
-+            for (event_name, aoe_groups) in build_aoe_hooks(events.as_ref(), target, owner_checked)
-+            {
-                 match settings_hooks.get_mut(&event_name) {
-                     Some(Value::Array(existing)) => {
-                         existing.extend(aoe_groups.as_array().into_iter().flatten().cloned())
-@@ -282,7 +305,7 @@ pub fn install_cursor_hooks_with_events(
-                 .as_array_mut()
-                 .ok_or_else(|| anyhow::anyhow!("Cursor hook event is not an array"))?;
-             entries.extend(
--                event_commands(event, target)
-+                event_commands(event, target, true)
-                     .into_iter()
-                     .map(|command| serde_json::json!({ "command": command })),
-             );
-@@ -340,6 +363,7 @@ mod tests {
-         let hooks = Value::Object(build_aoe_hooks(
-             &agent_events("claude", &[]),
-             HookInstallTarget::Sandbox,
-+            true,
-         ));
-         for (event, fragments) in [
-             ("SessionStart", &["session_id"][..]),
-@@ -589,7 +613,8 @@ mod tests {
-         let events = agent_events("claude", &[]);
- 
-         for (mode, strict) in [("built-in", false), ("declared", true)] {
--            let install = || install_hooks_with(&path, &events, HookInstallTarget::Host, strict);
-+            let install =
-+                || install_hooks_with(&path, &events, HookInstallTarget::Host, strict, true);
-             for value in [r#""text""#, r#"{"matcher":"Bash"}"#, "7", "true", "null"] {
-                 std::fs::write(&path, format!(r#"{{"hooks":{{"PreToolUse":{value}}}}}"#)).unwrap();
-                 assert_not_rewritten(&path, || {
-```
-
-**File**: `src/migrations/v015_rewrite_hook_strings.rs` (modified, +2/-2)
-```diff
-@@ -219,7 +219,7 @@ mod tests {
-                                 status,
-                                 &waiting_tools,
-                                 HookInstallTarget::Host,
--                                true,
-+                                Some("claude"),
-                             ));
-                         }
-                     }
-@@ -371,7 +371,7 @@ mod tests {
-             crate::agents::HookStatus::Running,
-             &["AskUserQuestion".to_string()],
-             crate::hooks::HookInstallTarget::Host,
--            true,
-+            Some("claude"),
-         );
-         let found_hardened = pre_tool.iter().skip(1).any(|m| {
-             m["hooks"].as_array().is_some_and(|arr| {
-```
-
-**File**: `src/session/instance/resume.rs` (modified, +1/-1)
-```diff
-@@ -4054,7 +4054,7 @@ mod tests {
-             crate::agents::HookStatus::Running,
-             &[],
-             crate::hooks::HookInstallTarget::Host,
--            true,
-+            Some("claude"),
-         );
-         std::fs::write(&command, &status_command).unwrap();
-         let mode = root.path().join("producer-mode");
++    pub(super) fn check(
++        &self,
++        native: &crate::server::session_store::NativeSessionStore,
++        row: &Instance,
++    ) -> anyhow::Result<()> {
++        self.check_identity(native, row, self.row.lifecycle_generation)?;
++        anyhow::ensure!(
++            self.row.conversation_state().matches(row),
++            crate::session::LifecycleReservationError::Superseded
++        );
++        self.check_launch_fields(row)
++    }
++
++    fn check_launch_fields(&self, row: &Instance) -> anyhow::Result<()> {
++        anyhow::ensure!(
++            self.row.tool == row.tool
++                && self.row.detect_as == row.detect_as
++                && self.row.command == row.command
++                && self.row.extra_args == row.extra_args
++                && self.row.agent_provider == row.agent_provider
++                && self.row.project_path == row.project_path
++                && self.row.is_sandboxed() == row.is_sandboxed(),
++            crate::session::LifecycleReservationError::Superseded
++        );
++        Ok(())
++    }
++
++    pub(super) fn check_after_hooks(
++        &self,
++        native: &crate::server::session_store::NativeSessionStore,
++        row: &Instance,
++        generation: u64,
++    ) -> anyhow::Result<()> {
++        self.check_identi
 ```
 
 ---
 
-### Incident Patch 3: `283e91b1` (2026-12-16)
-**Commit Message**: ci: stop Linux test builds running out of memory on GitHub-hosted runners (#7142)
+### Incident Patch 2: `fb45749c` (2026-12-18)
+**Commit Message**: fix(acp): stop setsid and group descendants on runner and terminal teardown (#7349)
 
-The lib tests alone take about 16.5 GB in rustc on a 16 GB machine, and the
-lib compiled beside them. Add 8 GB of swap there and compile them in turn.
-RunsOn machines keep their builds as they are.
+* fix(process): stop setsid descendants on supervisor teardown
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/tests.yml` (modified, +27/-2)
+* fix(acp): route supervisor stop through descendant-aware signalling
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(acp): kill the terminal child's process group on teardown
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(acp): disarm terminal group kill guard after the leader is reaped
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(process): give up on descendants that outlive SIGKILL
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(process): release unused descendant handle reservation after capture
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(acp): bound runner waits and clean up failed escapee setup
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(acp): observe group survival over a window and pass pid path as argument
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(acp): reap the terminal leader while draining its pipes
+
+Draining to EOF before wait() hangs when a pipe holder exits o
+
+**File**: `src/acp/runner_lifecycle.rs` (modified, +240/-15)
 ```diff
-@@ -155,6 +155,19 @@ jobs:
-         if: matrix.leg == 'core-rest'
-         working-directory: acp-worker/aoe-agent
-         run: npm ci
-+      # GitHub-hosted runners have 16 GB of memory and 3 GB of swap. rustc takes
-+      # about 15 GB for the lib tests alone, and a runner that runs out of memory
-+      # hangs until the job times out. /mnt is a separate disk on some runners and
-+      # on the root disk on the rest; both have room.
-+      - name: Add swap (GitHub-hosted)
-+        if: runner.environment == 'github-hosted'
-+        run: |
-+          sudo fallocate -l 8G /mnt/aoe-swapfile
-+          sudo chmod 600 /mnt/aoe-swapfile
-+          sudo mkswap /mnt/aoe-swapfile
-+          sudo swapon /mnt/aoe-swapfile
-+          free -m
-+          df -h / /mnt
-       # Built before the 10 minute suite so a bad download fails fast.
-       - name: Cache tmux 3.8
-         id: tmux-vt-cache
-@@ -186,7 +199,13 @@ jobs:
-       # trade wall time for flake risk on tests that wait on an ACP handshake.
-       - name: Build tests (web, e2e)
-         if: matrix.leg == 'web-e2e'
--        run: cargo test --features web,e2e-tests --test e2e --test integration --lib --no-run
-+        run: |
-+          # The lib and its tests do not fit in a GitHub-hosted runner's memory
-+          # together, so the tests compile first there.
-+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
-+            cargo test --features web,e2e-tests --lib --no-run
-+          fi
-+          cargo test --features web,e2e-tests --test e2e --test integration --lib --no-run
-       - name: Cargo test (web, e2e only)
-         if: matrix.leg == 'web-e2e' && github.event_name != 'push'
-         env:
-@@ -268,7 +287,13 @@ jobs:
-               > "$RUNNER_TEMP/no-node/$stub"
-             chmod +x "$RUNNER_TEMP/no-node/$stub"
-           done
--          PATH="$RUNNER_TEMP/no-node:$PATH" cargo nextest run --no-run
-+          export PATH="$RUNNER_TEMP/no-node:$PATH"
-+          # Lib tests first, as in the web-e2e build. It stays in this step so
-+          # build.rs never runs without the stubs.
-+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
-+            cargo nextest run --lib --no-run
-+          fi
-+          cargo nextest run --no-run
-       - name: Cargo test (default features, everything except e2e)
-         if: matrix.leg == 'core-rest' && github.event_name != 'push'
-         # Echo the temp root so a silently-dropped TMPDIR is visible in the log
+@@ -884,6 +884,8 @@ pub enum StopDecision {
+ /// Runtime process-group signalling and exit proof.
+ pub trait ProcessControl: Send + Sync + 'static {
+     fn is_alive(&self, identity: RunnerIdentity) -> bool;
++    /// Snapshots the runner's descendants before anything can reparent them.
++    fn capture_stop(&self, _identity: RunnerIdentity) {}
+     fn terminate_group(&self, identity: RunnerIdentity);
+     fn kill_group(&self, identity: RunnerIdentity);
+     fn forget(&self, identity: RunnerIdentity);
+@@ -902,7 +904,7 @@ pub trait ProcessControl: Send + Sync + 'static {
+ 
+ #[derive(Default)]
+ pub struct SystemProcessControl {
+-    guards: std::sync::Mutex<HashMap<RunnerIdentity, crate::process::RunnerProcessGuard>>,
++    guards: std::sync::Mutex<HashMap<RunnerIdentity, Arc<crate::process::RunnerProcessGuard>>>,
+ }
+ 
+ impl SystemProcessControl {
+@@ -911,17 +913,20 @@ impl SystemProcessControl {
+         identity: RunnerIdentity,
+         action: impl FnOnce(&crate::process::RunnerProcessGuard) -> anyhow::Result<T>,
+     ) -> anyhow::Result<T> {
+-        let mut guards = self
+-            .guards
+-            .lock()
+-            .map_err(|_| anyhow::anyhow!("runner guard lock poisoned"))?;
+-        if let std::collections::hash_map::Entry::Vacant(entry) = guards.entry(identity) {
+-            entry.insert(crate::process::RunnerProcessGuard::capture(
+-                identity.pid,
+-                identity.birth_fingerprint,
+-            )?);
+-        }
+-        action(&guards[&identity])
++        let guard = {
++            let mut guards = self
++                .guards
++                .lock()
++                .map_err(|_| anyhow::anyhow!("runner guard lock poisoned"))?;
++            if let std::collections::hash_map::Entry::Vacant(entry) = guards.entry(identity) {
++                entry.insert(Arc::new(crate::process::RunnerProcessGuard::capture(
++                    identity.pid,
++                    identity.birth_fingerprint,
++                )?));
++            }
++            Arc::clone(&guards[&identity])
++        };
++        action(&guard)
+     }
+ }
+ 
+@@ -930,18 +935,28 @@ impl ProcessControl for SystemProcessControl {
+         if identity.pid == 0 {
+             return false;
+         }
+-        self.with_guard(identity, |guard| guard.executing())
++        self.with_guard(identity, |guard| guard.stop_executing())
+             .unwrap_or(true)
+     }
+ 
++    fn capture_stop(&self, identity: RunnerIdentity) {
++        if identity.pid == 0 {
++            return;
++        }
++        let _ = self.with_guard(identity, |guard| {
++            guard.capture_stop();
++            Ok(())
++        });
++    }
++
+     fn terminate_group(&self, identity: RunnerIdentity) {
+-        if let Err(error) = self.with_guard(identity, |guard| guard.signal(libc::SIGTERM)) {
++        if let Err(error) = self.with_guard(identity, |guard| guard.signal_stop(libc::SIGTERM)) {
+             tracing::warn!(pid = identity.pid, %error, "runner termination unproven");
+         }
+     }
+ 
+     fn kill_group(&self, identity: RunnerIdentity) {
+-        if let Err(error) = self.with_guard(identity, |guard| guard.signal(libc::SIGKILL)) {
++        if let Err(error) = self.with_guard(identity, |guard| guard.signal_stop(libc::SIGKILL)) {
+             tracing::warn!(pid = identity.pid, %error, "runner termination unproven");
+         }
+     }
+@@ -2070,6 +2085,216 @@ mod tests {
+         RunnerIdentity::unattested(pid, generation)
+     }
+ 
++    /// A runner shell with a `setsid` child running `setup` then blocking. Kills the child
++    /// on drop only while its birth identity still matches.
++    #[cfg(any(target_os = "linux", target_os = "macos"))]
++    struct Escapee {
++        runner: std::process::Child,
++        child: u32,
++        birth: crate::process::ProcessBirthIdentity,
++        id: RunnerIdentity,
++    }
++
++    /// Cleans up a half-started `Escapee` when setup panics before `Self` exists.
++    #[cfg(any(target_os = "linux", target_os = "macos"))]
++    struct SetupGuard {
++        runner: Option<std::process::Child>,
++        child: Option<u32>,
++    }
++
++    #[cfg(any(target_os = "linux", target_os = "macos"))]
++    impl Drop for SetupGuard {
++        fn drop(&mut self) {
++            if let Some(runner) = &mut self.runner {
++                let _ = runner.kill();
++                let _ = runner.wait();
++            }
++            if let Some(child) = self.child {
++                unsafe { libc::kill(child as i32, libc::SIGKILL) };
++            }
++        }
++    }
++
++    #[cfg(any(target_os = "linux", target_os = "macos"))]
++    impl Escapee {
++        fn spawn(setup: &str) -> Self {
++            use std::io::{BufRead, BufReader};
++            use std::os::unix::process::CommandExt;
++            use std::process::{Command, Stdio};
++            let mut guard = SetupGuard {
++                runner: None,
++                child: None,
++            };
++            let runner = Command::new("sh")
++                .arg("-c")
++                .a
+```
+
+**File**: `src/acp/supervisor/teardown.rs` (modified, +4/-0)
+```diff
+@@ -1077,6 +1077,9 @@ impl<S: BroadcastSink> Supervisor<S> {
+                 }
+                 drop(workers);
+                 worker_registry::clear_restart_marker(session_id);
++                if let Some(identity) = identity {
++                    self.process_control.capture_stop(identity);
++                }
+                 retire_registered_clients(&self.lifecycle, &lease).await;
+                 let settlement = tear_down_lease(&*self.process_control, &lease, false).await;
+                 self.settle_sweeping_if_owed(&lease, settlement).await;
+@@ -1144,6 +1147,7 @@ impl<S: BroadcastSink> Supervisor<S> {
+                 drop(workers);
+                 worker_registry::clear_restart_marker(session_id);
+                 if let Some(lease) = lease {
++                    self.process_control.capture_stop(identity);
+                     retire_registered_clients(&self.lifecycle, &lease).await;
+                     let settlement = tear_down_lease(&*self.process_control, &lease, false).await;
+                     self.settle_sweeping_if_owed(&lease, settlement).await;
+```
+
+**File**: `src/acp/terminal_handler.rs` (modified, +152/-16)
+```diff
+@@ -5,6 +5,7 @@ use std::process::Stdio;
+ use std::sync::Arc;
+ 
+ use thiserror::Error;
++use tokio::io::AsyncReadExt;
+ use tokio::process::Command;
+ use tokio::sync::Mutex;
+ use tracing::info;
+@@ -101,7 +102,7 @@ impl TerminalManager {
+             "terminal/create"
+         );
+ 
+-        let child = match sandbox {
++        let mut child = match sandbox {
+             Some(s) => {
+                 let runtime = crate::containers::get_container_runtime();
+                 let binary = runtime.base.binary;
+@@ -112,6 +113,8 @@ impl TerminalManager {
+                     .stdout(Stdio::piped())
+                     .stderr(Stdio::piped())
+                     .kill_on_drop(true);
++                #[cfg(unix)]
++                cmd.process_group(0);
+                 for (k, v) in &env.inherit {
+                     cmd.env(k, v);
+                 }
+@@ -120,24 +123,49 @@ impl TerminalManager {
+                 }
+                 cmd.spawn()?
+             }
+-            None => Command::new(command)
+-                .args(&args)
+-                .current_dir(&cwd)
+-                .stdin(Stdio::null())
+-                .stdout(Stdio::piped())
+-                .stderr(Stdio::piped())
+-                // Kill the child if the prompt task is dropped on a
+-                // force-stop / cancel-escalation worker teardown.
+-                .kill_on_drop(true)
+-                .spawn()?,
++            None => {
++                let mut cmd = Command::new(command);
++                cmd.args(&args)
++                    .current_dir(&cwd)
++                    .stdin(Stdio::null())
++                    .stdout(Stdio::piped())
++                    .stderr(Stdio::piped())
++                    .kill_on_drop(true);
++                #[cfg(unix)]
++                cmd.process_group(0);
++                cmd.spawn()?
++            }
+         };
+ 
+-        // Drain stdout, stderr, and wait() concurrently; sequential reads deadlock on a full pipe.
+-        let raw = child.wait_with_output().await?;
++        // A dropped future (force-stop / cancel-escalation) must take the
++        // child's descendants down too; `kill_on_drop` only reaches the child.
++        let mut group = GroupKillGuard(child.id());
++        let (mut stdout, mut stderr) = (Vec::new(), Vec::new());
++        let (mut out_pipe, mut err_pipe) = (child.stdout.take(), child.stderr.take());
++        // Drain both pipes concurrently; sequential reads deadlock on a full pipe.
++        tokio::try_join!(
++            async {
++                match out_pipe.as_mut() {
++                    Some(p) => p.read_to_end(&mut stdout).await.map(drop),
++                    None => Ok(()),
++                }
++            },
++            async {
++                match err_pipe.as_mut() {
++                    Some(p) => p.read_to_end(&mut stderr).await.map(drop),
++                    None => Ok(()),
++                }
++            },
++        )?;
++        // An unreaped leader keeps its pgid reserved, so the guard stays safe until wait() returns.
++        let status = child.wait().await;
++        // Reaped: the pid may be recycled, so do not killpg it.
++        group.disarm();
++        let status = status?;
+         let output = TerminalOutput {
+-            stdout: String::from_utf8_lossy(&raw.stdout).into_owned(),
+-            stderr: String::from_utf8_lossy(&raw.stderr).into_owned(),
+-            exit_code: raw.status.code(),
++            stdout: String::from_utf8_lossy(&stdout).into_owned(),
++            stderr: String::from_utf8_lossy(&stderr).into_owned(),
++            exit_code: status.code(),
+         };
+ 
+         self.inner.lock().await.outputs.insert(id.clone(), output);
+@@ -160,10 +188,118 @@ impl TerminalManager {
+     }
+ }
+ 
++/// SIGKILLs the child's process group on drop unless disarmed.
++struct GroupKillGuard(Option<u32>);
++
++impl GroupKillGuard {
++    fn disarm(&mut self) {
++        self.0 = None;
++    }
++}
++
++impl Drop for GroupKillGuard {
++    fn drop(&mut self) {
++        if let Some(pgid) = self.0 {
++            crate::process::worker::kill_process_group(pgid);
++        }
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
++    /// Dropping `create_and_run` must kill the command's descendants, not
++    /// only the command itself.
++    #[tokio::test]
++    async fn dropped_run_kills_descendants() {
++        let _env = crate::session::test_support::EnvGuard::read_lock();
++        let dir = tempfile::tempdir().unwrap();
++        let pidfile = dir.path().join("pid");
++        let script = r#"sleep 600 & echo $! > "$1"; wait"#.to_string();
++        let mgr = TerminalManager::new();
++        let cwd = dir.path().to_path_buf();
++        let path = pidfile.display().to_string();
++        let task = tokio::spawn(async move {
++            mgr.create_and_run(
++                "s-orphan",
++                "sh",
++                vec!["-c".into(), script, "sh".into(), path],
++                cwd,
++                None,
++            )
++            .await
++        });
++        
+```
+
+**File**: `src/process/mod.rs` (modified, +206/-1)
+```diff
+@@ -1747,8 +1747,24 @@ pub(crate) struct RunnerProcessGuard {
+     members: parking_lot::Mutex<RunnerMembers>,
+     #[cfg(target_os = "linux")]
+     group_anchor: Option<platform::ProcessHandle>,
++    /// Descendants captured by the first supervisor stop signal; `None` until then.
++    #[cfg(any(target_os = "linux", target_os = "macos"))]
++    stop: parking_lot::Mutex<Option<StopState>>,
+ }
+ 
++/// Descendants held across the TERM and KILL calls of one supervisor teardown.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++struct StopState {
++    descendants: Vec<Descendant>,
++    reservation: Option<HandleReservation<'static>>,
++    term_sent: bool,
++    killed_at: Option<Instant>,
++}
++
++/// How long a captured descendant may outlive SIGKILL before teardown gives up on it.
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++const DESCENDANT_KILL_GRACE: Duration = Duration::from_secs(5);
++
+ /// Upper bound on handles kept for escaped descendants.
+ #[cfg(any(target_os = "linux", target_os = "macos"))]
+ const MAX_DESCENDANT_HANDLES: usize = 256;
+@@ -1787,6 +1803,14 @@ impl<'a> HandleReservation<'a> {
+         });
+         Self { granted, pool }
+     }
++
++    /// Gives everything above `keep` back to the pool.
++    fn shrink_to(&mut self, keep: usize) {
++        let excess = self.granted.saturating_sub(keep);
++        self.pool
++            .fetch_sub(excess, std::sync::atomic::Ordering::SeqCst);
++        self.granted -= excess;
++    }
+ }
+ 
+ #[cfg(any(target_os = "linux", target_os = "macos"))]
+@@ -1870,6 +1894,7 @@ impl RunnerProcessGuard {
+                 members: parking_lot::Mutex::new(RunnerMembers::default()),
+                 #[cfg(target_os = "linux")]
+                 group_anchor,
++                stop: parking_lot::Mutex::new(None),
+             };
+             if !obsolete {
+                 #[cfg(target_os = "linux")]
+@@ -2001,6 +2026,116 @@ impl RunnerProcessGuard {
+         runner_group_executing(self.pid)
+     }
+ 
++    /// Whether the runner or a descendant captured by `signal_stop` still executes.
++    pub(crate) fn stop_executing(&self) -> anyhow::Result<bool> {
++        if self.executing()? {
++            return Ok(true);
++        }
++        #[cfg(any(target_os = "linux", target_os = "macos"))]
++        if let Some(state) = self.stop.lock().as_mut() {
++            let up = state
++                .descendants
++                .iter()
++                .any(|descendant| !descendant.handle.physically_exited().unwrap_or(false));
++            if up {
++                if state
++                    .killed_at
++                    .is_none_or(|at| at.elapsed() < DESCENDANT_KILL_GRACE)
++                {
++                    return Ok(true);
++                }
++                let pids: Vec<u32> = state
++                    .descendants
++                    .iter()
++                    .filter(|d| !d.handle.physically_exited().unwrap_or(false))
++                    .map(|d| d.pid)
++                    .collect();
++                tracing::warn!(
++                    target: "process.reap",
++                    pid = self.pid,
++                    descendants = ?pids,
++                    "captured descendant outlived SIGKILL"
++                );
++            }
++            // Keep the `Some` so a retry does not rescan.
++            state.descendants.clear();
++            state.reservation = None;
++        }
++        Ok(false)
++    }
++
++    /// Snapshots the runner's descendants once; later calls and `signal_stop` reuse it.
++    pub(crate) fn capture_stop(&self) {
++        #[cfg(any(target_os = "linux", target_os = "macos"))]
++        {
++            let mut stop = self.stop.lock();
++            if stop.is_some() {
++                return;
++            }
++            let mut reservation = HandleReservation::take(
++                &RESERVED_HANDLES,
++                MAX_DESCENDANT_HANDLES,
++                platform::descriptor_budget(),
++            );
++            let (descendants, unproven) =
++                discovery_or_incomplete(self.pid, self.capture_descendants(reservation.granted));
++            if unproven {
++                tracing::warn!(
++                    target: "process.reap",
++                    pid = self.pid,
++                    "some descendants could not be captured; a setsid child may survive"
++                );
++            }
++            reservation.shrink_to(descendants.len());
++            *stop = Some(StopState {
++                reservation: (!descendants.is_empty()).then_some(reservation),
++                descendants,
++                term_sent: false,
++                killed_at: None,
++            });
++        }
++    }
++
++    /// Signals the runner group and the descendants captured before the first signal, so a
++    /// `setsid` child dies with its runner. The group error is returned after both paths ran.
++    pub(crate) fn signal_stop(&self, signal: i32) -> anyhow::Result<()> {
++        #[cfg(any(target_os = "linux", target_os = "macos"))]
++        {
++      
+```
+
+---
+
+### Incident Patch 3: `cd53e077` (2026-12-19)
+**Commit Message**: fix(daemon): replace serve.token and other secret files atomically as 0600 (#7342)
+
+* test(tui): pin the repo trust refusal for a skipped or unreviewable prompt
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(e2e): assert passphrase login leaves no secret in debug.log
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(runtime): pin owner-only creation, sandbox and diagnostics frames on the runtime stream
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(push): pin subscribe endpoint validation, owner checks and 0600 key files
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(login): pin the 429 lockout and 401 refusal of POST /api/login
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(login): pin the IP and session lockouts of POST /api/login/elevate
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(login): pin that an expired session or page ticket is not valid
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(auth): pin that a locked IP is refused even with a valid bearer
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(logging): pin owner-only mode on fresh and pre-existing log fil
+
+**File**: `src/daemon/access_token.rs` (modified, +45/-12)
+```diff
+@@ -119,7 +119,15 @@ impl TokenManager {
+ 
+         // Persist to disk
+         if let Ok(app_dir) = crate::session::get_app_dir() {
+-            write_secret_file(&app_dir.join("serve.token"), &new_token).await;
++            let path = app_dir.join("serve.token");
++            if let Err(error) = try_write_secret_file(&path, &new_token).await {
++                tracing::warn!(target: "auth.token", path = %path.display(), %error, "failed to persist rotated token; removing the stale file");
++                if let Err(error) = tokio::fs::remove_file(&path).await {
++                    if error.kind() != std::io::ErrorKind::NotFound {
++                        tracing::warn!(target: "auth.token", path = %path.display(), %error, "could not remove the stale token file");
++                    }
++                }
++            }
+         }
+ 
+         info!(
+@@ -201,17 +209,27 @@ pub(crate) async fn write_secret_file(path: &std::path::Path, contents: &str) {
+ 
+ #[cfg(unix)]
+ async fn try_write_secret_file(path: &std::path::Path, contents: &str) -> std::io::Result<()> {
+-    use tokio::io::AsyncWriteExt;
+-    let mut file = tokio::fs::OpenOptions::new()
+-        .write(true)
+-        .create(true)
+-        .truncate(true)
+-        .mode(0o600)
+-        .open(path)
+-        .await?;
+-    file.write_all(contents.as_bytes()).await?;
+-    // write_all can return while the blocking write is still queued.
+-    file.flush().await
++    let (dir, name) = path
++        .parent()
++        .zip(path.file_name())
++        .ok_or_else(|| std::io::Error::other("secret file path has no parent"))?;
++    let (dir, name, bytes) = (
++        dir.to_owned(),
++        name.to_owned(),
++        contents.as_bytes().to_vec(),
++    );
++    // A fresh 0600 inode keeps the new contents out of the old, looser file.
++    tokio::task::spawn_blocking(move || {
++        crate::session::replace_file_no_follow_as(
++            &dir,
++            std::path::Path::new(&name),
++            &bytes,
++            nix::sys::stat::Mode::from_bits_truncate(0o600),
++        )
++    })
++    .await
++    .map_err(std::io::Error::other)?
++    .map_err(|error| std::io::Error::other(format!("{error:#}")))
+ }
+ 
+ #[cfg(not(unix))]
+@@ -345,6 +363,12 @@ mod tests {
+         assert_eq!(mgr.validate(&current).await, (true, false));
+     }
+ 
++    #[cfg(unix)]
++    fn mode(path: &std::path::Path) -> u32 {
++        use std::os::unix::fs::PermissionsExt;
++        std::fs::metadata(path).unwrap().permissions().mode() & 0o777
++    }
++
+     #[tokio::test]
+     async fn load_or_generate_token_is_stable_across_restarts_but_rotates_when_idle() {
+         let dir = tempfile::tempdir().unwrap();
+@@ -354,20 +378,29 @@ mod tests {
+         // First start generates and persists a token.
+         let first = load_or_generate_token_at(&path, day).await;
+         assert!(is_valid_token_format(&first));
++        #[cfg(unix)]
++        assert_eq!(mode(&path), 0o600);
+ 
+         // Reuse refreshes last use, rather than retaining the creation timestamp.
+         let backdated = std::time::SystemTime::now() - std::time::Duration::from_secs(23 * 60 * 60);
+         std::fs::File::open(&path)
+             .unwrap()
+             .set_modified(backdated)
+             .unwrap();
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::PermissionsExt;
++            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
++        }
+         let reused = load_or_generate_token_at(&path, day).await;
+         assert_eq!(
+             reused, first,
+             "a restart within the window must reuse the token"
+         );
+         let refreshed = std::fs::metadata(&path).unwrap().modified().unwrap();
+         assert!(refreshed > backdated, "reuse must refresh the mtime");
++        #[cfg(unix)]
++        assert_eq!(mode(&path), 0o600, "reuse must tighten a loosened file");
+ 
+         // A zero window makes expiration independent of filesystem precision.
+         let rotated = load_or_generate_token_at(&path, std::time::Duration::ZERO).await;
+```
+
+**File**: `src/logging.rs` (modified, +22/-0)
+```diff
+@@ -1166,6 +1166,28 @@ mod tests {
+         }
+     }
+ 
++    #[cfg(unix)]
++    #[test]
++    fn log_file_is_owner_only_whether_fresh_or_pre_existing() {
++        use std::os::unix::fs::PermissionsExt;
++        let tmp = tempfile::tempdir().unwrap();
++        let policy = RotationPolicy {
++            kind: RotationKind::Size,
++            max_size_bytes: 1 << 30,
++            keep_count: 2,
++        };
++        let fresh = tmp.path().join("fresh.log");
++        let existing = tmp.path().join("existing.log");
++        std::fs::write(&existing, b"old").unwrap();
++        std::fs::set_permissions(&existing, std::fs::Permissions::from_mode(0o644)).unwrap();
++
++        for path in [&fresh, &existing] {
++            let _w = SizeRotatingWriter::new(path.clone(), policy).unwrap();
++            let mode = std::fs::metadata(path).unwrap().permissions().mode() & 0o777;
++            assert_eq!(mode, 0o600, "{}", path.display());
++        }
++    }
++
+     #[test]
+     fn redact_strips_secret_values_and_keeps_keys() {
+         let cases = [
+```
+
+**File**: `src/server/api/system.rs` (modified, +42/-0)
+```diff
+@@ -4815,4 +4815,46 @@ mod tests {
+         assert_eq!(body["error"], "not_found");
+         assert!(!profiles.join("fresh").exists());
+     }
++
++    #[cfg(unix)]
++    async fn browse(
++        state: &Arc<AppState>,
++        path: &std::path::Path,
++        limit: Option<usize>,
++        show_hidden: bool,
++    ) -> (StatusCode, serde_json::Value) {
++        let query = BrowseQuery {
++            path: path.to_string_lossy().into_owned(),
++            limit,
++            filter: None,
++            show_hidden,
++        };
++        let response = browse_filesystem(State(state.clone()), axum::extract::Query(query))
++            .await
++            .into_response();
++        let status = response.status();
++        let body = to_bytes(response.into_body(), 1 << 20).await.unwrap();
++        (status, serde_json::from_slice(&body).unwrap())
++    }
++
++    #[cfg(unix)]
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn browse_filesystem_refuses_paths_that_resolve_outside_home() {
++        let tmp = tempfile::TempDir::new().unwrap();
++        let root = tmp.path().canonicalize().unwrap();
++        let (home, outside) = (root.join("home"), root.join("outside"));
++        std::fs::create_dir(&home).unwrap();
++        std::fs::create_dir(&outside).unwrap();
++        std::os::unix::fs::symlink(&outside, home.join("escape")).unwrap();
++        let _home = crate::session::test_support::isolate_home(&home);
++        let state = crate::server::test_support::build_test_app_state(Vec::new());
++        for path in [outside, home.join("escape")] {
++            let (status, body) = browse(&state, &path, None, false).await;
++            assert_eq!(status, StatusCode::BAD_REQUEST, "{}", path.display());
++            assert_eq!(body["message"], "Path is outside the home directory");
++        }
++        let (status, _) = browse(&state, &home, None, false).await;
++        assert_eq!(status, StatusCode::OK);
++    }
+ }
+```
+
+**File**: `src/server/auth.rs` (modified, +48/-0)
+```diff
+@@ -1314,6 +1314,54 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn a_locked_ip_is_refused_even_with_a_valid_bearer() {
++        use tower::ServiceExt;
++
++        let home = tempfile::tempdir().unwrap();
++        let _home = crate::session::test_support::isolate_app_dir_at(home.path());
++        let state = crate::server::test_support::build_test_app_state_with_policy_configured(
++            Vec::new(),
++            vec!["localhost".into()],
++            Vec::new(),
++            Some("secret-token".to_string()),
++            |_| {},
++        );
++        let app = axum::Router::new()
++            .route("/api/probe", axum::routing::get(|| async { "ok" }))
++            .layer(axum::middleware::from_fn_with_state(
++                state.clone(),
++                auth_middleware,
++            ));
++        let get =
++            || {
++                let mut request = Request::builder()
++                    .uri("/api/probe")
++                    .header("host", "localhost")
++                    .header("authorization", "Bearer secret-token")
++                    .body(axum::body::Body::empty())
++                    .unwrap();
++                request.extensions_mut().insert(ConnectInfo(
++                    super::super::peer::ConnectionPeer::Tcp("127.0.0.1:1234".parse().unwrap()),
++                ));
++                app.clone().oneshot(request)
++            };
++
++        assert_eq!(get().await.unwrap().status(), StatusCode::OK);
++        let ip = "127.0.0.1".parse().unwrap();
++        let budget = super::super::rate_limit::AuthBudget::Token;
++        state.rate_limiter.lock_for_test(ip, budget).await;
++        let res = get().await.unwrap();
++        assert_eq!(res.status(), StatusCode::TOO_MANY_REQUESTS);
++        let secs: u64 = res.headers()["retry-after"]
++            .to_str()
++            .unwrap()
++            .parse()
++            .unwrap();
++        assert!(secs > 0);
++    }
++
+     #[tokio::test]
+     #[serial_test::serial]
+     async fn middleware_stamps_the_principal_of_each_credential() {
+```
+
+**File**: `src/server/login.rs` (modified, +154/-0)
+```diff
+@@ -1358,6 +1358,9 @@ pub fn extract_page_tickets(request: &axum::extract::Request) -> Vec<String> {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use base64::engine::general_purpose::URL_SAFE_NO_PAD;
++    use base64::Engine;
++    use std::net::IpAddr;
+ 
+     fn binding(byte: u8) -> Vec<u8> {
+         vec![byte; BINDING_SECRET_BYTES]
+@@ -1490,6 +1493,157 @@ mod tests {
+         assert!(!mgr.sessions.read().await.contains_key(&id));
+     }
+ 
++    const PEER_IP: [u8; 4] = [127, 0, 0, 1];
++
++    async fn post_json(
++        state: &Arc<AppState>,
++        path: &str,
++        session: Option<(&str, &[u8])>,
++        body: serde_json::Value,
++    ) -> axum::response::Response {
++        use tower::ServiceExt;
++        let mut req = axum::http::Request::builder()
++            .method("POST")
++            .uri(path)
++            .header("host", "localhost")
++            .header("origin", "http://localhost")
++            .header("content-type", "application/json");
++        if let Some((id, secret)) = session {
++            req = req
++                .header("cookie", format!("aoe_session={id}"))
++                .header("x-aoe-device-binding", URL_SAFE_NO_PAD.encode(secret));
++        }
++        let mut req = req.body(axum::body::Body::from(body.to_string())).unwrap();
++        req.extensions_mut()
++            .insert(ConnectInfo(crate::server::peer::ConnectionPeer::Tcp(
++                SocketAddr::from((PEER_IP, 5555)),
++            )));
++        crate::server::test_support::build_router_for_test(state.clone())
++            .oneshot(req)
++            .await
++            .unwrap()
++    }
++
++    fn login_state() -> Arc<AppState> {
++        crate::server::test_support::build_test_app_state_with_policy_configured(
++            Vec::new(),
++            vec!["localhost".to_string()],
++            vec!["http://localhost".to_string()],
++            None,
++            |state| state.login_manager = Arc::new(LoginManager::new(Some("pw"))),
++        )
++    }
++
++    async fn error_code(res: axum::response::Response) -> String {
++        let bytes = axum::body::to_bytes(res.into_body(), usize::MAX)
++            .await
++            .unwrap();
++        let json: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
++        json["error"].as_str().unwrap().to_string()
++    }
++
++    fn retry_after(res: &axum::response::Response) -> u64 {
++        res.headers()["retry-after"]
++            .to_str()
++            .unwrap()
++            .parse()
++            .unwrap()
++    }
++
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn login_refuses_a_locked_ip_even_with_the_right_passphrase() {
++        let _home = crate::session::test_support::isolate_app_dir();
++        use crate::server::rate_limit::AuthBudget;
++        let state = login_state();
++        let body = |pw: &str| {
++            serde_json::json!({
++                "passphrase": pw,
++                "device_binding_secret": URL_SAFE_NO_PAD.encode(binding(1)),
++            })
++        };
++
++        let res = post_json(&state, "/api/login", None, body("wrong")).await;
++        assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
++        assert_eq!(error_code(res).await, "unauthorized");
++
++        let ip = IpAddr::from(PEER_IP);
++        state
++            .rate_limiter
++            .lock_for_test(ip, AuthBudget::Passphrase)
++            .await;
++        let res = post_json(&state, "/api/login", None, body("pw")).await;
++        assert_eq!(res.status(), StatusCode::TOO_MANY_REQUESTS);
++        assert!(retry_after(&res) > 0);
++        assert_eq!(error_code(res).await, "rate_limited");
++    }
++
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn elevate_refuses_a_locked_ip_or_session_even_with_the_right_passphrase() {
++        let _home = crate::session::test_support::isolate_app_dir();
++        use crate::server::rate_limit::AuthBudget;
++        let secret = binding(2);
++        let elevate = |state: Arc<AppState>, id: String, pw: &'static str| {
++            let secret = secret.clone();
++            async move {
++                let body = serde_json::json!({ "passphrase": pw });
++                post_json(&state, "/api/login/elevate", Some((&id, &secret)), body).await
++            }
++        };
++
++        let state = login_state();
++        let id = session(&state.login_manager, &secret).await;
++        let res = elevate(state, id, "wrong").await;
++        assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
++        assert_eq!(error_code(res).await, "unauthorized");
++
++        for session_lock in [false, true] {
++            let state = login_state();
++            let id = session(&state.login_manager, &secret).await;
++            if session_lock {
++                for _ in 0..MAX_ELEVATION_FAILURES {
++                    state.login_manager.record_elevation_failure(&id).await;
++                }
++            } else {
++                let ip = IpAddr::from(PEER_IP);
++                state
++                    .rate_limiter
++                  
+```
+
+**File**: `src/server/push.rs` (modified, +102/-0)
+```diff
+@@ -2293,4 +2293,106 @@ mod tests {
+             &inst
+         ));
+     }
++
++    fn push_test_state(dir: &Path) -> Arc<AppState> {
++        let push = Arc::new(PushState::init(dir).unwrap());
++        crate::server::test_support::build_test_app_state_configured(Vec::new(), |state| {
++            state.push = Some(push);
++            state.read_only = false;
++        })
++    }
++
++    async fn subscribe_as_first_owner(state: &Arc<AppState>, endpoint: &str) -> StatusCode {
++        let body = SubscribeBody {
++            endpoint: endpoint.into(),
++            keys: SubscribeKeys {
++                p256dh: "key".into(),
++                auth: "auth".into(),
++            },
++        };
++        let result = subscribe(
++            State(state.clone()),
++            super::super::peer::ConnectionPeer::Tcp("127.0.0.1:9".parse().unwrap()),
++            Some(Extension(AuthenticatedTokenHash([1; 32]))),
++            None,
++            HeaderMap::new(),
++            Ok(Json(body)),
++        )
++        .await;
++        result.unwrap_or_else(|response| response.status())
++    }
++
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn subscribe_refuses_endpoints_that_are_not_public_https() {
++        let _home = crate::session::test_support::isolate_app_dir();
++        let tmp = tempfile::tempdir().unwrap();
++        let state = push_test_state(tmp.path());
++        for endpoint in [
++            "http://push.example/x",
++            "https://127.0.0.1/x",
++            "https://[::1]/x",
++        ] {
++            let status = subscribe_as_first_owner(&state, endpoint).await;
++            assert_eq!(status, StatusCode::BAD_REQUEST, "{endpoint}");
++        }
++        let accepted =
++            subscribe_as_first_owner(&state, "https://fcm.googleapis.com/fcm/send/x").await;
++        assert_eq!(accepted, StatusCode::NO_CONTENT);
++    }
++
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn another_owner_cannot_test_a_subscription() {
++        let _home = crate::session::test_support::isolate_app_dir();
++        let tmp = tempfile::tempdir().unwrap();
++        let state = push_test_state(tmp.path());
++        let endpoint = "https://fcm.googleapis.com/fcm/send/x";
++        assert_eq!(
++            subscribe_as_first_owner(&state, endpoint).await,
++            StatusCode::NO_CONTENT
++        );
++        let stranger = || Some(Extension(AuthenticatedTokenHash([2; 32])));
++        let body = || {
++            Ok(Json(EndpointBody {
++                endpoint: endpoint.into(),
++            }))
++        };
++        let tested = test(State(state.clone()), stranger(), body()).await;
++        assert_eq!(tested.err().unwrap().status(), StatusCode::FORBIDDEN);
++        let push = state.push.as_ref().unwrap();
++        assert!(push.store.get(endpoint).await.is_some());
++    }
++
++    #[cfg(unix)]
++    #[tokio::test]
++    async fn vapid_key_and_subscription_store_are_written_owner_only() {
++        use std::os::unix::fs::PermissionsExt;
++        let tmp = tempfile::tempdir().unwrap();
++        let vapid = tmp.path().join("push.vapid.json");
++        let subs = tmp.path().join("push.subscriptions.json");
++        for stale in ["push.vapid.json.tmp", "push.subscriptions.json.tmp"] {
++            let stale = tmp.path().join(stale);
++            std::fs::write(&stale, "").unwrap();
++            std::fs::set_permissions(&stale, std::fs::Permissions::from_mode(0o644)).unwrap();
++        }
++        VapidKeypair::load_or_generate(&vapid).unwrap();
++        let store = SubscriptionStore::load_or_empty(subs.clone());
++        let sub = Subscription {
++            endpoint: "https://push.example/abc".into(),
++            p256dh: "pk".into(),
++            auth: "auth".into(),
++            owner_token_hash: [1u8; 32],
++            user_agent: "UA".into(),
++            created_at: Timestamp::now(),
++            generation: 0,
++            origin: "http://localhost:8080".into(),
++            client: None,
++        };
++        store.upsert(sub).await.unwrap();
++        for path in [vapid, subs] {
++            let mode = std::fs::metadata(&path).unwrap().permissions().mode();
++            assert_eq!(mode & 0o777, 0o600, "{}", path.display());
++        }
++    }
+ }
+```
+
+**File**: `src/server/runtime.rs` (modified, +136/-0)
+```diff
+@@ -1248,6 +1248,142 @@ mod tests {
+         }
+     }
+ 
++    #[cfg(unix)]
++    async fn report_degraded(state: &Arc<AppState>, tag: &str) {
++        *state.canonical_health.write().await = RuntimeHealth::Degraded {
++            code: crate::daemon::ReloadFailureCode::ProfileData,
++            profiles: vec![tag.into()],
++        };
++        *state.canonical_diagnostics.write().unwrap() = vec![crate::daemon::OwnerLoadDiagnostic {
++            path: format!("/{tag}"),
++            message: tag.into(),
++        }];
++        state
++            .runtime
++            .publish_creation_progress(vec![CreationProgress {
++                session_id: "s".into(),
++                request_key: None,
++                title: tag.into(),
++                profile: "test".into(),
++                phase: crate::daemon::CreationPhase::CreateHooks,
++                command: None,
++                output: vec!["HOOK_SECRET".into()],
++                cancelled: false,
++            }]);
++        state
++            .runtime
++            .sandbox_progress
++            .send_replace(vec![crate::daemon::SandboxProgress {
++                operation_id: tag.into(),
++                session_id: "s".into(),
++                profile: "test".into(),
++                activity: tag.into(),
++            }]);
++        state.runtime.publish(state).await.unwrap();
++    }
++
++    #[cfg(unix)]
++    async fn next_runtime_frame(
++        ws: &mut tokio_tungstenite::WebSocketStream<tokio::net::UnixStream>,
++    ) -> RuntimeFrame {
++        use futures_util::StreamExt;
++        use tokio_tungstenite::tungstenite::Message as Wire;
++        tokio::time::timeout(Duration::from_secs(10), async {
++            loop {
++                match ws.next().await {
++                    Some(Ok(Wire::Text(text))) => {
++                        return serde_json::from_str(text.as_str()).unwrap()
++                    }
++                    Some(Ok(_)) => {}
++                    other => panic!("runtime stream ended: {other:?}"),
++                }
++            }
++        })
++        .await
++        .expect("runtime frame before deadline")
++    }
++
++    #[cfg(unix)]
++    #[tokio::test]
++    #[serial_test::serial]
++    async fn runtime_ws_sends_progress_and_owner_diagnostics_only_to_the_local_owner() {
++        let _home = crate::session::test_support::isolate_app_dir();
++        let app = crate::session::get_app_dir()
++            .unwrap()
++            .canonicalize()
++            .unwrap();
++        for (n, owner) in [false, true].into_iter().enumerate() {
++            let state = crate::server::test_support::build_test_app_state(Vec::new());
++            report_degraded(&state, "initial").await;
++            let mut router = axum::Router::new()
++                .route("/api/runtime/ws", axum::routing::get(runtime_ws))
++                .with_state(state.clone());
++            if owner {
++                router = router.layer(Extension(Principal::LocalPeer {
++                    uid: nix::unistd::geteuid().as_raw(),
++                }));
++            }
++            let socket = app.join(format!("daemon/rt{n}.sock"));
++            let server =
++                crate::server::test_support::serve_owner_router_for_test(&socket, router).await;
++            let stream = tokio::net::UnixStream::connect(&socket).await.unwrap();
++            let (mut ws, _) =
++                tokio_tungstenite::client_async("ws://localhost/api/runtime/ws", stream)
++                    .await
++                    .unwrap();
++            let mut seen = Vec::new();
++            // Each round leaves a leaked watch frame ready beside the Snapshot, and select picks
++            // at random, so a missing guard slips through all rounds with chance (1/4)^rounds.
++            let tags = std::iter::once(None).chain(('a'..='h').map(|c| Some(c.to_string())));
++            for tag in tags {
++                if let Some(tag) = &tag {
++                    report_degraded(&state, tag).await;
++                }
++                loop {
++                    let frame = next_runtime_frame(&mut ws).await;
++                    let barrier = matches!(frame, RuntimeFrame::Snapshot(_));
++                    seen.push(frame);
++                    if barrier {
++                        break;
++                    }
++                }
++            }
++            // Initial owner frames carry "initial"; only a live update carries the last tag.
++            let live = |seen: &[RuntimeFrame]| {
++                let mut live = [false; 3];
++                for frame in seen {
++                    match frame {
++                        RuntimeFrame::Creation(p) => live[0] |= p[0].title == "h",
++                        RuntimeFrame::Sandbox { progress, .. } => {
++                            live[1] |= progress[0].activity == "h"
++                        }
++                        RuntimeFrame::OwnerDiagnostics { diagnostics, .. } => {
++                            live[2] |= diagnostics[0].message == "h"
++                        }
++
+```
+
+**File**: `src/server/startup.rs` (modified, +6/-0)
+```diff
+@@ -2220,6 +2220,12 @@ mod tests {
+ 
+         sync_passphrase_file(&path, Some("hunter2")).await;
+         assert_eq!(std::fs::read_to_string(&path).unwrap(), "hunter2");
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::PermissionsExt;
++            let mode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
++            assert_eq!(mode, 0o600);
++        }
+ 
+         sync_passphrase_file(&path, None).await;
+         assert!(!path.exists());
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7233** (2026-12-17): ci: don't report a lost runner as a failed Nix build (@njbrake)
-- **PR #7191** (2026-12-17): refactor: move Session work that needs the server's state into server (@njbrake)
-- **PR #7190** (2026-12-17): refactor: move what core uses of server into core (@njbrake)
-- **PR #7189** (2026-12-17): refactor: move the code for the Daemon's files from cli::serve to daemon (@njbrake)
-- **PR #7185** (2026-12-17): feat(plugin): let a plugin page show a video full screen (@njbrake)
-- **PR #7157** (2026-12-17): feat(plugin): let a plugin notification reach the user's phone (@njbrake)
+- **PR #7444** (2026-12-19): ci: fetch Node and kache with curl (@njbrake)
+- **PR #7443** (2026-12-19): ci: leave checkout room for its own retry (@njbrake)
+- **PR #7442** (2026-12-19): ci: retry stalled git steps after 60 seconds (@njbrake)
+- **PR #7441** (2026-12-19): fix(status): match Claude's Bypass Permissions warning only while it is open (@njbrake)
+- **PR #7440** (2026-12-19): fix(status): report a dead pane as an error behind a viewer and in captures (@njbrake)
+- **PR #7437** (2026-12-19): fix(server): mark a session list that omits Sessions it couldn't read (@njbrake)
 
 ---
 
@@ -2175,13 +3019,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tui): open live send after a request error
+## X. session): preserve terminal input ownership
 
 **RULE**:
 When implementing operations in `aoe-daemon-client/src/wire.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3aa02c0d`: tui): open live send after a request error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a65a96bb`: session): preserve terminal input ownership. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/wire.rs`.
@@ -2189,27 +3033,9 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Host-local foreground process observed in the agent pane.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct AgentPaneIdentity {
-    pub pane_id: String,
-    pub pane_pid: u32,
-    pub foreground_pid: u32,
-    pub foreground_birth: crate::ProcessBirthIdentity,
+    /// Physical pane confirmed by Ensure, independent of foreground recovery.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub foreground_image: Option<String>,
-    pub foreground_command: String,
-}
-
-    /// The agent pane's foreground command did not indicate a leftover shell.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub agent_process_confirmed: bool,
-    /// Exact tmux pane ID observed for an already-running, process-confirmed agent.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub agent_pane_id: Option<String>,
-    /// Foreground identity captured for an already-running, process-confirmed agent.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub agent_pane_identity: Option<AgentPaneIdentity>,
+    pub input_pane: Option<crate::LegacyToolObservation>,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2219,4 +3045,4 @@ pub struct AgentPaneIdentity {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3aa02c0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a65a96bb` are properly handled with clean fallback behavior.

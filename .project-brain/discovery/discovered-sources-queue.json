@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T03:49:14.668Z",
+  "updated_at": "2026-12-19T04:02:41.990Z",
   "stats": {
-    "total_discovered": 20306,
-    "approved_pending_harvest": 19320,
+    "total_discovered": 20310,
+    "approved_pending_harvest": 19323,
     "harvested_count": 0,
-    "rejected_count": 986,
+    "rejected_count": 987,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19289,
+      "COMMUNITY_AND_EXPERT": 19293,
       "OFFICIAL_DOCUMENTATION": 586,
       "STANDARDS_AND_SPECIFICATIONS": 241,
       "ENGINEERING_BLOGS": 12,
@@ -439860,6 +439860,87 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-security-101-learnings.md",
         "fileName": "microsoft-security-101-learnings.md"
+      }
+    },
+    "SRC-072BAACF4DA7": {
+      "id": "SRC-072BAACF4DA7",
+      "url": "http://push.example/x",
+      "title": "http://push.example/x",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-19T04:02:41.472Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-F380E4D61AD5": {
+      "id": "SRC-F380E4D61AD5",
+      "url": "https://127.0.0.1/x",
+      "title": "https://127.0.0.1/x",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T04:02:41.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-255345E0BEFE": {
+      "id": "SRC-255345E0BEFE",
+      "url": "https://fcm.googleapis.com/fcm/send/x",
+      "title": "https://fcm.googleapis.com/fcm/send/x",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T04:02:41.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-F7A263F8786E": {
+      "id": "SRC-F7A263F8786E",
+      "url": "https://push.example/abc",
+      "title": "https://push.example/abc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T04:02:41.990Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
       }
     }
   }

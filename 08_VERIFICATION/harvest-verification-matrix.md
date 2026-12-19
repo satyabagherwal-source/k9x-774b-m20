@@ -20221,3 +20221,6 @@
 | `CYCLE-20261219-5RCD` | `2026-12-19T03:34:43.117Z` | `iziz/libPhoneNumber-iOS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md` | Yes (`3788b4b0...`) |
 | `CYCLE-20261219-NXQX` | `2026-12-19T03:48:51.225Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`2ae151c9...`) |
 | `CYCLE-20261219-O7U6` | `2026-12-19T03:49:04.302Z` | `microsoft/Security-101` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14889` | Yes (`861f007a...`) |
+| `CYCLE-20261219-5B3M` | `2026-12-19T04:02:21.682Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`6b47a05a...`) |
+| `CYCLE-20261219-5DVA` | `2026-12-19T04:02:25.271Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14890` | Yes (`03f7fa4d...`) |
+| `CYCLE-20261219-5N1V` | `2026-12-19T04:02:37.171Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14891` | Yes (`57dc007b...`) |

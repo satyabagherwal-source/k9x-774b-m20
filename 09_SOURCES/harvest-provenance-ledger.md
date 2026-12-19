@@ -20254,3 +20254,6 @@ Every entry in this ledger must capture:
 | `learn-github-iziz-libphonenumber-ios` | `https://github.com/iziz/libPhoneNumber-iOS` | `0bc0ab05` | Multi-dimensional audit evidence | 2026-12-19T03:34:43.123Z |
 | `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-19T03:48:51.232Z |
 | `learn-github-microsoft-security-101` | `https://github.com/microsoft/Security-101` | `c0b437cb` | Multi-dimensional audit evidence | 2026-12-19T03:49:04.309Z |
+| `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-19T04:02:21.688Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `c53df8e8` | Multi-dimensional audit evidence | 2026-12-19T04:02:25.276Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `852f8fbf` | Multi-dimensional audit evidence | 2026-12-19T04:02:37.177Z |

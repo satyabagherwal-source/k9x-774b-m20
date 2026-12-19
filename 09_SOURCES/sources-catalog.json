@@ -595,8 +595,8 @@
     "sourceUrl": "https://huggingface.co/PSRben/VisionHOPE",
     "sourceVersion": "hf-psrben-visionhope",
     "license": "Open-Source",
-    "contentHash": "1dbdfbe1579690a48c7c46c7d3803f290a8797698936f62903205d8add8817f3",
-    "lastHarvestedAt": "2026-12-13T16:09:10.418Z",
+    "contentHash": "6b47a05aa482cbd56231fae7299a4afc910037f699a279609ba247653b0190ff",
+    "lastHarvestedAt": "2026-12-19T04:02:21.688Z",
     "learningId": "learn-huggingface-psrben-visionhope"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
@@ -5823,10 +5823,10 @@
     "repository": "MariaDB/server",
     "platform": "github",
     "sourceUrl": "https://github.com/MariaDB/server",
-    "sourceVersion": "3527e3bc",
+    "sourceVersion": "852f8fbf",
     "license": "GPL-2.0",
-    "contentHash": "8ad1e113429b2b0430e26ce8701a2c190eadbe5c59641fce3f201c67c4fcc8d5",
-    "lastHarvestedAt": "2026-12-15T08:05:06.284Z",
+    "contentHash": "57dc007b4f0f48a631348c42ab842d9fab523f7bc77258bfc4d5da068fbed7ae",
+    "lastHarvestedAt": "2026-12-19T04:02:37.177Z",
     "learningId": "learn-github-mariadb-server"
   },
   "ng-zorro-ng-zorro-antd": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "9ff0e434",
+    "sourceVersion": "c53df8e8",
     "license": "MIT",
-    "contentHash": "7e40e485028d147591e2c3f227e3b400e064bd43f05a1cb50426d71213894359",
-    "lastHarvestedAt": "2026-12-17T12:29:35.559Z",
+    "contentHash": "03f7fa4d21eeed24e9914e064de02899519d2fe32be0453264200c5253e7154b",
+    "lastHarvestedAt": "2026-12-19T04:02:25.276Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {

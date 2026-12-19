@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T03:49:04.322Z",
+  "last_updated": "2026-12-19T04:02:37.187Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -740,14 +740,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-psrben-visionhope",
-      "content_hash": "1dbdfbe1579690a48c7c46c7d3803f290a8797698936f62903205d8add8817f3",
-      "verified_at": "2026-12-13T16:09:10.427Z",
+      "content_hash": "6b47a05aa482cbd56231fae7299a4afc910037f699a279609ba247653b0190ff",
+      "verified_at": "2026-12-19T04:02:21.704Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T16:09:10.427Z"
+      "last_updated": "2026-12-19T04:02:21.704Z"
     },
     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -8856,14 +8856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mariadb-server",
-      "content_hash": "8ad1e113429b2b0430e26ce8701a2c190eadbe5c59641fce3f201c67c4fcc8d5",
-      "verified_at": "2026-12-15T08:05:06.375Z",
+      "content_hash": "57dc007b4f0f48a631348c42ab842d9fab523f7bc77258bfc4d5da068fbed7ae",
+      "verified_at": "2026-12-19T04:02:37.186Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T08:05:06.375Z"
+      "last_updated": "2026-12-19T04:02:37.186Z"
     },
     "NG-ZORRO/ng-zorro-antd": {
       "repository": "NG-ZORRO/ng-zorro-antd",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "7e40e485028d147591e2c3f227e3b400e064bd43f05a1cb50426d71213894359",
-      "verified_at": "2026-12-17T12:29:35.569Z",
+      "content_hash": "03f7fa4d21eeed24e9914e064de02899519d2fe32be0453264200c5253e7154b",
+      "verified_at": "2026-12-19T04:02:25.285Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:29:35.569Z"
+      "last_updated": "2026-12-19T04:02:25.285Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",

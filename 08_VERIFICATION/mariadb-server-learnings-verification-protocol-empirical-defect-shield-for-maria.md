@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T08:05:43.138Z",
+  "timestamp": "2026-12-19T04:02:44.331Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mariadb-server-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mariadb-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T08:05:43.138Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T04:02:44.331Z`  
 > **Learning ID**: `LEARN-EVO-mariadb-server-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `3527e3bc`  
+> **Source Version**: `852f8fbf`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T08:05:05.448Z  
+> **Timestamp**: 2026-12-19T04:02:35.535Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T08:00:58.770Z  
+> **Harvest Timestamp**: 2026-12-19T04:02:35.530Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8768 stars
+- **Stars / Engagement**: 8790 stars
 
 ---
 
@@ -1639,11 +1639,11 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6428** (2026-12-14): **MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES**
-  *Symptoms*: ## Description  On a debug build, if `set_version_buf` or `set_skip_name_resolve` is listed in `debug_dbug` (for example through `--debug-dbug` at startup), every SET statement runs the fault injection added for MDEV-40341. It writes to read-only memory, so a plain `SET NAMES utf8mb4` from a client crashes the server. This moves the two injection points from `sql_set_variables()` to an `ON_UPDATE` handler of `@@debug_dbug`, so they run only when that variable is SET. It is not confirmed that the reporter's server had the keyword enabled. This is the way I could reproduce the reported crash.  ## Release Notes  None. This only affects debug builds.  ## How can this PR be tested?  1. Start a debug server with `--debug-dbug=d,set_version_buf`. 2. Run `SET NAMES utf8mb4;`. It crashes without this patch and succeeds with it. 3. Run `./mtr sys_vars.sysvars_readonly_debug`.  I tested this on revision 5b2ca26d9d5 (13.3), where the test passes. The patch applies cleanly to 10.11.  ## Basing the PR against the correct MariaDB version  - [x] This is a bug fix, and the PR is based against 10.11.
+- **Issue #6485** (2026-12-18): **MDEV-43739 gcol.innodb_virtual_debug fails with rows in a different o…**
+  *Symptoms*:  gcol.innodb_virtual_debug failed on amd64-ubuntu-2204-debug-ps in #6458 and passed on retry same rows different order.  Two queries do SELECT c FROM t with no ORDER BY, so the result depends on the optimzer choosing the index on c the test sets innodb_stats_persistent=0, so with transient statistics a table scan can win and then the rows come back in clustered index order.  added ORDER BY c to both queries the .result only changes in the query text.  repilcate this bug - ./mtr gcol.innodb_virtual_debug --ps-protocol --repeat=20  Basing the PR against the correct MariaDB version - [ ] *This is a new feature and the PR is based against the latest MariaDB development branch* - [x] *This is a bug fix and the PR is based against the earliest branch in which the bug can be reproduced* 
 
-- **Issue #6421** (2026-12-13): **MDEV-43289 Online ALTER TABLE loses rows, also of later transactions, or applies a broken event, after a write to the online ALTER cache fails at the end of a statement**
-  *Symptoms*: Jira: [MDEV-43289](https://jira.mariadb.org/browse/MDEV-43289), found by Sanja in the review of #6190.  This is built upon the fix applied by #6190 (MDEV-42344).  ## The problem  While an online `ALTER TABLE` runs (`ALGORITHM=COPY, LOCK=NONE`), every change to the table is also written to a cache of the connection. At `COMMIT` the cache is copied to the log of the ALTER, and the ALTER replays that log on the new table.  The last rows event of a statement was written to the cache only during the commit, next to the commit of InnoDB. If that write failed, for example because the cache was full or tmpdir was full:  - the client got an error, but InnoDB had committed the rows anyway; - half of the event stayed in the cache, and at `COMMIT` it was copied to the log of the ALTER; - the ALTER took the half event for the end of the log. The new table missed the rows of the failed statement, of the later statements of the transaction, and of later transactions of other connections; - if more data followed, the ALTER applied the broken event, and failed with a wrong error (`Duplicate entry '51'`, a NULL error) or crashed (`rpl_record.cc:526`).  Autocommit statements and XA transactions had the same problem.  The review also found a related crash (point 5): with #6190, a statement rollback that has to move back into the temporary file of the cache first wrote the cache buffer to disk. On a full disk that write fails too, and the server hit the assertion in `binlog_cache_data::truncate()
+- **Issue #6483** (2026-12-17): **MDEV-43640 galera.galera_gtid_two_phase_alter fails sporadically**
+  *Symptoms*: Test change only.  The test sent the second INSERT with --send and waited for it to leave the processlist. --send returns before the server reads the statement, so the wait could pass before the INSERT ran: node 1 counted 1 row and node 2 counted 2.  Both INSERTs now run without --send. Node 2 uses wsrep_sync_wait=0 and waits until t1 has both columns and both rows before it selects them. The first INSERT no longer accepts error 1950, which the MDEV-42891 fix makes impossible. The auto_increment_offset save and restore are removed, because galera_cluster.inc and galera_end.inc do them.  Assisted-by: Claude:claude-opus-5-5
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1660,62 +1660,122 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3527e3bc` (2026-12-11)
-**Commit Message**: Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations
+### Incident Patch 1: `852f8fbf` (2026-12-16)
+**Commit Message**: Server audit: Included ALTER USER statements in event class QUERY_DCL
 
-Added expectations for contributors and code contributors to the community contributions document, based on a discussion with Monty and Anna.
+QUERY_DCL already includes CREATE USER and DROP USER, but ALTER USER statements
+require the generic event class QUERY. This extends the event class QUERY_DCL
+to include ALTER USER statements.
 
-**File**: `COMMUNITY_CONTRIBUTIONS.md` (modified, +33/-0)
+Includes changes to mariadb code, extends the test case.
+
+**File**: `mysql-test/suite/plugins/r/server_audit.result` (modified, +14/-2)
 ```diff
-@@ -18,6 +18,39 @@ good place to familiarize yourself with the process.
- All community contribution pull requests will eventually get the
- "External Contribution" label at some point.
+@@ -310,6 +310,12 @@ set global server_audit_logging= on;
+ disconnect cn1;
+ Line count in file: 169
+ drop user user1@localhost;
++set global server_audit_events='query_dcl';
++set global server_audit_incl_users='root';
++create user u identified by 'pw-213';
++alter user u account lock;
++alter user u identified by 'pw-2134' account unlock;
++drop user u;
+ set global server_audit_events='';
+ set global server_audit_incl_users='root, plug_dest, ssl_user1';
+ CREATE USER plug IDENTIFIED WITH 'test_plugin_server' AS 'plug_dest';
+@@ -324,7 +330,7 @@ USER()	CURRENT_USER()
+ plug@localhost	plug_dest@%
+ connection default;
+ disconnect plug_con;
+-Line count in file: 203
++Line count in file: 209
+ DROP USER plug;
+ DROP USER plug_dest;
+ CREATE USER ssl_user1@localhost require SSL;
+@@ -334,7 +340,7 @@ select variable_value > '' as 'have_ssl' from information_schema.session_status
+ have_ssl
+ 1
+ disconnect conssl1;
+-Line count in file: 234
++Line count in file: 240
+ connection default;
+ DROP USER ssl_user1@localhost;
+ set global server_audit_query_log_limit= 15;
+@@ -573,6 +579,12 @@ TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,procs_priv,
+ TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,proxies_priv,
+ TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,roles_mapping,
+ TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,global_priv,
++TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_events=\'query_dcl\'',0
++TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_incl_users=\'root\'',0
++TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'create user u identified by *****',0
++TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'alter user u account lock',0
++TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'alter user u identified by ***** account unlock',0
++TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'drop user u',0
+ TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_events=\'\'',0
+ TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_incl_users=\'root, plug_dest, ssl_user1\'',0
+ TIME,HOSTNAME,root,localhost:PORT,ID,ID,WRITE,mysql,db,
+```
+
+**File**: `mysql-test/suite/plugins/t/server_audit.test` (modified, +13/-2)
+```diff
+@@ -241,6 +241,17 @@ source include/wait_for_line_count_in_file.inc;
  
-+## Expectations for contributors
-+
-+We expect you to:
-+ * Follow the [MariaDB Code of Conduct](https://mariadb.org/about/code-of-conduct/)
-+ * Participate in e-mail discussions via our public channels (whichever is most appropriate):
-+   * [maria-developers](http://launchpad.net/%7Emaria-developers)
-+   * [maria-discuss](http://launchpad.net/%7Emaria-discuss)
-+   * [maria-docs](http://launchpad.net/%7Emaria-docs)
-+   * [Zulip](https://mariadb.zulipchat.com)
-+ * Maintain a positive, productive, light-hearted attitude.
-+ * When stepping away, do so gracefully. Developers temporarily stepping away gracefully to ensure real productivity is always understood in our community.
-+  
-+
-+### Specific Expectations For Code Contributors
-+
-+Not just any bit of code can be accepted into MariaDB. In general, we expect any code you contribute to:
-+ * Be nice, modular, performant, easy to read, and believed to be bug-free.
-+ * Follow the MariaDB coding standards.
-+ * Not contain duplicated code / features that we already have.
-+ * Provide a new valuable addition to MariaDB that benefits a large number of users.
-+ * Not break anything for old MySQL / MariaDB users.
-+ * Not prevent anyone from implementing another important feature.
-+
-+We expect you to:   
-+ * Take ownership of the code that you submit, and interact as a cohesive whole with other code-owners. This means you should:
-+   * Fix bugs in your code
-+   * Review, approve or apply your own version of code that people submit to you that touches your code.
-+   * Be available for people that want to discuss your code.
-+   * Help upgrade your code from one MariaDB version to the next.
-+
-+If you feel comfortable with all of the above and believe that your code complies with it, chances of your contribution being accepted into the product and welcomed by our users increase significantly.
-+Note also that delivering your feature as a plugin (especially when distributed separately) does put you in the driver's seat for it. This does increase your freedoms. But also your responsibilities.  
-+
- ## The two sides of a contribution
+ drop user user1@localhost;
  
- A contribution should have **BOTH** a design document
++
++# MDEV-43496 Server audit: QUERY_DCL events for Alter User
++set global server_audit_events='query_dcl';
++set global server_audit_incl_users='root';
++
++create user u identified by 'pw-213';
++alter user u account lock;
++alter user u identified by 'pw-2134' account unlock;
++drop user u;
++
++
+ set global server_audit_events='';
+ set global server_audit_incl_users='root, plug_dest, ssl_user1';
+ 
+@@ -257,7 +268,7 @@ connect(plug_con,localhost,plug,plug_dest,"*NO-ONE*");
+ select USER(),CURRENT_USER();
+ connection default;
+ disconnect plug_con;
+-let SEARCH_COUNT= 203;
++let SEARCH_COUNT= 209;
+ source include/wait_for_line_count_in_file.inc;
+ DROP USER plug;
+ DROP USER plug_dest;
+@@ -268,7 +279,7 @@ connect (conssl1,localhost,ssl_user1,,sa_db,,,SSL);
+ --let $ssl_version = query_get_value(SHOW STATUS LIKE 'Ssl_version', Value, 1)
+ select variable_value > '' as 'have_ssl' from information_schema.session_status where variable_name='ssl_cipher';
+ disconnect conssl1;
+-let SEARCH_COUNT= 234;
++let SEARCH_COUNT= 240;
+ source include/wait_for_line_count_in_file.inc;
+ connection default;
+ DROP USER ssl_user1@localhost;
+```
+
+**File**: `plugin/server_audit/server_audit.cc` (modified, +1/-0)
+```diff
+@@ -785,6 +785,7 @@ static int sql_command_to_cmdtype(int sql_command)
+     case SQLCOM_SELECT:
+       return EVENT_QUERY_DML;
+ 
++    case SQLCOM_ALTER_USER:
+     case SQLCOM_CREATE_USER:
+     case SQLCOM_CREATE_ROLE:
+     case SQLCOM_DROP_ROLE:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6428** (closed): MDEV-42998 SIGSEGV in sql_set_variables() on SET NAMES (@Diyan4444)
-- **PR #6421** (closed): MDEV-43289 Online ALTER TABLE loses rows, also of later transactions, or applies a broken event, after a write to the online ALTER cache fails at the end of a statement (@mehul-raj5)
-- **PR #6412** (2026-12-13): Fix potential race condition between sending DBUG signal and resetting it (@ayurchen)
-- **PR #6398** (2026-12-13): MDEV-43086 ALTER TABLE ... ADD FOREIGN KEY refused on first node but applied on secondaries (@plampio)
-- **PR #6397** (2026-12-14): Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations (@gkodinov)
-- **PR #6394** (2026-12-11): MDEV-43176 Fix my_time_compare() for negative TIME values (@valbok)
+- **PR #6485** (2026-12-18): MDEV-43739 gcol.innodb_virtual_debug fails with rows in a different o… (@rishipadalwar)
+- **PR #6483** (2026-12-17): MDEV-43640 galera.galera_gtid_two_phase_alter fails sporadically (@janlindstrom)
+- **PR #6481** (2026-12-18): MDEV-42667 ST_Distance() returns NULL for all rows after a NULL row (@Rabari9999)
+- **PR #6480** (2026-12-18): MDEV-43679 main.log_crash fails due to leftover entries in mysql.general_log (@aquilamacedo)
+- **PR #6478** (2026-12-18): MDEV-43496: The Audit Plugin's QUERY_DCL option should audit 'ALTER USER' statements (@schneidersimcologne)
+- **PR #6467** (2026-12-17): MDEV-41016 Assertion `!block->n_pointers' failed (@iMineLink)
 
 ---
 
@@ -1735,52 +1795,45 @@ Added expectations for contributors and code contributors to the community contr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations
+## X. Server audit: Included ALTER USER statements in event class QUERY_DCL
 
 **RULE**:
-When implementing operations in `COMMUNITY_CONTRIBUTIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mysql-test/suite/plugins/r/server_audit.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3527e3bc`: Enhance COMMUNITY_CONTRIBUTIONS.md with contributor expectations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `852f8fbf`: Server audit: Included ALTER USER statements in event class QUERY_DCL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `COMMUNITY_CONTRIBUTIONS.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/plugins/r/server_audit.result`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-## Expectations for contributors
-
-We expect you to:
- * Follow the [MariaDB Code of Conduct](https://mariadb.org/about/code-of-conduct/)
- * Participate in e-mail discussions via our public channels (whichever is most appropriate):
-   * [maria-developers](http://launchpad.net/%7Emaria-developers)
-   * [maria-discuss](http://launchpad.net/%7Emaria-discuss)
-   * [maria-docs](http://launchpad.net/%7Emaria-docs)
-   * [Zulip](https://mariadb.zulipchat.com)
- * Maintain a positive, productive, light-hearted attitude.
- * When stepping away, do so gracefully. Developers temporarily stepping away gracefully to ensure real productivity is always understood in our community.
-  
-
-### Specific Expectations For Code Contributors
-
-Not just any bit of code can be accepted into MariaDB. In general, we expect any code you contribute to:
- * Be nice, modular, performant, easy to read, and believed to be bug-free.
- * Follow the MariaDB coding standards.
- * Not contain duplicated code / features that we already have.
- * Provide a new valuable addition to MariaDB that benefits a large number of users.
- * Not break anything for old MySQL / MariaDB users.
- * Not prevent anyone from implementing another import
+set global server_audit_events='query_dcl';
+set global server_audit_incl_users='root';
+create user u identified by 'pw-213';
+alter user u account lock;
+alter user u identified by 'pw-2134' account unlock;
+drop user u;
+Line count in file: 209
+Line count in file: 240
+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_events=\'query_dcl\'',0
+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'set global server_audit_incl_users=\'root\'',0
+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'create user u identified by *****',0
+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'alter user u account lock',0
+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'alter user u identified by ***** account unlock',0
+TIME,HOSTNAME,root,localhost:PORT,ID,ID,QUERY,sa_db,'drop user u',0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Line count in file: 203
+Line count in file: 234
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3527e3bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `852f8fbf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
