@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T17:27:23.306Z",
+  "last_updated": "2026-12-19T17:40:34.776Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1505,14 +1505,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
-      "content_hash": "f80cf226bfca5ca5925056f6d616c26b4f5439e1a71ed6a5d4e3da4551f57bf0",
-      "verified_at": "2026-12-14T01:49:18.135Z",
+      "content_hash": "88afb9f9597cf84f9e1e0210a3c83c87caa7c0ab1dd194c698744f1a216c31cb",
+      "verified_at": "2026-12-19T17:40:26.996Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T01:49:18.135Z"
+      "last_updated": "2026-12-19T17:40:26.996Z"
     },
     "openai-community/gpt2": {
       "repository": "openai-community/gpt2",
@@ -19611,14 +19611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kianuni-erosion-cn",
-      "content_hash": "ac2b9cb3dc4feb18319c3087bd4483cea903d5257d7a96146734784453faff7f",
-      "verified_at": "2026-12-16T06:12:34.686Z",
+      "content_hash": "f9b432617c47e16903d4483091754538c9686bcc2ed6dbce174c2a4248b22f0e",
+      "verified_at": "2026-12-19T17:40:34.775Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T06:12:34.686Z"
+      "last_updated": "2026-12-19T17:40:34.775Z"
     },
     "tencent/Hy4": {
       "repository": "tencent/Hy4",

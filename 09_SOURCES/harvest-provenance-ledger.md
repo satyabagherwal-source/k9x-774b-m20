@@ -20424,3 +20424,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-a54b6e65` | `project://hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md` | 2026-12-19T17:12:38.689Z |
 | `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-19T17:27:21.496Z |
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `5da51b07` | Multi-dimensional audit evidence | 2026-12-19T17:27:23.294Z |
+| `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-19T17:40:26.977Z |
+| `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `0ca2f2b1` | Multi-dimensional audit evidence | 2026-12-19T17:40:34.763Z |

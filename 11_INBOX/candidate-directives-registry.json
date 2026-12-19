@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T17:27:37.031Z",
+  "last_updated": "2026-12-19T17:40:44.165Z",
   "directives": [
     {
       "id": "CD-001",
@@ -158830,11 +158830,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-48TV",
+      "id": "CD-DQTH",
       "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-48TV-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DQTH-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-19",
@@ -168616,6 +168616,35 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DCD20F-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-DP27",
+      "directive_title": "security(wifi-share): add HTTP security headers and sync AppGroupHub rules with",
+      "source_repo": "kianuni-erosion-cn-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DP27-security-wifi-share-add-http-security-headers-and-sync-appgrouphub-rules-with.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4E3597",
+      "directive_title": "security(wifi-share): add HTTP security headers and sync AppGroupHub rules with",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kianuni-erosion-cn",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4E3597-security-wifi-share-add-http-security-he.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-EFA21E",
+      "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EFA21E-variables-keep-overflowing-variant-colum.md",
       "staged_date": "2026-12-19"
     }
   ]

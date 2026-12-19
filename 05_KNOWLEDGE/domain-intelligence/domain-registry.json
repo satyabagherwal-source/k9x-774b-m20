@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T17:27:37.464Z",
+  "last_updated": "2026-12-19T17:40:44.563Z",
   "total_records": 4476,
   "domains": {
     "A": {
@@ -17207,8 +17207,8 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-research-knowledge-intelligence-facebookai-xlm-ro.md",
       "repository": "FacebookAI/xlm-roberta-base",
-      "content_hash": "ef79a4bddb115bb66f18495652a97e8ffde3a97150514ff6b503891796334b48",
-      "created_at": "2026-12-14T01:49:18.498Z"
+      "content_hash": "da073178186b557e7ba0d0b0017d2b58ecb7c5aca2b18eb5870ce38c7b153af1",
+      "created_at": "2026-12-19T17:40:27.394Z"
     },
     "DOM-D-F08B07B4": {
       "record_id": "DOM-D-F08B07B4",
@@ -17258,8 +17258,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
-      "content_hash": "7d9a2128201dddbece97a919d3195573fab06b782975e2fd541fb89f6e398640",
-      "created_at": "2026-12-14T01:49:29.939Z"
+      "content_hash": "9c29b27cc1c64483c5bc8101b66da693d5bb21e9baed8fb55d9707ac174d7367",
+      "created_at": "2026-12-19T17:40:39.775Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co",
@@ -47145,8 +47145,8 @@
       "title": "Architecture Intelligence: Kianuni/Erosion-CN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-architecture-intelligence-kianuni-erosion-cn-core-invariants.md",
       "repository": "Kianuni/Erosion-CN",
-      "content_hash": "88a9eb7928ce704629ea8c6f530f873ecc7ae98d6df7f69ffe3ec015a3294373",
-      "created_at": "2026-12-16T06:12:35.338Z"
+      "content_hash": "6767ca711ce3f6f51a348d3094988ee5b6ab87f71af666b27f08f09e403de9bf",
+      "created_at": "2026-12-19T17:40:35.612Z"
     },
     "DOM-D-760DF4AB": {
       "record_id": "DOM-D-760DF4AB",
@@ -47196,8 +47196,8 @@
       "title": "Architecture Intelligence: kianuni-erosion-cn-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-learnings-architecture-intelligence-kianuni-erosion-cn-learni.md",
       "repository": "kianuni-erosion-cn-learnings",
-      "content_hash": "4f592b3b931db71b3aa06b0e836b21d4d5ae44c86cdb6706a85e953a17e16e36",
-      "created_at": "2026-12-16T06:12:42.945Z"
+      "content_hash": "cd2d487bf6c39d5ab446b1deada0d50ff9c94fc27282e2d968923e291460c21e",
+      "created_at": "2026-12-19T17:40:42.360Z"
     },
     "domain_intelligence-content-information-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-databendlabs-databend-core-invariants",
@@ -76260,8 +76260,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c04c771d5b40b202703dbf5aae375607901f0a71b3ab8d59751abc23ae6d9f0a",
-      "created_at": "2026-12-19T11:29:26.246Z"
+      "content_hash": "1ca33e677e6bd5592653a1ffd604ba10608eda3220ab5d3022fb8a718bd92e25",
+      "created_at": "2026-12-19T17:40:44.563Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

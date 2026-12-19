@@ -1135,8 +1135,8 @@
     "sourceUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
     "sourceVersion": "hf-facebookai-xlm-roberta-base",
     "license": "Open-Source",
-    "contentHash": "f80cf226bfca5ca5925056f6d616c26b4f5439e1a71ed6a5d4e3da4551f57bf0",
-    "lastHarvestedAt": "2026-12-14T01:49:18.119Z",
+    "contentHash": "88afb9f9597cf84f9e1e0210a3c83c87caa7c0ab1dd194c698744f1a216c31cb",
+    "lastHarvestedAt": "2026-12-19T17:40:26.977Z",
     "learningId": "learn-huggingface-facebookai-xlm-roberta-base"
   },
   "hf-openai-community-gpt2": {
@@ -13013,10 +13013,10 @@
     "repository": "Kianuni/Erosion-CN",
     "platform": "github",
     "sourceUrl": "https://github.com/Kianuni/Erosion-CN",
-    "sourceVersion": "82ee34b4",
+    "sourceVersion": "0ca2f2b1",
     "license": "GPL-3.0",
-    "contentHash": "ac2b9cb3dc4feb18319c3087bd4483cea903d5257d7a96146734784453faff7f",
-    "lastHarvestedAt": "2026-12-16T06:12:34.677Z",
+    "contentHash": "f9b432617c47e16903d4483091754538c9686bcc2ed6dbce174c2a4248b22f0e",
+    "lastHarvestedAt": "2026-12-19T17:40:34.763Z",
     "learningId": "learn-github-kianuni-erosion-cn"
   },
   "hf-tencent-hy4": {

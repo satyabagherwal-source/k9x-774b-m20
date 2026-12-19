@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T17:27:37.839Z",
+  "last_updated": "2026-12-19T17:40:44.903Z",
   "total_verified_learnings": 9367,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38439,
+  "total_items": 38441,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8451f4afd52a4f0d85e88f8b86b87bf7324ffd8161bdc80879f4053fca8b6024",
+      "content_hash": "f737c23d1bd5826aa23c519d72ddebc46ec4dba057fca7250aeb4f58f05a0600",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T11:29:26.529Z"
+      "persisted_at": "2026-12-19T17:40:44.903Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -236678,7 +236678,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FacebookAI/xlm-roberta-base",
       "source_version": "hf-facebookai-xlm-roberta-base",
-      "content_hash": "f80cf226bfca5ca5925056f6d616c26b4f5439e1a71ed6a5d4e3da4551f57bf0",
+      "content_hash": "88afb9f9597cf84f9e1e0210a3c83c87caa7c0ab1dd194c698744f1a216c31cb",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
       "promoted_rules": [],
@@ -236687,7 +236687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T01:49:17.671Z",
+      "verified_at": "2026-12-19T17:40:26.432Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236704,9 +236704,9 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "repository": "FacebookAI/xlm-roberta-base",
       "source_version": "hf-facebookai-xlm-roberta-base",
-      "content_hash": "ef79a4bddb115bb66f18495652a97e8ffde3a97150514ff6b503891796334b48",
+      "content_hash": "da073178186b557e7ba0d0b0017d2b58ecb7c5aca2b18eb5870ce38c7b153af1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T01:49:18.498Z"
+      "persisted_at": "2026-12-19T17:40:27.394Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-in",
@@ -236716,9 +236716,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d9a2128201dddbece97a919d3195573fab06b782975e2fd541fb89f6e398640",
+      "content_hash": "9c29b27cc1c64483c5bc8101b66da693d5bb21e9baed8fb55d9707ac174d7367",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T01:49:29.939Z"
+      "persisted_at": "2026-12-19T17:40:39.775Z"
     },
     "candidate_directive-splash-screen-staying-visible-after-warm-start-on-android-12": {
       "item_id": "candidate_directive-splash-screen-staying-visible-after-warm-start-on-android-12",
@@ -327091,8 +327091,8 @@
       "slug": "kianuni-erosion-cn",
       "platform": "github",
       "source_url": "https://github.com/Kianuni/Erosion-CN",
-      "source_version": "82ee34b4",
-      "content_hash": "ac2b9cb3dc4feb18319c3087bd4483cea903d5257d7a96146734784453faff7f",
+      "source_version": "0ca2f2b1",
+      "content_hash": "f9b432617c47e16903d4483091754538c9686bcc2ed6dbce174c2a4248b22f0e",
       "dossier_path": "07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
       "promoted_rules": [
@@ -327120,6 +327120,11 @@
           "number": 14326,
           "title": "Release v1.0.11 (Build 36): streamline main UI footers and remove technical jarg",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15016,
+          "title": "security(wifi-share): add HTTP security headers and sync AppGroupHub rules with",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -327127,7 +327132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T06:12:34.334Z",
+      "verified_at": "2026-12-19T17:40:34.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -327193,10 +327198,10 @@
       "relative_path": "08_VERIFICATION/kianuni-erosion-cn-verification-protocol-empirical-defect-shield-for-kianuni-ero.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kianuni/Erosion-CN",
       "repository": "Kianuni/Erosion-CN",
-      "source_version": "82ee34b4",
-      "content_hash": "489805d28447303b3c011a7ec8b258b718df8c022d60a9b69a44d871fe962f47",
+      "source_version": "0ca2f2b1",
+      "content_hash": "139f0e76eb01a6123fcdfc197d3b281ecb85049dc48f9cb24f6f367a4e50cb9a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T06:12:35.663Z"
+      "persisted_at": "2026-12-19T17:40:36.116Z"
     },
     "rule-9556": {
       "learning_id": "rule-9556",
@@ -327320,9 +327325,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kianuni-erosion-cn-learnings",
       "repository": "kianuni-erosion-cn-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7c76ea466a63d3e01f8498f92f7130aba7916c0dbc80998c3e92705ca9d1fd9",
+      "content_hash": "e08b301b4a1e89f8ab14f3cdf2167d765b6d106f72e2a8cd02dc85e62d6b518f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T06:12:43.215Z"
+      "persisted_at": "2026-12-19T17:40:42.765Z"
     },
     "domain_intelligence-architecture-intelligence-joreilly-confetti-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-joreilly-confetti-learnings-core-invariants",
@@ -370501,10 +370506,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-architecture-intelligence-kianuni-erosion-cn-core-invariants.md",
       "title": "Architecture Intelligence: Kianuni/Erosion-CN Core Invariants",
       "repository": "Kianuni/Erosion-CN",
-      "source_version": "82ee34b4",
-      "content_hash": "88a9eb7928ce704629ea8c6f530f873ecc7ae98d6df7f69ffe3ec015a3294373",
+      "source_version": "0ca2f2b1",
+      "content_hash": "6767ca711ce3f6f51a348d3094988ee5b6ab87f71af666b27f08f09e403de9bf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T06:12:35.338Z"
+      "persisted_at": "2026-12-19T17:40:35.612Z"
     },
     "rule-10563": {
       "learning_id": "rule-10563",
@@ -370540,9 +370545,9 @@
       "title": "Architecture Intelligence: kianuni-erosion-cn-learnings Core Invariants",
       "repository": "kianuni-erosion-cn-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f592b3b931db71b3aa06b0e836b21d4d5ae44c86cdb6706a85e953a17e16e36",
+      "content_hash": "cd2d487bf6c39d5ab446b1deada0d50ff9c94fc27282e2d968923e291460c21e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T06:12:42.945Z"
+      "persisted_at": "2026-12-19T17:40:42.360Z"
     },
     "rule-10564": {
       "learning_id": "rule-10564",
@@ -520987,13 +520992,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-48TV-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DQTH-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "671b1cacd20b7521db87d0585d6f95cadeb8c6a9e3f480d16105b3765b14ae9b",
+      "content_hash": "d351f2266ff355fbe1690d5c154b2108aa4afb351bb69648beb80f1958fe162b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T11:29:25.940Z"
+      "persisted_at": "2026-12-19T17:40:44.165Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521003,9 +521008,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c04c771d5b40b202703dbf5aae375607901f0a71b3ab8d59751abc23ae6d9f0a",
+      "content_hash": "1ca33e677e6bd5592653a1ffd604ba10608eda3220ab5d3022fb8a718bd92e25",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T11:29:26.246Z"
+      "persisted_at": "2026-12-19T17:40:44.563Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -539557,6 +539562,32 @@
       "content_hash": "36945ca2561f1da0e598233483437f84447ed3b59d414ff51b5615b4a94a87bf",
       "domain_letter": "I",
       "persisted_at": "2026-12-19T17:27:33.917Z"
+    },
+    "rule-15016": {
+      "learning_id": "rule-15016",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15016,
+      "title": "security(wifi-share): add HTTP security headers and sync AppGroupHub rules with",
+      "source_url": "https://github.com/Kianuni/Erosion-CN",
+      "source_version": "0ca2f2b1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T17:40:34.253Z"
+    },
+    "candidate_directive-security-wifi-share-add-http-security-headers-and-sync-appgrouphub-rules-with": {
+      "item_id": "candidate_directive-security-wifi-share-add-http-security-headers-and-sync-appgrouphub-rules-with",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DP27-security-wifi-share-add-http-security-headers-and-sync-appgrouphub-rules-with.md",
+      "title": "security(wifi-share): add HTTP security headers and sync AppGroupHub rules with",
+      "repository": "kianuni-erosion-cn-learnings",
+      "source_version": "HEAD",
+      "content_hash": "acd3886a933f0898c87ebc7ca6a8fe9379df664aaff49c588c7fcf6fd6907c99",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T17:40:41.889Z"
     }
   },
   "ai-builder-brain": {

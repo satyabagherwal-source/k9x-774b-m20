@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-DQYM",
-    "timestamp": "2026-12-17T20:53:21.214Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "821fb2714e2054dc456201f1579ff7e4227027905026e6979355164ac08bcbd8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-VHAQ",
-    "timestamp": "2026-12-17T21:07:08.498Z",
-    "repository": "llamaindex/OCRia-nano",
-    "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
-    "contentHash": "f70ad54f2eca4ff1a36cdd6eb536e1685ec175755811226710cb0c55a3b18d5a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-VRH0",
     "timestamp": "2026-12-17T21:07:21.684Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7460,36 @@
     "repository": "max-sixty/worktrunk",
     "learningId": "learn-github-max-sixty-worktrunk",
     "contentHash": "15b4096e25738f6c21a858d64aaa31663ac6e002d8621d26e1b26f3db1e67bdd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-DDJT",
+    "timestamp": "2026-12-19T17:40:26.969Z",
+    "repository": "FacebookAI/xlm-roberta-base",
+    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
+    "contentHash": "88afb9f9597cf84f9e1e0210a3c83c87caa7c0ab1dd194c698744f1a216c31cb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-DJK4",
+    "timestamp": "2026-12-19T17:40:34.756Z",
+    "repository": "Kianuni/Erosion-CN",
+    "learningId": "learn-github-kianuni-erosion-cn",
+    "contentHash": "f9b432617c47e16903d4483091754538c9686bcc2ed6dbce174c2a4248b22f0e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
