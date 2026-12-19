@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T10:26:30.017Z",
+  "last_updated": "2026-12-19T10:48:25.554Z",
   "directives": [
     {
       "id": "CD-001",
@@ -167660,6 +167660,46 @@
       "source_repo": "software-mansion-react-native-screens",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-71DCFC-android-stack-v5-add-toolbarclipssubview.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-NG15",
+      "directive_title": "throw error on invalid ipc url instead of panicking",
+      "source_repo": "tauri-apps-tauri-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NG15-throw-error-on-invalid-ipc-url-instead-of-panicking.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NIDT",
+      "directive_title": "Add arc2, a typed and config-driven refactor of the ARC solver",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NIDT-add-arc2-a-typed-and-config-driven-refactor-of-the-arc-solver.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A12B15",
+      "directive_title": "throw error on invalid ipc url instead of panicking",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tauri-apps-tauri",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A12B15-throw-error-on-invalid-ipc-url-instead-o.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-B20B89",
+      "directive_title": "Add arc2, a typed and config-driven refactor of the ARC solver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B20B89-add-arc2-a-typed-and-config-driven-refac.md",
       "staged_date": "2026-12-19"
     }
   ]

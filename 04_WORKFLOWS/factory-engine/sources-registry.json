@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T10:25:44.086Z",
-    "lastVerified": "2026-12-19T10:25:44.086Z",
+    "lastChecked": "2026-12-19T10:48:18.576Z",
+    "lastVerified": "2026-12-19T10:48:18.576Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -330,22 +330,21 @@
     "lastVerified": "2026-12-19T10:25:39.027Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T09:15:07.280Z",
-    "lastVerified": "2026-12-19T09:15:07.280Z",
+    "lastChecked": "2026-12-19T10:48:13.084Z",
+    "lastVerified": "2026-12-19T10:48:13.084Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "777925e49971977add7f952693668af3bce561823f54bea220b8e5158aa56cc3",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1d833990"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -424,12 +423,12 @@
     "revisionIdentifier": "1e97e201"
   },
   "run-llama-llama_index": {
-    "name": "run-llama/llama_index",
+    "name": "llama_index",
     "officialUrl": "https://github.com/run-llama/llama_index",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-18T04:03:58.159Z",
-    "lastVerified": "2026-12-18T04:03:58.159Z",
+    "lastChecked": "2026-12-19T10:48:05.237Z",
+    "lastVerified": "2026-12-19T10:48:05.237Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-run-llama-llama_index",
@@ -438,7 +437,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7735c135"
   },
   "tabbyml-tabby": {
     "name": "tabby",
@@ -2381,8 +2381,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T03:21:02.210Z",
-    "lastVerified": "2026-12-19T03:21:02.210Z",
+    "lastChecked": "2026-12-19T10:48:02.675Z",
+    "lastVerified": "2026-12-19T10:48:02.675Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -4352,9 +4352,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-18T06:20:03.753Z",
+    "lastChecked": "2026-12-19T10:48:00.251Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-18T06:20:03.753Z"
+    "lastVerified": "2026-12-19T10:48:00.251Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -4667,12 +4667,12 @@
     "officialUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T21:21:38.481Z",
-    "lastVerified": "2026-12-13T21:21:38.481Z",
+    "lastChecked": "2026-12-19T10:47:55.109Z",
+    "lastVerified": "2026-12-19T10:47:55.109Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
-    "contentHash": "06e3c9295908ebb5482958c419427eea46ca3bab55e268314dd609ce1a8078d6",
+    "contentHash": "1567ec98249933f857d37d85d538bc9c58604f842d2800e895d65c1682355489",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9008,9 +9008,9 @@
   "folkbench-folkbench": {
     "name": "folkbench",
     "officialUrl": "https://github.com/Folkbench/folkbench",
-    "lastChecked": "2026-12-17T19:45:49.643Z",
+    "lastChecked": "2026-12-19T10:47:52.317Z",
     "revisionIdentifier": "9474530f",
-    "lastVerified": "2026-12-17T19:45:49.643Z"
+    "lastVerified": "2026-12-19T10:47:52.317Z"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
     "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
@@ -12021,12 +12021,12 @@
     "officialUrl": "https://github.com/tauri-apps/tauri",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T01:26:38.003Z",
-    "lastVerified": "2026-12-16T01:26:38.003Z",
+    "lastChecked": "2026-12-19T10:48:03.388Z",
+    "lastVerified": "2026-12-19T10:48:03.388Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tauri-apps-tauri",
-    "contentHash": "fa17eae66c024e41911bfdbf7c9cbc84cc48d9219a8281e90f6c02967489ac9e",
+    "contentHash": "650c815aff5996c5a3d79edac2195992c7cdfdbe1fc71edfd6be0e9167842b97",
     "promotedRulesCount": 1,
     "recentFixesCount": 4,
     "closedIssuesCount": 2,

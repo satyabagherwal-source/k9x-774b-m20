@@ -895,8 +895,8 @@
     "sourceUrl": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
     "sourceVersion": "hf-tongyi-mai-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "06e3c9295908ebb5482958c419427eea46ca3bab55e268314dd609ce1a8078d6",
-    "lastHarvestedAt": "2026-12-13T21:21:39.592Z",
+    "contentHash": "1567ec98249933f857d37d85d538bc9c58604f842d2800e895d65c1682355489",
+    "lastHarvestedAt": "2026-12-19T10:47:56.491Z",
     "learningId": "learn-huggingface-tongyi-mai-z-image-turbo"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "1d833990",
+    "sourceVersion": "17cdb27e",
     "license": "Apache-2.0",
-    "contentHash": "777925e49971977add7f952693668af3bce561823f54bea220b8e5158aa56cc3",
-    "lastHarvestedAt": "2026-12-19T07:50:47.138Z",
+    "contentHash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
+    "lastHarvestedAt": "2026-12-19T10:48:14.255Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -8483,10 +8483,10 @@
     "repository": "tauri-apps/tauri",
     "platform": "github",
     "sourceUrl": "https://github.com/tauri-apps/tauri",
-    "sourceVersion": "11a00203",
+    "sourceVersion": "acbafd45",
     "license": "Apache-2.0",
-    "contentHash": "fa17eae66c024e41911bfdbf7c9cbc84cc48d9219a8281e90f6c02967489ac9e",
-    "lastHarvestedAt": "2026-12-16T01:26:39.847Z",
+    "contentHash": "650c815aff5996c5a3d79edac2195992c7cdfdbe1fc71edfd6be0e9167842b97",
+    "lastHarvestedAt": "2026-12-19T10:48:05.789Z",
     "learningId": "learn-github-tauri-apps-tauri"
   },
   "oliviertassinari-react-swipeable-views": {

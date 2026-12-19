@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T10:25:39.854Z",
+  "last_updated": "2026-12-19T10:48:14.407Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1160,14 +1160,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
-      "content_hash": "06e3c9295908ebb5482958c419427eea46ca3bab55e268314dd609ce1a8078d6",
-      "verified_at": "2026-12-13T21:21:39.605Z",
+      "content_hash": "1567ec98249933f857d37d85d538bc9c58604f842d2800e895d65c1682355489",
+      "verified_at": "2026-12-19T10:47:56.512Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T21:21:39.605Z"
+      "last_updated": "2026-12-19T10:47:56.512Z"
     },
     "meta-llama/Meta-Llama-3-8B-Instruct": {
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "777925e49971977add7f952693668af3bce561823f54bea220b8e5158aa56cc3",
-      "verified_at": "2026-12-19T07:50:47.146Z",
+      "content_hash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
+      "verified_at": "2026-12-19T10:48:14.406Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T07:50:47.146Z"
+      "last_updated": "2026-12-19T10:48:14.406Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -12771,14 +12771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tauri-apps-tauri",
-      "content_hash": "fa17eae66c024e41911bfdbf7c9cbc84cc48d9219a8281e90f6c02967489ac9e",
-      "verified_at": "2026-12-16T01:26:39.857Z",
+      "content_hash": "650c815aff5996c5a3d79edac2195992c7cdfdbe1fc71edfd6be0e9167842b97",
+      "verified_at": "2026-12-19T10:48:05.801Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:26:39.857Z"
+      "last_updated": "2026-12-19T10:48:05.801Z"
     },
     "oliviertassinari/react-swipeable-views": {
       "repository": "oliviertassinari/react-swipeable-views",

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-HYZR",
-    "timestamp": "2026-12-17T16:44:41.703Z",
-    "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
-    "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
-    "contentHash": "3203b5f601626a65496ea167f2217d568095def0e9b55ad2614d71862ac2b806",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-I11H",
-    "timestamp": "2026-12-17T16:44:44.357Z",
-    "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
-    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
-    "contentHash": "8ed8f84de1ff48a40f61b0ad35e9bfe1bbcd81736bb2e787bcf46175a06d717d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-ZJTL",
-    "timestamp": "2026-12-17T16:58:21.849Z",
-    "repository": "tencent/Hy4",
-    "learningId": "learn-huggingface-tencent-hy4",
-    "contentHash": "87840e6d886a93ce72cb12e5e06ac6b09baeaa89ec014e2926c70b8ece850b58",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-ZMBP",
     "timestamp": "2026-12-17T16:58:25.093Z",
     "repository": "apache/arrow",
@@ -7492,6 +7447,51 @@
     "contentHash": "213480da9fa43b52441fe40e4e40d7dbb7c84e6c12bfb44cc7ef32f73638f9bc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-MVYC",
+    "timestamp": "2026-12-19T10:47:56.484Z",
+    "repository": "Tongyi-MAI/Z-Image-Turbo",
+    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+    "contentHash": "1567ec98249933f857d37d85d538bc9c58604f842d2800e895d65c1682355489",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-N34N",
+    "timestamp": "2026-12-19T10:48:05.783Z",
+    "repository": "tauri-apps/tauri",
+    "learningId": "learn-github-tauri-apps-tauri",
+    "contentHash": "650c815aff5996c5a3d79edac2195992c7cdfdbe1fc71edfd6be0e9167842b97",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-N9NS",
+    "timestamp": "2026-12-19T10:48:14.248Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

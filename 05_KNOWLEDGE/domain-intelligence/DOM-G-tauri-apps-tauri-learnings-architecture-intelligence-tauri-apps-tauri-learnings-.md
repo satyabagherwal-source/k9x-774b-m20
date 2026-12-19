@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T01:50:54.801Z",
+  "timestamp": "2026-12-19T10:48:22.244Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tauri-apps-tauri-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tauri-apps-tauri-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T01:50:54.801Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T10:48:22.244Z`  
 > **Learning ID**: `LEARN-EVO-tauri-apps-tauri-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tauri-apps-tauri-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source**: github ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
-> **Source Version**: `95e395b0`  
+> **Source Version**: `acbafd45`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T01:50:47.035Z  
+> **Timestamp**: 2026-12-19T10:48:03.396Z  
 > **Learning ID**: `learn-github-tauri-apps-tauri`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T01:50:47.030Z  
+> **Harvest Timestamp**: 2026-12-19T10:48:03.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113588 stars
+- **Stars / Engagement**: 113856 stars
 
 ---
 
@@ -2304,11 +2304,11 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16735** (2026-12-05): **chore: fix typos in comments**
-  *Symptoms*: Fixes a few typos I found in comments, a doc comment and an example message: `SAFTY` (two places in `menu/mod.rs`), `grap`, `softwares`, `isnt`, `perserves` and `satisified`. Only comments and one example string change, no code behavior. 
+- **Issue #16844** (2026-12-19): **fix(runtime-wry): release the window store before native teardown (fix #16811)**
+  *Symptoms*: Closes #16811  ## What caused the panic  When Tao reports `Destroyed`, chaining `borrow_mut().remove(...).is_some()` drops the removed window while the mutable borrow is still live. On Windows, closing a WebView2 controller can dispatch a pending message synchronously. If a single-instance callback calls a window method at that point, the runtime tries to borrow the same store and panics.  ## Changes  - End the borrow before dropping a removed window, its native window handle, or a closed child webview. The exit check still runs after teardown. - Release the store and the dispatcher's window ID lock before native reparenting. After a successful call, check the destination again and find the webview by ID in case a callback changed the list. - Snapshot the webviews before calling `set_theme` on Windows. - Add a regression test and a patch release note for `tauri-runtime-wry`.  ## Regression test  The test puts a drop guard in a listener owned by a real `WindowWrapper`. During teardown the guard checks that the window is gone and that the store permits both shared and mutable access. The test also checks that removing the same ID again returns false.  With the original removal expression in the helper, `window_teardown_can_reenter_the_store` failed with `RefCell already mutably borrowed`. It passes with this fix.  ## Verification  All commands passed on Linux with `CARGO_BUILD_JOBS=2`.  - `cargo test -p tauri-runtime-wry` (1 passed, 1 display-dependent test ignored) - `xvfb-run
 
-- **Issue #16728** (2026-12-05): **fix(core): don't hold the windows lock while checking focus**
-  *Symptoms*: ## Root cause `get_focused_window()` holds the windows lock while calling `is_focused()` on each window. Off the main thread, `is_focused()` waits for the main thread to reply, so if the main thread calls `windows()` at that moment, both threads block forever.   ## Reproduction https://github.com/kanatapple/tauri-deadlock-get_focused_window   It calls `get_focused_window()` from a background thread while the main thread is busy, then calls `windows()` on the main thread. The app hangs after printing:   ``` bg: calling get_focused_window() main: calling windows() ```   ## Fix Clone the window list with `windows()` first, then check focus after the lock is released.   ## Testing Tested on Windows with the reproduction app above. - Before: hangs. - After: both calls return.
+- **Issue #16835** (2026-12-18): **fix(cli): validate the `plugin new` name does not contain path separators**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2325,137 +2325,116 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28cd9068` (2026-12-04)
-**Commit Message**: fix(macros): avoid stack overflow in large invoke handlers (#16692)
+### Incident Patch 1: `acbafd45` (2026-12-18)
+**Commit Message**: fix: throw error on invalid ipc url instead of panicking (#16834)
 
-* fix(macros): avoid inlining command wrappers and box release async futures
-
-* fix(macros): revert unrelated ipc boxing change from PR
-
-* chore: address PR review feedback
-
-**File**: `.changes/generate-handler-inline-never.md` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+---
-+"tauri": patch:bug
-+"tauri-macros": patch:bug
-+---
-+
-+Prevent command wrapper closures generated by `#[tauri::command]` from being inlined into `generate_handler!`, fixing release-build stack overflows on Windows when registering many commands.
-```
-
-**File**: `crates/tauri-macros/src/command/wrapper.rs` (modified, +1/-0)
-```diff
-@@ -344,6 +344,7 @@ pub fn wrapper(attributes: TokenStream, item: TokenStream) -> TokenStream {
-         // The IIFE here is for preventing stack overflow on Windows,
-         // see https://github.com/tauri-apps/tauri/issues/12488
-         {
-+          #[inline(never)]
-           move || {
-             #[allow(unused_imports)]
-             use #root::ipc::private::*;
-```
-
----
-
-### Incident Patch 2: `f581294f` (2026-12-05)
-**Commit Message**: fix(core): don't hold the windows lock while checking focus (#16728)
-
-* fix(core): don't hold the windows lock while checking focus
-
-* fix change file
-
-* fix: normalize change file line endings to LF
-
-**File**: `.changes/focused-window-deadlock.md` (added, +5/-0)
+**File**: `.changes/ipc-invalid-url.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +tauri: "patch:bug"
 +---
 +
-+Fix a deadlock when a background thread calls `Manager::get_focused_window` while the main thread accesses the window list.
++Fix a panic when handling an IPC message with an invalid URL.
 ```
 
-**File**: `crates/tauri/src/manager/mod.rs` (modified, +2/-4)
+**File**: `crates/tauri/src/ipc/protocol.rs` (modified, +8/-2)
 ```diff
-@@ -668,11 +668,9 @@ impl<R: Runtime> AppManager<R> {
+@@ -294,15 +294,21 @@ fn handle_ipc_message<R: Runtime>(request: Request<String>, manager: &AppManager
+     serde_json::from_str::<Message>(request.body()).map_err(Into::into)
+   });
  
-   pub fn get_focused_window(&self) -> Option<Window<R>> {
-     self
--      .window
--      .windows_lock()
--      .values()
-+      .windows()
-+      .into_values()
-       .find(|w| w.is_focused().unwrap_or(false))
--      .cloned()
-   }
++  let message = message.and_then(|message| {
++    Url::parse(&request.uri().to_string())
++      .map(|url| (message, url))
++      .map_err(crate::Error::InvalidUrl)
++  });
++
+   match message {
+-    Ok(message) => {
++    Ok((message, url)) => {
+       let options = message.options.unwrap_or_default();
  
-   pub(crate) fn on_window_close(&self, label: &str) {
+       let request = InvokeRequest {
+         cmd: message.cmd,
+         callback: message.callback,
+         error: message.error,
+-        url: Url::parse(&request.uri().to_string()).expect("invalid IPC request URL"),
++        url,
+         body: message.payload.into(),
+         headers: options.headers.0,
+         invoke_key: message.invoke_key,
 ```
 
 ---
 
-### Incident Patch 3: `56e1d75d` (2026-12-03)
-**Commit Message**: fix(bundler): handle NSIS publisher changes on upgrade (closes #16716) (#16718)
+### Incident Patch 2: `c19b6530` (2026-12-17)
+**Commit Message**: fix(bundler): fix missing Restart Manager macros in custom NSIS templates (#16819)
 
-**File**: `.changes/nsis-publisher-upgrade.md` (added, +5/-0)
+* fix(bundler): include Win\RestartManager.nsh in NSIS process.nsh
+
+* Discard changes to crates/tauri-bundler/src/bundle/windows/nsis/mod.rs
+
+**File**: `.changes/nsis-restart-manager-include.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +"tauri-bundler": "patch:bug"
 +---
 +
-+Fix NSIS upgrades failing with "Error launching installer" after changing `bundle.publisher` and preserve the previous installation location by deriving it from the registered uninstaller path.
++Fix a compilation error in custom NSIS templates that use `utils.nsh` or `process.nsh` without explicitly including `Win\RestartManager.nsh`.
 ```
 
-**File**: `crates/tauri-bundler/src/bundle/windows/nsis/includes/pages/reinstall.nsh` (modified, +1/-1)
+**File**: `crates/tauri-bundler/src/bundle/windows/nsis/includes/process.nsh` (modified, +2/-0)
 ```diff
-@@ -238,7 +238,7 @@ Function PageLeaveReinstall
-       ReadRegStr $UninstallCommand HKLM "$WixUninstallKey" "UninstallString"
-       ExecWait '$UninstallCommand' $UninstallExitCode
-     ${Else}
--      ReadRegStr $PreviousInstallDir SHCTX "${MANUPRODUCTKEY}" ""
-+      Call GetPreviousInstallLocation
-       ReadRegStr $UninstallCommand SHCTX "${UNINSTKEY}" "UninstallString"
-       ${IfThen} $UpdateMode = 1 ${|} StrCpy $UninstallCommand "$UninstallCommand /UPDATE" ${|} ; append /UPDATE
-       ${IfThen} $PassiveMode = 1 ${|} StrCpy $UninstallCommand "$UninstallCommand /P" ${|} ; append /P
-```
-
-**File**: `crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi` (modified, +9/-1)
-```diff
-@@ -696,11 +696,19 @@ Function RestorePreviousInstallLocation
-     Return
-   ${EndIf}
+@@ -3,6 +3,8 @@
+ ; The restart manager reports every process that has the executable open,
+ ; including processes running as a different user.
  
--  ReadRegStr $PreviousInstallDir SHCTX "${MANUPRODUCTKEY}" ""
-+  Call GetPreviousInstallLocation
-   StrCmp $PreviousInstallDir "" +2 0
-     StrCpy $INSTDIR $PreviousInstallDir
- FunctionEnd
- 
-+Function GetPreviousInstallLocation
-+  ; The registered uninstaller path does not depend on the publisher, which may
-+  ; have changed since the previous installation. Strip its surrounding quotes.
-+  ReadRegStr $PreviousInstallDir SHCTX "${UNINSTKEY}" "UninstallString"
-+  StrCpy $PreviousInstallDir $PreviousInstallDir -1 1
-+  ${GetParent} $PreviousInstallDir $PreviousInstallDir
-+FunctionEnd
++!include "Win\RestartManager.nsh"
 +
- Function Skip
-   Abort
- FunctionEnd
+ !define /ifndef ERROR_MORE_DATA 234
+ 
+ ; Messages shown to the user, with the `{{product_name}}`
+```
+
+---
+
+### Incident Patch 3: `5595c047` (2026-12-18)
+**Commit Message**: fix(cli): validate the `plugin new` name does not contain path separators (#16835)
+
+**File**: `.changes/validate-plugin-new-name.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'tauri-cli': 'patch:sec'
++---
++
++Reject path separators in `tauri plugin new` names.
+```
+
+**File**: `crates/tauri-cli/src/plugin/new.rs` (modified, +4/-0)
+```diff
+@@ -73,6 +73,10 @@ impl From<Options> for super::init::Options {
+ }
+ 
+ pub fn command(mut options: Options) -> Result<()> {
++  if options.plugin_name.contains('/') || options.plugin_name.contains('\\') {
++    crate::error::bail!("plugin name must not contain path separators");
++  }
++
+   let cwd = std::env::current_dir().context("failed to get current directory")?;
+   if let Some(dir) = &options.directory {
+     std::fs::create_dir_all(cwd.join(dir))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16735** (2026-12-05): chore: fix typos in comments (@JayPokale)
-- **PR #16728** (2026-12-05): fix(core): don't hold the windows lock while checking focus (@kanatapple)
-- **PR #16720** (2026-12-03): fix(bundler): read NSIS flags from parameters (fix #16660) (@amrbashir)
-- **PR #16719** (closed): fix(bundler): give the AppImage's AppRun mode 0755 (@mayocream)
-- **PR #16718** (2026-12-03): fix(bundler): handle NSIS publisher changes on upgrade (closes #16716) (@amrbashir)
-- **PR #16715** (closed): Guard Windows kill_before_dev_process against PID reuse and cycles (@theluckystrike)
+- **PR #16844** (closed): fix(runtime-wry): release the window store before native teardown (fix #16811) (@Dingtaiqi)
+- **PR #16835** (2026-12-18): fix(cli): validate the `plugin new` name does not contain path separators (@FabianLars)
+- **PR #16834** (2026-12-18): fix: throw error on invalid ipc url instead of panicking (@FabianLars)
+- **PR #16823** (2026-12-17): ci: use preinstalled NDK in test-android workflow (@JaviCKP)
+- **PR #16820** (2026-12-17): chore(deps): update dependency rollup to v5 (@renovate[bot])
+- **PR #16819** (2026-12-17): fix(bundler): fix missing Restart Manager macros in custom NSIS templates (@hhelibeb)
 
 ---
 
@@ -2475,26 +2454,25 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macros): avoid stack overflow in large invoke handlers
+## X. throw error on invalid ipc url instead of panicking
 
 **RULE**:
-When implementing operations in `.changes/generate-handler-inline-never.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changes/ipc-invalid-url.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28cd9068`: macros): avoid stack overflow in large invoke handlers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `acbafd45`: throw error on invalid ipc url instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/generate-handler-inline-never.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/ipc-invalid-url.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
 ---
-"tauri": patch:bug
-"tauri-macros": patch:bug
+tauri: "patch:bug"
 ---
 
-Prevent command wrapper closures generated by `#[tauri::command]` from being inlined into `generate_handler!`, fixing release-build stack overflows on Windows when registering many commands.
+Fix a panic when handling an IPC message with an invalid URL.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2504,7 +2482,7 @@ Prevent command wrapper closures generated by `#[tauri::command]` from being inl
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28cd9068` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `acbafd45` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

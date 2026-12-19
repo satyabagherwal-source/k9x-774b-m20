@@ -20348,3 +20348,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-19T10:25:30.808Z |
 | `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `0854cd97` | Multi-dimensional audit evidence | 2026-12-19T10:25:39.841Z |
 | `learn-dom-d-b45eb658` | `project://hf-unsloth-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md` | 2026-12-19T10:26:24.609Z |
+| `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-19T10:47:56.491Z |
+| `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `acbafd45` | Multi-dimensional audit evidence | 2026-12-19T10:48:05.789Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `17cdb27e` | Multi-dimensional audit evidence | 2026-12-19T10:48:14.255Z |

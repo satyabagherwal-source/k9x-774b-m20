@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T10:26:30.488Z",
+  "last_updated": "2026-12-19T10:48:25.996Z",
   "total_records": 4453,
   "domains": {
     "A": {
@@ -14789,8 +14789,8 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tongyi-mai-z-image-turbo-research-knowledge-intelligence-tongyi-mai-z-image-t.md",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
-      "content_hash": "40a5069f1790bbfcab24c37372c3b00e512c659f09a206f15dad70bd7cf3e5b3",
-      "created_at": "2026-12-13T21:21:40.046Z"
+      "content_hash": "87bd0ff319f968a78b9a9d748b2d3e81983eda73ce54998e7bfac20792aa52dd",
+      "created_at": "2026-12-19T10:47:57.001Z"
     },
     "DOM-D-38E3B6C2": {
       "record_id": "DOM-D-38E3B6C2",
@@ -14840,8 +14840,8 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tongyi-mai-z-image-turbo-learnings-research-knowledge-intelligence-hf-tongyi-.md",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
-      "content_hash": "e0d5d54d67459dbea92b2942ac7ddb65896dd6d4e286501fca5ba1a596defa7d",
-      "created_at": "2026-12-13T21:21:51.727Z"
+      "content_hash": "8e959f39b11b3b1864e52811aedca370d97db27ee08fcc07cc074f5c8e333644",
+      "created_at": "2026-12-19T10:48:19.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-2-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-2-5-core-invariants",
@@ -18216,8 +18216,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "401fa4f3461f6299b2d90aac09e51c434607be48fb3639064c961b42127feea6",
-      "created_at": "2026-12-18T16:32:07.590Z"
+      "content_hash": "eda8353e5c014e803712298a58a1e261e723bd8cea1a9704f391df6b293db746",
+      "created_at": "2026-12-19T10:48:15.320Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18276,8 +18276,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "65f0fdbe5bc436d64538ad663d211d214eb135c98c3526f555253a2bdf62d03b",
-      "created_at": "2026-12-17T07:35:10.317Z"
+      "content_hash": "6bb80a60a2334beb57983af649afa6d47682a48b07d5ce98f0f4da8d8a5326ac",
+      "created_at": "2026-12-19T10:48:25.996Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -48052,8 +48052,8 @@
       "title": "Architecture Intelligence: tauri-apps/tauri Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tauri-apps-tauri-architecture-intelligence-tauri-apps-tauri-core-invariants.md",
       "repository": "tauri-apps/tauri",
-      "content_hash": "6eb05b9b4af3ea257688d0c173d0cd012fbd6c23fb961a02976f849481270e26",
-      "created_at": "2026-12-06T01:50:48.885Z"
+      "content_hash": "9ec88f39d0e8d6e83f1cab9ab529c3da13dcf654016c514b9e618c9bd2a46eaa",
+      "created_at": "2026-12-19T10:48:06.711Z"
     },
     "domain_intelligence-architecture-intelligence-tauri-apps-tauri-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tauri-apps-tauri-learnings-core-invariants",
@@ -48061,8 +48061,8 @@
       "title": "Architecture Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tauri-apps-tauri-learnings-architecture-intelligence-tauri-apps-tauri-learnings-.md",
       "repository": "tauri-apps-tauri-learnings",
-      "content_hash": "9fbb67f0c135f4bff3e4e7330f2ac13d33c3adb06a8c38beb94a38abddb40e24",
-      "created_at": "2026-12-06T01:50:55.189Z"
+      "content_hash": "e8e832b989f02f0b42cc4b409c3d92e84f777ec6b8202558f9d9974758d24ea6",
+      "created_at": "2026-12-19T10:48:22.935Z"
     },
     "domain_intelligence-technical-construction-intelligence-saffsanity-sill-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-saffsanity-sill-core-invariants",

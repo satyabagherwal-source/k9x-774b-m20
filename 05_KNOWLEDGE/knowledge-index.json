@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T10:26:30.916Z",
+  "last_updated": "2026-12-19T10:48:26.380Z",
   "total_verified_learnings": 9362,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38290,
+  "total_items": 38293,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227342,7 +227342,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "06e3c9295908ebb5482958c419427eea46ca3bab55e268314dd609ce1a8078d6",
+      "content_hash": "1567ec98249933f857d37d85d538bc9c58604f842d2800e895d65c1682355489",
       "dossier_path": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "promoted_rules": [],
@@ -227351,7 +227351,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T21:21:39.169Z",
+      "verified_at": "2026-12-19T10:47:56.017Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227368,9 +227368,9 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "40a5069f1790bbfcab24c37372c3b00e512c659f09a206f15dad70bd7cf3e5b3",
+      "content_hash": "87bd0ff319f968a78b9a9d748b2d3e81983eda73ce54998e7bfac20792aa52dd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T21:21:40.046Z"
+      "persisted_at": "2026-12-19T10:47:57.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar",
@@ -227380,9 +227380,9 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0d5d54d67459dbea92b2942ac7ddb65896dd6d4e286501fca5ba1a596defa7d",
+      "content_hash": "8e959f39b11b3b1864e52811aedca370d97db27ee08fcc07cc074f5c8e333644",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T21:21:51.727Z"
+      "persisted_at": "2026-12-19T10:48:19.452Z"
     },
     "learn-huggingface-meituan-longcat-longcat-2-5": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
@@ -238019,8 +238019,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "1d833990",
-      "content_hash": "777925e49971977add7f952693668af3bce561823f54bea220b8e5158aa56cc3",
+      "source_version": "17cdb27e",
+      "content_hash": "884934762694f28068f18e8f954ce71d5d2a5418cfa0860baf827ebe85340ad1",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238725,7 +238725,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T07:50:46.802Z",
+      "verified_at": "2026-12-19T10:48:13.775Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238779,10 +238779,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1d833990",
-      "content_hash": "2610ea43bb376c7826f57e52a3ed4794a11ba2e6bfc00f3ec6bb254424e0b646",
+      "source_version": "17cdb27e",
+      "content_hash": "2324386361a963582758ce49a642e37c4fa8df7af9d1ec0d754db455717189bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T07:50:48.074Z"
+      "persisted_at": "2026-12-19T10:48:15.705Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240372,9 +240372,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "18cb8f1bd8e5df2cc854f458d1030fd18d3ead850f93a7dd482629b8c15acdaa",
+      "content_hash": "85c236e70363f56e7de23e0cd7d8f2034ee7e971f58219aa5fb708e17bc7a7d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T07:51:23.701Z"
+      "persisted_at": "2026-12-19T10:48:26.380Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -240943,10 +240943,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "54b6d2a6",
-      "content_hash": "401fa4f3461f6299b2d90aac09e51c434607be48fb3639064c961b42127feea6",
+      "source_version": "17cdb27e",
+      "content_hash": "eda8353e5c014e803712298a58a1e261e723bd8cea1a9704f391df6b293db746",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T16:32:07.590Z"
+      "persisted_at": "2026-12-19T10:48:15.320Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -240968,9 +240968,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "65f0fdbe5bc436d64538ad663d211d214eb135c98c3526f555253a2bdf62d03b",
+      "content_hash": "6bb80a60a2334beb57983af649afa6d47682a48b07d5ce98f0f4da8d8a5326ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T07:35:10.317Z"
+      "persisted_at": "2026-12-19T10:48:25.996Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -287384,8 +287384,8 @@
       "slug": "tauri-apps-tauri",
       "platform": "github",
       "source_url": "https://github.com/tauri-apps/tauri",
-      "source_version": "11a00203",
-      "content_hash": "fa17eae66c024e41911bfdbf7c9cbc84cc48d9219a8281e90f6c02967489ac9e",
+      "source_version": "acbafd45",
+      "content_hash": "650c815aff5996c5a3d79edac2195992c7cdfdbe1fc71edfd6be0e9167842b97",
       "dossier_path": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "promoted_rules": [
@@ -287433,6 +287433,11 @@
           "number": 14272,
           "title": "declare the Android env vars the build script reads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14969,
+          "title": "throw error on invalid ipc url instead of panicking",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287440,7 +287445,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:26:39.453Z",
+      "verified_at": "2026-12-19T10:48:05.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287494,10 +287499,10 @@
       "relative_path": "08_VERIFICATION/tauri-apps-tauri-verification-protocol-empirical-defect-shield-for-tauri-apps-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps/tauri",
       "repository": "tauri-apps/tauri",
-      "source_version": "11a00203",
-      "content_hash": "915a5d97e1fffa7f1503a1a99ff434944c9ec6709818671626b06fa2e551d99e",
+      "source_version": "acbafd45",
+      "content_hash": "5c8618bb0ff7759d0b97e133a8231612524139226b7bd2f55c6896c0e9ff2e89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:26:41.034Z"
+      "persisted_at": "2026-12-19T10:48:07.126Z"
     },
     "rule-8866": {
       "learning_id": "rule-8866",
@@ -287605,9 +287610,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps-tauri-learnings",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "a472e12ef295f986576058c3f345159f945a93f1c3e042a753ef7a4e3f4b5cec",
+      "content_hash": "550817ff90181f7466cbd9c63fffd2d694eb6d0ff37547f99c37b76d9ea265d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:27:00.530Z"
+      "persisted_at": "2026-12-19T10:48:23.324Z"
     },
     "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries": {
       "item_id": "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries",
@@ -374449,10 +374454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tauri-apps-tauri-architecture-intelligence-tauri-apps-tauri-core-invariants.md",
       "title": "Architecture Intelligence: tauri-apps/tauri Core Invariants",
       "repository": "tauri-apps/tauri",
-      "source_version": "95e395b0",
-      "content_hash": "6eb05b9b4af3ea257688d0c173d0cd012fbd6c23fb961a02976f849481270e26",
+      "source_version": "acbafd45",
+      "content_hash": "9ec88f39d0e8d6e83f1cab9ab529c3da13dcf654016c514b9e618c9bd2a46eaa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T01:50:48.885Z"
+      "persisted_at": "2026-12-19T10:48:06.711Z"
     },
     "rule-10666": {
       "learning_id": "rule-10666",
@@ -374552,9 +374557,9 @@
       "title": "Architecture Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fbb67f0c135f4bff3e4e7330f2ac13d33c3adb06a8c38beb94a38abddb40e24",
+      "content_hash": "e8e832b989f02f0b42cc4b409c3d92e84f777ec6b8202558f9d9974758d24ea6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T01:50:55.189Z"
+      "persisted_at": "2026-12-19T10:48:22.935Z"
     },
     "candidate_directive-selector-return-cloud-target-encoding-errors": {
       "item_id": "candidate_directive-selector-return-cloud-target-encoding-errors",
@@ -537331,6 +537336,44 @@
       "content_hash": "1a3bc3611ca9ece778216bedb573ea2ebbd418cb46170c85ed5f90cc21d95a50",
       "domain_letter": "D",
       "persisted_at": "2026-12-19T10:26:25.399Z"
+    },
+    "rule-14969": {
+      "learning_id": "rule-14969",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14969,
+      "title": "throw error on invalid ipc url instead of panicking",
+      "source_url": "https://github.com/tauri-apps/tauri",
+      "source_version": "acbafd45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T10:48:05.238Z"
+    },
+    "candidate_directive-throw-error-on-invalid-ipc-url-instead-of-panicking": {
+      "item_id": "candidate_directive-throw-error-on-invalid-ipc-url-instead-of-panicking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NG15-throw-error-on-invalid-ipc-url-instead-of-panicking.md",
+      "title": "throw error on invalid ipc url instead of panicking",
+      "repository": "tauri-apps-tauri-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2ec6e0d5abf5508829f8eee44512b46832d07bfc4122cb609c8bd3fa7569f0df",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T10:48:22.506Z"
+    },
+    "candidate_directive-add-arc2-a-typed-and-config-driven-refactor-of-the-arc-solver": {
+      "item_id": "candidate_directive-add-arc2-a-typed-and-config-driven-refactor-of-the-arc-solver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NIDT-add-arc2-a-typed-and-config-driven-refactor-of-the-arc-solver.md",
+      "title": "Add arc2, a typed and config-driven refactor of the ARC solver",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae444b258bc159e537b37ffa0a663bd81947f0c744671ae657c1e12ad73b57bd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T10:48:25.554Z"
     }
   },
   "ai-builder-brain": {

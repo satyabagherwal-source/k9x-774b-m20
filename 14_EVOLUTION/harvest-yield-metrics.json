@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T10:25:39.849Z",
-  "total_cycles_completed": 19091,
-  "total_learnings_persisted": 19091,
-  "total_rules_promoted": 16192,
+  "last_updated": "2026-12-19T10:48:14.402Z",
+  "total_cycles_completed": 19094,
+  "total_learnings_persisted": 19094,
+  "total_rules_promoted": 16193,
   "history": [
-    {
-      "timestamp": "2026-12-18T18:52:24.304Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T18:52:31.032Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T18:54:06.893Z",
-      "repository": "BILGEM-AI/Bilge-9B-base",
-      "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T19:12:47.050Z",
       "repository": "convaiinnovations/laya",
@@ -1403,6 +1382,27 @@
       "repository": "software-mansion/react-native-screens",
       "learningId": "learn-github-software-mansion-react-native-screens",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T10:47:56.508Z",
+      "repository": "Tongyi-MAI/Z-Image-Turbo",
+      "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T10:48:05.797Z",
+      "repository": "tauri-apps/tauri",
+      "learningId": "learn-github-tauri-apps-tauri",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T10:48:14.402Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

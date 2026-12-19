@@ -20315,3 +20315,6 @@
 | `CYCLE-20261219-U1M9` | `2026-12-19T10:25:30.801Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`9737282b...`) |
 | `CYCLE-20261219-U8L7` | `2026-12-19T10:25:39.835Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14968` | Yes (`213480da...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T10:26:24.609Z` | `hf-unsloth-muse-glimmer-1.5-30b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B45EB658` [Domain D] | Yes (`1f1cbd23...`) |
+| `CYCLE-20261219-MVYC` | `2026-12-19T10:47:56.484Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`1567ec98...`) |
+| `CYCLE-20261219-N34N` | `2026-12-19T10:48:05.783Z` | `tauri-apps/tauri` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14969` | Yes (`650c815a...`) |
+| `CYCLE-20261219-N9NS` | `2026-12-19T10:48:14.248Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`88493476...`) |
