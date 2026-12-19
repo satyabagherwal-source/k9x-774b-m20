@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-SYQC",
-    "timestamp": "2026-12-17T14:33:16.500Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "ca20780a92f10cab4ecc1e04114cd2baefd8f0c94f130c682a15f195c41c018e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-T2JP",
-    "timestamp": "2026-12-17T14:33:21.445Z",
-    "repository": "react/react-native-web",
-    "learningId": "learn-github-react-react-native-web",
-    "contentHash": "b53729ce690d3f46303ff403da56497f7b434e37dc0427eb7e9d533296dbdc4a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-T3SF",
-    "timestamp": "2026-12-17T14:33:23.055Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "a87d5eb3326176d69bbc7e2bd382cb93dc2b2b1ca3014121faef38b4709053d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-ARFD",
     "timestamp": "2026-12-17T14:47:06.841Z",
     "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
@@ -7490,6 +7445,51 @@
     "repository": "meta/folly",
     "learningId": "learn-github-meta-folly",
     "contentHash": "19ca846eee93237dc9112ec02790ff0b988046b05588ca9775bc2a82d424efcd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-X8Y8",
+    "timestamp": "2026-12-19T07:40:02.576Z",
+    "repository": "CompVis/stable-diffusion-v1-4",
+    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+    "contentHash": "249346619290af8aaa267d67b275e7a26976bb5e2bb8a0c068de62f7554b9edb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-XB69",
+    "timestamp": "2026-12-19T07:40:05.457Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "2f7b8e408a27fddee41ea82303109753fd0d41c60b129fbb7af2db402461ea23",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-XG1H",
+    "timestamp": "2026-12-19T07:40:11.765Z",
+    "repository": "TypeWhisper/typewhisper-mac",
+    "learningId": "learn-github-typewhisper-typewhisper-mac",
+    "contentHash": "4471e06f3164a005052cd32c93b5df5542bcf16473032eda223bd44b90467aae",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

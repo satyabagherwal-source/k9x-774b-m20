@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T07:25:10.357Z",
+  "last_updated": "2026-12-19T07:40:21.467Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T05:15:22.619Z",
@@ -153,7 +153,7 @@
       "staged_for_review": 1
     },
     "google-tcmalloc-learnings.md": {
-      "processed_at": "2026-12-17T17:24:42.454Z",
+      "processed_at": "2026-12-19T07:40:16.535Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1813,7 +1813,7 @@
       "staged_for_review": 0
     },
     "typewhisper-typewhisper-mac-learnings.md": {
-      "processed_at": "2026-12-15T23:35:47.397Z",
+      "processed_at": "2026-12-19T07:40:19.434Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2243,7 +2243,7 @@
       "staged_for_review": 0
     },
     "hf-compvis-stable-diffusion-v1-4-learnings.md": {
-      "processed_at": "2026-12-13T19:42:44.112Z",
+      "processed_at": "2026-12-19T07:40:18.491Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12081,
+  "total_dossiers_evaluated": 12084,
   "total_canonical_promoted": 1076,
-  "total_staged_for_review": 8918
+  "total_staged_for_review": 8920
 }

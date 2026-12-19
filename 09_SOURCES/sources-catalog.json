@@ -805,8 +805,8 @@
     "sourceUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
     "sourceVersion": "hf-compvis-stable-diffusion-v1-4",
     "license": "Open-Source",
-    "contentHash": "b5640c39721ec9d9e6bdc74a4d880f9b9949d15cbea224d20aaa7adecc220f75",
-    "lastHarvestedAt": "2026-12-13T19:42:23.800Z",
+    "contentHash": "249346619290af8aaa267d67b275e7a26976bb5e2bb8a0c068de62f7554b9edb",
+    "lastHarvestedAt": "2026-12-19T07:40:02.582Z",
     "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4"
   },
   "hf-meta-llama-meta-llama-3-8b": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "3c1e19ea",
+    "sourceVersion": "ce325e7d",
     "license": "Apache-2.0",
-    "contentHash": "0129db153c6874e8f13481af1ed64331d8814d81ecdeee1382060154d5e73733",
-    "lastHarvestedAt": "2026-12-17T17:24:22.165Z",
+    "contentHash": "2f7b8e408a27fddee41ea82303109753fd0d41c60b129fbb7af2db402461ea23",
+    "lastHarvestedAt": "2026-12-19T07:40:05.463Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -10103,10 +10103,10 @@
     "repository": "TypeWhisper/typewhisper-mac",
     "platform": "github",
     "sourceUrl": "https://github.com/TypeWhisper/typewhisper-mac",
-    "sourceVersion": "5efe74cc",
+    "sourceVersion": "57030785",
     "license": "GPL-3.0",
-    "contentHash": "cbaa29c0e152ff854f43748833511aefe4070ea6740034b8d3ffaf5a7275ae6f",
-    "lastHarvestedAt": "2026-12-15T23:35:41.171Z",
+    "contentHash": "4471e06f3164a005052cd32c93b5df5542bcf16473032eda223bd44b90467aae",
+    "lastHarvestedAt": "2026-12-19T07:40:11.771Z",
     "learningId": "learn-github-typewhisper-typewhisper-mac"
   },
   "vitest-dev-vitest": {

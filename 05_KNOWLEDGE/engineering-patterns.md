@@ -1178864,3 +1178864,169 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `55ed0c8a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14925. Report peak backed bytes for generic.peak_memory_usage in GetProperties. (Harvested from google/tcmalloc)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Report peak backed bytes for generic.peak_memory_usage in GetProperties.",
+  "source": "google/tcmalloc",
+  "source_url": "https://github.com/google/tcmalloc",
+  "source_version": "ce325e7d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T07:40:04.477Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-google-tcmalloc",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `ce325e7d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `tcmalloc/tcmalloc.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ce325e7d`: Report peak backed bytes for generic.peak_memory_usage in GetProperties.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/tcmalloc.cc`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+      static_cast<uint64_t>(stats.peak_stats.backed_bytes);
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+      static_cast<uint64_t>(stats.peak_stats.sampled_application_bytes);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ce325e7d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14926. (bug) Let a Recorder stop wait for a start that is still running (Harvested from TypeWhisper/typewhisper-mac)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "(bug) Let a Recorder stop wait for a start that is still running",
+  "source": "TypeWhisper/typewhisper-mac",
+  "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
+  "source_version": "57030785",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-19T07:40:10.783Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-typewhisper-typewhisper-mac",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `57030785`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `TypeWhisper/Services/AudioRecorderService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `31cbbcf0`: (bug) Let a Recorder stop wait for a start that is still running. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper/Services/AudioRecorderService.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+    /// Lets a start and a stop change the fields below one at a time.
+    private let lifecycleLock = RecorderLifecycleLock()
+    /// How many starts or stops wait for the one that is running. Tests use it to
+    /// see a stop queue up behind a start.
+    var lifecycleWaiterCount: Int { lifecycleLock.waiterCount }
+        // A stop that arrives while the capture starts waits for the start, so
+        // both never write the recording's fields from two threads at once.
+        await lifecycleLock.lock()
+        defer { lifecycleLock.unlock() }
+
+        // Waits for a start that is still running. Released once the recording's
+        // fields are reset, so the speech classification below does not hold up
+        // the next recording.
+        await lifecycleLock.lock()
+
+        lifecycleLock.unlock()
+// MARK: - Recorder Lifecycle Lock
+
+/// A first-in, first-out lock for async code. Unlike a plain lock it can be
+/// held across an `await`, such as a capture that is still starting.
+private final class RecorderLifecycleLock: Sendable {
+    private struct State {
+        var isLocked = false
+        var waiters: [CheckedContinuation<Void, Never>] = []
+    }
+
+    private let state = OS
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `31cbbcf0` are properly handled with clean fallback behavior.

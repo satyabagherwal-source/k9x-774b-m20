@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-19T07:25:05.603Z",
-    "lastVerified": "2026-12-19T07:25:05.603Z",
+    "lastChecked": "2026-12-19T07:40:16.273Z",
+    "lastVerified": "2026-12-19T07:40:16.273Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -241,9 +241,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-19T06:43:39.528Z",
+    "lastChecked": "2026-12-19T07:40:14.129Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-19T06:43:39.528Z"
+    "lastVerified": "2026-12-19T07:40:14.129Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1620,9 +1620,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-19T01:24:46.723Z",
+    "lastChecked": "2026-12-19T07:40:08.922Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-19T01:24:46.723Z"
+    "lastVerified": "2026-12-19T07:40:08.922Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -3815,9 +3815,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-18T04:28:25.084Z",
+    "lastChecked": "2026-12-19T07:40:06.432Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-18T04:28:25.084Z"
+    "lastVerified": "2026-12-19T07:40:06.432Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -4128,12 +4128,12 @@
     "officialUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T19:42:22.848Z",
-    "lastVerified": "2026-12-13T19:42:22.848Z",
+    "lastChecked": "2026-12-19T07:40:01.462Z",
+    "lastVerified": "2026-12-19T07:40:01.462Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-    "contentHash": "b5640c39721ec9d9e6bdc74a4d880f9b9949d15cbea224d20aaa7adecc220f75",
+    "contentHash": "249346619290af8aaa267d67b275e7a26976bb5e2bb8a0c068de62f7554b9edb",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7756,12 +7756,12 @@
     "lastVerified": "2026-12-17T16:16:24.083Z"
   },
   "kividbio-kividb": {
-    "name": "kividbio/kividb",
+    "name": "kividb",
     "officialUrl": "https://github.com/kividbio/kividb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T01:50:27.031Z",
-    "lastVerified": "2026-12-18T01:50:27.031Z",
+    "lastChecked": "2026-12-19T07:40:11.259Z",
+    "lastVerified": "2026-12-19T07:40:11.259Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kividbio-kividb",
@@ -7770,7 +7770,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "213de5f5"
   },
   "agent-of-empires-agent-of-empires": {
     "name": "agent-of-empires/agent-of-empires",
@@ -8612,14 +8613,14 @@
     "officialUrl": "https://github.com/google/tcmalloc",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-17T17:24:19.832Z",
-    "lastVerified": "2026-12-17T17:24:19.832Z",
+    "lastChecked": "2026-12-19T07:40:03.404Z",
+    "lastVerified": "2026-12-19T07:40:03.404Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "0129db153c6874e8f13481af1ed64331d8814d81ecdeee1382060154d5e73733",
+    "contentHash": "2f7b8e408a27fddee41ea82303109753fd0d41c60b129fbb7af2db402461ea23",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11775,14 +11776,14 @@
     "officialUrl": "https://github.com/TypeWhisper/typewhisper-mac",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-15T23:35:39.505Z",
-    "lastVerified": "2026-12-15T23:35:39.505Z",
+    "lastChecked": "2026-12-19T07:40:09.769Z",
+    "lastVerified": "2026-12-19T07:40:09.769Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-typewhisper-typewhisper-mac",
-    "contentHash": "cbaa29c0e152ff854f43748833511aefe4070ea6740034b8d3ffaf5a7275ae6f",
+    "contentHash": "4471e06f3164a005052cd32c93b5df5542bcf16473032eda223bd44b90467aae",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T23:35:48.674Z",
+  "timestamp": "2026-12-19T07:40:19.835Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-typewhisper-typewhisper-mac-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [typewhisper-typewhisper-mac-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T23:35:48.674Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T07:40:19.835Z`  
 > **Learning ID**: `LEARN-EVO-typewhisper-typewhisper-mac-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), E (Creative Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from typewhisper-typewhisper-mac-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source**: github ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
-> **Source Version**: `5efe74cc`  
+> **Source Version**: `57030785`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T23:35:39.511Z  
+> **Timestamp**: 2026-12-19T07:40:09.776Z  
 > **Learning ID**: `learn-github-typewhisper-typewhisper-mac`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T23:35:39.505Z  
+> **Harvest Timestamp**: 2026-12-19T07:40:09.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local speech-to-text for macOS  on-device AI, fully private, optional cloud
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1986 stars
+- **Stars / Engagement**: 1992 stars
 
 ---
 
@@ -2061,1158 +2061,855 @@ enum SetupWizardEngineLimitation: Equatable, Sendable {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19a4cf3f` (2026-12-14)
-**Commit Message**: (bug) Harden the local API server and Remote Link (#2180)
+### Incident Patch 1: `31cbbcf0` (2026-12-16)
+**Commit Message**: (bug) Let a Recorder stop wait for a start that is still running (#2209)
 
-* Check the file extension before the path in transcribe/local-file
+* (bug) Let a Recorder stop wait for a start that is still running
 
-The endpoint looked for the file first and reported a missing file and an
-unsupported format with different messages. It now checks the extension
-first and answers both cases with the same message.
+AudioRecorderService.startRecording and stopCapture both run off the main
+actor. A stop that came while the start waited for its capture (the
+system audio stream, or a test override) reset finalOutputURL, micTempURL
+and the other recording fields from another thread while the start was
+still writing them. The test host crashed when it released the service
+(EXC_BREAKPOINT in swift_unknownObjectRelease, destroying a URL? in
+deinit): testManualStopDuringCalendarStartupPersistsMetadata crashed in
+run 19 and run 74 of two local 200-run loops, and once in CI on #2201.
 
-* Always require the API token
+A first-in, first-out async lock now lets a start and a stop run one at a
+time. The stop releases it once the recording's fields are reset, before
+the speech classification, so a following recording does not wait for it.
 
-The API server could still run without a token: when it was already on
-before the token existed, or when "Require API Token" was turned off. The
-setting is gone and the token is always required.
+* (bug) Wait in the start and stop test until the stop queues behind the start
 
-A server that ran without a token requires it after the update. Settings
-shows a note about that until the user dismisses it, and the token row
-with "Copy API Token" is always there while the server runs.
+The test slept 200 ms and checked that the stop had not finished. If the
+stop task had not run yet, the test passed without a stop waiting on the
+lock. The service now reports how many c
 
-* Check API requests from their headers and bound what a connection can use
-
-The server buffered a request completely, up to 256 MiB, before it looked
-at Host, Origin or the token, and kept idle connections open indefinitely.
-
-It now reads the headers first, limited to 64 KiB, and runs the router's
-checks on them. A refused request is answered without its body being
-read. The search for the end of the headers continues where it stopped
-
-**File**: `README.md` (modified, +54/-46)
+**File**: `TypeWhisper/Services/AudioRecorderService.swift` (modified, +57/-0)
 ```diff
-@@ -327,29 +327,33 @@ TypeWhisper includes the Local LLM (MLX) plugin for on-device prompt processing
+@@ -710,6 +710,11 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+     private(set) var systemAudioStartDate: Date?
+     private let systemAudioDiagnosticsLock = OSAllocatedUnfairLock(initialState: SystemAudioCaptureDiagnostics())
  
- ## HTTP API
++    /// Lets a start and a stop change the fields below one at a time.
++    private let lifecycleLock = RecorderLifecycleLock()
++    /// How many starts or stops wait for the one that is running. Tests use it to
++    /// see a stop queue up behind a start.
++    var lifecycleWaiterCount: Int { lifecycleLock.waiterCount }
+     private var micTempURL: URL?
+     private var systemTempURL: URL?
+     private var finalOutputURL: URL?
+@@ -901,6 +906,11 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+             throw RecorderError.noSourceEnabled
+         }
  
--The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts.
-+The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts. Address it as `127.0.0.1`, as the examples do, not as `localhost`: that name can also resolve to `::1`, where TypeWhisper does not listen.
- 
- Enable the API server in Settings > Advanced (default port: `8978`).
- 
- ### Authentication
- 
--The API server requires a bearer token by default. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
-+The API server requires a bearer token. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
- 
- ```bash
- TYPEWHISPER_API_TOKEN="$(jq -r '.token' "$HOME/Library/Application Support/TypeWhisper/api-discovery.json")"
--curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://localhost:8978/v1/models
-+curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://127.0.0.1:8978/v1/models
- ```
- 
- The `X-TypeWhisper-API-Token` header works as well. Every endpoint except `GET /v1/status` needs the token; the examples below leave the header out for brevity. Settings > Advanced > Copy API Token copies it to the clipboard.
- 
--If the API server is turned on without a token when you update to 1.8.0, it keeps running without one until **Require API Token** is turned on, and Settings shows a warning. A server that was off during the update requires the token once it is turned on.
-+The discovery file exists only while the server listens. TypeWhisper writes it once the port is bound and removes it when the server stops or the app quits. If another process already uses the port, the server does not start and writes no file. Settings > Advanced > Renew replaces the token; tools that read the discovery file pick up the new one.
++        // A stop that arrives while the capture starts waits for the start, so
++        // both never write the recording's fields from two threads at once.
++        await lifecycleLock.lock()
++        defer { lifecycleLock.unlock() }
 +
-+Earlier versions could run the server without a token. That option is gone: a server that ran without one requires the token after the update, and Settings says so once. Scripts that sent no token need the `Authorization` header from then on, and the browser extension for Chrome and Firefox needs the token in its settings. The Safari extension gets it from TypeWhisper.
+         self.micEnabled = micEnabled
+         self.systemAudioEnabled = systemAudioEnabled
+         self.outputFormat = format
+@@ -1003,6 +1013,11 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+     }
  
- Independent of the token, the server rejects requests that browsers send on behalf of other websites: a `Host` header other than `127.0.0.1`, `localhost`, or `[::1]`, an `Origin` from a website not served from this Mac (including `null`), and `Sec-Fetch-Site: cross-site` unless the `Origin` is a page served from this Mac. Such requests get `403`. Requests without these headers, such as those from `curl` or scripts, are not affected.
- 
-+The server runs these checks and the token check as soon as the headers arrive and answers before it reads the body. Headers are limited to 64 KiB and must arrive within 10 seconds, a body up to 256 MiB may pause for at most 30 seconds, and at most 32 requests are handled at a time (`503` beyond that).
+     func stopCapture(includeTranscriptionSamples: Bool = false) async -> StoppedRecording {
++        // Waits for a start that is still running. Released once the recording's
++        // fields are reset, so the speech classification below does not hold up
++        // the next recording.
++        await lifecycleLock.lock()
 +
- ### Check Status
+         // Stop timer
+         durationTimer?.invalidate()
+         durationTimer = nil
+@@ -1072,6 +1087,7 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+             self.micLevel = 0
+             self.systemLevel = 0
+         }
++        lifecycleLock.unlock()
  
- ```bash
--curl http://localhost:8978/v1/status
-+curl http://127.0.0.1:8978/v1/status
- ```
- 
- ```json
-@@ -365,11 +369,11 @@ curl http://localhost:8978/v1/status
- ### Transcribe Audio
- 
- ```bash
--curl -X POST http://localhost:8978/v1/transcribe \
-+curl -X POST http://127.0.0.1:8978/v1/transcribe \
-   -F "file=@recording.wav" \
-   -F "language=en"
- 
--curl -X POST http://localhost:8978/v1/transcribe \
-+curl -X POST http://127.0.0.1:8978/v1/transcribe \
-   -F "file=@recording.wav" \
-   -F "language_hint=de" \
-   -F "language_hint=en"
-@@ -386,6 +390,8 @@ curl -X POST http://localhost:8978/v1/transcribe \
+         // Classified after the reset above, on copies of the tracks: the
+         // classifier takes about a second for five minutes of audio, and
+@@ -2580,6 +2596,47 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+     }
  }
- ```
  
-+Audio of up to 4 hours is accepted, also by `/v1/transcribe/local-file`; longer audio gets `413` with the code `audio_too_long`. Local tools can run 4 transcriptions at a time. Further ones get `429` with the code `busy` until one has finished.
++// MARK: - Recorder Lifecycle Lock
 +
- Optional parameters:
- - `language` - ISO 639-1 code (e.g., `en`, `de`). Omit for full auto-detection.
- - `language_hint` - Repeatable, ordered language hint for restricted auto-detection. Hint-aware engines receive the full list; other engines use the first hint as the requested language. Do not combine with `language`.
-@@ -400,7 +406,7 @@ Optional parameters:
- Word timestamps:
- 
- ```bash
--curl -X POST http://localhost:8978/v1/transcribe \
-+curl -X POST http://127.0.0.1:8978/v1/transcribe \
-   -F "file=@interview.wav" \
-   -F "response_format=verbose_json
-```
-
-**File**: `TypeWhisper/App/ServiceContainer.swift` (modified, +3/-0)
-```diff
-@@ -823,6 +823,9 @@ final class ServiceContainer: ObservableObject {
- 
-         if apiServerViewModel.isEnabled {
-             apiServerViewModel.startServer()
-+        } else {
-+            // Removes discovery files that an earlier run left behind.
-+            apiServerViewModel.stopServer()
-         }
-         remoteLinkViewModel.startIfEnabled()
- 
-```
-
-**File**: `TypeWhisper/App/TypeWhisperApp.swift` (modified, +3/-0)
-```diff
-@@ -1151,6 +1151,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
-         }
- 
-         guard !AppConstants.isRunningTests else { return }
-+        // Removes the discovery files, so no tool sends the API token to
-+        // the port once this app no longer listens there.
-+        ServiceContainer.shared.apiServerViewModel.stopServer()
-         WhatsNewCoordinator.shared?.acknowledgePresentation()
-         DictationViewModel._shared?.flushPendingPostInsertionPersistence()
-         ServiceContainer.shared.audioRecordingService.waitForPendingRecoveryPreservation()
-```
-
-**File**: `TypeWhisper/App/UserDefaultsKeys.swift` (modified, +1/-0)
-```diff
-@@ -88,6 +88,7 @@ enum UserDefaultsKeys {
-     static let apiServerEnabled = "apiServerEnabled"
-     static let apiServerPort = "apiServerPort"
-     static let apiServerRequiresAuthentication = "apiServerRequiresAuthentication"
-+    static let apiServerTokenRequirementNoticePending = "apiServerTokenRequirementNoticePending"
-     static let browserExtensionConnected = "browserExtensionConnected"
-     static let updateChannel = "updateChannel"
- 
-```
-
-**File**: `TypeWhisper/Services/AudioFileService.swift` (modified, +22/-2)
-```diff
-@@ -15,24 +15,33 @@ final class AudioFileService: Sendable {
-         case fileNotFound
-         case unsupportedFormat
-         case conversionFailed(String)
-+        case tooLong(maxDuration: TimeInterval)
- 
-         var errorDescription: String? {
-             switch self {
-             case .fileNotFound: "File not found."
-             case .unsupportedFormat: "Unsupported audio format."
-             case .conversionFailed(let detail): "Conversion failed: \(detail)"
-+            case .tooLong(let maxDuration): "Audio is longer than \(Int(maxDuration / 60)) minutes."
-             }
-         }
-     }
- 
-+    static let sampleRate: Double = 16000
++/// A first-in, first-out lock for async code. Unlike a plain lock it can be
++/// held across an `await`, such as a capture that is still starting.
++private final class RecorderLifecycleLock: Sendable {
++    private struct State {
++        var isLocked = false
++        var waiters: [CheckedContinuation<Void, Never>] = []
++    }
 +
-     static let supportedExtensions: Set<String> = [
-         "wav", "mp3", "m4a", "flac", "aac", "ogg", "opus", "wma",
-         "mp4", "mov", "mkv", "avi"
-     ]
- 
-     /// Extracts audio from a file and returns 16kHz mono Float32 samples.
-+    /// The decoded audio is held in memory, and a small file can decode to
-+    /// many hours. Callers that take files from other processes or devices
-+    /// pass `maxDuration`; longer audio then fails with `.tooLong` instead
-+    /// of being decoded to the end.
-     func loadAudioSamples(
-         from url: URL,
-+        maxDuration: TimeInterval? = nil,
-         onProgress: ProgressHandler? = nil
-     ) async throws -> [Float] {
-         guard FileManager.default.fileExists(atPath: url.path) else {
-@@ -44,25 +53,32 @@ final class AudioFileService: Sendable {
-             throw AudioFileError.unsupportedFormat
-         }
- 
--        return try await extractSamples(from: url, onProgress: onProgress)
-+        return try await extractSamples(from: url, maxDuration: maxDuration, onProgress: onProgress)
-     }
- 
-     private func extractSamples(
-         from url: URL,
-+        maxDuration: TimeInterval?,
-         onProgress: ProgressHandler?
-     ) async throws -> [Float] {
-         let asset = AVURLAsset(url: url)
- 
-         let assetDuration = try? await asset.load(.duration)
-         let duration = assetDuration?.seconds
-+        // The declared duration saves decoding a file that is too long, but
-+        // a file can understate it, so the samples are counted as well.
-+        if let maxDuration, let duration, duration.isFinite, duration > maxDuration {
-+            throw AudioFileError.tooLong(maxDuration: maxDuration)
-+        }
-+        let maxSampleCount = maxDuration.map { Int($0 * Self.sampleRate) }
-         let tracks = try await asset.load(.tracks)
-         guard let audioTrack = tracks.first(where: { $0.mediaType == .audio }) else {
-             throw AudioFileError.conversionFailed("No audio track found")
-         }
- 
-         let outputSettings: [String: Any] = [
-             AVFormatIDKey: kAudioFormatLinearPCM,
--            AVSampleRateKey: 16000.0,
-+            AVSampleRateKey: Self.sampleRate,
-             AVNumberOfChannelsKey: 1,
-             AVLinearPCMBitDepthKey: 32,
-             AVLinearPCMIsFloatKey: true,
-@@ -106,6 +122,10 @@ final class AudioFileService: Sendable {
- 
-             let length = CMBlockBufferGetDataLength(blockBuffer)
-             let sampleCount = length / MemoryLayout<Float>.size
-+            if let maxSampleCount, let maxDuration, allSamples.count + sampleCount > maxSampleCount {
-+                reader.cancelReading()
-+                throw AudioFileError.tooLong(maxDuration: maxDuration)
++    private let state = OSAllocatedUnfairLock(initialState: State())
++
++    var waiterCount: Int { state.withLock { $0.waiters.count } }
++
++    func lock() async {
++        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
++            let acquired = state.withLock { state -> Bool in
++                guard state.isLocked else {
++                    state.isLocked = true
++                    return true
++                }
++                state.waiters.append(continuation)
++                return false
 +            }
- 
-             var data = Data(count: length)
-             data.withUnsafeMutableBytes { rawBuffer in
-```
-
-**File**: `TypeWhisper/Services/Cloud/KeychainService.swift` (modified, +18/-0)
-```diff
-@@ -39,6 +39,24 @@ struct KeychainService: Sendable {
-         }
-     }
- 
-+    /// Like ``save(key:service:)``, but an existing item is changed in place,
-+    /// so a failed write leaves the stored value as it was.
-+    static func saveInPlace(key: String, service: String) throws {
-+        guard let data = key.data(using: .utf8) else { return }
-+        let query: [String: Any] = [
-+            kSecClass as String: kSecClassGenericPassword,
-+            kSecAttrService as String: servicePrefix + service,
-+        ]
-+        let status = SecItemUpdate(query as CFDictionary, [kSecValueData as String: data] as CFDictionary)
-+        if status == errSecItemNotFound {
-+            try save(key: key, service: service)
-+            return
-+        }
-+        guard status == errSecSuccess else {
-+            throw KeychainError.saveFailed(status)
++            if acquired { continuation.resume() }
 +        }
 +    }
 +
-     /// Retrieves the secret string previously saved under `service`.
-     ///
-     /// - Parameter service: The logical service identifier used when the item
-```
-
-**File**: `TypeWhisper/Services/HTTPServer/APIHandlers.swift` (modified, +69/-10)
-```diff
-@@ -19,6 +19,16 @@ final class APIHandlers: @unchecked Sendable {
-     private let speakerVoices: SpeakerVoiceProfileService?
-     private let speakerCoordinator: SpeakerTranscriptCoordinator?
-     private let browserExtensionContext: BrowserExtensionContextStore
-+    private let transcriptionLimiter: TextProcessingLimiter
-+    private let maxAudioDuration: TimeInterval
-+
-+    /// Longest audio the transcription routes decode. The samples are held
-+    /// in memory, and a small compressed file can contain many hours.
-+    static let maxAudioDuration: TimeInterval = 4 * 60 * 60
-+    /// Transcriptions one client may run at a time: a paired device, or all
-+    /// local tools together.
-+    static let maxTranscriptionsPerClient = 4
-+    static let maxTranscriptions = 8
- 
-     init(
-         modelManager: ModelManagerService,
-@@ -33,7 +43,13 @@ final class APIHandlers: @unchecked Sendable {
-         settingsBackupService: SettingsBackupAutomationService,
-         speakerCoordinator: SpeakerTranscriptCoordinator? = nil,
-         speakerVoices: SpeakerVoiceProfileService? = nil,
--        browserExtensionContext: BrowserExtensionContextStore = .shared
-+        browserExtensionContext: BrowserExtensionContextStore = .shared,
-+        maxAudioDuration: TimeInterval = APIHandlers.maxAudioDuration,
-+        transcriptionLimiter: TextProcessingLimiter = TextProcessingLimiter(
-+            perClient: APIHandlers.maxTranscriptionsPerClient,
-+            overall: APIHandlers.maxTranscriptions,
-+            perMinute: .max
-+        )
-     ) {
-         self.modelManager = modelManager
-         self.audioFileService = audioFileService
-@@ -48,6 +64,8 @@ final class APIHandlers: @unchecked Sendable {
-         self.speakerVoices = speakerVoices
-         self.speakerCoordinator = speakerCoordinator
-         self.browserExtensionContext = browserExtensionContext
-+        self.maxAudioDuration = maxAudioDuration
-+        self.transcriptionLimiter = transcriptionLimiter
-     }
- 
-     func register(on router: APIRouter) {
-@@ -244,6 +262,42 @@ final class APIHandlers: @unchecked Sendable {
-     }
- 
-     private func handleTranscribe(_ request: HTTPRequest) async -> HTTPResponse {
-+        await limitingTranscriptions(for: request) { await self.transcribeUpload(request) }
-+    }
-+
-+    private func handleTranscribeLocalFile(_ request: HTTPRequest) async -> HTTPResponse {
-+        await limitingTranscriptions(for: request) { await self.transcribeLocalFile(request) }
-+    }
-+
-+    /// Each transcription holds its decoded audio in memory, so a client
-+    /// gets only a few at a time.
-+    private func limitingTranscriptions(
-+        for request: HTTPRequest,
-+        _ transcribe: () async -> HTTPResponse
-+    ) async -> HTTPResponse {
-+        let client = TextProcessingAPI.remoteDeviceID(of: request) ?? "local"
-+        guard await transcriptionLimiter.acquire(client: client) == nil else {
-+            return .error(
-+                status: 429,
-+                message: "Too many transcriptions are running. Try again when one has finished.",
-+                code: "busy"
-+            )
++    func unlock() {
++        let next = state.withLock { state -> CheckedContinuation<Void, Never>? in
++            guard !state.waiters.isEmpty else {
++                state.isLocked = false
++                return nil
++            }
++            // The next waiter takes the lock over directly.
++            return state.waiters.removeFirst()
 +        }
-+        let response = await transcribe()
-+        await transcriptionLimiter.release(client: client)
-+        return response
++        next?.resume()
 +    }
-+
-+    private func audioTooLongResponse() -> HTTPResponse {
-+        let limit = Duration.seconds(maxAudioDuration).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide))
-+        return .error(
-+            status: 413,
-+            message: "Audio is longer than \(limit). Split it, or transcribe it in the app.",
-+            code: "audio_too_long"
-+        )
-+    }
-+
-+    private func transcribeUpload(_ request: HTTPRequest) async -> HTTPResponse {
-         let audioData: Data
-         var fileExtension = "wav"
-         var options = TranscribeOptions(awaitDownload: request.queryParams["await_download"] == "1")
-@@ -430,14 +484,18 @@ final class APIHandlers: @unchecked Sendable {
-         do {
-             try audioData.write(to: tempURL)
-             defer { try? FileManager.default.removeItem(at: tempURL) }
--            let samples = try await audioFileService.loadAudioSamples(from: tempURL)
-+            let samples = try await audioFileService.loadAudioSamples(from: tempURL, maxDuration: maxAudioDuration)
-             return await transcribeLoadedSamples(samples, options: options)
-+        } catch AudioFileService.AudioFileError.tooLong {
-+            return audioTooLongResponse()
-         } catch {
-             return .error(status: 500, message: "Transcription failed: \(error.localizedDescription)")
-         }
-     }
- 
--    private func handleTranscribeLocalFile(_ request: HTTPRequest) async -> HTTPResponse {
-+    static let localFileUnavailableMessage = "File not found or not a supported audio format"
-+
-+    private func transcribeLocalFile(_ request: HTTPRequest) async -> HTTPResponse {
-         guard !request.body.isEmpty else {
-             return .error(status: 400, message: "
-```
-
-**File**: `TypeWhisper/Services/HTTPServer/APIRouter.swift` (modified, +108/-48)
-```diff
-@@ -4,12 +4,25 @@ import os
- typealias APIHandler = @Sendable (HTTPRequest) async -> HTTPResponse
- 
- enum APIAuthenticationRequirement: Sendable, Equatable {
-+    /// For routers built in tests. The app always requires the token.
-     case disabled
-     /// A missing or empty token rejects every protected request.
-     case required(token: String?)
- }
- 
-+/// What the server does with a request once its headers are known.
-+enum APIRequestAdmission {
-+    /// Answer right away; the body is not read.
-+    case respond(HTTPResponse)
-+    /// Read a body of at most `limit` bytes, then route the request.
-+    case readBody(limit: Int)
 +}
 +
- final class APIRouter: Sendable {
-+    /// Body size for requests that carry no verified token, such as the
-+    /// public status route.
-+    static let unauthenticatedBodyLimit = 64 * 1024
-+
-     private typealias RouteEntry = (method: String, path: String, requiresToken: Bool, handler: APIHandler)
+ // MARK: - System Level Setter (breaks Sendable capture chain for Swift 6)
  
-     private let routes = OSAllocatedUnfairLock<[RouteEntry]>(initialState: [])
-@@ -34,33 +47,69 @@ final class APIRouter: Sendable {
-         // Only Remote Link may name a paired device; a local client that
-         // sends the header is treated like any other local client.
-         let request = Self.withoutRemoteDeviceHeader(request)
-+        switch resolve(method: request.method, path: request.path, headers: request.headers) {
-+        case .respond(let response):
-+            return response
-+        case .handle(let handler, _):
-+            return await handler(request)
-+        }
-+    }
-+
-+    /// Runs every check that needs only the headers: browser origin, route
-+    /// and token. The server calls this before it reads the body, so a
-+    /// request that will be refused cannot make it buffer an upload first.
-+    func admission(for head: HTTPRequestHead) -> APIRequestAdmission {
-+        switch resolve(method: head.method, path: head.path, headers: head.headers) {
-+        case .respond(let response):
-+            return .respond(response)
-+        case .handle(_, let bodyLimit):
-+            guard head.contentLength <= bodyLimit else {
-+                return .respond(.error(status: 413, message: "Payload too large"))
-+            }
-+            return .readBody(limit: bodyLimit)
-+        }
-+    }
-+
-+    private enum Resolution {
-+        case respond(HTTPResponse)
-+        case handle(APIHandler, bodyLimit: Int)
-+    }
-+
-+    private func resolve(method: String, path: String, headers: [String: String]) -> Resolution {
-         if let rejection = Self.browserRequestRejection(
--            request,
--            carriesValidToken: carriesValidToken(request)
-+            headers: headers,
-+            carriesValidToken: carriesValidToken(headers)
-         ) {
--            return .error(status: 403, message: rejection)
-+            return .respond(.error(status: 403, message: rejection))
-         }
- 
--        if request.method == "OPTIONS" {
--            return HTTPResponse(status: 204, contentType: "text/plain", body: Data())
-+        if method == "OPTIONS" {
-+            return .respond(HTTPResponse(status: 204, contentType: "text/plain", body: Data()))
-         }
- 
-         let registeredRoutes = routes.withLock { $0 }
- 
--        for route in registeredRoutes {
--            if route.method == request.method && route.path == request.path {
--                guard isAuthorized(request, requiresToken: route.requiresToken) else {
--                    return .error(
--                        status: 401,
--                        message: "Missing or invalid API token",
--                        headers: ["WWW-Authenticate": "Bearer"]
--                    )
--                }
--                return await route.handler(request)
-+        for route in registeredRoutes where route.method == method && route.path == path {
-+            switch authorization(method: method, path: path, headers: headers, requiresToken: route.requiresToken) {
-+            case .denied:
-+                return .respond(.error(
-+                    status: 401,
-+                    message: "Missing or invalid API token",
-+                    headers: ["WWW-Authenticate": "Bearer"]
-+                ))
-+            case .tokenVerified:
-+                return .handle(route.handler, bodyLimit: HTTPRequestParser.maxBodySize)
-+            case .open:
-+                // Without a token requirement nothing was verified either,
-+                // but that only happens in routers built by tests.
-+                let bodyLimit = authenticationProvider() == .disabled
-+                    ? HTTPRequestParser.maxBodySize
-+                    : Self.unauthenticatedBodyLimit
-+                return .handle(route.handler, bodyLimit: bodyLimit)
-             }
-         }
- 
--        return .error(status: 404, message: "Not found: \(request.method) \(request.path)")
-+        return .respond(.error(status: 404, message: "Not found: \(method) \(path)"))
+ private final class SystemLevelSetter: @unchecked Sendable {
+```
+
+**File**: `TypeWhisperTests/AudioRecorderViewModelTests.swift` (modified, +41/-0)
+```diff
+@@ -2731,6 +2731,47 @@ final class AudioRecorderViewModelTests: XCTestCase {
+         XCTAssertNil(recording.transcript)
      }
  
-     /// Routes a request from a paired device whose Remote
++    /// A stop that came while the capture was starting changed the recording's
++    /// fields from another thread, which could crash when the service was released.
++    func testAStopWaitsForTheStartThatIsStillRunning() async throws {
++        let recorderService = AudioRecorderService()
++        recorderService.recordingsDirectoryOverride = makeTemporaryDirectory()
++        let startGate = RecorderStartGate()
++        recorderService.startRecordingOverride = { _, _, _, outputURL, _ in
++            await startGate.wait(outputURL: outputURL)
++        }
++        recorderService.stopRecordingOverride = { $0 }
++
++        let startTask = Task {
++            try await recorderService.startRecording(micEnabled: true, systemAudioEnabled: false, format: .wav)
++        }
++        var startReachedCapture = await startGate.hasStarted()
++        for _ in 0..<1000 where !startReachedCapture {
++            try await Task.sleep(for: .milliseconds(10))
++            startReachedCapture = await startGate.hasStarted()
++        }
++        XCTAssertTrue(startReachedCapture, "The start reached the capture")
++
++        let stopFinished = OSAllocatedUnfairLock(initialState: false)
++        let stopTask = Task {
++            let stoppedRecording = await recorderService.stopCapture()
++            stopFinished.withLock { $0 = true }
++            return stoppedRecording
++        }
++        var stopQueued = recorderService.lifecycleWaiterCount == 1
++        for _ in 0..<1000 where !stopQueued && !stopFinished.withLock({ $0 }) {
++            try await Task.sleep(for: .milliseconds(10))
++            stopQueued = recorderService.lifecycleWaiterCount == 1
++        }
++        XCTAssertTrue(stopQueued, "The stop queues up behind the start")
++        XCTAssertFalse(stopFinished.withLock { $0 }, "The stop waits while the capture starts")
++
++        await startGate.resume()
++        let startedURL = try await startTask.value
++        let stoppedRecording = await stopTask.value
++        XCTAssertEqual(stoppedRecording.finalOutputURL, startedURL)
++    }
++
+     func testAStopDuringStartupReportsNoSession() async throws {
+         try preserveStandardDefaults()
+         let recorderService = AudioRecorderService()
+```
+
+**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
+```diff
+@@ -1,5 +1,6 @@
+ # Unreleased
+ 
++- Recorder: A stop while the Recorder is still starting a recording, for example when you click Stop right after Start, no longer risks a crash. The stop and the start changed the same recording details at the same time. The stop now waits until the capture has started and then ends it.
+ - Microphone access: When macOS asks for the microphone on its own as TypeWhisper starts, as macOS 27.3 does after a new install, allowing it now shows as granted. Setup, Home and Settings kept showing "Needs Access" or "Microphone access required" until TypeWhisper was restarted, and dictations stopped with "Microphone permission required." TypeWhisper now asks macOS itself when one of these views appears or a dictation finds no access. If you already answered, macOS replies at once without asking again; if not, its prompt appears there, as it did after clicking Grant Access. (#2057)
+ - Recorder: With auto-stop on, a call without a calendar event now shows the stop warning as soon as you hang up, as a calendar meeting does. Before, the Recorder waited 90 seconds without meeting audio and then ran the 15-second warning, so it kept recording for almost two minutes after the call, and room sound from that time could end up in the transcript as invented text. The warning now shows at once when the call app stops the microphone and the call audio together. A chat ping or the call-ended tone does not cancel it; the microphone coming back for three seconds, as after a reconnect, does. If the microphone was already off, for example because you muted it, a pause in the call audio still waits 90 seconds. The call-ended tone that new Teams plays for about 11 seconds after you leave a call no longer counts as the call, in calendar meetings too.
+ - Recorder: With Premium, the calendar button of a recording links it to a calendar event afterwards, also when you recorded it by hand, and changes or removes the event when automatic matching picked the wrong one. It lists the events of the recording's day, those during the recording first, so of two meetings back to back the one the recording mostly falls into is on top. The meeting's title then appears below the recording's name, and its Markdown and automations get the meeting's details as if it had been recorded for that event. With Live Sync, its Obsidian note follows. The audio file keeps its name.
 ```
 
 ---
 
-### Incident Patch 2: `face9647` (2026-12-15)
-**Commit Message**: (bug) Keep your own short sentences in a Recorder call while music plays on the system audio (#2197)
+### Incident Patch 2: `80eaea9f` (2026-12-16)
+**Commit Message**: (bug) Show the stop warning as soon as you hang up a call without a calendar event (#2202)
 
-* Keep the user's short sentences over music on the system audio
+* (bug) Show the stop warning as soon as you hang up a call without a calendar event
 
-The short-reply rule took the others' speech from the system audio alone,
-so music there removed the user's own short sentences as well. The system
-ranges are now kept with the record, and the rule runs with the diarizer:
-when the diarizer hears other speakers in at least 85 % of them, they are
-the others' speech; otherwise a short stretch is left out only where the
-diarizer hears another speaker too.
+Ad-hoc recordings waited 90 seconds without meeting audio before the
+15-second stop warning, so the Recorder kept recording for almost two
+minutes after a hang-up, and room sound from that time reached the
+transcript (#1777).
 
-* Keep a remote speaker from counting as the user through short replies
+When the meeting audio stops within 5 seconds of the call app's last
+microphone use, the policy now treats the gap as a hang-up and shows the
+warning at once. Until the warning is dismissed, only the microphone
+counts as the call coming back, so a chat ping, the call-ended tone or one
+second of microphone followed by speaker sound leaves it in place. A gap
+after a mute keeps the 90 seconds.
 
-The short-reply rule took a diarizer speaker as the user when own speech
-covered most of their speech. Own speech now keeps the user's short
-replies until the rule runs, so a "yes" under a remote speaker's short
-turn made that speaker the user, and the reply stayed. The rule now
-counts a speaker by own speech beyond its short overlaps with the
-others' speech, except the speaker with the most own speech.
+NativeCallEndFilter tracks each process that ran the microphone and the
+speaker together while it runs either of them. When it stops both within
+5 seconds of its last microphone use and no process of the app uses the
+microphone, the app's sound stops counting until the app uses the
+microphone again or a minute has passed. New Teams' call-ended tone, played
+from a helper process for about 11 second
 
-The Speakers view, the Recorder payload and modules pick the microphone
-speaker from the stored own speech as well. Short replies under a remote
-
-
-**File**: `TypeWhisper/Models/TranscriptionRecord.swift` (modified, +16/-9)
+**File**: `TypeWhisper/Models/CalendarMeetingAutomationModels.swift` (modified, +62/-0)
 ```diff
-@@ -114,6 +114,9 @@ final class TranscriptionRecord {
-     var speakerWordsAreFromSecondPass: Bool?
-     /// When the microphone carried the user's own speech: `[[start, end]]` as JSON.
-     var speakerOwnSpeechData: Data?
-+    /// When the system audio carried the others' speech: `[[start, end]]` as JSON.
-+    /// Recordings from before it was kept have none.
-+    var speakerOthersSpeechData: Data?
-     /// The `recording_id` of the Recorder file this record was made from.
-     /// It names a file on this Mac and does not sync.
-     var recorderRecordingID: UUID?
-@@ -204,15 +207,19 @@ final class TranscriptionRecord {
-         set { speakerWordsData = newValue.isEmpty ? nil : try? JSONEncoder().encode(newValue) }
+@@ -503,6 +503,68 @@ struct AdHocMeetingSessionTracker: Sendable {
      }
-     var speakerOwnSpeech: [ClosedRange<TimeInterval>] {
--        get {
--            let pairs = speakerOwnSpeechData.flatMap { try? JSONDecoder().decode([[Double]].self, from: $0) } ?? []
--            return pairs.compactMap { $0.count == 2 && $0[0] <= $0[1] ? $0[0]...$0[1] : nil }
--        }
--        set {
--            speakerOwnSpeechData = newValue.isEmpty
--                ? nil
--                : try? JSONEncoder().encode(newValue.map { [$0.lowerBound, $0.upperBound] })
--        }
-+        get { Self.timeRanges(from: speakerOwnSpeechData) }
-+        set { speakerOwnSpeechData = Self.timeRangesData(newValue) }
-+    }
-+    var speakerOthersSpeech: [ClosedRange<TimeInterval>] {
-+        get { Self.timeRanges(from: speakerOthersSpeechData) }
-+        set { speakerOthersSpeechData = Self.timeRangesData(newValue) }
-+    }
-+    private static func timeRanges(from data: Data?) -> [ClosedRange<TimeInterval>] {
-+        let pairs = data.flatMap { try? JSONDecoder().decode([[Double]].self, from: $0) } ?? []
-+        return pairs.compactMap { $0.count == 2 && $0[0] <= $0[1] ? $0[0]...$0[1] : nil }
-+    }
-+    private static func timeRangesData(_ ranges: [ClosedRange<TimeInterval>]) -> Data? {
-+        ranges.isEmpty ? nil : try? JSONEncoder().encode(ranges.map { [$0.lowerBound, $0.upperBound] })
-     }
-     var timedTextGranularity: TimedTextGranularity {
-         get {
-```
-
-**File**: `TypeWhisper/Services/AudioRecorderService.swift` (modified, +7/-4)
-```diff
-@@ -627,6 +627,8 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-         /// When the microphone carried the user's own speech; empty unless
-         /// microphone and system audio were both captured.
-         var ownSpeech: [ClosedRange<TimeInterval>] = []
-+        /// When the system audio carried the others' speech, with `ownSpeech`.
-+        var othersSpeech: [ClosedRange<TimeInterval>] = []
-         /// Frames of the mic file that repeated the audio of a frozen capture; the finished
-         /// recording has silence there.
-         var micSilencedFrameRanges: [Range<AVAudioFramePosition>] = []
-@@ -1048,15 +1050,15 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-         let transcriptionSamples = includeTranscriptionSamples
-             ? currentBuffer(micDuckingMode: stoppedMicDuckingMode)
-             : []
--        let ownSpeech = includeTranscriptionSamples && stoppedMicEnabled && stoppedSystemAudioEnabled
-+        let channelSpeech = includeTranscriptionSamples && stoppedMicEnabled && stoppedSystemAudioEnabled
-             ? transcriptionBufferLock.withLock { buffer in
--                SpeakerChannelAttribution.ownSpeechRanges(
-+                SpeakerChannelAttribution.channelSpeech(
-                     microphone: buffer.micSamples,
-                     system: buffer.systemSamples,
-                     sampleRate: Self.transcriptionSampleRate
-                 )
-             }
--            : []
-+            : SpeakerChannelAttribution.ChannelSpeech(own: [], others: [])
- 
-         micTempURL = nil
-         systemTempURL = nil
-@@ -1086,7 +1088,8 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-             micDuckingMode: stoppedMicDuckingMode,
-             transcriptionSamples: transcriptionSamples,
-             usesFinalizationOverride: usesFinalizationOverride,
--            ownSpeech: ownSpeech,
-+            ownSpeech: channelSpeech.own,
-+            othersSpeech: channelSpeech.others,
-             micSilencedFrameRanges: micSilencedFrameRanges
-         )
-     }
-```
-
-**File**: `TypeWhisper/Services/HistoryService.swift` (modified, +2/-0)
-```diff
-@@ -506,6 +506,7 @@ final class HistoryService: ObservableObject {
-         granularity: TimedTextGranularity,
-         words: [TranscriptionWord] = [],
-         ownSpeech: [ClosedRange<TimeInterval>] = [],
-+        othersSpeech: [ClosedRange<TimeInterval>] = [],
-         recorderRecordingID: UUID? = nil,
-         transcript: SpeakerTranscript? = nil,
-         capturedInClearGeneration: Int? = nil
-@@ -542,6 +543,7 @@ final class HistoryService: ObservableObject {
-         record.timedTextGranularity = granularity
-         record.speakerWords = words
-         record.speakerOwnSpeech = ownSpeech
-+        record.speakerOthersSpeech = othersSpeech
-         record.recorderRecordingID = recorderRecordingID
-         record.speakerTranscript = transcript
-         record.speakerTranscriptState = transcript == nil ? .pending : .ready
-```
-
-**File**: `TypeWhisper/Services/Modules/AppModuleCapabilities.swift` (modified, +2/-1)
-```diff
-@@ -143,7 +143,8 @@ final class AppSpeakerTranscriptReading: SpeakerTranscriptReading {
-         let names = record.speakerNames
-         let microphoneSpeakerID = SpeakerWorkspaceModel.microphoneSpeaker(
-             of: SpeakerTranscriptPresentation.turns(of: transcript),
--            ownSpeech: record.speakerOwnSpeech
-+            ownSpeech: record.speakerOwnSpeech,
-+            othersSpeech: record.speakerOthersSpeech
-         )
-         return ModuleSpeakerTranscript(
-             recordID: record.id,
-```
-
-**File**: `TypeWhisper/Services/SpeakerChannelAttribution.swift` (modified, +159/-32)
-```diff
-@@ -35,43 +35,51 @@ enum SpeakerChannelAttribution {
-     /// audio at any delay, and there is no echo to measure.
-     static let minimumEchoCorrelation = 0.05
- 
--    /// Stretches where the microphone carries the user's own speech.
-+    /// Where the microphone carried the user's own speech, and where the
-+    /// system audio carried the others'.
-+    struct ChannelSpeech: Equatable {
-+        var own: [ClosedRange<TimeInterval>]
-+        var others: [ClosedRange<TimeInterval>]
-+    }
-+
-+    /// Stretches where the microphone carries the user's own speech, and
-+    /// those where the system audio carries the others' speech.
-     ///
--    /// A frame counts when the microphone is clearly above its noise floor
--    /// and clearly above the echo the system audio leaves on it. Calls on
--    /// loudspeakers reach the microphone as loud as the user, and a few
--    /// hundred milliseconds after the system audio has them, so the echo is
--    /// measured from the recording itself: its delay, and how loud the
-+    /// A frame counts as own speech when the microphone is clearly above its
-+    /// noise floor and clearly above the echo the system audio leaves on it.
-+    /// Calls on loudspeakers reach the microphone as loud as the user, and a
-+    /// few hundred milliseconds after the system audio has them, so the echo
-+    /// is measured from the recording itself: its delay, and how loud the
-     /// system audio comes back on the microphone.
-     ///
-     /// The microphone also has to be at least as present as the system
-     /// audio, relative to each track's own loudness. That rule alone applies
-     /// without a measurable echo, and it keeps an echo measured at the wrong
-     /// delay from adding own speech.
-     ///
--    /// A short stretch while the others talk too is left out, see
--    /// `withoutBackchannels`.
--    static func ownSpeechRanges(
-+    /// The same rules with the tracks swapped tell where the others talk.
-+    /// Without own speech there is nothing to tell apart, and both are empty.
-+    static func channelSpeech(
-         microphone: [Float],
-         system: [Float],
-         sampleRate: Double = 16_000
--    ) -> [ClosedRange<TimeInterval>] {
-+    ) -> ChannelSpeech {
-         let own = speechRanges(on: microphone, besides: system, sampleRate: sampleRate)
--        guard !own.isEmpty else { return [] }
--        // The same rules with the tracks swapped tell where the others talk.
-+        guard !own.isEmpty else { return ChannelSpeech(own: [], others: []) }
-         // The user's voice coming back on the system audio, as the far end's
--        // echo, stays out of it like the loudspeakers' echo on the microphone.
--        // Only the user's own speech can come back that way: the remote voice
--        // the loudspeakers leave on the microphone lines up with the system
--        // audio too, and as an echo source it would hide the others.
-+        // echo, stays out of the others' speech like the loudspeakers' echo
-+        // stays out of the user's. Only the user's own speech can come back
-+        // that way: the remote voice the loudspeakers leave on the microphone
-+        // lines up with the system audio too, and as an echo source it would
-+        // hide the others.
-         let others = speechRanges(
-             on: system,
-             besides: microphone,
-             sampleRate: sampleRate,
-             earliestEcho: -maximumEchoLead,
-             echoSourceOnlyIn: own
-         )
--        return withoutBackchannels(own, others: others)
-+        return ChannelSpeech(own: own, others: others)
-     }
- 
-     /// How much earlier than the microphone the system audio may carry the
-@@ -83,6 +91,12 @@ enum SpeakerChannelAttribution {
-     /// Own speech that overlaps the others' speech for less than this is a
-     /// listener's "yes" or "mm-hmm" under someone else's sentence.
-     static let maximumBackchannel: TimeInterval = 1.5
-+    /// Share of the others' speech on the system audio the diarizer has to
-+    /// hear as other speakers for that audio to be taken as speech.
-+    static let minimumHeardShare = 0.85
-+    /// Share of an overlap with another speaker's turn the system audio has
-+    /// to sound for, when it carries more than speech.
-+    static let minimumSystemShare = 0.5
- 
-     /// `own` without the short stretches where the others talk as well.
-     ///
-@@ -93,22 +107,72 @@ enum SpeakerChannelAttribution {
-     /// with the user, and pieces of their sentences showed up under the
-     /// user's name. Overlaps from `maximumBackchannel` on, where both really
-     /// talk, stay own speech.
-+    ///
-+    /// Where the others talk comes from the system audio when the diarizer
-+    /// hears other speakers in nearly all of it. Otherwise the system audio
-+    /// also carries sound that isn't speech, such as music, which would take
-+    /// the user's own short sentences away. Then a stretch is left out only
-+    /// where the diarizer hears another speaker and
-```
-
-**File**: `TypeWhisper/Services/SpeakerTranscriptCoordinator.swift` (modified, +12/-3)
-```diff
-@@ -188,6 +188,8 @@ struct SpeakerRecordingInput {
-     /// When the microphone carried the user's own speech, from a Recorder
-     /// recording with microphone and system audio.
-     var ownSpeech: [ClosedRange<TimeInterval>] = []
-+    /// When the system audio carried the others' speech, with `ownSpeech`.
-+    var othersSpeech: [ClosedRange<TimeInterval>] = []
-     /// The Recorder's `recording_id` for the audio file this record came from.
-     var recorderRecordingID: UUID?
  }
-@@ -436,6 +438,7 @@ final class SpeakerTranscriptCoordinator: ObservableObject {
-             granularity: timedText.isEmpty ? .none : .segment,
-             words: input.result.words,
-             ownSpeech: input.ownSpeech,
-+            othersSpeech: input.othersSpeech,
-             recorderRecordingID: input.recorderRecordingID,
-             transcript: providerTranscript,
-             capturedInClearGeneration: clearGeneration
-@@ -550,6 +553,7 @@ final class SpeakerTranscriptCoordinator: ObservableObject {
-         var words = record.speakerWordsAreFromSecondPass == true ? [] : record.speakerWords
-         var hasWordTiming = !record.speakerWords.isEmpty
-         let ownSpeech = record.speakerOwnSpeech
-+        let othersSpeech = record.speakerOthersSpeech
-         let duration = record.durationSeconds
-         let language = record.language
  
-@@ -627,7 +631,7 @@ final class SpeakerTranscriptCoordinator: ObservableObject {
-             let result: PluginDiarizationResult
-             if speakerCount == nil,
-                let provider = provider as? any SpeakerDiarizationMinimumCountProviding,
--               SpeakerChannelAttribution.othersSpeak(in: speech, besides: ownSpeech) {
-+               SpeakerChannelAttribution.othersSpeak(in: speech, besides: ownSpeech, othersSpeech: othersSpeech) {
-                 result = try await provider.diarize(request, minimumSpeakerCount: 2, onProgress: onProgress)
-             } else {
-                 result = try await provider.diarize(request, onProgress: onProgress)
-@@ -647,7 +651,11 @@ final class SpeakerTranscriptCoordinator: ObservableObject {
-             }
- 
-             // With a microphone channel the user's own speech is taken from it.
--            let rawTurns = SpeakerChannelAttribution.combining(result.turns, ownSpeech: ownSpeech)
-+            let rawTurns = SpeakerChannelAttribution.combining(
-+                result.turns,
-+                ownSpeech: ownSpeech,
-+                othersSpeech: othersSpeech
-+            )
-                 .map { SpeakerTurn(speakerID: $0.speakerLabel, start: $0.start, end: $0.end) }
-             let numbering = SpeakerAlignment.speakerNumbering(rawTurns)
-             let engine = ownSpeech.isEmpty ? result.engine : result.engine + "+microphone-channel"
-@@ -764,7 +772,8 @@ enum RecorderSpeakerSnapshot {
-         let names = record.speakerNames
-         let microphoneSpeaker = SpeakerWorkspaceModel.microphoneSpeaker(
-             of: SpeakerTranscriptPresentation.turns(of: transcript),
--            ownSpeech: record.speakerOwnSpeech
-+            ownSpeech: record.speakerOwnSpeech,
-+            othersSpeech: record.speakerOthersSpeech
-         )
-         payload.speakers = transcript.speakerIDs.map { speakerID in
-             // A name only suggested by a voice profile is a guess, never the speaker's name.
++/// Finds the end of a native call at the process level (#1777). New Teams plays its
++/// call-ended tone from a helper process for about 11 seconds after the process that
++/// carried the call stopped the microphone and the speaker. Without this filter the
++/// tone counts as the call, so the hang-up looks like a mute and waits through the
++/// ad-hoc grace.
++///
++/// A call process is one that ran the microphone and the speaker together. It stays
++/// tracked while it runs either of them. When it stops both within the policy's
++/// hang-up window after its last microphone use, and no process of the app uses the
++/// microphone, the app's call has ended: sound from any of its processes then does not
++/// count as meeting audio until the app uses the microphone again. A process that
++/// muted long before its audio stopped does not end the call.
++struct NativeCallEndFilter: Sendable {
++    /// Longer than the call-ended tone and the stop warning. Starts need the microphone
++    /// or the camera, so the filter mostly matters for auto-stop; the limit keeps a
++    /// listen-only call in the same app, joined right after, from staying filtered.
++    static let endedCallLifetime: TimeInterval = 60
++
++    private struct CallProcess: Sendable {
++        let provider: MeetingProvider
++        var lastInputAt: Date
++    }
++
++    private var callProcesses: [pid_t: CallProcess] = [:]
++    private var endedCalls: [MeetingProvider: Date] = [:]
++
++    mutating func activeProcesses(
++        in processes: [MeetingAudioProcess],
++        now: Date,
++        provider: (String) -> MeetingProvider?
++    ) -> [MeetingAudioProcess] {
++        let active = processes.filter { $0.isRunningInput || $0.isRunningOutput }
++        var inputProviders = Set<MeetingProvider>()
++        for process in active {
++            guard let appProvider = provider(process.bundleIdentifier) else { continue }
++            if process.isRunningInput { inputProviders.insert(appProvider) }
++            if var call = callProcesses[process.processID] {
++                if process.isRunningInput { call.lastInputAt = now }
++                callProcesses[process.processID] = call
++            } else if process.isRunningInput && process.isRunningOutput {
++                callProcesses[process.processID] = CallProcess(provider: appProvider, lastInputAt: now)
++            }
++        }
++        let activeIDs = Set(active.map(\.processID))
++        for (processID, call) in callProcesses where !activeIDs.contains(processID) {
++            callProcesses[processID] = nil
++            if !inputProviders.contains(call.provider),
++               now.timeIntervalSince(call.lastInputAt) <= CalendarMeetingAutomationPolicy.autoStopHangUpInputWindow {
++                endedCalls[call.provider] = now
++            }
++        }
++        endedCalls = endedCalls.filter {
++            !inputProviders.contains($0.key) && now.timeIntervalSince($0.value) < Self.endedCallLifetime
++        }
++        guard !endedCalls.isEmpty else { return active }
++        return active.filter { process in
++            guard let appProvider = provider(process.bundleIdentifier) else { return true }
++            return endedCalls[appProvider] == nil
++        }
++    }
++}
++
+ struct MeetingCameraActivitySnapshot: Equatable, Sendable {
+     let capturedAt: Date
+     let availability: MeetingActivityAvailability
 ```
 
-**File**: `TypeWhisper/ViewModels/AudioRecorderViewModel.swift` (modified, +4/-0)
+**File**: `TypeWhisper/Resources/Localizable.xcstrings` (modified, +6/-6)
 ```diff
-@@ -239,6 +239,8 @@ final class AudioRecorderViewModel: ObservableObject {
-         let calendarEvent: CalendarMeetingTranscriptMetadata?
-         /// When the microphone carried the user's own speech, for speaker detection.
-         var ownSpeech: [ClosedRange<TimeInterval>] = []
-+        /// When the system audio carried the others' speech, with `ownSpeech`.
-+        var othersSpeech: [ClosedRange<TimeInterval>] = []
-         /// The live preview when the recording stopped.
-         var livePreviewText = ""
-         /// Whether a speaker record follows, decided when the request is made.
-@@ -1235,6 +1237,7 @@ final class AudioRecorderViewModel: ObservableObject {
-                         liveSessionFailed: liveSessionFailed || !keepsLiveSession,
-                         calendarEvent: calendarEvent,
-                         ownSpeech: stoppedRecording.ownSpeech,
-+                        othersSpeech: stoppedRecording.othersSpeech,
-                         livePreviewText: partialText,
-                         detectsSpeakers: detectsSpeakers,
-                         capturedSampleCount: stoppedRecording.transcriptionSamples.count,
-@@ -2138,6 +2141,7 @@ final class AudioRecorderViewModel: ObservableObject {
-             source: .recorder,
-             modelUsed: request.modelOverrideId,
-             ownSpeech: request.ownSpeech,
-+            othersSpeech: request.othersSpeech,
-             recorderRecordingID: recordingID
-         ))
-     }
-```
-
-**File**: `TypeWhisper/ViewModels/SpeakerWorkspaceModel.swift` (modified, +20/-7)
-```diff
-@@ -2,6 +2,7 @@ import AppKit
- import Combine
- import Foundation
- import TypeWhisperModuleKit
-+import TypeWhisperPluginSDK
- 
- /// State of the speaker workspace of one History record: the transcript by
- /// speaker, what is selected, which speakers play, and the corrections with
-@@ -124,12 +125,21 @@ final class SpeakerWorkspaceModel: ObservableObject {
-     }
- 
-     /// The speaker whose turns are mostly where the microphone carried the
--    /// user's speech; nil without a microphone channel.
-+    /// user's speech; nil without a microphone channel. The user's short
-+    /// replies under the others' speech are left out first, as when the
-+    /// speakers were detected. Of several such speakers, the one with the
-+    /// most of it.
-     static func microphoneSpeaker(
-         of turns: [SpeakerTranscriptTurn],
--        ownSpeech: [ClosedRange<TimeInterval>]
-+        ownSpeech: [ClosedRange<TimeInterval>],
-+        othersSpeech: [ClosedRange<TimeInterval>] = []
-     ) -> String? {
-         guard !ownSpeech.isEmpty else { return nil }
-+        let ownSpeech = SpeakerChannelAttribution.withoutBackchannels(
-+            ownSpeech.sorted { $0.lowerBound < $1.lowerBound },
-+            others: othersSpeech,
-+            turns: turns.map { PluginSpeakerTurn(speakerLabel: $0.speakerID, start: $0.start, end: $0.end) }
-+        )
-         var spoken: [String: TimeInterval] = [:]
-         var onMicrophone: [String: TimeInterval] = [:]
-         for turn in turns {
-@@ -139,10 +149,9 @@ final class SpeakerWorkspaceModel: ObservableObject {
-                 if overlap > 0 { onMicrophone[turn.speakerID, default: 0] += overlap }
-             }
+@@ -73706,37 +73706,37 @@
+         "ru" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Если звонка нет в календаре, обратный отсчёт начинается через 90 секунд тишины. Так короткие паузы не прерывают запись."
++            "value" : "Если звонка нет в календаре, обратный отсчёт начинается сразу, когда приложение для звонков одновременно отключает микрофон и звук звонка, например когда вы завершаете звонок или пропадает связь. Отсчёт исчезнет, когда приложение для звонков снова будет использовать микрофон несколько секунд. Если микрофон уже был выключен, например если вы отключили его во время звонка, отсчёт начинается через 90 секунд тишины. Так короткие паузы не прерывают запись."
+           }
+         },
+         "de" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Bei Anrufen ohne Kalendertermin beginnt der Stopp-Countdown erst nach 90 Sekunden ohne Meeting-Audio. Kurze Unterbrechungen beenden die Aufnahme dadurch nicht."
++            "value" : "Bei Anrufen ohne Kalendertermin beginnt der Stopp-Countdown sofort, wenn die Anruf-App Mikrofon und Anruf-Audio gleichzeitig beendet, etwa beim Auflegen oder bei einem Verbindungsabbruch. Nutzt die Anruf-App das Mikrofon wieder einige Sekunden lang, verschwindet der Countdown. War das Mikrofon schon aus, etwa nach dem Stummschalten, beginnt der Countdown erst nach 90 Sekunden ohne Meeting-Audio. Kurze Unterbrechungen beenden die Aufnahme dadurch nicht."
+           }
+         },
+         "en" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Calls without a calendar event allow 90 seconds without meeting audio before the stop countdown begins, so brief interruptions do not end the recording."
++            "value" : "For calls without a calendar event, the stop countdown begins at once when the call app stops the microphone and the call audio together, as when you hang up or the connection drops. It goes away once the call app uses the microphone again for a few seconds. If the microphone was already off, for example because you muted it, the countdown waits for 90 seconds without meeting audio, so brief interruptions do not end the recording."
+           }
+         },
+         "es" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "En las llamadas sin evento en el calendario se permiten 90 segundos sin audio de la reunión antes de que empiece la cuenta atrás para detener la grabación, así las interrupciones breves no la terminan."
++            "value" : "En las llamadas sin evento en el calendario, la cuenta atrás para detener la grabación empieza de inmediato cuando la app de llamadas detiene a la vez el micrófono y el audio de la llamada, como al colgar o si se corta la conexión. Desaparece cuando la app de llamadas vuelve a usar el micrófono durante unos segundos. Si el micrófono ya estaba apagado, por ejemplo después de silenciarlo, la cuenta atrás empieza tras 90 segundos sin audio de la reunión, así las interrupciones breves no terminan la grabación."
+           }
+         },
+         "ja" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "カレンダーにない通話では、ミーティング音声が90秒間使用されなくなってから停止カウントダウンが始まるため、短い中断で録音が終了することはありません。"
++            "value" : "カレンダーにない通話では、通話を終えたときや接続が切れたときなど、通話アプリがマイクと通話音声を同時に停止すると、停止カウントダウンがすぐに始まります。通話アプリが再び数秒間マイクを使うと、カウントダウンは消えます。ミュートなどでマイクがすでにオフだった場合は、ミーティング音声が90秒間途切れてからカウントダウンが始まるため、短い中断で録音が終了することはありません。"
+           }
+         },
+         "zh-Hans" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "对于没有日历事件的通话，连续 90 秒未检测到会议音频活动后，才会开始停止录音的倒计时，避免短暂中断导致录音结束。"
++            "value" : "对于没有日历事件的通话，如果通话应用同时停止麦克风和通话音频（例如挂断或连接中断时），停止录音的倒计时会立即开始；通话应用重新使用麦克风几秒后，倒计时会消失。如果麦克风此前已关闭（例如静音后），则连续 90 秒没有会议音频后才会开始倒计时，避免短暂中断导致录音结束。"
+           }
          }
--        guard let best = onMicrophone.max(by: { $0.value < $1.value }),
--              let total = spoken[best.key], total > 0,
--              best.value >= total / 2 else { return nil }
--        return best.key
-+        return onMicrophone
-+            .filter { speaker in spoken[speaker.key].map { $0 > 0 && speaker.value >= $0 / 2 } ?? false }
-+            .max(by: { $0.value < $1.value })?.key
+       }
+```
+
+**File**: `TypeWhisper/Services/CalendarMeetingAutomationController.swift` (modified, +8/-3)
+```diff
+@@ -184,6 +184,7 @@ final class CalendarMeetingAutomationController: ObservableObject {
+     private var policy = CalendarMeetingAutomationPolicy()
+     private var currentOccurrences: [CalendarMeetingOccurrence] = []
+     private var adHocMeetings = AdHocMeetingSessionTracker()
++    private var nativeCallEnds = NativeCallEndFilter()
+     private var allOccurrences: [CalendarMeetingOccurrence] {
+         currentOccurrences + adHocMeetings.occurrences
+     }
+@@ -693,6 +694,7 @@ final class CalendarMeetingAutomationController: ObservableObject {
+         eventProvider = nil
+         browserResolver = nil
+         latestActivitySnapshot = nil
++        nativeCallEnds = NativeCallEndFilter()
+         adHocMeetings = AdHocMeetingSessionTracker()
+         calendarAutoStopTrackingActive = false
+         currentOccurrences = []
+@@ -1271,6 +1273,7 @@ final class CalendarMeetingAutomationController: ObservableObject {
+         audioCollector = nil
+         browserResolver = nil
+         latestActivitySnapshot = nil
++        nativeCallEnds = NativeCallEndFilter()
+         if let collectorToStop {
+             await collectorToStop.stopCollecting()
+         }
+@@ -1345,9 +1348,11 @@ final class CalendarMeetingAutomationController: ObservableObject {
+         var signals: [CalendarMeetingJoinSignal] = []
+         var detectedActivities: [DetectedMeetingActivity] = []
+         var activeBrowserResolutionFailed = false
+-        let activeProcesses = snapshot.processes.filter {
+-            $0.isRunningInput || $0.isRunningOutput
+-        }
++        let activeProcesses = nativeCallEnds.activeProcesses(
++            in: snapshot.processes,
++            now: snapshot.capturedAt,
++            provider: NativeMeetingAudioProcessRegistry.provider(for:)
++        )
+         for process in activeProcesses {
+             guard let provider = nativeProvider(for: process.bundleIdentifier) else { continue }
+             appendNativeSignals(process: process, provider: provider, to: &signals)
+```
+
+**File**: `TypeWhisper/Services/CalendarMeetingAutomationPolicy.swift` (modified, +30/-4)
+```diff
+@@ -170,6 +170,13 @@ enum CalendarMeetingAutomationEffect: Equatable, Sendable {
+ 
+ struct CalendarMeetingAutomationPolicy: Sendable {
+     private static let autoStopSignalReturnDwell: TimeInterval = 3
++    /// Ad-hoc calls have no calendar event, so an audio gap after a mute waits this
++    /// long before the stop warning: a muted call whose audio pauses goes on.
++    private static let adHocAutoStopIdleGrace: TimeInterval = 90
++    /// Meeting audio that stops this soon after the call app last used the microphone
++    /// is a hang-up, not a mute (#1777). An ad-hoc recording then shows the stop warning
++    /// at once, as a calendar recording does.
++    static let autoStopHangUpInputWindow: TimeInterval = 5
+ 
+     private struct DwellState: Equatable, Sendable {
+         let identity: CalendarMeetingCanonicalLink
+@@ -197,6 +204,11 @@ struct CalendarMeetingAutomationPolicy: Sendable {
+         var missingSince: Date?
+         var stopDeadline: Date?
+         var signalReturnSince: Date?
++        var lastInputAt: Date?
++        /// The audio gap began right after the call app's last microphone use. Until the
++        /// warning is dismissed, speaker sound alone (a chat ping, the call-ended tone)
++        /// does not count as the call coming back; only the microphone does.
++        var hungUp = false
+         var stickyVeto = false
+         var stopRequested = false
+         var hasObservedSignal = false
+@@ -373,7 +385,7 @@ struct CalendarMeetingAutomationPolicy: Sendable {
+                 occurrenceDigest: occurrenceDigest,
+                 identity: identity,
+                 autoStopArmed: autoStopArmed && configuration.autoStopEnabled,
+-                idleGrace: occurrence(for: occurrenceDigest)?.isAdHoc == true ? 90 : 0,
++                idleGrace: occurrence(for: occurrenceDigest)?.isAdHoc == true ? Self.adHocAutoStopIdleGrace : 0,
+                 missingSince: nil,
+                 stopDeadline: nil,
+                 signalReturnSince: nil,
+@@ -895,11 +907,14 @@ struct CalendarMeetingAutomationPolicy: Sendable {
+             return
+         }
+ 
+-        let signalPresent = signals.contains {
++        let matchingSignals = signals.filter {
+             $0.occurrenceDigest == recording.occurrenceDigest
+                 && $0.meetingIdentity == recording.identity
+                 && $0.countsForAutoStop
+         }
++        let inputRunning = matchingSignals.contains(where: \.isRunningInput)
++        if inputRunning { recording.lastInputAt = now }
++        let signalPresent = recording.hungUp ? inputRunning : !matchingSignals.isEmpty
+         if signalPresent {
+             recording.hasObservedSignal = true
+             guard recording.stopDeadline != nil else {
+@@ -924,6 +939,7 @@ struct CalendarMeetingAutomationPolicy: Sendable {
+             recording.missingSince = nil
+             recording.stopDeadline = nil
+             recording.signalReturnSince = nil
++            recording.hungUp = false
+             activeRecording = recording
+             return
+         }
+@@ -936,10 +952,20 @@ struct CalendarMeetingAutomationPolicy: Sendable {
+         }
+ 
+         if recording.stopDeadline == nil {
+-            if recording.missingSince == nil { recording.missingSince = now }
++            if recording.missingSince == nil {
++                recording.missingSince = now
++                // A call app stops the microphone and the meeting audio together when the
++                // call ends. Only a gap that follows an earlier mute waits through the grace.
++                if recording.idleGrace > 0,
++                   let lastInputAt = recording.lastInputAt,
++                   now.timeIntervalSince(lastInputAt) <= Self.autoStopHangUpInputWindow {
++                    recording.hungUp = true
++                }
++            }
+             activeRecording = recording
++            let idleGrace = recording.hungUp ? 0 : recording.idleGrace
+             guard let missingSince = recording.missingSince,
+-                  now.timeIntervalSince(missingSince) >= recording.idleGrace else { return }
++                  now.timeIntervalSince(missingSince) >= idleGrace else { return }
+             let deadline = now.addingTimeInterval(15)
+             recording.stopDeadline = deadline
+             activeRecording = recording
+```
+
+**File**: `TypeWhisperTests/CalendarMeetingAutomationPolicyTests.swift` (modified, +204/-1)
+```diff
+@@ -1447,7 +1447,8 @@ extension CalendarMeetingAutomationPolicyTests {
+ 
+     func testAdHocAutoStopWaitsThroughShortGapsAndKeepsContinueVeto() {
+         let now = Date(timeIntervalSince1970: 2_000_000_000)
+-        let (occurrence, signal) = detectedSession(at: now)
++        // Muted: only the call app's speaker runs, so a gap is not a hang-up.
++        let (occurrence, signal) = detectedSession(at: now, input: false, output: true)
+         let handle = CalendarMeetingRecordingHandle(id: UUID(), outputURL: URL(fileURLWithPath: "/tmp/ad-hoc.wav"))
+         var policy = CalendarMeetingAutomationPolicy()
+         _ = policy.reduce(.configure(adHocConfiguration(), occurrences: [occurrence], now: now))
+@@ -1467,6 +1468,208 @@ extension CalendarMeetingAutomationPolicyTests {
+         XCTAssertFalse(policy.reduce(.timeAdvanced(now.addingTimeInterval(300))).contains(.stopRecording(handle)))
      }
  
-     /// Reads the record again after it changed.
-@@ -161,7 +170,11 @@ final class SpeakerWorkspaceModel: ObservableObject {
-         // A name given here is an earlier name for the next recording.
-         earlierNames = nil
-         let turns = transcript.map(SpeakerTranscriptPresentation.turns(of:)) ?? []
--        microphoneSpeakerID = Self.microphoneSpeaker(of: turns, ownSpeech: record.speakerOwnSpeech)
-+        microphoneSpeakerID = Self.microphoneSpeaker(
-+            of: turns,
-+            ownSpeech: record.speakerOwnSpeech,
-+            othersSpeech: record.speakerOthersSpeech
++    /// An ad-hoc Teams call recorded from `now`, with microphone and speaker running at 60 s.
++    private func recordedAdHocCall(at now: Date) -> (
++        policy: CalendarMeetingAutomationPolicy,
++        handle: CalendarMeetingRecordingHandle,
++        live: CalendarMeetingJoinSignal,
++        speakerOnly: CalendarMeetingJoinSignal
++    ) {
++        let (occurrence, live) = detectedSession(at: now, provider: .teams, input: true, output: true)
++        let speakerOnly = CalendarMeetingJoinSignal(
++            occurrenceDigest: occurrence.id, meetingIdentity: live.meetingIdentity,
++            quality: .nativeProvider, isRunningInput: false, isRunningOutput: true
 +        )
-         self.turns = turns
-         rows = turns.flatMap { turn in
-             SpeakerTranscriptPresentation.paragraphs(of: turn, in: transcript!).enumerated().map {
++        let handle = CalendarMeetingRecordingHandle(id: UUID(), outputURL: URL(fileURLWithPath: "/tmp/ad-hoc-call.wav"))
++        var policy = CalendarMeetingAutomationPolicy()
++        _ = policy.reduce(.configure(adHocConfiguration(), occurrences: [occurrence], now: now))
++        _ = policy.reduce(.activity([live], now: now))
++        _ = policy.reduce(.recordingStarted(handle: handle, occurrenceDigest: occurrence.id,
++            identity: live.meetingIdentity, autoStopArmed: true, now: now))
++        _ = policy.reduce(.activity([live], now: now.addingTimeInterval(60)))
++        return (policy, handle, live, speakerOnly)
++    }
++
++    func testAdHocAutoStopWarnsAsSoonAsTheCallIsHungUp() {
++        let now = Date(timeIntervalSince1970: 2_000_000_000)
++        var call = recordedAdHocCall(at: now)
++        // Hanging up stops the microphone and, a moment later, the speaker.
++        XCTAssertTrue(call.policy.reduce(.activity([call.speakerOnly], now: now.addingTimeInterval(61))).isEmpty)
++        XCTAssertEqual(call.policy.reduce(.activity([], now: now.addingTimeInterval(62))), [
++            .showStopCountdown(call.handle, deadline: now.addingTimeInterval(77))
++        ])
++        XCTAssertTrue(call.policy.reduce(.timeAdvanced(now.addingTimeInterval(76.9))).isEmpty)
++        XCTAssertEqual(call.policy.reduce(.timeAdvanced(now.addingTimeInterval(77))), [.stopRecording(call.handle)])
++    }
++
++    func testAdHocHangUpNeedsTheAudioToStopWithinFiveSecondsOfTheMicrophone() {
++        let now = Date(timeIntervalSince1970: 2_000_000_000)
++        var hungUp = recordedAdHocCall(at: now)
++        _ = hungUp.policy.reduce(.activity([hungUp.speakerOnly], now: now.addingTimeInterval(60.5)))
++        XCTAssertEqual(hungUp.policy.reduce(.activity([], now: now.addingTimeInterval(64.9))), [
++            .showStopCountdown(hungUp.handle, deadline: now.addingTimeInterval(64.9).addingTimeInterval(15))
++        ])
++
++        // The speaker outlasts the microphone by more than five seconds: a mute, so the grace applies.
++        var muted = recordedAdHocCall(at: now)
++        _ = muted.policy.reduce(.activity([muted.speakerOnly], now: now.addingTimeInterval(60.5)))
++        XCTAssertTrue(muted.policy.reduce(.activity([], now: now.addingTimeInterval(65.1))).isEmpty)
++        XCTAssertTrue(muted.policy.reduce(.timeAdvanced(now.addingTimeInterval(155))).isEmpty)
++        XCTAssertEqual(muted.policy.reduce(.timeAdvanced(now.addingTimeInterval(156))), [
++            .showStopCountdown(muted.handle, deadline: now.addingTimeInterval(171))
++        ])
++    }
++
++    func testAdHocAutoStopKeepsGraceWhenTheMicrophoneWasReleasedLongBeforeTheAudioGap() {
++        let now = Date(timeIntervalSince1970: 2_000_000_000)
++        var call = recordedAdHocCall(at: now)
++        _ = call.policy.reduce(.activity([call.speakerOnly], now: now.addingTimeInterval(61)))
++        XCTAssertTrue(call.policy.reduce(.activity([], now: now.addingTimeInterval(90))).isEmpty)
++        XCTAssertTrue(call.policy.reduce(.timeAdvanced(now.addingTimeInterval(179))).isEmpty)
++        XCTAssertEqual(call.policy.reduce(.timeAdvanced(now.addingTimeInterval(180))), [
++            .showStopCountdown(call.handle, deadline: now.addingTimeInterval(195))
++        ])
++    }
++
++    func testAdHocStopWarningIgnoresSpeakerOnlySoundAfterAHangUp() {
++        let now = Date(timeIntervalSince1970: 2_000_000_000)
++       
+```
+
+**File**: `TypeWhisperTests/TypeWhisperIntegrationTests.swift` (modified, +2/-5)
+```diff
+@@ -27622,11 +27622,8 @@ extension TypeWhisperIntegrationTests {
+             await controller.testingActivity(MeetingActivitySnapshot(capturedAt: now,
+                 availability: .available, processes: []))
+         }
+-        if adHoc {
+-            XCTAssertNil(countdown.presentation)
+-            now = now.addingTimeInterval(90)
+-            await controller.testingAdvanceTime()
+-        }
++        // The call's microphone and audio stopped together, as on a hang-up, so an ad-hoc
++        // call shows the stop warning at once instead of after 90 seconds (#1777).
+         if !showsIndicator {
+             XCTAssertNil(countdown.presentation)
+             XCTAssertEqual(notifications.autoStopAttempts, 0)
+```
+
+**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
+```diff
+@@ -1,6 +1,7 @@
+ # Unreleased
+ 
+ - Microphone access: When macOS asks for the microphone on its own as TypeWhisper starts, as macOS 27.3 does after a new install, allowing it now shows as granted. Setup, Home and Settings kept showing "Needs Access" or "Microphone access required" until TypeWhisper was restarted, and dictations stopped with "Microphone permission required." TypeWhisper now asks macOS itself when one of these views appears or a dictation finds no access. If you already answered, macOS replies at once without asking again; if not, its prompt appears there, as it did after clicking Grant Access. (#2057)
++- Recorder: With auto-stop on, a call without a calendar event now shows the stop warning as soon as you hang up, as a calendar meeting does. Before, the Recorder waited 90 seconds without meeting audio and then ran the 15-second warning, so it kept recording for almost two minutes after the call, and room sound from that time could end up in the transcript as invented text. The warning now shows at once when the call app stops the microphone and the call audio together. A chat ping or the call-ended tone does not cancel it; the microphone coming back for three seconds, as after a reconnect, does. If the microphone was already off, for example because you muted it, a pause in the call audio still waits 90 seconds. The call-ended tone that new Teams plays for about 11 seconds after you leave a call no longer counts as the call, in calendar meetings too.
+ - Recorder: With Premium, the calendar button of a recording links it to a calendar event afterwards, also when you recorded it by hand, and changes or removes the event when automatic matching picked the wrong one. It lists the events of the recording's day, those during the recording first, so of two meetings back to back the one the recording mostly falls into is on top. The meeting's title then appears below the recording's name, and its Markdown and automations get the meeting's details as if it had been recorded for that event. With Live Sync, its Obsidian note follows. The audio file keeps its name.
+ - Recorder: After speaker detection, the transcript beside the recording (`.txt`) and the Markdown of a calendar recording (`.transcript.md`) show who said what, one paragraph per turn with the speaker's name and start time, such as `[0:12] Anna: …`. When you name, merge or confirm speakers in History, or detect them again, TypeWhisper writes both files again. Names a voice profile only suggested stay out. Obsidian 1.5.0 (requires TypeWhisper 1.9.0): with Live Sync on, such a change also updates the note exported for the recording, which kept the old names before. Plugin SDK: the new `recorderTranscriptUpdated` event tells plugins about the change.
+ - Recorder: With speaker detection on, typing, a cough, mouse clicks or other sounds your microphone picks up in a call no longer count as you talking. Only the level of the microphone decided, so such a sound took the other person's words at that moment and gave them to you. TypeWhisper now also checks the microphone with the sound classifier built into macOS and counts only the parts where you speak. With the call on loudspeakers, it first takes the other person's voice out of the microphone. A word said while coughing or laughing is then left to speaker detection. Recordings made before this version keep their earlier split, also after a new transcription.
+```
+
+**File**: `docs/specs/2026-08-02-premium-calendar-meeting-automation-design.md` (modified, +1/-1)
+```diff
+@@ -71,7 +71,7 @@ Meeting-tab queries use a separate operation queue with at most two concurrent `
+ 
+ Ad-hoc native calls require five seconds of attributed microphone activity; browser calls require twenty seconds plus exactly one recognized meeting identity across open tabs. Both then use the cancellable five-second start countdown. Reminder mode publishes a detected-call notification and waits for the explicit Start action. Output-only activity and generic camera presence cannot start an ad-hoc recording. FaceTime's shared telephony services remain calendar-only.
+ 
+-A matching selected calendar event takes precedence, including its declined/suppressed state; ad-hoc detection does not bypass it. Detected sessions have ephemeral IDs, use a provider-based filename, and never export fabricated calendar metadata. A ninety-second gap permits a new session; shorter gaps preserve cancellation and recorded-session state. Active recordings retain their session until stopped. Auto-stop waits through ninety seconds without matching activity before showing the existing fifteen-second warning.
++A matching selected calendar event takes precedence, including its declined/suppressed state; ad-hoc detection does not bypass it. Detected sessions have ephemeral IDs, use a provider-based filename, and never export fabricated calendar metadata. A ninety-second gap permits a new session; shorter gaps preserve cancellation and recorded-session state. Active recordings retain their session until stopped. Auto-stop waits through ninety seconds without matching activity before showing the existing fifteen-second warning, unless the gap is a hang-up (#1777): if the call app used the microphone within five seconds before the meeting audio ended, the warning shows at once, as it does for calendar recordings. Until that warning is dismissed, speaker-only sound from the call app (a chat ping, the call-ended tone) does not count as the call coming back; only the microphone returning for the three-second dwell dismisses it, as after a reconnect or an audio-device switch. A gap that follows a mute, where the call app had released the microphone earlier, keeps the ninety seconds. For native call apps, calendar recordings included, a process that ran the microphone and the speaker together and stops both within five seconds of its last microphone use ends the app's call when no other process of the app uses the microphone. Sound from any of the app's processes then stops counting until the app uses the microphone again or a minute has passed, so New Teams' call-ended tone, played from a helper process for about eleven seconds, does not delay the warning.
+ 
+ CoreAudio attributes browser audio to the browser process, not to an individual tab. A unique meeting tab plus microphone activity is still a heuristic: an unrelated microphone-using tab can be misattributed. The feature remains opt-in, supports Reminder mode, and refuses ambiguous meeting identities. Browser automation denial/timeouts detach auto-stop without stopping the recording.
+ 
 ```
 
 ---
 
-### Incident Patch 3: `9c44114b` (2026-12-11)
-**Commit Message**: (bug) Update FluidAudio to 0.18.6 so Parakeet writes more dictionary terms right (#2168)
+### Incident Patch 3: `b43a4a42` (2026-12-17)
+**Commit Message**: (bug) Write a transcript made again in History into the recording's files and its Obsidian note (#2221)
 
-FluidAudio 0.18 zeroes the padding of the CTC input and loads the
-MelSpectrogram on the CPU itself. Its keyword spotter returns the same
-log probabilities as the CTC path from #2167 and is faster, so that path
-and the CPU MelSpectrogram loader are removed.
+* (bug) Write a transcript made again in History into the recording's files and its Obsidian note
 
-Since 0.18 FluidAudio drops every <unk> token, which left Parakeet's
-cleanup ("M<unk>A" to "M&A") nothing to work on. Parakeet renames the
-token to <UNK> in the vocabulary it hands FluidAudio.
+A Recorder recording transcribed again in History only changed the History
+record. The receipt, .txt, meeting Markdown/JSON and word timestamps beside
+the recording kept the earlier text, so speakers detected afterwards were
+refused as belonging to another text and never reached the files or plugins.
 
-Cohere Transcribe (Local) turns off the new confident-word gate: Cohere's
-word timings carry confidence 1, and the gate took the term's bonus away
-from every word. Speaker Diarization keeps one speaker per stretch, which
-0.18.2 no longer does by default.
+A promoted History version of a Recorder record now becomes the recording's
+completion through the Recorder's own completion writer, goes out as
+recorderTranscriptReady, and later speakers follow through the existing
+refresh path.
 
-A package cache from 0.17.5 rejects the Diarizer trait, so the CI resolve
-steps retry without the cached workspace state.
+* Refresh records without speakers in the test's History subscription, as the app does
 
-With 342 dictations and up to 256 terms, Parakeet wrote 88.9 % of the
-terms right instead of 85.8 % on an M5 Pro, and 88.5 % instead of 85.4 %
-on an M1 Pro.
+Since #2218 the app also writes the files of a record without speakers,
+once its speakers are not being detected, so an edit reaches them.
+makeRecordingWithHistoryRecord now subscribes the same way.
 
-**File**: `.github/workflows/appstore-testflight.yml` (modified, +5/-0)
+* Remove older word timestamps in the same transaction as the new transcript
+
+A failed removal after the writes left the previous transcript's word
+times beside the new text
+
+**File**: `TypeWhisper/App/ServiceContainer.swift` (modified, +5/-0)
 ```diff
-@@ -187,6 +187,11 @@ jobs:
-               -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages"; then
-               exit 0
-             fi
-+            # A package cache restored from an older Package.resolved keeps its checkouts, and
-+            # Xcode checks the traits a package enables against them before it moves to the
-+            # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
-+            # state, the retry checks out the pinned versions from the cached repositories.
-+            rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"
-             if [[ "$attempt" -lt 4 ]]; then
-               delay=$(( attempt * 30 ))
-               echo "Package resolution failed, retrying in ${delay}s..."
+@@ -537,6 +537,11 @@ final class ServiceContainer: ObservableObject {
+         audioRecorderViewModel.addingRecorderSpeakers = { [speakerCoordinator] payload, waits in
+             await speakerCoordinator.addingSpeakers(to: payload, waitsForDetection: waits)
+         }
++        // A transcript made again in History becomes the recording's own, so that
++        // the speakers detected for it reach its files too.
++        historyService.onTranscriptionVersionPromoted = { [weak audioRecorderViewModel] record in
++            audioRecorderViewModel?.useHistoryTranscript(of: record)
++        }
+         // Text edited in History, and speakers named, merged, confirmed or detected
+         // again, reach the files beside the recording and plugins that keep a copy
+         // of its transcript. Speakers being detected write the files once they are done.
 ```
 
-**File**: `.github/workflows/build.yml` (modified, +10/-0)
+**File**: `TypeWhisper/Services/HistoryService.swift` (modified, +4/-0)
 ```diff
-@@ -158,6 +158,11 @@ jobs:
-               exit 0
-             fi
-             echo "Package resolution failed, retrying in 10s..."
-+            # A package cache restored from an older Package.resolved keeps its checkouts, and
-+            # Xcode checks the traits a package enables against them before it moves to the
-+            # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
-+            # state, the retry checks out the pinned versions from the cached repositories.
-+            rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"
-             sleep 10
-           done
-           exit 1
-@@ -365,6 +370,11 @@ jobs:
-               exit 0
-             fi
-             echo "Package resolution failed, retrying in 10s..."
-+            # A package cache restored from an older Package.resolved keeps its checkouts, and
-+            # Xcode checks the traits a package enables against them before it moves to the
-+            # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
-+            # state, the retry checks out the pinned versions from the cached repositories.
-+            rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"
-             sleep 10
-           done
-           exit 1
-```
-
-**File**: `.github/workflows/codeql.yml` (modified, +5/-0)
-```diff
-@@ -113,6 +113,11 @@ jobs:
-               exit 0
-             fi
-             echo "Package resolution failed, retrying in 10s..."
-+            # A package cache restored from an older Package.resolved keeps its checkouts, and
-+            # Xcode checks the traits a package enables against them before it moves to the
-+            # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
-+            # state, the retry checks out the pinned versions from the cached repositories.
-+            rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"
-             sleep 10
-           done
-           exit 1
-```
-
-**File**: `.github/workflows/release.yml` (modified, +11/-4)
-```diff
-@@ -144,10 +144,17 @@ jobs:
+@@ -217,6 +217,9 @@ final class HistoryService: ObservableObject {
+     var onSpeakerNamesWillChange: ((TranscriptionRecord) throws -> Void)?
+     /// A pending detector must finish before a version replaces the text it captured.
+     var isSpeakerDetectionActive: ((UUID) -> Bool)?
++    /// Called with the record once a saved transcription version became its text, before
++    /// its change is sent, so a Recorder recording's files get that text first.
++    var onTranscriptionVersionPromoted: (@MainActor (TranscriptionRecord) -> Void)?
  
-       - name: Resolve Swift packages
-         run: |
--          xcodebuild -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile \
--            -project "$PROJECT" \
--            -scheme "$SCHEME" \
--            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages"
-+          resolve() {
-+            xcodebuild -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile \
-+              -project "$PROJECT" \
-+              -scheme "$SCHEME" \
-+              -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages"
-+          }
-+          # A package cache restored from an older Package.resolved keeps its checkouts, and
-+          # Xcode checks the traits a package enables against them before it moves to the
-+          # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
-+          # state, the second try checks out the pinned versions from the cached repositories.
-+          resolve || { rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"; resolve; }
- 
-       - name: Run App Tests
-         run: |
-```
-
-**File**: `TypeWhisper.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (modified, +2/-2)
-```diff
-@@ -15,8 +15,8 @@
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/FluidInference/FluidAudio.git",
-       "state" : {
--        "revision" : "0b1f46289fe27d95b5e66ad8be46e64f5ee02ae7",
--        "version" : "0.17.5"
-+        "revision" : "c95fd7a2b744a70d6c58631093d5b6f8eabc81cd",
-+        "version" : "0.18.6"
-       }
-     },
-     {
-```
-
-**File**: `TypeWhisperPluginSDK/Package.resolved` (modified, +3/-3)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "originHash" : "34bba02ffd17d1edd20355409c5b8ab516227ab8aae7b8ef0dd75c2e08fccf19",
-+  "originHash" : "a535a5076e05da2015b1748ffe1889dc135757297c3774123866f2f4cbbf830d",
-   "pins" : [
-     {
-       "identity" : "eventsource",
-@@ -15,8 +15,8 @@
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/FluidInference/FluidAudio.git",
-       "state" : {
--        "revision" : "0b1f46289fe27d95b5e66ad8be46e64f5ee02ae7",
--        "version" : "0.17.5"
-+        "revision" : "c95fd7a2b744a70d6c58631093d5b6f8eabc81cd",
-+        "version" : "0.18.6"
-       }
-     },
-     {
-```
-
-**File**: `TypeWhisperPluginSDK/Package.swift` (modified, +4/-10)
-```diff
-@@ -13,9 +13,10 @@ let package = Package(
-         .library(name: "TypeWhisperFluidAudio", targets: ["TypeWhisperFluidAudio"]),
-     ],
-     dependencies: [
--        // No NemoTextProcessing trait: its text normalization is only used by FluidAudio's TTS
--        // and adds about 8 MB per architecture to every plugin that links FluidAudio.
--        .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.17.5", traits: []),
-+        // Only the Diarizer trait, for Speaker Diarization. NemoTextProcessing (text normalization
-+        // for TTS, about 8 MB per architecture) and TTS are left out of every plugin that links
-+        // FluidAudio.
-+        .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.18.6", traits: ["Diarizer"]),
-         // TypeWhisper's fork (branch seofood/sov-transcribe-on-0.31): upstream 01dec7c9 plus the
-         // Granite Speech 5.0 and SOV-Transcribe-1 backports, kept on mlx-swift 0.31 (see the
-         // mlx-swift pin below).
-@@ -206,7 +207,6 @@ let package = Package(
-             name: "ParakeetPlugin",
-             dependencies: [
-                 "TypeWhisperPluginSDK",
--                "TypeWhisperFluidAudio",
-                 .product(name: "FluidAudio", package: "FluidAudio"),
-             ],
-             path: "Plugins/ParakeetPlugin",
-@@ -233,7 +233,6 @@ let package = Package(
-             name: "CohereLocalPlugin",
-             dependencies: [
-                 "TypeWhisperPluginSDK",
--                "TypeWhisperFluidAudio",
-                 .product(name: "HuggingFace", package: "swift-huggingface"),
-                 .product(name: "FluidAudio", package: "FluidAudio"),
-             ],
-@@ -689,16 +688,11 @@ let package = Package(
-             ],
-             path: "Plugins/CanaryPlugin/Tests"
-         ),
--        .testTarget(
--            name: "TypeWhisperFluidAudioTests",
--            dependencies: ["TypeWhisperFluidAudio"]
--        ),
-         .testTarget(
-             name: "ParakeetPluginTests",
-             dependencies: [
-                 "TypeWhisperPluginSDK",
-                 "TypeWhisperPluginSDKTesting",
--                "TypeWhisperFluidAudio",
-                 "ParakeetPlugin",
-             ],
-             path: "Plugins/ParakeetPlugin/Tests"
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/CohereLocalPlugin/CohereVocabularyModel.swift` (modified, +4/-18)
-```diff
-@@ -1,6 +1,5 @@
- import FluidAudio
- import Foundation
--import TypeWhisperFluidAudio
- @_spi(FirstPartyPlugins) import TypeWhisperPluginSDK
- import os
- 
-@@ -13,7 +12,6 @@ import os
- final class CohereVocabularyModel: @unchecked Sendable {
-     /// The loaded model and the vocabulary of the latest terms.
-     struct Resources: Sendable {
--        let models: CtcModels
-         let spotter: CtcKeywordSpotter
-         let vocabulary: CustomVocabularyContext
-         let rescorer: VocabularyRescorer
-@@ -30,7 +28,6 @@ final class CohereVocabularyModel: @unchecked Sendable {
-     private struct Loaded: Sendable {
-         /// The `generation` the model was loaded in.
-         let generation: Int
--        let models: CtcModels
-         let tokenizer: CtcTokenizer
-         let spotter: CtcKeywordSpotter
+     /// Incremented by `clearAll()`. Records captured before a clear but added afterwards, such
+     /// as dictations persisted after insertion, pass the generation they were captured in.
+@@ -2170,6 +2173,7 @@ final class HistoryService: ObservableObject {
+             throw error
+         }
+         refreshRecentRecords()
++        onTranscriptionVersionPromoted?(record)
+         changes.send(.upserted([record.id]))
      }
-@@ -128,7 +125,6 @@ final class CohereVocabularyModel: @unchecked Sendable {
-                 ctcModelDirectory: Self.cacheDirectory
-             )
-             resources = Resources(
--                models: loaded.models,
-                 spotter: loaded.spotter,
-                 vocabulary: vocabulary,
-                 rescorer: rescorer
-@@ -163,12 +159,10 @@ final class CohereVocabularyModel: @unchecked Sendable {
-             let task = Task {
-                 let started = ContinuousClock.now
-                 let models = try await CtcModels.loadDirect(from: directory, variant: Self.variant)
--                    .withMelSpectrogramOnCPU(from: directory)
-                 let tokenizer = try await CtcTokenizer.load(from: directory)
-                 Self.logger.info("Vocabulary model loaded in \(String(describing: ContinuousClock.now - started), privacy: .public)")
-                 return Loaded(
-                     generation: generation,
--                    models: models,
-                     tokenizer: tokenizer,
-                     spotter: CtcKeywordSpotter(models: models, blankId: models.vocabulary.count)
-                 )
-@@ -206,18 +200,10 @@ final class CohereVocabularyModel: @unchecked Sendable {
-     func spot(_ samples: [Float], terms: [CohereVocabularyRescoring.Term], generation: Int) async throws -> Spotting? {
-         guard let resources = try await resources(for: terms, generation: generation) else { return nil }
-         try Task.checkCancellation()
--        guard CtcLogProbabilities.supports(resources.models) else {
--            let result = try await resources.spotter.spotKeywordsWithLogProbs(
--                audioSamples: samples,
--                customVocabulary: resources.vocabulary,
--                minScore: nil
--            )
--            return Spotting(resources: resources, logProbs: result.logProbs, frameDuration: result.frameDuration)
--        }
--        let result = try await CtcLogProbabilities.compute(
--            for: samples,
--            models: resources.models,
--            blankId: resources.spotter.blankId
-+        let result = try await resources.spotter.spotKeywordsWithLogProbs(
-+            audioSamples: samples,
-+            customVocabulary: resources.vocabulary,
-+            minScore: nil
+ 
+```
+
+**File**: `TypeWhisper/ViewModels/AudioRecorderViewModel.swift` (modified, +208/-35)
+```diff
+@@ -2245,21 +2245,26 @@ final class AudioRecorderViewModel: ObservableObject {
+ 
+     /// The audio file of the recording with this ID, found through the ID files beside
+     /// the recordings. The recording named `title` is read first. Returns nil when no
+-    /// folder holds the recording any more. Reads files, so call it off the main actor.
++    /// folder holds the recording any more; with `allowsMissingAudio`, a recording whose
++    /// audio is gone but whose files are still there counts too. Reads files, so call it
++    /// off the main actor.
+     nonisolated static func audioURL(
+         ofRecordingID recordingID: UUID,
+         title: String? = nil,
+-        in directories: [URL]
++        in directories: [URL],
++        allowsMissingAudio: Bool = false
+     ) -> URL? {
++        var withoutAudio: URL?
+         for directory in directories {
+             let audioURLs = identifiedAudioURLs(in: directory)
+             let isTitled = { (url: URL) in title == url.deletingPathExtension().lastPathComponent }
+             for audioURL in audioURLs.filter(isTitled) + audioURLs.filter({ !isTitled($0) })
+             where self.recordingID(ofAudio: audioURL) == recordingID {
+                 if let existingURL = existingAudioURL(audioURL) { return existingURL }
++                if withoutAudio == nil { withoutAudio = audioURL }
+             }
+         }
+-        return nil
++        return allowsMissingAudio ? withoutAudio : nil
+     }
+ 
+     /// The IDs of the recordings whose audio file the folders hold. Reads files, so call
+@@ -2664,7 +2669,6 @@ final class AudioRecorderViewModel: ObservableObject {
+         guard try isRegularRecorderAutomationFile(audioURL) else {
+             throw CocoaError(.fileReadNoSuchFile, userInfo: [NSFilePathErrorKey: audioURL.path])
+         }
+-        let receiptURL = transcriptReadyURL(for: audioURL)
+         let identity = try recordingIdentity(for: audioURL, newID: recordingID)
+         // The header holds the length; the samples are not read.
+         let duration = (try? AVAudioFile(forReading: audioURL)).map {
+@@ -2680,10 +2684,23 @@ final class AudioRecorderViewModel: ObservableObject {
+             durationSeconds: duration.isFinite && duration > 0 ? duration : nil,
+             calendarEvent: calendarEvent?.recorderCalendarEvent
          )
-         return Spotting(resources: resources, logProbs: result.logProbs, frameDuration: result.frameDuration)
+-        var writes = [RecordingFileWrite(url: txtURL, data: Data(text.utf8))]
++        try writeCompletion(payload, calendarEvent: calendarEvent, timestamps: timestamps, besideAudio: audioURL)
++        return payload
++    }
++
++    /// Writes the files of a completion beside the recording, all or none: `.txt`,
++    /// the meeting's document and Markdown, the word timestamps, the ID and the
++    /// receipt. Without `timestamps` an older file is removed.
++    private func writeCompletion(
++        _ payload: RecorderTranscriptReadyPayload,
++        calendarEvent: CalendarMeetingTranscriptMetadata?,
++        timestamps: Data?,
++        besideAudio audioURL: URL
++    ) throws {
++        var writes = [RecordingFileWrite(url: transcriptURL(for: audioURL), data: Data(payload.text.utf8))]
+         if let calendarEvent {
+             writes += try transcriptDocumentWrites(
+-                text: text,
++                text: payload.text,
+                 calendarEvent: calendarEvent,
+                 for: audioURL
+             )
+@@ -2692,14 +2709,12 @@ final class AudioRecorderViewModel: ObservableObject {
+         if let timestamps {
+             writes.append(RecordingFileWrite(url: timestampsURL, data: timestamps))
+         }
++        let identity = RecordingIdentity(recordingID: payload.recordingID)
+         writes.append(RecordingFileWrite(url: recordingIdentityURL(for: audioURL), data: try JSONEncoder().encode(identity)))
+-        writes.append(RecordingFileWrite(url: receiptURL, data: try JSONEncoder().encode(payload)))
+-        try writeRecordingFilesTransactionally(writes)
+-        if timestamps == nil {
+-            try? FileManager.default.removeItem(at: timestampsURL)
+-        }
++        writes.append(RecordingFileWrite(url: transcriptReadyURL(for: audioURL), data: try JSONEncoder().encode(payload)))
++        // Older word timestamps go with the same writes, so they never stay beside a new text.
++        try writeRecordingFilesTransactionally(writes, removing: timestamps == nil ? [timestampsURL] : [])
+         clearTranscriptionFailure(for: audioURL)
+-        return payload
      }
+ 
+     private func transcriptReadyURL(for audioURL: URL) -> URL {
+@@ -2949,37 +2964,119 @@ final class AudioRecorderViewModel: ObservableObject {
+     /// Recordings whose completion waits for speaker detection, with how many wait;
+     /// `announce` writes their speakers into the files before the completion goes out.
+     private var recordingsAwaitingSpeakers: [UUID: Int] = [:]
+-    /// Recordings whose files get their speakers again, with the file name of each and
+-    /// whether the change is announced also when no file changed.
+-    privat
+```
+
+**File**: `TypeWhisperTests/AudioRecorderViewModelTests.swift` (modified, +278/-0)
+```diff
+@@ -859,6 +859,284 @@ final class AudioRecorderViewModelTests: XCTestCase {
+         XCTAssertEqual(updates.last?.calendarEvent?.title, "Weekly sync")
+     }
+ 
++    /// A recorded recording without speakers, with its History record holding the
++    /// speakers of its text, wired as the app wires them.
++    private func makeRecordingWithHistoryRecord(
++        _ text: String = "Hello. Hi."
++    ) async throws -> (viewModel: AudioRecorderViewModel, history: HistoryService, record: TranscriptionRecord, completion: RecorderTranscriptReadyPayload) {
++        try preserveStandardDefaults()
++        setupPluginManager(groqBehavior: .success(text))
++        let modelManager = ModelManagerService()
++        modelManager.selectProvider("groq")
++        let viewModel = makeFinalTranscriptionViewModel(defaults: try makeDefaults(), modelManager: modelManager)
++        var completions: [RecorderTranscriptReadyPayload] = []
++        EventBus.shared.emissionObserverForTesting = { event in
++            if case .recorderTranscriptReady(let payload) = event { completions.append(payload) }
++        }
++        let sessionID = try await viewModel.apiStartRecording(micEnabled: true, systemAudioEnabled: false)
++        _ = try viewModel.apiStopRecording()
++        _ = try await waitForRecorderSession(viewModel, id: sessionID, status: .completed)
++        try await waitUntil("the completion is emitted") { completions.count == 1 }
++        let completion = try XCTUnwrap(completions.first)
++
++        let history = HistoryService(appSupportDirectory: makeTemporaryDirectory(), eventEmitter: { _ in })
++        let recordID = UUID()
++        XCTAssertTrue(history.addSpeakerRecord(
++            id: recordID,
++            text: text,
++            title: URL(fileURLWithPath: completion.audioFilePath).deletingPathExtension().lastPathComponent,
++            source: .recorder,
++            durationSeconds: 2,
++            language: "en",
++            engineUsed: "groq",
++            timedText: [],
++            granularity: .segment,
++            recorderRecordingID: completion.recordingID,
++            transcript: SpeakerTranscript(source: .localDiarizer, segments: [
++                SpeakerTranscriptSegment(text: "Hello.", start: 0, end: 1, speakerID: "S1"),
++                SpeakerTranscriptSegment(text: "Hi.", start: 1, end: 2, speakerID: "S2"),
++            ])
++        ))
++        // As ServiceContainer wires them, with the real check that speakers belong to the text.
++        viewModel.addingRecorderSpeakers = { [history] payload, _ in
++            RecorderSpeakerSnapshot.adding(try? history.record(forRecorderRecordingID: payload.recordingID), to: payload)
++        }
++        history.onTranscriptionVersionPromoted = { [weak viewModel] in viewModel?.useHistoryTranscript(of: $0) }
++        let subscription = history.changes.sink { [history, weak viewModel] change in
++            guard case .upserted(let ids) = change else { return }
++            for id in ids {
++                guard let record = history.record(withID: id), record.source == .recorder,
++                      let recordingID = record.recorderRecordingID,
++                      record.speakerTranscriptState != .pending,
++                      record.speakerTranscriptState == .ready || record.audioFileName != nil
++                        || record.recorderAudioAvailable else { continue }
++                viewModel?.refreshSpeakerTranscriptFiles(ofRecordingID: recordingID, title: record.appName)
++            }
++        }
++        addTeardownBlock { subscription.cancel() }
++        EventBus.shared.emissionObserverForTesting = nil
++        return (viewModel, history, try XCTUnwrap(history.record(withID: recordID)), completion)
++    }
++
++    private func promote(_ rawText: String, words: [TranscriptionWord] = [], in record: TranscriptionRecord, of history: HistoryService) throws {
++        var version = HistoryTranscriptionVersion(
++            rawText: rawText, finalText: rawText, engineID: "other-engine", modelID: "other-model", modelName: "Other Model"
++        )
++        if !words.isEmpty { version.speakerWordsData = try JSONEncoder().encode(words) }
++        try history.appendTranscriptionVersion(version, to: record, expected: .capture(record))
++        try history.promoteTranscriptionVersion(version.id, in: record)
++    }
++
++    /// A calendar recording transcribed again in History gets the new text in its
++    /// receipt, transcript files and word timestamps, and plugins get it as a new
++    /// completion. The speakers detected for it afterwards reach the files and plugins,
++    /// also after the meeting changes.
++    func testTranscriptMadeAgainInHistoryBecomesTheRecordingsOwnWithItsSpeakers() async throws {
++        let (viewModel, history, record, completion) = try await makeRecordingWithHistoryRecord()
++        let audioURL = URL(fileURLWithPath: completion.audioFilePath)
++        let documentURL = audioURL.deletingPathExtension().appendingPathExtension("transcript.j
+```
+
+**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
+```diff
+@@ -4,6 +4,7 @@
+ - Plugins: When a plugin update needs a restart, the plugin's page now shows **Restart Now** next to "Restart TypeWhisper to finish updating.", so you no longer quit and reopen TypeWhisper yourself. One restart finishes every plugin update that is waiting, and Settings opens again on Discover plugins. If TypeWhisper is still recording, transcribing or downloading a plugin, Restart Now asks first. **Update All and Restart** asks the same way when such work started while its downloads ran. When some of its updates fail, its message now offers **Restart Now** to finish the others.
+ - Recorder: In the meeting picker of a recording, choosing an event or **Remove Meeting** now closes the picker. It used to stay open with the checkmark on the old meeting, so it looked as if nothing had happened, although the change was saved. **Remove Meeting** is now red and highlighted on hover like the events above it, instead of grey as if it were turned off.
+ - Recorder: A transcript you edit in History now also changes the transcript beside the recording (`.txt`), the Markdown of a calendar recording (`.transcript.md`) and, with Live Sync, its Obsidian note. Before, only History had the edit. Text you edit before the speakers are detected now also appears in the transcript by speaker, which showed the transcribed text before. Plugins get the edited text with `recorderTranscriptUpdated`. (#2211)
++- Recorder: A Recorder recording transcribed again in History now gets that transcript in its own files and in plugins such as Obsidian. Before, only History had the new text: the transcript files beside the recording kept the earlier one, and speakers detected afterwards for the new text never reached those files or the Obsidian note, also not after changing the recording's meeting. The new text now replaces the transcript beside the recording, keeps its meeting, and goes to plugins as a new transcript, the same way as transcribing the recording again in the Recorder; speakers detected for it follow.
+ - Recorder: A stop while the Recorder is still starting a recording, for example when you click Stop right after Start, no longer risks a crash. The stop and the start changed the same recording details at the same time. The stop now waits until the capture has started and then ends it.
+ - Microphone access: When macOS asks for the microphone on its own as TypeWhisper starts, as macOS 27.3 does after a new install, allowing it now shows as granted. Setup, Home and Settings kept showing "Needs Access" or "Microphone access required" until TypeWhisper was restarted, and dictations stopped with "Microphone permission required." TypeWhisper now asks macOS itself when one of these views appears or a dictation finds no access. If you already answered, macOS replies at once without asking again; if not, its prompt appears there, as it did after clicking Grant Access. (#2057)
+ - Recorder: With auto-stop on, a call without a calendar event now shows the stop warning as soon as you hang up, as a calendar meeting does. Before, the Recorder waited 90 seconds without meeting audio and then ran the 15-second warning, so it kept recording for almost two minutes after the call, and room sound from that time could end up in the transcript as invented text. The warning now shows at once when the call app stops the microphone and the call audio together. A chat ping or the call-ended tone does not cancel it; the microphone coming back for three seconds, as after a reconnect, does. If the microphone was already off, for example because you muted it, a pause in the call audio still waits 90 seconds. The call-ended tone that new Teams plays for about 11 seconds after you leave a call no longer counts as the call, in calendar meetings too.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2199** (2026-12-15): (bug) Keep typing and coughs on your microphone from taking the other person's words in a Recorder call (@SeoFood)
-- **PR #2198** (2026-12-15): (bug) Skip the quiet start that makes Transcribe 2 add an unspoken first word (@SeoFood)
-- **PR #2197** (2026-12-15): (bug) Keep your own short sentences in a Recorder call while music plays on the system audio (@SeoFood)
-- **PR #2196** (2026-12-15): (bug) Load the dictation's model at once when a dictation starts during a Recorder part (@SeoFood)
-- **PR #2195** (2026-12-15): (bug) Keep the other person's words when you say "yes" while they talk in a Recorder call (@SeoFood)
-- **PR #2194** (2026-12-15): (feature) Choose, change or remove the calendar event of a Recorder recording (@SeoFood)
+- **PR #2231** (closed): Feature/balanced rim plugin (@llenn-collab)
+- **PR #2227** (2026-12-18): (feature) Show live subtitles in your language for what other apps play (@SeoFood)
+- **PR #2226** (2026-12-16): (chore) Bump the bundler-minor-patch group with 24 updates (@dependabot[bot])
+- **PR #2225** (2026-12-16): (chore) Bump the actions-minor-patch group with 3 updates (@dependabot[bot])
+- **PR #2224** (2026-12-16): (bug) Require TypeWhisper 1.8.2 for Apple Speech 1.0.18 (@SeoFood)
+- **PR #2223** (2026-12-17): (bug) Date Recorder recordings by when they started, not when their file was written (@SeoFood)
 
 ---
 
@@ -3232,43 +2929,57 @@ on an M1 Pro.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (bug) Harden the local API server and Remote Link
+## X. (bug) Let a Recorder stop wait for a start that is still running
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `TypeWhisper/Services/AudioRecorderService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19a4cf3f`: (bug) Harden the local API server and Remote Link. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31cbbcf0`: (bug) Let a Recorder stop wait for a start that is still running. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper/Services/AudioRecorderService.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts. Address it as `127.0.0.1`, as the examples do, not as `localhost`: that name can also resolve to `::1`, where TypeWhisper does not listen.
-The API server requires a bearer token. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
-curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://127.0.0.1:8978/v1/models
-The discovery file exists only while the server listens. TypeWhisper writes it once the port is bound and removes it when the server stops or the app quits. If another process already uses the port, the server does not start and writes no file. Settings > Advanced > Renew replaces the token; tools that read the discovery file pick up the new one.
+    /// Lets a start and a stop change the fields below one at a time.
+    private let lifecycleLock = RecorderLifecycleLock()
+    /// How many starts or stops wait for the one that is running. Tests use it to
+    /// see a stop queue up behind a start.
+    var lifecycleWaiterCount: Int { lifecycleLock.waiterCount }
+        // A stop that arrives while the capture starts waits for the start, so
+        // both never write the recording's fields from two threads at once.
+        await lifecycleLock.lock()
+        defer { lifecycleLock.unlock() }
 
-Earlier versions could run the server without a token. That option is gone: a server that ran without one requires the token after the update, and Settings says so
+        // Waits for a start that is still running. Released once the recording's
+        // fields are reset, so the speech classification below does not hold up
+        // the next recording.
+        await lifecycleLock.lock()
+
+        lifecycleLock.unlock()
+// MARK: - Recorder Lifecycle Lock
+
+/// A first-in, first-out lock for async code. Unlike a plain lock it can be
+/// held across an `await`, such as a capture that is still starting.
+private final class RecorderLifecycleLock: Sendable {
+    private struct State {
+        var isLocked = false
+        var waiters: [CheckedContinuation<Void, Never>] = []
+    }
+
+    private let state = OS
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts.
-The API server requires a bearer token by default. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
-curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://localhost:8978/v1/models
-If the API server is turned on without a token when you update to 1.8.0, it keeps running without one until **Require API Token** is turned on, and Settings shows a warning. A server that was off during the update requires the token once it is turned on.
-curl http://localhost:8978/v1/status
-curl -X POST http://localhost:8978/v1/transcribe \
-curl -X POST http://localhost:8978/v1/transcribe \
-curl -X POST http://localhost:8978/v1/transcribe \
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19a4cf3f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31cbbcf0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

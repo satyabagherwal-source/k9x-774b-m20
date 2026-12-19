@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T07:25:09.797Z",
+  "last_updated": "2026-12-19T07:40:20.420Z",
   "total_records": 4424,
   "domains": {
     "A": {
@@ -19603,8 +19603,8 @@
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "repository": "google/tcmalloc",
-      "content_hash": "c3fe0bd65c38fb8317c861e8177043b782400a8de8eac86f01ceba06c2ee9194",
-      "created_at": "2026-12-17T17:24:23.091Z"
+      "content_hash": "4c7e2e4331caaa1cece025cc5c792038f0a1f9157153fa06045da8b01d102313",
+      "created_at": "2026-12-19T07:40:06.382Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants",
@@ -19621,8 +19621,8 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-learnings-technical-construction-intelligence-google-tcmalloc-le.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "3945cb7326a50a541b942238733bd6cc77fd27fc99c3d6a5a3bc9b7f28f0c41d",
-      "created_at": "2026-12-17T17:24:43.599Z"
+      "content_hash": "23b306e01d6b747b0fd7970366d7cf3be34b10a13604605b1bcfa376fbcb2e0b",
+      "created_at": "2026-12-19T07:40:17.791Z"
     },
     "DOM-D-301C83AD": {
       "record_id": "DOM-D-301C83AD",
@@ -27672,8 +27672,8 @@
       "title": "Architecture Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-architecture-intelligence-typewhisper-typewhisper-ma.md",
       "repository": "TypeWhisper/typewhisper-mac",
-      "content_hash": "65dc9701a1f5e09184a1fec97d3e637128812bf6232f2ea516f4501313ca4f83",
-      "created_at": "2026-12-15T23:35:41.806Z"
+      "content_hash": "c8667f6766e1ae9ddc34cd117265f14b0c4e3ad9f84cb2a30d4cbe19e7ff91ea",
+      "created_at": "2026-12-19T07:40:12.626Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant",
@@ -27690,8 +27690,8 @@
       "title": "Architecture Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-learnings-architecture-intelligence-typewhisper-type.md",
       "repository": "typewhisper-typewhisper-mac-learnings",
-      "content_hash": "fa1cb1f70437b5f3b6a0cc44ad82b5ae0136564ad0b8423f8b10af5c38150a8f",
-      "created_at": "2026-12-15T23:35:49.157Z"
+      "content_hash": "e578f7201be3eb1352c49c4303c27e563f0b358a18e9534dd73a5e3bd732e747",
+      "created_at": "2026-12-19T07:40:20.420Z"
     },
     "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants",
@@ -34126,8 +34126,8 @@
       "title": "Research & Knowledge Intelligence: CompVis/stable-diffusion-v1-4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-research-knowledge-intelligence-compvis-stable-.md",
       "repository": "CompVis/stable-diffusion-v1-4",
-      "content_hash": "3dc77a0abf4354bbb40b5bfa77a3733c2632c116543c4c4b0cd6842fe65da747",
-      "created_at": "2026-12-13T19:42:24.133Z"
+      "content_hash": "ef9e5d830acaf107b9256fec12179dfefcb6d02a73f486689cd82be35b6efba8",
+      "created_at": "2026-12-19T07:40:03.061Z"
     },
     "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants",
@@ -34195,8 +34195,8 @@
       "title": "Research & Knowledge Intelligence: hf-compvis-stable-diffusion-v1-4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-learnings-research-knowledge-intelligence-hf-co.md",
       "repository": "hf-compvis-stable-diffusion-v1-4-learnings",
-      "content_hash": "26a4c609f40096c2753b7e715efeabf32ddef14380da19c038e8db7776fa622e",
-      "created_at": "2026-12-13T19:42:44.511Z"
+      "content_hash": "4e204d36a036c72e814e640a3a7cdad8b50a816f31843489de68096af22ec9b2",
+      "created_at": "2026-12-19T07:40:19.015Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants",

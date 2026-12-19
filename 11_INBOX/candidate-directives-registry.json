@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T07:25:09.478Z",
+  "last_updated": "2026-12-19T07:40:20.034Z",
   "directives": [
     {
       "id": "CD-001",
@@ -167145,6 +167145,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-93D0A6-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-XKDR",
+      "directive_title": "Report peak backed bytes for generic.peak_memory_usage in GetProperties.",
+      "source_repo": "google-tcmalloc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XKDR-report-peak-backed-bytes-for-generic-peak_memory_usage-in-getproperties.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XMF4",
+      "directive_title": "(bug) Let a Recorder stop wait for a start that is still running",
+      "source_repo": "typewhisper-typewhisper-mac-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XMF4-bug-let-a-recorder-stop-wait-for-a-start-that-is-still-running.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-467B48",
+      "directive_title": "Report peak backed bytes for generic.peak_memory_usage in GetProperties.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-tcmalloc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-467B48-report-peak-backed-bytes-for-generic-pea.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-REV-5BBBCA",
+      "directive_title": "(bug) Let a Recorder stop wait for a start that is still running",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "typewhisper-typewhisper-mac",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5BBBCA--bug-let-a-recorder-stop-wait-for-a-star.md",
       "staged_date": "2026-12-19"
     }
   ]

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T07:25:10.099Z",
+  "last_updated": "2026-12-19T07:40:21.154Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38169,
+  "total_items": 38173,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222505,7 +222505,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
       "source_version": "hf-compvis-stable-diffusion-v1-4",
-      "content_hash": "b5640c39721ec9d9e6bdc74a4d880f9b9949d15cbea224d20aaa7adecc220f75",
+      "content_hash": "249346619290af8aaa267d67b275e7a26976bb5e2bb8a0c068de62f7554b9edb",
       "dossier_path": "07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md",
       "promoted_rules": [
@@ -222530,7 +222530,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T19:42:23.446Z",
+      "verified_at": "2026-12-19T07:40:02.154Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247473,8 +247473,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "3c1e19ea",
-      "content_hash": "0129db153c6874e8f13481af1ed64331d8814d81ecdeee1382060154d5e73733",
+      "source_version": "ce325e7d",
+      "content_hash": "2f7b8e408a27fddee41ea82303109753fd0d41c60b129fbb7af2db402461ea23",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -247577,6 +247577,11 @@
           "number": 14629,
           "title": "Skip ShrinkToUsageLimit when memory limits are unchanged.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14925,
+          "title": "Report peak backed bytes for generic.peak_memory_usage in GetProperties.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247584,7 +247589,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T17:24:21.599Z",
+      "verified_at": "2026-12-19T07:40:05.030Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247626,10 +247631,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "3c1e19ea",
-      "content_hash": "c3fe0bd65c38fb8317c861e8177043b782400a8de8eac86f01ceba06c2ee9194",
+      "source_version": "ce325e7d",
+      "content_hash": "4c7e2e4331caaa1cece025cc5c792038f0a1f9157153fa06045da8b01d102313",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T17:24:23.091Z"
+      "persisted_at": "2026-12-19T07:40:06.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -247638,10 +247643,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "3c1e19ea",
-      "content_hash": "0aea8ee3e7f4c42890a5f963b5978f399677ec3561ffc1d7627df01ea255c9f9",
+      "source_version": "ce325e7d",
+      "content_hash": "4c20a29b2dbc8911ba43f4ced1d5092b982df2bd2a6476235e7715546afdbd43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:24:23.650Z"
+      "persisted_at": "2026-12-19T07:40:06.827Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -247781,9 +247786,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "3945cb7326a50a541b942238733bd6cc77fd27fc99c3d6a5a3bc9b7f28f0c41d",
+      "content_hash": "23b306e01d6b747b0fd7970366d7cf3be34b10a13604605b1bcfa376fbcb2e0b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T17:24:43.599Z"
+      "persisted_at": "2026-12-19T07:40:17.791Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -247793,9 +247798,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "4166d1483e3de9c0f6096fd997f2b32e9d5a7bf7cc39928897b90ce550e30b3a",
+      "content_hash": "5cb48f83a621ea8e7f31e70a8e105ef05ccbefdf860d896cb7abd149cb3dbee9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:24:44.042Z"
+      "persisted_at": "2026-12-19T07:40:18.137Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -285196,8 +285201,8 @@
       "slug": "typewhisper-typewhisper-mac",
       "platform": "github",
       "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
-      "source_version": "5efe74cc",
-      "content_hash": "cbaa29c0e152ff854f43748833511aefe4070ea6740034b8d3ffaf5a7275ae6f",
+      "source_version": "57030785",
+      "content_hash": "4471e06f3164a005052cd32c93b5df5542bcf16473032eda223bd44b90467aae",
       "dossier_path": "07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
       "promoted_rules": [
@@ -285245,6 +285250,11 @@
           "number": 14253,
           "title": "(bug) Harden the local API server and Remote Link",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14926,
+          "title": "(bug) Let a Recorder stop wait for a start that is still running",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285252,7 +285262,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T23:35:40.838Z",
+      "verified_at": "2026-12-19T07:40:11.337Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285294,10 +285304,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-architecture-intelligence-typewhisper-typewhisper-ma.md",
       "title": "Architecture Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "5efe74cc",
-      "content_hash": "65dc9701a1f5e09184a1fec97d3e637128812bf6232f2ea516f4501313ca4f83",
+      "source_version": "57030785",
+      "content_hash": "c8667f6766e1ae9ddc34cd117265f14b0c4e3ad9f84cb2a30d4cbe19e7ff91ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:35:41.806Z"
+      "persisted_at": "2026-12-19T07:40:12.626Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac",
@@ -285306,10 +285316,10 @@
       "relative_path": "12_DECISIONS/ADR-typewhisper-typewhisper-mac-adr-subsystem-boundary-modular-decoupling-in-typewhi.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in TypeWhisper/typewhisper-mac",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "5efe74cc",
-      "content_hash": "8b5edc1f0913ed9190f9ffa72c09ae62d624a5e92d8645945659990b29df72f1",
+      "source_version": "57030785",
+      "content_hash": "4911d6fe294fa645320a63e89f842f0e097ef22bf6f122d95f724a268b9fb262",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:35:42.138Z"
+      "persisted_at": "2026-12-19T07:40:13.072Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac",
@@ -285318,10 +285328,10 @@
       "relative_path": "08_VERIFICATION/typewhisper-typewhisper-mac-verification-protocol-empirical-defect-shield-for-ty.md",
       "title": "Verification Protocol: Empirical Defect Shield for TypeWhisper/typewhisper-mac",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "5efe74cc",
-      "content_hash": "f41e00fd5e13710b1b7b6c51cdebb2c06236f416cbba82438017d12a2a7bee13",
+      "source_version": "57030785",
+      "content_hash": "fb4e643efed0a78af543a643f9988c7ec3b4bd41d60767cbd88ed1bc40bcd48f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:35:42.366Z"
+      "persisted_at": "2026-12-19T07:40:13.407Z"
     },
     "candidate_directive-infra-fail-stalled-node-blob-cache-downloads-within-seconds": {
       "item_id": "candidate_directive-infra-fail-stalled-node-blob-cache-downloads-within-seconds",
@@ -285355,9 +285365,9 @@
       "title": "Architecture Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa1cb1f70437b5f3b6a0cc44ad82b5ae0136564ad0b8423f8b10af5c38150a8f",
+      "content_hash": "e578f7201be3eb1352c49c4303c27e563f0b358a18e9534dd73a5e3bd732e747",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:35:49.157Z"
+      "persisted_at": "2026-12-19T07:40:20.420Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac-learnin",
@@ -285367,9 +285377,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in typewhisper-typewhisper-mac-learnings",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "df181404a43a2946ded312217cd3118c6c1d20601481a2fde9ff292968506a5e",
+      "content_hash": "fb102391dc9a562985468d83f87cefb4de40b2ec7fb6590df19ba7ece3014c72",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:35:49.423Z"
+      "persisted_at": "2026-12-19T07:40:20.834Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac-le",
@@ -285379,9 +285389,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typewhisper-typewhisper-mac-learnings",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "49137849a916ae7990119685b6ffbc094809f9cf088eb5a2ad727b12a686dce3",
+      "content_hash": "fba719f85f8648a7d5214d328914d2f17d6c4534c0af6d753cd1bfffa917fb10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:35:49.647Z"
+      "persisted_at": "2026-12-19T07:40:21.154Z"
     },
     "rule-8839": {
       "learning_id": "rule-8839",
@@ -313802,9 +313812,9 @@
       "title": "Research & Knowledge Intelligence: CompVis/stable-diffusion-v1-4 Core Invariants",
       "repository": "CompVis/stable-diffusion-v1-4",
       "source_version": "hf-compvis-stable-diffusion-v1-4",
-      "content_hash": "3dc77a0abf4354bbb40b5bfa77a3733c2632c116543c4c4b0cd6842fe65da747",
+      "content_hash": "ef9e5d830acaf107b9256fec12179dfefcb6d02a73f486689cd82be35b6efba8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:42:24.133Z"
+      "persisted_at": "2026-12-19T07:40:03.061Z"
     },
     "learn-github-erkamyaman-rust-anything": {
       "learning_id": "learn-github-erkamyaman-rust-anything",
@@ -314047,9 +314057,9 @@
       "title": "Research & Knowledge Intelligence: hf-compvis-stable-diffusion-v1-4-learnings Core Invariants",
       "repository": "hf-compvis-stable-diffusion-v1-4-learnings",
       "source_version": "HEAD",
-      "content_hash": "26a4c609f40096c2753b7e715efeabf32ddef14380da19c038e8db7776fa622e",
+      "content_hash": "4e204d36a036c72e814e640a3a7cdad8b50a816f31843489de68096af22ec9b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:42:44.511Z"
+      "persisted_at": "2026-12-19T07:40:19.015Z"
     },
     "candidate_directive-iceberg-honor-s3-iam_role_arn-in-the-storage-catalog": {
       "item_id": "candidate_directive-iceberg-honor-s3-iam_role_arn-in-the-storage-catalog",
@@ -535553,6 +535563,58 @@
       "content_hash": "8311f9be33e7d5a2e6ccecb08a4355b658afc520787adee09c79132712775851",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T07:25:07.067Z"
+    },
+    "rule-14925": {
+      "learning_id": "rule-14925",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14925,
+      "title": "Report peak backed bytes for generic.peak_memory_usage in GetProperties.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "ce325e7d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T07:40:05.030Z"
+    },
+    "candidate_directive-report-peak-backed-bytes-for-generic-peak_memory_usage-in-getproperties": {
+      "item_id": "candidate_directive-report-peak-backed-bytes-for-generic-peak_memory_usage-in-getproperties",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XKDR-report-peak-backed-bytes-for-generic-peak_memory_usage-in-getproperties.md",
+      "title": "Report peak backed bytes for generic.peak_memory_usage in GetProperties.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "17fd555d17390d1cd9fea0dc2b39b43de05aef3058446cf6b616739c4a942101",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T07:40:17.392Z"
+    },
+    "rule-14926": {
+      "learning_id": "rule-14926",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14926,
+      "title": "(bug) Let a Recorder stop wait for a start that is still running",
+      "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
+      "source_version": "57030785",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T07:40:11.337Z"
+    },
+    "candidate_directive-bug-let-a-recorder-stop-wait-for-a-start-that-is-still-running": {
+      "item_id": "candidate_directive-bug-let-a-recorder-stop-wait-for-a-start-that-is-still-running",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XMF4-bug-let-a-recorder-stop-wait-for-a-start-that-is-still-running.md",
+      "title": "(bug) Let a Recorder stop wait for a start that is still running",
+      "repository": "typewhisper-typewhisper-mac-learnings",
+      "source_version": "HEAD",
+      "content_hash": "17c937327e31c5dd1f4cc5908fbb00e26a3d48b0f398a0eb430f10c794eca7d6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T07:40:20.034Z"
     }
   },
   "ai-builder-brain": {

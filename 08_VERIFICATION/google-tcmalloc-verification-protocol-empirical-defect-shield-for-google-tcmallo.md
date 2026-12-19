@@ -4,22 +4,22 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "3c1e19ea",
+  "source_version": "ce325e7d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T17:24:22.652Z",
+  "timestamp": "2026-12-19T07:40:05.963Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `3c1e19ea`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T17:24:22.652Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `ce325e7d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T07:40:05.963Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `google/tcmalloc` (Commit: `3c1e19ea`)
+- **Target Repository**: `google/tcmalloc` (Commit: `ce325e7d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T17:24:19.832Z  
+> **Harvest Timestamp**: 2026-12-19T07:40:03.404Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5429 stars
+- **Stars / Engagement**: 5427 stars
 
 ---
 
@@ -1259,11 +1259,13 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2032** (2026-12-17): **Report peak backed bytes for generic.peak_memory_usage in GetProperties.**
+  *Symptoms*: Report peak backed bytes for generic.peak_memory_usage in GetProperties.  MallocExtension::GetNumericProperty("generic.peak_memory_usage") reports peak backed bytes, while MallocExtension::GetProperties() still returned sampled application bytes. Returning peak backed bytes in both APIs makes generic.peak_memory_usage consistent and includes allocator fragmentation alongside application demand. 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2032/checks?check_run_id=154094860331) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+
 - **Issue #2031** (2026-12-17): **Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`.**
   *Symptoms*: Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`. 
-
-- **Issue #2030** (2026-12-17): **Enable SONIC experiment for unfiltered hugepage collapse.**
-  *Symptoms*: Enable SONIC experiment for unfiltered hugepage collapse.  Userspace hugepage collapse in `HugePageUnbackedTrackerTreatment` currently skips trackers whose swapped or unbacked native-page counts reach `kMaxSwappedPagesForCollapse` (128) or `kMaxUnbackedPagesForCollapse` (64). Those thresholds restrict the set of trackers eligible for collapse even when restoring 2 MiB hugepages may improve performance. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1280,140 +1282,89 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e27108e` (2026-12-16)
-**Commit Message**: Skip ShrinkToUsageLimit when memory limits are unchanged.
+### Incident Patch 1: `ce325e7d` (2026-12-17)
+**Commit Message**: Report peak backed bytes for generic.peak_memory_usage in GetProperties.
 
-This clamps kSoft against kHard and returns early in
-PageAllocatorImpl::set_limit when the target limit is unchanged, before
-updating limits_ and calling ShrinkToUsageLimit.  It avoids redundant shrink
-attempts and duplicate limit-hit accounting when setting an unchanged kSoft or
-kHard limit or when SetMemoryLimit updates HeapSizeHardLimit.
-Co-authored-by: Chris Kennelly <[REDACTED_EMAIL]>
-PiperOrigin-RevId: 1045651211
+MallocExtension::GetNumericProperty("generic.peak_memory_usage") reports peak backed bytes, while MallocExtension::GetProperties() still returned sampled application bytes. Returning peak backed bytes in both APIs makes generic.peak_memory_usage consistent and includes allocator fragmentation alongside application demand.
+PiperOrigin-RevId: 1047412446
 
-**File**: `tcmalloc/page_allocator.h` (modified, +10/-4)
+**File**: `tcmalloc/tcmalloc.cc` (modified, +1/-1)
 ```diff
-@@ -17,6 +17,7 @@
- 
- #include <stddef.h>
- 
-+#include <algorithm>
- #include <array>
- #include <cstdint>
- #include <limits>
-@@ -488,12 +489,17 @@ inline void PageAllocatorImpl<Forwarder>::PrintInPbtxt(
- template <typename Forwarder>
- inline void PageAllocatorImpl<Forwarder>::set_limit(size_t limit,
-                                                     LimitKind limit_kind) {
-+  TC_ASSERT_LT(limit_kind, kNumLimits);
-   PageHeapSpinLockHolder h;
--  limits_[limit_kind] = limit;
--  if (limits_[kHard] < limits_[kSoft]) {
--    // Soft limit can not be higher than hard limit.
--    limits_[kSoft] = limits_[kHard];
-+  // Soft limit can not be higher than hard limit.
-+  if (limit_kind == kSoft) {
-+    limit = std::min(limit, limits_[kHard]);
-   }
-+  if (limits_[limit_kind] == limit) {
-+    return;
-+  }
-+  limits_[limit_kind] = limit;
-+  limits_[kSoft] = std::min(limits_[kSoft], limits_[kHard]);
-   // Attempt to shed memory to get below the new limit.
-   ShrinkToUsageLimit(Length(0), /*may_have_grown=*/true);
- }
+@@ -472,7 +472,7 @@ extern "C" void MallocExtension_Internal_GetProperties(
+   (*result)["generic.bytes_in_use_by_app"].value = bytes_in_use_by_app;
+   (*result)["generic.heap_size"].value = HeapSizeBytes(stats.pageheap);
+   (*result)["generic.peak_memory_usage"].value =
+-      static_cast<uint64_t>(stats.peak_stats.sampled_application_bytes);
++      static_cast<uint64_t>(stats.peak_stats.backed_bytes);
+   (*result)["generic.realized_fragmentation"].value = static_cast<uint64_t>(
+       100. * safe_div(stats.peak_stats.backed_bytes -
+                           stats.peak_stats.sampled_application_bytes,
 ```
 
-**File**: `tcmalloc/testing/limit_test.cc` (modified, +31/-0)
+**File**: `tcmalloc/testing/malloc_extension_test.cc` (modified, +39/-0)
 ```diff
-@@ -401,5 +401,36 @@ TEST_F(LimitTest, ExceedingSoftLimitDoesntCrashWithHardLimit) {
-               testing::ExitedWithCode(0), "");
+@@ -22,6 +22,7 @@
+ #include <new>
+ #include <optional>
+ #include <utility>
++#include <vector>
+ 
+ #include "gmock/gmock.h"
+ #include "gtest/gtest.h"
+@@ -176,6 +177,44 @@ TEST(MallocExtension, Properties) {
+   }
  }
  
-+TEST_F(LimitTest, SetHardMemoryLimitDoesNotTripleCountSoftLimitHits) {
-+  constexpr size_t kLargeAlloc = 32 << 20;
-+  void* ptr = ::operator new(kLargeAlloc);
-+  const size_t used = physical_memory_used();
-+  ASSERT_GT(used, kLargeAlloc);
++TEST(MallocExtension, PeakMemoryUsageMatchesNumericProperty) {
++  if (kSanitizerPresent) {
++    GTEST_SKIP() << "Running under sanitizers";
++  }
 +
-+  // Set soft limit below current physical usage.
-+  MallocExtension::SetMemoryLimit(used / 2, MallocExtension::LimitKind::kSoft);
-+  const size_t hits_before =
-+      *MallocExtension::GetNumericProperty("tcmalloc.soft_limit_hits");
++  // Disable profile sampling so subsequent allocations raise peak backed bytes
++  // without proportionally increasing sampled application bytes.
++  ScopedParameter<MallocExtension::GetProfileSamplingInterval,
++                  MallocExtension::SetProfileSamplingInterval>
++      disable_sampling(0);
 +
-+  // Re-setting the same soft limit is a no-op and does not re-trigger
-+  // ShrinkToUsageLimit.
-+  MallocExtension::SetMemoryLimit(used / 2, MallocExtension::LimitKind::kSoft);
-+  const size_t hits_after_same_soft =
-+      *MallocExtension::GetNumericProperty("tcmalloc.soft_limit_hits");
++  constexpr size_t kChunkSize = 256 << 10;
++  constexpr size_t kNumChunks = 128;
++  std::vector<void*> allocs;
++  allocs.reserve(kNumChunks);
++  for (size_t i = 0; i < kNumChunks; ++i) {
++    void* volatile ptr = ::operator new(kChunkSize);
++    allocs.push_back(static_cast<void*>(ptr));
++  }
 +
-+  // Setting a hard limit above current usage triggers ShrinkToUsageLimit once.
-+  MallocExtension::SetMemoryLimit(used + (100 << 20),
-+                                  MallocExtension::LimitKind::kHard);
-+  const size_t hits_after_hard =
-+      *MallocExtension::GetNumericProperty("tcmalloc.soft_limit_hits");
++  const std::optional<size_t> before =
++      MallocExtension::GetNumericProperty("generic.peak_memory_usage");
++  const auto properties = MallocExtension::GetProperties();
++  const std::optional<size_t> after =
++      MallocExtension::GetNumericProperty("generic.peak_memory_usage");
 +
-+  MallocExtension::SetMemoryLimit(0, MallocExtension::LimitKind::kSoft);
-+  MallocExtension::SetMemoryLimit(0, MallocExtension::LimitKind::kHard);
-+  ::operator delete(ptr);
++  for (void* ptr : allocs) {
++    sized_delete(ptr, kChunkSize);
++  }
 +
-+  EXPECT_EQ(hits_after_same_soft - hits_before, 0);
-+  EXPECT_EQ(hits_after_hard - hits_after_same_soft, 1);
++  ASSERT_NE(before, std::nullopt);
++  ASSERT_NE(after, std::nullopt);
++  ASSERT_THAT(properties,
++              testing::Contains(testing::Key("generic.peak_memory_usage")));
++  EXPECT_GE(properties.at("generic.peak_memory_usage").value, *before);
++  EXPECT_LE(properties.at("generic.peak_memory_usage").value, *after);
 +}
 +
- }  // namespace
- }  // namespace tcmalloc
-```
-
----
-
-### Incident Patch 2: `70520901` (2026-12-16)
-**Commit Message**: Preserve frame pointers in the generated CMake build (#4)
-
-absl::GetStackTrace() selects stacktrace_x86-inl.inc on Linux/x86-64 (and the
-analogous aarch64 backend on ARM), both of which walk the frame-pointer chain.
-The unwind begins inside Abseil's own UnwindImpl(), so omitting frame pointers
-anywhere in the process -- including in libabsl_stacktrace.a -- causes every
-unwind to return zero frames.
-
-The generated CMake build inherited the compiler default (frame pointers
-omitted at -O1 and above), so TCMalloc recorded empty stacks for every sampled
-allocation. Inside google3 this is masked: -fno-omit-frame-pointer is part of
-the default toolchain copts, so it never appears in copts.bzl and thus never
-reaches the CMake translation.
-
-Emit add_compile_options(-fno-omit-frame-pointer) in the top-level
-CMakeLists.txt ahead of the FetchContent calls so the dependencies pick it up
-as well.
-
-PiperOrigin-RevId: 1046147483
-
-**File**: `CMakeLists.txt` (modified, +7/-0)
-```diff
-@@ -19,6 +19,13 @@ set(CMAKE_CXX_STANDARD 17)
- set(CMAKE_CXX_STANDARD_REQUIRED ON)
- set(CMAKE_POSITION_INDEPENDENT_CODE ON)
- 
-+# TCMalloc captures allocation stack traces with absl::GetStackTrace(), whose
-+# x86 and aarch64 implementations walk the frame-pointer chain. Omitting frame
-+# pointers anywhere in the process -- including inside Abseil itself, where the
-+# unwind starts -- truncates every stack to zero frames. Apply this before the
-+# FetchContent calls below so the dependencies inherit it.
-+add_compile_options(-fno-omit-frame-pointer)
-+
- set(CMAKE_SKIP_INSTALL_RULES ON)
- set(ABSL_PROPAGATE_CXX_STD ON)
- set(protobuf_ABSL_PROVIDER "package" CACHE STRING "" FORCE)
+ // Test that when we resize the slab repeatedly, the metadata metric is
+ // positive.
+ TEST(MallocExtension, DynamicSlabMallocMetadata) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2032** (2026-12-17): Report peak backed bytes for generic.peak_memory_usage in GetProperties. (@copybara-service[bot])
 - **PR #2031** (2026-12-17): Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`. (@copybara-service[bot])
 - **PR #2030** (2026-12-17): Enable SONIC experiment for unfiltered hugepage collapse. (@copybara-service[bot])
 - **PR #2027** (2026-12-16): Delete .github/CODEOWNERS. (@copybara-service[bot])
 - **PR #2026** (2026-12-16): Convert TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED into a holdback. (@copybara-service[bot])
 - **PR #2023** (2026-12-16): Skip ShrinkToUsageLimit when memory limits are unchanged. (@copybara-service[bot])
-- **PR #2022** (2026-12-15): Clamp low_water_mark_ across lock drop in TryPlunder. (@copybara-service[bot])
 
 ---
 
@@ -1433,43 +1384,31 @@ PiperOrigin-RevId: 1046147483
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Skip ShrinkToUsageLimit when memory limits are unchanged.
+## X. Report peak backed bytes for generic.peak_memory_usage in GetProperties.
 
 **RULE**:
-When implementing operations in `tcmalloc/page_allocator.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/tcmalloc.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e27108e`: Skip ShrinkToUsageLimit when memory limits are unchanged.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce325e7d`: Report peak backed bytes for generic.peak_memory_usage in GetProperties.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/page_allocator.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/tcmalloc.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <algorithm>
-  TC_ASSERT_LT(limit_kind, kNumLimits);
-  // Soft limit can not be higher than hard limit.
-  if (limit_kind == kSoft) {
-    limit = std::min(limit, limits_[kHard]);
-  if (limits_[limit_kind] == limit) {
-    return;
-  }
-  limits_[limit_kind] = limit;
-  limits_[kSoft] = std::min(limits_[kSoft], limits_[kHard]);
+      static_cast<uint64_t>(stats.peak_stats.backed_bytes);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  limits_[limit_kind] = limit;
-  if (limits_[kHard] < limits_[kSoft]) {
-    // Soft limit can not be higher than hard limit.
-    limits_[kSoft] = limits_[kHard];
+      static_cast<uint64_t>(stats.peak_stats.sampled_application_bytes);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e27108e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce325e7d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

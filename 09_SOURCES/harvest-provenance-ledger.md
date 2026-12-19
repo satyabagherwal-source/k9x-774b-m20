@@ -20308,3 +20308,6 @@ Every entry in this ledger must capture:
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `cfc3152c` | Multi-dimensional audit evidence | 2026-12-19T07:12:50.502Z |
 | `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-19T07:24:54.411Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `c033aa80` | Multi-dimensional audit evidence | 2026-12-19T07:24:58.749Z |
+| `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-19T07:40:02.582Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `ce325e7d` | Multi-dimensional audit evidence | 2026-12-19T07:40:05.463Z |
+| `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `57030785` | Multi-dimensional audit evidence | 2026-12-19T07:40:11.771Z |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T07:24:58.756Z",
-  "total_cycles_completed": 19066,
-  "total_learnings_persisted": 19066,
-  "total_rules_promoted": 16148,
+  "last_updated": "2026-12-19T07:40:11.778Z",
+  "total_cycles_completed": 19069,
+  "total_learnings_persisted": 19069,
+  "total_rules_promoted": 16150,
   "history": [
-    {
-      "timestamp": "2026-12-18T16:31:48.090Z",
-      "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-      "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T16:31:58.702Z",
-      "repository": "argoproj/argo-workflows",
-      "learningId": "learn-github-argoproj-argo-workflows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T16:32:01.736Z",
-      "repository": "rustls/rustls",
-      "learningId": "learn-github-rustls-rustls",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T16:32:06.810Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T07:24:58.756Z",
       "repository": "meta/folly",
       "learningId": "learn-github-meta-folly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T07:40:02.597Z",
+      "repository": "CompVis/stable-diffusion-v1-4",
+      "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T07:40:05.470Z",
+      "repository": "google/tcmalloc",
+      "learningId": "learn-github-google-tcmalloc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T07:40:11.778Z",
+      "repository": "TypeWhisper/typewhisper-mac",
+      "learningId": "learn-github-typewhisper-typewhisper-mac",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
