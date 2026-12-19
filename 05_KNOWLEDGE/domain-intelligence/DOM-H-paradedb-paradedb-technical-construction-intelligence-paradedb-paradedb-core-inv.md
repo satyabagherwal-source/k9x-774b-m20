@@ -4,24 +4,24 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "645462bf",
+  "source_version": "3efd6f7b",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-04T04:44:31.866Z",
+  "timestamp": "2026-12-19T18:09:40.955Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `645462bf`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-04T04:44:31.866Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `3efd6f7b`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-19T18:09:40.955Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from paradedb/paradedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:44:30.162Z  
+> **Harvest Timestamp**: 2026-12-19T18:09:38.618Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9588 stars
+- **Stars / Engagement**: 9624 stars
 
 ---
 
@@ -99,6 +99,7 @@ use crate::postgres::rel::PgSearchRelation;
 use crate::postgres::utils::u64_to_item_pointer;
 use crate::postgres::{ParallelScanArgs, ParallelScanState};
 use crate::query::SearchQueryInput;
+use crate::query::proximity::highlight::Highlighter;
 use crate::query::tid_bitmap_stream::BitmapCell;
 use std::ptr::NonNull;
 
@@ -108,7 +109,6 @@ use pgrx::heap_tuple::PgHeapTuple;
 use pgrx::{JsonB, PgTupleDesc, pg_sys};
 use tantivy::DocAddress;
 use tantivy::query::Weight;
-use tantivy::snippet::SnippetGenerator;
 
 #[derive(Default)]
 pub struct BaseScanState {
@@ -131,6 +131,7 @@ pub struct BaseScanState {
     pub vector_routing_plan: Option<Arc<SharedVectorRouting>>,
     pub vector_routing_pending: bool,
     pub vector_filter_plan: Option<VectorFilterPlan>,
+    pub resolved_orderby_info: Option<Vec<OrderByInfo>>,
 
     // Note: the range table index at execution time might be different from the one at planning time,
     // so we need to use the one at execution time when creating the custom scan state.
@@ -189,7 +190,7 @@ pub struct BaseScanState {
     pub snippets_funcoids: [pg_sys::Oid; 2],
     pub snippet_positions_funcoids: [pg_sys::Oid; 2],
 
-    pub snippet_generators: HashMap<SnippetType, Option<SnippetGenerator>>,
+    pub highlighters: HashMap<SnippetType, Option<Highlighter>>,
 
     pub var_attname_lookup: HashMap<(Varno, pg_sys::AttrNumber), FieldName>,
     pub placeholders: Option<BasePlaceholders>,
@@ -270,7 +271,7 @@ impl BaseScanState {
         };
 
         if self.indexrel.is_none() {
-            self.indexrel = if lockmode == pg_sys::NoLock as p
+   
 ```
 
 ### Core Architecture Module: `benchmarks/src/utils.rs`
@@ -1240,7 +1241,7 @@ pub trait PgMemoryContextsExt {
 
 use crate::index::reader::index::enable_scoring;
 use std::sync::{Arc, OnceLock};
-use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, Weight};
+use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, TermQuery, Weight};
 use tantivy::{DocAddress, DocId, DocSet, Score, Searcher, SegmentOrdinal, SegmentReader};
 
 #[cfg(any(test, feature = "pg_test"))]
@@ -1285,6 +1286,18 @@ impl LazyWeight {
             self.need_scores,
             self.searcher.clone(),
         )
+    }
+
+    /// The single-term pruning scorer needs term frequencies for its block bounds.
+    pub(super) fn supports_rank_lookup_pruning(&self) -> bool {
+        self.query.downcast_ref::<TermQuery>().is_none_or(|term| {
+            self.searcher
+                .schema()
+                .get_field_entry(term.term().field())
+                .field_type()
+                .get_index_record_option()
+                .is_some_and(|option| option.has_freq())
+        })
     }
 
     pub(super) fn get(&self) -> &dyn Weight {
@@ -1510,209 +1523,7 @@ mod tests {
         let mut schema_builder = Schema::builder();
         let title = schema_builder.add_text_field("title", TEXT);
         let key = schema_builder.add_text_field("key", STRING | FAST);
-        let schema = schema_builder.build();
-
-        let index = Index::create_in_ram(schema);
-        let mut writer = index.writer_with_num_threads(1, 15_000_000).unwrap();
-        // Enough distinct high-entropy keys (no common delta prefix) to span > 2 SSTable blocks
-        // so `TermSetWeight` chooses lazy `CachedDictPredicateDocSet` under `ExecutionMode::Pruning`.
-        for i in 0..500u64 {
-            let hi = i.wrapping_mul(0x9e37_79b9_7f4a_7c15);
-            let lo = i.wrapping_mul(0xbf58_476d_1ce4_e5b9)
-```
-
-### Core Architecture Module: `index_read/src/query/proximity/scorer.rs`
-```
-// Copyright (c) 2023-2026 ParadeDB, Inc.
-//
-// This file is part of ParadeDB - Postgres for Search and Analytics
-//
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program. If not, see <http://www.gnu.org/licenses/>.
-
-use crate::query::proximity::ProximityDistance;
-use std::cmp::Ordering;
-use tantivy::fieldnorm::FieldNormReader;
-use tantivy::postings::Postings;
-use tantivy::query::{Bm25Weight, Intersection, Scorer, SimpleUnion};
-use tantivy::{DocId, DocSet, Score, TERMINATED};
-
-pub struct ProximityScorer {
-    #[allow(clippy::type_complexity)]
-    intersection: Intersection<SimpleUnion<Box<dyn Postings>>, SimpleUnion<Box<dyn Postings>>>,
-    distance: ProximityDistance,
-    fieldnorm_reader: FieldNormReader,
-    weight_opt: Option<Bm25Weight>,
-    nmatches: usize,
-    lpos: Vec<u32>,
-    rpos: Vec<u32>,
-}
-
-impl ProximityScorer {
-    pub fn new(
-        left: Vec<Box<dyn Postings>>,
-        distance: ProximityDistance,
-        right: Vec<Box<dyn Postings>>,
-        fieldnorm_reader: FieldNormReader,
-        weight_opt: Option<Bm25Weight>,
-        num_docs: u32,
-    ) -> Self {
-        let left = SimpleUnion::build(left);
-        let right = SimpleUnion::build(right);
-        let intersection = Intersection::with_two_sets(left, right, num_docs);
-        let mut scorer = Self {
-            intersection,
-            distance,
-            fieldnorm_reader,
-            weight_opt,
-            nmatches: 0,
-            lpos: Default::default(),
-            rpos: Default::default(),
-        };
-
-        if scorer.doc() != TERMINATED && !scorer.prox_match() {
-            scorer.advance();
-        }
-
-        scorer
-    }
-
-    pub fn fieldnorm_id(&self) -> u8 {
-        self.intersection
-            .docset_specialized(0)
-            .fieldnorm_id()
-            .unwrap_or_else(|| self.fieldnorm_reader.fieldnorm_id(self.doc()))
-    }
-
-    pub fn prox_iter(&mut self) -> impl Iterator<Item = (u32, u32)> + '_ {
-        self.lpos.clear();
-        self.rpos.clear();
-        self.intersection
-            .docset_mut_specialized(0)
-            .positions(&mut self.lpos);
-        self.intersection
-            .docset_mut_specialized(1)
-            .positions(&mut self.rpos);
-        ProxIter::new(self.distance, &self.lpos, &self.rpos)
-    }
-
-    pub fn prox_count(&mut self) -> usize {
-        self.prox_iter().count()
-    }
-
-    fn prox_match(&mut self) -> bool {
-        let has_weight = self.weight_opt.is_some();
-        let mut iter = self.prox_iter();
-        if has_weight {
-            let count = iter.count();
-            self.nmatches = count;
-            count > 0
-        } else {
-            iter.next().is_some()
-        }
-    }
-}
-
-struct ProxIter<'a> {
-    distance: ProximityDistance,
-    lpos: &'a [u32],
-    rpos: &'a [u32],
-    li: usize,
-    ri: usize,
-}
-
-impl<'a> ProxIter<'a> {
-    fn new(distance: ProximityDistance, lpos: &'a [u32], rpos: &'a [u32]) -> Self {
-        Self {
-            distance,
-            lpos,
-            rpos,
-            li: 0,
-            ri: 0,
-        }
-    }
-}
-
-impl Iterator for ProxIter<'_> {
-    type Item = (u32, u32);
-
-    fn next(&mut self) -> Option<Self::Item> {
-        loop {
-            if self.li >= self.lpos.len() || self.ri >= self.rpos.len() {
-                return None;
-            }
-
-            let l = self.lpos[self.li];
-            let r = self.rpos[self.ri];
-
-            let diff = self.distance.diff(l, r);
-            if diff <= self.distance.distance() + 1 {
-                self.li += 1;
-                return Some((l, r));
-            }
-
-            match l.cmp(&r) {
-                Ordering::Less => self.li += 1,
-                Ordering::Equal => {
-                    self.li += 1;
-                    self.ri += 1;
-                }
-                Ordering::Greater => self.ri += 1,
-            }
-        }
-    }
-}
-
-// TODO: Override `DocSet::cost()` (scaled drive cost + `ProbeCost::POSITIONAL`, matching
-// `PhraseScorer`) and `DocSet::seek_danger()` (so a miss does not walk forward to the next
-// proximity match).
-impl DocSet for ProximityScorer {
-    fn advance(&mut self) -> DocId {
-        loop {
-            let doc = self.intersection.advance();
-            if doc == TERMINATED || self.prox_match() {
-                return doc;
-            }
-        }
-    }
-
-    fn seek(&mut self, target: DocId) -> DocId {
-        let doc = self.intersection.seek(target);
-        if doc == TERMINATED || self.prox_match() {
-            return doc;
-        }
-        self.advance()
-    }
-
-    fn doc(&self) -> DocId {
-        self.intersection.doc()
-    }
-
-    fn size_hint(&self) -> u32 {
-        self.intersection.size_hint()
-    }
-}
-
-impl Scorer for ProximityScorer {
-    fn score(&mut self) -> Score {
-        if let Some(similarity_weight) = self.weight_opt.as_ref() {
-            similarity_weight.score(self.fieldnorm_id(), self.nmatches as u32)
-        } else {
-            1.0f32
-        }
-    }
-}
-
+        let schema = schema_builder.build()
 ```
 
 ### Core Architecture Module: `index_read/src/query/score.rs`
@@ -1891,9 +1702,8 @@ use crate::postgres::customscan::aggregatescan::pdb_agg::PdbAggPlan;
 use crate::postgres::customscan::aggregatescan::privdat::{DataFusionTopK, FilterExpr};
 use crate::postgres::customscan::bitmap_intersection::BitmapExec;
 use crate::postgres::customscan::joinscan::build::RelNode;
-use crate::postgres::customscan::mpp::glue::{MppLaunchTiming, MppLifecycle};
+use crate::postgres::customscan::mpp::glue::{MppBudget, MppLaunchTiming, MppLifecycle};
 use crate::postgres::customscan::mpp::interrupt::PgTokioRuntime;
-use crate::postgres::customscan::projections::{PlaceholderColumn, PlaceholderProjection};
 use crate::postgres::customscan::solve_expr::SolvePostgresExpressions;
 use crate::postgres::heap::VisibilityStats;
 use crate::query::SearchQueryInput;
@@ -1903,6 +1713,7 @@ use std::ptr::NonNull;
 use arrow_array::RecordBatch;
 use datafusion::physical_plan::SendableRecordBatchStream;
 use pgrx::pg_sys;
+use planner::postgres::customscan::vector_cost::{VectorParallelInputs, vector_parallel_wins};
 
 use super::AggIndexInfo;
 
@@ -1934,10 +1745,15 @@ pub struct DataFusionAggState {
     /// The executed physical plan, kept so EXPLAIN ANALYZE can merge the worker metrics that
     /// arrive over `coordinator_channel` into its display.
     pub physical_plan: Option<std::sync::Arc<dyn datafusion::physical_plan::ExecutionPlan>>,
+    /// The `TaskContext` `physical_plan` executed with. Under MPP, EXPLAIN ANALYZE needs it to
+    /// rewrite the plan with the dynamic filters its workers reported. Its session holds DSM
+    /// stream references, so it is dropped together with `physical_plan`.
+    pub physical_task_ctx: Option<std::sync::Arc<datafusion::execution::TaskContext>>,
     /// Runtime MPP lifecycle for this scan (#5667: the plan comes first; workers spawn only after
     /// it exists). Initialized from `PrivateData.parallel_mode_ok` and transitions to `Disabled`
     /// on budget rejection, launch fallback, or `EndCustomScan`.
     pub mpp: MppLifecycle,
+    pub vector_parallel_inputs: Option<Box<VectorParallelInputs>>,
     /// Tokio runtime for async DataFusion execution (dropped after `stream`, `physical_plan`,
     /// and `mpp` so background tasks are quiesced and deferred drops are drained first).
     pub runtime: Option<PgTokioRuntime>,
@@ -1989,6 +1805,19 @@ pub struct DataFusionAggState {
 }
 
 impl DataFusionAggState {
+    pub(super) fn vector_allows_mpp(&self, budget: &MppBudget) -> bool {
+        if self.plan.is_standalone_vector_distinct()
+            && let RelNode::Scan(source) = &self.plan
+        {
+            return vector_parallel_wins(
+                source.scan_info.mode.query().is_match_all(),
+                self.vector_parallel_inputs.as_deref(),
+                f64::from(budget.participants().get()),
+            );
+        }
+        true
+    }
+
     /// Visit every `SearchQueryInput` reachable from this aggregate: scan queries in `plan`,
     /// per-aggregate `FILTER` predicates in `targetlist`, and `having_filter`.
     /// `FilterExpr::SearchTag` locates its tag column by comparing its query against the scan's
@@ -2058,28 +1887,7 @@ impl SolvePostgresExpressions for DataFusionAggState {
         }
     }
 
-    fn init_postgres_expressions(&mut self, planstate: *mut pg_sys::PlanState) {
-        self.visit_queries_mut(&mut |q| {
-            q.init_postgres_expressions(planstate);
-        });
-    }
-
-    /// Resets `expr_context` once, then solves every query and `FILTER` without resetting
-    /// (rule 2 in `solve_expr.rs`): a reset per query would free the trees solved before it.
-    fn solve_postgres_expressions(&mut self, expr_context: *mut pg_sys::ExprContext) {
-        assert!(
-            !expr_context.is_null(),
-            "expr_context was never initialized"
-        );
-        unsafe { pg_sys::MemoryContextReset((*expr_context).ecxt_per_tuple_memory) };
-        self.visit_queries_mut(&mut |q| {
-            q.solve_postgres_expressions_no_reset(expr_context);
-        });
-    }
-}
-
-/// State for projecting wrapped aggregate expressions through Postgres' own
-/// `ExecBuildProjection
+    fn init
 ```
 
 ### Core Architecture Module: `joinscan/src/postgres/customscan/joinscan/scan_state.rs`
@@ -2310,17 +2118,266 @@ impl<'a> ColumnMapper for JoinClauseMapper<'a> {
             let window_agg = self.join_clause.window_aggs.get(index)
 ```
 
+### Core Architecture Module: `joinscan/src/postgres/customscan/mpp/worker.rs`
+```
+// Copyright (c) 2023-2026 ParadeDB, Inc.
+//
+// This file is part of ParadeDB - Postgres for Search and Analytics
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <http://www.gnu.org/licenses/>.
+#![allow(rustdoc::private_intra_doc_links)]
+
+//! Tonic/gRPC channel resolver (`DsmGrpcChannelResolver`), leader session-context builders
+//! (`build_mpp_plan_context` / `build_mpp_exec_context`), and MPP background worker server loop
+//! (`run_mpp_worker`) over DSM `AsyncRead`/`AsyncWrite` SPSC byte rings.
+
+use std::any::Any;
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use async_trait::async_trait;
+use datafusion::common::{DataFusionError, Result};
+use datafusion::execution::memory_pool::MemoryPool;
+use datafusion::execution::{SessionState, SessionStateBuilder};
+use datafusion::prelude::SessionContext;
+use datafusion_distributed::grpc::{
+    BoxCloneSyncChannel, EndpointExt, ServerExt, create_worker_client,
+};
+use datafusion_distributed::{
+    ChannelResolver, DistributedConfig, DistributedExt, SessionStateBuilderExt, Worker,
+    WorkerChannel, WorkerPlanRewriteEvent, WorkerPlanRewriteEventResponse, WorkerQueryContext,
+    WorkerResolver,
+};
+use hyper_util::rt::TokioIo;
+use parking_lot::Mutex;
+use pgrx::pg_sys;
+use tonic::transport::{Endpoint, Server, Uri};
+use tower::service_fn;
+use url::Url;
+
+use crate::index::mvcc::SegmentView;
+use crate::postgres::ParallelScanState;
+use crate::postgres::customscan::datafusion::memory::{WorkMemMemoryPool, build_runtime_env};
+use crate::postgres::customscan::datafusion::{all_pg_search_udafs, all_pg_search_udfs};
+use crate::postgres::customscan::mpp::dsm_stream::{
+    DsmAsyncStream, DsmLease, DsmLeased, ServerProc, build_worker_streams, proc_wakeup_slot,
+};
+use crate::postgres::customscan::mpp::glue::{
+    BgWorkerCount, MppBudget, MppLeaderState, WorkerSession, register_worker_streams_on_dsm_detach,
+};
+use crate::postgres::customscan::mpp::interrupt::{
+    HeldInterrupts, PgTokioRuntime, check_for_interrupts,
+};
+use crate::postgres::customscan::mpp::launch::SCAN_IDX;
+use crate::postgres::customscan::mpp::wakeup::WakeupDispatcher;
+use crate::postgres::utils::ExprContextGuard;
+use crate::scan::execution_plan::{
+    pg_search_scan_desired_task_count, pg_search_scan_scale_up_leaf_node,
+};
+use crate::scan::physical_codec::PgSearchPhysicalExtensionCodec;
+
+/// Worker URL resolver mapping active MPP participants to `http://worker-0` (when
+/// `LeaderParticipation::Participating`) followed by `http://worker-1` .. `http://worker-{W}`.
+#[derive(Clone, Debug)]
+pub struct MppWorkerResolver {
+    urls: Vec<Url>,
+}
+
+impl MppWorkerResolver {
+    pub fn new(budget: MppBudget) -> Self {
+        let participants = budget.participants();
+        assert!(
+            participants.is_mpp_active(),
+            "MppWorkerResolver requires at least two MPP participants"
+        );
+        let mut urls = Vec::with_capacity(participants.as_usize());
+        if budget.leader.is_participating() {
+            urls.push(Self::worker_url(ServerProc(0)));
+        }
+        urls.extend((1..=budget.bg_workers.get()).map(|w| Self::worker_url(ServerProc(w))));
+        Self { urls }
+    }
+
+    pub fn worker_url(worker_proc: ServerProc) -> Url {
+        Url::parse(&format!("http://worker-{}", worker_proc.0)).expect("valid worker URL")
+    }
+
+    pub fn parse_worker_proc(url: &Url) -> Result<ServerProc> {
+        let host = url.host_str().ok_or_else(|| {
+            DataFusionError::Internal(format!("mpp: worker URL '{url}' missing host"))
+        })?;
+        let idx_str = host.strip_prefix("worker-").ok_or_else(|| {
+            DataFusionError::Internal(format!("mpp: unexpected worker URL '{url}'"))
+        })?;
+        let idx: u32 = idx_str.parse().map_err(|e| {
+            DataFusionError::Internal(format!("mpp: invalid worker index in '{url}': {e}"))
+        })?;
+        Ok(ServerProc(idx))
+    }
+}
+
+impl WorkerResolver for MppWorkerResolver {
+    fn get_urls(&self) -> Result<Vec<Url>> {
+        Ok(self.urls.clone())
+    }
+}
+
+struct ResolverState {
+    dispatcher: WakeupDispatcher,
+    stream_slots: HashMap<ServerProc, Arc<Mutex<Option<DsmAsyncStream>>>>,
+    channels: HashMap<ServerProc, BoxCloneSyncChannel>,
+}
+
+/// `ChannelResolver` backed by pre-allocated DSM [`DsmAsyncStream`]s.
+///
+/// Each outbound `(client, server)` stream is consumed once by `Endpoint::connect_with_connector_lazy`
+/// and cached as a multiplexed HTTP/2 [`BoxCloneSyncChannel`] for the duration of the query.
+pub struct DsmGrpcChannelResolver {
+    bg_workers: BgWorkerCount,
+    state: Mutex<ResolverState>,
+}
+
+impl DsmGrpcChannelResolver {
+    pub fn new(
+        bg_workers: BgWorkerCount,
+        dispatcher: WakeupDispatcher,
+        streams: Vec<(ServerProc, DsmAsyncStream)>,
+    ) -> Self {
+        let stream_slots = streams
+            .into_iter()
+            .map(|(server, stream)| (server, Arc::new(Mutex::new(Some(stream)))))
+            .collect();
+        Self {
+            bg_workers,
+            state: Mutex::new(ResolverState {
+                dispatcher,
+                stream_slots,
+                channels: HashMap::new(),
+            }),
+        }
+    }
+
+    pub fn bg_workers(&self) -> BgWorkerCount {
+        self.bg_workers
+    }
+
+    /// Ensure the `AsyncFd` wakeup dispatcher is started on `handle` (required before spawning an
+    /// inbound Tonic `Worker` server on the leader, since remote peers may write to `ServerProc(0)`
+    /// before the leader opens any outbound channel).
+    pub fn ensure_dispatcher_started(&self, handle: &tokio::runtime::Handle) -> Result<()> {
+        let mut state = self.state.lock();
+        if !state.dispatcher.is_started() {
+            state.dispatcher.start(handle).map_err(|e| {
+                DataFusionError::Internal(format!(
+                    "mpp: failed to start AsyncFd wakeup dispatcher: {e}"
+                ))
+            })?;
+        }
+        Ok(())
+    }
+
+    /// Close all DSM streams and abort the `AsyncFd` wakeup reader task before DSM unmaps.
+    pub fn close_all(&self) {
+        let mut state = self.state.lock();
+        state.channels.clear();
+        for (_, slot) in state.stream_slots.drain() {
+            if let Some(stream) = slot.lock().take() {
+                stream.close_rings();
+            }
+        }
+        state.dispatcher.stop();
+    }
+}
+
+/// HTTP/2 per-stream flow-control window (`4 MiB`, matching `HTTP2_MAX_FRAME_SIZE`) so shuffle
+/// batches do not stall on `65,535`-byte `WINDOW_UPDATE` round-trips over the DSM rings.
+///
+/// `datafusion-distributed` reads every partition over its own stream and sets the connection
+/// window to the HTTP/2 maximum (`with_distributed_datafusion_defaults`), so that unread
+/// partitions cannot starve the one a query waits for. This window is therefore what bounds the
+/// transport's buffering: up to `4 MiB` per open partition stream, outside `work_mem`.
+const HTTP2_STREAM_WINDOW_SIZE: u32 = 4 * 1024 * 1024;
+
+/// HTTP/2 maximum frame payload size (`4 MiB`, up from the `16 KiB` spec default) so `FlightData`
+/// messages are sent and received in a single `DATA` frame without `16 KiB` chunking/reassembly.
+const HTTP2_MAX_FRAME_SIZE: u32 = 4 * 1024 * 1024;
+
+fn mpp_grpc_server_builder() -> Server {
+    Server::builder()
+        .initial_stream_window_size(HTTP2_STREAM_WINDOW_SIZE)
+        .max_frame_size(HTTP2_MAX_FRAME_SIZE)
+        .with_distributed_datafusion_defaults()
+}
+
+#[async_trait]
+impl ChannelResolver for DsmGrpcChannelResolver {
+    async fn get_worker_client_for_url(&self, url: &Url) -> Result<Box<dyn WorkerChannel>> {
+        let server_proc = MppWorkerResolver::parse_worker_proc(url)?;
+        let mut state = self.state.lock();
+        if let Some(ch) = state.channels.get(&server_proc) {
+            return Ok(create_worker_client(ch.clone()));
+        }
+
+        if !state.dispatcher.is_started() {
+            let handle = tokio::runtime::Handle::try_current().map_err(|e| {
+                DataFusionError::Internal(format!(
+                    "mpp: DsmGrpcChannelResolver requires an active Tokio runtime: {e}"
+                ))
+            })?;
+            state.dispatcher.start(&handle).map_err(|e| {
+                DataFusionError::Internal(format!(
+                    "mpp: failed to start AsyncFd wakeup dispatcher: {e}"
+                ))
+            })?;
+        }
+
+        let stream_slot = state
+            .stream_slots
+            .get(&server_proc)
+            .cloned()
+            .ok_or_else(|| {
+                DataFusionError::Internal(format!(
+                    "mpp: no pending DSM stream for worker {} ({url})",
+                    server_proc.0
+                ))
+            })?;
+
+        let endpoint = Endpoint::from_shared(url.as_str().to_owned())
+            .map_err(|e| DataFusionError::Internal(format!("mpp: invalid endpoint '{url}': {e}")))?
+            .initial_stream_window_size(HTTP2_STREAM_WINDOW_SIZE)
+            .max_frame_size(HTTP2_MAX_FRAME_SIZE)
+            .with_distributed_datafusion_defaults();
+        let tonic_channel = endpoint.connect_with_connector_lazy(service_fn(move |_: Uri| {
+            let slot = Arc::clone(&stream_slot);
+            async move {
+                let s = slot.lock().take().ok_or_else(|| {
+                    std::io::Error::new(
+                        std::io::ErrorKind::AddrInUse,
+                        "mpp: single-use DSM stream already connected; HTTP/2 connection dropp
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7704** (2026-12-01): **Filters treat `-0` and `0` as different values on float columns**
-  *Symptoms*: # What happens?  A pushed-down filter on a `double precision` or `real` column treats `-0` and `0` as two values. Postgres treats them as equal. An equality filter misses the row that holds the other zero, and a range filter puts `-0` below `0`.  The plan is `Custom Scan (ParadeDB Base Scan)` with a Tantivy term or range on `d`. Reproduced on `main` at `6dec9a104`, PG 18.1, debug build, default settings.  ## To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS pg_search CASCADE; CREATE TABLE zero_items (id int, d double precision); CREATE INDEX zero_items_idx ON zero_items USING paradedb (id, d); INSERT INTO zero_items VALUES (1, 0), (2, '-0'), (3, 1);  -- Postgres: ids 1, 2. ParadeDB: id 1. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d = 0 ORDER BY id; -- Postgres: id 3. ParadeDB: ids 2, 3. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d <> 0 ORDER BY id; -- Postgres: ids 1, 2, 3. ParadeDB: ids 1, 3. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d >= 0 ORDER BY id; -- Postgres: no rows. ParadeDB: id 2. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d < 0 ORDER BY id; -- Postgres: ids 1, 2. ParadeDB: id 1. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d IN (0, 5) ORDER BY id;  SET paradedb.enable_custom_scan = off; -- Correct: ids 1, 2. SELECT id FROM zero_items WHERE zero_items @@@ pdb.all() AND d = 0 ORDER BY id; ```  A `real` column gives the same wrong rows for `r = 0` and `r >= 0`. 
+- **Issue #7994** (2026-12-16): **SanityCheckPlan failure: deferred fetch/decode loses join-key tie-breaker ordering after ProjectionPushdown**
+  *Symptoms*: ### What happens?  A three-way join that is ordered by a vector distance with a primary-key tie-breaker fails at planning time instead of running:  ``` ERROR:  Failed to create execution plan: Context("SanityCheckPlan: order and distribution requirements stopped holding after physical optimizer rule 'ProjectionPushdown'", ... does not satisfy order requirements: [pdb.vector_score(users)@2 DESC NULLS LAST, id@1 ASC NULLS LAST]. Child-0 order: [[pdb.vector_score(users)@2 DESC NULLS LAST]] ```  The plan's output really is in the required order. The probe-side scan is sorted by `(vector_score DESC, users.id ASC)` and both hash joins keep that order, but the planner loses track of the `users.id` tie-breaker. This came up as a qgen proptest failure (`generated_rank_join`). It is in the baseline HashJoin path, not RankJoin: it fails with `paradedb.enable_rank_join = off` as well.  ### To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_search;  DROP TABLE IF EXISTS users, products, orders; CREATE TABLE users    (id BIGINT PRIMARY KEY, name TEXT, age INT, embedding vector(3)); CREATE TABLE products (id BIGINT PRIMARY KEY, age INT); CREATE TABLE orders   (id BIGINT PRIMARY KEY);  INSERT INTO users    SELECT i, 'bob', i, format('[1,1,%s]', i)::vector FROM generate_series(1, 10) i; INSERT INTO products SELECT i, i + 1 FROM generate_series(1, 10) i; INSERT INTO orders   SELECT i FROM generate_series(1, 10) i;  CREATE INDEX ON users    USING parad
 
-- **Issue #7607** (2026-11-23): **Tantivy proptest `late_filter_never_prunes_on_rejected_neighbors` drops a true top-k row now and then**
-  *Symptoms*: # What happens?  The proptest `vector::collector::late_filter_tests::late_filter_never_prunes_on_rejected_neighbors` in the Tantivy fork fails now and then. It compares a filtered vector top-k search with the exact oracle. In every failure the result has `top_n` rows, but one true top-k row is missing and a lower row takes its place.  | Run | Branch | Job | Missing row | Row in its place | | --- | --- | --- | --- | --- | | [44047001396](https://github.com/paradedb/tantivy/actions/runs/44047001396) | `main` (`33f5949`) | `test-none` | `seg 0, doc 1729` (`-4.9513283`) | `seg 0, doc 1197` (`-5.00536`) | | [44171732744](https://github.com/paradedb/tantivy/actions/runs/44171732744) | `main` (`d62c310`) | `test-none` | `seg 1, doc 1866` (`-5.881415`) | `seg 0, doc 1666` (`-5.8936567`) | | [44431120794](https://github.com/paradedb/tantivy/actions/runs/44431120794) | `ruchir/ivf-encode-in-assign` | `test-quickwit` | `seg 1, doc 838` (`-5.4980855`) | `seg 1, doc 1252` (`-5.5312085`) | | [44689239083](https://github.com/paradedb/tantivy/actions/runs/44689239083/job/136130810017) | `moe/exact-row-own-floor` (paradedb/tantivy#442) | `test-all` | `seg 1, doc 1930` (`-7.3575006`) | `seg 1, doc 643` (`-7.7349696`) |  The minimal failing inputs:  ``` replicated = true,  shared = false, adaptive = false, match_stride = 7,  deleted_matches = 0, top_n = 3 replicated = false, shared = true,  adaptive = false, match_stride = 3,  deleted_matches = 2, top_n = 14 replicated = false, shared = false, 
+- **Issue #7773** (2026-12-12): **A vector Top K scan with a large `LIMIT` takes minutes, ignores cancels, and ends a rank join early**
+  *Symptoms*: # What happens?  A vector `ORDER BY ... LIMIT n` scan has three problems when `n` is in the thousands. I found them with the Stack Overflow vector benchmark (#7742) on real embeddings. The single-table part of all three reproduces on synthetic data. The rank join part needs the benchmark data.  1. The time grows with about `n` squared. On 100,000 rows of 1,024 dimensions, `LIMIT 2000` takes 0.8 s and `LIMIT 40000` takes 195 s. 2. The scan does not check for interrupts. With `statement_timeout = '10s'`, a scan that takes 33 s stops after 33 s. 3. The scan reaches only the rows of the clusters that the `paradedb.vector_cluster_max_probe` budget pays for, and then it returns fewer rows than `LIMIT`. A rank join takes the short window as the end of the index, so a join with a selective filter on the other table returns too few rows.  For a single-table scan, the third point may be the documented approximation. For a rank join it is a wrong result. The `SA` side has no filter, so the budget does not grow. Then `execute_sa_window` (`scan/src/scan/lazy_sort.rs`) marks the scan exhausted when `results.len() < limit`.  ## To Reproduce  Setup (about 90 s on a debug build):  ```sql CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_search;  SELECT setseed(0.42); CREATE TABLE centers AS SELECT c, array_agg(random() - 0.5) AS v FROM generate_series(1, 300) c, generate_series(1, 1024) d GROUP BY c;  -- Each vector is one of 300 centers plus noise. CREATE TABLE items (
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2337,263 +2394,916 @@ impl<'a> ColumnMapper for JoinClauseMapper<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d730d12` (2026-12-04)
-**Commit Message**: fix(benchmarks): restore the cold number and add cold series (#7780)
-
-# Ticket(s) Closed
-
-- Closes #
+### Incident Patch 1: `37b9c601` (2026-12-18)
+**Commit Message**: fix(stressgres): update Wolfi base for glibc security fixes (#8136)
 
 ## What
 
-This PR makes the benchmark `cold_query_ms` a cold run again, and adds
-`(cold)` series for queries marked `-- @cache_sensitive`.
+Bump the Stressgres runtime base digest to pick up glibc 2.44-r37.
 
 ## Why
 
-Since #5484, the plan log runs the query twice between the cache wipe
-and the first timed run, so `cold_query_ms` matches the warm mean. A
-cold series also lets us graph changes like #7747, which only help when
-the heap is not cached.
-
-## How
-
-- Clear the caches right before the first timed run, and log the plan
-after the timed runs.
-- A `-- @cache_sensitive` query also runs as `{query} (cold)`, with the
-caches cleared before every run. When the file is also
-`@mvcc_sensitive`, its dirty variant gets a cold run too.
-- Mark five stackoverflow queries, including
-`date_histogram_range_filter - aggregate_scan`.
+Docker Scout flagged CVE-2026-136270 and CVE-2026-146838 in
+stressgres:latest. [Wolfi](https://packages.wolfi.dev/os/security.json)
+lists both as fixed in 2.44-r34. Run Publish Stressgres (Docker) on main
+after merge to refresh latest.
 
 ## Tests
 
-I ran the runner from `main` and from this PR on Linux (PG 18, EBS gp3),
-with one `@cache_sensitive` query over a 10M-row table:
+Ran the runtime apk upgrade and install commands on linux/amd64 and
+linux/arm64. Both had glibc 2.44-r37 before and after installation.
+Verified psql 19.0 and flock 2.42.4 on both.
 
-| | `main` | This PR |
-|---|---|---|
-| Warm mean | 20 ms | 20 ms |
-| `cold_query_ms` | 20 ms | 1,399 ms |
-| `(cold)` mean, 5 runs | n/a | 1,362 ms |
-
-**File**: `benchmarks/README.md` (modified, +1/-1)
+**File**: `docker/Dockerfile.stressgres` (modified, +1/-1)
 ```diff
-@@ -94,7 +94,7 @@ CI-only snapshot and cache subcommands (`snapshot-heap`, `restore-snapshot`, `sn
- - `--dataset`: Dataset directory under `datasets/` (defaults to `stackoverflow`).
- - `--index` (required): Index variant to build/benchmark, `datasets/{dataset}/indexes/{index}.sql` (e.g. `bm25`).
- - `--size`: Optional dataset size label (e.g. `100k`, `1m`, `20m`), used to scale size-dependent index parameters.
--- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`).
-+- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`). The runner clears the OS page cache and the Postgres buffer cache before the first run of each query. A query file with a `-- @cache_sensitive` line also gets a `{query} (cold)` result, which clears both caches before every run. A query file that is also `-- @mvcc_sensitive` gets the same for its dirty variant.
- - `--skip-index`: Skips index creation, `after_create_index.sql`, and `VACUUM FULL`. Checks visibility-map coverage, runs `VACUUM ANALYZE`, and still records index size and segment count in JSON output.
- - `--runs`: Number of warm samples to capture per query (defaults to `3`).
- - `--query-filter`: Runs only queries whose name (`{query}` or `{query} - {variant}`) matches this regex (including dirty `% visible` variants for matching queries).
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/count_filter/aggregate_scan.sql` (modified, +1/-0)
-```diff
-@@ -1,3 +1,4 @@
- -- aggregate custom scan
- -- @mvcc_sensitive
-+-- @cache_sensitive
- SET paradedb.enable_aggregate_custom_scan TO on; SELECT COUNT(*) FROM stackoverflow_posts WHERE body ||| 'error';
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/date_histogram_range_filter/aggregate_scan.sql` (modified, +1/-0)
-```diff
-@@ -1,3 +1,4 @@
- -- Tantivy date_histogram aggregate custom scan with a date range filter
- -- @mvcc_sensitive
-+-- @cache_sensitive
- SET paradedb.enable_aggregate_custom_scan TO on; SELECT pdb.agg('{"date_histogram": {"field": "creation_date", "fixed_interval": "1d"}}') FROM stackoverflow_posts WHERE body ||| 'code' AND post_type_id = 1 AND creation_date >= '2015-01-01';
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/highlighting.sql` (modified, +1/-0)
-```diff
-@@ -1 +1,2 @@
-+-- @cache_sensitive
- SELECT id, pdb.snippet(body), pdb.snippet(tags) FROM stackoverflow_posts WHERE body ||| 'javascript' AND tags ||| 'python' LIMIT 10;
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/paging_string_median.sql` (modified, +1/-0)
-```diff
-@@ -1,4 +1,5 @@
- -- A paging query with a string paging token, roughly halfway through the dataset.
-+-- @cache_sensitive
- SELECT
-     *
- FROM
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/top_k_score_desc_medium_selectivity/default.sql` (modified, +1/-0)
-```diff
-@@ -1 +1,2 @@
-+-- @cache_sensitive
- SELECT *, pdb.score(id) FROM stackoverflow_posts WHERE body ||| 'use' ORDER BY pdb.score(id) DESC LIMIT 10;
-```
-
-**File**: `benchmarks/src/main.rs` (modified, +154/-73)
-```diff
-@@ -447,6 +447,18 @@ struct BenchmarkQuery {
-     query_type: String,
-     query: String,
-     is_mvcc_sensitive: bool,
-+    is_cache_sensitive: bool,
-+}
-+
-+/// When the runner clears the OS page cache and the Postgres buffer cache for a query.
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+enum CacheClearing {
-+    /// Never.
-+    Off,
-+    /// Once, before the first run. The first run is the cold number, and the samples are warm.
-+    FirstRun,
-+    /// Before every run, so every sample is cold.
-+    EveryRun,
- }
+@@ -49,7 +49,7 @@ RUN cargo fetch --manifest-path /home/app/Cargo.toml && \
+ # out of the image that actually runs. Besides making the image much smaller,
+ # this avoids reporting build-only packages such as linux-libc-dev as runtime
+ # vulnerabilities.
+-FROM cgr.dev/chainguard/wolfi-base@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS runtime
++FROM cgr.dev/chainguard/wolfi-base@sha256:a3d83c66a74e1b56efd55040a69a92e1f7b6d23176636e404379be291b7902f2 AS runtime
  
- #[derive(serde::Serialize, serde::Deserialize)]
-@@ -829,22 +841,23 @@ async fn execute_benchmark_query(
-     args: &BenchmarkArgs,
-     query_type: &str,
-     query: &str,
-+    clearing: CacheClearing,
- ) -> anyhow::Result<Option<QueryResult>> {
--    if args.clear_caches
--        && let Err(err) = clear_caches(conn).await
--    {
--        panic!("Failed to clear caches before query: {err}");
+ # Keep psql and flock for DST. Install the native client through apk so
+ # its version and dependencies are included in the runtime package inventory.
+```
+
+---
+
+### Incident Patch 2: `3efd6f7b` (2026-12-19)
+**Commit Message**: fix: read and write Join Scan values of type name as NameData (#8138)
+
+# Ticket(s) Closed
+
+- Closes #7691
+
+## What
+
+Join Scan (select list and join filters) and Aggregate Scan (join
+filters) now handle values of type `name` (`current_user`,
+`current_schema`, `col::name`, …). Before, these could error
+(`compressed pglz data is corrupt`, `Unsupported OID for Utf8 Arrow
+type`) or crash the backend, for `current_user` and `current_schema`
+already at `EXPLAIN`.
+
+## Why
+
+`PgExprUdf` read a `name` with `String::from_datum`, which expects a
+varlena header, but a `name` is a fixed 64-byte `NameData`. On the way
+back, `arrow_array_to_datum` had no `NAMEOID` case for `Utf8`.
+
+## How
+
+- `pg_expr_udf.rs`: a `NAMEOID` arm reads the value with
+`pgrx::name_data_to_str`.
+- `types_arrow.rs`: the `Utf8` arm builds a `name` datum like `namein`
+does (zero-padded `NAMEDATALEN` buffer, at most 63 bytes, cut on a
+character boundary), with one `palloc0` per value.
+
+`name` is the only fixed-length by-reference type the UDF accepts;
+`uuid`, `interval` and the like are already projected by Postgres.
+
+## Tests
+
+Added regress test `issue_7691`, which compares `label::name` and
+`current_schema` results against J
+
+**File**: `common/src/postgres/types_arrow.rs` (modified, +10/-0)
+```diff
+@@ -115,6 +115,16 @@ pub fn arrow_array_to_datum(
+             match &oid {
+                 PgOid::BuiltIn(PgBuiltInOids::TEXTOID)
+                 | PgOid::BuiltIn(PgBuiltInOids::VARCHAROID) => s.into_datum(),
++                PgOid::BuiltIn(PgBuiltInOids::NAMEOID) => {
++                    // Like `namein`: at most NAMEDATALEN - 1 bytes, cut on a character
++                    // boundary, zero-padded to NAMEDATALEN.
++                    let len = s.floor_char_boundary(pg_sys::NAMEDATALEN as usize - 1);
++                    unsafe {
++                        let name = pg_sys::palloc0(pg_sys::NAMEDATALEN as usize).cast::<u8>();
++                        name.copy_from_nonoverlapping(s.as_ptr(), len);
++                        Some(pg_sys::Datum::from(name))
++                    }
++                }
+                 PgOid::BuiltIn(PgBuiltInOids::JSONOID) => {
+                     pgrx::Json(serde_json::Value::String(s.to_string())).into_datum()
+                 }
+```
+
+**File**: `docs/project/changelog/unreleased/8138.bugfix.mdx` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++header: stability
++---
++
++- Fixed Join Scans and Aggregate Scans reading values of type `name`, such as `current_user`, `current_schema`, or a cast to `name`, as text, which could cause errors like `compressed pglz data is corrupt` or crash the server.
+```
+
+**File**: `joinscan/src/postgres/customscan/pg_expr_udf.rs` (modified, +4/-1)
+```diff
+@@ -481,10 +481,13 @@ impl ScalarUDFImpl for PgExprUdf {
+                 pg_sys::INT8OID   => |d: pg_sys::Datum| d.value() as isize as i64         => Int64Builder::with_capacity(n),
+                 pg_sys::FLOAT4OID => |d: pg_sys::Datum| f32::from_bits(d.value() as u32)  => Float32Builder::with_capacity(n),
+                 pg_sys::FLOAT8OID => |d: pg_sys::Datum| f64::from_bits(d.value() as u64)  => Float64Builder::with_capacity(n),
+-                pg_sys::TEXTOID | pg_sys::VARCHAROID | pg_sys::NAMEOID => |d: pg_sys::Datum| {
++                pg_sys::TEXTOID | pg_sys::VARCHAROID => |d: pg_sys::Datum| {
+                     use pgrx::FromDatum;
+                     String::from_datum(d, false).expect("non-null TEXT datum")
+                 } => StringBuilder::with_capacity(n, n * 32),
++                pg_sys::NAMEOID => |d: pg_sys::Datum| {
++                    pgrx::name_data_to_str(&*d.cast_mut_ptr::<pg_sys::NameData>())
++                } => StringBuilder::with_capacity(n, n * 32),
+             );
+ 
+             Ok(ColumnarValue::Array(arrow_array))
+```
+
+**File**: `pg_search/tests/pg_regress/expected/issue_7691.out` (added, +117/-0)
+```diff
+@@ -0,0 +1,117 @@
++-- A Join Scan that evaluates an expression of type `name` (a cast to name,
++-- current_schema, current_user, ...) must return Postgres's value. A name is a
++-- fixed-size 64-byte value, not text (#7691).
++\i common/common_setup.sql
++CREATE EXTENSION IF NOT EXISTS pg_search;
++-- Disable parallel workers to avoid differences in plans
++SET max_parallel_workers_per_gather = 0;
++SET enable_indexscan to OFF;
++SET paradedb.enable_columnar_exec = true;
++CREATE TABLE issue_7691_a (id int PRIMARY KEY, label text, val text);
++CREATE TABLE issue_7691_b (id int PRIMARY KEY, a_id int);
++INSERT INTO issue_7691_a VALUES
++    (1, 'apple', 'val one'),
++    (2, 'banana', 'val two'),
++    (3, 'cherry', 'val three'),
++    (4, 'date', 'val four'),
++    (5, repeat('x', 70), 'val five');
++INSERT INTO issue_7691_b VALUES (11, 1), (12, 2), (13, 3), (14, 4), (15, 5);
++CREATE INDEX issue_7691_a_idx ON issue_7691_a
++USING paradedb (id, (label::pdb.literal), val);
++CREATE INDEX issue_7691_b_idx ON issue_7691_b
++USING paradedb (id, a_id);
++ANALYZE issue_7691_a;
++ANALYZE issue_7691_b;
++-- Postgres's rows. A name keeps the first 63 bytes of row 5's label.
++SET paradedb.enable_join_custom_scan = off;
++SELECT a.id, a.label::name AS label_name, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++ id |                           label_name                            | schema_name 
++----+-----------------------------------------------------------------+-------------
++  1 | apple                                                           | public
++  2 | banana                                                          | public
++  3 | cherry                                                          | public
++  4 | date                                                            | public
++  5 | xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | public
++(5 rows)
++
++SET paradedb.enable_join_custom_scan = on;
++EXPLAIN (COSTS OFF)
++SELECT a.id, a.label::name AS label_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++                                                                                                                            QUERY PLAN                                                                                                                             
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Custom Scan (ParadeDB Join Scan)
++   Relation Tree: a INNER b
++   Join Cond: b.a_id = a.id
++   Limit: 10
++   Order By: b.a_id asc
++   DataFusion Physical Plan: 
++     : ProjectionExec: expr=[id@1 as col_1, pdb_eval_expr_funcexpr_ab62cbda(label@2) as col_2, ctid_0@0 as ctid_0]
++     :   SortExec: TopK(fetch=10), expr=[id@1 ASC NULLS LAST], preserve_partitioning=[false]
++     :     VisibilityFilterExec: tables=[a, b], pruned=[b]
++     :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, a_id@0)]
++     :         CooperativeExec
++     :           PgSearchScan: table=a, segments=1, eager=[label], dynamic_filters=1, query={"with_index":{"query":{"match":{"field":"val","value":"val","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
++     :         CooperativeExec
++     :           PgSearchScan: table=b, segments=1, dynamic_filters=2, query="all"
++(14 rows)
++
++SELECT a.id, a.label::name AS label_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++ id |                           label_name                            
++----+-----------------------------------------------------------------
++  1 | apple
++  2 | banana
++  3 | cherry
++  4 | date
++  5 | xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
++(5 rows)
++
++-- A function without arguments is evaluated while the query is planned, so
++-- EXPLAIN evaluates it too.
++EXPLAIN (COSTS OFF)
++SELECT a.id, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++                                                                                                                     QUERY PLAN                                                                                                                     
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Custom Scan (ParadeDB Join Scan)
++   Relation Tree: a INNER b
++   Join Cond: b.a_id = a.id
++   Limit: 10
++   Order By: b.a_id asc
++   DataFusion Physical Plan:
+```
+
+**File**: `pg_search/tests/pg_regress/sql/issue_7691.sql` (added, +57/-0)
+```diff
+@@ -0,0 +1,57 @@
++-- A Join Scan that evaluates an expression of type `name` (a cast to name,
++-- current_schema, current_user, ...) must return Postgres's value. A name is a
++-- fixed-size 64-byte value, not text (#7691).
++
++\i common/common_setup.sql
++
++CREATE TABLE issue_7691_a (id int PRIMARY KEY, label text, val text);
++CREATE TABLE issue_7691_b (id int PRIMARY KEY, a_id int);
++INSERT INTO issue_7691_a VALUES
++    (1, 'apple', 'val one'),
++    (2, 'banana', 'val two'),
++    (3, 'cherry', 'val three'),
++    (4, 'date', 'val four'),
++    (5, repeat('x', 70), 'val five');
++INSERT INTO issue_7691_b VALUES (11, 1), (12, 2), (13, 3), (14, 4), (15, 5);
++CREATE INDEX issue_7691_a_idx ON issue_7691_a
++USING paradedb (id, (label::pdb.literal), val);
++CREATE INDEX issue_7691_b_idx ON issue_7691_b
++USING paradedb (id, a_id);
++ANALYZE issue_7691_a;
++ANALYZE issue_7691_b;
++
++-- Postgres's rows. A name keeps the first 63 bytes of row 5's label.
++SET paradedb.enable_join_custom_scan = off;
++SELECT a.id, a.label::name AS label_name, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++
++SET paradedb.enable_join_custom_scan = on;
++
++EXPLAIN (COSTS OFF)
++SELECT a.id, a.label::name AS label_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++SELECT a.id, a.label::name AS label_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++
++-- A function without arguments is evaluated while the query is planned, so
++-- EXPLAIN evaluates it too.
++EXPLAIN (COSTS OFF)
++SELECT a.id, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++SELECT a.id, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++
++RESET paradedb.enable_join_custom_scan;
++
++DROP TABLE issue_7691_a;
++DROP TABLE issue_7691_b;
+```
+
+---
+
+### Incident Patch 3: `ce20225c` (2026-12-18)
+**Commit Message**: perf(build): stream batched XLOG_FPI WAL inline during CREATE INDEX (#8020) (#8031)
+
+# Ticket(s) Closed
+
+- Closes #8020
+- Standalone PR targeting `main` (originally benchmarked on top of
+#8030; full benchmark progression tracked in #7926)
+
+## What
+
+Replaces the single-threaded leader `pg_sys::log_newpage_range()` WAL
+pass at the end of `CREATE INDEX` with concurrent, inline 32-page
+`XLOG_FPI` WAL batching while segment pages are still pinned and hot in
+`shared_buffers`.
+
+## Why
+
+On `cohere-10m-paradedb` (~45 GB index in a 32 GiB container with
+`shared_buffers = 8GB`), `ambuild` suppressed WAL during parallel
+segment writes (`index_relation.set_need_wal(false)`) and then ran a
+single-threaded `log_newpage_range` pass in the leader at the end.
+Because the index exceeded `shared_buffers`, that tail re-read ~35 GB of
+evicted pages off NVMe, re-dirtied them, and took ~102 s (35.7% of the
+285.86 s build) at ~59.5% CPU.
+
+With `BuildDirectory`, intermediate segments already go to Postgres temp
+files (`BufFile`), so only final segment outputs enter the index
+relation — meaning inline WAL wastes zero bytes on intermediate
+segments.
+
+## How
+
+- **`storage/src/postgres/storage/xlog.rs`**: Added
+
+**File**: `index_write/src/postgres/build.rs` (modified, +0/-27)
+```diff
+@@ -129,13 +129,6 @@ pub extern "C-unwind" fn ambuild(
+     let mut index_relation = unsafe { PgSearchRelation::from_pg(indexrel) };
+     index_relation.set_is_create_index();
+ 
+-    // Capture the relation's inherent WAL-needed flag before suppressing WAL during build.
+-    let needs_wal = index_relation.need_wal();
+-
+-    // Do not emit WAL records inside the tuple insertion/page building loop.
+-    // Instead, log all pages to the WAL at the end of the build via log_newpage_range.
+-    index_relation.set_need_wal(false);
+-
+     unsafe {
+         build_empty(&index_relation);
+     }
+@@ -155,26 +148,6 @@ pub extern "C-unwind" fn ambuild(
+     let heap_tuples = build.reltuples();
+ 
+     build.leader.enter(BuildPhase::Finalizing);
+-    pgrx::debug1!("build_index: flushing buffers");
+-
+-    // At the conclusion of the build, log all pages to the WAL if required.
+-    if needs_wal {
+-        let nblocks = unsafe {
+-            pg_sys::RelationGetNumberOfBlocksInFork(indexrel, pg_sys::ForkNumber::MAIN_FORKNUM)
+-        };
+-
+-        pgrx::debug1!(
+-            "{heap_tuples} rows indexed.  Sending the newly created index to the WAL, totaling {nblocks} blocks, or about {} bytes",
+-            nblocks as usize * pg_sys::BLCKSZ as usize
+-        );
+-
+-        unsafe {
+-            pg_sys::log_newpage_range(indexrel, pg_sys::ForkNumber::MAIN_FORKNUM, 0, nblocks, true)
+-        };
 -    }
 -
-     sqlx::raw_sql("CHECKPOINT;")
-         .execute(conn)
-         .await
-         .with_context(|| "Failed to execute checkpoint.")?;
+-    // `emit_init_record` checks `need_wal`; restore the flag suppressed above.
+-    index_relation.set_need_wal(needs_wal);
+     custom_rmgr::emit_init_record(&index_relation);
+     build.finish(index_relation.name()).report();
  
-     println!("Query Type: {query_type}\nQuery: {query}");
--    let result =
--        execute_query_multiple_times(&args.url, query_type, query, args.runs, args.fail_on_error)
--            .await?;
-+    let result = execute_query_multiple_times(
-+        &args.url,
-+        query_type,
-+        query,
-+        args.runs,
-+        args.fail_on_error,
-+        clearing,
-+    )
-+    .await?;
-     match result {
-         Some(query_results) => {
-             println!(
-@@ -864,6 +877,35 @@ async fn execute_benchmark_query(
-     }
+```
+
+**File**: `storage/src/index/writer/segment_component.rs` (modified, +10/-3)
+```diff
+@@ -17,8 +17,8 @@
+ #![allow(clippy::missing_safety_doc, unsafe_op_in_unsafe_fn)]
+ 
+ use crate::postgres::rel::PgSearchRelation;
+-use crate::postgres::storage::block::{FileEntry, SegmentFileDetails};
+-use crate::postgres::storage::{LinkedBytesList, LinkedBytesListWriter};
++use crate::postgres::storage::block::{FileEntry, SegmentFileDetails, bm25_max_free_space};
++use crate::postgres::storage::{LinkedBytesList, LinkedBytesListWriter, XLOG_FPI_BATCH_SIZE};
+ use pgrx::pg_sys;
+ use std::io::{BufWriter, Result, Write};
+ use std::path::{Path, PathBuf};
+@@ -162,10 +162,17 @@ struct PanicSafeBufWriter<W: Write> {
+     inner: Option<BufWriter<W>>,
  }
  
-+/// Runs a query with warm samples. Runs a cache-sensitive query again as `{query_type} (cold)`.
-+async fn execute_benchmark_query_variants(
-+    conn: &mut PgConnection,
-+    args: &BenchmarkArgs,
-+    query_type: &str,
-+    query: &str,
-+    is_cache_sensitive: bool,
-+    results: &mut Vec<QueryResult>,
-+) -> anyhow::Result<()> {
-+    let clearing = if args.clear_caches {
-+        CacheClearing::FirstRun
-+    } else {
-+        CacheClearing::Off
-+    };
-+    if let Some(res) = execute_benchmark_query(conn, args, query_type, query, clearing).await? {
-+        results.push(res);
-+    }
-+    if is_cache_sensitive && args.clear_caches {
-+        let cold_query_type = format!("{query_type} (cold)");
-+        if let Some(res) =
-+            execute_benchmark_query(conn, args, &cold_query_type, query, CacheClearing::EveryRun)
-+                .await?
-+        {
-+            results.push(res);
-+        }
-+    }
-+    Ok(())
-+}
++/// Buffer one full `LinkedBytesListWriter::write()` chunk (`XLOG_FPI_BATCH_SIZE - 1` new pages)
++/// so small/streaming writes from Tantivy component writers flush as 32-page `XLOG_FPI` batches.
++const SEGMENT_COMPONENT_BUF_CAPACITY: usize = (XLOG_FPI_BATCH_SIZE - 1) * bm25_max_free_space();
 +
- async fn vacuum(conn: &mut PgConnection, statement: &'static str) -> anyhow::Result<()> {
-     println!("{statement}");
-     let start = Instant::now();
-@@ -1011,14 +1053,21 @@ async fn run_benchmarks(args: &BenchmarkArgs) -> anyhow::Result<Vec<QueryResult>
-     )
-     .await?;
- 
-+    if !args.clear_caches && parsed_queries.iter().any(|q| q.is_cache_sensitive) {
-+        println!("Skipping the cold runs of cache-sensitive queries: `--clear-caches` is false.");
-+    }
-     let mut results = Vec::new();
-     for query_item in &parsed_queries {
-         let query = substitute_vars(&query_item.query, &query_params)?;
--        if let Some(res) =
--            execute_benchmark_query(&mut utility_conn, args, &query_item.query_type, &query).await?
--        {
--            results.push(res);
--        }
-+        execute_benchmark_query_variants(
-+            &mut utility_conn,
-+            args,
-+            &query_item.query_type,
-+            &query,
-+            query_item.is_cache_sensitive,
-+            &mut results,
-+        )
-+        .await?;
-     }
- 
-     let sensitive_queries: Vec<_> = parsed_queries
-@@ -1036,11 +1085,15 @@ async fn run_benchmarks(args: &BenchmarkArgs) -> anyhow::Result<Vec<QueryResult>
-             let query = substitute_vars(&query_item.query, &query_params)?;
-             let dirty_query_type =
-                 format!("{} ({}% visible)", query_item.query_type, visible_pct_str);
--            if let Some(res) =
--                execute_benchmark_query(&mut utility_conn, args, &dirty_query_type, &query).await?
--            {
--                results.push(res);
--            }
-+            execute_benchmark_query_variants(
-+                &mut utility_conn,
-+                args,
-+                &dirty_query_type,
-+                &query,
-+                query_item.is_cache_sensitive,
-+                &mut results,
-+            )
-+            .await?;
+ impl<W: Write> PanicSafeBufWriter<W> {
+     fn new(writer: W) -> Self {
+         Self {
+-            inner: Some(BufWriter::new(writer)),
++            inner: Some(BufWriter::with_capacity(
++                SEGMENT_COMPONENT_BUF_CAPACITY,
++                writer,
++            )),
          }
      }
  
-@@ -1798,10 +1851,12 @@ fn extract_index_name(statement: &str) -> &str {
-         .expect("Failed to parse index name")
- }
- 
--fn is_file_mvcc_sensitive(content: &str) -> bool {
-+/// Whether a query file has a `-- @{annotation}` line, such as `-- @mvcc_sensitive`.
-+fn has_annotation(content: &str, annotation: &str) -> bool {
-     content
-         .lines()
--        .any(|line| line.trim().starts_with("-- @mvcc_sensitive"))
-+        .filter_map(|line| line.trim().strip_prefix("-- @"))
-+        .any(|marker| marker.starts_with(annotation))
- }
- 
+```
 
+**File**: `storage/src/postgres/storage/blocklist.rs` (modified, +107/-42)
+```diff
+@@ -86,9 +86,12 @@ fn chunk_size(bytes: &[u8]) -> (ChunkBlockCount, ChunkByteLength) {
+ pub mod builder {
+     use super::tree::Entry;
+     use super::{Directory, chunk_size};
+-    use crate::postgres::storage::block::BM25PageSpecialData;
++    use crate::postgres::storage::block::{BM25PageSpecialData, bm25_max_free_space};
+     use crate::postgres::storage::blocklist::ChunkStyleTag;
+-    use crate::postgres::storage::buffer::BufferManager;
++    use crate::postgres::storage::buffer::{BufferManager, BufferMut};
++    use crate::postgres::storage::xlog::{
++        XLOG_FPI_BATCH_SIZE, ensure_newpage_wal_space, log_newpage_buffers,
++    };
+     use bitpacking::{BitPacker, BitPacker1x, BitPacker4x, BitPacker8x};
+     use pgrx::pg_sys;
+     use std::fmt::{Debug, Formatter};
+@@ -302,52 +305,114 @@ pub mod builder {
+                 }
+             }
+ 
+-            let mut chunks = std::mem::take(&mut self.chunks).into_iter();
+-            let mut chunk = chunks.next()?;
+-            let mut block = bman.new_buffer();
+-            block.init_page();
++            let chunks = std::mem::take(&mut self.chunks);
++            if chunks.is_empty() {
++                return None;
++            }
+ 
+-            let starting_blockno = block.number();
++            // Pre-encode chunks and group them into page-sized slices before acquiring
++            // any buffer pins or locks so no fallible PG call runs while holding buffer
++            // locks and batches can be WAL-logged in reverse (#5090) order.
++            let page_capacity = bm25_max_free_space();
++            let mut encoded_chunks: Vec<Vec<u8>> = Vec::with_capacity(chunks.len());
++            let mut page_groups: Vec<(u32, std::ops::Range<usize>)> = Vec::new();
++            let mut page_start_idx = 0usize;
++            let mut page_start_ordinal = 0u32;
++            let mut page_used = 0usize;
+             let mut ordinal = 0u32;
+-            let mut entries = vec![Entry {
+-                start: ordinal,
+-                address: starting_blockno,
+-            }];
+-            loop {
+-                let mut page = block.page_mut();
+-
+-                if page.can_fit(chunk.byte_len()) {
+-                    // this chunk fits on this page, so write it there
+-                    // TODO:  can probably write directly to the slice rather than going through a Vec<u8>
+-                    let bytes = chunk.to_bytes();
+-                    page.append_bytes(&bytes);
+-                    ordinal = ordinal
+-                        .checked_add(chunk_size(&bytes).0 as u32)
+-                        .expect("too many blocks in component");
+-
+-                    chunk = match chunks.next() {
+-                        Some(chunk) => chunk,
+-                        None => break,
++
++            for chunk in &chunks {
++                let bytes = chunk.to_bytes();
++                let byte_len = bytes.len();
++                debug_assert_eq!(byte_len, chunk.byte_len());
++                assert!(
++                    byte_len <= page_capacity,
++                    "blocklist chunk ({byte_len} bytes) exceeds page capacity ({page_capacity})"
++                );
++
++                if page_used > 0 && page_used + byte_len > page_capacity {
++                    page_groups.push((page_start_ordinal, page_start_idx..encoded_chunks.len()));
++                    page_start_idx = encoded_chunks.len();
++                    page_start_ordinal = ordinal;
++                    page_used = 0;
++                }
++
++                ordinal = ordinal
++                    .checked_add(chunk_size(&bytes).0 as u32)
++                    .expect("too many blocks in component");
++                page_used += byte_len;
++                encoded_chunks.push(bytes);
++            }
++            page_groups.push((page_start_ordinal, page_start_idx..encoded_chunks.len()));
++
++            let rel = bman.buffer_access().rel().clone();
++            unsafe {
++                ensure_newpage_wal_space(&rel, page_groups.len());
++            }
++            let mut entries = vec![
++                Entry {
++                    start: 0,
++                    address: pg_sys::InvalidBlockNumber,
++                };
++                page_groups.len()
++            ];
++            let mut pending_wal = Vec::with_capacity(XLOG_FPI_BATCH_SIZE);
++            let mut next_batch_blockno = pg_sys::InvalidBlockNumber;
++
++            // Allocate, populate, and WAL-log mapping pages in reverse batch order (tail
++            // batch first) so every `next_blockno` points to an already-logged page.
++            let mut batch_end = page_groups.len();
++            while batch_end > 0 {
++                pgrx::check_for_interrupts();
++                let batch_start = batch_end.saturating_sub(XLOG_FPI_BATCH_SIZE);
++                let batch_len = batch_end - batch_start;
++
++                let mut batch_buffers = bman.new_buffers_deferred_wal(batch_len);
++                let mut prev_block: Option<BufferMut> = None;
++
++                for p
+```
+
+**File**: `storage/src/postgres/storage/buffer.rs` (modified, +140/-60)
+```diff
+@@ -1056,67 +1056,23 @@ impl BufferManager {
+             return Box::new(std::iter::once(self.new_buffer()));
+         }
+ 
+-        let buffer_access = self.buffer_access().clone();
+-        let rel = buffer_access.rel().clone();
+-
+-        let mut fsm_blocknos = self.fsm().drain(self, npages).map(move |blockno| {
+-            block_tracker::track!(Write, blockno);
+-            let pg_buffer = buffer_access.get_buffer_extended(
+-                blockno,
+-                std::ptr::null_mut(),
+-                pg_sys::ReadBufferMode::RBM_ZERO_AND_LOCK,
+-                None,
+-            );
+-            BufferMut {
+-                // one might think that XlogFlag::ExistingBuffer would be the right style here.
+-                // However, it's really not.
+-                //
+-                // ExistingBuffer asks Postgres to generate diffs for the page but since we're
+-                // returning this existing buffer from the FSM in response to the caller asking for
+-                // "new buffers", they're most likely going to change every byte on the page anyway,
+-                // so we avoid the diff calculation by using NewBuffer
+-                style: XlogFlag::NewBuffer.into_style(&rel),
+-                dirty: false,
+-                inner: Buffer::new(pg_buffer),
+-            }
+-        });
+-
+-        let bman = self.clone();
+-        let mut remaining_from_fsm = npages;
+-        let mut new_buffers = None;
+-        let buffers = std::iter::from_fn(move || {
+-            if remaining_from_fsm == 0 {
+-                // got all we wanted from the fsm
+-                return None;
+-            }
+-
+-            if let Some(from_fsm) = fsm_blocknos.next() {
+-                remaining_from_fsm -= 1;
+-                return Some(from_fsm);
+-            }
+-
+-            if new_buffers.is_none() {
+-                // the fsm didn't give us all the buffers we asked for, so we need to get the rest
+-                // by extending the relation with brand new buffers
+-                let rel = bman.buffer_access().rel().clone();
+-                new_buffers = Some(bman.buffer_access().new_buffers(remaining_from_fsm).map(
+-                    move |pg_buffer| {
+-                        block_tracker::track!(Write, unsafe {
+-                            pg_sys::BufferGetBlockNumber(pg_buffer)
+-                        });
+-                        BufferMut {
+-                            style: XlogFlag::NewBuffer.into_style(&rel),
+-                            dirty: false,
+-                            inner: Buffer::new(pg_buffer),
+-                        }
+-                    },
+-                ));
++        let mut bman = self.clone();
++        let mut remaining = npages;
++        let mut batch: Option<NewBufferBatch> = None;
++
++        Box::new(std::iter::from_fn(move || {
++            loop {
++                if let Some(buf) = batch.as_mut().and_then(Iterator::next) {
++                    return Some(buf);
++                }
++                if remaining == 0 {
++                    return None;
++                }
++                let take = remaining.min(crate::postgres::storage::xlog::XLOG_FPI_BATCH_SIZE);
++                remaining -= take;
++                batch = Some(bman.new_buffers_batch(take, false));
+             }
+-
+-            new_buffers.as_mut().unwrap().next()
+-        });
+-
+-        Box::new(buffers)
++        }))
+     }
+ 
+     pub fn pinned_buffer(&self, blockno: pg_sys::BlockNumber) -> PinnedBuffer {
+@@ -1159,6 +1115,76 @@ impl BufferManager {
+         }
+     }
+ 
++    /// Acquires an exclusive lock on `blockno` with deferred WAL logging. Callers must WAL-log
++    /// any modifications with [`crate::postgres::storage::xlog::log_newpage_buffers`] before
++    /// releasing the buffer.
++    pub(crate) fn get_buffer_mut_deferred_wal(
++        &mut self,
++        blockno: pg_sys::BlockNumber,
++    ) -> BufferMut {
++        let pg_buffer = self
++            .rbufacc
++            .get_buffer(blockno, Some(pg_sys::BUFFER_LOCK_EXCLUSIVE));
++
++        block_tracker::track!(Write, blockno);
++        BufferMut {
++            style: XlogStyle::Unlogged,
++            dirty: false,
++            inner: Buffer::new(pg_buffer),
++        }
++    }
++
++    /// Pins up to `XLOG_FPI_BATCH_SIZE` fresh buffers (from the FSM and/or bulk relation
++    /// extension) without holding any buffer content locks across FSM lookups, `ReadBuffer`,
++    /// or relation extension. Callers acquire locks only via [`DeferredWalBufferBatch::next`] and
++    /// must WAL-log every mutated buffer with [`crate::postgres::storage::xlog::log_newpage_buffers`]
++    /// before releasing it.
++    pub(crate) fn new_buffers_deferred_wal(&mut self, npages: usize) -> DeferredWalBufferBatch {
++        DeferredWalBufferBatch(self.new_buffers_batch(npages, true))
++    }
++
++    fn new_buffers_batch(&mut self, npages: usize, deferred_wal: bool) -> NewBufferBatch {
++        const MAX_BATCH: usize = crate::postgres::storage::xlog::XLOG_FPI_BATCH_SIZ
+```
+
+**File**: `storage/src/postgres/storage/linked_bytes.rs` (modified, +178/-59)
+```diff
+@@ -19,7 +19,7 @@
+ use std::cmp::min;
+ use std::collections::VecDeque;
+ use std::fmt::Debug;
+-use std::io::{Cursor, Read, Write};
++use std::io::Write;
+ use std::ops::Range;
+ use std::sync::{Arc, OnceLock};
+ 
+@@ -28,6 +28,9 @@ use crate::postgres::rel::PgSearchRelation;
+ use crate::postgres::storage::blocklist;
+ use crate::postgres::storage::buffer::{BufferManager, PageHeaderMethods, init_new_buffer};
+ use crate::postgres::storage::fsm::FreeSpaceManager;
++use crate::postgres::storage::xlog::{
++    XLOG_FPI_BATCH_SIZE, ensure_newpage_wal_space, log_newpage_buffers,
++};
+ 
+ use std::cell::UnsafeCell;
+ 
+@@ -141,57 +144,77 @@ pub struct LinkedBytesListWriter {
+ }
+ 
+ impl LinkedBytesListWriter {
+-    pub unsafe fn write(&mut self, bytes: &[u8]) -> Result<()> {
+-        let mut data_cursor = Cursor::new(bytes);
+-        let mut bytes_written = 0;
+-
+-        let new_buffers_needed = {
+-            let buffer = self.list.bman.get_buffer(self.last_blockno);
+-            let page = buffer.page();
+-            let free_space = page.header().free_space();
+-            ((bytes.len().saturating_sub(free_space)) as f64 / bm25_max_free_space() as f64).ceil()
+-                as usize
+-        };
+-        let mut new_buffers = self.list.bman.new_buffers(new_buffers_needed);
++    pub unsafe fn write(&mut self, mut bytes: &[u8]) -> Result<()> {
++        if bytes.is_empty() {
++            return Ok(());
++        }
++        let rel = self.list.bman.buffer_access().rel().clone();
++        ensure_newpage_wal_space(&rel, XLOG_FPI_BATCH_SIZE);
++        let mut pending_wal = Vec::with_capacity(XLOG_FPI_BATCH_SIZE);
++        let max_new_per_chunk = XLOG_FPI_BATCH_SIZE - 1;
+ 
+-        while bytes_written < bytes.len() {
++        while !bytes.is_empty() {
+             check_for_interrupts();
+-            self.blocklist_builder.push(self.last_blockno);
+-
+-            let mut buffer = self.list.bman.get_buffer_mut(self.last_blockno);
+-            let mut page = buffer.page_mut();
+-            let free_space = page.header().free_space();
+-            assert!(free_space <= bm25_max_free_space());
+-
+-            let bytes_to_write = min(free_space, bytes.len() - bytes_written);
+-            if bytes_to_write == 0 {
+-                let mut new_buffer = new_buffers.next().unwrap_or_else(|| {
+-                    panic!(
+-                        "{} buffers was not enough for {} bytes",
+-                        new_buffers_needed,
+-                        bytes.len()
+-                    )
+-                });
+-
+-                // Set next blockno
+-                let new_blockno = new_buffer.number();
+-                let special = page.special_mut::<BM25PageSpecialData>();
+-                special.next_blockno = new_blockno;
+-
+-                // Initialize new page
+-                new_buffer.init_page();
+-
+-                self.last_blockno = new_blockno;
+-                continue;
+-            }
+ 
+-            let page_slice = page
+-                .free_space_slice_mut(bytes_to_write)
+-                .expect("page is full");
+-            data_cursor.read_exact(page_slice)?;
+-            bytes_written += bytes_to_write;
++            let first_free = {
++                let buffer = self.list.bman.get_buffer(self.last_blockno);
++                let free = buffer.page().header().free_space();
++                assert!(free <= bm25_max_free_space());
++                free
++            };
++
++            let max_chunk_bytes = first_free + max_new_per_chunk * bm25_max_free_space();
++            let chunk_len = bytes.len().min(max_chunk_bytes);
++            let (mut chunk, rest) = bytes.split_at(chunk_len);
++            bytes = rest;
++
++            let new_buffers_needed = chunk_len
++                .saturating_sub(first_free)
++                .div_ceil(bm25_max_free_space());
++            let mut new_buffers = self.list.bman.new_buffers_deferred_wal(new_buffers_needed);
++
++            let last_blockno = self.last_blockno;
++            let mut cur_buf = self.list.bman.get_buffer_mut_deferred_wal(last_blockno);
++            self.blocklist_builder.push(last_blockno);
++
++            while !chunk.is_empty() {
++                let free_space = cur_buf.page().header().free_space();
++                assert!(free_space <= bm25_max_free_space());
++
++                let bytes_to_write = min(free_space, chunk.len());
++                if bytes_to_write == 0 {
++                    let mut new_buf = new_buffers.next().unwrap_or_else(|| {
++                        panic!("{new_buffers_needed} buffers was not enough for {chunk_len} bytes")
++                    });
++
++                    let new_blockno = new_buf.number();
++                    cur_buf
++                        .page_mut()
++                        .special_mut::<BM25PageSpecialData>()
++                        .next_blockno = new_blockno;
+ 
+-            page.header_mut().pd_lower += bytes_to_write as u16;
++                    new_buf.init_page();
++
++                    pending_wal.push(cur_buf);
++
++ 
+```
+
+**File**: `storage/src/postgres/storage/mod.rs` (modified, +1/-0)
+```diff
+@@ -121,4 +121,5 @@ mod xlog;
+ pub use self::linked_bytes::{LinkedBytesList, LinkedBytesListWriter};
+ pub use self::linked_items::LinkedItemList;
+ pub use self::utils::MAX_BUFFERS_TO_EXTEND_BY;
++pub(crate) use self::xlog::XLOG_FPI_BATCH_SIZE;
+ pub use self::xlog::log_snapshot_conflict;
+```
+
+**File**: `storage/src/postgres/storage/utils.rs` (modified, +19/-0)
+```diff
+@@ -166,6 +166,25 @@ impl RelationBufferAccess {
+         }
+     }
+ 
++    pub(crate) fn bulk_extend_pinned(
++        &self,
++        npages: usize,
++    ) -> ([pg_sys::Buffer; MAX_BUFFERS_TO_EXTEND_BY], usize) {
++        assert!(
++            npages <= MAX_BUFFERS_TO_EXTEND_BY,
++            "bulk_extend_pinned: npages={npages} exceeds MAX_BUFFERS_TO_EXTEND_BY ({MAX_BUFFERS_TO_EXTEND_BY})"
++        );
++        if npages == 0 {
++            return (
++                [pg_sys::InvalidBuffer as pg_sys::Buffer; MAX_BUFFERS_TO_EXTEND_BY],
++                0,
++            );
++        }
++        let buffers =
++            unsafe { bulk_extend_relation(self.rel.as_ptr(), npages, self.rel.fork_number()) };
++        (buffers, npages)
++    }
++
+     /// Retrieve an existing [`pg_sys::Buffer`] by its number.  The returned buffer is always pinned
+     /// and if `lock` is `Some`, it'll be locked with that lock level.
+     pub fn get_buffer(&self, blockno: pg_sys::BlockNumber, lock: Option<u32>) -> pg_sys::Buffer {
+```
+
+**File**: `storage/src/postgres/storage/xlog.rs` (modified, +85/-0)
+```diff
+@@ -21,6 +21,8 @@ use crate::postgres::storage::buffer::BufferMut;
+ use pgrx::pg_sys;
+ use std::ptr::NonNull;
+ 
++pub(crate) const XLOG_FPI_BATCH_SIZE: usize = pg_sys::XLR_MAX_BLOCK_ID as usize;
++
+ #[derive(Debug, Copy, Clone, Default)]
+ #[repr(i32)]
+ pub enum XlogFlag {
+@@ -138,6 +140,89 @@ pub unsafe fn finish_xlog(buffer: &mut BufferMut) {
+     }
+ }
+ 
++#[inline]
++unsafe fn page_set_lsn(pg_page: pg_sys::Page, lsn: pg_sys::XLogRecPtr) {
++    #[cfg(feature = "pg15")]
++    {
++        let header = &mut *(pg_page as *mut pg_sys::PageHeaderData);
++        header.pd_lsn = pg_sys::PageXLogRecPtr {
++            xlogid: (lsn >> 32) as u32,
++            xrecoff: lsn as u32,
++        };
++    }
++    #[cfg(not(feature = "pg15"))]
++    {
++        pg_sys::PageSetLSN(pg_page, lsn);
++    }
++}
++
++/// Pre-allocates PostgreSQL's WAL registration scratch space for up to `max_buffers` buffers
++/// (capped at [`XLOG_FPI_BATCH_SIZE`]) in a single `XLOG_FPI` record.
++///
++/// Must be called before modifying any page that will later be logged with
++/// [`log_newpage_buffers`], because `XLogEnsureRecordSpace` can allocate and `ERROR` when
++/// registering more than `XLR_NORMAL_MAX_BLOCK_ID + 1` (5) buffers.
++pub(crate) unsafe fn ensure_newpage_wal_space(rel: &PgSearchRelation, max_buffers: usize) {
++    if rel.need_wal() && max_buffers > 0 {
++        pg_sys::XLogEnsureRecordSpace((max_buffers.min(XLOG_FPI_BATCH_SIZE) - 1) as _, 0);
++    }
++}
++
++/// WAL-logs all `buffers` as batched `XLOG_FPI` full-page images and releases them.
++///
++/// Callers must have called [`ensure_newpage_wal_space`] before mutating any page when
++/// `buffers.len() > XLR_NORMAL_MAX_BLOCK_ID + 1` (5).
++pub(crate) unsafe fn log_newpage_buffers(rel: &PgSearchRelation, buffers: &mut Vec<BufferMut>) {
++    if buffers.is_empty() {
++        return;
++    }
++
++    if rel.need_wal() {
++        debug_assert!(
++            pg_sys::XLogInsertAllowed(),
++            "log_newpage_buffers: xlog insert is not allowed"
++        );
++        for buf in buffers.iter() {
++            debug_assert!(
++                matches!(buf.style, XlogStyle::Unlogged),
++                "log_newpage_buffers requires XlogStyle::Unlogged buffers"
++            );
++        }
++        #[cfg(debug_assertions)]
++        for i in 0..buffers.len() {
++            for j in (i + 1)..buffers.len() {
++                debug_assert_ne!(
++                    buffers[i].inner.pg_buffer, buffers[j].inner.pg_buffer,
++                    "log_newpage_buffers: duplicate buffer in batch"
++                );
++            }
++        }
++        let flags = (pg_sys::REGBUF_FORCE_IMAGE | pg_sys::REGBUF_STANDARD) as u8;
++        // Log chunks and buffers in reverse order so xlog_redo restores newer/tail
++        // pages before earlier pages whose `next_blockno` points to them (#5090).
++        for chunk in buffers.rchunks_mut(XLOG_FPI_BATCH_SIZE) {
++            pg_sys::CritSectionCount += 1;
++            pg_sys::XLogBeginInsert();
++            for (i, buf) in chunk.iter().rev().enumerate() {
++                pg_sys::MarkBufferDirty(buf.inner.pg_buffer);
++                pg_sys::XLogRegisterBuffer(i as u8, buf.inner.pg_buffer, flags);
++            }
++            let recptr = pg_sys::XLogInsert(
++                pg_sys::RmgrIds::RM_XLOG_ID as pg_sys::RmgrId,
++                pg_sys::XLOG_FPI as u8,
++            );
++            for buf in chunk.iter_mut() {
++                let pg_page = pgrx::BufferGetPage!(buf.inner.pg_buffer).get();
++                page_set_lsn(pg_page, recptr);
++                buf.dirty = false;
++            }
++            pg_sys::CritSectionCount -= 1;
++        }
++    }
++
++    buffers.clear();
++}
++
+ /// Log a snapshot conflict before publishing index contents that omit dead heap versions.
+ ///
+ /// # Safety
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7785** (2026-12-04): chore: Standardize benchmark label triggers (@philippemnoel)
-- **PR #7780** (2026-12-04): fix(benchmarks): restore the cold number and add cold series (@mdashti)
-- **PR #7776** (2026-12-03): feat(vector): vector search summary in EXPLAIN (@RuchirRaj)
-- **PR #7775** (2026-12-03): refactor(vector): typed per-segment scan stats (@paradedb-github-bot[bot])
-- **PR #7774** (2026-12-03): ci: Run scheduled benchmarks twice a week (@philippemnoel)
-- **PR #7772** (2026-12-03): docs: Link specalised index types from create page (@jamessewell)
+- **PR #8138** (2026-12-19): fix: read and write Join Scan values of type name as NameData (@dayan02dev)
+- **PR #8136** (2026-12-18): fix(stressgres): update Wolfi base for glibc security fixes (@philippemnoel)
+- **PR #8134** (2026-12-18): perf: cache last-read block in BuildFileReader (@barbarj)
+- **PR #8133** (closed): perf: bump Tantivy for block-max pruning of nested disjunctions (@paradedb-github-bot[bot])
+- **PR #8132** (2026-12-18): perf: bump Tantivy for block-max pruning of nested disjunctions (@rebasedming)
+- **PR #8131** (2026-12-18): test: add proptests for immutable b-tree (@barbarj)
 
 ---
 
@@ -2613,31 +3323,31 @@ with one `@cache_sensitive` query over a 10M-row table:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. benchmarks): restore the cold number and add cold series
+## X. stressgres): update Wolfi base for glibc security fixes
 
 **RULE**:
-When implementing operations in `benchmarks/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docker/Dockerfile.stressgres`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8d730d12`: benchmarks): restore the cold number and add cold series. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `37b9c601`: stressgres): update Wolfi base for glibc security fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/Dockerfile.stressgres`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`). The runner clears the OS page cache and the Postgres buffer cache before the first run of each query. A query file with a `-- @cache_sensitive` line also gets a `{query} (cold)` result, which clears both caches before every run. A query file that is also `-- @mvcc_sensitive` gets the same for its dirty variant.
+FROM cgr.dev/chainguard/wolfi-base@sha256:a3d83c66a74e1b56efd55040a69a92e1f7b6d23176636e404379be291b7902f2 AS runtime
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`).
+FROM cgr.dev/chainguard/wolfi-base@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS runtime
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d730d12` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `37b9c601` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

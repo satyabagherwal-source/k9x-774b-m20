@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T17:54:43.400Z",
+  "last_updated": "2026-12-19T18:09:40.519Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1535,14 +1535,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "09af74201ddfd3e7e73de86a298261edd78d97ef214ff86df8b4d349c1e3b638",
-      "verified_at": "2026-12-14T02:13:53.430Z",
+      "content_hash": "90b7e3b08e09140b9fe8efd15de383b9a57acf7d3f5de93892dbd0bcb5378627",
+      "verified_at": "2026-12-19T18:09:25.350Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T02:13:53.430Z"
+      "last_updated": "2026-12-19T18:09:25.350Z"
     },
     "nomic-ai/nomic-embed-text-v1.5": {
       "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "0354612f22cf8172e6b5cf77c12feeffee26aed9f62f7964e54c98fc71f5f824",
-      "verified_at": "2026-12-16T08:16:34.685Z",
+      "content_hash": "e36c40033a2e962c9dd05e69f494c4afc6a52bb40973d4f421b5f7712ea8f3e4",
+      "verified_at": "2026-12-19T18:09:28.876Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T08:16:34.685Z"
+      "last_updated": "2026-12-19T18:09:28.876Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "c1c720f10ce8c9720eea4fa24c12b7516dab406bad3dd079bb37c6d46eeda475",
-      "verified_at": "2026-12-18T13:39:41.460Z",
+      "content_hash": "cf2341393d3da92ced4753801919e9bd43c4e484c651e3968d82c903dc996f16",
+      "verified_at": "2026-12-19T18:09:36.522Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T13:39:41.460Z"
+      "last_updated": "2026-12-19T18:09:36.522Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "bf672695e56b6498ff31cdd1c54c17512f13b65e279bc7abfb741b7a59816c3e",
-      "verified_at": "2026-12-18T09:42:50.204Z",
+      "content_hash": "b0cff3c66e3df997041cfa68cb71292f65ff7692cce005fa9a58d583f030e87b",
+      "verified_at": "2026-12-19T18:09:40.518Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T09:42:50.204Z"
+      "last_updated": "2026-12-19T18:09:40.518Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",

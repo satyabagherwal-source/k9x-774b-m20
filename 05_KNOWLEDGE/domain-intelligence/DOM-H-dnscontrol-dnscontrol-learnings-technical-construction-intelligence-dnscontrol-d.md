@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T08:52:45.414Z",
+  "timestamp": "2026-12-19T18:09:48.499Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dnscontrol-dnscontrol-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dnscontrol-dnscontrol-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T08:52:45.414Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T18:09:48.499Z`  
 > **Learning ID**: `LEARN-EVO-dnscontrol-dnscontrol-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dnscontrol-dnscontrol-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `24205847`  
+> **Source Version**: `45b087fe`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T08:47:02.050Z  
+> **Timestamp**: 2026-12-19T18:09:34.534Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T08:46:54.166Z  
+> **Harvest Timestamp**: 2026-12-19T18:09:34.529Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4035 stars
+- **Stars / Engagement**: 4038 stars
 
 ---
 
@@ -685,11 +685,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5232** (2026-12-16): **empty**
-  *Symptoms*: <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
+- **Issue #5256** (2026-12-19): **fix(namecheap): fix whitespace issue in apex NS warning**
+  *Symptoms*: The Namecheap provider printed its apex NS warning with:  ```go printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.") ```  `Println` puts a space between every argument, so the line after the newline started with a stray space. On current `main` the whole message is also wrapped in slice brackets (`[\n ns1.example.com. Namecheap ...]`) because of the `Println` bug fixed in #5255.  This switches the call to `printer.Printf` with an explicit format, and adds a colon after the target:  ``` ns1.example.com.: Namecheap does not support changing apex NS records. Skipping. ```  It doesn't depend on #5255, and the two PRs can merge in either order.  Tested with `go build ./...`, `go test ./providers/namecheap` and `golangci-lint`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #5231** (2026-12-16): **build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0**
-  *Symptoms*: Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.23.0 to 2.24.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's releases</a>.</em></p> <blockquote> <h2>v2.24.0</h2> <h2>What's Changed</h2> <ul> <li>Added Secure Registry support for the enterprise tier. Enable it through a Harden-Runner policy using <code>use-policy-store: true</code> with <code>api-key</code>, or <code>policy</code>, without adding <code>secure-registry: true</code> to the workflow. Package downloads use your organization’s Secure Registry settings.</li> <li>Improved network attribution - network activity from shell subshells is now associated with the workflow even when the intermediate shell does not execute a new binary, addressing cases where blocked connections could be misclassified as infrastructure traffic.</li> <li>Improved enterprise-tier detection reliability. Harden-Runner now defaults to the enterprise tier when the tier check is throttled or fails with a server error, preserving enterprise functionality during temporary API failures.</li> <li>Added support for job-level cache-mode restrictions. Harden-Runner skips cache operations disallowed by none or read, avoiding “cache write denied” warnings.</li> <li>Improved Linux block mode for the community tier, including support for AWS-hosted GitHub runners. Firewall rules now use the default-route 
+- **Issue #5255** (2026-12-19): **fix(printer): make Println take ...any so it prints like fmt.Println**
+  *Symptoms*: `ConsolePrinter.Println` passed its `[]string` to `fmt.Fprintln` as a single value, so every message came out wrapped in slice brackets. For example, the obsolete `--diff2` warning in `commands/ppreviewPush.go` printed as `[WARNING: Please remove obsolete --diff2 flag. ...]`.  This changes `Println`'s parameter from `...string` to `...any` (in the `Printer` interface, the package-level `Println` and `ConsolePrinter.Println`) and spreads the arguments into `fmt.Fprintln`. It now behaves like `fmt.Println` and matches the other `Printer` methods, which already take `...any`. No copy loop is needed. All existing callers pass strings and need no changes.  This is an alternative to #5254, which kept the `...string` signature and copied the arguments into a `[]any`.  Adds `pkg/printer/println_test.go`, which fails on `main` (`expected "a b\n", actual "[a b]\n"`) and passes with the fix.  Tested with `go build ./...` and `go test ./pkg/printer ./commands/...`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -706,329 +706,253 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `263a044c` (2026-12-16)
-**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (#5230)
+### Incident Patch 1: `45b087fe` (2026-12-19)
+**Commit Message**: fix(printer): make Println take ...any so it prints like fmt.Println (#5255)
 
-Bumps
-[github/codeql-action/upload-sarif](https://github.com/github/codeql-action)
-from 4.39.5 to 4.39.6.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's
-releases</a>.</em></p>
-<blockquote>
-<h2>v4.39.6</h2>
-<p>No user facing changes.</p>
-</blockquote>
-</details>
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/upload-sarif's
-changelog</a>.</em></p>
-<blockquote>
-<h1>CodeQL Action Changelog</h1>
-<p>See the <a
-href="https://github.com/github/codeql-action/releases">releases
-page</a> for the relevant changes to the CodeQL CLI and language
-packs.</p>
-<h2>[UNRELEASED]</h2>
-<p>No user facing changes.</p>
-<h2>4.39.7 - 14 Dec 2026</h2>
-<ul>
-<li>This release of the CodeQL Action addresses the <a
-href="https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x">GHSA-r4rr-x8p7-qv2x</a>
-security vulnerability, which allowed registry and external repository
-tokens provided to the <co
+`ConsolePrinter.Println` passed its `[]string` to `fmt.Fprintln` as a
+single value, so every message came out wrapped in slice brackets. For
+example, the obsolete `--diff2` warning in `commands/ppreviewPush.go`
+printed as `[WARNING: Please remove obsolete --diff2 flag. ...]`.
 
-**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
+This changes `Println`'s parameter from `...string` to `...any` (in the
+`Printer` interface, the package-level `Println` and
+`ConsolePrinter.Println`) and spreads the arguments into `fmt.Fprintln`.
+It now behaves like `fmt.Println` and matches the other `Printer`
+methods, which already take `...any`. No copy loop is needed. All
+existing callers pass strings and need no changes.
+
+This is an alternative to #5254, which kept the `...string` signature
+and copied the arguments into a `[]any`.
+
+Adds `pkg/printer/println_test.go`, which fails on `main` (`expected "a
+b\n", actual "[a b]\n"`) and passes with the fix.
+
+Tested with `go build ./...` and `go test ./pkg/printer ./commands/...`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `pkg/printer/printer.go` (modified, +5/-5)
 ```diff
-@@ -76,6 +76,6 @@ jobs:
+@@ -29,7 +29,7 @@ type CLI interface {
+ type Printer interface {
+ 	Debugf(fmt string, args ...any)
+ 	Printf(fmt string, args ...any)
+-	Println(lines ...string)
++	Println(args ...any)
+ 	Warnf(fmt string, args ...any)
+ 	Errorf(fmt string, args ...any)
+ 	PrintfIf(prnt bool, fmt string, args ...any)
+@@ -46,8 +46,8 @@ func Printf(fmt string, args ...any) {
+ }
  
-       # Upload the results to GitHub's code scanning dashboard.
-       - name: "Upload to code-scanning"
--        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
-         with:
-           sarif_file: results.sarif
-\ No newline at end of file
+ // Println is called to print/format information.
+-func Println(lines ...string) {
+-	DefaultPrinter.Println(lines...)
++func Println(args ...any) {
++	DefaultPrinter.Println(args...)
+ }
+ 
+ // Warnf is called to print/format a warning.
+@@ -191,8 +191,8 @@ func (c ConsolePrinter) Printf(format string, args ...any) {
+ }
+ 
+ // Println is called to print/format information.
+-func (c ConsolePrinter) Println(lines ...string) {
+-	fmt.Fprintln(c.Writer, lines)
++func (c ConsolePrinter) Println(args ...any) {
++	fmt.Fprintln(c.Writer, args...)
+ }
+ 
+ // Warnf is called to print/format a warning.
+```
+
+**File**: `pkg/printer/println_test.go` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++package printer
++
++import (
++	"bytes"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++)
++
++// TestPrintln checks that Println prints its arguments like fmt.Println,
++// not as a bracketed slice.
++func TestPrintln(t *testing.T) {
++	output := &bytes.Buffer{}
++	p := ConsolePrinter{Writer: output}
++
++	p.Println("a", "b")
++	assert.Equal(t, "a b\n", output.String())
++}
 ```
 
 ---
 
-### Incident Patch 2: `24205847` (2026-12-16)
-**Commit Message**: build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (#5231)
+### Incident Patch 2: `c2296230` (2026-12-19)
+**Commit Message**: fix(spflib): improve SPF parsing to not be tricked by typos that look like A/MX mechanisms (#5248)
 
-Bumps
-[step-security/harden-runner](https://github.com/step-security/harden-runner)
-from 2.23.0 to 2.24.0.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's
-releases</a>.</em></p>
-<blockquote>
-<h2>v2.24.0</h2>
-<h2>What's Changed</h2>
-<ul>
-<li>Added Secure Registry support for the enterprise tier. Enable it
-through a Harden-Runner policy using <code>use-policy-store: true</code>
-with <code>api-key</code>, or <code>policy</code>, without adding
-<code>secure-registry: true</code> to the workflow. Package downloads
-use your organization’s Secure Registry settings.</li>
-<li>Improved network attribution - network activity from shell subshells
-is now associated with the workflow even when the intermediate shell
-does not execute a new binary, addressing cases where blocked
-connections could be misclassified as infrastructure traffic.</li>
-<li>Improved enterprise-tier detection reliability. Harden-Runner now
-defaults to the enterprise tier when the tier check is throttled or
-fails with a server error, preser
+## Problem
 
-**File**: `.github/workflows/fuzzing.yml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-         target: [FuzzConfigJSON, FuzzTXTQuoted]
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
+`pkg/spflib` decided whether a term is an `a`/`mx` mechanism (and
+therefore costs a DNS lookup) with a bare prefix match:
+
+```go
+strings.HasPrefix(lcpart, "a") || strings.HasPrefix(lcpart, "mx")
 ```
 
-**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
----
-
-### Incident Patch 3: `40f53245` (2026-12-16)
-**Commit Message**: fix(p/EASYNAME): support accounts with more than 50 domains (#5229)
-
-## Bugs
-
-On an account with 318 managed domains, `dnscontrol preview` failed for
-most domains using the EASYNAME registrar with:
-
-    the domain X was not found in the easyname account
-
-There were two causes in `providers/easyname/api.go`:
-
-1. **No pagination.** `fetchDomainList` called `GET
-https://api.easyname.com/domain` once. The API returns at most 50
-domains per request, so only the first
-page was ever loaded (303 of 318 domains failed).
-2. **Partial list visible to concurrent lookups.** Zones are checked
-concurrently. `fetchDomainList` assigned `c.domains` *before* filling
-it, and
-`getDomain` had no locking, so lookups that ran while the list was being
-fetched saw a partial or empty map and failed. With pagination alone,
-223 of 318
-domains still failed.
+So invalid mechanisms such as `afoo`, `address`, `mxfoo` and
+`mxfoo:example.com` were silently accepted and counted as DNS lookups,
+instead of being rejected like other unknown mechanisms. That pollutes
+the SPF flattening / lookup-count statistics for a record that is
+actually malformed.
 
 ## Fix
 
-- Page through the list with `offset`/`limit` (as easyname's PHP SDK
-does, `listDomain` in `src/Easyname/RestApi/Client.php`), 50 per
-request. Stop on an
-empty page, or when the first ID of a page repeats (in case the server
-ignores `offset`), with a hard cap on the offset as a safety net.
-- Build the complete list first and only then assign `c.doma
+Match the mechanism name on a boundary. `isAMechanism` / `isMXMechanism`
+accept only `a`, `a:domain`, `a/cidr`, `a:domain/cidr` (including dual
+CIDR lengths) and the `mx` equivalents. Anything else falls through to
+the existing unknown-mechanism error.
 
-**File**: `providers/easyname/api.go` (modified, +32/-9)
+Note: this touches the same file as #5214 (exp= / unknown modifiers) but
+a different branch of the term dispatch; happy to rebase if that lands
+first.
+
+## Tests
+
+Added `TestParseAMXMechanismBoundaries` with 14 cases: the valid
+`a`/`mx` forms (bare, `:domain`, `/cidr`, `:domain/cidr//cidr`, with
+`+`/`~` qualifiers) still parse with 1 l
+
+**File**: `pkg/spflib/parse.go` (modified, +15/-1)
 ```diff
-@@ -116,6 +116,8 @@ func (c *easynameProvider) updateNameservers(nss []string, domain int) error {
- }
- 
- func (c *easynameProvider) getDomain(domain string) (easynameDomain, error) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
- 	if c.domains == nil {
- 		if err := c.fetchDomainList(); err != nil {
- 			return easynameDomain{}, err
-@@ -129,16 +131,37 @@ func (c *easynameProvider) getDomain(domain string) (easynameDomain, error) {
- 	return d, nil
- }
- 
--func (c *easynameProvider) fetchDomainList() error {
--	c.domains = map[string]easynameDomain{}
--	domains := easynameDomainList{}
--	if err := c.request("GET", "https://api.easyname.com/domain", &bytes.Buffer{}, &domains); err != nil {
--		return err
--	}
-+const (
-+	// domainListPageSize is the maximum number of domains the easyname API
-+	// returns per request.
-+	domainListPageSize = 50
-+	// domainListMaxOffset is a safety cap so a misbehaving API cannot make
-+	// fetchDomainList loop forever.
-+	domainListMaxOffset = 100000
-+)
- 
--	for _, domain := range domains.Domains {
--		c.domains[domain.Domain] = domain
-+// fetchDomainList loads all domains of the account. It builds the complete
-+// list before assigning c.domains, so callers never see a partial list.
-+// Callers must hold c.mu.
-+func (c *easynameProvider) fetchDomainList() error {
-+	all := map[string]easynameDomain{}
-+	prevFirst := -1
-+	for offset := 0; offset < domainListMaxOffset; offset += domainListPageSize {
-+		domains := easynameDomainList{}
-+		uri := fmt.Sprintf("https://api.easyname.com/domain?offset=%d&limit=%d", offset, domainListPageSize)
-+		if err := c.request("GET", uri, &bytes.Buffer{}, &domains); err != nil {
-+			return err
-+		}
-+		// Stop at the end of the list, or if the server ignores offset and
-+		// returns the same page again.
-+		if len(domains.Domains) == 0 || domains.Domains[0].ID == prevFirst {
-+			break
-+		}
-+		prevFirst = domains.Domains[0].ID
-+		for _, domain := range domains.Domains {
-+			all[domain.Domain] = domain
-+		}
+@@ -65,7 +65,7 @@ func parse(text string, dnsres Resolver, chain []string) (*SPFRecord, error) {
+ 		if lcpart == "all" {
+ 			// all. nothing else matters.
+ 			break
+-		} else if strings.HasPrefix(lcpart, "a") || strings.HasPrefix(lcpart, "mx") {
++		} else if isAMechanism(lcpart) || isMXMechanism(lcpart) {
+ 			p.IsLookup = true
+ 		} else if strings.HasPrefix(lcpart, "ip4:") || strings.HasPrefix(lcpart, "ip6:") {
+ 			// ip address, 0 lookups
+@@ -117,3 +117,17 @@ func inChain(chain []string, domain string) bool {
  	}
--
-+	c.domains = all
- 	return nil
+ 	return false
  }
++
++// isAMechanism reports whether part is an "a" mechanism: "a", "a:domain",
++// "a/cidr", or "a:domain/cidr" (including dual CIDR lengths). A bare prefix
++// match would also accept invalid mechanisms such as "afoo" or "address".
++func isAMechanism(part string) bool {
++	return part == "a" || strings.HasPrefix(part, "a:") || strings.HasPrefix(part, "a/")
++}
++
++// isMXMechanism reports whether part is an "mx" mechanism, with the same
++// forms as isAMechanism. A bare prefix match would also accept invalid
++// mechanisms such as "mxfoo".
++func isMXMechanism(part string) bool {
++	return part == "mx" || strings.HasPrefix(part, "mx:") || strings.HasPrefix(part, "mx/")
++}
 ```
 
-**File**: `providers/easyname/api_paging_test.go` (added, +91/-0)
+**File**: `pkg/spflib/parse_test.go` (modified, +34/-0)
 ```diff
-@@ -0,0 +1,91 @@
-+package easyname
+@@ -314,3 +314,37 @@ func TestParseCaseInsensitiveMechanisms(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+import (
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"strconv"
-+	"strings"
-+	"sync"
-+	"testing"
-+)
-+
-+// fakeDomainAPI serves the easyname domain list endpoint from memory.
-+type fakeDomainAPI struct {
-+	total        int  // number of domains in the account
-+	pageCap      int  // maximum page size the server will return
-+	ignoreParams bool // ignore offset/limit and always return the first page
-+}
-+
-+func (f *fakeDomainAPI) RoundTrip(r *http.Request) (*http.Response, error) {
-+	off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
-+	lim, _ := strconv.Atoi(r.URL.Query().Get("limit"))
-+	if f.ignoreParams {
-+		off, lim = 0, f.pageCap
-+	}
-+	if lim > f.pageCap {
-+		lim = f.pageCap
-+	}
-+	var items []string
-+	for i := off; i < off+lim && i < f.total; i++ {
-+		items = append(items, fmt.Sprintf(`{"id":%d,"domain":"d%d.com"}`, i, i))
-+	}
-+	body := `{"status":{"type":"success"},"data":[` + strings.Join(items, ",") + `]}`
-+	return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body)), Header: http.Header{}}, nil
-+}
-+
-+// useFakeDomainAPI routes the provider's HTTP requests to api for the rest of the test.
-+func useFakeDomainAPI(t *testing.T, api *fakeDomainAPI) {
-+	t.Helper()
-+	old := http.DefaultTransport
-+	http.DefaultTransport = api
-+	t.Cleanup(func() { http.DefaultTransport = old })
-+}
-+
-+func TestFetchDomainListPaging(t *testing.T) {
++func TestParseAMXMechanismBoundaries(t *testing.T) {
 +	tests := []struct {
-+		name string
-+		api  fakeDomainAPI
-+		want int
++		input   string
++		wantErr bool
++		lookups int
 +	}{
-+		{"many pages, last page partial", fakeDomainAPI{total: 583, pageCap: 50}, 583},
-+		{"exact multiple of page size", fakeDomainAPI{total: 100, pageCap: 50}, 100},
-+		{"empty account", fakeDomainAPI{total: 0, pageCap: 50}, 0},
-+		{"server ignores offset/limit", fakeDomainAPI{total: 583, pageCap: 50, ignoreParams: true}, 50},
++		{"v=spf1 a -all", false, 1},
++		{"v=spf1 a:example.com -all", false, 1},
++		{"v=spf1 a/24 -all", false, 1},
++		{"v=spf1 a:example.com/24//64 -all", false, 1},
++		{"v=spf1 +a -all", false, 1},
++		{"v=spf1 mx -all", false, 1},
++		{"v=spf1 mx:example.com -all", false, 1},
++		{"v=spf1 mx/24 -all", false, 1},
++		{"v=spf1 mx:example.com/24//64 -all", false, 1},
++		{"v=spf1 ~mx -all", false, 1},
++		{"v=spf1 afoo -all", true, 0},
++		{"v=spf1 address -all", true, 0},
++		{"v=spf1 mxfoo -all", true, 0},
++		{"v=spf1 mxfoo:example.com -all", true, 0},
 +	}
 +	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			useFakeDomainAPI(t, &tt.api)
-+			c := &easynameProvider{}
-+			if err := c.fetchDomainList(); err != nil {
-+				t.Fatalf("fetchDomainList() error: %v", err)
++		t.Run(tt.input, func(t *testing.T) {
++			rec, err := Parse(tt.input, nil)
++			if (err != nil) != tt.wantErr {
++				t.Fatalf("Parse(%q) error = %v, wantErr %v", tt.input, err, tt.wantErr)
 +			}
-+			if got := len(c.domains); got != tt.want {
-+				t.Errorf("got %d domains, want %d", got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
-+// TestGetDomainConcurrent checks that lookups running while the domain list
-+// is being fetched wait for the complete list instead of failing.
-+func TestGetDomainConcurrent(t *testing.T) {
-+	const total = 583
-+	useFakeDomainAPI(t, &fakeDomainAPI{total: total, pageCap: 50})
-+	c := &easynameProvider{}
-+
-+	var wg sync.WaitGroup
-+	errs := make(chan error, total)
-+	for i := range total {
-+		wg.Go(func() {
-+			if _, err := c.getDomain(fmt.Sprintf("d%d.com", i)); err != nil {
-+				errs <- err
++			if err == nil && rec.Lookups() != tt.lookups {
++				t.Errorf("Parse(%q) lookups = %d, want %d", tt.input, rec.Lookups(), tt.lookups)
 +			}
 +		})
-+	}
-+	wg.Wait()
-+	close(errs)
-+	for err := range errs {
-+		t.Error(err)
 +	}
 +}
 ```
 
-**File**: `providers/easyname/easynameProvider.go` (modified, +2/-0)
+---
+
+### Incident Patch 3: `1f8ea723` (2026-12-19)
+**Commit Message**: fix(namecheap): fix whitespace issue in apex NS warning (#5256)
+
+The Namecheap provider printed its apex NS warning with:
+
+```go
+printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.")
+```
+
+`Println` puts a space between every argument, so the line after the
+newline started with a stray space. On current `main` the whole message
+is also wrapped in slice brackets (`[\n ns1.example.com. Namecheap
+...]`) because of the `Println` bug fixed in #5255.
+
+This switches the call to `printer.Printf` with an explicit format, and
+adds a colon after the target:
+
+```
+ns1.example.com.: Namecheap does not support changing apex NS records. Skipping.
+```
+
+It doesn't depend on #5255, and the two PRs can merge in either order.
+
+Tested with `go build ./...`, `go test ./providers/namecheap` and
+`golangci-lint`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `providers/namecheap/namecheapProvider.go` (modified, +1/-1)
 ```diff
-@@ -6,6 +6,7 @@ import (
- 	"fmt"
- 	"sort"
- 	"strings"
-+	"sync"
- 
- 	"github.com/DNSControl/dnscontrol/v5/models"
- 	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
-@@ -16,6 +17,7 @@ type easynameProvider struct {
- 	apiauth  string
- 	signSalt string
- 	domains  map[string]easynameDomain
-+	mu       sync.Mutex // guards domains; zones are checked concurrently
- }
- 
- func init() {
+@@ -204,7 +204,7 @@ func (n *namecheapProvider) GetZoneRecordsCorrections(dc *models.DomainConfig, a
+ 		if r.Type == "NS" && r.GetLabel() == "@" {
+ 			target := r.AsNS().Ns
+ 			if !strings.HasSuffix(target, "registrar-servers.com.") {
+-				printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.")
++				printer.Printf("\n%s: Namecheap does not support changing apex NS records. Skipping.\n", target)
+ 			}
+ 			return false
+ 		}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5232** (closed): empty (@TomOnTime)
-- **PR #5231** (2026-12-16): build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (@dependabot[bot])
-- **PR #5230** (2026-12-16): build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (@dependabot[bot])
-- **PR #5229** (2026-12-16): fix(p/EASYNAME): support accounts with more than 50 domains (@deadRabbit92)
-- **PR #5226** (2026-12-15): feat: make CredFields the SOT for creds parameters and generate GHA/testing files (@TomOnTime)
-- **PR #5225** (2026-12-13): docs: all new providers must have golden files (@TomOnTime)
+- **PR #5256** (2026-12-19): fix(namecheap): fix whitespace issue in apex NS warning (@TomOnTime)
+- **PR #5255** (2026-12-19): fix(printer): make Println take ...any so it prints like fmt.Println (@TomOnTime)
+- **PR #5254** (closed): fix(printer): print Println arguments without slice brackets (@chicks-net)
+- **PR #5253** (2026-12-19): test: add unit tests for pkg/printer (@chicks-net)
+- **PR #5252** (2026-12-19): chore: update dependencies (@TomOnTime)
+- **PR #5251** (2026-12-19): docs: add SPF idea to REFACTORING_PROJECTS.md (@TomOnTime)
 
 ---
 
@@ -1048,31 +972,39 @@ ignores `offset`), with a hard cap on the offset as a safety net.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6
+## X. printer): make Println take ...any so it prints like fmt.Println
 
 **RULE**:
-When implementing operations in `.github/workflows/scorecard.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/printer/printer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `263a044c`: build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45b087fe`: printer): make Println take ...any so it prints like fmt.Println. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scorecard.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/printer/printer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+	Println(args ...any)
+func Println(args ...any) {
+	DefaultPrinter.Println(args...)
+func (c ConsolePrinter) Println(args ...any) {
+	fmt.Fprintln(c.Writer, args...)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+	Println(lines ...string)
+func Println(lines ...string) {
+	DefaultPrinter.Println(lines...)
+func (c ConsolePrinter) Println(lines ...string) {
+	fmt.Fprintln(c.Writer, lines)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `263a044c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45b087fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T20:21:21.113Z",
+  "timestamp": "2026-12-19T18:09:45.510Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T20:21:21.113Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T18:09:45.510Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp-bat-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `4d905b16`  
+> **Source Version**: `eb800cb0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T20:20:59.283Z  
+> **Timestamp**: 2026-12-19T18:09:26.961Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:20:59.111Z  
+> **Harvest Timestamp**: 2026-12-19T18:09:26.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61862 stars
+- **Stars / Engagement**: 61871 stars
 
 ---
 
@@ -640,268 +640,357 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2022c888` (2026-12-13)
-**Commit Message**: Merge pull request #4227 from passionworkeer/fix/bat-printed-any-0510
+### Incident Patch 1: `03965616` (2026-12-18)
+**Commit Message**: Preserve field-specific errors on context range overflow
 
-fix(controller): do not count failed inputs as printed
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `src/line_range.rs` (modified, +18/-1)
 ```diff
-@@ -9,6 +9,7 @@
- 
- ## Bugfixes
- 
-+- Do not count failed inputs as printed, so no padding is added before the first printed file, see #4227 (@passionworkeer)
- - Don't let a colon-form SGR sequence (e.g. curly underline `4:3`, 24-bit color `38:2::r:g:b`) reset the tracked ANSI attributes: it used to be misread as SGR 0, dropping bold, colors and underline after the first wrapped line (@waw666waw666)
- - Track blink (SGR 5 / 25), conceal (SGR 8 / 28), and overline (SGR 53 / 55) in the ANSI style tracker so they are re-emitted like bold, dim, italic, and underline, and are no longer dropped after the first wrapped line when displaying ANSI input, see #4184 (@waw666waw666)
- - Reject an unknown `--map-syntax` target when the output is not highlighted, instead of silently ignoring it and exiting 0. Closes #4120, see #4166 (@Fleeting-Starfall)
-```
-
-**File**: `src/controller.rs` (modified, +1/-1)
-```diff
-@@ -123,7 +123,7 @@ impl Controller<'_> {
-                 // Use dummy stdin since stdin is actually not used (#1902)
-                 self.print_input(input, &mut writer, io::empty(), identifier, is_first)
-             };
--            if !matches!(result, Ok(false)) {
-+            if matches!(result, Ok(true)) {
-                 printed_any = true;
-             }
-             if let Err(error) = result {
-```
-
-**File**: `tests/integration_tests.rs` (modified, +13/-0)
-```diff
-@@ -1918,6 +1918,19 @@ fn fail_directory() {
-     bat().arg("sub_directory").assert().failure();
+@@ -103,7 +103,7 @@ impl LineRange {
+                 // decimal bounds; usize::parse would also accept a leading '+'.
+                 let parse_bound = |value: &str, message: &'static str| -> Result<usize> {
+                     if !value.is_empty() && value.bytes().all(|b| b.is_ascii_digit()) {
+-                        Ok(value.parse()?)
++                        value.parse().map_err(|_| message.into())
+                     } else {
+                         Err(message.into())
+                     }
+@@ -358,6 +358,23 @@ fn test_parse_context_rejects_relative_bounds() {
+     assert!(LineRange::from("30::+2").is_err());
  }
  
 +#[test]
-+fn failed_input_does_not_add_padding_before_first_printed_file() {
-+    bat()
++fn test_parse_context_overflow_reports_invalid_bound() {
++    let overflow = format!("{}0", usize::MAX);
++    for (input, expected) in [
++        (
++            format!("{overflow}::2"),
++            "Invalid line number in N::C format",
++        ),
++        (
++            format!("1:2:{overflow}"),
++            "Invalid context number in N:M:C format",
++        ),
++    ] {
++        assert_eq!(LineRange::from(&input).unwrap_err().to_string(), expected);
++    }
++}
++
+ #[test]
+ fn test_parse_context_fail() {
+     let range = LineRange::from("40::z");
+```
+
+---
+
+### Incident Patch 2: `efcb8c7e` (2026-12-18)
+**Commit Message**: fix(preprocessor): bound the tab placeholder by the terminal width
+
+`bat -A` built the tab placeholder as wide as the whole `--tabs` value, so a
+large value such as `--tabs=4000000000` reserved gigabytes for a single tab
+and the process was killed by the OOM killer.
+
+Cap the placeholder at the terminal width, which it can never exceed, and
+never let a terminal width of zero produce an empty placeholder.
+
+Assisted-by: Instinct (AI coding assistant)
+
+**File**: `src/preprocessor.rs` (modified, +40/-1)
+```diff
+@@ -105,12 +105,17 @@ fn try_parse_utf8_char(input: &[u8]) -> Option<(char, usize)> {
+ pub fn replace_nonprintable(
+     input: &[u8],
+     tab_width: usize,
++    terminal_width: usize,
+     nonprintable_notation: NonprintableNotation,
+ ) -> String {
+     const HEX: &[u8; 16] = b"0123456789ABCDEF";
+     let mut output = String::with_capacity(input.len() + input.len() / 8);
+ 
+     let tab_width = if tab_width == 0 { 4 } else { tab_width };
++    // A tab placeholder can never be wider than the terminal, so a huge `--tabs`
++    // value must not allocate a placeholder of that width. Without this bound,
++    // `--tabs=4000000000` made bat reserve gigabytes for a single tab.
++    let max_placeholder_width = terminal_width.max(1);
+     let mut line_idx = 0;
+ 
+     for chunk in input.utf8_chunks() {
+@@ -139,7 +144,8 @@ pub fn replace_nonprintable(
+                 match b {
+                     b' ' => output.push('·'),
+                     b'\t' => {
+-                        let tab_stop = tab_width - ((line_idx - 1) % tab_width);
++                        let tab_stop = (tab_width - ((line_idx - 1) % tab_width))
++                            .min(max_placeholder_width);
+                         line_idx = 0;
+                         if tab_stop == 1 {
+                             output.push('↹');
+@@ -630,3 +636,36 @@ fn test_sanitize_for_terminal_idempotent_on_sanitized() {
+     assert!(!clean.contains('\x1b'));
+     assert!(!clean.contains('\x07'));
+ }
++
++#[test]
++fn test_replace_nonprintable_tab_placeholder() {
++    // The placeholder fills the columns up to the next tab stop.
++    assert_eq!(
++        replace_nonprintable(b"a\tb", 4, 80, NonprintableNotation::Unicode),
++        "a\u{251c}\u{2500}\u{2524}b"
++    );
++    // A tab stop that is one column wide has its own symbol.
++    assert_eq!(
++        replace_nonprintable(b"a\tb", 2, 80, NonprintableNotation::Unicode),
++        "a\u{21b9}b"
++    );
++    // A tab at a column that is a multiple of the tab width spans the full width.
++    assert_eq!(
++        replace_nonprintable(b"abcd\te", 4, 80, NonprintableNotation::Unicode),
++        "abcd\u{251c}\u{2500}\u{2500}\u{2524}e"
++    );
++}
++
++#[test]
++fn test_replace_nonprintable_tab_placeholder_is_bounded_by_terminal_width() {
++    // `--tabs` accepts a u32, so a placeholder must not be able to reserve
++    // gigabytes for a single tab. It can never be wider than the terminal.
++    let output = replace_nonprintable(b"a\tb", 4_000_000_000, 80, NonprintableNotation::Unicode);
++    assert_eq!(output.chars().count(), 1 + 80 + 1);
++    assert!(output.starts_with("a\u{251c}"), "unexpected: {output:?}");
++    assert!(output.ends_with("\u{2524}b"), "unexpected: {output:?}");
++
++    // A terminal width of zero must not turn into an empty placeholder either.
++    let output = replace_nonprintable(b"a\tb", 4, 0, NonprintableNotation::Unicode);
++    assert_eq!(output, "a\u{21b9}b");
++}
+```
+
+**File**: `src/printer.rs` (modified, +2/-0)
+```diff
+@@ -196,6 +196,7 @@ impl Printer for SimplePrinter<'_> {
+                 let line = replace_nonprintable(
+                     line_buffer,
+                     self.config.tab_width,
++                    self.config.term_width,
+                     self.config.nonprintable_notation,
+                 );
+                 write!(handle, "{line}")?;
+@@ -785,6 +786,7 @@ impl Printer for InteractivePrinter<'_> {
+             replace_nonprintable(
+                 line_buffer,
+                 self.config.tab_width,
++                self.config.term_width,
+                 self.config.nonprintable_notation,
+             )
+             .into()
+```
+
+**File**: `tests/integration_tests.rs` (modified, +37/-0)
+```diff
+@@ -6771,3 +6771,40 @@ fn ignored_suffix_enables_first_line_detection() {
+     // ...while the default (extension wins) stays plain and differs.
+     assert_ne!(default, forced_bash);
+ }
++
++#[test]
++fn show_all_tab_placeholder_is_bounded_by_the_terminal_width() {
++    // `--tabs` accepts a u32. Expanding a tab used to reserve a placeholder of
++    // that many columns, so a large value made bat abort with an allocation
++    // failure (OOM) for a single tab.
++    let output = bat()
++        .arg("-A")
++        .arg("--tabs=4000000000")
++        .arg("--terminal-width=80")
 +        .arg("--paging=never")
-+        .arg("--decorations=always")
-+        .arg("--style=header")
-+        .arg("sub_directory")
-+        .arg("test.txt")
-+        .assert()
-+        .stdout("File: test.txt\nhello world\n")
-+        .failure();
-+}
-+
- #[test]
- fn do_not_exit_directory() {
-     bat()
-```
-
----
-
-### Incident Patch 2: `4d905b16` (2026-12-14)
-**Commit Message**: Merge pull request #4241 from ynaamane/fix-cache-help-closed-stdout
-
-Exit quietly when the output of bare `bat cache` is closed
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -20,6 +20,7 @@
- - Highlight the right lines for `--highlight-line` ranges that count from the end of the file (`-N:`, `:-N`), see #4199 (@konaito)
- - Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
- - Detect the syntax from the first line of UTF-16 input, such as a shebang or an XML declaration, see #4238 (@ynaamane)
-+- Exit quietly instead of panicking when the output of `bat cache` without arguments is closed early, like the other auxiliary outputs, see #4241 (@ynaamane)
- - Read a config file saved as UTF-16 with a byte order mark (what `>` and `Out-File` write in Windows PowerShell 5.1) instead of silently ignoring it, see #4226 (@Zacharon)
- 
- ## Other
-```
-
-**File**: `src/bin/bat/main.rs` (modified, +1/-1)
-```diff
-@@ -456,7 +456,7 @@ fn run() -> Result<bool> {
-                 // No arguments provided to cache subcommand - show help
-                 let mut cmd = clap_app::build_app(true);
-                 if let Some(cache_cmd) = cmd.find_subcommand_mut("cache") {
--                    print!("{}", cache_cmd.render_help());
-+                    write!(io::stdout(), "{}", cache_cmd.render_help())?;
-                 }
-                 Ok(true)
-             }
-```
-
-**File**: `tests/integration_tests.rs` (modified, +25/-0)
-```diff
-@@ -146,6 +146,18 @@ fn completion_does_not_panic_on_closed_stdout() {
-     }
- }
- 
-+#[test]
-+fn cache_help_does_not_panic_on_closed_stdout() {
-+    // `bat cache` without arguments prints the subcommand's help.
-+    let temp_dir = tempdir().expect("could not create a temporary directory");
-+    let mut command = bat_raw_command_with_config();
-+    command
-+        .current_dir(temp_dir.path())
-+        .env("BAT_CONFIG_PATH", temp_dir.path().join("config"))
-+        .env("BAT_CACHE_PATH", temp_dir.path());
-+    assert_quiet_exit_when_stdout_is_closed(&mut command, &["cache"]);
-+}
-+
- #[test]
- fn unknown_map_syntax_is_rejected_without_highlighting() {
-     let tmp_dir = tempdir().expect("can create temporary directory");
-@@ -6107,6 +6119,19 @@ fn cache_help_shows_help_message() {
-         .stdout(predicate::str::contains("--clear"));
- }
- 
-+#[test]
-+fn cache_without_arguments_shows_help_message() {
-+    bat_with_config()
-+        .current_dir(Path::new(EXAMPLES_DIR).join("cache_source"))
-+        .arg("cache")
++        .write_stdin("a\tb\n")
 +        .assert()
 +        .success()
-+        .stdout(predicate::str::contains(
-+            "Modify the syntax-definition and theme cache",
-+        ))
-+        .stderr("");
++        .get_output()
++        .stdout
++        .clone();
++
++    let text = from_utf8(&output).expect("valid UTF-8");
++    assert!(text.starts_with("a\u{251c}"), "unexpected output: {text:?}");
++    assert!(text.ends_with("\u{2524}b\u{240a}\n"), "unexpected output: {text:?}");
++    // The placeholder fills the terminal width and nothing more: 'a', the
++    // placeholder, 'b' and the visible line feed ('-A' shows it as U+240A).
++    assert_eq!(text.trim_end_matches('\n').chars().count(), 1 + 80 + 1 + 1);
 +}
 +
- #[test]
- fn unbuffered_flag_is_accepted() {
-     bat()
++#[test]
++fn show_all_tab_placeholder_respects_tabs_option() {
++    bat()
++        .arg("-A")
++        .arg("--tabs=4")
++        .arg("--paging=never")
++        .write_stdin("a\tb\n")
++        .assert()
++        .success()
++        .stdout("a\u{251c}\u{2500}\u{2524}b\u{240a}\n");
++}
 ```
 
 ---
 
-### Incident Patch 3: `b92d65ef` (2026-12-14)
-**Commit Message**: Merge branch 'master' into fix-cache-help-closed-stdout
+### Incident Patch 3: `eb800cb0` (2026-12-19)
+**Commit Message**: Merge pull request #4252 from xerxes0001/fix/bounded-tab-placeholder
+
+fix(preprocessor): bound the tab placeholder by the terminal width
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -21,6 +21,7 @@
- - Only color the `[bat error]` and `[bat warning]` prefixes when stderr is a terminal. Closes #4194, see #4195 (@konaito)
- - Detect the syntax from the first line of UTF-16 input, such as a shebang or an XML declaration, see #4238 (@ynaamane)
- - Exit quietly instead of panicking when the output of `bat cache` without arguments is closed early, like the other auxiliary outputs, see #4241 (@ynaamane)
-+- Read a config file saved as UTF-16 with a byte order mark (what `>` and `Out-File` write in Windows PowerShell 5.1) instead of silently ignoring it, see #4226 (@Zacharon)
+@@ -31,6 +31,7 @@
+ - Apply the config file, `BAT_OPTS` and the option variables such as `BAT_STYLE` when the first argument is a file named `cache`, see #4247 (@ynaamane)
+ - Reject relative bounds in the three-part `--line-range`/`--highlight-line` context syntax instead of parsing an inverted range, see #4229 (@passionworkeer)
+ - Do not invoke the pager for `-h`/`--help` when stdout is not a terminal, and honor `--paging=always` and `-pp`, see #4253 (@hvboq)
++- Bound the `-A` tab placeholder by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed, see #4252 (@xerxes0001)
  
  ## Other
  
 ```
 
-**File**: `src/bin/bat/config.rs` (modified, +20/-8)
+**File**: `src/preprocessor.rs` (modified, +40/-1)
 ```diff
-@@ -109,16 +109,16 @@ pub fn get_args_from_config_file() -> Result<Vec<OsString>, shell_words::ParseEr
-     let system_config = system_config_file();
-     let user_config = config_file();
+@@ -105,12 +105,17 @@ fn try_parse_utf8_char(input: &[u8]) -> Option<(char, usize)> {
+ pub fn replace_nonprintable(
+     input: &[u8],
+     tab_width: usize,
++    terminal_width: usize,
+     nonprintable_notation: NonprintableNotation,
+ ) -> String {
+     const HEX: &[u8; 16] = b"0123456789ABCDEF";
+     let mut output = String::with_capacity(input.len() + input.len() / 8);
  
--    if let Ok(c) = fs::read_to_string(&system_config) {
--        config.push_str(strip_bom(&c));
-+    if let Some(c) = read_config_file(&system_config) {
-+        config.push_str(&c);
-         config.push('\n');
-     }
+     let tab_width = if tab_width == 0 { 4 } else { tab_width };
++    // A tab placeholder can never be wider than the terminal, so a huge `--tabs`
++    // value must not allocate a placeholder of that width. Without this bound,
++    // `--tabs=4000000000` made bat reserve gigabytes for a single tab.
++    let max_placeholder_width = terminal_width.max(1);
+     let mut line_idx = 0;
  
-     // Skip the user config if it resolves to the same file as the system config,
-     // which can happen when BAT_CONFIG_DIR is set to e.g. "/etc/bat". See #3589.
-     if !same_file(&system_config, &user_config) {
--        if let Ok(c) = fs::read_to_string(&user_config) {
--            config.push_str(strip_bom(&c));
-+        if let Some(c) = read_config_file(&user_config) {
-+            config.push_str(&c);
-         }
-     }
- 
-@@ -136,10 +136,22 @@ pub fn get_args_from_env_opts_var() -> Option<Result<Vec<OsString>, shell_words:
-     env::var("BAT_OPTS").ok().map(|s| get_args_from_str(&s))
+     for chunk in input.utf8_chunks() {
+@@ -139,7 +144,8 @@ pub fn replace_nonprintable(
+                 match b {
+                     b' ' => output.push('·'),
+                     b'\t' => {
+-                        let tab_stop = tab_width - ((line_idx - 1) % tab_width);
++                        let tab_stop =
++                            (tab_width - ((line_idx - 1) % tab_width)).min(max_placeholder_width);
+                         line_idx = 0;
+                         if tab_stop == 1 {
+                             output.push('↹');
+@@ -630,3 +636,36 @@ fn test_sanitize_for_terminal_idempotent_on_sanitized() {
+     assert!(!clean.contains('\x1b'));
+     assert!(!clean.contains('\x07'));
  }
- 
--/// Editors on Windows (e.g. `Set-Content -Encoding UTF8` in Windows PowerShell)
--/// may prepend a UTF-8 byte order mark, which would otherwise end up in the first argument.
--fn strip_bom(content: &str) -> &str {
--    content.strip_prefix('\u{feff}').unwrap_or(content)
-+/// Reads a config file, honoring and removing a leading byte order mark. Windows PowerShell
-+/// writes UTF-8 with a BOM for `Set-Content -Encoding UTF8`, and UTF-16LE with a BOM for `>`
-+/// and `Out-File`. Without a BOM, the file must be UTF-8.
-+fn read_config_file(path: &Path) -> Option<String> {
-+    let bytes = fs::read(path).ok()?;
-+    // `for_bom` reads the UTF-32LE BOM (FF FE 00 00) as UTF-16LE. UTF-32 is not supported,
-+    // so skip such a file instead of turning its NUL bytes into arguments.
-+    if bytes.starts_with(b"\xFF\xFE\x00\x00") {
-+        return None;
-+    }
-+    match encoding_rs::Encoding::for_bom(&bytes) {
-+        Some((encoding, bom_length)) => encoding
-+            .decode_without_bom_handling_and_without_replacement(&bytes[bom_length..])
-+            .map(|content| content.into_owned()),
-+        None => String::from_utf8(bytes).ok(),
-+    }
- }
- 
- fn get_args_from_str(content: &str) -> Result<Vec<OsString>, shell_words::ParseError> {
++
++#[test]
++fn test_replace_nonprintable_tab_placeholder() {
++    // The placeholder fills the columns up to the next tab stop.
++    assert_eq!(
++        replace_nonprintable(b"a\tb", 4, 80, NonprintableNotation::Unicode),
++        "a\u{251c}\u{2500}\u{2524}b"
++    );
++    // A tab stop that is one column wide has its own symbol.
++    assert_eq!(
++        replace_nonprintable(b"a\tb", 2, 80, NonprintableNotation::Unicode),
++        "a\u{21b9}b"
++    );
++    // A tab at a column that is a multiple of the tab width spans the full width.
++    assert_eq!(
++        replace_nonprintable(b"abcd\te", 4, 80, NonprintableNotation::Unicode),
++        "abcd\u{251c}\u{2500}\u{2500}\u{2524}e"
++    );
++}
++
++#[test]
++fn test_replace_nonprintable_tab_placeholder_is_bounded_by_terminal_width() {
++    // `--tabs` accepts a u32, so a placeholder must not be able to reserve
++    // gigabytes for a single tab. It can never be wider than the terminal.
++    let output = replace_nonprintable(b"a\tb", 4_000_000_000, 80, NonprintableNotation::Unicode);
++    assert_eq!(output.chars().count(), 1 + 80 + 1);
++    assert!(output.starts_with("a\u{251c}"), "unexpected: {output:?}");
++    assert!(output.ends_with("\u{2524}b"), "unexpected: {output:?}");
++
++    // A terminal width of zero must not turn into an empty placeholder either.
++    let output = replace_nonprintable(b"a\tb", 4, 0, NonprintableNotation::Unicode);
++    assert_eq!(output, "a\u{21b9}b");
++}
 ```
 
-**File**: `tests/integration_tests.rs` (modified, +46/-0)
+**File**: `src/printer.rs` (modified, +2/-0)
 ```diff
-@@ -2582,6 +2582,52 @@ fn config_file_with_utf8_bom() {
-     }
+@@ -196,6 +196,7 @@ impl Printer for SimplePrinter<'_> {
+                 let line = replace_nonprintable(
+                     line_buffer,
+                     self.config.tab_width,
++                    self.config.term_width,
+                     self.config.nonprintable_notation,
+                 );
+                 write!(handle, "{line}")?;
+@@ -786,6 +787,7 @@ impl Printer for InteractivePrinter<'_> {
+             replace_nonprintable(
+                 line_buffer,
+                 self.config.tab_width,
++                self.config.term_width,
+                 self.config.nonprintable_notation,
+             )
+             .into()
+```
+
+**File**: `tests/integration_tests.rs` (modified, +40/-0)
+```diff
+@@ -6833,3 +6833,43 @@ fn ignored_suffix_enables_first_line_detection() {
+     // ...while the default (extension wins) stays plain and differs.
+     assert_ne!(default, forced_bash);
  }
- 
-+#[test]
-+fn config_file_with_utf16_bom() {
-+    // Windows PowerShell 5.1 writes UTF-16LE with a BOM for `>` and `Out-File`
-+    let tmp_dir = tempdir().expect("can create temporary directory");
-+    let tmp_config_path = tmp_dir.path().join("config");
-+
-+    for to_bytes in [u16::to_le_bytes, u16::to_be_bytes] {
-+        let content: Vec<u8> = "\u{feff}--style=numbers\r\n"
-+            .encode_utf16()
-+            .flat_map(to_bytes)
-+            .collect();
-+        std::fs::write(&tmp_config_path, content).expect("can write config file");
-+
-+        bat_with_config()
-+            .env("BAT_CONFIG_PATH", tmp_config_path.to_str().unwrap())
-+            .arg("test.txt")
-+            .arg("--decorations=always")
-+            .assert()
-+            .success()
-+            .stdout("   1 hello world\n")
-+            .stderr("");
-+    }
-+}
 +
 +#[test]
-+fn config_file_with_utf32_bom_is_skipped() {
-+    // UTF-32LE starts with the UTF-16LE BOM. It is not supported and must stay skipped.
-+    let tmp_dir = tempdir().expect("can create temporary directory");
-+    let tmp_config_path = tmp_dir.path().join("config");
-+
-+    let content: Vec<u8> = "\u{feff}--style=numbers\r\n"
-+        .chars()
-+        .flat_map(|c| u32::from(c).to_le_bytes())
-+        .collect();
-+    std::fs::write(&tmp_config_path, content).expect("can write config file");
-+
-+    bat_with_config()
-+        .env("BAT_CONFIG_PATH", tmp_config_path.to_str().unwrap())
-+        .arg("test.txt")
-+        .arg("--decorations=always")
++fn show_all_tab_placeholder_is_bounded_by_the_terminal_width() {
++    // `--tabs` accepts a u32. Expanding a tab used to reserve a placeholder of
++    // that many columns, so a large value made bat abort with an allocation
++    // failure (OOM) for a single tab.
++    let output = bat()
++        .arg("-A")
++        .arg("--tabs=4000000000")
++        .arg("--terminal-width=80")
++        .arg("--paging=never")
++        .write_stdin("a\tb\n")
 +        .assert()
 +        .success()
-+        .stdout(predicate::str::contains("File: test.txt"))
-+        .stderr("");
++        .get_output()
++        .stdout
++        .clone();
++
++    let text = from_utf8(&output).expect("valid UTF-8");
++    assert!(text.starts_with("a\u{251c}"), "unexpected output: {text:?}");
++    assert!(
++        text.ends_with("\u{2524}b\u{240a}\n"),
++        "unexpected output: {text:?}"
++    );
++    // The placeholder fills the terminal width and nothing more: 'a', the
++    // placeholder, 'b' and the visible line feed ('-A' shows it as U+240A).
++    assert_eq!(text.trim_end_matches('\n').chars().count(), 1 + 80 + 1 + 1);
 +}
 +
- #[test]
- fn help_uses_valid_config() {
-     let tmp_dir = tempdir().expect("can create temporary directory");
++#[test]
++fn show_all_tab_placeholder_respects_tabs_option() {
++    bat()
++        .arg("-A")
++        .arg("--tabs=4")
++        .arg("--paging=never")
++        .write_stdin("a\tb\n")
++        .assert()
++        .success()
++        .stdout("a\u{251c}\u{2500}\u{2524}b\u{240a}\n");
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4241** (2026-12-14): Exit quietly when the output of bare `bat cache` is closed (@ynaamane)
-- **PR #4238** (2026-12-13): Detect syntax from the first line of UTF-16 input (@ynaamane)
-- **PR #4234** (2026-12-12): Run the cache, map-syntax path and piped style tests on Windows (@YuranStephan)
-- **PR #4230** (closed): Refactor: remove dead code, legacy shims, and simplify diagnostics (@pruneslop)
-- **PR #4227** (2026-12-13): fix(controller): do not count failed inputs as printed (@passionworkeer)
-- **PR #4226** (2026-12-14): Read UTF-16 config files that start with a byte order mark (@Zacharon)
+- **PR #4254** (2026-12-18): Fix grid border on empty files with --show-all or --binary=as-text (@peakoshi)
+- **PR #4253** (2026-12-18): Do not invoke the pager for -h/--help when stdout is not a terminal (@hvboq)
+- **PR #4252** (2026-12-19): fix(preprocessor): bound the tab placeholder by the terminal width (@xerxes0001)
+- **PR #4249** (2026-12-18): ci: cache Rust dependencies in CICD workflow (@JaviCKP)
+- **PR #4248** (2026-12-18): Fix --wrap=word leaving trailing whitespace at line breaks (@BlueX888)
+- **PR #4247** (2026-12-16): Keep the configuration active when printing a file named cache (@ynaamane)
 
 ---
 
@@ -921,31 +1010,48 @@ Exit quietly when the output of bare `bat cache` is closed
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Preserve field-specific errors on context range overflow
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/line_range.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2022c888`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `03965616`: Preserve field-specific errors on context range overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/line_range.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Do not count failed inputs as printed, so no padding is added before the first printed file, see #4227 (@passionworkeer)
+                        value.parse().map_err(|_| message.into())
+#[test]
+fn test_parse_context_overflow_reports_invalid_bound() {
+    let overflow = format!("{}0", usize::MAX);
+    for (input, expected) in [
+        (
+            format!("{overflow}::2"),
+            "Invalid line number in N::C format",
+        ),
+        (
+            format!("1:2:{overflow}"),
+            "Invalid context number in N:M:C format",
+        ),
+    ] {
+        assert_eq!(LineRange::from(&input).unwrap_err().to_string(), expected);
+    }
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                        Ok(value.parse()?)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2022c888` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `03965616` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

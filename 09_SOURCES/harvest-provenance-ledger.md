@@ -20429,3 +20429,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-19T17:54:28.681Z |
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `b20ff2ff` | Multi-dimensional audit evidence | 2026-12-19T17:54:35.276Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `0b5901bc` | Multi-dimensional audit evidence | 2026-12-19T17:54:43.390Z |
+| `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-19T18:09:25.332Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `eb800cb0` | Multi-dimensional audit evidence | 2026-12-19T18:09:28.863Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `45b087fe` | Multi-dimensional audit evidence | 2026-12-19T18:09:36.512Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `3efd6f7b` | Multi-dimensional audit evidence | 2026-12-19T18:09:40.509Z |

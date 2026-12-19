@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T17:54:53.275Z",
+  "last_updated": "2026-12-19T18:09:49.505Z",
   "total_verified_learnings": 9367,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38449,
+  "total_items": 38456,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221203,8 +221203,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "21448bf0",
-      "content_hash": "bf672695e56b6498ff31cdd1c54c17512f13b65e279bc7abfb741b7a59816c3e",
+      "source_version": "3efd6f7b",
+      "content_hash": "b0cff3c66e3df997041cfa68cb71292f65ff7692cce005fa9a58d583f030e87b",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -221352,6 +221352,11 @@
           "number": 14772,
           "title": "retain mutable segment cache pins until parallel workers exit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15021,
+          "title": "update Wolfi base for glibc security fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221359,7 +221364,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T09:42:49.735Z",
+      "verified_at": "2026-12-19T18:09:40.026Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221401,10 +221406,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-paradedb-paradedb-technical-construction-intelligence-paradedb-paradedb-core-inv.md",
       "title": "Technical Construction Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "645462bf",
-      "content_hash": "564455cbc573a63ec8c127bd0ab339b8548d124a1ff75a2a37d997cdce0f80f8",
+      "source_version": "3efd6f7b",
+      "content_hash": "ed65e7989a3b845c3fcc28c9f900ff9dcfedcd328f03e85116a8cf3d96b08ce7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:44:32.117Z"
+      "persisted_at": "2026-12-19T18:09:41.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb",
@@ -221413,10 +221418,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "21448bf0",
-      "content_hash": "5953994bc4bf9c2a140b54529f0d278d754f804994d50e204ce521ab000953ee",
+      "source_version": "3efd6f7b",
+      "content_hash": "cdf367c9776c98aa59057059037da9cbcf1f8f2b7d808fb4fc25756188ddcfa2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T09:42:51.608Z"
+      "persisted_at": "2026-12-19T18:09:41.861Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -237534,7 +237539,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "09af74201ddfd3e7e73de86a298261edd78d97ef214ff86df8b4d349c1e3b638",
+      "content_hash": "90b7e3b08e09140b9fe8efd15de383b9a57acf7d3f5de93892dbd0bcb5378627",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -237543,7 +237548,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T02:13:52.992Z",
+      "verified_at": "2026-12-19T18:09:24.830Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237560,9 +237565,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "493419c3c0d3899e11d2b9d90c27429635b571ac5155a9d29a75b8b5ea97e757",
+      "content_hash": "3bf48f64c37b4e57712937f45077338389d98a4ff3aac86495ab461b4cb58380",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T02:13:53.885Z"
+      "persisted_at": "2026-12-19T18:09:25.797Z"
     },
     "learn-github-zenbu-labs-terminal-browser": {
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
@@ -238913,9 +238918,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c1b425bc8c07f754111ae67b9a68c1b7becc161efc3ba61c16bc48721f09d5d",
+      "content_hash": "705531a16ba31d07383383723092592d913c1edd912314e94a69cb5971df2f23",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T02:14:14.111Z"
+      "persisted_at": "2026-12-19T18:09:47.468Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -253998,8 +254003,8 @@
       "slug": "dnscontrol-dnscontrol",
       "platform": "github",
       "source_url": "https://github.com/DNSControl/dnscontrol",
-      "source_version": "be58f173",
-      "content_hash": "c1c720f10ce8c9720eea4fa24c12b7516dab406bad3dd079bb37c6d46eeda475",
+      "source_version": "45b087fe",
+      "content_hash": "cf2341393d3da92ced4753801919e9bd43c4e484c651e3968d82c903dc996f16",
       "dossier_path": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "promoted_rules": [
@@ -254097,6 +254102,11 @@
           "number": 14797,
           "title": "drop ignored redirects regardless of case",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15020,
+          "title": "make Println take ...any so it prints like fmt.Println",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254104,7 +254114,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T13:39:40.974Z",
+      "verified_at": "2026-12-19T18:09:35.953Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254158,10 +254168,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "be58f173",
-      "content_hash": "24485f954d752048c68b4607b10dcd63ec0f51701bb99c0b6401058bc0505e0d",
+      "source_version": "45b087fe",
+      "content_hash": "619af1c88283dec60943b4658eccdb5d6e3d0475bbaabfb2cf7aa30ef50949a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T13:39:42.582Z"
+      "persisted_at": "2026-12-19T18:09:37.745Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -254207,9 +254217,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dnscontrol-dnscontrol-learnings",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c6ff2f940f28b3769f88000eefd893f77630c51552ecbb236e51e28bad5a8e3",
+      "content_hash": "3ebde02d50abd04f57bffa72fcfaea8689c88c8d9a138ec113afa1498e3ab5a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T13:39:50.156Z"
+      "persisted_at": "2026-12-19T18:09:49.505Z"
     },
     "learn-huggingface-autotrust-jev-35b": {
       "learning_id": "learn-huggingface-autotrust-jev-35b",
@@ -280912,8 +280922,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "b6818f5a",
-      "content_hash": "0354612f22cf8172e6b5cf77c12feeffee26aed9f62f7964e54c98fc71f5f824",
+      "source_version": "eb800cb0",
+      "content_hash": "e36c40033a2e962c9dd05e69f494c4afc6a52bb40973d4f421b5f7712ea8f3e4",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -280961,6 +280971,11 @@
           "number": 14355,
           "title": "Graceful Pipe Degradation (EPIPE Elimination)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15019,
+          "title": "Preserve field-specific errors on context range overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280968,7 +280983,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T08:16:34.338Z",
+      "verified_at": "2026-12-19T18:09:28.366Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281010,10 +281025,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "4d905b16",
-      "content_hash": "283eb3b01dae6be58f97f7097e32d86797991a4b81dfa23930a17b6ca5a90243",
+      "source_version": "eb800cb0",
+      "content_hash": "72ee7fe65c071bc8998ce5a35b53fdda5562f73365d787b9816ccd96b3d9fd43",
       "domain_letter": "F",
-      "persisted_at": "2026-12-14T20:21:01.384Z"
+      "persisted_at": "2026-12-19T18:09:29.745Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -281022,10 +281037,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "b6818f5a",
-      "content_hash": "8050309218c90cb2ba88c8444de3c3c400efc819d834fdb827e169c30e96ca16",
+      "source_version": "eb800cb0",
+      "content_hash": "36472278cf9655b7737ad139f910fcb84a6f2ade3083caf5542cdc5c309992e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:16:36.696Z"
+      "persisted_at": "2026-12-19T18:09:30.226Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -281185,9 +281200,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "c648abb273e8394a10472d4e1b27c87dcec061586df4b7a9898aa58c4b7d3a17",
+      "content_hash": "32964ee3f64e643d5bb40e9edb3f67d7b6f1ea703ad42014711392cc2cc9fc05",
       "domain_letter": "F",
-      "persisted_at": "2026-12-14T20:21:21.641Z"
+      "persisted_at": "2026-12-19T18:09:46.155Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -281197,9 +281212,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d8905482717fe3a36bd3d9d4c1de27ffb7a1f630e337dc5f6c8259e7998b8a3",
+      "content_hash": "ea4a95c30d240c494d65fbaea0f77cc5e0d403d1d639a56469832c4ef7b48ab0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:16:41.766Z"
+      "persisted_at": "2026-12-19T18:09:46.564Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -309959,10 +309974,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "24205847",
-      "content_hash": "36a82dada2a7c8b01f494073e5580d04d5409aa5a3342e9012abc353f6febf74",
+      "source_version": "45b087fe",
+      "content_hash": "bfeaf7a0f65ddacd1f2bd9fbe6635cb2c1bf9024c6743d0419feea9230921983",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T08:47:04.083Z"
+      "persisted_at": "2026-12-19T18:09:37.323Z"
     },
     "rule-9185": {
       "learning_id": "rule-9185",
@@ -310010,9 +310025,9 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "245c4c7c0c2eb64e8f3fa6b56aa4e289b97dda417ae0066afafe8c49e70d6c96",
+      "content_hash": "947c0e4e2812f982aa300b0b919b5af97e2070b444d0e5df3c97207d7d7511e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T08:52:45.917Z"
+      "persisted_at": "2026-12-19T18:09:49.096Z"
     },
     "rule-9186": {
       "learning_id": "rule-9186",
@@ -539698,6 +539713,96 @@
       "content_hash": "0c0886a594c2fcd0f1cc0d9f930d42906f1483ec7b4203c880978d0288f510d6",
       "domain_letter": "I",
       "persisted_at": "2026-12-19T17:54:52.865Z"
+    },
+    "rule-15019": {
+      "learning_id": "rule-15019",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15019,
+      "title": "Preserve field-specific errors on context range overflow",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "eb800cb0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T18:09:28.366Z"
+    },
+    "candidate_directive-preserve-field-specific-errors-on-context-range-overflow": {
+      "item_id": "candidate_directive-preserve-field-specific-errors-on-context-range-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F2L5-preserve-field-specific-errors-on-context-range-overflow.md",
+      "title": "Preserve field-specific errors on context range overflow",
+      "repository": "sharkdp-bat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e95ff7de3c07a34893f0d77cb1f60d1c6671f9c26067b27b674ab67bbb89253",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-19T18:09:45.690Z"
+    },
+    "rule-15020": {
+      "learning_id": "rule-15020",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15020,
+      "title": "make Println take ...any so it prints like fmt.Println",
+      "source_url": "https://github.com/DNSControl/dnscontrol",
+      "source_version": "45b087fe",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T18:09:35.953Z"
+    },
+    "candidate_directive-make-println-take-any-so-it-prints-like-fmt-println": {
+      "item_id": "candidate_directive-make-println-take-any-so-it-prints-like-fmt-println",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EVUI-make-println-take-any-so-it-prints-like-fmt-println.md",
+      "title": "make Println take ...any so it prints like fmt.Println",
+      "repository": "DNSControl/dnscontrol",
+      "source_version": "45b087fe",
+      "content_hash": "a544cda0c81f7c2a573444c95fc21331ab8a920f56fdd55c94c11445273f3a6c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T18:09:36.955Z"
+    },
+    "rule-15021": {
+      "learning_id": "rule-15021",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15021,
+      "title": "update Wolfi base for glibc security fixes",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "3efd6f7b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T18:09:40.026Z"
+    },
+    "candidate_directive-update-wolfi-base-for-glibc-security-fixes": {
+      "item_id": "candidate_directive-update-wolfi-base-for-glibc-security-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EYXM-update-wolfi-base-for-glibc-security-fixes.md",
+      "title": "update Wolfi base for glibc security fixes",
+      "repository": "paradedb/paradedb",
+      "source_version": "3efd6f7b",
+      "content_hash": "05ec7ab38abfe7ab9a4a2e73c73e20f841b9eebf4ff90247265d325544aa2cb2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T18:09:40.956Z"
+    },
+    "candidate_directive-printer-make-println-take-any-so-it-prints-like-fmt-println": {
+      "item_id": "candidate_directive-printer-make-println-take-any-so-it-prints-like-fmt-println",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F4VV-printer-make-println-take-any-so-it-prints-like-fmt-println.md",
+      "title": "printer): make Println take ...any so it prints like fmt.Println",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94f90d46dd6f18c5fd73c7aaa8cd883507f1b6e718359fa221d58e1adf9169e0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T18:09:48.667Z"
     }
   },
   "ai-builder-brain": {

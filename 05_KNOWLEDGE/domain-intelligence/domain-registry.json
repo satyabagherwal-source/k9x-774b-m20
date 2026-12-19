@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T17:54:52.865Z",
+  "last_updated": "2026-12-19T18:09:49.096Z",
   "total_records": 4479,
   "domains": {
     "A": {
@@ -13573,8 +13573,8 @@
       "title": "Technical Construction Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-paradedb-paradedb-technical-construction-intelligence-paradedb-paradedb-core-inv.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "564455cbc573a63ec8c127bd0ab339b8548d124a1ff75a2a37d997cdce0f80f8",
-      "created_at": "2026-12-04T04:44:32.117Z"
+      "content_hash": "ed65e7989a3b845c3fcc28c9f900ff9dcfedcd328f03e85116a8cf3d96b08ce7",
+      "created_at": "2026-12-19T18:09:41.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-amazon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-amazon-chronos-2-core-invariants",
@@ -17522,8 +17522,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-research-knowledge-intelligence-qwen-qwen3-vl-8b-in.md",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "content_hash": "493419c3c0d3899e11d2b9d90c27429635b571ac5155a9d29a75b8b5ea97e757",
-      "created_at": "2026-12-14T02:13:53.885Z"
+      "content_hash": "3bf48f64c37b4e57712937f45077338389d98a4ff3aac86495ab461b4cb58380",
+      "created_at": "2026-12-19T18:09:25.797Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -17618,8 +17618,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
-      "content_hash": "9c1b425bc8c07f754111ae67b9a68c1b7becc161efc3ba61c16bc48721f09d5d",
-      "created_at": "2026-12-14T02:14:14.111Z"
+      "content_hash": "705531a16ba31d07383383723092592d913c1edd912314e94a69cb5971df2f23",
+      "created_at": "2026-12-19T18:09:47.468Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -27013,8 +27013,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "283eb3b01dae6be58f97f7097e32d86797991a4b81dfa23930a17b6ca5a90243",
-      "created_at": "2026-12-14T20:21:01.384Z"
+      "content_hash": "72ee7fe65c071bc8998ce5a35b53fdda5562f73365d787b9816ccd96b3d9fd43",
+      "created_at": "2026-12-19T18:09:29.745Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -27031,8 +27031,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "c648abb273e8394a10472d4e1b27c87dcec061586df4b7a9898aa58c4b7d3a17",
-      "created_at": "2026-12-14T20:21:21.641Z"
+      "content_hash": "32964ee3f64e643d5bb40e9edb3f67d7b6f1ea703ad42014711392cc2cc9fc05",
+      "created_at": "2026-12-19T18:09:46.155Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -33144,8 +33144,8 @@
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "36a82dada2a7c8b01f494073e5580d04d5409aa5a3342e9012abc353f6febf74",
-      "created_at": "2026-12-17T08:47:04.083Z"
+      "content_hash": "bfeaf7a0f65ddacd1f2bd9fbe6635cb2c1bf9024c6743d0419feea9230921983",
+      "created_at": "2026-12-19T18:09:37.323Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria",
@@ -33153,8 +33153,8 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-learnings-technical-construction-intelligence-dnscontrol-d.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "245c4c7c0c2eb64e8f3fa6b56aa4e289b97dda417ae0066afafe8c49e70d6c96",
-      "created_at": "2026-12-17T08:52:45.917Z"
+      "content_hash": "947c0e4e2812f982aa300b0b919b5af97e2070b444d0e5df3c97207d7d7511e4",
+      "created_at": "2026-12-19T18:09:49.096Z"
     },
     "DOM-H-CC987E5F": {
       "record_id": "DOM-H-CC987E5F",

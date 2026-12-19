@@ -20396,3 +20396,7 @@
 | `CYCLE-20261219-VF0K` | `2026-12-19T17:54:28.676Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`e0f651ba...`) |
 | `CYCLE-20261219-VK3Q` | `2026-12-19T17:54:35.270Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15017` | Yes (`9095aa9f...`) |
 | `CYCLE-20261219-VQD5` | `2026-12-19T17:54:43.385Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15018` | Yes (`815c2bc4...`) |
+| `CYCLE-20261219-EMVJ` | `2026-12-19T18:09:25.327Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`90b7e3b0...`) |
+| `CYCLE-20261219-EPLM` | `2026-12-19T18:09:28.858Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15019` | Yes (`e36c4003...`) |
+| `CYCLE-20261219-EVI2` | `2026-12-19T18:09:36.506Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15020` | Yes (`cf234139...`) |
+| `CYCLE-20261219-EYL4` | `2026-12-19T18:09:40.504Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15021` | Yes (`b0cff3c6...`) |

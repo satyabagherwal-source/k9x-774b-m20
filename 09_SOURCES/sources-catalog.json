@@ -1155,8 +1155,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
     "sourceVersion": "hf-qwen-qwen3-vl-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "09af74201ddfd3e7e73de86a298261edd78d97ef214ff86df8b4d349c1e3b638",
-    "lastHarvestedAt": "2026-12-14T02:13:53.418Z",
+    "contentHash": "90b7e3b08e09140b9fe8efd15de383b9a57acf7d3f5de93892dbd0bcb5378627",
+    "lastHarvestedAt": "2026-12-19T18:09:25.332Z",
     "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "b6818f5a",
+    "sourceVersion": "eb800cb0",
     "license": "Apache-2.0",
-    "contentHash": "0354612f22cf8172e6b5cf77c12feeffee26aed9f62f7964e54c98fc71f5f824",
-    "lastHarvestedAt": "2026-12-16T08:16:34.676Z",
+    "contentHash": "e36c40033a2e962c9dd05e69f494c4afc6a52bb40973d4f421b5f7712ea8f3e4",
+    "lastHarvestedAt": "2026-12-19T18:09:28.863Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "be58f173",
+    "sourceVersion": "45b087fe",
     "license": "MIT",
-    "contentHash": "c1c720f10ce8c9720eea4fa24c12b7516dab406bad3dd079bb37c6d46eeda475",
-    "lastHarvestedAt": "2026-12-18T13:39:41.450Z",
+    "contentHash": "cf2341393d3da92ced4753801919e9bd43c4e484c651e3968d82c903dc996f16",
+    "lastHarvestedAt": "2026-12-19T18:09:36.512Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "21448bf0",
+    "sourceVersion": "3efd6f7b",
     "license": "AGPL-3.0",
-    "contentHash": "bf672695e56b6498ff31cdd1c54c17512f13b65e279bc7abfb741b7a59816c3e",
-    "lastHarvestedAt": "2026-12-18T09:42:50.193Z",
+    "contentHash": "b0cff3c66e3df997041cfa68cb71292f65ff7692cce005fa9a58d583f030e87b",
+    "lastHarvestedAt": "2026-12-19T18:09:40.509Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {

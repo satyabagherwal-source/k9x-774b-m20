@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `be58f173`  
+> **Source Version**: `45b087fe`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T13:39:39.506Z  
+> **Timestamp**: 2026-12-19T18:09:34.534Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T13:39:39.500Z  
+> **Harvest Timestamp**: 2026-12-19T18:09:34.529Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4035 stars
+- **Stars / Engagement**: 4038 stars
 
 ---
 
@@ -657,13 +657,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5245** (2026-12-18): **fix(ci): default BIND_DOMAIN so BIND integration tests run on fork PRs**
-  *Symptoms*: ## Problem  `integration-tests (BIND)` fails on every PR from a fork (e.g. #5242, #5243, #5244) with `NO DOMAIN SET!  Exiting!`.  `vars.*` is empty for fork PRs, so the job-level `BIND_DOMAIN: ${{ vars.BIND_DOMAIN }}` overrides the workflow-level `BIND_DOMAIN: example.com` with an empty string. Before #5226 the test step had an `if [ -n "$<PROVIDER>_DOMAIN" ]` guard that silently skipped the tests (so BIND was never really tested on fork PRs). #5226 removed that guard, assuming provider selection guarantees a domain — but selection reads the workflow-level `env` context (`example.com`), not the job's env.  ## Fix  The generator (`build/integrationprofiles`) now emits:  ```yaml BIND_DOMAIN: ${{ vars.BIND_DOMAIN || 'example.com' }} ```  so BIND always has a domain and is actually tested on fork PRs.  ## Verification  - `go test ./build/integrationprofiles` - `go run ./build/integrationprofiles -check` - `actionlint .github/workflows/pr_integration_tests.yml`  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #5256** (2026-12-19): **fix(namecheap): fix whitespace issue in apex NS warning**
+  *Symptoms*: The Namecheap provider printed its apex NS warning with:  ```go printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.") ```  `Println` puts a space between every argument, so the line after the newline started with a stray space. On current `main` the whole message is also wrapped in slice brackets (`[\n ns1.example.com. Namecheap ...]`) because of the `Println` bug fixed in #5255.  This switches the call to `printer.Printf` with an explicit format, and adds a colon after the target:  ``` ns1.example.com.: Namecheap does not support changing apex NS records. Skipping. ```  It doesn't depend on #5255, and the two PRs can merge in either order.  Tested with `go build ./...`, `go test ./providers/namecheap` and `golangci-lint`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #5244** (2026-12-18): **refactor(p/DNSCALE): remove obsolete record conversion code**
-  *Symptoms*: Remove the commented-out SRV parser and four commented-out record formatting cases, as requested in the [conversion TODOs](https://github.com/DNSControl/dnscontrol/blob/242058470402a003402ac432388da29476ccdd7d/providers/dnscale/dnscaleProvider.go#L466-L555). Also drop the assignment that sets an apex label of `@` to itself.  `go test ./providers/dnscale` passed before and after. A separate comparison returned identical records and errors for 154 inputs. I also checked the apex A update and SRV create payloads against a local HTTP server. Generation and lint passed. Two unrelated SPF tests timed out resolving `mailgun.org` on both main and this branch. I did not run the live DNScale integration test.  1 file changed, 57 deletions.
-  **Post-Mortem & Fix Analysis**:
-  > Hi @TomOnTime, I checked the DNScale conversions before and after the cleanup and the records and errors matched. Could you approve the CI runs?
+- **Issue #5255** (2026-12-19): **fix(printer): make Println take ...any so it prints like fmt.Println**
+  *Symptoms*: `ConsolePrinter.Println` passed its `[]string` to `fmt.Fprintln` as a single value, so every message came out wrapped in slice brackets. For example, the obsolete `--diff2` warning in `commands/ppreviewPush.go` printed as `[WARNING: Please remove obsolete --diff2 flag. ...]`.  This changes `Println`'s parameter from `...string` to `...any` (in the `Printer` interface, the package-level `Println` and `ConsolePrinter.Println`) and spreads the arguments into `fmt.Fprintln`. It now behaves like `fmt.Println` and matches the other `Printer` methods, which already take `...any`. No copy loop is needed. All existing callers pass strings and need no changes.  This is an alternative to #5254, which kept the `...string` signature and copied the arguments into a `[]any`.  Adds `pkg/printer/println_test.go`, which fails on `main` (`expected "a b\n", actual "[a b]\n"`) and passes with the fix.  Tested with `go build ./...` and `go test ./pkg/printer ./commands/...`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -680,325 +678,253 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `93364c91` (2026-12-18)
-**Commit Message**: fix(spflib): drop ignored redirects regardless of case (#5243)
+### Incident Patch 1: `45b087fe` (2026-12-19)
+**Commit Message**: fix(printer): make Println take ...any so it prints like fmt.Println (#5255)
 
-#5094 taught the parser to recognize `Redirect=`. When flattening an
-include into a record ending in `-all`, the cleanup from #4634 still
-checks for lowercase `redirect=` only. This can produce a record
-DNSControl rejects on the next parse.
+`ConsolePrinter.Println` passed its `[]string` to `fmt.Fprintln` as a
+single value, so every message came out wrapped in slice brackets. For
+example, the obsolete `--diff2` warning in `commands/ppreviewPush.go`
+printed as `[WARNING: Please remove obsolete --diff2 flag. ...]`.
 
-**`dnsconfig.js`**
+This changes `Println`'s parameter from `...string` to `...any` (in the
+`Printer` interface, the package-level `Println` and
+`ConsolePrinter.Println`) and spreads the arguments into `fmt.Fprintln`.
+It now behaves like `fmt.Println` and matches the other `Printer`
+methods, which already take `...any`. No copy loop is needed. All
+existing callers pass strings and need no changes.
 
-```js
-D("example.com", "none",
-  SPF_BUILDER({
-    parts: ["v=spf1", "include:child.example.net", "-all"],
-    flatten: ["child.example.net"]
-  })
-);
-```
+This is an alternative to #5254, which kept the `...string` signature
+and copied the arguments into a `[]any`.
 
-**`spfcache.json`**
+Adds `pkg/printer/println_test.go`, which fails on `main` (`expected "a
+b\n", actual "[a b]\n"`) and passes with the fix.
 
-```json
-{
-  "child.example.net": {"SPF": "v=spf1 ip4:1.2.3.4 Redirect=other.example.org"},
-  "other.example.org": {"SPF": "v=spf1 ip4:9.9.9.9 -all"}
-}
-```
+Tested with `go build ./...` and `go test ./pkg/printer ./commands/...`.
 
-The failing test produces `v=spf1 ip4:1.2.3.4 Redirect=other.example.org
--all`. Parsing that gives `Redirect=other.example.org must be last
-item`. Comparing the modifier name case-insensitively gives `v=spf1
-ip4:1.2.3.4 -all`, just as with lowercase `redirect=`. The
-`keepIgnoredRedirects` option is unchanged.
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-Extended `TestFlattenOutputParses` to cover this spelling. It failed
-before the fix and passes now. The offline SPF tests, package lint and
-vet pass. Two existing tests (`TestParse` and `TestFlatten`) time out
-resolving mailgun.or
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `pkg/spflib/flatten.go` (modified, +2/-1)
+**File**: `pkg/printer/printer.go` (modified, +5/-5)
 ```diff
-@@ -164,7 +164,8 @@ func (s *SPFRecord) dropIgnoredRedirects() {
- 		return
- 	}
- 	s.Parts = slices.DeleteFunc(s.Parts, func(p *SPFPart) bool {
--		return strings.HasPrefix(trimQualifier(p.Text), "redirect=")
-+		name, _, ok := strings.Cut(trimQualifier(p.Text), "=")
-+		return ok && strings.EqualFold(name, "redirect")
- 	})
+@@ -29,7 +29,7 @@ type CLI interface {
+ type Printer interface {
+ 	Debugf(fmt string, args ...any)
+ 	Printf(fmt string, args ...any)
+-	Println(lines ...string)
++	Println(args ...any)
+ 	Warnf(fmt string, args ...any)
+ 	Errorf(fmt string, args ...any)
+ 	PrintfIf(prnt bool, fmt string, args ...any)
+@@ -46,8 +46,8 @@ func Printf(fmt string, args ...any) {
  }
  
-```
-
-**File**: `pkg/spflib/flatten_test.go` (modified, +3/-3)
-```diff
-@@ -224,10 +224,10 @@ func TestFlattenIgnoredRedirect(t *testing.T) {
+ // Println is called to print/format information.
+-func Println(lines ...string) {
+-	DefaultPrinter.Println(lines...)
++func Println(args ...any) {
++	DefaultPrinter.Println(args...)
  }
  
- func TestFlattenOutputParses(t *testing.T) {
--	for _, qualifier := range []string{"", "+", "~", "-", "?"} {
--		t.Run(qualifier+"redirect", func(t *testing.T) {
-+	for _, modifier := range []string{"redirect", "+redirect", "~redirect", "-redirect", "?redirect", "Redirect"} {
-+		t.Run(modifier, func(t *testing.T) {
- 			dnsres := fakeResolver{
--				"child.example.net": "v=spf1 ip4:1.2.3.4 " + qualifier + "redirect=other.example.org",
-+				"child.example.net": "v=spf1 ip4:1.2.3.4 " + modifier + "=other.example.org",
- 				"other.example.org": "v=spf1 ip4:9.9.9.9 -all",
- 			}
- 			rec, err := Parse("v=spf1 include:child.example.net -all", dnsres)
+ // Warnf is called to print/format a warning.
+@@ -191,8 +191,8 @@ func (c ConsolePrinter) Printf(format string, args ...any) {
+ }
+ 
+ // Println is called to print/format information.
+-func (c ConsolePrinter) Println(lines ...string) {
+-	fmt.Fprintln(c.Writer, lines)
++func (c ConsolePrinter) Println(args ...any) {
++	fmt.Fprintln(c.Writer, args...)
+ }
+ 
+ // Warnf is called to print/format a warning.
+```
+
+**File**: `pkg/printer/println_test.go` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++package printer
++
++import (
++	"bytes"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++)
++
++// TestPrintln checks that Println prints its arguments like fmt.Println,
++// not as a bracketed slice.
++func TestPrintln(t *testing.T) {
++	output := &bytes.Buffer{}
++	p := ConsolePrinter{Writer: output}
++
++	p.Println("a", "b")
++	assert.Equal(t, "a b\n", output.String())
++}
 ```
 
 ---
 
-### Incident Patch 2: `34a06a03` (2026-12-18)
-**Commit Message**: fix(p/CLOUDFLAREAPI): hide just-deleted Worker routes from a stale route list (#5236)
-
-Stacked on the "deleting an already-deleted Worker route is not an
-error" PR (base branch `tlim_cf_workerroute_idempotent_delete`).
-Retarget to `main` once that one merges.
+### Incident Patch 2: `c2296230` (2026-12-19)
+**Commit Message**: fix(spflib): improve SPF parsing to not be tricked by typos that look like A/MX mechanisms (#5248)
 
 ## Problem
 
-Cloudflare's Worker route list is eventually consistent: a route can
-still be listed for a moment after it was deleted. Example:
-https://github.com/DNSControl/dnscontrol/actions/runs/49831560185/job/153541671105
+`pkg/spflib` decided whether a term is an `a`/`mx` mechanism (and
+therefore costs a DNS lookup) with a bare prefix match:
 
-Making the delete idempotent stops the `404` error, but a run that reads
-the list in that window still sees a route that no longer exists. It
-generates a spurious correction for it, which the integration tests can
-report as "Expected 0 corrections on second run".
+```go
+strings.HasPrefix(lcpart, "a") || strings.HasPrefix(lcpart, "mx")
+```
+
+So invalid mechanisms such as `afoo`, `address`, `mxfoo` and
+`mxfoo:example.com` were silently accepted and counted as DNS lookups,
+instead of being rejected like other unknown mechanisms. That pollutes
+the SPF flattening / lookup-count statistics for a record that is
+actually malformed.
 
 ## Fix
 
-The provider remembers the ID of every Worker route it deletes
-(`deletedWorkerRoutes`), and `getWorkerRoutes` drops those IDs from the
-list. This is deterministic and adds no sleep or retry. The map is
-guarded by a mutex because `getWorkerRoutes` runs in its own goroutine.
+Match the mechanism name on a boundary. `isAMechanism` / `isMXMechanism`
+accept only `a`, `a:domain`, `a/cidr`, `a:domain/cidr` (including dual
+CIDR lengths) and the `mx` equivalents. Anything else falls through to
+the existing unknown-mechanism error.
 
-## Not covered
+Note: this touches the same file as #5214 (exp= / unknown modifiers) but
+a different branch of the term dispatch; happy to rebase if that lands
+first.
 
-`updateWorkerRoute` is a delete followed by a create. If the list is
-stale after a modify, the new route can be missing from it, and this
-change does 
+## Tests
 
-**File**: `providers/cloudflare/cloudflareProvider.go` (modified, +7/-2)
+Added `TestParseAMXMechanismBoundaries` with 14 cases: the valid
+`a`/`mx` forms (bare, `:domain`, `/cidr`, `:domain/cidr//cidr`, with
+`+`/`~` qualifiers) still parse with 1 l
+
+**File**: `pkg/spflib/parse.go` (modified, +15/-1)
 ```diff
-@@ -9,6 +9,7 @@ import (
- 	"slices"
- 	"strconv"
- 	"strings"
-+	"sync"
- 
- 	dnsv2 "codeberg.org/miekg/dns"
- 	"github.com/DNSControl/dnscontrol/v5/models"
-@@ -114,8 +115,12 @@ type cloudflareProvider struct {
- 	ipConversions []transform.IPConversion
- 	ignoredLabels []string
- 	manageWorkers bool
--	accountID     string
--	cfClient      *cloudflare.API
-+	// deletedWorkerRoutes holds the IDs of the Worker routes deleted by this
-+	// process, so that a stale route list doesn't bring them back.
-+	deletedWorkerRoutes   map[string]struct{}
-+	deletedWorkerRoutesMu sync.Mutex
-+	accountID             string
-+	cfClient              *cloudflare.API
- 	//
- 	manageSingleRedirects bool // New "Single Redirects"-style redirects.
- 	//
-```
-
-**File**: `providers/cloudflare/rest.go` (modified, +26/-2)
-```diff
-@@ -493,6 +493,12 @@ func (c *cloudflareProvider) getWorkerRoutes(id string, dc *models.DomainConfig)
- 
- 	var recs models.Records
- 	for _, pr := range res.Routes {
-+		// Cloudflare's route list is eventually consistent: a route can still
-+		// be listed for a moment after it was deleted. Hide the routes this
-+		// process has already deleted.
-+		if c.isDeletedWorkerRoute(pr.ID) {
-+			continue
-+		}
- 		thisPr := pr
- 
- 		r, err := dc.NewRecordConfig("@", 1, privatetypes.TypeCFWORKERROUTE, pr.Pattern, pr.ScriptName)
-@@ -512,9 +518,27 @@ func (c *cloudflareProvider) deleteWorkerRoute(recordID, domainID string) error
- 	// list is eventually consistent, so it can still include a route for a
- 	// moment after it was deleted.
- 	if _, ok := errors.AsType[*cloudflare.NotFoundError](err); ok {
--		return nil
-+		err = nil
+@@ -65,7 +65,7 @@ func parse(text string, dnsres Resolver, chain []string) (*SPFRecord, error) {
+ 		if lcpart == "all" {
+ 			// all. nothing else matters.
+ 			break
+-		} else if strings.HasPrefix(lcpart, "a") || strings.HasPrefix(lcpart, "mx") {
++		} else if isAMechanism(lcpart) || isMXMechanism(lcpart) {
+ 			p.IsLookup = true
+ 		} else if strings.HasPrefix(lcpart, "ip4:") || strings.HasPrefix(lcpart, "ip6:") {
+ 			// ip address, 0 lookups
+@@ -117,3 +117,17 @@ func inChain(chain []string, domain string) bool {
  	}
--	return err
-+	if err != nil {
-+		return err
-+	}
+ 	return false
+ }
 +
-+	c.deletedWorkerRoutesMu.Lock()
-+	defer c.deletedWorkerRoutesMu.Unlock()
-+	if c.deletedWorkerRoutes == nil {
-+		c.deletedWorkerRoutes = map[string]struct{}{}
-+	}
-+	c.deletedWorkerRoutes[recordID] = struct{}{}
-+	return nil
++// isAMechanism reports whether part is an "a" mechanism: "a", "a:domain",
++// "a/cidr", or "a:domain/cidr" (including dual CIDR lengths). A bare prefix
++// match would also accept invalid mechanisms such as "afoo" or "address".
++func isAMechanism(part string) bool {
++	return part == "a" || strings.HasPrefix(part, "a:") || strings.HasPrefix(part, "a/")
 +}
 +
-+// isDeletedWorkerRoute reports whether this process has deleted the Worker route.
-+func (c *cloudflareProvider) isDeletedWorkerRoute(recordID string) bool {
-+	c.deletedWorkerRoutesMu.Lock()
-+	defer c.deletedWorkerRoutesMu.Unlock()
-+	_, deleted := c.deletedWorkerRoutes[recordID]
-+	return deleted
- }
- 
- func (c *cloudflareProvider) updateWorkerRoute(recordID, domainID string, rd dnsv2.RDATA) error {
++// isMXMechanism reports whether part is an "mx" mechanism, with the same
++// forms as isAMechanism. A bare prefix match would also accept invalid
++// mechanisms such as "mxfoo".
++func isMXMechanism(part string) bool {
++	return part == "mx" || strings.HasPrefix(part, "mx:") || strings.HasPrefix(part, "mx/")
++}
 ```
 
-**File**: `providers/cloudflare/worker_route_delete_test.go` (modified, +44/-0)
+**File**: `pkg/spflib/parse_test.go` (modified, +34/-0)
 ```diff
-@@ -6,6 +6,7 @@ import (
- 	"strings"
- 	"testing"
- 
-+	"github.com/DNSControl/dnscontrol/v5/models"
- 	cloudflare "github.com/DNSControl/dnscontrol/v5/providers/cloudflare/cfapi"
- )
- 
-@@ -58,3 +59,46 @@ func TestDeleteWorkerRouteAlreadyDeleted(t *testing.T) {
- 		t.Fatal("an unrelated error should still be an error")
+@@ -314,3 +314,37 @@ func TestParseCaseInsensitiveMechanisms(t *testing.T) {
+ 		})
  	}
  }
 +
-+// Cloudflare's Worker route list can still include a route shortly after it
-+// was deleted. Such a route must not be listed.
-+func TestDeleteWorkerRouteWithStaleList(t *testing.T) {
-+	c := newWorkerRouteTestProvider(t, func(r *http.Request) (int, string) {
-+		switch {
-+		case r.Method == http.MethodGet && r.URL.Path == "/zones/zone-id/workers/routes":
-+			// The list is stale: route "gone" is always present.
-+			return http.StatusOK, `{"success":true,"result":[` +
-+				`{"id":"keep","pattern":"keep.example.com/*","script":"keep_script"},` +
-+				`{"id":"gone","pattern":"gone.example.com/*","script":"gone_script"}]}`
-+		case r.Method == http.MethodDelete && r.URL.Path == "/zones/zone-id/workers/routes/gone":
-+			return http.StatusOK, `{"success":true,"result":{"id":"gone"}}`
-+		default:
-+			t.Errorf("unexpected request: %s %s", r.Method, r.URL)
-+			return http.StatusInternalServerError, `{"success":false}`
-+		}
-+	})
-+	dc, err := models.NewDomainConfig("example.com")
-+	if err != nil {
-+		t.Fatal(err)
++func TestParseAMXMechanismBoundaries(t *testing.T) {
++	tests := []struct {
++		input   string
++		wantErr bool
++		lookups int
++	}{
++		{"v=spf1 a -all", false, 1},
++		{"v=spf1 a:example.com -all", false, 1},
++		{"v=spf1 a/24 -all", false, 1},
++		{"v=spf1 a:example.com/24//64 -all", false, 1},
++		{"v=spf1 +a -all", false, 1},
++		{"v=spf1 mx -all", false, 1},
++		{"v=spf1 mx:example.com -all", false, 1},
++		{"v=spf1 mx/24 -all", false, 1},
++		{"v=spf1 mx:example.com/24//64 -all", false, 1},
++		{"v=spf1 ~mx -all", false, 1},
++		{"v=spf1 afoo -all", true, 0},
++		{"v=spf1 address -all", true, 0},
++		{"v=spf1 mxfoo -all", true, 0},
++		{"v=spf1 mxfoo:example.com -all", true, 0},
 +	}
-+
-+	recs, err := c.getWorkerRoutes("zone-id", dc)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if len(recs) != 2 {
-+		t.Fatalf("before delete: expected 2 routes, got %d", len(recs))
-+	}
-+
-+	if err := c.deleteWorkerRoute("gone", "zone-id"); err != nil {
-+		t.Fatalf("delete: %v", err)
-+	}
-+
-+	recs, err = c.getWorkerRoutes("zone-id", dc)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if len(recs) != 1 || recs[0].Original.(cloudflare.WorkerRoute).ID != "keep" {
-+		t.Fatalf("after delete: expected only route \"keep\", got %d routes", len(recs))
++	for _, tt := range tests {
++		t.Run(tt.input, func(t *testing.T) {
++			rec, err := Parse(tt.input, nil)
++			if (err != nil) != tt.wantErr {
++				t.Fatalf("Parse(%q) error = %v, wantErr %v", tt.input, err, tt.wantErr)
++			}
++			if err == nil && rec.Lookups() != tt.lookups {
++				t.Errorf("Parse(%q) lookups = %d, want %d", tt.input, rec.Lookups(), tt.lookups)
++			}
++		})
 +	}
 +}
 ```
 
 ---
 
-### Incident Patch 3: `be58f173` (2026-12-18)
-**Commit Message**: fix(p/CLOUDFLAREAPI): wait after creating a Worker route (#5241)
+### Incident Patch 3: `1f8ea723` (2026-12-19)
+**Commit Message**: fix(namecheap): fix whitespace issue in apex NS warning (#5256)
 
-Interim workaround for #5240. Stacked on #5236 (base branch
-`tlim_cf_workerroute_stale_list`). Retarget to `main` once #5235 and
-#5236 merge.
+The Namecheap provider printed its apex NS warning with:
 
-## Problem
+```go
+printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.")
+```
 
-A Worker route that was just created can be missing from Cloudflare's
-route list for a few seconds. A run that reads the list in that window
-tries to create the route again, and the integration tests fail with
-"Expected 0 corrections on second run". The issue has the full timeline.
+`Println` puts a space between every argument, so the line after the
+newline started with a stray space. On current `main` the whole message
+is also wrapped in slice brackets (`[\n ns1.example.com. Namecheap
+...]`) because of the `Println` bug fixed in #5255.
 
-Example:
-https://github.com/DNSControl/dnscontrol/actions/runs/49866956746/job/153672208575
+This switches the call to `printer.Printf` with an explicit format, and
+adds a colon after the target:
 
-## Change
+```
+ns1.example.com.: Namecheap does not support changing apex NS records. Skipping.
+```
 
-`createWorkerRoute` now waits 5 seconds (`workerRouteCreateDelay`) after
-a successful create. A failed create returns immediately.
+It doesn't depend on #5255, and the two PRs can merge in either order.
 
-A modify is a delete followed by a create, so it waits too.
+Tested with `go build ./...`, `go test ./providers/namecheap` and
+`golangci-lint`.
 
-## Trade-offs
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **The delay is a guess.** The one lag observed was between about 2.5
-and 3.5 seconds; 5 seconds leaves some margin but is not a guarantee.
-- **It slows every run that creates or modifies Worker routes,** for
-real users as well as tests. The `CF_WORKER_ROUTE` test group creates or
-modifies a route 7 times, so it adds about 35 seconds to the
-CLOUDFLAREAPI integration run.
-- **The 
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `providers/cloudflare/rest.go` (modified, +15/-1)
+**File**: `providers/namecheap/namecheapProvider.go` (modified, +1/-1)
 ```diff
-@@ -6,6 +6,7 @@ import (
- 	"fmt"
- 	"net/http"
- 	"strings"
-+	"time"
- 
- 	dnsv2 "codeberg.org/miekg/dns"
- 	"github.com/DNSControl/dnscontrol/v5/models"
-@@ -485,6 +486,11 @@ func (c *cloudflareProvider) updateSingleRedirect(domainID string, oldrec, newre
- 	return nil
- }
- 
-+// workerRouteCreateDelay is how long to wait after creating a Worker route
-+// before the route list can be expected to include it. Lags of up to about
-+// 3.5 seconds have been seen. It is a variable so that tests can shorten it.
-+var workerRouteCreateDelay = 5 * time.Second
-+
- func (c *cloudflareProvider) getWorkerRoutes(id string, dc *models.DomainConfig) (models.Records, error) {
- 	res, err := c.cfClient.ListWorkerRoutes(context.Background(), cloudflare.ZoneIdentifier(id), cloudflare.ListWorkerRoutesParams{})
- 	if err != nil {
-@@ -556,5 +562,13 @@ func (c *cloudflareProvider) createWorkerRoute(domainID string, rd dnsv2.RDATA)
- 	}
- 
- 	_, err := c.cfClient.CreateWorkerRoute(context.Background(), cloudflare.ZoneIdentifier(domainID), wr)
--	return err
-+	if err != nil {
-+		return err
-+	}
-+
-+	// Cloudflare's route list is eventually consistent: a new route can be
-+	// missing from it for a few seconds. Wait, so that the next read of the
-+	// list includes the route.
-+	time.Sleep(workerRouteCreateDelay)
-+	return nil
- }
+@@ -204,7 +204,7 @@ func (n *namecheapProvider) GetZoneRecordsCorrections(dc *models.DomainConfig, a
+ 		if r.Type == "NS" && r.GetLabel() == "@" {
+ 			target := r.AsNS().Ns
+ 			if !strings.HasSuffix(target, "registrar-servers.com.") {
+-				printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.")
++				printer.Printf("\n%s: Namecheap does not support changing apex NS records. Skipping.\n", target)
+ 			}
+ 			return false
+ 		}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5245** (2026-12-18): fix(ci): default BIND_DOMAIN so BIND integration tests run on fork PRs (@TomOnTime)
-- **PR #5244** (2026-12-18): refactor(p/DNSCALE): remove obsolete record conversion code (@searchformyusername)
-- **PR #5243** (2026-12-18): fix(spflib): drop ignored redirects regardless of case (@searchformyusername)
-- **PR #5242** (2026-12-18): feat(DOMAINNAMESHOP): add ALIAS, URL and FRAME support (@auduny)
-- **PR #5241** (2026-12-18): fix(p/CLOUDFLAREAPI): wait after creating a Worker route (@TomOnTime)
-- **PR #5236** (2026-12-18): fix(p/CLOUDFLAREAPI): hide just-deleted Worker routes from a stale route list (@TomOnTime)
+- **PR #5256** (2026-12-19): fix(namecheap): fix whitespace issue in apex NS warning (@TomOnTime)
+- **PR #5255** (2026-12-19): fix(printer): make Println take ...any so it prints like fmt.Println (@TomOnTime)
+- **PR #5254** (closed): fix(printer): print Println arguments without slice brackets (@chicks-net)
+- **PR #5253** (2026-12-19): test: add unit tests for pkg/printer (@chicks-net)
+- **PR #5252** (2026-12-19): chore: update dependencies (@TomOnTime)
+- **PR #5251** (2026-12-19): docs: add SPF idea to REFACTORING_PROJECTS.md (@TomOnTime)
 
 ---
 
@@ -1018,29 +944,36 @@ CLOUDFLAREAPI integration run.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. spflib): drop ignored redirects regardless of case
+## X. printer): make Println take ...any so it prints like fmt.Println
 
 **RULE**:
-When implementing operations in `pkg/spflib/flatten.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/printer/printer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `93364c91`: spflib): drop ignored redirects regardless of case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45b087fe`: printer): make Println take ...any so it prints like fmt.Println. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/spflib/flatten.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/printer/printer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		name, _, ok := strings.Cut(trimQualifier(p.Text), "=")
-		return ok && strings.EqualFold(name, "redirect")
+	Println(args ...any)
+func Println(args ...any) {
+	DefaultPrinter.Println(args...)
+func (c ConsolePrinter) Println(args ...any) {
+	fmt.Fprintln(c.Writer, args...)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		return strings.HasPrefix(trimQualifier(p.Text), "redirect=")
+	Println(lines ...string)
+func Println(lines ...string) {
+	DefaultPrinter.Println(lines...)
+func (c ConsolePrinter) Println(lines ...string) {
+	fmt.Fprintln(c.Writer, lines)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `93364c91` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45b087fe` are properly handled with clean fallback behavior.

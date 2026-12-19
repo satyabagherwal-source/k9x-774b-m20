@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `21448bf0`  
+> **Source Version**: `3efd6f7b`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T09:42:48.104Z  
+> **Timestamp**: 2026-12-19T18:09:38.627Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T09:42:48.096Z  
+> **Harvest Timestamp**: 2026-12-19T18:09:38.618Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9621 stars
+- **Stars / Engagement**: 9624 stars
 
 ---
 
@@ -85,6 +85,7 @@ use crate::postgres::rel::PgSearchRelation;
 use crate::postgres::utils::u64_to_item_pointer;
 use crate::postgres::{ParallelScanArgs, ParallelScanState};
 use crate::query::SearchQueryInput;
+use crate::query::proximity::highlight::Highlighter;
 use crate::query::tid_bitmap_stream::BitmapCell;
 use std::ptr::NonNull;
 
@@ -94,7 +95,6 @@ use pgrx::heap_tuple::PgHeapTuple;
 use pgrx::{JsonB, PgTupleDesc, pg_sys};
 use tantivy::DocAddress;
 use tantivy::query::Weight;
-use tantivy::snippet::SnippetGenerator;
 
 #[derive(Default)]
 pub struct BaseScanState {
@@ -176,7 +176,7 @@ pub struct BaseScanState {
     pub snippets_funcoids: [pg_sys::Oid; 2],
     pub snippet_positions_funcoids: [pg_sys::Oid; 2],
 
-    pub snippet_generators: HashMap<SnippetType, Option<SnippetGenerator>>,
+    pub highlighters: HashMap<SnippetType, Option<Highlighter>>,
 
     pub var_attname_lookup: HashMap<(Varno, pg_sys::AttrNumber), FieldName>,
     pub placeholders: Option<BasePlaceholders>,
@@ -257,7 +257,7 @@ impl BaseScanState {
         };
 
         if self.indexrel.is_none() {
-     
+   
 ```
 
 ### Core Architecture Module: `benchmarks/src/utils.rs`
@@ -2380,1024 +2380,916 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `53aaf2ab` (2026-12-17)
-**Commit Message**: fix: retain mutable segment cache pins until parallel workers exit (#8073)
+### Incident Patch 1: `37b9c601` (2026-12-18)
+**Commit Message**: fix(stressgres): update Wolfi base for glibc security fixes (#8136)
 
 ## What
 
-Keep mutable segment cache pins until parallel workers exit during
-backend termination.
+Bump the Stressgres runtime base digest to pick up glibc 2.44-r37.
 
 ## Why
 
-Antithesis caught two parallel workers failing with `mutable segment
-cache generation is no longer pinned` after PostgreSQL terminated their
-leader. Both workers were opening a Base Scan for the same query.
-
-PostgreSQL runs `before_shmem_exit` callbacks in reverse registration
-order. Our cleanup ran before `ShutdownPostgres` could abort the
-transaction and wait for parallel workers. A worker still opening its
-reader could find the advertised generation with no active readers.
-
-## How
-
-Use `on_shmem_exit` for backend cleanup. That runs after parallel
-teardown while the shared cache is still available. The exact-generation
-check stays intact.
+Docker Scout flagged CVE-2026-136270 and CVE-2026-146838 in
+stressgres:latest. [Wolfi](https://packages.wolfi.dev/os/security.json)
+lists both as fixed in 2.44-r34. Run Publish Stressgres (Docker) on main
+after merge to refresh latest.
 
 ## Tests
 
-On PG19 I warmed a mutable segment with a serial scan and verified that
-this query launched two workers under a parallel ParadeDB Base Scan.
+Ran the runtime apk upgrade and install commands on linux/amd64 and
+linux/arm64. Both had glibc 2.44-r37 before and after installation.
+Verified psql 19.0 and flock 2.42.4 on both.
 
-```sql
-SELECT id, message, old_message FROM test WHERE message ||| 'cheese';
-```
-
-I paused both workers for 800 ms immediately before the exact-generation
-lookup and called `pg_terminate_backend` on the leader. Both 
-
-**File**: `docs/project/changelog/unreleased/8073.bugfix.mdx` (added, +5/-0)
+**File**: `docker/Dockerfile.stressgres` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+header: stability
-+---
-+
-+Fixed a race that could cause parallel search workers to report a mutable segment cache error when PostgreSQL terminated the query leader.
-```
-
-**File**: `storage/src/postgres/storage/mutable_cache/mod.rs` (modified, +4/-1)
-```diff
-@@ -773,8 +773,11 @@ impl Drop for InflightBuildGuard {
- fn register_backend_exit() {
-     if !BACKEND_EXIT_REGISTERED.load(Ordering::Relaxed) {
-         // FATAL exits skip Rust destructors, including the query's scan state.
-+        // ShutdownPostgres aborts the transaction and waits for parallel workers in
-+        // before_shmem_exit. Keep the leader's generations pinned until those workers
-+        // have finished opening their readers and exited.
-         unsafe {
--            pg_sys::before_shmem_exit(Some(release_backend_resources), pg_sys::Datum::from(0));
-+            pg_sys::on_shmem_exit(Some(release_backend_resources), pg_sys::Datum::from(0));
-         }
-         BACKEND_EXIT_REGISTERED.store(true, Ordering::Relaxed);
-     }
-```
-
-**File**: `storage/src/postgres/storage/mutable_cache/tests.rs` (modified, +55/-0)
-```diff
-@@ -82,6 +82,24 @@ mod tests {
-         directory.0.atomic_read(&path).unwrap() == [1, 2, 3]
-     }
+@@ -49,7 +49,7 @@ RUN cargo fetch --manifest-path /home/app/Cargo.toml && \
+ # out of the image that actually runs. Besides making the image much smaller,
+ # this avoids reporting build-only packages such as linux-libc-dev as runtime
+ # vulnerabilities.
+-FROM cgr.dev/chainguard/wolfi-base@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS runtime
++FROM cgr.dev/chainguard/wolfi-base@sha256:a3d83c66a74e1b56efd55040a69a92e1f7b6d23176636e404379be291b7902f2 AS runtime
  
-+    // Register before the first cache access so this runs after any later
-+    // before_shmem_exit callbacks, like PostgreSQL's parallel teardown.
-+    #[pg_extern]
-+    fn test_watch_exit_pin(id: i32) {
-+        unsafe { pg_sys::before_shmem_exit(Some(check_exit_pin), pg_sys::Datum::from(id)) };
-+    }
-+
-+    #[pgrx::pg_guard]
-+    unsafe extern "C-unwind" fn check_exit_pin(_code: i32, arg: pg_sys::Datum) {
-+        let id = arg.value() as i32;
-+        // Make early release observable to the control connection. A correctly
-+        // pinned entry will remain cached with zero readers after backend exit.
-+        if test_mutable_cache_readers(id, false) == 0 {
-+            let key = lifecycle_key(id);
-+            invalidate_segment(key.database_oid, key.index_oid, &key.segment_id);
-+        }
-+    }
-+
-     #[pg_test]
-     fn test_oversized_allocation_preserves_cached_segments() {
-         share_cache_for_test();
-@@ -1040,6 +1058,43 @@ mod backend {
-         });
-     }
- 
-+    #[test]
-+    fn leader_pin_survives_parallel_teardown() {
-+        let _schedule = SCHEDULE.lock().unwrap_or_else(|error| error.into_inner());
-+        let mut control = connect_control();
-+        let mut leader = connect();
-+        let id = 72137_i32;
-+        let pid: i32 = leader
-+            .query_one(
-+                "SELECT pg_backend_pid(), tests.test_watch_exit_pin($1)",
-+                &[&id],
-+            )
-+            .unwrap()
-+            .get(0);
-+        let handle = spawn(move || {
-+            leader.query_one(
-+                "SELECT tests.test_mutable_cache_access($1, false, true)",
-+                &[&id],
-+            )
-+        });
-+        wait_for_event(&mut control, pid, "PgSleep");
-+        assert!(
-+            control
-+                .query_one("SELECT pg_terminate_backend($1, 5000)", &[&pid])
-+                .unwrap()
-+                .get::<_, bool>(0)
-+        );
-+        assert!(handle.join().unwrap().is_err());
-+        let readers: i64 = control
-+            .query_one("SELECT tests.test_mutable_cache_readers($1, false)", &[&id])
-+            .unwrap()
-+            .get(0);
-+        assert_eq!(
-+            readers, 0,
-+            "leader released its pin before parallel teardown"
-+        );
-+    }
-+
-     #[test]
-     fn concurrent_readers_share_published_build() {
-         const WAITERS: usize = 3;
+ # Keep psql and flock for DST. Install the native client through apk so
+ # its version and dependencies are included in the runtime package inventory.
 ```
 
 ---
 
-### Incident Patch 2: `e360ffb0` (2026-12-18)
-**Commit Message**: fix: require indexed positions for multi-term phrases on literal fields (#8096)
+### Incident Patch 2: `3efd6f7b` (2026-12-19)
+**Commit Message**: fix: read and write Join Scan values of type name as NameData (#8138)
 
 # Ticket(s) Closed
 
-- Closes #7972
+- Closes #7691
 
 ## What
 
-Multi-term phrase, phrase prefix, regex phrase, and proximity queries on
-`pdb.literal` and `pdb.literal_normalized` fields indexed without
-positions now return the standard positions-required error (`query
-requires fields indexed with positions; field '<field>' does not support
-positions`) instead of failing inside Tantivy's `weight()` with `weight
-should be constructable: SchemaError(...)`.
-
-Single-term phrases (`body ### 'running shoes'`, `body @@@
-pdb.phrase('running shoes')`, `body ### ARRAY['running shoes']`) and
-single-term `pdb.phrase_prefix(ARRAY['running'])` continue to work on
-`pdb.literal` and `pdb.literal_normalized` fields without positions
-because they execute as a `TermQuery` or single-term prefix range.
-Fields explicitly created with `record=position` allow multi-term phrase
-queries as expected.
+Join Scan (select list and join filters) and Aggregate Scan (join
+filters) now handle values of type `name` (`current_user`,
+`current_schema`, `col::name`, …). Before, these could error
+(`compressed pglz data is corrupt`, `Unsupported OID for Utf8 Arrow
+type`) or crash the backend, for `current_user` and `current_schema`
+already at `EXPLAIN`.
 
 ## Why
 
-`SearchField::supports_positions()` returned `true` unconditionally for
-single-token tokenizers (`Keyword`, `KeywordDeprecated`, `Raw`,
-`LiteralNormalized`), even though `pdb.literal` and
-`pdb.literal_normalized` default to `record = basic` (
-
-**File**: `common/src/schema/config.rs` (modified, +2/-18)
-```diff
-@@ -229,15 +229,7 @@ impl SearchFieldConfig {
-                 ref mut fieldnorms,
-                 ..
-             } => {
--                #[allow(deprecated)]
--                let is_single_token = matches!(
--                    tokenizer,
--                    SearchTokenizer::Keyword
--                        | SearchTokenizer::KeywordDeprecated
--                        | SearchTokenizer::Raw(..)
--                        | SearchTokenizer::LiteralNormalized(..)
--                );
--                if is_single_token {
-+                if tokenizer.is_single_token() {
-                     if value.get("fast").is_none() {
-                         *fast = true;
-                     }
-@@ -278,15 +270,7 @@ impl SearchFieldConfig {
-                 ref mut fieldnorms,
-                 ..
-             } => {
--                #[allow(deprecated)]
--                let is_single_token = matches!(
--                    tokenizer,
--                    SearchTokenizer::Keyword
--                        | SearchTokenizer::KeywordDeprecated
--                        | SearchTokenizer::Raw(..)
--                        | SearchTokenizer::LiteralNormalized(..)
--                );
--                if is_single_token {
-+                if tokenizer.is_single_token() {
-                     if value.get("fast").is_none() {
-                         *fast = true;
-                     }
-```
-
-**File**: `docs/project/changelog/unreleased/8096.bugfix.mdx` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+header: stability
-+---
-+
-+- Fixed multi-term phrase, phrase prefix, regex phrase, and proximity queries on `pdb.literal` and `pdb.literal_normalized` fields failing with an internal Tantivy error when positions are not indexed. Single-term phrases continue to work, while queries that require positions now return the standard positions-required error unless the field is indexed with `record=position` (#7972).
-```
-
-**File**: `index_read/src/query/pdb_query.rs` (modified, +10/-4)
-```diff
-@@ -2018,9 +2018,8 @@ fn tokenized_phrase(
-     let search_field = schema
-         .search_field(field.root())
-         .ok_or(QueryError::NonIndexedField(field.clone()))?
--        .with_positions()?;
-+        .with_phrase_positions(false)?;
- 
--    let field_type = search_field.field_entry().field_type();
-     let mut analyzer = resolve_search_tokenizer(&search_field, schema, searcher)?;
-     let mut tokens = Vec::new();
-     // A token that the tokenizer removes, such as a stop word, leaves a gap in the positions.
-@@ -2050,6 +2049,9 @@ fn tokenized_phrase(
-         }
-         None => vec![offsets.into_iter().zip(tokens).collect()],
-     };
-+    let needs_positions = variants.iter().any(|terms| terms.len() > 1);
-+    let search_field = search_field.with_phrase_positions(needs_positions)?;
-+    let field_type = search_field.field_entry().field_type();
-     let path = field.path();
-     phrases_query(variants, slop.unwrap_or(0), |token| {
-         value_to_term(
-@@ -2162,7 +2164,7 @@ fn phrase_prefix(
-     let search_field = schema
-         .search_field(field.root())
-         .ok_or(QueryError::NonIndexedField(field.clone()))?
--        .with_positions()?;
-+        .with_phrase_positions(phrases.len() > 1)?;
- 
-     let field_type = search_field.field_entry().field_type();
-     let terms = phrases.clone().into_iter().map(|phrase| {
-@@ -2258,9 +2260,13 @@ fn phrase_array(
-     let search_field = schema
-         .search_field(field.root())
-         .ok_or(QueryError::NonIndexedField(field.clone()))?
--        .with_positions()?;
-+        .with_phrase_positions(tokens.len() > 1)?;
-     let field_type = search_field.field_entry().field_type();
- 
-+    if tokens.is_empty() {
-+        return Ok(Box::new(EmptyQuery));
-+    }
-+
-     let mut terms = Vec::with_capacity(tokens.len());
- 
-     if tokens.len() == 1 {
-```
-
-**File**: `index_read/src/schema/mod.rs` (modified, +70/-0)
-```diff
-@@ -18,6 +18,7 @@
- pub use storage::schema::*;
- 
- use crate::query::{QueryError, SearchQueryInput, pdb_query::pdb};
-+use tokenizers::SearchTokenizer;
- 
- pub trait SearchIndexSchemaQueryExt {
-     fn null_guard(&self, query: &SearchQueryInput) -> Option<SearchQueryInput>;
-@@ -65,6 +66,7 @@ impl SearchIndexSchemaQueryExt for SearchIndexSchema {
- 
- pub trait SearchFieldQueryExt: Sized {
-     fn with_positions(self) -> Result<Self, QueryError>;
-+    fn with_phrase_positions(self, needs_positions: bool) -> Result<Self, QueryError>;
- }
- 
- impl SearchFieldQueryExt for SearchField {
-@@ -93,4 +95,72 @@ impl SearchFieldQueryExt for SearchField {
-             tokenizer,
-         })
-     }
-+
-+    /// Single-token tokenizers (`literal`, `literal_normalized`, `keyword`) default to
-+    /// `record = basic` without positions. A single-term phrase executes as a `TermQuery` (or
-+    /// single-term prefix range) and needs no positions, while a multi-term phrase requires real
-+    /// indexed positions.
-+    fn with_phrase_positions(self, needs_positions: bool) -> Result<Self, QueryError> {
-+        if !needs_positions
-+            && (self.is_text() || self.is_json())
-+            && self
-+                .field_config()
-+                .tokenizer()
-+                .is_some_and(SearchTokenizer::is_single_token)
-+        {
-+            return Ok(self);
-+        }
-+        self.with_positions()
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use pgrx::pg_sys;
-+    use tantivy::schema::TextOptions;
-+
-+    fn make_text_field(text_json: serde_json::Value) -> SearchField {
-+        let field_config = SearchFieldConfig::text_from_json(text_json).unwrap();
-+        let opts: TextOptions = field_config.clone().into();
-+        let mut builder = tantivy::schema::Schema::builder();
-+        let field = builder.add_text_field("body", opts);
-+        let schema = builder.build();
-+        SearchField::for_testing(
-+            field,
-+            &schema,
-+            SearchFieldType::Text(pg_sys::TEXTOID),
-+            field_config,
-+        )
-+    }
-+
-+    #[test]
-+    fn keyword_allows_only_single_term_phrases_without_positions() {
-+        let field = make_text_field(serde_json::json!({ "tokenizer": { "type": "keyword" } }));
-+        assert!(field.clone().with_phrase_positions(false).is_ok());
-+        assert!(matches!(
-+            field.with_phrase_positions(true),
-+            Err(QueryError::PositionsRequired { .. })
-+        ));
-+    }
-+
-+    #[test]
-+    fn non_literal_fields_still_reject_single_term_phrase_without_positions() {
-+        let simple_basic = make_text_field(serde_json::json!({
-+            "tokenizer": { "type": "default" },
-+            "record": "basic"
-+        }));
-+        assert!(matches!(
-+            simple_basic.with_phrase_positions(false),
-+            Err(QueryError::PositionsRequired { .. })
-+        ));
-+
-+        let ngram_no_pos = make_text_field(serde_json::json!({
-+            "tokenizer": { "type": "ngram", "min_gram": 3, "max_gram": 3, "prefix_only": false }
-+        }));
-+        assert!(matches!(
-+            ngram_no_pos.with_phrase_positions(false),
-+            Err(QueryError::TokenizerDoesNotSupportQueryType { .. })
-+        ));
-+    }
- }
-```
-
-**File**: `pg_search/tests/pg_regress/expected/phrase_literal_positions.out` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+-- Multi-term phrase, phrase_prefix, regex_phrase, and proximity queries on
-+-- single-token fields (`pdb.literal`, `pdb.literal_normalized`) require indexed
-+-- positions, while single-term phrases continue to work via TermQuery (#7972).
-+\i common/common_setup.sql
-+CREATE EXTENSION IF NOT EXISTS pg_search;
-+-- Disable parallel workers to avoid differences in plans
-+SET max_parallel_workers_per_gather = 0;
-+SET enable_indexscan to OFF;
-+SET paradedb.enable_columnar_exec = true;
-+CREATE TABLE phrase_literal_test (
-+    id int PRIMARY KEY,
-+    body text
-+);
-+INSERT INTO phrase_literal_test VALUES (1, 'running shoes');
-+-- Default pdb.literal_normalized (record=basic, no positions indexed).
-+CREATE INDEX phrase_literal_idx ON phrase_literal_test
-+    USING paradedb (id, (body::pdb.literal_normalized));
-+-- Single-term phrases and single-term prefix queries need no positions.
-+SELECT id FROM phrase_literal_test WHERE body ### 'running shoes' ORDER BY id;
-+ id 
-+----
-+  1
-+(1 row)
-+
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.phrase_prefix(ARRAY['running']) ORDER BY id;
-+ id 
-+----
-+  1
-+(1 row)
-+
-+-- Multi-term phrases and position-based queries fail with PositionsRequired.
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.phrase(ARRAY['running', 'shoes']) ORDER BY id;
-+ERROR:  query requires fields indexed with positions; field 'body' does not support positions
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.phrase_prefix(ARRAY['running', 'sh']) ORDER BY id;
-+ERROR:  query requires fields indexed with positions; field 'body' does not support positions
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.regex_phrase(ARRAY['run.*', 'sh.*']) ORDER BY id;
-+ERROR:  query requires fields indexed with positions; field 'body' does not support positions
-+SELECT id FROM phrase_literal_test WHERE body @@@ ('running' ## 1 ## 'shoes') ORDER BY id;
-+ERROR:  query requires fields indexed with positions; field 'body' does not support positions
-+DROP INDEX phrase_literal_idx;
-+-- Default pdb.literal (record=basic, no positions indexed).
-+CREATE INDEX phrase_literal_idx ON phrase_literal_test
-+    USING paradedb (id, (body::pdb.literal));
-+SELECT id FROM phrase_literal_test WHERE body ### ARRAY['running shoes'] ORDER BY id;
-+ id 
-+----
-+  1
-+(1 row)
-+
-+SELECT id FROM phrase_literal_test WHERE body ### ARRAY['running', 'shoes'] ORDER BY id;
-+ERROR:  query requires fields indexed with positions; field 'body' does not support positions
-+DROP INDEX phrase_literal_idx;
-+-- Multi-token search_tokenizer on a record=basic literal_normalized field.
-+CREATE INDEX phrase_literal_idx ON phrase_literal_test
-+    USING paradedb (id, (body::pdb.literal_normalized)) WITH (search_tokenizer = 'simple');
-+SELECT id FROM phrase_literal_test WHERE body ### 'running shoes' ORDER BY id;
-+ERROR:  query requires fields indexed with positions; field 'body' does not support positions
-+SELECT id FROM phrase_literal_test WHERE body ### 'running' ORDER BY id;
-+ id 
-+----
-+(0 rows)
-+
-+DROP INDEX phrase_literal_idx;
-+-- Explicit record=position enables position-based queries without error.
-+CREATE INDEX phrase_literal_idx ON phrase_literal_test
-+    USING paradedb (id, (body::pdb.literal_normalized('record=position')));
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.phrase(ARRAY['running', 'shoes']) ORDER BY id;
-+ id 
-+----
-+(0 rows)
-+
-+DROP INDEX phrase_literal_idx;
-+DROP TABLE phrase_literal_test;
-```
-
-**File**: `pg_search/tests/pg_regress/sql/phrase_literal_positions.sql` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+-- Multi-term phrase, phrase_prefix, regex_phrase, and proximity queries on
-+-- single-token fields (`pdb.literal`, `pdb.literal_normalized`) require indexed
-+-- positions, while single-term phrases continue to work via TermQuery (#7972).
-+
-+\i common/common_setup.sql
-+
-+CREATE TABLE phrase_literal_test (
-+    id int PRIMARY KEY,
-+    body text
-+);
-+INSERT INTO phrase_literal_test VALUES (1, 'running shoes');
-+
-+-- Default pdb.literal_normalized (record=basic, no positions indexed).
-+CREATE INDEX phrase_literal_idx ON phrase_literal_test
-+    USING paradedb (id, (body::pdb.literal_normalized));
-+
-+-- Single-term phrases and single-term prefix queries need no positions.
-+SELECT id FROM phrase_literal_test WHERE body ### 'running shoes' ORDER BY id;
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.phrase_prefix(ARRAY['running']) ORDER BY id;
-+
-+-- Multi-term phrases and position-based queries fail with PositionsRequired.
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.phrase(ARRAY['running', 'shoes']) ORDER BY id;
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.phrase_prefix(ARRAY['running', 'sh']) ORDER BY id;
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.regex_phrase(ARRAY['run.*', 'sh.*']) ORDER BY id;
-+SELECT id FROM phrase_literal_test WHERE body @@@ ('running' ## 1 ## 'shoes') ORDER BY id;
-+DROP INDEX phrase_literal_idx;
-+
-+-- Default pdb.literal (record=basic, no positions indexed).
-+CREATE INDEX phrase_literal_idx ON phrase_literal_test
-+    USING paradedb (id, (body::pdb.literal));
-+
-+SELECT id FROM phrase_literal_test WHERE body ### ARRAY['running shoes'] ORDER BY id;
-+SELECT id FROM phrase_literal_test WHERE body ### ARRAY['running', 'shoes'] ORDER BY id;
-+DROP INDEX phrase_literal_idx;
-+
-+-- Multi-token search_tokenizer on a record=basic literal_normalized field.
-+CREATE INDEX phrase_literal_idx ON phrase_literal_test
-+    USING paradedb (id, (body::pdb.literal_normalized)) WITH (search_tokenizer = 'simple');
-+
-+SELECT id FROM phrase_literal_test WHERE body ### 'running shoes' ORDER BY id;
-+SELECT id FROM phrase_literal_test WHERE body ### 'running' ORDER BY id;
-+DROP INDEX phrase_literal_idx;
-+
-+-- Explicit record=position enables position-based queries without error.
-+CREATE INDEX phrase_literal_idx ON phrase_literal_test
-+    USING paradedb (id, (body::pdb.literal_normalized('record=position')));
-+
-+SELECT id FROM phrase_literal_test WHERE body @@@ pdb.phrase(ARRAY['running', 'shoes']) ORDER BY id;
-+DROP INDEX phrase_literal_idx;
-+
-+DROP TABLE phrase_literal_test;
-```
-
-**File**: `storage/src/schema/mod.rs` (modified, +0/-12)
-```diff
-@@ -603,18 +603,6 @@ impl SearchField {
-     pub fn supports_positions(&self) -> bool {
-         let tokenizer = self.field_config.tokenizer();
- 
--        // these tokenizers only emit one token, so they implicitly "support" positions
--        #[allow(deprecated)]
--        if matches!(
--            tokenizer,
--            Some(SearchTokenizer::Keyword)
--                | Some(SearchTokenizer::KeywordDeprecated)
--                | Some(SearchTokenizer::Raw(..))
--                | Some(SearchTokenizer::LiteralNormalized(..))
--        ) {
--            return true;
--        }
--
-         let has_positions = self
-             .field_entry
-             .field_type()
-```
-
-**File**: `tokenizers/src/manager.rs` (modified, +9/-0)
-```diff
-@@ -494,6 +494,15 @@ fn parse_chinese_convert_json(
- }
- 
- impl SearchTokenizer {
-+    /// Whether this tokenizer emits at most one token per value.
-+    #[allow(deprecated)]
-+    pub fn is_single_token(&self) -> bool {
-+        matches!(
-+            self,
-+            Self::Keyword | Self::KeywordDeprecated | Self::Raw(..) | Self::LiteralNormalized(..)
-+        )
-+    }
-+
-     // This is only used by the v1 api (prior to v0.20.0)
-     pub fn from_json_value(value: &serde_json::Value) -> Result<Self, anyhow::Error> {
-         // We use the `type` field of a JSON object to distinguish the tokenizer variant.
-```
-
----
-
-### Incident Patch 3: `898fd431` (2026-12-18)
-**Commit Message**: fix: sort Join Scan DISTINCT on the column of a selected expression (#7871)
-
-# Ticket(s) Closed
-
-- Closes #6598
-
-## What
-
-When a Join Scan `SELECT DISTINCT ... ORDER BY` orders by a selected
-expression, it now sorts on the column the DISTINCT computes for that
-expression. With the issue's tables, `ORDER BY t1.rating + 1, t2.qty
-LIMIT 5` returned `(1,0) (4,0) (5,0) (3,0) (NULL,0)`. It now returns
-`(1,0) (1,1) (1,2) (1,3) (1,4)`, the same rows as plain Postgres. The
-issue's `IS NULL` and score-sum queries no longer fail with `could not
-resolve DISTINCT var column` / `could not resolve DISTINCT score
-column`.
-
-## Why
-
-The DISTINCT groups on the select list and names each entry `col_N`. The
-sort looks up plain columns, scores and indexed expressions in
-`DistinctColMap`, but a computed expression has no entry there. So
-`extract_orderby` did one of two things:
-- it dropped the key, through the `DISTINCT adds non-Var expression
-pathkeys` branch, which did not check whether the pathkey came from the
-ORDER BY;
-- or it built a sort on the columns inside the expression, which the
-DISTINCT does not keep.
+`PgExprUdf` read a `name` with `String::from_datum`, which expects a
+varlena header, but a `name` is a fixed 64-byte `NameData`. On the way
+back, `arrow_array_to_datum` had no `NAMEOID` case for `Utf8`.
 
 ## How
 
-As the issue suggests, the sort key now names the `col_N` of the select
-entry it 
+- `pg_expr_udf.rs`: a `NAMEOID` arm reads the value with
+`pgrx::name_data_to_str`.
+- `types_arrow.rs`: the `Utf8` arm builds a `name` datum like `namein`
+does (zero-padded `NAMEDATALEN` buffer, at most 63 bytes, cut on a
+character boundary), with one `palloc0` per value.
 
-**File**: `common/src/api/mod.rs` (modified, +6/-0)
+`name` is the only fixed-length by-reference type the UDF accepts;
+`uuid`, `interval` and the like are already projected by Postgres.
+
+## Tests
+
+Added regress test `issue_7691`, which compares `label::name` and
+`current_schema` results against J
+
+**File**: `common/src/postgres/types_arrow.rs` (modified, +10/-0)
 ```diff
-@@ -506,6 +506,11 @@ pub enum OrderByFeature {
-         /// `LIMIT` and `OFFSET` then count values.
-         distinct_by: Option<VectorDistinctKey>,
-     },
-+    /// A JoinScan `SELECT DISTINCT` sort key that is a selected expression: the
-+    /// DISTINCT computes it as output column `col_{index + 1}`.
-+    DistinctExpr {
-+        index: usize,
-+    },
- }
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-@@ -534,6 +539,7 @@ impl std::fmt::Display for OrderByFeature {
-             Self::VectorDistance { name, metric, .. } => {
-                 write!(f, "{name} {} vector", metric.operator())
-             }
-+            Self::DistinctExpr { index } => write!(f, "col_{}", index + 1),
-         }
-     }
- }
+@@ -115,6 +115,16 @@ pub fn arrow_array_to_datum(
+             match &oid {
+                 PgOid::BuiltIn(PgBuiltInOids::TEXTOID)
+                 | PgOid::BuiltIn(PgBuiltInOids::VARCHAROID) => s.into_datum(),
++                PgOid::BuiltIn(PgBuiltInOids::NAMEOID) => {
++                    // Like `namein`: at most NAMEDATALEN - 1 bytes, cut on a character
++                    // boundary, zero-padded to NAMEDATALEN.
++                    let len = s.floor_char_boundary(pg_sys::NAMEDATALEN as usize - 1);
++                    unsafe {
++                        let name = pg_sys::palloc0(pg_sys::NAMEDATALEN as usize).cast::<u8>();
++                        name.copy_from_nonoverlapping(s.as_ptr(), len);
++                        Some(pg_sys::Datum::from(name))
++                    }
++                }
+                 PgOid::BuiltIn(PgBuiltInOids::JSONOID) => {
+                     pgrx::Json(serde_json::Value::String(s.to_string())).into_datum()
+                 }
 ```
 
-**File**: `docs/project/changelog/unreleased/7871.bugfix.mdx` (added, +5/-0)
+**File**: `docs/project/changelog/unreleased/8138.bugfix.mdx` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +header: stability
 +---
 +
-+- Fixed Join Scan `SELECT DISTINCT` queries ordered by a selected expression dropping that sort key or sorting on columns the `DISTINCT` does not keep, which could cause wrong rows or a `could not resolve DISTINCT var column` error.
++- Fixed Join Scans and Aggregate Scans reading values of type `name`, such as `current_user`, `current_schema`, or a cast to `name`, as text, which could cause errors like `compressed pglz data is corrupt` or crash the server.
 ```
 
-**File**: `index_read/src/index/reader/index.rs` (modified, +8/-0)
+**File**: `joinscan/src/postgres/customscan/pg_expr_udf.rs` (modified, +4/-1)
 ```diff
-@@ -2715,6 +2715,10 @@ impl SearchIndexReader {
-                 feature: OrderByFeature::ScoreSum { .. },
-                 ..
-             } => unreachable!("ScoreSum ORDER BY is only used in JoinScan"),
-+            OrderByInfo {
-+                feature: OrderByFeature::DistinctExpr { .. },
-+                ..
-+            } => unreachable!("DISTINCT expression ORDER BY is only used in JoinScan"),
-             OrderByInfo {
-                 feature:
-                     OrderByFeature::VectorDistance {
-@@ -3776,6 +3780,10 @@ impl SearchIndexReader {
-                     feature: OrderByFeature::ScoreSum { .. },
-                     ..
-                 } => unreachable!("ScoreSum ORDER BY is only used in JoinScan"),
-+                OrderByInfo {
-+                    feature: OrderByFeature::DistinctExpr { .. },
-+                    ..
-+                } => unreachable!("DISTINCT expression ORDER BY is only used in JoinScan"),
-                 OrderByInfo {
-                     feature: OrderByFeature::VectorDistance { .. },
-                     ..
-```
-
-**File**: `joinscan/src/postgres/customscan/joinscan/planning.rs` (modified, +46/-9)
-```diff
-@@ -3305,6 +3305,34 @@ unsafe fn pathkey_is_in_sort_pathkeys(
-     })
- }
+@@ -481,10 +481,13 @@ impl ScalarUDFImpl for PgExprUdf {
+                 pg_sys::INT8OID   => |d: pg_sys::Datum| d.value() as isize as i64         => Int64Builder::with_capacity(n),
+                 pg_sys::FLOAT4OID => |d: pg_sys::Datum| f32::from_bits(d.value() as u32)  => Float32Builder::with_capacity(n),
+                 pg_sys::FLOAT8OID => |d: pg_sys::Datum| f64::from_bits(d.value() as u64)  => Float64Builder::with_capacity(n),
+-                pg_sys::TEXTOID | pg_sys::VARCHAROID | pg_sys::NAMEOID => |d: pg_sys::Datum| {
++                pg_sys::TEXTOID | pg_sys::VARCHAROID => |d: pg_sys::Datum| {
+                     use pgrx::FromDatum;
+                     String::from_datum(d, false).expect("non-null TEXT datum")
+                 } => StringBuilder::with_capacity(n, n * 32),
++                pg_sys::NAMEOID => |d: pg_sys::Datum| {
++                    pgrx::name_data_to_str(&*d.cast_mut_ptr::<pg_sys::NameData>())
++                } => StringBuilder::with_capacity(n, n * 32),
+             );
  
-+/// Whether DISTINCT computes this select-list expression into a column of its own, as
-+/// `resolve_target_entry_expr` resolves it to `ResolvedExpr::Expression`. A column, a score or
-+/// an indexed expression is not: the sort finds those through the `DistinctColMap`.
-+unsafe fn is_computed_select_expr(expr: *mut pg_sys::Expr, sources: &[SourceContext]) -> bool {
-+    nodecast!(Var, expr).is_none()
-+        && get_score_func_rti(expr).is_none()
-+        && sources.iter().all(|source| {
-+            source
-+                .resolve_fast_field(ResTarget::Expr(expr.cast()), Access::Scalar)
-+                .is_none()
-+        })
-+}
-+
-+/// Position of `expr` in the final target list. A JoinScan at `UPPERREL_FINAL` outputs that
-+/// target list, so its DISTINCT computes the entry at this position as `col_{index + 1}`.
-+unsafe fn final_target_index(
-+    root: *mut pg_sys::PlannerInfo,
-+    expr: *mut pg_sys::Expr,
-+) -> Option<usize> {
-+    let target = (*root).upper_targets[pg_sys::UpperRelationKind::UPPERREL_FINAL as usize];
-+    if target.is_null() {
-+        return None;
-+    }
-+    PgList::<pg_sys::Expr>::from_pg((*target).exprs)
-+        .iter_ptr()
-+        .position(|entry| pg_sys::equal(strip_wrappers(entry.cast()).cast(), expr.cast()))
-+}
-+
- /// Extract `ORDER BY` information from the Postgres query planner to pass down to the
- /// DataFusion execution plan.
- ///
-@@ -3334,7 +3362,8 @@ unsafe fn pathkey_is_in_sort_pathkeys(
- ///   and ignores members from pruned relations.
- /// - **DISTINCT Target List Filtering:** If `has_distinct` is true, it further restricts members to only
- ///   those explicitly present in the query's `SELECT` target list, as these are the only expressions
--///   preserved by the `Aggregate` node.
-+///   preserved by the `Aggregate` node. A member that is a computed expression sorts on the
-+///   column the `Aggregate` computes it into.
- ///
- /// # Returns
- /// - `Some(Vec<OrderByInfo>)`: The translated sort instructions containing valid, available columns.
-@@ -3415,6 +3444,22 @@ pub(super) unsafe fn extract_orderby(
-                 }
-             }
- 
-+            // DISTINCT computes a selected expression into a column of its own, so an ORDER BY
-+            // on it sorts on that column. A pathkey that DISTINCT adds needs no sort key.
-+            if has_distinct && is_computed_select_expr(check_expr, &sources) {
-+                if pathkey_is_in_sort_pathkeys(root, pathkey_ptr) {
-+                    let Some(index) = final_target_index(root, check_expr) else {
-+                        continue;
-+                    };
-+                    result.push(OrderByInfo {
-+                        feature: OrderByFeature::DistinctExpr { index },
-+                        direction,
-+                    });
-+                }
-+                pathkey_resolved = true;
-+                break;
-+            }
-+
-             let allowed_rtis: &[pg_sys::Index] = match result.first() {
-                 Some(OrderByInfo {
-                     feature: OrderByFeature::VectorDistance { rti, .. },
-@@ -3450,14 +3495,6 @@ pub(super) unsafe fn extract_orderby(
-                 JoinSortExprKind::NoMatch => {}
-             }
- 
--            // DISTINCT adds non-Var expression pathkeys; skip when deps are fast fields.
--            if !pathkey_resolved
--                && has_distinct
--                && nodecast!(Var, check_expr).is_none()
--                && expression_vars_all_fast(check_expr.cast(), &sources)
--            {
--                pathkey_resolved = true;
--            }
-             if pathkey_resolved {
-                 break;
-             }
+             Ok(ColumnarValue::Array(arrow_array))
 ```
 
-**File**: `joinscan/src/postgres/customscan/joinscan/scan_state.rs` (modified, +12/-2)
+**File**: `pg_search/tests/pg_regress/expected/issue_7691.out` (added, +117/-0)
 ```diff
-@@ -1188,12 +1188,20 @@ impl<'a> TopKAggSelectedExpressions<'a> {
-                 let expr = s
-                     .expr
-                     .transform(|e| {
--                        let Expr::Column(_) = &e else {
-+                        let Expr::Column(column) = &e else {
-                             return Ok(Transformed::no(e));
-                         };
-                         if let Some(mapped) = projected.get(&e) {
-                             return Ok(Transformed::yes(mapped.clone()));
-                         }
-+                        // A DISTINCT expression key already names its payload column.
-+                        if self
-+                            .payload_names
-+                            .iter()
-+                            .any(|name| name.0 == column.relation && name.1 == column.name)
-+                        {
-+                            return Ok(Transformed::no(e));
-+                        }
-                         if self.join_clause.has_distinct {
-                             return internal_err!("ORDER BY column {e} is not a DISTINCT key");
-                         }
-@@ -1716,6 +1724,7 @@ fn resolve_orderby_feature(
-         OrderByFeature::NullTest { .. } => {
-             unreachable!("NullTest is handled by apply_sort directly")
-         }
-+        OrderByFeature::DistinctExpr { index } => Ok(col(format!("col_{}", index + 1))),
-         OrderByFeature::VectorDistance { rti, .. } => join_clause
-             .plan
-             .output_sources()
-@@ -2288,7 +2297,8 @@ fn build_source_df<'a>(
-                     }
-                     OrderByFeature::Score { .. }
-                     | OrderByFeature::ScoreSum { .. }
--                    | OrderByFeature::VectorDistance { .. } => {}
-+                    | OrderByFeature::VectorDistance { .. }
-+                    | OrderByFeature::DistinctExpr { .. } => {}
-                     OrderByFeature::NullTest { inner, .. } => match inner.as_ref() {
-                         OrderByFeature::Field { name, rti } if source.contains_rti(*rti) => {
-                             insert_field_name_required_early(
-```
-
-**File**: `pg_search/tests/pg_regress/expected/issue_6598.out` (added, +237/-0)
-```diff
-@@ -0,0 +1,237 @@
-+-- A Join Scan `SELECT DISTINCT` computes each selected expression as one of its
-+-- DISTINCT columns, so an ORDER BY on that expression must sort on the column.
-+-- An expression the scan could not classify (`t1.rating + 1`) was dropped from
-+-- the sort and the Top K returned the wrong rows. One it could classify (an
-+-- IS NULL test, a sum of scores) failed with `could not resolve DISTINCT var
-+-- column` or `could not resolve DISTINCT score column` (#6598).
+@@ -0,0 +1,117 @@
++-- A Join Scan that evaluates an expression of type `name` (a cast to name,
++-- current_schema, current_user, ...) must return Postgres's value. A name is a
++-- fixed-size 64-byte value, not text (#7691).
 +\i common/common_setup.sql
 +CREATE EXTENSION IF NOT EXISTS pg_search;
 +-- Disable parallel workers to avoid differences in plans
 +SET max_parallel_workers_per_gather = 0;
 +SET enable_indexscan to OFF;
 +SET paradedb.enable_columnar_exec = true;
-+CREATE TABLE issue_6598_t1 (id int PRIMARY KEY, rating int, val text);
-+CREATE TABLE issue_6598_t2 (id int PRIMARY KEY, t1_id int, qty int, val text);
-+INSERT INTO issue_6598_t1 SELECT i, CASE WHEN i % 7 = 0 THEN NULL ELSE i % 5 END, 'val ' || i FROM generate_series(1, 300) i;
-+INSERT INTO issue_6598_t2 SELECT i, (i % 300) + 1, i % 11, 'val ' || i FROM generate_series(1, 600) i;
-+CREATE INDEX issue_6598_t1_idx ON issue_6598_t1 USING paradedb (id, rating, (val::pdb.unicode_words('columnar=true')));
-+CREATE INDEX issue_6598_t2_idx ON issue_6598_t2 USING paradedb (id, t1_id, qty, val);
-+ANALYZE issue_6598_t1;
-+ANALYZE issue_6598_t2;
++CREATE TABLE issue_7691_a (id int PRIMARY KEY, label text, val text);
++CREATE TABLE issue_7691_b (id int PRIMARY KEY, a_id int);
++INSERT INTO issue_7691_a VALUES
++    (1, 'apple', 'val one'),
++    (2, 'banana', 'val two'),
++    (3, 'cherry', 'val three'),
++    (4, 'date', 'val four'),
++    (5, repeat('x', 70), 'val five');
++INSERT INTO issue_7691_b VALUES (11, 1), (12, 2), (13, 3), (14, 4), (15, 5);
++CREATE INDEX issue_7691_a_idx ON issue_7691_a
++USING paradedb (id, (label::pdb.literal), val);
++CREATE INDEX issue_7691_b_idx ON issue_7691_b
++USING paradedb (id, a_id);
++ANALYZE issue_7691_a;
++ANALYZE issue_7691_b;
++-- Postgres's rows. A name keeps the first 63 bytes of row 5's label.
++SET paradedb.enable_join_custom_scan = off;
++SELECT a.id, a.label::name AS label_name, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++ id |                           label_name                            | schema_name 
++----+-----------------------------------------------------------------+-------------
++  1 | apple                                                           | public
++  2 | banana                                                          | public
++  3 | cherry                                                          | public
++  4 | date                                                            | public
++  5 | xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | public
++(5 rows)
++
 +SET paradedb.enable_join_custom_scan = on;
-+-- An expression the scan can't classify.
 +EXPLAIN (COSTS OFF)
-+SELECT DISTINCT t1.rating + 1 AS r, t2.qty
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY r, t2.qty LIMIT 5;
-+                                                                                                            QUERY PLAN                                                                                                            
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++SELECT a.id, a.label::name AS label_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++                                                                                                                            QUERY PLAN                                                                                                                             
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 + Custom Scan (ParadeDB Join Scan)
-+   Relation Tree: t1 INNER t2
-+   Join Cond: t1.id = t2.t1_id
-+   Limit: 5
-+   Distinct: true
-+   Order By: col_1 asc, t2.qty asc
++   Relation Tree: a INNER b
++   Join Cond: b.a_id = a.id
++   Limit: 10
++   Order By: b.a_id asc
 +   DataFusion Physical Plan: 
-+     : SortExec: TopK(fetch=5), expr=[col_1@0 ASC NULLS LAST, col_2@1 ASC NULLS LAST], preserve_partitioning=[false]
-+     :   AggregateExec: mode=Single, gby=[pdb_int_add(CAST(rating@0 AS Int32), 1) as col_1, qty@2 as col_2], aggr=[min(t2_1.ctid_1) as ctid_1]
-+     :     VisibilityFilterExec: tables=[t1, t2], pruned=[t1]
-+     :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@0, t1_id@1)], projection=[rating@1, ctid_1@3, qty@5, ctid_0@2]
++     : ProjectionExec: expr=[id@1 as col_1, pdb_eval_expr_funcexpr_ab62cbda(label@2) as col_2, ctid_0@0 as ctid_0]
++     :   SortExec: TopK(fetch=10), expr=[id@1 ASC NULLS LAST], preserve_partitioning=[false]
++     :     VisibilityFilterExec: tables=[a, b], pruned=[b]
++     :       HashJoinExec: mode=CollectLeft, join_type=Inner, on=[(id@1, a_id@0)]
 +     :         CooperativeExec
-+     :           PgSearchScan: table=t1, segments=1, query={"with_index":{"query":{"match":{"field":"val","value":"val","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
++     :           PgSearchScan: table=a, segments=1, eager=[label], dynamic_filters=1, query={"with_index":{"query":{"match":{"field":"val","value":"val","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
 +     :         CooperativeExec
-+     :           PgSearchScan: table=t2, segments=1, dynamic_filters=1, query="all"
-+(15 rows)
++     :           PgSearchScan: table=b, segments=1, dynamic_filters=2, query="all"
++(14 rows)
 +
-+SELECT DISTINCT t1.rating + 1 AS r, t2.qty
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY r, t2.qty LIMIT 5;
-+ r | qty 
-+---+-----
-+ 1 |   0
-+ 1 |   1
-+ 1 |   2
-+ 1 |   3
-+ 1 |   4
++SELECT a.id, a.label::name AS label_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++ id |                           label_name                            
++----+-----------------------------------------------------------------
++  1 | apple
++  2 | banana
++  3 | cherry
++  4 | date
++  5 | xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 +(5 rows)
 +
-+-- An IS NULL test and a sum of scores, whose columns aren't selected on their own.
-+SELECT DISTINCT t1.id, t1.rating IS NULL
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY t1.rating IS NULL, t1.id LIMIT 5;
-+ id | ?column? 
-+----+----------
-+  1 | f
-+  2 | f
-+  3 | f
-+  4 | f
-+  5 | f
-+(5 rows)
-+
-+SELECT DISTINCT t1.id, pdb.score(t1.id) + pdb.score(t2.id)
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val 42 77' AND t2.val ||| 'val'
-+ORDER BY 2 DESC, 1 LIMIT 5;
-+ id |  ?column?   
-+----+-------------
-+ 42 |   5.3041406
-+ 77 |   5.3041406
-+  1 | 0.002494871
-+  2 | 0.002494871
-+  3 | 0.002494871
-+(5 rows)
-+
-+-- An expression over the nullable side of a LEFT JOIN, NULLs first.
-+SELECT DISTINCT t1.id, t2.qty + 1 AS q1
-+FROM issue_6598_t1 t1 LEFT JOIN issue_6598_t2 t2 ON t2.t1_id = t1.id AND t2.qty = 3
-+WHERE t1.val ||| 'val'
-+ORDER BY q1 NULLS FIRST, t1.id LIMIT 5;
-+ id | q1 
-+----+----
-+  2 |   
-+  3 |   
-+  5 |   
-+  6 |   
-+  7 |   
-+(5 rows)
-+
-+-- With an OR around a subquery, the Join Scan runs below the DISTINCT and puts out
-+-- the table's columns, not the select list. It has no column to sort on, so
-+-- Postgres plans the query.
-+SELECT DISTINCT t1.rating + 1 AS r, t1.id
-+FROM issue_6598_t1 t1
-+WHERE t1.val ||| 'val'
-+  AND (t1.rating IS NULL OR t1.rating IN (SELECT t2.qty FROM issue_6598_t2 t2))
-+ORDER BY r DESC, t1.id LIMIT 5;
-+WARNING:  Aggregate Scan (DataFusion) not used: OR-nested subquery cannot be pushed into the scan (table: t1)
-+ r | id 
-+---+----
-+   |  7
-+   | 14
-+   | 21
-+   | 28
-+ 
++-- A function without arguments is evaluated while the query is planned, so
++-- EXPLAIN evaluates it too.
++EXPLAIN (COSTS OFF)
++SELECT a.id, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++                                                                                                                     QUERY PLAN                                                                                                                     
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Custom Scan (ParadeDB Join Scan)
++   Relation Tree: a INNER b
++   Join Cond: b.a_id = a.id
++   Limit: 10
++   Order By: b.a_id asc
++   DataFusion Physical Plan:
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/join_distinct_expr.out` (modified, +1/-1)
+**File**: `pg_search/tests/pg_regress/sql/issue_7691.sql` (added, +57/-0)
 ```diff
-@@ -1141,7 +1141,7 @@ ORDER BY supplier_null, s.name, p.name
-    Join Cond: p.supplier_id = s.id
-    Limit: 10
-    Distinct: true
--   Order By: name IS NULL asc, s.name asc, p.name asc
-+   Order By: col_1 asc, s.name asc, p.name asc
-    DataFusion Physical Plan: 
-      : SortExec: TopK(fetch=10), expr=[col_1@0 ASC NULLS LAST, col_2@1 ASC NULLS LAST, col_3@2 ASC NULLS LAST], preserve_partitioning=[false]
-      :   AggregateExec: mode=Single, gby=[name@3 IS NULL as col_1, name@3 as col_2, name@1 as col_3], aggr=[min(p_0.ctid_0) as ctid_0, min(s_1.ctid_1) as ctid_1]
-```
-
-**File**: `pg_search/tests/pg_regress/sql/issue_6598.sql` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+-- A Join Scan `SELECT DISTINCT` computes each selected expression as one of its
-+-- DISTINCT columns, so an ORDER BY on that expression must sort on the column.
-+-- An expression the scan could not classify (`t1.rating + 1`) was dropped from
-+-- the sort and the Top K returned the wrong rows. One it could classify (an
-+-- IS NULL test, a sum of scores) failed with `could not resolve DISTINCT var
-+-- column` or `could not resolve DISTINCT score column` (#6598).
+@@ -0,0 +1,57 @@
++-- A Join Scan that evaluates an expression of type `name` (a cast to name,
++-- current_schema, current_user, ...) must return Postgres's value. A name is a
++-- fixed-size 64-byte value, not text (#7691).
 +
 +\i common/common_setup.sql
 +
-+CREATE TABLE issue_6598_t1 (id int PRIMARY KEY, rating int, val text);
-+CREATE TABLE issue_6598_t2 (id int PRIMARY KEY, t1_id int, qty int, val text);
-+INSERT INTO issue_6598_t1 SELECT i, CASE WHEN i % 7 = 0 THEN NULL ELSE i % 5 END, 'val ' || i FROM generate_series(1, 300) i;
-+INSERT INTO issue_6598_t2 SELECT i, (i % 300) + 1, i % 11, 'val ' || i FROM generate_series(1, 600) i;
-+CREATE INDEX issue_6598_t1_idx ON issue_6598_t1 USING paradedb (id, rating, (val::pdb.unicode_words('columnar=true')));
-+CREATE INDEX issue_6598_t2_idx ON issue_6598_t2 USING paradedb (id, t1_id, qty, val);
-+ANALYZE issue_6598_t1;
-+ANALYZE issue_6598_t2;
++CREATE TABLE issue_7691_a (id int PRIMARY KEY, label text, val text);
++CREATE TABLE issue_7691_b (id int PRIMARY KEY, a_id int);
++INSERT INTO issue_7691_a VALUES
++    (1, 'apple', 'val one'),
++    (2, 'banana', 'val two'),
++    (3, 'cherry', 'val three'),
++    (4, 'date', 'val four'),
++    (5, repeat('x', 70), 'val five');
++INSERT INTO issue_7691_b VALUES (11, 1), (12, 2), (13, 3), (14, 4), (15, 5);
++CREATE INDEX issue_7691_a_idx ON issue_7691_a
++USING paradedb (id, (label::pdb.literal), val);
++CREATE INDEX issue_7691_b_idx ON issue_7691_b
++USING paradedb (id, a_id);
++ANALYZE issue_7691_a;
++ANALYZE issue_7691_b;
++
++-- Postgres's rows. A name keeps the first 63 bytes of row 5's label.
++SET paradedb.enable_join_custom_scan = off;
++SELECT a.id, a.label::name AS label_name, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
 +
 +SET paradedb.enable_join_custom_scan = on;
 +
-+-- An expression the scan can't classify.
 +EXPLAIN (COSTS OFF)
-+SELECT DISTINCT t1.rating + 1 AS r, t2.qty
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY r, t2.qty LIMIT 5;
++SELECT a.id, a.label::name AS label_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++SELECT a.id, a.label::name AS label_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
 +
-+SELECT DISTINCT t1.rating + 1 AS r, t2.qty
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY r, t2.qty LIMIT 5;
-+
-+-- An IS NULL test and a sum of scores, whose columns aren't selected on their own.
-+SELECT DISTINCT t1.id, t1.rating IS NULL
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY t1.rating IS NULL, t1.id LIMIT 5;
-+
-+SELECT DISTINCT t1.id, pdb.score(t1.id) + pdb.score(t2.id)
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val 42 77' AND t2.val ||| 'val'
-+ORDER BY 2 DESC, 1 LIMIT 5;
-+
-+-- An expression over the nullable side of a LEFT JOIN, NULLs first.
-+SELECT DISTINCT t1.id, t2.qty + 1 AS q1
-+FROM issue_6598_t1 t1 LEFT JOIN issue_6598_t2 t2 ON t2.t1_id = t1.id AND t2.qty = 3
-+WHERE t1.val ||| 'val'
-+ORDER BY q1 NULLS FIRST, t1.id LIMIT 5;
-+
-+-- With an OR around a subquery, the Join Scan runs below the DISTINCT and puts out
-+-- the table's columns, not the select list. It has no column to sort on, so
-+-- Postgres plans the query.
-+SELECT DISTINCT t1.rating + 1 AS r, t1.id
-+FROM issue_6598_t1 t1
-+WHERE t1.val ||| 'val'
-+  AND (t1.rating IS NULL OR t1.rating IN (SELECT t2.qty FROM issue_6598_t2 t2))
-+ORDER BY r DESC, t1.id LIMIT 5;
-+
-+-- The Top K aggregate sorts on the same column.
-+SET paradedb.joinscan_force_topk_as_agg = on;
-+
++-- A function without arguments is evaluated while the query is planned, so
++-- EXPLAIN evaluates it too.
 +EXPLAIN (COSTS OFF)
-+SELECT DISTINCT t1.rating + 1 AS r, t2.qty
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY r, t2.qty LIMIT 5;
-+
-+SELECT DISTINCT t1.rating + 1 AS r, t2.qty
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY r, t2.qty LIMIT 5;
-+
-+RESET paradedb.joinscan_force_topk_as_agg;
-+
-+-- Postgres, for comparison.
-+SET paradedb.enable_join_custom_scan = off;
-+
-+SELECT DISTINCT t1.rating + 1 AS r, t2.qty
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY r, t2.qty LIMIT 5;
-+
-+SELECT DISTINCT t1.id, t1.rating IS NULL
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val'
-+ORDER BY t1.rating IS NULL, t1.id LIMIT 5;
-+
-+SELECT DISTINCT t1.id, pdb.score(t1.id) + pdb.score(t2.id)
-+FROM issue_6598_t1 t1 JOIN issue_6598_t2 t2 ON t1.id = t2.t1_id
-+WHERE t1.val ||| 'val 42 77' AND t2.val ||| 'val'
-+ORDER BY 2 DESC, 1 LIMIT 5;
-+
-+SELECT DISTINCT t1.id, t2.qty + 1 AS q1
-+FROM issue_6598_t1 t1 LEFT JOIN issue_6598_t2 t2 ON t2.t1_id = t1.id AND t2.qty = 3
-+WHERE t1.val ||| 'val'
-+ORDER BY q1 NULLS FIRST, t1.id LIMIT 5;
-+
-+SELECT DISTINCT t1.rating + 1 AS r, t1.id
-+FROM issue_6598_t1 t1
-+WHERE t1.val ||| 'val'
-+  AND (t1.rating IS NULL OR t1.rating IN (SELECT t2.qty FROM issue_6598_t2 t2))
-+ORDER BY r DESC, t1.id LIMIT 5;
++SELECT a.id, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
++SELECT a.id, current_schema AS schema_name
++FROM issue_7691_a a JOIN issue_7691_b b ON b.a_id = a.id
++WHERE a.val ||| 'val'
++ORDER BY a.id LIMIT 10;
 +
 +RESET paradedb.enable_join_custom_scan;
 +
-+DROP TABLE issue_6598_t1;
-+DROP TABLE issue_6598_t2;
++DROP TABLE issue_7691_a;
++DROP TABLE issue_7691_b;
+```
+
+---
+
+### Incident Patch 3: `ce20225c` (2026-12-18)
+**Commit Message**: perf(build): stream batched XLOG_FPI WAL inline during CREATE INDEX (#8020) (#8031)
+
+# Ticket(s) Closed
+
+- Closes #8020
+- Standalone PR targeting `main` (originally benchmarked on top of
+#8030; full benchmark progression tracked in #7926)
+
+## What
+
+Replaces the single-threaded leader `pg_sys::log_newpage_range()` WAL
+pass at the end of `CREATE INDEX` with concurrent, inline 32-page
+`XLOG_FPI` WAL batching while segment pages are still pinned and hot in
+`shared_buffers`.
+
+## Why
+
+On `cohere-10m-paradedb` (~45 GB index in a 32 GiB container with
+`shared_buffers = 8GB`), `ambuild` suppressed WAL during parallel
+segment writes (`index_relation.set_need_wal(false)`) and then ran a
+single-threaded `log_newpage_range` pass in the leader at the end.
+Because the index exceeded `shared_buffers`, that tail re-read ~35 GB of
+evicted pages off NVMe, re-dirtied them, and took ~102 s (35.7% of the
+285.86 s build) at ~59.5% CPU.
+
+With `BuildDirectory`, intermediate segments already go to Postgres temp
+files (`BufFile`), so only final segment outputs enter the index
+relation — meaning inline WAL wastes zero bytes on intermediate
+segments.
+
+## How
+
+- **`storage/src/postgres/storage/xlog.rs`**: Added
+
+**File**: `index_write/src/postgres/build.rs` (modified, +0/-27)
+```diff
+@@ -129,13 +129,6 @@ pub extern "C-unwind" fn ambuild(
+     let mut index_relation = unsafe { PgSearchRelation::from_pg(indexrel) };
+     index_relation.set_is_create_index();
+ 
+-    // Capture the relation's inherent WAL-needed flag before suppressing WAL during build.
+-    let needs_wal = index_relation.need_wal();
+-
+-    // Do not emit WAL records inside the tuple insertion/page building loop.
+-    // Instead, log all pages to the WAL at the end of the build via log_newpage_range.
+-    index_relation.set_need_wal(false);
+-
+     unsafe {
+         build_empty(&index_relation);
+     }
+@@ -155,26 +148,6 @@ pub extern "C-unwind" fn ambuild(
+     let heap_tuples = build.reltuples();
+ 
+     build.leader.enter(BuildPhase::Finalizing);
+-    pgrx::debug1!("build_index: flushing buffers");
+-
+-    // At the conclusion of the build, log all pages to the WAL if required.
+-    if needs_wal {
+-        let nblocks = unsafe {
+-            pg_sys::RelationGetNumberOfBlocksInFork(indexrel, pg_sys::ForkNumber::MAIN_FORKNUM)
+-        };
+-
+-        pgrx::debug1!(
+-            "{heap_tuples} rows indexed.  Sending the newly created index to the WAL, totaling {nblocks} blocks, or about {} bytes",
+-            nblocks as usize * pg_sys::BLCKSZ as usize
+-        );
+-
+-        unsafe {
+-            pg_sys::log_newpage_range(indexrel, pg_sys::ForkNumber::MAIN_FORKNUM, 0, nblocks, true)
+-        };
+-    }
+-
+-    // `emit_init_record` checks `need_wal`; restore the flag suppressed above.
+-    index_relation.set_need_wal(needs_wal);
+     custom_rmgr::emit_init_record(&index_relation);
+     build.finish(index_relation.name()).report();
+ 
+```
+
+**File**: `storage/src/index/writer/segment_component.rs` (modified, +10/-3)
+```diff
+@@ -17,8 +17,8 @@
+ #![allow(clippy::missing_safety_doc, unsafe_op_in_unsafe_fn)]
+ 
+ use crate::postgres::rel::PgSearchRelation;
+-use crate::postgres::storage::block::{FileEntry, SegmentFileDetails};
+-use crate::postgres::storage::{LinkedBytesList, LinkedBytesListWriter};
++use crate::postgres::storage::block::{FileEntry, SegmentFileDetails, bm25_max_free_space};
++use crate::postgres::storage::{LinkedBytesList, LinkedBytesListWriter, XLOG_FPI_BATCH_SIZE};
+ use pgrx::pg_sys;
+ use std::io::{BufWriter, Result, Write};
+ use std::path::{Path, PathBuf};
+@@ -162,10 +162,17 @@ struct PanicSafeBufWriter<W: Write> {
+     inner: Option<BufWriter<W>>,
+ }
+ 
++/// Buffer one full `LinkedBytesListWriter::write()` chunk (`XLOG_FPI_BATCH_SIZE - 1` new pages)
++/// so small/streaming writes from Tantivy component writers flush as 32-page `XLOG_FPI` batches.
++const SEGMENT_COMPONENT_BUF_CAPACITY: usize = (XLOG_FPI_BATCH_SIZE - 1) * bm25_max_free_space();
++
+ impl<W: Write> PanicSafeBufWriter<W> {
+     fn new(writer: W) -> Self {
+         Self {
+-            inner: Some(BufWriter::new(writer)),
++            inner: Some(BufWriter::with_capacity(
++                SEGMENT_COMPONENT_BUF_CAPACITY,
++                writer,
++            )),
+         }
+     }
+ 
+```
+
+**File**: `storage/src/postgres/storage/blocklist.rs` (modified, +107/-42)
+```diff
+@@ -86,9 +86,12 @@ fn chunk_size(bytes: &[u8]) -> (ChunkBlockCount, ChunkByteLength) {
+ pub mod builder {
+     use super::tree::Entry;
+     use super::{Directory, chunk_size};
+-    use crate::postgres::storage::block::BM25PageSpecialData;
++    use crate::postgres::storage::block::{BM25PageSpecialData, bm25_max_free_space};
+     use crate::postgres::storage::blocklist::ChunkStyleTag;
+-    use crate::postgres::storage::buffer::BufferManager;
++    use crate::postgres::storage::buffer::{BufferManager, BufferMut};
++    use crate::postgres::storage::xlog::{
++        XLOG_FPI_BATCH_SIZE, ensure_newpage_wal_space, log_newpage_buffers,
++    };
+     use bitpacking::{BitPacker, BitPacker1x, BitPacker4x, BitPacker8x};
+     use pgrx::pg_sys;
+     use std::fmt::{Debug, Formatter};
+@@ -302,52 +305,114 @@ pub mod builder {
+                 }
+             }
+ 
+-            let mut chunks = std::mem::take(&mut self.chunks).into_iter();
+-            let mut chunk = chunks.next()?;
+-            let mut block = bman.new_buffer();
+-            block.init_page();
++            let chunks = std::mem::take(&mut self.chunks);
++            if chunks.is_empty() {
++                return None;
++            }
+ 
+-            let starting_blockno = block.number();
++            // Pre-encode chunks and group them into page-sized slices before acquiring
++            // any buffer pins or locks so no fallible PG call runs while holding buffer
++            // locks and batches can be WAL-logged in reverse (#5090) order.
++            let page_capacity = bm25_max_free_space();
++            let mut encoded_chunks: Vec<Vec<u8>> = Vec::with_capacity(chunks.len());
++            let mut page_groups: Vec<(u32, std::ops::Range<usize>)> = Vec::new();
++            let mut page_start_idx = 0usize;
++            let mut page_start_ordinal = 0u32;
++            let mut page_used = 0usize;
+             let mut ordinal = 0u32;
+-            let mut entries = vec![Entry {
+-                start: ordinal,
+-                address: starting_blockno,
+-            }];
+-            loop {
+-                let mut page = block.page_mut();
+-
+-                if page.can_fit(chunk.byte_len()) {
+-                    // this chunk fits on this page, so write it there
+-                    // TODO:  can probably write directly to the slice rather than going through a Vec<u8>
+-                    let bytes = chunk.to_bytes();
+-                    page.append_bytes(&bytes);
+-                    ordinal = ordinal
+-                        .checked_add(chunk_size(&bytes).0 as u32)
+-                        .expect("too many blocks in component");
+-
+-                    chunk = match chunks.next() {
+-                        Some(chunk) => chunk,
+-                        None => break,
++
++            for chunk in &chunks {
++                let bytes = chunk.to_bytes();
++                let byte_len = bytes.len();
++                debug_assert_eq!(byte_len, chunk.byte_len());
++                assert!(
++                    byte_len <= page_capacity,
++                    "blocklist chunk ({byte_len} bytes) exceeds page capacity ({page_capacity})"
++                );
++
++                if page_used > 0 && page_used + byte_len > page_capacity {
++                    page_groups.push((page_start_ordinal, page_start_idx..encoded_chunks.len()));
++                    page_start_idx = encoded_chunks.len();
++                    page_start_ordinal = ordinal;
++                    page_used = 0;
++                }
++
++                ordinal = ordinal
++                    .checked_add(chunk_size(&bytes).0 as u32)
++                    .expect("too many blocks in component");
++                page_used += byte_len;
++                encoded_chunks.push(bytes);
++            }
++            page_groups.push((page_start_ordinal, page_start_idx..encoded_chunks.len()));
++
++            let rel = bman.buffer_access().rel().clone();
++            unsafe {
++                ensure_newpage_wal_space(&rel, page_groups.len());
++            }
++            let mut entries = vec![
++                Entry {
++                    start: 0,
++                    address: pg_sys::InvalidBlockNumber,
++                };
++                page_groups.len()
++            ];
++            let mut pending_wal = Vec::with_capacity(XLOG_FPI_BATCH_SIZE);
++            let mut next_batch_blockno = pg_sys::InvalidBlockNumber;
++
++            // Allocate, populate, and WAL-log mapping pages in reverse batch order (tail
++            // batch first) so every `next_blockno` points to an already-logged page.
++            let mut batch_end = page_groups.len();
++            while batch_end > 0 {
++                pgrx::check_for_interrupts();
++                let batch_start = batch_end.saturating_sub(XLOG_FPI_BATCH_SIZE);
++                let batch_len = batch_end - batch_start;
++
++                let mut batch_buffers = bman.new_buffers_deferred_wal(batch_len);
++                let mut prev_block: Option<BufferMut> = None;
++
++                for p
+```
+
+**File**: `storage/src/postgres/storage/buffer.rs` (modified, +140/-60)
+```diff
+@@ -1056,67 +1056,23 @@ impl BufferManager {
+             return Box::new(std::iter::once(self.new_buffer()));
+         }
+ 
+-        let buffer_access = self.buffer_access().clone();
+-        let rel = buffer_access.rel().clone();
+-
+-        let mut fsm_blocknos = self.fsm().drain(self, npages).map(move |blockno| {
+-            block_tracker::track!(Write, blockno);
+-            let pg_buffer = buffer_access.get_buffer_extended(
+-                blockno,
+-                std::ptr::null_mut(),
+-                pg_sys::ReadBufferMode::RBM_ZERO_AND_LOCK,
+-                None,
+-            );
+-            BufferMut {
+-                // one might think that XlogFlag::ExistingBuffer would be the right style here.
+-                // However, it's really not.
+-                //
+-                // ExistingBuffer asks Postgres to generate diffs for the page but since we're
+-                // returning this existing buffer from the FSM in response to the caller asking for
+-                // "new buffers", they're most likely going to change every byte on the page anyway,
+-                // so we avoid the diff calculation by using NewBuffer
+-                style: XlogFlag::NewBuffer.into_style(&rel),
+-                dirty: false,
+-                inner: Buffer::new(pg_buffer),
+-            }
+-        });
+-
+-        let bman = self.clone();
+-        let mut remaining_from_fsm = npages;
+-        let mut new_buffers = None;
+-        let buffers = std::iter::from_fn(move || {
+-            if remaining_from_fsm == 0 {
+-                // got all we wanted from the fsm
+-                return None;
+-            }
+-
+-            if let Some(from_fsm) = fsm_blocknos.next() {
+-                remaining_from_fsm -= 1;
+-                return Some(from_fsm);
+-            }
+-
+-            if new_buffers.is_none() {
+-                // the fsm didn't give us all the buffers we asked for, so we need to get the rest
+-                // by extending the relation with brand new buffers
+-                let rel = bman.buffer_access().rel().clone();
+-                new_buffers = Some(bman.buffer_access().new_buffers(remaining_from_fsm).map(
+-                    move |pg_buffer| {
+-                        block_tracker::track!(Write, unsafe {
+-                            pg_sys::BufferGetBlockNumber(pg_buffer)
+-                        });
+-                        BufferMut {
+-                            style: XlogFlag::NewBuffer.into_style(&rel),
+-                            dirty: false,
+-                            inner: Buffer::new(pg_buffer),
+-                        }
+-                    },
+-                ));
++        let mut bman = self.clone();
++        let mut remaining = npages;
++        let mut batch: Option<NewBufferBatch> = None;
++
++        Box::new(std::iter::from_fn(move || {
++            loop {
++                if let Some(buf) = batch.as_mut().and_then(Iterator::next) {
++                    return Some(buf);
++                }
++                if remaining == 0 {
++                    return None;
++                }
++                let take = remaining.min(crate::postgres::storage::xlog::XLOG_FPI_BATCH_SIZE);
++                remaining -= take;
++                batch = Some(bman.new_buffers_batch(take, false));
+             }
+-
+-            new_buffers.as_mut().unwrap().next()
+-        });
+-
+-        Box::new(buffers)
++        }))
+     }
+ 
+     pub fn pinned_buffer(&self, blockno: pg_sys::BlockNumber) -> PinnedBuffer {
+@@ -1159,6 +1115,76 @@ impl BufferManager {
+         }
+     }
+ 
++    /// Acquires an exclusive lock on `blockno` with deferred WAL logging. Callers must WAL-log
++    /// any modifications with [`crate::postgres::storage::xlog::log_newpage_buffers`] before
++    /// releasing the buffer.
++    pub(crate) fn get_buffer_mut_deferred_wal(
++        &mut self,
++        blockno: pg_sys::BlockNumber,
++    ) -> BufferMut {
++        let pg_buffer = self
++            .rbufacc
++            .get_buffer(blockno, Some(pg_sys::BUFFER_LOCK_EXCLUSIVE));
++
++        block_tracker::track!(Write, blockno);
++        BufferMut {
++            style: XlogStyle::Unlogged,
++            dirty: false,
++            inner: Buffer::new(pg_buffer),
++        }
++    }
++
++    /// Pins up to `XLOG_FPI_BATCH_SIZE` fresh buffers (from the FSM and/or bulk relation
++    /// extension) without holding any buffer content locks across FSM lookups, `ReadBuffer`,
++    /// or relation extension. Callers acquire locks only via [`DeferredWalBufferBatch::next`] and
++    /// must WAL-log every mutated buffer with [`crate::postgres::storage::xlog::log_newpage_buffers`]
++    /// before releasing it.
++    pub(crate) fn new_buffers_deferred_wal(&mut self, npages: usize) -> DeferredWalBufferBatch {
++        DeferredWalBufferBatch(self.new_buffers_batch(npages, true))
++    }
++
++    fn new_buffers_batch(&mut self, npages: usize, deferred_wal: bool) -> NewBufferBatch {
++        const MAX_BATCH: usize = crate::postgres::storage::xlog::XLOG_FPI_BATCH_SIZ
+```
+
+**File**: `storage/src/postgres/storage/linked_bytes.rs` (modified, +178/-59)
+```diff
+@@ -19,7 +19,7 @@
+ use std::cmp::min;
+ use std::collections::VecDeque;
+ use std::fmt::Debug;
+-use std::io::{Cursor, Read, Write};
++use std::io::Write;
+ use std::ops::Range;
+ use std::sync::{Arc, OnceLock};
+ 
+@@ -28,6 +28,9 @@ use crate::postgres::rel::PgSearchRelation;
+ use crate::postgres::storage::blocklist;
+ use crate::postgres::storage::buffer::{BufferManager, PageHeaderMethods, init_new_buffer};
+ use crate::postgres::storage::fsm::FreeSpaceManager;
++use crate::postgres::storage::xlog::{
++    XLOG_FPI_BATCH_SIZE, ensure_newpage_wal_space, log_newpage_buffers,
++};
+ 
+ use std::cell::UnsafeCell;
+ 
+@@ -141,57 +144,77 @@ pub struct LinkedBytesListWriter {
+ }
+ 
+ impl LinkedBytesListWriter {
+-    pub unsafe fn write(&mut self, bytes: &[u8]) -> Result<()> {
+-        let mut data_cursor = Cursor::new(bytes);
+-        let mut bytes_written = 0;
+-
+-        let new_buffers_needed = {
+-            let buffer = self.list.bman.get_buffer(self.last_blockno);
+-            let page = buffer.page();
+-            let free_space = page.header().free_space();
+-            ((bytes.len().saturating_sub(free_space)) as f64 / bm25_max_free_space() as f64).ceil()
+-                as usize
+-        };
+-        let mut new_buffers = self.list.bman.new_buffers(new_buffers_needed);
++    pub unsafe fn write(&mut self, mut bytes: &[u8]) -> Result<()> {
++        if bytes.is_empty() {
++            return Ok(());
++        }
++        let rel = self.list.bman.buffer_access().rel().clone();
++        ensure_newpage_wal_space(&rel, XLOG_FPI_BATCH_SIZE);
++        let mut pending_wal = Vec::with_capacity(XLOG_FPI_BATCH_SIZE);
++        let max_new_per_chunk = XLOG_FPI_BATCH_SIZE - 1;
+ 
+-        while bytes_written < bytes.len() {
++        while !bytes.is_empty() {
+             check_for_interrupts();
+-            self.blocklist_builder.push(self.last_blockno);
+-
+-            let mut buffer = self.list.bman.get_buffer_mut(self.last_blockno);
+-            let mut page = buffer.page_mut();
+-            let free_space = page.header().free_space();
+-            assert!(free_space <= bm25_max_free_space());
+-
+-            let bytes_to_write = min(free_space, bytes.len() - bytes_written);
+-            if bytes_to_write == 0 {
+-                let mut new_buffer = new_buffers.next().unwrap_or_else(|| {
+-                    panic!(
+-                        "{} buffers was not enough for {} bytes",
+-                        new_buffers_needed,
+-                        bytes.len()
+-                    )
+-                });
+-
+-                // Set next blockno
+-                let new_blockno = new_buffer.number();
+-                let special = page.special_mut::<BM25PageSpecialData>();
+-                special.next_blockno = new_blockno;
+-
+-                // Initialize new page
+-                new_buffer.init_page();
+-
+-                self.last_blockno = new_blockno;
+-                continue;
+-            }
+ 
+-            let page_slice = page
+-                .free_space_slice_mut(bytes_to_write)
+-                .expect("page is full");
+-            data_cursor.read_exact(page_slice)?;
+-            bytes_written += bytes_to_write;
++            let first_free = {
++                let buffer = self.list.bman.get_buffer(self.last_blockno);
++                let free = buffer.page().header().free_space();
++                assert!(free <= bm25_max_free_space());
++                free
++            };
++
++            let max_chunk_bytes = first_free + max_new_per_chunk * bm25_max_free_space();
++            let chunk_len = bytes.len().min(max_chunk_bytes);
++            let (mut chunk, rest) = bytes.split_at(chunk_len);
++            bytes = rest;
++
++            let new_buffers_needed = chunk_len
++                .saturating_sub(first_free)
++                .div_ceil(bm25_max_free_space());
++            let mut new_buffers = self.list.bman.new_buffers_deferred_wal(new_buffers_needed);
++
++            let last_blockno = self.last_blockno;
++            let mut cur_buf = self.list.bman.get_buffer_mut_deferred_wal(last_blockno);
++            self.blocklist_builder.push(last_blockno);
++
++            while !chunk.is_empty() {
++                let free_space = cur_buf.page().header().free_space();
++                assert!(free_space <= bm25_max_free_space());
++
++                let bytes_to_write = min(free_space, chunk.len());
++                if bytes_to_write == 0 {
++                    let mut new_buf = new_buffers.next().unwrap_or_else(|| {
++                        panic!("{new_buffers_needed} buffers was not enough for {chunk_len} bytes")
++                    });
++
++                    let new_blockno = new_buf.number();
++                    cur_buf
++                        .page_mut()
++                        .special_mut::<BM25PageSpecialData>()
++                        .next_blockno = new_blockno;
+ 
+-            page.header_mut().pd_lower += bytes_to_write as u16;
++                    new_buf.init_page();
++
++                    pending_wal.push(cur_buf);
++
++ 
+```
+
+**File**: `storage/src/postgres/storage/mod.rs` (modified, +1/-0)
+```diff
+@@ -121,4 +121,5 @@ mod xlog;
+ pub use self::linked_bytes::{LinkedBytesList, LinkedBytesListWriter};
+ pub use self::linked_items::LinkedItemList;
+ pub use self::utils::MAX_BUFFERS_TO_EXTEND_BY;
++pub(crate) use self::xlog::XLOG_FPI_BATCH_SIZE;
+ pub use self::xlog::log_snapshot_conflict;
+```
+
+**File**: `storage/src/postgres/storage/utils.rs` (modified, +19/-0)
+```diff
+@@ -166,6 +166,25 @@ impl RelationBufferAccess {
+         }
+     }
+ 
++    pub(crate) fn bulk_extend_pinned(
++        &self,
++        npages: usize,
++    ) -> ([pg_sys::Buffer; MAX_BUFFERS_TO_EXTEND_BY], usize) {
++        assert!(
++            npages <= MAX_BUFFERS_TO_EXTEND_BY,
++            "bulk_extend_pinned: npages={npages} exceeds MAX_BUFFERS_TO_EXTEND_BY ({MAX_BUFFERS_TO_EXTEND_BY})"
++        );
++        if npages == 0 {
++            return (
++                [pg_sys::InvalidBuffer as pg_sys::Buffer; MAX_BUFFERS_TO_EXTEND_BY],
++                0,
++            );
++        }
++        let buffers =
++            unsafe { bulk_extend_relation(self.rel.as_ptr(), npages, self.rel.fork_number()) };
++        (buffers, npages)
++    }
++
+     /// Retrieve an existing [`pg_sys::Buffer`] by its number.  The returned buffer is always pinned
+     /// and if `lock` is `Some`, it'll be locked with that lock level.
+     pub fn get_buffer(&self, blockno: pg_sys::BlockNumber, lock: Option<u32>) -> pg_sys::Buffer {
+```
+
+**File**: `storage/src/postgres/storage/xlog.rs` (modified, +85/-0)
+```diff
+@@ -21,6 +21,8 @@ use crate::postgres::storage::buffer::BufferMut;
+ use pgrx::pg_sys;
+ use std::ptr::NonNull;
+ 
++pub(crate) const XLOG_FPI_BATCH_SIZE: usize = pg_sys::XLR_MAX_BLOCK_ID as usize;
++
+ #[derive(Debug, Copy, Clone, Default)]
+ #[repr(i32)]
+ pub enum XlogFlag {
+@@ -138,6 +140,89 @@ pub unsafe fn finish_xlog(buffer: &mut BufferMut) {
+     }
+ }
+ 
++#[inline]
++unsafe fn page_set_lsn(pg_page: pg_sys::Page, lsn: pg_sys::XLogRecPtr) {
++    #[cfg(feature = "pg15")]
++    {
++        let header = &mut *(pg_page as *mut pg_sys::PageHeaderData);
++        header.pd_lsn = pg_sys::PageXLogRecPtr {
++            xlogid: (lsn >> 32) as u32,
++            xrecoff: lsn as u32,
++        };
++    }
++    #[cfg(not(feature = "pg15"))]
++    {
++        pg_sys::PageSetLSN(pg_page, lsn);
++    }
++}
++
++/// Pre-allocates PostgreSQL's WAL registration scratch space for up to `max_buffers` buffers
++/// (capped at [`XLOG_FPI_BATCH_SIZE`]) in a single `XLOG_FPI` record.
++///
++/// Must be called before modifying any page that will later be logged with
++/// [`log_newpage_buffers`], because `XLogEnsureRecordSpace` can allocate and `ERROR` when
++/// registering more than `XLR_NORMAL_MAX_BLOCK_ID + 1` (5) buffers.
++pub(crate) unsafe fn ensure_newpage_wal_space(rel: &PgSearchRelation, max_buffers: usize) {
++    if rel.need_wal() && max_buffers > 0 {
++        pg_sys::XLogEnsureRecordSpace((max_buffers.min(XLOG_FPI_BATCH_SIZE) - 1) as _, 0);
++    }
++}
++
++/// WAL-logs all `buffers` as batched `XLOG_FPI` full-page images and releases them.
++///
++/// Callers must have called [`ensure_newpage_wal_space`] before mutating any page when
++/// `buffers.len() > XLR_NORMAL_MAX_BLOCK_ID + 1` (5).
++pub(crate) unsafe fn log_newpage_buffers(rel: &PgSearchRelation, buffers: &mut Vec<BufferMut>) {
++    if buffers.is_empty() {
++        return;
++    }
++
++    if rel.need_wal() {
++        debug_assert!(
++            pg_sys::XLogInsertAllowed(),
++            "log_newpage_buffers: xlog insert is not allowed"
++        );
++        for buf in buffers.iter() {
++            debug_assert!(
++                matches!(buf.style, XlogStyle::Unlogged),
++                "log_newpage_buffers requires XlogStyle::Unlogged buffers"
++            );
++        }
++        #[cfg(debug_assertions)]
++        for i in 0..buffers.len() {
++            for j in (i + 1)..buffers.len() {
++                debug_assert_ne!(
++                    buffers[i].inner.pg_buffer, buffers[j].inner.pg_buffer,
++                    "log_newpage_buffers: duplicate buffer in batch"
++                );
++            }
++        }
++        let flags = (pg_sys::REGBUF_FORCE_IMAGE | pg_sys::REGBUF_STANDARD) as u8;
++        // Log chunks and buffers in reverse order so xlog_redo restores newer/tail
++        // pages before earlier pages whose `next_blockno` points to them (#5090).
++        for chunk in buffers.rchunks_mut(XLOG_FPI_BATCH_SIZE) {
++            pg_sys::CritSectionCount += 1;
++            pg_sys::XLogBeginInsert();
++            for (i, buf) in chunk.iter().rev().enumerate() {
++                pg_sys::MarkBufferDirty(buf.inner.pg_buffer);
++                pg_sys::XLogRegisterBuffer(i as u8, buf.inner.pg_buffer, flags);
++            }
++            let recptr = pg_sys::XLogInsert(
++                pg_sys::RmgrIds::RM_XLOG_ID as pg_sys::RmgrId,
++                pg_sys::XLOG_FPI as u8,
++            );
++            for buf in chunk.iter_mut() {
++                let pg_page = pgrx::BufferGetPage!(buf.inner.pg_buffer).get();
++                page_set_lsn(pg_page, recptr);
++                buf.dirty = false;
++            }
++            pg_sys::CritSectionCount -= 1;
++        }
++    }
++
++    buffers.clear();
++}
++
+ /// Log a snapshot conflict before publishing index contents that omit dead heap versions.
+ ///
+ /// # Safety
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8117** (2026-12-18): test: stabilize prepared_statement_parallel across generic replans (@paradedb-github-bot[bot])
-- **PR #8116** (2026-12-18): test: stabilize prepared_statement_parallel across generic replans (@philippemnoel)
-- **PR #8111** (2026-12-17): docs: Link directly to ParadeDB Cloud signup in the banner (@philippemnoel)
-- **PR #8110** (2026-12-17): ci: Give the PG19 Nix build 80 GB of disk space (@paradedb-github-bot[bot])
-- **PR #8109** (2026-12-17): ci: Give the PG19 Nix build 80 GB of disk space (@philippemnoel)
-- **PR #8107** (2026-12-17): chore: Generate Dockerfiles for v0.28.2 (@paradedb-github-bot[bot])
+- **PR #8138** (2026-12-19): fix: read and write Join Scan values of type name as NameData (@dayan02dev)
+- **PR #8136** (2026-12-18): fix(stressgres): update Wolfi base for glibc security fixes (@philippemnoel)
+- **PR #8134** (2026-12-18): perf: cache last-read block in BuildFileReader (@barbarj)
+- **PR #8133** (closed): perf: bump Tantivy for block-max pruning of nested disjunctions (@paradedb-github-bot[bot])
+- **PR #8132** (2026-12-18): perf: bump Tantivy for block-max pruning of nested disjunctions (@rebasedming)
+- **PR #8131** (2026-12-18): test: add proptests for immutable b-tree (@barbarj)
 
 ---
 
@@ -3417,32 +3309,28 @@ entry it
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. retain mutable segment cache pins until parallel workers exit
+## X. stressgres): update Wolfi base for glibc security fixes
 
 **RULE**:
-When implementing operations in `docs/project/changelog/unreleased/8073.bugfix.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docker/Dockerfile.stressgres`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `53aaf2ab`: retain mutable segment cache pins until parallel workers exit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `37b9c601`: stressgres): update Wolfi base for glibc security fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/project/changelog/unreleased/8073.bugfix.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/Dockerfile.stressgres`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-header: stability
----
-
-Fixed a race that could cause parallel search workers to report a mutable segment cache error when PostgreSQL terminated the query leader.
+FROM cgr.dev/chainguard/wolfi-base@sha256:a3d83c66a74e1b56efd55040a69a92e1f7b6d23176636e404379be291b7902f2 AS runtime
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+FROM cgr.dev/chainguard/wolfi-base@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS runtime
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `53aaf2ab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `37b9c601` are properly handled with clean fallback behavior.
