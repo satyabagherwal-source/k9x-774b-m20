@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T06:43:39.755Z",
+  "last_updated": "2026-12-19T06:58:23.745Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1025,14 +1025,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-amazon-chronos-2",
-      "content_hash": "68b6161b887f9f47de431a6957d15b3b6b8164947a04e9ac95567cb5cac7b6c4",
-      "verified_at": "2026-12-13T19:06:25.675Z",
+      "content_hash": "018781705014723dd0e00b68d3a16b7aa5796944968463ab24584c28ff77145a",
+      "verified_at": "2026-12-19T06:58:06.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T19:06:25.675Z"
+      "last_updated": "2026-12-19T06:58:06.526Z"
     },
     "CompVis/stable-diffusion-v1-4": {
       "repository": "CompVis/stable-diffusion-v1-4",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "036dcf7180ec2252f2c2b795f3cbe30b2b4dc8be8c569f6f4a0e8092fb040209",
-      "verified_at": "2026-12-18T00:50:31.007Z",
+      "content_hash": "0188d135196cae4da6fdba4d7bcc4b077b4f4b7705534495d071cf1f5fefc8a7",
+      "verified_at": "2026-12-19T06:58:21.624Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T00:50:31.007Z"
+      "last_updated": "2026-12-19T06:58:21.624Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "5d8462e35959f01203627d119a096f36bf7a627b512bf22e87e77d07f52cfa1a",
-      "verified_at": "2026-12-19T06:04:49.014Z",
+      "content_hash": "dc12d9e158eb68ab47e91f4828ca12ea0657593bba6f9ea8a902b684cfe4e875",
+      "verified_at": "2026-12-19T06:58:23.744Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:04:49.014Z"
+      "last_updated": "2026-12-19T06:58:23.744Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "51c2a15f9cf3160adc7add1801af9e2ad804c6f42db31abdfec6b2dcdc184b1e",
-      "verified_at": "2026-12-18T03:49:56.344Z",
+      "content_hash": "543fe4134caee151ad012bd17e5b509cbae1af43010020366c490cd264e8cb4b",
+      "verified_at": "2026-12-19T06:58:16.662Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T03:49:56.344Z"
+      "last_updated": "2026-12-19T06:58:16.662Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "75483e844a9c596e5f7a5580ea77a5908d758848e8283bf78f9918bb17781853",
-      "verified_at": "2026-12-17T16:31:45.731Z",
+      "content_hash": "5d3aea4a763995ccfb77bb599233a4199e125d1492a42183e06c7a2bad942fd7",
+      "verified_at": "2026-12-19T06:58:09.256Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T16:31:45.731Z"
+      "last_updated": "2026-12-19T06:58:09.256Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -15051,14 +15051,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-keyboardkit-keyboardkit",
-      "content_hash": "5dd3873e62db22fadc88c6d602603042fc49279d29cabcbce275b4ddfdb6ce76",
-      "verified_at": "2026-12-03T09:17:47.341Z",
+      "content_hash": "196c93052d356cc914c0e1ba3d0fb3aa9a2e6e355162d0cf5efaef9a14b62493",
+      "verified_at": "2026-12-19T06:58:13.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:17:47.341Z"
+      "last_updated": "2026-12-19T06:58:13.885Z"
     },
     "evanw/esbuild": {
       "repository": "evanw/esbuild",

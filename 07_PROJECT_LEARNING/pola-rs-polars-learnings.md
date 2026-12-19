@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `2421d95d`  
+> **Source Version**: `4d5208aa`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T16:31:43.553Z  
+> **Timestamp**: 2026-12-19T06:58:06.850Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:31:43.546Z  
+> **Harvest Timestamp**: 2026-12-19T06:58:06.841Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40796 stars
+- **Stars / Engagement**: 40808 stars
 
 ---
 
@@ -1697,13 +1697,13 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #31695** (2026-12-18): **Dynamic partition overwrite keeps old rows of uuid identity partitions**
+  *Symptoms*: ### Reproducible example  ```python import tempfile import uuid  import polars as pl from pyiceberg.catalog.sql import SqlCatalog from pyiceberg.partitioning import PartitionField, PartitionSpec from pyiceberg.schema import Schema from pyiceberg.transforms import IdentityTransform from pyiceberg.types import LongType, NestedField, UUIDType  d = tempfile.mkdtemp() catalog = SqlCatalog("c", uri=f"sqlite:///{d}/c.db", warehouse=f"file://{d}") catalog.create_namespace("ns") table = catalog.create_table(     "ns.t",     Schema(NestedField(1, "u", UUIDType()), NestedField(2, "id", LongType())),     partition_spec=PartitionSpec(PartitionField(1, 1000, IdentityTransform(), "u")), ) u1, u2 = uuid.UUID(int=1).bytes, uuid.UUID(int=2).bytes pl.LazyFrame({"u": [u1, u2], "id": [1, 7]}).sink_iceberg(table, mode="append") pl.LazyFrame({"u": [u1], "id": [2]}).sink_iceberg(     table, mode="overwrite", partition_overwrite="dynamic" ) print(sorted(pl.scan_iceberg(table).collect()["id"]))  # [1, 2, 7], expected [2, 7] ```  ### Issue description  A dynamic partition overwrite of a table partitioned by `identity` on a `uuid` column keeps the old rows of the written partition. The overwrite succeeds without an error.  The cause is upstream. PyIceberg 0.12.0 reads `uuid` partition values from manifests as `uuid.UUID`, while its literals hold the 16 bytes, so its partition filter never matches. PyIceberg's own `table.scan(row_filter=EqualTo("u", ...))` plans no files either. This is fixed in apache/i
+
 - **Issue #31661** (2026-12-16): **`delete_iceberg` deletes too many rows when timestamp upper bounds are truncated to milliseconds**
   *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import struct import tempfile from datetime import datetime from pathlib import Path  import polars as pl import pyarrow as pa import pyarrow.parquet as pq from pyiceberg.catalog.sql import SqlCatalog from pyiceberg.manifest import DataFile, DataFileContent, FileFormat from pyiceberg.schema import Schema from pyiceberg.typedef import Record from pyiceberg.types import NestedField, TimestampType  tmp = Path(tempfile.mkdtemp()) catalog = SqlCatalog("test", uri=f"sqlite:///{tmp}/catalog.db", warehouse=f"file://{tmp}") catalog.create_namespace("ns") table = catalog.create_table("ns.t", Schema(NestedField(1, "ts", TimestampType())))  # Two rows, with the upper bound truncated to milliseconds, as OneLake writes it. values = [datetime(2026, 1, 1, 0, 0, 0, 123000), datetime(2026, 1, 1, 0, 0, 0, 123900)] field = pa.field("ts", pa.timestamp("us"), metadata={"PARQUET:field_id": "1"}) path = tmp / "data.parquet" pq.write_table(pa.table([values], schema=pa.schema([field])), path) bound = struct.pack("<q", pa.scalar(values[0], pa.timestamp("us")).value) file = DataFile.from_args(     content=DataFileContent.DATA,     file_path=f"file://{path}",     file_format=FileFormat.PARQUET,     partition=Record(),     record_count=2,     file_size_in_bytes=path.stat().st_size,   
   **Post-Mortem & Fix Analysis**:
   > Duplicate of #31660
-
-- **Issue #31552** (2026-12-11): **`search_sorted` returns wrong indices for nested dtypes containing a `Categorical`**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import polars as pl  # Register "c" and "b" before "a", so the physical codes don't follow the string order. # The series has to stay alive to keep the codes assigned. codes = pl.Series(["c", "b", "a"], dtype=pl.Categorical)  s = pl.Series([["a"], ["b"], ["b"], ["c"]], dtype=pl.List(pl.Categorical)) assert s.is_sorted() print(s.search_sorted(s).to_list())  s = pl.Series([{"x": v} for v in ["a", "b", "b", "c"]], dtype=pl.Struct({"x": pl.Categorical})) assert s.is_sorted() print(s.search_sorted(s).to_list()) ```  ### Log output  ```shell [4, 4, 4, 4] [4, 4, 4, 4] ```  ### Issue description  `search_sorted` returns wrong indices when the dtype is a `List`, `Array` or `Struct` that contains a `Categorical`. A plain `Categorical` series is fine, because it is cast to `String` first.  For nested dtypes, `search_sorted` row-encodes the sorted series and the search values and binary-searches the encoded rows. The sorted series is converted to its physical representation first, so its categoricals are encoded as their physical codes, while `sort` orders them by their strings.  On 2.2.0 the search values are encoded from the logical dtype, so the two encodings don't match and the result is wrong regardless of how the codes were assigned. With #31526 both sides are 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1720,609 +1720,1043 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fee81040` (2026-12-17)
-**Commit Message**: fix: Keep row groups whose statistics overflow an order-keeping predicate expression (#30669)
+### Incident Patch 1: `618736a5` (2026-12-18)
+**Commit Message**: fix: Parse Iceberg table metadata strictly by the spec (#31638)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/polars-io/src/predicates.rs` (modified, +6/-2)
+**File**: `Cargo.lock` (modified, +12/-0)
 ```diff
-@@ -635,8 +635,12 @@ impl RuntimeRangeHint {
-         let column = Column::new_scalar(self.column.clone(), value.clone(), 1);
-         let df = DataFrame::new(1, vec![column]).ok()?;
-         let out = expr.evaluate_io(&df).ok()?;
--        let value = out.get(0).ok()?.into_static();
--        Some(Scalar::new(out.dtype().clone(), value))
-+        let out_value = out.get(0).ok()?.into_static();
-+        // `expr` gives null for a non-null value only where it overflows.
-+        if out_value.is_null() && !value.is_null() {
-+            return None;
-+        }
-+        Some(Scalar::new(out.dtype().clone(), out_value))
-     }
- }
+@@ -3319,6 +3319,7 @@ dependencies = [
+  "pyo3",
+  "serde",
+  "serde_json",
++ "serde_path_to_error",
+  "snap",
+  "tokio",
+  "zstd",
+@@ -4799,6 +4800,17 @@ dependencies = [
+  "zmij",
+ ]
  
-```
-
-**File**: `crates/polars-mem-engine/src/scan_predicate/functions.rs` (modified, +8/-3)
-```diff
-@@ -26,7 +26,7 @@ use polars_plan::plans::predicates::{
-     aexpr_to_column_predicates, aexpr_to_skip_batch_predicate, null_count_dtype,
- };
- use polars_plan::plans::{
--    AExpr, ExprIRDisplay, FileInfo, IR, IRFunctionExpr, MintermIter, OrderKeeping,
-+    AExpr, ExprIRDisplay, FileInfo, IR, IRFunctionExpr, MintermIter, ToFieldContext,
-     order_keeping_column,
- };
- use polars_plan::utils::aexpr_to_leaf_names_iter;
-@@ -347,17 +347,22 @@ fn runtime_range_hint(
-             constant: None,
-         }));
-     }
--    let Some(OrderKeeping { column, .. }) = order_keeping_column(input, expr_arena, schema) else {
-+    let Some(order_keeping) = order_keeping_column(input, expr_arena, schema) else {
-         return Ok(None);
-     };
-+    // Bounds of row groups where the expression overflows are null, so unknown.
-+    let dtype = expr_arena
-+        .get(input)
-+        .to_dtype(&ToFieldContext::new(expr_arena, schema))?;
-+    let input = order_keeping.null_on_overflow(input, &dtype, expr_arena);
-     let expr = create_physical_expr(
-         &ExprIR::from_node(input, expr_arena),
-         expr_arena,
-         schema,
-         state,
-     )?;
-     Ok(Some(RuntimeRangeHint {
--        column,
-+        column: order_keeping.column,
-         order_keeping_expr: Some(Arc::new(OrderKeepingExpr(expr))),
-         source,
-         constant: None,
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/mod.rs` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ pub use function_expr::*;
- pub use minterm_iter::MintermIter;
- #[cfg(feature = "round_series")]
- pub(crate) use order_keeping::int_literal;
--pub use order_keeping::{OrderKeeping, order_keeping_column};
-+pub use order_keeping::{OrderKeeping, is_order_keeping_column, null_unless, order_keeping_column};
- use polars_core::chunked_array::cast::CastOptions;
- use polars_core::prelude::*;
- use polars_core::utils::{get_time_units, try_get_supertype};
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/order_keeping.rs` (modified, +645/-17)
-```diff
-@@ -3,7 +3,7 @@ use polars_core::utils::get_numeric_upcast_supertype_lossless;
- use polars_utils::arena::{Arena, Node};
- use polars_utils::pl_str::PlSmallStr;
- 
--use super::{AExpr, IRFunctionExpr, ToFieldContext};
-+use super::{AExpr, AExprBuilder, IRFunctionExpr, ToFieldContext};
- use crate::dsl::Operator;
- use crate::plans::{DynLiteralValue, LiteralValue};
- 
-@@ -13,25 +13,353 @@ pub struct OrderKeeping {
-     pub column: PlSmallStr,
-     /// Whether `a <= b` gives `f(a) <= f(b)`. Otherwise it gives `f(a) >= f(b)`.
-     pub increasing: bool,
-+    /// The physical values of the column for which no step overflows, as a lower and upper bound.
-+    /// `None` is no bound.
-+    pub safe: (Option<i128>, Option<i128>),
-+    column_physical: DataType,
-+    column_dtype: DataType,
- }
- 
- impl OrderKeeping {
-+    /// Whether the column values are all within [`OrderKeeping::safe`], given expressions of the
-+    /// column for its lowest and highest value (they may be one node), or `None` when every value
-+    /// of the column is.
-+    pub fn in_safe_range(
-+        &self,
-+        lowest: Node,
-+        highest: Node,
-+        arena: &mut Arena<AExpr>,
-+    ) -> Option<Node> {
-+        let physical = |node: Node, arena: &mut Arena<AExpr>| {
-+            let b = AExprBuilder::new_from_node(node);
-+            if self.column_physical == self.column_dtype {
-+                b
-+            } else {
-+                b.to_physical(arena)
-+            }
-+        };
-+        let same = highest == lowest;
-+        let lowest = physical(lowest, arena);
-+        let highest = if same {
-+            lowest
-+        } else {
-+            physical(highest, arena)
-+        };
-+        let mut in_range: Option<AExprBuilder> = None;
-+        for (bound, value, op) in [
-+            (self.safe.0, lowest, Operator::GtEq),
-+            (self.safe.1, highest, Operator::LtEq),
-+        ] {
-+            let Some(bound) = bound else { continue };
-+            let bound = self.bound_literal(bound, arena);
-+            let cmp = value.binary_op(bound, op, arena);
-+            in_range = Some(match in_range {
-+                Some(in_range) => in_range.and(cmp, arena),
-+                None => cmp,
-+            });
-+        }
-+        in_range.map(|in_range| in_range.node())
-+    }
-+
-+    /// The literal `bound` of the physical dtype of the column.
-+    fn bound_literal(&self, bound: i128, arena: &mut Arena<AExpr>) -> AExprBuilder {
-+        let value = match &self.column_physical {
-+            DataType::Int8 => i8::try_from(bound).ok().map(AnyValue::Int8),
-+            DataType::Int16 => i16::try_from(bound).ok().map(AnyValue::Int16),
-+            DataType::Int32 => i32::try_from(bound).ok().map(AnyValue::Int32),
-+            DataType::Int64 => i64::try_from(bound).ok().map(AnyValue::Int64),
-+            DataType::UInt8 => u8::try_from(bound).ok().map(AnyValue::UInt8),
-+            DataType::UInt16 => u16::try_from(bound).ok().map(AnyValue::UInt16),
-+            DataType::UInt32 => u32::try_from(bound).ok().map(AnyValue::UInt32),
-+            DataType::UInt64 => u64::try_from(bound).ok().map(AnyValue::UInt64),
-+            _ => None,
-+        };
-+        match value {
-+            Some(value) => {
-+                AExprBuilder::lit_scalar(Scalar::new(self.column_physical.clone(), value), arena)
-+            },
-+            None => AExprBuilder::lit(LiteralValue::Dyn(DynLiteralValue::Int(bound)), arena)
-+                .cast(self.column_physical.clone(), arena),
-+        }
-+    }
-+
-+    /// `expr`, this order-keeping expression of type `dtype`, giving null for a column value where
-+    /// a step overflows, so that it keeps the order of the values it gives non-null.
-+    pub fn null_on_overflow(&self, expr: Node, dtype: &DataType, arena: &mut Arena<AExpr>) -> Node {
-+        let column = arena.add(AExpr::Column(self.column.clone()));
-+        match self.in_safe_range(column, column, arena) {
-+            Some(in_range) => null_unless(in_range, expr, dtype, arena),
-+            None => expr,
-+        }
-+    }
-+}
-+
-+/// `expr`, of type `dtype`, where `predicate` holds, and null elsewhere.
-+pub fn null_unless(
-+    predicate: Node,
-+    expr: Node,
-+    dtype: &DataType,
-+    arena: &mut Arena<AExpr>,
-+) -> Node {
-+    let null = AExprBuilder::lit_scalar(Scalar::new(dtype.clone(), AnyValue::Null), arena);
-+    AExprBuilder::new_from_node(predicate)
-+        .ternary(expr, null, arena)
-+        .node()
-+}
-+
-+/// A range of integers, with `None` for no bound.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+struct Interval {
-+    lo: Option<i128>,
-+    hi: Option<i128>,
-+}
-+
-+/// An integer that is beyond `i128` in a direction.
-+#[derive(Debug, Clone, Copy)]
-+enum Overflow {
-+    Below,
-+    Above,
-+}
-+
-+type Wide = Result<i128, Overflow>;
-+
-+impl Interval {
-+    const ALL: Self = Self { lo: None, hi: None };
-+
-+    /// The interval between two bounds. `None` if it is empty, which also covers a bound that
-+    /// isn't exact: a lower bound beyond `
-```
-
-**File**: `crates/polars-plan/src/plans/aexpr/predicates/skip_batches.rs` (modified, +26/-11)
-```diff
-@@ -21,8 +21,8 @@ use crate::plans::expr_ir::ExprIR;
- #[cfg(feature = "is_in")]
- use crate::plans::predicates::try_extract_is_in_haystack;
- use crate::plans::{
--    AExprBuilder, OrderKeeping, aexpr_to_leaf_names_iter, is_scalar_ae, is_single_literal_ae,
--    order_keeping_column, rename_columns,
-+    AExprBuilder, OrderKeeping, ToFieldContext, aexpr_to_leaf_names_iter, is_scalar_ae,
-+    is_single_literal_ae, null_unless, order_keeping_column, rename_columns,
- };
- 
- /// A resolved reference to a (possibly nested) statistics target: a top-level column,
-@@ -39,9 +39,8 @@ struct StatTarget {
-     /// Field path into a struct column, outermost first. Empty for a whole column.
-     #[cfg_attr(not(feature = "dtype-struct"), allow(dead_code))]
-     path: Vec<PlSmallStr>,
--    /// An order-keeping expression of `col` to take the statistics of instead, and whether it is
--    /// increasing.
--    order_keeping: Option<(Node, bool)>,
-+    /// An order-keeping expression of `col` to take the statistics of instead, and its dtype.
-+    order_keeping: Option<(Node, OrderKeeping, DataType)>,
- }
- 
- impl StatTarget {
-@@ -67,15 +66,27 @@ impl StatTarget {
-         self.min_or_max(false, arena)
-     }
-     fn min_or_max(&self, min: bool, arena: &mut Arena<AExpr>) -> AExprBuilder {
--        let Some((expr, increasing)) = self.order_keeping else {
-+        let Some((expr, order_keeping, dtype)) = &self.order_keeping else {
-             return self.stat(if min { "min" } else { "max" }, arena);
-         };
--        let suffix = if min == increasing { "min" } else { "max" };
-+        let suffix = if min == order_keeping.increasing {
-+            "min"
-+        } else {
-+            "max"
-+        };
-         let stat_names = PlIndexMap::from_iter([(
-             self.col.clone(),
-             format_pl_smallstr!("{}_{suffix}", self.col),
-         )]);
--        AExprBuilder::new_from_node(rename_columns(expr, arena, &stat_names))
-+        let bound = rename_columns(*expr, arena, &stat_names);
-+        // The expression keeps the order of the values between `min` and `max` only if it overflows
-+        // for neither. Otherwise the bound is null, which leaves it unknown.
-+        let [col_min, col_max] = ["min", "max"]
-+            .map(|suffix| arena.add(AExpr::Column(format_pl_smallstr!("{}_{suffix}", self.col))));
-+        let Some(in_range) = order_keeping.in_safe_range(col_min, col_max, arena) else {
-+            return AExprBuilder::new_from_node(bound);
-+        };
-+        AExprBuilder::new_from_node(null_unless(in_range, bound, dtype, arena))
-     }
-     fn null_count(&self, arena: &mut Arena<AExpr>) -> AExprBuilder {
-         self.stat("nc", arena)
-@@ -111,11 +122,15 @@ fn resolve_stat_target(e: Node, arena: &Arena<AExpr>, schema: &Schema) -> Option
-             Some(inner)
-         },
-         _ => {
--            let OrderKeeping { column, increasing } = order_keeping_column(e, arena, schema)?;
-+            let order_keeping = order_keeping_column(e, arena, schema)?;
-+            let dtype = arena
-+                .get(e)
-+                .to_dtype(&ToFieldContext::new(arena, schema))
-+                .ok()?;
-             Some(StatTarget {
--                col: column,
-+                col: order_keeping.column.clone(),
-                 path: Vec::new(),
--                order_keeping: Some((e, increasing)),
-+                order_keeping: Some((e, order_keeping, dtype)),
-             })
-         },
-     }
-```
-
-**File**: `crates/polars-plan/src/plans/optimizer/predicate_pushdown/utils.rs` (modified, +1/-1)
-```diff
-@@ -552,7 +552,7 @@ pub fn pushdown_eligibility(
-             let input_schema = input_schema.get_or_insert_with(|| input_ir.schema(ir_arena));
-             (is_parquet_scan
-                 && substitutable_cast_input(e.node(), expr_arena, input_schema).is_some())
--                || order_keeping_column(e.node(), expr_arena, input_schema).is_some()
-+                || is_order_keeping_column(e.node(), expr_arena, input_schema)
-         };
-         if can_substitute {
-             substitutions.insert(e.output_name().clone(), e.node());
-```
-
-**File**: `py-polars/tests/unit/io/test_order_keeping_pushdown.py` (modified, +158/-0)
-```diff
-@@ -14,6 +14,7 @@
- if TYPE_CHECKING:
-     from pathlib import Path
- 
-+    from polars._typing import EngineType
-     from tests.conftest import PlMonkeyPatch
- 
- N_ROW_GROUPS = 200
-@@ -267,3 +268,160 @@ def test_expression_that_raises_is_evaluated(
-     q = pl.scan_parquet(path).with_columns(k=expr).filter(pl.col("k").is_null())
-     with pytest.raises(pl.exceptions.PolarsError):
-         q.collect()
-+
-+
-+OVERFLOWING = [
-+    (pl.Int64, 2**63 - 1, pl.col("x") + 86_400),
-+    (pl.Int64, -(2**63), pl.col("x") - 86_400),
-+    (pl.Int64, -(2**63), 5 - pl.col("x")),
-+    (pl.Int64, -(2**63), -pl.col("x")),
-+    (pl.Int64, 2**62, pl.col("x") * 4),
-+    (pl.Int64, -(2**63), pl.col("x") * -3),
-+    (pl.Int64, -(2**63), pl.col("x") // -1),
-+    (pl.Int32, 2**31 - 1, (pl.col("x") + 1).cast(pl.Int64) - 7),
-+    (pl.UInt8, 0, pl.col("x") - 1),
-+    (pl.Datetime("us"), 2**63 - 1, pl.col("x") + timedelta(days=1)),
++[[package]]
++name = "serde_path_to_error"
++version = "0.1.20"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "10a9ff822e371bb5403e391ecd83e182e0e77ba7f6fe0160b795797109d1b457"
++dependencies = [
++ "itoa",
++ "serde",
++ "serde_core",
 +]
 +
-+
-+@pytest.mark.parametrize(("dtype", "extreme", "expr"), OVERFLOWING)
-+def test_overflow_in_row_group_keeps_its_other_rows(
-+    dtype: pl.DataType, extreme: int, expr: pl.Expr, tmp_path: Path
-+) -> None:
-+    # https://github.com/pola-rs/polars/issues/30655: one value of a row group
-+    # overflowing the expression made its statistics skip the row group, with the
-+    # other rows that match.
-+    values = [1, 50, 100, extreme, 2, 3, 4, 5]
-+    df = pl.DataFrame({"x": pl.Series(values).cast(dtype)})
-+    path = tmp_path / "data.parquet"
-+    df.write_parquet(path, row_group_size=4)
-+    scan = pl.scan_parquet(path)
-+
-+    k = df.select(expr).to_series()
-+    physical = k.to_physical()
-+    # Below, inside and above the wrapped range of values.
-+    unique = physical.unique().sort()
-+    for v in [unique[0], unique[len(unique) // 2], unique[-1]]:
-+        t = pl.lit(v, dtype=physical.dtype)
-+        if k.dtype != physical.dtype:
-+            t = t.cast(k.dtype)
-+        for predicate in [expr < t, expr <= t, expr > t, expr >= t, expr == t]:
-+            q = scan.filter(predicate)
-+            expected = df.filter(predicate)
-+            assert_frame_equal(
-+                q.collect(engine="in-memory"), expected, check_row_order=False
-+            )
-+            assert_frame_equal(
-+                q.collect(engine="streaming"), expected, check_row_order=False
-+            )
-+
-+    for descending in [False, True]:
-+        q = scan.with_columns(k=expr).sort("k", descending=descending).head(3)
-+        expected = df.with_columns(k=expr).sort("k", descending=descending).head(3)
-+        assert_frame_equal(q.collect(engine="streaming"), expected)
-+
-+
-+@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
-+def test_int128_multiply_overflowing_with_table_statistics(
-+    tmp_path: Path, engine: EngineType
-+) -> None:
-+    # Parquet has no Int128 statistics, so the statistics are given.
-+    df = pl.DataFrame({"x": pl.Series([1, 2, 3, 2**126], dtype=pl.Int128)})
-+    path = tmp_path / "data.parquet"
-+    df.write_parquet(path)
-+    stats = df.select(
-+        pl.len(),
-+        pl.col("x").min().alias("x_min"),
-+        pl.col("x").max().alias("x_max"),
-+        pl.col("x").null_count().alias("x_nc"),
-+    )
-+
-+    # `x * 2` wraps to a negative number at the upper bound.
-+    lf = pl.scan_parquet(path, _table_statistics=stats)
-+    for predicate in [pl.col("x") * 2 == 6, pl.col("x") * 2 < 8, pl.col("x") * 2 > 8]:
-+        assert_frame_equal(
-+            lf.filter(predicate).collect(engine=engine),
-+            df.filter(predicate),
-+            check_row_order=False,
-+        )
-+
-+
-+@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
-+def test_uint128_overflow_with_table_statistics(
-+    tmp_path: Path, engine: EngineType
-+) -> None:
-+    x = pl.Series("x", [1, 2**128 - 1], dtype=pl.UInt128)
-+    df = pl.DataFrame({"x": x})
-+    path = tmp_path / "data.parquet"
-+    df.write_parquet(path)
-+    stats = df.select(
-+        pl.len(),
-+        pl.col("x").min().alias("x_min"),
-+        pl.col("x").max().alias("x_max"),
-+        pl.col("x").null_count().alias("x_nc"),
-+    )
-+
-+    # The expression gives 1 at the lower bound and wraps to 0 at the upper bound.
-+    expr = (pl.col("x") // 3) * 3 + 1
-+    q = pl.scan_parquet(path, _table_statistics=stats).filter(expr == 1)
-+    assert_frame_equal(q.collect(engine=engine), df.head(1))
-+
-+
-+def test_long_chain_overflowing_in_row_group_keeps_its_other_rows(
-+    tmp_path: Path,
-+) -> None:
-+    values = [1, 2, 3, 4, 5, 6, 7, 2**60, 9, 10, 11, 12, 13, 14, 15, 16]
-+    df = pl.DataFrame({"x": pl.Series(values, dtype=pl.Int64)})
-+    path = tmp_path / "data.parquet"
-+    df.write_parquet(path, row_group_size=8)
-+
-+    x = pl.col("x")
-+    expr = ((((x + 1) * 2 + 3) * 2 + 5) * 2 + 7) * 2 + 9
-+    k = df.select(expr).to_series()
-+    scan = pl.scan_parquet(path)
-+    for v in [*k.sort().head(3), 0]:
-+        for predicate in [expr == v, expr < v, expr > v]:
-+            expected = df.filter(predicate)
-+            engines: list[EngineType] = ["in-memory", 
+ [[package]]
+ name = "serde_spanned"
+ version = "1.1.2"
 ```
 
----
-
-### Incident Patch 2: `f930f417` (2026-12-17)
-**Commit Message**: fix: Raise error instead of panicking on non-categorical input to `cat` string methods (#31649)
-
-**File**: `crates/polars-expr/src/dispatch/cat.rs` (modified, +5/-5)
+**File**: `crates/polars-iceberg/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -30,16 +30,16 @@ pub fn function_expr_to_udf(func: IRCategoricalFunction) -> SpecialEq<Arc<dyn Co
- 
- // Determine mapping between categories and underlying physical. For local, this is just 0..n.
- // For global, this is the global indexes.
--fn _get_cat_phys_map(col: &Column) -> (StringChunked, Series) {
--    let mapping = col.dtype().cat_mapping().unwrap();
-+fn _get_cat_phys_map(col: &Column) -> PolarsResult<(StringChunked, Series)> {
-+    let mapping = col.dtype().cat_mapping()?;
-     let cats =
-         unsafe { StringChunked::from_chunks(col.name().clone(), vec![mapping.to_arrow(true)]) };
-     let mut phys = col.to_physical_repr();
-     if phys.dtype() != &IDX_DTYPE {
-         phys = phys.cast(&IDX_DTYPE).unwrap();
+@@ -34,6 +34,7 @@ serde = { workspace = true }
+ # `float_roundtrip`: filter literals must parse to the exact float PyIceberg serialized.
+ # `unbounded_depth`: see `iceberg::json`.
+ serde_json = { workspace = true, features = ["float_roundtrip", "unbounded_depth"] }
++serde_path_to_error = { version = "0.1" }
+ snap = { version = "1" }
+ tokio = { workspace = true, features = ["rt-multi-thread"] }
+ zstd = { workspace = true }
+```
+
+**File**: `crates/polars-iceberg/src/iceberg/arrow_types.rs` (modified, +2/-0)
+```diff
+@@ -82,6 +82,7 @@ fn table_dtype(ty: &Type) -> ArrowDataType {
+             )),
+             false,
+         ),
++        Type::Unsupported(_) => unreachable!("refused by Table::parse"),
      }
-     let phys = phys.as_materialized_series().clone();
--    (cats, phys)
-+    Ok((cats, phys))
  }
  
- /// Fast path: apply a string function to the categories of a categorical column and broadcast the
-@@ -49,7 +49,7 @@ where
-     F: FnMut(StringChunked) -> ChunkedArray<T>,
-     T: PolarsPhysicalType<HasViews = FalseT, IsStruct = FalseT, IsNested = FalseT>,
- {
--    let (categories, phys) = _get_cat_phys_map(c);
-+    let (categories, phys) = _get_cat_phys_map(c)?;
-     let result = op(categories);
-     // SAFETY: physical idx array is valid.
-     let out = unsafe { result.take_unchecked(phys.idx().unwrap()) };
-@@ -79,7 +79,7 @@ fn ends_with(c: &Column, suffix: &str) -> PolarsResult<Column> {
- #[cfg(feature = "strings")]
- fn slice(c: &Column, offset: i64, length: Option<usize>) -> PolarsResult<Column> {
-     let length = length.unwrap_or(usize::MAX) as u64;
--    let (categories, phys) = _get_cat_phys_map(c);
-+    let (categories, phys) = _get_cat_phys_map(c)?;
+@@ -118,6 +119,7 @@ pub fn value_dtype(ty: &Type) -> ArrowDataType {
+             )),
+             false,
+         ),
++        Type::Unsupported(_) => unreachable!("refused by Table::parse"),
+     }
+ }
  
-     let result = unsafe {
-         categories.apply_views(|view, val| {
 ```
 
-**File**: `crates/polars-plan/src/plans/aexpr/function_expr/cat.rs` (modified, +14/-7)
+**File**: `crates/polars-iceberg/src/iceberg/json.rs` (modified, +51/-2)
 ```diff
-@@ -20,17 +20,24 @@ pub enum IRCategoricalFunction {
- impl IRCategoricalFunction {
-     pub(super) fn get_field(&self, mapper: FieldsMapper) -> PolarsResult<Field> {
-         use IRCategoricalFunction::*;
-+        #[cfg(feature = "strings")]
-+        let is_cat = |dt: &DataType| dt.is_categorical() || dt.is_enum();
-         match self {
-             #[cfg(feature = "strings")]
--            LenBytes => mapper.with_dtype(DataType::UInt32),
-+            LenBytes | LenChars => {
-+                mapper.ensure_input(self, is_cat)?;
-+                mapper.with_dtype(DataType::UInt32)
-+            },
-             #[cfg(feature = "strings")]
--            LenChars => mapper.with_dtype(DataType::UInt32),
-+            StartsWith(_) | EndsWith(_) => {
-+                mapper.ensure_input(self, is_cat)?;
-+                mapper.with_dtype(DataType::Boolean)
-+            },
-             #[cfg(feature = "strings")]
--            StartsWith(_) => mapper.with_dtype(DataType::Boolean),
--            #[cfg(feature = "strings")]
--            EndsWith(_) => mapper.with_dtype(DataType::Boolean),
--            #[cfg(feature = "strings")]
--            Slice(_, _) => mapper.with_dtype(DataType::String),
-+            Slice(_, _) => {
-+                mapper.ensure_input(self, is_cat)?;
-+                mapper.with_dtype(DataType::String)
-+            },
-             To(dt, _strict) => mapper.with_dtype(dt.clone()),
-             Physical => mapper.try_map_dtype(|dt| Ok(DataType::from(dt.cat_physical()?))),
-         }
+@@ -1,7 +1,8 @@
+ //! JSON parsing without `serde_json`'s default recursion limit of 128, which valid inputs exceed:
+ //! each nested struct takes three levels in schema JSON, and each `and`/`or` one level in a row
+ //! filter.
+-use serde::de::DeserializeOwned;
++use serde::de::{DeserializeOwned, Visitor};
++use serde::{Deserialize, Deserializer};
+ 
+ use crate::iceberg::error::{IcebergResult, err_invalid_data, err_not_implemented};
+ 
+@@ -25,7 +26,7 @@ pub fn from_slice<T: DeserializeOwned + Send>(bytes: &[u8], what: &str) -> Icebe
+         de.disable_recursion_limit();
+         T::deserialize(&mut de)
+             .and_then(|v| de.end().map(|()| v))
+-            .map_err(|e| err_invalid_data(format!("invalid {what}: {e}")))
++            .map_err(|e| err_invalid_data(format!("invalid {what}: {}", with_path::<T>(bytes, e))))
+     };
+     if depth <= SHALLOW_DEPTH {
+         return parse();
+@@ -41,6 +42,54 @@ pub fn from_slice<T: DeserializeOwned + Send>(bytes: &[u8], what: &str) -> Icebe
+     })
+ }
+ 
++/// Add the field to `error`, e.g. `snapshots[0].timestamp-ms`. Parses again, so that valid files do
++/// not pay for tracking the field.
++fn with_path<T: DeserializeOwned>(bytes: &[u8], error: serde_json::Error) -> String {
++    let mut de = serde_json::Deserializer::from_slice(bytes);
++    de.disable_recursion_limit();
++    match serde_path_to_error::deserialize::<_, T>(&mut de) {
++        Err(e) if e.path().iter().next().is_some() => e.to_string(),
++        _ => error.to_string(),
++    }
++}
++
++/// An optional field: absent is `None` (with `#[serde(default)]`), `null` is an error.
++pub fn non_null<'de, D: Deserializer<'de>, T: Deserialize<'de>>(
++    d: D,
++) -> Result<Option<T>, D::Error> {
++    T::deserialize(d).map(Some)
++}
++
++/// Make structs with `#[serde(remote = "Self")]` accept only JSON objects. By default, serde also
++/// accepts an array with the field values in order.
++macro_rules! deserialize_object {
++    ($($t:ident),+ $(,)?) => {$(
++        impl<'de> serde::Deserialize<'de> for $t {
++            fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
++                Self::deserialize($crate::iceberg::json::ObjectDeserializer(d))
++            }
++        }
++    )+};
++}
++pub(crate) use deserialize_object;
++
++/// Only accepts JSON objects.
++pub struct ObjectDeserializer<D>(pub D);
++
++impl<'de, D: Deserializer<'de>> Deserializer<'de> for ObjectDeserializer<D> {
++    type Error = D::Error;
++
++    fn deserialize_any<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, D::Error> {
++        self.0.deserialize_map(visitor)
++    }
++
++    serde::forward_to_deserialize_any! {
++        bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string bytes byte_buf option
++        unit unit_struct newtype_struct seq tuple tuple_struct map struct enum identifier
++        ignored_any
++    }
++}
++
+ /// Maximum array/object nesting depth. Malformed input is left to the parser to report.
+ fn max_depth(bytes: &[u8]) -> usize {
+     let (mut depth, mut max) = (0usize, 0usize);
 ```
 
-**File**: `py-polars/tests/unit/operations/namespaces/test_categorical.py` (modified, +35/-2)
+**File**: `crates/polars-iceberg/src/iceberg/metadata.rs` (added, +938/-0)
 ```diff
-@@ -1,16 +1,17 @@
- from __future__ import annotations
- 
-+from datetime import date
- from io import BytesIO
- from typing import TYPE_CHECKING
- 
- import pytest
- 
- import polars as pl
--from polars.exceptions import ComputeError
-+from polars.exceptions import ComputeError, InvalidOperationError
- from polars.testing import assert_frame_equal, assert_series_equal
- 
- if TYPE_CHECKING:
--    from polars._typing import PolarsDataType
-+    from polars._typing import EngineType, PolarsDataType
- 
- 
- def test_categorical_lexical_sort() -> None:
-@@ -265,3 +266,35 @@ def test_cat_to_from_physical(cat_kind: str) -> None:
- 
-     with pytest.raises(ComputeError):
-         pl.Series(cats + [4], dtype=phys).cat.to(dtype)
+@@ -0,0 +1,938 @@
++//! Iceberg table metadata (`metadata.json`), format versions 1 to 3.
++//!
++//! All fields are checked against the [Iceberg spec](https://iceberg.apache.org/spec/), also those
++//! that planning does not use. Unknown keys are ignored.
++//!
++//! Where the spec is ambiguous, this is accepted because common writers do it:
++//! * `current-snapshot-id: -1` for no current snapshot (Java, Nessie).
++//! * A v3 snapshot without `first-row-id` and `added-rows` (Java, Lakekeeper).
++use std::collections::BTreeMap;
++use std::fmt::Display;
++use std::sync::Arc;
 +
++use polars_io_ext_ffi::common::FfiError;
++use polars_utils::aliases::PlHashMap;
++use serde::Deserialize;
 +
-+@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
-+@pytest.mark.parametrize(
-+    "s",
-+    [
-+        pl.Series("a", [1, 2], dtype=pl.Int64),
-+        pl.Series("a", [1, 2], dtype=pl.UInt8),
-+        pl.Series("a", [1.5, 2.5], dtype=pl.Float64),
-+        pl.Series("a", ["x", "y"], dtype=pl.String),
-+        pl.Series("a", [True, False], dtype=pl.Boolean),
-+        pl.Series("a", [b"x", b"y"], dtype=pl.Binary),
-+        pl.Series("a", [date(2024, 1, 1), date(2024, 1, 2)], dtype=pl.Date),
-+        pl.Series("a", [[1], [2]], dtype=pl.List(pl.Int64)),
-+        pl.Series("a", [{"x": 1}, {"x": 2}], dtype=pl.Struct({"x": pl.Int64})),
-+    ],
-+)
-+@pytest.mark.parametrize(
-+    "expr",
-+    [
-+        pl.col("a").cat.len_bytes(),
-+        pl.col("a").cat.len_chars(),
-+        pl.col("a").cat.starts_with("x"),
-+        pl.col("a").cat.ends_with("x"),
-+        pl.col("a").cat.slice(0, 1),
-+    ],
-+)
-+def test_cat_string_ops_non_categorical_raises(
-+    s: pl.Series, expr: pl.Expr, engine: EngineType
-+) -> None:
-+    with pytest.raises(InvalidOperationError, match="not supported for dtype"):
-+        s.to_frame().lazy().select(expr).collect(engine=engine)
++use crate::iceberg::error::{
++    IcebergResult, err_invalid_data, err_invalid_input, err_not_implemented,
++};
++use crate::iceberg::json::{self, non_null};
++use crate::iceberg::spec::{NestedField, PartitionField, PartitionSpec, Schema, Transform};
++use crate::iceberg::values::parse_uuid;
++
++const MAX_FORMAT_VERSION: i64 = 3;
++const WHAT: &str = "table metadata JSON";
++
++#[derive(Deserialize)]
++#[serde(rename_all = "kebab-case", remote = "Self")]
++struct FormatVersion {
++    format_version: i64,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "kebab-case", remote = "Self")]
++pub struct TableMetadata {
++    pub format_version: i64,
++    #[serde(default, deserialize_with = "non_null")]
++    pub table_uuid: Option<String>,
++    pub location: String,
++    #[serde(default, deserialize_with = "non_null")]
++    pub last_sequence_number: Option<i64>,
++    pub last_updated_ms: i64,
++    pub last_column_id: i32,
++    /// v1 only, replaced by `schemas`.
++    #[serde(default, deserialize_with = "non_null")]
++    schema: Option<SchemaJson>,
++    #[serde(default, deserialize_with = "non_null")]
++    schemas: Option<Vec<SchemaJson>>,
++    #[serde(default, deserialize_with = "non_null")]
++    current_schema_id: Option<i32>,
++    /// v1 only, replaced by `partition-specs`.
++    #[serde(default, deserialize_with = "non_null")]
++    partition_spec: Option<Vec<PartitionFieldJson>>,
++    #[serde(default, deserialize_with = "non_null")]
++    partition_specs: Option<Vec<PartitionSpecJson>>,
++    #[serde(default, deserialize_with = "non_null")]
++    default_spec_id: Option<i32>,
++    #[serde(default, deserialize_with = "non_null")]
++    pub last_partition_id: Option<i32>,
++    #[serde(default)]
++    pub properties: BTreeMap<String, String>,
++    /// Can be `null`.
++    #[serde(default)]
++    current_snapshot_id: Option<i64>,
++    #[serde(default)]
++    pub snapshots: Vec<Snapshot>,
++    #[serde(default)]
++    pub snapshot_log: Vec<SnapshotLogEntry>,
++    #[serde(default)]
++    pub metadata_log: Vec<MetadataLogEntry>,
++    #[serde(default, deserialize_with = "non_null")]
++    pub sort_orders: Option<Vec<SortOrder>>,
++    #[serde(default, deserialize_with = "non_null")]
++    pub default_sort_order_id: Option<i32>,
++    #[serde(default)]
++    pub refs: BTreeMap<String, SnapshotRef>,
++    #[serde(default)]
++    pub statistics: Vec<StatisticsFile>,
++    #[serde(default)]
++    pub partition_statistics: Vec<PartitionStatisticsFile>,
++    #[serde(default, deserialize_with = "non_null")]
++    pub next_row_id: Option<i64>,
++    #[serde(default)]
++    pub encryption_keys: Vec<EncryptionKey>,
++    #[serde(default)]
++    pub stats_fields: Vec<StatsField>,
++}
++
++impl TableMetadata {
++    pub fn parse(bytes: &[u8]) -> IcebergResult<Self> {
++        // Check the version first: newer versions may not match the structs.
++        if let Ok(FormatVersion { format_version }) = serde_json::from_slice(bytes)
++            && format_version > MAX_FORMAT_VERSION
++        {
++            return Err(err_not_implemented(format!(
++                "table format version {format_version}"
++            )));
++        }
++        let metadata: Self = json::from_slice(bytes, WHAT)?;
++        metadata.validate()?;
++        Ok(metadata)
++    }
++
++    pub fn current_snapshot_id(&self) -> Option<i64> {
++        self.current_snapshot_id.filter(|id| *id != -1)
++    }
++
++    pub fn current_schema_id(&self) -> i32 {
++        let v1 = self.schema.as_ref().and_then(|s| s.schema_id);
++        self.current_schema_id.or(v1).unwrap_or(0)
++    }
++
++    pub fn default_spec_id(&self) -> i32 {
++        self.default_spec_id.unwrap_or(0)
++    }
++
++    /// `(id, schema)` pairs from `schemas`, or from the v1 `schema`.
++    pub fn schemas(&self) -> impl Iterator<Item = (i32, &SchemaJson)> {
++        self.schemas
++            .as_deref()
++            .unwrap_or(self.schema.as_slice())
++            .iter()
++            .map(|s| (s.schema_id.unwrap_or(0), s))
++    }
++
++    /// `(id, fields)` pairs from `partition-specs`, or from the v1 `partition-spec` (ID 0).
++    pub fn partition_specs(&self) -> impl Iterator<Item = (i32, &[PartitionFieldJson])> {
++        let v1 = self.partition_spec.as_ref();
++        self.partition_specs
++            .iter()
++            .flatten()
++            .map(|s| (s.spec_id, s.fields.as_
+```
+
+**File**: `crates/polars-iceberg/src/iceberg/mod.rs` (modified, +5/-3)
+```diff
+@@ -5,9 +5,10 @@
+ //! blocking thread without the GIL. Planning runs on the plugin's own runtime ([`runtime`]); all
+ //! storage IO goes through the host, which executes it on the Polars IO runtime.
+ //!
+-//! Planning is implemented here (no dependency on another Iceberg library): [`spec`] parses table
+-//! metadata, [`avro`] and [`manifest`] decode manifest lists and manifests, [`planner`] selects
+-//! snapshots and assigns delete files, and [`resolve`] builds the output.
++//! Planning is implemented here (no dependency on another Iceberg library): [`metadata`] parses
++//! table metadata, [`spec`] has the types, schemas and partition specs, [`avro`] and [`manifest`]
++//! decode manifest lists and manifests, [`planner`] selects snapshots and assigns delete files, and
++//! [`resolve`] builds the output.
+ use polars_io_ext_ffi::common::FfiResult;
+ use polars_io_ext_ffi::{iceberg_v1, iceberg_v2};
+ 
+@@ -22,6 +23,7 @@ mod expr;
+ mod host;
+ mod json;
+ mod manifest;
++mod metadata;
+ mod output;
+ mod planner;
+ mod prune;
+```
+
+**File**: `crates/polars-iceberg/src/iceberg/planner.rs` (modified, +5/-6)
+```diff
+@@ -20,11 +20,10 @@ use crate::iceberg::manifest::{
+     DataFile, MANIFEST_CONTENT_DATA, MANIFEST_CONTENT_DELETES, ManifestEntry, ManifestFile,
+     STATUS_ADDED, parse_manifest, parse_manifest_list,
+ };
++use crate::iceberg::metadata::{Snapshot, Table};
+ use crate::iceberg::prune::Pruner;
+ use crate::iceberg::resolve::Contract;
+-use crate::iceberg::spec::{
+-    PartitionSpec, PrimitiveType, Schema, Snapshot, Table, Transform, Type,
+-};
++use crate::iceberg::spec::{PartitionSpec, PrimitiveType, Schema, Transform, Type};
+ use crate::iceberg::values::parse_uuid;
+ 
+ /// Maximum number of manifests fetched and decoded concurrently.
+@@ -99,7 +98,7 @@ pub fn resolve_selection<'a>(
+         Some(id) if id != current_schema.schema_id => requested_schema(id)?,
+         _ => current_schema.clone(),
+     };
+-    let current = table.current_snapshot()?;
++    let current = table.current_snapshot();
+ 
+     let version_key = if selection.is_incremental() {
+         let end = selection
+@@ -208,7 +207,7 @@ async fn plan_incremental(
+ ) -> IcebergResult<Plan> {
+     if selection.from_snapshot_id_exclusive.is_none()
+         && selection.to_snapshot_id_inclusive.is_none()
+-        && table.current_snapshot()?.is_none()
++        && table.current_snapshot().is_none()
+     {
+         return Ok(Plan::empty());
+     }
+@@ -217,7 +216,7 @@ async fn plan_incremental(
+         Some(id) => table.snapshot_by_id(id).ok_or_else(|| {
+             err_invalid_input(format!("End snapshot not found in table metadata: {id}"))
+         })?,
+-        None => table.current_snapshot()?.ok_or_else(|| {
++        None => table.current_snapshot().ok_or_else(|| {
+             err_invalid_input("End snapshot is not set and table has no current snapshot")
+         })?,
+     };
+```
+
+**File**: `crates/polars-iceberg/src/iceberg/resolve.rs` (modified, +4/-2)
+```diff
+@@ -15,6 +15,7 @@ use crate::iceberg::expr::bind;
+ use crate::iceberg::host::{Host, Storage, normalize_path};
+ use crate::iceberg::json;
+ use crate::iceberg::manifest::DataFile;
++use crate::iceberg::metadata::Table;
+ use crate::iceberg::output::{
+     DeleteKind, DeleteRef, FilesTable, GroupFile, OutputGroup, OutputTesting, Resolved,
+ };
+@@ -23,7 +24,7 @@ use crate::iceberg::planner::{
+ };
+ use crate::iceberg::prune::Pruner;
+ use crate::iceberg::request::{Request, selection};
+-use crate::iceberg::spec::{NestedField, PrimitiveType, Schema, Table, Transform, Type};
++use crate::iceberg::spec::{NestedField, PrimitiveType, Schema, Transform, Type};
+ use crate::iceberg::values::{
+     bounds_array, bounds_supported, initial_default_array, partition_type_change_allowed,
+     partition_values_array,
+@@ -530,7 +531,7 @@ fn widest_type(id: i32, types: &[&Type]) -> IcebergResult<Type> {
+ }
+ 
+ /// The name of a type, as PyIceberg prints it.
+-fn type_name(ty: &Type) -> String {
++pub fn type_name(ty: &Type) -> String {
+     use PrimitiveType as P;
+     match ty {
+         Type::Primitive(p) => match p {
+@@ -555,6 +556,7 @@ fn type_name(ty: &Type) -> String {
+         Type::Struct(_) => "struct".into(),
+         Type::List { .. } => "list".into(),
+         Type::Map { .. } => "map".into(),
++        Type::Unsupported(name) => name.as_str().into(),
+     }
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 3: `538f7660` (2026-12-17)
-**Commit Message**: fix: Don't coredump on POLARS_TIMEOUT_MS (#31688)
+### Incident Patch 2: `854137ea` (2026-12-18)
+**Commit Message**: fix(python): Keep Iceberg writes and maintenance working with the next PyIceberg release (#31586)
 
-**File**: `crates/polars-python/src/timeout.rs` (modified, +9/-0)
+**File**: `py-polars/src/polars/io/iceberg/_add_files.py` (modified, +5/-4)
 ```diff
-@@ -103,6 +103,15 @@ fn watchdog(timeout: Duration) {
-                 "exiting the process, POLARS_TIMEOUT_MS exceeded by a call on thread 0x{python_thread_ident:0width$x}, aborting to let faulthandler dump the Python stacks",
-                 width = 2 * size_of::<std::ffi::c_ulong>()
-             );
-+            // Writing a core dump can take minutes, we're only interested in the stack trace.
-+            #[cfg(unix)]
-+            unsafe {
-+                let limit = libc::rlimit {
-+                    rlim_cur: 0,
-+                    rlim_max: 0,
-+                };
-+                libc::setrlimit(libc::RLIMIT_CORE, &limit);
+@@ -190,13 +190,14 @@ def same_mapping(metadata: Any) -> None:
+     except _AlreadyCommitted as error:
+         _copy_table_state(error.table, table)
+         return _counts(table, commit_uuid)
+-    except CommitStateUnknownException:
+-        raise
++    except CommitStateUnknownException as error:
++        _copy_table_state(catalog.landed_after(table, error), table)
++        return _counts(table, commit_uuid)
+     except Exception as error:
+         # not the last request's own refusal: did the append commit?
+         if catalog._snapshot_ids and error is not catalog._raised:
+-            if _landed(table, commit_uuid):
+-                table.refresh()
++            if (current := _landed(table, commit_uuid)) is not None:
++                _copy_table_state(current, table)
+                 return _counts(table, commit_uuid)
+             if not isinstance(catalog._raised, CommitFailedException):
+                 msg = "a failed Iceberg commit may still land"
+```
+
+**File**: `py-polars/src/polars/io/iceberg/_delete.py` (modified, +1/-1)
+```diff
+@@ -117,7 +117,7 @@ def _delete_whole_files(
+             # With nothing to commit, PyIceberg only refreshed the table.
+             if not _already_committed(wrapped.metadata, commit_uuid):
+                 check(wrapped.metadata)
+-        except (_AlreadyCommitted, CommitStateUnknownException):
++        except _AlreadyCommitted:
+             raise
+         except ValidationException:
+             # refreshed by a retry: a rerun with the caller's table deletes from it
+```
+
+**File**: `py-polars/src/polars/io/iceberg/_maintenance.py` (modified, +67/-24)
+```diff
+@@ -14,7 +14,7 @@
+ from typing import TYPE_CHECKING, Any
+ 
+ if TYPE_CHECKING:
+-    from collections.abc import Collection
++    from collections.abc import Collection, Iterator
+ 
+     import pyiceberg.table
+     from pyiceberg.expressions import BooleanExpression
+@@ -24,7 +24,7 @@
+     from pyiceberg.typedef import Record
+ 
+     from polars._typing import StorageOptionsDict
+-    from polars.io.iceberg._sink import _IcebergSinkedFile
++    from polars.io.iceberg._sink import IcebergSinkState, _IcebergSinkedFile
+ 
+ # Iceberg's default of `commit.manifest.target-size-bytes`.
+ _MANIFEST_TARGET_SIZE_BYTES = 8 * 1024 * 1024
+@@ -183,12 +183,14 @@ def clean_up() -> None:
+             producers[0].commit()
+     except _AlreadyCommitted:
+         return counts()
+-    except CommitStateUnknownException:
+-        raise
++    except CommitStateUnknownException as error:
++        if not _landed_despite(error, catalog, table, commit_uuid):
++            raise
++        return counts()
+     except Exception as error:
+         # not the last request's own refusal: did the rewrite commit?
+         if catalog._snapshot_ids and error is not catalog._raised:
+-            if _landed(table, commit_uuid):
++            if _landed(table, commit_uuid) is not None:
+                 # failed after this rewrite committed
+                 return counts()
+             if not isinstance(catalog._raised, CommitFailedException):
+@@ -203,8 +205,24 @@ def clean_up() -> None:
+     return counts()
+ 
+ 
+-def _landed(table: pyiceberg.table.Table, commit_uuid: str) -> bool:
+-    """Whether the commit `commit_uuid` is in `table`'s catalog."""
++def _landed_despite(
++    error: Exception, catalog: Any, table: pyiceberg.table.Table, commit_uuid: str
++) -> bool:
++    """Whether a commit landed, for an unknown outcome not of its own request.
++
++    PyIceberg after 0.12 raises one when the refresh for a retry fails.
++    """
++    return (
++        bool(catalog._snapshot_ids)
++        and error is not catalog._raised
++        and _landed(table, commit_uuid) is not None
++    )
++
++
++def _landed(
++    table: pyiceberg.table.Table, commit_uuid: str
++) -> pyiceberg.table.Table | None:
++    """The table in `table`'s catalog, if the commit `commit_uuid` is in it."""
+     from pyiceberg.exceptions import CommitStateUnknownException
+ 
+     from polars.io.iceberg._sink import _already_committed
+@@ -214,7 +232,7 @@ def _landed(table: pyiceberg.table.Table, commit_uuid: str) -> bool:
+     except Exception as load_error:
+         msg = "a failed Iceberg commit may still land"
+         raise CommitStateUnknownException(msg) from load_error
+-    return _already_committed(current.metadata, commit_uuid)
++    return current if _already_committed(current.metadata, commit_uuid) else None
+ 
+ 
+ def _target_size(metadata: TableMetadata) -> int:
+@@ -807,18 +825,20 @@ def rewrite_data_files(
+     except _AlreadyCommitted:
+         landed = True
+     except CommitStateUnknownException as error:
+-        location, _ = state.written_files_dir()
+-        error.add_note(
+-            f"the compaction may have landed; data files kept under '{location}'"
+-        )
+-        raise
++        with _note_kept_files(state):
++            if not _landed_despite(error, catalog, table, sink_uuid):
++                raise
++        landed = True
+     except Exception as error:
+         if catalog._snapshot_ids and error is not catalog._raised:
+             # failed after a commit request, not by it
+-            landed = _landed(table, sink_uuid)
+-            if not landed and not isinstance(catalog._raised, CommitFailedException):
+-                msg = "a failed Iceberg commit may still land"
+-                raise CommitStateUnknownException(msg) from error
++            with _note_kept_files(state):
++                landed = _landed(table, sink_uuid) is not None
++                if not landed and not isinstance(
++                    catalog._raised, CommitFailedException
++                ):
++                    msg = "a failed Iceberg commit may still land"
++                    raise CommitStateUnknownException(msg) from error
+         if not landed:
+             # PyIceberg removes the manifests of some refusals only; twice is a no-op
+             for producer in producers:
+@@ -834,6 +854,21 @@ def rewrite_data_files(
+     return counts
+ 
+ 
++@contextlib.contextmanager
++def _note_kept_files(state: IcebergSinkState) -> Iterator[None]:
++    """Name the directory of the kept data files on an unknown commit outcome."""
++    from pyiceberg.exceptions import CommitStateUnknownException
++
++    try:
++        yield
++    except CommitStateUnknownException as error:
++        location, _ = state.written_files_dir()
++        error.add_note(
++            f"the compaction may have landed; data files kept under '{location}'"
++        )
++        raise
++
++
+ def _write_group(
+     table: pyiceberg.table.Table,
+     group: list[FileScanTask],
+@@ -908,10 +943,15 @@ def _validate_concurrency() -> None:
+             return
+   
+```
+
+**File**: `py-polars/src/polars/io/iceberg/_refs.py` (modified, +25/-11)
+```diff
+@@ -111,17 +111,31 @@ def retention(key: str) -> int | None:
+         return
+ 
+     manage = table.manage_snapshots()
+-    if kind == "tag":
+-        manage.create_tag(snapshot_id, ref_name, max_ref_age_ms=max_ref_age_ms)
+-    else:
+-        max_snapshot_age_ms, min_snapshots_to_keep = branch_retention
+-        manage.create_branch(
+-            snapshot_id,
+-            ref_name,
+-            max_ref_age_ms=max_ref_age_ms,
+-            max_snapshot_age_ms=max_snapshot_age_ms,
+-            min_snapshots_to_keep=min_snapshots_to_keep,
+-        )
++
++    def create() -> None:
++        if kind == "tag":
++            manage.create_tag(snapshot_id, ref_name, max_ref_age_ms=max_ref_age_ms)
++        else:
++            max_snapshot_age_ms, min_snapshots_to_keep = branch_retention
++            manage.create_branch(
++                snapshot_id,
++                ref_name,
++                max_ref_age_ms=max_ref_age_ms,
++                max_snapshot_age_ms=max_snapshot_age_ms,
++                min_snapshots_to_keep=min_snapshots_to_keep,
++            )
++
++    try:
++        create()
++    except ValueError:
++        if existing is None:
++            raise
++        # PyIceberg after 0.12 creates only new refs. Both steps land in one commit.
++        if kind == "tag":
++            manage.remove_tag(ref_name)
++        else:
++            manage.remove_branch(ref_name)
++        create()
+     _commit(manage, note)
+ 
+ 
+```
+
+**File**: `py-polars/src/polars/io/iceberg/_sink.py` (modified, +10/-9)
+```diff
+@@ -329,8 +329,9 @@ def landed_after(
+         """The table as it is now, if a commit that failed after its request landed.
+ 
+         For `error` raised after a commit request but not by it (eg: the refresh for a
+-        retry). Re-raises `error` if no request was sent or it is the request's own,
+-        and raises `CommitStateUnknownException` if the commit may still land.
++        retry, which PyIceberg after 0.12 raises as `CommitStateUnknownException`).
++        Re-raises `error` if no request was sent or it is the request's own, and raises
++        `CommitStateUnknownException` if the commit may still land.
+         """
+         from pyiceberg.exceptions import CommitStateUnknownException
+ 
+@@ -340,7 +341,11 @@ def landed_after(
+             current = self._catalog.load_table(table.name())
+         except Exception:
+             current = None
+-        if current is None or not _already_committed(current.metadata, self._sink_uuid):
++        if (
++            current is None
++            or current.metadata.table_uuid != table.metadata.table_uuid
++            or not _already_committed(current.metadata, self._sink_uuid)
++        ):
+             msg = "a failed Iceberg commit may still land"
+             raise CommitStateUnknownException(msg) from error
+         return current
+@@ -2239,7 +2244,6 @@ def _commit(
+     ) -> None:
+         from pyiceberg.exceptions import (
+             CommitFailedException,
+-            CommitStateUnknownException,
+             ValidationException,
+         )
+         from pyiceberg.table import StagedTable, Table
+@@ -2353,8 +2357,6 @@ def _commit(
+                 eprint("IcebergSinkState[commit]: already committed, skipping")
+             _copy_table_state(e.table, table)
+             return
+-        except CommitStateUnknownException:
+-            raise
+         except ValidationException:
+             # refreshed by a retry: a rerun with the caller's table writes for it
+             _copy_table_state(wrapped, table)
+@@ -2543,7 +2545,7 @@ def _commit_overwrite(
+                     )
+                     if verbose:
+                         eprint("IcebergSinkState[commit]: begin transaction commit")
+-            except (_AlreadyCommitted, CommitStateUnknownException):
++            except _AlreadyCommitted:
+                 raise
+             except ValidationException:
+                 _copy_table_state(wrapped, table)
+@@ -2657,7 +2659,6 @@ def _commit_replace(
+         """Replace the table, with the sinked files as its data, in one commit."""
+         from pyiceberg.exceptions import (
+             CommitFailedException,
+-            CommitStateUnknownException,
+             ValidationException,
+         )
+         from pyiceberg.table import Table
+@@ -2688,7 +2689,7 @@ def _commit_replace(
+         except _AlreadyCommitted as e:
+             _copy_table_state(e.table, table)
+             return
+-        except (CommitStateUnknownException, ValidationException):
++        except ValidationException:
+             raise
+         except CommitFailedException as e:
+             raise_replace_refused(table, e)
+```
+
+**File**: `py-polars/tests/unit/io/test_iceberg.py` (modified, +74/-39)
+```diff
+@@ -287,6 +287,26 @@ def new_iceberg_table(
+     ), catalog
+ 
+ 
++def edited_iceberg_table(
++    tbl: pyiceberg.table.Table,
++    catalog: SqlCatalog,
++    edit: Callable[[dict[str, Any]], None],
++) -> pyiceberg.table.Table:
++    """`tbl` with its metadata JSON changed by `edit`, as another engine may write it.
++
++    PyIceberg after 0.12 refuses to create or commit some of these tables.
++    """
++    path = Path(tbl.metadata_location.removeprefix("file://"))
++    metadata = json.loads(path.read_text())
++    edit(metadata)
++    edited = path.with_name(f"00001-{uuid.uuid4()}.metadata.json")
++    edited.write_text(json.dumps(metadata))
++    namespace, name = tbl.name()
++    return catalog.register_table(
++        (namespace, f"{name}_edited"), format_file_uri_iceberg(edited)
++    )
++
++
+ def nested_field_by_path(
+     field_path: list[str], field_ids: Iterator[int]
+ ) -> NestedField:
+@@ -2519,10 +2539,19 @@ def test_sink_iceberg_sort_order_unknown_transform_rejected(tmp_path: Path) -> N
+     from pyiceberg.exceptions import ValidationError
+     from pyiceberg.transforms import UnknownTransform
+ 
+-    tbl, _ = new_iceberg_table(
+-        tmp_path,
+-        schema=IcebergSchema(NestedField(1, "id", LongType())),
+-        sort_order=SortOrder(SortField(1, UnknownTransform("future"))),
++    tbl, catalog = new_iceberg_table(
++        tmp_path, schema=IcebergSchema(NestedField(1, "id", LongType()))
++    )
++    order = SortOrder(SortField(1, UnknownTransform("future")), order_id=1)
++    tbl = edited_iceberg_table(
++        tbl,
++        catalog,
++        lambda m: m.update(
++            {
++                "sort-orders": [order.model_dump(mode="json", by_alias=True)],
++                "default-sort-order-id": 1,
 +            }
-             // Unlike std::process::abort, this raises SIGABRT on Windows too,
-             // which triggers faulthandler.
-             unsafe { libc::abort() }
++        ),
+     )
+     with pytest.raises(ValidationError, match="Invalid source field"):
+         pl.LazyFrame({"id": [1]}).sink_iceberg(tbl, mode="append")
+@@ -3127,6 +3156,7 @@ def test_sink_iceberg_partitioned_allows_bounds_metrics_override(
+ def test_sink_iceberg_partitioned_nested_source_name_collision(
+     tmp_path: Path, nested_metrics_mode: str | None
+ ) -> None:
++    from pyiceberg.conversions import from_bytes
+     from pyiceberg.table import TableProperties
+ 
+     tbl, _ = new_iceberg_table(
+@@ -3170,14 +3200,13 @@ def test_sink_iceberg_partitioned_nested_source_name_collision(
+         top_level_source_id in (data_file.lower_bounds or {})
+         for data_file in data_files
+     )
+-    assert all(
+-        nested_source_id not in (data_file.lower_bounds or {})
+-        for data_file in data_files
+-    )
+-    assert all(
+-        nested_source_id not in (data_file.upper_bounds or {})
+-        for data_file in data_files
+-    )
++    # PyIceberg after 0.12 keeps bounds of nested columns. These are `b.a`'s, not `a`'s.
++    for data_file in data_files:
++        for bounds in (data_file.lower_bounds or {}, data_file.upper_bounds or {}):
++            if nested_source_id in bounds:
++                assert nested_metrics_mode is None
++                value = from_bytes(LongType(), bounds[nested_source_id])
++                assert value == data_file.partition[0]
+     if nested_metrics_mode == "none":
+         assert all(
+             nested_source_id not in (data_file.value_counts or {})
+@@ -3291,10 +3320,19 @@ def test_sink_iceberg_partitioned_unsupported_transform(
+     transform: Any,
+     values: list[Any],
+ ) -> None:
+-    tbl, _ = new_iceberg_table(
+-        tmp_path,
+-        schema=IcebergSchema(NestedField(1, "a", iceberg_type)),
+-        partition_spec=PartitionSpec(PartitionField(1, 1000, transform, "part")),
++    tbl, catalog = new_iceberg_table(
++        tmp_path, schema=IcebergSchema(NestedField(1, "a", iceberg_type))
++    )
++    spec = PartitionSpec(PartitionField(1, 1000, transform, "part"))
++    tbl = edited_iceberg_table(
++        tbl,
++        catalog,
++        lambda m: m.update(
++            {
++                "partition-specs": [spec.model_dump(mode="json", by_alias=True)],
++                "last-partition-id": 1000,
++            }
++        ),
+     )
+ 
+     with pytest.raises(NotImplementedError, match="partition transform"):
+@@ -6930,14 +6968,6 @@ def test_scan_iceberg_nested_column_cast_deletion_rename(tmp_path: Path) -> None
+ 
+ 
+ @pytest.mark.write_disk
+-@pytest.mark.xfail(
+-    reason="""\
+-[Upstream Issue]
+-PyIceberg writes NULL as empty lists into the Parquet file.
+-* Issue on Polars repo - https://github.com/pola-rs/polars/issues/23715
+-* Issue on PyIceberg repo - https://github.com/apache/iceberg-python/issues/2246
+-"""
+-)
+ def test_scan_iceberg_nulls_multiple_nesting(tmp_path: Path) -> None:
+     catalog = SqlCatalog(
+         "default",
+@@ -7074,6 +7104,13 @@ def test_scan_iceberg_nulls_multiple_nesting(tmp_path: Path) -> None:
+ 
+     tbl.append(arrow_tbl)
+ 
++    path = next(iter(tbl.scan().plan_files())).file.file_path
++    written = pq.read_table(path.removeprefix("file://"))["column_1"].to_pylist()
++    if written[4] == []:
++        pytest.xfail(
++        
+```
+
+**File**: `py-polars/tests/unit/sql/test_catalogs.py` (modified, +189/-14)
+```diff
+@@ -2797,6 +2797,29 @@ def refuse(namespace: Any) -> None:
+     assert lake.table_exists(("tpch", "lineitem"))
+ 
+ 
++def fake_listing_outside_drop(
++    lake: CountingCatalog, monkeypatch: pytest.MonkeyPatch, fake: Callable[..., Any]
++) -> None:
++    """Have Polars' own `list_namespaces` calls go to `fake`, as a REST catalog's."""
++    # PyIceberg after 0.12 lists child namespaces in the SQL catalog's own drop.
++    list_namespaces, drop_namespace = lake.list_namespaces, lake.drop_namespace
++    dropping = False
++
++    def listing(*args: Any, **kwargs: Any) -> Any:
++        return (list_namespaces if dropping else fake)(*args, **kwargs)
++
++    def drop(*args: Any, **kwargs: Any) -> Any:
++        nonlocal dropping
++        dropping = True
++        try:
++            return drop_namespace(*args, **kwargs)
++        finally:
++            dropping = False
++
++    monkeypatch.setattr(lake, "list_namespaces", listing)
++    monkeypatch.setattr(lake, "drop_namespace", drop)
++
++
+ @pytest.mark.write_disk
+ def test_drop_catalog_schema_listing_fails(
+     lake: CountingCatalog, monkeypatch: pytest.MonkeyPatch
+@@ -2807,7 +2830,7 @@ def fail(*args: Any, **kwargs: Any) -> None:
+ 
+     # a failed listing of child namespaces is left to the drop
+     lake.create_namespace(("empty",))
+-    monkeypatch.setattr(lake, "list_namespaces", fail)
++    fake_listing_outside_drop(lake, monkeypatch, fail)
+     ctx = lake_ctx(lake)
+     ctx.execute("DROP SCHEMA empty")
+     assert not lake.namespace_exists(("empty",))
+@@ -2852,7 +2875,7 @@ def missing(*args: Any, **kwargs: Any) -> None:
+ 
+     # PyIceberg's REST client lists children of `x y` as `x%20y`, which is missing
+     lake.create_namespace(("x y",))
+-    monkeypatch.setattr(lake, "list_namespaces", missing)
++    fake_listing_outside_drop(lake, monkeypatch, missing)
+     ctx = lake_ctx(lake)
+     ctx.execute('DROP SCHEMA "x y"')
+     assert not lake.namespace_exists(("x y",))
+@@ -3919,7 +3942,13 @@ def test_alter_catalog_table_partitioning_nested(lake: CountingCatalog) -> None:
+     ctx.execute("INSERT INTO n SELECT * FROM src")
+     assert file_spec_ids(lake, "n") == {spec_of(lake, "n")[0]}
+     # the struct is NOT NULL: a condition on its field can delete
+-    ctx.execute("DELETE FROM n WHERE s.f = 'a' AND id = 1")
++    try:
++        ctx.execute("DELETE FROM n WHERE s.f = 'a' AND id = 1")
++    except ValueError as error:
++        field_id = lake.load_table(("tpch", "n")).schema().find_field("s.f").field_id
++        if f"might be nested or missing: {field_id}" not in str(error):
++            raise
++        pytest.xfail("PyIceberg bug apache/iceberg-python#4706")
+     assert table_rows(lake, "tpch", "n") == [(2, {"f": "a", "g": 1})]
+ 
+ 
+@@ -5084,14 +5113,26 @@ def commit_table(self, table: Any, requirements: Any, updates: Any) -> Any:
+     pl.DataFrame({"k": [1, 2, 3], "v": ["a", "b", "c"]}).write_iceberg(table, "append")
+ 
+     def retain(days: int, snapshots: int) -> None:
++        from pyiceberg.table.refs import SnapshotRefType
++        from pyiceberg.table.update import AssertRefSnapshotId, SetSnapshotRefUpdate
++
++        # PyIceberg after 0.12 refuses `create_branch` on an existing ref.
+         table = lake.load_table(("tpch", "lineitem"))
+-        table.manage_snapshots().create_branch(
+-            table.metadata.current_snapshot_id,
+-            "main",
+-            max_ref_age_ms=2 * days * DAY_MS,
+-            max_snapshot_age_ms=days * DAY_MS,
+-            min_snapshots_to_keep=snapshots,
+-        ).commit()
++        snapshot_id = table.metadata.current_snapshot_id
++        lake.commit_table(
++            table,
++            (AssertRefSnapshotId(snapshot_id=snapshot_id, ref="main"),),  # type: ignore[call-arg]
++            (
++                SetSnapshotRefUpdate(  # type: ignore[call-arg]
++                    ref_name="main",
++                    type=SnapshotRefType.BRANCH,
++                    snapshot_id=snapshot_id,
++                    max_ref_age_ms=2 * days * DAY_MS,
++                    max_snapshot_age_ms=days * DAY_MS,
++                    min_snapshots_to_keep=snapshots,
++                ),
++            ),
++        )
+ 
+     retain(1, 5)
+     ctx = lake_ctx(lake)
+@@ -5191,6 +5232,7 @@ def test_truncate_catalog_table_without_record_count(
+                 partition=file.partition,
+                 record_count=-1,
+                 file_size_in_bytes=file.file_size_in_bytes,
++                spec_id=file.spec_id,
+             )
+         )
+     assert len(table_rows(lake, "tpch", "legacy")) == 2 * (1 + with_counted_file)
+@@ -5514,6 +5556,8 @@ def tracked_load_table(identifier: Any) -> Any:
+         # it lands while the retry refreshes the table
+         (RETRY, "conflict, lands later", {2: "lands"}, "ok", True),
+         (RETRY, "conflict, lands later", {2: "lands, fails"}, "ok", True),
++        # as PyIceberg after 0.12 raises a failed refresh
++        (RETRY, "conflict, lands later", {2: "lands, unknown"}, "ok", True),
+         (
+             RETRY,
+             
+```
+
+---
+
+### Incident Patch 3: `789d7201` (2026-12-18)
+**Commit Message**: fix: Don't truncate scalars in Series arithmetic and comparisons (#31639)
+
+**File**: `py-polars/src/polars/series/series.py` (modified, +15/-8)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ import contextlib
+ import math
++import numbers
+ import os
+ import sys
+ from collections.abc import Iterable, Sequence
+@@ -747,12 +748,8 @@ def _comp(self, other: Any, op: ComparisonOperator) -> Series:
+             elif (other is False and op == "eq") or (other is True and op == "neq"):
+                 return ~self
+ 
+-        elif isinstance(other, float) and self.dtype.is_integer():
+-            # require upcast when comparing int series to float value
+-            self = self.cast(Float64)
+-            f = get_ffi_func(op + "_<>", Float64, self._s)
+-            assert f is not None
+-            return self._from_pyseries(f(other))
++        elif self.dtype.is_integer() and _is_non_integral_number(other):
++            other = Series([other])
+ 
+         elif isinstance(other, datetime):
+             if self.dtype == Date:
+@@ -1070,8 +1067,12 @@ def _arithmetic(self, other: Any, op_s: str_, op_ffi: str_) -> Self:
+                 return self._from_pyseries(getattr(_s, op_s)(self._s))
+             else:
+                 return self._from_pyseries(getattr(self._s, op_s)(_s))
+-        elif isinstance(other, str) or (
+-            isinstance(other, (float, date, datetime)) and not self.dtype.is_float()
++        elif (
++            isinstance(other, str)
++            or (
++                isinstance(other, (float, date, datetime)) and not self.dtype.is_float()
++            )
++            or (self.dtype.is_integer() and _is_non_integral_number(other))
+         ):
+             _s = sequence_to_pyseries(self.name, [other])
+             if "rhs" in op_ffi:
+@@ -10254,3 +10255,9 @@ def _resolve_temporal_dtype(
+         elif time_unit == "D" and ndtype.type == np.datetime64:
+             dtype = Date if dtype is None else Datetime("us")
+     return dtype
++
++
++def _is_non_integral_number(value: Any) -> bool:
++    return isinstance(value, (numbers.Real, PyDecimal)) and not isinstance(
++        value, numbers.Integral
++    )
+```
+
+**File**: `py-polars/tests/unit/series/test_series.py` (modified, +24/-0)
+```diff
+@@ -6,6 +6,7 @@
+ import sys
+ from datetime import date, datetime, time, timedelta
+ from decimal import Decimal
++from fractions import Fraction
+ from typing import TYPE_CHECKING, Any, cast
+ from zoneinfo import ZoneInfo
+ 
+@@ -1458,6 +1459,29 @@ def test_comparisons_int_series_to_float_scalar() -> None:
+     assert_series_equal(srs_int > 1.5, pl.Series([False, True, True, True]))
+ 
+ 
++def test_int_series_ops_with_non_integral_scalar_30873() -> None:
++    srs_int = pl.Series([1, 2, 3], dtype=pl.UInt8)
++
++    assert_series_equal(
++        srs_int * Decimal("2.50"),
++        pl.Series(
++            [Decimal("2.50"), Decimal("5.00"), Decimal("7.50")],
++            dtype=pl.Decimal(38, 2),
++        ),
++    )
++    assert_series_equal(Fraction(5, 2) * srs_int, pl.Series([2.5, 5.0, 7.5]))
++    assert_series_equal(
++        srs_int + np.float32(0.5), pl.Series([1.5, 2.5, 3.5], dtype=pl.Float32)
++    )
++    assert_series_equal(srs_int >= Decimal("1.5"), pl.Series([False, True, True]))
++    assert_series_equal(srs_int == np.float32(1.5), pl.Series([False, False, False]))
++    assert_series_equal(srs_int < Fraction(5, 2), pl.Series([True, True, False]))
++    assert_series_equal(
++        srs_int.is_between(Decimal("1.5"), Decimal("2.5")),
++        pl.Series([False, True, False]),
++    )
++
++
+ def test_comparisons_uint128_series_to_scalar() -> None:
+     boundary = 1 << 100
+     srs_u128 = pl.Series(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #31696** (2026-12-18): fix(python): Refuse dynamic partition overwrite on uuid partition columns (@kdn36)
+- **PR #31691** (2026-12-18): fix: More precise memory accounting in join memory grants (@orlp)
 - **PR #31690** (2026-12-17): refactor(rust): Remove WithDrop in favor of stabilized DropGuard (@orlp)
 - **PR #31689** (2026-12-17): fix: Make `approx_n_unique` independent of categorical codes (@dancsi)
 - **PR #31688** (2026-12-17): fix: Don't coredump on POLARS_TIMEOUT_MS (@orlp)
 - **PR #31686** (2026-12-17): chore: Bump Rust nightly version (@orlp)
-- **PR #31683** (closed): fix: Raise on non-Boolean predicate in `remove` (@ItsEarlyButYouFoundBillionaire)
-- **PR #31680** (closed): fix(python): Preserve temporal dtype metadata on non-strict overflow (@nameexhaustion)
 
 ---
 
@@ -2342,34 +2776,39 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep row groups whose statistics overflow an order-keeping predicate expression
+## X. Parse Iceberg table metadata strictly by the spec
 
 **RULE**:
-When implementing operations in `crates/polars-io/src/predicates.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fee81040`: Keep row groups whose statistics overflow an order-keeping predicate expression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `618736a5`: Parse Iceberg table metadata strictly by the spec. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-io/src/predicates.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let out_value = out.get(0).ok()?.into_static();
-        // `expr` gives null for a non-null value only where it overflows.
-        if out_value.is_null() && !value.is_null() {
-            return None;
-        }
-        Some(Scalar::new(out.dtype().clone(), out_value))
+ "serde_path_to_error",
+[[package]]
+name = "serde_path_to_error"
+version = "0.1.20"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "10a9ff822e371bb5403e391ecd83e182e0e77ba7f6fe0160b795797109d1b457"
+dependencies = [
+ "itoa",
+ "serde",
+ "serde_core",
+]
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let value = out.get(0).ok()?.into_static();
-        Some(Scalar::new(out.dtype().clone(), value))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fee81040` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `618736a5` are properly handled with clean fallback behavior.

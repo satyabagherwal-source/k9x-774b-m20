@@ -4,24 +4,24 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "81c17f25",
+  "source_version": "e93e6393",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-18T00:50:31.355Z",
+  "timestamp": "2026-12-19T06:58:22.099Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `81c17f25`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-18T00:50:31.355Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `e93e6393`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-19T06:58:22.099Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from volcengine/OpenViking:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T00:50:29.259Z  
+> **Harvest Timestamp**: 2026-12-19T06:58:19.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43802 stars
+- **Stars / Engagement**: 43846 stars
 
 ---
 
@@ -1313,401 +1313,857 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b10795dc` (2026-12-17)
-**Commit Message**: fix(ragfs): preserve NotFound during LocalFS removal (#9496)
+### Incident Patch 1: `2e3a9e7c` (2026-12-18)
+**Commit Message**: fix(compile): keep task and run statuses consistent on failure (#9545)
 
-* fix(ragfs): preserve NotFound during LocalFS removal
+* fix(compile): finalize run history when external task cleanup fails
 
-Choose the non-recursive removal operation from the entry type and preserve the original error if the entry disappears before the deletion. This lets the existing snapshot ignore endpoint honor its idempotent delete contract.
+* fix(compile): record failed runs without rolling back output during cleanup fallback
 
-Keep invalid parent paths and non-empty directories distinguishable from missing entries. Cover the distinction with a LocalFS regression test.
+* fix(compile): keep task failure independent of run history writes
 
-* fix(ragfs): normalize non-empty directory removal errors
-
-Map AlreadyExists to DirectoryNotEmpty only for remove_dir, since POSIX permits EEXIST as well as ENOTEMPTY. Keep metadata and file removal error handling unchanged.
-
-Extend real LocalFS regression coverage for files, empty and non-empty directories, concurrent deletion, and symbolic links. Validate all 38 LocalFS tests and deterministic EEXIST/ENOENT syscall injection on Linux.
-
-**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +117/-20)
+**File**: `openviking/service/compile/targets.py` (modified, +14/-0)
 ```diff
-@@ -1059,28 +1059,33 @@ impl FileSystem for LocalFileSystem {
+@@ -1013,6 +1013,20 @@ async def get_run(
+         runs = await self._store.list_runs(account_id, owner_user_id, compile_name, task_id=task_id)
+         return runs[0] if runs else None
  
-     async fn remove(&self, path: &str) -> Result<()> {
-         let local_path = self.resolve_path(path)?;
-+        let map_remove_error = |error: io::Error| match error.kind() {
-+            ErrorKind::NotFound => Error::NotFound(path.to_string()),
-+            ErrorKind::NotADirectory => Error::NotADirectory(path.to_string()),
-+            ErrorKind::DirectoryNotEmpty => Error::DirectoryNotEmpty(path.to_string()),
-+            _ => Error::plugin(format!("failed to remove: {}", error)),
-+        };
-+        let file_type = fs::symlink_metadata(&local_path)
-+            .map_err(map_remove_error)?
-+            .file_type();
-+        let is_dir = file_type.is_dir();
-+        #[cfg(windows)]
-+        let is_dir = {
-+            use std::os::windows::fs::FileTypeExt;
-+            is_dir || file_type.is_symlink_dir()
-+        };
- 
--        // Check if exists
--        if !local_path.exists() {
--            return Err(Error::NotFound(path.to_string()));
--        }
--
--        // If directory, check if empty
--        if local_path.is_dir() {
--            let entries = fs::read_dir(&local_path)
--                .map_err(|e| Error::plugin(format!("failed to read directory: {}", e)))?;
--
--            if entries.count() > 0 {
--                return Err(Error::plugin(format!("directory not empty: {}", path)));
--            }
-+        // The entry can disappear after the metadata lookup. Keep the deletion's
-+        // original error so callers can distinguish a missing entry from bad paths.
-+        if is_dir {
-+            // POSIX permits EEXIST as well as ENOTEMPTY for a non-empty directory.
-+            fs::remove_dir(&local_path).map_err(|error| match error.kind() {
-+                ErrorKind::AlreadyExists => Error::DirectoryNotEmpty(path.to_string()),
-+                _ => map_remove_error(error),
-+            })
-+        } else {
-+            fs::remove_file(&local_path).map_err(map_remove_error)
-         }
--
--        // Remove file or empty directory
--        fs::remove_file(&local_path)
--            .or_else(|_| fs::remove_dir(&local_path))
--            .map_err(|e| Error::plugin(format!("failed to remove: {}", e)))?;
--
--        Ok(())
-     }
- 
-     async fn remove_all(&self, path: &str) -> Result<()> {
-@@ -1554,6 +1559,98 @@ mod tests {
-         std::fs::write(path, content).unwrap();
-     }
- 
-+    #[tokio::test]
-+    async fn test_remove_preserves_file_and_directory_errors() {
-+        let (dir, fs) = localfs();
-+        write_file(dir.path(), "file", "content");
++    async def record_run_failure(self, task: TaskRecord, message: str) -> None:
++        """Save the sanitized error for a running named compile without restoring its output."""
++        name = self._compile_name(task)
++        if not name:
++            return
++        await self._store.update_run(
++            task.account_id,
++            self._owner_user_id(task),
++            name,
++            task.task_id,
++            {"status": "failed", "finished_at": time.time(), "error": message},
++            expected={"status": "running"},
++        )
 +
-+        #[cfg(unix)]
-+        assert!(matches!(
-+            fs.remove("/file/child").await,
-+            Err(Error::NotADirectory(_))
-+        ));
-+        fs.remove("/file").await.unwrap();
-+        assert!(matches!(fs.remove("/file").await, Err(Error::NotFound(_))));
-+
-+        fs::create_dir(dir.path().join("nonempty")).unwrap();
-+        write_file(dir.path(), "nonempty/child", "keep");
-+        assert!(matches!(
-+            fs.remove("/nonempty").await,
-+            Err(Error::DirectoryNotEmpty(_))
-+        ));
-+        assert!(dir.path().join("nonempty/child").exists());
-+        fs.remove("/nonempty/child").await.unwrap();
-+        fs.remove("/nonempty").await.unwrap();
-+        assert!(matches!(
-+            fs.remove("/nonempty").await,
-+            Err(Error::NotFound(_))
-+        ));
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn test_remove_handles_concurrent_deletion() {
-+        let (dir, fs) = localfs();
-+        for _ in 0..8 {
-+            write_file(dir.path(), "race", "content");
-+            let barrier = std::sync::Barrier::new(2);
-+            let results = std::thread::scope(|scope| {
-+                let remove = || {
-+                    barrier.wait();
-+                    futures::executor::block_on(fs.remove("/race"))
-+                };
-+                let first = scope.spawn(remove);
-+                let second = scope.spawn(remove);
-+                [first.join().unwrap(), second.join().unwrap()]
-+            });
-+            assert_eq!(results.iter().filter(|result| result.is_ok()).count(), 1);
-+            assert_eq!(
-+                results
-+                    .iter()
-+                    .filter(|result| matches!(result, Err(Error::NotFound(_))))
-+                    .count(),
-+                1
-+            );
-+            assert!(!dir.path().join("race").exists());
-+        }
-+    }
-+
-+    #[cfg(any(unix, windows))]
-+    #[tokio::test]
-+    async fn test_remove_symlinks_preserves_target() {
-+        let (dir, fs) = localfs();
-+        fs::create_dir(dir.path().join("target")).unwrap();
-+        write_file(dir.path(), "target/file", "keep");
-+        #[cfg(unix)]
-+        let link = |target, path| std::os::unix::fs::symlink(target, path);
-+        #[cfg(windows)]
-+        let link = |target, path| std::os::windows::fs::symlink_dir(target, path);
-+        if let Err(error) = link("target", dir.path().join("link")) {
-+            #[cfg(window
+     async def cancel_queued_run(self, task: TaskRecord) -> None:
+         meta = (task.meta.get("request") or {}).get("compile") or {}
+         name, owner = meta.get("compile_name"), meta.get("owner_user_id")
 ```
 
----
-
-### Incident Patch 2: `95006270` (2026-12-17)
-**Commit Message**: fix(parse): 图片 URI 重写复用 markdown_safe_viking_uri (#9492)
-
-PR #9487 回退图片文件名 URL 编码为字面拼接后，含 `#`、`%`、`)` 等 ASCII 特殊字符的图片在 Markdown 渲染与 Studio 预览中会被截断或误解码。改为复用 `abstract_overview.markdown_safe_viking_uri`，保留中文等非 ASCII 字符原样，同时转义 ASCII URI/Markdown 语法冲突字符。
-
-Co-authored-by: qin-ptr <[REDACTED_EMAIL]>
-Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
-
-**File**: `openviking/parse/image_rewrite.py` (modified, +2/-1)
+**File**: `openviking/service/external_task/service.py` (modified, +18/-9)
 ```diff
-@@ -17,6 +17,7 @@
- 
- from openviking.observability.log_safety import safe_path_for_log, safe_uri_for_log
- from openviking.server.identity import RequestContext
-+from openviking.storage.abstract_overview import markdown_safe_viking_uri
- from openviking.storage.viking_fs import get_viking_fs
- from openviking.utils.path_safety import normalize_storage_path_segments
- from openviking_cli.utils import get_logger
-@@ -422,7 +423,7 @@ def _mapped_uri(path: str) -> Optional[str]:
-         """viking:// URI for *path* if the mapping covers it, else None."""
-         image_name = mappings.get(path)
-         if image_name and image_name in available_images:
--            return f"{image_dir}/{image_name}"
-+            return markdown_safe_viking_uri(f"{image_dir}/{image_name}")
-         if log_stats is not None:
-             log_stats["skipped"] = log_stats.get("skipped", 0) + 1
-         logger.debug("Image missing; leaving reference unchanged target=%s", safe_uri_for_log(path))
+@@ -470,24 +470,33 @@ def is_recoverable_delivery_error(error: BaseException) -> bool:
+     async def settle_failed(
+         self, task_id: str, account_id: str, user_id: str, failure: BaseException
+     ) -> bool:
+-        """Persist a terminal compile failure so its delivery can be ACKed."""
++        """Record an escaped Compile failure in history and Task without retrying cleanup."""
+         tracker = get_task_tracker()
+         try:
+-            task = await tracker.get(task_id, account_id=account_id, user_id=user_id)
++            task = await tracker.get_durable_task(task_id, account_id=account_id, user_id=user_id)
+             if task is None:
+                 return True
+             if task.task_type != "compile":
+                 return False  # keep connector deliveries on their existing path
+             if task.is_terminal() or task.result is not None or task.error is not None:
+                 return True
++            # Cleanup can fail with a different error from the original submission.
++            original = task.auth.get("external_cleanup_failure") or {}
++            code = original.get("code") or getattr(failure, "code", None) or "INTERNAL"
++            message = sanitize_error(
++                original.get("message") or str(failure) or type(failure).__name__
++            )
++            lifecycle = getattr(self._providers.get("compile"), "lifecycle", None)
++            if lifecycle is not None:
++                try:
++                    await lifecycle.record_run_failure(task, message)
++                except Exception as exc:
++                    logger.warning(
++                        "Failed to update Compile run history",
++                        extra={"task_id": task_id, "error_type": type(exc).__name__},
++                    )
+             await tracker.fail(
+-                task_id,
+-                self._format_error(
+-                    getattr(failure, "code", None) or "INTERNAL",
+-                    sanitize_error(str(failure) or type(failure).__name__),
+-                ),
+-                account_id=account_id,
+-                user_id=user_id,
++                task_id, self._format_error(code, message), account_id=account_id, user_id=user_id
+             )
+             return True
+         except Exception:
 ```
 
-**File**: `tests/parse/test_understanding_api_artifact_images.py` (modified, +15/-17)
+**File**: `tests/service/test_compile_configuration_lifecycle.py` (modified, +11/-3)
 ```diff
-@@ -52,7 +52,7 @@ async def delete_temp(self, uri):
-         "中文 图",
-         "percent%20",
-         "hash#image",
--        "plus+image",
-+        "plus+closing)paren",
-         "中文",
+@@ -1315,7 +1315,7 @@ async def test_unsuccessful_runs_preserve_baseline_and_redact_persisted_errors(
+         (None, "UNAUTHENTICATED"),
      ],
  )
-@@ -106,23 +106,21 @@ async def test_build_artifact_image_mappings_uses_existing_sibling_images(tmp_pa
-         mappings["正文.md"],
-     )
-     assert count == 2
--    assert f"![image](viking://resources/doc/{stored_png})" in rewritten
--    assert f'<img src="viking://resources/doc/{stored_jpg}">' in rewritten
-+    if stem in {"plain", "space name", "中文 图", "中文"}:
-+        assert f"![image](viking://resources/doc/{stored_png})" in rewritten
-+        assert f'<img src="viking://resources/doc/{stored_jpg}">' in rewritten
-     assert f"![example]({png_ref})" in rewritten
--    if "%" not in stored_png and "#" not in stored_png:
--        rendered = BeautifulSoup(MarkdownIt("commonmark").render(rewritten), "html.parser")
--        images = rendered.find_all("img")
--        assert (
--            len(images) == 6
--        )  # Two rewritten and four unchanged refs; the fenced example is text.
--        for image, stored_name in zip(images[:2], (stored_png, stored_jpg), strict=True):
--            destination = urlsplit(str(image["src"]))
--            assert destination.scheme == "viking" and destination.netloc == "resources"
--            assert not destination.query and not destination.fragment
--            assert unquote(destination.path) == f"/doc/{stored_name}"
--            assert (root / unquote(destination.path).removeprefix("/doc/")).read_bytes() == (
--                root / stored_name
--            ).read_bytes()
-+    rendered = BeautifulSoup(MarkdownIt("commonmark").render(rewritten), "html.parser")
-+    images = rendered.find_all("img")
-+    assert len(images) == 6  # Two rewritten and four unchanged refs; the fenced example is text.
-+    for image, stored_name in zip(images[:2], (stored_png, stored_jpg), strict=True):
-+        destination = urlsplit(str(image["src"]))
-+        assert destination.scheme == "viking" and destination.netloc == "resources"
-+        assert not destination.query and not destination.fragment
-+        assert unquote(destination.path) == f"/doc/{stored_name}"
-+        assert (root / unquote(destination.path).removeprefix("/doc/")).read_bytes() == (
-+            root / stored_name
-+        ).read_bytes()
- 
- 
- @pytest.mark.asyncio
+-@pytest.mark.parametrize("reentry", ["none", "before_cancel", "during_finish"])
++@pytest.mark.parametrize("reentry", ["none", "before_cancel", "during_finish", "cleanup_failure"])
+ async def test_runtime_auth_rejection_finishes_run_without_resubmission(
+     setup, registered, monkeypatch, tmp_path, http_status, code, reentry
+ ):
+@@ -1361,7 +1361,7 @@ async def test_runtime_auth_rejection_finishes_run_without_resubmission(
+                 **owner,
+             )
+             failure = None
+-        if reentry != "none":
++        if reentry in {"before_cancel", "during_finish"}:
+             method = "on_cancel" if reentry == "before_cancel" else "on_finish"
+             with monkeypatch.context() as interruption:
+                 interruption.setattr(
+@@ -1388,14 +1388,22 @@ async def test_runtime_auth_rejection_finishes_run_without_resubmission(
+             provider = restarted
+             external.register(provider)
+             failure = None
+-        await external.cancel_recovered(task.task_id, failure=failure, **owner)
++        if reentry == "cleanup_failure":
++            provider.on_cancel = AsyncMock(side_effect=ValueError("cleanup failed"))
++            with pytest.raises(ValueError, match="cleanup failed") as cleanup:
++                await external.cancel_recovered(task.task_id, failure=failure, **owner)
++            assert await external.settle_failed(task.task_id, failure=cleanup.value, **owner)
++            setup.fs.restore.assert_not_awaited()
++        else:
++            await external.cancel_recovered(task.task_id, failure=failure, **owner)
+         submit.assert_not_awaited()
+         cancel.assert_not_awaited()
+         assert request.await_count == 1
+         durable = await tracker.get(task.task_id, **owner)
+         run = await setup.store.get_run("acme", "alice", name, task.task_id)
+         assert durable is not None and run is not None
+         assert durable.status is TaskStatus.FAILED and run["status"] == "failed"
++        assert durable.error == f"{code}: {message}"
+         assert run["error"] == message and run["finished_at"] is not None
+     finally:
+         await tracker.close()
 ```
 
 ---
 
-### Incident Patch 3: `ac8316ac` (2026-12-17)
-**Commit Message**: fix(ovpack): remove default full dump size and count limits (#9489)
+### Incident Patch 2: `4bd1721d` (2026-12-18)
+**Commit Message**: fix(reindex): align inventory and summary handling with add_resource (#9499)
 
-* fix(ovpack): remove default full dump size and count limits
+* fix(reindex): avoid count-based inventory scans
 
-* test(ovpack): remove redundant full dump limit unit tests
+Read reindex inventories with the same updated-at pagination used by AddResource, remove executor-level retries, and retain SQL null-timestamp orphan recovery.
 
-* perf(ovpack): 优化全量备份路径校验并移出主事件循环
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
-取消全量备份默认文件数上限后，validate_paths 会在高文件数清单下因逐条构造 Path.parents 并留在事件循环同步执行而造成明显 CPU 与延迟开销。本次改为单次构建路径集合、预编译正则并按斜杠前缀切片校验父路径冲突，同时将 validate_paths 与 index.json 序列化通过 _disk 移至工作线程。
+* fix(resources): fall back to body embedding on summary model errors
 
-Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
----------
+* refactor(resources): report summary fallback through warnings only
 
-Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
-Co-authored-by: qin-ptr <[REDACTED_EMAIL]>
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
-**File**: `docs/en/api/14-ovpack.md` (modified, +6/-4)
+* chore: remove documentation changes from reindex fix
+
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+
+* chore: update reindex test imports after module move
+
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+
+* fix(reindex): address inventory recovery and summary fallback regressions
+
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+
+* perf(reindex): skip known-uri recovery before a full inventory page
+
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+
+* refactor(reindex): 清理无依赖废弃代码并严格精简单测
+
+移除 reindex 去掉重试后已无生产调用方的 VikingDB retry 指标链路，以及历史遗留的零调用方方法 get_l2_diff_records_under_uri；同时按单测精简规范删除 PR #9499 新
+
+**File**: `openviking/metrics/collectors/vikingdb_operations.py` (modified, +17/-22)
 ```diff
-@@ -27,10 +27,12 @@ rejected with HTTP 400; `wait=false` and `include_vectors=true` are accepted.
- Download each indexed file, verify its SHA-256, and preserve the relative paths.
- Artifacts are available to the submitter after completion and expire with the task.
+@@ -1,7 +1,7 @@
+ # Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
+ # SPDX-License-Identifier: AGPL-3.0
  
--The default limits are 512 MiB per file (`temp_upload.shared_max_size_bytes`),
--32 GiB per dump (`pack.full_dump_max_bytes`), 10,000 files
--(`pack.full_dump_max_files`) and 32 MiB for `full-dump.json`
--(`pack.full_dump_manifest_max_bytes`). `max_part_size` is a target for inner
-+By default, full dumps have no total-size or file-count limit. Administrators
-+can set positive `pack.full_dump_max_bytes` and `pack.full_dump_max_files` limits;
-+omitted or `null` values mean unlimited, with no fixed file-count ceiling.
-+The default limits remain 512 MiB per file (`temp_upload.shared_max_size_bytes`)
-+and 32 MiB for `full-dump.json` (`pack.full_dump_manifest_max_bytes`).
-+Storage and processing failures still fail the task. `max_part_size` is a target for inner
- OVPack parts. A file that exceeds the upload limit causes the backup task to
- fail before it publishes any files. Allow server disk space to stage the dump.
- Stop business, background, and external storage writers before submitting a full
+-"""Event collector for VectorDB operation outcomes, latency, and retries."""
++"""Event collector for VectorDB operation outcomes and latency."""
+ 
+ from __future__ import annotations
+ 
+@@ -22,33 +22,28 @@ class VikingDBOperationCollector(EventMetricCollector):
+     OPERATION_DURATION_SECONDS: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "operation_duration", unit="seconds")
+     RECORDS_TOTAL: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "records", unit="total")
+     SEARCH_RESULTS_TOTAL: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "search_results", unit="total")
+-    RETRIES_TOTAL: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "retries", unit="total")
+-    RETRY_DELAY_SECONDS: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "retry_delay", unit="seconds")
+-    SUPPORTED_EVENTS: ClassVar[frozenset[str]] = frozenset({"vikingdb.operation", "vikingdb.retry"})
++    SUPPORTED_EVENTS: ClassVar[frozenset[str]] = frozenset({"vikingdb.operation"})
+ 
+     def collect(self, registry=None) -> None:
+         return None
+ 
+     def receive_hook(self, event_name: str, payload: dict, registry) -> None:
+-        if event_name == "vikingdb.operation":
+-            operation_labels = {key: str(payload.get(key) or "unknown") for key in (
+-                "backend", "access_mode", "operation", "outcome", "error_source", "error_code", "error_category", "retryable",
+-            )}
+-            registry.inc_counter(self.OPERATIONS_TOTAL, labels=operation_labels, label_names=tuple(operation_labels))
+-            duration_labels = {key: operation_labels[key] for key in ("backend", "access_mode", "operation", "outcome")}
+-            registry.observe_histogram(self.OPERATION_DURATION_SECONDS, float(payload.get("duration_seconds") or 0.0), labels=duration_labels, label_names=tuple(duration_labels))
+-            records = int(payload.get("records") or 0)
+-            if records > 0:
+-                labels = {"backend": operation_labels["backend"], "operation": operation_labels["operation"], "direction": str(payload.get("record_direction") or "unknown")}
+-                registry.inc_counter(self.RECORDS_TOTAL, amount=records, labels=labels, label_names=tuple(labels))
+-            search_results = int(payload.get("search_results") or 0)
+-            if search_results > 0:
+-                labels = {"backend": operation_labels["backend"], "search_type": str(payload.get("search_type") or "unknown")}
+-                registry.inc_counter(self.SEARCH_RESULTS_TOTAL, amount=search_results, labels=labels, label_names=tuple(labels))
++        if event_name != "vikingdb.operation":
+             return
+-        labels = {key: str(payload.get(key) or "unknown") for key in ("backend", "operation", "error_source", "error_code")}
+-        registry.inc_counter(self.RETRIES_TOTAL, labels=labels, label_names=tuple(labels))
+-        registry.observe_histogram(self.RETRY_DELAY_SECONDS, float(payload.get("delay_seconds") or 0.0), labels=labels, label_names=tuple(labels))
++        operation_labels = {key: str(payload.get(key) or "unknown") for key in (
++            "backend", "access_mode", "operation", "outcome", "error_source", "error_code", "error_category", "retryable",
++        )}
++        registry.inc_counter(self.OPERATIONS_TOTAL, labels=operation_labels, label_names=tuple(operation_labels))
++        duration_labels = {key: operation_labels[key] for key in ("backend", "access_mode", "operation", "outcome")}
++        registry.observe_histogram(self.OPERATION_DURATION_SECONDS, float(payload.get("duration_seconds") or 0.0), labels=duration_labels, label_names=tuple(duration_labels))
++        records = int(payload.get("records") or 0)
++        if records > 0:
++            labels = {"backend": operation_labels["backend"], "operation": operation_labels["operation"], "direction": str(payload.get("record_direction") or "unknown")}
++            registry.inc_counter(self.RECORDS_TOTAL, amount=records, labels=labels, label_names=tuple(labels))
++        search_results = int(payload.get("search_results") or 0)
++        if search_results > 0:
++            labels = {"backend": operation_labels["backend"], "search_type": str(payload.get("search_type") or "unknown")}
++            registry.inc_counter(self.SEARCH_RESULTS_TOTAL, amount=search_results, labels=labels, label_names=tuple(labels))
+ 
+ 
+ __all__ = ["VikingDBOperationCollector"]
 ```
 
-**File**: `docs/zh/api/14-ovpack.md` (modified, +6/-3)
+**File**: `openviking/metrics/datasources/vikingdb.py` (modified, +1/-21)
 ```diff
-@@ -24,9 +24,12 @@ MCP 文档和 live-context 绑定。部署配置、API Key、watch 控制文件
+@@ -39,7 +39,7 @@ def _exception_fields(error: Exception) -> tuple[str, str, str, str]:
  
- 逐文件下载并校验 SHA-256，保留归档的相对路径。备份产物仅在任务完成后向提交者开放，并随任务过期。
  
--默认单个文件上限为 512 MiB（`temp_upload.shared_max_size_bytes`），整份归档上限
--32 GiB（`pack.full_dump_max_bytes`），最多 10,000 个文件（`pack.full_dump_max_files`），
--`full-dump.json` 上限 32 MiB（`pack.full_dump_manifest_max_bytes`）。
-+全量备份默认不限制整份归档大小和文件数量。管理员仍可通过
-+`pack.full_dump_max_bytes` 和 `pack.full_dump_max_files` 配置正数上限；
-+省略或设为 `null` 表示不限，文件数量也没有固定的配置上限。
-+单个文件默认上限仍为 512 MiB（`temp_upload.shared_max_size_bytes`），
-+`full-dump.json` 默认上限仍为 32 MiB（`pack.full_dump_manifest_max_bytes`）。
-+实际存储或处理失败仍会使任务失败。
- `max_part_size` 是内部 OVPack 分片的目标大小。如果实际产物有单件超过上传上限，
- 备份任务会失败且不发布产物。服务端需要预留整份归档的暂存空间。
+ class VikingDBEventDataSource(EventMetricDataSource):
+-    """Publish operation and retry events without coupling VectorDB code to a registry."""
++    """Publish operation events without coupling VectorDB code to a registry."""
  
+     @classmethod
+     def enter_operation(cls) -> tuple[bool, object, object]:
+@@ -110,25 +110,5 @@ def record_operation(
+                 payload["search_type"] = operation.removeprefix("search_") or "vector"
+         cls._emit("vikingdb.operation", payload)
+ 
+-    @classmethod
+-    def record_retry(
+-        cls,
+-        *,
+-        backend: str,
+-        operation: str,
+-        delay_seconds: float,
+-        error: Exception | None = None,
+-        error_source: str | None = None,
+-        error_code: str | None = None,
+-    ) -> None:
+-        """Emit one extra retry attempt; the initial request is intentionally excluded."""
+-        if error is not None:
+-            error_source, error_code, _, _ = _exception_fields(error)
+-        cls._emit("vikingdb.retry", {
+-            "backend": str(backend or "unknown"), "operation": str(operation),
+-            "error_source": str(error_source or "unknown"), "error_code": str(error_code or "UNKNOWN"),
+-            "delay_seconds": max(0.0, float(delay_seconds)),
+-        })
+-
+ 
+ __all__ = ["VikingDBEventDataSource"]
 ```
 
-**File**: `openviking/service/full_dump_tasks.py` (modified, +27/-11)
+**File**: `openviking/metrics/global_api.py` (modified, +0/-1)
 ```diff
-@@ -19,20 +19,28 @@
- FULL_DUMP_TASK_TYPES = frozenset({"pack_backup_full"})
- FULL_DUMP_ARTIFACT_DIR = "viking://upload/.full-dump-artifacts"
- MANIFEST = "full-dump.json"
-+_VALID_PATH_RE = re.compile(r"[A-Za-z0-9_.@/-]+")
-+_INVALID_PATH_PARTS = frozenset({"", ".", ".."})
+@@ -299,7 +299,6 @@ def _handle(payload):
+         ("task.terminal", task_outcome_collector),
+         ("pathlock.recovery_blocked", pathlock_recovery_collector),
+         ("vikingdb.operation", vikingdb_operation_collector),
+-        ("vikingdb.retry", vikingdb_operation_collector),
+     ):
+         router.register(event_name, _receiver(collector, event_name))
+     return router
+```
+
+**File**: `openviking/service/search/reindex.py` (modified, +61/-54)
+```diff
+@@ -30,7 +30,6 @@
+     uri_parts,
+ )
+ from openviking.core.namespace_policy import namespace_policy_for_uri
+-from openviking.metrics.datasources.vikingdb import VikingDBEventDataSource
+ from openviking.server.dependencies import get_service
+ from openviking.server.identity import RequestContext
+ from openviking.service.task.domain import TaskPatch, task_failure_to_error
+@@ -78,6 +77,15 @@
+     ".relations.json",
+     ".ovgitignore",
+ }
++_REINDEX_INVENTORY_OUTPUT_FIELDS = [
++    "abstract",
++    "context_type",
++    "owner_user_id",
++    "name",
++    "description",
++    "tags",
++    "search_tags",
++]
  
  
- def validate_paths(names, limit):
--    if len(names) > limit or MANIFEST not in names or len(set(names)) != len(names):
-+    if limit is not None and len(names) > limit:
-         raise InvalidArgumentError("Invalid full dump file list")
-     paths = set(names)
-+    if MANIFEST not in paths or len(paths) != len(names):
-+        raise InvalidArgumentError("Invalid full dump file list")
-     for name in names:
-         if (
-             len(name) > 1024
--            or not re.fullmatch(r"[A-Za-z0-9_.@/-]+", name)
--            or any(part in {"", ".", ".."} for part in name.split("/"))
--            or any(parent.as_posix() in paths for parent in Path(name).parents)
-+            or _VALID_PATH_RE.fullmatch(name) is None
-+            or any(part in _INVALID_PATH_PARTS for part in name.split("/"))
-         ):
-             raise InvalidArgumentError("Invalid or conflicting full dump file path")
-+        idx = name.find("/")
-+        while idx != -1:
-+            if name[:idx] in paths:
-+                raise InvalidArgumentError("Invalid or conflicting full dump file path")
-+            idx = name.find("/", idx + 1)
+ # Trailing markers VikingFS appends when a directory has no generated .abstract.md/.overview.md
+@@ -1758,6 +1766,28 @@ async def _reindex_memory_vectors(
+         else:
+             file_uris = [uri]
  
- 
- def _manifest_inventory(path):
-@@ -53,7 +61,10 @@ def check_sizes(self, sizes):
-         if (
-             sizes[MANIFEST] > self.config.full_dump_manifest_max_bytes
-             or max(sizes.values()) > self.store.temp_cfg.shared_max_size_bytes
--            or sum(sizes.values()) > self.config.full_dump_max_bytes
-+            or (
-+                self.config.full_dump_max_bytes is not None
-+                and sum(sizes.values()) > self.config.full_dump_max_bytes
-+            )
-         ):
-             raise InvalidArgumentError("Full dump exceeds its manifest, file or total size limit")
- 
-@@ -72,8 +83,14 @@ async def check_part(part, _path):
-                 count += 1
-                 if (
-                     part["size"] > self.store.temp_cfg.shared_max_size_bytes
--                    or total > self.config.full_dump_max_bytes
--                    or count >= self.config.full_dump_max_files
-+                    or (
-+                        self.config.full_dump_max_bytes is not None
-+                        and total > self.config.full_dump_max_bytes
++        expected_levels: dict[str, set[int]] = {}
++        if root_is_dir:
++            if not recursive:
++                expected_levels[uri] = {0, 1}
++            else:
++                expected_levels = {directory_uri: set() for directory_uri in directory_uris}
++                for entry in entries:
++                    entry_uri = str(entry.get("uri") or "")
++                    if not entry_uri:
++                        continue
++                    name = entry_uri.rsplit("/", 1)[-1]
++                    parent = entry_uri.rsplit("/", 1)[0] if "/" in entry_uri else entry_uri
++                    if name == ".abstract.md" and parent in expected_levels:
++                        expected_levels[parent].add(0)
++                    elif name == ".overview.md" and parent in expected_levels:
++                        expected_levels[parent].add(1)
++                expected_levels = {key: levels for key, levels in expected_levels.items() if levels}
++            for file_uri in file_uris:
++                expected_levels[file_uri] = {2}
++        else:
++            expected_levels[uri] = {2}
++
+         # Read the complete V inventory before mutating any directory or file so a
+         # rate-limited or failed vector read never leaves partial directory writes.
+         if vector_inventory is None:
+@@ -1769,9 +1799,26 @@ async def _reindex_memory_vectors(
+                 ctx=self._content_owner_ctx(uri, ctx),
+                 recursive=root_is_dir and recursive,
+                 include_virtual_chunks=not root_is_dir,
++                expected_levels=expected_levels,
+             )
+         else:
+             inventory = dict(vector_inventory)
++            if len(inventory) >= 100:
++                service = get_service()
++                recover = getattr(
++                    getattr(service, "vikingdb_manager", None),
++                    "recover_missing_inventory_uris",
++                    None,
++                )
++                if callable(recover):
++                    recovered = await recover(
++                        inventory,
++                        expected_levels,
++                        ctx=self._content_owner_ctx(uri, ctx),
++                        output_fields=_REINDEX_INVENTORY_OUTPUT_FIELDS,
 +                    )
-+                    or (
-+                        self.config.full_dump_max_files is not None
-+                        and count >= self.config.full_dump_max_files
-+                    )
-                 ):
-                     raise InvalidArgumentError("Full dump parts exceed the file or total budget")
++                    for record_id, record in recovered.items():
++                        inventory.setdefault(record_id, record)
  
-@@ -88,7 +105,7 @@ async def check_part(part, _path):
-             manifest_size = manifest.stat().st_size
-             self.check_sizes({MANIFEST: manifest_size})
-             inventory = await _disk(_manifest_inventory, manifest)
--            validate_paths([MANIFEST, *inventory], self.config.full_dump_max_files)
-+            await _disk(validate_paths, [MANIFEST, *inventory], self.config.full_dump_max_files)
-             _, digest = await _disk(sha256_file, str(manifest))
-             files = {MANIFEST: {"size": manifest_size, "sha256": digest}, **inventory}
-             self.check_sizes({name: entry["size"] for name, entry in files.items()})
-@@ -100,9 +117,8 @@ async def check_part(part, _path):
-                     raise InvalidArgumentError("Full dump file changed while publishing")
-                 suffix = "manifest" if pos == 0 else f"parts/{pos}"
-                 index.append({"path": name, **entry, "download_path": f"{download}/{suffix}"})
--            await vfs.write_file_bytes(
--                f"{root}/index.json", json.dumps({"files": index}).encode(), ctx=ctx
--            )
-+            index_bytes = await _disk(lambda: json.dumps({"files": index}).encode())
-+            await vfs.write_file_bytes(f"{root}/index.json", index_bytes, ctx=ctx)
-             return {"file_count": len(index), "download_path": download}
-         except BaseException:
-             with anyio.CancelScope(shield=True), suppress(AGFSNotFoundError):
+         if not root_is_dir:
+             for chunk_uri in sorted(
+@@ -2002,60 +2049,20 @@ async def _read_reindex_inventory(
+         recursive: bool,
+         include_direct_children: bool = False,
+         include_virtual_chunks: bool = False,
++        expected_levels: Optional[Mapping[str, set[int]]] = None,
+     ) -> dict[str, dict[str, Any]]:
+-        retry_delays = (0.0, 0.25, 1.0)
+-        for attempt, delay in enumerate(retry_delays, start=1):
+-            if delay:
+-                await asyncio.sleep(delay)
+-            try:
+-                kwargs = {"include_direct_children": True} if include_direct_children else {}
+-                if include_virtual_chunks:
+-                    kwargs["include_virtual_chunks"] = True
+-                return await vikingdb.get_reindex_inventory_under_uri(
+-                    uri,
+-                    ctx=ctx,
+-                    output_fields=[
+-                        "abstract",
+-                        "context_type",
+-                        "owner_user_id",
+-                        "name",
+-                        "description",
+-                        "tags",
+-                        "search_tags",
+-                    ],
+-                    recursive=recursive,
+-                    **kwargs,
+-                )
+-            except asyncio.CancelledError:
+-                raise
+-            except Exception as exc:
+-                incomplete = isinstance(exc, RuntimeError) and any(
+-                    marker in str(exc)
+-                    for marker in (
+-                        "cursor ended after",
+-                        "ended after",
+-                        "records but count was",
+-                    )
+-                )
+-                if attempt == len(retry_delays) or not (
+- 
 ```
 
-**File**: `openviking_cli/utils/config/pack_config.py` (modified, +2/-2)
+**File**: `openviking/service/task/domain.py` (modified, +11/-0)
 ```diff
-@@ -10,6 +10,6 @@ class PackConfig(BaseModel):
+@@ -577,6 +577,17 @@ def finalize_task(task: TaskRecord, works: Iterable[WorkRecord]) -> bool:
+             task.error = "Task operation interrupted before its result was persisted"
+             task.status = TaskStatus.FAILED
+     if isinstance(task.result, dict):
++        degradations = task.meta.get("semantic_degradations") or {}
++        if degradations:
++            warnings = list(task.result.get("warnings") or [])
++            for uri, reason in sorted(degradations.items()):
++                warning = sanitize_error(
++                    f"{uri}: summary generation failed; raw-content embedding was enqueued "
++                    f"({reason})"
++                )
++                if warning not in warnings:
++                    warnings.append(warning)
++            task.result["warnings"] = warnings
+         if (
+             task.task_type in {"pack_import", "pack_restore"}
+             and task.status == TaskStatus.COMPLETED
+```
+
+**File**: `openviking/storage/queuefs/semantic_executor.py` (modified, +61/-3)
+```diff
+@@ -20,7 +20,7 @@
+ )
+ from openviking.server.error_mapping import map_upstream_model_error
+ from openviking.server.identity import RequestContext
+-from openviking.service.task.domain import make_work_error
++from openviking.service.task.domain import TaskPatch, make_work_error
+ from openviking.service.task.tracker_concurrency import run_to_completion
+ from openviking.service.task.work_index import (
+     bind_task_context,
+@@ -1252,6 +1252,7 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
+         file_name = file_path.split("/")[-1]
+         need_vectorize = True
+         semantic_succeeded = True
++        fallback_reason = None
+         file_content = None
+         try:
+             summary_dict = None
+@@ -1298,7 +1299,33 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
+                 safe_path_for_log(str(file_path)),
+                 type(e).__name__,
+             )
+-            self._handle_node_failure(file_path, e)
++            if self._context_type == "resource" and self._write_embedding is None:
++                from openviking.utils.embedding_utils import (
++                    _coerce_text_file_content,
++                    _is_text_content,
++                    _looks_like_binary_bytes,
++                    _resolve_resource_content_type,
++                )
++
++                kind = model_error_kind(e)
++                if kind is None:
++                    raise
++                can_fallback = False
++                if file_content and not self._skip_vectorization:
++                    content_type = await _resolve_resource_content_type(
++                        file_path, file_name, self._viking_fs, self._ctx, file_content=file_content
++                    )
++                    can_fallback = (
++                        _is_text_content(file_name, content_type)
++                        and not _looks_like_binary_bytes(file_content)
++                        and bool(_coerce_text_file_content(file_content).strip())
++                    )
++                if can_fallback:
++                    fallback_reason = kind.value
++                else:
++                    self._handle_node_failure(file_path, e)
++            else:
++                self._handle_node_failure(file_path, e)
+             record_summary_degradation(e, summary_type="file", account_id=self._ctx.account_id)
+             summary_dict = {"name": file_name, "summary": ""}
+             semantic_succeeded = False
+@@ -1317,7 +1344,7 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
+         slot = entry.slot(2) if isinstance(entry, SemanticTreeEntry) else None
+         if isinstance(entry, SemanticTreeEntry):
+             need_vectorize = bool(
+-                semantic_succeeded
++                (semantic_succeeded or fallback_reason is not None)
+                 and slot is not None
+                 and slot.action in {IndexAction.UPSERT, IndexAction.MERGE}
+             )
+@@ -1344,6 +1371,11 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
+                     vectorize_kwargs["action"] = slot.action.value if slot is not None else "upsert"
+                 elif action := self._file_vector_actions.get(file_path.rstrip("/")):
+                     vectorize_kwargs["action"] = action
++                if fallback_reason is not None:
++                    vectorize_kwargs["use_content"] = True
++                    # Only a summary of these same bytes is safe to retain.
++                    if slot is not None and (slot.existing_fields or {}).get("md5") == file_md5:
++                        summary_dict = {"name": file_name, "summary": slot.abstract}
+                 enqueued = await self._processor._vectorize_single_file(
+                     parent_uri=parent_uri,
+                     context_type=self._context_type,
+@@ -1359,6 +1391,13 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
+                     file_md5=file_md5,
+                     **vectorize_kwargs,
+                 )
++                if fallback_reason is not None:
++                    if not enqueued:
++                        raise OpenVikingError(
++                            f"Raw-content fallback did not enqueue embedding for {file_path}",
++                            code="PROCESSING_ERROR",
++                        )
++                    await self._record_summary_fallback(file_path, fallback_reason)
+                 if enqueued and slot is not None:
+                     self._scheduled_vector_record_ids.add(slot.record_id)
+                     self._stats.indexed_records += 1
+@@ -1380,6 +1419,25 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
+             },
+         )
  
-     max_single_file_bytes: int = Field(256 * 1024 * 1024, gt=0)
-     default_part_size_bytes: int = Field(256 * 1024 * 1024, gt=0)
--    full_dump_max_bytes: int = Field(32 * 1024**3, gt=0)
--    full_dump_max_files: int = Field(10_000, gt=0, le=100_000)
-+    full_dump_max_bytes: int | None = Field(None, gt=0, description="None means unlimited")
-+    full_dump_max_files: int | None = Field(None, gt=0, description="None means unlimited")
-     full_dump_manifest_max_bytes: int = Field(32 * 1024**2, gt=0)
++    async def _record_summary_fallback(self, uri: str, reason: str) -> None:
++        task = get_task_context()
++        if task is not None:
++            from openviking.service.task.tracker import get_task_tracker
+
+```
+
+**File**: `openviking/storage/queuefs/semantic_processor.py` (modified, +2/-0)
+```diff
+@@ -1671,6 +1671,7 @@ async def _vectorize_single_file(
+         action: str = "merge",
+         telemetry_id: str | None = None,
+         write_embedding: EmbeddingWriter | None = None,
++        use_content: bool = False,
+     ) -> bool:
+         """Vectorize a single file using its content or summary."""
+         from openviking.utils.embedding_utils import vectorize_file
+@@ -1693,4 +1694,5 @@ async def _vectorize_single_file(
+             action=action,
+             write_embedding=write_embedding,
+             telemetry_id=telemetry_id,
++            use_content=use_content,
+         )
+```
+
+**File**: `openviking/storage/resource_rfv.py` (modified, +21/-0)
+```diff
+@@ -205,6 +205,27 @@ async def read_vector_inventory() -> Mapping[str, Mapping[str, Any]]:
+         for level, name in ((0, ".abstract.md"), (1, ".overview.md")):
+             sidecars[("", level)] = f"{root}/{name}"
+ 
++    inventory = dict(inventory)
++    expected_levels: dict[str, set[int]] = {}
++    for path, (uri, is_dir) in nodes.items():
++        if is_dir:
++            levels = {level for level in (0, 1) if (path, level) in sidecars}
++        else:
++            levels = {2}
++        if levels:
++            expected_levels[uri] = levels
++    recover = getattr(vikingdb, "recover_missing_inventory_uris", None)
++    # Only full pages can lose same-timestamp ties across a page boundary.
++    if request_intent.vectorize and expected_levels and len(inventory) >= 100 and callable(recover):
++        recovered = await recover(
++            inventory,
++            expected_levels,
++            ctx=ctx,
++            output_fields=sorted(projection),
++        )
++        for record_id, record in recovered.items():
++            inventory.setdefault(record_id, record)
++
+     records_by_uri_level: dict[tuple[str, int], Mapping[str, Any]] = {}
+     for record in inventory.values():
+         uri = str(record.get("uri") or "")
+```
+
+---
+
+### Incident Patch 3: `f1b312b1` (2026-12-18)
+**Commit Message**: fix(react): copy to clipboard where the async clipboard API is unavailable (#9542)
+
+Plain-http origins (an intranet Studio address) are not secure contexts, so the
+browser exposes no `navigator.clipboard`: every copy control in the package wrote
+through it and reported failure, while the legacy Studio UI kept working through
+its own execCommand fallback.
+
+Route the eight call sites in the package through one shared helper. It uses the
+async API when present, then falls back to a hidden textarea and
+`document.execCommand('copy')`, which still runs inside the click's user
+activation. Selection and focus are restored afterwards, and the fallback is
+skipped when execCommand is not available at all instead of stealing focus for a
+path that cannot work.
+
+Fixes #9539
+
+**File**: `frontend/packages/react/src/components/agent-connect/use-agent-connect-copy.ts` (modified, +2/-1)
+```diff
+@@ -1,5 +1,6 @@
+ import { useTrack } from '../../shared/analytics/use-track.js';
+ import { useCallback, useEffect, useRef, useState } from 'react';
++import { writeTextToClipboard } from '../../shared/clipboard.js';
+ import { COPY_FEEDBACK_MS } from '../../shared/path-copy-button/use-copy-feedback.js';
+ 
+ /** 提交阶段切断过期结果；每个复制按钮拥有独立的反馈和请求状态。 */
+@@ -33,7 +34,7 @@ export function useAgentConnectCopy(
+     clearTimeout(timer.current);
+     setStatus('pending');
+     try {
+-      await navigator.clipboard.writeText(text);
++      await writeTextToClipboard(text);
+     } catch {
+       track(`agent_connect_${target}_copy_fail`);
+       if (mounted.current) showFeedback('failed');
+```
+
+**File**: `frontend/packages/react/src/components/command-console/command-console-text.ts` (modified, +3/-6)
+```diff
+@@ -1,4 +1,5 @@
+ import { getResourceLinkHref as getCommandConsoleSafeHref } from '../../shared/resource-uri.js';
++import { writeTextToClipboard } from '../../shared/clipboard.js';
+ 
+ export { getCommandConsoleSafeHref };
+ 
+@@ -23,15 +24,11 @@ export function readCommandConsoleProseUris(text: string): string[] {
+ /** 复制文本到剪贴板；不可用时返回 `false`，不抛出。 */
+ export async function copyCommandConsoleText(text: string): Promise<boolean> {
+   try {
+-    if (navigator.clipboard?.writeText) {
+-      await navigator.clipboard.writeText(text);
+-      return true;
+-    }
++    await writeTextToClipboard(text);
++    return true;
+   } catch {
+     return false;
+   }
+-
+-  return false;
+ }
+ 
+ /** Validate JSON, then indent its original tokens without rewriting values. */
+```
+
+**File**: `frontend/packages/react/src/components/experience-dashboard/experience-copy-action.tsx` (modified, +2/-1)
+```diff
+@@ -1,4 +1,5 @@
+ import { CheckIcon, CopyIcon } from '../../icons/index.js';
++import { writeTextToClipboard } from '../../shared/clipboard.js';
+ import { CopyFeedbackPopover } from '../../shared/path-copy-button/copy-feedback-popover.js';
+ import { useCopyFeedback } from '../../shared/path-copy-button/use-copy-feedback.js';
+ import type { ExperienceDashboardLabels } from './types.js';
+@@ -34,7 +35,7 @@ export function ExperienceCopyAction({
+       onClick={() =>
+         void copy(async () => {
+           if (!value) return false;
+-          await navigator.clipboard.writeText(value);
++          await writeTextToClipboard(value);
+           return true;
+         })
+       }
+```
+
+**File**: `frontend/packages/react/src/components/file-preview/use-file-preview-actions.ts` (modified, +2/-1)
+```diff
+@@ -1,5 +1,6 @@
+ import { useAnalyticsRef } from '../../shared/analytics/context.js';
+ import { useRef } from 'react';
++import { writeTextToClipboard } from '../../shared/clipboard.js';
+ import { formatVikingUriLabel } from '../../shared/path-label.js';
+ 
+ import type { FilePreviewFileTab, FilePreviewTab } from './types.js';
+@@ -17,7 +18,7 @@ async function copyText(
+   report?: (copied: boolean) => void,
+ ): Promise<boolean> {
+   try {
+-    await navigator.clipboard.writeText(value);
++    await writeTextToClipboard(value);
+   } catch {
+     report?.(false);
+     return false;
+```
+
+**File**: `frontend/packages/react/src/components/viking-bot/copy-action.tsx` (modified, +4/-19)
+```diff
+@@ -2,36 +2,21 @@ import { Button } from '@arco-design/web-react';
+ import type { ReactNode } from 'react';
+ 
+ import { CopyFeedbackPopover } from '../../shared/path-copy-button/copy-feedback-popover.js';
++import { writeTextToClipboard } from '../../shared/clipboard.js';
+ import { useCopyFeedback } from '../../shared/path-copy-button/use-copy-feedback.js';
+ import { useI18nRevision } from '../../shared/locale-context.js';
+ import { getBuiltInLabels } from './built-in-labels.js';
+ import { getBuiltInLabels as getFeedbackLabels } from '../../shared/feedback/built-in-labels.js';
+ import { CheckIcon, CopyIcon } from '../../icons/index.js';
+ import type { VikingBotLabels } from './model.js';
+ 
+-/** 写入剪贴板；异步剪贴板不可用时降级为隐藏输入框。 */
++/** 写入剪贴板；异步接口不可用时降级为隐藏输入框。 */
+ export async function copyToClipboard(text: string) {
+   try {
+-    await navigator.clipboard.writeText(text);
++    await writeTextToClipboard(text);
+     return true;
+   } catch {
+-    // Embedded pages may not have permission to use the async clipboard.
+-    const field = document.createElement('textarea');
+-    field.value = text;
+-    field.readOnly = true;
+-    field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0';
+-    const focused = document.activeElement;
+-    document.body.appendChild(field);
+-    field.select();
+-    try {
+-      return document.execCommand('copy');
+-    } catch {
+-      return false;
+-    } finally {
+-      field.remove();
+-      if (focused instanceof HTMLElement)
+-        focused.focus({ preventScroll: true });
+-    }
++    return false;
+   }
+ }
+ 
+```
+
+**File**: `frontend/packages/react/src/modules/file-browser/file-browser-preview-action-source.tsx` (modified, +2/-1)
+```diff
+@@ -1,4 +1,5 @@
+ import { markPreviewAction } from '../../shared/analytics/preview-actions.js';
++import { writeTextToClipboard } from '../../shared/clipboard.js';
+ import { CopyIcon } from '../../icons/index.js';
+ import type {
+   FilePreviewAction,
+@@ -39,7 +40,7 @@ export function previewActionContext(
+             ]),
+           },
+           className: 'ov-file-browser__preview-action--copy-content',
+-          onClick: () => navigator.clipboard.writeText(content),
++          onClick: () => writeTextToClipboard(content),
+         },
+         'copyContent',
+       ),
+```
+
+**File**: `frontend/packages/react/src/modules/file-browser/preview-history-file.tsx` (modified, +3/-4)
+```diff
+@@ -1,4 +1,5 @@
+ import { formatVikingUriLabel } from '../../shared/path-label.js';
++import { writeTextToClipboard } from '../../shared/clipboard.js';
+ import { PreviewQueryState } from './preview-query-state.js';
+ import { IllustratedEmpty } from '../../shared/empty-state/illustrated-empty.js';
+ 
+@@ -94,9 +95,7 @@ export function PreviewHistoryFile(props: PreviewHistoryProps) {
+                   path={props.uri}
+                   text={text}
+                   onCopy={async () => {
+-                    await navigator.clipboard.writeText(
+-                      formatVikingUriLabel(props.uri),
+-                    );
++                    await writeTextToClipboard(formatVikingUriLabel(props.uri));
+                     return true;
+                   }}
+                 />
+@@ -146,7 +145,7 @@ export function PreviewHistoryFile(props: PreviewHistoryProps) {
+               const body = history.content.data;
+               if (typeof body === 'string' && selected)
+                 void copy.copy(async () => {
+-                  await navigator.clipboard.writeText(body);
++                  await writeTextToClipboard(body);
+                   return true;
+                 });
+             }}
+```
+
+**File**: `frontend/packages/react/src/shared/clipboard.ts` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++/**
++ * 剪贴板写入。安全上下文走异步接口；内网 http 地址上浏览器不暴露该接口，
++ * 退回隐藏输入框加 execCommand，并在同一次点击手势内同步完成。
++ *
++ * Clipboard writes: the async API in secure contexts, and a hidden-field
++ * execCommand fallback where the API is missing (plain-http intranet origins).
++ * The fallback runs synchronously so the click's user activation still applies.
++ */
++export async function writeTextToClipboard(value: string): Promise<void> {
++  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
++    try {
++      await navigator.clipboard.writeText(value);
++      return;
++    } catch {
++      // Permission denied or a non-secure origin: fall through to the legacy path.
++    }
++  }
++  if (!writeWithHiddenField(value)) {
++    throw new Error('Clipboard write failed');
++  }
++}
++
++/** 隐藏输入框写入，返回是否成功。Writes through a throwaway field. */
++function writeWithHiddenField(value: string): boolean {
++  if (typeof document === 'undefined') return false;
++  // 没有遗留接口时不碰焦点，避免为一条走不通的路径打断当前交互。
++  // Without execCommand there is nothing to fall back to, so leave focus alone.
++  if (typeof document.execCommand !== 'function') return false;
++  const focused = document.activeElement;
++  const selection = document.getSelection();
++  const ranges: Range[] = [];
++  if (selection) {
++    for (let index = 0; index < selection.rangeCount; index += 1) {
++      ranges.push(selection.getRangeAt(index));
++    }
++  }
++  const field = document.createElement('textarea');
++  field.value = value;
++  field.setAttribute('readonly', '');
++  field.setAttribute('aria-hidden', 'true');
++  field.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
++  document.body.appendChild(field);
++  let copied = false;
++  try {
++    field.focus();
++    field.select();
++    field.setSelectionRange(0, value.length);
++    copied = document.execCommand('copy');
++  } catch {
++    copied = false;
++  } finally {
++    field.remove();
++  }
++  if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
++  if (selection) {
++    selection.removeAllRanges();
++    for (const range of ranges) selection.addRange(range);
++  }
++  return copied;
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9530** (2026-12-17): fix(superagent): stop setup warning about ignored settings and Feishu app gaps (@krsish)
-- **PR #9526** (closed): feat(session): expose remember through REST and HTTP SDKs (@JerryOMG1)
-- **PR #9522** (closed): feat(storage): 配套提供 File 到 SQLite 元数据迁移工具 (@hezhang-1216)
-- **PR #9519** (2026-12-17): feat(resources): import parsed ZIP artifacts with parse_mode=none (#9… (@runyunzhou)
-- **PR #9517** (2026-12-17): refactor(task): split store backends and clean legacy config (@MaojiaSheng)
-- **PR #9516** (closed): feat(superagent): isolate default soul URI per instance and show OV identity in console (@yufeng201)
+- **PR #9584** (2026-12-19): fix(superagent): drop the DSH version upper bound and report a host plugin that did not load (@krsish)
+- **PR #9574** (2026-12-18): docs: add missing agent logos to the docs sidebar (@ZaynJarvis)
+- **PR #9571** (2026-12-18): fix(server): increase worker healthcheck timeout to 120 seconds (@runyunzhou)
+- **PR #9569** (2026-12-18): fix(parse): bind Understanding resource attribution to account context (@runyunzhou)
+- **PR #9568** (2026-12-18): fix(parse): bind Understanding resource attribution to account context (@runyunzhou)
+- **PR #9563** (2026-12-18): fix(superagent): normalize Lark event timestamps and repair stored card callbacks (@PapriKey)
 
 ---
 
@@ -1727,72 +2183,44 @@ Co-authored-by: qin-ptr <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ragfs): preserve NotFound during LocalFS removal
+## X. compile): keep task and run statuses consistent on failure
 
 **RULE**:
-When implementing operations in `crates/ragfs/src/plugins/localfs/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `openviking/service/compile/targets.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b10795dc`: ragfs): preserve NotFound during LocalFS removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e3a9e7c`: compile): keep task and run statuses consistent on failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs/src/plugins/localfs/mod.rs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/service/compile/targets.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        let map_remove_error = |error: io::Error| match error.kind() {
-            ErrorKind::NotFound => Error::NotFound(path.to_string()),
-            ErrorKind::NotADirectory => Error::NotADirectory(path.to_string()),
-            ErrorKind::DirectoryNotEmpty => Error::DirectoryNotEmpty(path.to_string()),
-            _ => Error::plugin(format!("failed to remove: {}", error)),
-        };
-        let file_type = fs::symlink_metadata(&local_path)
-            .map_err(map_remove_error)?
-            .file_type();
-        let is_dir = file_type.is_dir();
-        #[cfg(windows)]
-        let is_dir = {
-            use std::os::windows::fs::FileTypeExt;
-            is_dir || file_type.is_symlink_dir()
-        };
-        // The entry can disappear after the metadata lookup. Keep the deletion's
-        // original error so callers can distinguish a missing entry from bad paths.
-        if is_dir {
-            // POSIX permits EEXIST as well as ENOTEMPTY for a non-empty directory.
-            fs::remove_dir(&local_path).map_err(|error| match error.kind() {
-                ErrorKind::AlreadyExists => Error::DirectoryNotEmpty(path.to_string()),
-                _ => map_remove_error(error),
-   
+    async def record_run_failure(self, task: TaskRecord, message: str) -> None:
+        """Save the sanitized error for a running named compile without restoring its output."""
+        name = self._compile_name(task)
+        if not name:
+            return
+        await self._store.update_run(
+            task.account_id,
+            self._owner_user_id(task),
+            name,
+            task.task_id,
+            {"status": "failed", "finished_at": time.time(), "error": message},
+            expected={"status": "running"},
+        )
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        // Check if exists
-        if !local_path.exists() {
-            return Err(Error::NotFound(path.to_string()));
-        }
-
-        // If directory, check if empty
-        if local_path.is_dir() {
-            let entries = fs::read_dir(&local_path)
-                .map_err(|e| Error::plugin(format!("failed to read directory: {}", e)))?;
-
-            if entries.count() > 0 {
-                return Err(Error::plugin(format!("directory not empty: {}", path)));
-            }
-
-        // Remove file or empty directory
-        fs::remove_file(&local_path)
-            .or_else(|_| fs::remove_dir(&local_path))
-            .map_err(|e| Error::plugin(format!("failed to remove: {}", e)))?;
-
-        Ok(())
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b10795dc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e3a9e7c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -795,8 +795,8 @@
     "sourceUrl": "https://huggingface.co/amazon/chronos-2",
     "sourceVersion": "hf-amazon-chronos-2",
     "license": "Open-Source",
-    "contentHash": "68b6161b887f9f47de431a6957d15b3b6b8164947a04e9ac95567cb5cac7b6c4",
-    "lastHarvestedAt": "2026-12-13T19:06:25.666Z",
+    "contentHash": "018781705014723dd0e00b68d3a16b7aa5796944968463ab24584c28ff77145a",
+    "lastHarvestedAt": "2026-12-19T06:58:06.504Z",
     "learningId": "learn-huggingface-amazon-chronos-2"
   },
   "hf-compvis-stable-diffusion-v1-4": {
@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "81c17f25",
+    "sourceVersion": "e93e6393",
     "license": "AGPL-3.0",
-    "contentHash": "036dcf7180ec2252f2c2b795f3cbe30b2b4dc8be8c569f6f4a0e8092fb040209",
-    "lastHarvestedAt": "2026-12-18T00:50:30.998Z",
+    "contentHash": "0188d135196cae4da6fdba4d7bcc4b077b4f4b7705534495d071cf1f5fefc8a7",
+    "lastHarvestedAt": "2026-12-19T06:58:21.612Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "e3720bb2",
+    "sourceVersion": "1f49a3a2",
     "license": "Apache-2.0",
-    "contentHash": "5d8462e35959f01203627d119a096f36bf7a627b512bf22e87e77d07f52cfa1a",
-    "lastHarvestedAt": "2026-12-19T06:04:48.908Z",
+    "contentHash": "dc12d9e158eb68ab47e91f4828ca12ea0657593bba6f9ea8a902b684cfe4e875",
+    "lastHarvestedAt": "2026-12-19T06:58:23.732Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "e62cbe0d",
+    "sourceVersion": "90e75dc7",
     "license": "AGPL-3.0",
-    "contentHash": "51c2a15f9cf3160adc7add1801af9e2ad804c6f42db31abdfec6b2dcdc184b1e",
-    "lastHarvestedAt": "2026-12-18T03:49:56.333Z",
+    "contentHash": "543fe4134caee151ad012bd17e5b509cbae1af43010020366c490cd264e8cb4b",
+    "lastHarvestedAt": "2026-12-19T06:58:16.650Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "2421d95d",
+    "sourceVersion": "4d5208aa",
     "license": "MIT",
-    "contentHash": "75483e844a9c596e5f7a5580ea77a5908d758848e8283bf78f9918bb17781853",
-    "lastHarvestedAt": "2026-12-17T16:31:45.718Z",
+    "contentHash": "5d3aea4a763995ccfb77bb599233a4199e125d1492a42183e06c7a2bad942fd7",
+    "lastHarvestedAt": "2026-12-19T06:58:09.242Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -10003,10 +10003,10 @@
     "repository": "KeyboardKit/KeyboardKit",
     "platform": "github",
     "sourceUrl": "https://github.com/KeyboardKit/KeyboardKit",
-    "sourceVersion": "192a9617",
+    "sourceVersion": "8c05a3fd",
     "license": "NOASSERTION",
-    "contentHash": "5dd3873e62db22fadc88c6d602603042fc49279d29cabcbce275b4ddfdb6ce76",
-    "lastHarvestedAt": "2026-12-03T09:17:47.242Z",
+    "contentHash": "196c93052d356cc914c0e1ba3d0fb3aa9a2e6e355162d0cf5efaef9a14b62493",
+    "lastHarvestedAt": "2026-12-19T06:58:13.873Z",
     "learningId": "learn-github-keyboardkit-keyboardkit"
   },
   "evanw-esbuild": {

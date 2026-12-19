@@ -20297,3 +20297,9 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `358824e0` | Multi-dimensional audit evidence | 2026-12-19T06:43:29.641Z |
 | `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `d77f8be5` | Multi-dimensional audit evidence | 2026-12-19T06:43:35.695Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `88075dc2` | Multi-dimensional audit evidence | 2026-12-19T06:43:39.745Z |
+| `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-19T06:58:06.504Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `4d5208aa` | Multi-dimensional audit evidence | 2026-12-19T06:58:09.242Z |
+| `learn-github-keyboardkit-keyboardkit` | `https://github.com/KeyboardKit/KeyboardKit` | `8c05a3fd` | Multi-dimensional audit evidence | 2026-12-19T06:58:13.873Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `90e75dc7` | Multi-dimensional audit evidence | 2026-12-19T06:58:16.650Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `e93e6393` | Multi-dimensional audit evidence | 2026-12-19T06:58:21.612Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `1f49a3a2` | Multi-dimensional audit evidence | 2026-12-19T06:58:23.732Z |

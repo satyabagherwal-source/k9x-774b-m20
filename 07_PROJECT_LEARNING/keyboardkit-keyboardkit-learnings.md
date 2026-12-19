@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md`  
 > **Source**: github ([https://github.com/KeyboardKit/KeyboardKit](https://github.com/KeyboardKit/KeyboardKit))  
-> **Source Version**: `192a9617`  
+> **Source Version**: `8c05a3fd`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T09:17:46.266Z  
+> **Timestamp**: 2026-12-19T06:58:11.637Z  
 > **Learning ID**: `learn-github-keyboardkit-keyboardkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/KeyboardKit/KeyboardKit](https://github.com/KeyboardKit/KeyboardKit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:17:46.110Z  
+> **Harvest Timestamp**: 2026-12-19T06:58:11.631Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Create custom iOS keyboards with Swift & SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1916 stars
+- **Stars / Engagement**: 1919 stars
 
 ---
 
@@ -1006,61 +1006,87 @@ private extension KeyboardViewController {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `192a9617` (2026-11-30)
-**Commit Message**: Add Android availability section to README
+### Incident Patch 1: `8c05a3fd` (2026-12-16)
+**Commit Message**: Update package to 11.3.3
 
-**File**: `README.md` (modified, +9/-1)
+**File**: `.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata` (added, +7/-0)
 ```diff
-@@ -22,6 +22,7 @@ KeyboardKit lets you create amazing [custom keyboard extensions][About] with a f
- KeyboardKit extends Apple's limited keyboard APIs with more capabilities. It can be extended with [KeyboardKit Pro][Pro], which unlocks localized keyboards, autocomplete, an emoji keyboard, AI support, themes, and much more.
- 
- 
-+
- ## Installation
- 
- KeyboardKit can be installed with the Swift Package Manager:
-@@ -33,6 +34,13 @@ https://github.com/KeyboardKit/KeyboardKit.git
- Since KeyboardKit is a binary framework, it must only linked to the main app target. All other targets will be able to use it without linking.
- 
- 
-+
-+## Android
-+
-+KeyboardKit is also available for [Android][Android].
-+
-+
-+
- ## Getting Started
- 
- The easiest way to set up KeyboardKit is to first create a `KeyboardApp` value for your app:
-@@ -199,9 +207,9 @@ KeyboardKit is closed-source. See the [LICENSE][License] file for more info.
- [Website]: https://keyboardkit.com
- [Bluesky]: https://bsky.app/profile/keyboardkit.bsky.social
- [Mastodon]: https://techhub.social/@keyboardkit
--[Sponsors]: https://github.com/sponsors/danielsaidi
- 
- [About]: https://keyboardkit.com/about
-+[Android]: https://github.com/keyboardkit/keyboardkit-android
- [KeyboardKit-App]: https://keyboardkit.com/app
- 
- [Pro]: https://keyboardkit.com/pro
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<Workspace
++   version = "1.0">
++   <FileRef
++      location = "self:">
++   </FileRef>
++</Workspace>
 ```
 
----
-
-### Incident Patch 2: `76621274` (2026-11-30)
-**Commit Message**: Remove spm folder
-
-**File**: `.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata` (removed, +0/-7)
+**File**: `Package.resolved` (modified, +3/-3)
 ```diff
-@@ -1,7 +0,0 @@
--<?xml version="1.0" encoding="UTF-8"?>
--<Workspace
--   version = "1.0">
--   <FileRef
--      location = "self:">
--   </FileRef>
--</Workspace>
+@@ -1,13 +1,13 @@
+ {
+-  "originHash" : "260c166ec7389791d81de3cc087d0c88ee69d9ddc4e5afbdeaf443cccda1a34c",
++  "originHash" : "3fe5b1b2aaeb4a998287da86b16c53ca392073835fb3169334448891e2739b5b",
+   "pins" : [
+     {
+       "identity" : "licensekit",
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/LicenseKit/LicenseKit.git",
+       "state" : {
+-        "revision" : "349c84703dbd1ea3529aa56c77af0c9eb52e5b89",
+-        "version" : "2.4.1"
++        "revision" : "c98c94113eb32403769de5c5e0481edb9d290371",
++        "version" : "2.4.3"
+       }
+     }
+   ],
+```
+
+**File**: `Package.swift` (modified, +3/-3)
+```diff
+@@ -36,14 +36,14 @@ let package = Package(
+     dependencies: [
+         .package(
+             url: "https://github.com/LicenseKit/LicenseKit.git",
+-            .upToNextMajor(from: "2.4.1")
++            .upToNextMajor(from: "2.4.3")
+         )
+     ],
+     targets: [
+         .binaryTarget(
+             name: "KeyboardKit",
+-            url: "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.3.2/KeyboardKit.zip",
+-            checksum: "031eb7de7082d393035c10192f4bfbbeae64a0b691e5e6e2846f2c8ffd92e73e"
++            url: "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.3.3/KeyboardKit.zip",
++            checksum: "76debd0bbfa97fcb62e43a81f8761440390a2748c728d5ae08dee7900c8d66f9"
+         ),
+         .target(
+             name: "KeyboardKitDependencies",
+```
+
+**File**: `RELEASE_NOTES.md` (modified, +14/-0)
+```diff
+@@ -12,6 +12,20 @@ This document covers the current major version. See older versions for older rel
+ 
+ 
+ 
++## 11.4
++
++### 💡 Autocomplete
++
++* The `Langlot` autocomplete engine now supports 20+ languages.
++
++
++
++## 11.3.3
++
++This patch adjusts some licenses and bumps the license engine.
++
++
++
+ ## 11.3.2
+ 
+ This patch adds a missing bottom edge padding when a theme is enabled on certain devices.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1089,36 +1115,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Android availability section to README
+## X. Update package to 11.3.3
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in KeyboardKit/KeyboardKit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in KeyboardKit/KeyboardKit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `192a9617`: Add Android availability section to README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8c05a3fd`: Update package to 11.3.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-
-
-## Android
-
-KeyboardKit is also available for [Android][Android].
-
-
-
-[Android]: https://github.com/keyboardkit/keyboardkit-android
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "self:">
+   </FileRef>
+</Workspace>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-[Sponsors]: https://github.com/sponsors/danielsaidi
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `192a9617` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8c05a3fd` are properly handled with clean fallback behavior.

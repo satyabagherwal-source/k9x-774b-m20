@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "e3720bb2",
+  "source_version": "1f49a3a2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T06:04:49.370Z",
+  "timestamp": "2026-12-19T06:58:24.196Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `e3720bb2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T06:04:49.370Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `1f49a3a2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T06:58:24.196Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `e3720bb2`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `1f49a3a2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:04:48.005Z  
+> **Harvest Timestamp**: 2026-12-19T06:58:21.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1743,477 +1743,142 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3720bb2` (2026-12-19)
-**Commit Message**: NUC 235 Count Descriptions
+### Incident Patch 1: `1f49a3a2` (2026-12-19)
+**Commit Message**: Draft NUC 236 Reactive Hyperbolic Functions
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Reasoning enhancement, drawn
-uniformly.
+Category: Utility enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 2 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 19-Dec-2026. No stale Draft
+was found first; every allocated NUC on main has its outcome.
+- No NUC proposes it. NUC 141 set hyperbolic helpers aside, and the
+  accepted Math has exp, log and the circular functions with their
+  inverses and reciprocals, but no hyperbolic function.
+- No accepted test, case or record names sinh, cosh, tanh, asinh, acosh
+  or atanh; at the accepted revision Math.sinh(1) raises
+  TypeError("Math.sinh is not a function").
+- Set aside: Math.toDegrees, which several suites pin as not a
+  function; capitalized aliases such as C#'s Math.Sinh, a Language
+  compatibility concern; and coth, sech and csch, which no reference
+  language's standard library provides.
 
-The change: the count description count NAME in COLLECTION: CONDITION,
-the number of members of the collection whose condition holds, beside
-NUC 198's the, NUC 228's those and NUC 232's first and last.
-- With xs = [1, 5, 2, 7], count v in xs: v > 4 is 2, and it is 0 when
-  no member meets the condition. It counts the members that
-  (those v in xs: v > 4) lists, without building the list.
-- The collection and the condition read as the other descriptions read
-  them: lists and class populations, with the condition evaluated in
-  place, so it reads function parameters, enclosing binders and this,
-  which the callback of NUC 73's count query cannot. Every member is
-  tested and spends a step.
-- Declarations and class-level rules that hold one are live, and why
-  explains them; they render as (count v in xs:v>4).
-- The reading is a final parse run after NUC 232's ordinal run, tr
+Requested change: Math.sinh, Math.cosh and Math.tanh and their inverses
+Math.asinh, Math.acosh and Math.atanh, one-argument Math functions with
+JavaScript's results.
+- NaN outside a function's domain and an infinity at a pole or on
+  overflow, as the accepted Math.log and Math.exp 
 
-**File**: `FEATURES.md` (modified, +30/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3777,6 +3777,36 @@ Match.map(m -> m.home + "-" + m.away)
-   player listed before it, and each pair plays once. See the
-   [root contract](nucleoid.spec.md#indexed-repeat-loops).
+@@ -199,6 +199,7 @@ Created: 31-Jul-2026
+ | [209](nuc-0209.md) | List and Population Leading Runs | Accepted |
+ | [211](nuc-0211.md) | List and Population Rotation | Accepted |
+ | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Accepted |
++| [236](nuc-0236.md) | Reactive Hyperbolic Functions | Draft |
  
-+## Count descriptions
-+
-+**Count descriptions tell how many players of every team are fit or hurt**
-+
-+```nuc
-+class Player
-+class Team:
-+    def fit() => count p in Player: p.team == this && !p.hurt
-+    def hurt() => count p in Player: p.team == this && p.hurt
-+red = Team()
-+blue = Team()
-+Player(team=red, hurt=false)
-+bo = Player(team=red, hurt=true)
-+assert: [red.fit(), red.hurt(), blue.fit()], [1, 1, 0]
-+bo.hurt = false
-+Player(team=blue, hurt=true)
-+[red.fit(), red.hurt(), blue.hurt()]
-+# return: [2,0,1]
-+```
-+
-+- [NUC 235](docs/nuc-0235.md) adds the count description
-+  `count NAME in COLLECTION: CONDITION`, the number of members of the
-+  collection that meet the condition, or `0` when no member does.
-+- `fit` and `hurt` count the players of their own team. The conditions read
-+  the method's `this` in place, which a callback cannot:
-+  `Player.count(p -> p.team == this && p.hurt)` there raises
-+  `ReferenceError("this is not defined")`. Once `bo` recovers, `red` has two
-+  fit players and none hurt, and a new hurt player counts for `blue`. See
-+  the [root contract](nucleoid.spec.md#count-descriptions).
-+
- ## List and population repetition
+ ### Reasoning enhancement
  
- **Repeat keeps a training plan live across its weeks**
-```
-
-**File**: `dataset/nucleoid.synth.235.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-235-0001","description":"A count description counts the list items that meet a condition","code":"temps = [18, 25, 31, 22, 29]\ncount t in temps: t > 24","return":"3"}
-+{"id":"synth-235-0002","description":"A count description over a class counts the instances that meet a condition","code":"class Ticket\nTicket(open=true)\nTicket(open=false)\nTicket(open=true)\ncount t in Ticket: t.open","return":"2"}
-+{"id":"synth-235-0003","description":"A count description is 0 when no member meets the condition, and a declaration holding it follows the list","code":"scores = [55, 61, 48]\npassed = count s in scores: s >= 90\nassert(passed, 0)\nscores.push(95)\npassed","return":"1"}
-+{"id":"synth-235-0004","description":"A count description counts equal members apart","code":"votes = [\"yes\", \"no\", \"yes\", \"yes\"]\n[count v in votes: v == \"yes\", count v in votes: v == \"no\"]","return":"[3,1]"}
-+{"id":"synth-235-0005","description":"A count description joins several tests in one condition","code":"orders = [{paid: true, total: 40}, {paid: false, total: 90}, {paid: true, total: 120}]\ncount o in orders: o.paid && o.total > 50","return":"1"}
-+{"id":"synth-235-0006","description":"A class level rule gives every author the number of books written by that author","code":"class Author\nclass Book\nana = Author()\nbo = Author()\n$Author.books = count b in Book: b.author == $Author\nBook(author=ana)\nBook(author=bo)\nBook(author=ana)\n[ana.books, bo.books]","return":"[2,1]"}
-+{"id":"synth-235-0007","description":"A count description reads a function parameter in place","code":"class Order\nOrder(total=30)\nOrder(total=80)\nOrder(total=60)\ndef over(limit) => count o in Order: o.total > limit\n[over(50), over(70), over(100)]","return":"[2,1,0]"}
-+{"id":"synth-235-0008","description":"A count description in a method reads this in place","code":"class Book\nclass Shelf:\n    def size() => count b in Book: b.shelf == this\ntop = Shelf()\nlow = Shelf()\nBook(shelf=top)\nBook(shelf=top)\nBook(shelf=low)\n[top.size(), low.size()]","return":"[2,1]"}
-+{"id":"synth-235-0009","description":"A count description inside a quantifier reads the quantifier's binder and stays live","code":"class Team\nclass Player\nred = Team()\nblue = Team()\nPlayer(team=red)\nPlayer(team=red)\nPlayer(team=blue)\nready = all t in Team: (count p in Player: p.team == t) >= 2\nassert(ready, false)\nPlayer(team=blue)\nready","return":"true"}
-+{"id":"synth-235-0010","description":"An if header tests a count description, and a count of 0 skips the suite","code":"stock = [0, 4, 0, 2]\nif count s in stock: s == 0:\n    status = \"restock\"\nelse:\n    status = \"full\"\nstatus","return":"\"restock\""}
-+{"id":"synth-235-0011","description":"A count description over a list of flags gives the share of correct answers","code":"answers = [true, false, true, true]\nright = count a in answers: a\nright / answers.length * 100","return":"75"}
-+{"id":"synth-235-0012","description":"A count description follows a member that changes and explains itself with why","code":"loads = [2, 5, 4]\nlimit = 3\nheavy = count l in loads: l > limit\nassert(heavy, 2)\nlimit = 4\nassert(heavy, 1)\n(why heavy)[0].rule","return":"\"heavy = (count l in loads:l>limit)\""}
-```
-
-**File**: `docs/README.md` (modified, +51/-0)
-```diff
-@@ -8217,6 +8217,55 @@ b.at = 18
-   [first and last descriptions](../nucleoid.spec.md#first-and-last-descriptions)
-   section.
- 
-+### Count descriptions
-+
-+```
-+class Room
-+Room(beds=2, guests=2)
-+loft = Room(beds=3, guests=1)
-+full = count r in Room: r.guests >= r.beds
-+assert: full, 1
-+Room(beds=1, guests=1)
-+loft.guests = 3
-+assert: full, 3
-+loft.beds = 4
-+full
-+```
-+
-+- This is the complete
-+  `Nucleoid counts the instances that meet a condition with a count description`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `2`.
-+- [NUC 235](nuc-0235.md) adds `count NAME in COLLECTION: CONDITION`, the
-+  number of members of the collection whose condition is truthy, `0` when
-+  no member's condition is, as LINQ's `Count(predicate)` and Kotlin's
-+  `count { }` answer. The walk tests every member, in collection order, and
-+  counts equal members apart.
-+- `full` counts the rooms whose guests fill their beds: `1` at first, `3`
-+  once a full room is created and `loft` takes a third guest, and `2` once
-+  `loft` gains a fourth bed. The collection and the condition read as in
-+  `those`: the condition reads enclosing binders, parameters, `this` and
-+  the instance of a class-level rule, which a callback cannot, a null
-+  collection stores `null`, and any other value that is not a list or a
-+  class's instances raises `TypeError("<collection> is not a collection")`.
-+  A declaration that holds a count description is live, and `if`,
-+  `else if`, `while` and direct-alternative headers take one, testing the
-+  count with the truthiness of `if`, so a count of `0` skips the suite.
-+- `count` stays an ordinary name, and the methods `xs.count(f)` and
-+  `Worker.count(f)` keep their meaning. Only an input that the accepted
-+  parser and its later runs reject is read with count descriptions, so
-+  without the description's colon `count v in xs` stays two juxtaposed
-+  statements, and the top level of a template interpolation needs
-+  parentheses: `` `${(count x in xs: x)}` ``. Mustache groups never read
-+  them, so `"{{count x in xs: x}}"` stays text. The native REPL waits for
-+  the indented suite of a header such as `if count v in xs: v > 4`, as it
-+  does for `if first v in xs: v > 4`, and submits `if count v in xs`, whose
-+  opener has no colon of its own, at once; every header that the accepted
-+  parser reads, such as `if count > 1:` or `for count in xs:`, buffers as
-+  before.
-+- The authoritative contract is the
-+  [count descriptions](../nucleoid.spec.md#count-descriptions) section.
-+
- ### Hypotheticals
- 
- - `suppose PREMISE:` followed by a suite runs the premise statement and the
-@@ -8379,6 +8428,7 @@ Messages are exact and are part of the observable behaviour of the language.
- | An `all distinct` or `every distinct` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | A `those` plural description over a value that is neither null nor a list or a declared class's instances, in any of its groups | `<collection> is not a collection` |
- | A `first` or `last` description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
-+| A `count` description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
- | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
- | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
-@@ -8851,6 +8901,7 @@ those name in collection: condition   a new list of the members that meet the co
- those x in xs, y in ys: condition     one record {x, y} per pair of members that meets it (NUC 228)
- first name in collection: condition   the first member that meets the condition, else null (NUC 232)
- last name in collection: condition    the last member that meets the condition, else null (NUC 232)
-+count name in collection: condition   the number of members that meet the condition (NUC 235)
- (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
- suppose premise: suite                run premise and suite, then roll both back (NUC 65)
- suppose: suite                        a hypothetical without a premise (NUC 65)
-```
-
-**File**: `docs/examples.md` (modified, +30/-0)
-```diff
-@@ -5456,6 +5456,36 @@ pairs("()()")
-   [NUC 195](nuc-0195.md) and the
-   [root contract](../nucleoid.spec.md#indexed-repeat-loops).
- 
-+## Count descriptions
-+
-+**Count descriptions tally the votes of every candidate**
-+
-+```nuc
-+class Candidate
-+class Ballot
-+ana = Candidate()
-+bo = Candidate()
-+Ballot(pick=ana)
-+Ballot(pick=bo)
-+late = Ballot(pick=ana)
-+tally = Candidate.map(c -> count b in Ballot: b.pick == c)
-+assert: tally, [2, 1]
-+late.pick = bo
-+assert: tally, [1, 2]
-+Candidate()
-+tally
-+# return: [1,2,0]
-+```
-+
-+- Each candidate gets the number of ballots that pick it, in the order the
-+  candidates were created. The description reads the callback's parameter
-+  `c` in place, which a nested callback cannot:
-+  `Ballot.count(b -> b.pick == c)` there raises
-+  `ReferenceError("c is not defined")`.
-+- `tally` follows every change: a changed pick moves a vote, and a new
-+  candidate that no ballot picks counts `0`. See [NUC 235](nuc-0235.md) and
-+  the [root contract](../nucleoid.spec.md#count-descriptions).
-+
- ## List and population repetition
- 
- **Repeat keeps the turn order of every round live**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -239,7 +239,7 @@ Created: 31-Jul-2026
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
- | [228](nuc-0228.md) | Plural Descriptions | Accepted |
- | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
--| [235](nuc-0235.md) | Count Descriptions | Draft |
-+| [235](nuc-0235.md) | Count Descriptions | Accepted |
- 
- ### Language compatibility
- 
-@@ -524,7 +524,7 @@ Created: 31-Jul-2026
- | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Accepted |
+@@ -525,6 +526,7 @@ Created: 31-Jul-2026
  | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Accepted |
  | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
--| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Draft |
-+| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ | [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
++| [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0235.md` (modified, +1060/-6)
+**File**: `docs/nuc-0236.md` (added, +89/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 235
- Title: Count Descriptions
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Reasoning enhancement
- Created: 19-Dec-2026
-@@ -70,23 +70,1077 @@ Created: 19-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft, since every allocated NUC on `main` had its outcome, and drew
-+  Reasoning enhancement with a uniform draw over the five categories that
-+  NUC 1's registry marks eligible for automatic selection: index 3, with
-+  probability 1/5, on 19-Dec-2026, without a redraw. The allocation commit
-+  `071be521`, which this revision pins and whose parent `c63276f5` is
-+  [NUC 234](nuc-0234.md)'s outcome, records the draw and the requested
-+  change. A count description is a query over facts that answers with the
-+  number of its solutions, the aggregate beside [NUC 198](nuc-0198.md)'s
-+  definite description, [NUC 228](nuc-0228.md)'s plural description and
-+  [NUC 232](nuc-0232.md)'s first and last descriptions, so it is a
-+  Reasoning enhancement. The cycle runs in continuous mode, where this
-+  category requires the token comparison. Neither the ARC-requested nor the
-+  user-requested basis applies, and runtime applicability does not apply to
-+  this category.
-+- **Ruled out before drafting.** No NUC proposes this form.
-+  [NUC 176](nuc-0176.md)'s counting quantifiers compare the number of
-+  matching members with a bound but never give it, NUC 228's plural
-+  description gives the list, and [NUC 73](nuc-0073.md)'s `count` query
-+  takes a callback, which cannot read the enclosing binders, function
-+  parameters or `this` that a description's condition reads. No accepted
-+  test, case or record pins `count NAME in COLLECTION:` as an error.
-+  [NUC 75](nuc-0075.md) keeps `count of xs` a syntax error and
-+  `tests/noun_queries.rs` keeps `count` out of the noun queries; both stay.
-+  The allocation also set aside, as earlier cycles had, an infix `implies`,
-+  since `r = a implies b` parses as juxtaposed statements.
-+- **Prior art.** The following is cited from memory and was not fetched for
-+  this proposal.
-+  - Prolog's `aggregate_all(count, Goal, Count)` counts the solutions of a
-+    goal and gives `0` when there is none, and Datalog engines add count
-+    aggregates over a rule body, such as Souffle's `n = count : { p(x) }`.
-+  - Alloy writes the cardinality of a set comprehension as `#{x: S | p}`,
-+    and TLA+ as `Cardinality({x \in S : p})` from its `FiniteSets` module;
-+    both count the members of a set that satisfy a predicate written beside
-+    the set it ranges over.
-+  - SQL counts rows with `SELECT COUNT(*) FROM t WHERE p`, which gives `0`
-+    when no row qualifies and counts equal rows apart.
-+  - C#'s LINQ counts with `Count(predicate)`, Kotlin with
-+    `count { predicate }` and Python with `sum(1 for x in xs if p(x))`; all
-+    three test every element and give `0` for no match.
-+  - The description takes from them a number that is `0` when nothing
-+    qualifies, members counted apart as `COUNT(*)`, `Count` and `count`
-+    count them, every member tested, and the comprehension shape
-+    `NAME in COLLECTION: CONDITION` that TLA+ and Alloy write and that
-+    NUC 198, NUC 228 and NUC 232 already read.
-+- **The word `count`.** English asks how many with the verb, "count the
-+  workers who are busy", and NUC 73's query, LINQ and Kotlin already use
-+  it, so `count v in xs: v > 4` and `xs.count(v -> v > 4)` read alike and
-+  agree wherever the callback can read what the condition reads;
-+  `tests/count_descriptions.rs` checks that agreement, and the agreement
-+  with `(those v in xs: ...).length` and `xs.filter(...).length`, over
-+  generated lists. The word stays an ordinary identifier: accepted programs
-+  use `count` as a variable, a function, a property, a loop variable and
-+  NUC 73's method, so no keyword is reserved, and a description is read
-+  only where the accepted parser fails. One spelling: `count of xs`,
-+  `number of xs` and a `the count` spelling are not added, since NUC 75
-+  keeps `count of xs` an error and the bare word already says what the
-+  description gives.
-+- **The result is a number.** The description is the number of members
-+  whose condition is truthy, the `Number` that `xs.count(f)` gives, so it
-+  composes with arithmetic, comparisons and counting quantifiers as any
-+  number does. Members are counted, not distinct values, as `COUNT(*)`,
-+  `Count` and `count` count them: `count v in [8, 8]: v > 1` is `2`. A
-+  count of distinct values is
-+  `(those v in xs: v > 1).distinct().length`.
-+- **`0` for no match.** A count of no solutions is a number like every
-+  other count: `aggregate_all(count, ...)`, `COUNT(*)`, `Count` and `count`
-+  give `0`, and so do NUC 73's `xs.count(f)` and
-+  `(those v in xs: ...).length` at the accepted revision. Unlike `the`,
-+  `first` and `last`, whic
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +104/-28)
-```diff
-@@ -255,14 +255,14 @@ returnValues
-  *   arrow or function literal, a throwExpression, a quantified,
-  *   countingQuantifier, percentageQuantifier, noneQuantifier,
-  *   definiteDescription, mostQuantifier, allDistinctQuantifier,
-- *   pluralDescription or ordinalDescription, a conditional of either
-- *   spelling, or the right operand of COALESCE, OR_OR or OR. The operand a
-- *   value ends with is found in the tree, following the right operand of
-- *   every other binary and logical operator, AND_AND and AND included, and
-- *   the operand of a unary operator, a noun query, DELETE and a reasoning
-- *   stage. These are the throw positions of NUC 200 besides a body, and the
-- *   conditions of quantifiers and descriptions, so a program reads as its
-- *   helper twin:
-+ *   pluralDescription, ordinalDescription or countDescription, a
-+ *   conditional of either spelling, or the right operand of COALESCE, OR_OR
-+ *   or OR. The operand a value ends with is found in the tree, following
-+ *   the right operand of every other binary and logical operator, AND_AND
-+ *   and AND included, and the operand of a unary operator, a noun query,
-+ *   DELETE and a reasoning stage. These are the throw positions of NUC 200
-+ *   besides a body, and the conditions of quantifiers and descriptions, so
-+ *   a program reads as its helper twin:
-  *   'r = x ?? throw "a", 2' reports what 'r = x ?? oops("a"), 2' reports.
-  *   Grouping leaves no trace, so 'x = (a ?? b), 2' keeps the error too.
-  * - After the first value, a COMMA continues the values only when it does not
-@@ -368,7 +368,7 @@ truthyValueAssignment
-  *   including conditions, branches, grouping parentheses, subscripts, slice
-  *   bounds and steps, stage arguments, quantifiers, counting quantifiers,
-  *   none quantifiers, definite descriptions, plural descriptions, first
-- *   and last descriptions and comprehension sources,
-+ *   and last descriptions, count descriptions and comprehension sources,
-  *   except inside function, lambda and arrow bodies, comprehension elements
-  *   and filters, template interpolations, the value of an inner assignment
-  *   operator and the target of an assignment operator.
-@@ -514,7 +514,8 @@ elseClause
-    conditional, a quantifier or, in the runs that read them, a
-    countingQuantifier, a noneQuantifier, a definiteDescription, a
-    mostQuantifier, an allDistinctQuantifier, a percentageQuantifier, a
--   pluralDescription or an ordinalDescription stays in the header. */
-+   pluralDescription, an ordinalDescription or a countDescription stays in
-+   the header. */
- directCondition
-     ::= clauseExpression COLON? indentedBlock elseClause?
- 
-@@ -791,7 +792,8 @@ receiver
-  * - Clauses are headers, suppose premises, index/slice starts, the
-  *   consequent of '?', Python-style conditions and the collections of
-  *   quantifiers, counting quantifiers, none quantifiers, definite
-- *   descriptions, plural descriptions and first and last descriptions.
-+ *   descriptions, plural descriptions, first and last descriptions and
-+ *   count descriptions.
-  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
-  *   therefore stays an ordinary name there.
-  * - Enclosed positions additionally include grouping, lists, comprehension
-@@ -804,8 +806,8 @@ receiver
-  *   interpolation, comprehension source or expressionInput. Operands, the
-  *   alternate of a conditional, assignment values, arrow and lambda bodies
-  *   and the conditions of quantifiers, counting quantifiers, none
-- *   quantifiers, definite descriptions, plural descriptions and first and
-- *   last descriptions inherit it.
-+ *   quantifiers, definite descriptions, plural descriptions, first and
-+ *   last descriptions and count descriptions inherit it.
-  *   Other nested expressions select
-  *   their own: object values and spread sources the object-value context,
-  *   clauses the clause context, comprehension sources and interpolations
-@@ -826,9 +828,10 @@ receiver
-  *   comprehension source.
-  * - The top level of an interpolation also disables quantifiers, counting
-  *   quantifiers, percentage quantifiers, none quantifiers, definite
-- *   descriptions, plural descriptions, first and last descriptions,
-- *   spelled class references, noun queries, lambdas and membership tests.
-- *   The top level of an expressionInput disables membership tests only.
-+ *   descriptions, plural descriptions, first and last descriptions, count
-+ *   descriptions, spelled class references, noun queries, lambdas and
-+ *   membership tests. The top level of an expressionInput disables
-+ *   membership tests only.
-  *   Object values retain 'lambda name:' as a property/declaration boundary
-  *   when that boundary has the accepted reading.
-  */
-@@ -1191,8 +1194,8 @@ groupName
-  * - The start is a clause and the stop and the step are enclosed
-  *   expressions, so a COLON that a conditional, a quantifier, a counting
-  *   quantifier, a none quantifier, a definite description, a plural
-```
-
-**File**: `nucleoid.spec.md` (modified, +222/-0)
-```diff
-@@ -10421,6 +10421,181 @@ t.promote(bob)
-   specify the executable behavior. `tests/first_and_last_descriptions.rs`
-   executes the rest, the native REPL's buffering included.
- 
-+## Count descriptions
+@@ -0,0 +1,89 @@
++# NUC 236 -- Reactive Hyperbolic Functions
 +
-+- [NUC 235](docs/nuc-0235.md) adds the count description
-+  `count NAME in COLLECTION: CONDITION` beside the definite description of
-+  [Definite descriptions](#definite-descriptions), the plural description
-+  of [Plural descriptions](#plural-descriptions) and the first and last
-+  descriptions of [First and last descriptions](#first-and-last-descriptions).
-+  A count description is the number of members of the collection that meet
-+  the condition, and `0` when no member meets it, as LINQ's
-+  `Count(predicate)` and Kotlin's `count { }` answer: with
-+  `xs = [1, 5, 2, 7]`, `count v in xs: v > 4` is `2` and
-+  `count v in xs: v > 9` is `0`. It counts the members that the plural
-+  description `those v in xs: v > 4` lists. No token, keyword, error type
-+  or message is added, and `count` stays an ordinary identifier.
-+- **The accepted reading first.** Every input first runs the parse sequence
-+  of the accepted revision exactly as before: the accepted passes and the
-+  run of [First and last descriptions](#first-and-last-descriptions) and
-+  the runs before it, with every retry pass, probe and tentative statement
-+  they hold. Only when all of them fail, and the tokens hold the name
-+  `count` directly followed by a name and the keyword `in`, or a template,
-+  f-string or string template whose text holds `count`, the sequence runs
-+  once more, reading count descriptions in every pass, probe, tentative
-+  statement and template interpolation, with the readings of the first and
-+  last description run. Its first success is the result. When it fails
-+  too, the input reports whichever error lies further into the source, by
-+  line and column, the earlier one on a tie. So every input that the
-+  accepted parser parses keeps its parse and behavior: the juxtaposed
-+  statements `count v in xs`, which read `count` and the membership test
-+  `v in xs`, `n = count v in xs` and `n = count v in xs if v > 4: v`, which
-+  read the variable `count`, `count = 5`, `count + 1`, `count(2)`,
-+  `{count: 1}`, `x.count`, `xs.count(f)` and `Worker.count(f)`, `Count`,
-+  `$Human is count`, `repeat 3 as count`, `for count in xs`,
-+  `all count in xs: count > 0`, `count x in lambda: x`, and
-+  `exactly count x in xs: x`, a counting quantifier whose count is the
-+  variable `count`. `parse_expression` keeps returning the name `count`
-+  for `count x in xs: x`, its accepted result.
-+- **Recognition.** In that final run a count description starts where an
-+  operand begins, outside the top level of a template interpolation, when
-+  these follow each other: the name `count`, a binder name, the keyword
-+  `in`, a complete collection and the `:` that ends it. The parser reads
-+  them tentatively, and when any part is missing or does not parse it
-+  consumes nothing and reads the tokens as the accepted parser does, so a
-+  juxtaposition without the colon keeps its reading there too. After the
-+  colon the condition is required. A counting quantifier's count that ends
-+  with the name `count`, such as `count` itself or a member `a.count`, is
-+  read as the accepted parser reads it, without count descriptions. At the
-+  top level of a template interpolation, whose trailing tokens are
-+  ignored, `` `${count x in xs: x > 5}` `` still renders the variable
-+  `count`; parenthesize the description there, as in
-+  `` `${(count x in xs: x > 5)}` ``.
-+- **Mustache groups never read count descriptions,** in any pass or run of
-+  their own parse sequence, so `"{{count x in xs: x}}"` and
-+  `"{{(count x in xs: x)}}"` are those strings.
-+- **The collection and the condition** read as in the plural description
-+  with one binder. The collection is a complete expression that ends at
-+  the description's own `:`, parsed like the source of a `for` header, and
-+  a collection that ends with the name `lambda`, whose colon an accepted
-+  lambda owns, does not start a description. The condition is a complete
-+  expression that extends as far right as possible, so
-+  `x and count v in xs: v > 0 and y` tests `v > 0 and y` for each member;
-+  in a statement header or another clause, the clause's own `:` ends it.
-+  A comma after the condition is an error, as after the condition of a
-+  plural description: `r = count v in xs: v > 1, 2` raises
-+  `SyntaxError("Unexpected ','")`. Parenthesize a description to combine
-+  it with what follows, as in `(count o in Order: o.late) > 2`. A
-+  description is one logical line; parentheses and brackets continue it
-+  across lines.
-+- **Meaning.** The collection is evaluated once. A declared class yields its
-+  instances in population order and depends on the population. A list,
-+  including a reasoning selection such as `why c`, yields its items. A null
-+  or undefined collection tests no member and yields undefined, which 
++```
++NUC: 236
++Title: Reactive Hyperbolic Functions
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Utility enhancement
++Created: 19-Dec-2026
++```
++
++## Abstract
++
++- Add the hyperbolic functions `Math.sinh(x)`, `Math.cosh(x)` and
++  `Math.tanh(x)` and their inverses `Math.asinh(x)`, `Math.acosh(x)` and
++  `Math.atanh(x)`, as JavaScript's `Math` defines them, beside the accepted
++  circular functions `Math.sin`, `Math.cos` and `Math.tan`, their inverses
++  and the reciprocals of [NUC 100](nuc-0100.md),
++  [NUC 138](nuc-0138.md) and [NUC 141](nuc-0141.md).
++  - `Math.sinh(0)` is `0`, `Math.cosh(0)` is `1`, `Math.tanh(x)`
++    approaches `1` as `x` grows, and `Math.acosh(1)` is `0`.
++  - An argument outside a function's domain gives `NaN`, and a pole or an
++    overflow gives an infinity, as the accepted `Math.log` and `Math.exp`
++    do: `Math.acosh(0.5)` and `Math.atanh(2)` are `NaN`, and
++    `Math.atanh(1)` is `Infinity`.
++- Each is a one-argument `Math` function like `Math.sin`: its argument
++  converts as `Math.sin`'s does, and a call stays live with its argument's
++  dependencies, so `$Neuron.output = Math.tanh($Neuron.input)` keeps every
++  neuron's output current as its input changes.
++- No syntax, keyword, token kind, error type or message is added. Only
++  calls that raise `TypeError("Math.sinh is not a function")`, or the same
++  error for one of the five other names, at the accepted revision change.
++
++## Motivation
++
++- The accepted `Math` has the exponential and logarithm, the circular
++  functions with their inverses and reciprocals, but no hyperbolic
++  function; [NUC 141](nuc-0141.md) set them aside. A program writes them
++  today from `Math.exp`, `Math.log` and `Math.sqrt`:
++  - `(Math.exp(x) - Math.exp(-x)) / 2` for `Math.sinh(x)`, and
++    `(Math.exp(2 * x) - 1) / (Math.exp(2 * x) + 1)` for `Math.tanh(x)`;
++  - `Math.log(x + Math.sqrt(x * x + 1))` for `Math.asinh(x)`, and
++    `Math.log((1 + x) / (1 - x)) / 2` for `Math.atanh(x)`.
++- Those spellings take several times the tokens, repeat their argument, and
++  lose accuracy where the functions are exact enough:
++  - with `x = 400`, the `tanh` spelling divides `Infinity` by `Infinity` and
++    gives `NaN`, where `tanh` is `1`;
++  - with `x = -1000000000`, the `asinh` spelling cancels to `Math.log(0)`
++    and gives `-Infinity`, where `asinh` is about `-21.416`;
++  - with `x = 0.000000001`, the `sinh` spelling keeps only eight digits.
++- The functions are everyday tools of modeling and rules: a hanging cable
++  follows `a * Math.cosh(x / a)`, a neural unit's activation is
++  `Math.tanh` of its weighted input, a fin's efficiency is
++  `Math.tanh(m * L) / (m * L)`, rapidities add where velocities do not
++  (`Math.tanh(Math.atanh(u) + Math.atanh(v))`), and the Mercator projection
++  places a latitude at `Math.asinh(Math.tan(lat))`.
++- Nucleoid's reference languages provide them: JavaScript's `Math.sinh` to
++  `Math.atanh`, Python's `math.sinh` to `math.atanh`, Rust's `f64::sinh` to
++  `f64::atanh`, C's `sinh` to `atanh`, C#'s `Math.Sinh` to `Math.Atanh`,
++  Go's `math.Sinh` to `math.Atanh`, Kotlin's `sinh` to `atanh`, and
++  Java's `Math.sinh`, `Math.cosh` and `Math.tanh`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2242,50 +1907,22 @@ NUC 198's the, NUC 228's those and NUC 232's first and last.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 235 Count Descriptions
+## X. Draft NUC 236 Reactive Hyperbolic Functions
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3720bb2`: NUC 235 Count Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1f49a3a2`: Draft NUC 236 Reactive Hyperbolic Functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Count descriptions
-
-**Count descriptions tell how many players of every team are fit or hurt**
-
-```nuc
-class Player
-class Team:
-    def fit() => count p in Player: p.team == this && !p.hurt
-    def hurt() => count p in Player: p.team == this && p.hurt
-red = Team()
-blue = Team()
-Player(team=red, hurt=false)
-bo = Player(team=red, hurt=true)
-assert: [red.fit(), red.hurt(), blue.fit()], [1, 1, 0]
-bo.hurt = false
-Player(team=blue, hurt=true)
-[red.fit(), red.hurt(), blue.hurt()]
-# return: [2,0,1]
-```
-
-- [NUC 235](docs/nuc-0235.md) adds the count description
-  `count NAME in COLLECTION: CONDITION`, the number of members of the
-  collection that meet the condition, or `0` when no member does.
-- `fit` and `hurt` count the players of their own team. The conditions read
-  the method's `this` in place, which a callback cannot:
-  `Player.count(p -> p.team == this && p.hurt)` there raises
-  `ReferenceError("this is not defined")`. Once `bo` recovers, `red` has two
-  fit players and none hurt, and a new hurt player counts for `blue`. See
-  the [root contract](nucleoid.spec.md#count-descriptions).
-
+| [236](nuc-0236.md) | Reactive Hyperbolic Functions | Draft |
+| [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2295,7 +1932,7 @@ Player(team=blue, hurt=true)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3720bb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1f49a3a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

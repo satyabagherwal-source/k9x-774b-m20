@@ -4,22 +4,22 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "e62cbe0d",
+  "source_version": "90e75dc7",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-18T03:49:56.683Z",
+  "timestamp": "2026-12-19T06:58:17.133Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `e62cbe0d`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-18T03:49:56.683Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `90e75dc7`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-19T06:58:17.133Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `PeerDB-io/peerdb` (Commit: `e62cbe0d`)
+- **Target Repository**: `PeerDB-io/peerdb` (Commit: `90e75dc7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T03:49:54.682Z  
+> **Harvest Timestamp**: 2026-12-19T06:58:14.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3341 stars
+- **Stars / Engagement**: 3343 stars
 
 ---
 
@@ -1284,6 +1284,11 @@ import (
 const (
 	classRelation = "pg_class"
 	classType     = "pg_type"
+	// classFunction and classSequence states are those of the functions and sequences replicated
+	// relations depended on, which replication ensured on the destination: only those are changed
+	// and dropped there, not another object the destination has under the same name
+	classFunction = "pg_proc"
+	classSequence = "pg_sequence"
 )
 
 type objectKey struct {
@@ -1305,7 +1310,7 @@ type stateUpdate struct {
 	key   objectKey
 }
 
-func getState[T TableState | TypeState](s objectStates, class string, oid OID) (*T, error) {
+func getState[T TableState | TypeState | FunctionState | SequenceState](s objectStates, class string, oid OID) (*T, error) {
 	raw, ok := s[objectKey{class: class, oid: oid}]
 	if !ok {
 		return nil, nil
@@ -1317,7 +1322,7 @@ func getState[T TableState | TypeState](s objectStates, class string, oid OID) (
 	return &state, nil
 }
 
-func setState[T TableState | TypeState](s objectStates, class string, oid OID, state *T) (stateUpdate, error) {
+func setState[T TableState | TypeState | FunctionState | SequenceState](s objectStates, class string, oid OID, state *T) (stateUpdate, error) {
 	key := objectKey{class: class, oid: oid}
 	if state == nil {
 		return s.remove(key), nil
@@ -1344,6 +1349,26 @@ func (s objectStates) remove(key objectKey) stateUpdate {
 // A baseline message only updates the stored state.
 func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
 	var updates []stateUpdate
+	functionOID := func(f *FunctionState) OID { return f.OID }
+	sequenceOID := func(q *SequenceState) OID { return q.OID }
+	var droppedFunctions, droppedSequences []OID
+	for i := range msg.Dropped {
+		switch d := &msg.Dropped[i]; {
+		case d.ClassID == classFunction:
+			droppedFunctions = append(droppedFunctions, d.ObjID)
+		case d.ObjectType == "sequence":
+			droppedSequences = append(droppedSequences, d.ObjID)
+		}
+	}
+	var err error
+	if msg.managedFunctions, err = managedStates[FunctionState](states, classFunction,
+		append(oidsOf(msg.Functions, functionOID), droppedFunctions...)); err != nil {
+		return nil, err
+	}
+	if msg.managedSequences, err = managedStates[SequenceState](states, classSequence,
+		append(oidsOf(msg.Sequences, sequenceOID), droppedSequences...)); err != nil {
+		return nil, err
+	}
 
 	switch msg.Scope {
 	case ScopeACL:
@@ -1446,7 +1471,27 @@ func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
 			return nil, err
 		}
 		updates = append(updates, u)
+		if change.Post != nil {
+			fu, err := storeDepended(states, classFunction, change.Post.DependsOn.Functions, functionOID)
+			if err != nil {
+				return nil, err
+			}
+			su, err := storeDepended(states, classSequence, change.Post.DependsOn.Sequences, sequenceOID)
+			if err != nil {
+				return nil, err
+			}
+			updates = append(append(updates, fu...), su...)
+		}
 	}
+	fu, err := updateManaged(states, classFunction, msg.managedFunctions, msg.Functions, functionOID, droppedFunctions)
+	if err != nil {
+		return nil, err
+	}
+	su, err := updateManaged(states, classSequence, msg.managedSequences, msg.Sequences, sequenceOID, droppedSequences)
+	if err != nil {
+		return nil, err
+	}
+	updates = append(append(updates, fu...), su...)
 	for i := range msg.Types {
 		change := &msg.Types[i]
 		pre, err := getState[TypeState](states, classType, change.OID)
@@ -1477,121 +1522,69 @@ func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
 	return updates, nil
 }
 
+// managedStates returns the stored states of the objects among oids, before the message adds
+// any: the ones replication manages.
+func managedStates[T FunctionState | SequenceState](states objectStates, class string, oids []OID) (map[OID]*T, error) {
+	managed := make(map[OID]*T)
+	for _, oid := range oids {
+		state, err := getState[T](states, class, oid)
+		if err != nil {
+			return nil, err
+		}
+		if state != nil {
+			managed[oid] = state
+		}
+	}
+	return managed, nil
+}
+
+// storeDepended stores the objects a relation depends on that have no stored state. A stored
+// state is newer than the relation's copy, which the source reads without locking the object.
+func storeDepended[T FunctionState | SequenceState](states objectStates, class string, deps []T, oid func(*T) OID) ([]stateUpdate, error) {
+	var updates []stateUpdate
+	for i := range deps {
+		if _, ok := states[objectKey{class: class, oid: oid(&deps[i])}]; ok {
+			continue
+		}
+		u, err := setState(states, class, oid(&deps[i]), &deps[i])
+		if err != nil {
+			return nil, err
+		}
+		updates = append(updates, u)
+	}
+	return updates, nil
+}
+
+// updateManaged stores the new state of the managed objects a message changes, and forgets the
+// managed objects it drops.
+func updateManaged[T FunctionState | SequenceState](
+	states objectStates, class string, managed map[OID]*T, posts []T, oid func(*T) OID, dropped []OID,
+) ([]stateUpdate, error) {
+	var updates []stateUpdate
+	for i := range posts {
+		if _, ok := managed[oid(&posts[i])]; !ok {
+			continue
+		}
+		u, err := setState(states, class, oid(&posts[i]), &posts[i])
+		if err != nil {
+			return nil, err
+		}
+		updates = append(updates, u)
+	}
+	for _, d := range dropped {
+		if _, ok := managed[d]; ok {
+			updates = append(updates, states.remove(objectKey{class: class, oid: d}))
+		}
+	}
+	return updates, nil
+}
+
 // updateParents adds a change of the stored parent to messages that move a child into or out of
 // it and do not describe the parent: CREATE TABLE ... PARTITION OF, [NO] INHERIT, DROP TABLE and
 // renames report only the child. The parent's list of children is what the planner diffs.
 func updateParents(msg *Message, states objectStates) error {
 	described := make(map[OID]int, len(msg.Tables))
-	for i, tc := range msg.Tables {
-		described[tc.OID] = i
-	}
-	synthesized := make(map[OID]bool)
-	for i := range len(msg.Tables) {
-		if synthesized[msg.Tables[i].OID] {
-			continue
-		}
-		child := msg.Tables[i]
-		pre := child.Pre
-		if pre == nil {
-			var err error
-			if pre, err = getState[TableState](states, classRelation, child.OID); err != nil {
-				return err
-			}
-		}
-		var parents []OID
-		for _, state := range []*TableState{pre, child.Post} {
-			if state == nil {
-				continue
-			}
-			for _, ref := range state.Parents {
-				if !slices.Contains(parents, ref.OID) {
-					parents = append(parents, ref.OID)
-				}
-			}
-		}
-		for _, parent := range parents {
-			j, ok := described[parent]
-			if ok && !synthesized[parent] {
-				continue // the source described it as the statement left it
-			}
-			var current *TableState
-			if ok {
-				current = msg.Tables[j].Post
-			} else {
-				stored, err := getState[TableState](states, classRelation, parent)
-				if err != nil {
-					return err
-				}
-				if stored == nil {
-					continue
-				}
-				if current, err = copyTableState(stored); err != nil {
-					return err
-				}
-				msg.Tables = append(msg.Tables, TableChange{OID: parent, Pre: stored, Post: current})
-				j = len(msg.Tables) - 1
-				described[parent], synthesized[parent] = j, true
-			}
-			children := slices.DeleteFunc(slices.Clone(current.Children), func(c ChildRef) bool { return c.OID == child.OID })
-			if child.Post != nil && slices.ContainsFunc(child.Post.Parents, func(r RelRef) bool { return r.OID == parent }) {
-				children = append(children, ChildRef{
-					OID: child.OID, Schema: child.Post.Schema, Name: child.Post.Name, Bound: child.Post.PartitionBound,
-				})
-				slices.SortFunc(children, func(a, b ChildRef) int { return cmp.Compare(a.OID, b.OID) })
-			}
-			current.Children = children
-		}
-	}
-	// a parent whose children did not change needs no change
-	msg.Tables = slices.DeleteFunc(msg.Tables, func(tc TableChange) bool {
-		return synthesized[tc.OID] && slices.EqualFunc(tc.Pre.Children, tc.Post.Children, func(a, b ChildRef) bool {
-			return a.OID == b.OID && a.Schema == b.Schema && a.Name == b.Name && eqPtr(a.Bound, b.Bound)
-		})
-	})
-	return nil
-}
-
-// refreshDependencies replaces the types a message's relations depend on with their stored
-// state. The source reads dependencies without locking them, so a statement can read a type
-// before another transaction changes it (ALTER TYPE ... RENAME VALUE) and commit after it: its
-// snapshot is then older than the stream, and ensuring it would bring back what the change
-// removed. The stored state has every change that committed before the message, so it is never
-// older than the snapshot.
-func refreshDependencies(msg *Message, states objectStates) error {
-	for i := range msg.Tables {
-		post := msg.Tables[i].Post
-		if post == nil {
-			continue
-		}
-		for j := range post.DependsOn.Types {
-			dep := &post.DependsOn.Types[j]
-			stored, err := getState[TypeState](states, classType, dep.OID)
-			if err != nil {
-				return err
-			}
-			if stored != nil {
-				*dep = *stored
-			}
-		}
-	}
-	return nil
-}
-
-// keepUnserializedState keeps, in a message's post state, the stored state of what DDL on the
-// table can change without being ordered against the message. For a message from a REPEATABLE
-// READ or SERIALIZABLE transaction, that is the indexes: its snapshot can predate a CREATE INDEX
-// or DROP INDEX (neither is ordered with other DDL), so it only changes the indexes its own
-// statement created, altered, dropped or rebuilt.
-func keepUnserializedState(msg *Message, pre, post *TableState) {
-	keepACL(pre, post)
-	if !msg.Snapshot {
-		return
-	}
-	own := createdIndexes(msg)
-	dropped := make(map[OID]struct{})
-	for i := range msg.Dropped {
-		if msg.Dropped[i].ObjectType == "index" {
-
+	for i, tc := range msg.T
 ```
 
 ### Core Architecture Module: `flow/connectors/utils/autoenv.go`
@@ -1639,354 +1632,1240 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca064b4f` (2026-12-17)
-**Commit Message**: fix(postgres): validate SELECT on child tables before snapshot (#5060)
+### Incident Patch 1: `36577b20` (2026-12-18)
+**Commit Message**: PG-PG DDL replication: planner fixes for policies, comments, revokes, views, functions and sequences (#5240)
 
-DBI-1322
+Fixes for the planner findings in serprex's reviews of PG-PG DDL
+replication parts 12–17 (#5166–#5171). One commit per finding; each has
+a test that fails without the fix.
 
-With CTID block partitioning, snapshots of partitioned and inherited
-tables read each child table directly, and children don't inherit the
-parent's grants. Validation only probed the parent, so mirrors and
-resyncs passed validation and then retried on `permission denied
-(42501)` for every unreadable child.
+- **Policies (#5166).** A changed restrictive policy is no longer
+dropped when its replacement will be skipped for a missing role: the
+`DROP POLICY` carries the replacement's required roles. A changed
+permissive policy is still dropped either way, since removing it only
+takes access away. `TestPlanPolicyReplacementRoles`.
+- **Comments on inherited and typed-table columns (#5167).** Column
+comments are local to each relation, so they're now diffed for inherited
+and typed-table columns too. The other per-relation column settings were
+already handled. `TestPlanDescendants`.
+- **Cascading revokes (#5168).** `parseACL` reads each ACL item's
+grantor. A revoke of privileges the grantee had passed on now uses
+`CASCADE`, which is the only way the source could have revoked them.
+`TestPlanRevokeCascade`, and `TestReplayRevokeCascade`, which captures
+on a source database and applies to a destination database. Before
 
-- For each table whose snapshot uses CTID block partitioning,
-`CheckSourceTables` checks every non-partitioned descendant for USAGE on
-its schema and SELECT on the table or the selected columns. Other
-snapshots read through the parent and are skipped: PG < 14, compressed
-hypertables, custom partition keys, a single-partition override, or CTID
-partitioning disabled.
-- `GetQRepPartitions` and validation share the default partition key
-logic and the partitioning predicate, now in `flow/pkg/postgres`.
-- One recursive catalog query that only expands tables with
-`relhassubclass`. Stress-tested on PG 12 and PG 18: under 1s cold with
-1003 roots and about 19.5k unreadable children.
-- Mirror creation, resync and table-level resync all run the check
-through `ValidateMirrorSource`.
-
----------
-
-Co-authored-by: 
-
-**File**: `flow/connectors/postgres/cdc.go` (modified, +1/-1)
+**File**: `flow/connectors/postgres/ddl/README.md` (modified, +6/-1)
 ```diff
-@@ -163,7 +163,7 @@ func (c *PostgresConnector) NewPostgresCDCSource(ctx context.Context, cdcConfig
- 	if err != nil {
- 		return nil, fmt.Errorf("error getting major version: %w", err)
- 	}
--	if majorVersion >= shared.POSTGRES_13 {
-+	if majorVersion >= pkg_pg.POSTGRES_13 {
- 		if err := c.conn.QueryRow(ctx,
- 			"SELECT COALESCE(pubviaroot, false) FROM pg_publication WHERE pubname=$1",
- 			cdcConfig.Publication,
+@@ -104,7 +104,8 @@ extensions the source creates. With a user that is not a superuser:
+ - a replicated `ALTER TABLE ... OWNER TO` hands the table to another role, and later DDL on it then
+   fails and pages;
+ - owner, grant and policy statements for roles that don't exist on the destination are skipped
+-  with a notice.
++  with a notice. A changed restrictive policy whose replacement is skipped keeps its old
++  definition, rather than being dropped.
+ 
+ ## Capture (`capture.sql`)
+ 
+@@ -222,6 +223,10 @@ lose DDL.
+   would not apply in order with it. Mirrors without replicate_ddl normalize as that setting says.
+ - **Object state.** The new state is written to `peerdb_ddl_object_state` in the same
+   transaction, so a retried batch diffs against the same before state.
++- **Managed functions and sequences.** Normalize also stores the state of every function and
++  sequence a replicated relation depends on, which it ensured on the destination. Only those are
++  changed and dropped there: the destination can have an unrelated object of the same name. One
++  stays managed until it is dropped, and its stored name is where a rename starts from.
+ - **Dependencies come from the stored state.** The source reads the types a relation depends on
+   without locking them. A statement can therefore read a type before a concurrent `ALTER TYPE`
+   and commit after it. Normalize plans dependencies from the stored state, which already includes
 ```
 
-**File**: `flow/connectors/postgres/client.go` (modified, +11/-10)
+**File**: `flow/connectors/postgres/ddl/capture_test.go` (modified, +212/-4)
 ```diff
-@@ -18,6 +18,7 @@ import (
+@@ -5,6 +5,7 @@ package ddl
+ import (
+ 	"context"
+ 	"fmt"
++	"log/slog"
+ 	"os"
+ 	"os/exec"
+ 	"path/filepath"
+@@ -15,6 +16,7 @@ import (
+ 
+ 	"github.com/jackc/pgx/v5"
+ 	"github.com/stretchr/testify/require"
++	"go.temporal.io/sdk/log"
+ 
  	"github.com/PeerDB-io/peerdb/flow/internal"
- 	"github.com/PeerDB-io/peerdb/flow/model"
  	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- 	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
- )
-@@ -297,19 +298,19 @@ func getSlotInfo(
- 	peerdbManagedOnly bool,
- 	customSlotNames []string,
- ) ([]*protos.SlotInfo, error) {
--	pgversion, err := shared.GetMajorVersion(ctx, conn)
-+	pgversion, err := pkg_pg.GetMajorVersion(ctx, conn)
- 	if err != nil {
- 		return nil, err
- 	}
- 	walStatusSelect := "prs.wal_status"
- 	safeWalSizeSelect := "prs.safe_wal_size"
--	if pgversion < shared.POSTGRES_13 {
-+	if pgversion < pkg_pg.POSTGRES_13 {
- 		walStatusSelect = "'unknown'"
- 		safeWalSizeSelect = "NULL::bigint"
- 	}
- 
- 	ldwMBSelect := "NULL::bigint"
--	if pgversion >= shared.POSTGRES_13 {
-+	if pgversion >= pkg_pg.POSTGRES_13 {
- 		ldwMBSelect = `(
- 			SELECT (pg_size_bytes(setting || COALESCE(unit,'')) / 1024 / 1024)::bigint
- 			FROM pg_settings WHERE name='logical_decoding_work_mem'
-@@ -323,7 +324,7 @@ func getSlotInfo(
- 		NULL::bigint
- 	`
- 	statsJoin := ""
--	if pgversion >= shared.POSTGRES_14 {
-+	if pgversion >= pkg_pg.POSTGRES_14 {
- 		statsSelect = `
- 			EXTRACT(EPOCH FROM psrs.stats_reset)::bigint,
- 			psrs.spill_txns,
-@@ -553,7 +554,7 @@ func (c *PostgresConnector) CreatePublication(
- 		return fmt.Errorf("[publication-creation] error checking Postgres version: %w", err)
- 	}
- 	var pubViaRootString string
--	if pgversion >= shared.POSTGRES_13 {
-+	if pgversion >= pkg_pg.POSTGRES_13 {
- 		pubViaRootString = " WITH(publish_via_partition_root=true)"
- 	}
- 	// Create the publication to help filter changes only for the given tables
-@@ -629,7 +630,7 @@ func (c *PostgresConnector) createSlotAndPublication(
- 				return model.SetupReplicationResult{}, fmt.Errorf("[slot] error checking if in recovery: %w", err)
- 			}
- 
--			if pgversion >= shared.POSTGRES_17 && !isInRecovery {
-+			if pgversion >= pkg_pg.POSTGRES_17 && !isInRecovery {
- 				optionsString = " (FAILOVER 'true')"
- 			}
- 		}
-@@ -652,14 +653,14 @@ func (c *PostgresConnector) createSlotAndPublication(
- 				Conn:             nil,
- 				SlotName:         res.SlotName,
- 				SnapshotName:     "",
--				SupportsTIDScans: pgversion >= shared.POSTGRES_13,
-+				SupportsTIDScans: pgversion >= pkg_pg.POSTGRES_13,
- 			}, nil
- 		}
- 		return model.SetupReplicationResult{
- 			Conn:             conn,
- 			SlotName:         res.SlotName,
- 			SnapshotName:     res.SnapshotName,
--			SupportsTIDScans: pgversion >= shared.POSTGRES_13,
-+			SupportsTIDScans: pgversion >= pkg_pg.POSTGRES_13,
- 		}, nil
- 	} else {
- 		c.logger.Info("Replication slot already exists", slog.String("slot", slot))
-@@ -783,9 +784,9 @@ func (c *PostgresConnector) jobMetadataExists(ctx context.Context, jobName strin
- 	return result.Bool, nil
+@@ -96,9 +98,9 @@ func installCapture(t *testing.T, conn *pgx.Conn, role string) {
+ 	require.NoError(t, err, out)
  }
  
--func (c *PostgresConnector) MajorVersion(ctx context.Context) (shared.PGVersion, error) {
-+func (c *PostgresConnector) MajorVersion(ctx context.Context) (pkg_pg.PGVersion, error) {
- 	if c.pgVersion == 0 {
--		pgVersion, err := shared.GetMajorVersion(ctx, c.conn)
-+		pgVersion, err := pkg_pg.GetMajorVersion(ctx, c.conn)
- 		if err != nil {
- 			return 0, err
- 		}
-```
-
-**File**: `flow/connectors/postgres/ddl/source.go` (modified, +3/-2)
-```diff
-@@ -14,6 +14,7 @@ import (
- 
- 	"github.com/PeerDB-io/peerdb/flow/internal"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- 	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
- )
-@@ -36,11 +37,11 @@ type execer interface {
- // capture, by doing what TrackTables does in a transaction that is rolled back. Logical decoding
- // messages reach pgoutput only from Postgres 14 on.
- func CheckCapture(ctx context.Context, conn *pgx.Conn, sourceTables []string) error {
--	pgVersion, err := shared.GetMajorVersion(ctx, conn)
-+	pgVersion, err := pkg_pg.GetMajorVersion(ctx, conn)
- 	if err != nil {
- 		return fmt.Errorf("failed to get Postgres version: %w", err)
+-// watchCapture creates a logical replication slot on conn's database, and returns a function
+-// that decodes the DDL messages capture emitted since it was last called.
+-func watchCapture(t *testing.T, conn *pgx.Conn) func() []*Message {
++// watchPayloads creates a logical replication slot on conn's database, and returns a function
++// that returns the payloads of the DDL messages capture emitted since it was last called.
++func watchPayloads(t *testing.T, conn *pgx.Conn) func() []string {
+ 	t.Helper()
+ 	ctx := t.Context()
+ 	slot := conn.Config().Database
+@@ -108,14 +110,25 @@ func watchCapture(t *testing.T, conn *pgx.Conn) func() []*Message {
+ 		_, err := conn.Exec(context.WithoutCancel(ctx), `SELECT pg_drop_replication_slot($1)`, slot)
+ 		require.NoError(t, err)
+ 	})
+-	return func() []*Message {
++	return func() []string {
+ 		t.Helper()
+ 		rows, err := conn.Query(ctx, `SELECT substring(data FROM 'content:(.*)$')
+ 			FROM pg_logical_slot_get_changes($1, NULL, NULL)
+ 			WHERE data LIKE 'message: transactional: 1 prefix: '||$2||',%'`, slot, MessagePrefix)
+ 		require.NoError(t, err)
+ 		payloads, err := pgx.CollectRows(rows, pgx.RowTo[string])
+ 		require.NoError(t, err)
++		return payloads
++	}
++}
++
++// watchCapture is watchPayloads, decoding the messages.
++func watchCapture(t *testing.T, conn *pgx.Conn) func() []*Message {
++	t.Helper()
++	next := watchPayloads(t, conn)
++	return func() []*Message {
++		t.Helper()
++		payloads := next()
+ 		msgs := make([]*Message, 0, len(payloads))
+ 		for _, payload := range payloads {
+ 			msg, err := DecodePayload([]byte(payload))
+@@ -126,6 +139,86 @@ func watchCapture(t *testing.T, conn *pgx.Conn) func() []*Message {
  	}
--	if pgVersion < shared.POSTGRES_14 {
-+	if pgVersion < pkg_pg.POSTGRES_14 {
- 		return fmt.Errorf("DDL replication requires Postgres 14 or later on the source, found %d", pgVersion)
- 	}
- 	installed, err := InstalledVersion(ctx, conn)
-```
-
-**File**: `flow/connectors/postgres/postgres.go` (modified, +1/-1)
-```diff
-@@ -54,7 +54,7 @@ type PostgresConnector struct {
- 	clockOffset            time.Duration
- 	replLock               sync.Mutex
- 	closeLock              sync.Mutex
--	pgVersion              shared.PGVersion
-+	pgVersion              pkg_pg.PGVersion
- 	// the destination of the mirror this connector pulls CDC for, when it's a source
- 	cdcDestinationType protos.DBType
- 	cdcStoreEnabled    bool
-```
-
-**File**: `flow/connectors/postgres/postgres_destination.go` (modified, +2/-1)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"github.com/PeerDB-io/peerdb/flow/internal"
- 	"github.com/PeerDB-io/peerdb/flow/model"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- )
- 
-@@ -363,7 +364,7 @@ func (c *PostgresConnector) NormalizeRecords(
- 			SoftDeleteColName: req.SoftDeleteColName,
- 			SyncedAtColName:   req.SyncedAtColName,
- 		},
--		supportsMerge:         pgversion >= shared.POSTGRES_15,
-+		supportsMerge:         pgversion >= pkg_pg.POSTGRES_15,
- 		metadataSchema:        c.metadataSchema,
- 		alwaysIdentityColumns: alwaysIdentityColumns,
- 	}
-```
-
-**File**: `flow/connectors/postgres/postgres_publication_test.go` (modified, +4/-3)
-```diff
-@@ -15,6 +15,7 @@ import (
- 	"github.com/PeerDB-io/peerdb/flow/generated/protos"
- 	"github.com/PeerDB-io/peerdb/flow/internal"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- )
- 
-@@ -182,7 +183,7 @@ func TestSourceTableMetadataProbesUseOnly(t *testing.T) {
- 	check := func(name string, exclude ...string) error {
- 		return connector.CheckSourceTables(ctx,
- 			[]*common.QualifiedTable{{Namespace: schema, Table: name}},
--			[]*protos.TableMapping{{SourceTableIdentifier: schema + "." + name, Exclude: exclude}}, "", true)
-+			[]*protos.TableMapping{{SourceTableIdentifier: schema + "." + name, Exclude: exclude}}, "", true, nil)
- 	}
- 
- 	for _, tc := range []struct {
-@@ -228,7 +229,7 @@ func TestCheckSourceTablesExceptPublication(t *testing.T) {
- 	t.Cleanup(func() { connector.Close() })
- 	version, err := connector.MajorVersion(ctx)
- 	require.NoError(t, err)
--	if version < shared.POSTGRES_19 {
-+	if version < pkg_pg.POSTGRES_19 {
- 		t.Skip("FOR ALL TABLES EXCEPT needs Postgres 19")
- 	}
- 
-@@ -254,7 +255,7 @@ func TestCheckSourceTablesExceptPublication(t *testing.T) {
- 			qualified = append(qualified, &common.QualifiedTable{Namespace: schema, Table: table})
- 			mappings = append(mappings, &protos.TableMapping{SourceTableIdentifier: schema + "." + table})
- 		}
--		return connector.CheckSourceTables(ctx, qualified, mappings, pubName, false)
-+		return connector.CheckSourceTables(ctx, qualified, mappings, pubName, false, nil)
- 	}
- 
- 	require.NoError(t, check("kept"))
-```
-
-**File**: `flow/connectors/postgres/postgres_source.go` (modified, +3/-3)
-```diff
-@@ -190,7 +190,7 @@ func (c *PostgresConnector) MaybeStartReplication(
- 	slotName string,
- 	publicationName string,
- 	lastOffset int64,
--	pgVersion shared.PGVersion,
-+	pgVersion pkg_pg.PGVersion,
- ) error {
- 	if c.replState != nil && (c.replState.Offset != lastOffset ||
- 		c.replState.Slot != slotName ||
-@@ -234,7 +234,7 @@ func (c *PostgresConnector) MaybeStartReplication(
- 	return nil
  }
  
--func (c *PostgresConnector) replicationOptions(publicationName string, pgVersion shared.PGVersion,
-+func (c *PostgresConnector) replicationOptions(publicationName string, pgVersion pkg_pg.PGVersion,
- ) (pglogrepl.StartReplicationOptions, error) {
- 	pluginArguments := append(make([]string, 0, 3), "proto_version '1'")
- 
-@@ -245,7 +245,7 @@ func (c *PostgresConnector) replicationOptions(publicationName string, pgVersion
- 		return pglogrepl.StartReplicationOptions{}, fmt.Errorf("publication name is not set")
- 	}
- 
--	if pgVersion >= shared.POSTGRES_14 {
-+	if pgVersion >= pkg_pg.POSTGRES_14 {
- 		pluginArguments = append(pluginArguments, "messages 'true'")
- 	}
- 
++// replica replays the DDL captured on a source database on a destination database, as pull and
++// normalize do: each message is completed like Decode completes it, given its before state from
++// the stored states, planned, and applied in a transaction of its own.
++type replica struct {
++	src, dst *pgx.Conn
++	next     func() []string
++	states   objectStates
++	targets  map[OID]Target
++	relIDs   []uint32
++}
++
++// newReplica creates the source and destination databases, with capture installed on the source,
++// and returns a function that creates roles as testDatabase does.
++func newReplica(t *testing.T) (*replica, func(prefix string) string) {
++	t.Helper()
++	src, _, newRole := testDatabase(t)
++	dst, _, _ := testDatabase(t)
++	installCapture(t, src, src.Config().User)
++	return &replica{src: src, dst: dst, states: make(objectStates), targets: make(map[OID]Target)}, newRole
++}
++
++// setup runs sql on both databases, as the schema dump gives the destination the source's schema.
++func (r *replica) setup(t *testing.T, sql string) {
++	t.Helper()
++	mustExec(t, r.src, sql)
++	mustExec(t, r.dst, sql)
++}
++
++// start mirrors tables to tables of the same name, from their baseline.
++func (r *replica) start(t *testing.T, tables ...string) {
++	t.Helper()
++	r.next = watchPayloads(t, r.src)
++	for _, table := range tables {
++		qt, err := common.ParseTableIdentifier(table)
++		require.NoError(t, err)
++		oid := relOID(t, r.src, qt.String())
++		r.targets[oid] = Target{Destination: *qt}
++		r.relIDs = append(r.relIDs, uint32(oid))
++	}
++	require.NoError(t, TrackTables(t.Context(), r.src, tables))
++	r.apply(t)
++}
++
++// replay runs sql on the source and applies the DDL it captured to the destination, returning
++// the plans.
++func (r *replica) replay(t *testing.T, sql string) []Plan {
++	t.Helper()
++	mustExec(t, r.src, sql)
++	return r.apply(t)
++}
++
++func (r *replica) apply(t *testing.T) []Plan {
++	t.Helper()
++	ctx := t.Context()
++	c := &Applier{logger: log.NewStructuredLogger(slog.Default())}
++	payloads := r.next()
++	plans := make([]Plan, 0, len(payloads))
++	for _, payload := range payloads {
++		decoded, err := Decode(ctx, r.src, []byte(payload), r.relIDs)
++		require.NoError(t, err)
++		msg, err := DecodePayload(decoded.Payload)
++		require.NoError(t, err)
++		_, err = prepareMessage(msg, r.states)
++		require.NoError(t, err)
++		plan, err := PlanMessage(msg, r.targets)
++		require.NoError(t, err)
++		require.Empty(t, plan.Notices)
++		tx, err := r.dst.Begin(ctx)
++		require.NoError(t, err)
++		for _, st := range plan.Statements {
++			_, notice, err := c.applyDDLStatement(ctx, tx, st)
++			require.NoError(t, err, st.SQL)
++			require.Nil(t, notice, st.SQL)
++		}
++		require.NoError(t, tx.Commit(ctx))
++		plans = append(plans, plan)
++	}
++	return plans
++}
++
+ func relOID(t *testing.T, conn *pgx.Conn, name string) OID {
+ 	t.Helper()
+ 	var oid uint32
+@@ -476,3 +569,118 
 ```
 
-**File**: `flow/connectors/postgres/qrep_source.go` (modified, +7/-50)
+**File**: `flow/connectors/postgres/ddl/object_state.go` (modified, +112/-2)
 ```diff
-@@ -21,6 +21,7 @@ import (
- 	"github.com/PeerDB-io/peerdb/flow/model"
- 	"github.com/PeerDB-io/peerdb/flow/otel_metrics"
- 	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-+	pkg_pg "github.com/PeerDB-io/peerdb/flow/pkg/postgres"
- 	"github.com/PeerDB-io/peerdb/flow/shared"
- 	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
+@@ -11,6 +11,11 @@ import (
+ const (
+ 	classRelation = "pg_class"
+ 	classType     = "pg_type"
++	// classFunction and classSequence states are those of the functions and sequences replicated
++	// relations depended on, which replication ensured on the destination: only those are changed
++	// and dropped there, not another object the destination has under the same name
++	classFunction = "pg_proc"
++	classSequence = "pg_sequence"
  )
-@@ -84,59 +85,15 @@ func (c *PostgresConnector) GetDefaultPartitionKeyForTables(
- ) (*protos.GetDefaultPartitionKeyForTablesOutput, error) {
- 	c.logger.Info("Evaluating if tables can perform parallel load")
  
--	output := &protos.GetDefaultPartitionKeyForTablesOutput{
--		TableDefaultPartitionKeyMapping: make(map[string]string, len(input.TableMappings)),
-+	tables := make([]string, 0, len(input.TableMappings))
-+	for _, tm := range input.TableMappings {
-+		tables = append(tables, tm.SourceTableIdentifier)
- 	}
--
--	pgVersion, err := shared.GetMajorVersion(ctx, c.conn)
-+	keys, err := pkg_pg.DefaultSnapshotPartitionKeys(ctx, c.conn, c.logger, tables)
- 	if err != nil {
--		return nil, fmt.Errorf("failed to determine server version: %w", err)
--	}
--	supportsTidScans := pgVersion >= shared.POSTGRES_14
--
--	if supportsTidScans {
--		for _, tm := range input.TableMappings {
--			output.TableDefaultPartitionKeyMapping[tm.SourceTableIdentifier] = ctidColumnName
--		}
+ type objectKey struct {
+@@ -32,7 +37,7 @@ type stateUpdate struct {
+ 	key   objectKey
+ }
+ 
+-func getState[T TableState | TypeState](s objectStates, class string, oid OID) (*T, error) {
++func getState[T TableState | TypeState | FunctionState | SequenceState](s objectStates, class string, oid OID) (*T, error) {
+ 	raw, ok := s[objectKey{class: class, oid: oid}]
+ 	if !ok {
+ 		return nil, nil
+@@ -44,7 +49,7 @@ func getState[T TableState | TypeState](s objectStates, class string, oid OID) (
+ 	return &state, nil
+ }
+ 
+-func setState[T TableState | TypeState](s objectStates, class string, oid OID, state *T) (stateUpdate, error) {
++func setState[T TableState | TypeState | FunctionState | SequenceState](s objectStates, class string, oid OID, state *T) (stateUpdate, error) {
+ 	key := objectKey{class: class, oid: oid}
+ 	if state == nil {
+ 		return s.remove(key), nil
+@@ -71,6 +76,26 @@ func (s objectStates) remove(key objectKey) stateUpdate {
+ // A baseline message only updates the stored state.
+ func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
+ 	var updates []stateUpdate
++	functionOID := func(f *FunctionState) OID { return f.OID }
++	sequenceOID := func(q *SequenceState) OID { return q.OID }
++	var droppedFunctions, droppedSequences []OID
++	for i := range msg.Dropped {
++		switch d := &msg.Dropped[i]; {
++		case d.ClassID == classFunction:
++			droppedFunctions = append(droppedFunctions, d.ObjID)
++		case d.ObjectType == "sequence":
++			droppedSequences = append(droppedSequences, d.ObjID)
++		}
++	}
++	var err error
++	if msg.managedFunctions, err = managedStates[FunctionState](states, classFunction,
++		append(oidsOf(msg.Functions, functionOID), droppedFunctions...)); err != nil {
 +		return nil, err
++	}
++	if msg.managedSequences, err = managedStates[SequenceState](states, classSequence,
++		append(oidsOf(msg.Sequences, sequenceOID), droppedSequences...)); err != nil {
++		return nil, err
++	}
+ 
+ 	switch msg.Scope {
+ 	case ScopeACL:
+@@ -173,7 +198,27 @@ func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
+ 			return nil, err
+ 		}
+ 		updates = append(updates, u)
++		if change.Post != nil {
++			fu, err := storeDepended(states, classFunction, change.Post.DependsOn.Functions, functionOID)
++			if err != nil {
++				return nil, err
++			}
++			su, err := storeDepended(states, classSequence, change.Post.DependsOn.Sequences, sequenceOID)
++			if err != nil {
++				return nil, err
++			}
++			updates = append(append(updates, fu...), su...)
++		}
  	}
--
--	if !supportsTidScans {
--		// older versions fall back to full table partitions anyway; nothing more to do
--		c.logger.Warn("Postgres version does not support TID scans, falling back to full table partitions")
--		return output, nil
--	}
--
--	var hasTimescale bool
--	if err := c.conn.QueryRow(ctx,
--		"SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'timescaledb')").Scan(&hasTimescale); err != nil {
--		return nil, fmt.Errorf("failed to check for timescaledb extension: %w", err)
--	}
--	if !hasTimescale {
--		return output, nil
--	}
--
--	// compressed hypertables cannot do ctid scans, so disable for them
--	// NOTE: it appears that the hypercore "TAM" may give us access to ctid scans, but that's to be removed in Timescale 2.22
--	rows, err := c.conn.Query(ctx, `SELECT DISTINCT hypertable_schema, hypertable_name
--		FROM timescaledb_information.chunks
--		WHERE is_compressed='t';`)
--	if err != nil {
--		return nil, fmt.Errorf("query compressed hypertables: %w", err)
--	}
--	var schema, name string
--	if _, err := pgx.ForEachRow(rows, []any{&schema, &name}, func() error {
--		if _, ok := output.TableDefaultPartitionKeyMapping[fmt.Sprintf("%s.%s", schema, name)]; ok {
--			table := fmt.Sprintf("%s.%s", schema, name)
--			delete(output.TableDefaultPartitionKeyMapping, table)
--			c.logger.Warn("table is a compressed hypertable, falling back to full table partition",
--				slog.String("table", table))
--		}
--		return nil
--	}); err != nil {
--		return nil, fmt.Errorf("failed to get compressed hypertables: %w", err)
--	}
--
--	return output, nil
-+	return &protos.GetDefaultPartitionKeyForTablesOutput{TableDefaultPartitionKeyMapping: keys}, nil
++	fu, err := updateManaged(states, classFunction, msg.managedFunctions, msg.Functions, functionOID, droppedFunctions)
++	if err != nil {
++		return nil, err
++	}
++	su, err := updateManaged(states, classSequence, msg.managedSequences, msg.Sequences, sequenceOID, droppedSequences)
++	if err != nil {
++		return nil, err
++	}
++	updates = append(append(updates, fu...), su...)
+ 	for i := range msg.Types {
+ 		change := &msg.Types[i]
+ 		pre, err := getState[TypeState](states, classType, change.OID)
+@@ -204,6 +249,63 @@ func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
+ 	return updates, nil
  }
  
- func (c *PostgresConnector) setTransactionSnapshot(ctx context.Context, tx pgx.Tx, snapshot string) error {
++// managedStates returns the stored states of the objects among oids, before the message adds
++// any: the ones replication manages.
++func managedStates[T FunctionState | SequenceState](states objectStates, class string, oids []OID) (map[OID]*T, error) {
++	managed := make(map[OID]*T)
++	for _, oid := range oids {
++		state, err := getState[T](states, class, oid)
++		if err != nil {
++			return nil, err
++		}
++		if state != nil {
++			managed[oid] = state
++		}
++	}
++	return managed, nil
++}
++
++// storeDepended stores the objects a relation depends on that have no stored state. A stored
++// state is newer than the relation's copy, which the source reads without locking the object.
++func storeDepended[T FunctionState | SequenceState](states objectStates, class string, deps []T, oid func(*T) OID) ([]stateUpdate, error) {
++	var updates []stateUpdate
++	for i := range deps {
++		if _, ok := states[objectKey{class: class, oid: oid(&deps[i])}]; ok {
++			continue
++		}
++		u, err := setState(states, class, oid(&deps[i]), &deps[i])
++		if err != nil {
++			return nil, err
++		}
++		updates = append(updates, u)
++	}
++	return updates, nil
++}
++
++// updateManaged stores the new state of the managed objects a message changes, and forgets the
++// managed objects it drops.
++func updateManaged[T FunctionState | SequenceState](
++	states objectStates, class string, managed map[OID]*T, posts []T, oid func(*T) OID, dropped []OID,
++) ([]stateUpdate, erro
+```
+
+**File**: `flow/connectors/postgres/ddl/payload.go` (modified, +6/-0)
+```diff
+@@ -32,6 +32,12 @@ func (o *OID) UnmarshalJSON(b []byte) error {
+ 
+ // Message is one captured DDL statement (or one capture failure, when Error is set).
+ type Message struct {
++	// managedFunctions and managedSequences are the stored states of the functions and sequences
++	// the message changes or drops that replication manages (see prepareMessage). The source does
++	// not send them.
++	managedFunctions map[OID]*FunctionState
++	managedSequences map[OID]*SequenceState
++
+ 	Event     string          `json:"event"` // ddl_command_end or sql_drop
+ 	Tag       string          `json:"tag"`   // command tag, e.g. ALTER TABLE
+ 	Error     string          `json:"error,omitempty"`
+```
+
+**File**: `flow/connectors/postgres/ddl/plan_acl.go` (modified, +39/-11)
+```diff
+@@ -21,18 +21,29 @@ type grants map[string]map[byte]bool
+ 
+ // parseACL parses aclitem texts, "grantee=privs/grantor", where an empty grantee is PUBLIC, a
+ // '*' after a letter is the grant option, and names are double-quoted when needed. Entries of
+-// one grantee from several grantors are merged.
+-func parseACL(items []string) (grants, error) {
++// one grantee from several grantors are merged. It also returns, by grantor, the privileges each
++// role granted to other roles.
++func parseACL(items []string) (grants, map[string]map[byte]struct{}, error) {
+ 	g := make(grants)
++	granted := make(map[string]map[byte]struct{})
+ 	for _, item := range items {
+ 		grantee, rest, err := parseACLName(item)
+ 		if err != nil {
+-			return nil, err
++			return nil, nil, err
+ 		}
+ 		if !strings.HasPrefix(rest, "=") {
+-			return nil, fmt.Errorf("invalid aclitem %q", item)
++			return nil, nil, fmt.Errorf("invalid aclitem %q", item)
++		}
++		privs, grantor, ok := strings.Cut(rest[1:], "/")
++		if !ok {
++			return nil, nil, fmt.Errorf("invalid aclitem %q", item)
++		}
++		if strings.HasPrefix(grantor, `"`) {
++			var tail string
++			if grantor, tail, err = parseACLName(grantor); err != nil || tail != "" {
++				return nil, nil, fmt.Errorf("invalid aclitem %q", item)
++			}
+ 		}
+-		privs, _, _ := strings.Cut(rest[1:], "/")
+ 		set := g[grantee]
+ 		if set == nil {
+ 			set = make(map[byte]bool)
+@@ -41,16 +52,22 @@ func parseACL(items []string) (grants, error) {
+ 		for i := 0; i < len(privs); i++ {
+ 			c := privs[i]
+ 			if _, ok := privilegeNames[c]; !ok {
+-				return nil, fmt.Errorf("unknown privilege %q in aclitem %q", c, item)
++				return nil, nil, fmt.Errorf("unknown privilege %q in aclitem %q", c, item)
+ 			}
+ 			option := i+1 < len(privs) && privs[i+1] == '*'
+ 			if option {
+ 				i++
+ 			}
+ 			set[c] = set[c] || option
++			if grantor != grantee {
++				if granted[grantor] == nil {
++					granted[grantor] = make(map[byte]struct{})
++				}
++				granted[grantor][c] = struct{}{}
++			}
+ 		}
+ 	}
+-	return g, nil
++	return g, granted, nil
+ }
+ 
+ // parseACLName reads the grantee at the start of an aclitem and returns the rest.
+@@ -90,12 +107,12 @@ func privilegeList(letters []byte) string {
+ // nothing to anyone but the owner.
+ func (d *tableDiff) diffACL() {
+ 	pre, post := d.pre, d.post
+-	before, err := parseACL(pre.ACL)
++	before, grantedBefore, err := parseACL(pre.ACL)
+ 	if err != nil {
+ 		d.page("cannot parse the previous privileges of %s: %v", post.QName, err)
+ 		return
+ 	}
+-	after, err := parseACL(post.ACL)
++	after, _, err := parseACL(post.ACL)
+ 	if err != nil {
+ 		d.page("cannot parse the privileges of %s: %v", post.QName, err)
+ 		return
+@@ -142,10 +159,21 @@ func (d *tableDiff) diffACL() {
+ 				})
+ 			}
+ 		}
++		// The source revoked privileges that the grantee had granted on only with CASCADE, which
++		// removed those grants too; without it, the destination fails with dependent privileges.
++		revokeFormat := func(format string, privs []byte) string {
++			if slices.ContainsFunc(privs, func(c byte) bool {
++				_, ok := grantedBefore[g][c]
++				return ok
++			}) {
++				return format + " CASCADE"
++			}
++			return format
++		}
+ 		add("GRANT %s ON %s TO %s", grant)
+ 		add("GRANT %s ON %s TO %s WITH GRANT OPTION", grantOption)
+-		add("REVOKE GRANT OPTION FOR %s ON %s FROM %s", revokeOption)
+-		add("REVOKE %s ON %s FROM %s", revoke)
++		add(revokeFormat("REVOKE GRANT OPTION FOR %s ON %s FROM %s", revokeOption), revokeOption)
++		add(revokeFormat("REVOKE %s ON %s FROM %s", revoke), revoke)
+ 	}
+ }
+ 
+```
+
+**File**: `flow/connectors/postgres/ddl/plan_acl_test.go` (modified, +35/-4)
+```diff
+@@ -7,18 +7,49 @@ import (
+ )
+ 
+ func TestParseACL(t *testing.T) {
+-	g, err := parseACL([]string{"=r/o", `"a b"=r*w/o`, "x=arwdDxtm/o", "x=d*/p"})
++	g, granted, err := parseACL([]string{"=r/o", `"a b"=r*w/o`, "x=arwdDxtm/o", "x=d*/p", `p=r/"a b"`, "o=r*/o"})
+ 	require.NoError(t, err)
+ 	require.Equal(t, grants{
+ 		"":    {'r': false},
+ 		"a b": {'r': true, 'w': false},
+ 		"x":   {'a': false, 'r': false, 'w': false, 'd': true, 'D': false, 'x': false, 't': false, 'm': false},
++		"p":   {'r': false},
++		"o":   {'r': true},
+ 	}, g)
+-	_, err = parseACL([]string{"x=rZ/o"})
+-	require.Error(t, err)
+-	g, err = parseACL(nil)
++	require.Equal(t, map[string]map[byte]struct{}{
++		"o":   {'r': {}, 'w': {}, 'a': {}, 'd': {}, 'D': {}, 'x': {}, 't': {}, 'm': {}},
++		"p":   {'d': {}},
++		"a b": {'r': {}},
++	}, granted)
++	for _, item := range []string{"x=rZ/o", "x=r", `x=r/"o`, `x=r/"o"x`} {
++		_, _, err = parseACL([]string{item})
++		require.Error(t, err, item)
++	}
++	g, granted, err = parseACL(nil)
+ 	require.NoError(t, err)
+ 	require.Empty(t, g)
++	require.Empty(t, granted)
++}
++
++// Revoking a privilege the grantee granted on cascades to those grants, as the source's REVOKE
++// ... CASCADE did: a plain REVOKE fails on the destination with dependent privileges.
++func TestPlanRevokeCascade(t *testing.T) {
++	pre := table(col(1, "a", "int"))
++	pre.ACL = []string{"alice=arwdDxtm/alice", "role_a=r*a*/alice", "role_b=r/role_a", "role_c=r*/alice"}
++	post := table(col(1, "a", "int"))
++	post.ACL = []string{"alice=arwdDxtm/alice", "role_a=a*/alice", "role_c=r/alice"}
++	require.Equal(t, []string{
++		`REVOKE SELECT ON TABLE "dst"."T1" FROM "role_a" CASCADE`,
++		`REVOKE SELECT ON TABLE "dst"."T1" FROM "role_b"`,
++		`REVOKE GRANT OPTION FOR SELECT ON TABLE "dst"."T1" FROM "role_c"`,
++	}, sqls(planDiff(t, pre, post)))
++
++	// losing only the grant option cascades too
++	post.ACL = []string{"alice=arwdDxtm/alice", "role_a=ra*/alice", "role_c=r*/alice"}
++	require.Equal(t, []string{
++		`REVOKE GRANT OPTION FOR SELECT ON TABLE "dst"."T1" FROM "role_a" CASCADE`,
++		`REVOKE SELECT ON TABLE "dst"."T1" FROM "role_b"`,
++	}, sqls(planDiff(t, pre, post)))
+ }
+ 
+ func TestPlanOwnershipAndACL(t *testing.T) {
+```
+
+**File**: `flow/connectors/postgres/ddl/plan_corpus_test.go` (modified, +11/-4)
+```diff
+@@ -152,18 +152,25 @@ func TestPlanCorpus(t *testing.T) {
+ 		{step: "076", want: [][]string{{`ALTER TABLE "app"."t1" ADD COLUMN "p" app.pt`, `ALTER TABLE "app"."t1" ADD COLUMN "q" app.posint`}}},
+ 		// CASCADE also changes typed tables, as on the source
+ 		{step: "077", want: [][]string{{`ALTER TYPE app.pt ADD ATTRIBUTE "z" integer CASCADE`}}},
++		// a sequence no replicated relation uses is not replicated; the default's message ensures it
++		{step: "080", want: [][]string{nil, {`ALTER TABLE "app"."t1" ALTER COLUMN "b" SET DEFAULT nextval('app.s1'::regclass)`}}},
+ 		{step: "081", want: [][]string{{
+ 			"ALTER SEQUENCE app.s1 AS bigint INCREMENT BY 5 MINVALUE 1 MAXVALUE 9223372036854775807 START WITH 1000 CACHE 1 NO CYCLE",
+ 		}}},
++		// a function no replicated relation uses is not replicated
++		{step: "090", want: [][]string{nil}},
+ 		{step: "091", want: [][]string{{
+ 			`ALTER TABLE "app"."t1" ADD CONSTRAINT "t1_ok" CHECK (app.is_ok((b)::integer))`,
+ 			`ALTER SEQUENCE app.s1 OWNED BY "app"."t1"."b"`, // from 081, seen on the next message about app.t1
+ 		}}},
++		// app.t1 uses it since 091
++		{step: "092", want: [][]string{{
++			"CREATE OR REPLACE FUNCTION app.is_ok(integer)\n RETURNS boolean\n LANGUAGE sql\n IMMUTABLE\n" +
++				"AS $function$ SELECT $1 > -1 $function$",
++		}}},
++		// the trigger's message ensures its function
+ 		{step: "093", want: [][]string{
+-			{
+-				"CREATE OR REPLACE FUNCTION app.trg_fn()\n RETURNS trigger\n LANGUAGE plpgsql\n" +
+-					"AS $function$ BEGIN NEW.d := coalesce(NEW.d, 'trg'); RETURN NEW; END $function$",
+-			},
++			nil,
+ 			{`CREATE TRIGGER t1_trg BEFORE INSERT ON "app"."t1" FOR EACH ROW EXECUTE FUNCTION app.trg_fn()`},
+ 		}},
+ 		{step: "094", want: [][]string{{`ALTER TABLE "app"."t1" DISABLE TRIGGER "t1_trg"`}}},
+```
+
+**File**: `flow/connectors/postgres/ddl/plan_function.go` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ func (p *planner) planStandaloneFunctions() {
+ 	seen := make(map[OID]bool)
+ 	for i := range p.msg.Functions {
+ 		f := &p.msg.Functions[i]
+-		if seen[f.OID] || f.Def == nil {
++		if _, managed := p.msg.managedFunctions[f.OID]; seen[f.OID] || f.Def == nil || !managed {
+ 			continue
+ 		}
+ 		seen[f.OID] = true
+```
+
+---
+
+### Incident Patch 2: `ec35472b` (2026-12-18)
+**Commit Message**: PG-PG DDL replication: normalize fixes for enum rewrites, replica identity and trigger modes (#5241)
+
+Fixes issues serprex raised on the PG→PG DDL stack (#5162, #5163, #5165)
+in how DDL is normalized and applied.
+
+- **Enum label renames in arrays and domains** (#5162): rewrites now
+follow domains and array types (`ArrayOID`). Stored array values are
+rewritten with `array_replace`, so array columns no longer fail with
+22P02.
+- **A renamed label's old name used again** (#5162): if a label is
+renamed and a new label later takes its old name, the rows can't be told
+apart. This now raises a page notice instead of diverging silently.
+- **Stored tables found by source OID**: `enumRewrites` and
+`withStoredTables` now find table mappings by `TableSchema.TableOid`
+instead of building names by hand. A mapping without an OID raises a
+`DDLReplicationError`. DDL mirrors are new, so they always have one.
+- **Replica identity after DDL** (#5163): `DeriveTableSchema` now picks
+the key columns in this order:
+  - the replica identity index for `USING INDEX`;
+  - otherwise the primary key;
+  - otherwise all columns under `FULL`.
+- **ENABLE ALWAYS / REPLICA triggers** (#5165): replicated rows no
+longer
+
+**File**: `flow/connectors/postgres/ddl/README.md` (modified, +28/-7)
+```diff
+@@ -239,9 +239,20 @@ lose DDL.
+   destination propagates it the same way the source did.
+ - **Segment schemas.** The schema each segment is merged with comes from the captured state. It is
+   kept in `peerdb_ddl_table_schemas` in the same transaction and copied to the catalog after
+-  commit.
++  commit. Its key columns are the ones the source's WAL identifies rows by, picked as at mirror
++  setup: the replica identity index's under `REPLICA IDENTITY USING INDEX`, else the primary key's,
++  else every column under `REPLICA IDENTITY FULL`. Without a replica identity (`NOTHING`, or its
++  index or the primary key dropped), the source refuses updates and deletes, so the key only
++  matches inserts: the primary key if there is one, else the previous key.
+ - **Commit points.** `ALTER TYPE ... ADD VALUE` is hoisted into a commit point, because the value
+   cannot be used in the transaction that added it. `peerdb_ddl_progress` lets a retry resume there.
++- **Trigger modes.** Under `session_replication_role = replica`, `ENABLE REPLICA` and
++  `ENABLE ALWAYS` triggers fire, and the stream already has what the source's trigger did, so
++  firing it again would do it twice. Replicated DDL gives an `ENABLE ALWAYS` trigger `ENABLE` on
++  the destination, which still fires for the destination's own writes as on the source, and an
++  `ENABLE REPLICA` trigger `DISABLE`, as the source does not fire it for its own writes either.
++  Each such statement logs a notice. Triggers the schema dump created keep the source's mode: an
++  operator sets them the same way before the mirror starts.
+ - **Drift check.** Before DDL on a table is applied, normalize checks that the destination has the
+   columns the source had before it.
+ 
+@@ -253,7 +264,8 @@ lose DDL.
+ - **Non-blocking: logged once, and replication continues.** This covers table rewrites that
+   recomputed values the destination cannot reproduce (a volatile default, a custom `USING`), a
+   dropped mirrored table (the destination table is kept), a table attached as a partition with
+-  rows of its own, and owner/grant/policy statements for roles the destination lacks.
++  rows of its own, a renamed enum label's former name used again, and owner/grant/policy
++  statements for roles the destination lacks.
+ 
+ ## Topologies
+ 
+@@ -274,13 +286,22 @@ lose DDL.
+   missed change is folded into it.
+ - **Column privileges.** `GRANT` and `REVOKE` on columns (`pg_attribute.attacl`) aren't
+   replicated. Capture and the ACL refresh read only table privileges (`relacl`).
+-- **Renamed enum labels inside arrays and domains.** A row written with an enum label by a
+-  transaction that commits after `ALTER TYPE ... RENAME VALUE` is decoded with the old label.
+-  Normalize keeps each label's former names, keyed by its OID, and rewrites them in raw rows of
+-  plain enum columns before merging (`enum_labels.go`). Arrays of the enum and domains over it are
+-  not rewritten. Such a row fails to merge, and normalize pages.
++- **Renamed enum labels inside composite and range values.** A row written with an enum label by
++  a transaction that commits after `ALTER TYPE ... RENAME VALUE` is decoded with the old label.
++  Normalize keeps each label's former names, keyed by its OID, and rewrites them in raw rows before
++  merging (`enum_labels.go`): in columns of the enum, of domains over it, and of arrays of either,
++  element by element. A label inside a composite or range value, or inside an array of a domain
++  over an array, is not rewritten. Such a row fails to merge, and normalize pages.
++- **A renamed enum label's former name used again.** Once `ADD VALUE` or another rename makes a
++  former name a label of the type again, a row with that name may hold either label, and the text
++  cannot tell them apart. Normalize stops rewriting the name, merges such rows as written, and pages
++  (non-blocking): a row of a transaction that began before the first rename and commits after this
++  statement differs from the source, and the tables with columns of the type need a resync.
+ - **Values recomputed by a table rewrite**, and sequence values. These are never decoded.
+ - **Rows a table had before it was attached as a partition.** They were never decoded.
+ - **Rows inserted by `CREATE TABLE AS`.** They are decoded before the DDL message. New tables
+   aren't added to the mirror automatically.
+ - **Renaming or moving a mirrored table.** It is not applied, because table mappings are by name.
++  The mapping keeps the table's former name, so normalize finds a stored table's mapping by the
++  source OID its destination table's schema records (`TableSchema.table_oid`), never by the stored
++  name, and later DDL and enum label rewrites still reach the table.
+```
+
+**File**: `flow/connectors/postgres/ddl/apply.go` (modified, +58/-17)
+```diff
+@@ -25,25 +25,51 @@ type ddlTarget struct {
+ 	target      Target
+ }
+ 
++// mappingsBySourceOID returns the table mappings by the source relid their destination table's
++// schema records. A table renamed on the source keeps its mapping, under its former name, so the
++// stored state's name cannot find it.
++func mappingsBySourceOID(
++	mappings []*protos.TableMapping, schemas map[string]*protos.TableSchema,
++) (map[OID]*protos.TableMapping, error) {
++	byOID := make(map[OID]*protos.TableMapping, len(mappings))
++	for _, tm := range mappings {
++		schema, ok := schemas[tm.DestinationTableIdentifier]
++		if !ok {
++			continue // nothing of it is merged either
++		}
++		if schema.TableOid == 0 {
++			return nil, exceptions.NewDDLReplicationError(tm.SourceTableIdentifier, fmt.Sprintf(
++				"the table schema of %s does not record the source table's OID; resync the mirror", tm.DestinationTableIdentifier),
++				nil, true)
++		}
++		byOID[OID(schema.TableOid)] = tm
++	}
++	return byOID, nil
++}
++
+ // withStoredTables adds to the mirrored relids the puller saw in a message the tables that only the
+ // stored state connects to it: a DROP INDEX names no table, and its table change is made from the
+ // stored state of the table the index was on; DDL on a partition concerns the mirrored table it
+-// descends from. newDDLTargets keeps those whose source name the mirror maps.
+-func withStoredTables(mirrored map[uint32]string, msg *Message, ancestors []*TableState) map[uint32]string {
++// descends from.
++func withStoredTables(
++	mirrored map[uint32]string, msg *Message, ancestors []*TableState, byOID map[OID]*protos.TableMapping,
++) map[uint32]string {
+ 	all := maps.Clone(mirrored)
+ 	if all == nil {
+ 		all = make(map[uint32]string)
+ 	}
+-	add := func(oid OID, state *TableState) {
+-		if _, ok := all[uint32(oid)]; !ok && state != nil {
+-			all[uint32(oid)] = state.Schema + "." + state.Name
++	add := func(oid OID) {
++		if tm, ok := byOID[oid]; ok {
++			if _, seen := all[uint32(oid)]; !seen {
++				all[uint32(oid)] = tm.SourceTableIdentifier
++			}
+ 		}
+ 	}
+ 	for i := range msg.Tables {
+-		add(msg.Tables[i].OID, msg.Tables[i].Pre)
++		add(msg.Tables[i].OID)
+ 	}
+ 	for _, state := range ancestors {
+-		add(state.OID, state)
++		add(state.OID)
+ 	}
+ 	return all
+ }
+@@ -137,18 +163,23 @@ func DeriveTableSchema(base *protos.TableSchema, post *TableState, target Target
+ 		})
+ 		names = append(names, col.Name)
+ 	}
+-	var pkey []string
++	// The columns that identify a row in the source's WAL, picked as schema discovery picks them
++	// (getUniqueColumns in the connector): the replica identity index's, else the primary key's, else
++	// every column under REPLICA IDENTITY FULL. Without a replica identity (NOTHING, or its index or
++	// the primary key dropped), the source refuses updates and deletes, so the key only matches
++	// inserts: the primary key if there is one, else the stored key.
++	var key []string
+ 	for _, idx := range post.Indexes {
+-		if idx.Primary {
+-			pkey = idx.KeyColumns
++		if post.ReplicaIdentity == "i" && idx.ReplicaIdentity || post.ReplicaIdentity != "i" && idx.Primary {
++			key = idx.KeyColumns
+ 		}
+ 	}
+ 	schema.IsReplicaIdentityFull = post.ReplicaIdentity == "f"
+-	if len(pkey) == 0 && schema.IsReplicaIdentityFull {
+-		pkey = names
++	if len(key) == 0 && schema.IsReplicaIdentityFull {
++		key = names
+ 	}
+-	if len(pkey) > 0 {
+-		schema.PrimaryKeyColumns = pkey
++	if len(key) > 0 {
++		schema.PrimaryKeyColumns = key
+ 	}
+ 	schema.System = protos.TypeSystem_PG
+ 	return schema
+@@ -374,6 +405,10 @@ func (c *Applier) Normalize(ctx context.Context, req *NormalizeRequest, n Normal
+ 	if err != nil {
+ 		return NormalizeResult{}, err
+ 	}
++	byOID, err := mappingsBySourceOID(req.TableMappings, schemas)
++	if err != nil {
++		return NormalizeResult{}, err
++	}
+ 	var result NormalizeResult
+ 	for batchID := req.StartBatchID; batchID <= req.EndBatchID; batchID++ {
+ 		ddls, err := c.loadBatchDDL(ctx, req.FlowJobName, batchID)
+@@ -388,14 +423,19 @@ func (c *Applier) Normalize(ctx context.Context, req *NormalizeRequest, n Normal
+ 		for _, d := range ddls {
+ 			m := plannedDDL{batchDDL: d}
+ 			// the segment before the message is merged with the states before it
+-			if m.rewrites, err = enumRewrites(states, req.TableMappings); err != nil {
++			if m.rewrites, err = enumRewrites(states, byOID); err != nil {
+ 				return NormalizeResult{}, err
+ 			}
+ 			if d.msg.Error != "" {
+ 				return NormalizeResult{}, exceptions.NewDDLReplicationError("", fmt.Sprintf(
+ 					"the source could not capture a %s statement (%s: %s); fix the cause, then resync the affected tables. Query: %s",
+ 					d.msg.Tag, d.msg.SQLState, d.msg.Error, d.msg.Query), nil, true)
+ 			}
++			// read before prepareMessage forgets the former labels a message reuses
++			reused, err := reusedLabelNotices(states, d.msg)
++			if err != nil {
++				return NormalizeResult{}, err
++			}
+ 			// in order: each message's before state is what the previous ones left
+ 			if m.updates, err = prepareMessage(d.msg, states); err !
+```
+
+**File**: `flow/connectors/postgres/ddl/apply_test.go` (modified, +39/-3)
+```diff
+@@ -49,6 +49,19 @@ func TestDeriveTableSchema(t *testing.T) {
+ 	require.Equal(t, "app.t1", schema.TableIdentifier)
+ 	require.Len(t, base.Columns, 2, "the base schema is not modified")
+ 
++	// REPLICA IDENTITY USING INDEX: the WAL identifies rows by that index, not the primary key
++	post.ReplicaIdentity = "i"
++	post.Indexes = append(post.Indexes, Index{Name: "t1_a_key", Unique: true, ReplicaIdentity: true, KeyColumns: []string{"a_renamed"}})
++	schema = DeriveTableSchema(base, post, target)
++	require.Equal(t, []string{"a_renamed"}, schema.PrimaryKeyColumns)
++	require.False(t, schema.IsReplicaIdentityFull)
++
++	// REPLICA IDENTITY FULL with a primary key: the primary key
++	post.ReplicaIdentity = "f"
++	schema = DeriveTableSchema(base, post, target)
++	require.Equal(t, []string{"id", "b"}, schema.PrimaryKeyColumns)
++	require.True(t, schema.IsReplicaIdentityFull)
++
+ 	// no primary key with REPLICA IDENTITY FULL: every column identifies the row
+ 	post.Indexes = nil
+ 	post.ReplicaIdentity = "f"
+@@ -60,8 +73,9 @@ func TestDeriveTableSchema(t *testing.T) {
+ // A DROP INDEX names no table: its table change comes from the stored state, and the table is
+ // still a target although the puller saw no mirrored relid in the message.
+ func TestDropIndexFromStoredState(t *testing.T) {
++	// renamed on the source since the mirror started: the mapping keeps its former name
+ 	table := &TableState{
+-		Schema: "app", Name: "t1", QName: "app.t1", Relkind: "r", ReplicaIdentity: "d", Persistence: "p",
++		Schema: "app", Name: "t1_renamed", QName: "app.t1_renamed", Relkind: "r", ReplicaIdentity: "d", Persistence: "p",
+ 		Columns: []Column{{Name: "id", Type: "bigint", Attnum: 1}},
+ 		Indexes: []Index{{OID: 900, Name: "t1_b_idx", Valid: true, Def: "CREATE INDEX t1_b_idx ON app.t1 USING btree (id)"}},
+ 	}
+@@ -83,7 +97,9 @@ func TestDropIndexFromStoredState(t *testing.T) {
+ 	req := &NormalizeRequest{TableMappings: []*protos.TableMapping{
+ 		{SourceTableIdentifier: "app.t1", DestinationTableIdentifier: "app.t1"},
+ 	}}
+-	targets, _, err := newDDLTargets(req, withStoredTables(nil, msg, nil))
++	byOID, err := mappingsBySourceOID(req.TableMappings, map[string]*protos.TableSchema{"app.t1": {TableOid: 100}})
++	require.NoError(t, err)
++	targets, _, err := newDDLTargets(req, withStoredTables(nil, msg, nil, byOID))
+ 	require.NoError(t, err)
+ 	plan, err := PlanMessage(msg, targets)
+ 	require.NoError(t, err)
+@@ -119,7 +135,9 @@ func TestGrandchildTargetFromStoredState(t *testing.T) {
+ 	req := &NormalizeRequest{TableMappings: []*protos.TableMapping{
+ 		{SourceTableIdentifier: "app.t1", DestinationTableIdentifier: "dst.T1"},
+ 	}}
+-	planTargets, targets, err := newDDLTargets(req, withStoredTables(nil, msg, ancestors))
++	byOID, err := mappingsBySourceOID(req.TableMappings, map[string]*protos.TableSchema{"dst.T1": {TableOid: uint32(t1OID)}})
++	require.NoError(t, err)
++	planTargets, targets, err := newDDLTargets(req, withStoredTables(nil, msg, ancestors, byOID))
+ 	require.NoError(t, err)
+ 	require.Len(t, targets, 1, "only the mirrored table has a table mapping")
+ 	plan, err := PlanMessage(msg, withDescendants(planTargets, ancestors))
+@@ -132,6 +150,24 @@ func TestGrandchildTargetFromStoredState(t *testing.T) {
+ 	require.Empty(t, plan.Statements)
+ }
+ 
++// A table schema without the source table's OID cannot be matched to the source's DDL: normalize
++// stops instead of skipping the table.
++func TestMappingsBySourceOID(t *testing.T) {
++	mappings := []*protos.TableMapping{
++		{SourceTableIdentifier: "app.t1", DestinationTableIdentifier: "dst.t1"},
++		{SourceTableIdentifier: "app.t2", DestinationTableIdentifier: "dst.t2"},
++	}
++	byOID, err := mappingsBySourceOID(mappings, map[string]*protos.TableSchema{"dst.t1": {TableOid: 7}})
++	require.NoError(t, err)
++	require.Equal(t, map[OID]*protos.TableMapping{7: mappings[0]}, byOID)
++
++	_, err = mappingsBySourceOID(mappings, map[string]*protos.TableSchema{"dst.t1": {TableOid: 7}, "dst.t2": {}})
++	ddlErr, ok := errors.AsType[*exceptions.DDLReplicationError](err)
++	require.True(t, ok, "%v", err)
++	require.True(t, ddlErr.Blocking)
++	require.Equal(t, "app.t2", ddlErr.Object)
++}
++
+ // execTx is a transaction whose Exec fails with err.
+ type execTx struct {
+ 	pgx.Tx
+```
+
+**File**: `flow/connectors/postgres/ddl/enum_labels.go` (modified, +91/-25)
+```diff
+@@ -68,28 +68,102 @@ func noteEnumRenames(states objectStates, change *TypeChange) (*stateUpdate, err
+ 	return &u, nil
+ }
+ 
++// reusedLabelNotices page for each former label of an enum type that a message makes a label of
++// the type again, by ADD VALUE or by renaming another label to it. A row decoded with that name
++// from then on may be from a transaction that began before the first rename and wrote the former
++// label, or one that wrote the new label, and text alone cannot tell them apart: it is merged as
++// written, so the first kind diverges from the source.
++func reusedLabelNotices(states objectStates, msg *Message) ([]Notice, error) {
++	var notices []Notice
++	for i := range msg.Types {
++		post := msg.Types[i].Post
++		if post == nil || post.TypType != "e" {
++			continue
++		}
++		former, err := states.formerLabels(post.OID)
++		if err != nil {
++			return nil, err
++		}
++		for _, l := range post.EnumLabels {
++			oid, ok := former[l.Label]
++			if !ok || oid == l.OID {
++				continue // renamed back: the name means the same label again
++			}
++			now := slices.IndexFunc(post.EnumLabels, func(c EnumLabel) bool { return c.OID == oid })
++			if now < 0 {
++				continue
++			}
++			notices = append(notices, Notice{Object: post.QName, Page: true, Message: fmt.Sprintf(
++				"enum label %q of %s was renamed to %q and is now another label of the type: rows written with %q by "+
++					"transactions that began before the rename and committed after this statement are replicated with %q "+
++					"instead of %q; if any were in flight, resync the tables with columns of this type",
++				l.Label, post.QName, post.EnumLabels[now].Label, l.Label, l.Label, post.EnumLabels[now].Label)})
++		}
++	}
++	return notices, nil
++}
++
+ // labelRewrite turns a former enum label in one column of a destination table's raw rows into the
+ // label's current name.
+ type labelRewrite struct {
+ 	table  string // _peerdb_destination_table_name
+ 	column string // key in _peerdb_data
+ 	from   string
+ 	to     string
++	array  bool // the column holds an array of the enum, in array text form
++}
++
++// enumOf returns the enum type whose labels a column of this type holds (the type itself, the
++// base type of a domain, or the element type of an array of either), and whether the column holds
++// an array of them. It returns false for any other type.
++func enumOf(types map[OID]*TypeState, elements map[OID]OID, oid OID) (OID, bool, bool) {
++	array := false
++	for {
++		if elem, isArray := elements[oid]; isArray {
++			if array {
++				return 0, false, false // an array of a domain over an array nests one array text in another
++			}
++			oid, array = elem, true
++			continue
++		}
++		typ := types[oid]
++		switch {
++		case typ == nil:
++			return 0, false, false
++		case typ.TypType == "e":
++			return oid, array, true
++		case typ.TypType == "d" && typ.BaseTypeOID != nil:
++			oid = *typ.BaseTypeOID
++		default:
++			return 0, false, false
++		}
++	}
+ }
+ 
+ // enumRewrites lists the rewrites the raw rows of a segment merged with these states need: one per
+-// former label of the enum type of each mirrored column.
+-func enumRewrites(states objectStates, mappings []*protos.TableMapping) ([]labelRewrite, error) {
++// former label of the enum type of each mirrored column, with the table mappings by source relid.
++func enumRewrites(states objectStates, byOID map[OID]*protos.TableMapping) ([]labelRewrite, error) {
+ 	renamed := make(map[OID]formerLabels)
++	types := make(map[OID]*TypeState)
++	elements := make(map[OID]OID)
+ 	for key := range states {
+-		if key.class != enumRenamesClass {
+-			continue
+-		}
+-		labels, err := states.formerLabels(key.oid)
+-		if err != nil {
+-			return nil, err
++		switch key.class {
++		case enumRenamesClass:
++			labels, err := states.formerLabels(key.oid)
++			if err != nil {
++				return nil, err
++			}
++			renamed[key.oid] = labels
++		case classType:
++			typ, err := getState[TypeState](states, classType, key.oid)
++			if err != nil {
++				return nil, err
++			}
++			types[key.oid] = typ
++			if typ.ArrayOID != 0 {
++				elements[typ.ArrayOID] = key.oid
++			}
+ 		}
+-		renamed[key.oid] = labels
+ 	}
+ 	if len(renamed) == 0 {
+ 		return nil, nil
+@@ -99,34 +173,26 @@ func enumRewrites(states objectStates, mappings []*protos.TableMapping) ([]label
+ 		if key.class != classRelation {
+ 			continue
+ 		}
++		mapping, ok := byOID[key.oid]
++		if !ok {
++			continue
++		}
+ 		table, err := getState[TableState](states, classRelation, key.oid)
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		idx := slices.IndexFunc(mappings, func(tm *protos.TableMapping) bool {
+-			return tm.SourceTableIdentifier == table.Schema+"."+table.Name
+-		})
+-		if idx < 0 {
+-			continue
+-		}
+-		mapping := mappings[idx]
+ 		for i := range table.Columns {
+ 			col := &table.Columns[i]
+-			former, ok := renamed[col.TypeOID]
++			enum, array, ok := enumOf(types, elements, col.TypeOID)
+ 			if !ok || slices.Contains(mapping.Exclude, col.Name) {
+ 				continue
+ 			}
+-			typ, err := getState[TypeState](states, classType, col.T
+```
+
+**File**: `flow/connectors/postgres/ddl/enum_labels_test.go` (modified, +93/-5)
+```diff
+@@ -19,13 +19,19 @@ func TestEnumRenameRewrites(t *testing.T) {
+ 	states := make(objectStates)
+ 	_, err := setState(states, classType, 50, mood("sad", "ok"))
+ 	require.NoError(t, err)
++	// renamed on the source since the mirror started: the mapping keeps its former name
+ 	_, err = setState(states, classRelation, 100, &TableState{
+-		Schema: "app", Name: "t1", QName: "app.t1",
++		Schema: "app", Name: "t1_renamed", QName: "app.t1_renamed",
+ 		Columns: []Column{{Name: "id", TypeOID: 20}, {Name: "m", TypeOID: 50}, {Name: "hidden", TypeOID: 50}},
+ 	})
+ 	require.NoError(t, err)
+-	mappings := []*protos.TableMapping{
+-		{SourceTableIdentifier: "app.t1", DestinationTableIdentifier: "dst.t1", Exclude: []string{"hidden"}},
++	// a table outside the mirror, under the mapped table's former name
++	_, err = setState(states, classRelation, 101, &TableState{
++		Schema: "app", Name: "t1", QName: "app.t1", Columns: []Column{{Name: "m", TypeOID: 50}},
++	})
++	require.NoError(t, err)
++	mappings := map[OID]*protos.TableMapping{
++		100: {SourceTableIdentifier: "app.t1", DestinationTableIdentifier: "dst.t1", Exclude: []string{"hidden"}},
+ 	}
+ 
+ 	rewrites, err := enumRewrites(states, mappings)
+@@ -49,10 +55,34 @@ func TestEnumRenameRewrites(t *testing.T) {
+ 		{table: "dst.t1", column: "m", from: "blue", to: "grey"},
+ 	}, rewrites)
+ 
+-	// ADD VALUE 'sad': the name is a label again, so rows with it keep it
++	// RENAME VALUE 'grey' TO 'blue' and back: the name means the same label again, with no notice
++	back := &Message{Types: []TypeChange{{OID: 50, Post: mood("blue", "ok")}}}
++	notices, err := reusedLabelNotices(states, back)
++	require.NoError(t, err)
++	require.Empty(t, notices)
++	_, err = prepareMessage(back, states)
++	require.NoError(t, err)
++	rewrites, err = enumRewrites(states, mappings)
++	require.NoError(t, err)
++	require.ElementsMatch(t, []labelRewrite{
++		{table: "dst.t1", column: "m", from: "sad", to: "blue"},
++		{table: "dst.t1", column: "m", from: "grey", to: "blue"},
++	}, rewrites)
++	_, err = prepareMessage(&Message{Types: []TypeChange{{OID: 50, Post: mood("grey", "ok")}}}, states)
++	require.NoError(t, err)
++
++	// ADD VALUE 'sad': the name is a label again, so rows with it keep it, and a row from before the
++	// rename may now diverge: that pages
+ 	added := mood("grey", "ok")
+ 	added.EnumLabels = append(added.EnumLabels, EnumLabel{Label: "sad", OID: 70})
+-	_, err = prepareMessage(&Message{Types: []TypeChange{{OID: 50, Post: added}}}, states)
++	addMsg := &Message{Types: []TypeChange{{OID: 50, Post: added}}}
++	notices, err = reusedLabelNotices(states, addMsg)
++	require.NoError(t, err)
++	require.Equal(t, []Notice{{Object: "app.mood", Page: true, Message: `enum label "sad" of app.mood was renamed to "grey" ` +
++		`and is now another label of the type: rows written with "sad" by transactions that began before the rename and ` +
++		`committed after this statement are replicated with "sad" instead of "grey"; if any were in flight, resync the ` +
++		`tables with columns of this type`}}, notices)
++	_, err = prepareMessage(addMsg, states)
+ 	require.NoError(t, err)
+ 	rewrites, err = enumRewrites(states, mappings)
+ 	require.NoError(t, err)
+@@ -66,3 +96,61 @@ func TestEnumRenameRewrites(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Empty(t, rewrites)
+ }
++
++// Arrays of the enum, domains over it and arrays of those domains hold its labels too; an array of
++// a domain over an array of it, and a composite type with an enum attribute, are not rewritten.
++func TestEnumRenameRewritesArraysAndDomains(t *testing.T) {
++	const moodOID, moodArrayOID, domainOID, domainArrayOID, moodsDomainOID, moodsDomainArrayOID = 50, 51, 52, 53, 54, 55
++	mood := func(label string) *TypeState {
++		return &TypeState{
++			Schema: "app", Name: "mood", QName: "app.mood", TypType: "e", OID: moodOID, ArrayOID: moodArrayOID,
++			EnumLabels: []EnumLabel{{Label: label, OID: 60}, {Label: "ok", OID: 61}},
++		}
++	}
++	states := make(objectStates)
++	for oid, typ := range map[OID]*TypeState{
++		moodOID: mood("sad"),
++		domainOID: {
++			Schema: "app", Name: "mood_d", QName: "app.mood_d", TypType: "d", OID: domainOID, ArrayOID: domainArrayOID,
++			BaseTypeOID: ptr(OID(moodOID)), BaseType: ptr("app.mood"),
++		},
++		moodsDomainOID: {
++			Schema: "app", Name: "moods_d", QName: "app.moods_d", TypType: "d", OID: moodsDomainOID, ArrayOID: moodsDomainArrayOID,
++			BaseTypeOID: ptr(OID(moodArrayOID)), BaseType: ptr("app.mood[]"),
++		},
++		70: {
++			Schema: "app", Name: "pair", QName: "app.pair", TypType: "c", OID: 70, ArrayOID: 71,
++			Attributes: []TypeAttribute{{Name: "m", Type: "app.mood", TypeOID: moodOID, Attnum: 1}},
++		},
++	} {
++		_, err := setState(states, classType, oid, typ)
++		require.NoError(t, err)
++	}
++	_, err := setState(states, classRelation, 100, &TableState{
++		Schema: "app", Name: "t1", QName: "app.t1",
++		Columns: []Column{
++			{Name: "m", TypeOID: moodOID},
++			{Name: "Ms", TypeOID: moodArrayOID},
++			{Name: "d", TypeOID: domainOID},
++			{Name: "ds", TypeOID: d
+```
+
+**File**: `flow/connectors/postgres/ddl/normalize_store.go` (modified, +17/-7)
+```diff
+@@ -142,20 +142,30 @@ func (c *Applier) rewriteFormerLabels(
+ 	ctx context.Context, tx pgx.Tx, rawTable string, batchID int64, segment int32, rewrites []labelRewrite,
+ ) error {
+ 	for _, r := range rewrites {
+-		tag, err := tx.Exec(ctx, fmt.Sprintf(`UPDATE %s.%s SET
+-			_peerdb_data = CASE WHEN _peerdb_data->>$1 = $2 THEN jsonb_set(_peerdb_data, ARRAY[$1], to_jsonb($3::text)) ELSE _peerdb_data END,
+-			_peerdb_match_data = CASE WHEN _peerdb_match_data->>$1 = $2 THEN jsonb_set(_peerdb_match_data, ARRAY[$1], to_jsonb($3::text))
++		// whether a jsonb column of the raw row holds the former label, and the value with it renamed
++		hasData, hasMatch := "_peerdb_data->>$1 = $2", "_peerdb_match_data->>$1 = $2"
++		newData, newMatch := "to_jsonb($3::text)", "to_jsonb($3::text)"
++		if r.array {
++			hasData, hasMatch = "$2 = ANY((_peerdb_data->>$1)::text[])", "$2 = ANY((_peerdb_match_data->>$1)::text[])"
++			newData = "to_jsonb(array_replace((_peerdb_data->>$1)::text[], $2::text, $3::text)::text)"
++			newMatch = "to_jsonb(array_replace((_peerdb_match_data->>$1)::text[], $2::text, $3::text)::text)"
++		}
++		// the destination table is tested first, so only this column's values are read as arrays
++		tag, err := tx.Exec(ctx, fmt.Sprintf(`UPDATE %[1]s.%[2]s SET
++			_peerdb_data = CASE WHEN %[4]s THEN jsonb_set(_peerdb_data, ARRAY[$1], %[5]s) ELSE _peerdb_data END,
++			_peerdb_match_data = CASE WHEN %[6]s THEN jsonb_set(_peerdb_match_data, ARRAY[$1], %[7]s)
+ 			  ELSE _peerdb_match_data END
+-			WHERE _peerdb_batch_id = $4 AND %s = $5 AND _peerdb_destination_table_name = $6
+-			  AND (_peerdb_data->>$1 = $2 OR _peerdb_match_data->>$1 = $2)`,
+-			common.QuoteIdentifier(c.metadataSchema), common.QuoteIdentifier(rawTable), SeqColumn),
++			WHERE _peerdb_batch_id = $4 AND %[3]s = $5
++			  AND CASE WHEN _peerdb_destination_table_name = $6 THEN %[4]s OR %[6]s ELSE false END`,
++			common.QuoteIdentifier(c.metadataSchema), common.QuoteIdentifier(rawTable), SeqColumn,
++			hasData, newData, hasMatch, newMatch),
+ 			r.column, r.from, r.to, batchID, segment, r.table)
+ 		if err != nil {
+ 			return fmt.Errorf("failed to rewrite renamed enum labels in raw rows: %w", err)
+ 		}
+ 		if tag.RowsAffected() > 0 {
+ 			c.logger.Info("rewrote rows decoded with a renamed enum label", slog.String("table", r.table),
+-				slog.String("column", r.column), slog.String("from", r.from), slog.String("to", r.to),
++				slog.String("column", r.column), slog.String("from", r.from), slog.String("to", r.to), slog.Bool("array", r.array),
+ 				slog.Int64("batchID", batchID), slog.Int64("rows", tag.RowsAffected()))
+ 		}
+ 	}
+```
+
+**File**: `flow/connectors/postgres/ddl/plan_cross_test.go` (modified, +2/-2)
+```diff
+@@ -162,12 +162,12 @@ func TestPlanGuards(t *testing.T) {
+ 				s.Triggers = []Trigger{trg(1, "old", "O"), trg(2, "gone", "O"), trg(3, "toggled", "O")}
+ 			}),
+ 			post: state(func(s *TableState) {
+-				s.Triggers = []Trigger{trg(1, "new", "O"), trg(3, "toggled", "D"), trg(4, "added", "R")}
++				s.Triggers = []Trigger{trg(1, "new", "O"), trg(3, "toggled", "D"), trg(4, "added", "D")}
+ 			}),
+ 			want: []Statement{
+ 				{SQL: `DROP TRIGGER IF EXISTS "gone" ON "dst"."T1"`},
+ 				{SQL: `CREATE TRIGGER added BEFORE INSERT ON "dst"."T1" FOR EACH ROW EXECUTE FUNCTION f()`, OnlyIfMissing: trgRef("added")},
+-				{SQL: `ALTER TABLE "dst"."T1" ENABLE REPLICA TRIGGER "added"`, OnlyIfExists: trgRef("added")},
++				{SQL: `ALTER TABLE "dst"."T1" DISABLE TRIGGER "added"`, OnlyIfExists: trgRef("added")},
+ 				{SQL: `ALTER TRIGGER "old" ON "dst"."T1" RENAME TO "new"`, OnlyIfExists: trgRef("old"), OnlyIfMissing: trgRef("new")},
+ 				{SQL: `ALTER TABLE "dst"."T1" DISABLE TRIGGER "toggled"`, OnlyIfExists: trgRef("toggled")},
+ 			},
+```
+
+**File**: `flow/connectors/postgres/ddl/plan_trigger.go` (modified, +35/-8)
+```diff
+@@ -33,7 +33,21 @@ func normTriggerDef(def, name, qname string) string {
+ 	return strings.Replace(def, " ON "+qname+" ", " ON ? ", 1)
+ }
+ 
+-var triggerEnable = map[string]string{"O": "ENABLE", "D": "DISABLE", "R": "ENABLE REPLICA", "A": "ENABLE ALWAYS"}
++// destinationTriggerMode is the destination's enable mode for a source trigger's. Normalize runs
++// under session_replication_role = replica, where ENABLE REPLICA and ENABLE ALWAYS triggers fire,
++// and the stream already has what a source trigger did: firing it again would do it twice. So
++// ALWAYS becomes ENABLE, which still fires for the destination's own writes as on the source, and
++// REPLICA becomes DISABLE, as the source does not fire it for its own writes either.
++func destinationTriggerMode(enabled string) (string, bool) {
++	switch enabled {
++	case "O", "A":
++		return "ENABLE", true
++	case "D", "R":
++		return "DISABLE", true
++	default:
++		return "", false
++	}
++}
+ 
+ func (d *tableDiff) diffTriggers() {
+ 	keep := func(t *Trigger) bool { return t.InheritedFrom == nil }
+@@ -59,7 +73,7 @@ func (d *tableDiff) diffTriggers() {
+ 					"ALTER TRIGGER "+qi(a.Name)+" ON "+d.dest+" RENAME TO "+qi(b.Name))
+ 			}
+ 			if a.Enabled != b.Enabled {
+-				d.enableTrigger(b)
++				d.enableTrigger(b, a.Enabled)
+ 			}
+ 		}
+ 	}
+@@ -76,13 +90,26 @@ func (d *tableDiff) createTrigger(t *Trigger) {
+ 		return
+ 	}
+ 	d.guarded(phaseOther, nil, d.trgRef(t.Name), strings.Replace(t.Def, on, " ON "+d.dest+" ", 1))
+-	if t.Enabled != "O" {
+-		d.enableTrigger(t)
+-	}
++	d.enableTrigger(t, "O") // CREATE TRIGGER enables it
+ }
+ 
+-func (d *tableDiff) enableTrigger(t *Trigger) {
+-	if kw, ok := triggerEnable[t.Enabled]; ok {
+-		d.alterGuarded(phaseOther, d.trgRef(t.Name), nil, kw+" TRIGGER "+qi(t.Name))
++// enableTrigger sets a trigger's destination mode for its new source mode, when it differs from
++// the one for the trigger's mode before.
++func (d *tableDiff) enableTrigger(t *Trigger, before string) {
++	mode, ok := destinationTriggerMode(t.Enabled)
++	if !ok {
++		d.page("trigger %s has an unknown enabled state %q; not applied", t.Name, t.Enabled)
++		return
++	}
++	if was, _ := destinationTriggerMode(before); mode != was {
++		d.alterGuarded(phaseOther, d.trgRef(t.Name), nil, mode+" TRIGGER "+qi(t.Name))
++	}
++	switch t.Enabled {
++	case "A":
++		d.p.notice(d.post.QName, false, "trigger %s is ENABLE ALWAYS on the source and ENABLE on the destination, "+
++			"so that rows replicated to it do not fire it again", t.Name)
++	case "R":
++		d.p.notice(d.post.QName, false, "trigger %s is ENABLE REPLICA on the source and DISABLE on the destination, "+
++			"so that rows replicated to it do not fire it again", t.Name)
+ 	}
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5255** (closed): Perf/pg validate publication fast path (@jgao54)
+- **PR #5253** (2026-12-19): Classify MySQL account locked errors as NOTIFY_CONNECTIVITY (@ilidemi)
+- **PR #5252** (2026-12-18): Run the DDL replication tests on Postgres 19 (@gheorghepucea)
 - **PR #5250** (2026-12-17): Re-enable the pg_dump schema tests on Postgres 19 (@gheorghepucea)
+- **PR #5248** (2026-12-19): address edge case with extra partition in uniform ObjectID partitoning (@jgao54)
 - **PR #5247** (closed): perf(postgres): probe source tables with FROM ONLY in validation and schema fetch (@jgao54)
-- **PR #5246** (2026-12-17): address test fake in mongodb switchboard (@jgao54)
-- **PR #5245** (2026-12-17): remove PEERDB_POSTGRES_APPLY_CTID_BLOCK_PARTITIONING_OVERRIDE (@jgao54)
-- **PR #5244** (2026-12-16): Classify MongoDB ping write timeout as recoverable (@gheorghepucea)
-- **PR #5243** (2026-12-17): feat: upgrade `docker-compose.yml` stable image tags (@github-actions[bot])
 
 ---
 
@@ -2006,31 +2885,36 @@ Co-authored-by:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres): validate SELECT on child tables before snapshot
+## X. PG-PG DDL replication: planner fixes for policies, comments, revokes, views, fun
 
 **RULE**:
-When implementing operations in `flow/connectors/postgres/cdc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/postgres/ddl/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca064b4f`: postgres): validate SELECT on child tables before snapshot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36577b20`: PG-PG DDL replication: planner fixes for policies, comments, revokes, views, functions and sequences. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/cdc.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/ddl/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if majorVersion >= pkg_pg.POSTGRES_13 {
+  with a notice. A changed restrictive policy whose replacement is skipped keeps its old
+  definition, rather than being dropped.
+- **Managed functions and sequences.** Normalize also stores the state of every function and
+  sequence a replicated relation depends on, which it ensured on the destination. Only those are
+  changed and dropped there: the destination can have an unrelated object of the same name. One
+  stays managed until it is dropped, and its stored name is where a rename starts from.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if majorVersion >= shared.POSTGRES_13 {
+  with a notice.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca064b4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36577b20` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
