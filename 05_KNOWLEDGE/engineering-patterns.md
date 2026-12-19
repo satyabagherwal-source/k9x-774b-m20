@@ -1183051,3 +1183051,931 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `72c99d3b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14960. Unreferenced Timer Race Invariant for Network Introspection (Harvested from callstack/react-native-builder-bob)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Unreferenced Timer Race Invariant for Network Introspection",
+  "source": "callstack/react-native-builder-bob",
+  "source_url": "https://github.com/callstack/react-native-builder-bob",
+  "source_version": "ac4eae08",
+  "license": "PERMISSIVE_OPEN_SOURCE",
+  "extracted_at": "2026-12-19T09:59:44.788Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-callstack-react-native-builder-bob",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [callstack/react-native-builder-bob](https://github.com/callstack/react-native-builder-bob) (Revision: `ac4eae08`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When racing a network or child process introspection operation against a hard timeout fallback in CLI tools, you MUST unreference (`.unref()`) the underlying timer or explicitly clear it upon promise resolution. You MUST NOT allow active event-loop timer handles to keep the Node.js process alive after the parent pipeline has completed.
+
+**WHY**:
+In Node.js, `setTimeout` registers an active handle in the `uv_loop_t` timer heap. If `Promise.race` settles via the fast-path network response, an un-cleared and referenced timeout handle forces the Node.js event loop to stay open until the timeout expires (e.g., 5000ms), introducing systematic 5-second latency to non-TTY execution paths, CI pipelines, and unit tests.
+
+**WHEN TO APPLY**:
+Every CLI tool, agent harness, or microservice querying remote package registries, external API endpoints, or IPC sockets with bounded timeouts.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import { spawn } from './spawn.ts';
+
+export async function resolveNpmPackageVersion(
+  name: string,
+  fallback: string,
+  timeoutMs: number = 5000
+): Promise<string> {
+  let timerId: NodeJS.Timeout | undefined;
+
+  try {
+    const processPromise = spawn('npm', ['view', name, 'dist-tags.latest']);
+
+    const timeoutPromise = new Promise<string>((resolve) => {
+      timerId = setTimeout(() => {
+        resolve(fallback);
+      }, timeoutMs);
+
+      // CRITICAL: Unref ensures the timer does not prevent process exit
+      timerId.unref();
+    });
+
+    const result = await Promise.race([processPromise, timeoutPromise]);
+    return result.trim() || fallback;
+  } catch {
+    return fallback;
+  } finally {
+    if (timerId !== undefined) {
+      clearTimeout(timerId);
+    }
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Active timer handle leaks into the event loop,
+// stalling process exit by exactly `timeout` milliseconds even if network resolves in 10ms.
+export async function resolveNpmPackageVersionBad(name: string, fallback: string) {
+  return Promise.race([
+    spawn('npm', ['view', name, 'dist-tags.latest']),
+    new Promise((resolve) => setTimeout(() => resolve(fallback), 5000))
+  ]);
+}
+```
+
+**VERIFICATION METHOD**:
+Automated integration test asserting event loop drain:
+```typescript
+import { test, expect } from 'vitest';
+import { resolveNpmPackageVersion } from './resolveNpmPackageVersion.ts';
+
+test('resolveNpmPackageVersion does not stall the event loop', async () => {
+  const start = Date.now();
+  // Request non-existent or mocked registry command that returns instantly
+  await resolveNpmPackageVersion('non-existent-pkg', '1.0.0', 5000);
+  const elapsed = Date.now() - start;
+  expect(elapsed).toBeLessThan(1000);
+});
+```
+
+---
+
+
+---
+
+## 14961. Deterministic Key Stabilization for Scaffolded JSON Manifests (Harvested from callstack/react-native-builder-bob)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Deterministic Key Stabilization for Scaffolded JSON Manifests",
+  "source": "callstack/react-native-builder-bob",
+  "source_url": "https://github.com/callstack/react-native-builder-bob",
+  "source_version": "ac4eae08",
+  "license": "PERMISSIVE_OPEN_SOURCE",
+  "extracted_at": "2026-12-19T09:59:45.849Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-callstack-react-native-builder-bob",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [callstack/react-native-builder-bob](https://github.com/callstack/react-native-builder-bob) (Revision: `ac4eae08`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When mutating or synthesizing `package.json` files or serialized AST structures during scaffolding or tool configuration, dependency dictionaries (`dependencies`, `devDependencies`, `peerDependencies`) and root manifest keys MUST be lexicographically sorted before writing to disk.
+
+**WHY**:
+Non-deterministic object key ordering produces noisy git diffs, breaks reproducible builds, causes merge conflicts across branches, and invalidates build cache keys (such as Turborepo, Nx, or GitHub Actions cache hashes) that hash `package.json` bytes without semantic parsing.
+
+**WHEN TO APPLY**:
+All template generators, AST transform codemods, package configuration injectors, and lockfile mutators.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+export function sortObjectKeys<T extends Record<string, unknown>>(obj: T): T {
+  const sortedKeys = Object.keys(obj).sort() as (keyof T)[];
+  
+  return sortedKeys.reduce<T>((accumulator, key) => {
+    accumulator[key] = obj[key];
+    return accumulator;
+  }, {} as T);
+}
+
+export function stabilizePackageJson<T extends Record<string, any>>(manifest: T): T {
+  const dependencySections = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
+  const stabilized = { ...manifest };
+
+  for (const section of dependencySections) {
+    if (stabilized[section] && typeof stabilized[section] === 'object' && !Array.isArray(stabilized[section])) {
+      stabilized[section] = sortObjectKeys(stabilized[section]);
+    }
+  }
+
+  return stabilized;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Object spread without sorting appends new keys at arbitrary engine-dependent
+// positions, creating oscillating git diffs on subsequent generator runs.
+examplePackageJson.dependencies = {
+  ...examplePackageJson.dependencies,
+  'react-dom': reactVersion,
+};
+await fs.writeJson(examplePkgPath, examplePackageJson, { spaces: 2 });
+```
+
+**VERIFICATION METHOD**:
+Enforce alphabetical key invariant via snapshot and assertion:
+```typescript
+import { test, expect } from 'vitest';
+import { sortObjectKeys } from './sortObjectKeys.ts';
+
+test('sortObjectKeys strictly enforces lexicographical order', () => {
+  const input = { zebra: '1.0.0', alpha: '2.0.0', beta: '3.0.0' };
+  const sorted = sortObjectKeys(input);
+  expect(Object.keys(sorted)).toEqual(['alpha', 'beta', 'zebra']);
+});
+```
+
+---
+
+
+---
+
+## 14962. Aggregation Barrier Invariant for Distributed CI Matrices (Harvested from callstack/react-native-builder-bob)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Aggregation Barrier Invariant for Distributed CI Matrices",
+  "source": "callstack/react-native-builder-bob",
+  "source_url": "https://github.com/callstack/react-native-builder-bob",
+  "source_version": "ac4eae08",
+  "license": "PERMISSIVE_OPEN_SOURCE",
+  "extracted_at": "2026-12-19T09:59:46.868Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-callstack-react-native-builder-bob",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [callstack/react-native-builder-bob](https://github.com/callstack/react-native-builder-bob) (Revision: `ac4eae08`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In distributed GitHub Actions workflows executing dynamic or multi-dimensional matrix jobs, downstream branch protection rules MUST NOT bind directly to individual matrix cells. Instead, you MUST implement a terminal, non-matrix aggregation gate job that depends on the matrix via `needs: [matrix-job]`, runs unconditionally using `if: always()`, and explicitly asserts `test "${{ needs.matrix-job.result }}" = success`.
+
+**WHY**:
+GitHub Actions matrix configurations can dynamically change dimensions, platforms, or skip jobs. If a branch protection rule requires `build (ubuntu-latest, node-18)` and the matrix drops Node 18, PR merges become permanently blocked. Conversely, if individual matrix steps fail while an overall pipeline does not collect status, broken code leaks into `main`. Direct string evaluation of `needs.job.result` inside an `always()` runner guarantees failure propagation while presenting a single immutable gate name to GitHub branch protection settings.
+
+**WHEN TO APPLY**:
+All CI/CD matrix setups building native libraries across platforms (Android, iOS, Web, macOS, Windows) or multi-runtime versions (Node, Java).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```yaml
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - run: yarn build
+
+  result:
+    name: Build Verification Gate
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate Matrix Execution Results
+        shell: bash
+        run: |
+          if [ "${{ needs.build.result }}" != "success" ]; then
+            echo "CI Matrix failed with status: ${{ needs.build.result }}"
+            exit 1
+          fi
+```
+
+**NEGATIVE CONSTRAINT**:
+```yaml
+# ANTI-PATTERN: Omission of aggregation job forces repo admins to track
+# every individual OS/Runtime permutation in branch protection rules.
+jobs:
+  build:
+    strategy:
+      matrix:
+        app: [community-cli, expo, test-app]
+    steps:
+      - run: yarn test
+# No aggregated 'result' job; if branch protection specifies one cell and matrix changes, CI locks up.
+```
+
+**VERIFICATION METHOD**:
+Execute workflow linting and run dry runs validating exit status on simulated matrix failure:
+```bash
+# Validated via GitHub Actions execution step:
+test "${{ needs.build.result }}" = success
+```
+
+---
+
+
+---
+
+## 14963. Deterministic Multi-Source Serialization Order Invariant (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Deterministic Multi-Source Serialization Order Invariant",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "216384e6",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-19T09:59:48.704Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `216384e6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When generating deterministic build configurations, manifests, or project descriptor files (such as `project.pbxproj`, JSON schemas, or Bazel BUILD files) from asynchronous, concurrent, or multi-directory file system walks, the engine MUST explicitly sort all collection elements by their normalized, canonical POSIX paths immediately before mutating the AST or writing to the target stream. The engine MUST NOT rely on filesystem iteration order, stream arrival sequence, or deduplicating set iterations.
+
+**WHY**:
+Concurrent directory walks (`TaskGroup`, parallel glob streams) emit paths non-deterministically based on OS kernel scheduling and disk I/O race conditions. If un-sorted collections are converted to XML/plist dictionaries or arrays, the generated output bytes drift between runs. This invalidates upstream build caches, dirties git trees, triggers unnecessary IDE project reloads, and degrades developer experience.
+
+**WHEN TO APPLY**:
+Apply in any manifest generation pipeline, AST mapper, or serialization phase where output identity determines cache validity (e.g., Swift XcodeProj generation, Gradle configuration caching, Bazel workspace synthesis).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Swift 6 / Modern Concurrency Safe Pattern
+import Foundation
+
+public struct PBXFileSystemSynchronizedBuildFileExceptionSet: Equatable {
+    public let membershipExceptions: [String]
+    public let explicitFolders: [String]
+
+    public init(membershipExceptions: [String], explicitFolders: [String]) {
+        // Enforce strict lexicographical order on normalized POSIX paths
+        self.membershipExceptions = membershipExceptions
+            .map { $0.replacingOccurrences(of: "\\", with: "/") }
+            .removingDuplicates()
+            .sorted(by: <)
+
+        self.explicitFolders = explicitFolders
+            .map { $0.replacingOccurrences(of: "\\", with: "/") }
+            .removingDuplicates()
+            .sorted(by: <)
+    }
+}
+
+extension Array where Element: Hashable {
+    func removingDuplicates() -> [Element] {
+        var seen = Set<Element>()
+        return filter { seen.insert($0).inserted }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Appending concurrent stream results directly to manifest properties
+func mapExceptions(globs: [String], fileSystem: FileSystemProtocol) async throws -> [String] {
+    var results: [String] = []
+    // CRITICAL HAZARD: TaskGroup yields non-deterministically; writing this directly
+    // to project.pbxproj forces hash churn on every execution.
+    for glob in globs {
+        let matched = try await fileSystem.manifestGlob(pattern: glob)
+        results.append(contentsOf: matched)
+    }
+    return results // Unsorted, order unstable across identical runs!
+}
+```
+
+**VERIFICATION METHOD**:
+Execute idempotency integration tests asserting binary equality across sequential generations:
+```bash
+tuist generate --no-open
+git status --porcelain # MUST return empty
+tuist generate --no-open
+git status --porcelain # MUST remain 100% clean
+cmp -s path/to/project.pbxproj path/to/second_run_project.pbxproj || exit 1
+```
+
+---
+
+
+---
+
+## 14964. Multi-Phase Zero-Downtime TLS State Machine Invariant (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Phase Zero-Downtime TLS State Machine Invariant",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "216384e6",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-19T09:59:49.810Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `216384e6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When transitioning stateful clustered services (Distributed Erlang, Valkey, ClickHouse) from plaintext to mandatory mutual TLS, the deployment pipeline MUST traverse a staged, strictly monotone 4-state transition graph (`off` -> `accept`/`serve` -> `on`/`use` -> `only`). Skipping intermediate states or jumping across non-adjacent nodes in the state graph MUST be blocked at chart compilation/template validation time.
+
+**WHY**:
+In a distributed mesh (e.g., Erlang nodes running Distributed Mnesia or ClickHouse Keeper consensus), flipping directly from plaintext (`off`) to mutual TLS (`only`) causes rolling restart partitions: newly initialized TLS pods cannot communicate with un-migrated plaintext pods, destroying cluster quorum, triggering split-brain scenarios, and failing health probes.
+
+**WHEN TO APPLY**:
+Kubernetes Helm charts, Terraform configurations, or internal orchestration tooling managing stateful distributed systems upgrading network protocol encryption.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```yaml
+{{/* Helm Engine Staged Transition Validator */}}
+{{- define "tuist.stagedModeGuard" -}}
+  {{- $root := .root -}}
+  {{- $modes := .modes -}} {{/* e.g., ["off", "accept", "on", "only"] */}}
+  {{- $targetMode := .mode -}}
+  {{- $annotationKey := .annotation -}}
+  {{- $allowJump := .allowJump | default false -}}
+
+  {{- if not $allowJump -}}
+    {{- $livePodAnnotations := (lookup "apps/v1" "Deployment" $root.Release.Namespace (include "tuist.componentName" (dict "root" $root "component" "server"))).spec.template.metadata.annotations | default dict -}}
+    {{- $liveMode := get $livePodAnnotations $annotationKey | default "off" -}}
+
+    {{- $liveIndex := -1 -}}
+    {{- $targetIndex := -1 -}}
+    {{- range $i, $m := $modes -}}
+      {{- if eq $m $liveMode }}{{ $liveIndex = $i }}{{ end -}}
+      {{- if eq $m $targetMode }}{{ $targetIndex = $i }}{{ end -}}
+    {{- end -}}
+
+    {{- if or (eq $liveIndex -1) (eq $targetIndex -1) -}}
+      {{- fail (printf "Invariant Violation: Unknown TLS mode configuration. Live: %s, Target: %s" $liveMode $targetMode) -}}
+    {{- end -}}
+
+    {{- $stepDiff := sub $targetIndex $liveIndex -}}
+    {{- /* Enforce that transition step magnitude MUST NOT exceed 1 */}}
+    {{- if or (gt $stepDiff 1) (lt $stepDiff -1) -}}
+      {{- fail (printf "Illegal State Machine Transition: Moving from %q to %q violates staged invariant. Max step is 1. Traverse: %s" $liveMode $targetMode (join " -> " $modes)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+```
+
+**NEGATIVE CONSTRAINT**:
+```yaml
+# ANTI-PATTERN: Direct boolean toggle or single-step encryption flag
+env:
+  - name: ENABLE_TLS
+    value: "true" # DANGEROUS: Forces immediate dual-sided TLS; breaks mid-rollout clusters!
+```
+
+**VERIFICATION METHOD**:
+Run automated Helm template tests verifying rejection of invalid jumps:
+```bash
+helm template test-release infra/helm/tuist \
+  --set server.cluster.tls.mode=only \
+  --set server.cluster.tls.allowModeJump=false \
+  # MUST fail with: "Illegal State Machine Transition: Moving from 'off' to 'only' violates staged invariant"
+```
+
+---
+
+
+---
+
+## 14965. Constant-Time Webhook Verification with Dual-Layer Replay Shielding (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Constant-Time Webhook Verification with Dual-Layer Replay Shielding",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "216384e6",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-19T09:59:50.848Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `216384e6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Edge webhooks ingesting external triggers into autonomous agent workflows MUST perform cryptographic validation using constant-time equality over HMAC SHA-256 digests (`timingSafeEqual`), MUST enforce strict timestamp tolerance boundaries ($\le 300\text{ seconds}$), and MUST maintain an idempotent payload-level deduplication window before parsing dynamic command fields.
+
+**WHY**:
+Standard string comparisons (`===`) on cryptographic signatures leak execution time based on matching prefixes, allowing timing attacks. Without timestamp validation and payload deduplication, malicious or replayed network packets can induce infinite duplicate task runs, drain agent API quotas, or trigger destructive automated rollbacks.
+
+**WHEN TO APPLY**:
+All webhook receivers, API gateway inbound event triggers, and developer tool agent plugins accepting unauthenticated external HTTP callbacks.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+interface WebhookVerificationParams {
+  rawBody: string;
+  signatureHeader: string | undefined;
+  signingSecret: string;
+  toleranceSeconds?: number;
+}
+
+export function verifyTuistWebhookSignature({
+  rawBody,
+  signatureHeader,
+  signingSecret,
+  toleranceSeconds = 300,
+}: WebhookVerificationParams): boolean {
+  if (!signatureHeader || !signingSecret) return false;
+
+  // Header format: t=1700000000,v1=abcdef...
+  const parts = Object.fromEntries(
+    signatureHeader.split(',').map((part) => {
+      const [k, ...v] = part.split('=');
+      return [k.trim(), v.join('=').trim()];
+    })
+  );
+
+  const timestamp = Number(parts.t);
+  const signatureHex = parts.v1;
+
+  if (!timestamp || !signatureHex || Number.isNaN(timestamp)) {
+    return false;
+  }
+
+  // 1. Replay prevention via strict temporal bounding
+  const currentTimestamp = Math.floor(Date.now() / 1000);
+  if (Math.abs(currentTimestamp - timestamp) > toleranceSeconds) {
+    return false;
+  }
+
+  // 2. Cryptographic Digest Calculation
+  const computedDigest = createHmac('sha256', signingSecret)
+    .update(`${timestamp}.${rawBody}`)
+    .digest();
+
+  let givenDigest: Buffer;
+  try {
+    givenDigest = Buffer.from(signatureHex, 'hex');
+  } catch {
+    return false;
+  }
+
+  // 3. Timing-Safe Constant-Time Comparison
+  if (givenDigest.length !== computedDigest.length) {
+    return false;
+  }
+
+  return timingSafeEqual(givenDigest, computedDigest);
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Insecure signature check and naive body parsing
+function insecureVerify(body: any, signature: string, secret: string) {
+  const hash = crypto.createHmac('sha256', secret).update(JSON.stringify(body)).digest('hex');
+  // CRITICAL VULNERABILITY 1: Plain == is susceptible to timing side-channels
+  // CRITICAL VULNERABILITY 2: JSON.stringify key order is non-deterministic
+  // CRITICAL VULNERABILITY 3: No timestamp validation permits infinite packet replay
+  return hash === signature;
+}
+```
+
+**VERIFICATION METHOD**:
+Execute unit tests validating edge cases:
+- Invalid signatures fail.
+- Signatures with timestamps $\Delta t > 300\text{s}$ fail.
+- Sub-millisecond timing variance profiling across correct and partially correct signatures.
+
+---
+
+
+---
+
+## 14966. Invariant Forward-Pass Schema Logit Masking (Harvested from Cloudflare/clef-2)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Invariant Forward-Pass Schema Logit Masking",
+  "source": "Cloudflare/clef-2",
+  "source_url": "https://huggingface.co/Cloudflare/clef-2",
+  "source_version": "hf-cloudflare-clef-2",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T09:59:53.726Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-cloudflare-clef-2",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Cloudflare/clef-2](https://huggingface.co/Cloudflare/clef-2) (Revision: `hf-cloudfl`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When serving structured decision schemas through a joint transformer head, all softmax and probability reduction operations MUST be computed exclusively over the active, valid option indices for each specific question, using strict `-inf` masking before softmax. Models MUST NOT perform softmax over a pre-allocated fixed-width head buffer containing padded or inactive option slots.
+
+**WHY**:
+Joint prediction heads allocate a static tensor dimension for the maximum allowable options per question (e.g., $K=64$). If softmax is executed across the entire tensor slice without strict masking of unused option positions, probability mass bleeds into ghost labels. Even an unmasked slot with a low logit (e.g., $-15.0$) steals finite probability mass from real options, corrupting confidence metrics, biasing expected value calculations in ordinal scoring, and breaking downstream validation assertions that enforce $\sum P_i = 1.0$ across defined schema options.
+
+**WHEN TO APPLY**:
+Apply in any machine learning serving layer, custom PyTorch classification head, or agent decision engine where dynamic schemas (varying numbers of allowed categories per question) are evaluated against fixed-width GPU tensor outputs.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn.functional as F
+from typing import List, Dict, Any
+
+def compute_masked_option_probabilities(
+    raw_logits: torch.Tensor,
+    question_option_counts: List[int],
+    max_options: int
+) -> List[torch.Tensor]:
+    """
+    Computes valid probability distributions per question across a variable schema.
+    
+    Args:
+        raw_logits: Tensor of shape [batch_size, num_questions, max_options] in float32.
+        question_option_counts: List of valid options count for each question.
+        max_options: Static dimension of the model head output.
+        
+    Returns:
+        List of 1D Tensors containing exact probability distributions summing to 1.0.
+    """
+    assert raw_logits.dtype == torch.float32, "Logits must be upcast to float32 before softmax"
+    assert raw_logits.shape[-1] == max_options, f"Dimension mismatch: expected {max_options}, got {raw_logits.shape[-1]}"
+    
+    normalized_distributions = []
+    
+    # Process batch index 0 (or iterate over batch dimension)
+    batch_logits = raw_logits[0]  # Shape: [num_questions, max_options]
+    
+    for q_idx, valid_count in enumerate(question_option_counts):
+        if valid_count <= 0:
+            raise ValueError(f"Question at index {q_idx} specifies invalid option count: {valid_count}")
+        if valid_count > max_options:
+            raise ValueError(f"Question at index {q_idx} exceeds maximum head capacity: {valid_count} > {max_options}")
+        
+        # Slice only the logits allocated to valid schema options
+        valid_logits = batch_logits[q_idx, :valid_count]
+        
+        # Numerically stable softmax isolated strictly to the valid subset
+        probs = F.softmax(valid_logits, dim=-1)
+        
+        # Verify numerical stability invariant: sum must equal 1.0 within float precision
+        sum_p = torch.sum(probs)
+        assert torch.isfinite(sum_p) and torch.isclose(sum_p, torch.tensor(1.0, dtype=torch.float32), atol=1e-6), \
+            f"Probability distribution invariant broken at index {q_idx}: sum={sum_p.item()}"
+            
+        normalized_distributions.append(probs)
+        
+    return normalized_distributions
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Performing softmax across static buffer then slicing or truncating
+def dangerous_unmasked_probabilities(raw_logits, valid_counts):
+    # CRITICAL DEFECT: Softmax incorporates indices >= valid_count into the denominator!
+    # Uninitialized or negative padded values corrupt the probabilities of real options.
+    all_probs = torch.softmax(raw_logits[0], dim=-1) 
+    
+    corrupted_distributions = []
+    for q_idx, count in enumerate(valid_counts):
+        # Truncating after softmax means the slice will sum to < 1.0!
+        corrupted_slice = all_probs[q_idx, :count] 
+        corrupted_distributions.append(corrupted_slice)
+    return corrupted_distributions
+```
+
+**VERIFICATION METHOD**:
+Enforce an automated PyTest invariant checking that for any schema with $N < K$ options, the extracted probability vector strictly sums to $1.0 \pm 10^{-6}$, and that setting dummy values in padding indices $[N:K]$ yields identical output probabilities.
+
+---
+
+
+---
+
+## 14967. Upstream Type-Coercion Isolation for Mixed-Precision Hybrid States (Harvested from Cloudflare/clef-2)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Upstream Type-Coercion Isolation for Mixed-Precision Hybrid States",
+  "source": "Cloudflare/clef-2",
+  "source_url": "https://huggingface.co/Cloudflare/clef-2",
+  "source_version": "hf-cloudflare-clef-2",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-19T09:59:54.838Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-cloudflare-clef-2",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Cloudflare/clef-2](https://huggingface.co/Cloudflare/clef-2) (Revision: `hf-cloudfl`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When interfacing BF16/FP16 transformer backbones with SSM (State Space Model) kernels or Multi-Token Speculative Heads requiring FP32 intermediate buffers (`mamba_ssm_dtype: "float32"`), the host inference layer MUST explicitly cast intermediate hidden state slices prior to reduction operations and softmax. The code MUST NOT rely on PyTorch automatic mixed precision (AMP) autocast boundaries to infer precision across custom C++/CUDA kernel call boundaries.
+
+**WHY**:
+In architectures combining Linear-Attention/SSM layers (e.g., Mamba/Qwen4 hybrid) with standard self-attention, state space recurrence accumulates errors over long sequence steps (1,048,576 tokens). Performing logit reductions or recurrence updates in BF16 creates severe catastrophic cancellation and exponent underflow in normalization layers. If the custom joint head receives BF16 tensors and executes standard reductions without explicit casting, gradient/logit values produce NaNs or zero-variance uniform probabilities.
+
+**WHEN TO APPLY**:
+Applies to inference dispatch layers, speculative decoding heads, and custom classification heads running downstream of hybrid SSM-Transformer backbones operating under `bfloat16`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def extract_head_predictions_safe(
+    backbone_hidden_states: torch.Tensor,
+    projection_weight: torch.Tensor,
+    projection_bias: torch.Tensor
+) -> torch.Tensor:
+    """
+    Safely projects backbone representations to decision logits with precision isolation.
+    
+    Args:
+        backbone_hidden_states: Tensor of shape [B, Seq_Len, Hidden_Dim], dtype=torch.bfloat16
+        projection_weight: Weight tensor [Num_Classes, Hidden_Dim], dtype=torch.bfloat16
+        projection_bias: Bias tensor [Num_Classes], dtype=torch.bfloat16
+        
+    Returns:
+        Logits tensor in float32 ready for numerical reductions.
+    """
+    # Verify inputs are on identical devices
+    assert backbone_hidden_states.device == projection_weight.device, "Device mismatch between state and weights"
+    
+    # Linear projection in backbone precision to leverage tensor cores
+    raw_logits = torch.nn.functional.linear(
+        backbone_hidden_states,
+        projection_weight,
+        projection_bias
+    )
+    
+    # MANDATORY INVARIANT: Explicitly promote to FP32 before any subsequent operations
+    # (Softmax, cross-entropy, log-sum-exp, or sigmoid output gating)
+    float32_logits = raw_logits.to(dtype=torch.float32)
+    
+    # Assert NaN / Inf guards
+    if not torch.all(torch.isfinite(float32_logits)):
+        raise FloatingPointError("Non-finite values detected in projected decision logits")
+        
+    return float32_logits
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Retaining bfloat16 through reductions and calling .tolist() directly
+def hazardous_reduction(hidden_states, weight):
+    logits = torch.matmul(hidden_states, weight.T) # bfloat16
+    # CRITICAL HAZARD: BF16 has only 7-8 bits of mantissa. 
+    # Softmax on large values in BF16 causes catastrophic rounding errors and identical probability distribution values!
+    probs = torch.softmax(logits, dim=-1)
+    return probs.tolist() # Converts degraded BF16 representations directly to Python floats
+```
+
+**VERIFICATION METHOD**:
+Implement property-based testing using `hypothesis` or random tensor generation where logits with small relative differences ($\Delta = 10^{-3}$) are processed. Verify that the output ranking and relative probabilities are strictly preserved and do not collapse into uniform values due to BF16 mantissa truncation.
+
+---

@@ -20305,3 +20305,9 @@
 | `CYCLE-20261219-3715` | `2026-12-19T09:36:38.489Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14958` | Yes (`5044d8bb...`) |
 | `CYCLE-20261219-3DP2` | `2026-12-19T09:36:47.126Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14959` | Yes (`bf4e0f53...`) |
 | `CYCLE-20261219-4SFN` | `2026-12-19T09:37:52.883Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`bfdc5fb6...`) |
+| `CYCLE-20261219-WZ7W` | `2026-12-19T09:59:48.044Z` | `callstack/react-native-builder-bob` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14960, Rule 14961, Rule 14962` | Yes (`14ffa137...`) |
+| `CYCLE-20261219-X29J` | `2026-12-19T09:59:51.991Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14963, Rule 14964, Rule 14965` | Yes (`b6dcfea8...`) |
+| `CYCLE-20261219-X59S` | `2026-12-19T09:59:55.888Z` | `Cloudflare/clef-2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14966, Rule 14967` | Yes (`4dabf70d...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T10:00:40.019Z` | `tuist-tuist` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-ECC40CCF` [Domain K] | Yes (`ba98cb18...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T10:01:30.596Z` | `hf-cloudflare-clef-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-CCF04F83` [Domain B] | Yes (`4f5bea23...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T10:02:32.148Z` | `hf-cloudflare-clef-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-93278A4F` [Domain H] | Yes (`a08c7b0b...`) |

@@ -8433,10 +8433,10 @@
     "repository": "callstack/react-native-builder-bob",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/react-native-builder-bob",
-    "sourceVersion": "5961f36d",
+    "sourceVersion": "ac4eae08",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "39ea963371c309a95022c4a34c491a67af3b88a45ec85b93fad647d42e59f68b",
-    "lastHarvestedAt": "2026-11-28T17:09:57.561Z",
+    "contentHash": "14ffa137cd3fb9c4ea035fbb17621404d71286a18589803d3362f6b7093117a7",
+    "lastHarvestedAt": "2026-12-19T09:59:48.051Z",
     "learningId": "learn-github-callstack-react-native-builder-bob"
   },
   "electron-electron": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "ca3b511c",
+    "sourceVersion": "216384e6",
     "license": "NOASSERTION",
-    "contentHash": "40cf3e4b31b3ed5fa94e69e95a6614c7448b3f8208fcffebb651f5e4e86f8497",
-    "lastHarvestedAt": "2026-12-17T19:30:03.230Z",
+    "contentHash": "b6dcfea80beb07e76c44229ff660f80383d99b612a4ba8a41415d4fdc6ca1cab",
+    "lastHarvestedAt": "2026-12-19T09:59:51.997Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {
@@ -14825,8 +14825,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef-2",
     "sourceVersion": "hf-cloudflare-clef-2",
     "license": "Open-Source",
-    "contentHash": "562c3ede1ccc7d3bdb0a9e2e9c2ab3a82e81b7eac259439dfb417bcaf718f25a",
-    "lastHarvestedAt": "2026-12-13T21:07:48.826Z",
+    "contentHash": "4dabf70d599b076b29d77b9232f0ba5bf4ce16b49b99e8a2f537b54e2e83e918",
+    "lastHarvestedAt": "2026-12-19T09:59:55.894Z",
     "learningId": "learn-huggingface-cloudflare-clef-2"
   },
   "kaijuengine-kaiju": {

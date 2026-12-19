@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T09:38:02.156Z",
-  "total_records": 4445,
+  "last_updated": "2026-12-19T10:02:33.912Z",
+  "total_records": 4450,
   "domains": {
     "A": {
       "total": 51,
@@ -61,7 +61,7 @@
       ]
     },
     "B": {
-      "total": 55,
+      "total": 56,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -117,7 +117,8 @@
         "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-core-invariants",
         "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
         "DOM-B-D03760B4",
-        "DOM-B-C359A14D"
+        "DOM-B-C359A14D",
+        "DOM-B-CCF04F83"
       ]
     },
     "C": {
@@ -1796,7 +1797,7 @@
       ]
     },
     "G": {
-      "total": 675,
+      "total": 677,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2472,11 +2473,13 @@
         "domain_intelligence-architecture-intelligence-blackfrost-ai-cyber-frost-35b-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-invari",
         "domain_intelligence-architecture-intelligence-atanunq-viu-core-invariants",
-        "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-cloudflare-clef-2-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-cloudflare-clef-2-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1205,
+      "total": 1206,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3682,7 +3685,8 @@
         "domain_intelligence-technical-construction-intelligence-minimaxai-minimax-h3-core-invariants",
         "DOM-H-5FA09476",
         "domain_intelligence-technical-construction-intelligence-hf-minimaxai-minimax-h3-learnings-core-invar",
-        "DOM-H-D16A2EBA"
+        "DOM-H-D16A2EBA",
+        "DOM-H-93278A4F"
       ]
     },
     "I": {
@@ -4054,7 +4058,7 @@
       ]
     },
     "K": {
-      "total": 369,
+      "total": 370,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4424,7 +4428,8 @@
         "domain_intelligence-quality-verification-intelligence-ukisai-swift-qwen4-35b-a3b-core-invariants",
         "domain_intelligence-quality-verification-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-i",
         "domain_intelligence-quality-verification-intelligence-open-policy-agent-opa-learnings-core-invariant",
-        "DOM-K-9386CDBD"
+        "DOM-K-9386CDBD",
+        "DOM-K-ECC40CCF"
       ]
     },
     "L": {
@@ -22781,8 +22786,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "695e51ac4491653c20cdb678dab3be9f152377311d70d9919a2eb9af6212dff1",
-      "created_at": "2026-12-17T19:30:03.904Z"
+      "content_hash": "a37031d91318b33a34522f6a78d95d5d9f9b8d2a2c43d995570fefaf7717d7a6",
+      "created_at": "2026-12-19T09:59:53.948Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -22808,8 +22813,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "6aebb154c4b5b6dc708a82c5b4982e02cafd9f239a718464b4ce36fc5fa67064",
-      "created_at": "2026-12-17T19:30:23.488Z"
+      "content_hash": "f68703657b4cd9b5294b362dae6c73c44ca34bba866f565c4f0a1001469bca0e",
+      "created_at": "2026-12-19T10:00:43.919Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -51104,8 +51109,8 @@
       "title": "Technical Construction Intelligence: callstack/react-native-builder-bob Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-react-native-builder-bob-technical-construction-intelligence-callstack.md",
       "repository": "callstack/react-native-builder-bob",
-      "content_hash": "53bf2a695ddf34e7ce45f1210eb7adff76220b996aa77d8de339bfa8d14007de",
-      "created_at": "2026-11-28T17:09:58.009Z"
+      "content_hash": "2cb758710de42709a79a91b2b249be1e8f44e52f127f4066c9a082e947153a3f",
+      "created_at": "2026-12-19T09:59:49.946Z"
     },
     "DOM-H-F654669C": {
       "record_id": "DOM-H-F654669C",
@@ -79715,6 +79720,126 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-19T09:18:18.176Z"
+    },
+    "domain_intelligence-architecture-intelligence-cloudflare-clef-2-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-cloudflare-clef-2-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: Cloudflare/clef-2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-cloudflare-clef-2-architecture-intelligence-cloudflare-clef-2-core-invariants.md",
+      "repository": "Cloudflare/clef-2",
+      "content_hash": "209acb0b1c0c1fe41dc68a9d4c6b0333771310145587776720322e43f8fabce8",
+      "created_at": "2026-12-19T09:59:56.764Z"
+    },
+    "DOM-K-ECC40CCF": {
+      "record_id": "DOM-K-ECC40CCF",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "RFC 2822 Email Header Injection via Unsanitized Formatting (BUG-ATLAS-01)",
+      "content": "Automated dependency audit pipelines (`mix hex.audit`) must gate production deploys on zero CVE tolerance; all external payload renderers must enforce strict ASCII/RFC grammar boundaries.",
+      "content_hash": "ba98cb184021e7c80e1ce248d64c6d5824e79336868472887947ceeae35af3cb",
+      "summary": "The mail renderer concatenated user input into the raw header stream without validating RFC 2822 grammar constraints against control sequenc -> Automated dependency audit pipelines (`mix hex.audit`) must gate production deploys on zero CVE tolerance; all external payload renderers mu",
+      "provenance": {
+        "source_uri": "project://tuist-tuist/tuist-tuist-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T10:00:01.107Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tuist-tuist)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `ccffa393`, updating `atlas/mix.lock`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T10:00:39.932Z"
+    },
+    "DOM-B-CCF04F83": {
+      "record_id": "DOM-B-CCF04F83",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "Cross-Question Probability Bleed via Padded Logit Matrix Multiplications (BUG-CLEF2-01)",
+      "content": "Any transformer head operating across a dynamically batched list of heterogeneous questions MUST apply explicit structural attention masks across both the feature sequence dimension and the question set dimension.",
+      "content_hash": "4f5bea231602fa55654b7265c31fe81bb5b739f1b64a751a206f672aed4ad801",
+      "summary": "The joint transformer head computes self-attention across all question query vectors in parallel. The absence of a strict additive attention -> Any transformer head operating across a dynamically batched list of heterogeneous questions MUST apply explicit structural attention masks a",
+      "provenance": {
+        "source_uri": "project://hf-cloudflare-clef-2/hf-cloudflare-clef-2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T10:00:45.079Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-cloudflare-clef-2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`joint_schema_model.py` record encoding interfaces; `collate_records` pad token and question mask arguments; `config.json` schema head dimension allocations."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T10:01:30.513Z"
+    },
+    "DOM-H-93278A4F": {
+      "record_id": "DOM-H-93278A4F",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Host OOM Crash via Unbounded Speculative N-Gram Hash Table Allocation (BUG-CLEF2-02)",
+      "content": "Non-generative decision models derived from generative backbones must aggressively prune and neutralize autoregressive speculative decoding structures (MTP, N-Gram heads) that consume gigabytes of memory without serving classification inference.",
+      "content_hash": "a08c7b0bf1890d9ad5d4cd1afba87ec91ec8d67f462aa5f2db89adb25be73dfc",
+      "summary": "The speculative decoding N-gram cache was instantiated as a dense contiguous weight matrix instead of a sparse hashtable or dynamic memory-m -> Non-generative decision models derived from generative backbones must aggressively prune and neutralize autoregressive speculative decoding ",
+      "provenance": {
+        "source_uri": "project://hf-cloudflare-clef-2/hf-cloudflare-clef-2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T10:00:45.079Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-cloudflare-clef-2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` parameters: `\"make_ngram_vocab_size_divisible_by\": 512`, `\"ngram_size\": 3`, `\"ngram_vocab_size_base\": 10000000`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T10:02:32.061Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-cloudflare-clef-2-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-cloudflare-clef-2-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-cloudflare-clef-2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-cloudflare-clef-2-learnings-architecture-intelligence-hf-cloudflare-clef-2-le.md",
+      "repository": "hf-cloudflare-clef-2-learnings",
+      "content_hash": "07d15a20c5b6a0486d8b167f8bd1226b9bd93df251fce16df7924d727ba738e7",
+      "created_at": "2026-12-19T10:02:33.912Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T09:38:01.640Z",
+  "last_updated": "2026-12-19T10:02:33.401Z",
   "directives": [
     {
       "id": "CD-001",
@@ -167564,6 +167564,83 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5D9D6D-docs-readme-fix-typo-and-remove-duplicat.md",
       "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-WZMF",
+      "directive_title": "Unreferenced Timer Race Invariant for Network Introspection",
+      "source_repo": "callstack/react-native-builder-bob",
+      "source_commit": "ac4eae08",
+      "staged_file": "11_INBOX/candidate-directives/CD-WZMF-unreferenced-timer-race-invariant-for-network-introspection.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-WZMG",
+      "directive_title": "Deterministic Key Stabilization for Scaffolded JSON Manifests",
+      "source_repo": "callstack/react-native-builder-bob",
+      "source_commit": "ac4eae08",
+      "staged_file": "11_INBOX/candidate-directives/CD-WZMG-deterministic-key-stabilization-for-scaffolded-json-manifests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WZMH",
+      "directive_title": "Aggregation Barrier Invariant for Distributed CI Matrices",
+      "source_repo": "callstack/react-native-builder-bob",
+      "source_commit": "ac4eae08",
+      "staged_file": "11_INBOX/candidate-directives/CD-WZMH-aggregation-barrier-invariant-for-distributed-ci-matrices.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-Y43D",
+      "directive_title": "Deterministic Multi-Source Serialization Order Invariant",
+      "source_repo": "tuist-tuist-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y43D-deterministic-multi-source-serialization-order-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-Y43E",
+      "directive_title": "Constant-Time Webhook Verification with Dual-Layer Replay Shielding",
+      "source_repo": "tuist-tuist-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y43E-constant-time-webhook-verification-with-dual-layer-replay-shielding.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-Y43E",
+      "directive_title": "Multi-Phase Zero-Downtime TLS State Machine Invariant",
+      "source_repo": "tuist-tuist-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y43E-multi-phase-zero-downtime-tls-state-machine-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-0IEQ",
+      "directive_title": "Upstream Type-Coercion Isolation for Mixed-Precision Hybrid States",
+      "source_repo": "hf-cloudflare-clef-2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0IEQ-upstream-type-coercion-isolation-for-mixed-precision-hybrid-states.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
     }
   ]
 }

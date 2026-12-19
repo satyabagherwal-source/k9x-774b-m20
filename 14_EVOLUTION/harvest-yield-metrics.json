@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T09:37:52.907Z",
-  "total_cycles_completed": 19085,
-  "total_learnings_persisted": 19085,
-  "total_rules_promoted": 16183,
+  "last_updated": "2026-12-19T09:59:55.903Z",
+  "total_cycles_completed": 19088,
+  "total_learnings_persisted": 19088,
+  "total_rules_promoted": 16191,
   "history": [
-    {
-      "timestamp": "2026-12-18T18:19:33.250Z",
-      "repository": "NVIDIA/cuda-rust",
-      "learningId": "learn-github-nvidia-cuda-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T18:19:42.928Z",
-      "repository": "linkerd/linkerd2",
-      "learningId": "learn-github-linkerd-linkerd2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T18:19:45.418Z",
-      "repository": "pixeltable/pixeltable",
-      "learningId": "learn-github-pixeltable-pixeltable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T18:37:35.526Z",
       "repository": "facebook/grog3d",
@@ -1403,6 +1382,27 @@
       "repository": "Qwen/Qwen3.8-Flash-Next",
       "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T09:59:48.060Z",
+      "repository": "callstack/react-native-builder-bob",
+      "learningId": "learn-github-callstack-react-native-builder-bob",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T09:59:52.005Z",
+      "repository": "tuist/tuist",
+      "learningId": "learn-github-tuist-tuist",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-19T09:59:55.903Z",
+      "repository": "Cloudflare/clef-2",
+      "learningId": "learn-huggingface-cloudflare-clef-2",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

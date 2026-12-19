@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-HMHW",
-    "timestamp": "2026-12-17T16:16:25.892Z",
-    "repository": "astral-sh/uv",
-    "learningId": "learn-github-astral-sh-uv",
-    "contentHash": "e0290ee9b650c9abe4f7f8c5ee44be4a0d4476855cc4eb7684be18773a1cf8bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-1925",
-    "timestamp": "2026-12-17T16:31:41.597Z",
-    "repository": "Cloudflare/clairic",
-    "learningId": "learn-huggingface-cloudflare-clairic",
-    "contentHash": "66e28f39bbd67df3afe3d7f02489112e761a9f2388ca8824a5418319e55ad4df",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-1C8G",
-    "timestamp": "2026-12-17T16:31:45.712Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "75483e844a9c596e5f7a5580ea77a5908d758848e8283bf78f9918bb17781853",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-1G82",
     "timestamp": "2026-12-17T16:31:50.882Z",
     "repository": "tw93/Mole",
@@ -7492,6 +7447,51 @@
     "contentHash": "bfdc5fb6c657b103cad94d64b0be8ce764cc5b8abddd53ae59f60bd37807a500",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-WZ7W",
+    "timestamp": "2026-12-19T09:59:48.044Z",
+    "repository": "callstack/react-native-builder-bob",
+    "learningId": "learn-github-callstack-react-native-builder-bob",
+    "contentHash": "14ffa137cd3fb9c4ea035fbb17621404d71286a18589803d3362f6b7093117a7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-X29J",
+    "timestamp": "2026-12-19T09:59:51.991Z",
+    "repository": "tuist/tuist",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "b6dcfea80beb07e76c44229ff660f80383d99b612a4ba8a41415d4fdc6ca1cab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-X59S",
+    "timestamp": "2026-12-19T09:59:55.888Z",
+    "repository": "Cloudflare/clef-2",
+    "learningId": "learn-huggingface-cloudflare-clef-2",
+    "contentHash": "4dabf70d599b076b29d77b9232f0ba5bf4ce16b49b99e8a2f537b54e2e83e918",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

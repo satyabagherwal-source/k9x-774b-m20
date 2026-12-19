@@ -20338,3 +20338,9 @@ Every entry in this ledger must capture:
 | `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `f202bc7f` | Multi-dimensional audit evidence | 2026-12-19T09:36:38.496Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `72c99d3b` | Multi-dimensional audit evidence | 2026-12-19T09:36:47.136Z |
 | `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-19T09:37:52.890Z |
+| `learn-github-callstack-react-native-builder-bob` | `https://github.com/callstack/react-native-builder-bob` | `ac4eae08` | Multi-dimensional audit evidence | 2026-12-19T09:59:48.051Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `216384e6` | Multi-dimensional audit evidence | 2026-12-19T09:59:51.997Z |
+| `learn-huggingface-cloudflare-clef-2` | `https://huggingface.co/Cloudflare/clef-2` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-19T09:59:55.894Z |
+| `learn-dom-k-ecc40ccf` | `project://tuist-tuist` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md` | 2026-12-19T10:00:40.019Z |
+| `learn-dom-b-ccf04f83` | `project://hf-cloudflare-clef-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md` | 2026-12-19T10:01:30.596Z |
+| `learn-dom-h-93278a4f` | `project://hf-cloudflare-clef-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md` | 2026-12-19T10:02:32.148Z |

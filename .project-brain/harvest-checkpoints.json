@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T09:37:52.911Z",
+  "last_updated": "2026-12-19T09:59:55.908Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12696,14 +12696,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-react-native-builder-bob",
-      "content_hash": "39ea963371c309a95022c4a34c491a67af3b88a45ec85b93fad647d42e59f68b",
-      "verified_at": "2026-11-28T17:09:57.569Z",
+      "content_hash": "14ffa137cd3fb9c4ea035fbb17621404d71286a18589803d3362f6b7093117a7",
+      "verified_at": "2026-12-19T09:59:48.064Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T17:09:57.569Z"
+      "last_updated": "2026-12-19T09:59:48.064Z"
     },
     "electron/electron": {
       "repository": "electron/electron",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "40cf3e4b31b3ed5fa94e69e95a6614c7448b3f8208fcffebb651f5e4e86f8497",
-      "verified_at": "2026-12-17T19:30:03.240Z",
+      "content_hash": "b6dcfea80beb07e76c44229ff660f80383d99b612a4ba8a41415d4fdc6ca1cab",
+      "verified_at": "2026-12-19T09:59:52.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T19:30:03.240Z"
+      "last_updated": "2026-12-19T09:59:52.009Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",
@@ -22446,14 +22446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef-2",
-      "content_hash": "562c3ede1ccc7d3bdb0a9e2e9c2ab3a82e81b7eac259439dfb417bcaf718f25a",
-      "verified_at": "2026-12-13T21:07:48.837Z",
+      "content_hash": "4dabf70d599b076b29d77b9232f0ba5bf4ce16b49b99e8a2f537b54e2e83e918",
+      "verified_at": "2026-12-19T09:59:55.907Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T21:07:48.837Z"
+      "last_updated": "2026-12-19T09:59:55.907Z"
     },
     "KaijuEngine/kaiju": {
       "repository": "KaijuEngine/kaiju",

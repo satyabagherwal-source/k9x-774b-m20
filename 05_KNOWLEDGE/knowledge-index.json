@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T09:38:02.588Z",
+  "last_updated": "2026-12-19T10:02:34.774Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38263,
+  "total_items": 38285,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -261096,8 +261096,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "ca3b511c",
-      "content_hash": "40cf3e4b31b3ed5fa94e69e95a6614c7448b3f8208fcffebb651f5e4e86f8497",
+      "source_version": "216384e6",
+      "content_hash": "b6dcfea80beb07e76c44229ff660f80383d99b612a4ba8a41415d4fdc6ca1cab",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -261230,6 +261230,21 @@
           "number": 14651,
           "title": "refuse new remote execution builds when the fleet is full",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14963,
+          "title": "Deterministic Multi-Source Serialization Order Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14964,
+          "title": "Multi-Phase Zero-Downtime TLS State Machine Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14965,
+          "title": "Constant-Time Webhook Verification with Dual-Layer Replay Shielding",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261237,7 +261252,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T19:30:02.849Z",
+      "verified_at": "2026-12-19T09:59:51.530Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261279,10 +261294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "ca3b511c",
-      "content_hash": "695e51ac4491653c20cdb678dab3be9f152377311d70d9919a2eb9af6212dff1",
+      "source_version": "216384e6",
+      "content_hash": "a37031d91318b33a34522f6a78d95d5d9f9b8d2a2c43d995570fefaf7717d7a6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T19:30:03.904Z"
+      "persisted_at": "2026-12-19T09:59:53.948Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -261291,10 +261306,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "ca3b511c",
-      "content_hash": "d50c70bcc9142edf8742cf53edcfd4ac69f1adcd5e91db488f2effb9d999c1fa",
+      "source_version": "216384e6",
+      "content_hash": "cf95d0d88f95503c98f1b70a4e261c2f789fd07962677ac1b4fdb92d279bf294",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:30:04.455Z"
+      "persisted_at": "2026-12-19T09:59:54.693Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -261617,9 +261632,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "6aebb154c4b5b6dc708a82c5b4982e02cafd9f239a718464b4ce36fc5fa67064",
+      "content_hash": "f68703657b4cd9b5294b362dae6c73c44ca34bba866f565c4f0a1001469bca0e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T19:30:23.488Z"
+      "persisted_at": "2026-12-19T10:00:43.919Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -261629,9 +261644,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6f5ac93c99f272832f2aee25f4dda51032d1ce29dd10ba5a8aa62a36f6b07ad",
+      "content_hash": "55c8cb4c42474b5e198ee0c82bab5c4c0d7d77cccd9fcdeefccadc23b935ab18",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:30:23.997Z"
+      "persisted_at": "2026-12-19T10:00:44.709Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -321227,10 +321242,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/tuist-tuist-agent-contract-tuist-tuist-autonomous-specialist-persona.md",
       "title": "Agent Contract: tuist/tuist Autonomous Specialist Persona",
       "repository": "tuist/tuist",
-      "source_version": "ca3b511c",
-      "content_hash": "c1958b2f30d67b593be6116e963ec2992b39ab5f7b8a7cbf7320be390f1ebd5f",
+      "source_version": "216384e6",
+      "content_hash": "ec82c62a8f08bff25930072f567d133fa69ffee462be6c05fbff3a88d3980ee5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T19:30:04.204Z"
+      "persisted_at": "2026-12-19T09:59:54.335Z"
     },
     "candidate_directive-add-introspection-benchmarks": {
       "item_id": "candidate_directive-add-introspection-benchmarks",
@@ -321276,9 +321291,9 @@
       "title": "Agent Contract: tuist-tuist-learnings Autonomous Specialist Persona",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba81166d0f9eab842edf0ccff06cfbb10c0583b23d51f49392d5dd19a5282a63",
+      "content_hash": "da2ccddcada42a7a9119ffb9afa894cb476e55009646977ad5846fe32e7de202",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T19:30:23.759Z"
+      "persisted_at": "2026-12-19T10:00:44.330Z"
     },
     "candidate_directive-docs-add-latest-release-badge-to-readme": {
       "item_id": "candidate_directive-docs-add-latest-release-badge-to-readme",
@@ -391996,14 +392011,29 @@
       "slug": "callstack-react-native-builder-bob",
       "platform": "github",
       "source_url": "https://github.com/callstack/react-native-builder-bob",
-      "source_version": "5961f36d",
-      "content_hash": "39ea963371c309a95022c4a34c491a67af3b88a45ec85b93fad647d42e59f68b",
+      "source_version": "ac4eae08",
+      "content_hash": "14ffa137cd3fb9c4ea035fbb17621404d71286a18589803d3362f6b7093117a7",
       "dossier_path": "07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-react-native-builder-bob-learnings.md",
       "promoted_rules": [
         {
           "number": 11124,
           "title": "update guidance on platform specific code with node resolution",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14960,
+          "title": "Unreferenced Timer Race Invariant for Network Introspection",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14961,
+          "title": "Deterministic Key Stabilization for Scaffolded JSON Manifests",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14962,
+          "title": "Aggregation Barrier Invariant for Distributed CI Matrices",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -392012,7 +392042,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T17:09:57.308Z",
+      "verified_at": "2026-12-19T09:59:47.551Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -392054,22 +392084,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-react-native-builder-bob-technical-construction-intelligence-callstack.md",
       "title": "Technical Construction Intelligence: callstack/react-native-builder-bob Core Invariants",
       "repository": "callstack/react-native-builder-bob",
-      "source_version": "5961f36d",
-      "content_hash": "53bf2a695ddf34e7ce45f1210eb7adff76220b996aa77d8de339bfa8d14007de",
+      "source_version": "ac4eae08",
+      "content_hash": "2cb758710de42709a79a91b2b249be1e8f44e52f127f4066c9a082e947153a3f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:09:58.009Z"
+      "persisted_at": "2026-12-19T09:59:49.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-builder": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-builder",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/callstack-react-native-builder-bob-learnings-verification-protocol-empirical-def.md",
-      "title": "Verification Protocol: Empirical Defect Shield for callstack-react-native-builder-bob-learnings",
-      "repository": "callstack-react-native-builder-bob-learnings",
-      "source_version": "HEAD",
-      "content_hash": "2d3c61a58d364c2d18f9127f060143116177784e9693372c8e50dc6993c00bf7",
+      "relative_path": "08_VERIFICATION/callstack-react-native-builder-bob-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for callstack/react-native-builder-bob",
+      "repository": "callstack/react-native-builder-bob",
+      "source_version": "ac4eae08",
+      "content_hash": "736f7512de43c3b410aba0a1e98cae10c2bedfbccecc48a7012f8f4d3a7dff47",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:10:31.087Z"
+      "persisted_at": "2026-12-19T09:59:50.335Z"
     },
     "candidate_directive-server-do-not-crash-when-the-interface-list-cannot-be-enumerated": {
       "item_id": "candidate_directive-server-do-not-crash-when-the-interface-list-cannot-be-enumerated",
@@ -497161,16 +497191,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef-2",
       "source_version": "hf-cloudflare-clef-2",
-      "content_hash": "562c3ede1ccc7d3bdb0a9e2e9c2ab3a82e81b7eac259439dfb417bcaf718f25a",
+      "content_hash": "4dabf70d599b076b29d77b9232f0ba5bf4ce16b49b99e8a2f537b54e2e83e918",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14966,
+          "title": "Invariant Forward-Pass Schema Logit Masking",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14967,
+          "title": "Upstream Type-Coercion Isolation for Mixed-Precision Hybrid States",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T21:07:48.373Z",
+      "verified_at": "2026-12-19T09:59:55.426Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -536928,6 +536969,286 @@
       "content_hash": "d0308f6e0d4188108ca36a55fa267bae0afe7a7f54284f045660bcf5b467270e",
       "domain_letter": "I",
       "persisted_at": "2026-12-19T09:38:01.640Z"
+    },
+    "rule-14960": {
+      "learning_id": "rule-14960",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14960,
+      "title": "Unreferenced Timer Race Invariant for Network Introspection",
+      "source_url": "https://github.com/callstack/react-native-builder-bob",
+      "source_version": "ac4eae08",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:59:47.551Z"
+    },
+    "rule-14961": {
+      "learning_id": "rule-14961",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14961,
+      "title": "Deterministic Key Stabilization for Scaffolded JSON Manifests",
+      "source_url": "https://github.com/callstack/react-native-builder-bob",
+      "source_version": "ac4eae08",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:59:47.551Z"
+    },
+    "rule-14962": {
+      "learning_id": "rule-14962",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14962,
+      "title": "Aggregation Barrier Invariant for Distributed CI Matrices",
+      "source_url": "https://github.com/callstack/react-native-builder-bob",
+      "source_version": "ac4eae08",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:59:47.551Z"
+    },
+    "candidate_directive-unreferenced-timer-race-invariant-for-network-introspection": {
+      "item_id": "candidate_directive-unreferenced-timer-race-invariant-for-network-introspection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WZMF-unreferenced-timer-race-invariant-for-network-introspection.md",
+      "title": "Unreferenced Timer Race Invariant for Network Introspection",
+      "repository": "callstack/react-native-builder-bob",
+      "source_version": "ac4eae08",
+      "content_hash": "c775a5f8a89fd2ce8c39352443f669a5b63ee6b8e27ea54da3b8a5230a2ecb19",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T09:59:48.570Z"
+    },
+    "candidate_directive-deterministic-key-stabilization-for-scaffolded-json-manifests": {
+      "item_id": "candidate_directive-deterministic-key-stabilization-for-scaffolded-json-manifests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WZMG-deterministic-key-stabilization-for-scaffolded-json-manifests.md",
+      "title": "Deterministic Key Stabilization for Scaffolded JSON Manifests",
+      "repository": "callstack/react-native-builder-bob",
+      "source_version": "ac4eae08",
+      "content_hash": "c958c12d62b6a2ad9fccac143c3d60e734ae4bed0bf43a419a1242bf02de81cb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T09:59:49.008Z"
+    },
+    "candidate_directive-aggregation-barrier-invariant-for-distributed-ci-matrices": {
+      "item_id": "candidate_directive-aggregation-barrier-invariant-for-distributed-ci-matrices",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WZMH-aggregation-barrier-invariant-for-distributed-ci-matrices.md",
+      "title": "Aggregation Barrier Invariant for Distributed CI Matrices",
+      "repository": "callstack/react-native-builder-bob",
+      "source_version": "ac4eae08",
+      "content_hash": "19a027983b60062b0643b404286a4a277e9628cdc2eecb4618e6dce473b77cd1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T09:59:49.444Z"
+    },
+    "rule-14963": {
+      "learning_id": "rule-14963",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14963,
+      "title": "Deterministic Multi-Source Serialization Order Invariant",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "216384e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:59:51.530Z"
+    },
+    "rule-14964": {
+      "learning_id": "rule-14964",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14964,
+      "title": "Multi-Phase Zero-Downtime TLS State Machine Invariant",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "216384e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:59:51.530Z"
+    },
+    "rule-14965": {
+      "learning_id": "rule-14965",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14965,
+      "title": "Constant-Time Webhook Verification with Dual-Layer Replay Shielding",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "216384e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:59:51.530Z"
+    },
+    "candidate_directive-deterministic-multi-source-serialization-order-invariant": {
+      "item_id": "candidate_directive-deterministic-multi-source-serialization-order-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y43D-deterministic-multi-source-serialization-order-invariant.md",
+      "title": "Deterministic Multi-Source Serialization Order Invariant",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "612719eff13f068271565d98b497a9f72b290ce03436e95cd479f02e72f24588",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T10:00:41.020Z"
+    },
+    "candidate_directive-multi-phase-zero-downtime-tls-state-machine-invariant": {
+      "item_id": "candidate_directive-multi-phase-zero-downtime-tls-state-machine-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y43E-multi-phase-zero-downtime-tls-state-machine-invariant.md",
+      "title": "Multi-Phase Zero-Downtime TLS State Machine Invariant",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c120ded64c6082ecf967eeba99d47b0856449cab702851023ac3976c92079886",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T10:00:42.961Z"
+    },
+    "candidate_directive-constant-time-webhook-verification-with-dual-layer-replay-shielding": {
+      "item_id": "candidate_directive-constant-time-webhook-verification-with-dual-layer-replay-shielding",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y43E-constant-time-webhook-verification-with-dual-layer-replay-shielding.md",
+      "title": "Constant-Time Webhook Verification with Dual-Layer Replay Shielding",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b3e7bb7190188f89e499d301f4c994c62d3d226487b9cb6e69b0bc5d79a03afb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T10:00:43.450Z"
+    },
+    "rule-14966": {
+      "learning_id": "rule-14966",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14966,
+      "title": "Invariant Forward-Pass Schema Logit Masking",
+      "source_url": "https://huggingface.co/Cloudflare/clef-2",
+      "source_version": "hf-cloudflare-clef-2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:59:55.426Z"
+    },
+    "rule-14967": {
+      "learning_id": "rule-14967",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14967,
+      "title": "Upstream Type-Coercion Isolation for Mixed-Precision Hybrid States",
+      "source_url": "https://huggingface.co/Cloudflare/clef-2",
+      "source_version": "hf-cloudflare-clef-2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T09:59:55.426Z"
+    },
+    "domain_intelligence-architecture-intelligence-cloudflare-clef-2-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-cloudflare-clef-2-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-cloudflare-clef-2-architecture-intelligence-cloudflare-clef-2-core-invariants.md",
+      "title": "Architecture Intelligence: Cloudflare/clef-2 Core Invariants",
+      "repository": "Cloudflare/clef-2",
+      "source_version": "hf-cloudflare-clef-2",
+      "content_hash": "209acb0b1c0c1fe41dc68a9d4c6b0333771310145587776720322e43f8fabce8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T09:59:56.764Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-cloudflare-clef-2": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-cloudflare-clef-2",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-cloudflare-clef-2-adr-subsystem-boundary-modular-decoupling-in-cloudflare-cle.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in Cloudflare/clef-2",
+      "repository": "Cloudflare/clef-2",
+      "source_version": "hf-cloudflare-clef-2",
+      "content_hash": "7cae7998771e2df2253bf02ed6d432c813d1f90cc953cb26e8b1eaa2a7a2abf4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T09:59:57.239Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-cloudflare-clef-2": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cloudflare-clef-2",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-cloudflare-clef-2-verification-protocol-empirical-defect-shield-for-cloudflar.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Cloudflare/clef-2",
+      "repository": "Cloudflare/clef-2",
+      "source_version": "hf-cloudflare-clef-2",
+      "content_hash": "f520a16e47a337bb3d34a3ceb379dd476dbf9225adba60f9f99e83f849aaf827",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T09:59:57.581Z"
+    },
+    "candidate_directive-invariant-forward-pass-schema-logit-masking": {
+      "item_id": "candidate_directive-invariant-forward-pass-schema-logit-masking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0IEQ-invariant-forward-pass-schema-logit-masking.md",
+      "title": "Invariant Forward-Pass Schema Logit Masking",
+      "repository": "hf-cloudflare-clef-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ecf6147551b352ffc693db7b67064521c0c880b9b38976e53331adc50aad8d13",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T10:02:32.883Z"
+    },
+    "candidate_directive-upstream-type-coercion-isolation-for-mixed-precision-hybrid-states": {
+      "item_id": "candidate_directive-upstream-type-coercion-isolation-for-mixed-precision-hybrid-states",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0IEQ-upstream-type-coercion-isolation-for-mixed-precision-hybrid-states.md",
+      "title": "Upstream Type-Coercion Isolation for Mixed-Precision Hybrid States",
+      "repository": "hf-cloudflare-clef-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d03af40dc17acef073cbccc96210cceb82a8ca3d8e69097dd097f48201afb5c9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T10:02:33.401Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-cloudflare-clef-2-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-cloudflare-clef-2-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-cloudflare-clef-2-learnings-architecture-intelligence-hf-cloudflare-clef-2-le.md",
+      "title": "Architecture Intelligence: hf-cloudflare-clef-2-learnings Core Invariants",
+      "repository": "hf-cloudflare-clef-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "07d15a20c5b6a0486d8b167f8bd1226b9bd93df251fce16df7924d727ba738e7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T10:02:33.912Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-cloudflare-clef-2-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-cloudflare-clef-2-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-cloudflare-clef-2-learnings-adr-subsystem-boundary-modular-decoupling-in-hf-c.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-cloudflare-clef-2-learnings",
+      "repository": "hf-cloudflare-clef-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b05928d5ff091729df3b92f014604f9d8e3d68c855cef1101c252671b07d20c8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T10:02:34.369Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-cloudflare-clef-2-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-cloudflare-clef-2-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-cloudflare-clef-2-learnings-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-cloudflare-clef-2-learnings",
+      "repository": "hf-cloudflare-clef-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dcbf441d9a8a873348d007ffd2be4bfe921925ea15d0e1e5254a676f3e422f6e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-19T10:02:34.774Z"
     }
   },
   "ai-builder-brain": {
