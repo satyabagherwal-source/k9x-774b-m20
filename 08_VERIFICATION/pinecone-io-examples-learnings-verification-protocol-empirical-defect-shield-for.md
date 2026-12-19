@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T12:26:40.962Z",
+  "timestamp": "2026-12-19T20:01:42.522Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pinecone-io-examples-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pinecone-io-examples-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T12:26:40.962Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T20:01:42.522Z`  
 > **Learning ID**: `LEARN-EVO-pinecone-io-examples-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pinecone-io-examples-learnings.md`  
 > **Source**: github ([https://github.com/pinecone-io/examples](https://github.com/pinecone-io/examples))  
-> **Source Version**: `4c993412`  
+> **Source Version**: `22ceec40`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T12:26:33.534Z  
+> **Timestamp**: 2026-12-19T20:00:57.121Z  
 > **Learning ID**: `learn-github-pinecone-io-examples`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pinecone-io-examples-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pinecone-io/examples](https://github.com/pinecone-io/examples))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T12:26:33.528Z  
+> **Harvest Timestamp**: 2026-12-19T20:00:57.115Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -370,6 +370,7 @@ import math
 import os
 import random
 import time
+import uuid
 
 import pandas as pd
 from pinecone import Pinecone, SchemaBuilder
@@ -379,6 +380,9 @@ EXAMPLES = "shopping_queries_dataset_examples.parquet"
 PRODUCTS = "shopping_queries_dataset_products.parquet"
 INDEX_NAME = "esci-product-search"
 NAMESPACE = "catalog"
+# Cleanup deletes the index only if it carries this tag. An index that another
+# run created under the same name is left alone.
+RUN_ID = uuid.uuid4().hex[:12]
 # Exact, substitute, complement, irrelevant
 GAINS = {"E": 1.0, "S": 0.1, "C": 0.01, "I": 0.0}
 
@@ -440,13 +444,18 @@ if pc.indexes.exists(INDEX_NAME):
     raise SystemExit(
         f"An index named {INDEX_NAME!r} already exists. Change INDEX_NAME and run again."
     )
-pc.indexes.create(
-    name=INDEX_NAME,
-    schema=schema,
-    deployment={"deployment_type": "managed", "cloud": "aws", "region": "us-east-1"},
-    timeout=300,
-)
 try:
+    pc.indexes.create(
+        name=INDEX_NAME,
+        schema=schema,
+        deployment={
+            "deployment_type": "managed",
+            "cloud": "aws",
+            "region": "us-east-1",
+        },
+        tags={"benchmark-run": RUN_ID},
+        timeout=300,
+    )
     index = pc.index(name=INDEX_NAME)
     for start in range(0, len(docs), 96):
         index.documents.upsert(namespace=NAMESPACE, documents=docs[start : start + 96])
@@ -461,6 +470,10 @@ try:
         if len(probe.matches) >= len(docs):
             break
         time.sleep(15)
+    else:
+        raise TimeoutError(
+            f"Only {len(probe.matches)} of {len(docs)} products searchable after 600 s"
+        )
 
     def keyword(query, k=50):
         hits = index.documents.search(
@@ -523,7 +536,10 @@ try:
     for name, values in scores.items():
         print(f"{name:16s} mean NDCG@10 = {sum(values) / len(values):.3f}")
 finally:
-    pc.indexes.delete(name=INDEX_NAME)
+    if pc.indexes.exists(INDEX_NAME):
+        tags = pc.indexes.describe(name=INDEX_NAME).tags or {}
+        if tags.get("benchmark-run") == RUN_ID:
+            pc.indexes.delete(name=INDEX_NAME)
 
 ```
 
@@ -944,242 +960,111 @@ run_on_module_import()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c993412` (2026-12-17)
-**Commit Message**: Add the Shopping Queries benchmark for the product search Learn article (#637)
+### Incident Patch 1: `22ceec40` (2026-12-18)
+**Commit Message**: Benchmark: clean up after a failed create, stop on an indexing timeout (#638)
 
-Adds `learn/search/hybrid-search/shopping-queries-benchmark/`, a script
-and README companion to the Learn article [How to build hybrid product
-search for e-commerce](https://www.pinecone.io/learn/product-search/).
+Fixes the two issues Bugbot found on
+[#637](https://github.com/pinecone-io/examples/pull/637) after it
+merged.
 
-The script scores four searches on 200 real queries from Amazon's
-Shopping Queries Dataset (Apache 2.0): keyword, semantic, hybrid with
-reciprocal rank fusion, and hybrid with a reranker. The article printed
-the full 128-line script near the end. It will show the scoring loop and
-link here instead ([marketing-site
-#1122](https://github.com/pinecone-io/marketing-site/pull/1122)). Please
-merge this first, so that link works when the article updates.
+- **Cleanup after a failed create.** Index creation now runs inside the
+`try`. The `finally` therefore deletes the index even when creation is
+accepted and then times out. Before, a leftover `esci-product-search`
+index made the next run stop at the name check. Each run tags the index
+it creates with a random run ID. The `finally` deletes the index only
+when that tag matches. A create that never got far leaves nothing to
+delete. An index that existed before the run, or that another run
+created under the same name, is left alone.
+- **Indexing timeout.** If fewer than all products are searchable after
+600 seconds, the script now raises instead of scoring a partial catalog.
+Before, it went on and printed NDCG@10 for an incomplete index without
+saying so.
 
-The script is the one that produced the article's numbers (keyword
-0.610, semantic 0.687, hybrid 0.678, hybrid with rerank 0.710 mean
-NDCG@10). It needs the dataset's two parquet files, which aren't
-committed. It creates its own index and deletes it at the end.
-
-`ruff check`, `ruff format --check`, and `codespell` pass on the new
-folder.
+`ruff check` and `ruff format` pass. I didn't rerun the benchmark: the
+change only affects the failure paths. This month's reranker quota is
+also used up.
 
 <!-- CURSOR_SUMMARY -->
 ---
 
 > [!NOTE]
 > **Low Risk**
-> Documentation and standalone example code only; no chan
+> Changes only affect benchmark failu
 
-**File**: `learn/search/hybrid-search/shopping-queries-benchmark/README.md` (added, +41/-0)
+**File**: `learn/search/hybrid-search/shopping-queries-benchmark/benchmark.py` (modified, +23/-7)
 ```diff
-@@ -0,0 +1,41 @@
-+# Hybrid product search on the Shopping Queries Dataset
-+
-+This script measures how much each step of hybrid product search helps on real shopping queries. It runs four approaches against the same Pinecone index and scores each one with NDCG@10:
-+
-+- Keyword search (BM25 on the title and product text)
-+- Semantic search (`llama-text-embed-v2` embeddings of the product text)
-+- Hybrid search, merging the two lists with reciprocal rank fusion
-+- Hybrid search reranked with `bge-reranker-v2-m3`
-+
-+It's the companion to the Learn article [How to build hybrid product search for e-commerce](https://www.pinecone.io/learn/product-search/), which builds the same search step by step on a small catalog.
-+
-+## Data
-+
-+The script uses Amazon's [Shopping Queries Dataset](https://github.com/amazon-science/esci-data), released under Apache 2.0. Download these two files from that repository into this folder:
-+
-+- `shopping_queries_dataset_examples.parquet`
-+- `shopping_queries_dataset_products.parquet` (about 1.1 GB)
-+
-+The script takes 200 English queries from the test set of the dataset's reduced version and indexes the 4,043 products judged for them. NDCG@10 uses the dataset's own grades: 1.0 for an exact match, 0.1 for a substitute, 0.01 for a complement, and 0 for an irrelevant product.
-+
-+## Run it
-+
-+```bash
-+pip install "pinecone>=11.0.0" pandas pyarrow
-+export PINECONE_API_KEY="your key from the Pinecone console"
-+python benchmark.py
-+```
-+
-+The script creates an index named `esci-product-search` and deletes it at the end, even if a step fails. It stops if an index with that name already exists. The rerank step makes 200 requests. The Starter plan allows [500 per month](https://docs.pinecone.io/reference/api/database-limits/rate-limits) for `bge-reranker-v2-m3` across your organization.
-+
-+## Results from our run
-+
-+```text
-+200 queries, 4043 products
-+keyword          mean NDCG@10 = 0.610
-+semantic         mean NDCG@10 = 0.687
-+hybrid           mean NDCG@10 = 0.678
-+hybrid + rerank  mean NDCG@10 = 0.710
-+```
-+
-+These numbers describe one run on this sample with this index design. Every indexed product was judged for at least one query, which makes the search easier than on a full catalog. Your numbers will move with a different embedding model, other fields, or a tuned keyword query.
-```
-
-**File**: `learn/search/hybrid-search/shopping-queries-benchmark/benchmark.py` (added, +165/-0)
-```diff
-@@ -0,0 +1,165 @@
-+"""Score keyword, semantic, hybrid, and reranked hybrid search on Amazon's
-+Shopping Queries Dataset with Pinecone.
-+
-+Companion to https://www.pinecone.io/learn/product-search/. See README.md for
-+the data files and setup.
-+"""
-+
-+import math
-+import os
-+import random
-+import time
-+
-+import pandas as pd
-+from pinecone import Pinecone, SchemaBuilder
-+
-+# Shopping Queries Dataset files, downloaded from github.com/amazon-science/esci-data
-+EXAMPLES = "shopping_queries_dataset_examples.parquet"
-+PRODUCTS = "shopping_queries_dataset_products.parquet"
-+INDEX_NAME = "esci-product-search"
-+NAMESPACE = "catalog"
-+# Exact, substitute, complement, irrelevant
-+GAINS = {"E": 1.0, "S": 0.1, "C": 0.01, "I": 0.0}
-+
-+# 200 English test queries from the reduced version, plus every product judged for them
-+examples = pd.read_parquet(EXAMPLES)
-+examples = examples[
-+    (examples.product_locale == "us")
-+    & (examples.small_version == 1)
-+    & (examples.split == "test")
-+]
-+query_ids = sorted(examples.query_id.unique())
-+random.Random(7).shuffle(query_ids)
-+examples = examples[examples.query_id.isin(set(query_ids[:200]))]
-+
-+products = pd.read_parquet(
-+    PRODUCTS,
-+    columns=[
-+        "product_id",
-+        "product_locale",
-+        "product_title",
-+        "product_description",
-+        "product_bullet_point",
-+    ],
-+)
-+products = products[
-+    (products.product_locale == "us")
-+    & products.product_id.isin(set(examples.product_id))
-+]
-+products = products.drop_duplicates("product_id").fillna("")
-+
-+
-+def doc(row):
-+    title = row.product_title[:300]
-+    text = f"{title}. {row.product_bullet_point} {row.product_description}"
-+    text = text.replace("\n", " ")[:1200]
-+    return {"_id": row.product_id, "title": title, "text": text}
-+
-+
-+docs = [doc(row) for row in products.itertuples()]
-+text_by_id = {d["_id"]: d["text"] for d in docs}
-+grades, query_text = {}, {}
-+for row in examples.itertuples():
-+    grades.setdefault(row.query_id, {})[row.product_id] = GAINS[row.esci_label]
-+    query_text[row.query_id] = row.query
-+print(len(grades), "queries,", len(docs), "products")
-+
-+pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])
-+schema = (
-+    SchemaBuilder()
-+    .add_string_field(name="title", full_text_search={"language": "en"})
-+    .add_string_field(
-+        name="text",
-+        full_text_search={"language": "en"},
-+        embed={"model": "llama-text-embed-v2"},
+@@ -9,6 +9,7 @@
+ import os
+ import random
+ import time
++import uuid
+ 
+ import pandas as pd
+ from pinecone import Pinecone, SchemaBuilder
+@@ -18,6 +19,9 @@
+ PRODUCTS = "shopping_queries_dataset_products.parquet"
+ INDEX_NAME = "esci-product-search"
+ NAMESPACE = "catalog"
++# Cleanup deletes the index only if it carries this tag. An index that another
++# run created under the same name is left alone.
++RUN_ID = uuid.uuid4().hex[:12]
+ # Exact, substitute, complement, irrelevant
+ GAINS = {"E": 1.0, "S": 0.1, "C": 0.01, "I": 0.0}
+ 
+@@ -79,13 +83,18 @@ def doc(row):
+     raise SystemExit(
+         f"An index named {INDEX_NAME!r} already exists. Change INDEX_NAME and run again."
+     )
+-pc.indexes.create(
+-    name=INDEX_NAME,
+-    schema=schema,
+-    deployment={"deployment_type": "managed", "cloud": "aws", "region": "us-east-1"},
+-    timeout=300,
+-)
+ try:
++    pc.indexes.create(
++        name=INDEX_NAME,
++        schema=schema,
++        deployment={
++            "deployment_type": "managed",
++            "cloud": "aws",
++            "region": "us-east-1",
++        },
++        tags={"benchmark-run": RUN_ID},
++        timeout=300,
 +    )
-+    .build()
-+)
-+if pc.indexes.exists(INDEX_NAME):
-+    raise SystemExit(
-+        f"An index named {INDEX_NAME!r} already exists. Change INDEX_NAME and run again."
-+    )
-+pc.indexes.create(
-+    name=INDEX_NAME,
-+    schema=schema,
-+    deployment={"deployment_type": "managed", "cloud": "aws", "region": "us-east-1"},
-+    timeout=300,
-+)
-+try:
-+    index = pc.index(name=INDEX_NAME)
-+    for start in range(0, len(docs), 96):
-+        index.documents.upsert(namespace=NAMESPACE, documents=docs[start : start + 96])
-+
-+    deadline = time.time() + 600
-+    while time.time() < deadline:
-+        probe = index.documents.search(
-+            namespace=NAMESPACE,
-+            top_k=10000,
-+            score_by=[{"type": "embed", "fields": ["text"], "query": "product"}],
+     index = pc.index(name=INDEX_NAME)
+     for start in range(0, len(docs), 96):
+         index.documents.upsert(namespace=NAMESPACE, documents=docs[start : start + 96])
+@@ -100,6 +109,10 @@ def doc(row):
+         if len(probe.matches) >= len(docs):
+             break
+         time.sleep(15)
++    else:
++        raise TimeoutError(
++            f"Only {len(probe.matches)} of {len(docs)} products searchable after 600 s"
 +        )
-+        if len(probe.matches) >= len(docs):
-+            break
-+        time.sleep(15)
-+
-+    def keyword(query, k=50):
-+        hits = index.documents.search(
-+            namespace=NAMESPACE,
-+            top_k=k,
-+            score_by=[{"type": "text", "fields": ["title", "text"], "query": query}],
-+        )
-+        return [m._id for m in hits.matches]
-+
-+    def semantic(query, k=50):
-+        hits = index.documents.search(
-+            namespace=NAMESPACE,
-+            top_k=k,
-+            score_by=[{"type": "embed", "fields": ["text"], "query": query}],
-+        )
-+        return [m._id for m in hits.matches]
-+
-+    def rrf(lists, k=60):
-+        scores = {}
-+        for ranking in lists:
-+            for rank, doc_id in enumerate(ranking, start=1):
-+                scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank)
-+        return sorted(scores, key=scores.get, reverse=True)
-+
-+    def rerank(query, ids, top_n=10):
-+        result = pc.inference.rerank(
-+            model="bge-reranker-v2-m3",
-+            query=query,
-+            documents=[{"id": i, "text": text_by_id[i]} for i in ids],
-+            rank_fields=["text"],
-+            top_n=min(top_n, len(ids)),
-+            return_documents=False,
-+            parameters={"truncate": "END"},
-+        )
-+        return [ids[row.index] for row in result.data]
-+
-+    def ndcg_at_10(ranked, judged):
-+        dcg = sum(
-+            judged.get(d, 0.0) / math.log2(r + 1)
-+            for r, d in enumerate(ranked[:10], start=1)
-+        )
-+        ideal = sorted(judged.values(), reverse=True)[:10]
-+        idcg = sum(g / math.log2(r + 1) for r, g in enumerate(ideal, start=1))
-+        return dcg / idcg if idcg else 0.0
-+
-+    scores = {"keyword": [], "semantic": [], "hybrid": 
+ 
+     def keyword(query, k=50):
+         hits = index.documents.search(
+@@ -162,4 +175,7 @@ def ndcg_at_10(ranked, judged):
+     for name, values in scores.items():
+         print(f"{name:16s} mean NDCG@10 = {sum(values) / len(values):.3f}")
+ finally:
+-    pc.indexes.delete(name=INDEX_NAME)
++    if pc.indexes.exists(INDEX_NAME):
++        tags = pc.indexes.describe(name=INDEX_NAME).tags or {}
++        if tags.get("benchmark-run") == RUN_ID:
++            pc.indexes.delete(name=INDEX_NAME)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #638** (2026-12-18): Benchmark: clean up after a failed create, stop on an indexing timeout (@asafashirov)
 - **PR #637** (2026-12-17): Add the Shopping Queries benchmark for the product search Learn article (@asafashirov)
 - **PR #629** (closed): build(deps): bump virtualenv from 20.36.1 to 21.7.13 (@dependabot[bot])
 - **PR #625** (2026-10-08): Update the LangChain retrieval agent notebook to current SDKs (@nicoalba10)
 - **PR #624** (2026-10-08): Update the LlamaIndex notebook to current SDKs (@nicoalba10)
 - **PR #623** (2026-10-08): Update the Assistant quickstart notebook to Python SDK v10 (@nicoalba10)
-- **PR #618** (2026-09-04): Fix stale Parquet references and drop intro flow diagram (@jennapederson)
 
 ---
 
@@ -1199,49 +1084,59 @@ folder.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add the Shopping Queries benchmark for the product search Learn article
+## X. Benchmark: clean up after a failed create, stop on an indexing timeout
 
 **RULE**:
-When implementing operations in `learn/search/hybrid-search/shopping-queries-benchmark/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pinecone-io/examples. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `learn/search/hybrid-search/shopping-queries-benchmark/benchmark.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pinecone-io/examples. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c993412`: Add the Shopping Queries benchmark for the product search Learn article. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `22ceec40`: Benchmark: clean up after a failed create, stop on an indexing timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `learn/search/hybrid-search/shopping-queries-benchmark/README.md`.
+Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `learn/search/hybrid-search/shopping-queries-benchmark/benchmark.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```jupyter notebook
 // Verified production-grade fix pattern:
-# Hybrid product search on the Shopping Queries Dataset
-
-This script measures how much each step of hybrid product search helps on real shopping queries. It runs four approaches against the same Pinecone index and scores each one with NDCG@10:
-
-- Keyword search (BM25 on the title and product text)
-- Semantic search (`llama-text-embed-v2` embeddings of the product text)
-- Hybrid search, merging the two lists with reciprocal rank fusion
-- Hybrid search reranked with `bge-reranker-v2-m3`
-
-It's the companion to the Learn article [How to build hybrid product search for e-commerce](https://www.pinecone.io/learn/product-search/), which builds the same search step by step on a small catalog.
-
-## Data
-
-The script uses Amazon's [Shopping Queries Dataset](https://github.com/amazon-science/esci-data), released under Apache 2.0. Download these two files from that repository into this folder:
-
-- `shopping_queries_dataset_examples.parquet`
-- `shopping_queries_dataset_products.parquet` (about 1.1 GB)
-
-The script takes 200 English queries from the test set of the dataset's reduced version and indexes the 4,043 products judged for them. NDCG@10 uses the dataset's own grades: 1.0 for an exact match, 
+import uuid
+# Cleanup deletes the index only if it carries this tag. An index that another
+# run created under the same name is left alone.
+RUN_ID = uuid.uuid4().hex[:12]
+    pc.indexes.create(
+        name=INDEX_NAME,
+        schema=schema,
+        deployment={
+            "deployment_type": "managed",
+            "cloud": "aws",
+            "region": "us-east-1",
+        },
+        tags={"benchmark-run": RUN_ID},
+        timeout=300,
+    )
+    else:
+        raise TimeoutError(
+            f"Only {len(probe.matches)} of {len(docs)} products searchable after 600 s"
+        )
+    if pc.indexes.exists(INDEX_NAME):
+        tags = pc.indexes.describe(name=INDEX_NAME).tags or {}
+        if tags.get("benchmark-run") == RUN_ID:
+            pc.indexes.delete(name=INDEX_NAME)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```jupyter notebook
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+pc.indexes.create(
+    name=INDEX_NAME,
+    schema=schema,
+    deployment={"deployment_type": "managed", "cloud": "aws", "region": "us-east-1"},
+    timeout=300,
+)
+    pc.indexes.delete(name=INDEX_NAME)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c993412` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `22ceec40` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

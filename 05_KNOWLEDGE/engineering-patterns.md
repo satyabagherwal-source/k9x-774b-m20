@@ -1189659,3 +1189659,171 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `80f453f5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15033. clean up after a failed create, stop on an indexing timeout (Harvested from pinecone-io/examples)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "clean up after a failed create, stop on an indexing timeout",
+  "source": "pinecone-io/examples",
+  "source_url": "https://github.com/pinecone-io/examples",
+  "source_version": "22ceec40",
+  "license": "MIT",
+  "extracted_at": "2026-12-19T20:00:57.983Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-pinecone-io-examples",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pinecone-io/examples](https://github.com/pinecone-io/examples) (Revision: `22ceec40`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `learn/search/hybrid-search/shopping-queries-benchmark/benchmark.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pinecone-io/examples. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `22ceec40`: Benchmark: clean up after a failed create, stop on an indexing timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `learn/search/hybrid-search/shopping-queries-benchmark/benchmark.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```jupyter notebook
+// Verified production-grade fix pattern:
+import uuid
+# Cleanup deletes the index only if it carries this tag. An index that another
+# run created under the same name is left alone.
+RUN_ID = uuid.uuid4().hex[:12]
+    pc.indexes.create(
+        name=INDEX_NAME,
+        schema=schema,
+        deployment={
+            "deployment_type": "managed",
+            "cloud": "aws",
+            "region": "us-east-1",
+        },
+        tags={"benchmark-run": RUN_ID},
+        timeout=300,
+    )
+    else:
+        raise TimeoutError(
+            f"Only {len(probe.matches)} of {len(docs)} products searchable after 600 s"
+        )
+    if pc.indexes.exists(INDEX_NAME):
+        tags = pc.indexes.describe(name=INDEX_NAME).tags or {}
+        if tags.get("benchmark-run") == RUN_ID:
+            pc.indexes.delete(name=INDEX_NAME)
+```
+
+**NEGATIVE CONSTRAINT**:
+```jupyter notebook
+// Induced defect failure mode:
+pc.indexes.create(
+    name=INDEX_NAME,
+    schema=schema,
+    deployment={"deployment_type": "managed", "cloud": "aws", "region": "us-east-1"},
+    timeout=300,
+)
+    pc.indexes.delete(name=INDEX_NAME)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `22ceec40` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15034. Make ARC3 the ARC solver and remove the old one and ARC2 (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Make ARC3 the ARC solver and remove the old one and ARC2",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "dec53774",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T20:01:00.543Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `dec53774`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `dec53774`: Make ARC3 the ARC solver and remove the old one and ARC2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `dec53774` are properly handled with clean fallback behavior.

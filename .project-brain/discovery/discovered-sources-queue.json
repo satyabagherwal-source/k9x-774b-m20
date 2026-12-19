@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T19:48:48.699Z",
+  "updated_at": "2026-12-19T20:01:42.183Z",
   "stats": {
-    "total_discovered": 20519,
-    "approved_pending_harvest": 19524,
+    "total_discovered": 20520,
+    "approved_pending_harvest": 19525,
     "harvested_count": 0,
     "rejected_count": 995,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19486,
+      "COMMUNITY_AND_EXPERT": 19487,
       "OFFICIAL_DOCUMENTATION": 597,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -444483,6 +444483,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md",
         "fileName": "uzairansaruzi-hermex-learnings.md"
+      }
+    },
+    "SRC-F42A750EA4E9": {
+      "id": "SRC-F42A750EA4E9",
+      "url": "https://github.com/pinecone-io/examples/pull/637",
+      "title": "https://github.com/pinecone-io/examples/pull/637",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T20:01:42.183Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
+        "fileName": "pinecone-io-examples-learnings.md"
       }
     }
   }

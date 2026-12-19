@@ -1245,8 +1245,8 @@
     "sourceUrl": "https://huggingface.co/google/gemma-4-31B-it",
     "sourceVersion": "hf-google-gemma-4-31b-it",
     "license": "Open-Source",
-    "contentHash": "5131cb4c3f637f07ffffc7761cf076e4c3bbd2689e0e03a3ec1649c79b6b4eb6",
-    "lastHarvestedAt": "2026-12-14T03:47:32.927Z",
+    "contentHash": "6a7621ba54f9c02cf50b9bc4b240054036d6ea8827c478738af27a5aa0a5c64b",
+    "lastHarvestedAt": "2026-12-19T20:00:44.926Z",
     "learningId": "learn-huggingface-google-gemma-4-31b-it"
   },
   "hf-baai-bge-base-en-v1.5": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "2dc8d706",
+    "sourceVersion": "dec53774",
     "license": "Apache-2.0",
-    "contentHash": "470b618a80178422909e83c8f7b63f4eab8087915c6d9d1e5262c863cbd2683e",
-    "lastHarvestedAt": "2026-12-19T19:06:54.724Z",
+    "contentHash": "28757b28d4bdb501117d76f51d24365600be9fbfd98c4bd4ba9930d5635cfc10",
+    "lastHarvestedAt": "2026-12-19T20:01:01.429Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2583,10 +2583,10 @@
     "repository": "pinecone-io/examples",
     "platform": "github",
     "sourceUrl": "https://github.com/pinecone-io/examples",
-    "sourceVersion": "4c993412",
+    "sourceVersion": "22ceec40",
     "license": "MIT",
-    "contentHash": "576e0727a4aeac074b4444f2c2d2520e551901532f0d5252b98ace128b6e4058",
-    "lastHarvestedAt": "2026-12-18T12:26:34.421Z",
+    "contentHash": "9fba374b2f0856b451a61c01265136b26ed63109dcd31d971556cb2048804541",
+    "lastHarvestedAt": "2026-12-19T20:00:58.880Z",
     "learningId": "learn-github-pinecone-io-examples"
   },
   "davidhdev-react-bits": {
@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "d5e90b81",
+    "sourceVersion": "a3d265a5",
     "license": "NOASSERTION",
-    "contentHash": "329913249ccf26df5d8bf35fa414cdb608f56d26edbacab5ce56e82914e43710",
-    "lastHarvestedAt": "2026-12-18T02:40:01.835Z",
+    "contentHash": "4b12bd60da1cd5785b7ed3f21fc1da420aecd16aee182bfb54b1a8101cd0b088",
+    "lastHarvestedAt": "2026-12-19T20:00:46.057Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {

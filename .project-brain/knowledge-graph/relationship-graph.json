@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T18:40:15.779Z",
+  "updated_at": "2026-12-19T20:01:38.749Z",
   "statistics": {
-    "total_nodes": 1112,
+    "total_nodes": 1113,
     "total_edges": 389,
     "domain_distribution": {
-      "D": 536,
+      "D": 537,
       "M": 1,
       "H": 292,
       "J": 39,
@@ -24781,6 +24781,28 @@
       ],
       "created_at": "2026-12-19T18:40:15.778Z",
       "updated_at": "2026-12-19T18:40:15.778Z"
+    },
+    "DOM-D-4B35CCBC": {
+      "id": "DOM-D-4B35CCBC",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): FalkorDB/FalkorDB",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  \n> **Source**: github ([https://github.com/FalkorDB -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  \n> **Source**: github ([https://github.com/FalkorDB",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://falkordb-falkordb/falkordb-falkordb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T20:01:05.734Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (falkordb-falkordb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-19T20:01:38.749Z",
+      "updated_at": "2026-12-19T20:01:38.749Z"
     }
   },
   "edges": [

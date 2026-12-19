@@ -4,17 +4,17 @@
 {
   "source_repository": "FalkorDB/FalkorDB",
   "source_url": "https://github.com/FalkorDB/FalkorDB",
-  "source_version": "d5e90b81",
+  "source_version": "a3d265a5",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-18T02:40:02.187Z",
+  "timestamp": "2026-12-19T20:00:46.447Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-falkordb-falkordb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `d5e90b81`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-18T02:40:02.187Z`  
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `a3d265a5`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-19T20:00:46.447Z`  
 > **Learning ID**: `learn-github-falkordb-falkordb`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T02:40:00.244Z  
+> **Harvest Timestamp**: 2026-12-19T20:00:45.098Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10599 stars
+- **Stars / Engagement**: 10600 stars
 
 ---
 
@@ -1376,165 +1376,458 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e9a69ba` (2026-12-17)
-**Commit Message**: fix(parser): match the CYPHER parameter prefix in any case (#4250)
+### Incident Patch 1: `a3d265a5` (2026-12-18)
+**Commit Message**: fix: graph registry keyed by graph identity, not name (#2782) (#3424)
 
-`parse_parameters` compared the leading identifier to "CYPHER" exactly,
-so `cypher a=1 RETURN $a` left the prefix unparsed and failed as a syntax
-error. Every other keyword is case-insensitive, and the C engine's
-grammar matches the prefix as `[Cc][Yy][Pp][Hh][Ee][Rr]` followed by a
-word boundary. Compare ignoring ASCII case; the lexer already yields the
-whole identifier, so `cypherx` is still not taken for the prefix.
+* fix: graph registry keyed by graph identity, not name (#2782)
 
-Co-authored-by: akhandagrwl-29 <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: Avi Avni <[REDACTED_EMAIL]>
+GRAPH_REGISTRY was keyed by key name only, so the same name in two Redis
+databases displaced the first graph: debug builds panicked, release builds
+left the first graph rejecting every write. MOVE and SWAPDB hit the same
+failure.
 
-**File**: `graph/src/parser/cypher.rs` (modified, +31/-1)
+The registry is now keyed by the graph's own pointer and records each
+graph's (db, name). RENAME and MOVE relocate the entry from the key's value,
+SWAPDB swaps db fields. Multi-key RDB save/load, virtual keys, telemetry and
+the constraint-settle replication now address the graph's own db.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix: SAVE slices belong to the graph their key holds; telemetry batches group by graph identity; MOVE deletes the source telemetry stream
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix: MOVE deletes the source telemetry stream only for a graph; read the stream length before another query logs
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix: MOVE deletes a graph's telemetry stream by the moved value, not by a lossy key name
+
+move_from matched the moved key's los
+
+**File**: `proofs/FINDINGS.md` (modified, +0/-2)
 ```diff
-@@ -386,7 +386,7 @@ impl<'a> Parser<'a> {
-             keyword: None,
-         }) = self.lexer.current()
-         {
--            if id.as_str() == "CYPHER" {
-+            if id.eq_ignore_ascii_case("CYPHER") {
-                 self.lexer.next();
-                 let mut state = self.save_state();
-                 while let Some(id) = self.try_parse_ident() {
-@@ -4370,4 +4370,34 @@ mod tests {
-             assert!(Parser::new(query).parse().is_ok(), "rejected {query:?}");
-         }
-     }
-+
-+    // The `CYPHER` parameter prefix is a keyword, so like every other keyword
-+    // it matches in any case, as it does in the C engine.
-+    #[test]
-+    fn cypher_prefix_is_case_insensitive() {
-+        for prefix in ["CYPHER", "cypher", "Cypher", "cYpHeR"] {
-+            let query = format!("{prefix} a=1 RETURN $a");
-+            let (params, rest) = Parser::new(&query)
-+                .parse_parameters()
-+                .unwrap_or_else(|e| panic!("{query:?}: {e}"));
-+            assert_eq!(params.len(), 1, "{query:?}");
-+            assert!(matches!(params.get("a"), Some(Value::Int(1))), "{query:?}");
-+            assert_eq!(rest.trim_start(), "RETURN $a", "{query:?}");
-+        }
-+
-+        // A second prefix need not repeat the first one's spelling.
-+        let (params, rest) = Parser::new("CYPHER a=1 cypher b=2 RETURN $a + $b")
-+            .parse_parameters()
-+            .unwrap();
-+        assert!(matches!(params.get("a"), Some(Value::Int(1))));
-+        assert!(matches!(params.get("b"), Some(Value::Int(2))));
-+        assert_eq!(rest.trim_start(), "RETURN $a + $b");
-+
-+        // Only the whole word is the prefix.
-+        for query in ["cypherx a=1 RETURN $a", "CYPHER_ a=1 RETURN $a"] {
-+            let (params, rest) = Parser::new(query).parse_parameters().unwrap();
-+            assert!(params.is_empty(), "{query:?}");
-+            assert_eq!(rest.trim_start(), query);
-+        }
-+    }
- }
+@@ -30,7 +30,6 @@ A bug is **confirmed** only if a repro against the real Rust shows it, and it is
+ - **Config rewrite** (confirmed live on add693e1a; not filed): native configs accept values through the load-argument path or `GRAPH.CONFIG SET` that their native range rejects, so `CONFIG REWRITE` saves a line the next start refuses and the server aborts. Live on add693e1a (#3419, the `VKEY_MAX_ENTITY_COUNT` fix, is merged and does not change this): `loadmodule … CACHE_SIZE 2000` → `graph.CACHE_SIZE 2000` → restart "argument must be between 0 and 1000 inclusive … aborting"; `GRAPH.CONFIG SET JS_HEAP_SIZE 5000000000` → restart "between 0 and 4294967296 … aborting". Lean also shows `THREAD_COUNT` > 1024 and `NODE_CREATION_BUFFER` > 2^30 by load argument. C writes no `graph.*` lines on rewrite. Lean `ConfigRewrite.rewrite_reload_counterexamples`.
+ - **Module-load and config arguments**: C's `strtoll` skips leading whitespace and Rust's integer parsing does not, so `--loadmodule … CACHE_SIZE " 10"` and `GRAPH.CONFIG SET RESULTSET_SIZE " 5"` succeed on C and are refused by Rust (`leading_space_divergence`, confirmed live on add693e1a: `CACHE_SIZE " 10"` aborts module load on Rust, C loads and reports 10). Rust accepts `INDEX_WORKER_THREADS`, `BOLT_PORT`, `EFFECTS_COMPRESSION`, which C refuses (`rust_only_names`, intended).
+ - **Redis layer**: loose TIMEOUT/version/arity parsing; several output-format differences.
+-- #2782 (srv): GRAPH_REGISTRY is keyed by name, not (db, name), so CREATE `shared` in db0, db1, db0 → the third write aborts with "deleted or replaced" (C ok ×3; live on add693e1a: Rust "graph was deleted or replaced while the query was running, aborting"). Lean bug2782_same_name_other_db_aborts; property KeyspaceRegistered. Fix pending in #3424 (open).
+ - **`shutdown_within`** (latent; #3502 merged; `search_concurrency` `PoolWithin`, repro `proofs/search_concurrency/repro/threadpool_within.rs`): a `shutdown_within(50ms)` behind a concurrent blocking `shutdown()` waits on the `workers` mutex, which `shutdown` holds across `join` (`threadpool.rs:155-158`, `:175`), past its limit and forever if a job never returns (`within_blocks_behind_shutdown`, `holdEnd_ge`; live earlier: still blocked after 3 s; not re-run on add693e1a, code unchanged). It now has a production caller, `OnlineBuild::stop_within` (`index/falkordb/online_build.rs:236`), but that pool is only ever stopped through `shutdown_within`, so the two never race there: still latent.
+ - #3226 (idx locks): a write that commits while its own index scan is open (scan below LIMIT) re-takes the RediSearch spec lock as a writer while holding it as a reader, and the server aborts at spec.c:2304; the same path takes the GIL while holding RediSearch's global lock (stall with RESTORE). It needs a Fulltext or Vector index (Range indexes are native since #3751): live on add693e1a, `CREATE FULLTEXT INDEX FOR (n:W) ON (n.s)` over 2000 nodes then `CALL db.idx.fulltext.queryNodes('W','hello') YIELD node WITH node LIMIT 10 SET node.s = node.s + ' x' RETURN count(node)` aborts the server ("attempted to upgrade a spec read lock to a write lock", spec.c:2304). The RESTORE stall and the BGSAVE pending-slots mutex (issue part 2) were not re-run. Lean SC.Locks.bug3226_open_scan_upgrade; property noReacquire. Fix pending in #3223 (open).
+ - **W2-pending-2** (stats): entities created and deleted in the same segment vanish from the stats (cancel path `pending.rs:841-960`, `cancelled_nodes.insert` `:877`; counters in `commit`, `:1379`, `:1434-1458`, `:1463`). Confirmed live on add693e1a: `CREATE (a:L {v:1, w:2}) DELETE a` → Rust `Labels added: 1`, C `Labels added: 1, Nodes created: 1, Properties set: 2, Nodes deleted: 1`; `CREATE (a)-[r:R {v:1}]->(b) DELETE a, b` → Rust no counters, C `Nodes created: 2, Properties set: 1, Relationships created: 1, Nodes deleted: 2, Relationships deleted: 1`.
+@@ -93,7 +92,6 @@ A bug is **confirmed** only if a repro against the real Rust shows it, and it is
+ 
+ - **W2-effects-1**: a write that only registers a name ships no payload (`runtime/ops/commit.rs:107`, `pending.rs:1986` `effects_count`; Lean `gate_drops_schema_only`). Example: `OPTIONAL MATCH (n:Nope) SET n:L6`. The next payload is refused, which forces a full resync, and during AOF load the server exits. Confirmed live on add693e1a with a replica: after `OPTIONAL MATCH (n:Nope) SET n:L7`, `CREATE (:L7)` on the primary made the replica log "Diverged payload" and force a full resync (`sync_full` 1 → 2).
+ - **W2-effects-4**: a refused buffer's CREATE_INDEX is not rolled back, because the Indexer is shared by `Arc` across versions (`effects/v3/apply.rs:477`, `index/indexer.rs:149-165`; code-checked on add693e1a, not re-run).
+-- #2653 (store): a non-UTF-8 graph key is replicated and signalled through from_utf8_lossy (`\xc3(bin` → `\xef\xbf\xbd(bin`), so the replica writes a different key (live on add693e1a: primary key `\xc3(bin`, replica key `\xef\xbf\xbd(bin`). Lean bug2653_nonutf8_key_m
 ```
 
----
-
-### Incident Patch 2: `d5e90b81` (2026-12-17)
-**Commit Message**: Fix UDF maps with __proto__ point values (#4235)
-
-* Fix UDF maps with __proto__ point values
-
-Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
-
-* fix(udf): propagate object key enumeration errors
-
-Addresses the PR review by returning enumeration errors instead of silently producing an empty map.
-
-Co-authored-by: Copilot App <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: gkorland <[REDACTED_EMAIL]>
-Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
-Co-authored-by: Copilot App <[REDACTED_EMAIL]>
-
-**File**: `graph/src/udf/type_convert.rs` (modified, +51/-4)
+**File**: `proofs/graph_persist/GraphPersist/Persist.lean` (modified, +4/-0)
 ```diff
-@@ -354,7 +354,12 @@ fn js_to_value_level(
-             return Ok(entity);
-         }
+@@ -1,5 +1,6 @@
+ import GraphPersist.Persist.RoundTrip
+ import GraphPersist.Persist.MultiLoad3
++import GraphPersist.Persist.MultiDb
+ import GraphPersist.Persist.Indexes
+ import GraphPersist.Persist.IdBound
+ /-!
+@@ -33,6 +34,9 @@ schema, payload directory, then each payload. This file models the encoder
+   holds more than `vkey_max` entities, key 0 holds every matrix.
+ * `multi_load` (`MultiLoad3.lean`) — the multi-key decode accumulates the same pending graph whatever
+   order Redis hands the keys over in, and that graph is the single-key one.
++* `multi_load_db`, `two_dbs_same_name` (`MultiDb.lean`) — `DECODE_STATE` keyed by
++  `(db, graph name)`: a graph finalizes at its own `(db, name)` whatever other graphs'
++  keys are interleaved, so one name in two databases no longer collides (#2782).
+ * `rebuild_calls`, `rebuild_entity`, `rebuild_meta_first` (`Indexes.lean`) — one
+   `create_index_sync` per (attribute, field) in `field_order`, language/stopwords carried
+   by the first full-text field only.
+```
+
+**File**: `proofs/graph_persist/GraphPersist/Persist/KeyRT.lean` (modified, +1/-1)
+```diff
+@@ -164,7 +164,7 @@ theorem key_rt (C : Codecs M Tn Nm Ix Cn) (g : G M Tn Nm Ix Cn) (hw : WF C g) (K
+ ENCODING_VERSION = 20` (serializers/mod.rs). -/
+ def checkVer (encver : Int) : Bool := decide (19 ≤ encver) && decide (encver ≤ 20)
  
--        if let Ok(ftype) = obj.get::<_, String>("__falkor_type")
-+        let keys: Vec<String> = obj
-+            .keys::<String>()
-+            .collect::<Result<_, _>>()
-+            .map_err(|e| format!("Object keys error: {e}"))?;
-+        if keys.iter().any(|key| key == "__falkor_type")
-+            && let Ok(ftype) = obj.get::<_, String>("__falkor_type")
-             && ftype == "point"
-         {
-             let lat: f64 = obj.get("latitude").map_err(|e| format!("{e}"))?;
-@@ -401,9 +406,8 @@ fn js_to_value_level(
-             return Err(udf_nesting_error());
-         }
-         // Filter out internal __falkor_* metadata, but keep escaped user keys (__falkor_esc_*)
--        let keys: Vec<String> = obj
--            .keys::<String>()
--            .filter_map(Result::ok)
-+        let keys: Vec<String> = keys
-+            .into_iter()
-             .filter(|k| !k.starts_with("__falkor_") || k.starts_with("__falkor_esc_"))
-             .collect();
-         let mut map = Vec::with_capacity(keys.len());
-@@ -568,4 +572,47 @@ mod nesting_tests {
-             assert_eq!(js_to_value(js).unwrap(), v);
-         });
-     }
+--- RUST src/serializers/decoder/mod.rs `rdb_load_graph` [PROVEN] Persist.rdbLoad (version gate checkVer) + rdbKey (+ stepKey for key_count > 1): key_rt, run_keys, run_prefix_pending, multi_load (any key order); key_count 1: key_rt K=1 + fold_build; key_rt_ver, rdbLoad_refuses; #3967 RelationMatrices tensors pass push_tensor (Persist.decTns; WF.tfit): decTns_rt0, decTn_refuses; #3643 check_header (2^34 id cap): IdBound.rdbKeyChecked: key_rt_ver_checked (within the cap); COUNTEREXAMPLE key_rt_ver_fails_past_id_bound
++-- RUST src/serializers/decoder/mod.rs `rdb_load_graph` [PROVEN] Persist.rdbLoad (version gate checkVer) + rdbKey (+ stepKey for key_count > 1): key_rt, run_keys, run_prefix_pending, multi_load (any key order); DECODE_STATE keyed by (db, graph name), meta_keys (db, key) (#3424): Persist.stepKeyDb/runKeysDb: runKeysDb_sep, multi_load_db, two_dbs_same_name; key_count 1: key_rt K=1 + fold_build; key_rt_ver, rdbLoad_refuses; #3967 RelationMatrices tensors pass push_tensor (Persist.decTns; WF.tfit): decTns_rt0, decTn_refuses; #3643 check_header (2^34 id cap): IdBound.rdbKeyChecked: key_rt_ver_checked (within the cap); COUNTEREXAMPLE key_rt_ver_fails_past_id_bound
+ /-- `rdb_load_graph(rdb, encver, ..)` (:112): the gate, then `rdbKey`, before any read. -/
+ def rdbLoad (C : Codecs M Tn Nm Ix Cn) (encver : Int) : Dec (Hdr Nm × Sch Nm Ix Cn × List (PR M Tn)) :=
+   if checkVer encver then rdbKey C else Dec.fail
+```
+
+**File**: `proofs/graph_persist/GraphPersist/Persist/MultiDb.lean` (added, +205/-0)
+```diff
+@@ -0,0 +1,205 @@
++import GraphPersist.Persist.MultiLoad3
++/-! # `DECODE_STATE` across graphs and databases (decoder/mod.rs, #3424)
 +
-+    #[test]
-+    fn object_key_enumeration_failure_is_an_error() {
-+        in_js_on_worker_stack(|ctx| {
-+            let object: JsValue = ctx
-+                .eval("new Proxy({a: 1}, { ownKeys() { throw new Error('cannot enumerate'); } })")
-+                .unwrap();
-+            let err = js_to_value(object).unwrap_err();
-+            assert!(err.starts_with("Object keys error:"), "{err}");
-+        });
-+    }
++`rdb_load_graph(rdb, db, encver, key_name, cache_size)`, `key_count > 1` branch, on the
++whole `DECODE_STATE` (serializers/mod.rs): `pending` and `finalized` are keyed by the
++`DbKey` `(db, hdr.graph_name)`, and a virtual key is recorded in `meta_keys` as
++`(db, key_name)`. `stepKeyDb` runs `Pending.stepKey` — the step of one graph's entry — on
++the entry `(db, hdr.graph_name)` and leaves every other entry alone.
 +
-+    #[test]
-+    fn proto_point_key_does_not_change_map_type() {
-+        ensure_init();
-+        in_js_on_worker_stack(|ctx| {
-+            let g = Graph::new(16, 16, 1, 0, "udf_proto_key");
-+            let v = Value::Map(Arc::new(
-+                [
-+                    (ArcStr::from("a"), Value::Int(1)),
-+                    (
-+                        ArcStr::from("__proto__"),
-+                        Value::Point(crate::runtime::value::Point::new(1.0, 2.0)),
-+                    ),
-+                    (ArcStr::from("b"), Value::Int(2)),
-+                ]
-+                .into_iter()
-+                .collect(),
-+            ));
++* `runKeysDb_sep` — an entry's fate depends only on the keys of that `(db, graph name)`:
++  the keys of other graphs, interleaved in any way, do not touch it.
++* `multi_load_db` — `multi_load` on the whole state: a graph of database `d`, its keys
++  loaded in any order, finalizes at `(d, name)`, and `meta_keys` gets its virtual keys,
++  each with `d`.
++* `two_dbs_same_name` — two graphs of one name in two databases, their keys interleaved in
++  any way, each finalize to themselves (#2782: keyed by name, their slices were folded into
++  one pending graph).
++-/
++namespace GraphPersist.Persist
++open GraphPersist
 +
-+            let js = value_to_js(ctx, &v, &g, None).unwrap();
-+            let round_tripped = js_to_value(js).unwrap();
-+            let expected = Value::Map(Arc::new(
-+                [
-+                    (ArcStr::from("a"), Value::Int(1)),
-+                    (ArcStr::from("b"), Value::Int(2)),
-+                ]
-+                .into_iter()
-+                .collect(),
-+            ));
-+            assert_eq!(round_tripped, expected);
-+        });
-+    }
- }
++variable {M Tn Nm Ix Cn : Type} [DecidableEq Nm]
++
++/-- `DECODE_STATE`'s `pending`, `finalized` and `meta_keys`. -/
++structure DSM (M Tn Nm Ix Cn : Type) where
++  pending : Int × Nm → Option (PG M Tn Nm Ix Cn)
++  finalized : Int × Nm → Option (Restore M Tn Nm Ix Cn)
++  metaKeys : List (Int × Nm)
++
++def DSM.empty : DSM M Tn Nm Ix Cn := ⟨fun _ => none, fun _ => none, []⟩
++
++/-- The entry `k`, as the one-graph state `stepKey` works on. -/
++def DSM.at (dsm : DSM M Tn Nm Ix Cn) (k : Int × Nm) : DS M Tn Nm Ix Cn := ⟨dsm.pending k, dsm.finalized k, []⟩
++
++/-- One key as `rdb_load_graph` sees it after its reads: its database (`io_db`), name, the
++header and schema it carries and its payloads. -/
++structure LKey (M Tn Nm Ix Cn : Type) where
++  db : Int
++  kn : Nm
++  hdr : Hdr Nm
++  sch : Sch Nm Ix Cn
++  prs : List (PR M Tn)
++
++/-- The `DbKey` of the graph a key belongs to: `(db, hdr.graph_name)`. -/
++def LKey.gk (it : LKey M Tn Nm Ix Cn) : Int × Nm := (it.db, it.hdr.name)
++
++/-- `rdb_load_graph`'s multi-key branch on the whole state; also returns `is_virtual`. -/
++def stepKeyDb (C : Codecs M Tn Nm Ix Cn) (dsm : DSM M Tn Nm Ix Cn) (it : LKey M Tn Nm Ix Cn) :
++    DSM M Tn Nm Ix Cn × Bool :=
++  let r := stepKey C (dsm.at it.gk) it.kn it.hdr it.sch it.prs
++  (⟨fun k => if k = it.gk then r.1.pending else dsm.pending k,
++    fun k => if k = it.gk then r.1.finalized else dsm.finalized k,
++    dsm.metaKeys ++ r.1.metaKeys.map (it.db, ·)⟩, r.2)
++
++def runKeysDb (C : Codecs M Tn Nm Ix Cn) : DSM M Tn Nm Ix Cn → List (LKey M Tn Nm Ix Cn) → DSM M Tn Nm Ix Cn
++  | dsm, [] => dsm
++  | dsm, it :: rest => runKeysDb C (stepKeyDb C dsm it).1 rest
++
++/-- Two states agree on entry `k`. -/
++def Agree (k : Int × Nm) (a b : DSM M Tn Nm Ix Cn) : Prop := a.pending k = b.pending k ∧ a.finalized k = b.finalized k
++
++theorem step_agree (C : Codecs M Tn Nm Ix Cn) (k : Int × Nm) (a b : DSM M Tn Nm Ix Cn) (it : LKey M Tn Nm Ix Cn)
++    (h : Agree k a b) : Agree k (stepKeyDb C a it).1 (stepKeyDb C b it).1 := by
++  by_cases hk : k = it.gk
++  · subst hk; simp [Agree, stepKeyDb, DSM.at, h.1, h.2]
++  · simp [Agree, stepKeyDb, hk, h.1, h.2]
++
++theorem step_other (C : Codecs M Tn Nm Ix Cn) (k : Int × Nm) (a : DSM M Tn Nm Ix Cn) (it : LKey M Tn Nm Ix Cn)
++    (hk : it.gk ≠ k) : Agree k (stepKeyDb C a it).1 a := by
++  simp [Agree, stepKeyDb, Ne.symm hk]
++
++theorem run_agree (C : Codecs M Tn Nm Ix Cn) (k : Int × Nm) :
++    ∀ (items : List (LKey M Tn Nm Ix Cn)) (a b : DSM M Tn Nm Ix Cn), Agree k a b →
++      Agree k (runKeysDb C a items) (runKeysDb C b items)
++  | [], _, _, h => h
++  | it :: rest, a, b, h => run_agree C k rest _ _ (step_agree C k a b it h)
++
++/-- **Separation.** Entry `k` after any sequence of keys is what the keys of graph `k`
++alone make of it. -/
++theorem runKeysDb_sep (C : Codecs M Tn Nm Ix Cn) (k : Int × Nm) :
++    ∀ (items : List (LKey M Tn Nm Ix Cn)) (dsm : DSM M Tn Nm Ix Cn),
++      Agree k (runKeysDb C dsm items) (runKeysDb C dsm (items.filter fun it => it.gk = k))
++  | [], _ => ⟨rfl, rfl⟩
++  | it :: rest, dsm => by
++    by_cases hk : it.gk = k
++    · simp only [runKeysDb, List.filter_cons, hk, decide_true, ite_true]
++      exact runKeysDb_sep C k rest _
++    · simp only [runKeysDb, List.filter_cons, hk, decide_false]
++      have h1 := runKeysDb_sep C k rest (stepKeyDb C dsm it).1
++      have h2 := run_agree C k (rest.filter fun it => it.gk = k) _ _ (step_other C k dsm it hk)
++      exact ⟨h1.1.trans h2.1, h1.2.trans h2.2⟩
++
++/-- `stepKey`'s entry does not depend on the meta keys recorded so far. -/
++theorem stepKey_meta (C : Codecs M Tn Nm Ix Cn) (ds : DS M Tn Nm Ix Cn) (kn : Nm) (h : Hdr Nm) (s : Sch Nm Ix Cn)
++    (prs : List (PR M Tn)) :
++    (stepKey C ds kn h s prs).1 =
++      ⟨(stepKey C ⟨ds.pending, ds.finalized, []⟩ kn h s prs).1.pending,
++       (stepKey C ⟨ds.pending, 
+```
+
+**File**: `proofs/graph_persist/GraphPersist/RedisType.lean` (modified, +5/-2)
+```diff
+@@ -1,9 +1,12 @@
+ import GraphPersist.RedisType.AuxData
+ import GraphPersist.RedisType.Uuid
++import GraphPersist.RedisType.Db
+ import GraphPersist.RedisType.VKeys
++import GraphPersist.RedisType.Sweep
+ import GraphPersist.RedisType.Load
+ import GraphPersist.RedisType.WrongType
+ /-! `src/redis_type.rs` — see the module headers: `AuxData` (aux fields, persistence
+-events, fork hook, graphmeta stubs), `Uuid` (virtual-key names), `VKeys` (virtual keys on
+-save, `graph_rdb_save`, the stale-key sweeps), `Load` (`graph_rdb_load`, placeholders,
++events, fork hook, graphmeta stubs), `Uuid` (virtual-key names), `Db` (`io_db`, `in_db`,
++`for_each_db`, `RestoreDb`), `VKeys` (virtual keys on save, `graph_rdb_save`,
++`save_key_slice`, keyed by `(db, name)`), `Sweep` (the stale-key sweeps), `Load` (`graph_rdb_load`, placeholders,
+ `finalize_pending_graphs`), `WrongType` (`wrong_type_compat`). -/
+```
+
+**File**: `proofs/graph_persist/GraphPersist/RedisType/AuxData.lean` (modified, +14/-14)
+```diff
+@@ -6,12 +6,12 @@ Source: origin/main `5c7af54f2` (line numbers re-pinned there).
+ | here | there |
+ | --- | --- |
+ | `It`, `loadU`, `loadBuf` | the RDB aux stream: `save_unsigned`/`save_string`, `load_unsigned`/`load_string_buffer` |
+-| `auxSave`               | `graph_aux_save` (:272-290) |
+-| `auxLoad`               | `graph_aux_load` (:293-334) |
+-| `metaAuxLoad`           | `graphmeta_aux_load` (:981-991) |
+-| `Sub`, `onPersistence`  | `on_persistence` (:384-413; strips telemetry at every start) |
+-| `preFork`               | `pre_fork_prepare` (:360-370) |
+-| `metaFree`              | `graphmeta_free` (:971-977); `graphmeta_rdb_save` is `VKeys.metaSave` |
++| `auxSave`               | `graph_aux_save` |
++| `auxLoad`               | `graph_aux_load` |
++| `metaAuxLoad`           | `graphmeta_aux_load` |
++| `Sub`, `onPersistence`  | `on_persistence` (strips telemetry at every start) |
++| `preFork`               | `pre_fork_prepare` |
++| `metaFree`              | `graphmeta_free`; `graphmeta_rdb_save` is `VKeys.metaSave` |
+ 
+ Names and scripts are byte strings; `String::from_utf8_lossy` is the identity on the UTF-8
+ the module itself writes (a Rust `String`), so it is not modelled further.
+@@ -41,18 +41,18 @@ inductive When where
+   | after
+   deriving DecidableEq, Repr
+ 
+-/-- `strip_trailing_nul` (:266): one trailing NUL. -/
++/-- `strip_trailing_nul`: one trailing NUL. -/
+ def strip (b : List UInt8) : List UInt8 := stripNul b
+ 
+ -- RUST src/redis_type.rs `graph_aux_save` [PROVEN] RedisType.auxSave: aux_roundtrip, aux_after
+-/-- `graph_aux_save` (:272): before the keys, the UDF libraries as `count, (name, code)*`,
++/-- `graph_aux_save`: before the keys, the UDF libraries as `count, (name, code)*`,
+ each NUL-terminated (`save_string_nul`, :248); after the keys, a `0` placeholder. -/
+ def auxSave (w : When) (libs : List (List UInt8 × List UInt8)) : List It :=
+   match w with
+   | .before => .u libs.length :: libs.flatMap fun (n, c) => [.buf (nulTerm n), .buf (nulTerm c)]
+   | .after => [.u 0]
+ 
+-/-- The library loop of `graph_aux_load` (:302-314). -/
++/-- The library loop of `graph_aux_load`. -/
+ def readLibs : Nat → List It → Option (List (List UInt8 × List UInt8) × List It)
+   | 0, r => some ([], r)
+   | k + 1, r =>
+@@ -76,7 +76,7 @@ structure AuxOut (Lib : Type) where
+   rest : List It
+ 
+ -- RUST src/redis_type.rs `graph_aux_load` [PROVEN] RedisType.auxLoad: aux_roundtrip, aux_after, aux_truncated, strip_keeps_inner_nul (UdfRepo::deserialize/register_udf are inputs)
+-/-- `graph_aux_load` (:293). -/
++/-- `graph_aux_load`. -/
+ def auxLoad {Lib : Type} (deser : List (List UInt8 × List UInt8) → Option (List Lib)) (w : When) (s : List It) :
+     AuxOut Lib :=
+   match w with
+@@ -127,7 +127,7 @@ theorem aux_truncated {Lib : Type} (deser : List (List UInt8 × List UInt8) →
+   simp [auxLoad, loadU, readLibs, loadBuf]
+ 
+ -- RUST src/redis_type.rs `graphmeta_aux_load` [PROVEN] RedisType.metaAuxLoad: metaAuxLoad_spec
+-/-- `graphmeta_aux_load` (:903): one placeholder read, finalize after the keys, always 0. -/
++/-- `graphmeta_aux_load`: one placeholder read, finalize after the keys, always 0. -/
+ def metaAuxLoad (w : When) (s : List It) : Nat × Bool × List It :=
+   (0, w == .after, ((loadU s).map Prod.snd).getD s)
+ 
+@@ -157,7 +157,7 @@ inductive Act where
+   deriving DecidableEq, Repr
+ 
+ -- RUST src/redis_type.rs `on_persistence` [PROVEN] RedisType.onPersistence: onPersistence_spec, onPersistence_strip, onPersistence_sync_order (#3844 strip_telemetry_streams at every start)
+-/-- `on_persistence` (:384): the actions it takes, in order. -/
++/-- `on_persistence`: the actions it takes, in order. -/
+ def onPersistence : Sub → List Act
+   | .syncRdbStart => [.createVKeys, .stripTelemetry]
+   | .rdbStart | .aofStart | .syncAofStart => [.stripTelemetry]
+@@ -183,7 +183,7 @@ theorem onPersistence_strip (s : Sub) :
+ theorem onPersistence_sync_order : onPersistence .syncRdbStart = [.createVKeys, .stripTelemetry] := rfl
+ 
+ -- RUST src/redis_type.rs `pre_fork_prepare` [PROVEN] RedisType.preFork: preFork_spec (wait_all = GraphBLAS effect)
+-/-- `pre_fork_prepare` (:360): only on the main thread, wait on every registered graph. -/
++/-- `pre_fork_prepare`: only on the main thread, wait on every registered graph. -/
+ def preFork {Gr : Type} (isMain : Bool) (registry : List Gr) : List Gr :=
+   if isMain then registry else []
+ 
+@@ -192,7 +192,7 @@ theorem preFork_spec {Gr : Type} (isMain : Bool) (registry : List Gr) :
+   cases isMain <;> simp [preFork]
+ 
+ -- RUST src/redis_type.rs `graphmeta_free` [PROVEN] RedisType.metaFree: metaFree_spec
+-/-- `graphmeta_free` (:893): frees the dummy byte iff the pointer is non-null; returns the
++/-- `graphmeta_free`: frees the dummy byte iff the pointer is non-null; returns the
+ number of frees. -/
+ def metaFree (p : Option Unit) : Nat := if p.isSome then 1 else 0
+ 
+```
+
+**File**: `proofs/graph_persist/GraphPersist/RedisType/Db.lean` (added, +114/-0)
+```diff
+@@ -0,0 +1,114 @@
++/-! # Logical databases (redis_type.rs, #3424)
++
++| here | there |
++| --- | --- |
++| `ioDb`        | `io_db`: `RedisModule_GetDbIdFromIO` (FFI); its result is the `db` input of the load and save models |
++| `selectDb`    | `RedisModule_SelectDb(ctx, d)` (FFI): `ok d` = it returns `REDISMODULE_OK`; on failure the selection is unchanged |
++| `restoreDrop` | `RestoreDb::drop` (`graph_core.rs` since #3424): select the database saved when the guard was made |
++| `inDb`        | `in_db`: save the selected db, select `db`, run `f`, restore; `None` when `db` does not exist |
++| `forEachLoop`, `forEachDb` | `for_each_db`: select db `0, 1, …` until `SelectDb` fails, running `f` in each one `RedisModule_DbSize` reports non-empty, then restore |
++
++The context's selected database is the state `sel`; a callback `f` is a function of the
++database selected when it runs (that is the only part of the context it reads).
++`for_each_db`'s `while` loop is modelled with fuel: Redis has finitely many databases
++(`databases` in redis.conf), and `forEachDb_spec` holds for any fuel at least that number.
++The db counter is an `i32` starting at 0; it stays below that number, far from overflow.
++
++* `inDb_spec` — `in_db` runs `f` in `db` iff `db` exists, and the selection is restored.
++* `forEachDb_spec` — `for_each_db` runs `f` exactly in the non-empty databases `0..N`, in
++  order, and the selection is restored.
++-/
++namespace GraphPersist.RedisType
++
++-- RUST src/redis_type.rs `io_db` [AXIOMATISED] RedisModule_GetDbIdFromIO (FFI): RedisType.ioDb/ioDb_spec (the db is an input)
++/-- `io_db`: the database of the key an RDB callback runs for (`RedisModule_GetDbIdFromIO`,
++FFI; its answer is the input). -/
++def ioDb (dbOfIO : Int) : Int := dbOfIO
++
++theorem ioDb_spec (d : Int) : ioDb d = d := rfl
++
++/-- `RedisModule_SelectDb(ctx, d)`: the new selection and whether it returned `REDISMODULE_OK`. -/
++def selectDb (ok : Int → Bool) (sel d : Int) : Int × Bool :=
++  if ok d then (d, true) else (sel, false)
++
++-- RUST src/graph_core.rs `RestoreDb::of` [PROVEN] RedisType.inDb/forEachDb (`saved := sel`, RedisModule_GetSelectedDb = FFI): inDb_spec, forEachDb_spec
++-- RUST src/graph_core.rs `<RestoreDb as Drop>::drop` [PROVEN] RedisType.restoreDrop (graph_core::select_db of the saved db): restoreDrop_spec, inDb_spec, forEachDb_spec (SelectDb = FFI input)
++/-- `RestoreDb::drop`: `RedisModule_SelectDb(self.ctx, self.db)`. -/
++def restoreDrop (ok : Int → Bool) (sel saved : Int) : Int := (selectDb ok sel saved).1
++
++/-- The guard restores the database it saved whenever that database exists — always, as it
++was the selected one when the guard was made. -/
++theorem restoreDrop_spec (ok : Int → Bool) (sel saved : Int) (h : ok saved = true) :
++    restoreDrop ok sel saved = saved := by simp [restoreDrop, selectDb, h]
++
++-- RUST src/redis_type.rs `in_db` [PROVEN] RedisType.inDb: inDb_spec (f runs with db selected, original db restored; None when SelectDb fails), inDb_fst
++/-- `in_db(ctx, db, f)`: returns `f`'s result (or `None`) and the selection afterwards. -/
++def inDb {R : Type} (ok : Int → Bool) (sel db : Int) (f : Int → R) : Option R × Int :=
++  let saved := sel                       -- `RedisModule_GetSelectedDb`
++  let (sel1, r) := selectDb ok sel db
++  if r then (some (f sel1), restoreDrop ok sel1 saved)
++  else (none, restoreDrop ok sel1 saved)
++
++theorem inDb_fst {R : Type} (ok : Int → Bool) (sel db : Int) (f : Int → R) :
++    (inDb ok sel db f).1 = if ok db then some (f db) else none := by
++  by_cases h : ok db <;> simp [inDb, selectDb, h]
++
++/-- **`in_db` runs `f` with `db` selected iff `db` exists, and leaves the selection as it
++found it.** -/
++theorem inDb_spec {R : Type} (ok : Int → Bool) (sel db : Int) (f : Int → R) (hsel : ok sel = true) :
++    inDb ok sel db f = (if ok db then some (f db) else none, sel) := by
++  by_cases h : ok db <;> simp [inDb, selectDb, restoreDrop, h, hsel]
++
++/-- `for_each_db`'s loop from db `d`, `cur` selected: the outputs of `f` in order, and the
++selection at the end. -/
++def forEachLoop {β : Type} (ok nonEmpty : Int → Bool) (f : Int → List β) :
++    Nat → Nat → Int → List β × Int
++  | 0, _, cur => ([], cur)
++  | fuel + 1, d, cur =>
++    let (c1, r) := selectDb ok cur d
++    if r then
++      let (l, c2) := forEachLoop ok nonEmpty f fuel (d + 1) c1
++      ((if nonEmpty d then f d else []) ++ l, c2)
++    else ([], c1)
++
++-- RUST src/redis_type.rs `for_each_db` [PROVEN] RedisType.forEachDb/forEachLoop: forEachDb_spec, forEachLoop_spec (f on every non-empty db 0..N-1, N = first failing SelectDb; original db restored; SelectDb/DbSize = FFI inputs)
++/-- `for_each_db(ctx, f)`. -/
++def forEachDb {β : Type} (ok nonEmpty : Int → Bool) (f : Int → List β) (fuel : Nat) (sel : Int) :
++    List β × Int :=
++  let saved := sel
++  let (l, c) := forEachLoop ok nonEmpty f fuel 0 sel
++  (l, restoreDrop ok c saved)
++
++theorem forEachLoop_spec {β : Type} (ok nonEmpty : Int → Bool) (f : Int → List β) (N : Nat)
++    (h
+```
+
+**File**: `proofs/graph_persist/GraphPersist/RedisType/Load.lean` (modified, +113/-58)
+```diff
+@@ -1,43 +1,65 @@
++import GraphPersist.RedisType.Db
+ /-! # Loading keys into the keyspace (redis_type.rs)
+ 
+ | here | there |
+ | --- | --- |
+-| `ioKeyName`           | `io_key_name` (:84-95): NULL name → `""`, else the lossy UTF-8 rendering |
+-| `MS`, `alloc`         | `GRAPH_REGISTRY`, `DECODE_STATE.placeholders`, and the `Arc<RwLock<ThreadedGraph>>` values (`some none` = a placeholder `ThreadedGraph`, `some (some v)` = a loaded graph) |
+-| `loadWhole`           | `graph_rdb_load`, `LoadedKey::Graph` arm (:105-115) |
+-| `loadPartial`         | `graph_rdb_load`, `LoadedKey::Partial` arm (:116-169) |
+-| `finalizePending`     | `finalize_pending_graphs` (:729-761) + `install_graph` (:764-787) |
+-| `metaLoad`            | `graphmeta_rdb_load` (:858-874) |
+-| `ioCacheSize`, `cacheOnLoad` | `io_cache_size` (:69), which every RDB load passes to `rdb_load_graph` |
++| `ioKeyName`           | `io_key_name`: NULL name → `b""`, else the key's exact bytes (a `KeyName`, #3424) |
++| `MS`, `alloc`, `registerAt` | `GRAPH_REGISTRY` (`reg a` = where graph `a` lives, by its `graph_id`; `register_graph_at` = `registerAt`: the graph previously at that `(db, exact key)` is displaced, #3424), `DECODE_STATE.placeholders`, and the `Arc<RwLock<ThreadedGraph>>` values (`some none` = a placeholder `ThreadedGraph`, `some (some v)` = a loaded graph) |
++| `loadWhole`           | `graph_rdb_load`, `LoadedKey::Graph` arm: `register_graph_at(db, key_name, arc)` |
++| `loadPartial`         | `graph_rdb_load`, `LoadedKey::Partial` arm |
++| `finalizePending`     | `finalize_pending_graphs` + `install_graph` |
++| `metaLoad`            | `graphmeta_rdb_load` |
++| `ioCacheSize`, `cacheOnLoad` | `io_cache_size`, which every RDB load passes to `rdb_load_graph` |
+ 
+-`fin` is `DECODE_STATE.finalized[graph_name]` as the decoder (`Persist.Pending`) leaves it:
+-`none` after every key but the last of a multi-key graph, the finished graph after the last.
++A key `Nm` here is a `DbKey` (serializers/mod.rs): the database `io_db` reports (`Db.ioDb`)
++and the key's name. `placeholders`, `finalized` and `pending` are keyed by it (#3424), and
++`register_graph_at` records it as the graph's location; a graph's virtual keys are in its
++own database, so all keys of one graph share the database.
++
++`fin` is `DECODE_STATE.finalized[(db, graph_name)]` as the decoder (`Persist.Pending`) leaves
++it: `none` after every key but the last of a multi-key graph, the finished graph after the last.
+ 
+ * `load_main_last` / `load_main_first` — whichever position the graph's own key has in
+-  the load order, after `finalize_pending_graphs` the registry entry for the graph and the
+-  value Redis holds under its key are the **same** `Arc`, holding the finished graph; no
+-  virtual key is registered; all placeholders are dropped.
++  the load order, after `finalize_pending_graphs` exactly one registry entry is at the
++  graph's key, and it is the `Arc` Redis holds under that key, holding the finished graph;
++  no virtual key is registered; all placeholders are dropped.
++* `load_same_name_two_dbs` — two graphs of one name in two databases are both registered,
++  each at its own location (#2782: the name-keyed registry kept only the last).
++* `load_same_key_displaces` — loading a graph at a key another graph is registered at (a
++  second load into a key, `DEBUG RELOAD` after a non-flushing load) leaves only the new one.
+ * `cache_size_on_load` — a loaded graph's query cache has the configured `CACHE_SIZE`.
+ -/
+ namespace GraphPersist.RedisType
+ 
+ variable {Nm V : Type} [DecidableEq Nm]
+ 
+--- RUST src/redis_type.rs `io_key_name` [PROVEN] RedisType.ioKeyName: ioKeyName_spec (GetKeyNameFromIO/StringPtrLen results are inputs)
+-/-- `io_key_name`: `RedisModule_GetKeyNameFromIO` may return NULL. `lossy` is
+-`String::from_utf8_lossy`. -/
+-def ioKeyName (lossy : List UInt8 → String) (raw : Option (List UInt8)) : String :=
++-- RUST src/redis_type.rs `io_key_name` [PROVEN] RedisType.ioKeyName (#3424: exact bytes, KeyName::new(..).as_bytes() = the bytes, RedisLayer KeyName.asBytes_new): ioKeyName_spec (GetKeyNameFromIO/StringPtrLen results are inputs)
++/-- `io_key_name`: `RedisModule_GetKeyNameFromIO` may return NULL (then `b""`); else the
++key's bytes, exactly (a `KeyName`, compared by its bytes — no lossy step). -/
++def ioKeyName (raw : Option (List UInt8)) : List UInt8 :=
+   match raw with
+-  | none => ""
+-  | some b => lossy b
++  | none => []
++  | some b => b
++
++theorem ioKeyName_spec : ioKeyName none = [] ∧ ∀ b, ioKeyName (some b) = b := ⟨rfl, fun _ => rfl⟩
+ 
+-theorem ioKeyName_spec (lossy : List UInt8 → String) :
+-    ioKeyName lossy none = "" ∧ ∀ b, ioKeyName lossy (some b) = lossy b := ⟨rfl, fun _ => rfl⟩
++/-- Two keys whose bytes differ are two names, whatever their UTF-8 rendering. -/
++theorem ioKeyName_inj (a b : List UInt8) (h : ioKeyName (some a) = ioKeyName (some b)) : a = b := h
+ 
+ def fupd {α β : Type} [DecidableEq α] (f : α → β) (a : α) (x : β) : α → β := fun b => if b = a then x els
 ```
 
 #### Recent Merged Pull Requests:
@@ -1557,62 +1850,6 @@ Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. parser): match the CYPHER parameter prefix in any case
-
-**RULE**:
-When implementing operations in `graph/src/parser/cypher.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `2e9a69ba`: parser): match the CYPHER parameter prefix in any case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/parser/cypher.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-            if id.eq_ignore_ascii_case("CYPHER") {
-
-    // The `CYPHER` parameter prefix is a keyword, so like every other keyword
-    // it matches in any case, as it does in the C engine.
-    #[test]
-    fn cypher_prefix_is_case_insensitive() {
-        for prefix in ["CYPHER", "cypher", "Cypher", "cYpHeR"] {
-            let query = format!("{prefix} a=1 RETURN $a");
-            let (params, rest) = Parser::new(&query)
-                .parse_parameters()
-                .unwrap_or_else(|e| panic!("{query:?}: {e}"));
-            assert_eq!(params.len(), 1, "{query:?}");
-            assert!(matches!(params.get("a"), Some(Value::Int(1))), "{query:?}");
-            assert_eq!(rest.trim_start(), "RETURN $a", "{query:?}");
-        }
-
-        // A second prefix need not repeat the first one's spelling.
-        let (params, rest) = Parser::new("CYPHER a=1 cypher b=2 RETURN $a + $b")
-            .parse_parameters()
-            .unwrap();
-        assert!(matches!(params.get("a"), Some(Value::Int(1))));
-        assert!(matches!(params.get("b"), Some(Value::Int(2))));
-        assert_eq!(rest.trim_start(), "RETURN $a + $b");
-
-        // Only the whole word is the prefix.
-        for query in [
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-            if id.as_str() == "CYPHER" {
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e9a69ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

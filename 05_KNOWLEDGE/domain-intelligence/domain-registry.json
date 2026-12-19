@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T19:48:51.895Z",
-  "total_records": 4486,
+  "last_updated": "2026-12-19T20:01:43.079Z",
+  "total_records": 4489,
   "domains": {
     "A": {
       "total": 51,
@@ -133,7 +133,7 @@
       ]
     },
     "D": {
-      "total": 1454,
+      "total": 1455,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1588,7 +1588,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-l",
         "domain_intelligence-research-knowledge-intelligence-generalreasoning-relic-y2k-20b-chat-core-invaria",
         "DOM-D-5271DD03",
-        "domain_intelligence-research-knowledge-intelligence-hf-generalreasoning-relic-y2k-20b-chat-learnings"
+        "domain_intelligence-research-knowledge-intelligence-hf-generalreasoning-relic-y2k-20b-chat-learnings",
+        "DOM-D-4B35CCBC"
       ]
     },
     "E": {
@@ -3719,7 +3720,7 @@
       ]
     },
     "I": {
-      "total": 263,
+      "total": 265,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3983,7 +3984,9 @@
         "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-core-invaria",
         "domain_intelligence-content-information-intelligence-kong-kubernetes-ingress-controller-learnings-co",
         "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-databendlabs-databend-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-databendlabs-databend-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-pinecone-io-examples-core-invariants",
+        "domain_intelligence-content-information-intelligence-pinecone-io-examples-learnings-core-invariants"
       ]
     },
     "J": {
@@ -18240,8 +18243,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-research-knowledge-intelligence-google-gemma-4-31b-it-c.md",
       "repository": "google/gemma-4-31B-it",
-      "content_hash": "6b1b18c6992034ddc43ceeac9d2557095a4282b521a9f4e217e6e30b4925a007",
-      "created_at": "2026-12-14T03:47:33.248Z"
+      "content_hash": "93ac7981ea5036584f4de1fc70abb9b3e866ca577827ce59551b4af1e93210cd",
+      "created_at": "2026-12-19T20:00:45.329Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -18249,8 +18252,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "bcd7241f3fc43f33981ed3232e114fd3e7afee04ae361dce5e4e9ba869c4ff74",
-      "created_at": "2026-12-19T19:06:55.806Z"
+      "content_hash": "5027f5b6829b5f87e7145598a9fc728a49eab9a81471ecb921f92128e31f151a",
+      "created_at": "2026-12-19T20:01:02.125Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18300,8 +18303,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-learnings-research-knowledge-intelligence-hf-google-gem.md",
       "repository": "hf-google-gemma-4-31b-it-learnings",
-      "content_hash": "5583559c2fd380ab130929d07462ef63736cb855c6f6e30158f25e7a17d392ba",
-      "created_at": "2026-12-14T03:47:44.783Z"
+      "content_hash": "a30b4fab79e62b7b9591594b0a0ae7f5a5ea883b9607b789137a2267f80b96a6",
+      "created_at": "2026-12-19T20:01:40.312Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -21310,8 +21313,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "b1c8de7404c3400ae82a95e39b52074f7917122824c1e2985c9a11b393a9bb64",
-      "created_at": "2026-12-18T02:40:02.493Z"
+      "content_hash": "adca2997d2165e7b140930fc0187dfbc8e928e2994cd21b2588d17ae8f5cb90b",
+      "created_at": "2026-12-19T20:00:46.449Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -21328,8 +21331,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "2d856e3bc4414c05969c1bb3284646259f033e701a8978b341255226d7960912",
-      "created_at": "2026-12-18T02:40:48.099Z"
+      "content_hash": "b39271ceb1dfa0dbacf3e1a0238faa10e99b24b4c50eb0bcccfcb570830d9f06",
+      "created_at": "2026-12-19T20:01:39.321Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -80487,6 +80490,66 @@
       "repository": "uzairansaruzi-hermex-learnings",
       "content_hash": "98c0a9f91b4a8fddc10ad0e8426975cc399d3c308c4720d2b0a46dcd12369ac7",
       "created_at": "2026-12-19T19:48:49.693Z"
+    },
+    "domain_intelligence-content-information-intelligence-pinecone-io-examples-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-pinecone-io-examples-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: pinecone-io/examples Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pinecone-io-examples-content-information-intelligence-pinecone-io-examples-core-.md",
+      "repository": "pinecone-io/examples",
+      "content_hash": "4f92fea844532ac2d8c9d6b615d4e85af2441c1ddbdfdd10561aa0a54ac69dc6",
+      "created_at": "2026-12-19T20:00:59.561Z"
+    },
+    "DOM-D-4B35CCBC": {
+      "record_id": "DOM-D-4B35CCBC",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): FalkorDB/FalkorDB",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  \n> **Source**: github ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  \n> **Source Version**: `a3d265a5`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-",
+      "content_hash": "7874d6a37df7eac0ebf4e5e6d5e0440552b723d6e7e959be957d79dced088365",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  \n> **Source**: github ([https://github.com/FalkorDB -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  \n> **Source**: github ([https://github.com/FalkorDB",
+      "provenance": {
+        "source_uri": "project://falkordb-falkordb/falkordb-falkordb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T20:01:05.734Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (falkordb-falkordb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of falkordb-falkordb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T20:01:38.681Z"
+    },
+    "domain_intelligence-content-information-intelligence-pinecone-io-examples-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-pinecone-io-examples-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: pinecone-io-examples-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pinecone-io-examples-learnings-content-information-intelligence-pinecone-io-exam.md",
+      "repository": "pinecone-io-examples-learnings",
+      "content_hash": "5ba76d39f06bf78b650cc75659124ac9c2cc8fe407c4bf737d51da1935b3dd4a",
+      "created_at": "2026-12-19T20:01:43.079Z"
     }
   }
 }

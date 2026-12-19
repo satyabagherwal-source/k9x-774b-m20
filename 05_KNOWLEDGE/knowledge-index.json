@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T19:48:52.305Z",
+  "last_updated": "2026-12-19T20:01:43.412Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38488,
+  "total_items": 38495,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238126,8 +238126,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "ad3831f0",
-      "content_hash": "820d73aa7ec4b8f4155cd569f3f359df81105e52be02508f9c6e660b24ca7b94",
+      "source_version": "dec53774",
+      "content_hash": "28757b28d4bdb501117d76f51d24365600be9fbfd98c4bd4ba9930d5635cfc10",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238840,6 +238840,11 @@
           "number": 15014,
           "title": "Draft NUC 240 Member Compound Assignment",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15034,
+          "title": "Make ARC3 the ARC solver and remove the old one and ARC2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238847,7 +238852,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T17:12:10.242Z",
+      "verified_at": "2026-12-19T20:01:01.044Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238901,10 +238906,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2dc8d706",
-      "content_hash": "c24117fe6c47bffd16ddb5129af96b3009f73ea0d9705a2b08d0544fdd6d37a5",
+      "source_version": "dec53774",
+      "content_hash": "4d2922ef8aa92cda2d4365a7df4fa859a398b629c580ddb249d43c089e424020",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:06:56.751Z"
+      "persisted_at": "2026-12-19T20:01:02.731Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241016,7 +241021,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "5131cb4c3f637f07ffffc7761cf076e4c3bbd2689e0e03a3ec1649c79b6b4eb6",
+      "content_hash": "6a7621ba54f9c02cf50b9bc4b240054036d6ea8827c478738af27a5aa0a5c64b",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "promoted_rules": [],
@@ -241025,7 +241030,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T03:47:32.614Z",
+      "verified_at": "2026-12-19T20:00:44.546Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241065,10 +241070,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2dc8d706",
-      "content_hash": "bcd7241f3fc43f33981ed3232e114fd3e7afee04ae361dce5e4e9ba869c4ff74",
+      "source_version": "dec53774",
+      "content_hash": "5027f5b6829b5f87e7145598a9fc728a49eab9a81471ecb921f92128e31f151a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T19:06:55.806Z"
+      "persisted_at": "2026-12-19T20:01:02.125Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -241078,9 +241083,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-31b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "5583559c2fd380ab130929d07462ef63736cb855c6f6e30158f25e7a17d392ba",
+      "content_hash": "a30b4fab79e62b7b9591594b0a0ae7f5a5ea883b9607b789137a2267f80b96a6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T03:47:44.783Z"
+      "persisted_at": "2026-12-19T20:01:40.312Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -255716,8 +255721,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "d5e90b81",
-      "content_hash": "329913249ccf26df5d8bf35fa414cdb608f56d26edbacab5ce56e82914e43710",
+      "source_version": "a3d265a5",
+      "content_hash": "4b12bd60da1cd5785b7ed3f21fc1da420aecd16aee182bfb54b1a8101cd0b088",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -255832,7 +255837,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T02:40:01.499Z",
+      "verified_at": "2026-12-19T20:00:45.631Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255874,10 +255879,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "d5e90b81",
-      "content_hash": "b1c8de7404c3400ae82a95e39b52074f7917122824c1e2985c9a11b393a9bb64",
+      "source_version": "a3d265a5",
+      "content_hash": "adca2997d2165e7b140930fc0187dfbc8e928e2994cd21b2588d17ae8f5cb90b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T02:40:02.493Z"
+      "persisted_at": "2026-12-19T20:00:46.449Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb",
@@ -256030,9 +256035,9 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d856e3bc4414c05969c1bb3284646259f033e701a8978b341255226d7960912",
+      "content_hash": "b39271ceb1dfa0dbacf3e1a0238faa10e99b24b4c50eb0bcccfcb570830d9f06",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T02:40:48.099Z"
+      "persisted_at": "2026-12-19T20:01:39.321Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings",
@@ -371696,10 +371701,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d536eec8",
-      "content_hash": "25672f4654f1821027dea716db4239f6b5bcbc9e5c471d22592f135b033534f7",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-26T03:13:15.035Z"
+      "source_version": "dec53774",
+      "content_hash": "b6f52177f5c754f1880a86f1b2ee9743a65e4c1de5de6d08a277dcffa4ea514a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T20:01:02.469Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -531348,17 +531353,23 @@
       "slug": "pinecone-io-examples",
       "platform": "github",
       "source_url": "https://github.com/pinecone-io/examples",
-      "source_version": "4c993412",
-      "content_hash": "576e0727a4aeac074b4444f2c2d2520e551901532f0d5252b98ace128b6e4058",
+      "source_version": "22ceec40",
+      "content_hash": "9fba374b2f0856b451a61c01265136b26ed63109dcd31d971556cb2048804541",
       "dossier_path": "07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pinecone-io-examples-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 15033,
+          "title": "clean up after a failed create, stop on an indexing timeout",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T12:26:34.055Z",
+      "verified_at": "2026-12-19T20:00:58.488Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -531398,10 +531409,10 @@
       "relative_path": "08_VERIFICATION/pinecone-io-examples-verification-protocol-empirical-defect-shield-for-pinecone-.md",
       "title": "Verification Protocol: Empirical Defect Shield for pinecone-io/examples",
       "repository": "pinecone-io/examples",
-      "source_version": "4c993412",
-      "content_hash": "6d4c18f078248de161f0d90a37291adcad89b16e2a1d808fda726f7d548634b2",
+      "source_version": "22ceec40",
+      "content_hash": "d053392726852961f9bf374c35aa3df5881e30468fc7860723dc24912b3b515c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:26:35.500Z"
+      "persisted_at": "2026-12-19T20:00:59.930Z"
     },
     "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-pinecone-io-examples-learnings-core-invariants",
@@ -531423,9 +531434,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pinecone-io-examples-learnings",
       "repository": "pinecone-io-examples-learnings",
       "source_version": "HEAD",
-      "content_hash": "129f5cde7a37f79794597aae548b41ce3c937f05bc61ff9f478786f2ee55f9df",
+      "content_hash": "1b46d0ff16211525e99f8af98d7e50ef2212ec4598c3c3d0bfa71d194ad098b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T12:26:41.764Z"
+      "persisted_at": "2026-12-19T20:01:43.412Z"
     },
     "rule-14793": {
       "learning_id": "rule-14793",
@@ -540270,6 +540281,94 @@
       "content_hash": "98c0a9f91b4a8fddc10ad0e8426975cc399d3c308c4720d2b0a46dcd12369ac7",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T19:48:49.693Z"
+    },
+    "rule-15033": {
+      "learning_id": "rule-15033",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15033,
+      "title": "clean up after a failed create, stop on an indexing timeout",
+      "source_url": "https://github.com/pinecone-io/examples",
+      "source_version": "22ceec40",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T20:00:58.488Z"
+    },
+    "candidate_directive-clean-up-after-a-failed-create-stop-on-an-indexing-timeout": {
+      "item_id": "candidate_directive-clean-up-after-a-failed-create-stop-on-an-indexing-timeout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E3XE-clean-up-after-a-failed-create-stop-on-an-indexing-timeout.md",
+      "title": "clean up after a failed create, stop on an indexing timeout",
+      "repository": "pinecone-io/examples",
+      "source_version": "22ceec40",
+      "content_hash": "ad1603bc547367a66b3dca4644a453653bab1f2007b19624f45ccde009593df7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T20:00:59.235Z"
+    },
+    "domain_intelligence-content-information-intelligence-pinecone-io-examples-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-pinecone-io-examples-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pinecone-io-examples-content-information-intelligence-pinecone-io-examples-core-.md",
+      "title": "Content & Information Intelligence: pinecone-io/examples Core Invariants",
+      "repository": "pinecone-io/examples",
+      "source_version": "22ceec40",
+      "content_hash": "4f92fea844532ac2d8c9d6b615d4e85af2441c1ddbdfdd10561aa0a54ac69dc6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T20:00:59.561Z"
+    },
+    "rule-15034": {
+      "learning_id": "rule-15034",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15034,
+      "title": "Make ARC3 the ARC solver and remove the old one and ARC2",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "dec53774",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T20:01:01.044Z"
+    },
+    "candidate_directive-make-arc3-the-arc-solver-and-remove-the-old-one-and-arc2": {
+      "item_id": "candidate_directive-make-arc3-the-arc-solver-and-remove-the-old-one-and-arc2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E5WJ-make-arc3-the-arc-solver-and-remove-the-old-one-and-arc2.md",
+      "title": "Make ARC3 the ARC solver and remove the old one and ARC2",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "dec53774",
+      "content_hash": "f2382e072ec94ddcbd7804c66f8594730d5c50e1ad81cf6a1805f7e9ca5ac956",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T20:01:01.796Z"
+    },
+    "candidate_directive-benchmark-clean-up-after-a-failed-create-stop-on-an-indexing-timeout": {
+      "item_id": "candidate_directive-benchmark-clean-up-after-a-failed-create-stop-on-an-indexing-timeout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F1H5-benchmark-clean-up-after-a-failed-create-stop-on-an-indexing-timeout.md",
+      "title": "Benchmark: clean up after a failed create, stop on an indexing timeout",
+      "repository": "pinecone-io-examples-learnings",
+      "source_version": "HEAD",
+      "content_hash": "de2bcee46b3c67c9413ecc9f1d14852a197e06d26513cec5f459743e58d53621",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T20:01:42.714Z"
+    },
+    "domain_intelligence-content-information-intelligence-pinecone-io-examples-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-pinecone-io-examples-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pinecone-io-examples-learnings-content-information-intelligence-pinecone-io-exam.md",
+      "title": "Content & Information Intelligence: pinecone-io-examples-learnings Core Invariants",
+      "repository": "pinecone-io-examples-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ba76d39f06bf78b650cc75659124ac9c2cc8fe407c4bf737d51da1935b3dd4a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-19T20:01:43.079Z"
     }
   },
   "ai-builder-brain": {
