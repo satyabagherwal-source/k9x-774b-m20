@@ -1225,8 +1225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
     "sourceVersion": "hf-qwen-qwen3-8b",
     "license": "Open-Source",
-    "contentHash": "69c8d981f651cf44215f37d0c580db739afbbc61b81f91f6d9744b536bb735f3",
-    "lastHarvestedAt": "2026-12-14T03:11:56.023Z",
+    "contentHash": "e8a960c7da2d748d87872034aed10b13bb9bdd1022ac23c9bdad25b61a9a4247",
+    "lastHarvestedAt": "2026-12-19T19:19:48.420Z",
     "learningId": "learn-huggingface-qwen-qwen3-8b"
   },
   "hf-google-vit-base-patch16-224": {
@@ -2293,20 +2293,20 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "2b2f52a1",
+    "sourceVersion": "94c930eb",
     "license": "Apache-2.0",
-    "contentHash": "15552d9b8471479c0c3fb887c58dfc7b55511a66004204566246cae8f19c7b6f",
-    "lastHarvestedAt": "2026-12-18T11:28:56.528Z",
+    "contentHash": "dbedf9cb37ccebe2834ddd4c2be13d027d1a8d9d6d9736c605bd57e58079a440",
+    "lastHarvestedAt": "2026-12-19T19:20:04.610Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "4d9003ad",
+    "sourceVersion": "79716625",
     "license": "MIT",
-    "contentHash": "e83db7834db56cb3fe775a2bb862c8e2a2857ebe194b5bdbb01d151d48833ac1",
-    "lastHarvestedAt": "2026-12-19T18:25:43.995Z",
+    "contentHash": "e744831dcc8c0a272b648827723c945d89c15f1df46d0df611aca690252dad90",
+    "lastHarvestedAt": "2026-12-19T19:20:06.482Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -13913,10 +13913,10 @@
     "repository": "erkamyaman/unslop-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/unslop-anything",
-    "sourceVersion": "7187fca7",
+    "sourceVersion": "04f98ea6",
     "license": "MIT",
-    "contentHash": "cfb7a2e429a204be126f1691171b5be62a61f9849677a5f4d10b02c3670ecf9c",
-    "lastHarvestedAt": "2026-12-16T07:39:42.304Z",
+    "contentHash": "e6ce5d8472d9bbc12247970c3327d49ce67456712263df4009371dce69c070dc",
+    "lastHarvestedAt": "2026-12-19T19:19:56.463Z",
     "learningId": "learn-github-erkamyaman-unslop-anything"
   },
   "hf-alesha-pro-looped-qwen3.8-flash-next": {

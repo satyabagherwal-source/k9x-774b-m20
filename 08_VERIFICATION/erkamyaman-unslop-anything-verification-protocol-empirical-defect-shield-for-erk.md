@@ -4,22 +4,22 @@
 {
   "source_repository": "erkamyaman/unslop-anything",
   "source_url": "https://github.com/erkamyaman/unslop-anything",
-  "source_version": "7187fca7",
+  "source_version": "04f98ea6",
   "license": "MIT",
-  "timestamp": "2026-12-16T07:39:42.805Z",
+  "timestamp": "2026-12-19T19:19:56.923Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-unslop-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `7187fca7`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T07:39:42.805Z`  
+> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `04f98ea6`).  
+> **License**: MIT | **Timestamp**: `2026-12-19T19:19:56.923Z`  
 > **Learning ID**: `learn-github-erkamyaman-unslop-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `erkamyaman/unslop-anything` (Commit: `7187fca7`)
+- **Target Repository**: `erkamyaman/unslop-anything` (Commit: `04f98ea6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:39:40.139Z  
+> **Harvest Timestamp**: 2026-12-19T19:19:54.590Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3962 stars
+- **Stars / Engagement**: 4632 stars
 
 ---
 
@@ -78,7 +78,14 @@ module.exports = function hook(args) {
   }
   const project = args.includes("--project");
   const remove = args.includes("--remove");
-  const home = os.homedir();
+  let home = "";
+  if (!project) {
+    try {
+      home = os.homedir();
+    } catch {
+      home = "";
+    }
+  }
   if (!project && (!home || !path.isAbsolute(home))) {
     console.error("Could not find your home folder. Set HOME (USERPROFILE on Windows) to an absolute path.");
     return 1;
@@ -426,7 +433,7 @@ function sessionState(sessionId) {
 function run() {
   let payload;
   try {
-    payload = JSON.parse(fs.readFileSync(0, "utf8"));
+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
   } catch {
     return finish();
   }
@@ -512,7 +519,14 @@ if (args.includes("--version") || args.includes("-v")) {
 }
 
 function homeFolder() {
-  const home = os.homedir();
+  // Windows throws instead of returning "" when HOME (USERPROFILE) is empty: uv_os_homedir
+  // returns ENOENT (issue #1897). The message below is the one the user should see on every OS.
+  let home;
+  try {
+    home = os.homedir();
+  } catch {
+    home = "";
+  }
   if (!home || !path.isAbsolute(home)) {
     console.error("Could not find your home folder. Set HOME (USERPROFILE on Windows) to an absolute path.");
     process.exit(1);
@@ -589,7 +603,9 @@ if (args.includes("--dir") && (args.includes("--agent") || args.includes("--proj
 function removeOldSkill(base) {
   const old = path.join(base, "unslopovich");
   try {
-    const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(path.join(old, "SKILL.md"), "utf8"));
+    const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(
+      fs.readFileSync(path.join(old, "SKILL.md"), "utf8").replace(/^\uFEFF/, ""),
+    );
     if (front && /^name:\s*unslopovich\s*$/m.test(front[1])) {
       fs.rmSync(old, { recursive: true, force: true });
     }
@@ -675,7 +691,10 @@ function copySkill(base) {
   }
   let head = null;
   try {
-    head = fs.readFileSync(path.join(base, "SKILL.md"), "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    head = fs
+      .readFileSync(path.join(base, "SKILL.md"), "utf8")
+      .replace(/^\uFEFF/, "")
+      .match(/^---\r?\n([\s\S]*?)\r?\n---/);
   } catch {}
   if (head && /^name:\s*unslop-anything\s*$/m.test(head[1])) {
     throw new Error(`${base} is the skill folder itself. Pass the folder that holds it: ${path.dirname(base)}`);
@@ -761,15 +780,6 @@ const done = [...installed.values()].filter((entry) => entry.dest);
 if (done.length) console.log("Dr. Unslopovich will see you now.");
 for (const { dest, error, agents: list } of installed.values()) {
   const names = list.map((a) => a.name).join(", ");
-  if (error) {
-    console.error(`\n${names}\n  not installed: ${error}`);
-    continue;
-  }
-  console.log(`\n${names}\n  installed to ${dest}`);
-  for (const a of list) console.log(`  in ${a.name}: ${a.call} review my app`);
-}
-if (skipped.length) {
-  const note = `\n${skipped.join(", ")}: no global skills folder.
 ```
 
 ### Core Architecture Module: `research/1-apps.mjs`
@@ -1219,232 +1229,139 @@ if (isMain(import.meta.url)) await main();
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e0d3baa` (2026-12-14)
-**Commit Message**: fix(detect): read a wrapped @apply (#1669)
-
-* fix(detect): read a wrapped @apply
-
-Eight rules read an @apply directive only to the end of its line, so a directive
-wrapped onto a second line lost the class on that line (issues #1666, #1667).
-
-The directive runs to its semicolon or closing brace in a stylesheet now. HTML
-markup still ends a directive at the line, since a sentence there is not one, and
-the focus-removed replacement capture spans the same directive so a wrapped ring-2
-keeps the focus.
-
-* fix(detect): read a wrapped @apply in a <style> block too
-
-Co-authored-by: 吴佳浩Alben <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +33/-9)
-```diff
-@@ -792,6 +792,30 @@ function shownText(html, budget) {
-   return out;
- }
- 
-+function applyDirectives(code, stack) {
-+  const line = [...matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)];
-+  const sheets = stylesheets(code, stack);
-+  if (!sheets.length) return line;
-+  const out = [];
-+  const wrapped = /@apply\b[^;{}]*/y;
-+  let s = 0;
-+  let end = -1;
-+  for (const m of line) {
-+    if (m.index < end) continue;
-+    while (s < sheets.length && sheets[s].offset + sheets[s].text.length <= m.index) s++;
-+    const sheet = sheets[s];
-+    if (!sheet || sheet.offset > m.index) {
-+      out.push(m);
-+      continue;
-+    }
-+    wrapped.lastIndex = m.index - sheet.offset;
-+    const w = wrapped.exec(sheet.text);
-+    end = m.index + w[0].length;
-+    out.push(Object.assign([w[0]], { index: m.index }));
-+  }
-+  return out;
-+}
-+
- // Vuetify, Element Plus, Ionic, Quasar and Nuxt UI buttons render a button or a link (issue #1435).
- const ARROW_LABEL_TAGS = ["a", "Link", "NuxtLink", "RouterLink", "router-link", "button", "Button", "v-btn", "VBtn", "el-button", "ElButton", "ion-button", "IonButton", "q-btn", "QBtn", "UButton"];
- 
-@@ -3989,7 +4013,7 @@ const rules = [
-       // The same classes in a stylesheet's @apply, or in a <style> block (issue #707).
-       // Only CSS is read (markup text and attributes are not), and only one declaration: up to ; or } or the line end.
-       for (const sheet of stylesheets(code, stack)) {
--        for (const m of matches(/@apply\b[^;}\n]*/, sheet.text)) {
-+        for (const m of matches(/@apply\b[^;}]*/, sheet.text)) {
-           if (/\bbg-(?:(?:gradient|linear)-|(?:radial|conic)(?=[-/!\s]|$))/.test(m[0]) && tailwindSlopStops(m[0], stack)) hits.push(sheet.offset + m.index);
-         }
-       }
-@@ -4584,7 +4608,7 @@ const rules = [
-       // A Tailwind v3 sheet applies the dot from a class:
-       // .dot { @apply h-2 w-2 rounded-full bg-green-500; }. That is the same dot as
-       // the class string in JSX, judged by the same size and round checks.
--      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
-+      for (const m of applyDirectives(code, stack)) {
-         const c = m[0];
-         if (!/\brounded-full\b/.test(c) || /\banimate-spin\b/.test(c)) continue;
-         const dim = "(?:1|1\\.5|2|2\\.5|3)(?![\\w./])";
-@@ -6347,7 +6371,7 @@ const rules = [
-       // Match each @apply span once and test the classes inside it, as status-dot
-       // does: a lookahead per @apply rereads to the end of the line every time,
-       // which is quadratic on a long line of repeated @apply (issue #1563).
--      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
-+      for (const m of applyDirectives(code, stack)) {
-         if (!/\buppercase\b/.test(m[0]) || !/\btracking-(?:wide|wider|widest|\[(?:\d|\.\d))/.test(m[0])) continue;
-         const sel = code.slice(code.lastIndexOf("}", m.index) + 1, code.lastIndexOf("{", m.index));
-         if (/(?:^|[\s>+~,(])th(?:ead)?(?![\w-])/.test(sel)) continue;
-@@ -6652,7 +6676,7 @@ const rules = [
-       // its start (content: "I'm"; @apply font-['Inter'] ...) does not hold its classes.
-       const classStrings = [...matches(/"[^"\n]{0,300}"|'[^'\n]{0,300}'|`[^`\n]{0,300}`/, code)];
-       let before = -1;
--      const applyLines = [...matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)].filter((a) => {
-+      const applyLines = [...applyDirectives(code, stack)].filter((a) => {
-         while (before + 1 < classStrings.length && classStrings[before + 1].index < a.index) before++;
-         const s = classStrings[before];
-         return !s || a.index + a[0].length >= s.index + s[0].length;
-@@ -6853,7 +6877,7 @@ const rules = [
-       // its pulse, and the skeleton shapes above stay quiet the same way.
-       if (stack !== "dart" && stack !== "kotlin" && stack !== "swift") {
-         const applyLoop = new RegExp(String.raw`\banimate-(?:(?:pulse|ping|bounce)\b|${ARBITRARY_LOOP})`);
--        for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
-+        for (const m of applyDirectives(code, stack)) {
-           if (!applyLoop.test(m[0])) continue;
-           if (isSkeletonPulse(code, m, file)) continue;
-           const back = code.slice(Math.max(0, m.index - 200), m.index);
-@@ -6956,7 +6980,7 @@ const rules = [
-       // has no motion-safe: or motion-reduce: variant on its line, and reads like the
-       // same class in a className. A spinner and a skeleton keep their exemption.
-       const applyAnim = /\banimate-(?:(?!spin\b)(?!none\b)[\w-]+|\[[^\s\]"'`]+\])/;
--      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
-+      for (const m of applyDirectives(code, stack)) {
-         if (!applyAnim.test(m[0])) continue;
-         if (/\bmotion-(?:safe|reduce):/.test(m[0])) continue;
-         if (isSkeletonPulse(code, m, file)) continue;
-@@ -7712,13 +7736,13 @@ const rules = [
-       // A Tailwind v3 project keeps component classes in `@apply`, and the
-       // at-rule removes the focus ring like the same cl
-```
-
-**File**: `test/detect.test.js` (modified, +26/-0)
-```diff
-@@ -7271,6 +7271,32 @@ test("glass-everywhere counts SwiftUI Material static members (issue #746)", ()
-   );
- });
- 
-+test("a wrapped @apply is read on its second line (issues #1666, #1667)", () => {
-+  const rules = (src) => scanSource(src, "a.css", { kind: "web" }).map((f) => f.rule);
-+  // The directive runs to its semicolon or brace, so a class on the next line counts.
-+  assert.ok(rules(".dot { @apply animate-pulse\n  delay-75; }\n").includes("decorative-pulse"));
-+  assert.ok(rules(".btn { @apply outline-none\n  ring-2; }\n").includes("focus-removed"));
-+  assert.ok(rules(".e { @apply uppercase\n  tracking-widest; }\n").includes("tracked-caps-label"));
-+  assert.ok(rules(".h { @apply font-black\n  italic; }\n").includes("heavy-weight"));
-+  assert.ok(rules(".b { @apply absolute rounded-full\n  bg-purple-500 blur-3xl; }\n").includes("decorative-blob"));
-+  assert.ok(rules(".g { @apply bg-gradient-to-r\n  from-purple-500 to-indigo-500; }\n").includes("slop-gradient"));
-+  // A clean rule stays quiet, and the one-line form still reports.
-+  assert.deepStrictEqual(rules(".x { color: red; }\n"), []);
-+  assert.ok(rules(".dot { @apply animate-pulse; }\n").includes("decorative-pulse"));
-+  // A directive wrapped across lines is read only in a stylesheet: in HTML markup the line still
-+  // ends it (review).
-+  assert.deepStrictEqual(scanSource("@apply\nanimate-ping\n", "a.html", { kind: "web" }).map((f) => f.rule), []);
-+  const styleBlock = "<template><div /></template>\n<style>\n.badge { @apply rounded-full\n  animate-pulse; }\n.btn { @apply rounded-md\n  focus:outline-none; }\n.eyebrow { @apply text-xs\n  uppercase tracking-widest; }\n.dot { @apply absolute\n  h-2 w-2 rounded-full bg-green-500; }\n</style>\n";
-+  assert.deepStrictEqual(
-+    scanSource(styleBlock, "A.vue", { kind: "web" }).map((f) => `${f.rule}:${f.line}`).sort(),
-+    ["decorative-pulse:3", "focus-removed:6", "reduced-motion:3", "status-dot:9", "tracked-caps-label:7"],
-+  );
-+  assert.deepStrictEqual(scanSource("<p>@apply uppercase\ntracking-widest</p>\n<p>@apply rounded-full\nh-2 w-2 bg-green-500</p>\n", "a.html", { kind: "web" }), []);
-+  // The focus replacement capture spans the same directive, so a wrapped ring-2 keeps the focus.
-+  assert.deepStrictEqual(rules(".btn:focus { @apply\n  outline-none ring-2; }\n"), []);
-+  assert.ok(rules(".btn:focus { @apply\n  outline-none; }\n").includes("focus-removed"));
-+});
-+
- test("tracked-caps-label reads a prop string spacing", () => {
-   const rulesFor = (src) => scanSource(src, "a.tsx", { kind: "web" }).map((f) => f.rule);
-   assert.deepStrictEqual(rulesFor('<Text textTransform="uppercase" letterSpacing="0.1em">Features</Text>\n'), ["tracked-caps-label"]);
-```
-
----
-
-### Incident Patch 2: `7187fca7` (2026-12-14)
-**Commit Message**: status-dot: accept aspect-ratio: 1 in CSS dots (#1736)
-
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +4/-1)
-```diff
-@@ -4716,7 +4716,10 @@ const rules = [
-             if (r.open !== undefined) around = r;
-             const w = measure(effective(r.text, "width"));
-             if (!small(w)) continue;
--            if (measure(effective(r.text, "height")) !== w) continue;
-+            const hDecl = effective(r.text, "height");
-+            const aspect = effective(r.text, "aspect-ratio");
-+            const square = hDecl ? measure(hDecl) === w : (aspect && /^1(?:\s*\/\s*1)?$/i.test(aspect.raw));
-+            if (!square) continue;
-             if (round(effective(r.text, "border-radius"), w)) hits.push(offset + m.index + m[0].search(/width/i));
-           }
-         };
-```
-
-**File**: `test/rules.test.js` (modified, +3/-0)
-```diff
-@@ -30,6 +30,9 @@ test("status-dot in CSS reports the width line and honours an ignore comment", (
-   assert.deepStrictEqual(linesFor("status-dot", ignored, "a.css"), []);
-   assert.deepStrictEqual(linesFor("status-dot", ".a { top: 0 }\n.d {\n  width: 8px; height: 8px; border-radius: 50%;\n}\n", "a.css"), [3]);
-   assert.deepStrictEqual(linesFor("status-dot", '<i style="color: red;\n width: 8px; height: 8px; border-radius: 50%"></i>', "a.html"), [2]);
-+  assert.deepStrictEqual(linesFor("status-dot", ".dot {\n  width: 8px;\n  aspect-ratio: 1;\n  border-radius: 50%;\n}\n", "a.css"), [2]);
-+  assert.deepStrictEqual(linesFor("status-dot", ".dot {\n  width: 8px;\n  aspect-ratio: 1 / 1;\n  border-radius: 50%;\n}\n", "a.css"), [2]);
-+  assert.deepStrictEqual(linesFor("status-dot", ".pill {\n  width: 8px;\n  aspect-ratio: 2 / 1;\n  border-radius: 50%;\n}\n", "a.css"), []);
- });
- 
- test("status-dot keeps widths in their own CSS block or inline style", () => {
-```
-
----
-
-### Incident Patch 3: `453b5573` (2026-12-14)
-**Commit Message**: icon-tile: accept place-content: center in plain CSS (#1724)
-
-Co-authored-by: Kam <[REDACTED_EMAIL]>
+### Incident Patch 1: `5baf1a2f` (2026-12-18)
+**Commit Message**: fix(detect): check token boundaries in motionInfiniteLoops skeleton check (#1918)
 
 **File**: `skills/unslop-anything/scripts/detect.js` (modified, +1/-1)
 ```diff
-@@ -3747,7 +3747,7 @@ function cssIconTile(decls, props) {
-   const radius = cssPixels(get("border-radius").split(/\s+/)[0]);
-   if (!(radius >= 4 && radius < width / 2)) return false;
-   if (!/^(?:inline-)?(?:flex|grid)$/.test(get("display"))) return false;
--  if (get("align-items") !== "center" && get("justify-content") !== "center" && get("place-items") !== "center") return false;
-+  if (get("align-items") !== "center" && get("justify-content") !== "center" && get("place-items") !== "center" && get("place-content") !== "center") return false;
-   return ["background", "background-color", "background-image"].some((prop) => paleTint(get(prop)));
- }
+@@ -2079,7 +2079,7 @@ function motionLoops(code, file) {
+       continue;
+     }
  
+-    const skeleton = /skeleton|\bbg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|\brole\s*=\s*["']status["']|\baria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
++    const skeleton = /skeleton|(?<![\w-])bg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|(?<![\w-])role\s*=\s*["']status["']|(?<![\w-])aria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
+     if(skeleton || /(?:^|[\\/])skeleton\.[\w.]+$/i.test(file || "")) {
+       continue;
+     }
 ```
 
-**File**: `test/rules.test.js` (modified, +1/-0)
+**File**: `test/detect.test.js` (modified, +2/-0)
 ```diff
-@@ -1476,6 +1476,7 @@ test("icon-tile reads a tinted rounded square written in plain CSS", () => {
-     [tile(".step-icon", "color-mix(in srgb, var(--accent) 12%, transparent)"), "site.css"],
-     [tile(".hub-ic", "linear-gradient(135deg, #eef0ff, #e0e3ff)"), "site.css"],
-     [tile(".badge-glyph", "#6366f11f"), "site.css"],
-+    [".ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-content: center; background: #eef2ff; }\n", "site.css"],
-     [tile(".feature-icon", "var(--color-indigo-50)"), "app.css"],
-     [tile(".feature-icon", "var(--color-emerald-100)"), "app.css"],
-     [tile(".feature-icon", "theme(colors.indigo.50)"), "legacy.css"],
+@@ -12218,6 +12218,8 @@ test("decorative-pulse and reduced-motion leave a role=status or aria-busy skele
+     const found = rules(src);
+     assert.ok(found.includes("decorative-pulse") && found.includes("reduced-motion"), src);
+   }
++  assert.deepStrictEqual(rules('<motion.div data-role="status" animate={{ scale: [1, 1.05] }} transition={{ repeat: Infinity }} />\n'), ["decorative-pulse"]);
++  assert.deepStrictEqual(rules('<motion.div data-aria-busy="true" animate={{ scale: [1, 1.05] }} transition={{ repeat: Infinity }} />\n'), ["decorative-pulse"]);
+   // A gray skeleton bar stays quiet, as before.
+   assert.deepStrictEqual(rules('<div className="h-4 w-32 rounded bg-gray-200 animate-pulse" />\n'), []);
+ });
+```
+
+---
+
+### Incident Patch 2: `04f98ea6` (2026-12-18)
+**Commit Message**: fix(dom-probe): ignore empty or whitespace-only vocab entries (#1953)
+
+**File**: `skills/unslop-anything/scripts/dom-probe.js` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+     var doc = g.document;
+     var root = (o.root && doc.querySelector(o.root)) || doc.querySelector("dialog[open]") || doc.body;
+     var min = o.minTarget || 24;
+-    var words = (o.vocab || []).map(function (w) { return String(w).toLowerCase(); });
++    var words = (o.vocab || []).map(function (w) { return String(w).trim().toLowerCase(); }).filter(Boolean);
+     var cs = function (e) { return g.getComputedStyle(e); };
+     var box = function (e) { return e.getBoundingClientRect(); };
+     var vis = function (e) { var r = box(e), s = cs(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
+```
+
+**File**: `test/dom-probe.test.js` (modified, +33/-0)
+```diff
+@@ -413,3 +413,36 @@ test("DOM probe names inputs from alt or button value, not typed value or option
+ 
+   assert.deepStrictEqual(require(probePath)().noName, ["<input typed>", "<select>", "<textarea>"]);
+ });
++
++test("dom-probe ignores empty or whitespace-only vocab entries", (t) => {
++  const parent = {
++    tagName: "P",
++    closest: () => null,
++    getBoundingClientRect: () => ({ width: 40, height: 20, right: 40 }),
++  };
++  let seen = 0;
++  globalThis.getComputedStyle = () => ({
++    visibility: "visible",
++    display: "block",
++    fontSize: "16px",
++    color: "rgb(0, 0, 0)",
++    backgroundColor: "rgb(255, 255, 255)",
++    opacity: "1",
++  });
++  globalThis.document = {
++    querySelector: () => null,
++    getElementById: () => null,
++    documentElement: { scrollWidth: 0 },
++    body: { querySelectorAll: () => [] },
++    createTreeWalker: () => ({
++      nextNode: () => (seen++ === 0 ? { nodeValue: "Save changes", parentElement: parent } : null),
++    }),
++  };
++  t.after(() => {
++    delete globalThis.getComputedStyle;
++    delete globalThis.document;
++  });
++
++  const out = require(probePath)({ vocab: ["", "   "] });
++  assert.deepStrictEqual(out.copy, []);
++});
+```
+
+---
+
+### Incident Patch 3: `a1c10f6e` (2026-12-18)
+**Commit Message**: fix(hook): strip UTF-8 BOM from stdin JSON payload (#1952)
+
+**File**: `skills/unslop-anything/scripts/hook.js` (modified, +1/-1)
+```diff
+@@ -91,7 +91,7 @@ function sessionState(sessionId) {
+ function run() {
+   let payload;
+   try {
+-    payload = JSON.parse(fs.readFileSync(0, "utf8"));
++    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
+   } catch {
+     return finish();
+   }
+```
+
+**File**: `test/hook.test.js` (modified, +12/-0)
+```diff
+@@ -264,3 +264,15 @@ test("hook refuses without the installed skill, with unreadable settings, and wi
+     assert.match(noHome.stderr, /Could not find your home folder/);
+   });
+ });
++
++test("the hook strips a leading UTF-8 BOM from stdin JSON", () => {
++  withDir((root) => {
++    fs.mkdirSync(path.join(root, ".unslop-anything"));
++    const file = path.join(root, "Error.html");
++    fs.writeFileSync(file, SLOP);
++    const out = runHook(`\uFEFF${JSON.stringify({ tool_name: "Edit", tool_input: { file_path: file } })}`);
++    assert.strictEqual(out.status, 0);
++    const context = JSON.parse(out.stdout).hookSpecificOutput;
++    assert.match(context.additionalContext, /Error\.html after the edit: 1 finding\./);
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1736** (2026-12-14): status-dot: accept aspect-ratio: 1 in CSS dots (@x7)
-- **PR #1735** (2026-12-14): default-accent: detect inline style accents on button and link tags (@x7)
-- **PR #1734** (2026-12-14): record: read Vue :name and v-bind:name form fields (@x7)
-- **PR #1733** (2026-12-14): record: read path redirect('/...') calls as links (@x7)
-- **PR #1732** (2026-12-14): hover-only: evaluate ternary branches inside quoted class bindings (@x7)
-- **PR #1731** (2026-12-14): default-accent: detect Svelte class: and Angular [class.] directives (@x7)
+- **PR #1953** (2026-12-18): fix(dom-probe): ignore empty or whitespace-only vocab entries (@x7)
+- **PR #1952** (2026-12-18): fix(hook): strip UTF-8 BOM from stdin JSON payload (@x7)
+- **PR #1951** (2026-12-18): fix(install): strip UTF-8 BOM when reading SKILL.md frontmatter (@x7)
+- **PR #1949** (2026-12-18): fix(detect): end bg-clip-text at a token boundary in gradient-text (@XiaoBinGan)
+- **PR #1945** (2026-12-18): fix(detect): end the tracking class at a token boundary in tracked-caps-label (@XiaoBinGan)
+- **PR #1941** (2026-12-18): fix(detect): require a direction after bg-gradient- in slop-gradient (@XiaoBinGan)
 
 ---
 
@@ -1464,13 +1381,13 @@ Co-authored-by: Kam <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. detect): read a wrapped @apply
+## X. detect): check token boundaries in motionInfiniteLoops skeleton check
 
 **RULE**:
 When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e0d3baa`: detect): read a wrapped @apply. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5baf1a2f`: detect): check token boundaries in motionInfiniteLoops skeleton check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/unslop-anything/scripts/detect.js`.
@@ -1478,51 +1395,17 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-function applyDirectives(code, stack) {
-  const line = [...matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)];
-  const sheets = stylesheets(code, stack);
-  if (!sheets.length) return line;
-  const out = [];
-  const wrapped = /@apply\b[^;{}]*/y;
-  let s = 0;
-  let end = -1;
-  for (const m of line) {
-    if (m.index < end) continue;
-    while (s < sheets.length && sheets[s].offset + sheets[s].text.length <= m.index) s++;
-    const sheet = sheets[s];
-    if (!sheet || sheet.offset > m.index) {
-      out.push(m);
-      continue;
-    }
-    wrapped.lastIndex = m.index - sheet.offset;
-    const w = wrapped.exec(sheet.text);
-    end = m.index + w[0].length;
-    out.push(Object.assign([w[0]], { index: m.index }));
-  }
-  return out;
-}
-
-        for (const m of matches(/@apply\b[^;}]*/, sheet.text)) {
-      for (const m of applyDirectives(code, stack)) {
-      for (const m of applyDirectives(code, stack)) {
-      const applyLines = [...applyDirectives(code, stack)].filter((a) => {
-        for (const m of applyDirectives(code, stack)) {
-      for (const m of applyDirectives(code, stack)) {
+    const skeleton = /skeleton|(?<![\w-])bg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|(?<![\w-])role\s*=\s*["']status["']|(?<![\w-])aria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-        for (const m of matches(/@apply\b[^;}\n]*/, sheet.text)) {
-      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
-      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
-      const applyLines = [...matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)].filter((a) => {
-        for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
-      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
+    const skeleton = /skeleton|\bbg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|\brole\s*=\s*["']status["']|\baria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e0d3baa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5baf1a2f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-UM20",
-    "timestamp": "2026-12-17T22:30:26.856Z",
-    "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
-    "contentHash": "11228c9b1548c3bca95150a6ff43bf5f15463fc6fa309f484e4ae406a67d21c5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-UN64",
-    "timestamp": "2026-12-17T22:30:28.300Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "086ed301b9c7bdbb0a8123b7cf1971e923757cc25b15b12fc0193828afaf722e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-UTTV",
-    "timestamp": "2026-12-17T22:30:36.931Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "52ad92a16eaba3f044149d95a8efcbb6da2f8effa2521a55f509df98aebbf268",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-UX6T",
-    "timestamp": "2026-12-17T22:30:41.285Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "3d6c2c607ba0a4aeba377d34e83bd35a617d5143a3469113da507cc89b14fbb6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-CRZT",
     "timestamp": "2026-12-17T22:44:34.361Z",
     "repository": "MemTensor/MemT-1.0-Pro",
@@ -7490,6 +7430,66 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "470b618a80178422909e83c8f7b63f4eab8087915c6d9d1e5262c863cbd2683e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-X5FI",
+    "timestamp": "2026-12-19T19:19:48.414Z",
+    "repository": "Qwen/Qwen3-8B",
+    "learningId": "learn-huggingface-qwen-qwen3-8b",
+    "contentHash": "e8a960c7da2d748d87872034aed10b13bb9bdd1022ac23c9bdad25b61a9a4247",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-XBMY",
+    "timestamp": "2026-12-19T19:19:56.458Z",
+    "repository": "erkamyaman/unslop-anything",
+    "learningId": "learn-github-erkamyaman-unslop-anything",
+    "contentHash": "e6ce5d8472d9bbc12247970c3327d49ce67456712263df4009371dce69c070dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-XHX8",
+    "timestamp": "2026-12-19T19:20:04.604Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "dbedf9cb37ccebe2834ddd4c2be13d027d1a8d9d6d9736c605bd57e58079a440",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-XJD9",
+    "timestamp": "2026-12-19T19:20:06.477Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "e744831dcc8c0a272b648827723c945d89c15f1df46d0df611aca690252dad90",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

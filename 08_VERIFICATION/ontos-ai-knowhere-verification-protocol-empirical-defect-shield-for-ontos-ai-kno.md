@@ -4,22 +4,22 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "2b2f52a1",
+  "source_version": "94c930eb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T11:28:57.029Z",
+  "timestamp": "2026-12-19T19:20:05.081Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `2b2f52a1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T11:28:57.029Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `94c930eb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T19:20:05.081Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Ontos-AI/knowhere` (Commit: `2b2f52a1`)
+- **Target Repository**: `Ontos-AI/knowhere` (Commit: `94c930eb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T11:28:54.442Z  
+> **Harvest Timestamp**: 2026-12-19T19:20:02.655Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4309 stars
+- **Stars / Engagement**: 4302 stars
 
 ---
 
@@ -1013,872 +1013,1193 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c1285a9` (2026-12-17)
-**Commit Message**: Infer forced null-page parent starts and run probes concurrently
+### Incident Patch 1: `730691a3` (2026-12-19)
+**Commit Message**: Match corpus.grep off the event loop, one batch at a time
 
-A null-page parent whose TOC first child has a page, with no body page
-before that child able to hold the parent's own start, now takes the
-child's page instead of a title probe. The remaining probes run in one
-gevent pool sized by the shared title-locate concurrency, waiting only
-when a running probe's scope reaches the walk cursor.
+A namespace-wide grep fetched every matched text at once and matched it on
+the API event loop inside an open transaction. At half a CPU core a 59 MB
+search with 283 terms stopped the whole process for 40 seconds.
 
-On a 55-page standard drawing set the structure step drops from 117.6 s
-to 28.4 s with identical section page ranges.
+The rows query now returns addresses and text sizes. Texts are read and
+matched in 4 MiB batches in a worker thread, inside one slot per process.
+No transaction is open while a call waits or matches, and a cancelled call
+keeps the slot until its thread ends.
+
+Each text is tokenized once for all terms. Results are unchanged.
+
+Every corpus tool call logs its tool name, outcome and duration; grep adds
+counts, sizes, wait time and match time. No caller text is logged.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/worker/app/services/document_agent/manifest.py` (modified, +22/-1)
+**File**: `packages/shared-python/shared/services/retrieval/agent_tools/match_slot.py` (added, +51/-0)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -0,0 +1,51 @@
++"""One text match at a time per process.
++
++Matching is pure Python: several threads would only take turns on one core
++while each holds its own texts in memory. A caller therefore loads a batch and
++matches it inside the slot, and gives the slot up between batches, so a small
++search waits for at most one batch of each search ahead of it.
++"""
++
++from __future__ import annotations
++
++import asyncio
++from collections.abc import Awaitable, Callable
++from typing import ClassVar, TypeVar
++from weakref import WeakKeyDictionary
++
++_Batch = TypeVar("_Batch")
++
++
++class MatchSlot:
++    # asyncio locks belong to one event loop; the API process runs one.
++    _locks: ClassVar[WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Lock]] = (
++        WeakKeyDictionary()
++    )
++
++    @classmethod
++    async def run(
++        cls, load: Callable[[], Awaitable[_Batch]], match: Callable[[_Batch], None]
++    ) -> None:
++        """Wait for the slot (first come, first served), ``load`` a batch, then
++        ``match`` it in a worker thread.
++
++        A thread cannot be stopped. When the caller is cancelled during the
++        match, the slot stays taken until that thread has finished.
++        """
++        lock = cls._locks.setdefault(asyncio.get_running_loop(), asyncio.Lock())
++        await lock.acquire()
++        try:
++            batch = await load()
++            matching = asyncio.ensure_future(asyncio.to_thread(match, batch))
++        except BaseException:
++            lock.release()
++            raise
++        matching.add_done_callback(lambda done: _release(lock, done))
++        await asyncio.shield(matching)
++
++
++def _release(lock: asyncio.Lock, matching: asyncio.Future[None]) -> None:
++    lock.release()
++    # Read the error of a match nobody waits for, so asyncio does not report it.
++    if not matching.cancelled():
++        matching.exception()
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/agent_tools/registry.py` (modified, +37/-0)
+```diff
+@@ -13,14 +13,17 @@
  
  from __future__ import annotations
  
--from dataclasses import asdict, dataclass, field
-+from dataclasses import asdict, dataclass, field, replace
- from datetime import datetime, timezone
- from typing import Any, Literal, Protocol
++import asyncio
+ import logging
+ from collections.abc import Awaitable, Callable, Mapping, Set
+ from contextlib import AbstractAsyncContextManager
+ from dataclasses import dataclass, field, replace
++from time import perf_counter
+ from typing import Any
  
-@@ -214,3 +214,24 @@ class ToolContext:
-     trace: Any
-     output_dir: str | None = None
-     settings: dict[str, Any] = field(default_factory=dict)
+ import jsonschema
+ import jsonschema.validators
++from sqlalchemy.exc import StatementError
+ from sqlalchemy.ext.asyncio import AsyncSession
+ 
+ from shared.services.retrieval.document_scope import DocumentScope
+@@ -117,6 +120,8 @@ class Decision:
+ class ToolContext:
+     """Per-call execution context. One instance is built per tool dispatch."""
+ 
++    # A session for this one call, handed over without pending writes: a tool
++    # may end its read transaction before slow work that needs no database.
+     db: AsyncSession
+     user_id: str
+     namespace: str
+@@ -141,6 +146,9 @@ class ToolContext:
+     # in this episode. corpus.read uses them for unrefined page nodes.
+     lit_pages_by_chunk: Mapping[tuple[str, str], tuple[int, ...]] | None = None
+     lit_pages_by_path: Mapping[tuple[str, str], tuple[int, ...]] | None = None
++    # Sizes and timings a tool adds to the call's log line. Numbers only, so
++    # search terms, content and document names cannot reach the log.
++    log_fields: dict[str, int] = field(default_factory=dict)
+ 
+ 
+ @dataclass
+@@ -193,6 +201,32 @@ def all(self) -> list[ToolSpec]:
+ 
+     async def dispatch(
+         self, name: str, ctx: ToolContext, args: dict[str, Any]
++    ) -> ToolResult:
++        """Run one tool call and log its duration and outcome."""
++        is_known = self.get(name) is not None
++        started_at = perf_counter()
++        outcome = "raised"
++        try:
++            result = await self._run(name, ctx, args)
++            outcome = "ok" if result.error is None else "error"
++            return result
++        except asyncio.CancelledError:
++            outcome = "cancelled"
++            raise
++        finally:
++            logger.info(
++                "corpus tool call: tool=%s outcome=%s duration_ms=%d%s",
++                # An unregistered name is caller text.
++                name if is_known else "unknown",
++                outcome,
++                round((perf_counter() - started_at) * 1000),
++                "".join(f" {key}={value}" for key, value in ctx.log_fields.items())
++                if is_known
++                else "",
++            )
 +
-+
-+# Title-locate jobs run at once in one pool: pending TOC calibrations, or
-+# independent null-page probes within one TOC.
-+TITLE_LOCATE_CONCURRENCY = 10
-+
-+
-+def fork_tool_context(ctx: ToolContext) -> ToolContext:
-+    """Shallow-fork ``ctx`` for one concurrent title-locate job.
-+
-+    Shares ``page_full_text_cache`` and other blackboard fields by reference;
-+    isolates ``page_text_search_view`` so concurrent strip/grep cannot race.
-+    """
-+    return ToolContext(
-+        pdf_path=ctx.pdf_path,
-+        job_id=ctx.job_id,
-+        blackboard=replace(ctx.blackboard, page_text_search_view=None),
-+        trace=ctx.trace,
-+        output_dir=ctx.output_dir,
-+        settings=ctx.settings,
-+    )
++    async def _run(
++        self, name: str, ctx: ToolContext, args: dict[str, Any]
+     ) -> ToolResult:
+         NativeFailureState.raiseCurrent()
+         spec = self.get(name)
+@@ -215,6 +249,9 @@ async def dispatch(
+             NativeFailureState.recordCurrent(error)
+             raise
+         except Exception as exc:  # noqa: BLE001 - ordinary tool errors remain recoverable
++            if isinstance(exc, StatementError):
++                # Bound parameters hold the caller's search terms.
++                exc.hide_parameters = True
+             logger.exception("corpus tool %s raised", name)
+             return ToolResult(
+                 text="",
 ```
 
-**File**: `apps/worker/app/services/document_agent/structure/anchoring_primitives.py` (modified, +1/-0)
+**File**: `packages/shared-python/shared/services/retrieval/agent_tools/term_matching.py` (added, +171/-0)
 ```diff
-@@ -937,6 +937,7 @@ def apply_null_page_locates_and_prune(
- 
-     overrides, null_page_report = locate_null_page_overrides(
-         nodes=working,
-+        toc_nodes=toc_nodes,
-         match_overrides=overrides,
-         body_pages=body_pages,
-         ctx=ctx,
-```
-
-**File**: `apps/worker/app/services/document_agent/structure/null_page_react.py` (modified, +164/-29)
-```diff
-@@ -1,7 +1,8 @@
- """Find the physical page where a TOC title starts.
- 
--``locate_title_start`` is shared by the null-page probe (every TOC node with
--``printed_page=None``, parent-first) and calibration. Each search round
-+``locate_title_start`` is shared by the null-page probe (TOC nodes with
-+``printed_page=None``, parents before children; a parent whose start is
-+forced by its first child is inferred instead) and calibration. Each search round
- collects candidate pages in ``[left, right]``: text hits on body pages and
- page-image vector neighbours. The VLM then checks one page per round, the
- lowest candidate not yet rejected, beside its neighbouring pages; code decides
-@@ -20,12 +21,15 @@
- from loguru import logger
- 
- from app.services.document_agent.manifest import (
-+    TITLE_LOCATE_CONCURRENCY,
-     VISUAL_PAGE_QUERY_SETTING,
-     ToolContext,
-+    fork_tool_context,
- )
- from app.services.document_agent.structure.hierarchy_locator import (
-     TitleMatch,
-     TitleNode,
-+    _is_rehome_match,
-     first_leaf_start_under,
- )
- from app.services.document_agent.structure.section_page_verify import (
-@@ -662,37 +666,145 @@ def _apply_grep_result(
-         ctx.blackboard.page_text_search_view = None
- 
- 
-+def _toc_first_child_titles(
-+    toc_nodes: list[TitleNode],
-+    parent_titles: tuple[str, ...] = (),
-+) -> dict[tuple[str, ...], str]:
-+    """Map each TOC parent path to the path segment of its first child."""
-+    out: dict[tuple[str, ...], str] = {}
-+    for node in toc_nodes:
-+        path_titles = (*parent_titles, node.path_segment)
-+        if node.children:
-+            out[path_titles] = node.children[0].path_segment
-+            out.update(_toc_first_child_titles(node.children, path_titles))
-+    return out
+@@ -0,0 +1,171 @@
++"""Match many terms against chunk texts for ``corpus.grep``.
++
++Plain data in, plain data out: no session and no ORM row, so the caller can run
++every ``add`` in a worker thread. Both collectors take chunks batch by batch in
++``(document, sort order)`` order and keep only what the answer needs, never a
++chunk's text.
++
++With ``whole_word`` a text is tokenized once for all terms. Its tokens are
++joined into one space-padded string, and a term's tokens are a consecutive run
++of the text's tokens exactly when the term's own joined string is a substring.
++"""
++
++from __future__ import annotations
++
++import re
++from collections import defaultdict
++from dataclasses import dataclass, field
++from itertools import islice
++from typing import Any
++
++from shared.services.retrieval.agent_tools.snippet import build_snippet
++from shared.services.retrieval.word_tokens import iter_word_matches, word_tokens
++
++# One matched chunk's address fields and its text.
++ChunkText = tuple[dict[str, Any], str]
 +
 +
-+def _first_child_start(
-+    node: TitleNode,
-+    path_titles: tuple[str, ...],
-+    overrides: dict[tuple[str, ...], TitleMatch],
-+    toc_first_children: dict[tuple[str, ...], str],
-+) -> int | None:
-+    """Page of ``node``'s first TOC child, when that child has one.
-+
-+    The child must still be the first child the TOC gives (a pruned first
-+    child leaves the real start unknown). A null-page parent child gets the
-+    page this same rule gives it; rehome matches do not count.
-+    """
-+    if not node.children:
-+        return None
-+    child = node.children[0]
-+    if toc_first_children.get(path_titles) != child.path_segment:
-+        return None
-+    child_path = (*path_titles, child.path_segment)
-+    match = overrides.get(child_path)
-+    if match is not None:
-+        return None if _is_rehome_match(match) else int(match.page)
-+    if child.printed_page is None:
-+        return _first_child_start(child, child_path, overrides, toc_first_children)
-+    return None
++def _joined_tokens(text: str) -> str:
++    """``text``'s lowercased tokens, space-joined and space-padded."""
++    return f" {' '.join(match.group() for match in iter_word_matches(text)).lower()} "
 +
 +
-+def _parent_start_is_forced(
-+    *,
-+    left: int,
-+    left_is_located: bool,
-+    first_child_page: int,
-+    body_pages: list[int],
-+) -> bool:
-+    """True when no body page before the first child can hold the parent start.
++class _WordTerms:
++    """The whole-word terms, found by their longest token."""
 +
-+    A located ``left`` is the previous node's start; a parent sharing that page
-+    is accepted noise, so it is not a candidate.
-+    """
-+    if left > first_child_page:
-+        return False
-+    return not any(
-+        left <= page < first_child_page and not (left_is_located and page == left)
-+        for page in body_pages
-+    )
++    def __init__(self, terms: list[str]) -> None:
++        self._joined: list[str] = []
++        self._lengths: list[int] = []
++        self._indexes_by_token: dict[str, list[int]] = defaultdict(list)
++        for index, term in enumerate(terms):
++            tokens = [token for token, _start, _end in word_tokens(term)]
++            self._joined.append(f" {' '.join(tokens)} ")
++            self._lengths.append(len(tokens))
++            # A term without tokens matches nothing.
++            if tokens:
++                self._indexes_by_token[max(tokens, key=len)].append(index)
++
++    def find(self, joined_text: str) -> list[int]:
++        """Indexes of the terms that ``joined_text`` mentions."""
++        return [
++            index
++            for token in self._indexes_by_token.keys() & set(joined_text.split())
++            for index in self._indexes_by_token[token]
++            if self._joined[index] in joined_text
++        ]
++
++    def locate(self, index: int, text: str, joined_text: str) -> tuple[int, int]:
++        """Span in ``text`` of the first mention of a term ``find`` returned."""
++        # Every token before the run contributes exactly one space.
++        first = joined_text.count(" ", 0, joined_text.index(self._joined[index]))
++        run = list(islice(iter_word_matches(text), first, first + self._lengths[index]))
++        return run[0].start(), run[-1].end()
++
++
++class DocumentMentions:
++    """Per term, the documents that mention it, in document order."""
++
++    def __init__(self, terms: list[str], *, whole_word: bool) -> None:
++        self._terms = terms
++        self._words = _WordTerms(terms) if whole_word else None
++        self._needles = [term.lower() for term in terms]
++        self._documents: list[dict[str, None]] = [{} for _ in terms]
++
++    def add(self, chunks: list[ChunkText]) -> None:
++        for hit, text in chunks:
++            document_id = str(hit["document_id"])
++            for index in self._find(document_id, text.lower()):
++                self._documents[index][document_id] = None
++
++    def _find(self, document_id: str, lowered: str) -> list[int]:
++        if self._words is not None:
++            return self._words.find(_joined_tokens(lowered))
++        return [
++            index
++            for index, needle in enumerate(self._needles)
++            if document_id not in self._documents[index] and needle in lowered
++        ]
++
++    def list_documents(self) -> list[tuple[str, list[str]]]:
++        return [
++            (term, list(documents))
++            for term, documents in zip(self._terms, self._documents, strict=True)
++        ]
 +
 +
 +@dataclass
-+class _RunningProbe:
-+    entry: dict[str, Any]
-+    path_titles: tuple[str, ...]
-+    right: int
-+    greenlet: Any
++class TermSections:
++    """One term's matching sections: the first ones with a snippet, and how
++    many each document has."""
++
++    term: str
++    shown: list[dict[str, Any]] = field(default_factory=list)
++    count: int = 0
++    count_by_document: dict[str, int] = field(default_factory=dict)
++    file_name_by_document: dict[str, str] = field(default_factory=dict)
 +
 +
- def locate_null_page_overrides(
-     *,
-     nodes: list[TitleNode],
-+    toc_nodes: list[TitleNode],
-     match_overrides: dict[tuple[str, ...], TitleMatch],
-     body_pages: list[int],
-     ctx: ToolContext | None,
-     structural_parent_paths: set[tuple[str, ...]] | None = None,
- ) -> tuple[dict[tuple[str, ...], TitleMatch], list[dict[str, Any]]]:
--    """Locate all null-page nodes in parent-first DFS order.
-+    """Locate all null-page nodes, walking parents before children.
- 
-     Left bound is the max confirmed page among all preorder predecessors
-     (fallback: body start). Right bound is the earliest of the node's first
-     located descendant, the next located sibling/subtree start, and the
-     inherited scope right. No fixed page-window cap on either side.
++class SectionMentions:
++    """Per term, the first mentioning chunk of each section."""
 +
-+    A null-page parent takes its first TOC child's page without a probe when
-+    no body page before that child can hold its own start
-+    (``_parent_start_is_forced``).
-+
-+    Probes run concurrently in a pool of ``TITLE_LOCATE_CONCURRENCY``. A
-+    running probe can only raise the cursor up to its own right bound, so a
-+    node is decided only after every running probe whose right bound reaches
-+    the cursor has finished; results equal the sequential walk.
-     """
-     if not nodes or not body_pages:
-         return dict(match_overrides), []
- 
-+    from gevent.pool import Pool as GeventPool
-+
-     out = dict(match_overrides)
-     parent_paths = structural_parent_paths or set()
-+    toc_first_children = _toc_first_child_titles(toc_nodes)
++    def __init__(
++        self, terms: list[str], *, whole_word: bool, context_chars: int, limit: int
++    ) -> None:
++        self._words = _WordTerms(terms) if whole_word else None
++        self._patterns = [re.compile(re.escape(term), re.IGNORECASE) for term in terms]
++        self._context_chars = context_chars
++        # No term shows more rows than the call's whole limit.
++        self._limit = limit
++        self._sections = [TermSections(term) for term in terms]
++        # Chunks arrive document by document, so only the current document's
++        # sections can repeat
 ```
 
-**File**: `apps/worker/app/services/document_agent/structure/toc_anchoring.py` (modified, +7/-20)
+**File**: `packages/shared-python/shared/services/retrieval/agent_tools/tools/grep.py` (modified, +140/-152)
 ```diff
-@@ -8,7 +8,11 @@
+@@ -25,10 +25,14 @@
+ token instead of the whole term (any true match contains every token), and
+ the rule is applied in Python. Without ``whole_word`` nothing changes.
+ 
++Matching every chunk of a namespace can take tens of seconds of CPU. The rows
++query returns addresses and text sizes only; the texts are then read and
++matched a batch at a time, in a worker thread, inside the process's one
++``MatchSlot``. No transaction is open while a call waits or matches.
++
+ ``document_counts`` returns no rows: ``payload.details.document_counts``
+ lists, per term, the documents that mention it, over every match (``limit``
+-does not apply). A document counts once: its first mention ends the search for
+-that term in it, and each chunk's text is tokenized at most once for all terms.
++does not apply). A document counts once.
+ """
+ 
+ from __future__ import annotations
+@@ -39,7 +43,9 @@
+ from shared.services.retrieval.lexical.additivevisibility import AdditiveVisibility
+ 
+ import re
+-from collections import defaultdict
++from collections import Counter
++from collections.abc import Callable, Iterator
++from time import perf_counter
+ from typing import Any
+ 
+ from sqlalchemy import false, func, or_, select
+@@ -50,6 +56,7 @@
+     format_scanned_pages_pending_ocr_note,
+     load_revision_enrichment_status,
+ )
++from shared.services.retrieval.agent_tools.match_slot import MatchSlot
+ from shared.services.retrieval.agent_tools.registry import (
+     ToolContext,
+     ToolResult,
+@@ -63,12 +70,22 @@
+     resolve_scope,
+     scope_orm_clause,
+ )
+-from shared.services.retrieval.agent_tools.snippet import build_row, build_snippet, format_row
++from shared.services.retrieval.agent_tools.snippet import build_row, format_row
++from shared.services.retrieval.agent_tools.term_matching import (
++    ChunkText,
++    DocumentMentions,
++    SectionMentions,
++    TermSections,
++)
+ from shared.services.retrieval.settings import HOSTED_ASSET_CHUNK_TYPES
+ from shared.services.retrieval.word_tokens import word_tokens
+ 
+ _DEFAULT_LIMIT = 30
+ _DEFAULT_CONTEXT_CHARS = 80
++# One batch is what a search holds in memory and how long another one waits:
++# 4 MiB takes about 1.5 s for 283 terms on half a CPU core.
++_BATCH_TEXT_BYTES = 4 * 1024 * 1024
++_BATCH_CHUNKS = 1_000
+ 
+ 
+ def _terms_from_args(args: dict[str, Any]) -> list[str]:
+@@ -122,116 +139,78 @@ def _term_search(
+     )
+ 
+ 
+-def _term_span(text: str, term: str, whole_word: bool) -> tuple[int, int] | None:
+-    if not whole_word:
+-        match = re.search(re.escape(term), text, flags=re.IGNORECASE)
+-        return match.span() if match else None
+-    wanted = [token for token, _s, _e in word_tokens(term)]
+-    if not wanted:
+-        return None
+-    found = word_tokens(text)
+-    for first in range(len(found) - len(wanted) + 1):
+-        run = found[first : first + len(wanted)]
+-        if [token for token, _s, _e in run] == wanted:
+-            return run[0][1], run[-1][2]
+-    return None
+-
+-
+-def _first_hit_per_section(
+-    hits: list[dict[str, Any]], term: str, whole_word: bool
+-) -> list[tuple[dict[str, Any], tuple[int, int]]]:
+-    """Keep the first hit per ``(document_id, section_path)`` for this term,
+-    with the span of its first counted occurrence.
+-
+-    ``hits`` must already be in document / sort order.
+-    """
+-    kept: dict[tuple[str, str], tuple[dict[str, Any], tuple[int, int]]] = {}
+-    for hit in hits:
+-        key = (str(hit["document_id"]), str(hit["section_path"] or ""))
+-        if key in kept:
+-            continue
+-        span = _term_span(str(hit["term_search_text"] or ""), term, whole_word)
+-        if span is None:
+-            continue
+-        kept[key] = (hit, span)
+-    return list(kept.values())
+-
+-
+-def _sections_for_term(
+-    hits: list[dict[str, Any]], term: str, context_chars: int, whole_word: bool
+-) -> list[dict[str, Any]]:
+-    """One snippet-bearing hit per matching section, in document / sort order."""
+-    return [
+-        {
+-            **hit,
+-            "snippet": build_snippet(
+-                str(hit["term_search_text"] or ""), span, hit_context=context_chars
+-            ),
+-        }
+-        for hit, span in _first_hit_per_section(hits, term, whole_word)
+-    ]
+-
+-
+-def _token_run(text: str) -> str:
+-    """``text``'s tokens, space-joined and space-padded: a term's tokens are a
+-    consecutive run in the text's tokens exactly when the term's run is a
+-    substring of the text's."""
+-    return f" {' '.join(token for token, _s, _e in word_tokens(text))} "
+-
+-
+-def _document_counts_result(
+-    hits: list[dict[str, Any]], terms: list[str], whole_word: bool
+-) -> ToolResult:
+-    """Per term, the documents that mention it, in document order."""
+-    texts_by_document: dict[str, list[str]] = defaultdict(list)
+-    for hit in hits:
+-        texts_by_document[str(hit["document_id"])].append(
+-            str(hit["term_search_text"] or "").lower()
+-        )
+-    token_runs: dict[tuple[str, int], str] = {}
+-
+-    def mentions(document_id: str, ind
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/word_tokens.py` (modified, +7/-1)
+```diff
+@@ -7,6 +7,7 @@
+ from __future__ import annotations
+ 
+ import re
++from collections.abc import Iterator
+ from dataclasses import dataclass
+ 
+ 
+@@ -50,9 +51,14 @@ class WordLanguage:
+ )
+ 
+ 
++def iter_word_matches(text: str) -> Iterator[re.Match[str]]:
++    """One match per token of ``text``, in order, in its original case."""
++    return _WORD_TOKEN.finditer(text)
++
++
+ def word_tokens(text: str) -> list[tuple[str, int, int]]:
+     """Lowercased tokens of ``text`` with their character spans."""
+     return [
+         (match.group().lower(), match.start(), match.end())
+-        for match in _WORD_TOKEN.finditer(text)
++        for match in iter_word_matches(text)
+     ]
+```
+
+**File**: `packages/shared-python/shared/tests/test_agent_tools_discovery_read_contract.py` (modified, +13/-12)
+```diff
+@@ -61,20 +61,18 @@ def __init__(self, session: Session) -> None:
+     async def execute(self, statement):  # noqa: ANN001
+         return self._session.execute(statement)
+ 
++    async def commit(self) -> None:
++        self._session.commit()
++
+ 
+ class _GrepRows:
+     def all(self) -> list[tuple[object, ...]]:
+-        return [
+-            (
+-                CHUNK_TABLE,
+-                DOC_ID,
+-                "table",
+-                "dose table 30 mg",
+-                1,
+-                PATH_ROOT,
+-                FILE_NAME,
+-            )
+-        ]
++        return [("row_table", CHUNK_TABLE, DOC_ID, "table", 16, PATH_ROOT, FILE_NAME)]
++
++
++class _GrepTexts:
++    def all(self) -> list[tuple[object, ...]]:
++        return [("row_table", "dose table 30 mg")]
+ 
+ 
+ class _EmptyHostRows:
+@@ -92,6 +90,9 @@ async def execute(self, statement):  # noqa: ANN001
+         self._index += 1
+         return result
+ 
++    async def commit(self) -> None:
++        pass
++
+ 
+ @asynccontextmanager
+ async def _unused_db_factory():
+@@ -382,7 +383,7 @@ async def test_assets_visible_chunk_id_reads(discovery_ctx: ToolContext) -> None
+ @pytest.mark.asyncio
+ async def test_grep_table_visible_chunk_id_reads(discovery_ctx: ToolContext) -> None:
+     grep_ctx = ToolContext(
+-        db=_RecordingDb([_GrepRows(), _EmptyHostRows()]),  # type: ignore[arg-type]
++        db=_RecordingDb([_GrepRows(), _GrepTexts(), _EmptyHostRows()]),  # type: ignore[arg-type]
+         user_id=USER_ID,
+         namespace=NAMESPACE,
+         db_factory=_unused_db_factory,
+```
+
+**File**: `packages/shared-python/shared/tests/test_agent_tools_explore_table_image.py` (modified, +18/-17)
+```diff
+@@ -857,35 +857,35 @@ async def _discovery(*_args, **_kwargs):  # noqa: ANN001
+ 
+ class _GrepConnectedRow:
+     def all(self) -> list[tuple[object, ...]]:
+-        return [
+-            (
+-                CHUNK_TEXT,
+-                DOC_ID,
+-                "text",
+-                "intro body 30 mg mention",
+-                1,
+-                PATH_INTRO,
+-                FILE_NAME,
+-            )
+-        ]
++        return [("row_text", CHUNK_TEXT, DOC_ID, "text", 24, PATH_INTRO, FILE_NAME)]
++
++
++class _GrepConnectedText:
++    def all(self) -> list[tuple[object, ...]]:
++        return [("row_text", "intro body 30 mg mention")]
+ 
+ 
+ class _GrepThenSession:
+-    def __init__(self, session: Session, first_result: object) -> None:
++    def __init__(self, session: Session, *grep_results: object) -> None:
+         self._session = session
+-        self._first = first_result
++        self._grep_results = list(grep_results)
+         self.execute_count = 0
+ 
+     async def execute(self, statement):  # noqa: ANN001
+         self.execute_count += 1
+-        if self.execute_count == 1:
+-            return self._first
++        if self._grep_results:
++            return self._grep_results.pop(0)
+         return self._session.execute(statement)
+ 
++    async def commit(self) -> None:
++        self._session.commit()
++
+ 
+ @pytest.mark.asyncio
+ async def test_grep_connected_table_is_not_mounted(explore_ctx: ToolContext) -> None:
+-    db = _GrepThenSession(explore_ctx.db._session, _GrepConnectedRow())
++    db = _GrepThenSession(
++        explore_ctx.db._session, _GrepConnectedRow(), _GrepConnectedText()
++    )
+     ctx = ToolContext(
+         db=db,  # type: ignore[arg-type]
+         user_id=USER_ID,
+@@ -897,5 +897,6 @@ async def test_grep_connected_table_is_not_mounted(explore_ctx: ToolContext) ->
+     assert "mounted table" not in result.text
+     assert "<table" not in result.text
+     assert "intro body 30 mg mention" in result.text
+-    assert db.execute_count == 1
++    # The matched rows and their texts; nothing is read for the table.
++    assert db.execute_count == 2
+ 
+```
+
+**File**: `packages/shared-python/shared/tests/test_agent_tools_grep.py` (modified, +40/-21)
+```diff
+@@ -24,7 +24,6 @@
+ from shared.services.retrieval.agent_tools.snippet import build_row, format_row
+ from shared.services.retrieval.agent_tools.tools.grep import (
+     _term_search,
+-    _term_span,
+     _terms_from_args,
+     grep,
+ )
+@@ -66,7 +65,7 @@ def all(self) -> list[tuple[object, ...]]:
+                 document_id="doc_a",
+                 term="other HFrEF note",
+                 section_path="notes.pdf / Leaf",
+-                source_file_name="notes.pdf",
++                source_file_name="guide.pdf",
+                 sort_order=2,
+             ),
+         ]
+@@ -77,6 +76,14 @@ def all(self) -> list[tuple[object, ...]]:
+         return []
+ 
+ 
++class _CannedRows:
++    def __init__(self, rows: list[tuple[object, ...]]) -> None:
++        self._rows = rows
++
++    def all(self) -> list[tuple[object, ...]]:
++        return self._rows
++
++
+ class _ScalarsResult:
+     """Fakes ``(await db.execute(...)).scalars().all()`` for ORM lookups
+     (``resolve_scope``'s ``Document`` query)."""
+@@ -98,17 +105,41 @@ class _SequencedDb:
+     ``Document`` lookup before grep's own rows query — this fake replaces
+     the single-result ``_RecordingDb`` so each call gets the result meant
+     for it.
++
++    Grep's rows query returns addresses and text sizes; the texts are read by
++    row id afterwards. One canned chunk row answers both, and the text reads
++    are not counted as ``execute()`` calls.
+     """
+ 
+     def __init__(self, results: list[Any]) -> None:
+         self.results = list(results)
+         self.execute_count = 0
+         self.statements: list[Any] = []
++        self.texts: dict[str, object] = {}
+ 
+     async def execute(self, statement: Any):  # noqa: ANN001
++        columns = statement.selected_columns.keys()
++        if columns == ["id", "term_search_text"]:
++            row_ids = statement.whereclause.right.value
++            return _CannedRows([(row_id, self.texts[row_id]) for row_id in row_ids])
+         self.execute_count += 1
+         self.statements.append(statement)
+-        return self.results[self.execute_count - 1]
++        result = self.results[self.execute_count - 1]
++        return self._address_rows(result.all()) if "text_bytes" in columns else result
++
++    async def commit(self) -> None:
++        pass
++
++    def _address_rows(self, rows: list[tuple[object, ...]]) -> "_CannedRows":
++        address_rows: list[tuple[object, ...]] = []
++        for chunk_id, document_id, chunk_type, text, _order, section_path, file_name in rows:
++            row_id = f"row_{len(self.texts)}"
++            self.texts[row_id] = text
++            address_rows.append(
++                (row_id, chunk_id, document_id, chunk_type, len(str(text).encode()),
++                 section_path, file_name)
++            )
++        return _CannedRows(address_rows)
+ 
+     @property
+     def statement(self) -> Any:
+@@ -242,7 +273,7 @@ async def test_grep_limit_folds_leftover_sections_per_document() -> None:
+     assert result.refs == [{"document_id": "doc_a", "chunk_id": "chunk_a"}]
+     assert result.text.startswith("HFrEF\n")
+     assert "notes.pdf / Leaf" not in result.text
+-    assert "notes.pdf 还有 1 节命中 — scope=[{document_id: doc_a}]" in result.text
++    assert "guide.pdf 还有 1 节命中 — scope=[{document_id: doc_a}]" in result.text
+ 
+ 
+ @pytest.mark.asyncio
+@@ -607,14 +638,6 @@ def all(self) -> list[tuple[object, ...]]:
+     assert "second TGFBR2 line" not in result.text
+ 
+ 
+-class _CannedRows:
+-    def __init__(self, rows: list[tuple[object, ...]]) -> None:
+-        self._rows = rows
+-
+-    def all(self) -> list[tuple[object, ...]]:
+-        return self._rows
+-
+-
+ def _ctx_with_rows(*results: Any) -> ToolContext:
+     return ToolContext(
+         db=_SequencedDb(list(results)),  # type: ignore[arg-type]
+@@ -654,15 +677,11 @@ def _one_text_row(text: str, *, chunk_id: str = "chunk_a", section: str = "s1")
+         ("--", "anything", False),
+     ],
+ )
+-def test_term_span_whole_word_rule(term: str, text: str, matches: bool) -> None:
+-    assert (_term_span(text, term, True) is not None) is matches
+-
+-
+-def test_term_span_whole_word_covers_first_to_last_token() -> None:
+-    assert _term_span("we use claude-code daily", "Claude Code", True) == (7, 18)
+-    assert _term_span("我喜欢英伟达的芯片", "英伟达", True) == (3, 6)
+-    # A rejected start must not hide a later whole run.
+-    assert _term_span("a b a b c", "a b c", True) == (4, 9)
++@pytest.mark.asyncio
++async def test_grep_whole_word_rule(term: str, text: str, matches: bool) -> None:
++    arguments = {"patterns": [term, "unrelated"], "whole_word": True}
++    result = await grep(_ctx_with_rows(_CannedRows([_one_text_row(text)]), _ScalarsResult([])), arguments)
++    assert bool(result.payload["rows"]) is matches
+ 
+ 
+ def test_term_search_whole_word_prefilters_on_longest_token() -> None:
+```
+
+---
+
+### Incident Patch 2: `ca0be394` (2026-12-19)
+**Commit Message**: Merge pull request #671 from Ontos-AI/fix/wangbinqi/empty-index-close-churn
+
+Close an emptied search index once, after its last cleanup
+
+**File**: `apps/api/tests/contract/test_lexical_index_resolution_contract.py` (modified, +129/-7)
+```diff
+@@ -1,4 +1,4 @@
+-"""Owned PostgreSQL checks: unknown close outcomes are retried, resolved, and alerted."""
++"""Owned PostgreSQL checks: empty indexes close once; unknown close outcomes are retried, resolved, and alerted."""
+ 
+ from __future__ import annotations
+ 
+@@ -31,6 +31,10 @@ class FakeNode:
+     openNames: set[str] = field(default_factory=set)
+     closeBehaviours: list[_CloseBehaviour] = field(default_factory=list)
+     closeRequests: list[str] = field(default_factory=list)
++    closeTimeouts: list[float] = field(default_factory=list)
++    openRequests: list[str] = field(default_factory=list)
++    deletedIdentities: list[str] = field(default_factory=list)
++    undeletableIdentities: set[str] = field(default_factory=set)
+ 
+     def snapshot(self) -> Any:
+         from shared.services.retrieval.lexical.nativestate import NativeLifecycleSnapshot
+@@ -44,9 +48,21 @@ def snapshot(self) -> Any:
+                 for name in self.uuids if name not in self.openNames}},
+         })
+ 
+-    def close(self, name: str) -> None:
++    def open(self, name: str) -> None:
++        self.openRequests.append(name)
++        self.openNames.add(name)
++
++    def delete(self, name: str, identity: str) -> bool:
++        assert name in self.openNames, "records can only be deleted from an open index"
++        if identity in self.undeletableIdentities:
++            return False
++        self.deletedIdentities.append(identity)
++        return True
++
++    def close(self, name: str, *, timeoutSeconds: float) -> None:
+         from shared.services.retrieval.lexical.error import LexicalIndexError
+         self.closeRequests.append(name)
++        self.closeTimeouts.append(timeoutSeconds)
+         behaviour: _CloseBehaviour = self.closeBehaviours.pop(0) if self.closeBehaviours else "normal"
+         if behaviour == "unanswered":
+             raise LexicalIndexError("Native lexical transport failed", isRetryable=True, hasUnknownOutcome=True)
+@@ -66,11 +82,17 @@ def getLifecycleSnapshot(self, **arguments: object) -> Any:
+     def forScope(self, scope: object) -> FakeIndex:
+         return self
+ 
+-    def setIndexOpen(self, *, isOpen: bool, **arguments: object) -> None:
++    def setIndexOpen(self, *, isOpen: bool, timeoutSeconds: float, **arguments: object) -> None:
+         if isOpen:
+-            self.node.openNames.add(self.indexName)
++            self.node.open(self.indexName)
+             return
+-        self.node.close(self.indexName)
++        self.node.close(self.indexName, timeoutSeconds=timeoutSeconds)
++
++    def deleteDocument(self, documentId: str) -> bool:
++        return self.node.delete(self.indexName, documentId)
++
++    def deleteBuild(self, buildId: str) -> bool:
++        return self.node.delete(self.indexName, buildId)
+ 
+     def close(self) -> None:
+         pass
+@@ -98,6 +120,41 @@ def addIndex(self, namespace: str, *, state: str, isNativeOpen: bool, nativeUuid
+         self.sent.clear()
+         return scope, FakeIndex(self.node, indexName)
+ 
++    def addArchivedDocuments(self, scope: Any, count: int) -> list[str]:
++        """Archive documents whose index cleanup is already due."""
++        from shared.models.database.document import Document
++        from shared.models.database.user import User
++        from shared.services.retrieval.lexical.coordination import LexicalCoordination
++        documentIds: list[str] = [f"doc_{uuid4().hex[:12]}" for _ in range(count)]
++        with Session(self.engine) as db, db.begin():
++            db.merge(User(id=scope.ownerId, name="Resolution", email="resolution@example.invalid"))
++            db.flush()
++            dueAt = LexicalCoordination.getDatabaseTime(db)
++            db.add_all([Document(document_id=documentId, user_id=scope.ownerId, namespace=scope.namespace,
++                status="archived", index_cleanup_after=dueAt) for documentId in documentIds])
++        self.sent.clear()
++        return documentIds
++
++    def addFailedAttempt(self, scope: Any, documentId: str) -> str:
++        """Record a failed enrichment attempt whose index cleanup is already due."""
++        from shared.models.database.document_enrichment_publication import DocumentEnrichmentPublication
++        from shared.models.database.job import Job
++        from shared.models.database.job_result import JobResult
++        from shared.services.retrieval.lexical.coordination import LexicalCoordination
++        jobId: str = f"job-{uuid4().hex[:20]}"
++        attemptId: str = str(uuid4())
++        with Session(self.engine) as db, db.begin():
++            db.add(Job(job_id=jobId, user_id=scope.ownerId, job_type="document_ingestion", source_type="file", status="done"))
++            db.flush()
++            result: JobResult = JobResult(job_id=jobId, document_id=documentId, delivery_mode="url")
++            db.add(result)
++            db.flush()
++            db.add(DocumentEnrichmentPublication(id=attemptId, document_id=documentId, job_result_id=result.id,
++                user_id=scope.ownerId, namespace=scope.name
+```
+
+**File**: `deploy/opensearch/README.md` (modified, +3/-1)
+```diff
+@@ -619,7 +619,9 @@ of about 100 units each:
+ - Each lifecycle operation waits at most 5 s (`_WAIT_SECONDS` in
+   `coordination.py`), so a burst of more than about 12 cold opens fails the
+   later ones as retryable and journals those rows as uncertain. A higher open
+-  limit keeps more namespaces warm and makes such bursts rarer.
++  limit keeps more namespaces warm and makes such bursts rarer. Closing an
++  emptied namespace runs in the background and waits up to 10 s
++  (`_EMPTY_CLOSE_SECONDS`).
+ 
+ Use `launch-issuer.py --kind operator` with the `release` child command shown
+ by `native_operator.py --help`. Review separate plans for `phase:"prepare"`,
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/lexical/coordination.py` (modified, +21/-1)
+```diff
+@@ -17,6 +17,8 @@
+ from sqlalchemy.orm import Session, sessionmaker
+ 
+ from shared.core.config import settings
++from shared.models.database.document import Document
++from shared.models.database.document_enrichment_publication import DocumentEnrichmentPublication
+ from shared.models.database.lexicalcontrol import LexicalBackendControl
+ from shared.models.database.lexicalnamespace import LexicalNamespaceIndex
+ from shared.models.database.lexicalbuild import LexicalBuild
+@@ -40,6 +42,10 @@
+ # ``closing`` while it is retried, so no open can interleave and resending is safe.
+ _CLOSE_ATTEMPTS: int = 3
+ _CLOSE_RETRY_PAUSE_SECONDS: float = 0.5
++# Closing an empty index runs off the request path. A normal close takes up to about
++# 1.6 s, so the first of the shared attempts needs more than a third of ``_WAIT_SECONDS``.
++# Stays below ``_OPERATION_EXPIRY``, which would mark a live reservation unresolved.
++_EMPTY_CLOSE_SECONDS: float = 10.0
+ # Resolution runs off the request path, so it can wait for a slow close.
+ _RESOLUTION_SECONDS: float = 30.0
+ 
+@@ -211,10 +217,13 @@ def trimIdle(self, native: OpenSearchLexicalIndex) -> int:
+     def closeEmpty(self, *, scope: LexicalScope, native: OpenSearchLexicalIndex) -> bool:
+         """Close an empty, settled scope through the ordinary lifecycle fence.
+ 
++        Records still awaiting cleanup keep it open, because deleting them would
++        reopen it. The cleanup that finishes last closes it.
++
+         The registry and its native UUID survive. A later admission opens the
+         same index; an absent previously established index remains a fault.
+         """
+-        deadline: float = time.monotonic() + _WAIT_SECONDS
++        deadline: float = time.monotonic() + _EMPTY_CLOSE_SECONDS
+         with self._transaction(deadline) as db:
+             if not self._canCloseEmpty(db, scope):
+                 return False
+@@ -298,6 +307,17 @@ def _canCloseEmpty(db: Session, scope: LexicalScope) -> bool:
+         if db.scalar(select(LexicalBuild.id).where(LexicalBuild.namespaceIndexId == scope.fingerprint,
+             (LexicalBuild.state == "writing") | (LexicalBuild.cleanupState == "pending")).limit(1)) is not None:
+             return False
++        # Only private corpora schedule these cleanups; a demo scope matches no row.
++        if db.scalar(select(Document.document_id).where(Document.user_id == scope.ownerId,
++            Document.namespace == scope.namespace, Document.status == "archived",
++            Document.index_cleanup_after.is_not(None)).limit(1)) is not None:
++            return False
++        if db.scalar(select(DocumentEnrichmentPublication.id).where(
++            DocumentEnrichmentPublication.user_id == scope.ownerId,
++            DocumentEnrichmentPublication.namespace == scope.namespace,
++            DocumentEnrichmentPublication.state == "failed",
++            DocumentEnrichmentPublication.cleanup_after.is_not(None)).limit(1)) is not None:
++            return False
+         return db.scalar(select(LexicalLease.id).where(LexicalLease.namespaceIndexId == scope.fingerprint,
+             LexicalLease.state != "released").limit(1)) is None
+ 
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/lexical/maintenance.py` (modified, +6/-2)
+```diff
+@@ -125,7 +125,7 @@ def cleanBuild(buildId: str, hop: int = 0) -> _Outcome:
+ 
+ @celery_app.task(name=CLEAN_ARCHIVED_DOCUMENT_TASK)
+ def cleanArchivedDocument(documentId: str, hop: int = 0) -> _Outcome:
+-    """Remove one archived document from its index and close an empty namespace."""
++    """Remove one archived document from its index; the last pending cleanup closes an empty namespace."""
+     sessions: sessionmaker[Session] = get_sync_session_factory()
+     with sessions.begin() as db:
+         document: Document | None = db.get(Document, documentId)
+@@ -147,7 +147,8 @@ def cleanFailedAttempt(attemptId: str, hop: int = 0) -> _Outcome:
+     """Settle one enrichment attempt's native cleanup once it is due.
+ 
+     A failed attempt loses its records; a published one has the builds whose
+-    rows it retired rewritten when its inline rewrite did not finish.
++    rows it retired rewritten when its inline rewrite did not finish. The last
++    pending cleanup closes an empty namespace.
+     """
+     sessions: sessionmaker[Session] = get_sync_session_factory()
+     with sessions.begin() as db:
+@@ -157,8 +158,11 @@ def cleanFailedAttempt(attemptId: str, hop: int = 0) -> _Outcome:
+         now: datetime = LexicalCoordination.getDatabaseTime(db)
+         if attempt.cleanup_after > now:
+             return _reschedule(CLEAN_FAILED_ATTEMPT_TASK, attemptId, attempt.cleanup_after - now, hop)
++        namespaceIndexId: str = LexicalScope(ownerId=attempt.user_id, namespace=attempt.namespace).fingerprint
+     if not AdditiveCleanup(sessions).collectAttempt(attemptId):
+         return _reschedule(CLEAN_FAILED_ATTEMPT_TASK, attemptId, _CLAIM_LEASE, hop)
++    _runSafely("Empty namespace", lambda: int(
++        LexicalCleanup(sessionFactory=sessions).closeEmptyNamespace(namespaceIndexId)))
+     return "completed"
+ 
+ 
+```
+
+---
+
+### Incident Patch 3: `94c930eb` (2026-12-19)
+**Commit Message**: Merge pull request #675 from Ontos-AI/fix/wangbinqi/sweep-closes-emptied-index
+
+Close indexes the hourly sweep empties in the same sweep
+
+**File**: `apps/api/tests/contract/test_lexical_index_resolution_contract.py` (modified, +93/-9)
+```diff
+@@ -82,6 +82,12 @@ def getLifecycleSnapshot(self, **arguments: object) -> Any:
+     def forScope(self, scope: object) -> FakeIndex:
+         return self
+ 
++    def getClusterUuid(self) -> str:
++        return "cluster"
++
++    def getIndexUuid(self) -> str:
++        return self.node.uuids[self.indexName]
++
+     def setIndexOpen(self, *, isOpen: bool, timeoutSeconds: float, **arguments: object) -> None:
+         if isOpen:
+             self.node.open(self.indexName)
+@@ -138,23 +144,44 @@ def addArchivedDocuments(self, scope: Any, count: int) -> list[str]:
+     def addFailedAttempt(self, scope: Any, documentId: str) -> str:
+         """Record a failed enrichment attempt whose index cleanup is already due."""
+         from shared.models.database.document_enrichment_publication import DocumentEnrichmentPublication
+-        from shared.models.database.job import Job
+-        from shared.models.database.job_result import JobResult
+         from shared.services.retrieval.lexical.coordination import LexicalCoordination
+-        jobId: str = f"job-{uuid4().hex[:20]}"
+         attemptId: str = str(uuid4())
+         with Session(self.engine) as db, db.begin():
+-            db.add(Job(job_id=jobId, user_id=scope.ownerId, job_type="document_ingestion", source_type="file", status="done"))
+-            db.flush()
+-            result: JobResult = JobResult(job_id=jobId, document_id=documentId, delivery_mode="url")
+-            db.add(result)
+-            db.flush()
+-            db.add(DocumentEnrichmentPublication(id=attemptId, document_id=documentId, job_result_id=result.id,
++            _, revisionId = self._addRevision(db, scope, documentId)
++            db.add(DocumentEnrichmentPublication(id=attemptId, document_id=documentId, job_result_id=revisionId,
+                 user_id=scope.ownerId, namespace=scope.namespace, scope_id="scope", state="failed",
+                 cleanup_after=LexicalCoordination.getDatabaseTime(db)))
+         self.sent.clear()
+         return attemptId
+ 
++    def addRetiredBuild(self, scope: Any, documentId: str) -> str:
++        """Record a retired build whose cleanup is due but was never dispatched."""
++        from shared.models.database.indexing import IndexingAttempt
++        from shared.models.database.lexicalbuild import LexicalBuild
++        buildId: str = str(uuid4())
++        with Session(self.engine) as db, db.begin():
++            jobId, revisionId = self._addRevision(db, scope, documentId)
++            attempt: IndexingAttempt = IndexingAttempt(jobId=jobId, revisionId=revisionId, state="succeeded")
++            db.add(attempt)
++            db.flush()
++            db.add(LexicalBuild(id=buildId, attemptId=attempt.id, namespaceIndexId=scope.fingerprint,
++                documentId=documentId, revisionId=revisionId, ownerToken=str(uuid4()), state="retired",
++                cleanupState="pending"))
++        self.sent.clear()
++        return buildId
++
++    @staticmethod
++    def _addRevision(db: Session, scope: Any, documentId: str) -> tuple[str, str]:
++        from shared.models.database.job import Job
++        from shared.models.database.job_result import JobResult
++        jobId: str = f"job-{uuid4().hex[:20]}"
++        db.add(Job(job_id=jobId, user_id=scope.ownerId, job_type="document_ingestion", source_type="file", status="done"))
++        db.flush()
++        result: JobResult = JobResult(job_id=jobId, document_id=documentId, delivery_mode="url")
++        db.add(result)
++        db.flush()
++        return jobId, result.id
++
+     def state(self, scope: Any) -> str:
+         from shared.models.database.lexicalnamespace import LexicalNamespaceIndex
+         with Session(self.engine) as db:
+@@ -376,6 +403,63 @@ def test_last_failed_attempt_cleanup_closes_the_emptied_index(resolutionRuntime:
+     assert resolutionRuntime.node.openRequests == []
+ 
+ 
++def _sweepWithoutRegularScan(monkeypatch: pytest.MonkeyPatch, runtime: ResolutionRuntime) -> None:
++    """Sweep as if many older namespaces were ahead in the regular empty-index scan."""
++    from shared.models.database.lexicalcontrol import LexicalBackendControl
++    from shared.services.retrieval.lexical import maintenance
++    from shared.services.retrieval.lexical.cleanup import LexicalCleanup
++
++    with Session(runtime.engine) as db, db.begin():
++        db.merge(LexicalBackendControl(id=1, backend="opensearch", mode="serving", epoch=1, clusterUuid="cluster"))
++    monkeypatch.setattr(LexicalCleanup, "closeEmptyNamespaces", lambda self: 0)
++    monkeypatch.setattr(maintenance, "turnOverIndexes", lambda: 0)
++    maintenance.sweepLexical()
++
++
++def test_sweep_closes_the_index_emptied_by_a_build_whose_dispatch_was_lost(
++    monkeypatch: pytest.MonkeyPatch, resolutionRuntime: ResolutionRuntime,
++) -> None:
++    from shared.services.retrieval.lexical import maintenance
++
++    scope, native = resolutionRuntime.addIndex("lost-build-dispatch", state="open", isNativeOpen=True)
++    documentId: str = resolutionRuntime.addArchivedDocuments(scope,
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/lexical/additivecleanup.py` (modified, +9/-2)
+```diff
+@@ -56,6 +56,7 @@ def _collectDocuments(self, *, documentId: str | None = None) -> CleanupBatch:
+             for row in pending:
+                 row.index_cleanup_after = retryAt
+         successes = 0
++        cleanedNamespaceIds: set[str] = set()
+         for identity, scope in targets:
+             try:
+                 if self._delete(scope, documentId=identity):
+@@ -64,9 +65,11 @@ def _collectDocuments(self, *, documentId: str | None = None) -> CleanupBatch:
+                         if document is not None and document.status == "archived" and document.index_cleanup_after == retryAt:
+                             document.index_cleanup_after = None
+                     successes += 1
++                    cleanedNamespaceIds.add(scope.fingerprint)
+             except Exception as error:
+                 logger.warning("Archived document index cleanup deferred: document_id={}, error_type={}", identity, type(error).__name__)
+-        return CleanupBatch(claimed=len(targets), succeeded=successes)
++        return CleanupBatch(claimed=len(targets), succeeded=successes,
++            cleanedNamespaceIds=frozenset(cleanedNamespaceIds))
+ 
+     def _collectAttempts(self, *, attemptId: str | None = None) -> CleanupBatch:
+         with self.sessions.begin() as db:
+@@ -89,21 +92,25 @@ def _collectAttempts(self, *, attemptId: str | None = None) -> CleanupBatch:
+             for row in pending:
+                 row.cleanup_after = retryAt
+         successes = 0
++        cleanedNamespaceIds: set[str] = set()
+         for identity, state, scope, publicationScope in targets:
+             try:
+                 if state == "published":
+                     if AdditiveRetirement.settleDue(self.sessions, scope=publicationScope, attemptId=identity):
+                         successes += 1
++                        cleanedNamespaceIds.add(scope.fingerprint)
+                     continue
+                 if self._delete(scope, attemptId=identity):
+                     with self.sessions.begin() as db:
+                         attempt = db.get(DocumentEnrichmentPublication, identity, with_for_update=True)
+                         if attempt is not None and attempt.state == "failed" and attempt.cleanup_after == retryAt:
+                             attempt.cleanup_after = None
+                     successes += 1
++                    cleanedNamespaceIds.add(scope.fingerprint)
+             except Exception as error:
+                 logger.warning("Enrichment index cleanup deferred: attempt_id={}, error_type={}", identity, type(error).__name__)
+-        return CleanupBatch(claimed=len(targets), succeeded=successes)
++        return CleanupBatch(claimed=len(targets), succeeded=successes,
++            cleanedNamespaceIds=frozenset(cleanedNamespaceIds))
+ 
+     def _delete(
+         self, scope: LexicalScope, *, documentId: str | None = None, attemptId: str | None = None,
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/lexical/cleanupbatch.py` (modified, +5/-1)
+```diff
+@@ -9,10 +9,14 @@ class CleanupBatch:
+ 
+     A sweep keeps calling a pass while it still claims rows; claimed rows move
+     their next due time forward, so a pass never claims the same row twice.
++    ``cleanedNamespaceIds`` names the namespace indexes that lost records, because
++    a cleanup may have emptied them.
+     """
+ 
+     claimed: int
+     succeeded: int
++    cleanedNamespaceIds: frozenset[str] = frozenset()
+ 
+     def __add__(self, other: "CleanupBatch") -> "CleanupBatch":
+-        return CleanupBatch(claimed=self.claimed + other.claimed, succeeded=self.succeeded + other.succeeded)
++        return CleanupBatch(claimed=self.claimed + other.claimed, succeeded=self.succeeded + other.succeeded,
++            cleanedNamespaceIds=self.cleanedNamespaceIds | other.cleanedNamespaceIds)
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/lexical/maintenance.py` (modified, +54/-20)
+```diff
+@@ -8,15 +8,18 @@
+ 
+ ``maintainLexical`` runs hourly in the shared periodic database slot. It releases
+ uncertain leases that can no longer cover a request, resolves unsettled indexes,
+-collects whatever a lost or failed dispatch left pending, and runs index turnover
+-as a safety net. Between sweeps nothing here queries the database unless work was committed.
++collects whatever a lost or failed dispatch left pending, closes the indexes that
++work emptied, and runs index turnover as a safety net. Between sweeps nothing here
++queries the database unless work was committed.
+ 
+ Low-priority rollback-copy and retired-build work never gates completion.
+ """
+ 
+ import time
+ from collections.abc import Callable
++from dataclasses import dataclass
+ from datetime import datetime, timedelta
++from functools import partial
+ from typing import Final
  
  from loguru import logger
- 
--from app.services.document_agent.manifest import ToolContext
-+from app.services.document_agent.manifest import (
-+    TITLE_LOCATE_CONCURRENCY,
-+    ToolContext,
-+    fork_tool_context,
-+)
- from app.services.document_agent.pdf_text import page_content_map
- from app.services.document_agent.structure.anchoring_primitives import (
-     SkeletonAnchor,
-@@ -31,23 +35,6 @@
- from app.services.document_agent.structure.toc_nesting import PendingTocNesting, nest_pending_tocs
- 
- _LOG_PREFIX = "[profile.toc_anchoring]"
--PENDING_TOC_CALIBRATION_CONCURRENCY = 10
--
--
--def fork_ctx_for_pending(ctx: ToolContext) -> ToolContext:
--    """Shallow-fork ctx for one pending TOC job.
--
--    Shares ``page_full_text_cache`` and other blackboard fields by reference;
--    isolates ``page_text_search_view`` so concurrent strip/grep cannot race.
--    """
--    return ToolContext(
--        pdf_path=ctx.pdf_path,
--        job_id=ctx.job_id,
--        blackboard=replace(ctx.blackboard, page_text_search_view=None),
--        trace=ctx.trace,
--        output_dir=ctx.output_dir,
--        settings=ctx.settings,
--    )
+@@ -63,6 +66,14 @@
+ _Outcome = str
  
  
- def run_toc_anchoring(ctx: ToolContext) -> None:
-@@ -871,7 +858,7 @@ def _calibrate_pending_tocs(
- 
-     from gevent.pool import Pool as GeventPool
- 
--    pool_size = min(PENDING_TOC_CALIBRATION_CONCURRENCY, len(indices))
-+    pool_size = min(TITLE_LOCATE_CONCURRENCY, len(indices))
-     logger.info(
-         "{} pending TOC calibration: count={} concurrency={}",
-         _LOG_PREFIX,
-@@ -888,7 +875,7 @@ def _calibrate_pending_tocs(
-                 pending=pending,
-                 page_count=page_count,
-             ),
--            ctx=fork_ctx_for_pending(ctx),
-+            ctx=fork_tool_context(ctx),
-             page_texts=page_texts,
-             body_pages=body_pages,
-         )
-```
-
-**File**: `apps/worker/tests/contract/test_profile_skeleton_anchor_wiring_contract.py` (modified, +5/-5)
-```diff
-@@ -314,16 +314,16 @@ def test_profile_unnumbered_toc_is_never_pending_or_calibrated() -> None:
-     assert ctx.blackboard.toc_hierarchies == hierarchies
- 
- 
--def test_fork_ctx_for_pending_isolates_search_view() -> None:
--    """H7b: each pending job gets its own page_text_search_view."""
--    from app.services.document_agent.structure.toc_anchoring import fork_ctx_for_pending
-+def test_fork_tool_context_isolates_search_view() -> None:
-+    """H7b: each concurrent title-locate job gets its own page_text_search_view."""
-+    from app.services.document_agent.manifest import fork_tool_context
- 
-     ctx = _ctx(page_count=10)
-     ctx.blackboard.page_full_text_cache = {1: "shared"}
-     ctx.blackboard.page_text_search_view = {1: "parent-stale"}
- 
--    job_a = fork_ctx_for_pending(ctx)
--    job_b = fork_ctx_for_pending(ctx)
-+    job_a = fork_tool_context(ctx)
-+    job_b = fork_tool_context(ctx)
- 
-     assert job_a.blackboard.page_text_search_view is None
-     assert job_b.blackboard.page_text_search_view is None
-```
-
-**File**: `apps/worker/tests/contract/test_structure_anchoring_contract.py` (modified, +321/-5)
-```diff
-@@ -96,6 +96,7 @@ def test_all_null_page_nodes_unresolved_without_ctx_in_parent_first_order() -> N
-     )
-     overrides, report = locate_null_page_overrides(
-         nodes=[parent],
-+        toc_nodes=[parent],
-         match_overrides={},
-         body_pages=[1, 2, 3],
-         ctx=None,
-@@ -160,6 +161,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]], int,
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=nodes,
-+            toc_nodes=nodes,
-             match_overrides={},
-             body_pages=[1, 2, 3, 4, 5],
-             ctx=ctx,
-@@ -214,6 +216,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]], int,
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=nodes,
-+            toc_nodes=nodes,
-             match_overrides={},
-             body_pages=list(range(1, 21)),
-             ctx=ctx,
-@@ -256,6 +259,7 @@ def fail_probe(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]],
-     with patch.object(npr, "locate_title_start", side_effect=fail_probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[parent],
-+            toc_nodes=[parent],
-             match_overrides={},
-             body_pages=[1, 2, 3, 4, 5],
-             ctx=ctx,
-@@ -288,6 +292,7 @@ def track(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]], int,
-     with patch.object(npr, "locate_title_start", side_effect=track):
-         overrides, report = locate_null_page_overrides(
-             nodes=[shell, leaf],
-+            toc_nodes=[shell, leaf],
-             match_overrides={},
-             body_pages=[1, 2, 3, 4, 5],
-             ctx=ctx,
-@@ -647,6 +652,7 @@ def fake_react(**kwargs: Any) -> tuple[TitleMatch | None, list[dict[str, Any]],
-     with patch.object(npr, "locate_title_start", side_effect=fake_react):
-         overrides, report = locate_null_page_overrides(
-             nodes=[leaf],
-+            toc_nodes=[leaf],
-             match_overrides={},
-             body_pages=list(range(1, 21)),
-             ctx=ctx,
-@@ -671,6 +677,7 @@ def test_null_page_parent_without_descendant_anchor_uses_inherited_scope() -> No
-     )
-     overrides, report = locate_null_page_overrides(
-         nodes=[parent],
-+        toc_nodes=[parent],
-         match_overrides={},
-         body_pages=[1, 2, 3],
-         ctx=None,
-@@ -718,6 +725,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[parent],
-+            toc_nodes=[parent],
-             match_overrides=leaf_match,
-             body_pages=[4, 5, 6],
-             ctx=_ctx(),
-@@ -770,6 +778,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[parent],
-+            toc_nodes=[parent],
-             match_overrides=leaf_match,
-             body_pages=body_pages,
-             ctx=_ctx(),
-@@ -808,6 +817,7 @@ def probe(**kwargs: Any) -> tuple[None, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         _overrides, report = locate_null_page_overrides(
-             nodes=[prior, parent],
-+            toc_nodes=[prior, parent],
-             match_overrides={
-                 ("E11 Utilities",): TitleMatch(
-                     page=250,
-@@ -876,6 +886,7 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[left, right],
-+            toc_nodes=[left, right],
-             match_overrides=overrides_in,
-             body_pages=list(range(1, 61)),
-             ctx=_ctx(),
-@@ -934,18 +945,24 @@ def probe(**kwargs: Any) -> tuple[TitleMatch, list[dict[str, Any]], int, str]:
-     with patch.object(npr, "locate_title_start", side_effect=probe):
-         overrides, report = locate_null_page_overrides(
-             nodes=[parent],
-+            toc_nodes=[parent],
-             match_overrides=overrides_in,
-             body_pages=list(range(280, 330)),
-             ctx=_ctx(),
-         )
- 
--    assert scopes == [
--        ("3 Advertising", 280, 304),
--        ("3.1 Street Furniture with Advertising", 304, 304),
--    ]
-+    # The confirmed parent page 304 is the child's located left bound and its
-+    # first child's page, so the child start is forced: inferred, not probed.
-+    assert scopes == [("3 Advertising", 280, 304)]
-     assert overrides[("3 Advertising",)].page == 304
--    assert overrides[("3 Advertising", "3.1 Street Furniture with Ad
-```
-
-**File**: `docs/design/null-page-parent-inference-plan.md` (added, +84/-0)
-```diff
-@@ -0,0 +1,84 @@
-+# Null-page parents: infer from the first child, probe independent nodes concurrently
++@dataclass(frozen=True)
++class _ClaimedBuild:
++    identity: str
++    namespaceIndexId: str
++    copyState: str
++    cleanupState: str
 +
-+## 1. Problem
 +
-+Production job `job_eddea9571e07` (55-page drawing atlas, 24S913) and the same
-+file run locally spent about 78 s of the coarse structure step in the null-page
-+probe (`null_page_react.locate_null_page_overrides`). Offset calibration had
-+already anchored all 28 leaves in about 6 s.
-+
-+Six TOC nodes had no printed page. Five were group headings (给水, 热水, 排水,
-+雨水, 水处理) whose own title never appears as a page heading. For four of
-+them the search scope was two pages: the previous located page and the first
-+child's page, with no page in between. The answer was forced (the first child's
-+page), yet each one ran 3–4 planner rounds and 2 page checks before giving up;
-+the final range resolver then inferred the first child's page anyway
-+(`hierarchy_locator._infer_start_from_descendant_overrides`).
-+
-+## 2. Agreed design
-+
-+- The null-page walk stays top-down (preorder). Calibration is unchanged.
-+- **Rule A** — a null-page parent skips the probe and takes its first child's
-+  page when all of these hold:
-+  1. Its first child in the pruned working tree is its first child in the TOC
-+     tree (a pruned first child means the real first child is unknown).
-+  2. That first child has a page: its own non-rehome override, or, when the
-+     child is itself a null-page parent, the page the same rule gives it. This
-+     is a pure computation, so it works top-down; it only ever looks at one
-+     parent/first-child pair at a time.
-+  3. No body page can hold the parent's own start: no body page `p` with
-+     `left <= p < first_child_page`. When `left` is a located page (the
-+     previous node's start), `left` itself is not a candidate: sharing that
-+     page is accepted noise of 1–2 pages.
-+  4. `left <= first_child_page`. Otherwise the existing bad-window path runs.
-+- **Rule B** (same offset on both sides ⇒ infer) is not done: it can merge a
-+  multi-page unlisted parent intro into the previous section.
-+- **Concurrency** — probes whose bounds cannot depend on a still-running probe
-+  run concurrently. A probe's left bound is the running cursor; an earlier
-+  probe can only move it up to that probe's right bound. So before a null-page
-+  node is decided, if any running probe's right bound exceeds the cursor known
-+  from finished work, wait for running probes first. Otherwise decide and,
-+  when a probe is needed, start it in the pool. Results are identical to the
-+  sequential walk.
-+
-+## 3. Changes
-+
-+| File | Change |
-+| --- | --- |
-+| `document_agent/manifest.py` | Receive `fork_ctx_for_pending` (renamed `fork_tool_context`) and the existing concurrency `10` (renamed `TITLE_LOCATE_CONCURRENCY`) from `toc_anchoring.py`, so `null_page_react` can use both without an import cycle. No new number. |
-+| `structure/toc_anchoring.py` | Import both from `manifest`; drop the local copies. |
-+| `structure/null_page_react.py` | Rule A; `toc_nodes` parameter; scheduler over a gevent pool; report rows get `result="inferred_first_child"`; docstrings. |
-+| `structure/anchoring_primitives.py` | `apply_null_page_locates_and_prune` passes its `toc_nodes` through. |
-+| Tests | Update the ordering/scope contracts that change; add rule A, pruned-first-child, chain, concurrency and error-propagation tests. |
-+
-+The inferred match uses the existing source `inferred_descendant` (no code
-+branches on match source except the rehome flag). It is written to the
-+overrides like a probe hit, so it narrows later left bounds the same way.
-+
-+## 4. Upstream and downstream
-+
-+- Callers: `anchor_hierarchy_from_regimes` (primary and pending TOCs) and
-+  `anchor_hierarchy_from_offset` (offset, PDF outline, slide routes) both reach
-+  the walk only through `apply_null_page_locates_and_prune`.
-+- `bulk_count` is frozen before the walk: inferred matches stay out, like
-+  probe hits.
-+- After the walk: `prune_unanchored_toc_leaves`, `_filter_overrides_to_tree`,
-+  `insert_unconfirmed_sections`, then `resolve_hierarchy_page_ranges`. A parent
-+  override equal to its first child's page yields no `parent_self_only` span,
-+  which is the same range the resolver's fallback produced before.
-+- `skeleton_extractor` buckets the report by `kind`; an inferred row has a
-+  page, so it counts as located. Row order is unchanged (walk order).
-+- Shared state: each probe gets a forked context, so `page_text_search_view`
-+  (set by grep and by strip actions) is never shared. Page rendering for page
-+  checks stays bounded by the PyMuPDF subprocess pool.
-+- Nesting: pending TOC calibrations already run in a pool of the same size and
-+  each runs this walk, so the worst case is the product. Rendering is still
-+  bounded per process by the subprocess pool, which every page check passes
-+  through.
-+
-+## 5. Verification
-+
-+- Worker unit and contract tests; `make check`.
-+- Rerun the 55-page atlas to coarse locally: expect 给水/热水/雨水/水处理
-+  inferred witho
-```
-
----
-
-### Incident Patch 2: `9c8ec80f` (2026-12-18)
-**Commit Message**: Make the local debug stack start like production
-
-debug-live start/check now prepare the environment before starting the
-API and worker:
-
-- apply the literal KNOWHERE_* settings of the ECS task definition
-  templates (60 s indexing timeout, on-demand PG lexical copy), which
-  staging and production run with;
-- read KNOWHERE_LEXICAL_BACKEND from the database control row with
-  deployment_backend, as the release workflow does;
-- refuse CELERY_BROKER_URL / CELERY_RESULT_BACKEND, which Celery reads
-  over CELERY_REDIS_URL, so the broker is Redis as in production;
-- start a stopped Docker container behind Postgres, Redis, S3 or
-  OpenSearch and wait until it accepts connections.
-
-Redis and LocalStack restart with Docker. LocalStack's PERSISTENCE and
-DATA_DIR are dropped: the community image keeps S3 objects only while
-the container runs. The .env examples set the AWS checksum mode
-LocalStack 3.8 needs for multipart uploads, and debug-live.sh is
-executable as the README says.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/api/.env.example` (modified, +3/-0)
-```diff
-@@ -71,6 +71,9 @@ S3_TEMP_PATH=/tmp
- S3_REGION=us-west-1
- S3_USE_SSL=false
- S3_ADDRESSING_STYLE=path
-+# LocalStack 3.8 rejects the CRC32 checksums newer botocore sends by default.
-+AWS_REQUEST_CHECKSUM_CALCULATION=when_required
-+AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
- S3_WEBHOOK_AUTH_TOKEN=replace-with-a-shared-secret
- 
- # Required for specific features: OSS settings
-```
-
-**File**: `apps/worker/.env.example` (modified, +3/-0)
-```diff
-@@ -56,6 +56,9 @@ S3_TEMP_PATH=/tmp
- S3_REGION=us-west-1
- S3_USE_SSL=false
- S3_ADDRESSING_STYLE=path
-+# LocalStack 3.8 rejects the CRC32 checksums newer botocore sends by default.
-+AWS_REQUEST_CHECKSUM_CALCULATION=when_required
-+AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
- S3_WEBHOOK_AUTH_TOKEN=replace-with-a-shared-secret
- 
- # Required for specific features: OSS settings
-```
-
-**File**: `deploy/local-dev/README.md` (modified, +40/-0)
-```diff
-@@ -17,6 +17,43 @@ cd deploy/local-dev
- ./start-dev.sh
- ```
- 
-+## Run the API and Worker
-+
-+Start them with the debug-live helper, never with a hand-exported partial env:
-+
-+```bash
-+./deploy/local-dev/debug-live.sh start
-+./deploy/local-dev/debug-live.sh check
-+./deploy/local-dev/debug-live.sh stop
-+```
-+
-+Before starting, `start` and `check` make the local run behave like staging and
-+production:
-+
-+- The literal `KNOWHERE_*` settings of `deploy/ecs/task-definition-*.staging.json`
-+  (the templates also rendered for production) override `.env`, for example the
-+  60 s indexing timeout and the on-demand PostgreSQL lexical copy.
-+- `KNOWHERE_LEXICAL_BACKEND` is the backend the database's control row serves,
-+  read with `shared.services.retrieval.lexical.deployment_backend`, as the
-+  release workflow does.
-+- Celery uses `CELERY_REDIS_URL` for the broker and results, as in production.
-+  `CELERY_BROKER_URL` or `CELERY_RESULT_BACKEND` in `.env` is refused.
-+- Postgres, Redis, S3 and, for the OpenSearch backend, `KNOWHERE_OPENSEARCH_URL`
-+  must accept connections. A stopped Docker container publishing that port is
-+  started first.
-+
-+When the control row serves OpenSearch, run the production version locally once:
-+
-+```bash
-+docker run -d --name knowhere_os_test --restart unless-stopped \
-+  -p 127.0.0.1:9201:9200 \
-+  -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true \
-+  -e DISABLE_INSTALL_DEMO_CONFIG=true -e OPENSEARCH_JAVA_OPTS="-Xms1g -Xmx1g" \
-+  opensearchproject/opensearch:3.9.0
-+```
-+
-+and set `KNOWHERE_OPENSEARCH_URL=http://127.0.0.1:9201` in `.env`.
-+
- ## Verify the Local API
- 
- After you start the API process locally, confirm the service is reachable:
-@@ -55,3 +92,6 @@ cd deploy/local-dev
- - The Compose file is `deploy/local-dev/docker-compose.dev.yml`.
- - `stop-dev.sh` automatically uses `docker-compose` when available and falls back to `docker compose` otherwise.
- - Local development infrastructure belongs here; remote deployment assets do not.
-+- Community LocalStack keeps S3 objects only while its container runs. After a
-+  restart the buckets are recreated empty, so files of earlier local jobs are
-+  gone; submit a new job to test.
-```
-
-**File**: `deploy/local-dev/debug_live.py` (modified, +148/-8)
-```diff
-@@ -6,6 +6,19 @@
- skips VLM and leaves fat leaves unsplit. This script is the local entry
- that must be used instead of hand-started processes.
- 
-+Before starting, it makes the local run behave like staging and production:
-+- the literal ``KNOWHERE_*`` settings of the ECS task definition templates
-+  (``deploy/ecs/task-definition-*.staging.json``, also rendered for
-+  production) override the .env values;
-+- ``KNOWHERE_LEXICAL_BACKEND`` is the backend the database's control row
-+  serves, read the way the release workflow reads it;
-+- Celery uses ``CELERY_REDIS_URL`` for the broker and results as in
-+  production, so ``CELERY_BROKER_URL`` or ``CELERY_RESULT_BACKEND`` in .env is
-+  refused;
-+- every local service the settings point at (Postgres, Redis, S3, OpenSearch)
-+  must accept connections; a stopped Docker container publishing that port is
-+  started first.
-+
- Usage (from repo root):
-   ./deploy/local-dev/debug-live.sh check
-   ./deploy/local-dev/debug-live.sh start
-@@ -36,6 +49,14 @@
- PID_PATH = Path("/tmp/knowhere-debug-live.json")
- REQUIRED_ENV = ("IMAGE_MODEL", "DATABASE_URL")
- CREDIT_TOP_UP = 50_000_000
-+TASK_DEFINITIONS = (
-+    ROOT / "deploy" / "ecs" / "task-definition-api.staging.json",
-+    ROOT / "deploy" / "ecs" / "task-definition-worker.staging.json",
-+)
-+PRODUCTION_SETTING_PREFIX = "KNOWHERE_"
-+LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
-+SERVICE_START_TIMEOUT_SECONDS = 90
-+CELERY_ENV_OVERRIDES = ("CELERY_BROKER_URL", "CELERY_RESULT_BACKEND")
+ @celery_app.task(name=MAINTAIN_TASK)
+ def maintainLexical() -> int:
+     """Hourly safety sweep; a duplicate Beat firing in the same window is skipped."""
+@@ -79,18 +90,24 @@ def sweepLexical() -> int:
+     sessions: sessionmaker[Session] = get_sync_session_factory()
+     # First, so builds whose only blocker was a settled uncertain lease complete in this sweep.
+     completed: int = _runSafely("Uncertain lease", lambda: _releaseSettledLeases(sessions))
++    cleanedNamespaceIds: frozenset[str] = frozenset()
+     while time.monotonic() < deadline:
+-        claimed: tuple[tuple[str, str, str], ...] | None = _claimPendingBuilds(sessions, isNativeServing)
++        claimed: tuple[_ClaimedBuild, ...] | None = _claimPendingBuilds(sessions, isNativeServing)
+         if claimed is None:
+             return completed
+         if not claimed:
+             break
+-        completed += _processBuilds(sessions, claimed, isNativeServing)
++        builds: CleanupBatch = _processBuilds(sessions, claimed, isNativeServing)
++        completed += builds.succeeded
++        cleanedNamespaceIds |= builds.cleanedNamespaceIds
+     if isNativeServing:
+         # First, so a resolved index frees its slot before turnover counts capacity.
+         completed += _runSafely("Index resolution",
+             lambda: LexicalIndexResolution(sessionFactory=sessions).resolveDue(deadline))
+-        completed += _drain("Additive index", lambda: AdditiveCleanup(sessions).runBatch(), deadline)
++        additive: CleanupBatch = _drain("Additive index", lambda: AdditiveCleanup(sessions).runBatch(), deadline)
++        completed += additive.succeeded
++        # The scan below checks 20 namespaces an hour, so one emptied here could stay open for a day.
++        completed += _closeCleanedNamespaces(sessions, cleanedNamespaceIds | additive.cleanedNamespaceIds, deadline)
+         completed += _runSafely("Empty namespace", lambda: LexicalCleanup(sessionFactory=sessions).closeEmptyNamespaces())
+         completed += _runSafely("Index turnover", turnOverIndexes)
+     completed += _runSafely("Manifest", lambda: collectPublishedManifests(sessions))
+@@ -194,7 +211,7 @@ def _releaseSettledLeases(sessions: sessionmaker[Session]) -> int:
  
  
- def _load_env_file(path: Path, env: dict[str, str]) -> None:
-@@ -85,10 +106,131 @@ def check_env(env: Mapping[str, str]) -> None:
-         raise SystemExit("refusing to start: " + ", ".join(missing) + " empty after loading .env")
+ def _claimPendingBuilds(sessions: sessionmaker[Session],
+-                        isNativeServing: bool) -> tuple[tuple[str, str, str], ...] | None:
++                        isNativeServing: bool) -> tuple[_ClaimedBuild, ...] | None:
+     """Claim one batch of due builds; None when the backend is not serving."""
+     with sessions.begin() as db:
+         control: LexicalBackendControl | None = db.get(
+@@ -217,39 +234,56 @@ def _claimPendingBuilds(sessions: sessionmaker[Session],
+                 .limit(20).with_for_update(skip_locked=True)))
+         for row in rows:
+             row.nextMaintenanceAt = now + _CLAIM_LEASE
+-        return tuple((row.id, row.legacyCopyState, row.cleanupState) for row in rows)
++        return tuple(_ClaimedBuild(identity=row.id, namespaceIndexId=row.namespaceIndexId,
++            copyState=row.legacyCopyState, cleanupState=row.cleanupState) for row in rows)
  
  
--def _port_open(port: int) -> bool:
--    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
--        sock.settimeout(0.3)
--        return sock.connect_ex(("127.0.0.1", port)) == 0
-+def _port_open(port: int, host: str = "127.0.0.1") -> bool:
-+    try:
-+        with socket.create_connection((host, port), timeout=0.3):
-+            return True
-+    except OSError:
-+        return False
-+
-+
-+def production_settings() -> dict[str, str]:
-+    """Literal ``KNOWHERE_*`` settings the ECS templates give every service."""
-+    settings: dict[str, str] = {}
-+    for path in TASK_DEFINITIONS:
-+        definition = json.loads(path.read_text())
-+        for container in definition["containerDefinitions"]:
-+            for item in container.get("environment", []):
-+                name, value = str(item["name"]), str(item["value"])
-+                if not name.startswith(PRODUCTION_SETTING_PREFIX) or "${" in value:
-+                    continue
-+                if settings.setdefault(name, value) != value:
-+                    raise SystemExit(f"{name} differs between the ECS task definitions")
-+    return settings
-+
-+
-+def _served_lexical_backend(env: Mapping[str, str]) -> str:
-+    """The backend the control row serves, as the release workflow reads it."""
-+    proc = subprocess.run(
-+        [sys.executable, "-m", "shared.services.retrieval.lexical.deployment_backend"],
-+        cwd=WORKER_ROOT,
-+        env=dict(env),
-+        capture_output=True,
-+        text=True,
-+        check=False,
-+    )
-+    prefix = "KNOWHERE_LEXICAL_BACKEND="
-+    for line in proc.stdout.splitlines():
-+        if line.startswith(prefix):
-+            return line[len(prefix):].strip()
-+    raise SystemExit(
-+        "could not read the lexical backend control row: "
-+        + (proc.stderr.strip().splitlines() or ["no output"])[-1]
-+    )
-+
-+
-+def apply_production_settings(env: dict[str, str]) -> None:
-+    # Celery reads these from the environment over the app's own config.
-+    overrides = [key for key in CELERY_ENV_OVERRIDES if str(env.get(key) or "").strip()]
-+    if overrides:
-+        raise SystemExit(
-+            f"{', '.join(overrides)} set in .env; production uses CELERY_REDIS_URL "
-+            "for the broker and results. Remove them."
-+        )
-+    for name, value in production_settings().items():
-+        env[name] = value
-+        print(f"production setting {name}={value}")
-+    backend = _served_lexical_backend(env)
-+    env["KNOWHERE_LEXICAL_BACKEND"] = backend
-+    print(f"lexical backend from the control row: {backend}")
-+
-+
-+def _base_services(env: Mapping[str, str]) -> list[tuple[str, str, int]]:
-+    """``(name, host, port)`` of Postgres, Redis and S3 as the settings name them."""
-+    services: list[tuple[str, str, int]] = []
-+    database = urlparse(str(env["DATABASE_URL"]))
-+    services.append(("postgres", database.hostname or "", database.port or 5432))
-+    services.append(
-+        ("redis", str(env.get("REDIS_HOST") or ""), int(env.get("REDIS_PORT") or 6379))
-+    )
-+    s3 = urlparse(str(env.get("S3_ENDPOINT_URL") or ""))
-+    if s3.hostname:
-+        services.append(("s3", s3.hostname, s3.port or (443 if s3.scheme == "https" else 80)))
-+    return services
-+
-+
-+def _opensearch_services(env:
-```
-
-**File**: `deploy/local-dev/docker-compose.dev.yml` (modified, +4/-2)
-```diff
-@@ -3,6 +3,7 @@ services:
-   redis:
-     image: redis:7-alpine
-     container_name: knowhere_redis
-+    restart: unless-stopped
-     ports:
-       - "6379:6379"
-     command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru --stop-writes-on-bgsave-error no
-@@ -42,6 +43,7 @@ services:
-   localstack:
-     image: localstack/localstack:3.8
-     container_name: knowhere_localstack
-+    restart: unless-stopped
-     ports:
-       - "4566:4566"
-     extra_hosts:
-@@ -50,8 +52,8 @@ services:
-       # Core LocalStack configuration
-       SERVICES: s3,sns,sqs,lambda,iam,sts
-       DEBUG: 1
--      PERSISTENCE: 1
--      DATA_DIR: /var/lib/localstack/data
-+      # Community LocalStack keeps S3 objects only while the container runs;
-+      # the init script recreates the buckets after a restart.
-       # S3 behavior
-       S3_SKIP_SIGNATURE_VALIDATION: 1
-       S3_SKIP_SSL_VERIFICATION: 1
-```
-
----
-
-### Incident Patch 3: `213d23f7` (2026-12-18)
-**Commit Message**: Submit a local test file with one debug-live command
-
-debug-live.sh submit <file> creates a job on the local API, uploads the
-file and confirms it, using KNOWHERE_LOCAL_TEST_API_KEY from .env.
-Local parse tests no longer depend on a helper script and key file kept
-outside the repository.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `deploy/local-dev/README.md` (modified, +10/-0)
-```diff
-@@ -42,6 +42,16 @@ production:
-   must accept connections. A stopped Docker container publishing that port is
-   started first.
- 
-+To parse a file, set `KNOWHERE_LOCAL_TEST_API_KEY` in `apps/api/.env` to an API
-+key of the local database, then:
-+
-+```bash
-+./deploy/local-dev/debug-live.sh submit "/path/to/file.pdf"
-+./deploy/local-dev/debug-live.sh submit "/path/to/file.pdf" --mode full --namespace my-test
-+```
-+
-+It prints the job id; follow the run in `/tmp/knowhere-debug-live-worker.log`.
-+
- When the control row serves OpenSearch, run the production version locally once:
- 
- ```bash
-```
-
-**File**: `deploy/local-dev/debug_live.py` (modified, +48/-0)
-```diff
-@@ -57,6 +57,8 @@
- LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
- SERVICE_START_TIMEOUT_SECONDS = 90
- CELERY_ENV_OVERRIDES = ("CELERY_BROKER_URL", "CELERY_RESULT_BACKEND")
-+LOCAL_JOBS_URL = "http://127.0.0.1:5005/api/v2/jobs"
-+LOCAL_TEST_API_KEY_ENV = "KNOWHERE_LOCAL_TEST_API_KEY"
- 
- 
- def _load_env_file(path: Path, env: dict[str, str]) -> None:
-@@ -423,6 +425,47 @@ def cmd_health(_args: argparse.Namespace) -> None:
-         raise SystemExit(f"api down: {exc}") from exc
- 
- 
-+def _post_job_api(url: str, api_key: str, payload: Mapping[str, object] | None) -> dict:
-+    request = urllib.request.Request(
-+        url,
-+        data=json.dumps(payload or {}).encode(),
-+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-+        method="POST",
-+    )
-+    with urllib.request.urlopen(request, timeout=60) as response:
-+        return json.loads(response.read())
-+
-+
-+def cmd_submit(args: argparse.Namespace) -> None:
-+    """Create a job on the local API, upload the file and confirm it."""
-+    env = load_debug_env(database_url=args.database_url)
-+    api_key = str(env.get(LOCAL_TEST_API_KEY_ENV) or "").strip()
-+    if not api_key:
-+        raise SystemExit(f"set {LOCAL_TEST_API_KEY_ENV} in apps/api/.env to a key of the local database")
-+    path = Path(args.file).expanduser()
-+    job = _post_job_api(
-+        LOCAL_JOBS_URL,
-+        api_key,
-+        {
-+            "source_type": "file",
-+            "file_name": path.name,
-+            "namespace": args.namespace,
-+            "ingestion_mode": args.mode,
-+        },
-+    )
-+    upload = urllib.request.Request(
-+        job["upload_url"],
-+        data=path.read_bytes(),
-+        headers=dict(job.get("upload_headers") or {}),
-+        method="PUT",
-+    )
-+    with urllib.request.urlopen(upload, timeout=300) as response:
-+        if response.status not in (200, 204):
-+            raise SystemExit(f"upload failed: http {response.status}")
-+    _post_job_api(f"{LOCAL_JOBS_URL}/{job['job_id']}/confirm-upload", api_key, None)
-+    print(f"job_id={job['job_id']} file={path.name} mode={args.mode} namespace={args.namespace}")
-+
-+
- def build_parser() -> argparse.ArgumentParser:
-     parser = argparse.ArgumentParser(description="Start the local live debug stack with full .env")
-     parser.add_argument(
-@@ -440,6 +483,10 @@ def build_parser() -> argparse.ArgumentParser:
-     requeue = sub.add_parser("requeue-scope", help="Reset one scope to queued and enqueue Fine")
-     requeue.add_argument("--document-id", required=True)
-     requeue.add_argument("--scope-id", required=True)
-+    submit = sub.add_parser("submit", help="Upload a file to the local API as a new job")
-+    submit.add_argument("file")
-+    submit.add_argument("--mode", choices=("progressive", "full"), default="progressive")
-+    submit.add_argument("--namespace", default="local-test")
-     return parser
- 
- 
-@@ -453,6 +500,7 @@ def main() -> int:
-         "health": cmd_health,
-         "ensure-credits": cmd_ensure_credits,
-         "requeue-scope": cmd_requeue_scope,
-+        "submit": cmd_submit,
-     }
-     commands[args.command](args)
-     return 0
+-def _processBuilds(sessions: sessionmaker[Session], claimed: tuple[tuple[str, str, str], ...],
+-                   isNativeServing: bool) -> int:
++def _processBuilds(sessions: sessionmaker[Session], claimed: tuple[_ClaimedBuild, ...],
++                   isNativeServing: bool) -> CleanupBatch:
+     completed: int = 0
+-    for identity, copyState, cleanupState in claimed:
+-        if isNativeServing and copyState == "pending":
++    cleanedNamespaceIds: set[str] = set()
++    for build in claimed:
++        if isNativeServing and build.copyState == "pending":
+             try:
+-                completed += int(LegacyCopyDispatch.submit(identity))
++                completed += int(LegacyCopyDispatch.submit(build.identity))
+             except Exception as error:
+-                logger.error("PG copy maintenan
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #663** (2026-12-18): Merge main into staging: daily backup check, one name per deployment setting (@suguanYang)
-- **PR #662** (2026-12-18): Keep entities as the only parsed term field and drop keywords (@EricNGOntos)
-- **PR #661** (2026-12-18): List each document that mentions a grep term once (@EricNGOntos)
-- **PR #660** (2026-12-18): Log an error when OpenSearch has no good daily backup, and use one name per deployment setting (@suguanYang)
-- **PR #659** (2026-12-18): Submit a local test file with one debug-live command (@EricNGOntos)
-- **PR #658** (2026-12-18): Merge main into staging: title locate rounds, PDF outline trust, local stack parity (@EricNGOntos)
+- **PR #675** (2026-12-19): Close indexes the hourly sweep empties in the same sweep (@suguanYang)
+- **PR #674** (2026-12-19): Merge main into staging: search connections returned early, no unplaced table downloads (@suguanYang)
+- **PR #673** (2026-12-19): Return search connections to the pool before waiting on other work (@suguanYang)
+- **PR #672** (2026-12-19): Look for a table's place in the text before downloading it (@suguanYang)
+- **PR #671** (2026-12-19): Close an emptied search index once, after its last cleanup (@suguanYang)
+- **PR #670** (2026-12-19): Merge main into staging: corpus.grep off the event loop, less work per search (@suguanYang)
 
 ---
 
@@ -1898,52 +2219,65 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Infer forced null-page parent starts and run probes concurrently
+## X. Match corpus.grep off the event loop, one batch at a time
 
 **RULE**:
-When implementing operations in `apps/worker/app/services/document_agent/manifest.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/shared-python/shared/services/retrieval/agent_tools/match_slot.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c1285a9`: Infer forced null-page parent starts and run probes concurrently. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `730691a3`: Match corpus.grep off the event loop, one batch at a time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_agent/manifest.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/shared-python/shared/services/retrieval/agent_tools/match_slot.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from dataclasses import asdict, dataclass, field, replace
+"""One text match at a time per process.
+
+Matching is pure Python: several threads would only take turns on one core
+while each holds its own texts in memory. A caller therefore loads a batch and
+matches it inside the slot, and gives the slot up between batches, so a small
+search waits for at most one batch of each search ahead of it.
+"""
+
+from __future__ import annotations
+
+import asyncio
+from collections.abc import Awaitable, Callable
+from typing import ClassVar, TypeVar
+from weakref import WeakKeyDictionary
+
+_Batch = TypeVar("_Batch")
 
 
-# Title-locate jobs run at once in one pool: pending TOC calibrations, or
-# independent null-page probes within one TOC.
-TITLE_LOCATE_CONCURRENCY = 10
-
-
-def fork_tool_context(ctx: ToolContext) -> ToolContext:
-    """Shallow-fork ``ctx`` for one concurrent title-locate job.
-
-    Shares ``page_full_text_cache`` and other blackboard fields by reference;
-    isolates ``page_text_search_view`` so concurrent strip/grep cannot race.
-    """
-    return ToolContext(
-        pdf_path=ctx.pdf_path,
-        job_id=ctx.job_id,
-        blackboard=replace(ctx.blackboard, page_text_search_view=None),
-        trace=ctx.trace,
-        output_dir=ctx.output_dir,
-        settings=ctx.settings,
+class MatchSlot:
+    # asyncio locks belong to one event loop; the API process runs one.
+    _locks: ClassVar[WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Lock]] = (
+        WeakKeyDictionary()
     )
+
+    @classmethod
+    async def run(
+        cls, load: Callable[[], Awaitable[_Batch]], match: Callable[[_Batch], None]
+    ) -> None:
+        """Wait for the slot (first come, first served), ``load`` a batch, then
+        ``match`` it in a worker thread.
+
+        A thread cannot be stopped. When the caller is cancelled during the
+        match, the slot stays taken until that thread has finished.
+        """
+        lock = cls._locks.setdef
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-from dataclasses import asdict, dataclass, field
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c1285a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `730691a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

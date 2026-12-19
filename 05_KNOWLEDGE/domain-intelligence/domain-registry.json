@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T19:07:05.742Z",
-  "total_records": 4482,
+  "last_updated": "2026-12-19T19:20:14.353Z",
+  "total_records": 4484,
   "domains": {
     "A": {
       "total": 51,
@@ -61,7 +61,7 @@
       ]
     },
     "B": {
-      "total": 56,
+      "total": 58,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -118,7 +118,9 @@
         "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
         "DOM-B-D03760B4",
         "DOM-B-C359A14D",
-        "DOM-B-CCF04F83"
+        "DOM-B-CCF04F83",
+        "domain_intelligence-product-intelligence-ontos-ai-knowhere-core-invariants",
+        "domain_intelligence-product-intelligence-ontos-ai-knowhere-learnings-core-invariants"
       ]
     },
     "C": {
@@ -18020,8 +18022,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants.md",
       "repository": "Qwen/Qwen3-8B",
-      "content_hash": "440406a13e437881ee6c774a52b63b61ee843bb4d3edba6dcdd5e84184a4bba6",
-      "created_at": "2026-12-14T03:11:56.334Z"
+      "content_hash": "29ac6bfff7e8de510f9c3fddacccf2aa81f03bbdb6c1d7ef198b7a8f0dac5ec8",
+      "created_at": "2026-12-19T19:19:48.910Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants",
@@ -18080,8 +18082,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8b-lear.md",
       "repository": "hf-qwen-qwen3-8b-learnings",
-      "content_hash": "0fa7c96274d4f5af51ff022c2ecbb032fdb2a7f9920005d13c108724315f3ced",
-      "created_at": "2026-12-14T03:12:10.640Z"
+      "content_hash": "35791bf4625e09ddec44098317a0e645e01befe7fc047b49d1c3ece30aa0f2de",
+      "created_at": "2026-12-19T19:20:11.315Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants",
@@ -20760,8 +20762,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "8d08c5b6b4c4fd518040dfc2fa54a23dac0b7ce4e0c5623f9731047f4731f8a8",
-      "created_at": "2026-12-19T18:25:45.014Z"
+      "content_hash": "d75d59c6a5ff0f4906da49052c6f6e231196c8cc7064786879f707e49de46cb5",
+      "created_at": "2026-12-19T19:20:07.306Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -58745,8 +58747,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman/unslop-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-unslop-anything-quality-verification-intelligence-erkamyaman-unslop-a.md",
       "repository": "erkamyaman/unslop-anything",
-      "content_hash": "bbe4c540ecd3cf95f8136e8d9b84dd88874ced51d37f45e37c117990a433c477",
-      "created_at": "2026-12-04T18:25:17.941Z"
+      "content_hash": "1c5cc0f124eb2e12f5f0d840c51e96cd49471bc8700eb6321353d6c96db644e0",
+      "created_at": "2026-12-19T19:19:57.329Z"
     },
     "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants",
@@ -58763,8 +58765,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-unslop-anything-learnings-quality-verification-intelligence-erkamyama.md",
       "repository": "erkamyaman-unslop-anything-learnings",
-      "content_hash": "8069bd7b0573c933670fbbc584e0245fbec0ee1cd24ab9b38b717d25588c8fb5",
-      "created_at": "2026-12-04T18:25:33.533Z"
+      "content_hash": "7105db891c83982205661489d719948dbe30372886b93ee7f198b2a4b82ce76c",
+      "created_at": "2026-12-19T19:20:12.697Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-e4b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-e4b-it-core-invariants",
@@ -80447,6 +80449,24 @@
       "repository": "hf-generalreasoning-relic-y2k-20b-chat-learnings",
       "content_hash": "9e701a04517321e11ae1e6c801fbb5ea976d7cc6112362bcf05adc5a43cba012",
       "created_at": "2026-12-19T18:40:16.363Z"
+    },
+    "domain_intelligence-product-intelligence-ontos-ai-knowhere-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-ontos-ai-knowhere-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: Ontos-AI/knowhere Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-ontos-ai-knowhere-product-intelligence-ontos-ai-knowhere-core-invariants.md",
+      "repository": "Ontos-AI/knowhere",
+      "content_hash": "5db824efe7a47dd2be5fa30339db8a4b98d704f5f91f820166c050c2d4ac809a",
+      "created_at": "2026-12-19T19:20:05.532Z"
+    },
+    "domain_intelligence-product-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-ontos-ai-knowhere-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: ontos-ai-knowhere-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-ontos-ai-knowhere-learnings-product-intelligence-ontos-ai-knowhere-learnings-cor.md",
+      "repository": "ontos-ai-knowhere-learnings",
+      "content_hash": "15a2b21a22e50711e5d9912b8c2e011a5f1bf177b395f3abad77b98bec8cf52f",
+      "created_at": "2026-12-19T19:20:14.353Z"
     }
   }
 }

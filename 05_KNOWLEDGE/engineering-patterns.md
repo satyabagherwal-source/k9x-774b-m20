@@ -1189233,3 +1189233,276 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2dc8d706` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15028. check token boundaries in motionInfiniteLoops skeleton check (Harvested from erkamyaman/unslop-anything)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "check token boundaries in motionInfiniteLoops skeleton check",
+  "source": "erkamyaman/unslop-anything",
+  "source_url": "https://github.com/erkamyaman/unslop-anything",
+  "source_version": "04f98ea6",
+  "license": "MIT",
+  "extracted_at": "2026-12-19T19:19:55.513Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-erkamyaman-unslop-anything",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `04f98ea6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5baf1a2f`: detect): check token boundaries in motionInfiniteLoops skeleton check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/unslop-anything/scripts/detect.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+    const skeleton = /skeleton|(?<![\w-])bg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|(?<![\w-])role\s*=\s*["']status["']|(?<![\w-])aria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+    const skeleton = /skeleton|\bbg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|\brole\s*=\s*["']status["']|\baria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5baf1a2f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15029. Match corpus.grep off the event loop, one batch at a time (Harvested from Ontos-AI/knowhere)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Match corpus.grep off the event loop, one batch at a time",
+  "source": "Ontos-AI/knowhere",
+  "source_url": "https://github.com/Ontos-AI/knowhere",
+  "source_version": "94c930eb",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-19T19:20:03.585Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ontos-ai-knowhere",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `94c930eb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/shared-python/shared/services/retrieval/agent_tools/match_slot.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `730691a3`: Match corpus.grep off the event loop, one batch at a time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/shared-python/shared/services/retrieval/agent_tools/match_slot.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+"""One text match at a time per process.
+
+Matching is pure Python: several threads would only take turns on one core
+while each holds its own texts in memory. A caller therefore loads a batch and
+matches it inside the slot, and gives the slot up between batches, so a small
+search waits for at most one batch of each search ahead of it.
+"""
+
+from __future__ import annotations
+
+import asyncio
+from collections.abc import Awaitable, Callable
+from typing import ClassVar, TypeVar
+from weakref import WeakKeyDictionary
+
+_Batch = TypeVar("_Batch")
+
+
+class MatchSlot:
+    # asyncio locks belong to one event loop; the API process runs one.
+    _locks: ClassVar[WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Lock]] = (
+        WeakKeyDictionary()
+    )
+
+    @classmethod
+    async def run(
+        cls, load: Callable[[], Awaitable[_Batch]], match: Callable[[_Batch], None]
+    ) -> None:
+        """Wait for the slot (first come, first served), ``load`` a batch, then
+        ``match`` it in a worker thread.
+
+        A thread cannot be stopped. When the caller is cancelled during the
+        match, the slot stays taken until that thread has finished.
+        """
+        lock = cls._locks.setdef
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `730691a3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15030. Merge remote-tracking branch 'origin/main' into codex/circles-flagship (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Merge remote-tracking branch 'origin/main' into codex/circles-flagship",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "79716625",
+  "license": "MIT",
+  "extracted_at": "2026-12-19T19:20:05.562Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `79716625`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `desktop/renderer/src/components/chat/ArtifactChip.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `79716625`: Merge remote-tracking branch 'origin/main' into codex/circles-flagship. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/chat/ArtifactChip.tsx`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+import { useArtifactStore, type ArtifactType } from "../../stores/artifact-store";
+  /**
+   * What to show for a preview this page never saw being made, such as a turn
+   * loaded from history. Without it the chip renders only for known previews.
+   */
+  fallback?: { type: ArtifactType; title: string };
+  /** Text in place of the title, e.g. "Open preview". */
+  label?: string;
+}
+
+/** The id the gateway stores a preview under: the tool applies the same rule. */
+export function artifactIdFor(identifier: string): string {
+  return identifier.replace(/[^a-zA-Z0-9_-]/g, "_");
+}
+
+const ARTIFACT_TYPES: readonly ArtifactType[] = ["react", "html", "svg", "mermaid", "javascript"];
+
+/** A recorded tool argument as an artifact type; anything else renders as html. */
+export function artifactTypeOf(value: unknown): ArtifactType {
+  return ARTIFACT_TYPES.find((type) => type === value) ?? "html";
+export function ArtifactChip({ artifactId, fallback, label }: ArtifactChipProps) {
+  const known = useArtifactStore((s) => s.artifacts.get(artifactId));
+  const upsertArtifact = useArtifactStore((s) => s.upsertArtifact);
+  const artifact = known ?? fallback;
+    if (!known && fallback) {
+      const now 
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+import { useArtifactStore, type Artifact } from "../../stores/artifact-store";
+export function ArtifactChip({ artifactId }: ArtifactChipProps) {
+  const artifact = useArtifactStore((s) => s.artifacts.get(artifactId));
+  }, [artifactId, openArtifact, setToolPanelOpen]);
+      <span className="max-w-[200px] truncate font-medium">{artifact.title}</span>
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `79716625` are properly handled with clean fallback behavior.

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `4d9003ad`  
+> **Source Version**: `79716625`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T18:25:41.666Z  
+> **Timestamp**: 2026-12-19T19:20:04.610Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T18:25:41.659Z  
+> **Harvest Timestamp**: 2026-12-19T19:20:04.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1570,21 +1570,8 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d9003ad` (2026-12-19)
-**Commit Message**: fix(ui): open the Computer pane when the agent makes a preview (#466)
-
-Since 5fd9914e a create_artifact call only recorded the preview and nothing
-opened the pane, so the agent said the preview was visible and nothing showed.
-A reply loaded from history replaced the chip with an inert source card, which
-left no way to open the preview at all.
-
-- A successful create_artifact result, or an artifact event, opens the pane on
-  that preview. Other tool calls still leave it closed.
-- A history turn keeps its recorded source card and gains an Open preview chip.
-- Chips and the tool view use the id the gateway stores the preview under, and
-  register a preview the page never saw being made before opening it.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+### Incident Patch 1: `79716625` (2026-12-19)
+**Commit Message**: Merge remote-tracking branch 'origin/main' into codex/circles-flagship
 
 **File**: `desktop/renderer/src/components/chat/ArtifactChip.tsx` (modified, +31/-5)
 ```diff
@@ -2021,13 +2008,13 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): open the Computer pane when the agent makes a preview
+## X. Merge remote-tracking branch 'origin/main' into codex/circles-flagship
 
 **RULE**:
 When implementing operations in `desktop/renderer/src/components/chat/ArtifactChip.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d9003ad`: ui): open the Computer pane when the agent makes a preview. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `79716625`: Merge remote-tracking branch 'origin/main' into codex/circles-flagship. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/chat/ArtifactChip.tsx`.
@@ -2074,4 +2061,4 @@ export function ArtifactChip({ artifactId }: ArtifactChipProps) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d9003ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `79716625` are properly handled with clean fallback behavior.

@@ -20447,3 +20447,7 @@ Every entry in this ledger must capture:
 | `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `7c711512` | Multi-dimensional audit evidence | 2026-12-19T19:06:43.950Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `02a7eea3` | Multi-dimensional audit evidence | 2026-12-19T19:06:52.602Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2dc8d706` | Multi-dimensional audit evidence | 2026-12-19T19:06:54.724Z |
+| `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-19T19:19:48.420Z |
+| `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `04f98ea6` | Multi-dimensional audit evidence | 2026-12-19T19:19:56.463Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `94c930eb` | Multi-dimensional audit evidence | 2026-12-19T19:20:04.610Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `79716625` | Multi-dimensional audit evidence | 2026-12-19T19:20:06.482Z |

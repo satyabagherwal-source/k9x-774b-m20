@@ -20414,3 +20414,7 @@
 | `CYCLE-20261219-GC4M` | `2026-12-19T19:06:43.942Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`4323a8ea...`) |
 | `CYCLE-20261219-GISZ` | `2026-12-19T19:06:52.595Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15026` | Yes (`5477988f...`) |
 | `CYCLE-20261219-GKFX` | `2026-12-19T19:06:54.717Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15027` | Yes (`470b618a...`) |
+| `CYCLE-20261219-X5FI` | `2026-12-19T19:19:48.414Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`e8a960c7...`) |
+| `CYCLE-20261219-XBMY` | `2026-12-19T19:19:56.458Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15028` | Yes (`e6ce5d84...`) |
+| `CYCLE-20261219-XHX8` | `2026-12-19T19:20:04.604Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15029` | Yes (`dbedf9cb...`) |
+| `CYCLE-20261219-XJD9` | `2026-12-19T19:20:06.477Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15030` | Yes (`e744831d...`) |
