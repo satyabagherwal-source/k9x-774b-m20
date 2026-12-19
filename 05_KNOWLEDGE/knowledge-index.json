@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T21:59:20.401Z",
+  "last_updated": "2026-12-19T22:15:10.056Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38529,
+  "total_items": 38535,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114591,9 +114591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1f621a3c8b2890e056bc03c03d6b87d58a38a45a987f9f7fac91204ebd3fb82",
+      "content_hash": "36d3c37d5b51d8a5f7e211aaa857cb26ea4c06fac41f57b88b77dcace50ec484",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T12:05:06.357Z"
+      "persisted_at": "2026-12-19T22:15:07.849Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -217490,10 +217490,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "1716fcc9",
-      "content_hash": "38386cd64f38bf2bb5a414438bf823e1e32bb420b7dacb6adcf3e93067aa3527",
+      "source_version": "498fe258",
+      "content_hash": "126d776f8de3a772e3e50306016fa7b6fac3ddf5a9ef0c556e8c1fb6153663cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:52:25.322Z"
+      "persisted_at": "2026-12-19T22:14:56.308Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -217715,9 +217715,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for temporalio-temporal-learnings",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "97390d4b8b538c101a40a102bec89fcc9761aa80a1efe3cb85842bb79daf2e91",
+      "content_hash": "1157c8249eb78743a3645a0d665e30d78b29108730924a9b3d6e3062a834c1b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:54:48.580Z"
+      "persisted_at": "2026-12-19T22:15:10.056Z"
     },
     "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa": {
       "item_id": "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa",
@@ -228900,8 +228900,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "ece48ea4",
-      "content_hash": "028095c5b596310098e117f1f600136aafdd292549628369e2dad8ab2af90a3d",
+      "source_version": "bd8fb751",
+      "content_hash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -229059,6 +229059,11 @@
           "number": 14807,
           "title": "reject out-of-range PITR timestamps before conversion",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15051,
+          "title": "wait for admitted commits before rebind",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229066,7 +229071,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T15:45:16.309Z",
+      "verified_at": "2026-12-19T22:14:59.262Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229120,10 +229125,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "ece48ea4",
-      "content_hash": "fce07b7e5094da274a37c74a90a28b4cfebca39ab60613bb946cc79823f58833",
+      "source_version": "bd8fb751",
+      "content_hash": "83d01a92cdb9ccfbd0770318a66a16c6674eb62607a521790921e28fee28a650",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T15:45:17.672Z"
+      "persisted_at": "2026-12-19T22:15:01.312Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -245321,7 +245326,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/embeddinggemma-2",
       "source_version": "hf-google-embeddinggemma-2",
-      "content_hash": "e35ea6b52ad0a30d72772a2519085d5ad4a475a48a8c24be397479054ddd7888",
+      "content_hash": "02f503b8177d4ef23cd74c6f122d4f1c0d499d248e7fdd355cdcdd95d7d99359",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md",
       "promoted_rules": [
@@ -245346,7 +245351,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T05:55:01.937Z",
+      "verified_at": "2026-12-19T22:14:43.190Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245363,9 +245368,9 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "repository": "google/embeddinggemma-2",
       "source_version": "hf-google-embeddinggemma-2",
-      "content_hash": "436cb581a3c6ed7e699c879a3a699d3fac793dee0d88e20a562eeef3598ebaa4",
+      "content_hash": "f00cb6deaa8977c359f36f58c6361460dcf1917c27db25faedc3c355815504c1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T05:55:02.832Z"
+      "persisted_at": "2026-12-19T22:14:44.272Z"
     },
     "learn-github-astral-sh-uv": {
       "learning_id": "learn-github-astral-sh-uv",
@@ -245950,9 +245955,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "repository": "hf-google-embeddinggemma-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d23be377f5c671fb5b1ca0fc70ae0885560151e8a5655616f980c6b441f8ef4",
+      "content_hash": "6d9519c431e81443ceb34ce55ca3959d74cab0c8ab203801262eebac9994d9ed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T05:55:14.430Z"
+      "persisted_at": "2026-12-19T22:15:05.062Z"
     },
     "candidate_directive-ios-confirm-foldable-rotation-from-the-lit-panel-in-either-simulator-set": {
       "item_id": "candidate_directive-ios-confirm-foldable-rotation-from-the-lit-panel-in-either-simulator-set",
@@ -260098,10 +260103,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "repository": "temporalio/temporal",
-      "source_version": "721a37b4",
-      "content_hash": "42d9d0ab41743c1c9a093037e32586355d497db4d84a3a6b3549755fe690abdb",
+      "source_version": "498fe258",
+      "content_hash": "27d618b2ba6dd00fbd6226a86689d5e68286af140efa75d3a9400892245e3c0a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T14:47:18.850Z"
+      "persisted_at": "2026-12-19T22:14:55.786Z"
     },
     "rule-7277": {
       "learning_id": "rule-7277",
@@ -260149,9 +260154,9 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "a32abe3d45883a4583f7b49b16722431bff7936fac3994cc43614aaa2a3022f9",
+      "content_hash": "6f55f0488ecf35d2617b2466b47cb17d2bb10d7b31fa9d39eb37d7b1a3bdc162",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T14:47:26.319Z"
+      "persisted_at": "2026-12-19T22:15:09.626Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -291484,8 +291489,8 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "6c675e0d",
-      "content_hash": "1283f1983ca4c67edb5627f966b2df1cfdcb946d9d95c91476bf418e8e2c39e9",
+      "source_version": "27e48800",
+      "content_hash": "6ac2b2611caff3dbb7e77919e20c0de6c5e1ebecf4e607e52269c2a1d1ed3d97",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
@@ -291553,6 +291558,11 @@
           "number": 14408,
           "title": "recheck enabled flag under lock before inserting decoded payloads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15049,
+          "title": "send non-ASCII header values as bytes under http 1.6",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -291560,7 +291570,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T12:03:27.079Z",
+      "verified_at": "2026-12-19T22:14:52.308Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304343,10 +304353,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matrixorigin-matrixone-architecture-intelligence-matrixorigin-matrixone-core-inv.md",
       "title": "Architecture Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "dbeb19c1",
-      "content_hash": "bd5796f8e12cdbf07740c441df28bfcd3e6286f1b850c3cb0bba5545a80c5b02",
+      "source_version": "bd8fb751",
+      "content_hash": "35549987c475c265d085a133c1fa32dd2e89d93fe182b0f5a5b8da027b13c180",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T07:34:35.116Z"
+      "persisted_at": "2026-12-19T22:15:00.846Z"
     },
     "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf": {
       "learning_id": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
@@ -337024,10 +337034,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "6c675e0d",
-      "content_hash": "68a53668e02f43e3c8cf508767b456a87b344a802112a6131e621e5805f6f391",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-16T12:03:28.763Z"
+      "source_version": "27e48800",
+      "content_hash": "fdb4709f091af8fd472f100cf3c059a11ac1d7f5b7270169a82e8c75ada0c4d3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T22:14:54.444Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -337113,9 +337123,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "6569ca24bba35a78038a7bf5142345a6ba363aeb1776898c65c3e5da68bbec1c",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-16T12:05:06.023Z"
+      "content_hash": "becbc75faa76a6fbfd3d8da99b62dc9c7bead5e89504fb9c9128f5ed40e7d3ff",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T22:15:07.472Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -393683,10 +393693,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-appwrite-appwrite-research-knowledge-intelligence-appwrite-appwrite-core-invaria.md",
       "title": "Research & Knowledge Intelligence: appwrite/appwrite Core Invariants",
       "repository": "appwrite/appwrite",
-      "source_version": "5bb81892",
-      "content_hash": "51228a62ce1217a5992bf17be9c1526dc9b7efbff00b3d2edab1e4198a93504a",
+      "source_version": "27e48800",
+      "content_hash": "1a25e377a72d3d552846b1cb2aae091f4b92023fb84e3f614c9a3a4e45c4b26a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:08:45.711Z"
+      "persisted_at": "2026-12-19T22:14:53.963Z"
     },
     "rule-11158": {
       "learning_id": "rule-11158",
@@ -393746,9 +393756,9 @@
       "title": "Research & Knowledge Intelligence: appwrite-appwrite-learnings Core Invariants",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "28155d78f15cf2833610a127a15d1ba0731fff105b2b841d2d972b3fa01b8a32",
+      "content_hash": "b968ef40ed2028af3a7567c0b788912f883094b3e41209560d22749d51a3f39f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:09:00.545Z"
+      "persisted_at": "2026-12-19T22:15:07.042Z"
     },
     "rule-11160": {
       "learning_id": "rule-11160",
@@ -540875,6 +540885,82 @@
       "content_hash": "6cf5d36946c5e9296567a6967e9560a075b225c76d0f3d38955aee3e953ff513",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T21:59:17.579Z"
+    },
+    "rule-15049": {
+      "learning_id": "rule-15049",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15049,
+      "title": "send non-ASCII header values as bytes under http 1.6",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "27e48800",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T22:14:52.308Z"
+    },
+    "candidate_directive-send-non-ascii-header-values-as-bytes-under-http-1-6": {
+      "item_id": "candidate_directive-send-non-ascii-header-values-as-bytes-under-http-1-6",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6B6V-send-non-ascii-header-values-as-bytes-under-http-1-6.md",
+      "title": "send non-ASCII header values as bytes under http 1.6",
+      "repository": "appwrite/appwrite",
+      "source_version": "27e48800",
+      "content_hash": "245d641fee8380896b663154fac064fefdd61367c5a1b3ed0506a24c79f8e056",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T22:14:53.481Z"
+    },
+    "candidate_directive-chasm-placeholder-task-recovery-and-component-lookup": {
+      "item_id": "candidate_directive-chasm-placeholder-task-recovery-and-component-lookup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6NA8-chasm-placeholder-task-recovery-and-component-lookup.md",
+      "title": "CHASM placeholder task recovery and component lookup",
+      "repository": "temporalio-temporal-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d2e0f984c1dea72d60851d8010c162ec0f205b55a105cad78fdbdb1d8572a65b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T22:15:09.157Z"
+    },
+    "rule-15051": {
+      "learning_id": "rule-15051",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15051,
+      "title": "wait for admitted commits before rebind",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "bd8fb751",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T22:14:59.262Z"
+    },
+    "candidate_directive-wait-for-admitted-commits-before-rebind": {
+      "item_id": "candidate_directive-wait-for-admitted-commits-before-rebind",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6GID-wait-for-admitted-commits-before-rebind.md",
+      "title": "wait for admitted commits before rebind",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "bd8fb751",
+      "content_hash": "e8ad0dc072d868c662f1d2362dc9b1d4b7c94dc5931ec9f8a273f197f786b973",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T22:15:00.375Z"
+    },
+    "candidate_directive-rust-send-non-ascii-header-values-as-bytes-under-http-1-6": {
+      "item_id": "candidate_directive-rust-send-non-ascii-header-values-as-bytes-under-http-1-6",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6LAE-rust-send-non-ascii-header-values-as-bytes-under-http-1-6.md",
+      "title": "rust): send non-ASCII header values as bytes under http 1.6",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3f35dcd5c4dac000c046d932ea5088c97e5f43f445a13c806d5102ddb7f9aa0b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T22:15:06.573Z"
     }
   },
   "ai-builder-brain": {

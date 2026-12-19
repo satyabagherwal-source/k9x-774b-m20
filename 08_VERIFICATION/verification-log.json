@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-FYOM",
-    "timestamp": "2026-12-18T01:35:00.694Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "e0317ffc6df98c4c8d15036a6c160cd682ca5f95c015111924759dfce86ad7ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-G35Q",
-    "timestamp": "2026-12-18T01:35:06.494Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "7a95fe49b43df1effd36e2361deb59e8ad853c929ebe70d68abe91b3b03b3ace",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-ZJ1B",
-    "timestamp": "2026-12-18T01:50:13.535Z",
-    "repository": "ai-sage/GigaChat4-37B-A4B",
-    "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
-    "contentHash": "3070fb652e10a5b6d0ae9de76a29a42ba8222fa2dae0c5fec2693263495084a7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-ZV1Q",
-    "timestamp": "2026-12-18T01:50:29.102Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "b4b0f1aca944e5d82b1c2e664e726d32d6a7940ca5a074762fbc1ec5893215b3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-K0U1",
     "timestamp": "2026-12-18T02:06:09.721Z",
     "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
@@ -7490,6 +7430,66 @@
     "repository": "zeronsh/zeron",
     "learningId": "learn-github-zeronsh-zeron",
     "contentHash": "7bd55215f11051801d5cfdbca4efbacac9f9569d0ee9a013ef5d9bef2db381bc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-63PK",
+    "timestamp": "2026-12-19T22:14:43.784Z",
+    "repository": "google/embeddinggemma-2",
+    "learningId": "learn-huggingface-google-embeddinggemma-2",
+    "contentHash": "02f503b8177d4ef23cd74c6f122d4f1c0d499d248e7fdd355cdcdd95d7d99359",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-6AT0",
+    "timestamp": "2026-12-19T22:14:52.980Z",
+    "repository": "appwrite/appwrite",
+    "learningId": "learn-github-appwrite-appwrite",
+    "contentHash": "6ac2b2611caff3dbb7e77919e20c0de6c5e1ebecf4e607e52269c2a1d1ed3d97",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-6BX6",
+    "timestamp": "2026-12-19T22:14:54.426Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "2b5190e8b0f32ce4d39212e330fe144a0cfb97a9686fbc9f6af010bdd4d3a689",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-6G4T",
+    "timestamp": "2026-12-19T22:14:59.885Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

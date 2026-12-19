@@ -20487,3 +20487,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-cf85e41f` | `project://storybookjs-storybook` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md` | 2026-12-19T21:47:04.032Z |
 | `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-19T21:59:05.091Z |
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `e981fe43` | Multi-dimensional audit evidence | 2026-12-19T21:59:08.124Z |
+| `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-19T22:14:43.791Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `27e48800` | Multi-dimensional audit evidence | 2026-12-19T22:14:52.987Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `498fe258` | Multi-dimensional audit evidence | 2026-12-19T22:14:54.435Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `bd8fb751` | Multi-dimensional audit evidence | 2026-12-19T22:14:59.892Z |

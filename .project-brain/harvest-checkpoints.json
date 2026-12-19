@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T21:59:08.134Z",
+  "last_updated": "2026-12-19T22:14:59.905Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -830,14 +830,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-embeddinggemma-2",
-      "content_hash": "e35ea6b52ad0a30d72772a2519085d5ad4a475a48a8c24be397479054ddd7888",
-      "verified_at": "2026-12-14T05:55:02.435Z",
+      "content_hash": "02f503b8177d4ef23cd74c6f122d4f1c0d499d248e7fdd355cdcdd95d7d99359",
+      "verified_at": "2026-12-19T22:14:43.813Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T05:55:02.435Z"
+      "last_updated": "2026-12-19T22:14:43.813Z"
     },
     "unsloth/embeddinggemma-2-GGUF": {
       "repository": "unsloth/embeddinggemma-2-GGUF",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "028095c5b596310098e117f1f600136aafdd292549628369e2dad8ab2af90a3d",
-      "verified_at": "2026-12-18T15:45:16.708Z",
+      "content_hash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
+      "verified_at": "2026-12-19T22:14:59.904Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T15:45:16.708Z"
+      "last_updated": "2026-12-19T22:14:59.904Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "8406dc0cc5bd38da14e65c3a4ff0103137da4f2b4365f32af85c75c3084271f6",
-      "verified_at": "2026-12-18T18:52:24.307Z",
+      "content_hash": "2b5190e8b0f32ce4d39212e330fe144a0cfb97a9686fbc9f6af010bdd4d3a689",
+      "verified_at": "2026-12-19T22:14:54.467Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T18:52:24.307Z"
+      "last_updated": "2026-12-19T22:14:54.467Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -15501,14 +15501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-appwrite-appwrite",
-      "content_hash": "1283f1983ca4c67edb5627f966b2df1cfdcb946d9d95c91476bf418e8e2c39e9",
-      "verified_at": "2026-12-16T12:03:27.478Z",
+      "content_hash": "6ac2b2611caff3dbb7e77919e20c0de6c5e1ebecf4e607e52269c2a1d1ed3d97",
+      "verified_at": "2026-12-19T22:14:53.003Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T12:03:27.478Z"
+      "last_updated": "2026-12-19T22:14:53.003Z"
     },
     "expo/expo": {
       "repository": "expo/expo",

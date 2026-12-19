@@ -4,22 +4,22 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "ece48ea4",
+  "source_version": "bd8fb751",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T15:45:17.073Z",
+  "timestamp": "2026-12-19T22:15:00.374Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `ece48ea4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T15:45:17.073Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `bd8fb751`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T22:15:00.374Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `matrixorigin/matrixone` (Commit: `ece48ea4`)
+- **Target Repository**: `matrixorigin/matrixone` (Commit: `bd8fb751`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T15:45:15.175Z  
+> **Harvest Timestamp**: 2026-12-19T22:14:57.571Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2075 stars
+- **Stars / Engagement**: 2076 stars
 
 ---
 
@@ -2385,11 +2385,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35172** (2026-12-18): **fix(python-sdk): keep rejected updates out of subsequent writes**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #35169  ## What this PR does / why we need it:  After `q.update(value=100, text="bogus")` raises on enum validation, `q.update(text="blue").execute()` also writes the rejected `value=100`. A plain `q.execute()` can unexpectedly write instead of reading.  Stage each call's assignments and parameters locally. Only extend the existing lists and switch to UPDATE once construction succeeds. This preserves earlier successful calls, lazy SQL expression rendering and the original exception. No change to execution-time errors or retries.  - Both sync and async: 4 new regression tests failed before and passed after. Both servers returned `(1, 100, 'blue')` before and `(1, 2, 'blue')` after on two consecutive runs; the control row never changed. - Live probes and `scripts/run_contracts.py --suite core` on official 4.2.9 (`6c05e42`) and an embedded source build (`a9a7ec4e`): 45/45 each, zero skips. During validation `main` advanced to `ece48ea4`; the clients, workflow and agent-guidance trees are identical. Server evidence is for the tested revisions only. - Python 3.11.18 offline contracts on SQLAlchemy 1.4.54 / 2.0.43 / 2.1.10: 3,403 / 3,399 / 3,407 passed, zero skips. - Fatal flake8 checks, wheel/sdist build, Twine, diff checks and independent code review passed. This covers the SDK builder, not th
+- **Issue #35229** (2026-12-19): **perf(function): scale decimal second intervals directly in DATE_ADD**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #33988  ## What this PR does / why we need it:  For a dynamic DECIMAL SECOND interval, DATE_ADD used to format each coefficient and parse the resulting string to get microseconds. The calendar interval evaluator now reuses the typed scaling functions from TIMESTAMPADD for DECIMAL64, DECIMAL128 and DECIMAL256. It checks the unit per row so DAY rounding and mixed-unit vectors retain their existing semantics.  The new tests compare the typed result with the previous text conversion across scales and signed boundaries. They also cover NULL coefficients and units, mixed units and rejection of unsupported compound units by the calendar helper.  ### Validation  - Built native dependencies with `make thirdparties` and `make cgo`. Ran `mo-cgo-test -json -count=1 -timeout=600s ./pkg/sql/plan/function` with CGO enabled. All 2,877 top-level tests passed, along with six focused planner tests in a separate run. - Ran `BenchmarkToCalendarIntervalDecimalSecond` with `-benchmem -count=3`. For each width, allocations per 1,024-row batch fell from 1,027 to 5 and allocated bytes fell from 16,432 to 352. These are microbenchmark results. - Ran the issue's DATE_ADD and TIMESTAMPADD queries on an isolated server. Their distinct plans produced the same CRC32 sums at 8,192 rows (17,554,420,809,305) and 16,384 rows
 
-- **Issue #35171** (2026-12-18): **fix(iceberg): validate SQL placeholders in external engine environment commands**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #35170  ## What this PR does / why we need it:  A command named by `command_env` could omit `{sql}`. When a fixed response happened to match another engine, the standalone runner returned success without passing SQL to the reference command.  Resolve environment commands during preflight of an actual run and apply the existing placeholder rule before launching any engine. Keep `--validate-only` independent of local environment settings and preserve inline command precedence. The check enforces a literal placeholder. It cannot prove what an arbitrary shell command does with its arguments.  ### Verification  - The new self-test failed on main with `external runner accepted a command_env value without {sql}`. A two-engine fixture produced identical checksums and exit 0 on main. The candidate exited 1 before creating reports or starting the first engine. The positive fixture explicitly checks the SQL argument. - `make test-iceberg-external-templates` passed the 12 template scenarios, golden example and both runner self-tests with artifact checks. `TestGoldenRealScenarioExampleValidates` was also checked with verbose output. A resource-limited build failed and a separate run overlapped edits to the shell script and exited 2. Only the full rerun on the final files counted. Go used single-job con
+- **Issue #35227** (2026-12-19): **test: isolate LogService replica replacement and deadline-sensitive CI fixtures**
+  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes  Related to issue #33980 and #34266. This leaves the Dragonboat production issue open. These failures surfaced in [Coverage GROUP0](https://github.com/matrixorigin/matrixone/actions/runs/50269127128/job/155046678312) and [Ubuntu race UT](https://github.com/matrixorigin/matrixone/actions/runs/50267902911/job/155042691914) on #35061. The IVFFlat regression is handled separately in that PR.  ## What this PR does / why we need it  - Close the old Dragonboat host before seeding replica 4 on the same disk. StopReplica can return before worker unload. Preserve both records and exercise real service restart, committed membership and quorum-loss recovery for voter and non-voter replacements. - Use virtual time and MemoryFS in the stalled upload test. Keep the ownership, capacity, cancellation and persisted sequence assertions. - Give independent cleanup operations their own bounded contexts. The deep-lineage fixture capped a 30s catalog operation and the following DROP at 10s combined. Receipt cleanup shared 5s across multiple SQL statements. - Repeat the identical scheduled FORCE command once only on the explicit ambiguous-commit deadline response. Keep the gate held and check the async task and run states. Any other error still fails.  No production code changes. The timing failures were diagnosed from CI logs. They were not all reproduced locally.  ## Validation  - Both LogService replacement tests and 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2406,8 +2406,1398 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee3dfa4c` (2026-12-17)
-**Commit Message**: fix(frontend): reject out-of-range PITR timestamps before conversion (#35015)
+### Incident Patch 1: `b25bc19e` (2026-12-19)
+**Commit Message**: fix(lockservice): wait for admitted commits before rebind (#35212)
+
+## Summary
+
+Fixes #35203. Related to #34999.
+
+After abrupt lock owner loss, a replacement could accept a conflicting
+UPDATE while a transaction admitted under the old binding was still
+committing on TN. Both could commit and leave duplicate primary keys.
+The reproducer force-closes the owner. It does not establish the same
+failure after successful graceful drain.
+
+## Design
+
+- Register the request's immutable bindings in the source CN's commit
+controller during validation. The TN handler releases that exact slice
+on return. Overlapping retries can finish out of order. Only overlapping
+attempts need additional entries.
+- Serialize admission and replacement under the allocator lock. Only
+reassignment scans live attempts across source CNs. Wait outside the
+lock and revalidate the requester and binding on wakeup. Old rejected
+transaction IDs are separate from live requests and own their bytes even
+on refresh.
+- Defer blocked GetBind responses through the allocator stopper so
+heartbeats and unrelated requests can proceed. At most 256 deferred
+responses per allocator. Additional blocked requests get
+ErrServiceUnavailable
+
+**File**: `pkg/lockservice/lock_table_allocator.go` (modified, +221/-135)
+```diff
+@@ -19,14 +19,14 @@ import (
+ 	"errors"
+ 	"math"
+ 	"strconv"
++	"strings"
+ 	"sync"
+ 	"time"
+ 
+ 	"github.com/google/uuid"
+ 	"github.com/matrixorigin/matrixone/pkg/common/log"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/common/morpc"
+-	"github.com/matrixorigin/matrixone/pkg/common/refs"
+ 	moruntime "github.com/matrixorigin/matrixone/pkg/common/runtime"
+ 	"github.com/matrixorigin/matrixone/pkg/common/stopper"
+ 	"github.com/matrixorigin/matrixone/pkg/common/util"
+@@ -42,6 +42,8 @@ import (
+ const keepBindGraceFactor = 2
+ 
+ const (
++	// Only rebinds blocked by a commit consume a slot, never ordinary GetBind requests.
++	maxPendingRebinds       = 256
+ 	getActiveTxnMaxAttempts = 3
+ 	getActiveTxnRetryDelay  = 100 * time.Millisecond
+ )
+@@ -56,6 +58,7 @@ type lockTableAllocator struct {
+ 	service         string
+ 	logger          *log.MOLogger
+ 	stopper         *stopper.Stopper
++	rebindSlots     chan struct{}
+ 	keepBindTimeout time.Duration
+ 	clock           clock.Clock
+ 	address         string
+@@ -134,6 +137,7 @@ func NewLockTableAllocator(
+ 		stopper: stopper.NewStopper(tag,
+ 			stopper.WithLogger(logger.RawLogger().Named(tag))),
+ 		keepBindTimeout: keepBindTimeout,
++		rebindSlots:     make(chan struct{}, maxPendingRebinds),
+ 		clock:           rt.Clock(),
+ 		allocatorID:     uuid.New().String(),
+ 		version:         uint64(time.Now().UnixNano()),
+@@ -180,15 +184,26 @@ func (l *lockTableAllocator) Get(
+ 	tableID uint64,
+ 	originTableID uint64,
+ 	sharding pb.Sharding) pb.LockTable {
++	req := pb.GetBindRequest{ServiceID: serviceID, Group: group, Table: tableID, OriginTable: originTableID, Sharding: sharding}
++	binds := l.bindRequester(serviceID)
++	for {
++		bind, pending := l.registerBind(binds, req)
++		if pending == nil {
++			return bind
++		}
++		<-pending
++	}
++}
++
++func (l *lockTableAllocator) bindRequester(serviceID string) *serviceBinds {
+ 	binds := l.getServiceBinds(serviceID)
+ 	if binds == nil {
+ 		binds = l.registerService(serviceID)
+ 	}
+-	if binds == nil {
+-		return pb.LockTable{}
++	if binds != nil {
++		l.markServicePresent(serviceID)
+ 	}
+-	l.markServicePresent(serviceID)
+-	return l.registerBind(binds, group, tableID, originTableID, sharding)
++	return binds
+ }
+ 
+ func (l *lockTableAllocator) KeepLockTableBind(serviceID string) bool {
+@@ -238,22 +253,22 @@ func (l *lockTableAllocator) addCannotCommitLocked(values []pb.OrphanTxn) [][]by
+ 	return committing
+ }
+ 
+-func (l *lockTableAllocator) FinishCommit(serviceID string, txnID []byte) {
++func (l *lockTableAllocator) FinishCommit(serviceID string, txnID []byte, binds []pb.LockTable) {
+ 	l.ctlMu.RLock()
+ 	defer l.ctlMu.RUnlock()
+ 
+ 	value, ok := l.ctl.Load(serviceID)
+-	if !ok {
++	if ok {
++		c := value.(*commitCtl)
++		if !c.finishCommit(util.UnsafeBytesToString(txnID), binds) {
++			l.logger.Warn("finish unregistered commit",
++				zap.String("serviceID", serviceID),
++				zap.Binary("txn", txnID))
++		}
++	} else {
+ 		l.logger.Warn("finish commit without control state",
+ 			zap.String("serviceID", serviceID),
+ 			zap.Binary("txn", txnID))
+-		return
+-	}
+-	c := value.(*commitCtl)
+-	if !c.finishCommit(util.UnsafeBytesToString(txnID)) {
+-		l.logger.Warn("finish unregistered commit",
+-			zap.String("serviceID", serviceID),
+-			zap.Binary("txn", txnID))
+ 	}
+ }
+ 
+@@ -401,7 +416,7 @@ func (l *lockTableAllocator) Valid(
+ 		commitMeta = commitMetas[0]
+ 	}
+ 	c := l.getCtl(serviceID)
+-	state := c.beginCommit(util.UnsafeBytesToString(txnID), commitMeta)
++	state := c.beginCommitWithBinds(util.UnsafeBytesToString(txnID), commitMeta, binds)
+ 	if state == cannotCommitState {
+ 		return nil, moerr.NewCannotCommitOrphanNoCtx()
+ 	}
+@@ -852,26 +867,30 @@ func (l *lockTableAllocator) registerService(
+ 	return b
+ }
+ 
+-func (l *lockTableAllocator) registerBind(
+-	binds *serviceBinds,
+-	group uint32,
+-	tableID uint64,
+-	originTableID uint64,
+-	sharding pb.Sharding) pb.LockTable {
++// registerBind returns a completion signal only when reassignment must wait.
++// Retry with the original requester so that retirement during the wait wins.
++func (l *lockTableAllocator) registerBind(binds *serviceBinds, req pb.GetBindRequest) (pb.LockTable, <-chan struct{}) {
+ 	l.mu.Lock()
+ 	defer l.mu.Unlock()
+-	// GetBind's admission check and Get are separate calls. A drain or
+-	// retirement may have won between them; never return even an existing
+-	// binding through that stale request.
+-	if l.mu.services[binds.serviceID] != binds ||
++	if binds == nil || l.mu.services[binds.serviceID] != binds ||
+ 		!binds.isStatus(pb.Status_ServiceLockEnable) {
+-		return pb.LockTable{}
++		return pb.LockTable{}, nil
+ 	}
+-
+-	if old, ok := l.getLockTablesLocked(group)[tableID]; ok {
+-		return l.tryRebindLocked(binds, group, old, tableID)
++	if old, ok := l.getLockTablesLocked(req.Group)[req.Table]; ok {
++		return l.tryRebindLocked(binds, req.Group, old, req.Table)
+ 	}
+-	return l.createBindLocked(binds, group, tableID, originTableID, sharding)
++	return l.createBindLocked(binds, req.Grou
+```
+
+**File**: `pkg/lockservice/lock_table_allocator_recovery_test.go` (modified, +25/-23)
+```diff
+@@ -16,14 +16,14 @@ package lockservice
+ 
+ import (
+ 	"context"
++	"fmt"
+ 	"sync"
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/log"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+-	"github.com/matrixorigin/matrixone/pkg/common/refs"
+ 	pb "github.com/matrixorigin/matrixone/pkg/pb/lock"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
+ 	"github.com/stretchr/testify/require"
+@@ -87,13 +87,13 @@ func TestAbsentActiveTxnOwnerQuiescesUntilMembershipReturns(t *testing.T) {
+ 		require.False(t, a.HasInvalidService(sid), "membership absence is not retirement evidence")
+ 		_, absent := a.ownerAbsentSince.Load(sid)
+ 		require.True(t, absent, "absence still needs a bounded cleanup lifecycle")
+-		_, exists := ctl.getCommitState("orphan")
++		_, exists := ctl.getCtlState("orphan")
+ 		require.True(t, exists, "absence must not stand in for a negative GetActiveTxn response")
+ 		_, err := a.Valid(sid, []byte("late"), nil)
+ 		require.NoError(t, err, "unknown membership must not fence a new owner")
+ 		_, absent = a.ownerAbsentSince.Load(sid)
+ 		require.False(t, absent, "admission itself is positive owner evidence")
+-		a.FinishCommit(sid, []byte("late"))
++		a.FinishCommit(sid, []byte("late"), nil)
+ 
+ 		tracking.inventory.cluster.AddCN(metadata.CNService{
+ 			ServiceID: "departed", LockServiceAddress: "restored:1234",
+@@ -102,12 +102,12 @@ func TestAbsentActiveTxnOwnerQuiescesUntilMembershipReturns(t *testing.T) {
+ 		require.Equal(t, 1, tracking.sends, "membership restoration must allow the next sweep to probe")
+ 		_, absent = a.ownerAbsentSince.Load(sid)
+ 		require.False(t, absent, "a successful owner probe clears cleanup-only absence")
+-		_, exists = ctl.getCommitState("orphan")
++		_, exists = ctl.getCtlState("orphan")
+ 		require.True(t, exists)
+ 		a.resumeService(sid)
+ 		_, err = a.Valid(sid, []byte("new"), nil)
+ 		require.NoError(t, err)
+-		a.FinishCommit(sid, []byte("new"))
++		a.FinishCommit(sid, []byte("new"), nil)
+ 
+ 		tracking.inventory.cluster.RemoveCN("departed")
+ 		a.inactiveService.Store(sid, time.Now().Add(-2*time.Hour))
+@@ -133,7 +133,7 @@ func TestAbsentActiveTxnObservationCannotRefenceAfterResume(t *testing.T) {
+ 			return false, nil, errActiveTxnOwnerAbsent
+ 		}, time.Hour)
+ 		require.False(t, a.HasInvalidService("s1"))
+-		_, exists := ctl.getCommitState("orphan")
++		_, exists := ctl.getCtlState("orphan")
+ 		require.True(t, exists)
+ 	})
+ }
+@@ -161,7 +161,7 @@ func TestCleanCommitStateRetriesTransientBackendClose(t *testing.T) {
+ 		require.Equal(t, int32(2), calls.Load())
+ 		require.Equal(t, int32(1), client.resets.Load())
+ 		require.False(t, a.HasInvalidService("s1"))
+-		_, ok := c.getCommitState("active")
++		_, ok := c.getCtlState("active")
+ 		require.True(t, ok)
+ 	})
+ }
+@@ -189,7 +189,7 @@ func TestCleanCommitStateConfirmsInvalidAfterEndpointReset(t *testing.T) {
+ 
+ 		require.Equal(t, int32(2), calls.Load())
+ 		require.Equal(t, int32(1), client.resets.Load())
+-		_, ok := ctl.getCommitState("active")
++		_, ok := ctl.getCtlState("active")
+ 		require.True(t, ok, "a response from the stale endpoint deleted live state")
+ 	})
+ }
+@@ -214,7 +214,7 @@ func TestCleanCommitStateAcceptsConfirmedInvalidService(t *testing.T) {
+ 
+ 		require.Equal(t, int32(2), calls.Load())
+ 		require.Equal(t, int32(1), client.resets.Load())
+-		_, ok := ctl.getCommitState("old")
++		_, ok := ctl.getCtlState("old")
+ 		require.False(t, ok)
+ 	})
+ }
+@@ -240,7 +240,7 @@ func TestCleanCommitStatePreservesStateWhenNegativeConfirmationResetFails(t *tes
+ 		require.Equal(t, int32(1), calls.Load())
+ 		require.Equal(t, int32(1), client.resets.Load())
+ 		require.False(t, a.HasInvalidService("s1"))
+-		_, ok := ctl.getCommitState("live")
++		_, ok := ctl.getCtlState("live")
+ 		require.True(t, ok, "failed reset must leave control state unknown")
+ 	})
+ }
+@@ -262,7 +262,7 @@ func TestCleanCommitStateFencesAfterBoundedConnectionFailures(t *testing.T) {
+ 
+ 		require.Equal(t, int32(getActiveTxnMaxAttempts), calls.Load())
+ 		require.True(t, a.HasInvalidService("s1"))
+-		_, ok := c.getCommitState("orphan")
++		_, ok := c.getCtlState("orphan")
+ 		require.True(t, ok, "unknown service must retain cannot-commit tombstones")
+ 	})
+ }
+@@ -353,7 +353,7 @@ func TestAbsentActiveTxnOwnerKeepsPendingBindUnknown(t *testing.T) {
+ 				"absence must not erase the orphan tombstone")
+ 			_, err = a.Valid(serviceID, []byte("new"), nil)
+ 			require.NoError(t, err)
+-			a.FinishCommit(serviceID, []byte("new"))
++			a.FinishCommit(serviceID, []byte("new"), nil)
+ 		}
+ 	})
+ }
+@@ -547,7 +547,7 @@ func TestDisableTableBindsAtGenerationFencesRetiredOwner(t *testing.T) {
+ 			a.resumeService(serviceID)
+ 			_, err = a.Valid(serviceID, []byte("new"), nil)
+ 			require.NoError(t, err)
+-			a.FinishCommit(serviceID, []byte("new"))
++			a.FinishCommit(serviceID, []byte("new"), nil)
+ 		}
+ 	})
+ }
+@@ -575,14 +575,14 @@ func TestCleanCommitStateExpiryPreservesFreshRecoveryEpoch(t *testing.T) {
+ 					return true, nil, tc.err
+ 				}, time.Hour)
+ 				require.Tru
+```
+
+**File**: `pkg/lockservice/lock_table_allocator_stale_snapshot_test.go` (modified, +4/-4)
+```diff
+@@ -66,9 +66,9 @@ func TestCleanerDoesNotDeleteTombstoneCreatedAfterServiceSnapshot(
+ 			require.Empty(t, committing)
+ 
+ 			targetCtl := a.getCtl(targetService)
+-			state, ok := targetCtl.getCommitState(string(txnID))
++			state, ok := targetCtl.getCtlState(string(txnID))
+ 			require.True(t, ok)
+-			require.Equal(t, cannotCommitState, state.state)
++			require.Equal(t, cannotCommitState, state)
+ 
+ 			// Let the cleaner finish collecting snapshots and apply them.
+ 			close(releaseSecondQuery)
+@@ -82,14 +82,14 @@ func TestCleanerDoesNotDeleteTombstoneCreatedAfterServiceSnapshot(
+ 
+ 			// A snapshot obtained before this tombstone was created must not
+ 			// be allowed to delete it.
+-			state, ok = targetCtl.getCommitState(string(txnID))
++			state, ok = targetCtl.getCtlState(string(txnID))
+ 			require.True(
+ 				t,
+ 				ok,
+ 				"a stale active-txn snapshot deleted a newer "+
+ 					"cannot-commit tombstone",
+ 			)
+-			require.Equal(t, cannotCommitState, state.state)
++			require.Equal(t, cannotCommitState, state)
+ 		},
+ 		func(a *lockTableAllocator) {
+ 			a.options.getActiveTxnFunc = func(
+```
+
+**File**: `pkg/lockservice/lock_table_allocator_test.go` (modified, +290/-77)
+```diff
+@@ -19,7 +19,9 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"math"
++	"math/rand/v2"
+ 	goruntime "runtime"
++	"sync"
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
+@@ -28,19 +30,14 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/clusterservice"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/common/morpc"
+-	"github.com/matrixorigin/matrixone/pkg/common/refs"
+ 	"github.com/matrixorigin/matrixone/pkg/common/reuse"
+ 	"github.com/matrixorigin/matrixone/pkg/common/runtime"
+ 	"github.com/matrixorigin/matrixone/pkg/common/stopper"
+-	"github.com/matrixorigin/matrixone/pkg/logutil"
+ 	pb "github.com/matrixorigin/matrixone/pkg/pb/lock"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/timestamp"
+-	"github.com/matrixorigin/matrixone/pkg/txn/clock"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-	"go.uber.org/zap"
+-	"golang.org/x/exp/rand"
+ )
+ 
+ func TestLockTableAllocatorCloseJoinsErrorsAndIsIdempotent(t *testing.T) {
+@@ -503,34 +500,251 @@ func TestValid(t *testing.T) {
+ 			assert.Empty(t, valid)
+ 
+ 			c := a.getCtl("s1")
+-			state, ok := c.getCommitState(string([]byte{}))
++			state, ok := c.getCtlState(string([]byte{}))
+ 			require.True(t, ok)
+-			require.Equal(t, committingState, state.state)
+-			require.Equal(t, refs.LockedCount(1), state.inflight)
++			require.Equal(t, committingState, state)
+ 		})
+ }
+ 
++func TestRebindWaitsForAdmittedCommit(t *testing.T) {
++	for _, tc := range []struct {
++		name            string
++		oldService      string
++		newService      string
++		retireOld       bool
++		omitAllocatorID bool
++	}{
++		{name: "retired owner", oldService: "s1", newService: "s2", retireOld: true},
++		{name: "restarted owner", oldService: "0000000000000000001-uuid", newService: "0000000000000000002-uuid"},
++		{name: "retired owner with legacy bind", oldService: "s1", newService: "s2", retireOld: true, omitAllocatorID: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			runLockTableAllocatorTest(
++				t,
++				time.Hour,
++				func(a *lockTableAllocator) {
++					oldBind := a.Get(tc.oldService, 0, 4, 0, pb.Sharding_None)
++					commitBind := oldBind
++					if tc.omitAllocatorID {
++						commitBind.AllocatorID = ""
++					}
++					bindings := []pb.LockTable{commitBind}
++					for range 2 {
++						invalid, err := a.Valid(tc.oldService, []byte("txn"), bindings)
++						require.NoError(t, err)
++						require.Empty(t, invalid)
++					}
++
++					if tc.retireOld {
++						a.disableTableBindsWithoutDelete(a.getServiceBinds(tc.oldService))
++					}
++					newBind := make(chan pb.LockTable, 1)
++					go func() {
++						newBind <- a.Get(tc.newService, 0, 4, 0, pb.Sharding_None)
++					}()
++
++					require.Eventually(t, func() bool {
++						ctl := a.getCtl(oldBind.ServiceID)
++						ctl.mu.Lock()
++						defer ctl.mu.Unlock()
++						return ctl.committing["txn"].done != nil
++					}, time.Second, time.Millisecond)
++					select {
++					case bind := <-newBind:
++						t.Fatalf("rebound before admitted commit finished: %+v", bind)
++					default:
++					}
++
++					a.FinishCommit(tc.oldService, []byte("txn"), bindings)
++					require.NotNil(t, a.waitForBindCommit(oldBind))
++					select {
++					case bind := <-newBind:
++						t.Fatalf("rebound before all admitted commits finished: %+v", bind)
++					default:
++					}
++					a.FinishCommit(tc.oldService, []byte("txn"), bindings)
++					select {
++					case bind := <-newBind:
++						require.True(t, bind.Valid)
++						require.Equal(t, tc.newService, bind.ServiceID)
++						require.True(t, bind.Changed(oldBind))
++					case <-time.After(time.Second):
++						t.Fatal("rebind did not continue after admitted commit finished")
++					}
++					invalid, err := a.Valid(tc.oldService, []byte("late"), []pb.LockTable{oldBind})
++					require.NoError(t, err)
++					require.Equal(t, []uint64{oldBind.Table}, invalid)
++				},
++			)
++		})
++	}
++}
++
++func TestRebindOverlappingCommitRequests(t *testing.T) {
++	runLockTableAllocatorTest(t, time.Hour, func(a *lockTableAllocator) {
++		first := a.Get("owner", 1, 4, 4, pb.Sharding_None)
++		other := a.Get("owner", 2, 4, 4, pb.Sharding_None)
++		attempts := [][]pb.LockTable{{first}, {first}, {other}}
++		ids := [][]byte{[]byte("txn"), []byte("txn"), []byte("txn")}
++		for i, binds := range attempts {
++			invalid, err := a.Valid("source", ids[i], binds)
++			require.NoError(t, err)
++			require.Empty(t, invalid)
++		}
++		a.disableTableBinds(a.getServiceBinds("owner"))
++		// Finish the middle request first. The transport can reuse its storage
++		// immediately, even though another request has identical contents.
++		finish := func(i int) {
++			a.FinishCommit("source", ids[i], attempts[i])
++			clear(attempts[i])
++			clear(ids[i])
++		}
++		finish(1)
++		require.NotNil(t, a.waitForBindCommit(first))
++		pending := a.waitForBindCommit(other)
++		require.NotNil(t, pending)
++		finish(0)
++		require.Nil(t, a.waitForBindCommit(first))
++		require.Equal(t, "new", a.Get("new", 1, 4, 4, pb.Sharding_None).ServiceID)
++
+```
+
+**File**: `pkg/lockservice/orphan_txn_test.go` (modified, +1/-1)
+```diff
+@@ -721,7 +721,7 @@ func TestCannotCommitTxnCanBeRemovedWithNotInActiveTxn(t *testing.T) {
+ 				require.True(t, ok)
+ 
+ 				c := v.(*commitCtl)
+-				_, ok = c.getCommitState(string([]byte{1}))
++				_, ok = c.getCtlState(string([]byte{1}))
+ 				if c.size() == 1 && ok {
+ 					return
+ 				}
+```
+
+**File**: `pkg/lockservice/types.go` (modified, +5/-3)
+```diff
+@@ -281,10 +281,12 @@ type LockTableAllocator interface {
+ 	// commitMeta carries the absolute Commit deadline and source-CN sequence
+ 	// when the caller has them. A zero value is accepted for legacy/internal
+ 	// callers unless an unknown-commit fence is active.
+-	// Every successful call must be paired with exactly one FinishCommit call.
++	// Every successful call must be paired with exactly one FinishCommit call
++	// using the same binds slice. Keep txnID and binds immutable until then.
+ 	Valid(serviceID string, txnID []byte, binds []pb.LockTable, commitMeta ...CommitRequestMeta) ([]uint64, error)
+-	// FinishCommit marks the end of a commit attempt registered by Valid.
+-	FinishCommit(serviceID string, txnID []byte)
++	// FinishCommit ends a successful Valid registration and releases its bind
++	// references so allocator rebinds can proceed.
++	FinishCommit(serviceID string, txnID []byte, binds []pb.LockTable)
+ 	// AddCannotCommit add cannot commit txn.
+ 	AddCannotCommit(values []pb.OrphanTxn) [][]byte
+ 	// AddInvalidService add invalid service
+```
+
+**File**: `pkg/lockservice/unknown_commit_test.go` (modified, +5/-5)
+```diff
+@@ -75,7 +75,7 @@ func TestResolveCommitUnknownWaitsForAllocatorFence(t *testing.T) {
+ 			}
+ 		}, 200*time.Millisecond, 10*time.Millisecond)
+ 
+-		allocator.FinishCommit(service.serviceID, holderTxn)
++		allocator.FinishCommit(service.serviceID, holderTxn, nil)
+ 
+ 		var result lockResult
+ 		select {
+@@ -183,7 +183,7 @@ func TestUnknownCommitRemoveCallbackCanReenterClose(t *testing.T) {
+ 				closeResult <- service.Close()
+ 			},
+ 		))
+-		allocator.FinishCommit(service.serviceID, txnID)
++		allocator.FinishCommit(service.serviceID, txnID, nil)
+ 
+ 		select {
+ 		case err := <-closeResult:
+@@ -329,7 +329,7 @@ func TestUnknownCommitDuplicateCallbackKeepsNewOwner(t *testing.T) {
+ 		require.Zero(t, firstCalled.Load())
+ 		require.Zero(t, secondCalled.Load())
+ 
+-		allocator.FinishCommit(service.serviceID, txnID)
++		allocator.FinishCommit(service.serviceID, txnID, nil)
+ 		select {
+ 		case <-resolutionDone:
+ 		case <-time.After(5 * time.Second):
+@@ -559,7 +559,7 @@ func TestUnknownCommitBatchFencesOnlyNonCommittingTxns(t *testing.T) {
+ 
+ 		_, err = allocator.Valid(service.serviceID, unstartedTxn, nil)
+ 		require.Error(t, err, "the batch fence must reject a late Commit")
+-		allocator.FinishCommit(service.serviceID, committingTxn)
++		allocator.FinishCommit(service.serviceID, committingTxn, nil)
+ 	})
+ }
+ 
+@@ -686,7 +686,7 @@ func TestUnknownCommitFenceRejectsOnlyOlderCommitSequences(t *testing.T) {
+ 			},
+ 		)
+ 		require.NoError(t, err)
+-		allocator.FinishCommit(service.serviceID, newTxnID)
++		allocator.FinishCommit(service.serviceID, newTxnID, nil)
+ 	})
+ }
+ 
+```
+
+**File**: `pkg/txn/service/service_cn_handler.go` (modified, +5/-1)
+```diff
+@@ -232,7 +232,11 @@ func (s *service) Commit(ctx context.Context, request *txn.TxnRequest, response
+ 			response.TxnError = txn.WrapError(moerr.NewLockTableBindChanged(ctx), 0)
+ 			return nil
+ 		}
+-		defer s.allocator.FinishCommit(request.Txn.LockService, request.Txn.ID)
++		defer s.allocator.FinishCommit(
++			request.Txn.LockService,
++			request.Txn.ID,
++			request.Txn.LockTables,
++		)
+ 	}
+ 
+ 	txnID := request.Txn.ID
+```
+
+---
+
+### Incident Patch 2: `29bc0bf8` (2026-12-19)
+**Commit Message**: fix(lockservice): retry unsubmitted first locks after CN scale-down (#34999)
+
+## What type of PR is this?
+
+- [x] BUG
+
+## Which issue(s) this PR fixes:
+
+Fixes #34995
+
+## What this PR does / why we need it:
+
+After a controlled scale-down from three CNs to one, the survivor may
+still route its first catalog lock to a retired CN. If MORPC fails
+before accepting that request, the old route can disappear while the
+caller is still discovering the owner, creating a backend, waiting
+behind a proxy leader or refreshing the bind. Treating route
+invalidation as proof of possible ownership fenced the transaction and
+made the first DROP fail with 20702.
+
+### Lock ownership and retry
+
+- Invalidate dispatch to the old route immediately. Keep the first
+private intent and heartbeat reference visible until its own outcome is
+known. A keeper miss can precede the TN response. Remember the first
+known successor independently of whether it can be cached yet.
+- Mark a first lock submitted when MORPC returns a Future. A missing
+owner with no successor interrupts an accepted wait immediately. A known
+replacement says where a retry would go, but cannot prove the old owner
+rejected the request. Allow 100 ms f
+
+**File**: `pkg/lockservice/lock_table_proxy.go` (modified, +14/-22)
+```diff
+@@ -282,41 +282,33 @@ func (lp *localLockTableProxy) lock(
+ 		return
+ 	}
+ 
+-	// wait first done
++	// The leader's RPC cannot grant a lock to this independent follower.
++	// Revalidate its route before cache admission or direct fallback.
+ 	if w != nil {
+ 		txnID := bytes.Clone(txn.txnID)
+ 		txnGeneration := txn.generation
++		if options.firstRemoteBind != nil {
++			txn.setBindPhaseLocked(lp.getBind(), bindUnsent)
++		}
+ 		txn.Unlock()
+ 		value := w.wait(ctx, lp.logger)
+-		txn.Lock()
+-		if txnGeneration != txn.generation {
+-			lp.mu.Lock()
+-			lp.removeTxnLocked(key, v, txn, ErrTxnNotFound)
+-			lp.mu.Unlock()
+-			cb(pb.Result{}, ErrTxnNotFound)
+-			return
++		failure := value.err
++		retryDirect := errors.Is(failure, errRetryUncachedProxyLock)
++		if retryDirect {
++			failure = nil // direct fallback still owns the intent
+ 		}
+-		if terminalErr := txn.terminalLockErrorLocked(txnID); terminalErr != nil {
++		if err := options.resumeUnsentLock(txn, txnGeneration, txnID, lp.getBind(), failure); err != nil {
+ 			lp.mu.Lock()
+-			lp.removeTxnLocked(key, v, txn, terminalErr)
++			lp.removeTxnLocked(key, v, txn, err)
+ 			lp.mu.Unlock()
+-			cb(pb.Result{}, terminalErr)
++			cb(pb.Result{}, err)
+ 			return
+ 		}
+-		if errors.Is(value.err, errRetryUncachedProxyLock) {
+-			// This follower was never checked under its own transaction ID.
+-			// Bypass the cache for this attempt instead of serially rebuilding
+-			// generations that may each prove uncacheable for the same reason.
++		if retryDirect {
++			// The leader couldn't seed the cache. Retry under our own identity.
+ 			lp.remote.lock(ctx, txn, rows, options, cb)
+ 			return
+ 		}
+-		if value.err != nil {
+-			lp.mu.Lock()
+-			lp.removeTxnLocked(key, v, txn, value.err)
+-			lp.mu.Unlock()
+-			cb(pb.Result{}, value.err)
+-			return
+-		}
+ 	}
+ 
+ 	lp.mu.Lock()
+```
+
+**File**: `pkg/lockservice/lock_table_remote.go` (modified, +83/-50)
+```diff
+@@ -17,7 +17,6 @@ package lockservice
+ import (
+ 	"bytes"
+ 	"context"
+-	"encoding/hex"
+ 	"errors"
+ 	"io"
+ 	"net"
+@@ -102,6 +101,15 @@ func newRemoteLockTable(
+ 	return l
+ }
+ 
++func (l *remoteLockTable) sendLock(ctx context.Context, req *pb.Request, first *activeTxn) (*pb.Response, bool, error) {
++	if c, ok := l.client.(*client); ok {
++		return c.send(ctx, req, first)
++	}
++	// Custom transports expose no submission proof.
++	resp, err := l.client.Send(ctx, req)
++	return resp, true, err
++}
++
+ func (l *remoteLockTable) lock(
+ 	ctx context.Context,
+ 	txn *activeTxn,
+@@ -154,14 +162,6 @@ func (l *remoteLockTable) lock(
+ 	}
+ 	txnGeneration := txn.generation
+ 	first := opts.firstRemoteBind != nil && req.Method != pb.Method_TryLock
+-	if first {
+-		txn.setBindReplyPendingLocked(l.bind, true)
+-	}
+-
+-	// rpc maybe wait too long, to avoid deadlock, we need unlock txn, and lock again
+-	// after rpc completed
+-	txn.Unlock()
+-
+ 	// Bound the RPC by the absolute lock deadline plus transport slack so the
+ 	// lock-table owner has enough time to return ErrLockTimeout before the
+ 	// client-side RPC deadline fires.
+@@ -174,7 +174,18 @@ func (l *remoteLockTable) lock(
+ 			rpcCancel()
+ 		}
+ 	}()
+-	resp, err := l.client.Send(rpcCtx, req)
++	var discovery *activeTxn
++	if first {
++		phase := bindSubmitted
++		if _, ok := l.client.(*client); ok {
++			phase = bindUnsent
++			discovery = txn
++		}
++		txn.startBindRPCLocked(l.bind, phase, rpcCancel)
++	}
++	// Do not hold txn across discovery or transport I/O.
++	txn.Unlock()
++	resp, submitted, err := l.sendLock(rpcCtx, req, discovery)
+ 	if writerFairAdmission && moerr.IsMoErrCode(err, moerr.ErrNotSupported) {
+ 		// The capability-bearing method is rejected by an old or locally
+ 		// downgraded owner before admission. Retrying as Exclusive is stronger
+@@ -183,7 +194,25 @@ func (l *remoteLockTable) lock(
+ 		req.Method = pb.Method_Lock
+ 		req.Lock.Options.Mode = pb.LockMode_Exclusive
+ 		req.Lock.Options.WriterFair = false
+-		resp, err = l.client.Send(rpcCtx, req)
++		if discovery != nil && submitted {
++			// Rejection proves no grant. Recheck publication before permitting
++			// a second dispatch, in the same lock order as first admission.
++			s := opts.firstRemoteBind
++			s.bindChangeMu.RLock()
++			txn.Lock()
++			if txnGeneration != txn.generation || !bytes.Equal(req.Lock.TxnID, txn.txnID) {
++				err = ErrTxnNotFound
++			} else {
++				err = s.prepareWriterFairFallbackLocked(txn, l.bind)
++			}
++			s.bindChangeMu.RUnlock()
++			if err != nil {
++				cb(pb.Result{}, err)
++				return
++			}
++			txn.Unlock()
++		}
++		resp, submitted, err = l.sendLock(rpcCtx, req, discovery)
+ 	}
+ 	if resp != nil {
+ 		defer releaseResponse(resp)
+@@ -215,17 +244,21 @@ func (l *remoteLockTable) lock(
+ 		}
+ 	}
+ 
+-	txn.Lock()
+-
+-	// txn closed
+-	if txnGeneration != txn.generation ||
+-		!bytes.Equal(req.Lock.TxnID, txn.txnID) {
+-		cb(pb.Result{}, ErrTxnNotFound)
+-		return
++	if first && !submitted {
++		if e := opts.resumeUnsentLock(txn, txnGeneration, req.Lock.TxnID, l.bind, ctx.Err()); e != nil {
++			cb(pb.Result{}, e)
++			return
++		}
++	} else {
++		txn.Lock()
++		if txnGeneration != txn.generation || !bytes.Equal(req.Lock.TxnID, txn.txnID) {
++			cb(pb.Result{}, ErrTxnNotFound)
++			return
++		}
+ 	}
+ 	// Keep a redirected request visible to the bind fence until the allocator
+ 	// refresh below completes. NewBind itself may already be out of date.
+-	if first && (err != nil || resp.NewBind == nil) {
++	if first && submitted && (err != nil || resp.NewBind == nil) {
+ 		if trackErr := txn.finishBindReplyLocked(l.bind, req.Lock.Rows, req.Lock.Options, l.logger); trackErr != nil {
+ 			cb(pb.Result{}, errors.Join(ErrLockTableBindChanged, trackErr))
+ 			return
+@@ -291,6 +324,9 @@ func (l *remoteLockTable) lock(
+ 
+ 	if err == nil {
+ 		if resp.NewBind != nil {
++			if first {
++				txn.setBindPhaseLocked(l.bind, bindUnsent)
++			}
+ 			txn.Unlock()
+ 			successor, err := l.handleReturnedBind(ctx, resp, false)
+ 			if first {
+@@ -301,7 +337,7 @@ func (l *remoteLockTable) lock(
+ 			if first {
+ 				s := opts.firstRemoteBind
+ 				if sameTxn && !txn.bindChanged {
+-					s.releaseRedirectedBind(txn, l.bind, successor)
++					err = s.settleRedirectedBindLocked(txn, l.bind, successor)
+ 				}
+ 				s.bindChangeMu.RUnlock()
+ 			}
+@@ -478,13 +514,16 @@ func (l *remoteLockTable) lock(
+ 		return
+ 	}
+ 
+-	// Transport failures are indeterminate. Keep one unconfirmed witness for
++	unsent := first && !submitted && txn.privateBindIntentLocked(l.bind)
++
++	// Transport failures after submission are indeterminate. Keep one unconfirmed witness for
+ 	// cleanup; remote unlock releases the owner's complete table ownership by
+ 	// transaction ID. Unconfirmed rows are excluded from wait-for traversal, so
+ 	// an ambiguous failed Lock cannot invent holder edges.
+-	// ErrNotSupported is an application response proving that the owner published
+-	// no ownership.
+-	if !moerr.IsMoErrCode(err, moerr.ErrNotSupported) {
++	// Preserve the application's cleanup convention for ErrNotSupp
+```
+
+**File**: `pkg/lockservice/rpc.go` (modified, +23/-8)
+```diff
+@@ -269,32 +269,43 @@ func closeCreatedClients(clients []io.Closer) error {
+ }
+ 
+ func (c *client) Send(ctx context.Context, request *pb.Request) (*pb.Response, error) {
++	resp, _, err := c.send(ctx, request, nil)
++	return resp, err
++}
++
++// Only a failure before MORPC accepts the request proves that the owner
++// cannot have granted it. The same error code from Future.Get or a peer
++// does not carry that guarantee.
++func (c *client) send(ctx context.Context, request *pb.Request, first *activeTxn) (resp *pb.Response, submitted bool, err error) {
+ 	method := request.Method
+ 	if err := checkMethodVersion(ctx, c.service, request); err != nil {
+-		return nil, err
++		return nil, false, err
+ 	}
+-	f, err := c.asyncSend(ctx, request, false)
++	f, err := c.asyncSend(ctx, request, false, first)
+ 	if err != nil {
+-		return nil, err
++		return nil, false, err
+ 	}
+ 	defer f.Close()
++	if first != nil {
++		first.markBindSubmitted(request.LockTable, c.logger)
++	}
+ 
+ 	v, err := f.Get()
+ 	if err != nil {
+ 		observeLockserviceRemoteRPCError(method, err)
+-		return nil, err
++		return nil, true, err
+ 	}
+-	resp := v.(*pb.Response)
++	resp = v.(*pb.Response)
+ 	if err := resp.UnwrapError(); err != nil {
+ 		observeLockserviceRemoteRPCError(method, err)
+ 		releaseResponse(resp)
+ 		// uuid and ip changed, async refresh cluster
+ 		if moerr.IsMoErrCode(err, moerr.ErrNotSupported) {
+ 			c.cluster.ForceRefresh(false)
+ 		}
+-		return nil, err
++		return nil, true, err
+ 	}
+-	return resp, nil
++	return resp, true, nil
+ }
+ 
+ func checkMethodVersion(
+@@ -333,7 +344,7 @@ func checkMethodVersion(
+ }
+ 
+ func (c *client) AsyncSend(ctx context.Context, request *pb.Request) (*morpc.Future, error) {
+-	return c.asyncSend(ctx, request, true)
++	return c.asyncSend(ctx, request, true, nil)
+ }
+ 
+ // lookupLockServiceAddress resolves an internal lock protocol endpoint from
+@@ -414,6 +425,7 @@ func (c *client) asyncSend(
+ 	ctx context.Context,
+ 	request *pb.Request,
+ 	useKeeperTransport bool,
++	first *activeTxn,
+ ) (*morpc.Future, error) {
+ 	// FIXME(fagongzi): too many mem alloc in trace
+ 	ctx, span := trace.Debug(ctx, "lockservice.client.send")
+@@ -510,6 +522,9 @@ func (c *client) asyncSend(
+ 		address = c.activeTxnBackend(sid, address)
+ 		transport = c.activeTxnTransport()
+ 	}
++	if first != nil && !first.canSendBind(request.LockTable) {
++		return nil, ErrLockTableBindChanged
++	}
+ 	f, err := transport.Send(ctx, address, request)
+ 	if err != nil {
+ 		return returnError(err)
+```
+
+**File**: `pkg/lockservice/service.go` (modified, +111/-41)
+```diff
+@@ -371,9 +371,9 @@ func (s *service) acquireTxnClosureAdmission(
+ // continue refreshing that generation until it is fenced and cleaned up.
+ type remoteBindKey struct {
+ 	group       uint32
++	sharding    pb.Sharding
+ 	table       uint64
+ 	originTable uint64
+-	sharding    pb.Sharding
+ 	serviceID   string
+ 	version     uint64
+ 	allocatorID string
+@@ -1277,10 +1277,8 @@ func (s *service) adoptRemoteHandoffLockTableRefs(
+ 		holder := replacement.lockHolders[bind.Group]
+ 		if holder != nil {
+ 			recordedBind, holdsTable := holder.tableBinds[bind.Table]
+-			_, ownsRef := holder.tableBindIntents[bind.Table]
+-			if holdsTable && recordedBind.Equal(bind) && !ownsRef {
+-				holder.tableBindIntents[bind.Table] = bindIntent{LockTable: recordedBind}
+-				adopted = true
++			if holdsTable && recordedBind.Equal(bind) {
++				adopted = replacement.lockTableBindTouched(recordedBind)
+ 			}
+ 		}
+ 		replacement.Unlock()
+@@ -1519,6 +1517,9 @@ func (s *service) acquireTxnBindRef(
+ 	admission *lockAdmission,
+ ) error {
+ 	if bind.ServiceID != s.serviceID {
++		if err := txn.checkRemoteOwnerLocked(bind.ServiceID, false, s.logger); err != nil {
++			return err
++		}
+ 		if !s.acquireRemoteTxnBindRef(txn, bind, admission) {
+ 			return ErrLockTableBindChanged
+ 		}
+@@ -1566,7 +1567,7 @@ func (s *service) acquireRemoteTxnBindRef(txn *activeTxn, bind pb.LockTable, adm
+ 	key := makeRemoteBindKey(bind)
+ 	if holder := txn.lockHolders[bind.Group]; holder != nil {
+ 		if recorded, ok := holder.tableBindIntents[bind.Table]; ok {
+-			if makeRemoteBindKey(recorded.LockTable) != key {
++			if recorded.key != key {
+ 				return false
+ 			}
+ 			s.mu.RLock()
+@@ -1599,39 +1600,103 @@ func (s *service) acquireRemoteTxnBindRef(txn *activeTxn, bind pb.LockTable, adm
+ 	return s.acquireRemoteBindRefLocked(key, bind)
+ }
+ 
+-// A NewBind response rejects the request before admission. Only retire a
+-// freshly published intent while it is still exclusive to that request.
+-// The caller holds bindChangeMu for reading and txn's mutex.
+-func (s *service) releaseRedirectedBind(txn *activeTxn, bind, successor pb.LockTable) {
+-	// Check the refreshed route under the same publication barrier as admission.
+-	current := s.tableGroups.get(bind.Group, bind.Table)
+-	next := makeRemoteBindKey(successor)
+-	if !successor.Valid || current == nil || makeRemoteBindKey(current.getBind()) != next {
+-		txn.markBindChangedLocked(s.logger)
+-		return
++// Both a transport refusal and an independent proxy waiter prove no RPC
++// went out for this txn. Rejoin under the publication barrier before allowing
++// a first attempt to continue or retire. Return holding txn's mutex.
++func (opts *LockOptions) resumeUnsentLock(
++	txn *activeTxn, generation uint64, id []byte, bind pb.LockTable, failure error,
++) error {
++	first := opts.firstRemoteBind
++	if first != nil {
++		first.bindChangeMu.RLock()
++		defer first.bindChangeMu.RUnlock()
+ 	}
+-	if txn.closing.Load() {
+-		return
++	txn.Lock()
++	if txn.generation != generation {
++		return ErrTxnNotFound
+ 	}
+-	h := txn.lockHolders[bind.Group]
+-	if h == nil || !h.tableBindIntents[bind.Table].Equal(bind) {
+-		return
++	if err := txn.terminalLockErrorLocked(id); err != nil {
++		return err
+ 	}
+-	if _, held := h.tableBinds[bind.Table]; held || txn.isRemoteUnlockRequiredLocked(bind.Group, bind.Table) {
+-		return
++	if first == nil {
++		return failure
+ 	}
+-	intent := h.tableBindIntents[bind.Table]
+-	// The owner reply proves refusal, not the current generation. Only a
+-	// confirmed restart observed during publication can justify a retry.
+-	if intent.shared || !txn.matchesRestartLocked(bind, next) {
+-		txn.markBindChangedLocked(s.logger)
+-		return
++	if _, revoked := txn.bindReplacements[makeRemoteBindKey(bind)]; revoked || failure != nil {
++		return first.settleUnacquiredBindLocked(txn, bind, failure)
++	}
++	txn.setBindPhaseLocked(bind, bindIdle)
++	return nil
++}
++
++// A negative RPC outcome only settles this request. Under bindChangeMu
++// and txn's mutex, recheck the exact published route and all dependencies
++// acquired while discovery, transport or the TN lookup was in progress.
++func (s *service) tryRetireBindIntentLocked(txn *activeTxn, bind pb.LockTable) bool {
++	if txn.bindChanged || !txn.privateBindIntentLocked(bind) {
++		return false
++	}
++	key := makeRemoteBindKey(bind)
++	next, revoked := txn.bindReplacements[key]
++	if revoked {
++		// A detached route goes through cold admission on retry. A cold
++		// lookup by another txn may have filled it since the keeper miss.
++		if current := s.tableGroups.get(bind.Group, bind.Table); current != nil {
++			b := current.getBind()
++			candidate := makeRemoteBindKey(b)
++			if !b.Valid || !canReplaceRemoteBind(bind, next, candidate) {
++				return false
++			}
++			next = candidate
++		}
++	}
++	if txn.hasStaleOwnerDependencyLocked(bind, next) {
++		return false
+ 	}
+-	delete(txn.restartFences, makeRemoteBindKey(bind))
+-	delete(h.tableBindIntents, bind.Table)
++	delete(txn.bindReplacements, key)
++	delete(txn.lockHolders[bind.Group].tab
+```
+
+**File**: `pkg/lockservice/service_remote_test.go` (modified, +675/-16)
+```diff
+@@ -31,6 +31,7 @@ import (
+ 	moruntime "github.com/matrixorigin/matrixone/pkg/common/runtime"
+ 	"github.com/matrixorigin/matrixone/pkg/defines"
+ 	pb "github.com/matrixorigin/matrixone/pkg/pb/lock"
++	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/timestamp"
+ 	"github.com/matrixorigin/matrixone/pkg/util/toml"
+ 	"github.com/stretchr/testify/assert"
+@@ -3330,6 +3331,523 @@ func TestAsyncRemoteLockCompletionUsesPooledRequestSnapshot(t *testing.T) {
+ 	)
+ }
+ 
++// The first lookup returns a stale address only after a second transaction
++// has refreshed the table. No request should reach that address.
++type delayedOwnerDiscovery struct {
++	clusterservice.MOCluster
++	waiting atomic.Bool
++	arrived chan struct{}
++	resume  chan struct{}
++}
++
++func (d *delayedOwnerDiscovery) GetCNServiceWithoutWorkingState(sel clusterservice.Selector, apply func(metadata.CNService) bool) {
++	if d.waiting.CompareAndSwap(false, true) {
++		close(d.arrived)
++		<-d.resume
++		apply(metadata.CNService{ServiceID: "removed", LockServiceAddress: "stale-address"})
++		return
++	}
++	d.MOCluster.GetCNServiceWithoutWorkingState(sel, apply)
++}
++
++type staleOwnerTransport struct {
++	morpc.RPCClient
++	sent atomic.Bool
++}
++
++func (c *staleOwnerTransport) Send(ctx context.Context, addr string, msg morpc.Message) (*morpc.Future, error) {
++	if addr == "stale-address" {
++		c.sent.Store(true)
++		return nil, syscall.ECONNRESET
++	}
++	return c.RPCClient.Send(ctx, addr, msg)
++}
++
++func TestConcurrentFirstLocksAfterOwnerRemoval(t *testing.T) {
++	runLockServiceTests(t, []string{"survivor"}, func(alloc *lockTableAllocator, services []*service) {
++		s := services[0]
++		const table = uint64(2)
++		removed := getServiceIdentifier("removed", time.Now().UnixNano())
++		old := alloc.Get(removed, 0, table, table, pb.Sharding_None)
++		remote := s.createLockTableByBind(old).(*remoteLockTable)
++		c := remote.client.(*client)
++		d := &delayedOwnerDiscovery{MOCluster: c.cluster, arrived: make(chan struct{}), resume: make(chan struct{})}
++		transport := &staleOwnerTransport{RPCClient: c.client}
++		remote.client = &client{service: c.service, logger: c.logger, cluster: d, client: transport}
++		s.tableGroups.set(0, table, remote)
++		alloc.disableTableBinds(alloc.getServiceBinds(removed))
++
++		ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
++		defer cancel()
++		lock := func(id string) error {
++			_, err := s.Lock(ctx, table, [][]byte{[]byte(id)}, []byte(id), newTestRowSharedOptions())
++			return err
++		}
++		for _, id := range []string{"slow", "fast"} {
++			defer func() { assert.NoError(t, s.Unlock(ctx, []byte(id), timestamp.Timestamp{})) }()
++		}
++		done := make(chan error, 1)
++		go func() { done <- lock("slow") }()
++		select {
++		case <-d.arrived:
++		case <-ctx.Done():
++			close(d.resume)
++			t.Fatal(ctx.Err())
++		}
++		fast := lock("fast")
++		close(d.resume)
++		slow := <-done
++		require.False(t, transport.sent.Load())
++		require.Same(t, ErrLockRouteRefreshed, fast)
++		require.Same(t, ErrLockRouteRefreshed, slow)
++		require.NoError(t, lock("fast"))
++		require.NoError(t, lock("slow"))
++	})
++}
++
++// Publication and dispatch must have exactly one winner. Once dispatch wins,
++// even a lost reply needs an unlock route to the original owner.
++func TestFirstLockDispatchFence(t *testing.T) {
++	for _, owner := range []string{"owner", "replacement", "missing"} {
++		for _, timing := range []string{"before-send", "during-send", "after-send"} {
++			t.Run(owner+"/"+timing, func(t *testing.T) {
++				id := []byte("dispatch")
++				txn := newActiveTxn(id, string(id), newFixedSlicePool(8), "")
++				defer reuse.Free(txn, nil)
++				old := pb.LockTable{ServiceID: getServiceIdentifier("owner", 1700000000000000000), Table: 1, Version: 1, Valid: true}
++				next := old
++				next.ServiceID = getServiceIdentifier(owner, 1700000000000000001)
++				next.Version++
++				txn.Lock()
++				require.True(t, txn.lockTableBindTouched(old))
++				_, cancel := context.WithCancel(t.Context())
++				defer cancel()
++				txn.startBindRPCLocked(old, bindUnsent, cancel)
++				txn.Unlock()
++				if timing != "before-send" {
++					require.True(t, txn.canSendBind(old))
++					if timing == "after-send" {
++						txn.markBindSubmitted(old, getLogger(""))
++					}
++				}
++				var fenced bool
++				if owner == "missing" {
++					txn.Lock()
++					fenced = txn.fenceByExactBindLocked(old, remoteBindKey{}, getLogger(""))
++					txn.Unlock()
++				} else {
++					fenced = txn.fenceByBindChanged(next, getLogger(""))
++				}
++				if timing == "before-send" {
++					require.False(t, fenced)
++					require.False(t, txn.canSendBind(old))
++					txn.Lock()
++					defer txn.Unlock()
++					require.False(t, txn.fenceByExactBindLocked(old, makeRemoteBindKey(next), getLogger("")))
++					return
++				}
++				if timing == "during-send" {
++					require.False(t, fenced)
++					txn.markBindSubmitted(old, getLogger(""))
++				}
++				txn.Lock()
++				defer txn.Unlock()
++				require.Equal(t, owner == "missing", txn.bindCh
+```
+
+**File**: `pkg/lockservice/txn.go` (modified, +205/-74)
+```diff
+@@ -20,6 +20,7 @@ import (
+ 	"fmt"
+ 	"sync"
+ 	"sync/atomic"
++	"time"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/log"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+@@ -45,21 +46,46 @@ type tableLockHolder struct {
+ 	// for remote, uncertain, Shared or sharded ownership. Keeping them inline
+ 	// doubles the common holder allocation size and regresses Lock+Unlock.
+ 	extra *tableLockHolderExtra
+-	// tableBindIntents is common admission bookkeeping and remains inline.
++	// Store intents by value, without a separate heap object per table.
+ 	tableBindIntents map[uint64]bindIntent
+ }
+ 
+ // A bind intent is owned by one transaction and table. Only the first
+ // outstanding remote RPC can prove that the intent never became a grant.
+ type bindIntent struct {
+-	pb.LockTable
+-	shared        bool
+-	awaitingReply bool
+-}
++	key       remoteBindKey
++	valid     bool
++	shared    bool
++	phase     bindRPCPhase
++	cancelRPC context.CancelFunc
++}
++
++// The key already contains the entire bind identity. Keep validity separate:
++// it is part of the snapshot, but must not affect route identity.
++func (intent bindIntent) bind() pb.LockTable {
++	return pb.LockTable{
++		Group:       intent.key.group,
++		Table:       intent.key.table,
++		OriginTable: intent.key.originTable,
++		Sharding:    intent.key.sharding,
++		ServiceID:   intent.key.serviceID,
++		Version:     intent.key.version,
++		AllocatorID: intent.key.allocatorID,
++		Valid:       intent.valid,
++	}
++}
++
++type bindRPCPhase uint8
++
++const (
++	bindIdle      bindRPCPhase = iota
++	bindUnsent                 // no accepted RPC, including discovery and rejected requests
++	bindSubmitted              // MORPC accepted the request and the reply is outstanding
++)
+ 
+ func (h *tableLockHolder) intentBind(table uint64) (pb.LockTable, bool) {
+ 	intent, ok := h.tableBindIntents[table]
+-	return intent.LockTable, ok
++	return intent.bind(), ok
+ }
+ 
+ type tableLockHolderExtra struct {
+@@ -174,9 +200,14 @@ type activeTxn struct {
+ 	// cleanup while holding bindChangeMu.
+ 	closing atomic.Bool
+ 
+-	// Only restart redirects need generation evidence. Keep it out of the
++	// Record revoked routes and their first known replacements. Keep this out of the
+ 	// per-table intent value so ordinary lock maps stay in their size class.
+-	restartFences map[remoteBindKey]remoteBindKey
++	bindReplacements map[remoteBindKey]remoteBindKey
++
++	// Index granted remote binds by CN UUID across tables and groups.
++	// Keep the common single-owner case allocation-free.
++	firstRemoteOwner  string
++	otherRemoteOwners map[string]string
+ 
+ 	// test-only hook: called before lockAdded; return non-nil to abort
+ 	beforeLockAdded func(txnID []byte, locks [][]byte) error
+@@ -1065,7 +1096,7 @@ func (txn *activeTxn) lockTableBindTouched(bind pb.LockTable) bool {
+ 	if _, ok := h.tableBindIntents[bind.Table]; ok {
+ 		return false
+ 	}
+-	h.tableBindIntents[bind.Table] = bindIntent{LockTable: bind}
++	h.tableBindIntents[bind.Table] = bindIntent{key: makeRemoteBindKey(bind), valid: bind.Valid}
+ 	return true
+ }
+ 
+@@ -1079,9 +1110,9 @@ func (txn *activeTxn) iterLockTableBindsLocked(
+ 		for table, bind := range h.tableBinds {
+ 			fn(group, table, bind)
+ 		}
+-		for table, bind := range h.tableBindIntents {
++		for table, intent := range h.tableBindIntents {
+ 			if _, ok := h.tableBinds[table]; !ok {
+-				fn(group, table, bind.LockTable)
++				fn(group, table, intent.bind())
+ 			}
+ 		}
+ 	}
+@@ -1360,7 +1391,9 @@ func (txn *activeTxn) reset() {
+ 	txn.remoteService = ""
+ 	txn.deadlockFound = false
+ 	txn.bindChanged = false
+-	txn.restartFences = nil
++	txn.bindReplacements = nil
++	txn.firstRemoteOwner = ""
++	txn.otherRemoteOwners = nil
+ 	txn.closing.Store(false)
+ }
+ 
+@@ -1398,45 +1431,135 @@ func (txn *activeTxn) markDeadlockLocked(
+ 	}
+ }
+ 
+-// The first ordinary RPC can defer a restart fence until its outcome is
+-// known. A redirect stays pending through the allocator refresh.
+-func (txn *activeTxn) setBindReplyPendingLocked(bind pb.LockTable, pending bool) {
++// Only this request's private intent can be retired. Called under txn's mutex.
++func (txn *activeTxn) privateBindIntentLocked(bind pb.LockTable) bool {
++	h := txn.lockHolders[bind.Group]
++	intent, ok := h.tableBindIntents[bind.Table]
++	if !ok || intent.key != makeRemoteBindKey(bind) || intent.shared || txn.closing.Load() {
++		return false
++	}
++	_, held := h.tableBinds[bind.Table]
++	return !held && !txn.isRemoteUnlockRequiredLocked(bind.Group, bind.Table)
++}
++
++// Store only the current RPC's cancellation handle. The exclusive fallback
++// shares its deadline with the original writer-fair attempt.
++func (txn *activeTxn) startBindRPCLocked(bind pb.LockTable, phase bindRPCPhase, cancel context.CancelFunc) {
+ 	h := txn.lockHolders[bind.Group]
+ 	intent := h.tableBindIntents[bind.Table]
+-	intent.awaitingReply = pending
++	intent.phase, intent.cancelRPC = phase, cancel
+ 	h.tableBindIntents[bind.Table] = intent
+ }
+ 
+-// A grant or ambiguous outcome cannot discharge a deferred restart fence
+```
+
+**File**: `pkg/lockservice/txn_test.go` (modified, +18/-8)
+```diff
+@@ -561,17 +561,25 @@ func TestLockTableBindTouchedTracksFenceIntentOnly(t *testing.T) {
+ 		txn := newActiveTxn(id, string(id), fsp, "")
+ 		defer reuse.Free(txn, nil)
+ 
+-		bind := pb.LockTable{Group: 0, Table: 1, ServiceID: "s1", Version: 1}
+-		assert.True(t, txn.lockTableBindTouched(bind))
+-		assert.False(t, txn.lockTableBindTouched(bind))
+-
+-		h := txn.getHoldLocksLocked(bind.Group)
+-		assert.Empty(t, h.tableBinds)
+-		assert.Equal(t, bind, h.tableBindIntents[bind.Table].LockTable)
++		bind := pb.LockTable{
++			Table: 1, ServiceID: "s1", Version: 1, Valid: true,
++			OriginTable: 42, Sharding: pb.Sharding_ByRow, AllocatorID: "allocator",
++		}
++		otherTable, otherGroup := bind, bind
++		otherTable.Table++
++		otherGroup.Group++
++		otherGroup.Valid = false
++		binds := []pb.LockTable{bind, otherTable, otherGroup}
++		for _, current := range binds {
++			require.True(t, txn.lockTableBindTouched(current))
++			require.False(t, txn.lockTableBindTouched(current))
++			assert.Empty(t, txn.lockHolders[current.Group].tableBinds)
++		}
+ 
++		require.ElementsMatch(t, binds, txn.lockTableBindsLocked())
+ 		refs := make(map[uint32]map[uint64]uint64)
+ 		txn.incLockTableRef(refs, bind.ServiceID)
+-		assert.Equal(t, uint64(1), refs[bind.Group][bind.Table])
++		assert.Equal(t, map[uint32]map[uint64]uint64{0: {1: 1, 2: 1}, 1: {1: 1}}, refs)
+ 
+ 		changed := bind
+ 		changed.Version++
+@@ -580,6 +588,8 @@ func TestLockTableBindTouchedTracksFenceIntentOnly(t *testing.T) {
+ 
+ 		txn.reset()
+ 		assert.Empty(t, txn.lockHolders)
++		require.True(t, txn.lockTableBindTouched(changed))
++		assert.Equal(t, []pb.LockTable{changed}, txn.lockTableBindsLocked())
+ 	})
+ }
+ 
+```
+
+**File**: `pkg/lockservice/types.go` (modified, +4/-0)
+```diff
+@@ -39,6 +39,10 @@ var (
+ 	ErrDeadlockCheckBusy = moerr.NewDeadlockCheckBusyNoCtx()
+ 	// ErrLockTableBindChanged lock table and lock service bind changed
+ 	ErrLockTableBindChanged = moerr.NewLockTableBindChangedNoCtx()
++	// ErrLockRouteRefreshed is a local retry hint for a first lock that
++	// was not granted and whose route changed. Across RPC it degrades to the
++	// ordinary bind-changed error and its conservative backoff.
++	ErrLockRouteRefreshed = moerr.NewLockTableBindChangedNoCtx()
+ 	// ErrLockTableNotFound lock table not found on remote lock service
+ 	ErrLockTableNotFound = moerr.NewLockTableNotFoundNoCtx()
+ 	// ErrLockConflict lock option conflict
+```
+
+---
+
+### Incident Patch 3: `924ebcfc` (2026-12-19)
+**Commit Message**: fix(frontend): write SELECT INTO OUTFILE during EXPLAIN ANALYZE (#34885)
 
 ## What type of PR is this?
 
@@ -2421,24 +3811,72 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-Fixes #34615
+Fixes #34746
 
 ## What this PR does / why we need it:
 
-PITR could interpret a far-future restore request as a historical timestamp because the parsed time overflowed when converted to Unix nanoseconds. Check the exact signed 64-bit nanosecond bounds before conversion. Keep local-time parsing and the existing retention checks for representable timestamps.
+EXPLAIN ANALYZE runs the inner SELECT but discarded its batches, so INTO
+OUTFILE never wrote the requested file. Prepared statements also expose
+the wrapped SELECT only after compilation.
 
-Regression tests cover both bounds, malformed input, and early rejection before restore work or index catalog access. Embedded SQL tests verify that restore requests for 2611 and 2999 return a range error and leave the original row intact.
+Use the same export setup, path checks and cleanup as a direct SELECT.
+Send the inner batches to the file and keep the EXPLAIN statistics as
+the only client result. Plain EXPLAIN still creates no file.
 
-The embedded test now uses the shared single-CN fixture. It drops its PITR and database before closing the SQL client, so it can run alongside other embedded tests in the same process.
+Mark the first export batch as published before writing it. If the write
+fails after emitting part of the file, sequence retry must decline
+replay to avoid duplicate rows. A nil batch or an EXPLAIN ANALYZE
+without OUTFILE leaves the publication flag unset.
 
-### Validation
+Validation on `021c9b37ec8b80720bd28042d4b6861d9eec1877`
 
-- Reproduced the cluster conflict by running the load-inline and PITR tests in one process with native CGO.
-- On `f4d520da6a`, `mo-cgo-te
+- The new regression failed before the fix on both successful export and
+write failure. All four cases passed after the fix, including the nil
+batch and no-OUTFILE controls. Sequen
 
-**File**: `pkg/embed/pitr_timestamp_range_test.go` (added, +70/-0)
+**File**: `pkg/frontend/computation_wrapper.go` (modified, +19/-3)
 ```diff
-@@ -0,0 +1,70 @@
+@@ -3306,16 +3306,32 @@ func siriusStatementSelected(sql string, stmt tree.Statement) bool {
+ // EXPLAIN ANALYZE and EXPLAIN PHYPLAN execute the inner query only to collect
+ // runtime data. Their result rows are constructed by the frontend after the
+ // pipeline finishes, so inner-query batches must never reach the client output
+-// callback. Apply the same rule both when compiling a fresh pipeline and when
+-// resetting a cached prepared pipeline for another execution.
++// callback. EXPLAIN ANALYZE SELECT INTO OUTFILE diverts those batches to its
++// statement-scoped export owner instead. Apply the same rule both when compiling
++// a fresh pipeline and when resetting a cached prepared pipeline for another execution.
+ func compileOutputCallback(
+ 	execCtx *ExecCtx,
+ 	ses FeSession,
+ 	stmt tree.Statement,
+ 	fill func(*batch.Batch, *perfcounter.CounterSet) error,
+ ) func(*batch.Batch, *perfcounter.CounterSet) error {
+ 	switch stmt.(type) {
+-	case *tree.ExplainAnalyze, *tree.ExplainPhyPlan:
++	case *tree.ExplainAnalyze:
++		return func(bat *batch.Batch, crs *perfcounter.CounterSet) error {
++			if bat == nil {
++				return nil
++			}
++			if session, ok := ses.(*Session); ok {
++				if ep := session.GetExportConfig(); ep.needExportToFile() {
++					// The export file is an externally visible result prefix. Publish
++					// before writing so sequence retry cannot replay partial output.
++					markSequenceRetryPublished(execCtx)
++					return ep.Write(execCtx, crs, bat)
++				}
++			}
++			return nil
++		}
++	case *tree.ExplainPhyPlan:
+ 		return func(*batch.Batch, *perfcounter.CounterSet) error { return nil }
+ 	default:
+ 		return selectIntoUserVariablesOutputCallback(execCtx, ses, stmt, fill)
+```
+
+**File**: `pkg/frontend/explain_analyze_outfile_test.go` (added, +406/-0)
+```diff
+@@ -0,0 +1,406 @@
 +// Copyright 2026 Matrix Origin
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2453,1100 +3891,525 @@ The embedded test now uses the shared single-CN fixture. It drops its PITR and d
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package embed
++package frontend
 +
 +import (
 +	"context"
-+	"fmt"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestPitrRejectsTimestampOutsideUnixNanoRange(t *testing.T) {
-+	RunSingleCNBaseClusterTests(t, func(cluster Cluster) {
-+		cn, err := cluster.GetCNService(0)
-+		require.NoError(t, err)
-+		db := recoverySQLClient(t, cn)
-+		defer func() { require.NoError(t, db.Close()) }()
-+		defer func() {
-+			ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
-+			defer cancel()
-+			for _, statement := range []string{
-+				"drop pitr if exists pitr_timestamp_34615",
-+				"drop database if exists pitr_timestamp_34615",
-+			} {
-+				_, err := db.ExecContext(ctx, statement)
-+				require.NoError(t, err, statement)
-+			}
-+		}()
-+
-+		ctx, cancel := context.WithTimeout(t.Context(), 2*time.Minute)
-+		defer cancel()
-+		for _, statement := range []string{
-+			"create database pitr_timestamp_34615",
-+			"create pitr pitr_timestamp_34615 for database pitr_timestamp_34615 range 1 'h'",
-+			"create table pitr_timestamp_34615.t (id int primary key)",
-+			"insert into pitr_timestamp_34615.t values (7)",
-+		} {
-+			_, err := db.ExecContext(ctx, statement)
-+			require.NoError(t, err, statement)
-+		}
-+		assertUnchanged := func(t *testing.T) {
-+			t.Helper()
-+			var id int
-+			require.NoError(t, db.QueryRowContext(ctx, "select id from pitr_timestamp_34615.t").Scan(&id))
-+			require.Equal(t, 7, id)
-+		}
-+		for _, input := range []string{"2611-07-05 11:14:26", "2999-01-01 00:00:00"} {
-+			t.Run(input, func(t *testing.T) {
-+				statement := fmt.Sprintf("restore database pitr_timestamp_34615 from pitr pitr_timestamp_34615 '%s'", input)
-+				_, err := db.ExecContext(ctx, statement)
-+				require.ErrorContains(t, err, "outside the range representable by UnixNano")
-+				assertUnchanged(t)
-+			})
-+		}
-+	})
-+}
-```
-
-**File**: `pkg/frontend/index_relation_access_test.go` (modified, +28/-0)
-```diff
-@@ -214,6 +214,34 @@ func TestIndexRelationAccessCallerAndInternalScope(t *testing.T) {
- 	require.Error(t, checkResolvedIndexRelation(body, index, index, "", 0))
- }
- 
-+func TestIndexRelationPitrTimestampOutsideUnixNanoRangeBeforeCatalog(t *testing.T) {
-+	ctrl := gomock.NewController(t)
-+	proc := testutil.NewProcess(t)
-+	defer proc.Free()
-+	proc.Ctx = defines.AttachAccountId(context.Background(), 0)
-+	txnOp := mock_frontend.NewMockTxnOperator(ctrl)
-+	txnOp.EXPECT().Txn().Return(txn.TxnMeta{}).AnyTimes()
-+	storage := mock_frontend.NewMockEngine(ctrl)
-+	lookupCalls := 0
-+	storage.EXPECT().Database(gomock.Any(), "db", gomock.Any()).DoAndReturn(
-+		func(context.Context, string, any) (engine.Database, error) {
-+			lookupCalls++
-+			return nil, errors.New("catalog lookup must not happen")
-+		}).AnyTimes()
-+	ses, _ := newObservedProtocolSession()
-+	ses.SetFromRealUser(true)
-+	ses.SetTenantInfo(&TenantInfo{Tenant: "sys", User: "reader", DefaultRole: "public"})
-+	ses.txnHandler = InitTxnHandler("", storage, proc.Ctx, txnOp)
-+	execCtx := &ExecCtx{reqCtx: proc.Ctx, ses: ses, proc: proc, input: &UserInput{}}
-+	ses.txnCompileCtx = &TxnCompilerContext{execCtx: execCtx}
-+
-+	err := checkExplicitIndexTargetCatalog(execCtx, explicitIndexTarget{
-+		database: "db", table: "t", pitrTimestamp: "2999-01-01 00:00:00",
-+	})
-+	require.ErrorContains(t, err, "outside the range representable by UnixNano")
-+	require.Zero(t, lookupCalls)
-+}
-+
- func TestCloneIndexAdmissionRestoresSourceScopeOnError(t *testing.T) {
- 	ctrl := gomock.NewController(t)
- 	proc := testutil.NewProcess(t)
-```
-
-**File**: `pkg/frontend/pitr.go` (modified, +6/-1)
-```diff
-@@ -2323,7 +2323,12 @@ func doResolveTimeStamp(timeStamp string) (ts int64, err error) {
- 	if err != nil {
- 		return
- 	}
--	ts = t.UTC().UnixNano()
-+	utc := t.UTC()
-+	if utc.Before(time.Unix(0, math.MinInt64)) || utc.After(time.Unix(0, math.MaxInt64)) {
-+		err = moerr.NewInternalErrorNoCtxf("input timestamp %q is outside the range representable by UnixNano", timeStamp)
-+		return
-+	}
-+	ts = utc.UnixNano()
- 	return
- }
- 
-```
-
-**File**: `pkg/frontend/pitr_test.go` (modified, +58/-0)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"context"
- 	"errors"
- 	"fmt"
-+	"math"
- 	"strings"
- 	"testing"
- 	"time"
-@@ -117,6 +118,63 @@ func Test_checkPitrInValidDurtion(t *testing.T) {
- 	})
- }
- 
-+func TestDoResolveTimeStampUnixNanoRange(t *testing.T) {
-+	loc, err := time.LoadLocation("Local")
-+	require.NoError(t, err)
-+	const layout = "2006-01-02 15:04:05"
-+	minSecond := int64(math.MinInt64) / int64(time.Second)
-+	maxSecond := int64(math.MaxInt64) / int64(time.Second)
-+	formatSecond := func(sec int64) string {
-+		return time.Unix(sec, 0).In(loc).Format(layout)
-+	}
-+	ordinary := "2024-03-02 01:02:03"
-+	ordinaryTime, err := time.ParseInLocation(layout, ordinary, loc)
-+	require.NoError(t, err)
-+
-+	for _, tc := range []struct {
-+		name    string
-+		input   string
-+		want    int64
-+		wantErr bool
-+	}{
-+		{name: "minimum representable second", input: formatSecond(minSecond), want: minSecond * int64(time.Second)},
-+		{name: "below minimum", input: formatSecond(minSecond - 1), wantErr: true},
-+		{name: "maximum representable second", input: formatSecond(maxSecond), want: maxSecond * int64(time.Second)},
-+		{name: "above maximum", input: formatSecond(maxSecond + 1), wantErr: true},
-+		{name: "ordinary local time", input: ordinary, want: ordinaryTime.UnixNano()},
-+		{name: "issue overflow example", input: "2611-07-05 11:14:26", wantErr: true},
-+		{name: "issue wrapped error example", input: "2999-01-01 00:00:00", wantErr: true},
-+		{name: "ordinary future control", input: "2027-01-01 00:00:00", want: time.Date(2027, 1, 1, 0, 0, 0, 0, loc).UnixNano()},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			t.Logf("location %s, input %q", loc, tc.input)
-+			got, err := doResolveTimeStamp(tc.input)
-+			if tc.wantErr {
-+				require.ErrorContains(t, err, "outside the range representable by UnixNano")
-+				return
-+			}
-+			require.NoError(t, err)
-+			require.Equal(t, tc.want, got)
-+		})
-+	}
-+
-+	_, err = doResolveTimeStamp("not-a-time")
-+	var parseErr *time.ParseError
-+	require.ErrorAs(t, err, &parseErr)
-+}
-+
-+func TestRestorePitrRejectsTimestampOutsideUnixNanoRangeBeforeWork(t *testing.T) {
-+	ses, bh, ctx := newPitrLifecycleTestSession(t)
-+	_, err := doRestorePitr(ctx, ses, &tree.RestorePitr{
-+		Level:        tree.RESTORELEVELDATABASE,
-+		Name:         "pitr01",
-+		DatabaseName: "db01",
-+		TimeStamp:    "2999-01-01 00:00:00",
-+	})
-+	require.ErrorContains(t, err, "outside the range representable by UnixNano")
-+	require.Empty(t, bh.executedSQLs)
-+}
-+
- func Test_checkPitrValidOrNot_AllowsExplicitCurrentAccountForScopedRestore(t *testing.T) {
- 	tenant := &TenantInfo{
- 		Tenant:   "acc01",
-```
-
----
-
-### Incident Patch 2: `a33ae98e` (2026-12-18)
-**Commit Message**: perf(loopjoin): stage referenced probe columns and batch contiguous inner matches (#35103)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [ ] BUG
-- [x] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Fixes #33652
-Fixes #33729
-
-## What this PR does / why we need it:
-
-A generic LoopJoin used to stage every probe column for each condition
-window, including wide payloads that only appear in the output. It now
-stages just the referenced probe columns at their original positions.
-Unknown expression shapes keep full staging.
-
-For conditioned INNER joins, contiguous matches now use the existing
-range copy. The scan stops at the first match that exceeds the row or
-byte budget and resumes there. False and NULL predicates skip output
-sizing. Isolated matches retain the single-row copy. PairCondition and
-outer join bookkeeping are unchanged.
-
-### Validation
-
-- Native CGO with `make thirdparties`, then `mo-cgo-test -json -count=1
-./pkg/sql/colexec/loopjoin` and the same command with `-race`. Both
-passed on `89572a4fc0`. Formatting and `go vet
-./pkg/sql/colexec/loopjoin` passed.
-- The one-row byte budget regression check
-
-**File**: `pkg/sql/colexec/loopjoin/condition_staging_range_test.go` (added, +599/-0)
-```diff
-@@ -0,0 +1,599 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package loopjoin
-+
-+import (
-+	"context"
++	"errors"
++	"os"
++	"path/filepath"
 +	"strings"
 +	"testing"
 +
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/stretchr/testify/require"
++
 +	"github.com/matrixorigin/matrixone/pkg/container/batch"
 +	"github.com/matrixorigin/matrixone/pkg/container/types"
 +	"github.com/matrixorigin/matrixone/pkg/container/vector"
 +	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
-+	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
-+	"github.com/matrixorigin/matrixone/pkg/testutil"
-+	"github.com/matrixorigin/matrixone/pkg/vm/message"
-+	"github.com/stretchr/testify/require"
++	"github.com/matrixorigin/matrixone/pkg/perfcounter"
++	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
 +)
 +
-+func loopJoinIssueColumn(typ types.Type, rel, col int) *plan.Expr {
-+	return &plan.Expr{
-+		Typ: plan.Type{Id: int32(typ.Oid), Width: typ.Width, Scale: typ.Scale},
-+		Expr: &plan.Expr_Col{Col: &plan.ColRef{
-+			RelPos: int32(rel), ColPos: int32(col),
-+		}},
-+	}
++type explainOutfileTestWriter struct {
++	testMysqlWriter
++	rows      []string
++	otherRows int
++	eof       int
 +}
 +
-+func loopJoinIssuePredicate(
-+	t testing.TB, name string, argTypes []types.Type, args ...*plan.Expr,
-+) *plan.Expr {
++func (w *explainOutfileTestWriter) WriteLengthEncodedNumber(uint64) error { return nil }
++
++func (w *explainOutfileTestWriter) WriteColumnDef(context.Context, Column, int) error {
++	return nil
++}
++
++func (w *explainOutfileTestWriter) WriteEOFIFAndNoFlush(uint16, uint16) error { return nil }
++
++func (w *explainOutfileTestWriter) WriteEOFOrOK(uint16, uint16) error {
++	w.eof++
++	return nil
++}
++
++func (w *explainOutfileTestWriter) Write(_ *ExecCtx, _ *perfcounter.CounterSet, bat *batch.Batch) error {
++	if bat == nil {
++		return nil
++	}
++	if len(bat.Vecs) == 1 && bat.Vecs[0].GetType().Oid == types.T_varchar {
++		for row := range bat.RowCount() {
++			w.rows = append(w.rows, string(bat.Vecs[0].GetBytesAt(row)))
++		}
++		return nil
++	}
++	w.otherRows += bat.RowCount()
++	return nil
++}
++
++func newExplainOutfileBatch(t *testing.T, ses *Session) *batch.Batch {
 +	t.Helper()
-+	fr, err := function.GetFunctionByName(context.Background(), name, argTypes)
-+	require.NoError(t, err)
-+	return &plan.Expr{
-+		Typ: plan.Type{Id: int32(types.T_bool)},
-+		Expr: &plan.Expr_F{F: &plan.Function{
-+			Args: args,
-+			Func: &plan.ObjectRef{Obj: fr.GetEncodedOverloadID(), ObjName: name},
-+		}},
++	bat := batch.NewWithSize(1)
++	bat.Vecs[0] = vector.NewVec(types.T_int64.ToType(), ses.pool)
++	for _, value := range []int64{1, 2, 3} {
++		require.NoError(t, vector.AppendFixed(bat.Vecs[0], value, false, ses.pool))
 +	}
++	bat.SetRowCount(3)
++	t.Cleanup(func() { bat.Clean(ses.pool) })
++	return bat
 +}
 +
-+func TestLoopJoinConditionStagesOnlyReferencedProbeColumns(t *testing.T) {
-+	int32Type := types.T_int32.ToType()
-+	varcharType := types.T_varchar.ToType()
-+	for _, tc := range []struct {
-+		name      string
-+		condition func(testing.TB) *plan.Expr
-+		expected  []int
-+	}{
-+		{
-+			name: "nested and duplicate references",
-+			condition: func(t testing.TB) *plan.Expr {
-+				return loopJoinIssuePredicate(t, "and", []types.Type{types.T_bool.ToType(), types.T_bool.ToType()},
-+					loopJoinIssuePredicate(t, "=", []types.Type{int32Type, int32Type},
-+						loopJoinIssueColumn(int32Type, 0, 0), loopJoinIssueColumn(int32Type, 1, 0)),
-+					loopJoinIssuePredicate(t, "=", []types.Type{int32Type, int32Type},
-+						loopJoinIssueColumn(int32Type, 0, 2), loopJoinIssueColumn(int32Type, 0, 2)))
-+			},
-+			expected: []int{1, 0, 1, 0},
-+		},
-+		{
-+			name: "constant without probe references",
-+			condition: func(testing.TB) *plan.Expr {
-+				return &plan.Expr{
-+					Typ:  plan.Type{Id: int32(types.T_bool)},
-+					Expr: &plan.Expr_Lit{Lit: &plan.Literal{Value: &plan.Literal_Bval{Bval: true}}},
-+				}
-+			},
-+			expected: make([]int, 4),
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			proc := testutil.NewProcessWithOwnedMPool(t, "", mpool.MustNewZero())
-+			probe := batch.NewWithSize(4)
-+			probe.Vecs[0] = testutil.MakeInt32Vector([]int32{7}, nil, proc.Mp())
-+			probe.Vecs[1] = testutil.MakeVarcharVector([]string{strings.Repeat("x", 256)}, nil, proc.Mp())
-+			probe.Vecs[2] = testutil.MakeInt32Vector([]int32{9}, nil, proc.Mp())
-+			probe.Vecs[3] = testutil.MakeVarcharVector([]string{strings.Repeat("y", 256)}, nil, proc.Mp())
-+			probe.SetRowCount(1)
-+			build := makeInt32LoopJoinBatch(proc.Mp(), []int32{7, 7, 7})
-+			join := &LoopJoin{
-+				NonEqCond:  tc.condition(t),
-+				LeftTypes:  []types.Type{int32Type, varcharType, int32Type, varcharType},
-+				RightTypes: []types.Type{int32Type},
-+			}
-+			account := installLoopJoinTestAllocation(t, join)
-+			require.NoError(t, join.Prepare(proc))
-+			join.ctr.joinBat, join.ctr.cfs = colexec.NewJoinBatch(probe, proc.Mp())
-+			calls := make([]int, len(join.ctr.cfs))
-+			for i, cf := range join.ctr.cfs {
-+				join.ctr.cfs[i] = func(dst, src *vector.Vector, row int64, count int) error {
-+					calls[i]++
-+					return cf(dst, src, row, count)
-+				}
-+			}
++func newExplainOutfileContext(
++	t *testing.T,
++	cfg *tree.ExportParam,
++) (*Session, *ExecCtx, *ExportConfig, *explainOutfileTestWriter) {
++	t.Helper()
++	ses := newValidateSession(t)
++	ses.pool = ses.proc.Mp()
++	ses.proc.Base.TxnOperator = newTestTxnOp()
++	ses.txnHandler = &TxnHandler{}
++	ses.SetMysqlResultSet(&MysqlResultSet{})
++	writer := &explainOutfileTestWriter{}
++	resper := NewMysqlResp(writer)
++	resper.binWr = nil
++	ses.respr = resper
 +
-+			vec, window, end, err := join.ctr.evalConditionWindow(join, proc, probe, 0, build, 0)
-+			require.NoError(t, err)
-+			require.Nil(t, window)
-+			require.Equal(t, build.RowCount(), end)
-+			require.NotNil(t, vec)
-+			require.Equal(t, build.RowCount(), join.ctr.joinBat.RowCount())
-+			require.Len(t, join.ctr.joinBat.Vecs, len(probe.Vecs))
-+			require.Equal(t, tc.expected, calls)
-+			for col, expectedCalls := range tc.expected {
-+				if expectedCalls > 0 {
-+					require.Equal(t, build.RowCount(), join.ctr.joinBat.Vecs[col].Length())
-+				} else {
-+					require.Zero(t, join.ctr.joinBat.Vecs[col].Length())
-+				}
-+			}
++	selectStmt := &tree.Select{}
++	if cfg != nil {
++		selectStmt.Ep = cfg
++		ses.InitExportConfig(cfg)
++	}
++	stmt := tree.NewExplainAnalyze(selectStmt, "text")
++	stmt.Options = []tree.OptionElem{tree.MakeOptionElem(tree.AnalyzeOption, "true")}
++	queryPlan := newResultColumnTestPlan(1)
++	queryPlan.GetQuery().Nodes[0].AnalyzeInfo = &plan.AnalyzeInfo{InputRows: 3, OutputRows: 3}
++	execCtx := &ExecCtx{
++		reqCtx:     context.Background(),
++		ses:        ses,
++		proc:       ses.proc,
++		stmt:       stmt,
++		cw:         &TxnComputationWrapper{stmt: stmt, plan: queryPlan},
++		resper:     resper,
++		input:      &UserInput{},
++		isLastStmt: true,
++	}
++	source := newExplainOutfileBatch(t, ses)
++	execCtx.runner = exportStatusRunner{run: func() error {
++		return compileOutputCallback(execCtx, ses, stmt, nil)(source, nil)
++	}}
++	ep := ses.GetExportConfig()
++	t.Cleanup(func() {
++		if ep != nil && ep.ctx != nil {
++			ep.Close()
++		}
++		ses.ClearExportParam()
++	})
++	return ses, execCtx, ep, writer
++}
 +
-+			join.Free(proc, false, nil)
-+			probe.Clean
++func requireExportFinished(t *testing.T, ep *ExportConfig) {
++	t.Helper()
++	require.NotNil(t, ep)
++	require.Nil(t, ep.ctx)
++	require.Nil(t, ep.mrs)
++	require.Nil(t, ep.ByteChan)
++	require.Nil(t, ep.BatchMap)
++	require.Nil(t, ep.AsyncWriter)
++	require.Nil(t, ep.AsyncGroup)
++}
++
++func runDirectSelectOutfile(t *testing.T, cfg *tree.ExportParam) []byte {
++	t.Helper()
++	ses := newValidateSession(t)
++	ses.pool = ses.proc.Mp()
++	ses.SetMysqlResultSet(&MysqlResultSet{})
++	ses.InitExportConfig(cfg)
++	ep := ses.GetExportConfig()
++	t.Cleanup(func() {
++		if ep.ctx != nil {
++			ep.Close()
++		}
++		ses.ClearExportParam()
++	})
++	column := &MysqlColumn{}
++	column.SetName("id")
++	column.SetColumnType(11)
++	writer := &explainOutfileTestWriter{}
++	resper := NewMysqlResp(writer)
++	resper.binWr = nil
++	execCtx := &ExecCtx{
++		reqCtx: context.Background(),
++		ses:    ses,
++		proc:   ses.proc,
++		stmt:   &tree.Select{Ep: cfg},
++		cw:     exportStatusColumns{columns: []interface{}{column}},
++		resper: resper,
++	}
++	source := newExplainOutfileBatch(t, ses)
++	execCtx.runner = exportStatusRunner{run: f
 ```
 
-**File**: `pkg/sql/colexec/loopjoin/join.go` (modified, +18/-11)
+**File**: `pkg/frontend/mysql_cmd_executor.go` (modified, +55/-15)
 ```diff
-@@ -79,18 +79,25 @@ func (loopJoin *LoopJoin) Prepare(proc *process.Process) error {
- 		loopJoin.OpAnalyzer.Reset()
+@@ -6568,6 +6568,42 @@ func dispatchStmt(ses FeSession,
  	}
- 
--	if loopJoin.PairCondition == nil && loopJoin.NonEqCond != nil && loopJoin.ctr.expr == nil {
--		var execs []colexec.ExpressionExecutor
--		execs, err = hashbuild.NewExpressionExecutors(
--			proc,
--			[]*plan.Expr{loopJoin.NonEqCond},
--			loopJoin.allocationAccount,
--			loopJoin.OwnsConstantFilterDiagnostics,
--		)
--		if err != nil {
--			return err
-+	if loopJoin.PairCondition == nil && loopJoin.NonEqCond != nil {
-+		loopJoin.ctr.conditionProbeCols = nil
-+		if columns, safe := conditionProbeColumns(
-+			loopJoin.NonEqCond, len(loopJoin.LeftTypes), len(loopJoin.RightTypes)); safe {
-+			loopJoin.ctr.conditionProbeCols = columns
-+		}
-+		if loopJoin.ctr.expr == nil {
-+			var execs []colexec.ExpressionExecutor
-+			execs, err = hashbuild.NewExpressionExecutors(
-+				proc,
-+				[]*plan.Expr{loopJoin.NonEqCond},
-+				loopJoin.allocationAccount,
-+				loopJoin.OwnsConstantFilterDiagnostics,
-+			)
-+			if err != nil {
-+				return err
-+			}
-+			loopJoin.ctr.expr = execs[0]
- 		}
--		loopJoin.ctr.expr = execs[0]
- 	}
- 	return err
- }
-```
-
-**File**: `pkg/sql/colexec/loopjoin/probe.go` (modified, +165/-3)
-```diff
-@@ -15,6 +15,8 @@
- package loopjoin
- 
- import (
-+	"sort"
-+
- 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
- 	"github.com/matrixorigin/matrixone/pkg/container/batch"
- 	"github.com/matrixorigin/matrixone/pkg/container/vector"
-@@ -92,6 +94,37 @@ func (ctr *container) admittedJoinedRows(
- 	return count
  }
  
-+// admittedConditionedInnerRun returns the admitted match prefix and the next
-+// row to process. A nonmatch is consumed; an unadmitted match remains at next.
-+func (ctr *container) admittedConditionedInnerRun(
-+	ap *LoopJoin,
-+	inBat *batch.Batch,
-+	probeRow int,
-+	buildBat *batch.Batch,
-+	values vector.FunctionParameterWrapper[bool],
-+	windowStart, windowEnd, start, currentRows int,
-+) (admitted, matches, next int) {
-+	usedBytes := 0
-+	for next = start; next < windowEnd; next++ {
-+		match, _ := conditionMatchAt(values, next-windowStart)
-+		if !match {
-+			next++
-+			break
++func statementExportParam(stmt tree.Statement) *tree.ExportParam {
++	switch st := stmt.(type) {
++	case *tree.Select:
++		return st.Ep
++	case *tree.ExplainAnalyze:
++		if selectStmt, ok := st.Statement.(*tree.Select); ok {
++			return selectStmt.Ep
 +		}
-+		if matches == 0 {
-+			usedBytes = ctr.resBat.Size()
-+		}
-+		matches++
-+		rowBytes := ctr.joinedRowBytes(ap, inBat, probeRow, buildBat, next)
-+		if !ctr.canAppendRow(currentRows+admitted, usedBytes, rowBytes) {
-+			break
-+		}
-+		usedBytes += rowBytes
-+		admitted++
 +	}
-+	return admitted, matches, next
++	return nil
 +}
 +
- func (ctr *container) appendJoinedRange(
- 	ap *LoopJoin,
- 	proc *process.Process,
-@@ -175,6 +208,106 @@ func (ctr *container) appendMarkRow(
- 	return nil
- }
- 
-+// conditionProbeColumns returns the probe slots referenced by expression shapes
-+// whose complete column closure is known. Other shapes use full staging.
-+func conditionProbeColumns(expr *plan.Expr, probeColumns, buildColumns int) ([]int, bool) {
-+	if expr == nil {
-+		return nil, false
++// initStatementExport admits and initializes the statement-scoped export owner.
++// The caller defers the returned cleanup for the rest of statement execution.
++func initStatementExport(ses *Session, execCtx *ExecCtx) (cleanup func(), err error) {
++	ep := statementExportParam(execCtx.stmt)
++	if ep == nil {
++		return nil, nil
 +	}
-+	refs := make(map[int]struct{})
-+	var visit func(*plan.Expr) bool
-+	visit = func(current *plan.Expr) bool {
-+		if current == nil {
-+			return false
++	if getPu(ses.GetService()).SV.DisableSelectInto {
++		return nil, moerr.NewSyntaxError(execCtx.reqCtx, "Unsupport select statement")
++	}
++	ses.InitExportConfig(ep)
++	initialized := false
++	defer func() {
++		if !initialized {
++			ses.ClearExportParam()
 +		}
-+		switch node := current.Expr.(type) {
-+		case *plan.Expr_Col:
-+			if node.Col == nil {
-+				return false
-+			}
-+			pos := int(node.Col.ColPos)
-+			switch node.Col.RelPos {
-+			case 0:
-+				if pos < 0 || pos >= probeColumns {
-+					return false
-+				}
-+				refs[pos] = struct{}{}
-+			case 1:
-+				if pos < 0 || pos >= buildColumns {
-+					return false
-+				}
-+			default:
-+				return false
-+			}
-+			return true
-+		case *plan.Expr_Lit:
-+			return node.Lit != nil
-+		case *plan.Expr_P:
-+			return node.P != nil
-+		case *plan.Expr_V:
-+			return node.V != nil
-+		case *plan.Expr_T:
-+			return node.T != nil
-+		case *plan.Expr_F:
-+			if node.F == nil {
-+				return false
-+			}
-+			for _, arg := range node.F.Args {
-+				if !visit(arg) {
-+					return false
-+				}
-+			}
-+			return true
-+		case *plan.Expr_List:
-+			if node.List == nil {
-+				return false
-+			}
-+			for _, item := range node.List.List {
-+				if !visit(item) {
-+					return false
-+				}
-+			}
-+			return true
-+		default:
-+			return false
-+		}
++	}()
++	if err = doCheckFilePath(execCtx.reqCtx, ses, ep); err != nil {
++		return nil, err
 +	}
-+	if !visit(expr) {
-+		return nil, false
-+	}
-+	columns := make([]int, 0, len(refs))
-+	for pos := range refs {
-+		columns = append(columns, pos)
-+	}
-+	sort.Ints(columns)
-+	return columns, true
++	initialized = true
++	return ses.ClearExportParam, nil
 +}
 +
-+func (ctr *container) setConditionBatchValues(inBat *batch.Batch, probeRow int, length int) error {
-+	selective := ctr.conditionProbeCols != nil &&
-+		len(ctr.joinBat.Vecs) == len(inBat.Vecs) && len(ctr.cfs) == len(inBat.Vecs)
-+	if selective {
-+		for _, pos := range ctr.conditionProbeCols {
-+			if pos < 0 || pos >= len(inBat.Vecs) {
-+				selective = false
-+				break
-+			}
-+		}
+ func executeStmt(ses *Session,
+ 	execCtx *ExecCtx,
+ ) (err error) {
+@@ -6592,22 +6628,15 @@ func executeStmt(ses *Session,
+ 		//in the computation engine
+ 	}
+ 
++	clearExport, err := initStatementExport(ses, execCtx)
++	if err != nil {
++		return err
 +	}
-+	if !selective {
-+		return colexec.SetJoinBatchValues(
-+			ctr.joinBat, inBat, int64(probeRow), length, ctr.cfs)
++	if clearExport != nil {
++		defer clearExport()
 +	}
-+	for _, pos := range ctr.conditionProbeCols {
-+		if err := ctr.cfs[pos](
-+			ctr.joinBat.Vecs[pos], inBat.Vecs[pos], int64(probeRow), length); err != nil {
++
+ 	switch st := execCtx.stmt.(type) {
+-	case *tree.Select:
+-		if st.Ep != nil {
+-			if getPu(ses.GetService()).SV.DisableSelectInto {
+-				err = moerr.NewSyntaxError(execCtx.reqCtx, "Unsupport select statement")
+-				return
+-			}
+-			ses.InitExportConfig(st.Ep)
+-			defer func() {
+-				ses.ClearExportParam()
+-			}()
+-			err = doCheckFilePath(execCtx.reqCtx, ses, st.Ep)
+-			if err != nil {
+-				return
+-			}
+-		}
+ 	case *tree.CreateDatabase:
+ 		err = inputNameIsInvalid(execCtx.reqCtx, string(st.Name))
+ 		if err != nil {
+@@ -6689,6 +6718,17 @@ func executeStmt(ses *Session,
+ 	// cw.Compile may rewrite the stmt in the EXECUTE statement, we fetch the latest version
+ 	//need to check again.
+ 	execCtx.stmt = execCtx.cw.GetAst()
++	if ses.GetExportConfig() == nil {
++		// A prepared EXECUTE exposes its wrapped statement only after Compile.
++		// Admit and initialize its export owner before any pipeline can run.
++		clearExport, err = initStatementExport(ses, execCtx)
++		if err != nil {
 +			return err
 +		}
-+	}
-+	ctr.joinBat.SetRowCount(length)
-+	return nil
-+}
-+
- func (ctr *container) evalConditionWindow(
- 	ap *LoopJoin,
- 	proc *process.Process,
-@@ -214,8 +347,7 @@ func (ctr *container) evalConditionWindow(
- 			window = nil
- 		}
- 	}()
--	if err = colexec.SetJoinBatchValues(
--		ctr.joinBat, inBat, int64(probeRow), end-start, ctr.cfs); err != nil {
-+	if err = ctr.setConditionBatchValues(inBat, probeRow, end-start); err != nil {
- 		return nil, nil, 0, err
- 	}
- 	vec, err = ctr.expr.Eval(
-@@ -604,9 +736,38 @@ func (ctr *container) probe(
- 						}
- 						windowStart := ctr.condStart
- 						values := vector.GenerateFunctionFixedTypeParameter[bool](vec)
--						for ; row < windowEnd; row++ {
-+						for row < windowEnd {
-+							if ap.JoinType == plan.Node_INNER && ctr.expr != nil && ap.PairCondition == nil {
-+								admitted, matches, next := ctr.admittedConditionedInnerRun(
-+									ap, inbat, i, bat, values, windowStart, windowEnd, row, rowCountIncrease)
-+								if matches == 0 {
-+									row = next
-+									continue
-+								}
-+								if admitted == 0 {
-+									ctr.yieldProbe(result, rowCountIncrease, i, idx, row, matched)
-+									return nil
-+								}
-+								if matches == 1 {
-+									err = ctr.appendJoinedRow(ap, proc, inbat, i, bat, row)
-+								} else {
-+									err = c
-```
-
-**File**: `pkg/sql/colexec/loopjoin/types.go` (modified, +5/-1)
-```diff
-@@ -127,7 +127,10 @@ type container struct {
- 	joinBat  *batch.Batch
- 	expr     colexec.ExpressionExecutor
- 	cfs      []func(*vector.Vector, *vector.Vector, int64, int) error
--	mp       *message.JoinMap
-+	// conditionProbeCols is nil when the expression shape is not known to be
-+	// safe for selective staging. A non-nil empty slice means no probe refs.
-+	conditionProbeCols []int
-+	mp                 *message.JoinMap
- 
- 	// FULL OUTER JOIN bookkeeping. rightRowsMatched is a flat bitmap over
- 	// all build rows; bit i is set when build row i matched at least one
-@@ -353,6 +356,7 @@ func (ctr *container) cleanNonEqCondExecutor() {
- 		ctr.expr = nil
- 	}
- 	ctr.expr = nil
-+	ctr.conditionProbeCols = nil
- }
- 
- func (ctr *container) cleanHashMap() {
-```
-
----
-
-### Incident Patch 3: `832306a4` (2026-12-18)
-**Commit Message**: fix(sql): handle ISCP discovery lag and restore standalone RC retries (#35080)
-
-## What type of PR is this?
-
-- [x] BUG
-- [x] Test and CI
-
-## Which issue(s) this PR fixes
-
-Follow-up to the [ALTER COPY failure on
-#34004](https://github.com/matrixorigin/matrixone/actions/runs/50214131693/job/154865719365)
-and [the same failure on
-#35013](https://github.com/matrixorigin/matrixone/actions/runs/50217962106/job/154878425950).
-Also addresses recovery test instability seen on
-[#35061](https://github.com/matrixorigin/matrixone/actions/runs/50217841672/job/154880106609).
-
-## What this PR does / why we need it
-
-- Keep each observed ISCP owner pending until its consumer drain
-succeeds. If its query address is missing, request an asynchronous
-inventory refresh and retry that owner within the same readiness
-deadline. A retryable RPC response can install a fence while a consumer
-is still running. Confirm the drain before reading the next assignment.
-Persistent absence or unavailability fails closed and unwinds tracked
-fences.
-- Fence the captured and currently published executor under the same
-lock used for registration. Cancel and wait for both generations outside
-that lock. Later generations inh
-
-**File**: `pkg/fileservice/disk_cache_prefetch_range_test.go` (modified, +4/-0)
-```diff
-@@ -2090,6 +2090,10 @@ func TestFillProbeFlightBytesWithinBudget(t *testing.T) {
- // first part at the block the read needs.
- func TestFillProbeSplitStartsAtJoinedReadBlock(t *testing.T) {
- 	fs, _, data := newObjectSplitFS(t, objectSplitConfig{parts: 2, min: 128 << 10}, 300<<10)
-+	// The busy fill takes the background slot. Leave one foreground slot so
-+	// storage observes admission order even if the lead goroutine is preempted
-+	// between acquiring room and calling Read.
-+	limitRoom(t, fs.server, 2, 1)
- 	probeBusy(t, fs)
- 	starts := &startRecorder{ObjectStorage: fs.server.raw}
- 	fs.server.raw = starts
-```
-
-**File**: `pkg/iscp/runtime_cancel.go` (modified, +40/-17)
-```diff
-@@ -68,9 +68,8 @@ func UnregisterExecutorRuntime(cnUUID string, exec *ISCPTaskExecutor) {
- 	if cnUUID == "" || exec == nil {
- 		return
- 	}
--	if current, ok := iscpExecutors.Load(cnUUID); ok && current == exec {
--		iscpExecutors.Delete(cnUUID)
--	}
-+	// A late unregister must never remove a replacement generation.
-+	iscpExecutors.CompareAndDelete(cnUUID, exec)
- }
- 
- func GetExecutorRuntime(cnUUID string) (*ISCPTaskExecutor, bool) {
-@@ -227,17 +226,34 @@ func (exec *ISCPTaskExecutor) isJobFencedLocked(key JobRuntimeKey, now time.Time
- 
- // InstallJobFence upserts both the executor-local and generation-independent CN fence.
- func (exec *ISCPTaskExecutor) InstallJobFence(key JobRuntimeKey, ttl time.Duration) {
-+	exec.installJobFence(key, ttl)
-+}
-+
-+// installJobFence returns the generation published at fence installation.
-+// Registration takes the same lock, so an earlier replacement is fenced here
-+// and a later one inherits the CN fence before it can admit consumers.
-+func (exec *ISCPTaskExecutor) installJobFence(key JobRuntimeKey, ttl time.Duration) *ISCPTaskExecutor {
- 	if exec == nil || ttl <= 0 {
--		return
-+		return exec
- 	}
- 	now := time.Now()
- 	fence := JobFence{ExpireAt: now.Add(ttl)}
-+	current := exec
- 	if exec.cnUUID != "" {
- 		cnJobFences.Lock()
- 		defer cnJobFences.Unlock()
- 		cleanupExpiredCNJobFencesLocked(now)
- 		cnJobFences.fences[cnJobFenceKey{CNUUID: exec.cnUUID, JobRuntimeKey: key}] = fence
-+		if registered, ok := GetExecutorRuntime(exec.cnUUID); ok && registered != exec {
-+			current = registered
-+			current.installLocalJobFence(key, fence)
-+		}
- 	}
-+	exec.installLocalJobFence(key, fence)
-+	return current
-+}
-+
-+func (exec *ISCPTaskExecutor) installLocalJobFence(key JobRuntimeKey, fence JobFence) {
- 	exec.runtimeMu.Lock()
- 	exec.ensureRuntimeMapsLocked()
- 	exec.fencedJobs[key] = fence
-@@ -255,17 +271,32 @@ func (exec *ISCPTaskExecutor) CancelAndDrainJobConsumer(
- 		return nil
- 	}
- 	key := NewJobRuntimeKey(accountID, tableID, jobName, jobID)
-+	current := exec.installJobFence(key, RollbackFenceTTL())
-+	// Never hold the registry lock across cancellation callbacks or waits.
-+	handles := exec.cancelJobConsumers(key)
-+	if current != exec {
-+		handles = append(handles, current.cancelJobConsumers(key)...)
-+	}
-+
-+	for _, h := range handles {
-+		select {
-+		case <-h.done:
-+		case <-ctx.Done():
-+			return ctx.Err()
++		if clearExport != nil {
++			defer clearExport()
 +		}
 +	}
-+	return nil
-+}
-+
-+func (exec *ISCPTaskExecutor) cancelJobConsumers(key JobRuntimeKey) []*RunningJobConsumer {
- 	groupKey := key.consumerGroupKey()
- 	cancelErr := moerr.NewInternalErrorNoCtx("iscp job consumer canceled")
--
--	ttl := RollbackFenceTTL()
--	exec.InstallJobFence(key, ttl)
- 	exec.runtimeMu.Lock()
- 	exec.ensureRuntimeMapsLocked()
- 	handles := make([]*RunningJobConsumer, 0, 1)
- 	if byJobID := exec.runningConsumers[groupKey]; byJobID != nil {
- 		for runningJobID, h := range byJobID {
--			if jobID != 0 && runningJobID != jobID {
-+			if key.JobID != 0 && runningJobID != key.JobID {
- 				continue
- 			}
- 			handles = append(handles, h)
-@@ -278,15 +309,7 @@ func (exec *ISCPTaskExecutor) CancelAndDrainJobConsumer(
+ 	switch execCtx.stmt.StmtKind().ExecLocation() {
+ 	case tree.EXEC_IN_FRONTEND:
+ 		_, err = execInFrontend(ses, execCtx)
+```
+
+**File**: `pkg/frontend/result_row_stmt.go` (modified, +21/-0)
+```diff
+@@ -551,6 +551,21 @@ func executeResultRowStmt(ses *Session, execCtx *ExecCtx) (err error) {
  		}
- 	}
- 	exec.runtimeMu.Unlock()
--
--	for _, h := range handles {
--		select {
--		case <-h.done:
--		case <-ctx.Done():
--			return ctx.Err()
--		}
--	}
--	return nil
-+	return handles
- }
  
- func (exec *ISCPTaskExecutor) RemoveJobFence(key JobRuntimeKey) {
-```
-
-**File**: `pkg/iscp/runtime_cancel_test.go` (modified, +44/-0)
-```diff
-@@ -580,3 +580,47 @@ func mustEncodeRuntimeJobSpec(t *testing.T) []byte {
- 	require.NoError(t, err)
- 	return encodeJSONRows(t, []string{spec})[0]
- }
-+
-+func TestCNJobFenceDrainsPublishedReplacementBeforeReturning(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		const cn = "drain-published-replacement"
-+		key := NewJobRuntimeKey(1, 2, "index_replaced", 7)
-+		old, current, next := newRuntimeTestExecutor(), newRuntimeTestExecutor(), newRuntimeTestExecutor()
-+		old.cnUUID, current.cnUUID, next.cnUUID = cn, cn, cn
-+		defer func() {
-+			RemoveCNJobFence(cn, key)
-+			UnregisterExecutorRuntime(cn, current)
-+			UnregisterExecutorRuntime(cn, next)
-+		}()
-+		RegisterExecutorRuntime(cn, old)
-+		RegisterExecutorRuntime(cn, current)
-+		UnregisterExecutorRuntime(cn, old)
-+		consumer, cancel := context.WithCancel(t.Context())
-+		defer cancel()
-+		h, ok := current.RegisterRunningConsumer(key, key.JobID, 1, cancel, nil)
-+		require.True(t, ok)
-+		ctx, stop := context.WithCancel(t.Context())
-+		defer stop()
-+		done := make(chan error, 1)
-+		go func() {
-+			done <- old.CancelAndDrainJobConsumer(ctx, key.AccountID, key.TableID, key.JobName, key.JobID)
-+		}()
-+		synctest.Wait()
-+		require.ErrorIs(t, consumer.Err(), context.Canceled)
-+		select {
-+		case <-done:
-+			t.Fatal("drain returned before the replacement consumer exited")
-+		default:
-+		}
-+		// Registration must be able to proceed while the drain waits, and a
-+		// later generation must inherit the fence before admitting consumers.
-+		RegisterExecutorRuntime(cn, next)
-+		_, ok = next.RegisterRunningConsumer(key, key.JobID, 2, func() {}, nil)
-+		require.False(t, ok)
-+		current.UnregisterRunningConsumer(h)
-+		require.NoError(t, <-done)
-+		old.RemoveJobFence(key)
-+		require.False(t, next.IsJobFenced(key))
-+		require.False(t, old.RenewJobFence(key, time.Minute))
-+	})
-+}
-```
-
-**File**: `pkg/logservice/bootstrap_queue_recovery_33008_test.go` (modified, +3/-2)
-```diff
-@@ -34,6 +34,7 @@ import (
- )
- 
- func TestDynamicBootstrapRecoversLostRepliesWithTwoRaftVoters(t *testing.T) {
-+	acquireRecoveryCluster(t)
- 	const shard = 77
- 	ctx, cancel := context.WithTimeout(t.Context(), 35*time.Second)
- 	defer cancel()
-@@ -44,7 +45,7 @@ func TestDynamicBootstrapRecoversLostRepliesWithTwoRaftVoters(t *testing.T) {
- 		configs[i] = getServiceTestConfig()
- 		// Disk-backed Raft needs room for race-runner scheduling delays
- 		// when both surviving voters are required for quorum.
--		configs[i].RTTMillisecond = 100
-+		configs[i].RTTMillisecond = recoveryRTTMillis
- 		configs[i].DataDir = t.TempDir()
- 		configs[i].SnapshotExportDir = filepath.Join(configs[i].DataDir, "export")
- 		configs[i].FS = vfs.Default
-@@ -152,7 +153,7 @@ func TestDynamicBootstrapRecoversLostRepliesWithTwoRaftVoters(t *testing.T) {
- 		entry := getTestUserEntry()
- 		entry[len(entry)-1] = byte(i + 1)
- 		var lsn uint64
--		waitForRecovery(t, ctx, "write and peer read through the surviving cohort", 9*time.Second, time.Second, func(attempt context.Context) bool {
-+		waitForRecovery(t, ctx, "write and peer read through the surviving cohort", 9*time.Second, raftAttemptTimeout, func(attempt context.Context) bool {
- 			if lsn == 0 {
- 				var err error
- 				lsn, err = writer.store.append(attempt, shard, entry)
-```
-
-**File**: `pkg/logservice/quorum_handoff_33008_test.go` (modified, +2/-1)
-```diff
-@@ -46,6 +46,7 @@ func (c *handoffHeartbeatClient) SendLogHeartbeat(ctx context.Context, hb pb.Log
- // The Start was delivered while A/B had quorum. C must reopen its configured
- // local voter after B fails, without another read from the now unavailable HA.
- func TestDeliveredExistingHAKeeperStartRestoresQuorum(t *testing.T) {
-+	acquireRecoveryCluster(t)
- 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
- 	defer cancel()
- 	var configs [3]Config
-@@ -54,7 +55,7 @@ func TestDeliveredExistingHAKeeperStartRestoresQuorum(t *testing.T) {
- 	seeds := make([]string, 0, len(configs))
- 	for i := range configs {
- 		configs[i] = getServiceTestConfig()
--		configs[i].RTTMillisecond = 100
-+		configs[i].RTTMillisecond = recoveryRTTMillis
- 		configs[i].DataDir = t.TempDir()
- 		configs[i].SnapshotExportDir = filepath.Join(configs[i].DataDir, "exported-snapshot")
- 		configs[i].FS = vfs.Default
-```
-
-**File**: `pkg/logservice/recovery_33008_test.go` (modified, +3/-10)
-```diff
-@@ -28,7 +28,6 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/hakeeper"
- 	pb "github.com/matrixorigin/matrixone/pkg/pb/logservice"
- 	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
--	"github.com/matrixorigin/matrixone/pkg/testutil/clusteradmission"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -44,14 +43,7 @@ func TestRecoverConfiguredReplicaDespiteStaleStartupView(t *testing.T) {
- 
- func testRecoverExistingReplicaWithoutRetiredStore(t *testing.T, staleStartupView bool) {
- 	t.Helper()
--	// This disk-backed three-store fixture needs an uninterrupted Raft quorum.
--	// Share the embedded-cluster admission budget instead of competing with
--	// pooled cluster startups, which can deliver several elections' worth of
--	// queued ticks together under coverage. Keep the recovery deadline scoped
--	// to the scenario, after admission, and release only after service cleanup.
--	lease, err := clusteradmission.Acquire(t.Context(), clusteradmission.Exclusive)
--	require.NoError(t, err)
--	t.Cleanup(func() { require.NoError(t, lease.Release()) })
-+	acquireRecoveryCluster(t)
- 	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Second)
- 	defer cancel()
- 	var configs [3]Config
-@@ -60,7 +52,7 @@ func testRecoverExistingReplicaWithoutRetiredStore(t *testing.T, staleStartupVie
- 	seeds := make([]string, 0, len(configs))
- 	for i := range configs {
- 		configs[i] = getServiceTestConfig()
--		configs[i].RTTMillisecond = 100
-+		configs[i].RTTMillisecond = recoveryRTTMillis
- 		configs[i].DataDir = t.TempDir()
- 		configs[i].SnapshotExportDir = filepath.Join(configs[i].DataDir, "exported-snapshot")
- 		configs[i].FS = vfs.Default
-@@ -164,6 +156,7 @@ func testRecoverExistingReplicaWithoutRetiredStore(t *testing.T, staleStartupVie
- 	c = services[2]
- 	require.True(t, c.store.nh.HasNodeInfo(1, 13))
- 	if staleStartupView {
-+		waitForRecoveryPeers(t, ctx, []*Service{a, c})
- 		// Gossip can omit a newly committed voter. A quorum-backed check
- 		// prevents that stale view from permanently skipping its local files.
- 		require.False(t, c.store.isSkippedZombie(1, 13))
-```
-
-**File**: `pkg/logservice/recovery_fixture_33008_test.go` (modified, +19/-1)
-```diff
-@@ -22,6 +22,8 @@ import (
- 	"time"
- 
- 	pb "github.com/matrixorigin/matrixone/pkg/pb/logservice"
-+	"github.com/matrixorigin/matrixone/pkg/testutil/clusteradmission"
-+	"github.com/stretchr/testify/require"
- )
- 
- func (l *store) isSkippedZombie(shardID, replicaID uint64) bool {
-@@ -31,11 +33,27 @@ func (l *store) isSkippedZombie(shardID, replicaID uint64) bool {
- 	return ok
- }
- 
-+// Give disk-backed voters room to process delayed ticks without repeatedly
-+// starting elections under instrumentation. Keep the phase deadlines fixed.
-+const recoveryRTTMillis = 200
-+
-+func acquireRecoveryCluster(t *testing.T) {
-+	t.Helper()
-+	// This disk-backed three-store fixture needs an uninterrupted Raft quorum.
-+	// Share the embedded-cluster admission budget instead of competing with
-+	// pooled cluster startups, which can deliver several elections' worth of
-+	// queued ticks together under coverage. Keep the recovery deadline scoped
-+	// to the scenario, after admission, and release only after service cleanup.
-+	lease, err := clusteradmission.Acquire(t.Context(), clusteradmission.Exclusive)
-+	require.NoError(t, err)
-+	t.Cleanup(func() { require.NoError(t, lease.Release()) })
-+}
-+
- // waitForRecovery runs each probe synchronously so a timeout cannot leave a
- // callback using a service after test cleanup has started.
- // raftAttemptTimeout bounds one attempt of a probe that needs a Raft quorum
- // round trip: a proposal, or a linearizable read such as a membership query.
--// Dragonboat counts the deadline in ticks of RTTMillisecond (100ms in these
-+// Dragonboat counts the deadline in ticks of RTTMillisecond (200ms in these
- // tests), and a loaded runner delivers ticks in bursts. A few hundred
- // milliseconds can then expire before the leader has written, replicated and
- // applied an entry that does commit, on every attempt. A probe that fails
-```
-
-**File**: `pkg/sql/compile/iscp_util.go` (modified, +42/-26)
-```diff
-@@ -251,6 +251,7 @@ func drainIndexCdcTaskConsumer(
- 	readyCtx, cancel := context.WithTimeout(c.proc.Ctx, iscpDrainReadyTimeout)
- 	defer cancel()
- 	var runnerCN string
-+	var pendingRunner bool
- 	fencedRunners := make(map[string]struct{})
- 	fencedTargets := newISCPDrainTargetSet()
- 	txnOp := c.proc.GetTxnOperator()
-@@ -337,27 +338,31 @@ func drainIndexCdcTaskConsumer(
- 		if readyCtx.Err() != nil {
- 			return cleanupAfterFailure(notReadyErr(), nil)
- 		}
--		// The daemon-task assignment is independent of the DDL transaction.
--		// Use a fresh internal transaction on every attempt so a runner handoff
--		// after the DDL snapshot can be observed.
--		runnerCN, err = iscpGetTaskRunnerFunc(readyCtx, c.proc.GetService(), nil)
--		if err != nil {
-+		// A task handoff does not stop the previous owner's consumers. Keep
-+		// retrying the observed owner until it drains, even if its address is
-+		// missing or the RPC installed a fence but could not confirm quiescence.
-+		if !pendingRunner {
-+			// Read the assignment in a fresh transaction after each successful drain.
-+			runnerCN, err = iscpGetTaskRunnerFunc(readyCtx, c.proc.GetService(), nil)
-+			if err != nil {
-+				if readyCtx.Err() != nil {
-+					return cleanupAfterFailure(notReadyErr(), nil)
+ 	case *tree.ExplainAnalyze, *tree.ExplainPhyPlan:
++		var ep *ExportConfig
++		exportCompleted := false
++		if _, ok := statement.(*tree.ExplainAnalyze); ok {
++			ep = ses.GetExportConfig()
++			if ep.needExportToFile() {
++				defer func() {
++					err = finishStatementExport(ses, ep, exportCompleted, err)
++				}()
++				// Keep export metadata separate from the EXPLAIN result schema.
++				if err = openStatementExport(ses, execCtx, &MysqlResultSet{}); err != nil {
++					return
 +				}
-+				return cleanupAfterFailure(err, nil)
 +			}
- 			if readyCtx.Err() != nil {
- 				return cleanupAfterFailure(notReadyErr(), nil)
- 			}
--			return cleanupAfterFailure(err, nil)
--		}
--		if readyCtx.Err() != nil {
--			return cleanupAfterFailure(notReadyErr(), nil)
--		}
--		if runnerCN == "" {
--			runnerCN = c.proc.GetService()
--		}
--		// A successful drain is not the ownership linearization point: the daemon
--		// task can move while the request is in flight. Converge only after a
--		// fresh runner read observes an owner this DDL already fenced.
--		if _, ok := fencedRunners[runnerCN]; ok {
--			break
-+			if runnerCN == "" {
-+				runnerCN = c.proc.GetService()
-+			}
-+			// A successful drain is not the ownership linearization point: the daemon
-+			// task can move while the request is in flight. Converge only after a
-+			// fresh runner read observes an owner this DDL already fenced.
-+			if _, ok := fencedRunners[runnerCN]; ok {
-+				break
-+			}
-+			pendingRunner = true
++		}
++
+ 		query := execCtx.cw.Plan().GetQuery()
+ 		var reqCtx = execCtx.reqCtx
+ 		var txnHaveDDL bool
+@@ -595,6 +610,12 @@ func executeResultRowStmt(ses *Session, execCtx *ExecCtx) (err error) {
+ 		if _, err = execCtx.runner.Run(0); err != nil {
+ 			return
  		}
- 
- 		var target iscpDrainTarget
-@@ -394,6 +399,11 @@ func drainIndexCdcTaskConsumer(
- 			if readyCtx.Err() != nil {
- 				return cleanupAfterFailure(notReadyErr(), nil)
- 			}
-+			if queryAddress == "" {
-+				// No RPC was sent on this attempt. Preserve any earlier fences.
-+				waitForISCPReadiness(readyCtx)
-+				continue
++		if ep.needExportToFile() {
++			if err = exportAllDataFromBatches(ep); err != nil {
++				return
 +			}
- 			target = iscpDrainTarget{
- 				runnerCN:     runnerCN,
- 				qc:           qc,
-@@ -417,18 +427,13 @@ func drainIndexCdcTaskConsumer(
- 				if readyCtx.Err() != nil {
- 					return cleanupAfterFailure(notReadyErr(), nil)
- 				}
--				timer := time.NewTimer(iscpDrainRetryInterval)
--				select {
--				case <-readyCtx.Done():
--					timer.Stop()
--					return cleanupAfterFailure(notReadyErr(), nil)
--				case <-timer.C:
--				}
-+				waitForISCPReadiness(readyCtx)
- 				continue
- 			}
- 		}
++			exportCompleted = true
++		}
  
- 		fencedRunners[runnerCN] = struct{}{}
-+		pendingRunner = false
- 		addFencedTarget(target)
- 
- 		// Start a new bounded readiness generation after every successful drain.
-@@ -673,6 +678,17 @@ func (l iscpJobFenceLease) Stop() {
- 	}
+ 		// only log if run time is longer than 1s
+ 		if time.Since(runBegin) > time.Second {
+```
+
+**File**: `pkg/frontend/status_stmt.go` (modified, +48/-38)
+```diff
+@@ -55,11 +55,56 @@ func grantDatabaseOwnershipAfterCreate(
+ 	})
  }
  
-+func waitForISCPReadiness(ctx context.Context) {
-+	timer := time.NewTimer(iscpDrainRetryInterval)
-+	defer timer.Stop()
-+	select {
-+	case <-ctx.Done():
-+	case <-timer.C:
++// openStatementExport initializes the export owner with the wrapped query's
++// schema. The caller supplies mrs because EXPLAIN has a distinct client schema.
++func openStatementExport(ses *Session, execCtx *ExecCtx, mrs *MysqlResultSet) (err error) {
++	ep := ses.GetExportConfig()
++	columns, err := execCtx.cw.GetColumns(execCtx.reqCtx)
++	if err != nil {
++		ses.Error(execCtx.reqCtx,
++			"Failed to get columns from computation handler",
++			zap.Error(err))
++		return err
 +	}
++	for _, c := range columns {
++		mysqlc := c.(Column)
++		mrs.AddColumn(mysqlc)
++	}
++	freezeResultMetadata(execCtx.runner)
++
++	ep.DefaultBufSize = getPu(ses.GetService()).SV.ExportDataDefaultFlushSize
++	initExportFileParam(ep, mrs)
++	ep.mrs = mrs
++	ep.ctx = execCtx.reqCtx
++	ep.init()
++	ep.service = ses.GetService()
++	return openNewFile(ep.ctx, ep, mrs)
 +}
 +
-+// An empty address with no error means the cluster snapshot has not published
-+// the runner yet. The caller must rediscover ownership before trying again.
- func getCNQueryAddress(ctx context.Context, service string, cnUUID string) (string, error) {
- 	cluster, err := clusterservice.GetMOClusterWithContext(ctx, service)
- 	if err != nil {
-@@ -692,7 +708,7 @@ func getCNQueryAddress(ctx context.Context, service string, cnUUID string) (stri
- 		return "", err
- 	}
- 	if queryAddress == "" {
--		return "", moerr.NewInternalErrorf(ctx, "cannot find query address for CN %s", cnUUID)
-+		cluster.ForceRefresh(false)
- 	}
- 	return queryAddress, nil
++// finishStatementExport is the sole terminal owner for a statement export.
++func finishStatementExport(ses *Session, ep *ExportConfig, completed bool, err error) error {
++	// A producer panic skips the ordered drain. Abort before joining abandoned
++	// publishers; the panic continues to the outer recovery boundary.
++	cause := err
++	if !completed && cause == nil {
++		cause = context.Canceled
++	}
++	err = ep.finish(cause)
++	if ep.auditEnabled && ses.tStmt != nil {
++		ses.tStmt.UpdateOutfileReceipt(
++			outfileFormat(ep.userConfig),
++			ep.auditBytesWritten,
++			ep.auditRowsWritten,
++			completed && err == nil,
++		)
++	}
++	return err
++}
++
+ // executeStatusStmt run the statement that responses status t
+ func executeStatusStmt(ses *Session, execCtx *ExecCtx) (err error) {
+ 	var loadLocalErrGroup *errgroup.Group
+ 	var loadLocalWaited bool
+-	var columns []interface{}
+ 
+ 	mrs := ses.GetMysqlResultSet()
+ 	ep := ses.GetExportConfig()
+@@ -137,44 +182,9 @@ func executeStatusStmt(ses *Session, execCtx *ExecCtx) (err error) {
+ 		if ep.needExportToFile() {
+ 			exportCompleted := false
+ 			defer func() {
+-				// A producer panic skips the ordered drain. Abort before joining
+-				// abandoned publishers; the panic continues to the existing outer
+-				// recovery boundary without changing its payload.
+-				cause := err
+-				if !exportCompleted && cause == nil {
+-					cause = context.Canceled
+-				}
+-				err = ep.finish(cause)
+-				if ep.auditEnabled && ses.tStmt != nil {
+-					ses.tStmt.UpdateOutfileReceipt(
+-						outfileFormat(ep.userConfig),
+-						ep.auditBytesWritten,
+-						ep.auditRowsWritten,
+-						exportCompleted && err == nil,
+-					)
+-				}
++				err = finishStatementExport(ses, ep, exportCompleted, err)
+ 			}()
+-			columns, err = execCtx.cw.GetColumns(execCtx.reqCtx)
+-			if err != nil {
+-				ses.Error(execCtx.reqCtx,
+-					"Failed to get columns from computation handler",
+-					zap.Error(err))
+-				return
+-			}
+-			for _, c := range columns {
+-				mysqlc := c.(Column)
+-				mrs.AddColumn(mysqlc)
+-			}
+-			freezeResultMetadata(execCtx.runner)
+-
+-			// open new file
+-			ep.DefaultBufSize = getPu(ses.GetService()).SV.ExportDataDefaultFlushSize
+-			initExportFileParam(ep, mrs)
+-			ep.mrs = mrs
+-			ep.ctx = execCtx.reqCtx
+-			ep.init()
+-			ep.service = ses.GetService()
+-			if err = openNewFile(ep.ctx, ep, mrs); err != nil {
++			if err = openStatementExport(ses, execCtx, mrs); err != nil {
+ 				return
+ 			}
+ 
+```
+
+**File**: `pkg/tests/issues/export_lifecycle_test.go` (modified, +94/-0)
+```diff
+@@ -29,6 +29,33 @@ import (
+ 	"time"
+ )
+ 
++func readExportLifecycleCSV(t *testing.T, path string) ([]byte, [][]string) {
++	t.Helper()
++	contents, err := os.ReadFile(path)
++	require.NoError(t, err)
++	rows, err := csv.NewReader(strings.NewReader(string(contents))).ReadAll()
++	require.NoError(t, err)
++	return contents, rows
++}
++
++func queryExportLifecyclePlan(t *testing.T, query func() (*sql.Rows, error)) []string {
++	t.Helper()
++	rows, err := query()
++	require.NoError(t, err)
++	defer rows.Close()
++	columns, err := rows.Columns()
++	require.NoError(t, err)
++	require.Len(t, columns, 1, "inner SELECT columns must not leak into the EXPLAIN response")
++	var lines []string
++	for rows.Next() {
++		var line string
++		require.NoError(t, rows.Scan(&line))
++		lines = append(lines, line)
++	}
++	require.NoError(t, rows.Err())
++	return lines
++}
++
+ // Public SQL control for successful content, destination failure and session reuse.
+ // Cancellation phase synchronization is covered in frontend's real statement tests.
+ func TestExportLifecyclePublicSQL(t *testing.T) {
+@@ -75,5 +102,72 @@ func TestExportLifecyclePublicSQL(t *testing.T) {
+ 		var count int
+ 		require.NoError(t, conn.QueryRowContext(ctx, "select count(*) from t").Scan(&count))
+ 		require.Equal(t, 2, count)
++
++		mustExec(t, ctx, conn, "create table explain_base(id int primary key, note varchar(16))")
++		mustExec(t, ctx, conn, "insert into explain_base values (1,'a'),(2,'b'),(3,'c')")
++		for round := 0; round < 2; round++ {
++			roundDir := t.TempDir()
++			plainPath := filepath.Join(roundDir, "plain.csv")
++			directPath := filepath.Join(roundDir, "direct.csv")
++			analyzePath := filepath.Join(roundDir, "analyze.csv")
++			textPreparePath := filepath.Join(roundDir, "text-prepare.csv")
++			binaryPreparePath := filepath.Join(roundDir, "binary-prepare.csv")
++			analyzeSQL := func(path string) string {
++				return fmt.Sprintf("explain analyze select id,note into outfile '%s' from explain_base where id<=3 order by id", path)
++			}
++
++			plainLines := queryExportLifecyclePlan(t, func() (*sql.Rows, error) {
++				return conn.QueryContext(ctx, fmt.Sprintf("explain select id,note into outfile '%s' from explain_base where id<=3 order by id", plainPath))
++			})
++			require.NotEmpty(t, plainLines)
++			require.NoFileExists(t, plainPath)
++
++			mustExec(t, ctx, conn, fmt.Sprintf("select id,note into outfile '%s' from explain_base where id<=3 order by id", directPath))
++			wantBytes, wantRows := readExportLifecycleCSV(t, directPath)
++			require.Equal(t, [][]string{{"id", "note"}, {"1", "a"}, {"2", "b"}, {"3", "c"}}, wantRows)
++			checkAnalyze := func(lines []string, path string) {
++				require.NotEmpty(t, lines)
++				require.Contains(t, strings.Join(lines, "\n"), "outputRows=3")
++				for _, line := range lines {
++					for _, innerValue := range []string{"1", "2", "3", "a", "b", "c"} {
++						require.NotEqual(t, innerValue, line, "inner SELECT row leaked into EXPLAIN response")
++					}
++				}
++				gotBytes, gotRows := readExportLifecycleCSV(t, path)
++				require.Equal(t, wantBytes, gotBytes)
++				require.Equal(t, wantRows, gotRows)
++			}
++			checkAnalyze(queryExportLifecyclePlan(t, func() (*sql.Rows, error) {
++				return conn.QueryContext(ctx, analyzeSQL(analyzePath))
++			}), analyzePath)
++
++			prepareName := fmt.Sprintf("explain_outfile_%d", round)
++			prepareSQL := strings.ReplaceAll(analyzeSQL(textPreparePath), "'", "''")
++			mustExec(t, ctx, conn, fmt.Sprintf("prepare %s from '%s'", prepareName, prepareSQL))
++			func() {
++				defer func() {
++					cleanupCtx, cleanupCancel := context.WithTimeout(context.Background(), 10*time.Second)
++					defer cleanupCancel()
++					_, err := conn.ExecContext(cleanupCtx, "deallocate prepare "+prepareName)
++					require.NoError(t, err)
++				}()
++				checkAnalyze(queryExportLifecyclePlan(t, func() (*sql.Rows, error) {
++					return conn.QueryContext(ctx, "execute "+prepareName)
++				}), textPreparePath)
++			}()
++
++			func() {
++				stmt, err := conn.PrepareContext(ctx, analyzeSQL(binaryPreparePath))
++				require.NoError(t, err)
++				defer stmt.Close()
++				checkAnalyze(queryExportLifecyclePlan(t, func() (*sql.Rows, error) {
++					return stmt.QueryContext(ctx)
++				}), binaryPreparePath)
++			}()
++
++			var note string
++			require.NoError(t, conn.QueryRowContext(ctx, "select note from explain_base where id=3").Scan(&note))
++			require.Equal(t, "c", note)
++		}
+ 	})
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35172** (closed): fix(python-sdk): keep rejected updates out of subsequent writes (@MatrixAdventurer)
-- **PR #35171** (closed): fix(iceberg): validate SQL placeholders in external engine environment commands (@MatrixAdventurer)
-- **PR #35168** (closed): fix(iceberg): propagate cleanup errors from the local E2E exit trap (@MatrixAdventurer)
-- **PR #35166** (closed): fix(udf): preserve scalar Python results when handlers reuse mutable storage (@MatrixAdventurer)
-- **PR #35165** (closed): fix(python-sdk): restore the release script’s artifact check (@MatrixAdventurer)
-- **PR #35163** (closed): fix(iceberg): skip setup-only engines in query result comparisons (@MatrixAdventurer)
+- **PR #35229** (2026-12-19): perf(function): scale decimal second intervals directly in DATE_ADD (@aptend)
+- **PR #35227** (2026-12-19): test: isolate LogService replica replacement and deadline-sensitive CI fixtures (@XuPeng-SH)
+- **PR #35224** (2026-12-19): fix(preinsert): reduce statement retries for overlapping AUTO_INCREMENT IDs across CNs (@LeftHandCold)
+- **PR #35222** (2026-12-19): test(multicn): wait for committed schema changes on peer CNs in 4.2-dev (@XuPeng-SH)
+- **PR #35221** (2026-12-19): fix(aggexec): drain grouped COUNT(DISTINCT) before fixed index growth exceeds the MPool limit (@LeftHandCold)
+- **PR #35220** (2026-12-19): fix(plan): avoid full scans on single-row ON DUPLICATE KEY target lookups with stale stats (@LeftHandCold)
 
 ---
 
@@ -3566,67 +4429,91 @@ that lock. Later generations inh
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. frontend): reject out-of-range PITR timestamps before conversion
+## X. lockservice): wait for admitted commits before rebind
 
 **RULE**:
-When implementing operations in `pkg/embed/pitr_timestamp_range_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/lockservice/lock_table_allocator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee3dfa4c`: frontend): reject out-of-range PITR timestamps before conversion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b25bc19e`: lockservice): wait for admitted commits before rebind. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/embed/pitr_timestamp_range_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/lockservice/lock_table_allocator.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Copyright 2026 Matrix Origin
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+	"strings"
+	// Only rebinds blocked by a commit consume a slot, never ordinary GetBind requests.
+	maxPendingRebinds       = 256
+	rebindSlots     chan struct{}
+		rebindSlots:     make(chan struct{}, maxPendingRebinds),
+	req := pb.GetBindRequest{ServiceID: serviceID, Group: group, Table: tableID, OriginTable: originTableID, Sharding: sharding}
+	binds := l.bindRequester(serviceID)
+	for {
+		bind, pending := l.registerBind(binds, req)
+		if pending == nil {
+			return bind
+		}
+		<-pending
+	}
+}
 
-package embed
-
-import (
-	"context"
-	"fmt"
-	"testing"
-	"time"
-
-	"github.com/stretchr/testify/require"
-)
-
-func TestPitrRejectsTimestampOutsideUnixNanoRange(t *testing.T) {
-	RunSingleCNBaseClusterTests(t, func(cluster Cluster) {
-		cn, err := cluster.GetCNService(0)
-		require.NoError(t, err)
-		db := recoverySQLClient(t, cn)
-		defer func() { require.NoError(t, db.Close()) }()
-		defer func() {
-			ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
-			defer cancel()
-			for _, statement := range []string{
-				"drop pitr if exists pitr_timestamp_34615",
-				"drop database if exists pitr_times
+func (l *lockTableAllocator) bindRequester(serviceID string) *serviceBinds {
+	if binds != nil {
+		l.markServicePresent(serviceID)
+	return binds
+func (l *lockTableAllocator) FinishCommit(serviceID string, txnID []byte, binds []pb.LockTable) {
+	if ok {
+		c := value.(*commitCtl)
+		if !c.finishCommit(util.UnsafeBytesToString(txnID), binds) {
+			l.logger.Warn("finish unregistered commit",
+				zap.String("serviceID", serviceID),
+				zap.Binary("txn", txnID))
+		}
+	} else {
+	state := c.beginCommitWithBinds(util.UnsafeBytesToString(txnID), commitMeta, binds)
+// registerBind returns a completion signal only when reassignment must wait.
+// Retry with the original requester so that retirement during the wait w
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	"github.com/matrixorigin/matrixone/pkg/common/refs"
+	if binds == nil {
+		return pb.LockTable{}
+	l.markServicePresent(serviceID)
+	return l.registerBind(binds, group, tableID, originTableID, sharding)
+func (l *lockTableAllocator) FinishCommit(serviceID string, txnID []byte) {
+	if !ok {
+		return
+	}
+	c := value.(*commitCtl)
+	if !c.finishCommit(util.UnsafeBytesToString(txnID)) {
+		l.logger.Warn("finish unregistered commit",
+			zap.String("serviceID", serviceID),
+			zap.Binary("txn", txnID))
+	state := c.beginCommit(util.UnsafeBytesToString(txnID), commitMeta)
+func (l *lockTableAllocator) registerBind(
+	binds *serviceBinds,
+	group uint32,
+	tableID uint64,
+	originTableID uint64,
+	sharding pb.Sharding) pb.LockTable {
+	// GetBind's admission check and Get are separate calls. A drain or
+	// retirement may have won between them; never return even an existing
+	// binding through that stale request.
+	if l.mu.services[binds.serviceID] != binds ||
+		return pb.LockTable{}
+
+	if old, ok := l.getLockTablesLocked(group)[tableID]; ok {
+		return l.tryRebindLocked(binds, group, old, tableID)
+	return l.createBindLocked(binds, group, tableID, originTableID, sharding)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee3dfa4c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b25bc19e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

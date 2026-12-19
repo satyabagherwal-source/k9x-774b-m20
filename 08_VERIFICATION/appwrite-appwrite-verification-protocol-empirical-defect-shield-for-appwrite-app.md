@@ -4,22 +4,22 @@
 {
   "source_repository": "appwrite/appwrite",
   "source_url": "https://github.com/appwrite/appwrite",
-  "source_version": "6c675e0d",
+  "source_version": "27e48800",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-16T12:03:27.926Z",
+  "timestamp": "2026-12-19T22:14:53.480Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-appwrite-appwrite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `6c675e0d`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-16T12:03:27.926Z`  
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `27e48800`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-19T22:14:53.480Z`  
 > **Learning ID**: `learn-github-appwrite-appwrite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `appwrite/appwrite` (Commit: `6c675e0d`)
+- **Target Repository**: `appwrite/appwrite` (Commit: `27e48800`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T12:03:25.679Z  
+> **Harvest Timestamp**: 2026-12-19T22:14:50.510Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58957 stars
+- **Stars / Engagement**: 59090 stars
 
 ---
 
@@ -853,7 +853,7 @@ export function EmptyState({
       </p>
       <p
         className={cn(
-          'text-muted-foreground',
+          'whitespace-pre-line text-muted-foreground',
           isHeroEmpty
             ? 'max-w-md text-[14px] leading-relaxed'
             : 'text-[13px]',
@@ -933,6 +933,8 @@ export type ProductEmptyStateStep = {
   hint?: ReactNode
   /** Makes the whole step a link. */
   link?: LinkProps
+  /** Makes the whole step a button, such as one that opens a create drawer. */
+  onClick?: () => void
 }
 
 /** Hero for a service with no resources: illustration, title, description, actions. */
@@ -1218,7 +1220,7 @@ export function ProductEmptyStateSteps({
               <span className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground transition-colors group-hover:text-foreground">
                 <Icon className="h-4 w-4" />
               </span>
-              {step.link ? (
+              {step.link || step.onClick ? (
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground/0 transition-colors group-hover:text-muted-foreground rtl:-scale-x-100" />
               ) : (
                 <span className="font-mono text-[11px] tabular-nums text-muted-foreground/70">
@@ -1244,9 +1246,7 @@ export function ProductEmptyStateSteps({
         return (
           <li key={step.title} className={itemClassName}>
             {step.link ? (
-              <Link
-                {...step.link}
-                className="group flex h-full flex-col p-5 transition-colors hover:bg
+              <L
 ```
 
 ### Core Architecture Module: `apps/console/src/components/pages/domains/_components/DomainsDefaultState.tsx`
@@ -2101,805 +2101,1005 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f74373ed` (2026-12-16)
-**Commit Message**: fix(cache): recheck enabled flag under lock before inserting decoded payloads
+### Incident Patch 1: `1762876f` (2026-12-19)
+**Commit Message**: fix(rust): send non-ASCII header values as bytes under http 1.6
 
-**File**: `crates/utopia/cache/src/decoded.rs` (modified, +29/-2)
-```diff
-@@ -86,7 +86,7 @@ fn shard(payload: &[u8]) -> MutexGuard<'static, Shard> {
- /// between ticks while still reading and writing the underlying cache backend.
- /// Passing `false` also drops any payloads already kept.
- pub fn set_enabled(enabled: bool) {
--    ENABLED.store(enabled, Ordering::Relaxed);
-+    ENABLED.store(enabled, Ordering::Release);
-     if !enabled {
-         if let Some(shards) = KEPT.get() {
-             for shard in shards {
-@@ -130,7 +130,7 @@ fn count(outcome: &'static str) {
- /// `decode` of a copy of them, kept when it succeeds and the payload is at
- /// most [`LARGE_PAYLOAD`] bytes.
- pub(crate) fn decoded(payload: &[u8], decode: impl FnOnce(&Bytes) -> Result<Value>) -> Result<Value> {
--    if !ENABLED.load(Ordering::Relaxed) || payload.len() > LARGE_PAYLOAD {
-+    if !ENABLED.load(Ordering::Acquire) || payload.len() > LARGE_PAYLOAD {
-         count("uncached");
-         return decode(&Bytes::copy_from_slice(payload));
-     }
-@@ -166,6 +166,9 @@ fn decoded_large(payload: &[u8], decode: impl FnOnce(&Bytes) -> Result<Value>) -
-     let owned = Bytes::copy_from_slice(payload);
-     let value = decode(&owned)?;
-     let mut kept = large();
-+    if !ENABLED.load(Ordering::Acquire) {
-+        return Ok(value);
-+    }
-     if !kept.iter().any(|(b, _)| b[..] == owned[..]) {
-         kept.push((owned, value.clone()));
-     }
-@@ -176,7 +179,13 @@ fn decoded_large(payload: &[u8], decode: impl FnOnce(&Bytes) -> Result<Value>) -
- }
- 
- fn keep(payload: Bytes, value: Value) {
-+    if !ENABLED.load(Ordering::Acquire) {
-+        return;
-+    }
-     let mut shard = shard(&payload);
-+    if !ENABLED.load(Ordering::Acquire) {
-+        return;
-+    }
-     let size = payload.len();
-     if let Some(previous) = shard.values.put(payload, value) {
-         drop(previous);
-@@ -406,5 +415,23 @@ mod tests {
-             .unwrap();
-         }
-         assert_eq!(reenabled_calls, 1);
-+
-+        // An in-flight decode that finishes after `set_enabled(false)` must not repopulate the cache.
-+        let in_flight_small = encoded(&document("in-flight-small", 3));
-+        let in_flight_large = encoded(&document("in-flight-large", PAYLOAD));
-+        decoded(&in_flight_small, |b| {
-+            set_enabled(false);
-+            unserialize(b)
-+        })
-+        .unwrap();
-+        assert_eq!(kept(), (0, 0));
-+
-+        set_enabled(true);
-+        decoded(&in_flight_large, |b| {
-+            set_enabled(false);
-+            unserialize(b)
-+        })
-+        .unwrap();
-+        assert_eq!(kept_large(), (0, 0));
-     }
- }
-```
+http 1.6.0 (pulled in by the lock refresh) makes HeaderValue's &str
+conversions reject non-ASCII. The PHP fallback built its forwarded
+request from &str values, so a declined request with a non-ASCII user
+agent or cookie failed to reach PHP and answered Rust's 404
+(QRTokensCustomClientTest::testUserAgent on Users on Rust). Response
+heads dropped such values silently, e.g. a UTF-8 Content-Disposition.
 
-**File**: `crates/utopia/database/src/database/memo.rs` (modified, +2/-2)
-```diff
-@@ -16,12 +16,12 @@ static ENABLED: AtomicBool = AtomicBool::new(true);
- 
- /// Whether the process-wide in-memory model memos are enabled.
- pub(crate) fn is_enabled() -> bool {
--    ENABLED.load(Ordering::Relaxed)
-+    ENABLED.load(Ordering::Acquire)
- }
- 
- /// Enables or disables the process-wide in-memory model memos.
- pub(crate) fn set_enabled(enabled: bool) {
--    ENABLED.store(enabled, Ordering::Relaxed);
-+    ENABLED.store(enabled, Ordering::Release);
- }
- 
- /// Entries by key, each with when a read last used it.
-```
-
----
-
-### Incident Patch 2: `5136b948` (2026-12-16)
-**Commit Message**: feat(docs): a hidden debug menu, and crates listed only in it
-
-Typing `pink` anywhere but a text field opens a debug menu, and typing it
-again closes it; the choice is kept in this browser. While it is open,
-the crates named under `debug` in content/categories.json (clickhouse
-and mongo) are listed like the others: in the catalog, categories,
-menus, home page figures and board, map and vs PHP page. Everything only
-the menu shows is purple: the menu itself, those crates' names, their
-squares on the home page, their map arcs and their board blocks.
-
-Their pages still exist; the generator flags them and leaves them out
-of the site-wide figures (lines, PHP classes, pooled benchmarks), so the
-public numbers never count them. Also titles ClickHouse properly, and
-the Data description no longer names the two.
+Build both from the bytes, as http 1.5 accepted them.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/utopia/docs/README.md` (modified, +1/-0)
+**File**: `crates/appwrite/core/src/fallback.rs` (modified, +9/-3)
 ```diff
-@@ -32,6 +32,7 @@ The app serves on <http://localhost:3200>. `bun run generate` (`scripts/generate
- | Content | Source |
- |---|---|
- | Libraries | the crates in `crates/utopia/*` (their `Cargo.toml`), `packages/*`, and the `utopia-php/*` packages in `composer.lock`; the ones in `unlisted` in `content/categories.json` are left off |
-+| Debug only | `debug` in `content/categories.json`: libraries listed only while the hidden debug menu is open (type `pink` anywhere but a text field; again to close). Their pages exist, their names and cards show in purple, and the site-wide figures never count them |
- | Category | a crate's `[package.metadata.utopia]` `category` in its `Cargo.toml`, one of the categories `content/categories.json` defines (the build fails otherwise); for a library still only in PHP, the `libraries` map in that file |
- | Status | the library's `Library` in `crates/extension/src` (stable, or `switchable: true`), and whether its PHP package still declares classes |
- | PHP classes served from Rust | `crates/extension/tests/libraries.expected`, matched to packages by their PSR-4 namespaces |
-```
-
-**File**: `apps/utopia/docs/content/categories.json` (modified, +5/-1)
-```diff
-@@ -8,7 +8,7 @@
-     {
-       "id": "data",
-       "title": "Data",
--      "description": "Storing and querying data: databases and their queries, MongoDB and ClickHouse, caches, connection strings, files on disk and in S3, image previews and compression."
-+      "description": "Storing and querying data: databases and their queries, caches, connection strings, files on disk and in S3, image previews and compression."
-     },
-     {
-       "id": "messaging",
-@@ -55,5 +55,9 @@
-   "unlisted": [
-     "php-std",
-     "psr7"
-+  ],
-+  "debug": [
-+    "clickhouse",
-+    "mongo"
-   ]
- }
-```
-
-**File**: `apps/utopia/docs/scripts/generate.ts` (modified, +15/-7)
-```diff
-@@ -70,7 +70,7 @@ const git = async (...args: string[]) => (await $`git -C ${root} ${args}`.quiet(
- 
- /** `user-agent` → `User agent`, `http` → `HTTP`. */
- function title(slug: string) {
--  const named: Record<string, string> = { openapi: 'OpenAPI' }
-+  const named: Record<string, string> = { clickhouse: 'ClickHouse', openapi: 'OpenAPI' }
-   if (named[slug]) return named[slug]
-   if (['http', 'dns', 'dsn', 'cdn', 'cli', 'smtp', 'mqtt', 'nats', 'vcs', 'di'].includes(slug)) return slug.toUpperCase()
-   const words = slug.split('-').join(' ')
-@@ -591,9 +591,13 @@ const taxonomy = JSON.parse(readFileSync(join(app, 'content/categories.json'), '
-   categories: Omit<Category, 'libraries'>[]
-   libraries: Record<string, string>
-   unlisted: string[]
-+  debug: string[]
- }
- // Libraries left off the site, crate or PHP package: no page, card, map node, board entry or share of the totals.
- const unlisted = new Set(taxonomy.unlisted)
-+// Libraries listed only while the site's debug menu is open (typing `pink` opens it): their pages exist, but every
-+// list leaves them out otherwise, and the site-wide figures never count them.
-+const debugOnly = new Set(taxonomy.debug ?? [])
- 
- // Published crates only: a crate's page is its docs.rs reference, so one not yet on crates.io waits for its release.
- const docs = new Map<string, Rustdoc>()
-@@ -770,6 +774,7 @@ for (const c of crates) {
-   const summary: LibrarySummary = {
-     slug: c.slug,
-     title: title(c.slug),
-+    ...(debugOnly.has(c.slug) ? { debug: true } : {}),
-     category,
-     description: c.description ?? '',
-     // A crate the extension does not gate has no PHP library behind it: it is Rust and nothing else. A
-@@ -820,6 +825,7 @@ for (const [slug, { composer, dir, version }] of packages) {
-   summaries.push({
-     slug,
-     title: title(slug),
-+    ...(debugOnly.has(slug) ? { debug: true } : {}),
-     // Shown only on the vs PHP page, which does not group by category.
-     category: taxonomy.libraries[slug] ?? '',
-     // Composer descriptions are plain text, but some carry Markdown emphasis (`**easy to use**`).
-@@ -835,6 +841,8 @@ for (const [slug, { composer, dir, version }] of packages) {
-   })
- }
- summaries.sort((a, b) => a.slug.localeCompare(b.slug))
-+// What the site-wide figures count: every library but the debug-only ones.
-+const counted = summaries.filter((l) => !l.debug)
- 
- const index: Index = {
-   categories: taxonomy.categories.map((c) => ({ ...c, libraries: summaries.filter((l) => l.category === c.id).map((l) => l.slug) })).filter((c) => c.libraries.length),
-@@ -843,22 +851,22 @@ const index: Index = {
-   branch: (await git('rev-parse', '--abbrev-ref', 'HEAD')) || null,
-   generated_at: new Date().toISOString(),
-   commit_date: (await git('log', '-1', '--format=%cI')) || null,
--  size: { rust: sum(summaries.flatMap((l) => (l.size.rust ? [l.size.rust] : []))), php: sum(summaries.flatMap((l) => (l.size.php ? [l.size.php] : []))) },
--  classes: { rust: summaries.reduce((n, l) => n + l.classes.rust, 0), php: summaries.reduce((n, l) => n + (l.classes.php ?? 0), 0) },
-+  size: { rust: sum(counted.flatMap((l) => (l.size.rust ? [l.size.rust] : []))), php: sum(counted.flatMap((l) => (l.size.php ? [l.size.php] : []))) },
-+  classes: { rust: counted.reduce((n, l) => n + l.classes.rust, 0), php: counted.reduce((n, l) => n + (l.classes.php ?? 0), 0) },
-   bench: null,
-   repos: await repositories(),
- }
- // Every gated benchmark of the libraries with a page, pooled, so a library with many benchmarks weighs as many.
--const pooled = summaries.flatMap((l) => (l.bench ? gated(benchmarks(l.slug)!) : []))
-+const pooled = counted.flatMap((l) => (l.bench ? gated(benchmarks(l.slug)!) : []))
- // Each library's own mean, slowest first, and their median: the typical crate against its PHP package, which
- // neither one outlying benchmark nor a library with many benchmarks can sway. An even count takes the geometric
- // mean of the middle two, as ratios average.
--const means = summaries.flatMap((l) => (l.bench ? [{ slug: l.slug, title: l.title, speedup: l.bench.speedup }] : [])).sort((a, b) => a.speedup - b.speedup)
-+const means = counted.flatMap((l) => (l.bench ? [{ slug: l.slug, title: l.title, speedup: l.bench.speedup }] : [])).sort((a, b) => a.speedup - b.speedup)
- const middle = Math.floor(means.length / 2)
- const typical = means.length % 2 ? means[middle]?.speedup : Math.sqrt((means[middle - 1]?.speedup ?? 0) * (means[middle]?.speedup ?? 0))
- if (pooled.length)
-   index.bench = {
--    libraries: summaries.filter((l) => l.bench).length,
-+    libraries: counted.filter((l) => l.bench).length,
-     benchmarks: pooled.length,
-     faster: pooled.filter((x) => x > 1).length,
-     speedup: geomean(pooled),
-@@ -871,7 +879,7 @@ write('index.json', index)
- const kinds = (composer: Composer, name: string) => [...(composer.require?.[name] ? ['normal' as const] : []), ...(composer['require-dev']?.[name] ? ['dev' as const] : [])]
- const graph: Graph = {
-   nodes: [
--    ...summar
-```
-
-**File**: `apps/utopia/docs/src/components/Catalog.tsx` (modified, +2/-1)
-```diff
-@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
- import { Search, X } from 'lucide-react'
- import { LayoutToggle, LibraryList, Section } from './Page'
- import { crates, type Index, type LibrarySummary } from '@/lib/docs'
-+import { useDebug } from '@/lib/prefs'
- import { epoch } from '@/lib/time'
- 
- /**
-@@ -58,7 +59,7 @@ function sorted(libs: LibrarySummary[], sort: Sort): LibrarySummary[] {
- }
- 
- export function Catalog({ index, filters, set }: { index: Index; filters: Filters; set: (patch: Filters) => void }) {
--  const all = crates(index.libraries)
-+  const all = crates(index.libraries, useDebug())
-   const bySlug = new Map(all.map((l) => [l.slug, l]))
-   const term = (filters.q ?? '').trim().toLowerCase()
-   const categoryTitle = new Map(index.categories.map((c) => [c.id, c.title]))
-```
-
-**File**: `apps/utopia/docs/src/components/Debug.tsx` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+import { Link, getRouteApi } from '@tanstack/react-router'
-+import { Bug, X } from 'lucide-react'
-+import { useEffect } from 'react'
-+import { setDebug, toggleDebug, useDebug } from '@/lib/prefs'
-+import { Generated } from './Time'
-+
-+const root = getRouteApi('__root__')
-+
-+/** The word that opens and closes the menu, typed anywhere but in a field. */
-+const WORD = 'pink'
-+
-+/** Typing `pink` outside a text field toggles the debug menu. */
-+function useWord() {
-+  useEffect(() => {
-+    let typed = ''
-+    const onKey = (e: KeyboardEvent) => {
-+      const target = e.target as HTMLElement | null
-+      if (e.metaKey || e.ctrlKey || e.altKey || target?.closest('input, textarea, select, [contenteditable="true"]')) return
-+      if (e.key.length !== 1) return
-+      typed = (typed + e.key.toLowerCase()).slice(-WORD.length)
-+      if (typed !== WORD) return
-+      typed = ''
-+      toggleDebug()
-+    }
-+    window.addEventListener('keydown', onKey)
-+    return () => window.removeEventListener('keydown', onKey)
-+  }, [])
-+}
-+
-+/**
-+ * The hidden debug menu, in purple like everything only it shows: the crates listed only while it is open
-+ * (`debug` in content/categories.json), and where the site's data comes from.
-+ */
-+export function DebugMenu() {
-+  useWord()
-+  const open = useDebug()
-+  const index = root.useLoaderData()
-+  if (!open || !index) return null
-+  const hidden = index.libraries.filter((l) => l.debug)
-+  return (
-+    <aside aria-label="Debug" className="fixed right-4 bottom-4 z-50 grid w-[280px] max-w-[calc(100vw-2rem)] gap-3 border border-debug-line bg-background p-4 text-[12.5px] shadow-lg">
-+      <div className="flex items-center justify-between gap-2">
-+        <span className="label flex items-center gap-2 text-debug">
-+          <Bug className="size-3.5" />
-+          Debug
-+        </span>
-+        <button type="button" onClick={() => setDebug(false)} aria-label="Close the debug menu" className="inline-flex size-6 items-center justify-center text-muted-foreground hover:text-debug">
-+          <X className="size-3.5" />
-+        </button>
-+      </div>
-+      <div className="grid gap-1.5">
-+        <span className="text-muted-foreground">Listed only while this menu is open:</span>
-+        <div className="flex flex-wrap gap-1.5">
-+          {hidden.map((l) =>
-+            l.rust ? (
-+              <Link key={l.slug} to="/$lib" params={{ lib: l.slug }} className="bg-debug-soft px-1.5 py-0.5 font-mono text-[11.5px] text-debug hover:underline">
-+                {l.rust.name}
-+              </Link>
-+            ) : (
-+              <span key={l.slug} className="bg-debug-soft px-1.5 py-0.5 font-mono text-[11.5px] text-debug">
-+                {l.php?.package ?? l.slug}
-+              </span>
-+            ),
-+          )}
-+        </div>
-+      </div>
-+      <div className="border-t border-border pt-2 font-mono text-[11px] text-muted-foreground">
-+        <Generated at={index.generated_at} commit={index.commit} commitDate={index.commit_date} />
-+      </div>
-+      <span className="font-mono text-[10.5px] text-muted-foreground">Type {WORD} to close.</span>
-+    </aside>
-+  )
-+}
-```
-
-**File**: `apps/utopia/docs/src/components/Factory.tsx` (modified, +6/-2)
-```diff
-@@ -414,12 +414,15 @@ function Furniture({ plan }: { plan: Plan }) {
- /** The drawing itself: the board and the blocks, with the loop writing their positions straight to the DOM. */
- const Scene = memo(function Scene({
-   plan,
-+  debug,
-   onBlock,
-   onLeave,
-   onOpen,
-   label,
- }: {
-   plan: Plan
-+  /** Crates listed only while the debug menu is open, drawn in its purple. */
-+  debug: Set<string>
-   onBlock: (b: Block) => void
-   onLeave: () => void
-   onOpen: (slug: string) => void
-@@ -458,7 +461,7 @@ const Scene = memo(function Scene({
-         </g>
-         <g data-blocks>
-           {drawn.map((b) => (
--            <g key={b.order} data-block={b.order} className={`blk ${b.shape}`} onPointerEnter={() => onBlock(b)} onClick={() => onOpen(b.slug)}>
-+            <g key={b.order} data-block={b.order} className={`blk ${b.shape}${debug.has(b.slug) ? ' debug' : ''}`} onPointerEnter={() => onBlock(b)} onClick={() => onOpen(b.slug)}>
-               <g>
-                 <Faces b={b} />
-               </g>
-@@ -653,6 +656,7 @@ export function Factory({ plan, libraries }: { plan: Plan; libraries: LibrarySum
-   const onOpen = useCallback((slug: string) => navigate({ to: '/$lib', params: { lib: slug } }), [navigate])
- 
-   const bySlug = useMemo(() => new Map(libraries.map((l) => [l.slug, l])), [libraries])
-+  const debug = useMemo(() => new Set(libraries.filter((l) => l.debug).map((l) => l.slug)), [libraries])
-   const uses = useMemo(() => new Map(plan.shared), [plan])
-   const focus = hover?.slug ?? readout.focus
-   const lib = focus ? bySlug.get(focus) : undefined
-@@ -671,7 +675,7 @@ export function Factory({ plan, libraries }: { plan: Plan; libraries: LibrarySum
- 
-   return (
-     <div ref={host} className="factory relative grid gap-4">
--      <Scene plan={plan} onBlock={onBlock} onLeave={onLeave} onOpen={onOpen} label={label} />
-+      <Scene plan={plan} debug={debug} onBlock={onBlock} onLeave={onLeave} onOpen={onOpen} label={label} />
- 
-       {/* The readout: what the board is doing, the log of placed blocks, and the block in focus. Under the board on phones, in its top corner wider. */}
-       <div className="pointer-events-none grid w-full max-w-[320px] min-w-0 content-start gap-3 font-mono text-[11px] md:absolute md:top-0 md:left-0">
-```
-
-**File**: `apps/utopia/docs/src/components/Header.tsx` (modified, +3/-1)
-```diff
-@@ -2,6 +2,7 @@ import { Link, getRouteApi, useMatch, useRouterState } from '@tanstack/react-rou
- import { BookMarked, ChevronDown, Menu as MenuIcon } from 'lucide-react'
- import { useEffect, useRef, useState } from 'react'
- import { DiscordMark, GitHubMark, Logo } from './Logo'
-+import { useDebug } from '@/lib/prefs'
- import { item, menuCategories } from './Sidebar'
- 
- const root = getRouteApi('__root__')
-@@ -14,6 +15,7 @@ const pressed = 'bg-sidebar-accent/60 text-sidebar-strong'
- /** The categories, from the header: a panel of the same rows as the drawer's, opened on click. */
- function CategoriesMenu() {
-   const index = root.useLoaderData()
-+  const debug = useDebug()
-   const path = useRouterState({ select: (s) => s.location.pathname })
-   const [open, setOpen] = useState(false)
-   const box = useRef<HTMLDivElement>(null)
-@@ -43,7 +45,7 @@ function CategoriesMenu() {
-       </button>
-       {open ? (
-         <nav id="categories-menu" aria-label="Categories" className="absolute top-full left-0 -mt-px grid w-[260px] gap-px border border-border bg-background p-3">
--          {menuCategories(index).map(({ category: c, count }) => (
-+          {menuCategories(index, debug).map(({ category: c, count }) => (
-             <Link key={c.id} to="/categories/$category" params={{ category: c.id }} className={item}>
-               <span className="truncate">{c.title}</span>
-               <span className="ml-auto font-mono text-[10px] text-muted-foreground tabular-nums">{count}</span>
-```
-
-**File**: `apps/utopia/docs/src/components/Hero.tsx` (modified, +9/-4)
-```diff
-@@ -7,6 +7,7 @@ import { Factory, type Plan } from './Factory'
- import { shortLines } from './Size'
- import { Time } from './Time'
- import { crates, formatCount, type Index } from '@/lib/docs'
-+import { useDebug } from '@/lib/prefs'
- import { epoch } from '@/lib/time'
- 
- // The user-agent guide's first example, compiled and run in CI.
-@@ -77,7 +78,7 @@ function Ends({ left, right }: { left: ReactNode; right: ReactNode }) {
-  * (the share documented), their examples (one bar per crate) and their source (code against comments).
-  */
- function Metrics({ index }: { index: Index }) {
--  const published = crates(index.libraries)
-+  const published = crates(index.libraries, useDebug())
-   const categories = new Set(published.map((l) => l.category)).size
-   const items = published.reduce((n, l) => n + l.counts.items, 0) || 1
-   const documented = published.reduce((n, l) => n + l.counts.documented, 0)
-@@ -86,7 +87,11 @@ function Metrics({ index }: { index: Index }) {
-   const perCrate = published.map((l) => ({ slug: l.slug, title: l.title, examples: l.counts.examples })).sort((a, b) => b.examples - a.examples)
-   const most = perCrate[0]?.examples || 1
-   const guides = published.filter((l) => l.counts.guide).length
--  const lines = index.size.rust
-+  // The shown crates' lines, so the figure counts what the squares do (the debug-only crates too while debug is open).
-+  const lines = published.reduce(
-+    (t, l) => (l.size.rust ? { total: t.total + l.size.rust.total, code: t.code + l.size.rust.code, comments: t.comments + l.size.rust.comments, blank: t.blank + l.size.rust.blank } : t),
-+    { total: 0, code: 0, comments: 0, blank: 0 },
-+  )
-   return (
-     <div className="relative mx-auto grid w-full max-w-[1100px] border-y border-foreground bg-background sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-border max-sm:[&>*+*]:border-t sm:max-lg:[&>*:nth-child(n+3)]:border-t sm:[&>*:nth-child(even)]:border-l lg:[&>*+*]:border-l">
-       <Metric
-@@ -103,7 +108,7 @@ function Metrics({ index }: { index: Index }) {
-         drawing={
-           <span className="grid max-w-[260px] grid-cols-[repeat(18,minmax(0,1fr))] gap-[3px]" role="img" aria-label={`${published.length} crates`}>
-             {published.map((l) => (
--              <span key={l.slug} className="aspect-square bg-rust" title={l.rust?.name ?? l.title} />
-+              <span key={l.slug} className={`aspect-square ${l.debug ? 'bg-debug' : 'bg-rust'}`} title={l.rust?.name ?? l.title} />
-             ))}
-           </span>
+@@ -215,11 +215,11 @@ impl Fallback {
+                 continue;
+             }
+             for value in values {
+-                forwarded = forwarded.header(name, value);
++                forwarded = forwarded.header(name, header_value(value)?);
+             }
          }
-@@ -187,7 +192,7 @@ function Metrics({ index }: { index: Index }) {
- export function Hero({ index, factory }: { index: Index; factory: Plan | null }) {
-   const start = index.libraries.find((l) => l.slug === 'user-agent' && l.rust)
-   const install = `cargo add ${start?.rust?.name ?? 'utopia-user-agent'}`
--  const latest = crates(index.libraries).sort((a, b) => epoch(b.released) - epoch(a.released))[0]
-+  const latest = crates(index.libraries, useDebug()).sort((a, b) => epoch(b.released) - epoch(a.released))[0]
-   return (
-     <section className="grid grid-cols-[minmax(0,1fr)] gap-20 pt-10 pb-4 sm:pt-16">
-       {/* The opening: one centred column (news, claim, pitch, actions, install), the figures, and the board on the same axis below. */}
+         for line in request.cookie_lines() {
+-            forwarded = forwarded.header(http::header::COOKIE, line);
++            forwarded = forwarded.header(http::header::COOKIE, header_value(line)?);
+         }
+         let client = request.header_line("x-forwarded-for");
+         let socket = request.remote_addr().map(|address| address.to_string());
+@@ -228,7 +228,7 @@ impl Fallback {
+             (client, socket) => client.or(socket),
+         };
+         if let Some(chain) = chain {
+-            forwarded = forwarded.header("x-forwarded-for", chain);
++            forwarded = forwarded.header("x-forwarded-for", header_value(&chain)?);
+         }
+         forwarded = forwarded.header(MARKER, "1");
+         let forwarded = forwarded.body(request.body().clone()).map_err(|_| "request")?;
+@@ -245,3 +245,9 @@ impl Fallback {
+         Ok(response)
+     }
+ }
++
++/// `value` as a header value, its bytes as they came: http 1.6 refuses non-ASCII text from a
++/// `&str`, but a header may carry it (obs-text), and PHP takes it as sent.
++fn header_value(value: &str) -> Result<http::HeaderValue, &'static str> {
++    http::HeaderValue::from_bytes(value.as_bytes()).map_err(|_| "request")
++}
+```
+
+**File**: `crates/appwrite/core/src/platform/layers.rs` (modified, +15/-0)
+```diff
+@@ -727,6 +727,21 @@ mod tests {
+         assert!(points[0].attributes.iter().any(|(name, value)| name == "reason" && *value == "disabled".into()));
+     }
+ 
++    /// A user agent PHP's clients send with a Latin-1 byte (read as U+FFFD) or in UTF-8: forwarded
++    /// as is, though http 1.6 refuses non-ASCII text from a `&str`.
++    #[utopia_async::test]
++    async fn php_serves_a_declined_request_with_a_non_ascii_header() {
++        let (endpoint, sent) = php();
++        let telemetry = MemoryTelemetry::new();
++        let mut service = FallbackLayer::new(fallback(&endpoint, &telemetry)).layer(Declining { reason: "notFound" });
++
++        for agent in ["Chrome Caf\u{FFFD}/1.0", "Chrome Café/1.0"] {
++            assert_eq!(answer(&mut service, "POST", &[("user-agent", agent), ("cookie", "a=é")]).await, (200, false));
++        }
++        assert_eq!(sent.load(std::sync::atomic::Ordering::SeqCst), 2);
++        assert_eq!(outcomes(&telemetry), ["forwarded"; 2]);
++    }
++
+     #[utopia_async::test]
+     async fn php_serves_unmatched_requests_once() {
+         let (endpoint, sent) = php();
+```
+
+**File**: `crates/utopia/http/src/response.rs` (modified, +12/-1)
+```diff
+@@ -972,7 +972,9 @@ fn head_response(
+             for (name, values) in headers {
+                 let Ok(name) = HeaderName::from_bytes(name.as_bytes()) else { continue };
+                 for v in values {
+-                    if let Ok(v) = HeaderValue::from_str(v) {
++                    // From the bytes: http 1.6 refuses non-ASCII text from a `&str` (obs-text,
++                    // e.g. a UTF-8 file name), which PHP sends as it is.
++                    if let Ok(v) = HeaderValue::from_bytes(v.as_bytes()) {
+                         headers_out.append(name.clone(), v);
+                     }
+                 }
+@@ -999,6 +1001,15 @@ fn head_response(
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn non_ascii_header_values_are_sent() {
++        let mut r = Response::with_body(StatusCode::OK, "text/plain", "");
++        r.add_header("content-disposition", "attachment; filename=\"café.txt\"");
++        let http = r.into_http();
++        let value = http.headers().get("content-disposition").expect("header kept");
++        assert_eq!(value.as_bytes(), "attachment; filename=\"café.txt\"".as_bytes());
++    }
++
+     #[test]
+     fn staged_stream() {
+         use http_body_util::BodyExt;
 ```
 
 ---
 
-### Incident Patch 3: `4353f144` (2026-12-16)
-**Commit Message**: fix: preserve omitted project settings and derive search and maps under lock
+### Incident Patch 2: `e6e9c428` (2026-12-19)
+**Commit Message**: test(database): add MongoDB to the concurrent update test; fail on a missing CI fixture
 
-**File**: `src/Appwrite/Platform/Modules/Databases/Http/Databases/Collections/Update.php` (modified, +18/-18)
-```diff
-@@ -88,19 +88,9 @@ public function action(string $databaseId, string $collectionId, ?string $name,
-             throw new Exception(Exception::DATABASE_NOT_FOUND, params: [$databaseId]);
-         }
- 
--        $collection = $dbForProject->getDocument('database_' . $database->getSequence(), $collectionId);
--        if ($collection->isEmpty()) {
--            throw new Exception($this->getNotFoundException(), params: [$collectionId]);
--        }
--
--        $searchName = $name ?? $collection->getAttribute('name');
--        $searchDescription = $description ?? $collection->getAttribute('description', '');
--
-         // Map aggregate permissions into the multiple permissions they represent.
-         $permissions = Permission::aggregate($permissions);
- 
--        // Omitted settings stay out of the update, which keeps the ones the row it locks holds. The ones read above could
--        // undo another update: bring back removed permissions, turn document security off or re-enable the collection.
-         $updates = \array_filter([
-             'name' => $name ?: null,
-             'description' => $description,
-@@ -109,14 +99,24 @@ public function action(string $databaseId, string $collectionId, ?string $name,
-             'enabled' => $enabled,
-         ], static fn (mixed $value): bool => $value !== null);
- 
--        $collection = $dbForProject->updateDocument(
--            'database_' . $database->getSequence(),
--            $collectionId,
--            new Document([
--                ...$updates,
--                'search' => \implode(' ', [$collectionId, $searchName, $searchDescription]),
--            ])
--        );
-+        $collection = $dbForProject->withTransaction(function () use ($dbForProject, $database, $collectionId, $name, $description, $updates): Document {
-+            $collection = $dbForProject->getDocument('database_' . $database->getSequence(), $collectionId, forUpdate: true);
-+            if ($collection->isEmpty()) {
-+                throw new Exception($this->getNotFoundException(), params: [$collectionId]);
-+            }
-+
-+            $searchName = $name ?: $collection->getAttribute('name');
-+            $searchDescription = $description ?? $collection->getAttribute('description', '');
-+
-+            return $dbForProject->updateDocument(
-+                'database_' . $database->getSequence(),
-+                $collectionId,
-+                new Document([
-+                    ...$updates,
-+                    'search' => \implode(' ', [$collectionId, $searchName, $searchDescription]),
-+                ])
-+            );
-+        });
- 
-         $dbForDatabases = $getDatabasesDB($database, $collection);
-         $dbForDatabases->updateCollection('database_' . $database->getSequence() . '_collection_' . $collection->getSequence(), new CollectionUpdate(permissions: $permissions, documentSecurity: $documentSecurity));
-```
+MongoDB serializes through a session transaction and a retried write
+conflict, not a row lock, so it gets its own case. In CI's database-crate job
+a missing server now fails the test instead of skipping, so a pass means the
+writers ran. The readback line says snapshot, not held, for SQLite.
 
-**File**: `src/Appwrite/Platform/Modules/Databases/Http/Databases/Update.php` (modified, +19/-17)
-```diff
-@@ -70,30 +70,32 @@ public function __construct()
- 
-     public function action(string $databaseId, ?string $name, ?bool $enabled, ?string $description, UtopiaResponse $response, Database $dbForProject, Event $queueForEvents): void
-     {
--        $database = $dbForProject->getDocument('databases', $databaseId);
-+        $database = $dbForProject->withTransaction(function () use ($dbForProject, $databaseId, $name, $description, $enabled): Document {
-+            $database = $dbForProject->getDocument('databases', $databaseId, forUpdate: true);
- 
--        if ($database->isEmpty() || $this->isDatabaseTypeMismatch($database)) {
--            throw new Exception(Exception::DATABASE_NOT_FOUND, params: [$databaseId]);
--        }
-+            if ($database->isEmpty() || $this->isDatabaseTypeMismatch($database)) {
-+                throw new Exception(Exception::DATABASE_NOT_FOUND, params: [$databaseId]);
-+            }
- 
--        $updates = new Document();
-+            $updates = new Document();
- 
--        if ($name) {
--            $updates->setAttribute('name', $name);
--        }
-+            if ($name) {
-+                $updates->setAttribute('name', $name);
-+            }
- 
--        if (!\is_null($description)) {
--            $updates->setAttribute('description', $description);
--        }
-+            if (!\is_null($description)) {
-+                $updates->setAttribute('description', $description);
-+            }
- 
--        if (!\is_null($enabled)) {
--            $updates->setAttribute('enabled', $enabled);
--        }
-+            if (!\is_null($enabled)) {
-+                $updates->setAttribute('enabled', $enabled);
-+            }
- 
--        $searchName = $name ?? $database->getAttribute('name');
-+            $searchName = $name ?: $database->getAttribute('name');
- 
--        $database = $dbForProject->updateDocument('databases', $databaseId, $updates
--            ->setAttribute('search', implode(' ', [$databaseId, $searchName, $description ?? $database->getAttribute('description', '')])));
-+            return $dbForProject->updateDocument('databases', $databaseId, $updates
-+                ->setAttribute('search', implode(' ', [$databaseId, $searchName, $description ?? $database->getAttribute('description', '')])));
-+        });
- 
-         $queueForEvents
-             ->setParam('databaseId', $database->getId())
-```
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/Appwrite/Platform/Modules/Databases/Http/VectorsDB/Collections/Update.php` (modified, +20/-20)
+**File**: `crates/appwrite/databases/src/readback.rs` (modified, +25/-5)
 ```diff
-@@ -85,16 +85,9 @@ public function action(string $databaseId, string $collectionId, ?string $name,
-             throw new Exception(Exception::DATABASE_NOT_FOUND);
-         }
- 
--        $collection = $dbForProject->getDocument('database_' . $database->getSequence(), $collectionId);
--        if ($collection->isEmpty()) {
--            throw new Exception($this->getNotFoundException());
--        }
--
-         // Map aggregate permissions into the multiple permissions they represent.
-         $permissions = Permission::aggregate($permissions);
- 
--        // Omitted settings stay out of the update, which keeps the ones the row it locks holds. The ones read above could
--        // undo another update: bring back removed permissions, turn document security off or re-enable the collection.
-         $updates = \array_filter([
-             'name' => $name,
-             'dimension' => $dimensions,
-@@ -104,20 +97,27 @@ public function action(string $databaseId, string $collectionId, ?string $name,
-             'enabled' => $enabled,
-         ], static fn (mixed $value): bool => $value !== null);
- 
--        $updated = $dbForProject->updateDocument(
--            'database_' . $database->getSequence(),
--            $collectionId,
--            new Document([
--                ...$updates,
--                'search' => \implode(' ', [
--                    $collectionId,
--                    $name ?? $collection->getAttribute('name'),
--                    $description ?? $collection->getAttribute('description', ''),
--                ]),
--            ])
--        );
-+        $updated = $dbForProject->withTransaction(function () use ($dbForProject, $database, $collectionId, $name, $description, $updates): Document {
-+            $collection = $dbForProject->getDocument('database_' . $database->getSequence(), $collectionId, forUpdate: true);
-+            if ($collection->isEmpty()) {
-+                throw new Exception($this->getNotFoundException());
-+            }
-+
-+            return $dbForProject->updateDocument(
-+                'database_' . $database->getSequence(),
-+                $collectionId,
-+                new Document([
-+                    ...$updates,
-+                    'search' => \implode(' ', [
-+                        $collectionId,
-+                        $name ?? $collection->getAttribute('name'),
-+                        $description ?? $collection->getAttribute('description', ''),
-+                    ]),
-+                ])
-+            );
-+        });
- 
--        $dbForDatabases = $getDatabasesDB($database, $collection);
-+        $dbForDatabases = $getDatabasesDB($database, $updated);
-         $dbForDatabases->updateCollection('database_' . $database->getSequence() . '_collection_' . $updated->getSequence(), new CollectionUpdate(permissions: $permissions, documentSecurity: $documentSecurity));
- 
-         $queueForEvents
-```
-
-**File**: `src/Appwrite/Platform/Modules/Projects/Http/Projects/Auth/MockNumbers/Update.php` (modified, +9/-7)
-```diff
-@@ -49,17 +49,19 @@ public function action(string $projectId, array $numbers, Response $response, Da
-             $uniqueNumbers[$number['phone']] = $number['otp'];
-         }
- 
--        $project = $dbForPlatform->getDocument('projects', $projectId);
-+        $project = $dbForPlatform->withTransaction(function () use ($dbForPlatform, $projectId, $numbers): Document {
-+            $project = $dbForPlatform->getDocument('projects', $projectId, forUpdate: true);
- 
--        if ($project->isEmpty()) {
--            throw new Exception(Exception::PROJECT_NOT_FOUND);
--        }
-+            if ($project->isEmpty()) {
-+                throw new Exception(Exception::PROJECT_NOT_FOUND);
-+            }
- 
--        $auths = $project->getAttribute('auths', []);
-+            $auths = $project->getAttribute('auths', []);
- 
--        $auths['mockNumbers'] = $numbers;
-+            $auths['mockNumbers'] = $numbers;
- 
--        $project = $dbForPlatform->updateDocument('projects', $project->getId(), new Document(['auths' => $auths]));
-+            return $dbForPlatform->updateDocument('projects', $project->getId(), new Document(['auths' => $auths]));
-+        });
- 
-         $response->dynamic($project, Response::MODEL_PROJECT);
+@@ -105,6 +105,30 @@ impl Commit {
      }
+ }
+ 
++/// How an update guarded its row, for the mismatch line. SQLite has no row locks: its guarantee
++/// is that a write on a stale snapshot fails, so it never reads `held`.
++fn lock_word(adapter: &str, locked: Option<bool>) -> &'static str {
++    match (locked, adapter) {
++        (Some(true), "sqlite") => "snapshot",
++        (Some(true), _) => "held",
++        (Some(false), _) => "not_held",
++        (None, _) => "none",
++    }
++}
++
++#[cfg(test)]
++mod lock_words {
++    use super::lock_word;
++
++    #[test]
++    fn sqlite_never_claims_a_row_lock() {
++        assert_eq!(lock_word("sqlite", Some(true)), "snapshot");
++        assert_eq!(lock_word("mariadb", Some(true)), "held");
++        assert_eq!(lock_word("mongodb", Some(false)), "not_held");
++        assert_eq!(lock_word("postgres", None), "none");
++    }
++}
++
+ // Only log the comparison labels, never a document or a driver error.
+ struct MismatchLog {
+     route: &'static str,
+@@ -120,11 +144,7 @@ impl Drop for MismatchLog {
+         // Which engine wrote, and whether an update held its row until commit, so a mismatch
+         // from two writers that did not serialize tells itself apart from a bad write.
+         let adapter = self.detail.engine();
+-        let row_lock = match self.detail.row_locked() {
+-            Some(true) => "held",
+-            Some(false) => "not_held",
+-            None => "none",
+-        };
++        let row_lock = lock_word(adapter, self.detail.row_locked());
+         if matches!(route, "updateDocument" | "updateRow") {
+             tracing::info!(parent: None, route, word = "mismatch", reason = "none", ?fields, recheck, adapter, row_lock, "database update readback");
+         } else {
 ```
 
-**File**: `src/Appwrite/Platform/Modules/Projects/Http/Projects/Templates/Email/Delete.php` (modified, +9/-7)
+**File**: `crates/utopia/database/tests/concurrent_update.rs` (modified, +58/-16)
 ```diff
-@@ -46,15 +46,17 @@ public function action(string $projectId, string $type, string $locale, Response
-     {
-         $locale = $locale ?: System::getEnv('_APP_LOCALE', 'en');
+@@ -5,7 +5,9 @@
+ //! one a strictly later version. A readback that finds the same version with different content
+ //! reports a Mismatch, so equal versions would mean two writers overwrote each other unseen.
+ //!
+-//! The engines the Cloud shared tier runs. A server that is not reachable skips its test.
++//! The engines Cloud runs, and MongoDB, which has no row lock to rely on. A server that is not
++//! reachable skips its test, except in CI's `database-crate` job, where its fixtures are always
++//! up and a missing one fails the test, so a pass there means the writers really ran.
+ #![cfg(all(feature = "postgres", feature = "mariadb", feature = "mysql"))]
  
--        $project = $dbForPlatform->getDocument('projects', $projectId);
--        if ($project->isEmpty()) {
--            throw new Exception(Exception::PROJECT_NOT_FOUND);
--        }
-+        $dbForPlatform->withTransaction(function () use ($dbForPlatform, $projectId, $type, $locale): Document {
-+            $project = $dbForPlatform->getDocument('projects', $projectId, forUpdate: true);
-+            if ($project->isEmpty()) {
-+                throw new Exception(Exception::PROJECT_NOT_FOUND);
-+            }
+ use std::sync::Arc;
+@@ -14,24 +16,56 @@ use utopia_database::adapter::sql::driver::Config;
+ use utopia_database::adapter::sql::{Engine, Sql};
+ use utopia_database::{Attribute, Authorization, Collection, Database, Document, Kind, Value};
  
--        $templates = $project->getAttribute('templates', []);
--        unset($templates['email.' . $type . '-' . $locale]);
-+            $templates = $project->getAttribute('templates', []);
-+            unset($templates['email.' . $type . '-' . $locale]);
- 
--        $project = $dbForPlatform->updateDocument('projects', $project->getId(), new Document(['templates' => $templates]));
-+            return $dbForPlatform->updateDocument('projects', $project->getId(), new Document(['templates' => $templates]));
-+        });
- 
-         $response->noContent();
-     }
-```
-
-**File**: `src/Appwrite/Platform/Modules/Projects/Http/Projects/Update.php` (modified, +9/-3)
-```diff
-@@ -3,6 +3,7 @@
- namespace Appwrite\Platform\Modules\Projects\Http\Projects;
- 
- use Appwrite\Extend\Exception;
-+use Appwrite\Utopia\Request;
- use Appwrite\Utopia\Response;
- use Utopia\Database\Database;
- use Utopia\Database\Document;
-@@ -41,21 +42,21 @@ public function __construct()
-             ->param('legalCity', '', new Text(256), 'Project legal city. Max length: 256 chars.', true)
-             ->param('legalAddress', '', new Text(256), 'Project legal address. Max length: 256 chars.', true)
-             ->param('legalTaxId', '', new Text(256), 'Project legal tax ID. Max length: 256 chars.', true)
-+            ->inject('request')
-             ->inject('response')
-             ->inject('dbForPlatform')
-             ->callback($this->action(...));
-     }
- 
--    public function action(string $projectId, string $name, string $description, string $logo, string $url, string $legalName, string $legalCountry, string $legalState, string $legalCity, string $legalAddress, string $legalTaxId, Response $response, Database $dbForPlatform)
-+    public function action(string $projectId, string $name, string $description, string $logo, string $url, string $legalName, string $legalCountry, string $legalState, string $legalCity, string $legalAddress, string $legalTaxId, Request $request, Response $response, Database $dbForPlatform)
-     {
-         $project = $dbForPlatform->getDocument('projects', $projectId);
- 
-         if ($project->isEmpty()) {
-             throw new Exception(Exception::PROJECT_NOT_FOUND);
+-async fn open(engine: Engine, database: &str, namespace: &str) -> Option<Database> {
++/// No server: skip, unless CI promised the fixtures.
++fn unreachable(what: &str, reason: &str) {
++    assert_ne!(std::env::var("GITHUB_JOB").as_deref(), Ok("database-crate"), "{what} fixture missing: {reason}");
++    eprintln!("skipping {what}: {reason}");
++}
++
++#[derive(Clone, Copy, Debug)]
++enum Target {
++    Sql(Engine),
++    #[cfg(feature = "mongo")]
++    Mongo,
++}
++
++async fn open(target: Target, database: &str, namespace: &str) -> Option<Database> {
++    let adapter: Arc<dyn utopia_database::Adapter> = match target {
++        Target::Sql(engine) => Arc::new(connect_sql(engine).await?),
++        #[cfg(feature = "mongo")]
++        Target::Mongo => Arc::new(connect_mongo(database).await?),
++    };
++    let cache = Arc::new(utopia_cache::Cache::from_dyn(Arc::new(utopia_cache::None)));
++    let db = Database::new(adapter, cache);
++    db.set_authorization(Arc::new(Authorization::new(false)));
++    db.set_database(database).set_namespace(namespace);
++    Some(db)
++}
++
++#[cfg(feature = "mongo")]
++async fn connect_mongo(schema: &str) -> Option<utopia_database::adapter::mongo::Mongo> {
++    if std::net::TcpStream::connect(("127.0.0.1", 16717)).is_err() {
++        unreachable("MongoDB", "nothing on localhost:16717");
++        return None;
++    }
++    let config = utopia_mongo::Config::new(schema, "localhost", 16717, "root", "password");
++    let client = utopia_mongo::Client::new(config).unwrap();
++    Some(utopia_database::adapter::mongo::Mongo::new(Arc::new(client)).await.unwrap())
++}
++
++async fn connect_sql(engine: Engine) -> Option<Sql> {
+     let config = match engine {
+         Engine::Postgres => Config::postgres("localhost", 16432).user("root").password("password"),
+         Engine::MariaDb => Config::mysql("localhost", 16306).user("root").password("password"),
+         _ => Config::mysql("localhost", 16307).user("root").password("password"),
+     };
+-    let adapter = match Sql::connect(engine, config).await {
+-        Ok(adapter) => adapter,
++    match Sql::connect(engine, config).await {
++        Ok(adapter) => Some(adapter),
+         Err(error) => {
+-            eprintln!("skipping {engine:?}: {}", error.message());
+-            return None;
++            unreachable(&format!("{engine:?}"), error.message());
++            None
          }
+-    };
+-    let cache = Arc::new(utopia_cache::Cache::from_dyn(Arc::new(utopia_cache::None)));
+-    let db = Database::new(Arc::new(adapter), cache);
+-    db.set_authorization(Arc::new(Authorization::new(false)));
+-    db.set_database(database).set_namespace(namespace);
+-    Some(db)
++    }
+ }
  
--        $project = $dbForPlatform->updateDocument('projects', $project->getId(), new Document([
--            'name' => $name,
-+        $optional = \array_intersect_key([
-             'description' => $description,
-             'logo' => $logo,
-             'url' => $url,
-@@ -65,6 +66,11 @@ public function action(string $projectId, string $name, string $description, str
-             'legalCity' => $legalCity,
-             'legalAddress' => $legalAddress,
-             'legalTaxId' => $legalTaxId,
-+        ], $request->getParams());
+ fn patch(value: &str) -> Document {
+@@ -41,7 +75,7 @@ fn patch(value: &str) -> Document {
+     document
+ }
+ 
+-async fn check(engine: Engine, label: &str) {
++async fn check(engine: Target, label: &str) {
+     let (database, namespace) = (format!("conc_{label}"), "ns");
+     let Some(main) = open(engine, &database, namespace).await else { return };
+     let _ = main.delete(Some(&database)).await;
+@@ -101,15 +135,23 @@ async fn check(engine: Engine, label: &str) {
+ 
+ #[utopia_async::test(threads = 4)]
+ async fn concurrent_updates_serialize_on_mariadb() {
+-    check(Engine::MariaDb, "maria").await;
++    check(Target::Sql(Engine::MariaDb), "maria").await;
+ }
+ 
+ #[utopia_async::test(threads = 4)]
+ async fn concurrent_updates_serialize_on_mysql() {
+-    check(Engine::MySql, "mysql").await;
++    check(Target::Sql(Engine::MySql), "mysql").await;
+ }
+ 
+ #[utopia_async::test(threads = 4)]
+ async fn concurrent_updates_serialize_on_postgres() {
+-    check(Engine::Postgres, "pg").await;
++    check(Target::Sql(Engine::Postgres), "pg").await;
++}
 +
-+        $project = $dbForPlatform->updateDocument('projects', $project->getId(), new Document([
-+            ...$optional,
-+            'name' => $name,
-             'search' => implode(' ', [$projectId, $name]),
-         ]));
-         $dbForPlatform->purgeCachedDocument('projects', $project->getId());
++/// MongoDB: a single-node replica set. Its `locks_rows` holds only inside a session transaction,
++/// so this is the engine most likely to let two writers share a version.
++#[cfg(feature = "mongo")]
++#[utopia_async::test(threads = 4)]
++async fn concurrent_updates_serialize_on_mongo() {
++    check(Target::Mongo, "mongo").await;
+ }
 ```
 
-**File**: `src/Appwrite/Platform/Modules/Storage/Http/Buckets/Update.php` (modified, +13/-13)
+---
+
+### Incident Patch 3: `913dc140` (2026-12-19)
+**Commit Message**: Merge pull request #17531 from appwrite/fix/cargo-lock-maintenance-blockers
+
+fix(rust): keep libzstd 1.5.7, ring-only TLS and non-ASCII headers across lock refreshes
+
+**File**: `Cargo.lock` (modified, +264/-244)
 ```diff
-@@ -99,17 +99,9 @@ public function action(
-         Database $dbForProject,
-         Event $queueForEvents
-     ) {
--        $bucket = $dbForProject->getDocument('buckets', $bucketId);
+@@ -46,7 +46,7 @@ checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
+ dependencies = [
+  "cipher 0.5.2",
+  "cpubits",
+- "cpufeatures 0.3.1",
++ "cpufeatures 0.3.2",
+  "zeroize",
+ ]
+ 
+@@ -66,12 +66,12 @@ dependencies = [
+ 
+ [[package]]
+ name = "ahash"
+-version = "0.8.15"
++version = "0.8.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
++checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
+ dependencies = [
+  "cfg-if",
+- "getrandom 0.4.3",
++ "getrandom 0.4.4",
+  "once_cell",
+  "serde",
+  "version_check",
+@@ -131,9 +131,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "appwrite"
+@@ -575,9 +575,9 @@ checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
+ 
+ [[package]]
+ name = "arrayvec"
+-version = "0.7.8"
++version = "0.7.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
++checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+ 
+ [[package]]
+ name = "as-slice"
+@@ -613,7 +613,7 @@ dependencies = [
+  "nuid",
+  "pin-project",
+  "portable-atomic",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "regex",
+  "ring",
+  "rustls-native-certs",
+@@ -654,9 +654,9 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
+ 
+ [[package]]
+ name = "autocfg"
+-version = "1.5.1"
++version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
++checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+ [[package]]
+ name = "av-scenechange"
+@@ -703,9 +703,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "backon"
+-version = "1.6.0"
++version = "1.7.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cffb0e931875b666fc4fcb20fee52e9bbd1ef836fd9e9e04ec21555f9f85f7ef"
++checksum = "bb749c29d5eec277b9d87fa91883d43b3c11057adf8c4c6e1a257943ecbcdf9b"
+ dependencies = [
+  "fastrand",
+ ]
+@@ -844,9 +844,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.1"
++version = "0.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+ dependencies = [
+  "hybrid-array",
+  "zeroize",
+@@ -864,9 +864,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "brotli"
+-version = "9.1.3"
++version = "9.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
++checksum = "3f0a0059e8bade81e72d4f7f1c4a13f23b8463f325e2c847b0eb144fd795d8d2"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -875,9 +875,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "brotli-decompressor"
+-version = "6.4.1"
++version = "6.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
++checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -932,9 +932,9 @@ checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
+ 
+ [[package]]
+ name = "bumpalo"
+-version = "3.20.3"
++version = "3.20.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
++checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+ 
+ [[package]]
+ name = "bytecheck"
+@@ -987,9 +987,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "byteorder"
+-version = "1.5.0"
++version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
++checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ 
+ [[package]]
+ name = "byteorder-lite"
+@@ -999,9 +999,9 @@ checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
+ 
+ [[package]]
+ name = "bytes"
+-version = "1.12.1"
++version = "1.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
++checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ dependencies = [
+  "serde",
+ ]
+@@ -1049,9 +1049,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cc"
+-version = "1.11.1"
++version = "1.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-c
+```
+
+**File**: `Cargo.toml` (modified, +7/-2)
+```diff
+@@ -216,6 +216,10 @@ tokio-rustls = { version = "0.26", default-features = false, features = ["ring",
+ # libzstd 1.5.7, built from source and linked statically, as PHP's ext-zstd links it. No
+ # `zstdmt`: multithreaded compression would start threads in a process that forks.
+ zstd-safe = { version = "8", default-features = false, features = ["std"] }
++# The libzstd zstd-safe builds: pinned exactly, because zstd-sys ships new libzstd releases in
++# patch and minor versions (2.2.0 bundles 1.6.0) and utopia-compression's output must stay
++# byte for byte PHP's. Move it only together with the libzstd PHP's ext-zstd links.
++zstd-sys = { version = "=2.1.2", default-features = false }
+ # libwebp, built from source and linked statically: lossy WebP. utopia-image's `libwebp` feature.
+ webp = { version = "0.3", default-features = false }
+ 
+@@ -259,8 +263,9 @@ time = "0.3"
+ tokio-postgres = { version = "0.7.12", default-features = false, features = ["runtime"] }
+ # The official MongoDB driver (utopia-mongo, and utopia-database's Mongo adapter through it)
+ # and its BSON library; pure Rust, TLS on the workspace's rustls (ring). No SRV resolver: hosts
+-# are dialled directly, as utopia-php/mongo dials them.
+-mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls"] }
++# are dialled directly, as utopia-php/mongo dials them. Held below 3.11: its `rustls-tls` feature
++# hard-wires aws-lc-rs (no ring option), which would put a second rustls provider in the graph.
++mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls"] }
+ bson = { version = "3.1", features = ["serde_json-1"] }
+ 
+ # AES-256-GCM for appwrite-core's encrypted attributes (the `encrypt` filter), which PHP
+```
+
+**File**: `apps/task-schedule-alerts/Cargo.lock` (modified, +9/-66)
+```diff
+@@ -151,28 +151,6 @@ version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+-[[package]]
+-name = "aws-lc-rs"
+-version = "1.20.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
+-dependencies = [
+- "aws-lc-sys",
+- "zeroize",
+-]
 -
--        if ($bucket->isEmpty()) {
--            throw new Exception(Exception::STORAGE_BUCKET_NOT_FOUND);
--        }
+-[[package]]
+-name = "aws-lc-sys"
+-version = "0.48.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
+-dependencies = [
+- "cc",
+- "cmake",
+- "dunce",
+- "pkg-config",
+-]
 -
-         // Map aggregate permissions into the multiple permissions they represent.
-         $permissions = Permission::aggregate($permissions);
+ [[package]]
+ name = "backon"
+ version = "1.7.1"
+@@ -229,9 +207,9 @@ dependencies = [
  
--        // Omitted settings stay out of the update, which keeps the ones the row it locks holds. The ones read above could
--        // undo another update: bring back removed permissions, turn file security off or re-enable the bucket.
-         $updates = \array_filter([
-             '$permissions' => $permissions,
-             'fileSecurity' => $fileSecurity,
-@@ -124,11 +116,19 @@ public function action(
-             'stripMetadata' => $stripMetadata,
-         ], static fn (mixed $value): bool => $value !== null);
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.2"
++version = "0.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+ dependencies = [
+  "hybrid-array",
+ ]
+@@ -290,13 +268,11 @@ dependencies = [
  
--        $bucket = $dbForProject->updateDocument('buckets', $bucket->getId(), new Document([
--            ...$updates,
--            'name' => $name,
--            'search' => implode(' ', [$bucket->getId(), $name, $description ?? $bucket->getAttribute('description', '')]),
--        ]));
-+        $bucket = $dbForProject->withTransaction(function () use ($dbForProject, $bucketId, $name, $description, $updates): Document {
-+            $bucket = $dbForProject->getDocument('buckets', $bucketId, forUpdate: true);
+ [[package]]
+ name = "cc"
+-version = "1.14.0"
++version = "1.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
++checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
+ dependencies = [
+  "find-msvc-tools",
+- "jobserver",
+- "libc",
+  "shlex",
+ ]
+ 
+@@ -317,15 +293,6 @@ dependencies = [
+  "rand_core 0.10.1",
+ ]
+ 
+-[[package]]
+-name = "cmake"
+-version = "0.1.58"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
+-dependencies = [
+- "cc",
+-]
+-
+ [[package]]
+ name = "cmov"
+ version = "0.5.4"
+@@ -617,7 +584,7 @@ version = "0.11.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+ dependencies = [
+- "block-buffer 0.12.2",
++ "block-buffer 0.12.3",
+  "const-oid 0.10.3",
+  "crypto-common 0.2.2",
+  "ctutils",
+@@ -634,12 +601,6 @@ dependencies = [
+  "syn 3.0.10",
+ ]
+ 
+-[[package]]
+-name = "dunce"
+-version = "1.0.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
+-
+ [[package]]
+ name = "ed25519"
+ version = "2.2.3"
+@@ -1282,16 +1243,6 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
+-[[package]]
+-name = "jobserver"
+-version = "0.1.36"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2"
+-dependencies = [
+- "getrandom 0.4.4",
+- "libc",
+-]
+-
+ [[package]]
+ name = "js-sys"
+ version = "0.3.107"
+@@ -1485,9 +1436,9 @@ checksum = "851fac73f7fe22f6a3ab87f720ce509cae7c9fd08e7dd27866cc232dee07ccf4"
+ 
+ [[package]]
+ name = "mongodb"
+-version = "3.11.0"
++version = "3.10.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "60938225c35a391e1664afbfcfcf597959a6b0deaf55e9c7a32cd10944b21ec1"
++checksum = "526a3c2997c705268a415b470c16f97566dbe50ddf7e3bbe546d2f6f6b3782fc"
+ dependencies = [
+  "base64 0.22.1",
+  "bitflags",
+@@ -1823,12 +1774,6 @@ dependencies = [
+  "spki",
+ ]
+ 
+-[[package]]
+-name = "pkg-config"
+-version = "0.3.34"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+-
+ [[package]]
+ name = "portable-atomic"
+ version = "1.15.0"
+@@ -2136,7 +2081,6 @@ version = "0.23.49"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+ dependencies = [
+- "aws-lc-rs",
+  "log",
+  "once_cell",
+  "ring",
+@@ -2173,7 +2117,6 @@ version = "0.103.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
+ dependencies = [
+- "aws-lc-rs",
+  "ring",
+  "rustls-pki-types",
+  "untrusted",
+@@ -2458,9 +2401,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+ 
+ [[package]]
+ name = "smallvec"
+-version = "1.16.6"
++version = "1.16.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
++checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
+ 
+ [[package]]
+ name = "socket2"
+```
+
+**File**: `apps/task-schedule-alerts/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -22,7 +22,8 @@ mongodb = ["dep:mongodb", "dep:futures-util"]
+ [dependencies]
+ appwrite-worker = { path = "../../crates/appwrite/worker" }
+ futures-util = { version = "0.3", optional = true }
+-mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
++# Below 3.11: its `rustls-tls` hard-wires aws-lc-rs; TLS stays on ring like the workspace.
++mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
+ mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust"], optional = true }
+ redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
+ rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+```
+
+**File**: `apps/task-schedule-functions/Cargo.lock` (modified, +2/-59)
+```diff
+@@ -151,28 +151,6 @@ version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+-[[package]]
+-name = "aws-lc-rs"
+-version = "1.20.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
+-dependencies = [
+- "aws-lc-sys",
+- "zeroize",
+-]
+-
+-[[package]]
+-name = "aws-lc-sys"
+-version = "0.48.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
+-dependencies = [
+- "cc",
+- "cmake",
+- "dunce",
+- "pkg-config",
+-]
+-
+ [[package]]
+ name = "backon"
+ version = "1.7.1"
+@@ -295,8 +273,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
+ dependencies = [
+  "find-msvc-tools",
+- "jobserver",
+- "libc",
+  "shlex",
+ ]
+ 
+@@ -317,15 +293,6 @@ dependencies = [
+  "rand_core 0.10.1",
+ ]
+ 
+-[[package]]
+-name = "cmake"
+-version = "0.1.58"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
+-dependencies = [
+- "cc",
+-]
+-
+ [[package]]
+ name = "cmov"
+ version = "0.5.4"
+@@ -634,12 +601,6 @@ dependencies = [
+  "syn 3.0.10",
+ ]
+ 
+-[[package]]
+-name = "dunce"
+-version = "1.0.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
+-
+ [[package]]
+ name = "ed25519"
+ version = "2.2.3"
+@@ -1282,16 +1243,6 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
+-[[package]]
+-name = "jobserver"
+-version = "0.1.36"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2"
+-dependencies = [
+- "getrandom 0.4.4",
+- "libc",
+-]
+-
+ [[package]]
+ name = "js-sys"
+ version = "0.3.107"
+@@ -1485,9 +1436,9 @@ checksum = "851fac73f7fe22f6a3ab87f720ce509cae7c9fd08e7dd27866cc232dee07ccf4"
+ 
+ [[package]]
+ name = "mongodb"
+-version = "3.11.0"
++version = "3.10.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "60938225c35a391e1664afbfcfcf597959a6b0deaf55e9c7a32cd10944b21ec1"
++checksum = "526a3c2997c705268a415b470c16f97566dbe50ddf7e3bbe546d2f6f6b3782fc"
+ dependencies = [
+  "base64 0.22.1",
+  "bitflags",
+@@ -1823,12 +1774,6 @@ dependencies = [
+  "spki",
+ ]
+ 
+-[[package]]
+-name = "pkg-config"
+-version = "0.3.34"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+-
+ [[package]]
+ name = "portable-atomic"
+ version = "1.15.0"
+@@ -2136,7 +2081,6 @@ version = "0.23.49"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+ dependencies = [
+- "aws-lc-rs",
+  "log",
+  "once_cell",
+  "ring",
+@@ -2173,7 +2117,6 @@ version = "0.103.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
+ dependencies = [
+- "aws-lc-rs",
+  "ring",
+  "rustls-pki-types",
+  "untrusted",
+```
+
+**File**: `apps/task-schedule-functions/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -22,7 +22,8 @@ mongodb = ["dep:mongodb", "dep:futures-util"]
+ [dependencies]
+ appwrite-worker = { path = "../../crates/appwrite/worker" }
+ futures-util = { version = "0.3", optional = true }
+-mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
++# Below 3.11: its `rustls-tls` hard-wires aws-lc-rs; TLS stays on ring like the workspace.
++mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
+ mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust"], optional = true }
+ redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
+ rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+```
+
+**File**: `apps/task-stats-resources/Cargo.lock` (modified, +193/-195)
+```diff
+@@ -10,12 +10,12 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+ 
+ [[package]]
+ name = "ahash"
+-version = "0.8.15"
++version = "0.8.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
++checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
+ dependencies = [
+  "cfg-if",
+- "getrandom 0.4.3",
++ "getrandom 0.4.4",
+  "once_cell",
+  "serde",
+  "version_check",
+@@ -31,6 +31,15 @@ dependencies = [
+  "memchr",
+ ]
+ 
++[[package]]
++name = "android_system_properties"
++version = "0.1.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
++dependencies = [
++ "libc",
++]
 +
-+            if ($bucket->isEmpty()) {
-+                throw new Exception(Exception::STORAGE_BUCKET_NOT_FOUND);
-+            }
+ [[package]]
+ name = "appwrite-logging"
+ version = "0.1.0"
+@@ -89,15 +98,15 @@ version = "0.53.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "486635b3139935dcea5b88d219c5998aefa3c5b99e9a204312b93ac3aa10b30f"
+ dependencies = [
+- "base64",
++ "base64 0.22.1",
+  "bytes",
+  "futures-util",
+  "memchr",
+  "nkeys",
+  "nuid",
+  "pin-project",
+  "portable-atomic",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "regex",
+  "ring",
+  "rustls-native-certs",
+@@ -138,15 +147,15 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
+ 
+ [[package]]
+ name = "autocfg"
+-version = "1.5.1"
++version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
++checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+ [[package]]
+ name = "backon"
+-version = "1.6.0"
++version = "1.7.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cffb0e931875b666fc4fcb20fee52e9bbd1ef836fd9e9e04ec21555f9f85f7ef"
++checksum = "bb749c29d5eec277b9d87fa91883d43b3c11057adf8c4c6e1a257943ecbcdf9b"
+ dependencies = [
+  "fastrand",
+ ]
+@@ -157,6 +166,12 @@ version = "0.22.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+ 
++[[package]]
++name = "base64"
++version = "0.23.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 +
-+            return $dbForProject->updateDocument('buckets', $bucket->getId(), new Document([
-+                ...$updates,
-+                'name' => $name,
-+                'search' => implode(' ', [$bucket->getId(), $name, $description ?? $bucket->getAttribute('description', '')]),
-+            ]));
-+        });
+ [[package]]
+ name = "base64ct"
+ version = "1.8.3"
+@@ -192,9 +207,9 @@ dependencies = [
  
-         $dbForProject->updateCollection('bucket_' . $bucket->getSequence(), new CollectionUpdate(permissions: $permissions, documentSecurity: $fileSecurity));
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.1"
++version = "0.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+ dependencies = [
+  "hybrid-array",
+ ]
+@@ -206,7 +221,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b3f109694c4f45353972af96bf97d8a057f82e2d6e496457f4d135b9867a518c"
+ dependencies = [
+  "ahash",
+- "base64",
++ "base64 0.22.1",
+  "bitvec",
+  "getrandom 0.3.4",
+  "hex",
+@@ -232,30 +247,30 @@ dependencies = [
  
+ [[package]]
+ name = "bumpalo"
+-version = "3.20.3"
++version = "3.20.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
++checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+ 
+ [[package]]
+ name = "byteorder"
+-version = "1.5.0"
++version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
++checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ 
+ [[package]]
+ name = "bytes"
+-version = "1.12.1"
++version = "1.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
++checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ dependencies = [
+  "serde",
+ ]
+ 
+ [[package]]
+ name = "cc"
+-version = "1.11.1"
++version = "1.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
++checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
+ dependencies = [
+  "find-msvc-tools",
+  "shlex",
+@@ -274,7 +289,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+ dependencies = [
+  "cfg-if",
+- "cpufeatures 0.3.1",
++ "cpufeatures 0.3.2",
+  "rand_core 0.10.1",
+ ]
+ 
+@@ -286,9 +301,9 @@ checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+ 
+ [[package]]
+ name = "combine"
+-version = "4.6.9"
++version = "4.6.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
++checksum = "4975c25ba6a0c525b83
+```
+
+**File**: `apps/task-stats-resources/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -18,7 +18,8 @@ appwrite-worker = { path = "../../crates/appwrite/worker" }
+ async-nats = "0.53"
+ futures-util = "0.3"
+ getrandom = "0.3"
+-mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"] }
++# Below 3.11: its `rustls-tls` hard-wires aws-lc-rs; TLS stays on ring like the workspace.
++mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"] }
+ mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust"] }
+ redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
+ rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17275** (2026-12-16): feat(rust): allow disabling in-process L1 decoded and model caches (@loks0n)
-- **PR #17273** (2026-12-16): fix(deps): update symfony/http-client and symfony/serializer for new advisories (@ChiragAgg5k)
-- **PR #17266** (2026-12-16): Preserve concurrent changes on partial updates and recheck users on credential writes (@ChiragAgg5k)
-- **PR #17265** (2026-12-16): fix(console): self-hosted role and blocked copy, install tracking on phones (@HarshMN2345)
-- **PR #17264** (2026-12-16): test(domains): drop the always-true Verification type assertion (@HarshMN2345)
-- **PR #17263** (2026-12-16): fix(messaging): report Telnyx's error detail on failed sends (@HarshMN2345)
+- **PR #17532** (2026-12-19): perf(task-schedule-functions): batch and prewarm snapshot reconcile (@loks0n)
+- **PR #17531** (2026-12-19): fix(rust): keep libzstd 1.5.7, ring-only TLS and non-ASCII headers across lock refreshes (@ChiragAgg5k)
+- **PR #17530** (2026-12-19): test(database): prove concurrent updates serialize; name the engine in readback mismatches (@ChiragAgg5k)
+- **PR #17528** (2026-12-19): feat(rust-storage): port bucket CRUD writes and remaining preview features (@loks0n)
+- **PR #17527** (2026-12-19): feat(rust): add standalone task-schedule-functions scheduler (@loks0n)
+- **PR #17526** (2026-12-19): feat(console): mark the inbox read in bulk and refresh it over realtime (@ChiragAgg5k)
 
 ---
 
@@ -2919,60 +3119,41 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cache): recheck enabled flag under lock before inserting decoded payloads
+## X. rust): send non-ASCII header values as bytes under http 1.6
 
 **RULE**:
-When implementing operations in `crates/utopia/cache/src/decoded.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/appwrite/core/src/fallback.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f74373ed`: cache): recheck enabled flag under lock before inserting decoded payloads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1762876f`: rust): send non-ASCII header values as bytes under http 1.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/utopia/cache/src/decoded.rs`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/core/src/fallback.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    ENABLED.store(enabled, Ordering::Release);
-    if !ENABLED.load(Ordering::Acquire) || payload.len() > LARGE_PAYLOAD {
-    if !ENABLED.load(Ordering::Acquire) {
-        return Ok(value);
-    }
-    if !ENABLED.load(Ordering::Acquire) {
-        return;
-    }
-    if !ENABLED.load(Ordering::Acquire) {
-        return;
-    }
+                forwarded = forwarded.header(name, header_value(value)?);
+            forwarded = forwarded.header(http::header::COOKIE, header_value(line)?);
+            forwarded = forwarded.header("x-forwarded-for", header_value(&chain)?);
 
-        // An in-flight decode that finishes after `set_enabled(false)` must not repopulate the cache.
-        let in_flight_small = encoded(&document("in-flight-small", 3));
-        let in_flight_large = encoded(&document("in-flight-large", PAYLOAD));
-        decoded(&in_flight_small, |b| {
-            set_enabled(false);
-            unserialize(b)
-        })
-        .unwrap();
-        assert_eq!(kept(), (0, 0));
-
-        set_enabled(true);
-        decoded(&in_flight_large, |b| {
-            set_enabled(false);
-            unserialize(b)
-        })
-        .unwrap();
-        assert_eq!(kept_large(), (0, 0));
+/// `value` as a header value, its bytes as they came: http 1.6 refuses non-ASCII text from a
+/// `&str`, but a header may carry it (obs-text), and PHP takes it as sent.
+fn header_value(value: &str) -> Result<http::HeaderValue, &'static str> {
+    http::HeaderValue::from_bytes(value.as_bytes()).map_err(|_| "request")
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    ENABLED.store(enabled, Ordering::Relaxed);
-    if !ENABLED.load(Ordering::Relaxed) || payload.len() > LARGE_PAYLOAD {
+                forwarded = forwarded.header(name, value);
+            forwarded = forwarded.header(http::header::COOKIE, line);
+            forwarded = forwarded.header("x-forwarded-for", chain);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f74373ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1762876f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

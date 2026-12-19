@@ -4,24 +4,24 @@
 {
   "source_repository": "appwrite/appwrite",
   "source_url": "https://github.com/appwrite/appwrite",
-  "source_version": "5bb81892",
+  "source_version": "27e48800",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-11-28T22:08:45.476Z",
+  "timestamp": "2026-12-19T22:14:53.479Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-appwrite-appwrite",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `5bb81892`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-11-28T22:08:45.476Z`  
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `27e48800`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-19T22:14:53.479Z`  
 > **Learning ID**: `learn-github-appwrite-appwrite`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from appwrite/appwrite:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:08:43.827Z  
+> **Harvest Timestamp**: 2026-12-19T22:14:50.510Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58606 stars
+- **Stars / Engagement**: 59090 stars
 
 ---
 
@@ -73,6 +73,8 @@ The following architectural invariants have been empirically discovered and reco
         emailCertificates: null,
         forceHttps: null,
         opensslKey: null,
+        databasePassword: null,
+        clickhousePassword: null,
         topology: null,
         accountName: null,
         accountEmail: null,
@@ -141,6 +143,8 @@ The following architectural invariants have been empirically discovered and reco
         const sanitizedPayload = payload ? { ...payload } : null;
         if (sanitizedPayload) {
             delete sanitizedPayload.opensslKey;
+            delete sanitizedPayload.databasePassword;
+            delete sanitizedPayload.clickhousePassword;
             delete sanitizedPayload.accountPassword;
         }
         const lock = {
@@ -852,7 +856,7 @@ export function EmptyState({
       </p>
       <p
         className={cn(
-          'text-muted-foreground',
+          'whitespace-pre-line text-muted-foreground',
           isHeroEmpty
             ? 'max-w-md text-[14px] leading-relaxed'
             : 'text-[13px]',
@@ -932,6 +936,8 @@ export type ProductEmptyStateStep = {
   hint?: ReactNode
   /** Makes the whole step a link. */
   link?: LinkProps
+  /** Makes the whole step a button, such as one that opens a create drawer. */
+  onClick?: () => void
 }
 
 /** Hero for a service with no resources: illustration, title, description, actions. */
@@ -1217,7 +1223,7 @@ export function ProductEmptyStateSteps({
               <span className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground transition-colors group-hover:text-foreground">
                 <Icon className="h-4 w-4" />
               </span>
-              {step.link ? (
+              {step.link || step.onClick ? (
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground/0 transition-colors group-hover:text-muted-foreground rtl:-scale-x-100" />
               ) : (
                 <span className="font-mono text-[11px] tabular-nums text-muted-foreground/70">
@@ -1243,9 +1249,7 @@ export function ProductEmptyStateSteps({
         return (
           <li key={step.title} className={itemClassName}>
             {step.link ? (
-              <Link
-                {...step.link}
-                className="group flex h-full flex-col p-5 transition-colors hover:bg
+              <L
 ```
 
 ### Core Architecture Module: `apps/console/src/components/pages/domains/_components/DomainsDefaultState.tsx`
@@ -2100,363 +2104,1005 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3f069fb` (2026-11-28)
-**Commit Message**: fix(executions): find the retention cutoff without reading every document
+### Incident Patch 1: `1762876f` (2026-12-19)
+**Commit Message**: fix(rust): send non-ASCII header values as bytes under http 1.6
 
-deleteExecutionsByLimit found the cutoff with find(orderDesc, limit 1,
-offset N), which resolves every column of each execution's latest
-snapshot, the document included, before it can skip N rows. For a
-function with many executions that query runs past the 30 s ClickHouse
-timeout, so the hourly maintenance job fails and the function's
-executions are never trimmed. retentionCutoff() resolves only createdAt
-and deleted per execution.
+http 1.6.0 (pulled in by the lock refresh) makes HeaderValue's &str
+conversions reject non-ASCII. The PHP fallback built its forwarded
+request from &str values, so a declined request with a non-ASCII user
+agent or cookie failed to reach PHP and answered Rust's 404
+(QRTokensCustomClientTest::testUserAgent on Users on Rust). Response
+heads dropped such values silently, e.g. a UTF-8 Content-Disposition.
+
+Build both from the bytes, as http 1.5 accepted them.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/Appwrite/Execution/Store.php` (modified, +40/-0)
+**File**: `crates/appwrite/core/src/fallback.rs` (modified, +9/-3)
 ```diff
-@@ -285,6 +285,46 @@ public function deleteByResource(
-         $this->deleteWhere($projectId, $resourceInternalId, $resourceType, $createdBefore);
-     }
- 
-+    /**
-+     * The creation time of the live execution at position $keep, newest first,
-+     * among one resource's executions, or null when the resource has $keep or
-+     * fewer. Resolves each execution's latest createdAt and deleted flag only,
-+     * so a resource with many executions does not read every document.
-+     */
-+    public function retentionCutoff(
-+        string $projectId,
-+        string $resourceInternalId,
-+        string $resourceType,
-+        int $keep,
-+    ): ?string {
-+        $params = [
-+            'projectId' => $projectId,
-+            'resourceInternalId' => $resourceInternalId,
-+            'resourceType' => $resourceType,
-+        ];
-+        $offset = \max(0, $keep);
-+        $response = $this->query(<<<SQL
-+            SELECT toString(createdAt) AS createdAt
-+            FROM (
-+                SELECT argMax(source.createdAt, source.version) AS createdAt,
-+                    argMax(source.deleted, source.version) AS deleted
-+                FROM {$this->table()} AS source
-+                WHERE source.projectId = {projectId:String}
-+                    AND source.resourceInternalId = {resourceInternalId:String}
-+                    AND source.resourceType = {resourceType:String}
-+                GROUP BY source.id
-+            )
-+            WHERE deleted = 0
-+            ORDER BY createdAt DESC
-+            LIMIT 1 OFFSET {$offset}
-+            FORMAT JSON
-+            SQL, $params);
-+
-+        $createdAt = $this->rows($response)[0]['createdAt'] ?? null;
-+
-+        return \is_string($createdAt) && $createdAt !== '' ? $createdAt : null;
-+    }
-+
-     public function deleteBefore(string $projectId, string $createdBefore): void
-     {
-         $this->deleteWhere($projectId, createdBefore: $createdBefore);
-```
-
-**File**: `src/Appwrite/Platform/Workers/Deletes.php` (modified, +7/-14)
-```diff
-@@ -1747,20 +1747,13 @@ protected function deleteExecutionsByLimit(
- 
-         /* delete log for a given $resourceInternalId  */
-         $delete = function (string $resourceInternalId, string $resourceType) use ($executionsRetentionCount, $executionStore, $project) {
--            $executions = $executionStore->find($project->getId(), [
--                Query::equal('resourceInternalId', [$resourceInternalId]),
--                Query::equal('resourceType', [$resourceType]),
--                Query::orderDesc('$createdAt'),
--                Query::limit(1),
--                Query::offset($executionsRetentionCount),
--            ]);
--
--            if ($executions === []) {
--                return;
--            }
--
--            $cutoffTime = $executions[0]->getCreatedAt();
--            if ($cutoffTime === null || $cutoffTime === '') {
-+            $cutoffTime = $executionStore->retentionCutoff(
-+                $project->getId(),
-+                $resourceInternalId,
-+                $resourceType,
-+                $executionsRetentionCount,
-+            );
-+            if ($cutoffTime === null) {
-                 return;
+@@ -215,11 +215,11 @@ impl Fallback {
+                 continue;
              }
- 
+             for value in values {
+-                forwarded = forwarded.header(name, value);
++                forwarded = forwarded.header(name, header_value(value)?);
+             }
+         }
+         for line in request.cookie_lines() {
+-            forwarded = forwarded.header(http::header::COOKIE, line);
++            forwarded = forwarded.header(http::header::COOKIE, header_value(line)?);
+         }
+         let client = request.header_line("x-forwarded-for");
+         let socket = request.remote_addr().map(|address| address.to_string());
+@@ -228,7 +228,7 @@ impl Fallback {
+             (client, socket) => client.or(socket),
+         };
+         if let Some(chain) = chain {
+-            forwarded = forwarded.header("x-forwarded-for", chain);
++            forwarded = forwarded.header("x-forwarded-for", header_value(&chain)?);
+         }
+         forwarded = forwarded.header(MARKER, "1");
+         let forwarded = forwarded.body(request.body().clone()).map_err(|_| "request")?;
+@@ -245,3 +245,9 @@ impl Fallback {
+         Ok(response)
+     }
+ }
++
++/// `value` as a header value, its bytes as they came: http 1.6 refuses non-ASCII text from a
++/// `&str`, but a header may carry it (obs-text), and PHP takes it as sent.
++fn header_value(value: &str) -> Result<http::HeaderValue, &'static str> {
++    http::HeaderValue::from_bytes(value.as_bytes()).map_err(|_| "request")
++}
 ```
 
-**File**: `tests/unit/Execution/StoreTest.php` (modified, +27/-0)
+**File**: `crates/appwrite/core/src/platform/layers.rs` (modified, +15/-0)
 ```diff
-@@ -196,6 +196,33 @@ public function testRetentionDeleteResolvesSnapshotsOnlyForLiveExecutions(): voi
-         $this->assertStringContainsString('WHERE deleted = 0', $body);
+@@ -727,6 +727,21 @@ mod tests {
+         assert!(points[0].attributes.iter().any(|(name, value)| name == "reason" && *value == "disabled".into()));
      }
  
-+    public function testRetentionCutoffReadsOnlyCreatedAtAndDeleted(): void
-+    {
-+        $client = new CapturingClient([$this->jsonResponse([['createdAt' => '2026-11-28 10:00:00.000000']])]);
-+        $store = $this->store($client);
++    /// A user agent PHP's clients send with a Latin-1 byte (read as U+FFFD) or in UTF-8: forwarded
++    /// as is, though http 1.6 refuses non-ASCII text from a `&str`.
++    #[utopia_async::test]
++    async fn php_serves_a_declined_request_with_a_non_ascii_header() {
++        let (endpoint, sent) = php();
++        let telemetry = MemoryTelemetry::new();
++        let mut service = FallbackLayer::new(fallback(&endpoint, &telemetry)).layer(Declining { reason: "notFound" });
 +
-+        $cutoff = $store->retentionCutoff('project', '42', 'functions', 100);
-+
-+        $this->assertSame('2026-11-28 10:00:00.000000', $cutoff);
-+        $this->assertCount(1, $client->requests);
-+        $body = (string) $client->requests[0]->getBody();
-+        $this->assertStringContainsString('argMax(source.createdAt, source.version) AS createdAt', $body);
-+        $this->assertStringContainsString('argMax(source.deleted, source.version) AS deleted', $body);
-+        $this->assertStringContainsString('source.resourceInternalId = {resourceInternalId:String}', $body);
-+        $this->assertStringContainsString('source.resourceType = {resourceType:String}', $body);
-+        $this->assertStringContainsString('WHERE deleted = 0', $body);
-+        $this->assertStringContainsString('ORDER BY createdAt DESC', $body);
-+        $this->assertStringContainsString('LIMIT 1 OFFSET 100', $body);
-+        $this->assertStringNotContainsString('document', $body);
++        for agent in ["Chrome Caf\u{FFFD}/1.0", "Chrome Café/1.0"] {
++            assert_eq!(answer(&mut service, "POST", &[("user-agent", agent), ("cookie", "a=é")]).await, (200, false));
++        }
++        assert_eq!(sent.load(std::sync::atomic::Ordering::SeqCst), 2);
++        assert_eq!(outcomes(&telemetry), ["forwarded"; 2]);
 +    }
 +
-+    public function testRetentionCutoffIsNullWhenTheResourceKeepsFewerExecutions(): void
-+    {
-+        $store = $this->store(new CapturingClient([$this->jsonResponse([])]));
-+
-+        $this->assertNull($store->retentionCutoff('project', '42', 'functions', 100));
+     #[utopia_async::test]
+     async fn php_serves_unmatched_requests_once() {
+         let (endpoint, sent) = php();
+```
+
+**File**: `crates/utopia/http/src/response.rs` (modified, +12/-1)
+```diff
+@@ -972,7 +972,9 @@ fn head_response(
+             for (name, values) in headers {
+                 let Ok(name) = HeaderName::from_bytes(name.as_bytes()) else { continue };
+                 for v in values {
+-                    if let Ok(v) = HeaderValue::from_str(v) {
++                    // From the bytes: http 1.6 refuses non-ASCII text from a `&str` (obs-text,
++                    // e.g. a UTF-8 file name), which PHP sends as it is.
++                    if let Ok(v) = HeaderValue::from_bytes(v.as_bytes()) {
+                         headers_out.append(name.clone(), v);
+                     }
+                 }
+@@ -999,6 +1001,15 @@ fn head_response(
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn non_ascii_header_values_are_sent() {
++        let mut r = Response::with_body(StatusCode::OK, "text/plain", "");
++        r.add_header("content-disposition", "attachment; filename=\"café.txt\"");
++        let http = r.into_http();
++        let value = http.headers().get("content-disposition").expect("header kept");
++        assert_eq!(value.as_bytes(), "attachment; filename=\"café.txt\"".as_bytes());
 +    }
 +
-     public function testTerminalAndDeleteVersionsWinOverLatePendingWrites(): void
-     {
-         $client = new CapturingClient();
+     #[test]
+     fn staged_stream() {
+         use http_body_util::BodyExt;
 ```
 
 ---
 
-### Incident Patch 2: `7af8559b` (2026-11-28)
-**Commit Message**: feat(init): play the Init films re-rendered for streaming
+### Incident Patch 2: `e6e9c428` (2026-12-19)
+**Commit Message**: test(database): add MongoDB to the concurrent update test; fail on a missing CI fixture
 
-All six Init 5 films, re-rendered with still grain, which the 4K HLS
-rendition no longer turns into blocks and banding, and with the Videos
-film's drone clip at 60 fps instead of judder at 24.
+MongoDB serializes through a session transaction and a retried write
+conflict, not a row lock, so it gets its own case. In CI's database-crate job
+a missing server now fails the test instead of skipping, so a pass means the
+writers ran. The readback line says snapshot, not held, for SQLite.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/console/src/lib/init/init-nov-2026-content.ts` (modified, +6/-6)
+**File**: `crates/appwrite/databases/src/readback.rs` (modified, +25/-5)
 ```diff
-@@ -23,7 +23,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-     day: 1,
-     dateLabel: 'NOVEMBER 30',
-     weekdayLabel: 'MONDAY, NOVEMBER 30',
--    films: [film('6b06b807746b9f1ac5e4', 'Appwrite Analytics')],
-+    films: [film('6b0aab0d22ef06964aaa', 'Appwrite Analytics')],
-     title: 'Introducing Appwrite Analytics',
-     description: 'Privacy-friendly analytics for your websites and apps.',
-     longDescription:
-@@ -69,7 +69,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-     day: 2,
-     dateLabel: 'DECEMBER 1',
-     weekdayLabel: 'TUESDAY, DECEMBER 1',
--    films: [film('6b06b8ea2b4ba42f96fc', 'Appwrite Videos')],
-+    films: [film('6b0ab42d477095ae3bf9', 'Appwrite Videos')],
-     launchesFilmPlayer: true,
-     title: 'Introducing Appwrite Videos',
-     description: 'Transcode, stream, and caption video in your project.',
-@@ -108,7 +108,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-     day: 3,
-     dateLabel: 'DECEMBER 2',
-     weekdayLabel: 'WEDNESDAY, DECEMBER 2',
--    films: [film('6b06b92633329b5d1258', 'Appwrite Zero')],
-+    films: [film('6b0aac9c50f56469a118', 'Appwrite Zero')],
-     title: 'Introducing Appwrite Zero',
-     description: 'A working Appwrite project, no signup needed.',
-     longDescription:
-@@ -155,7 +155,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-           imageAlt:
-             'A bandwidth monitor triggered as usage crosses its 80% threshold',
-         },
--        films: [film('6b08b6fdd3e2bf05152a', 'Appwrite Monitors')],
-+        films: [film('6b0aafc05f68481a3a83', 'Appwrite Monitors')],
-         resources: [
-           {
-             id: 'init5-day4-monitors-announce',
-@@ -183,7 +183,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-           imageAlt:
-             'Project updates arriving on a phone as pushes from Appwrite Beep: a triggered monitor, a failed SSL certificate and an Appwrite launch',
-         },
--        films: [film('6b0823090857b823a173', 'Appwrite Beep')],
-+        films: [film('6b0aadf05c41fa7c2c99', 'Appwrite Beep')],
-         resources: [
-           {
-             id: 'init5-day4-beep-announce',
-@@ -214,7 +214,7 @@ export const INIT_NOV_2026_DAYS: LaunchEventDay[] = [
-     day: 5,
-     dateLabel: 'DECEMBER 4',
-     weekdayLabel: 'FRIDAY, DECEMBER 4',
--    films: [film('6b08baf395df68853cc6', 'Appwrite Reviews')],
-+    films: [film('6b0ab1165d71ef4b60cf', 'Appwrite Reviews')],
-     title: 'Introducing Appwrite Reviews',
-     description: 'Code review for your Sites, Functions and repositories.',
-     longDescription:
+@@ -105,6 +105,30 @@ impl Commit {
+     }
+ }
+ 
++/// How an update guarded its row, for the mismatch line. SQLite has no row locks: its guarantee
++/// is that a write on a stale snapshot fails, so it never reads `held`.
++fn lock_word(adapter: &str, locked: Option<bool>) -> &'static str {
++    match (locked, adapter) {
++        (Some(true), "sqlite") => "snapshot",
++        (Some(true), _) => "held",
++        (Some(false), _) => "not_held",
++        (None, _) => "none",
++    }
++}
++
++#[cfg(test)]
++mod lock_words {
++    use super::lock_word;
++
++    #[test]
++    fn sqlite_never_claims_a_row_lock() {
++        assert_eq!(lock_word("sqlite", Some(true)), "snapshot");
++        assert_eq!(lock_word("mariadb", Some(true)), "held");
++        assert_eq!(lock_word("mongodb", Some(false)), "not_held");
++        assert_eq!(lock_word("postgres", None), "none");
++    }
++}
++
+ // Only log the comparison labels, never a document or a driver error.
+ struct MismatchLog {
+     route: &'static str,
+@@ -120,11 +144,7 @@ impl Drop for MismatchLog {
+         // Which engine wrote, and whether an update held its row until commit, so a mismatch
+         // from two writers that did not serialize tells itself apart from a bad write.
+         let adapter = self.detail.engine();
+-        let row_lock = match self.detail.row_locked() {
+-            Some(true) => "held",
+-            Some(false) => "not_held",
+-            None => "none",
+-        };
++        let row_lock = lock_word(adapter, self.detail.row_locked());
+         if matches!(route, "updateDocument" | "updateRow") {
+             tracing::info!(parent: None, route, word = "mismatch", reason = "none", ?fields, recheck, adapter, row_lock, "database update readback");
+         } else {
+```
+
+**File**: `crates/utopia/database/tests/concurrent_update.rs` (modified, +58/-16)
+```diff
+@@ -5,7 +5,9 @@
+ //! one a strictly later version. A readback that finds the same version with different content
+ //! reports a Mismatch, so equal versions would mean two writers overwrote each other unseen.
+ //!
+-//! The engines the Cloud shared tier runs. A server that is not reachable skips its test.
++//! The engines Cloud runs, and MongoDB, which has no row lock to rely on. A server that is not
++//! reachable skips its test, except in CI's `database-crate` job, where its fixtures are always
++//! up and a missing one fails the test, so a pass there means the writers really ran.
+ #![cfg(all(feature = "postgres", feature = "mariadb", feature = "mysql"))]
+ 
+ use std::sync::Arc;
+@@ -14,24 +16,56 @@ use utopia_database::adapter::sql::driver::Config;
+ use utopia_database::adapter::sql::{Engine, Sql};
+ use utopia_database::{Attribute, Authorization, Collection, Database, Document, Kind, Value};
+ 
+-async fn open(engine: Engine, database: &str, namespace: &str) -> Option<Database> {
++/// No server: skip, unless CI promised the fixtures.
++fn unreachable(what: &str, reason: &str) {
++    assert_ne!(std::env::var("GITHUB_JOB").as_deref(), Ok("database-crate"), "{what} fixture missing: {reason}");
++    eprintln!("skipping {what}: {reason}");
++}
++
++#[derive(Clone, Copy, Debug)]
++enum Target {
++    Sql(Engine),
++    #[cfg(feature = "mongo")]
++    Mongo,
++}
++
++async fn open(target: Target, database: &str, namespace: &str) -> Option<Database> {
++    let adapter: Arc<dyn utopia_database::Adapter> = match target {
++        Target::Sql(engine) => Arc::new(connect_sql(engine).await?),
++        #[cfg(feature = "mongo")]
++        Target::Mongo => Arc::new(connect_mongo(database).await?),
++    };
++    let cache = Arc::new(utopia_cache::Cache::from_dyn(Arc::new(utopia_cache::None)));
++    let db = Database::new(adapter, cache);
++    db.set_authorization(Arc::new(Authorization::new(false)));
++    db.set_database(database).set_namespace(namespace);
++    Some(db)
++}
++
++#[cfg(feature = "mongo")]
++async fn connect_mongo(schema: &str) -> Option<utopia_database::adapter::mongo::Mongo> {
++    if std::net::TcpStream::connect(("127.0.0.1", 16717)).is_err() {
++        unreachable("MongoDB", "nothing on localhost:16717");
++        return None;
++    }
++    let config = utopia_mongo::Config::new(schema, "localhost", 16717, "root", "password");
++    let client = utopia_mongo::Client::new(config).unwrap();
++    Some(utopia_database::adapter::mongo::Mongo::new(Arc::new(client)).await.unwrap())
++}
++
++async fn connect_sql(engine: Engine) -> Option<Sql> {
+     let config = match engine {
+         Engine::Postgres => Config::postgres("localhost", 16432).user("root").password("password"),
+         Engine::MariaDb => Config::mysql("localhost", 16306).user("root").password("password"),
+         _ => Config::mysql("localhost", 16307).user("root").password("password"),
+     };
+-    let adapter = match Sql::connect(engine, config).await {
+-        Ok(adapter) => adapter,
++    match Sql::connect(engine, config).await {
++        Ok(adapter) => Some(adapter),
+         Err(error) => {
+-            eprintln!("skipping {engine:?}: {}", error.message());
+-            return None;
++            unreachable(&format!("{engine:?}"), error.message());
++            None
+         }
+-    };
+-    let cache = Arc::new(utopia_cache::Cache::from_dyn(Arc::new(utopia_cache::None)));
+-    let db = Database::new(Arc::new(adapter), cache);
+-    db.set_authorization(Arc::new(Authorization::new(false)));
+-    db.set_database(database).set_namespace(namespace);
+-    Some(db)
++    }
+ }
+ 
+ fn patch(value: &str) -> Document {
+@@ -41,7 +75,7 @@ fn patch(value: &str) -> Document {
+     document
+ }
+ 
+-async fn check(engine: Engine, label: &str) {
++async fn check(engine: Target, label: &str) {
+     let (database, namespace) = (format!("conc_{label}"), "ns");
+     let Some(main) = open(engine, &database, namespace).await else { return };
+     let _ = main.delete(Some(&database)).await;
+@@ -101,15 +135,23 @@ async fn check(engine: Engine, label: &str) {
+ 
+ #[utopia_async::test(threads = 4)]
+ async fn concurrent_updates_serialize_on_mariadb() {
+-    check(Engine::MariaDb, "maria").await;
++    check(Target::Sql(Engine::MariaDb), "maria").await;
+ }
+ 
+ #[utopia_async::test(threads = 4)]
+ async fn concurrent_updates_serialize_on_mysql() {
+-    check(Engine::MySql, "mysql").await;
++    check(Target::Sql(Engine::MySql), "mysql").await;
+ }
+ 
+ #[utopia_async::test(threads = 4)]
+ async fn concurrent_updates_serialize_on_postgres() {
+-    check(Engine::Postgres, "pg").await;
++    check(Target::Sql(Engine::Postgres), "pg").await;
++}
++
++/// MongoDB: a single-node replica set. Its `locks_rows` holds only inside a session transaction,
++/// so this is the engine most likely to let two writers share a version.
++#[cfg(feature = "mongo")]
++#[utopia_async::test(threads = 4)]
++async fn concurrent_updates_serialize_on_mongo() {
++    check(Target::Mongo, "mongo").await;
+ }
 ```
 
 ---
 
-### Incident Patch 3: `5e66cc44` (2026-11-28)
-**Commit Message**: fix(videos): let renditions spend their profile's bitrate
+### Incident Patch 3: `913dc140` (2026-12-19)
+**Commit Message**: Merge pull request #17531 from appwrite/fix/cargo-lock-maintenance-blockers
 
-The videos worker encoded H.264 with CRF 22, and utopia-php/video writes
-the profile's rate only as -maxrate/-bufsize. libx264 runs in CRF mode
-whenever -crf is set, so -b:v is ignored and the profile's bitrate became
-a ceiling the encoder rarely reached: smooth, dark or grainy pictures
-stopped at a quarter to a half of their profile and showed blocks and
-banding (Init films: 2160p at 4.1 Mb/s of 16, 1080p at 1.5 of 5).
+fix(rust): keep libzstd 1.5.7, ring-only TLS and non-ASCII headers across lock refreshes
 
-Encode at CRF 18 under the same cap. Detailed pictures now fill their
-profile (an Init 4K master: 8.9 -> 16.5 Mb/s of 16, VMAF 98.2 -> 99.0,
-CAMBI banding 18.8 -> 12.2), while easy ones like screen recordings still
-stop well short of it (0.64 -> 0.92 Mb/s of 5) instead of padding to the
-cap the way a pure target-bitrate encode would (2.3 Mb/s).
-
-The e2e playback test now checks that the 4K fixture's 720p rendition
-streams at 80-115% of its profile; CRF 22 left it near 55%.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/console/src/content/docs/products/videos/profiles/index.markdoc` (modified, +2/-0)
+**File**: `Cargo.lock` (modified, +264/-244)
 ```diff
-@@ -17,6 +17,8 @@ Two numbers decide how a rendition looks and how much data it needs:
+@@ -46,7 +46,7 @@ checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
+ dependencies = [
+  "cipher 0.5.2",
+  "cpubits",
+- "cpufeatures 0.3.1",
++ "cpufeatures 0.3.2",
+  "zeroize",
+ ]
  
- A good profile pairs the two: enough bitrate for its resolution to look clean, and no more. Fast motion, like sports or games, needs more bitrate than a talking head at the same resolution.
+@@ -66,12 +66,12 @@ dependencies = [
  
-+A profile's video bitrate is the most its renditions stream at. Detailed, fast, dark, or grainy pictures use all of it. Simple pictures, like a screen recording, already look clean with less, so their renditions stay below it and use less bandwidth and storage.
-+
- # Start with no profiles {% #start-with-no-profiles %}
+ [[package]]
+ name = "ahash"
+-version = "0.8.15"
++version = "0.8.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
++checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
+ dependencies = [
+  "cfg-if",
+- "getrandom 0.4.3",
++ "getrandom 0.4.4",
+  "once_cell",
+  "serde",
+  "version_check",
+@@ -131,9 +131,9 @@ dependencies = [
  
- New projects have no profiles. Create the ones you need before you encode your first video. The [presets](#presets) are a good starting point.
+ [[package]]
+ name = "anyhow"
+-version = "1.0.104"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "appwrite"
+@@ -575,9 +575,9 @@ checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
+ 
+ [[package]]
+ name = "arrayvec"
+-version = "0.7.8"
++version = "0.7.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
++checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+ 
+ [[package]]
+ name = "as-slice"
+@@ -613,7 +613,7 @@ dependencies = [
+  "nuid",
+  "pin-project",
+  "portable-atomic",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "regex",
+  "ring",
+  "rustls-native-certs",
+@@ -654,9 +654,9 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
+ 
+ [[package]]
+ name = "autocfg"
+-version = "1.5.1"
++version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
++checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+ [[package]]
+ name = "av-scenechange"
+@@ -703,9 +703,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "backon"
+-version = "1.6.0"
++version = "1.7.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cffb0e931875b666fc4fcb20fee52e9bbd1ef836fd9e9e04ec21555f9f85f7ef"
++checksum = "bb749c29d5eec277b9d87fa91883d43b3c11057adf8c4c6e1a257943ecbcdf9b"
+ dependencies = [
+  "fastrand",
+ ]
+@@ -844,9 +844,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.1"
++version = "0.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+ dependencies = [
+  "hybrid-array",
+  "zeroize",
+@@ -864,9 +864,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "brotli"
+-version = "9.1.3"
++version = "9.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
++checksum = "3f0a0059e8bade81e72d4f7f1c4a13f23b8463f325e2c847b0eb144fd795d8d2"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -875,9 +875,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "brotli-decompressor"
+-version = "6.4.1"
++version = "6.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
++checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -932,9 +932,9 @@ checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
+ 
+ [[package]]
+ name = "bumpalo"
+-version = "3.20.3"
++version = "3.20.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
++checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+ 
+ [[package]]
+ name = "bytecheck"
+@@ -987,9 +987,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "byteorder"
+-version = "1.5.0"
++version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
++checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ 
+ [[package]]
+ name = "byteorder-lite"
+@@ -999,9 +999,9 @@ checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
+ 
+ [[package]]
+ name = "bytes"
+-version = "1.12.1"
++version = "1.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
++checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ dependencies = [
+  "serde",
+ ]
+@@ -1049,9 +1049,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cc"
+-version = "1.11.1"
++version = "1.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-c
 ```
 
-**File**: `src/Appwrite/Platform/Modules/Videos/Workers/Videos.php` (modified, +14/-1)
+**File**: `Cargo.toml` (modified, +7/-2)
 ```diff
-@@ -101,6 +101,19 @@ class Videos extends Action
-     /** Packaged media segment length in seconds (HLS / DASH / CMAF). */
-     private const SEGMENT_DURATION = 4;
+@@ -216,6 +216,10 @@ tokio-rustls = { version = "0.26", default-features = false, features = ["ring",
+ # libzstd 1.5.7, built from source and linked statically, as PHP's ext-zstd links it. No
+ # `zstdmt`: multithreaded compression would start threads in a process that forks.
+ zstd-safe = { version = "8", default-features = false, features = ["std"] }
++# The libzstd zstd-safe builds: pinned exactly, because zstd-sys ships new libzstd releases in
++# patch and minor versions (2.2.0 bundles 1.6.0) and utopia-compression's output must stay
++# byte for byte PHP's. Move it only together with the libzstd PHP's ext-zstd links.
++zstd-sys = { version = "=2.1.2", default-features = false }
+ # libwebp, built from source and linked statically: lossy WebP. utopia-image's `libwebp` feature.
+ webp = { version = "0.3", default-features = false }
  
-+    /**
-+     * H.264 quality under the profile's bitrate. utopia-php/video writes the
-+     * profile's rate as -maxrate with a two-second -bufsize, so a rendition never
-+     * streams above it, and the CRF decides how much of it a scene spends.
-+     *
-+     * At 22, smooth, dark or grainy pictures stopped at a quarter to a half of
-+     * their profile and broke into blocks and banding (a 2160p rendition at
-+     * 4 Mb/s of 16). 18 is about where x264 output stops looking lossy, so a
-+     * detailed picture fills its profile and an easy one, like a screen
-+     * recording, still stops well short of it instead of padding out to the cap.
-+     */
-+    private const H264_CRF = 18;
-+
-     /** Seconds one embedded caption track may take to extract before it counts as failed. */
-     private const SUBTITLE_TIMEOUT = 60;
+@@ -259,8 +263,9 @@ time = "0.3"
+ tokio-postgres = { version = "0.7.12", default-features = false, features = ["runtime"] }
+ # The official MongoDB driver (utopia-mongo, and utopia-database's Mongo adapter through it)
+ # and its BSON library; pure Rust, TLS on the workspace's rustls (ring). No SRV resolver: hosts
+-# are dialled directly, as utopia-php/mongo dials them.
+-mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls"] }
++# are dialled directly, as utopia-php/mongo dials them. Held below 3.11: its `rustls-tls` feature
++# hard-wires aws-lc-rs (no ring option), which would put a second rustls provider in the graph.
++mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls"] }
+ bson = { version = "3.1", features = ["serde_json-1"] }
  
-@@ -923,7 +936,7 @@ private function encode(
-                 // which browsers do not play and which nearly doubles the
-                 // memory the encode needs.
-                 default => (new X264())
--                    ->crf(22)
-+                    ->crf(self::H264_CRF)
-                     ->bframes(3)
-                     ->keyframe(2.0)
-                     ->params([...$params, '-pix_fmt', 'yuv420p']),
+ # AES-256-GCM for appwrite-core's encrypted attributes (the `encrypt` filter), which PHP
 ```
 
-**File**: `tests/e2e/Services/Videos/VideosCustomServerTest.php` (modified, +60/-0)
+**File**: `apps/task-schedule-alerts/Cargo.lock` (modified, +9/-66)
 ```diff
-@@ -2682,6 +2682,14 @@ public function testEncodedPlaybackOutput(): void
-         $hls720Body = $this->waitForRenditionTerminalState($videoId, $hls720['body']['$id']);
-         $this->assertEquals('ready', $hls720Body['status']);
+@@ -151,28 +151,6 @@ version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
  
-+        // A profile's bitrate is its rung's budget, and the fixture's detailed
-+        // leaves spend it: at 720p they stream at about the profile's rate and
-+        // not above it. An encoder that treats the rate only as a ceiling (CRF 22
-+        // under -maxrate) stopped near 55% of it.
-+        $rate = $this->videoBitRate($videoId, $hls720['body']['$id']);
-+        $this->assertGreaterThan(0.8 * $profile720['videoBitRate'], $rate, 'The 720p rendition left most of its profile bitrate unused');
-+        $this->assertLessThan(1.15 * $profile720['videoBitRate'], $rate, 'The 720p rendition streamed above its profile bitrate');
-+
-         $master = $this->client->call(Client::METHOD_GET, '/videos/' . $videoId . '/outputs/hls/master.m3u8', $this->headers());
-         $this->assertEquals(200, $master['headers']['status-code']);
-         $this->assertStringContainsString('#EXTM3U', (string) $master['body']);
-@@ -4912,6 +4920,58 @@ public function testATenBitSourceIsEncodedAsEightBitH264(): void
-         $this->assertStringNotContainsString('avc1.6e', $codecs);
-     }
+-[[package]]
+-name = "aws-lc-rs"
+-version = "1.20.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
+-dependencies = [
+- "aws-lc-sys",
+- "zeroize",
+-]
+-
+-[[package]]
+-name = "aws-lc-sys"
+-version = "0.48.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
+-dependencies = [
+- "cc",
+- "cmake",
+- "dunce",
+- "pkg-config",
+-]
+-
+ [[package]]
+ name = "backon"
+ version = "1.7.1"
+@@ -229,9 +207,9 @@ dependencies = [
  
-+    /**
-+     * Bits per second a rendition's HLS video variant streams at: the bytes of
-+     * every segment its playlist names over their summed EXTINF seconds,
-+     * MPEG-TS overhead included.
-+     */
-+    private function videoBitRate(string $videoId, string $renditionId): float
-+    {
-+        $master = $this->client->call(Client::METHOD_GET, '/videos/' . $videoId . '/outputs/hls/master.m3u8', $this->headers());
-+        $this->assertEquals(200, $master['headers']['status-code']);
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.2"
++version = "0.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+ dependencies = [
+  "hybrid-array",
+ ]
+@@ -290,13 +268,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "cc"
+-version = "1.14.0"
++version = "1.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
++checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
+ dependencies = [
+  "find-msvc-tools",
+- "jobserver",
+- "libc",
+  "shlex",
+ ]
+ 
+@@ -317,15 +293,6 @@ dependencies = [
+  "rand_core 0.10.1",
+ ]
+ 
+-[[package]]
+-name = "cmake"
+-version = "0.1.58"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
+-dependencies = [
+- "cc",
+-]
+-
+ [[package]]
+ name = "cmov"
+ version = "0.5.4"
+@@ -617,7 +584,7 @@ version = "0.11.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+ dependencies = [
+- "block-buffer 0.12.2",
++ "block-buffer 0.12.3",
+  "const-oid 0.10.3",
+  "crypto-common 0.2.2",
+  "ctutils",
+@@ -634,12 +601,6 @@ dependencies = [
+  "syn 3.0.10",
+ ]
+ 
+-[[package]]
+-name = "dunce"
+-version = "1.0.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
+-
+ [[package]]
+ name = "ed25519"
+ version = "2.2.3"
+@@ -1282,16 +1243,6 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
+-[[package]]
+-name = "jobserver"
+-version = "0.1.36"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2"
+-dependencies = [
+- "getrandom 0.4.4",
+- "libc",
+-]
+-
+ [[package]]
+ name = "js-sys"
+ version = "0.3.107"
+@@ -1485,9 +1436,9 @@ checksum = "851fac73f7fe22f6a3ab87f720ce509cae7c9fd08e7dd27866cc232dee07ccf4"
+ 
+ [[package]]
+ name = "mongodb"
+-version = "3.11.0"
++version = "3.10.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "60938225c35a391e1664afbfcfcf597959a6b0deaf55e9c7a32cd10944b21ec1"
++checksum = "526a3c2997c705268a415b470c16f97566dbe50ddf7e3bbe546d2f6f6b3782fc"
+ dependencies = [
+  "base64 0.22.1",
+  "bitflags",
+@@ -1823,12 +1774,6 @@ dependencies = [
+  "spki",
+ ]
+ 
+-[[package]]
+-name = "pkg-config"
+-version = "0.3.34"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+-
+ [[package]]
+ name = "portable-atomic"
+ version = "1.15.0"
+@@ -2136,7 +2081,6 @@ version = "0.23.49"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+ dependencies = [
+- "aws-lc-rs",
+  "log",
+  "once_cell",
+  "ring",
+@@ -2173,7 +2117,6 @@ version = "0.103.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
+ dependencies = [
+- "aws-lc-rs",
+  "ring",
+  "rustls-pki-types",
+  "untrusted",
+@@ -2458,9 +2401,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+ 
+ [[package]]
+ name = "smallvec"
+-version = "1.16.6"
++version = "1.16.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
++checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
+ 
+ [[package]]
+ name = "socket2"
+```
+
+**File**: `apps/task-schedule-alerts/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -22,7 +22,8 @@ mongodb = ["dep:mongodb", "dep:futures-util"]
+ [dependencies]
+ appwrite-worker = { path = "../../crates/appwrite/worker" }
+ futures-util = { version = "0.3", optional = true }
+-mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
++# Below 3.11: its `rustls-tls` hard-wires aws-lc-rs; TLS stays on ring like the workspace.
++mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
+ mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust"], optional = true }
+ redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
+ rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+```
+
+**File**: `apps/task-schedule-functions/Cargo.lock` (modified, +2/-59)
+```diff
+@@ -151,28 +151,6 @@ version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+-[[package]]
+-name = "aws-lc-rs"
+-version = "1.20.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
+-dependencies = [
+- "aws-lc-sys",
+- "zeroize",
+-]
+-
+-[[package]]
+-name = "aws-lc-sys"
+-version = "0.48.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
+-dependencies = [
+- "cc",
+- "cmake",
+- "dunce",
+- "pkg-config",
+-]
+-
+ [[package]]
+ name = "backon"
+ version = "1.7.1"
+@@ -295,8 +273,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
+ dependencies = [
+  "find-msvc-tools",
+- "jobserver",
+- "libc",
+  "shlex",
+ ]
+ 
+@@ -317,15 +293,6 @@ dependencies = [
+  "rand_core 0.10.1",
+ ]
+ 
+-[[package]]
+-name = "cmake"
+-version = "0.1.58"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
+-dependencies = [
+- "cc",
+-]
+-
+ [[package]]
+ name = "cmov"
+ version = "0.5.4"
+@@ -634,12 +601,6 @@ dependencies = [
+  "syn 3.0.10",
+ ]
+ 
+-[[package]]
+-name = "dunce"
+-version = "1.0.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
+-
+ [[package]]
+ name = "ed25519"
+ version = "2.2.3"
+@@ -1282,16 +1243,6 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
+-[[package]]
+-name = "jobserver"
+-version = "0.1.36"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2"
+-dependencies = [
+- "getrandom 0.4.4",
+- "libc",
+-]
+-
+ [[package]]
+ name = "js-sys"
+ version = "0.3.107"
+@@ -1485,9 +1436,9 @@ checksum = "851fac73f7fe22f6a3ab87f720ce509cae7c9fd08e7dd27866cc232dee07ccf4"
+ 
+ [[package]]
+ name = "mongodb"
+-version = "3.11.0"
++version = "3.10.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "60938225c35a391e1664afbfcfcf597959a6b0deaf55e9c7a32cd10944b21ec1"
++checksum = "526a3c2997c705268a415b470c16f97566dbe50ddf7e3bbe546d2f6f6b3782fc"
+ dependencies = [
+  "base64 0.22.1",
+  "bitflags",
+@@ -1823,12 +1774,6 @@ dependencies = [
+  "spki",
+ ]
+ 
+-[[package]]
+-name = "pkg-config"
+-version = "0.3.34"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+-
+ [[package]]
+ name = "portable-atomic"
+ version = "1.15.0"
+@@ -2136,7 +2081,6 @@ version = "0.23.49"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+ dependencies = [
+- "aws-lc-rs",
+  "log",
+  "once_cell",
+  "ring",
+@@ -2173,7 +2117,6 @@ version = "0.103.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
+ dependencies = [
+- "aws-lc-rs",
+  "ring",
+  "rustls-pki-types",
+  "untrusted",
+```
+
+**File**: `apps/task-schedule-functions/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -22,7 +22,8 @@ mongodb = ["dep:mongodb", "dep:futures-util"]
+ [dependencies]
+ appwrite-worker = { path = "../../crates/appwrite/worker" }
+ futures-util = { version = "0.3", optional = true }
+-mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
++# Below 3.11: its `rustls-tls` hard-wires aws-lc-rs; TLS stays on ring like the workspace.
++mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
+ mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust"], optional = true }
+ redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
+ rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+```
+
+**File**: `apps/task-stats-resources/Cargo.lock` (modified, +193/-195)
+```diff
+@@ -10,12 +10,12 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+ 
+ [[package]]
+ name = "ahash"
+-version = "0.8.15"
++version = "0.8.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
++checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
+ dependencies = [
+  "cfg-if",
+- "getrandom 0.4.3",
++ "getrandom 0.4.4",
+  "once_cell",
+  "serde",
+  "version_check",
+@@ -31,6 +31,15 @@ dependencies = [
+  "memchr",
+ ]
+ 
++[[package]]
++name = "android_system_properties"
++version = "0.1.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
++dependencies = [
++ "libc",
++]
 +
-+        $uri = '';
-+        $variant = false;
-+        foreach (\explode("\n", (string) $master['body']) as $raw) {
-+            $line = \trim($raw);
-+            if (\str_starts_with($line, '#EXT-X-STREAM-INF:')) {
-+                $variant = true;
-+                continue;
-+            }
-+            if (!$variant || $line === '' || \str_starts_with($line, '#')) {
-+                continue;
-+            }
-+            if (\str_contains($line, '/renditions/' . $renditionId . '/')) {
-+                $uri = $line;
-+                break;
-+            }
-+            $variant = false;
-+        }
-+        $this->assertNotSame('', $uri, 'The master names no video variant of this rendition');
+ [[package]]
+ name = "appwrite-logging"
+ version = "0.1.0"
+@@ -89,15 +98,15 @@ version = "0.53.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "486635b3139935dcea5b88d219c5998aefa3c5b99e9a204312b93ac3aa10b30f"
+ dependencies = [
+- "base64",
++ "base64 0.22.1",
+  "bytes",
+  "futures-util",
+  "memchr",
+  "nkeys",
+  "nuid",
+  "pin-project",
+  "portable-atomic",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "regex",
+  "ring",
+  "rustls-native-certs",
+@@ -138,15 +147,15 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
+ 
+ [[package]]
+ name = "autocfg"
+-version = "1.5.1"
++version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
++checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+ [[package]]
+ name = "backon"
+-version = "1.6.0"
++version = "1.7.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cffb0e931875b666fc4fcb20fee52e9bbd1ef836fd9e9e04ec21555f9f85f7ef"
++checksum = "bb749c29d5eec277b9d87fa91883d43b3c11057adf8c4c6e1a257943ecbcdf9b"
+ dependencies = [
+  "fastrand",
+ ]
+@@ -157,6 +166,12 @@ version = "0.22.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+ 
++[[package]]
++name = "base64"
++version = "0.23.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 +
-+        $playlist = $this->client->call(Client::METHOD_GET, $this->manifestRequestPath($uri), $this->headers());
-+        $this->assertEquals(200, $playlist['headers']['status-code'], 'Playlist unreachable: ' . $uri);
-+
-+        $seconds = 0.0;
-+        $bytes = 0;
-+        foreach (\explode("\n", (string) $playlist['body']) as $raw) {
-+            $line = \trim($raw);
-+            if (\str_starts_with($line, '#EXTINF:')) {
-+                $seconds += (float) \explode(',', \substr($line, \strlen('#EXTINF:')))[0];
-+                continue;
-+            }
-+            if ($line === '' || \str_starts_with($line, '#')) {
-+                continue;
-+            }
-+            $segment = $this->client->call(Client::METHOD_GET, $this->manifestRequestPath($line), $this->headers());
-+            $this->assertEquals(200, $segment['headers']['status-code'], 'Segment unreachable: ' . $line);
-+            $bytes += \strlen((string) $segment['body']);
-+        }
-+        $this->assertGreaterThan(0, $seconds, 'The variant playlist lists no media time: ' . $uri);
-+
-+        return $bytes * 8 / $seconds;
-+    }
-+
-     /**
-      * Manifest URLs are absolute paths (`/v1/videos/...`). The test client
-      * already prefixes `/v1`.
+ [[package]]
+ name = "base64ct"
+ version = "1.8.3"
+@@ -192,9 +207,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.1"
++version = "0.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+ dependencies = [
+  "hybrid-array",
+ ]
+@@ -206,7 +221,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b3f109694c4f45353972af96bf97d8a057f82e2d6e496457f4d135b9867a518c"
+ dependencies = [
+  "ahash",
+- "base64",
++ "base64 0.22.1",
+  "bitvec",
+  "getrandom 0.3.4",
+  "hex",
+@@ -232,30 +247,30 @@ dependencies = [
+ 
+ [[package]]
+ name = "bumpalo"
+-version = "3.20.3"
++version = "3.20.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
++checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+ 
+ [[package]]
+ name = "byteorder"
+-version = "1.5.0"
++version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
++checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+ 
+ [[package]]
+ name = "bytes"
+-version = "1.12.1"
++version = "1.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
++checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ dependencies = [
+  "serde",
+ ]
+ 
+ [[package]]
+ name = "cc"
+-version = "1.11.1"
++version = "1.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
++checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
+ dependencies = [
+  "find-msvc-tools",
+  "shlex",
+@@ -274,7 +289,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+ dependencies = [
+  "cfg-if",
+- "cpufeatures 0.3.1",
++ "cpufeatures 0.3.2",
+  "rand_core 0.10.1",
+ ]
+ 
+@@ -286,9 +301,9 @@ checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+ 
+ [[package]]
+ name = "combine"
+-version = "4.6.9"
++version = "4.6.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
++checksum = "4975c25ba6a0c525b83
+```
+
+**File**: `apps/task-stats-resources/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -18,7 +18,8 @@ appwrite-worker = { path = "../../crates/appwrite/worker" }
+ async-nats = "0.53"
+ futures-util = "0.3"
+ getrandom = "0.3"
+-mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"] }
++# Below 3.11: its `rustls-tls` hard-wires aws-lc-rs; TLS stays on ring like the workspace.
++mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"] }
+ mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust"] }
+ redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
+ rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16258** (2026-11-28): fix(executions): find the retention cutoff without reading every document (@ChiragAgg5k)
-- **PR #16255** (2026-11-28): fix(network): treat localhost subdomains as loopback when HTTPS is forced (@ChiragAgg5k)
-- **PR #16253** (2026-11-28): fix(realtime): send nothing to a socket after deciding to close it (@ChiragAgg5k)
-- **PR #16250** (2026-11-28): feat(init): play the Init films re-rendered for streaming (@eldadfux)
-- **PR #16249** (2026-11-28): fix(videos): let renditions spend their profile's bitrate (@eldadfux)
-- **PR #16248** (2026-11-28): fix(console): stop sending the removed caption code field (@ChiragAgg5k)
+- **PR #17532** (2026-12-19): perf(task-schedule-functions): batch and prewarm snapshot reconcile (@loks0n)
+- **PR #17531** (2026-12-19): fix(rust): keep libzstd 1.5.7, ring-only TLS and non-ASCII headers across lock refreshes (@ChiragAgg5k)
+- **PR #17530** (2026-12-19): test(database): prove concurrent updates serialize; name the engine in readback mismatches (@ChiragAgg5k)
+- **PR #17528** (2026-12-19): feat(rust-storage): port bucket CRUD writes and remaining preview features (@loks0n)
+- **PR #17527** (2026-12-19): feat(rust): add standalone task-schedule-functions scheduler (@loks0n)
+- **PR #17526** (2026-12-19): feat(console): mark the inbox read in bulk and refresh it over realtime (@ChiragAgg5k)
 
 ---
 
@@ -2476,57 +3122,41 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executions): find the retention cutoff without reading every document
+## X. rust): send non-ASCII header values as bytes under http 1.6
 
 **RULE**:
-When implementing operations in `src/Appwrite/Execution/Store.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/appwrite/core/src/fallback.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3f069fb`: executions): find the retention cutoff without reading every document. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1762876f`: rust): send non-ASCII header values as bytes under http 1.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Appwrite/Execution/Store.php`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/core/src/fallback.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    /**
-     * The creation time of the live execution at position $keep, newest first,
-     * among one resource's executions, or null when the resource has $keep or
-     * fewer. Resolves each execution's latest createdAt and deleted flag only,
-     * so a resource with many executions does not read every document.
-     */
-    public function retentionCutoff(
-        string $projectId,
-        string $resourceInternalId,
-        string $resourceType,
-        int $keep,
-    ): ?string {
-        $params = [
-            'projectId' => $projectId,
-            'resourceInternalId' => $resourceInternalId,
-            'resourceType' => $resourceType,
-        ];
-        $offset = \max(0, $keep);
-        $response = $this->query(<<<SQL
-            SELECT toString(createdAt) AS createdAt
-            FROM (
-                SELECT argMax(source.createdAt, source.version) AS createdAt,
-                    argMax(source.deleted, source.version) AS deleted
-                FROM {$this->table()} AS source
-                WHERE source.projectId = {projectId:String}
-                    AND source.resourceInternalId = {resourceInternalId:String}
-                    AND source.resourceType = {resourc
+                forwarded = forwarded.header(name, header_value(value)?);
+            forwarded = forwarded.header(http::header::COOKIE, header_value(line)?);
+            forwarded = forwarded.header("x-forwarded-for", header_value(&chain)?);
+
+/// `value` as a header value, its bytes as they came: http 1.6 refuses non-ASCII text from a
+/// `&str`, but a header may carry it (obs-text), and PHP takes it as sent.
+fn header_value(value: &str) -> Result<http::HeaderValue, &'static str> {
+    http::HeaderValue::from_bytes(value.as_bytes()).map_err(|_| "request")
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                forwarded = forwarded.header(name, value);
+            forwarded = forwarded.header(http::header::COOKIE, line);
+            forwarded = forwarded.header("x-forwarded-for", chain);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3f069fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1762876f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

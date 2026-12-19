@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T21:59:20.116Z",
+  "last_updated": "2026-12-19T22:15:09.626Z",
   "total_records": 4490,
   "domains": {
     "A": {
@@ -19258,8 +19258,8 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-research-knowledge-intelligence-google-embeddinggemma.md",
       "repository": "google/embeddinggemma-2",
-      "content_hash": "436cb581a3c6ed7e699c879a3a699d3fac793dee0d88e20a562eeef3598ebaa4",
-      "created_at": "2026-12-14T05:55:02.832Z"
+      "content_hash": "f00cb6deaa8977c359f36f58c6361460dcf1917c27db25faedc3c355815504c1",
+      "created_at": "2026-12-19T22:14:44.272Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants",
@@ -19345,8 +19345,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-learnings-research-knowledge-intelligence-hf-google-e.md",
       "repository": "hf-google-embeddinggemma-2-learnings",
-      "content_hash": "7d23be377f5c671fb5b1ca0fc70ae0885560151e8a5655616f980c6b441f8ef4",
-      "created_at": "2026-12-14T05:55:14.430Z"
+      "content_hash": "6d9519c431e81443ceb34ce55ca3959d74cab0c8ab203801262eebac9994d9ed",
+      "created_at": "2026-12-19T22:15:05.062Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari",
@@ -22319,8 +22319,8 @@
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "repository": "temporalio/temporal",
-      "content_hash": "42d9d0ab41743c1c9a093037e32586355d497db4d84a3a6b3549755fe690abdb",
-      "created_at": "2026-12-17T14:47:18.850Z"
+      "content_hash": "27d618b2ba6dd00fbd6226a86689d5e68286af140efa75d3a9400892245e3c0a",
+      "created_at": "2026-12-19T22:14:55.786Z"
     },
     "DOM-D-3FA9CA89": {
       "record_id": "DOM-D-3FA9CA89",
@@ -22379,8 +22379,8 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-learnings-architecture-intelligence-temporalio-temporal-lear.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "a32abe3d45883a4583f7b49b16722431bff7936fac3994cc43614aaa2a3022f9",
-      "created_at": "2026-12-17T14:47:26.319Z"
+      "content_hash": "6f55f0488ecf35d2617b2466b47cb17d2bb10d7b31fa9d39eb37d7b1a3bdc162",
+      "created_at": "2026-12-19T22:15:09.626Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -31749,8 +31749,8 @@
       "title": "Architecture Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matrixorigin-matrixone-architecture-intelligence-matrixorigin-matrixone-core-inv.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "bd5796f8e12cdbf07740c441df28bfcd3e6286f1b850c3cb0bba5545a80c5b02",
-      "created_at": "2026-12-17T07:34:35.116Z"
+      "content_hash": "35549987c475c265d085a133c1fa32dd2e89d93fe182b0f5a5b8da027b13c180",
+      "created_at": "2026-12-19T22:15:00.846Z"
     },
     "domain_intelligence-technical-construction-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-unce": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-unce",
@@ -51299,8 +51299,8 @@
       "title": "Research & Knowledge Intelligence: appwrite/appwrite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-appwrite-appwrite-research-knowledge-intelligence-appwrite-appwrite-core-invaria.md",
       "repository": "appwrite/appwrite",
-      "content_hash": "51228a62ce1217a5992bf17be9c1526dc9b7efbff00b3d2edab1e4198a93504a",
-      "created_at": "2026-11-28T22:08:45.711Z"
+      "content_hash": "1a25e377a72d3d552846b1cb2aae091f4b92023fb84e3f614c9a3a4e45c4b26a",
+      "created_at": "2026-12-19T22:14:53.963Z"
     },
     "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-learnings-core-invariants",
@@ -51308,8 +51308,8 @@
       "title": "Research & Knowledge Intelligence: appwrite-appwrite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-appwrite-appwrite-learnings-research-knowledge-intelligence-appwrite-appwrite-le.md",
       "repository": "appwrite-appwrite-learnings",
-      "content_hash": "28155d78f15cf2833610a127a15d1ba0731fff105b2b841d2d972b3fa01b8a32",
-      "created_at": "2026-11-28T22:09:00.545Z"
+      "content_hash": "b968ef40ed2028af3a7567c0b788912f883094b3e41209560d22749d51a3f39f",
+      "created_at": "2026-12-19T22:15:07.042Z"
     },
     "DOM-D-0F21444C": {
       "record_id": "DOM-D-0F21444C",

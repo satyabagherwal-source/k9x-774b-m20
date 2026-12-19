@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T21:59:20.648Z",
+  "last_updated": "2026-12-19T22:15:10.442Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T21:59:19.207Z",
@@ -213,7 +213,7 @@
       "staged_for_review": 1
     },
     "temporalio-temporal-learnings.md": {
-      "processed_at": "2026-12-18T18:54:46.789Z",
+      "processed_at": "2026-12-19T22:15:08.318Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2053,7 +2053,7 @@
       "staged_for_review": 0
     },
     "appwrite-appwrite-learnings.md": {
-      "processed_at": "2026-12-16T12:05:04.051Z",
+      "processed_at": "2026-12-19T22:15:05.627Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2673,7 +2673,7 @@
       "staged_for_review": 0
     },
     "hf-google-embeddinggemma-2-learnings.md": {
-      "processed_at": "2026-12-14T05:55:13.925Z",
+      "processed_at": "2026-12-19T22:15:04.524Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5108,7 +5108,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12231,
+  "total_dossiers_evaluated": 12234,
   "total_canonical_promoted": 1098,
-  "total_staged_for_review": 9008
+  "total_staged_for_review": 9010
 }

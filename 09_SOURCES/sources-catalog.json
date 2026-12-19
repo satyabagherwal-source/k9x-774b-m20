@@ -665,8 +665,8 @@
     "sourceUrl": "https://huggingface.co/google/embeddinggemma-2",
     "sourceVersion": "hf-google-embeddinggemma-2",
     "license": "Open-Source",
-    "contentHash": "e35ea6b52ad0a30d72772a2519085d5ad4a475a48a8c24be397479054ddd7888",
-    "lastHarvestedAt": "2026-12-14T05:55:02.424Z",
+    "contentHash": "02f503b8177d4ef23cd74c6f122d4f1c0d499d248e7fdd355cdcdd95d7d99359",
+    "lastHarvestedAt": "2026-12-19T22:14:43.791Z",
     "learningId": "learn-huggingface-google-embeddinggemma-2"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "ece48ea4",
+    "sourceVersion": "bd8fb751",
     "license": "Apache-2.0",
-    "contentHash": "028095c5b596310098e117f1f600136aafdd292549628369e2dad8ab2af90a3d",
-    "lastHarvestedAt": "2026-12-18T15:45:16.700Z",
+    "contentHash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
+    "lastHarvestedAt": "2026-12-19T22:14:59.892Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "1716fcc9",
+    "sourceVersion": "498fe258",
     "license": "MIT",
-    "contentHash": "8406dc0cc5bd38da14e65c3a4ff0103137da4f2b4365f32af85c75c3084271f6",
-    "lastHarvestedAt": "2026-12-18T18:52:24.297Z",
+    "contentHash": "2b5190e8b0f32ce4d39212e330fe144a0cfb97a9686fbc9f6af010bdd4d3a689",
+    "lastHarvestedAt": "2026-12-19T22:14:54.435Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -10323,10 +10323,10 @@
     "repository": "appwrite/appwrite",
     "platform": "github",
     "sourceUrl": "https://github.com/appwrite/appwrite",
-    "sourceVersion": "6c675e0d",
+    "sourceVersion": "27e48800",
     "license": "BSD-3-Clause",
-    "contentHash": "1283f1983ca4c67edb5627f966b2df1cfdcb946d9d95c91476bf418e8e2c39e9",
-    "lastHarvestedAt": "2026-12-16T12:03:27.467Z",
+    "contentHash": "6ac2b2611caff3dbb7e77919e20c0de6c5e1ebecf4e607e52269c2a1d1ed3d97",
+    "lastHarvestedAt": "2026-12-19T22:14:52.987Z",
     "learningId": "learn-github-appwrite-appwrite"
   },
   "expo-expo": {

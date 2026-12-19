@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T18:54:47.703Z",
+  "timestamp": "2026-12-19T22:15:08.940Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-temporalio-temporal-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [temporalio-temporal-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T18:54:47.703Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T22:15:08.940Z`  
 > **Learning ID**: `LEARN-EVO-temporalio-temporal-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `1716fcc9`  
+> **Source Version**: `498fe258`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T18:52:22.530Z  
+> **Timestamp**: 2026-12-19T22:14:51.895Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:52:22.371Z  
+> **Harvest Timestamp**: 2026-12-19T22:14:51.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25157 stars
+- **Stars / Engagement**: 25167 stars
 
 ---
 
@@ -2126,311 +2126,328 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4a71c42` (2026-12-18)
-**Commit Message**: Fix tests for fully qualified archetype metric tags (#14017)
+### Incident Patch 1: `c9c5a290` (2026-12-18)
+**Commit Message**: Fix CHASM placeholder task recovery and component lookup (#14007)
 
 ## What changed?
-
-Update the CHASM pure-task and workflow time-skipping metric assertions
-to expect fully qualified `archetype` tag values.
+Reset physical task statuses when a replicated component replaces a
+placeholder created by an earlier child update.
+Return a component-not-found error when a placeholder has no component
+value.
 
 ## Why?
-
-#11583 changed these tag values to `TestLibrary.test_component` and
-`workflow.workflow`. The assertions still expected the unqualified names
-and failed on
-[main](https://github.com/temporalio/temporal/actions/runs/50132772172/job/154587391923).
+A source cluster's task status does not mean that the destination
+cluster has generated its own task. With child-first replication, the
+destination could retain the source's status and skip generating its own
+task.
+Looking up an empty placeholder could also panic while formatting its
+missing component type; return an error instead.
 
 ## How did you test it?
-
 - [x] built
 - [ ] run locally and tested manually
 - [x] covered by existing tests
-- [ ] added new unit test(s)
+- [x] added new unit test(s)
 - [ ] added new functional test(s)
 
-**File**: `chasm/tree_test.go` (modified, +2/-2)
+Ran `go test -tags test_dep ./chasm -count=1`, the regression test with
+`-race`, and `make GOLANGCI_LINT_BASE_REV=origin/main
+GOLANGCI_LINT_FIX=false lint-code-fast`. The regression tests verify
+task regeneration and the missing-component error; both fail without
+their respective fixes.
+
+## Potential risks
+Resetting task statuses for a placeholder causes the destination cluster
+to regenerate the componen
+
+**File**: `chasm/tree.go` (modified, +9/-5)
 ```diff
-@@ -5455,7 +5455,7 @@ func (s *nodeSuite) TestExecutePureTask() {
- 	recordings := notInvalidatedRecordings()
- 	s.Len(recordings, 1)
- 	s.Equal(int64(1), recordings[0].Value)
--	s.Equal(testComponentName, recordings[0].Tags[metrics.ArchetypeTagName])
-+	s.Equal(testComponentFQN, recordings[0].Tags[metrics.ArchetypeTagName])
- 	s.Equal(testPureTaskFQN, recordings[0].Tags[metrics.ChasmTaskTypeTagName])
+@@ -3812,15 +3812,16 @@ func (n *Node) applyUpdates(
+ 		) != 0 {
+ 			localComponentAttr := node.serializedNode.GetMetadata().GetComponentAttributes()
+ 			updatedComponentAttr := updatedNode.GetMetadata().GetComponentAttributes()
+-			if localComponentAttr != nil && updatedComponentAttr != nil {
++			if updatedComponentAttr != nil {
++				// A placeholder has no local tasks, so all incoming task statuses are reset.
+ 				n.carryOverTaskStatus(
+-					localComponentAttr.SideEffectTasks,
+-					updatedComponentAttr.SideEffectTasks,
++					localComponentAttr.GetSideEffectTasks(),
++					updatedComponentAttr.GetSideEffectTasks(),
+ 					compareSideEffectTasks,
+ 				)
+ 				n.carryOverTaskStatus(
+-					localComponentAttr.PureTasks,
+-					updatedComponentAttr.PureTasks,
++					localComponentAttr.GetPureTasks(),
++					updatedComponentAttr.GetPureTasks(),
+ 					comparePureTasks,
+ 				)
+ 			}
+@@ -4896,6 +4897,9 @@ func (n *Node) ComponentByPath(
+ 		return nil, err
+ 	}
  
- 	// Succeed execution, but post-execution validation errors.
-@@ -5501,7 +5501,7 @@ func (s *nodeSuite) TestExecutePureTask() {
- 	s.True(executed)
- 	recordings = notInvalidatedRecordings()
- 	s.Len(recordings, 2)
--	s.Equal(testComponentName, recordings[1].Tags[metrics.ArchetypeTagName])
-+	s.Equal(testComponentFQN, recordings[1].Tags[metrics.ArchetypeTagName])
- 	s.Equal(testPureTaskFQN, recordings[1].Tags[metrics.ChasmTaskTypeTagName])
- 
- 	// When disabled, post-execution validation that invalidates the task emits no metric.
++	if node.value == nil {
++		return nil, errComponentNotFound
++	}
+ 	componentValue, ok := node.value.(Component)
+ 	if !ok {
+ 		return nil, softassert.UnexpectedInternalErr(
 ```
 
-**File**: `service/history/workflow/timeskipping_test.go` (modified, +2/-2)
+**File**: `chasm/tree_test.go` (modified, +80/-0)
 ```diff
-@@ -1032,7 +1032,7 @@ func (s *mutableStateSuite) TestTimeSkippingConfigUpdatedMetric() {
- 		s.Require().NoError(err)
- 		recordings := capture.Snapshot()[metrics.ExecutionTimeSkippingConfigUpdatedCounter.Name()]
- 		s.Require().Len(recordings, 1)
--		s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowComponentName)
-+		s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowArchetype)
+@@ -2312,6 +2312,19 @@ func (s *nodeSuite) TestGetComponent_ClosedTargetSucceeds() {
+ 	s.NotNil(component)
+ }
  
- 		s.Require().NoError(s.mutableState.ApplyWorkflowExecutionOptionsUpdatedEvent(event))
- 		s.Len(capture.Snapshot()[metrics.ExecutionTimeSkippingConfigUpdatedCounter.Name()], 1)
-@@ -2345,7 +2345,7 @@ func (s *mutableStateSuite) TestWorkflowTimeSkippingTransitionedMetric() {
- 	s.Require().NoError(err)
- 	recordings := capture.Snapshot()[metrics.ExecutionTimeSkippingTransitionedCounter.Name()]
- 	s.Require().Len(recordings, 1)
--	s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowComponentName)
-+	s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowArchetype)
++func (s *nodeSuite) TestComponentByPath_PlaceholderReturnsNotFound() {
++	root, err := s.newTestTree(nil)
++	s.Require().NoError(err)
++	child := &persistencespb.ChasmNode{Metadata: &persistencespb.ChasmNodeMetadata{
++		Attributes: &persistencespb.ChasmNodeMetadata_DataAttributes{DataAttributes: &persistencespb.ChasmDataAttributes{}},
++	}}
++	s.Require().NoError(root.applyUpdates(map[string]*persistencespb.ChasmNode{"parent/child": child}, false))
++
++	component, err := root.ComponentByPath(NewContext(context.Background(), root), []string{"parent"})
++	s.ErrorIs(err, errComponentNotFound)
++	s.Nil(component)
++}
++
+ func (s *nodeSuite) TestGetComponent() {
+ 	errValidation := errors.New("some random validation error")
  
- 	// replaying the event must not record the metric again
- 	s.Require().NoError(s.mutableState.ApplyWorkflowExecutionTimeSkippingTransitionedEvent(ctx, event))
+@@ -4030,6 +4043,73 @@ func (s *nodeSuite) TestCloseTransaction_NewComponentTasks() {
+ 	}, chasmTask.Info)
+ }
+ 
++func (s *nodeSuite) TestApplyUpdates_ChildBeforeParentResetsTaskStatus() {
++	transition := &persistencespb.VersionedTransition{TransitionCount: 1}
++	parent := &persistencespb.ChasmNode{Metadata: &persistencespb.ChasmNodeMetadata{
++		InitialVersionedTransition:    transition,
++		LastUpdateVersionedTransition: transition,
++		Attributes: &persistencespb.ChasmNodeMetadata_ComponentAttributes{ComponentAttributes: &persistencespb.ChasmComponentAttributes{
++			TypeId: testSubComponent1TypeID,
++			SideEffectTasks: []*persistencespb.ChasmComponentAttributes_Task{{
++				TypeId: testSideEffectTaskTypeID, VersionedTransition: transition, VersionedTransitionOffset: 1,
++			}},
++			PureTasks: []*persistencespb.ChasmComponentAttributes_Task{{
++				TypeId: testPureTaskTypeID, ScheduledTime: timestamppb.New(s.timeSource.Now().Add(time.Hour)),
++				VersionedTransition: transition, VersionedTransitionOffset: 2,
++			}},
++		}},
++	}}
++	child := &persistencespb.ChasmNode{Metadata: &persistencespb.ChasmNodeMetadata{
++		InitialVersionedTransition: transition, LastUpdateVersionedTransition: transition,
++		Attributes: &persistencespb.ChasmNodeMetadata_DataAttributes{DataAttributes: &persistencespb.ChasmDataAttributes{}},
++	}}
++
++	root := &persistencespb.ChasmNode{Metadata: &persistencespb.ChasmNodeMetadata{
++		InitialVersionedTransition: transition, LastUpdateVersionedTransition: transition,
++		Attributes: &persistencespb.ChasmNodeMetadata_ComponentAttributes{ComponentAttributes: &persistencespb.ChasmComponentAttributes{TypeId: testComponentTypeID}},
++	}}
++	// Cluster A generates its physical tasks before the component is replicated.
++	source, err := s.newTestTree(map[string]*persistencespb.ChasmNode{"": root, "parent": parent, "parent/child": child})
++	s.Require().NoError(err)
++	_, err = source.CloseTransaction(context.Background(), true)
++	s.Require().NoError(err)
++	sourceTasks := s.nodeBackend.TasksByCategory
++	s.Require().Len(sourceTasks[tasks.CategoryTransfer], 1)
++	s.Require().Len(sourceTasks[tasks.CategoryTimer], 1)
++	sourceParentNode, ok := source.findNode([]string{"parent"})
++	s.Require().True(ok)
++	sourceParent := proto.Clone(sourceParentNode.serializedNode).(*persistencespb.ChasmNode)
++	s.Equal(physicalTaskStatusCreated, sourceParent.GetMetadata().GetComponentAttributes().GetSideEffectTasks()[0].GetPhysicalTaskStatus())
++	s.Equal(physicalTaskStatusCreated, sourceParent.GetMetadata().GetComponentAttributes().GetPureTasks()[0].GetPhysicalTaskStatus())
++
++	// Cluster B receives the child first, creating a placeholder for the parent.
++	s.nodeBackend.TasksByCategory = nil
++	destination, err := s.newTestTree(map[string]*persistencespb.ChasmNode{"": proto.Clone(root).(*persistencespb.ChasmNode)})
++	s.Require().NoError(err)
++	s.Require().NoError(destination.applyUpdates(map[string]*persistencespb.ChasmNode{"parent/child": proto.Clone(child).(*persistencespb.ChasmNode)}, false))
++	s.Require().NoError(destination.applyUpdates(map[string]*persistencespb.ChasmNode{"parent": proto.Clone(sourceParent).(*persistencespb.ChasmNode)}, false))
++	destinationParentNode, ok := destination.findNode([]string{"parent"})
++	s.Require().True(ok)
++	destinationAttrs := destinationParentNode.serializedNode.GetMetadata().GetComponentAttributes()
++	s.Equal(physicalTaskStatusNone, destinationAttrs.GetSideEffectTasks()[0].GetPhysicalTaskStatus())
++	s.Equal(physicalTaskStatusNone, destinationAttrs.GetPureTasks()[0].GetPhysicalTaskStatus())
++	_, err = destination.CloseTransaction(context.Background(), true)
++	s.Require().NoError(err)
++
++	// The destination creates equivalent physical tasks and reaches the same task state.
++	destinationTasks := s.nodeBackend.TasksByCategory
++	s.Require().Len(destinationTasks[tasks.CategoryTransfer], 1)
++	s.Require().Len(destinationTasks[tasks.CategoryTimer], 1)
++	sourceSideEffect := sourceTasks[tasks.CategoryTransfer][0].(*tasks.ChasmTask)
++	destinationSideEffect := destinationTasks[tasks.CategoryTransfer][0].(*tasks.ChasmTask)
++	s.Equal(sourceSideEffect.WorkflowKey, destinationSideEffect.WorkflowKey
 ```
 
 ---
 
-### Incident Patch 2: `02c23036` (2026-12-17)
-**Commit Message**: Say how to fix an api-go tag collision in plan-api-release (#13825)
+### Incident Patch 2: `30ea4af1` (2026-12-18)
+**Commit Message**: Bump Go SDK to v1.51.0 and Fix Tests (#14048)
 
 ## What changed?
-
-Improves the output of the dependency checker around API tag collisions.
+Bump Go SDK to v1.51.0 and fix functional tests as some of them rely on
+the timeout parameters of SDK API call.
 
 ## Why?
+Fix `QueryWhileBackoff` by setting the Query RPC deadline explicitly,
+since Go SDK v1.51.0 stopped halving caller deadlines and caused the
+test to time out instead of receiving `WorkflowNotReady` before the
+first Workflow Task was scheduled.
 
-These kinds of failures were fairly inscrutable; this makes them easier
-to scrut.
+After this new functional tests can use APIs provided by new SDK
+versions.
 
-## How did you test it?
-- [ ] built
-- [ ] run locally and tested manually
-- [X] covered by existing tests
-- [X] added new unit test(s)
-- [ ] added new functional test(s)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `cmd/tools/check-dependencies/main.go` (modified, +39/-12)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -292,6 +292,23 @@ func releaseTagsAt(tags map[string]string, shortHash string) []string {
- 	return found
- }
- 
-+// tagContains reports whether the commit tag points at, per tags, has rev in
-+// its history. A pseudo-version's commit that an existing release contains can
-+// never be released itself: the tag its pseudo-version names is taken, and any
-+// later tag would claim to supersede a release it predates.
-+func tagContains(ctx context.Context, mod moduleSpec, tags map[string]string, tag, rev string) (bool, error) {
-+	tagSHA, ok := tags[tag]
-+	if !ok {
-+		return false, nil
-+	}
-+	// The tag can be on any branch, so fetch them all.
-+	contains, err := isAncestor(ctx, mod.repoURL, "", rev, tagSHA)
-+	if err != nil {
-+		return false, fmt.Errorf("failed to check whether %s contains %s: %w", tag, rev, err)
-+	}
-+	return contains, nil
-+}
-+
- func releaseTagsForCommit(ctx context.Context, mod moduleSpec, shortHash string) ([]string, error) {
- 	tags, err := remoteTags(ctx, mod)
- 	if err != nil {
-@@ -370,39 +387,49 @@ func findRequiredModuleVersion(modFile *modfile.File, modulePath string) (module
- 
- // resolveModuleOriginForSpec reports whether shortHash is reachable from the
- // default branch of mod's repository.
-+func resolveModuleOriginForSpec(ctx context.Context, mod moduleSpec, shortHash string) (bool, error) {
-+	return isAncestor(ctx, mod.repoURL, mod.defaultBranch, shortHash, "refs/heads/"+mod.defaultBranch)
-+}
-+
-+// isAncestor reports whether ancestor is reachable from (or equal to)
-+// descendant in the repository at repoURL. Both may be any revision git
-+// accepts, including abbreviated hashes.
- //
- // It runs two git commands:
- //
--//  1. git clone --bare --filter=blob:none --single-branch --branch <defaultBranch> <repoURL> <tmpDir>
-+//  1. git clone --bare --filter=blob:none [--single-branch --branch <branch>] <repoURL> <tmpDir>
- //     --bare: clone without a working tree; only the git object store and refs
- //     are written to tmpDir.
- //     --filter=blob:none: partial clone — fetch commits and trees but skip file
- //     blobs entirely, since we only need commit graph reachability.
--//     --single-branch: fetch only the ref for --branch, not all remote branches.
--//     --branch <defaultBranch>: which branch to fetch.
-+//     --single-branch --branch <branch>: fetch only that branch, when every
-+//     commit of interest is on it. With branch empty, every branch and tag is
-+//     fetched, so a commit anywhere in the repository can be found.
- //
--//  2. git -C <tmpDir> merge-base --is-ancestor <shortHash> refs/heads/<defaultBranch>
-+//  2. git -C <tmpDir> merge-base --is-ancestor <ancestor> <descendant>
- //     -C <tmpDir>: run in the cloned bare repo.
- //     merge-base --is-ancestor: tests reachability rather than finding a common
--//     ancestor — exits 0 if <shortHash> is an ancestor of (or equal to) the
--//     branch tip, exits 1 if it is not.
--//     <shortHash>: the abbreviated commit hash extracted from the pseudo-version.
--//     refs/heads/<defaultBranch>: the branch tip to check ancestry against.
-+//     ancestor — exits 0 if <ancestor> is an ancestor of (or equal to)
-+//     <descendant>, exits 1 if it is not.
- //     Any other exit code indicates an error (e.g. the object does not exist).
--func resolveModuleOriginForSpec(ctx context.Context, mod moduleSpec, shortHash string) (bool, error) {
-+func isAncestor(ctx context.Context, repoURL, branch, ancestor, descendant string) (bool, error) {
- 	tmpRepo, err := os.MkdirTemp("", "check-dependencies-*")
- 	if err != nil {
- 		return false, fmt.Errorf("failed to create temp repo dir: %w", err)
- 	}
- 	defer func() { _ = os.RemoveAll(tmpRepo) }()
- 
--	cmd := exec.CommandContext(ctx, "git", "clone", "--bare", "--filter=blob:none", "--single-branch", "--branch", mod.defaultBranch, mod.repoURL, tmpRepo)
--	out, err := cmd.CombinedOutput()
-+	cloneArgs := []string{"clone", "--bare", "--filter=blob:none"}
-+	if branch != "" {
-+		cloneArgs = append(cloneArgs, "--single-branch", "--branch", branch)
-+	}
-+	cloneArgs = append(cloneArgs, repoURL, tmpRepo)
-+	out, err := exec.CommandContext(ctx, "git", cloneArgs...).CombinedOutput()
- 	if err != nil {
- 		return false, fmt.Errorf("git clone failed: %w: %s", err, strings.TrimSpace(string(out)))
- 	}
- 
--	out, err = exec.CommandContext(ctx, "git", "-C", tmpRepo, "merge-base", "--is-ancestor", shortHash, "refs/heads/"+mod.defaultBranch).CombinedOutput()
-+	out, err = exec.CommandContext(ctx, "git", "-C", tmpRepo, "merge-base", "--is-ancestor", ancestor, descendant).CombinedOutput()
- 	if err == nil {
- 		return true, nil
- 	}
+@@ -70,7 +70,7 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.11.0
+ 	go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f
+ 	go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475
+-	go.temporal.io/sdk v1.49.0
++	go.temporal.io/sdk v1.51.0
+ 	go.temporal.io/testx v0.0.0-20261216213007-82f48cad5394
+ 	go.uber.org/fx v1.24.0
+ 	go.uber.org/goleak v1.3.0
 ```
 
-**File**: `cmd/tools/check-dependencies/main_test.go` (modified, +35/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -336,6 +336,41 @@ func TestReleaseTagsForCommit(t *testing.T) {
- 	}
- }
- 
-+func TestTagContains(t *testing.T) {
-+	repo := initLocalRepo(t, "master")
-+	spec := moduleSpec{
-+		modulePath:    "go.temporal.io/api",
-+		repoURL:       repo.path,
-+		defaultBranch: "master",
-+	}
-+	tags := map[string]string{
-+		testAnnotatedTag: repo.annotatedTagHash,
-+		// A tag off the default branch: its commit is reachable only through
-+		// the side branch, so finding it needs more than a default-branch clone.
-+		"v9.9.9": repo.offBranchHash,
-+	}
-+
-+	tests := []struct {
-+		name string
-+		tag  string
-+		rev  string
-+		want bool
-+	}{
-+		{"earlier commit", testAnnotatedTag, repo.onBranchHash[:12], true},
-+		{"the tagged commit itself", testAnnotatedTag, repo.annotatedTagHash[:12], true},
-+		{"later commit", testAnnotatedTag, repo.untaggedHash[:12], false},
-+		{"tag off the default branch", "v9.9.9", repo.untaggedHash[:12], true},
-+		{"tag that does not exist", "v0.0.1", repo.onBranchHash[:12], false},
-+	}
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			got, err := tagContains(context.Background(), spec, tags, tc.tag, tc.rev)
-+			require.NoError(t, err)
-+			require.Equal(t, tc.want, got)
-+		})
-+	}
-+}
-+
- func TestValidateCloudBranch(t *testing.T) {
- 	const branch = "master"
- 	repo := initLocalRepo(t, branch)
+@@ -485,8 +485,8 @@ go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f h1:lWUjoYf9Ugr+sfdnDfTH
+ go.temporal.io/api v1.64.6-0.20261214192202-870a9983c75f/go.mod h1:acM0I9WPuYg8W3Pd9jOZvEgi7mRUttUQ4+e7fowKVnM=
+ go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475 h1:/AcD6Z+ekc2y3BDYI+enFUNWAjDix4JGoh7LDVwvjbk=
+ go.temporal.io/auto-scaled-workers v0.0.0-20261113173819-782664acf475/go.mod h1:Wcxj1DAGbC/tQwcfX8VjGhVKM9+/idGDQIvYx/gf13Y=
+-go.temporal.io/sdk v1.49.0 h1:CtGI0BUe/SCo3eoqTwuWWtXKueii9GBVus7KrKKH1Vo=
+-go.temporal.io/sdk v1.49.0/go.mod h1:xP0FulN5JJSfisESUP60LlWsrKz2tLSStGjVdk8r5cc=
++go.temporal.io/sdk v1.51.0 h1:RsEghFfg91qWgNaecRgPrms9TA7iXskSzSQO2BwhJRs=
++go.temporal.io/sdk v1.51.0/go.mod h1:Gj2KwnQAlMhPRSX1RoqV3Zez8Y0U+6dCGxn1sg+j9kg=
+ go.uber.org/atomic v1.5.0/go.mod h1:sABNBOSYdrvTF6hTgEIbc7YasKWGhgEQZyfxyTvoXHQ=
+ go.uber.org/atomic v1.7.0/go.mod h1:fEN4uk6kAWBTFdckzkM89CLk9XfWZrxpCo0nPH17wJc=
+ go.uber.org/atomic v1.11.0 h1:ZvwS0R+56ePWxUNi+Atn9dWONBPp/AUETXlHW0DxSjE=
 ```
 
-**File**: `cmd/tools/check-dependencies/plan.go` (modified, +15/-4)
+**File**: `tests/query_workflow_test.go` (modified, +34/-39)
 ```diff
-@@ -143,10 +143,21 @@ func planAPIRelease(ctx context.Context, branch string, modFile *modfile.File) (
- 	if _, ok := tags[rel.baseTag]; !ok {
- 		return plan, fmt.Errorf("base tag %s does not exist in %s", rel.baseTag, apiGoRepoSlug)
+@@ -3,7 +3,6 @@ package tests
+ import (
+ 	"context"
+ 	"errors"
+-	"fmt"
+ 	"maps"
+ 	"slices"
+ 	"sync"
+@@ -371,64 +370,60 @@ func (s *QueryWorkflowSuite) TestQueryWorkflowResult_ContainsWorkflowLink() {
+ func (s *QueryWorkflowSuite) TestQueryWorkflow_QueryWhileBackoff() {
+ 	env := testcore.NewEnv(s.T())
+ 	tv := testvars.New(s.T())
++	const queryResult = "query handled"
+ 	workflowFn := func(ctx workflow.Context) error {
+-		_ = workflow.SetQueryHandler(ctx, tv.QueryType(), func() (string, error) {
+-			return tv.Any().String(), nil
++		return workflow.SetQueryHandler(ctx, tv.QueryType(), func() (string, error) {
++			return queryResult, nil
+ 		})
+-		return nil
  	}
--	// Another cloud branch pinning the same commit, or a hand-made tag, can
--	// have claimed this one already. Either way it is not ours to move.
--	if _, ok := tags[rel.tag]; ok {
--		return plan, fmt.Errorf("tag %s already exists in %s on another commit", rel.tag, apiGoRepoSlug)
-+	// The tag can be taken in two ways, and neither is ours to move. Usually
-+	// api-go released later work as this tag after the pin was made, and the
-+	// fix is to pin that release. Otherwise another cloud branch, or a person,
-+	// tagged a commit this one does not lead to.
-+	if tagSHA, ok := tags[rel.tag]; ok {
-+		contains, err := tagContains(ctx, mod, tags, rel.tag, rel.rev)
-+		if err != nil {
-+			return plan, err
-+		}
-+		if contains {
-+			return plan, fmt.Errorf("commit %s is already released as part of %s; pin %s@%s or later instead",
-+				rel.rev, rel.tag, apiModulePath, rel.tag)
-+		}
-+		return plan, fmt.Errorf("tag %s already exists in %s on commit %.12s, which does not contain %s",
-+			rel.tag, apiGoRepoSlug, tagSHA, rel.rev)
- 	}
+ 	env.SdkWorker().RegisterWorkflow(workflowFn)
  
- 	apiGoSHA, apiRef, err := resolveCommit(ctx, rel.rev)
-```
-
-**File**: `cmd/tools/check-dependencies/plan_test.go` (modified, +10/-1)
-```diff
-@@ -143,10 +143,19 @@ func TestPlanAPIRelease(t *testing.T) {
- 			errContains: "base tag v1.9.8 does not exist",
+ 	testCases := []struct {
+-		testName       string
+-		contextTimeout time.Duration
+-		startDelay     time.Duration
+-		err            error
++		name         string
++		queryTimeout time.Duration
++		startDelay   time.Duration
++		wantErr      error
+ 	}{
+ 		{
+-			testName:       "backoff query will fail",
+-			contextTimeout: 10 * time.Second,
+-			startDelay:     5 * time.Second,
+-			err:            nil,
++			name:         "query waits for the first workflow task",
++			queryTimeout: 30 * time.Second,
++			startDelay:   5 * time.Second,
  		},
  		{
--			name:        "target tag already taken",
-+			// v1.2.4 was tagged on a commit that comes before this one, so it
-+			// cannot have been released as v1.2.4.
-+			name:        "target tag taken by a commit that does not contain it",
- 			version:     pseudo("v1.2.4", repo.untaggedHash),
- 			errContains: "tag v1.2.4 already exists",
+-			testName:       "backoff query will pass",
+-			contextTimeout: 8 * time.Second,
+-			startDelay:     10 * time.Second,
+-			err:            consts.ErrWorkflowTaskNotScheduled,
++			name:         "query deadline precedes the first workflow task",
++			queryTimeout: 5 * time.Second,
++			startDelay:   30 * time.Second,
++			wantErr:      consts.ErrWorkflowTaskNotScheduled,
  		},
-+		{
-+			// The pin predates v1.2.4, which already contains it: the commit
-+			// is released, just not under its own tag.
-+			name:        "target tag already contains the commit",
-+			version:     pseudo("v1.2.4", repo.onBranchHash),
-+			errContains: "already released as part of v1.2.4; pin go.temporal.io/api@v1.2.4 or later",
-+		},
- 		{
- 			// A prerelease tag is a tag but not a release, so it neither
- 			// satisfies the invariant nor implies the next version.
-```
-
----
-
-### Incident Patch 3: `345c168a` (2026-12-18)
-**Commit Message**: Revert "Enable AI review agent with automatic reviews" (#14031)
-
-Reverts temporalio/temporal#14023
-
-**File**: `.github/temporal-factory.yml` (removed, +0/-5)
-```diff
-@@ -1,5 +0,0 @@
--review:
--  policy: auto
--  skills:
--    - https://github.com/temporalio/temporal/blob/main/.github/copilot-instructions.md
--  strategy: claude-code
+ 	}
+ 
+-	for tci, tc := range testCases {
+-		tvi := tv.WithWorkflowIDNumber(tci)
+-		s.Run(tc.testName, func(s *QueryWorkflowSuite) {
+-			workflowOptions := sdkclient.StartWorkflowOptions{
++	for i, tc := range testCases {
++		tvi := tv.WithWorkflowIDNumber(i)
++		s.Run(tc.name, func(s *QueryWorkflowSuite) {
++			run, err := env.SdkClient().ExecuteWorkflow(s.Context(), sdkclient.StartWorkflowOptions{
+ 				ID:         tvi.WorkflowID(),
+ 				TaskQueue:  env.WorkerTaskQueue(),
+ 				StartDelay: tc.startDelay,
+-			}
++			}, workflowFn)
++			s.NoError(err)
+ 
+-			// contextTimeout is not going to be the provided timeout.
+-			// It is going to be timeout / 2. See newGRPCContext implementation.
+-			ctx, cancel := context.WithTimeout(context.Background(), 2*tc.contextTimeout)
++			// Use the frontend RPC so the test controls the deadline seen by the server.
++			queryCtx, cancel := context.WithTimeout(s.Context(), tc.queryTimeout)
+ 			defer cancel()
++			resp, err := env.FrontendClient().QueryWorkflow(queryCtx, &workflowservice.QueryWorkflowRequest{
++				Namespace: env.Namespace().String(),
++				Execution: tvi.WithRunID(run.GetRunID()).WorkflowExecution(),
++				Query:     &querypb.WorkflowQuery{QueryType: tv.QueryType()},
++			})
+ 
+-			env.Logger.Info(fmt.Sprintf("Start workflow with delay %v", tc.startDelay))
+-			workflowRun, err := env.SdkClient().ExecuteWorkflow(ctx, workflowOptions, workflowFn)
+-			s.NoError(err, "Start workflow failed")
+-			s.NotNil(workflowRun)
+-			s.NotEmpty(workflowRun.GetRunID())
+-
+-			queryResp, err := env.SdkClient().QueryWorkflow(ctx, tvi.WorkflowID(), workflowRun.GetRunID(), tvi.QueryType())
+-
+-			if tc.err != nil {
+-				s.Error(err)
+-				s.ErrorContains(err, tc.err.Error())
+-				s.Nil(queryResp)
+-			} else {
+-				s.NoError(err)
+-				s.NotNil(queryResp)
++			if tc.wantErr != nil {
++				var notReady *serviceerror.WorkflowNotReady
++				s.ErrorAs(err, &notReady)
++				s.Equal(tc.wantErr.Error(), notReady.Error())
++				return
+ 			}
++			s.NoError(err)
++			s.Equal(queryResult, testcore.DecodeString(s.T(), resp.GetQueryResult()))
+ 		})
+ 	}
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14058** (2026-12-18): Remove all guards from carryTaskStatus in chasm applyUpdates (@awln-temporal)
+- **PR #14049** (2026-12-18): Preserve pending Updates when an in-flight limit is reached (@prathyushpv)
+- **PR #14048** (2026-12-18): Bump Go SDK to v1.51.0 and Fix Tests (@feiyang3cat)
+- **PR #14037** (closed): update dependency (@feiyang3cat)
 - **PR #14031** (2026-12-18): Revert "Enable AI review agent with automatic reviews" (@yiminc)
 - **PR #14024** (2026-12-17): [v1.33.x] Pin admin-tools to CLI v1.11.0 (@chanric)
-- **PR #14023** (2026-12-18): Enable AI review agent with automatic reviews (@yiminc)
-- **PR #14017** (2026-12-18): Fix tests for fully qualified archetype metric tags (@tekkaya)
-- **PR #14012** (2026-12-18): Add the operation label to CHASM worker command metrics (@rkannan82)
-- **PR #14008** (2026-12-17): Avoid mutable CHASM access for activity operator metrics (@fretz12)
 
 ---
 
@@ -2450,33 +2467,43 @@ Reverts temporalio/temporal#14023
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tests for fully qualified archetype metric tags
+## X. CHASM placeholder task recovery and component lookup
 
 **RULE**:
-When implementing operations in `chasm/tree_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `chasm/tree.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4a71c42`: tests for fully qualified archetype metric tags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9c5a290`: CHASM placeholder task recovery and component lookup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/tree_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/tree.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	s.Equal(testComponentFQN, recordings[0].Tags[metrics.ArchetypeTagName])
-	s.Equal(testComponentFQN, recordings[1].Tags[metrics.ArchetypeTagName])
+			if updatedComponentAttr != nil {
+				// A placeholder has no local tasks, so all incoming task statuses are reset.
+					localComponentAttr.GetSideEffectTasks(),
+					updatedComponentAttr.GetSideEffectTasks(),
+					localComponentAttr.GetPureTasks(),
+					updatedComponentAttr.GetPureTasks(),
+	if node.value == nil {
+		return nil, errComponentNotFound
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	s.Equal(testComponentName, recordings[0].Tags[metrics.ArchetypeTagName])
-	s.Equal(testComponentName, recordings[1].Tags[metrics.ArchetypeTagName])
+			if localComponentAttr != nil && updatedComponentAttr != nil {
+					localComponentAttr.SideEffectTasks,
+					updatedComponentAttr.SideEffectTasks,
+					localComponentAttr.PureTasks,
+					updatedComponentAttr.PureTasks,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4a71c42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9c5a290` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
