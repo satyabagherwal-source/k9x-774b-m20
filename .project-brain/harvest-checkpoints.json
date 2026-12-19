@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-19T22:29:23.511Z",
+  "last_updated": "2026-12-19T22:45:09.270Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -845,14 +845,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "4031b1549b2634b8660d601c66222bc8047c99277ba51669f7e45c4be708fe1f",
-      "verified_at": "2026-12-14T06:20:59.228Z",
+      "content_hash": "c138ceab49127849983666270458d8f35d658ddc5dfdf2f953c5783e9949c177",
+      "verified_at": "2026-12-19T22:44:53.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T06:20:59.228Z"
+      "last_updated": "2026-12-19T22:44:53.054Z"
     },
     "Cloudflare/clef": {
       "repository": "Cloudflare/clef",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "98fcf5bc576022ce450b60ca779836da523e5b9c7c91caafee99e5441c371218",
-      "verified_at": "2026-12-18T16:17:41.149Z",
+      "content_hash": "2c23c9eb37046839a2f9e7e35f1b34016c86a7a38b546e76b5c9d2daf377c014",
+      "verified_at": "2026-12-19T22:45:09.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T16:17:41.149Z"
+      "last_updated": "2026-12-19T22:45:09.269Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "594bf1ce7f29973a63a7fb322013f0dde71fcabcbcb9eeb19f6a093dcbb4112c",
-      "verified_at": "2026-12-18T05:20:35.488Z",
+      "content_hash": "b092e04f5c73251b8e4f5dacb167914fd49f03b4fcf6f002a9db16f7456935c1",
+      "verified_at": "2026-12-19T22:44:56.802Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T05:20:35.488Z"
+      "last_updated": "2026-12-19T22:44:56.802Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -15516,14 +15516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expo-expo",
-      "content_hash": "8762bfda1fc7bd6cfea686ef58db2c1d25161c9fc84e7b5293c462e4e03608a0",
-      "verified_at": "2026-12-16T12:50:41.501Z",
+      "content_hash": "2e0816f1328eec6980aa72f912ebe5b9bae03f6cf47692d235c2dc5fb41f7f14",
+      "verified_at": "2026-12-19T22:45:03.486Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T12:50:41.501Z"
+      "last_updated": "2026-12-19T22:45:03.486Z"
     },
     "vercel/swr": {
       "repository": "vercel/swr",

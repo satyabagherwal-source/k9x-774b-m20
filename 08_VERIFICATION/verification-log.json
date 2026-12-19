@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-RII6",
-    "timestamp": "2026-12-18T02:39:58.830Z",
-    "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-    "contentHash": "2b4815f8d461ea6216e0216ebb6d27f55106671b009178be1e988a9040eea752",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-RKTI",
-    "timestamp": "2026-12-18T02:40:01.830Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "329913249ccf26df5d8bf35fa414cdb608f56d26edbacab5ce56e82914e43710",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-RVD0",
-    "timestamp": "2026-12-18T02:40:15.492Z",
-    "repository": "rerun-io/rerun",
-    "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "21d3dd220ccb876b877da820c32ad7d6c79ff69d90c69c8985bd7177f83e3b4d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-B3LY",
-    "timestamp": "2026-12-18T02:55:12.646Z",
-    "repository": "ccore/Inkling-2-Mini-3D-Coder",
-    "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-    "contentHash": "5fc5a89c485da1f5d81ef4d0d55c7321a503323e3f8339e0a90728d57f0ec435",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-BAYW",
     "timestamp": "2026-12-18T02:55:22.184Z",
     "repository": "kumahq/kuma",
@@ -7490,6 +7430,66 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "d7bb3e000f44931aec1ef61ea9293d291a139fd316dcb30e612df921bb27bdd4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-8VQ8",
+    "timestamp": "2026-12-19T22:44:53.024Z",
+    "repository": "unsloth/embeddinggemma-2-GGUF",
+    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+    "contentHash": "c138ceab49127849983666270458d8f35d658ddc5dfdf2f953c5783e9949c177",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-8YMN",
+    "timestamp": "2026-12-19T22:44:56.783Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "b092e04f5c73251b8e4f5dacb167914fd49f03b4fcf6f002a9db16f7456935c1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-93SB",
+    "timestamp": "2026-12-19T22:45:03.467Z",
+    "repository": "expo/expo",
+    "learningId": "learn-github-expo-expo",
+    "contentHash": "2e0816f1328eec6980aa72f912ebe5b9bae03f6cf47692d235c2dc5fb41f7f14",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-988Z",
+    "timestamp": "2026-12-19T22:45:09.251Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "2c23c9eb37046839a2f9e7e35f1b34016c86a7a38b546e76b5c9d2daf377c014",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

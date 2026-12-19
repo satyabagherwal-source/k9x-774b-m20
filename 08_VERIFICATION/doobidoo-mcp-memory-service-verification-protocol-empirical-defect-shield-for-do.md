@@ -4,22 +4,22 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "967e35c1",
+  "source_version": "1dc46315",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T16:17:41.572Z",
+  "timestamp": "2026-12-19T22:45:09.753Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `967e35c1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T16:17:41.572Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `1dc46315`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T22:45:09.753Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `967e35c1`)
+- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `1dc46315`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T16:17:39.244Z  
+> **Harvest Timestamp**: 2026-12-19T22:45:07.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2836,11 +2836,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2262** (2026-12-17): **[Bug]: 26 auto-assignment tests fail on Windows due to a hardcoded POSIX path separator**
-  *Symptoms*: ### Bug Description  While working on #2257, I ran the pre-PR checks and noticed that several unrelated tests in `tests/ci/test_auto_assign_claim.py` were failing on Windows.  I initially thought these failures might be related to my changes, so I reproduced them against an unmodified copy of the latest `main` branch.  It turns out that 26 tests fail because a shared test helper assumes that filesystem paths always use forward slashes (`/`).  On Windows, Python's `pathlib.Path` produces paths with backslashes (`\`), causing the assertion to fail even when the correct script is being invoked.  Since I came across this while working on another issue, I thought it would be worth reporting separately to make local testing easier for Windows contributors.  ### Steps to Reproduce  1. Clone the repository on Windows and check out the latest `main` branch. 2. Set up the development environment with the project dependencies. 3. Run the following command from the repository root:     ```powershell    .venv\Scripts\python.exe -m pytest tests/ci/test_auto_assign_claim.py -q    ```  4. Observe that 26 tests fail with the same assertion error at line 175.  The issue can also be reproduced by running the pre-PR quality gate through Git Bash:  ```bash bash scripts/pr/pre_pr_check.sh ```  To reproduce a single affected test:  ```powershell .venv\Scripts\python.exe -m pytest tests/ci/test_auto_assign_claim.py::test_claim_assigns_confirms_and_cleans_pending -q ```  ### Expected Behavior  The au
+- **Issue #2284** (2026-12-19): **[Bug]: v13.5 Docker image fails to generate ONNX embeddings ('tokenizers.Tokenizer' object has no attribute 'encode_batch')**
+  *Symptoms*: ### Bug Description  After updating to the latest Docker image (`doobidoo/mcp-memory-service:latest`, v13.5), both storing memories (`memory_store`) and semantic search (`POST /api/search`) fail with a `500 Internal Server Error`.  The ONNX model (`all-MiniLM-L6-v2`) loads successfully at startup, but any attempt to generate embeddings fails with an `AttributeError` because `tokenizers.Tokenizer` no longer has the `encode_batch` attribute.  ### Steps to Reproduce  1. Pull and run the latest Docker image `doobidoo/mcp-memory-service:latest` (v13.5) with `MCP_STORAGE_BACKEND=sqlite_vec` and default ONNX embeddings. 2. Wait for startup to complete (`ONNX embedding model loaded successfully. Dimension: 384`). 3. Perform a semantic search via Web UI (`POST /api/search`) or call the `memory_store` MCP tool.  ### Expected Behavior  The ONNX embedding model should generate embeddings normally, allowing memories to be stored and semantic search to return `200 OK`.  ### Actual Behavior  Both `memory_store` and `POST /api/search` fail with `500 Internal Server Error` and log: `Failed to generate embedding: 'tokenizers.Tokenizer' object has no attribute 'encode_batch'`  ### Storage Backend  sqlite-vec (local)  ### Operating System  Linux  ### Python Version  Python 3.8.15  ### MCP Memory Service Version  Docker image default (doobidoo/mcp-memory-service:latest)  ### Installation Method  Docker  ### Interface Used  HTTP API (dashboard)  ### Configuration  ```shell MCP_MODE=http MCP_HTTP_E
 
-- **Issue #2257** (2026-12-17): **[Bug]: Dashboard Search shows a false error after successfully saving memories, leaves results stale, and breaks Ctrl+K**
-  *Symptoms*: ### Bug Description  When creating or editing a memory in the dashboard's Search view, the operation succeeds, but two contradictory notifications appear in succession:  - A green success notification. - A red error notification stating that the memory failed to save.  The search results also remain stale until the user manually performs the search again.  Additionally, pressing Ctrl+K (or Cmd+K) fails to focus the search input and triggers a JavaScript exception.  Both issues appear to share the same root cause: references to a nonexistent DOM element.  I personally reproduced and confirmed the issue manually using the Chinese dashboard interface.  ### Steps to Reproduce  ### Scenario 1 — Editing an existing memory  1. Create a memory with the following content and tag:    - Content: `Weekly meeting location: Room A`    - Tag: `m11-en` 2. Navigate to the **Search** view. 3. Enter `m11-en` in the **Tags** filter and click **Search**. 4. Confirm that one matching memory is displayed. 5. Click the memory card and select **Edit**. 6. Change `Room A` to `Room B`. 7. Click **Update Memory**. 8. Observe the notifications and the search results. 9. Manually perform the same search again to verify that the updated content was successfully persisted.  ### Scenario 2 — Creating a new memory  1. Remain in the **Search** view with the same tag filter applied. 2. Click **Add Memory**. 3. Enter the following information:    - Content: `Bring a projector to the weekly meeting.`    - Tag: `m
+- **Issue #2277** (2026-12-18): **[Bug]: v13.5.0: ONNX embeddings broken with tokenizers 1.0.0 (missing encode_batch)**
+  *Symptoms*: ### Bug Description  ### Bug description  After updating mcp-memory-service to v13.5.0 using the official Docker image, memory storage and semantic search fail when using the ONNX embedding backend with `tokenizers 1.0.0`.  The container starts normally, exact searches still work, and `pip check` reports no broken requirements.  ### Environment  - mcp-memory-service: 13.5.0 - Deployment: Docker on TrueNAS SCALE 25.10.9 (amd64) - Python: 3.12 - Storage backend: SQLite-vec - Embedding backend: ONNX - Embedding model: all-MiniLM-L6-v2 - tokenizers: 1.0.0 - onnxruntime: 1.32.0  ### Steps to reproduce  1. Start the Docker image with the ONNX embedding backend. 2. Call the `memory_store` MCP tool. 3. Observe that memory storage fails. 4. Call `memory_search` using semantic mode and observe that it also fails.  ### Actual behavior  Memory storage fails with the following traceback:  ```python File "/app/src/mcp_memory_service/embeddings/onnx_embeddings.py", line 402, in encode     encoded = self._tokenizer.encode_batch(texts) AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode_batch' ```  Semantic search returns:  ```text retrieve(): failed to generate query embedding ```  Inspecting the installed tokenizers package confirms the missing methods:  ```python import tokenizers  print(tokenizers.__version__) print(hasattr(tokenizers.Tokenizer, "encode_batch")) print(hasattr(tokenizers.Tokenizer, "encode")) ```  Output:  ```text 1.0.0 False False ```  ### Expected beha
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2857,373 +2857,650 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58a03129` (2026-12-18)
-**Commit Message**: fix(time-parser): extract "last N weeks" in recall queries (#2268)
+### Incident Patch 1: `a36b4e18` (2026-12-19)
+**Commit Message**: docs(release): verify security notes after advisory publication (#2298)
 
-* fix(time-parser): extract "last N weeks" in recall queries
-
-Assisted-by: Claude Code:claude-opus-5-5
-
-* style(time-parser): use double quotes in the new pattern
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/2267.fixed.md` (added, +7/-0)
+**File**: `.claude/directives/version-management.md` (modified, +15/-0)
 ```diff
-@@ -0,0 +1,7 @@
-+- **recall_memory ignored "last 2 weeks" when the query had another time word (#2267).**
-+  `extract_time_expression` had no pattern for "last N days/weeks/months/years", so
-+  in "recent auth notes from the last 2 weeks" only "recent" was read (7 days), and
-+  "summer project progress in the last 2 weeks" searched the summer season. A query
-+  that was only "last 3 days" also went to semantic search with "last 3 days" as the
-+  search text instead of a time-only recall. The phrase is now extracted, so the
-+  window is the one asked for and the words leave the search text.
-```
-
-**File**: `src/mcp_memory_service/utils/time_parser.py` (modified, +3/-0)
-```diff
-@@ -1000,6 +1000,9 @@ def extract_time_expression(query: str) -> Tuple[str, Tuple[Optional[float], Opt
-         r'\b\d+\s+weeks?\s+ago\b',
-         r'\b\d+\s+months?\s+ago\b',
-         r'\b\d+\s+years?\s+ago\b',
-+        # "last 2 weeks": unmatched, a word such as "recent" or "summer"
-+        # elsewhere in the query set the window instead.
-+        r"\blast\s+\d{1,4}\s+(?:days?|weeks?|months?|years?)\b",
-         r'\blast\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
-         r'\bthis\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
-         # The span comes first, so "1 to 10 november 2025" is not cut
-```
-
-**File**: `tests/test_time_parser.py` (modified, +21/-0)
-```diff
-@@ -969,6 +969,27 @@ def test_extract_recently_does_not_leave_ly(self):
-         assert lately_cleaned == "the auth service failed"
-         assert lately_start is not None
+@@ -32,6 +32,21 @@ feature-branches → main (development)
+    rule below.
+ 6. **Verify the artifacts**, not just the run (see below)
+ 7. **Release notes**: Publish a release object from the tag
++
++   For a security fix, check whether the advisory is public. If disclosure is
++   pending, keep private details out of the notes and track the follow-up in
++   the private advisory. Leave the communication check open until publication.
++
++   Once the advisory is public, put a **Security** section first in the GitHub
++   release notes. Update the existing release if it shipped earlier. Preserve
++   the other notes and the tag. Include the impact, published severity and
++   score if available, affected packages and versions, fixed version, upgrade
++   instructions, advisory link and any public reporter credit.
++
++   Read back the published notes with `gh release view vX.Y.Z --json body,url`.
++   Verify the link opens publicly and compare the package names and version
++   ranges with the advisory before marking the security follow-up complete.
++
+ 8. **Plugin mirror**: `plugin-mirror.yml` syncs it when the release object is published; check that run (see below)
+ 9. **Sync**: Release branch deleted, main stays current
  
-+    def test_extract_last_n_periods(self, monkeypatch):
-+        """Issue #2267: `last 2 weeks` was not extracted, so another word set the window."""
-+        _freeze_clock(monkeypatch, date(2026, 11, 15))
-+        two_weeks = parse_time_expression("last 2 weeks")
-+        assert datetime.fromtimestamp(two_weeks[0]) == datetime(2026, 10, 26)  # noqa: DTZ006
-+
-+        # "recent" alone is 7 days, "summer" alone the season.
-+        for query, search_text in (
-+            ("recent auth notes from the last 2 weeks", "auth notes from the"),
-+            ("summer project progress in the last 2 weeks", "project progress in the"),
-+        ):
-+            cleaned, window = extract_time_expression(query)
-+            assert window == two_weeks, query
-+            assert cleaned == search_text
-+
-+        # Nothing but the time expression: time-only recall, no search text.
-+        for query in ("last 3 days", "last 6 months", "last 1 year"):
-+            cleaned, window = extract_time_expression(query)
-+            assert cleaned == "", query
-+            assert window == parse_time_expression(query)
-+
-     def test_day_before_yesterday_is_two_days_ago(self, monkeypatch):
-         """Issue #2029: "day before yesterday" was parsed as yesterday."""
-         _freeze_clock(monkeypatch, date(2026, 11, 15))
+```
+
+**File**: `docs/development/release-checklist.md` (modified, +4/-0)
+```diff
+@@ -224,6 +224,10 @@ This checklist ensures that critical bugs like the HTTP-MCP bridge issues are ca
+ 
+ ### ✅ Communication
+ - [ ] Release notes highlight critical fixes
++- [ ] For security fixes, keep this item open until the advisory is public.
++  Verify that the published release starts with a Security section, links to
++  the advisory and gives the correct affected versions and upgrade instructions.
++  Follow [the release notes procedure](../../.claude/directives/version-management.md#release-branch-workflow-adopted-2026-01-27).
+ - [ ] Breaking changes clearly documented
+ - [ ] Migration guide provided if needed
+ - [ ] Users notified of important changes
 ```
 
 ---
 
-### Incident Patch 2: `169bd11a` (2026-12-17)
-**Commit Message**: fix(ci): compare the claim re-check script by file name in the auto-assign tests (#2263)
+### Incident Patch 2: `4b71430f` (2026-12-18)
+**Commit Message**: fix(quality): remove obsolete duplicate cleanup from maintain (#2275)
 
-Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
+Clarify that memory_cleanup only targets exact content-hash duplicates in legacy databases and direct similar-content work to consolidation or distillation. Remove the no-op cleanup step from both preview and live maintenance runs.
 
-**File**: `tests/ci/test_auto_assign_claim.py` (modified, +1/-1)
-```diff
-@@ -172,7 +172,7 @@ def run_cli(tmp_path, monkeypatch, api, trigger=None, dry=False):
-     monkeypatch.setattr(mark, "gh", api.gh)
- 
-     def rerun(args, **kwargs):
--        assert args[1].endswith("/check_issue_claim.py")
-+        assert Path(args[1]).name == "check_issue_claim.py"
-         assert args[2:] == ["--repo", "owner/repo", "--issue", "42", "--wait-for-check"]
-         api.calls.append((tuple(args), None))
-         if api.fail_recheck:
-```
+Refs #2272
 
----
+Co-authored-by: Maobuchiyugutou <[REDACTED_EMAIL]>
 
-### Incident Patch 3: `8ce7d89c` (2026-12-17)
-**Commit Message**: fix(dashboard): refresh search results after saving memories and restore Ctrl+K (#2257) (#2266)
-
-* fix(dashboard): refresh filtered searches after saves and restore Ctrl+K (#2257)
-
-* fix(dashboard): replay submitted searches and ignore stale results (#2257)
-
-Keep input drafts separate from the search behind the results. Give header searches, filter requests and post-save refreshes a shared request identity so only the latest response can update the list, count and loading state.
-
-**File**: `changelog.d/2257.fixed.md` (added, +1/-0)
+**File**: `changelog.d/2272.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+- **Dashboard Search refreshes after creating or editing a memory (#2257, Corden404).** Successful saves no longer show a false error or leave filtered results stale, even for tag-only searches. Ctrl+K and Cmd+K focus the search box again.
++- Clarify legacy exact-hash cleanup guidance and remove the no-op duplicate cleanup step from `memory_quality` maintenance.
 ```
 
-**File**: `src/mcp_memory_service/web/static/app.js` (modified, +59/-57)
+**File**: `src/mcp_memory_service/server/handlers/quality.py` (modified, +9/-21)
 ```diff
-@@ -883,9 +883,9 @@ class MemoryDashboard {
+@@ -381,7 +381,7 @@ async def handle_maintain_status() -> List[types.TextContent]:
  
-         // Keyboard shortcuts
-         document.addEventListener('keydown', (e) => {
--            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-+            if (quickSearch && (e.ctrlKey || e.metaKey) && e.key === 'k') {
-                 e.preventDefault();
--                document.getElementById('searchInput').focus();
-+                quickSearch.focus();
-             }
-             if ((e.ctrlKey || e.metaKey) && e.key === 'm') {
-                 e.preventDefault();
-@@ -3240,17 +3240,9 @@ class MemoryDashboard {
-     async handleSearch(query) {
-         if (!query.trim()) return;
+ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
+     """
+-    One-shot maintenance cycle: cleanup → conflicts → stale → quality.
++    One-shot maintenance cycle: conflicts → stale → quality.
  
-+        if (this.debounceTimer) clearTimeout(this.debounceTimer);
-         this.switchView('search');
--
--        try {
--            const results = await this.searchMemories(query);
--            this.searchResults = results;
--            this.renderSearchResults(results);
--            this.updateResultsCount(results.length);
--        } catch (error) {
--            console.error('Search error:', error);
--            this.showToast(this.t('toast.searchFailed', 'Search failed'), 'error');
--        }
-+        return this._runSearch({ source: 'header', query });
+     dry_run=true (default): report only, no mutations.
+     """
+@@ -405,19 +405,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
+         "errors": [],
      }
  
-     /**
-@@ -3293,22 +3285,33 @@ class MemoryDashboard {
-      * Handle filter changes in search view
-      */
-     async handleFilterChange() {
--        const tagFilter = document.getElementById('tagFilter')?.value;
--        const dateFilter = document.getElementById('dateFilter')?.value;
--        const typeFilter = document.getElementById('typeFilter')?.value;
--        const query = document.getElementById('quickSearch')?.value?.trim() || '';
-+        return this._runSearch({
-+            source: 'filters',
-+            query: document.getElementById('quickSearch')?.value?.trim() || '',
-+            tagFilter: document.getElementById('tagFilter')?.value,
-+            dateFilter: document.getElementById('dateFilter')?.value,
-+            typeFilter: document.getElementById('typeFilter')?.value,
-+        });
-+    }
- 
--        // A newer filter search or Clear All makes this one outdated: it must
--        // stop paging and must not replace what the newer one shows.
--        const searchId = this.filterSearchId = (this.filterSearchId || 0) + 1;
--        const isCurrent = () => searchId === this.filterSearchId;
-+    _setFilterLoading(loading) {
-+        const button = document.getElementById('applyFiltersBtn');
-+        if (!button) return;
-+        if (loading) button.classList.add('loading');
-+        else button.classList.remove('loading');
-+        button.disabled = loading;
-+    }
- 
--        // Add loading state
--        const applyBtn = document.getElementById('applyFiltersBtn');
--        if (applyBtn) {
--            applyBtn.classList.add('loading');
--            applyBtn.disabled = true;
--        }
-+    /**
-+     * Header searches, filters and save refreshes share one results list.
-+     * Give even a replay of the same criteria its own request identity.
-+     */
-+    async _runSearch(criteria) {
-+        const request = { ...criteria };
-+        const { query, tagFilter, dateFilter, typeFilter } = request;
-+        this.pendingSearch = request;
-+        const isCurrent = () => this.pendingSearch === request;
-+        this._setFilterLoading(request.source === 'filters');
- 
-         try {
-             let results = [];
-@@ -3398,21 +3401,23 @@ class MemoryDashboard {
-             }
- 
-             if (!isCurrent()) return;
-+            this.activeSearch = request;
-             this.searchResults = results;
-             this.renderSearchResults(results);
-             this.updateResultsCount(results.length);
-             this.updateActiveFilters();
- 
-         } catch (error) {
-             if (!isCurrent()) return;
--            console.error('Filter search error:', error);
--            this.showToast(this.t('toast.filterSearchFailed', 'Filter search failed'), 'error');
-+            console.error('Search error:', error);
-+            const message = request.source === 'filters'
-+                ? this.t('toast.filterSearchFailed', 'Filter search failed')
-+                : this.t('toast.searchFailed', 'Search failed');
-+            this.showToast(message, 'error');
-         } finally {
--            // Remove loading state, unless a newer search owns it now
--            const applyBtn = document.getElementById('applyFiltersBtn');
--            if (applyBtn && isCurrent()) {
--                applyBtn.classList.remove('loading');
--                applyBtn.disabled = false;
-+            if (isCurrent()) {
-+                this.pendingSearch = null;
-+                this._setFilterLoading(false);
-             }
-         }
-     }
-@@ -3544,26 +3549,24 @@ class MemoryDashboard {
-             // Reset editing state
-             this.editingMemory = null;
-             this.resetAddMemoryModal();
+-    # Step 1: Cleanup duplicates
+-    try:
+-        if dry_run:
+-            stats = await storage.get_stats()
+-            report["steps"]["cleanup"] = {"skipped_dry_run": True, "current_total": stats.get("total_memories", 0)}
+-        else:
+-            count_removed, msg = await storage.cleanup_duplicates()
+-            report["steps"]["cleanup"] = {"duplicates_removed": count_removed, "message": msg}
+-    except Exception as e:
+-        report["errors"].append(f"cleanup: {e}")
+-        report["steps"]["cleanup"] = {"error": str(e)}
 -
--            // Refresh current view if needed
--            if (this.currentView === 'dashboard') {
--                this.loadDas
+-    # Step 2: Conflict detection + optional auto-resolve
++    # Step 1: Conflict detection + optional auto-resolve
+     try:
+         conflicts = await storage.get_conflicts()
+         resolved = 0
+@@ -489,7 +477,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
+         report["errors"].append(f"conflicts: {e}")
+         report["steps"]["conflicts"] = {"error": str(e)}
+ 
+-    # Step 2b: clear conflict:unresolved tags whose conflict is gone (#1840). After
++    # Step 1b: clear conflict:unresolved tags whose conflict is gone (#1840). After
+     # auto-resolve, and guarded on its own so a failure keeps the totals above.
+     try:
+         stale_tags = await storage.reconcile_conflict_tags(dry_run=dry_run)
+@@ -498,7 +486,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
+         stale_tags = {"error": str(e)}
+     report["steps"].setdefault("conflicts", {})["stale_tags"] = stale_tags
+ 
+-    # Step 3: Stale memory detection
++    # Step 2: Stale memory detection
+     try:
+         stale_count = await storage.count_all_memories(stale_days=config["stale_days"])
+         report["steps"]["stale"] = {
+@@ -509,7 +497,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
+         report["errors"].append(f"stale: {e}")
+         report["steps"]["stale"] = {"error": str(e)}
+ 
+-    # Step 4: Quality snapshot
++    # Step 3: Quality snapshot
+     try:
+         all_memories = await storage.get_all_memories()
+         if all_memories:
+@@ -531,7 +519,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
+         report["errors"].append(f"quality: {e}")
+         report["steps"]["quality"] = {"error": str(e)}
+ 
+-    # Pre-fetch memories once; shared by Steps 5 and 6 to avoid duplicate DB calls.
++    # Pre-fetch memories once; shared by Steps 4 and 5 to avoid duplicate DB calls.
+     # Fallback guards against stale sys.modules cache when server runs across upgrades.
+     try:
+         from ...config import MAINTAIN_SCAN_LIMIT, MCP_INSIGHT_CARDS_ENABLED
+@@ -548,7 +536,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
+     _all_mems = await storage.get_all_memories()
+     _scan_slice = _all_mems if MAINTAIN_SCAN_LIMIT == 0 else _all_mems[:MAINTAIN_SCAN_LIMIT]
+ 
+-    # Step 5: Batch entity extraction
++    # Step 4: Batch entity extraction
+     try:
+         from mcp_memory_service.reasoning.entities import EntityExtractor
+         from .graph import get_graph_storage
+@@ -614,7 +602,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
+         report["errors"].append(f"entities: {e}")
+         report["steps"]["entities"] = {"error": str(e)}
+ 
+-    # Step 6: Insight Cards generation (opt-in)
++    # Step 5: Insight Cards generation (opt-in)
+     if MCP_INSIGHT_CARDS_ENABLED:
+         try:
+             from ...consolidation.insights import InsightGenerator, store_insights
+@@ -652,7 +640,7 @@ async def handle_maintain(server, arguments: dict) -> List[types.TextContent]:
+     else:
+         report["steps"]["insights"] = {"skipped": True, "reason": "MCP_INSIGHT_CARDS_ENABLED=false"}
+ 
+-    # Step 7: Temporal Contradiction Detection (opt-in)
++    # Step 6: Temporal Contradiction Detection (opt-in)
+     from mcp_memory_service.consolidation.contradictions import detect_contradictions, CONTRADICTION_ENABLED
+     if CONTRADICTION_ENABLED:
+         try:
 ```
 
-**File**: `tests/web/test_dashboard_memory_edit.cjs` (modified, +207/-3)
+**File**: `src/mcp_memory_service/tools/registry.py` (modified, +11/-10)
 ```diff
-@@ -4,10 +4,18 @@ const assert = require('node:assert/strict');
- const fs = require('node:fs');
- const vm = require('node:vm');
+@@ -518,10 +518,11 @@ class ToolDef:
+     ),
+     ToolDef(
+         name="memory_cleanup",
+-        description="""Remove duplicates immediately. Takes no arguments and offers no preview.
+-Use memory_quality with action=maintain for a broader health check.
+-Use memory_consolidate with action=merge to replace selected memories
+-with text you supply.""",
++        description="""Remove exact content-hash duplicates from legacy databases immediately.
++Takes no arguments and offers no preview. The current storage schema prevents
++these duplicates, so this tool is usually unnecessary on new installations.
++For similar or overlapping content, use memory_consolidate with action=merge
++or memory_distill to derive new insights while preserving the sources.""",
+         input_schema={"type": "object", "properties": {}},
+         annotations={"destructiveHint": True},
+     ),
+@@ -662,8 +663,8 @@ class ToolDef:
+ - merge stores your merged_content, then deletes the originals identified by
+   content_hashes (at least two). Check the result for deletion failures.
  
--function dashboard(fields, editingMemory) {
-+function dashboard(fields, editingMemory, ...searches) {
-+    const keydowns = [];
-     const context = vm.createContext({
-         console: { log() {}, error() {} },
--        document: { getElementById: id => fields[id], addEventListener() {} },
-+        document: {
-+            getElementById: id => fields[id] || null,
-+            querySelector: () => null,
-+            querySelectorAll: () => [],
-+            addEventListener(type, fn) {
-+                if (type === 'keydown') keydowns.push(fn);
-+            },
-+        },
-         navigator: { userAgent: 'node-test' },
-         window: { addEventListener() {} },
-     });
-@@ -22,13 +30,18 @@ function dashboard(fields, editingMemory) {
-     app.currentView = '';
-     app.apiCall = async (path, method, payload) => {
-         calls.push({ path, method, payload });
-+        if (path.startsWith('/search')) {
-+            const results = await searches.shift();
-+            if (results instanceof Error) throw results;
-+            return { results };
-+        }
-         return { success: true, content_hash: 'updated-hash' };
-     };
-     app.t = (_key, fallback, vars) => fallback.replace('{reason}', vars?.reason ?? '');
-     app.showToast = (message, kind) => events.push({ message, kind });
-     app.closeModal = () => events.push({ kind: 'close' });
-     app.resetAddMemoryModal = () => events.push({ kind: 'reset' });
--    return { app, calls, events };
-+    return { app, calls, events, keydowns };
- }
+-For duplicates alone use memory_cleanup. For new insights that preserve the
+-sources use memory_distill. For conflicts and stale records use memory_quality.
++For new insights that preserve the sources use memory_distill. For conflicts
++and stale records use memory_quality.
  
- function fields(content, tags = 'memory, test', type = 'note') {
-@@ -92,3 +105,194 @@ test('new memories still use the create endpoint', async () => {
-     assert.equal(calls[0].method, 'POST');
-     assert.equal(calls[0].path, '/memories');
- });
+ Example: {"action":"recommend","time_horizon":"weekly"}""",
+         input_schema={
+@@ -856,13 +857,13 @@ class ToolDef:
+         name="memory_quality",
+         description="""Inspect memory quality or check the collection for conflicts and stale records.
+ - get and rate use content_hash. analyze reports the quality distribution.
+-- maintain previews by default (dry_run=true). With dry_run=false it can remove
+-  duplicates and resolve eligible conflicts. maintain_status shows the last run.
++- maintain previews by default (dry_run=true). With dry_run=false it resolves
++  eligible conflicts. maintain_status shows the last run.
+ - rebuild_entities rebuilds entity links for all live memories on a graph backend.
+   Preview first. Back up and pause other writers before setting dry_run=false.
+ 
+-For duplicates alone use memory_cleanup. For time-based consolidation use
+-memory_consolidate. For new insights from stored text use memory_distill.
++For time-based consolidation use memory_consolidate. For new insights from
++stored text use memory_distill.
+ 
+ Example: {"action":"maintain","dry_run":true}""",
+         input_schema={
+```
+
+**File**: `tests/quality/test_maintain.py` (modified, +8/-8)
+```diff
+@@ -11,7 +11,7 @@
+ 
+ Covers:
+ - dry_run=true (default): no mutations, report only
+-- dry_run=false: cleanup runs, conflicts resolved
++- dry_run=false: conflicts resolve without duplicate cleanup
+ - maintain_status: returns last run or never_run
+ - Error handling: individual step failures don't abort the cycle
+ """
+@@ -62,23 +62,23 @@ async def test_maintain_dry_run_default(mock_server):
+ 
+     assert report["dry_run"] is True
+     assert report["success"] is True
+-    assert "cleanup" in report["steps"]
+-    assert report["steps"]["cleanup"]["skipped_dry_run"] is True
+-    # cleanup_duplicates should NOT be called in dry_run
++    assert "cleanup" not in report["steps"]
++    storage.get_stats.assert_not_called()
+     storage.cleanup_duplicates.assert_not_called()
+ 
+ 
+ @pytest.mark.unit
+ @pytest.mark.asyncio
+-async def test_maintain_runs_cleanup(mock_server):
+-    """dry_run=false runs actual cleanup."""
++async def test_maintain_skips_duplicate_cleanup(mock_server):
++    """Live maintenance does not call or report exact-hash cleanup."""
+     server, storage = mock_server
+     result = await handle_maintain(server, {"dry_run": False})
+     report = json.loads(result[0].text)
+ 
+     assert report["dry_run"] is False
+-    assert report["steps"]["cleanup"]["duplicates_removed"] == 3
+-    storage.cleanup_duplicates.assert_called_once()
++    assert "cleanup" not in report["steps"]
++    storage.cleanup_duplicates.assert_not_called()
++    assert report["steps"]["conflicts"]["total"] == 0
+ 
+ 
+ @pytest.mark.unit
+```
+
+**File**: `tests/test_tool_registry.py` (modified, +15/-0)
+```diff
+@@ -108,6 +108,21 @@ def test_two_phase_query_tools_required_params(self):
+         assert "store" in explore.input_schema["properties"]
+         assert "store" in detail.input_schema["properties"]
+ 
++    def test_duplicate_guidance_distinguishes_exact_hashes_from_similar_content(self):
++        from mcp_memory_service.tools.registry import TOOL_REGISTRY
 +
-+test('creating a memory refreshes a tag-only search and its count', async () => {
-+    const form = searchForm('Projector');
-+    const room = { memory: { content: 'Room B' } };
-+    const { app, calls, events } = dashboard(form, null, [room], [
-+        room,
-+        { memory: { content: 'Projector' } },
-+    ]);
-+    app.currentView = 'search';
-+    await app.handleFilterChange();
-+    assert.equal(form.resultsCount.dataset.count, '1');
-+    calls.length = 0;
++        descriptions = {tool.name: tool.description for tool in TOOL_REGISTRY}
++        cleanup = descriptions["memory_cleanup"]
++        assert "exact content-hash duplicates" in cleanup
++        assert "schema" in cleanup
++        assert "memory_consolidate" in cleanup
++        assert "memory_distill" in cleanup
 +
-+    await app.handleSaveMemory();
++        for name in ("memory_consolidate", "memory_quality"):
++            assert "For duplicates alone use memory_cleanup" not in descriptions[name]
++        quality = " ".join(descriptions["memory_quality"].split())
++        assert "remove duplicates" not in quality
 +
-+    assert.deepEqual(events.filter(e => e.message).map(e => e.kind), ['success']);
-+    assert.deepEqual(calls.map(c => c.path), ['/memories', '/search/by-tag']);
-+    assert.deepEqual([...calls[1].payload.tags], ['meeting']);
-+    assert.match(form.searchResultsList.innerHTML, /Projector/);
-+    assert.equal(form.resultsCount.dataset.count, '2');
-+});
-+
-+test('editing a memory reuses the search query, type and tag filters', async () => {
-+    const original = { content: 'Room A', content_hash: 'original' };
-+    const form = searchForm();
-+    form.quickSearch.value = 'room';
-+    form.typeFilter = { value: 'note' };
-+    const { app, calls, events } = dashboard(form, original, [
-+        { memory: { ...original, tags: ['meeting'] } },
-+    ], [
-+        { memory: { content: 'Room B', tags: ['meeting'] } },
-+        { memory: { content: 'Room C', tags: ['other'] } },
-+    ]);
-+    app.currentView = 'search';
-+    await app.handleFilterChange();
-+    calls.length = 0;
-+    form.quickSearch.value = 'draft';
-+    form.tagFilter.value = 'other';
-+
-+    await app.handleSaveMemory();
-+
-+    assert.deepEqual(events.filter(e => e.message).map(e => e.kind), ['success']);
-+    assert.deepEqual(calls.map(c => c.path), ['/memories/original', '/search']);
-+    assert.equal(calls[1].payload.query, 'room');
-+    assert.equal(calls[1].payload.type, 'note');
-+    assert.equal(form.quickSearch.value, 'draft');
-+    assert.equal(form.tagFilter.value, 'other');
-+    assert.match(form.searchResultsList.innerHTML, /Room B/);
-+    assert.doesNotMatch(form.searchResultsList.innerHTML, /Room [AC]/);
-+});
-+
-+test('a failed refresh reports a search error after a successful save', async () => {
-+    const { app, events } = dashboard(searchForm(), null, [], new Error('Search unavailable'));
-+    app.currentView = 'search';
-+    await app.handleFilterChange();
-+
-+    await app.handleSaveMemory();
-+
-+    assert.deepEqual(events.filter(e => e.message).map(e => e.message), [
-+        'Memory saved successfully', 'Filter search failed',
-+    ]);
-+});
-+
-+function searchForm(content = 'Room B') {
+     def test_tooldef_frozen(self):
+         """ToolDef should be immutable (frozen dataclass)."""
+         from mcp_memory_service.tools.registry import TOOL_REGISTRY
+```
+
+---
+
+### Incident Patch 3: `390ceff3` (2026-12-19)
+**Commit Message**: Add six SecondBrain Pro memory subtypes and preserve their built-in parents (#2290)
+
+* feat(ontology): add six subtypes used by SecondBrain Pro
+
+discovery, context, test, task, project and resolution become built-in subtypes so the iOS app's memory types round-trip unchanged. A custom type registered under a name that already exists in the built-in taxonomy no longer re-parents it.
+
+* fix(ontology): custom new base types cannot take over built-in subtype names
+
+The env merge guarded names only when a custom entry extended an existing base. A custom new base type could still re-parent a built-in subtype such as task. The built-in names are now filtered out in both branches.
+
+* refactor(ontology): apply the built-in subtype filter once
+
+* fix(ontology): preserve children when a stored base becomes a built-in subtype
+
+* fix(ontology): retain saved decay periods for redirected children
+
+**File**: `changelog.d/secondbrain-subtypes.added.md` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++- **Six memory subtypes added for SecondBrain Pro compatibility.**
++  `discovery` (under `learning`), `context` and `test` (under `observation`), `task` and `project` (under `planning`) and `resolution` (under `decision`) are now built-in types, so the iOS app's memory types arrive unchanged. Harvested memories that pass `memory_type="context"` (`harvest/harvester.py`, `harvest/auto_capture.py`) are now stored as `context` instead of being coerced to `observation`. A custom type registered via `MCP_CUSTOM_MEMORY_TYPES` under one of these names is ignored for that name and keeps the built-in parent.
+```
+
+**File**: `docs/memory-ontology.md` (modified, +4/-4)
+```diff
+@@ -27,12 +27,12 @@ Defined in [`models/ontology.py`](../src/mcp_memory_service/models/ontology.py).
+ 
+ | Base type       | Common subtypes                                                                                       |
+ |-----------------|-------------------------------------------------------------------------------------------------------|
+-| `observation`   | `code_edit`, `file_access`, `search`, `command`, `conversation`, `conversation_turn`, `session`, `document`, `note`, `reference` |
+-| `decision`      | `architecture`, `tool_choice`, `approach`, `configuration`                                            |
+-| `learning`      | `insight`, `best_practice`, `anti_pattern`, `gotcha`                                                  |
++| `observation`   | `code_edit`, `file_access`, `search`, `command`, `conversation`, `conversation_turn`, `session`, `document`, `note`, `reference`, `user_correction`, `tool_outcome`, `preference_signal`, `consolidation-run`, `context`, `test` |
++| `decision`      | `architecture`, `tool_choice`, `approach`, `configuration`, `resolution`                                      |
++| `learning`      | `insight`, `best_practice`, `anti_pattern`, `gotcha`, `discovery`                                          |
+ | `error`         | `bug`, `failure`, `exception`, `timeout`, `mistake`                                                   |
+ | `pattern`       | `recurring_issue`, `code_smell`, `design_pattern`, `workflow`                                         |
+-| `planning`      | `sprint_goal`, `backlog_item`, `story_point_estimate`, `velocity`, `retrospective`, `standup_note`, `acceptance_criteria` |
++| `planning`      | `sprint_goal`, `backlog_item`, `story_point_estimate`, `velocity`, `retrospective`, `standup_note`, `acceptance_criteria`, `task`, `project` |
+ | `ceremony`      | `sprint_review`, `sprint_planning`, `daily_standup`, `retrospective_action`, `demo_feedback`          |
+ | `milestone`     | `deliverable`, `dependency`, `risk`, `constraint`, `assumption`, `deadline`                           |
+ | `stakeholder`   | `requirement`, `feedback`, `escalation`, `approval`, `change_request`, `status_update`                |
+```
+
+**File**: `src/mcp_memory_service/consolidation/decay.py` (modified, +3/-5)
+```diff
+@@ -22,7 +22,7 @@
+ from ..compat import _sanitize_log_value
+ from .base import ConsolidationBase, ConsolidationConfig
+ from ..models.memory import Memory
+-from ..models.ontology import get_parent_type, get_retention_overlay, get_stored_parent
++from ..models.ontology import get_retention_overlay, get_retention_parent
+ 
+ @dataclass
+ class RelevanceScore:
+@@ -106,9 +106,7 @@ async def _calculate_memory_relevance(
+         retention_periods = {**get_retention_overlay(), **self.retention_periods}
+         retention_type = memory_type
+         if retention_type not in retention_periods:
+-            retention_type = (
+-                get_parent_type(memory_type) or get_stored_parent(memory_type) or memory_type
+-            )
++            retention_type = get_retention_parent(memory_type, retention_periods) or memory_type
+         retention_period = retention_periods.get(retention_type, 30)
+ 
+         # Calculate exponential decay factor
+@@ -318,4 +316,4 @@ async def update_memory_relevance_metadata(
+ 
+         # NOTE: Do NOT call memory.touch() here — relevance scoring is a read path.
+         # Advancing updated_at corrupts age calculations and inflates access boosts. (#604)
+-        return memory
+\ No newline at end of file
++        return memory
+```
+
+**File**: `src/mcp_memory_service/models/ontology.py` (modified, +50/-24)
+```diff
+@@ -36,6 +36,7 @@ def _sanitize_log_value(value: object) -> str:
+ # Module-level caches for performance optimization
+ _ALL_TYPES_CACHE: Optional[List[str]] = None
+ _PARENT_TYPE_MAP_CACHE: Optional[Dict[str, str]] = None
++_REDIRECTED_PARENTS: Dict[str, str] = {}
+ _BASE_TYPES_CACHE: Optional[set] = None
+ _MERGED_TAXONOMY_CACHE: Optional[Dict[str, List[str]]] = None
+ _ALLOWED_PAIRS_CACHE: Optional[Dict[str, set]] = None
+@@ -50,6 +51,7 @@ def clear_ontology_caches():
+     global _ALLOWED_PAIRS_CACHE, _MERGED_RELATIONSHIPS_CACHE, _TYPE_PATTERNS_CACHE, _ENTITY_ALIASES_CACHE
+     _ALL_TYPES_CACHE = None
+     _PARENT_TYPE_MAP_CACHE = None
++    _REDIRECTED_PARENTS.clear()
+     _BASE_TYPES_CACHE = None
+     _MERGED_TAXONOMY_CACHE = None
+     _ALLOWED_PAIRS_CACHE = None
+@@ -139,27 +141,50 @@ def _refresh_overlay() -> None:
+     clear_ontology_caches()
+ 
+ 
++def _former_base_parents() -> Dict[str, str]:
++    """Redirect children only when a live DB base became a built-in subtype."""
++    bases = {key for key, parent in _OVERLAY_ENTRIES if parent is None}
 +    return {
-+        ...fields(content, 'meeting'),
-+        quickSearch: { value: '' },
-+        tagFilter: { value: 'meeting' },
-+        activeFilters: { style: {} },
-+        activeFiltersList: {},
-+        applyFiltersBtn: { classList: { add() {}, remove() {} } },
-+        resultsCount: { dataset: {} },
-+        searchResultsList: { querySelectorAll: () => [] },
-+    };
-+}
++        subtype: base
++        for base, subtypes in TAXONOMY.items()
++        for subtype in subtypes
++        if subtype in bases
++    }
 +
-+test('manual search keeps the applied tag and leaves the draft untouched', async () => {
-+    const form 
++
+ def _merge_overlay(merged: Dict[str, List[str]]) -> None:
+     """Add the DB overlay to ``merged`` in place. Additive only.
+ 
+     A name that already exists is skipped, so the overlay can neither shadow
+-    nor re-parent a built-in or env type. A subtype whose parent is not a base
+-    type here (removed, or never known on this node) is skipped too.
++    nor re-parent a built-in or env type. Children of former DB bases follow
++    the built-in parent after an upgrade. Other dangling children are skipped.
+     """
+     known = set(merged).union(*merged.values())
++    redirects = _former_base_parents()
+     # Base types first, so a subtype can hang off a base type from the overlay.
+     for key, parent in sorted(_OVERLAY_ENTRIES, key=lambda entry: entry[1] is not None):
+         if key in known or not _is_valid_custom_type_name(key):
+             continue
+         if parent is None:
+             merged[key] = []
+-        elif parent in merged:
+-            merged[parent].append(key)
++        elif (base := redirects.get(parent, parent)) in merged:
++            merged[base].append(key)
++            if base != parent:
++                _REDIRECTED_PARENTS[key] = parent
+         else:
+             continue
+         known.add(key)
+ 
+ 
++def get_retention_parent(memory_type: str, periods: Dict[str, int]) -> Optional[str]:
++    """Prefer a configured former base only for children redirected during merge."""
++    parent = get_parent_type(memory_type)
++    former = _REDIRECTED_PARENTS.get(memory_type)
++    if former and former in periods:
++        return former
++    return parent or get_stored_parent(memory_type)
++
++
+ def get_retention_overlay() -> Dict[str, int]:
+     """Retention days per memory type from the DB overlay (#1897, phase 4).
+ 
+@@ -222,7 +247,7 @@ class BaseMemoryType(str, Enum):
+ 
+ # Taxonomy hierarchy: base types → subtypes
+ TAXONOMY: Final[Dict[str, List[str]]] = {
+-    # Software Development (26 types)
++    # Software Development (40 types: 5 base + 35 subtypes)
+     "observation": [
+         "code_edit",
+         "file_access",
+@@ -238,18 +263,22 @@ class BaseMemoryType(str, Enum):
+         "tool_outcome",
+         "preference_signal",
+         RUN_LOG_TYPE,
++        "context",
++        "test",
+     ],
+     "decision": [
+         "architecture",
+         "tool_choice",
+         "approach",
+-        "configuration"
++        "configuration",
++        "resolution"
+     ],
+     "learning": [
+         "insight",
+         "best_practice",
+         "anti_pattern",
+-        "gotcha"
++        "gotcha",
++        "discovery"
+     ],
+     "error": [
+         "bug",
+@@ -265,15 +294,17 @@ class BaseMemoryType(str, Enum):
+         "workflow"
+     ],
+ 
+-    # Project Management - Agile (12 types)
++    # Project Management - Agile (16 types: 2 base + 14 subtypes)
+     "planning": [
+         "sprint_goal",
+         "backlog_item",
+         "story_point_estimate",
+         "velocity",
+         "retrospective",
+         "standup_note",
+-        "acceptance_criteria"
++        "acceptance_criteria",
++        "task",
++        "project"
+     ],
+     "ceremony": [
+         "sprint_review",
+@@ -283,7 +314,7 @@ class BaseMemoryType(str, Enum):
+         "demo_feedback"
+     ],
+ 
+-    # Project Management - Traditional (12 types)
++    # Project Management - Traditional (14 types: 2 base + 12 subtypes)
+     "milestone": [
+         "deliverable",
+         "dependency",
+@@ -301,7 +332,7 @@ class BaseMemoryType(str, Enum):
+         "status_update"
+     ],
+ 
+-    # General Knowledge Work (18 types)
++    # General Knowledge Work (18 types: 3 base + 15 subtypes)
+     "meeting": [
+         "action_item",
+         "attendee_note",
+@@ -626,19 +657,14 @@ def _get_merged_taxonomy() -> Dict[str, List[str]]:
+     # place below would otherwise write
+```
+
+**File**: `tests/storage/test_1897_ontology_overlay.py` (modified, +16/-0)
+```diff
+@@ -28,6 +28,22 @@ async def storage(temp_db_path, monkeypatch):
+     ontology.clear_ontology_caches()
+ 
+ 
++async def test_upgrade_preserves_children_of_former_base(storage):
++    # Before the upgrade, task was a user-defined base in this database.
++    other = sqlite3.connect(storage.db_path)
++    try:
++        upsert_memory_type(other, "task", None)
++        upsert_memory_type(other, "todo", "task")
++        upsert_memory_type(other, "orphan", "code_edit")
++    finally:
++        other.close()
++
++    assert ontology.coerce_memory_type("todo") == "todo"
++    assert ontology.get_parent_type("todo") == "planning"
++    assert ontology.get_parent_type("task") == "planning"
++    assert not ontology.validate_memory_type("orphan")
++
++
+ async def test_added_types_validate_and_resolve_their_parent(storage):
+     assert await storage.add_memory_type("Legal") == "legal"
+     await storage.add_memory_type("contract", parent="legal")
+```
+
+**File**: `tests/storage/test_1897_ontology_retention.py` (modified, +20/-1)
+```diff
+@@ -15,7 +15,7 @@
+ from mcp_memory_service.consolidation.decay import ExponentialDecayCalculator
+ from mcp_memory_service.models import ontology
+ from mcp_memory_service.models.memory import Memory
+-from mcp_memory_service.storage.ontology_overlay import upsert_retention
++from mcp_memory_service.storage.ontology_overlay import upsert_memory_type, upsert_retention
+ from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
+ 
+ 
+@@ -48,6 +48,25 @@ async def _retention_period(memory_type):
+     return score.metadata["retention_period"]
+ 
+ 
++async def test_redirected_child_keeps_former_base_retention(storage):
++    other = sqlite3.connect(storage.db_path)
++    try:
++        upsert_memory_type(other, "task", None)
++        upsert_memory_type(other, "todo", "task")
++        upsert_retention(other, "task", 400)
++        upsert_retention(other, "planning", 90)
++    finally:
++        other.close()
++
++    assert ontology.get_parent_type("todo") == "planning"
++    assert await _retention_period("todo") == 400
++    await storage.set_retention("todo", 60)
++    assert await _retention_period("todo") == 60
++    await storage.clear_retention("todo")
++    await storage.clear_retention("task")
++    assert await _retention_period("todo") == 90
++
++
+ async def test_overlay_base_type_and_its_subtypes_use_the_stored_period(storage):
+     assert await _retention_period("legal") == 30  # the fallback this fixes
+ 
+```
+
+**File**: `tests/test_observation_store.py` (modified, +2/-2)
+```diff
+@@ -35,8 +35,8 @@ def test_new_subtypes_validate_correctly(self, subtype):
+         assert validate_memory_type(subtype) is True
+ 
+     def test_observation_subtypes_count(self):
+-        """Observation should have 14 subtypes (10 original + 4 new)."""
+-        assert len(TAXONOMY["observation"]) == 14
++        """Observation should have 16 subtypes."""
++        assert len(TAXONOMY["observation"]) == 16
+ 
+     def test_existing_subtypes_preserved(self):
+         """Original observation subtypes should still be present."""
+```
+
+**File**: `tests/test_ontology.py` (modified, +40/-1)
+```diff
+@@ -457,7 +457,46 @@ def test_total_type_count(self):
+         src/mcp_memory_service/models/ontology.py gains or loses a type.
+         """
+         all_types = get_all_types()
+-        assert len(all_types) == 82, f"Expected 82 types, got {len(all_types)}"
++        assert len(all_types) == 88, f"Expected 88 types, got {len(all_types)}"
++
++
++@pytest.mark.parametrize("subtype,parent", [
++    ("discovery", "learning"),
++    ("context", "observation"),
++    ("test", "observation"),
++    ("task", "planning"),
++    ("project", "planning"),
++    ("resolution", "decision"),
++])
++def test_secondbrain_subtypes_have_expected_parent(subtype, parent):
++    assert subtype in TAXONOMY[parent]
++    assert get_parent_type(subtype) == parent
++    assert ontology.coerce_memory_type(subtype) == subtype
++
++
++def test_builtin_parent_wins_over_custom_type_of_same_name(monkeypatch):
++    monkeypatch.setenv("MCP_CUSTOM_MEMORY_TYPES", '{"milestone": ["task"]}')
++    ontology.clear_ontology_caches()
++    try:
++        assert get_parent_type("task") == "planning"
++        assert "task" not in ontology._get_merged_taxonomy()["milestone"]
++    finally:
++        monkeypatch.delenv("MCP_CUSTOM_MEMORY_TYPES")
++        ontology.clear_ontology_caches()
++
++
++def test_builtin_parent_wins_over_custom_new_base_of_same_name(monkeypatch):
++    monkeypatch.setenv("MCP_CUSTOM_MEMORY_TYPES", '{"newbase": ["task", "fresh_one"]}')
++    ontology.clear_ontology_caches()
++    try:
++        merged = ontology._get_merged_taxonomy()
++        assert get_parent_type("task") == "planning"
++        assert "newbase" in merged
++        assert "task" not in merged["newbase"]
++        assert get_parent_type("fresh_one") == "newbase"
++    finally:
++        monkeypatch.delenv("MCP_CUSTOM_MEMORY_TYPES")
++        ontology.clear_ontology_caches()
+ 
+ 
+ class TestBurst21CustomMemoryTypeConfiguration:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2273** (2026-12-18): chore(release): v13.5.0 (@doobidoo)
-- **PR #2270** (2026-12-18): feat(plugin): keep remember-session memories short enough to be found (@doobidoo)
-- **PR #2268** (2026-12-18): fix(time-parser): extract "last N weeks" in recall queries (@Rhys-Lindmark)
-- **PR #2266** (2026-12-17): fix(dashboard): refresh search results after saving memories and restore Ctrl+K (#2257) (@Corden404)
-- **PR #2265** (2026-12-16): feat(mcp): add tool profiles and clarify write and maintenance operations (@doobidoo)
-- **PR #2263** (2026-12-17): fix(ci): detect the claim re-check script by name in auto-assign tests (@abu-tahir-0)
+- **PR #2300** (2026-12-19): feat(dashboard): say how many memories the graph can draw, and draw edge targets (@doobidoo)
+- **PR #2298** (2026-12-19): docs(release): verify security notes after advisory publication (@doobidoo)
+- **PR #2297** (2026-12-19): chore(release): v13.6.0 (@doobidoo)
+- **PR #2296** (2026-12-19): feat(dashboard): persistent labels for the biggest hubs in the 3D graph (#2294) (@shu-chen-dot-ca)
+- **PR #2295** (2026-12-19): fix(dashboard): render document page labels as plain text (@doobidoo)
+- **PR #2292** (closed): feat(examples): add battle.training Streamable HTTP MCP memory bridge example (@bgdnkor)
 
 ---
 
@@ -3243,27 +3520,35 @@ Keep input drafts separate from the search behind the results. Give header searc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. time-parser): extract "last N weeks" in recall queries
+## X. docs(release): verify security notes after advisory publication
 
 **RULE**:
-When implementing operations in `changelog.d/2267.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/directives/version-management.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58a03129`: time-parser): extract "last N weeks" in recall queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a36b4e18`: docs(release): verify security notes after advisory publication. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2267.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/directives/version-management.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **recall_memory ignored "last 2 weeks" when the query had another time word (#2267).**
-  `extract_time_expression` had no pattern for "last N days/weeks/months/years", so
-  in "recent auth notes from the last 2 weeks" only "recent" was read (7 days), and
-  "summer project progress in the last 2 weeks" searched the summer season. A query
-  that was only "last 3 days" also went to semantic search with "last 3 days" as the
-  search text instead of a time-only recall. The phrase is now extracted, so the
-  window is the one asked for and the words leave the search text.
+
+   For a security fix, check whether the advisory is public. If disclosure is
+   pending, keep private details out of the notes and track the follow-up in
+   the private advisory. Leave the communication check open until publication.
+
+   Once the advisory is public, put a **Security** section first in the GitHub
+   release notes. Update the existing release if it shipped earlier. Preserve
+   the other notes and the tag. Include the impact, published severity and
+   score if available, affected packages and versions, fixed version, upgrade
+   instructions, advisory link and any public reporter credit.
+
+   Read back the published notes with `gh release view vX.Y.Z --json body,url`.
+   Verify the link opens publicly and compare the package names and version
+   ranges with the advisory before marking the security follow-up complete.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3273,7 +3558,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58a03129` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a36b4e18` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

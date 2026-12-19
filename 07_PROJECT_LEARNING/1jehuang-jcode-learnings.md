@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `517fc665`  
+> **Source Version**: `c7eee1bd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T05:20:33.687Z  
+> **Timestamp**: 2026-12-19T22:44:54.404Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T05:20:33.681Z  
+> **Harvest Timestamp**: 2026-12-19T22:44:54.397Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22670 stars
+- **Stars / Engagement**: 22770 stars
 
 ---
 
@@ -564,11 +564,9 @@ static WORKING_GIT_STATE_CACHE: LazyLock<StdMutex<HashMap<PathBuf, Option<GitSta
     LazyLock::new(|| StdMutex::new(HashMap::new()));
 const STREAM_KEEPALIVE_PONG_ID: u64 = 0;
 
-#[path = "agent/cache_request.rs"]
 mod cache_request;
 use cache_request::kv_cache_request_event;
 
-#[path = "agent/cache_monitor.rs"]
 mod cache_monitor;
 
 #[path = "agent/stream_lifecycle.rs"]
@@ -582,6 +580,10 @@ pub struct TokenUsage {
     pub output_tokens: u64,
     pub cache_read_input_tokens: Option<u64>,
     pub cache_creation_input_tokens: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prompt_tokens: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pricing: Option<crate::protocol::UsagePricingStatus>,
 }
 
 #[derive(Debug, Clone)]
@@ -598,6 +600,7 @@ pub struct Agent {
     registry: Registry,
     skills: Arc<SkillRegistry>,
     session: Session,
+    auto_poke_guard: crate::todo::AutoPokeGuard,
     active_skill: Option<String>,
     allowed_tools: Option<HashSet<String>>,
     disabled_tools: HashSet<String>,
@@ -697,10 +700,7 @@ pub struct Agent {
     transcript_telemetry_sent: bool,
     /// A provisional Agent defers the process-level telemetry session until it
     /// commits. Reload reconnects replace it with the resumed session first, so
-    /// it never begins or ends one (that was a phantom zero-turn session plus
-    /// sync file I/O on every reconnect's accept path).
-    telemetry_session_deferred: bool,
-    /// Whether r
+    //
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_monitor.rs`
@@ -782,16 +782,10 @@ impl Agent {
     /// the request missed the KV cache.
     pub(super) fn finish_kv_cache_monitor_request(
         &mut self,
-        input: u64,
-        cache_read: Option<u64>,
-        cache_creation: Option<u64>,
+        usage: &super::messages::AttemptUsage,
     ) -> Option<ServerEvent> {
-        let reusable = crate::compaction::reusable_cache_tokens_from_usage(
-            self.provider.name(),
-            input,
-            cache_read,
-            cache_creation,
-        );
+        let [_, _, cache_read, _] = usage.counters();
+        let reusable = usage.reusable_tokens();
         let miss = self.kv_cache_monitor.finish_request(reusable, cache_read)?;
         let expected_refresh = matches!(
             miss.reason,
@@ -958,7 +952,7 @@ impl Agent {
     pub(crate) async fn gateway_continuation_history(&mut self) -> Vec<Message> {
         let compaction = self.registry.compaction();
         let mut manager = compaction.write().await;
-        manager.messages_for_api_with(self.session.provider_messages())
+        manager.messages_for_continuation_with(self.session.provider_messages())
     }
 
     /// Flush an idle session before optional process replacement. Never abandon
@@ -1183,7 +1177,7 @@ impl Agent {
                                 reason
                             ));
                             return false;
-          
+ 
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/conversation_reset.rs`
@@ -1264,6 +1258,7 @@ impl Agent {
         let stored_len = targets[message_index - 1] + 1;
 
         let removed = message_count - message_index;
+        self.invalidate_rewind_observation()?;
         self.rewind_undo_snapshot = Some(RewindUndoSnapshot {
             messages: self.session.messages.clone(),
             provider_session_id: self.provider_session_id.clone(),
@@ -1274,10 +1269,7 @@ impl Agent {
         self.session.updated_at = chrono::Utc::now();
         self.provider_session_id = None;
         self.session.provider_session_id = None;
-        self.cache_tracker.reset();
-        self.kv_cache_monitor.reset();
-        self.locked_tools = None;
-        self.reset_tool_output_tracking();
+        self.reset_after_rewind();
         self.persist_session_best_effort("conversation rewind");
         Ok(removed)
     }
@@ -1286,6 +1278,10 @@ impl Agent {
         let Some(snapshot) = self.rewind_undo_snapshot.take() else {
             return Err("No rewind to undo.".to_string());
         };
+        if let Err(error) = self.invalidate_rewind_observation() {
+            self.rewind_undo_snapshot = Some(snapshot);
+            return Err(error);
+        }
 
         let current_count = self.session.rewind_target_count();
         let restored = snapshot.visible_message_count.saturating_sub(current_count);
@@ -1293,12 +1289,33 @@ impl Agent {
         self.provider_session_id = snapshot.provider_session_id;
         self.session.provider_session_id = snapshot.session_provider_session_id;
         self.session.updated_at = chrono::Utc::now();
+        self.reset_after_rewind();
+        self.persist_session_best_effort("conversation rewind undo");
+        Ok(restored)
+    }
+
+    // A synchronous rewind must not block the runtime or silently retain a
+    // prompt from the old transcript. Fail before modifying history or undo.
+    fn invalidate_rewind_observation(&self) -> Result<(), String> {
+        let compaction = self.registry.compaction();
+        let mut manager = compaction
+            .try_write()
+            .map_err(|_| "Compaction is busy. Retry the rewind when it finishes.".to_string())?;
+        manager.clear_observed_input_tokens();
+        Ok(())
+    }
+
+    fn reset_after_rewind(&mut self) {
+        crate::session_telemetry::clear_context(&self.session.id);
+        crate::session_metrics::invalidate_context(&self.session.id);
+        self.last_usage = TokenUsage {
+            pricing: Some(crate::protocol::UsagePricingStatus::Partial),
+            ..Default::default()
+        };
         self.cache_tracker.reset();
         self.kv_cache_monitor.reset();
         self.locked_tools = None;
         self.reset_tool_output_tracking();
-        self.persist_session_best_effort("conversation rewind undo");
-        Ok(restored)
     }
 }
 
@@ -1331,916 +1348,951 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c5bbb0c` (2026-12-17)
-**Commit Message**: Respect final shell exits and distinguish log inspections from build and background failures
+### Incident Patch 1: `dcb67ba4` (2026-12-19)
+**Commit Message**: fix(search): send one complete hosted input before tool execution
 
-**File**: `crates/jcode-tool-types/src/failure.rs` (modified, +2/-0)
+Open the result row as soon as the provider starts searching, then send the authoritative arguments once, before consumers finalize the input. Pair native results by ID for both live and saved rows. Preserve explicit intent, query lists and page fields without modifying replay items.
+
+Exercise the tenant Responses stream with a gated first event and interleaved success and failure, plus harness history and session status.
+
+**File**: `crates/jcode-app-core/src/agent/turn_streaming_mpsc.rs` (modified, +34/-55)
 ```diff
-@@ -4,6 +4,8 @@
- mod build;
- mod diagnostics;
- 
-+pub use diagnostics::final_exit;
-+
- /// A compact diagnostic, independent of transport wrappers and UI truncation.
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub struct ToolFailureSummary {
+@@ -700,73 +700,52 @@ impl Agent {
+                                 duration_secs: None,
+                             });
+                         }
+-                        // Render as a regular tool row: start, input, exec, done.
+-                        use jcode_message_types::provider_native::ProviderNativeToolEvent;
+-                        let already_open =
+-                            jcode_message_types::provider_native::provider_native_display(
+-                                &provider, &item,
+-                            )
+-                            .is_some_and(|display| provider_native_tracker.is_started(&display.id));
+-                        match provider_native_tracker.observe(&provider, &item) {
+-                            Some(ProviderNativeToolEvent::Started { id, name, input }) => {
++                        use jcode_message_types::provider_native::{
++                            PROVIDER_NATIVE_OPENAI, provider_native_display,
++                        };
++                        if let Some(display) = provider_native_display(&provider, &item) {
++                            let already_open = provider_native_tracker.is_started(&display.id);
++                            let display = provider_native_tracker.track_display(display);
++                            if !already_open {
+                                 let _ = event_tx.send(ServerEvent::ToolStart {
+-                                    id: id.clone(),
+-                                    name: name.clone(),
+-                                });
+-                                let _ = event_tx.send(ServerEvent::ToolInput {
+-                                    id: Some(id.clone()),
+-                                    delta: input.to_string(),
++                                    id: display.id.clone(),
++                                    name: display.name.clone(),
+                                 });
+-                                let _ = event_tx.send(ServerEvent::ToolExec { id, name });
++                                tool_id_to_name.insert(display.id.clone(), display.name.clone());
+                             }
+-                            Some(ProviderNativeToolEvent::Completed {
+-                                id,
+-                                name,
+-                                input,
+-                                output,
+-                                is_error,
+-                            }) => {
+-                                if already_open
+-                                    && provider == jcode_message_types::provider_native::PROVIDER_NATIVE_OPENAI
++                            // ToolInput is append-only and ToolExec closes the argument
++                            // stream. OpenAI's added snapshot is a timing signal, not
++                            // the authoritative input. Anthropic sends input at start.
++                            let input_ready = if provider == PROVIDER_NATIVE_OPENAI {
++                                display.output.is_some()
++                            } else {
++                                !already_open
++                            };
++                            if input_ready {
++                                if let Some(input) = display.input
++                                    && !input.is_null()
++                                    && !input.as_object().is_some_and(|o| o.is_empty())
+                                 {
+-                                    // OpenAI only supplies action/query metadata in
+-                                    // the final snapshot, after execution started.
+-                                    let _ = event_tx.send(ServerEvent::ToolInput {
+-                                        id: Some(id.clone()),
+-                                        delta: input.to_string(),
+-                                    });
+-                                }
+-                                if !already_open {
+-                                    // Result without a start (e.g. OpenAI items
+-                                    // arrive whole): open the row first.
+-                                    let _ = event_tx.send(ServerEvent::ToolStart {
+-                                        id: id.clone(),
+-                                        name: name.clone(),
+-                                    });
+                                     let _ = event_tx.send(ServerEvent::ToolInput {
+-                                        id: Some(id.clone()),
++                                        id: Some(display.id.clone()),
+                                         delta: input.to_string(),
+                                     });
+-                                    let _ = event_tx.send(ServerEvent::ToolExec {
+-                                        id: id.clone(),
+-                                        name: name.clone(),
+-                                    });
+                                 }
++                                let _ = event_tx.se
 ```
 
-**File**: `crates/jcode-tool-types/src/failure/diagnostics.rs` (modified, +1/-1)
+**File**: `crates/jcode-app-core/src/serverless_runtime_tests.rs` (modified, +114/-0)
 ```diff
-@@ -9,7 +9,7 @@ fn starts_with_any(text: &str, prefixes: &[&str]) -> bool {
- 
- /// A program can print an entire failed run. Only the last runner footer
- /// (possibly inside a `bg wait` output fence) settles the shell outcome.
--pub(crate) fn final_exit(content: &str) -> Option<i32> {
-+pub fn final_exit(content: &str) -> Option<i32> {
-     let mut lines = content
-         .lines()
-         .rev()
-```
-
-**File**: `crates/jcode-tui-tool-display/src/diagnostic_tests.rs` (modified, +83/-1)
-```diff
-@@ -81,6 +81,79 @@ fn empty_and_multiline_error_wrappers_never_render_as_success() {
-     }
+@@ -355,6 +355,120 @@ pub(super) fn responses_sse(text: &str) -> String {
+     )
  }
  
-+#[test]
-+fn printed_exits_are_not_the_outcome_of_an_inspection() {
-+    let input = json!({"command":"cat build.log"});
-+    for prior in ["log", "old run\nExit code: 1"] {
-+        let output = format!("{prior}\n\nFile diff:\n```diff\n+unfinished\n\nExit code: 2");
-+        assert_eq!(
-+            failure_reason_for_call("bash", &input, &output).as_deref(),
-+            Some("exit 2")
-+        );
-+    }
-+    assert_eq!(
-+        failure_reason_for_call(
-+            "bash",
-+            &json!({"command":"rg clue"}),
-+            "Exit code: 1\nold run"
-+        ),
-+        None
-+    );
-+    for output in [
-+        "Status: failed\nerror: logged failure\n--- Command finished with exit code: 0 ---",
-+        "Error:\nExit code: 0",
-+        "[Error] printed by the test\nExit code: 0",
-+        "old run\nExit code: 1\nmore log entries",
-+        "old run\n[stderr] fatal: saved log entry\nExit code: 1\nmore log entries",
-+    ] {
-+        assert_eq!(
-+            failure_reason_for_call("bash", &input, output),
-+            None,
-+            "{output}"
-+        );
-+    }
-+    assert_eq!(
-+        failure_reason_for_call(
-+            "bash",
-+            &input,
-+            "old run\nExit code: 1\nmore entries\n\nExit code: 2"
-+        )
-+        .as_deref(),
-+        Some("exit 2")
-+    );
-+}
++#[tokio::test]
++async fn hosted_search_streams_one_input_before_exec_and_replays_the_final_items() -> Result<()> {
++    use crate::message::ContentBlock;
++    use serde_json::{Value, json};
 +
-+#[test]
-+fn background_inspections_distinguish_terminal_failures_and_missing_receipts() {
-+    let input = json!({});
-+    let mixed = "Multi-task wait returned: all_finished\nMode: all\n\n- one · read · completed\n- two · build · failed\n";
-+    assert_eq!(
-+        failure_reason_for_call("bg", &input, mixed).as_deref(),
-+        Some("1 of 2 background tasks failed")
-+    );
-+    assert_eq!(
-+        failure_reason_for_call("bg", &input, &mixed.replace(" · failed", " · running")),
-+        None
-+    );
-+    assert_eq!(failure_reason_for_call("read", &input, mixed), None);
-+    let unknown = "Task: x\nStatus: unknown (no receipt). The command may have completed. Check the workspace and logs. Do not rerun it automatically.\n";
-+    for prefix in ["", "Error: [bg] ", "Task: y\nStatus: completed\n\n---\n"] {
-+        assert_eq!(
-+            failure_reason_for_call("bg", &input, &format!("{prefix}{unknown}")).as_deref(),
-+            Some("No receipt: verify the outcome before retrying")
-+        );
-+    }
-+    for prefix in [
-+        "[task x · status: completed · exit: 0]\n\n",
-+        "Task: y\nStatus: completed\nOutput preview:\n```text\n",
++    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new()?;
++    let search = json!({"type":"web_search_call","id":"ws_search","status":"completed",
++        "action":{"type":"search","queries":["rust", "cargo"],"intent":"Check releases",
++            "sources":[{"title":"Releases", "url":"https://example.org/releases"}]}});
++    let failed = json!({"type":"web_search_call","id":"ws_failed","status":"failed"});
++    let mut body = String::new();
++    for frame in [
++        json!({"type":"response.output_item.added","item":{"type":"web_search_call","id":"ws_search","status":"in_progress"}}),
++        json!({"type":"response.output_item.added","item":{"type":"web_search_call","id":"ws_failed","status":"searching"}}),
++        json!({"type":"response.output_item.added","item":{"type":"web_search_call","id":"ws_search","status":"searching"}}),
++        json!({"type":"response.output_item.done","item":failed}),
++        json!({"type":"response.output_item.done","item":search}),
 +    ] {
-+        assert_eq!(
-+            failure_reason_for_call("bg", &input, &format!("{prefix}{unknown}")),
-+            None
-+        );
++        body.push_str(&format!("data: {frame}\n\n"));
 +    }
++    body.push_str(&responses_sse("Found it."));
++    let (release, gate) = tokio::sync::oneshot::channel();
++    let (provider, server) = native_mock(
++        "openai",
++        vec![
++            ("get /v1/vault/routing ", 200, openai_routing_response()),
++            (
++                "x-jcode-provider: openai\r\n",
++                200,
++                credential(PRIMARY_SECRET),
++            ),
++            (PRIMARY_SECRET, 200, body),
++        ],
++        Some(gate),
++    )
++    .await;
++    provider.set_model("openai-oauth@a:gpt-6.1-sol")?;
++    let mut agent = crate::agent::Agent::new(Arc::new(provider), crate::tool::Registry::empty());
++    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
++    let turn = agent.run_once_streaming_mpsc("Look it up", vec![], None, tx);
++    let collect = async move {
++        let mut events = Vec::new();
++        let mut release = Some(release);
++        while let Some(event) = rx.recv().await {
++            let event = serde_json::to_value(event).unwrap();
++            if event["type"] == "tool_start" && event["id"] == "ws_search" {
++                // The provider cannot finish until the client sees this start.
++                release.take().unwrap().send(()).unwrap();
++            }
++            if event["type"].as_str().unwrap().starts_with("tool_") {
++                events.push(event);
++            }
++        }
++        events
++    };
++    let (result, events) = tokio::time::timeout(std::time::Duration::from_secs(10), async {
++        tokio::join!(turn, collect)
++    })
++    .await?;
++    result?;
++    server.await?;
++    let timeline: Vec<_> = events
++        .iter()
++        .map(|e| (e["type"].as_str().unwrap(), e["id"].as_str().unwrap()))
++        .collect();
++    assert_eq!(
++        timeline,
++        [
++            ("tool_start", "ws_search"),
++            ("tool_start", "ws_failed"),
++            ("tool_exec", "ws_failed"),
++            ("tool_done", "ws_failed"),
++            ("tool_input", "ws_search"),
++            ("tool_exec", "ws_search"),
++            ("tool_done", "ws_search"),
++        ]
++    );
++    assert_eq!(events[0]["name"], "web_search");
++    assert_eq!(events[3]["output"], "Web search failed");
++    assert!(events[3]["error"].is_string());
++    assert!(events[6].get("error").is_none());
++    assert!(
++        events[6]["output"]
++            .as_str()
++            .unwrap()
++            .contains("https://example.org/releases")
++    );
++    let input: Value = serde_json::from_str(events[4]["delta"].as_str().unwrap())?;
++    assert_eq!(
++        input,
++        json!({"query":"rust, cargo", "queries":["rust", "cargo"], "intent":"Check releases"})
++    );
++    let session = agent.session_for_history();
++    let items: Vec<_> = session
++        .messages
++        .iter()
++        .flat_map(|m| &m.content)
++        .filter_map(|block| match block {
++            ContentBlock::ProviderNative { item, .. } => Some(item),
++            _ => None,
++        })
++        .collect();
++    assert_eq!(items, [&failed, &search]);
++    let saved = agent
++        .get_history()
++        .into_iter()
++        .filter_map(|m| m.tool_data)
++        .find(|t| t.id == "ws_search")
++        .unwrap();
++    assert_eq!(saved.input, input);
++    assert_eq!(saved.intent.as_deref(), Some("Check releases"));
++    Ok(())
 +}
 +
  #[test]
- fn invalid_null_hints_require_a_matching_tool_field_and_error() {
-     let error = "Error: invalid type: null, expected a boolean";
-@@ -131,6 +204,9 @@ fn inspection_tools_do_not_inherit_a_printed_failure() {
-     for (name, command) in [
-         ("functions.bash", Some("cat build.log")),
-         ("shell_exec", Some("git show HEAD:build.log")),
-+        ("bash", Some("git -C repo diff | tail")),
-+        ("bash", Some("cd src && cat test.log | nl | sed -n '3,9p'")),
-+        ("bash", Some("journalctl -n 10 | grep error || true")),
-         ("read", None),
-         ("agentgrep", None),
-     ] {
-@@ -146,7 +222,13 @@ fn inspection_tools_do_not_inherit_a_printed_failure() {
-             Some("permission denied")
-         );
-     }
--    assert!(failure_reason_for_call("bash", &json!({"command":"cargo test"}), log).is_some());
-+    for command in [
-+        "cargo test",
-+        "cd repo && cargo test | tail",
-+        "git pull | tail",
-+    ] {
-+        assert!(failure_reason_for_call("bash", &json!({"command":command}), log).is_some());
-+    }
-     assert_eq!(
-         failure_reason_for_call("Bash", &json!({"command":"rg sample"}), "Exit code: 1").as_deref(),
-         Some("no matches · exit 1")
+ fn byok_manifest_auth_identity_is_authoritative() {
+     assert!(account_oauth_mode("openai", "openai:legacy-account").unwrap());
 ```
 
-**File**: `crates/jcode-tui-tool-display/src/lib.rs` (modified, +68/-13)
+**File**: `crates/jcode-base/src/session/render.rs` (modified, +17/-27)
 ```diff
-@@ -2,7 +2,7 @@
- use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
- 
- pub use jcode_tool_types::failure::{
--    ToolFailureSummary, parse_known_tool_failure, parse_tool_failure,
-+    ToolFailureSummary, final_exit, parse_known_tool_failure, parse_tool_failure,
- };
- mod shell;
- 
-@@ -12,10 +12,11 @@ mod diagnostic_tests;
- /// Map provider-side tool names to internal display names.
- /// Mirrors Registry::resolve_tool_name so TUI surfaces show friendly names.
- pub fn resolve_display_tool_name(name: &str) -> &str {
-+    let name = name.strip_prefix("functions.").unwrap_or(name);
-     match name {
-         "communicate" => "swarm",
-         "task" | "task_runner" => "subagent",
--        "shell_exec" => "bash",
-+        "shell_exec" | "shell" | "Bash" => "bash",
-         "file_read" => "read",
-         "file_write" => "write",
-         "file_edit" => "edit",
-@@ -27,7 +28,9 @@ pub fn resolve_display_tool_name(name: &str) -> &str {
+@@ -383,6 +383,7 @@ pub fn render_messages_and_images_with_compacted_history(
+     let mut rendered: Vec<RenderedMessage> = Vec::new();
+     let mut images: Vec<RenderedImage> = Vec::new();
+     let mut tool_map: HashMap<String, ToolCall> = HashMap::new();
++    let mut native_tools = jcode_message_types::provider_native::ProviderNativeTracker::default();
+     // 0-based ordinal of the next rendered user prompt, used to anchor pasted
+     // user images to their prompt in the transcript.
+     let mut user_prompt_count = 0usize;
+@@ -642,23 +643,15 @@ pub fn render_messages_and_images_with_compacted_history(
+                     }
+                 }
+                 ContentBlock::ProviderNative { provider, item } => {
+-                    use jcode_message_types::provider_native::provider_native_display;
+-                    let Some(display) = provider_native_display(provider, item) else {
+-                        continue;
+-                    };
+-                    let Some(output) = display.output else {
+-                        // Call start: remember the input for the result row.
+-                        let input = display.input.unwrap_or(serde_json::Value::Null);
+-                        tool_map.insert(
+-                            display.id.clone(),
+-                            ToolCall {
+-                                intent: ToolCall::intent_from_input(&input),
+-                                id: display.id,
+-                                name: display.name,
+-                                input,
+-                                thought_signature: None,
+-                            },
+-                        );
++                    use jcode_message_types::provider_native::ProviderNativeToolEvent;
++                    let Some(ProviderNativeToolEvent::Completed {
++                        id,
++                        name,
++                        input,
++                        output,
++                        ..
++                    }) = native_tools.observe(provider, item)
++                    else {
+                         continue;
+                     };
+                     // Flush text streamed before the search so order matches live.
+@@ -676,16 +669,13 @@ pub fn render_messages_and_images_with_compacted_history(
+                             stored_index: Some(stored_index),
+                         });
+                     }
+-                    let tool_data = tool_map.get(&display.id).cloned().unwrap_or_else(|| {
+-                        let input = display.input.clone().unwrap_or(serde_json::Value::Null);
+-                        ToolCall {
+-                            intent: ToolCall::intent_from_input(&input),
+-                            id: display.id.clone(),
+-                            name: display.name.clone(),
+-                            input,
+-                            thought_signature: None,
+-                        }
+-                    });
++                    let tool_data = ToolCall {
++                        intent: ToolCall::intent_from_input(&input),
++                        id,
++                        name,
++                        input,
++                        thought_signature: None,
++                    };
+                     rendered.push(RenderedMessage {
+                         response_stats: None,
+                         tool_duration_ms: None,
+```
+
+**File**: `crates/jcode-harness-api-server/src/translate_tests/text_framing_tests.rs` (modified, +61/-0)
+```diff
+@@ -243,6 +243,67 @@ fn provider_native_web_search_reaches_sdk_as_tool_events_without_tool_call() {
+     ));
  }
  
- pub fn canonical_tool_name(name: &str) -> &str {
-+    let name = name.strip_prefix("functions.").unwrap_or(name);
-     match name {
-+        "shell_exec" | "shell" | "Bash" => "bash",
-         "communicate" => "swarm",
-         "Write" => "write",
-         "Edit" => "edit",
-@@ -221,6 +224,39 @@ fn wrapper_only_error(name: &str, text: &str) -> Option<String> {
-     }
- }
- 
-+/// A multi-wait returns rows rather than a single Status field. A missing
-+/// receipt is a warning about verification, not evidence the command ran.
-+fn background_issue(text: &str) -> Option<String> {
-+    let text = text
-+        .strip_prefix("Error:")
-+        .map_or(text, |body| tool_receipt("bg", body));
-+    if text.starts_with("Multi-task wait returned: ") {
-+        let mut total = 0;
-+        let mut failed = 0;
-+        for status in text.lines().filter_map(|line| {
-+            let (_, task) = line.strip_prefix("- ")?.split_once(" · ")?;
-+            Some(task.rsplit_once(" · ")?.1)
-+        }) {
-+            total += 1;
-+            if status == "failed" {
-+                failed += 1;
-+            }
-+        }
-+        if failed > 0 {
-+            return Some(format!("{failed} of {total} background tasks failed"));
-+        }
-+    }
-+    if text.starts_with("Task: ")
-+        && text
-+            .lines()
-+            .take_while(|line| *line != "Output preview:")
-+            .any(|line| line.starts_with("Status: unknown (no receipt)"))
-+    {
-+        return Some("No receipt: verify the outcome before retrying".into());
-+    }
-+    None
-+}
-+
- /// The runner reports tool errors explicitly and appends a nonzero exit to
- /// failed commands. Without either, inspection tools can quote diagnostics
- /// verbatim without failing themselves. Keep input values out of the reason.
-@@ -230,22 +266,41 @@ pub fn failure_reason_for_call(
-     content: &str,
- ) -> Option<String> {
-     let content = tool_receipt(name, content);
--    let Some(failure) = parse_tool_failure(content) else {
--        return wrapper_only_error(name, content);
--    };
-     let name = jcode_tool_types::resolve_tool_name(name);
--    if let Some(reason) = null_argument_reason(name, input, &failure.reason) {
--        return Some(reason);
-+    if name == "bg"
-+        && let Some(issue) = background_issue(content)
-+    {
-+        return Some(issue);
-     }
-+    let shell_exit = (name == "bash").then(|| final_exit(content)).flatten();
-+    if shell_exit == Some(0) {
-+        return None;
-+    }
-+    let failure = parse_tool_failure(content);
-     let command = input.get("command").and_then(|v| v.as_str());
--    if name == "bash"
--        && let Some(code) = failure.exit_code
--        && failure.is_exit_only()
--        && let Some(hint) = command.and_then(|cmd| shell::shell_exit_hint(cmd, code))
-+    // A quoted, unfinished file diff can hide the real footer from the
-+    // diagnostic scan and leave behind an unrelated earlier exit code.
-+    if let Some(code) = shell_exit
-+        && failure
-+            .as_ref()
-+            .is_none_or(ToolFailureSummary::is_exit_only)
-     {
--        return Some(format!("{hint} · exit {code}"));
-+        return Some(
-+            match command.and_then(|cmd| shell::shell_exit_hint(cmd, code)) {
-+                Some(hint) => format!("{hint} · exit {code}"),
-+                None => format!("exit {code}"),
-+            },
-+        );
-+    }
-+    let Some(failure) = failure else {
-+        return wrapper_only_error(name, content);
++#[test]
++fn provider_native_web_search_history_keeps_tool_inputs_and_status() {
++    let mut session = jcode_base::session::Session::create(None, None);
++    // Also accept imported history with timing snapshots. These must neither
++    // replace a final query nor create an extra tool result.
++    session.messages = serde_json::from_value(json!([
++        {"id":"response","role":"assistant","content":[
++            {"type":"provider_native","provider":"openai","item":{
++                "type":"web_search_call","status":"in_progress","id":"ws_a",
++                "action":{"queries":["draft"],"intent":"Check releases"}
++            }},
++            {"type":"provider_native","provider":"openai","item":{
++                "type":"web_search_call","status":"searching","id":"ws_a"
++            }},
++            {"type":"provider_native","provider":"openai","item":{
++                "type":"web_search_call","status":"completed","id":"ws_a",
++                "action":{"type":"search","query":"rust news"}
++            }},
++            {"type":"provider_native","provider":"openai","item":{
++                "type":"web_search_call","status":"completed","id":"ws_b",
++                "action":{"type":"find_in_page","url":"https://example.org/","pattern":"edition"}
++            }}
++        ]}
++    ]))
++    .unwrap();
++    let rows: Vec<_> = jcode_base::session::render_messages(&session)
++        .into_iter()
++        .map(|row| jcode_base::protocol::HistoryMessage {
++            role: row.role,
++            content: row.content,
++            tool_calls: None,
++            tool_data: row.tool_data,
++            response_stats: row.response_stats,
++        })
++        .collect();
++    let mut state = state_with_session();
++    let requests = state.api_request_to_legacy(&json!({"req":"get_history", "id":1}));
++    let Outbound::Legacy(request) = &requests[0] else {
++        panic!("expected history request")
 +    };
-+    if let Some(reason) = null_argument_reason(name, input, &failure.reason) {
-+        return Some(reason);
-     }
--    if failure.exit_code.is_none() {
-+    // An inspection may print an old exit followed by more log entries.
-+    // A real shell failure has its own terminal footer, not just an inner code.
-+    if shell_exit.is_none() {
-         let explicit = [
-             "Error:",
-             "[Error]",
++    let frames = state.legacy_event_to_api(&json!({"type":"history", "id":request["id"],
++        "messages":rows,"activity":{"is_processing":false}}));
++    let ApiEvent::History { messages, .. } = &frames[0].event else {
++        panic!("expected history")
++    };
++    assert_eq!(messages.len(), 2);
++    let search = messages[0].tool.as_ref().unwrap();
++    assert_eq!(search.id, "ws_a");
++    assert_eq!(
++        search.input,
++        json!({"query":"rust news","intent":"Check releases"})
++    );
++    assert_eq!(messages[0].content, "Searched: rust news");
++    let page = messages[1].tool.as_ref().unwrap();
++    assert_eq!(page.id, "ws_b");
++    assert_eq!(page.input["url"], "https://example.org/");
++    assert_eq!(page.input["pattern"], "edition");
++    assert!(page.input.get("intent").is_none());
++    assert!(matches!(&frames[1].event, ApiEvent::SessionStatus { status, .. } if status == "idle"));
++}
++
+ #[test]
+ fn text_framing_tools_and_turn_fallback_close_once_without_phantom_messages() {
+     let mut state = state_with_session();
 ```
 
-**File**: `crates/jcode-tui-tool-display/src/shell.rs` (modified, +94/-15)
+**File**: `crates/jcode-message-types/src/provider_native.rs` (modified, +135/-48)
 ```diff
-@@ -2,12 +2,25 @@ use jcode_command_risk::Token;
- 
- /// The risk tokenizer understands quoted separators, but isn't a shell. Don't
- /// infer which command ran through control flow, comments or redirections.
--fn final_command(command: &str) -> Option<Vec<Token>> {
--    if command.contains(['#', '`', '<', '>']) {
-+fn shell_tokens(command: &str) -> Option<Vec<Token>> {
-+    // Display compaction may have removed an entire trailing command.
-+    if command.ends_with('…') || command.contains(['#', '`', '<', '>']) {
-         return None;
-     }
--    let mut tokens =
--        jcode_command_risk::tokenize(command.trim_end_matches([';', ' ', '\t', '\n', '\r']));
-+    Some(jcode_command_risk::tokenize(
-+        command.trim_end_matches([';', ' ', '\t', '\n', '\r']),
-+    ))
-+}
-+
-+fn changes_control_flow(token: &Token) -> bool {
-+    matches!(
-+        token.text.as_str(),
-+        "set" | "!" | "exit" | "return" | "exec"
-+    )
-+}
-+
-+fn final_command(command: &str) -> Option<Vec<Token>> {
-+    let mut tokens = shell_tokens(command)?;
-     let mut last = 0;
-     for (index, token) in tokens.iter().enumerate() {
-         if token.is_operator {
-@@ -16,11 +29,7 @@ fn final_command(command: &str) -> Option<Vec<Token>> {
-                 // The final command may never have run, or may be a subshell.
-                 _ => return None,
-             }
--        } else if matches!(
--            token.text.as_str(),
--            "set" | "!" | "exit" | "return" | "exec"
--        ) && index == last
--        {
-+        } else if index == last && changes_control_flow(token) {
-             return None;
-         }
-     }
-@@ -31,25 +40,67 @@ fn final_command(command: &str) -> Option<Vec<Token>> {
- /// A successful inspection can print a whole failing run. Bash appends a
- /// nonzero footer on failure but often prints no success footer at all.
- pub(super) fn prints_data(command: &str) -> bool {
--    let Some(tokens) = final_command(command) else {
-+    let Some(tokens) = shell_tokens(command) else {
-         return false;
-     };
-+    // A directory guard is common. A build piped into tail is not a pure
-+    // inspection, however: without a terminal status its diagnostics matter.
-+    let mut start = 0;
-+    let mut inspection_pipeline = true;
-+    for (i, token) in tokens.iter().enumerate().filter(|(_, t)| t.is_operator) {
-+        let part = &tokens[start..i];
-+        match token.text.as_str() {
-+            "\n" if part.is_empty() => {}
-+            // A new, independent pipeline. Keep the older last-command rule
-+            // for scripts that prepare a workspace and then read a log.
-+            ";" | "\n" if !part.first().is_some_and(changes_control_flow) => {
-+                inspection_pipeline = true;
-+            }
-+            "&&" if part.first().is_some_and(|p| p.text == "cd") => {}
-+            "&&" | "|" => inspection_pipeline &= inspection(part),
-+            "||" if matches!(&tokens[i + 1..], [t] if t.text == "true") => {
-+                return inspection_pipeline && inspection(part);
-+            }
-+            _ => return false,
-+        }
-+        start = i + 1;
-+    }
-+    inspection_pipeline && inspection(&tokens[start..])
-+}
-+
-+fn inspection(tokens: &[Token]) -> bool {
-     let Some((program, args)) = tokens.split_first() else {
-         return false;
-     };
-     match program.basename().as_str() {
-         "cat" | "head" | "tail" | "sed" | "rg" | "grep" | "egrep" | "fgrep" | "echo" | "printf"
--        | "cut" | "sort" | "less" | "bat" => true,
--        "git" => args.first().is_some_and(|arg| {
-+        | "cut" | "sort" | "less" | "bat" | "tr" | "nl" | "uniq" | "tac" | "wc" | "ls"
-+        | "journalctl" | "dmesg" | "strings" | "zcat" | "zgrep" | "ps" => true,
-+        "find" => !args.iter().any(|arg| {
-             matches!(
-                 arg.text.as_str(),
--                "log" | "show" | "diff" | "grep" | "blame"
-+                "-exec" | "-execdir" | "-ok" | "-okdir" | "-delete"
-             )
-         }),
-+        "git" => matches!(
-+            git_subcommand(args),
-+            Some("log" | "show" | "diff" | "grep" | "blame" | "status" | "ls-files")
-+        ),
-         _ => false,
-     }
+@@ -86,23 +86,51 @@ fn str_field<'a>(value: &'a Value, key: &str) -> Option<&'a str> {
+     value.get(key).and_then(Value::as_str)
  }
  
-+fn git_subcommand(mut args: &[Token]) -> Option<&str> {
-+    loop {
-+        args = match args {
-+            [flag, _, rest @ ..] if flag.text == "-C" => rest,
-+            [flag, rest @ ..] if flag.text == "--no-pager" => rest,
-+            [subcommand, ..] => return Some(&subcommand.text),
-+            [] => return None,
-+        };
-+    }
+-fn openai_search_query(action: &Value) -> String {
+-    str_field(action, "query")
+-        .map(str::to_string)
+-        .or_else(|| {
+-            action
+-                .get("queries")
+-                .and_then(Value::as_array)
+-                .map(|queries| {
+-                    queries
+-                        .iter()
+-                        .filter_map(Value::as_str)
+-                        .collect::<Vec<_>>()
+-                        .join(", ")
+-                })
+-        })
+-        .or_else(|| str_field(action, "url").map(str::to_string))
+-        .unwrap_or_default()
++fn search_field<'a>(value: &'a Value, key: &str) -> Option<&'a str> {
++    str_field(value, key)
++        .map(str::trim)
++        .filter(|s| !s.is_empty())
 +}
 +
- /// Only explain a nonzero status when the command is unambiguous. Never echo
- /// its arguments (which may contain private data) into the compact row.
- pub(super) fn shell_exit_hint(command: &str, code: i32) -> Option<&'static str> {
-@@ -62,13 +113,13 @@ pub(super) fn shell_exit_hint(command: &str, code: i32) -> Option<&'static str>
-     match (name, code) {
-         ("rg", 1) if args.iter().any(|t| t.text == "--files") => Some("no matching files"),
-         ("
-```
-
----
-
-### Incident Patch 2: `cc5adbe4` (2026-12-17)
-**Commit Message**: Normalize fixed-length auth proxy requests before forwarding tenant authorization
-
-Reject ambiguous lengths and unsupported transfer encodings. Bound the request head and body, authenticate before allocating the body, and emit a single length derived from the buffered request.
-
-Fixes #2631
-
-**File**: `crates/jcode-serverless/src/auth_proxy.rs` (modified, +21/-45)
-```diff
-@@ -24,6 +24,7 @@ mod persistence;
- mod persistence_tests;
- #[cfg(test)]
- mod reorder_tests;
-+mod request;
- mod routing;
- use routing::{VaultImport, VaultState};
- pub(crate) use routing::{validate_routes, validate_upload};
-@@ -288,55 +289,29 @@ async fn handle_connection(
-     vault: TenantSecretVault,
- ) -> Result<()> {
-     let mut reader = BufReader::new(&mut client);
-+    let mut head = (&mut reader).take(64 * 1024);
-     let mut request_line = String::new();
--    if reader.read_line(&mut request_line).await? == 0 {
-+    if head.read_line(&mut request_line).await? == 0 {
-         return Ok(());
-     }
--
--    let mut headers = Vec::new();
--    let mut grant_token: Option<String> = None;
--    let mut requested_provider: Option<String> = None;
--    let mut content_length: usize = 0;
--
-+    if !request_line
-+        .strip_suffix("\r\n")
-+        .is_some_and(|line| !line.is_empty() && !line.bytes().any(|b| b.is_ascii_control()))
++/// Only project displayable arguments. In particular, a timing-only snapshot
++/// has no input, and the provider's sources and opaque state are not arguments.
++fn openai_search_input(item: &Value) -> Option<Value> {
++    let action = &item["action"];
++    let mut input = Value::Null;
++    let queries: Vec<_> = action["queries"]
++        .as_array()
++        .into_iter()
++        .flatten()
++        .filter_map(Value::as_str)
++        .map(str::trim)
++        .filter(|s| !s.is_empty())
++        .collect();
++    let url = search_field(action, "url");
++    let pattern = search_field(action, "pattern");
++    // Keep the single query summary for clients that only read that field.
++    if let Some(query) = search_field(action, "query") {
++        input["query"] = query.into();
++    } else if !queries.is_empty() {
++        input["query"] = queries.join(", ").into();
++    } else if let Some(page) = url.or(pattern) {
++        input["query"] = page.into();
++    }
++    if !queries.is_empty() {
++        input["queries"] = queries.into();
++    }
++    if let Some(url) = url {
++        input["url"] = url.into();
++    }
++    if let Some(pattern) = pattern {
++        input["pattern"] = pattern.into();
++    }
++    if let Some(intent) = search_field(action, "intent")
++        .or_else(|| search_field(&item["input"], "intent"))
++        .or_else(|| search_field(item, "intent"))
 +    {
-+        return write_error(&mut client, "400 Bad Request", "invalid request line").await;
++        input["intent"] = intent.into();
 +    }
-+    let mut headers = request::Headers::default();
-     loop {
-         let mut line = String::new();
--        let n = reader.read_line(&mut line).await?;
--        if n == 0 || line == "\r\n" || line == "\n" {
-+        head.read_line(&mut line).await?;
-+        if line == "\r\n" {
-             break;
++    (!input.is_null()).then_some(input)
+ }
+ 
+ /// Describe a provider-native item for display. Returns `None` for items that
+@@ -138,7 +166,11 @@ pub fn provider_native_display(provider: &str, item: &Value) -> Option<ProviderN
          }
--        if let Some((k, v)) = line.split_once(':') {
--            let key_lower = k.trim().to_ascii_lowercase();
--            let val = v.trim().to_string();
--            if key_lower == GRANT_HEADER {
--                if grant_token.replace(val).is_some() {
--                    return write_error(&mut client, "403 Forbidden", "ambiguous tenant grant")
--                        .await;
--                }
--                continue;
--            }
--            if key_lower == PROVIDER_HEADER {
--                if requested_provider.replace(val).is_some() {
--                    return write_error(&mut client, "403 Forbidden", "ambiguous provider").await;
--                }
--                continue;
--            }
--            if key_lower == "authorization" {
--                // Never trust caller-supplied Authorization headers; always inject from vault.
--                continue;
--            }
--            if key_lower == "content-length" {
--                content_length = val.parse().unwrap_or(0);
--            }
--            headers.push((k.trim().to_string(), val));
-+        if let Err((status, reason)) = headers.push(&line) {
-+            return write_error(&mut client, status, reason).await;
-         }
-     }
+         (PROVIDER_NATIVE_OPENAI, "web_search_call") => {
+             let action = item.get("action").unwrap_or(&Value::Null);
+-            let query = openai_search_query(action);
++            let input = openai_search_input(item);
++            let query = input
++                .as_ref()
++                .and_then(|input| str_field(input, "query"))
++                .unwrap_or_default();
+             let status = str_field(item, "status").unwrap_or("completed");
+             let is_error = status == "failed";
+             let mut output = if is_error {
+@@ -159,7 +191,7 @@ pub fn provider_native_display(provider: &str, item: &Value) -> Option<ProviderN
+             Some(ProviderNativeDisplay {
+                 id: str_field(item, "id").unwrap_or_default().to_string(),
+                 name: PROVIDER_NATIVE_WEB_SEARCH_TOOL.to_string(),
+-                input: Some(serde_json::json!({ "query": query })),
++                input,
+                 output: (!matches!(status, "in_progress" | "searching")).then_some(output),
+                 is_error,
+             })
+@@ -230,38 +262,55 @@ pub enum ProviderNativeToolEvent {
+ /// render one tool row per call, the same way they render local tools.
+ #[derive(Debug, Default)]
+ pub struct ProviderNativeTracker {
+-    started: std::collections::HashMap<String, (String, Value)>,
++    started: std::collections::HashMap<String, (String, Option<Value>)>,
+ }
  
--    let mut body = vec![0u8; content_length];
--    if content_length > 0 {
--        reader.read_exact(&mut body).await?;
--    }
--    drop(reader);
--
-     if request_line.starts_with("GET /v1/vault/summary ") {
-         let summary: Vec<serde_json::Value> = vault
-             .summary()
-@@ -359,12 +334,16 @@ async fn handle_connection(
-         return Ok(());
-     }
- 
--    let Some(token) = grant_token else {
-+    let Some(token) = headers.grant else {
-         return write_error(&mut client, "403 Forbidden", "missing tenant grant").await;
-     };
-     let Ok((tenant_key, provider)) = signer.verify(&token) else {
-         return write_error(&mut client, "403 Forbidden", "invalid tenant grant").await;
-     };
-+    let requested_provider = headers.provider;
-+    let mut body = vec![0u8; headers.length.unwrap_or(0)];
-+    reader.read_exact(&mut body).await?;
-+    drop(reader);
- 
-     if request_line.starts_with("POST /v1/vault/import ") {
-         let Ok(creds) = serde_json::from_slice::<VaultImport>(&body) else {
-@@ -497,11 +476,8 @@ async fn handle_connection(
-     let mut upstream = TcpStream::connect(upstream_addr).await?;
-     let mut out = String::new();
-     out.push_str(&request_line);
--    for (k, v) in headers {
--        if !k.eq_ignore_ascii_case("connection") {
--            out.push_str(&format!("{k}: {v}\r\n"));
--        }
--    }
-+    out.push_str(&headers.forward);
-+    out.push_str(&format!("Content-Length: {}\r\n", body.len()));
-     out.push_str(&format!("Authorization: Bearer {}\r\n", secret.expose()));
-     out.push_str("Connection: close\r\n\r\n");
- 
-```
-
-**File**: `crates/jcode-serverless/src/auth_proxy/request.rs` (added, +132/-0)
-```diff
-@@ -0,0 +1,132 @@
-+//! The proxy buffers one fixed-length request and always closes the connection.
-+use super::{GRANT_HEADER, PROVIDER_HEADER};
-+use reqwest::header::{HeaderName, HeaderValue};
-+
-+#[derive(Default)]
-+pub(super) struct Headers {
-+    pub grant: Option<String>,
-+    pub provider: Option<String>,
-+    pub length: Option<usize>,
-+    pub forward: String,
-+}
-+
-+impl Headers {
-+    pub fn push(&mut self, line: &str) -> Result<(), (&'static str, &'static str)> {
-+        const INVALID: (&str, &str) = ("400 Bad Request", "invalid request header");
-+        let (key, value) = line
-+            .strip_suffix("\r\n")
-+            .and_then(|s| s.split_once(':'))
-+            .ok_or(INVALID)?;
-+        let name = HeaderName::from_bytes(key.as_bytes()).map_err(|_| INVALID)?;
-+        let value = value.trim_matches([' ', '\t']);
-+        HeaderValue::from_bytes(value.as_bytes()).map_err(|_| INVALID)?;
-+        match name.as_str() {
-+            GRANT_HEADER | PROVIDER_HEADER => {
-+                let field = if name == GRANT_HEADER {
-+                    &mut self.grant
-+                } else {
-+                    &mut self.provider
-+                };
-+                if field.replace(value.to_owned()).is_some() {
-+                    return Err(("403 Forbidden", "ambiguous grant or provider"));
-+                }
-+            }
-+            "transfer-encoding" => {
-+                return Err(("400 Bad Request", "unsupported transfer encoding"));
-+            }
-+            "expect" => return Err(("417 Expectation Failed", "unsupported expectation")),
-+            "content-length" => {
-+                let length = value
-+                    .parse::<usize>()
-+                    .ok()
-+                    .filter(|_| value.bytes().all(|b| b.is_ascii_digit()))
-+                    .ok_or(("400 Bad Request", "invalid content length"))?;
-+                if self.length.is_some_and(|old| old != length) {
-+                    return Err(("400 Bad Request", "conflicting content lengths"));
-+                }
-+                if length > crate::gateway::MAX_BODY_BYTES {
-+                    return Err(("413 Payload Too Large", "request body too large"));
-+                }
-+                self.length = Some(length);
-+            }
-+            // Rebuild framing and authorization from the buffered body and vault only.
-+            "authorization"
-+            | "connection"
-+            | "proxy-authorization"
-+            | "proxy-connection"
-+            | "keep-alive"
-+            | "te"
-+            | "trailer"
-+            | "upgrade" => {}
-+            _ => self.forward.push_str(line),
-+        }
-+        Ok(())
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn only_one_unambiguous_fixed_length_is_accepted() {
-+        for invalid in ["", "two", "+2", "-2", "2, 2", "18446744073709551616"] {
-+            let mut headers = Headers::default();
-+            let line = format!("Content-Length: {invalid}\r\n");
-+            assert_eq!(headers.push(&line).unwrap_err().0, "400 Bad Request");
-+        }
-+        let mut headers = Headers::default();
-+        headers.push("Content-Length: 2\r\n").unwrap();
-+        headers.push("content-length: 2\r\n").unwrap();
-+        assert_eq!(headers.length, Some(2));
-+        assert!(headers.forward.is_empty());
-+        assert_eq!(
-+            headers.push("Content-Length: 0\r\n").unwrap_err().0,
-+            "400 Bad Request"
-+        );
-+        let too_big = format!("Content-Length: {}\r\n", crate::gateway::MAX_BODY_BYTES + 1);
-+        assert_eq!(
-+            Headers::default().push(&too_big).unwrap_err().0,
-+            "413 Payload Too Large"
-+        );
-+    }
-+
-+    #[test]
-+    fn transfer_encoding_is_unsupported_with_or_without_a_length() {
-+        for length in [None, Some(0)] {
-+            let mut headers = Headers {
-+                length,
-+                ..Default::default()
-+            };
-+            assert_eq!(
-+                headers
-+                    .push("Transfer-Encoding: chunked\r\n")
-+                    .unwrap_err()
-+                    .0,
-+                "400 Bad Request"
-+            );
-+            assert!(headers.forward.is_empty());
-+        }
-+    }
-+
-+    #[test]
-+    fn only_valid_end_to_end_headers_are_forwarded() {
-+        let mut headers = Headers::default();
-+        for line in [
-+            "Authorization: ignored",
-+            "Connection: close",
-+            "Content-Type: application/json",
-+        ] {
-+            headers.push(&format!("{line}\r\n")).unwrap();
-+        }
-+        assert_eq!(headers.forward, "Content-Type: application/json\r\n");
-+        for invalid in [
-+            "",
-+            "invalid\r\n",
-+            " Content-Length: 2\r\n",
-+            "Host: localhost\r",
-+        ] {
-+            assert!(headers.push(invalid).is_err());
-+        }
-+    }
-+}
+ impl ProviderNativeTracker {
+     /// Observe one item and describe what happened, if anything.
+     pub fn observe(&mut self, provider: &str, item: &Value) -> Option<ProviderNativeToolEvent> {
+-        let display = provider_native_display(provider, item)?;
+-        match display.output {
+-            None => {
+-                let input = display.input.unwrap_or(Value::Null);
+-                self.started
+-                    .insert(display.id.clone(), (display.name.clone(), input.clone()));
+-                Some(ProviderNativeToolEvent::Started {
+-                    id: display.id,
+-                    name: display.name,
+-                    input,
+-                })
+-            }
+-            Some(output) => {
+-                let (name, started_input) = self
+-                    .started
+-                    .remove(&display.id)
+-                    .unwrap_or_else(|| (display.name.clone(), Value::Null));
+-                Some(ProviderNativeToolEvent::Completed {
+-                    id:
 ```
 
 ---
 
-### Incident Patch 3: `72a7f073` (2026-12-17)
-**Commit Message**: Validate only the selected onboarding route and distinguish plan problems from expired logins
+### Incident Patch 2: `c7eee1bd` (2026-12-19)
+**Commit Message**: Carry the scoped preview marker through both native serverless agent loops
 
-**File**: `crates/jcode-tui/src/tui/app/onboarding_flow_control.rs` (modified, +32/-47)
+**File**: `crates/jcode-app-core/src/agent/stream_request_preparation.rs` (modified, +22/-5)
 ```diff
-@@ -18,6 +18,9 @@ use std::path::{Path, PathBuf};
- use std::sync::{Arc, Mutex};
- use std::time::{Duration, Instant};
- 
-+#[path = "onboarding_validation.rs"]
-+mod validation;
-+
- impl App {
-     /// How long the onboarding flow waits on an in-flight login import before
-     /// the tick watchdog assumes the async `LoginCompleted` event is never
-@@ -1287,7 +1290,8 @@ impl App {
-     fn onboarding_default_model_id_is_concrete(&self) -> bool {
-         let model = self.onboarding_default_model_id();
-         let trimmed = model.trim();
--        !trimmed.is_empty() && !trimmed.eq_ignore_ascii_case("unknown")
-+        jcode_provider_core::is_listable_model_name(trimmed)
-+            && !trimmed.eq_ignore_ascii_case("unknown")
+@@ -86,6 +86,27 @@ impl Agent {
+         vec![task]
      }
  
-     /// Spawn the background validation ping for the current default model.
-@@ -1316,7 +1320,7 @@ impl App {
-             }
-             let (ok, detail) = match Self::onboarding_run_model_validation(provider).await {
-                 Ok(()) => (true, None),
--                Err(err) => (false, Some(Self::onboarding_trim_validation_error(&err))),
-+                Err(err) => (false, Some(validation::detail(&err))),
-             };
-             crate::bus::Bus::global().publish(crate::bus::BusEvent::OnboardingModelValidated(
-                 crate::bus::OnboardingModelValidated {
-@@ -1383,16 +1387,23 @@ impl App {
-     fn onboarding_validation_provider(
-         &self,
-     ) -> Option<std::sync::Arc<dyn crate::provider::Provider>> {
-+        if !self.onboarding_default_model_id_is_concrete() {
-+            return None;
-+        }
-         if !self.is_remote {
-             return Some(self.provider.fork());
-         }
-+        let selection = validation::remote_selection(
-+            &self.onboarding_default_model_id(),
-+            self.current_route_api_method().as_deref(),
-+            &self.remote_model_options,
-+        )?;
-         let provider: std::sync::Arc<dyn crate::provider::Provider> =
-             std::sync::Arc::new(crate::provider::MultiProvider::new_fast());
--        let model = self.onboarding_default_model_id();
--        if !model.trim().is_empty() && !model.eq_ignore_ascii_case("unknown") {
--            // Best-effort: if the model can't be set locally we still ping the
--            // provider default, which is enough to confirm credentials work.
--            let _ = provider.set_model(&model);
-+        // Never validate a different login (or bill a local API key) just
-+        // because the remote session's exact route is unavailable here.
-+        if provider.set_route_selection(&selection).is_err() {
-+            return None;
-         }
-         Some(provider)
-     }
-@@ -1431,41 +1442,6 @@ impl App {
-         Ok(())
-     }
- 
--    /// Condense a validation error into a short, user-facing detail string.
--    ///
--    /// Provider errors are often a full JSON blob on a single line; we map the
--    /// common cases to a tidy phrase so the onboarding summary stays readable,
--    /// and otherwise fall back to a clipped first line.
--    fn onboarding_trim_validation_error(err: &anyhow::Error) -> String {
--        let msg = err.to_string();
--        let lower = msg.to_ascii_lowercase();
--        // Common, recognizable failures get a short canonical phrase.
--        if lower.contains("401")
--            || lower.contains("unauthorized")
--            || lower.contains("invalid authentication")
--            || lower.contains("invalid api key")
--            || lower.contains("invalid x-api-key")
--        {
--            return "login expired or invalid".to_string();
--        }
--        if lower.contains("timed out") || lower.contains("timeout") {
--            return "timed out".to_string();
--        }
--        if lower.contains("429") || lower.contains("rate limit") {
--            return "rate limited".to_string();
--        }
--        if lower.contains("empty response") {
--            return "no response".to_string();
--        }
--        let first_line = msg.lines().next().unwrap_or(&msg).trim();
--        let trimmed: String = first_line.chars().take(100).collect();
--        if trimmed.is_empty() {
--            "unknown error".to_string()
--        } else {
--            trimmed
--        }
--    }
--
-     /// Whether a validation detail string looks like an authentication failure
-     /// (expired/invalid credentials), which is fixed by logging in again rather
-     /// than by switching models.
-@@ -1647,11 +1623,18 @@ impl App {
-             for row in &attention {
-                 body.push_str(&format!("- ✕ {row}\n"));
-             }
--            let login = Self::onboarding_login_suggestion();
--            let fix_hint = if looks_like_auth || !ready.is_empty() {
--                format!("Run {login} to fix a login, or /model to pick another.")
-+            let fix_hint = if let Some(hint) = validation::action(&detail_text) {
-+                hint.to_owned()
-+            } else if looks_like_auth || !ready.is_empty() {
-+                format!(
-+                    "Run 
-```
-
-**File**: `crates/jcode-tui/src/tui/app/onboarding_validation.rs` (added, +153/-0)
-```diff
-@@ -0,0 +1,153 @@
-+//! Verify the selected route, not whichever local login a bare model resolves to.
-+use crate::provider::{ModelRoute, RouteSelection};
-+
-+pub(super) fn remote_selection(
-+    model: &str,
-+    method: Option<&str>,
-+    routes: &[ModelRoute],
-+) -> Option<RouteSelection> {
-+    let method = method?;
-+    use jcode_provider_core::ModelRouteApiMethod;
-+    let identity = ModelRouteApiMethod::parse(method);
-+    if matches!(
-+        identity,
-+        ModelRouteApiMethod::Current
-+            | ModelRouteApiMethod::RemoteCatalog
-+            | ModelRouteApiMethod::Other(_)
++    /// The remote loop builds its own tools. Do not send the local registry,
++    /// but let the serverless provider see the policy-checked renderer marker
++    /// it needs to opt this request into an interactive response.
++    pub(in crate::agent) fn native_agent_request(
++        &mut self,
++    ) -> (
++        Vec<ToolDefinition>,
++        crate::prompt::SplitSystemPrompt,
++        Vec<Message>,
 +    ) {
-+        return None;
-+    }
-+    let label = jcode_provider_core::oauth_account_label(method);
-+    let mut matching = routes.iter().filter(|route| {
-+        route.available
-+            && route.model == model
-+            && route.api_method_kind() == identity
-+            && jcode_provider_core::oauth_account_label(&route.api_method) == label
-+    });
-+    let route = matching.next()?;
-+    // Multiple profiles can expose the same name. Don't guess on a validation ping.
-+    matching
-+        .next()
-+        .is_none()
-+        .then(|| RouteSelection::from_model_route(route))
-+}
-+
-+const PLAN: &str = "model not included with this ChatGPT login";
-+const QUOTA: &str = "usage allowance exhausted";
-+const RETIRED: &str = "Google no longer supports this Code Assist login";
-+const ORG: &str = "organization blocks OAuth sign-in";
-+
-+pub(super) fn action(detail: &str) -> Option<&'static str> {
-+    match detail {
-+        PLAN => Some("Use /model to choose a model included with this login."),
-+        QUOTA => Some("Check /account for a reset or choose another account with /model."),
-+        RETIRED => Some("Use /login antigravity or select another provider with /model."),
-+        ORG => Some("Ask your administrator about OAuth or select another login with /model."),
-+        _ => None,
-+    }
-+}
-+
-+/// Never copy a raw upstream error, which can include a key or account ID,
-+/// into a new user's readiness summary.
-+pub(super) fn detail(err: &anyhow::Error) -> String {
-+    let lower = format!("{err:#}").to_ascii_lowercase();
-+    let reason = if jcode_provider_core::is_definitive_usage_exhaustion(&lower) {
-+        QUOTA
-+    } else if lower.contains("not supported when using codex with a chatgpt account")
-+        || lower.contains("model_not_in_accessible_catalog")
-+        || lower.contains("model_not_in_account")
-+        || lower.contains("model isn't available on your chatgpt account")
-+    {
-+        PLAN
-+    } else if lower.contains("this client is no longer supported for gemini code assist")
-+        || lower.contains("google no longer serves gemini code assist for individuals")
-+    {
-+        RETIRED
-+    } else if lower.contains("oauth authentication is currently not allowed") {
-+        ORG
-+    } else if [
-+        "401",
-+        "unauthorized",
-+        "invalid authentication",
-+        "invalid api key",
-+        "invalid_api_key",
-+        "invalid x-api-key",
-+        "api key not valid",
-+    ]
-+    .iter()
-+    .any(|s| lower.contains(s))
-+    {
-+        "login expired or invalid"
-+    } else if lower.contains("timed out") || lower.contains("timeout") {
-+        "timed out"
-+    } else if lower.contains("429") || lower.contains("rate limit") {
-+        "rate limited"
-+    } else if lower.contains("empty response") {
-+        "no response"
-+    } else {
-+        "could not verify this model"
-+    };
-+    reason.to_owned()
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn onboarding_probe_never_substitutes_a_local_provider_or_metered_key() {
-+        let routes =
-+            ["openai-api-key", "openai-oauth@home", "openai-oauth@work"].map(|method| ModelRoute {
-+                model: "gpt-future".into(),
-+                api_method: method.into(),
-+                provider: "OpenAI".into(),
-+                available: true,
-+                cheapness: None,
-+                usage: None,
-+                detail: String::new(),
-+            });
-+        for method in [None, Some("openai-oauth"), Some("openai-oauth@gone")] {
-+            assert!(remote_selection("gpt-future", method, &routes).is_none());
++        let mut tools = Vec::new();
++        if self.provider.name() == "serverless" {
++            self.add_inline_html(&mut tools);
 +        }
-+        let exact = remote_selection("gpt-future", Some("openai-oauth@work"), &routes).unwrap();
-+        assert_eq!(exact.routed_model_spec(), "openai-oauth@work:gpt-future");
-+        assert!(remote_selection("unknown", Some("openai-api"), &routes).is_none());
-+        let api = remote_selection("gpt-future", Some("openai-api"), &routes).unwrap();
-+        assert_eq!(api.routed_model_spec(), "openai-api:gpt-future");
++        (
++            tools,
++            self.native_agent_system_prompt(),
++            self.native_agent_messages(),
++        )
 +    }
 +
-+    #[test]
-+    fn onboarding_plan_denial_and_quota_are_not_login_failures() {
-+        for (msg, expected) in [
-+            (
-+                "OpenAI API error 400: model_not_in_accessible_catalog",
-+                PLAN,
-+            ),
-+            (
-+                "429 Too Many Requests: The usage limit has been reached",
+     pub(in crate::agent) fn native_agent_system_prompt(&self) -> crate::prompt::SplitSystemPrompt {
+         crate::prompt::SplitSystemPrompt {
+             // The gateway builds its own default tool/runtime instructions.
+@@ -121,11 +142,7 @@ impl Agent {
+     ) {
+         self.bind_provider_workspace();
+         if self.provider.owns_agent_loop() {
+-            return (
+-                Vec::new(),
+-                self.native_agent_system_prompt(),
+-                self.native_agent_messages(),
+-            );
++            return self.native_agent_request();
+         }
+         // Start provider transport setup before deriving and potentially
+         // compacting the request history. This is the first point where the
+```
+
+**File**: `crates/jcode-app-core/src/agent/turn_execution.rs` (modified, +10/-6)
+```diff
+@@ -584,18 +584,22 @@ impl Agent {
+         self.provider.prewarm(&tools, &prompt.static_part).await;
+     }
+ 
+-    pub(super) async fn tool_definitions(&mut self) -> Vec<ToolDefinition> {
+-        use crate::tool::Tool;
+-        let mut tools = self.cached_tool_definitions().await;
+-        // Apply after the locked snapshot so another client resuming this
+-        // session neither inherits nor misses the issuing client's renderer.
+-        use crate::tool::inline_html;
++    pub(in crate::agent) fn add_inline_html(&self, tools: &mut Vec<ToolDefinition>) {
++        use crate::tool::{Tool, inline_html};
+         if inline_html::enabled(&self.session.id)
+             && self.validate_tool_allowed(inline_html::NAME).is_ok()
+             && !tools.iter().any(|tool| tool.name == inline_html::NAME)
+         {
+             tools.push(inline_html::InlineHtml.to_definition());
+         }
++    }
 +
++    pub(super) async fn tool_definitions(&mut self) -> Vec<ToolDefinition> {
++        use crate::tool::Tool;
++        let mut tools = self.cached_tool_definitions().await;
++        // Apply after the locked snapshot so another client resuming this
++        // session neither inherits nor misses the issuing client's renderer.
++        self.add_inline_html(&mut tools);
+         // Offer the client clock for Persistent, including API sessions that
+         // can no longer add hosted tools after compaction. The provider drops
+         // the function whenever it can use a native clock instead.
+```
+
+**File**: `crates/jcode-app-core/src/agent/turn_loops.rs` (modified, +1/-5)
+```diff
+@@ -82,11 +82,7 @@ impl Agent {
+             }
+             self.bind_provider_workspace();
+             let (tools, split_prompt, messages) = if self.provider.owns_agent_loop() {
+-                (
+-                    Vec::new(),
+-                    self.native_agent_system_prompt(),
+-                    self.native_agent_messages(),
+-                )
++                self.native_agent_request()
+             } else {
+                 // Start provider transport setup before deriving and potentially
+                 // compacting the request history. This is the first point where the
+```
+
+**File**: `crates/jcode-app-core/src/agent_tests/native_agent_route.rs` (modified, +45/-1)
+```diff
+@@ -195,6 +195,7 @@ async fn native_acp_agent_errors_do_not_replay_tasks() {
+ #[derive(Default)]
+ struct ServerlessRelayProvider {
+     overflow: bool,
++    expected_preview: std::sync::atomic::AtomicBool,
+     requests: Mutex<Vec<(Vec<Message>, String)>>,
+ }
+ 
+@@ -219,7 +220,13 @@ impl Provider for ServerlessRelayProvider {
+         system: &str,
+         _: Option<&str>,
+     ) -> Result<EventStream> {
+-        assert!(tools.is_empty());
++        if self.expected_preview.load(Ordering::SeqCst) {
++            assert_eq!(tools.len(), 1);
++            assert_eq!(tools[0].name, crate::tool::inline_html::NAME);
++            assert!(!tools[0].defer_loading);
++        } else {
++            assert!(tools.is_empty());
++        }
+         self.requests
+             .lock()
+             .unwrap()
+@@ -238,6 +245,43 @@ impl Provider for ServerlessRelayProvider {
+     }
+ }
+ 
++#[tokio::test]
++async fn serverless_relay_forwards_only_an_authorized_inline_html_marker() {
++    use crate::tool::inline_html::{ISSUER, NAME};
++    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
++    for streaming in [false, true] {
++        let provider = Arc::new(ServerlessRelayProvider::default());
++        let registry = Registry::empty();
++        register_fake_deferred_mcp_surface(&registry).await;
++        let mut agent = Agent::new(provider.clone(), registry);
++        let sid = agent.session.id.clone();
++        for (issuer, disabled, expected) in [
++            (None, false, false),
++            (Some(sid.clone()), false, true),
++            (None, false, false),
++            (Some("different-session".into()), false, false),
++            (Some(sid.clone()), true, false),
++        ] {
++            if disabled {
++                agent.disabled_tools.insert(NAME.to_owned());
++            }
++            provider.expected_preview.store(expected, Ordering::SeqCst);
++            agent.add_message(Role::User, user_text("latest task"));
++            ISSUER
++                .scope(issuer, async {
++                    if streaming {
++                        let (tx, _rx) = tokio_mpsc::unbounded_channel();
++                        agent.run_turn_streaming_mpsc(tx).await.unwrap();
++                    } else {
++                        agent.run_turn(false).await.unwrap();
++                    }
++                })
++                .await;
++        }
++        assert_eq!(provider.requests.lock().unwrap().len(), 5);
++    }
++}
++
+ #[tokio::test]
+ async fn serverless_relay_checkpoints_usage_and_rejections_without_replay() {
+     let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
+```
+
+---
+
+### Incident Patch 3: `88533ee2` (2026-12-19)
+**Commit Message**: Propagate per-turn inline HTML renderer support through hosted inference without granting it to the next client
+
+**File**: `crates/jcode-app-core/src/serverless_client.rs` (modified, +7/-1)
+```diff
+@@ -430,7 +430,7 @@ impl crate::provider::Provider for ServerlessGatewayProvider {
+     async fn complete(
+         &self,
+         messages: &[crate::message::Message],
+-        _tools: &[crate::message::ToolDefinition],
++        tools: &[crate::message::ToolDefinition],
+         _system: &str,
+         _resume_session_id: Option<&str>,
+     ) -> Result<crate::provider::EventStream> {
+@@ -481,6 +481,12 @@ impl crate::provider::Provider for ServerlessGatewayProvider {
+         // is not a local session id and must never select an execution workspace.
+         let execution = self.execution.clone();
+         let (sid, generation) = execution.session_binding();
++        // The gateway builds its own definitions. Forward only the capability
++        // from the issuing task, after the local tool policy has filtered it.
++        context.supports_inline_html = crate::tool::inline_html::enabled(&sid)
++            && tools
++                .iter()
++                .any(|tool| tool.name == crate::tool::inline_html::NAME);
+         context.jarvis = crate::tool::sdk::config(&sid)
+             .as_ref()
+             .and_then(crate::jarvis_voice::mode);
+```
+
+**File**: `crates/jcode-app-core/src/serverless_client/cancellation.rs` (modified, +1/-0)
+```diff
+@@ -170,6 +170,7 @@ mod tests {
+                     worker_handles_tools: false,
+                     inference_binding: None,
+                     feedback_enabled: false,
++                    supports_inline_html: false,
+                     submitting_client_env: None,
+                     route: None,
+                     allow_account_failover: false,
+```
+
+**File**: `crates/jcode-app-core/src/serverless_client/conversation.rs` (modified, +21/-4)
+```diff
+@@ -113,6 +113,7 @@ pub fn prepare_turn(messages: &[Message], system: &str) -> Result<(String, TurnC
+             worker_handles_tools: false,
+             inference_binding: None,
+             feedback_enabled: false,
++            supports_inline_html: false,
+             submitting_client_env: None,
+             route: None,
+             allow_account_failover: false,
+@@ -225,16 +226,25 @@ mod tests {
+     #[tokio::test]
+     async fn provider_complete_forwards_native_context() {
+         let _lock = crate::storage::lock_test_env();
+-        for (automatic, enabled) in [(false, true), (true, true), (true, false)] {
++        for (automatic, enabled, renderer, permitted) in [
++            (false, true, false, true),
++            (true, true, true, true),
++            (true, false, true, false),
++        ] {
+             let _setting = jcode_env::EnvVarGuard::set(
+                 "JCODE_SAME_PROVIDER_ACCOUNT_FAILOVER",
+                 enabled.to_string(),
+             );
+-            check_native_context(automatic, enabled).await;
++            crate::tool::inline_html::ISSUER
++                .scope(
++                    renderer.then(|| "native-session".to_owned()),
++                    check_native_context(automatic, enabled, renderer, permitted),
++                )
++                .await;
+         }
+     }
+ 
+-    async fn check_native_context(automatic: bool, enabled: bool) {
++    async fn check_native_context(automatic: bool, enabled: bool, renderer: bool, permitted: bool) {
+         use crate::provider::Provider;
+         use futures::StreamExt;
+         use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
+@@ -262,6 +272,7 @@ mod tests {
+         let mut expected_context = prepare_turn(&messages, "native system").unwrap().1;
+         expected_context.allow_account_failover = automatic && enabled;
+         expected_context.feedback_enabled = crate::telemetry::is_enabled();
++        expected_context.supports_inline_html = renderer && permitted;
+         expected_context.retry_recoverable_rate_limits = crate::config::config()
+             .provider
+             .anthropic_retry_recoverable_rate_limits;
+@@ -341,8 +352,13 @@ mod tests {
+         assert_eq!(provider.automatic_account_failover(), automatic);
+         provider.set_session_id("native-session");
+         provider.set_reasoning_effort("high").unwrap();
++        use crate::tool::Tool;
++        let tools: Vec<_> = permitted
++            .then(|| crate::tool::inline_html::InlineHtml.to_definition())
++            .into_iter()
++            .collect();
+         let mut stream = provider
+-            .complete(&messages, &[], "native system", None)
++            .complete(&messages, &tools, "native system", None)
+             .await
+             .unwrap();
+         assert!(matches!(stream.next().await.unwrap().unwrap(),
+@@ -421,6 +437,7 @@ mod tests {
+             worker_handles_tools: sdk,
+             inference_binding: None,
+             feedback_enabled: false,
++            supports_inline_html: false,
+             submitting_client_env: None,
+             allow_account_failover: false,
+             allow_model_fallback: None,
+```
+
+**File**: `crates/jcode-app-core/src/serverless_runtime.rs` (modified, +7/-1)
+```diff
+@@ -1128,7 +1128,13 @@ async fn start_gateway_with(
+                     }),
+                     TURN_HUB.scope(
+                         (swarms, submitting_env.clone()),
+-                        conversation::execute(&mut agent, Some(swarm_endpoint)),
++                        crate::tool::inline_html::ISSUER.scope(
++                            req.context
++                                .as_ref()
++                                .filter(|c| c.supports_inline_html)
++                                .map(|_| scoped.clone()),
++                            conversation::execute(&mut agent, Some(swarm_endpoint)),
++                        ),
+                     ),
+                 ),
+             )
+```
+
+**File**: `crates/jcode-app-core/src/serverless_runtime/conversation.rs` (modified, +87/-0)
+```diff
+@@ -494,6 +494,7 @@ pub(super) async fn execute(
+             worker_handles_tools: false,
+             inference_binding: None,
+             feedback_enabled: false,
++            supports_inline_html: false,
+             submitting_client_env: None,
+             route: None,
+             allow_account_failover: false,
+@@ -606,6 +607,8 @@ mod tests {
+     struct ObservingProvider {
+         requests: Arc<Mutex<Vec<(Vec<Message>, String)>>>,
+         tool_first: bool,
++        html_first: bool,
++        html_offers: Arc<Mutex<Vec<bool>>>,
+         reject_first: Option<&'static str>,
+     }
+ 
+@@ -628,6 +631,26 @@ mod tests {
+             {
+                 anyhow::bail!(error);
+             }
++            self.html_offers
++                .lock()
++                .unwrap()
++                .push(_tools.iter().any(|t| t.name == "inline_html"));
++            if self.html_first && step == 1 {
++                return Ok(Box::pin(futures::stream::iter(vec![
++                    Ok(StreamEvent::ToolUseStart {
++                        id: "card-1".into(),
++                        name: "inline_html".into(),
++                    }),
++                    Ok(StreamEvent::ToolInputDelta(
++                        serde_json::json!({"title":"XPS", "html":"<p>Two programs</p>"})
++                            .to_string(),
++                    )),
++                    Ok(StreamEvent::ToolUseEnd),
++                    Ok(StreamEvent::MessageEnd {
++                        stop_reason: Some("tool_use".into()),
++                    }),
++                ])));
++            }
+             if self.tool_first && step == 1 {
+                 return Ok(Box::pin(futures::stream::iter(vec![
+                     Ok(StreamEvent::ToolUseStart { id: "gateway-env-1".into(), name: "env".into() }),
+@@ -665,6 +688,68 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn gateway_inline_html_is_executed_only_for_the_submitting_turn() {
++        let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
++        let storage = tempfile::tempdir().unwrap();
++        let signer = TenantGrantSigner::new(SecretString::new("preview-contract-test"));
++        let grant = signer.issue(&TenantId::remote("preview-phone").unwrap(), "anthropic", 60);
++        let observed = ObservingProvider {
++            html_first: true,
++            ..Default::default()
++        };
++        let provider = observed.clone();
++        let gateway = crate::serverless_runtime::start_agent_gateway(
++            "127.0.0.1:0".parse().unwrap(),
++            storage.path().to_owned(),
++            "http://127.0.0.1:1".into(),
++            signer,
++            Arc::new(move |_, _| Ok(Arc::new(provider.clone()))),
++        )
++        .await
++        .unwrap();
++        let client = reqwest::Client::builder().no_proxy().build().unwrap();
++        let url = format!("http://{}/v1/sessions/preview/turn", gateway.addr());
++        let store = jcode_serverless::TenantStore::for_tenant(
++            storage.path(),
++            TenantId::remote("preview-phone").unwrap(),
++        )
++        .unwrap();
++        let (prompt, mut context) = crate::serverless_client::conversation::prepare_turn(
++            &[Message::user("show a diagram")],
++            "",
++        )
++        .unwrap();
++        context.supports_inline_html = true;
++        for request in [
++            serde_json::json!({"provider":"anthropic", "prompt":prompt, "context":context}),
++            serde_json::json!({"provider":"anthropic", "prompt":"legacy follow-up"}),
++        ] {
++            let response = client
++                .post(&url)
++                .header(GRANT_HEADER, grant.expose())
++                .json(&request)
++                .send()
++                .await
++                .unwrap();
++            let status = response.status();
++            let body = response.text().await.unwrap();
++            assert!(status.is_success(), "{status}: {body}");
++            // The model sees a timing-decorated copy. UI clients replay the
++            // exact tool receipts in the durable native transcript instead.
++            let bytes = store.read_scoped("sessions/preview.json").unwrap();
++            let saved: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
++            assert!(saved["context"].get("supports_inline_html").is_none());
++            let messages: Vec<Message> =
++                serde_json::from_value(saved["context"]["history"].clone()).unwrap();
++            assert!(messages.iter().flat_map(|m| &m.content).any(|b| matches!(b,
++                ContentBlock::ToolUse { id, name, input, .. } if id == "card-1" && name == "inline_html" && input["html"] == "<p>Two programs</p>")));
++            assert!(messages.iter().flat_map(|m| &m.content).any(|b| matches!(b,
++                ContentBlock::ToolResult { tool_use_id, content, .. } if tool_use_id == "card-1" && content == jcode_harness_api::inline_html::RECEIPT)));
++        }
++        assert_eq!(*observed.html_offe
+```
+
+**File**: `crates/jcode-serverless/src/gateway/handoff.rs` (modified, +1/-0)
+```diff
+@@ -47,6 +47,7 @@ impl Pending {
+         let mut submitted: TurnRequest = serde_json::from_slice(body)?;
+         if let (Some(saved), Some(incoming)) = (&self.request.context, &mut submitted.context) {
+             incoming.feedback_enabled &= saved.feedback_enabled;
++            incoming.supports_inline_html &= saved.supports_inline_html;
+             incoming.retry_recoverable_rate_limits &= saved.retry_recoverable_rate_limits;
+         }
+         Ok(self.request.provider == submitted.provider
+```
+
+**File**: `crates/jcode-serverless/src/gateway/mobile.rs` (modified, +1/-0)
+```diff
+@@ -303,6 +303,7 @@ fn turn_context() -> TurnContext {
+     TurnContext {
+         jarvis: None,
+         feedback_enabled: false,
++        supports_inline_html: false,
+         inference_binding: None,
+         worker_owns_loop: false,
+         worker_handles_tools: false,
+```
+
+**File**: `crates/jcode-serverless/src/gateway/turn_types.rs` (modified, +4/-0)
+```diff
+@@ -24,6 +24,10 @@ pub struct TurnContext {
+     /// Client permits the user-confirmed feedback tool. Old clients default off.
+     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+     pub feedback_enabled: bool,
++    /// This turn's submitting client can isolate and render inline_html.
++    /// Do not persist this UI capability into the next turn.
++    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
++    pub supports_inline_html: bool,
+     /// Ephemeral handle on the submitting worker, never a vault credential.
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub inference_binding: Option<String>,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2759** (closed): fix: wait for the composer prompt in cloud acceptance readiness (@alecuba16)
 - **PR #2723** (closed): feat(tui): open /btw in a small side window like Claude Code (@benm-stm)
 - **PR #2720** (closed): feat(providers): configurable request headers (@alecuba16)
 - **PR #2717** (closed): fix: show the full HTTP 429 response, headers included (@alecuba16)
 - **PR #2700** (closed): fix: combined session picker fixes (search, env race, cwd grouping) (@alecuba16)
 - **PR #2684** (closed): feat(providers): per-provider random header rotation (@alecuba16)
-- **PR #2683** (closed): feat: native tool-output folding behind a feature flag (off by default) (@alecuba16)
 
 ---
 
@@ -2260,29 +2312,61 @@ Fixes #2631
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Respect final shell exits and distinguish log inspections from build and backgro
+## X. search): send one complete hosted input before tool execution
 
 **RULE**:
-When implementing operations in `crates/jcode-tool-types/src/failure.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-app-core/src/agent/turn_streaming_mpsc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c5bbb0c`: Respect final shell exits and distinguish log inspections from build and background failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dcb67ba4`: search): send one complete hosted input before tool execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tool-types/src/failure.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/agent/turn_streaming_mpsc.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub use diagnostics::final_exit;
-
+                        use jcode_message_types::provider_native::{
+                            PROVIDER_NATIVE_OPENAI, provider_native_display,
+                        };
+                        if let Some(display) = provider_native_display(&provider, &item) {
+                            let already_open = provider_native_tracker.is_started(&display.id);
+                            let display = provider_native_tracker.track_display(display);
+                            if !already_open {
+                                    id: display.id.clone(),
+                                    name: display.name.clone(),
+                                tool_id_to_name.insert(display.id.clone(), display.name.clone());
+                            // ToolInput is append-only and ToolExec closes the argument
+                            // stream. OpenAI's added snapshot is a timing signal, not
+                            // the authoritative input. Anthropic sends input at start.
+                            let input_ready = if provider == PROVIDER_NATIVE_OPENAI {
+                                display.output.is_some()
+                            } else {
+                                !alrea
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                        // Render as a regular tool row: start, input, exec, done.
+                        use jcode_message_types::provider_native::ProviderNativeToolEvent;
+                        let already_open =
+                            jcode_message_types::provider_native::provider_native_display(
+                                &provider, &item,
+                            )
+                            .is_some_and(|display| provider_native_tracker.is_started(&display.id));
+                        match provider_native_tracker.observe(&provider, &item) {
+                            Some(ProviderNativeToolEvent::Started { id, name, input }) => {
+                                    id: id.clone(),
+                                    name: name.clone(),
+                                });
+                                let _ = event_tx.send(ServerEvent::ToolInput {
+                                    id: Some(id.clone()),
+                                    delta: input.to_string(),
+                                let _ = event_tx.send(ServerEvent::ToolExec { id, name });
+                            Some(ProviderNativeToolEvent::Completed {
+                                i
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c5bbb0c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dcb67ba4` are properly handled with clean fallback behavior.

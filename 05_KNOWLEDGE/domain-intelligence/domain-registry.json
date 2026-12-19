@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T22:30:11.222Z",
+  "last_updated": "2026-12-19T22:45:19.140Z",
   "total_records": 4491,
   "domains": {
     "A": {
@@ -11962,8 +11962,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "ebf67f0fa7abec54e1dff35c644c0adfb1687a2f527f621a1caeca6ae1403383",
-      "created_at": "2026-12-16T12:50:42.135Z"
+      "content_hash": "26a560f022a72954ecb15433fa4544ab61a0a5407aae7e8da6d5e752bbfb8907",
+      "created_at": "2026-12-19T22:45:04.418Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -11989,8 +11989,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "144c9986253e641deb04b8c799ec69478a10e38a7fe1d93486238fcca4d3958e",
-      "created_at": "2026-12-16T12:50:55.499Z"
+      "content_hash": "1add2bf63c21d0baef80fff9504933be69dc83fc54b9ab46ccc39c934c9c9e92",
+      "created_at": "2026-12-19T22:45:19.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -15441,8 +15441,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "d745b15bafb55dc8b81986f101287d2055a4d8130c466589963fb6d7a2245f96",
-      "created_at": "2026-12-18T16:17:41.986Z"
+      "content_hash": "cea8f53d121ff5768661a5bd13edc1843c24e2999be03eda279a316462dd4216",
+      "created_at": "2026-12-19T22:45:10.179Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -19460,8 +19460,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-research-knowledge-intelligence-unsloth-embeddi.md",
       "repository": "unsloth/embeddinggemma-2-GGUF",
-      "content_hash": "ce5a5f33513f7efb1cabaed243631f8eac9a5ab5cb18fc137d15907d1e22c9ae",
-      "created_at": "2026-12-14T06:20:59.534Z"
+      "content_hash": "55948734b170e6376ab32b7483ea2aafc317cda61190191a186e26f596c82fc1",
+      "created_at": "2026-12-19T22:44:53.551Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants",
@@ -19538,8 +19538,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-learnings-research-knowledge-intelligence-hf-un.md",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
-      "content_hash": "22851de577c264d6b935eb335eab802f355f9699a1624c84ed0f40cbea203647",
-      "created_at": "2026-12-14T06:21:11.354Z"
+      "content_hash": "f72617de1712408401ded7f7c8752f1730802d80a332a5973e45c08687c815b3",
+      "created_at": "2026-12-19T22:45:17.422Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -27502,8 +27502,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "99ed2df35287e4036a61035509191cabf98400b958132739f1326753ccca2b2a",
-      "created_at": "2026-12-18T05:20:36.164Z"
+      "content_hash": "1bdb6c14914888009515e56f46320cca15d4627915c64477a4c77eb276f796bd",
+      "created_at": "2026-12-19T22:44:57.796Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -27571,8 +27571,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "4d85411f15a63424fbee79563f31bab26631702404a32a652f760828cc00e64c",
-      "created_at": "2026-12-18T05:20:45.159Z"
+      "content_hash": "a7397bb671e52d3869b6e7b20c40a345a29b887570b9f5410d1c4ce7eac785f2",
+      "created_at": "2026-12-19T22:45:15.743Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",

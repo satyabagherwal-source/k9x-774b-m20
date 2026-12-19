@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T22:30:11.222Z",
+  "last_updated": "2026-12-19T22:45:19.526Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38540,
+  "total_items": 38547,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114842,10 +114842,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "9d0400c8",
-      "content_hash": "ebf67f0fa7abec54e1dff35c644c0adfb1687a2f527f621a1caeca6ae1403383",
+      "source_version": "62b034e3",
+      "content_hash": "26a560f022a72954ecb15433fa4544ab61a0a5407aae7e8da6d5e752bbfb8907",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T12:50:42.135Z"
+      "persisted_at": "2026-12-19T22:45:04.418Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114854,10 +114854,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "9d0400c8",
-      "content_hash": "cb21bfcef583e3bd46afd8987bc11a0e63ecd06813d1a5edf50c55161e2ca1bd",
+      "source_version": "62b034e3",
+      "content_hash": "7bd1613f0d3826805c25fd85f732ef8a665d77ca3e5722c737384e459f3060db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T12:50:42.411Z"
+      "persisted_at": "2026-12-19T22:45:04.892Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114903,9 +114903,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "144c9986253e641deb04b8c799ec69478a10e38a7fe1d93486238fcca4d3958e",
+      "content_hash": "1add2bf63c21d0baef80fff9504933be69dc83fc54b9ab46ccc39c934c9c9e92",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T12:50:55.499Z"
+      "persisted_at": "2026-12-19T22:45:19.140Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114915,9 +114915,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5ce89cf962a58c71871bfa5a2609d732bc7c02979b28b91e0245bfd2bce2fc7",
+      "content_hash": "321a35325b1a1293bed7f61c4ad2db951dd4c9f0ae0e456ebb627dd800194db8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T12:50:55.769Z"
+      "persisted_at": "2026-12-19T22:45:19.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -230601,8 +230601,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "967e35c1",
-      "content_hash": "98fcf5bc576022ce450b60ca779836da523e5b9c7c91caafee99e5441c371218",
+      "source_version": "1dc46315",
+      "content_hash": "2c23c9eb37046839a2f9e7e35f1b34016c86a7a38b546e76b5c9d2daf377c014",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -230785,6 +230785,11 @@
           "number": 14808,
           "title": "extract \"last N weeks\" in recall queries",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15056,
+          "title": "docs(release): verify security notes after advisory publication",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230792,7 +230797,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T16:17:40.656Z",
+      "verified_at": "2026-12-19T22:45:08.789Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230834,10 +230839,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "967e35c1",
-      "content_hash": "d745b15bafb55dc8b81986f101287d2055a4d8130c466589963fb6d7a2245f96",
+      "source_version": "1dc46315",
+      "content_hash": "cea8f53d121ff5768661a5bd13edc1843c24e2999be03eda279a316462dd4216",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T16:17:41.986Z"
+      "persisted_at": "2026-12-19T22:45:10.179Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -230846,10 +230851,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "967e35c1",
-      "content_hash": "54add79b0ab530a18562d1ccb45a3902273c2664f3f92fe17a310644399eaad9",
+      "source_version": "1dc46315",
+      "content_hash": "074d508ef73a615fd7059ec6a5a6ebb9539b0e7fae8d82ae056df819067dee42",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T16:17:42.482Z"
+      "persisted_at": "2026-12-19T22:45:10.651Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -230858,10 +230863,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "967e35c1",
-      "content_hash": "e52c3a1dab37c01a7bd0038a43f0016fe0d81be3a90bf7fa9be261defb71b79b",
+      "source_version": "1dc46315",
+      "content_hash": "2803a03e7c8e775b3fabaefe8c171bcebdecc5de317a94b5e4d642b911eaa0f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T16:17:42.855Z"
+      "persisted_at": "2026-12-19T22:45:10.996Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -246566,7 +246571,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "4031b1549b2634b8660d601c66222bc8047c99277ba51669f7e45c4be708fe1f",
+      "content_hash": "c138ceab49127849983666270458d8f35d658ddc5dfdf2f953c5783e9949c177",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "promoted_rules": [
@@ -246591,7 +246596,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T06:20:58.941Z",
+      "verified_at": "2026-12-19T22:44:52.554Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246608,9 +246613,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "repository": "unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "ce5a5f33513f7efb1cabaed243631f8eac9a5ab5cb18fc137d15907d1e22c9ae",
+      "content_hash": "55948734b170e6376ab32b7483ea2aafc317cda61190191a186e26f596c82fc1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:20:59.534Z"
+      "persisted_at": "2026-12-19T22:44:53.551Z"
     },
     "learn-github-apache-arrow": {
       "learning_id": "learn-github-apache-arrow",
@@ -247067,9 +247072,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "22851de577c264d6b935eb335eab802f355f9699a1624c84ed0f40cbea203647",
+      "content_hash": "f72617de1712408401ded7f7c8752f1730802d80a332a5973e45c08687c815b3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T06:21:11.354Z"
+      "persisted_at": "2026-12-19T22:45:17.422Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -259685,8 +259690,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "517fc665",
-      "content_hash": "594bf1ce7f29973a63a7fb322013f0dde71fcabcbcb9eeb19f6a093dcbb4112c",
+      "source_version": "c7eee1bd",
+      "content_hash": "b092e04f5c73251b8e4f5dacb167914fd49f03b4fcf6f002a9db16f7456935c1",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -259819,6 +259824,11 @@
           "number": 14734,
           "title": "Respect final shell exits and distinguish log inspections from build and backgro",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15054,
+          "title": "send one complete hosted input before tool execution",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259826,7 +259836,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T05:20:35.091Z",
+      "verified_at": "2026-12-19T22:44:56.242Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259880,10 +259890,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "517fc665",
-      "content_hash": "6d6677472be6940a8f536e0a6c07d8d58eecd8b8d3d505ec2298692b80982b1d",
+      "source_version": "c7eee1bd",
+      "content_hash": "5dba4c32df0b77288acee8e9cedfdf493a3872d8beb3ac4869cd4923cdd16e41",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T05:20:36.547Z"
+      "persisted_at": "2026-12-19T22:44:58.285Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -259892,10 +259902,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "517fc665",
-      "content_hash": "54c51fe0cef88b34c1b528268145efa3108e137cb85bcf3fae55e1e5a6290baa",
+      "source_version": "c7eee1bd",
+      "content_hash": "9e0c5e748a81d375a42576da872a470cfb7541852dc818754baced5881778f37",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:20:36.808Z"
+      "persisted_at": "2026-12-19T22:44:58.640Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -259980,9 +259990,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "359a4548c08f2b3054c89cba4c56c1ab740155434b59de706f4492b868325d5f",
+      "content_hash": "9bbd3379e417830eccd577445f7da8b3793ff321ad1189174dd03ea5c38ea980",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T05:20:45.457Z"
+      "persisted_at": "2026-12-19T22:45:16.130Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -259992,9 +260002,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "faf54592132696583a42d9df09999f64ddd542ca46213411a57f2ccd44010fc4",
+      "content_hash": "59f5a14597bc9fb95e6e8f957eac75c334cedbdfdd6b91ed2bf18b5e440feda8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:20:45.722Z"
+      "persisted_at": "2026-12-19T22:45:16.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -284546,10 +284556,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "517fc665",
-      "content_hash": "99ed2df35287e4036a61035509191cabf98400b958132739f1326753ccca2b2a",
+      "source_version": "c7eee1bd",
+      "content_hash": "1bdb6c14914888009515e56f46320cca15d4627915c64477a4c77eb276f796bd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T05:20:36.164Z"
+      "persisted_at": "2026-12-19T22:44:57.796Z"
     },
     "learn-github-rdfjs-n3-js": {
       "learning_id": "learn-github-rdfjs-n3-js",
@@ -284745,9 +284755,9 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d85411f15a63424fbee79563f31bab26631702404a32a652f760828cc00e64c",
+      "content_hash": "a7397bb671e52d3869b6e7b20c40a345a29b887570b9f5410d1c4ce7eac785f2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T05:20:45.159Z"
+      "persisted_at": "2026-12-19T22:45:15.743Z"
     },
     "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates",
@@ -291989,8 +291999,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "9d0400c8",
-      "content_hash": "8762bfda1fc7bd6cfea686ef58db2c1d25161c9fc84e7b5293c462e4e03608a0",
+      "source_version": "62b034e3",
+      "content_hash": "2e0816f1328eec6980aa72f912ebe5b9bae03f6cf47692d235c2dc5fb41f7f14",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -292063,6 +292073,11 @@
           "number": 14418,
           "title": "[test-suite] Fall back to en in the Localization i18n-js spec",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15055,
+          "title": "[ui][web] Wrap a long Checkbox or Switch label",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292070,7 +292085,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T12:50:41.076Z",
+      "verified_at": "2026-12-19T22:45:03.004Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -541035,6 +541050,96 @@
       "content_hash": "9f7e07639f34caec2c8e0ac4ca3ca8f6add8a1760322954827ed3f1b7555decb",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T22:29:30.132Z"
+    },
+    "rule-15054": {
+      "learning_id": "rule-15054",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15054,
+      "title": "send one complete hosted input before tool execution",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "c7eee1bd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T22:44:56.242Z"
+    },
+    "candidate_directive-send-one-complete-hosted-input-before-tool-execution": {
+      "item_id": "candidate_directive-send-one-complete-hosted-input-before-tool-execution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8Z21-send-one-complete-hosted-input-before-tool-execution.md",
+      "title": "send one complete hosted input before tool execution",
+      "repository": "1jehuang/jcode",
+      "source_version": "c7eee1bd",
+      "content_hash": "0d71017265e0e9f1d86c5236a02a9413833e47a5ae111544f934f43f06a0b1b2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T22:44:57.339Z"
+    },
+    "rule-15055": {
+      "learning_id": "rule-15055",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15055,
+      "title": "[ui][web] Wrap a long Checkbox or Switch label",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "62b034e3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T22:45:03.004Z"
+    },
+    "candidate_directive-ui-web-wrap-a-long-checkbox-or-switch-label": {
+      "item_id": "candidate_directive-ui-web-wrap-a-long-checkbox-or-switch-label",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9FIX-ui-web-wrap-a-long-checkbox-or-switch-label.md",
+      "title": "[ui][web] Wrap a long Checkbox or Switch label",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2de3b8b1ed46d24b906069900a7dcc107121f54ca092ca68d2b232424800a2e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T22:45:18.682Z"
+    },
+    "rule-15056": {
+      "learning_id": "rule-15056",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15056,
+      "title": "docs(release): verify security notes after advisory publication",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "1dc46315",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T22:45:08.789Z"
+    },
+    "candidate_directive-docs-release-verify-security-notes-after-advisory-publication": {
+      "item_id": "candidate_directive-docs-release-verify-security-notes-after-advisory-publication",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-98MW-docs-release-verify-security-notes-after-advisory-publication.md",
+      "title": "docs(release): verify security notes after advisory publication",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "1dc46315",
+      "content_hash": "8c5b5cc8428df713a963a03caa0430c5a0b2c4e540b6e4a6dcb67991223b62e3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T22:45:09.754Z"
+    },
+    "candidate_directive-search-send-one-complete-hosted-input-before-tool-execution": {
+      "item_id": "candidate_directive-search-send-one-complete-hosted-input-before-tool-execution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9CXH-search-send-one-complete-hosted-input-before-tool-execution.md",
+      "title": "search): send one complete hosted input before tool execution",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "802488d16b5fb3ed6130b4f8d1fdb0acc0d6d551d6e1befb9e2e871927cb9485",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-19T22:45:15.319Z"
     }
   },
   "ai-builder-brain": {

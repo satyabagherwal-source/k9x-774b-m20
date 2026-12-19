@@ -20463,3 +20463,7 @@
 | `CYCLE-20261219-OX3F` | `2026-12-19T22:29:21.675Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md` | Yes (`d491df0e...`) |
 | `CYCLE-20261219-OYHV` | `2026-12-19T22:29:23.491Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15053` | Yes (`d7bb3e00...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T22:30:09.754Z` | `envoyproxy-envoy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-910B6334` [Domain D] | Yes (`f97e545d...`) |
+| `CYCLE-20261219-8VQ8` | `2026-12-19T22:44:53.024Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`c138ceab...`) |
+| `CYCLE-20261219-8YMN` | `2026-12-19T22:44:56.783Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15054` | Yes (`b092e04f...`) |
+| `CYCLE-20261219-93SB` | `2026-12-19T22:45:03.467Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15055` | Yes (`2e0816f1...`) |
+| `CYCLE-20261219-988Z` | `2026-12-19T22:45:09.251Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15056` | Yes (`2c23c9eb...`) |

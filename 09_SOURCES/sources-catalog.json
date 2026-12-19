@@ -675,8 +675,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
     "sourceVersion": "hf-unsloth-embeddinggemma-2-gguf",
     "license": "Open-Source",
-    "contentHash": "4031b1549b2634b8660d601c66222bc8047c99277ba51669f7e45c4be708fe1f",
-    "lastHarvestedAt": "2026-12-14T06:20:59.220Z",
+    "contentHash": "c138ceab49127849983666270458d8f35d658ddc5dfdf2f953c5783e9949c177",
+    "lastHarvestedAt": "2026-12-19T22:44:53.030Z",
     "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf"
   },
   "hf-cloudflare-clef": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "967e35c1",
+    "sourceVersion": "1dc46315",
     "license": "Apache-2.0",
-    "contentHash": "98fcf5bc576022ce450b60ca779836da523e5b9c7c91caafee99e5441c371218",
-    "lastHarvestedAt": "2026-12-18T16:17:41.139Z",
+    "contentHash": "2c23c9eb37046839a2f9e7e35f1b34016c86a7a38b546e76b5c9d2daf377c014",
+    "lastHarvestedAt": "2026-12-19T22:45:09.258Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "517fc665",
+    "sourceVersion": "c7eee1bd",
     "license": "MIT",
-    "contentHash": "594bf1ce7f29973a63a7fb322013f0dde71fcabcbcb9eeb19f6a093dcbb4112c",
-    "lastHarvestedAt": "2026-12-18T05:20:35.479Z",
+    "contentHash": "b092e04f5c73251b8e4f5dacb167914fd49f03b4fcf6f002a9db16f7456935c1",
+    "lastHarvestedAt": "2026-12-19T22:44:56.790Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "9d0400c8",
+    "sourceVersion": "62b034e3",
     "license": "MIT",
-    "contentHash": "8762bfda1fc7bd6cfea686ef58db2c1d25161c9fc84e7b5293c462e4e03608a0",
-    "lastHarvestedAt": "2026-12-16T12:50:41.489Z",
+    "contentHash": "2e0816f1328eec6980aa72f912ebe5b9bae03f6cf47692d235c2dc5fb41f7f14",
+    "lastHarvestedAt": "2026-12-19T22:45:03.475Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {

@@ -20496,3 +20496,7 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `1d2c493b` | Multi-dimensional audit evidence | 2026-12-19T22:29:21.681Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `3953b511` | Multi-dimensional audit evidence | 2026-12-19T22:29:23.498Z |
 | `learn-dom-d-910b6334` | `project://envoyproxy-envoy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md` | 2026-12-19T22:30:09.754Z |
+| `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-19T22:44:53.030Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `c7eee1bd` | Multi-dimensional audit evidence | 2026-12-19T22:44:56.790Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `62b034e3` | Multi-dimensional audit evidence | 2026-12-19T22:45:03.475Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `1dc46315` | Multi-dimensional audit evidence | 2026-12-19T22:45:09.258Z |
