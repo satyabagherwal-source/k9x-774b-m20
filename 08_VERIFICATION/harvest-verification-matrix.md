@@ -20474,3 +20474,6 @@
 | `CYCLE-20261219-8D1I` | `2026-12-19T23:12:28.422Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15059` | Yes (`7ad7c248...`) |
 | `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T23:13:16.631Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3832627C` [Domain H] | Yes (`81a0ca0b...`) |
 | `CYCLE-20261219-RSW2` | `2026-12-19T23:27:35.426Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`bdab65d7...`) |
+| `CYCLE-20261219-A9Q0` | `2026-12-19T23:41:57.048Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`8bdb58b1...`) |
+| `CYCLE-20261219-AH74` | `2026-12-19T23:42:06.736Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15060` | Yes (`4fe2ff36...`) |
+| `CYCLE-20261219-AI8P` | `2026-12-19T23:42:08.089Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15061` | Yes (`f937492a...`) |

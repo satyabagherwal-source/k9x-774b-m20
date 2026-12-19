@@ -235,8 +235,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "b0a0b3760484fc6a1c525d5b1694e9f9dc99bcf7e22193f921fcf3d68c15c958",
-    "lastHarvestedAt": "2026-12-14T07:09:19.697Z",
+    "contentHash": "8bdb58b19992d2e62f16772f398d799ec22f26f1cc1c8533d2da927a1a7c6722",
+    "lastHarvestedAt": "2026-12-19T23:41:57.055Z",
     "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
@@ -2333,10 +2333,10 @@
     "repository": "mattermost/mattermost",
     "platform": "github",
     "sourceUrl": "https://github.com/mattermost/mattermost",
-    "sourceVersion": "a97e664e",
+    "sourceVersion": "681411d0",
     "license": "NOASSERTION",
-    "contentHash": "6d1b4058d6136838b01a486a01e0f7f21671b524d1e0043e1b21bbeee7c18464",
-    "lastHarvestedAt": "2026-12-16T14:21:07.694Z",
+    "contentHash": "4fe2ff36f53c9c4f1ede513085ea38e1838621d765b17cf270712d280c485388",
+    "lastHarvestedAt": "2026-12-19T23:42:06.742Z",
     "learningId": "learn-github-mattermost-mattermost"
   },
   "chaos-mesh-chaos-mesh": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "cc5a0218",
+    "sourceVersion": "24424f17",
     "license": "Apache-2.0",
-    "contentHash": "3d9d0c1eeb71d72ce374bb8afc0c531248ea050b414040619600fedb820e3d08",
-    "lastHarvestedAt": "2026-12-18T20:17:37.717Z",
+    "contentHash": "f937492a5d2dc043680b9262b53da889d428cefeeb6714ba2525d386ee555f03",
+    "lastHarvestedAt": "2026-12-19T23:42:08.100Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

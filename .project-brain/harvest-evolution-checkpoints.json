@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T23:27:52.312Z",
+  "last_updated": "2026-12-19T23:42:18.091Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T21:59:19.207Z",
@@ -2093,7 +2093,7 @@
       "staged_for_review": 1
     },
     "mattermost-mattermost-learnings.md": {
-      "processed_at": "2026-12-16T14:21:15.421Z",
+      "processed_at": "2026-12-19T23:42:13.513Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2708,7 +2708,7 @@
       "staged_for_review": 0
     },
     "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-14T07:09:31.159Z",
+      "processed_at": "2026-12-19T23:42:12.575Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3648,7 +3648,7 @@
       "staged_for_review": 1
     },
     "dosco-deeporg-learnings.md": {
-      "processed_at": "2026-12-18T20:17:50.944Z",
+      "processed_at": "2026-12-19T23:42:16.401Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5108,7 +5108,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12249,
+  "total_dossiers_evaluated": 12252,
   "total_canonical_promoted": 1100,
-  "total_staged_for_review": 9018
+  "total_staged_for_review": 9021
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source**: github ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
-> **Source Version**: `a97e664e`  
+> **Source Version**: `681411d0`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T14:21:05.519Z  
+> **Timestamp**: 2026-12-19T23:42:04.605Z  
 > **Learning ID**: `learn-github-mattermost-mattermost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T14:21:05.511Z  
+> **Harvest Timestamp**: 2026-12-19T23:42:04.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39869 stars
+- **Stars / Engagement**: 39883 stars
 
 ---
 
@@ -1872,62 +1872,898 @@ func (w *searchEngineWatcher) startIfInactive(ctx context.Context, timer *time.T
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce27e4da` (2026-12-15)
-**Commit Message**: Fix flaky TestCreatePost/MM-40016 (#40877)
+### Incident Patch 1: `6c832381` (2026-12-18)
+**Commit Message**: Passkey login (5/5): per-passkey sessions and review fixes (#40958)
 
-The subtest fires 1000 concurrent UpdatePost calls, each of which reads
-the post from the database. The test's private store allows up to 100
-open connections, so the burst can open far more connections than
-Postgres' max_connections (500) leaves available when other tests and
-packages run in parallel, and UpdatePost fails with
-"pq: sorry, too many clients already".
+* Passkey login: settings, feature flag and licensing
 
-Cap the subtest's own connection pool at 10 so the 1000 goroutines still
-run concurrently at the app layer but share a small number of
-connections.
+Phase 1 of the passkey login stack. Squashes 7 commits from #40378
+(a3f2632f40..9c9efa61e4).
 
-Tests-only change. Verified with `go test -run
-'^TestCreatePost$/^MM-40016' -race -count=100`.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
-Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
-Co-authored-by: Maria A Nunez <[REDACTED_EMAIL]>
+* Passkey login: enroll and manage passkeys on the web
 
-**File**: `server/channels/app/post_test.go` (modified, +8/-0)
+Phase 2 of the passkey login stack. Squashes 28 commits from #40378
+(9c9efa61e4..1d259b29e0), with the migrations renumbered to 000247 and
+000248 to follow master's, the passkey App methods returning error as
+master's appErrorReturn vet check requires, and the passkey email test
+using master's WaitForMailbox.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Passkey login: sign in with a passkey on the web
+
+Phase 3 of the passkey login stack. Squashes 24 commits from #40378
+(1d259b29e0..dcaf27db1a), with the passkey App methods returning error
+as master's appErrorReturn vet check requires.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Passkey login: post-login enrollment prompt and app tickets
+
+Phase 4 of the passkey login stack. Squashes 45 commits from #40378
+(dcaf27db1a..91a3abebe6), with the passkey App methods returning error
+as master's appEr
+
+**File**: `api/v4/source/definitions.yaml` (modified, +12/-1)
 ```diff
-@@ -1568,6 +1568,14 @@ func TestCreatePost(t *testing.T) {
+@@ -3377,13 +3377,24 @@ components:
+         last_used_at:
+           type: integer
+           format: int64
+-          description: The time the passkey was last used to sign in, in milliseconds since the Unix epoch. 0 if it has never been used.
++          description: The time the passkey was last used to log in or to confirm it as an existing passkey, in milliseconds since the Unix epoch. 0 if it has never been used.
+         credential_id:
+           type: string
+           description: The WebAuthn credential ID, base64url without padding. Browsers use it to tell a passkey manager which passkeys the server still accepts.
+         user_handle:
+           type: string
+           description: The WebAuthn user handle the passkey was registered under, base64url without padding. A user's passkeys usually share one handle, but can have more than one.
++    PasskeyCoverage:
++      type: object
++      properties:
++        users:
++          type: integer
++          format: int64
++          description: Users who could add a passkey (active, not bots, not remote users; guests included)
++        users_without_passkey:
++          type: integer
++          format: int64
++          description: How many of those users have no passkey
+     GlobalDataRetentionPolicy:
+       type: object
+       properties:
+```
+
+**File**: `api/v4/source/users.yaml` (modified, +214/-12)
+```diff
+@@ -128,9 +128,19 @@
+                     description: Identifies this sign-in; pass it to the finish request
+                     type: string
+                   options:
+-                    description: The WebAuthn `PublicKeyCredentialRequestOptions` in JSON
+-                      form, with binary fields base64url-encoded
++                    description: >
++                      The WebAuthn options, wrapped as `{"publicKey": ...}`. Convert
++                      `options.publicKey` from JSON (for example with
++                      `PublicKeyCredential.parseRequestOptionsFromJSON()`) and pass it as the
++                      `publicKey` member of `navigator.credentials.get()`.
+                     type: object
++                    required:
++                      - publicKey
++                    properties:
++                      publicKey:
++                        description: The WebAuthn `PublicKeyCredentialRequestOptions` in JSON
++                          form, with binary fields base64url-encoded
++                        type: object
+         "429":
+           description: Too many requests. The body is plain text, not an error object.
+         "501":
+@@ -2230,7 +2240,7 @@
+         sign-in. Sessions started any other way, and the passkeys themselves, are
+         kept; users can sign in again with a passkey unless passkey sign-in is
+         turned off. Turning "Enable passkey login" off does not end them; call
+-        this endpoint once the usual sign-in method works again, or after a
++        this endpoint once the usual login method works again, or after a
+         suspected compromise.
+ 
+ 
+@@ -2245,9 +2255,8 @@
+         separately.
+ 
+ 
+-        Requires the `Passkeys` feature flag and an Enterprise or higher license;
+-        otherwise the endpoint responds with 501. It works whether or not "Enable
+-        passkey login" is currently on.
++        It works whether or not the `Passkeys` feature flag, an Enterprise or
++        higher license and "Enable passkey login" are currently on.
+ 
+ 
+         __Minimum server version__: 12.3
+@@ -2268,6 +2277,99 @@
+           $ref: "#/components/responses/Unauthorized"
+         "403":
+           $ref: "#/components/responses/Forbidden"
++  /api/v4/users/passkeys/coverage:
++    get:
++      deprecated: true
++      tags:
++        - users
++      summary: Get passkey coverage
++      description: >
++        Count the users who could add a passkey (active users, not bots and not
++        users from shared-channel remote servers; guests included) and how many of
++        them have none. A user with at least one passkey counts as covered, on
++        whichever device it is.
++
++
++        Passkeys are available only when the `Passkeys` feature flag is on and the
++        server has an Enterprise or higher license; otherwise the endpoint
++        responds with 501. This works whatever the "Enable passkey enrollment" and
++        "Enable passkey login" settings are, so coverage can be checked before
++        passkey login is needed.
++
++
++        Deprecated: this endpoint will be replaced by a passkey column and
++        filter in the System Console Users list and its CSV export in a future
++        release, and then removed. Don't build integrations on it.
++
++
++        __Minimum server version__: 12.3
++
++
++        ##### Permissions
++
++        Must have the `manage_system` permission.
++      operationId: GetPasskeyCoverage
++      responses:
++        "200":
++          description: Passkey coverage retrieval successful
++          content:
++            application/json:
++              schema:
++                $ref: "#/components/schemas/PasskeyCoverage"
++        "401":
++          $ref: "#/components/responses/Unauthorized"
++        "403":
++          $ref: "#/components/responses/Forbidden"
++        "501":
++          $ref: "#/components/responses/NotImplemented"
++  /api/v4/users/passkeys/coverage/export:
++    post:
++      deprecated: true
++      tags:
++        - users
++      summary: Export passkey coverage
++      description: >
++        Start a CSV export of every user the coverage count includes, with or
++        without a passkey. Each row has the user's username, full name, email,
++        authentication method, number of passkeys and when one of them was last
++        used to log in or to confirm it as an existing passkey (UTC, RFC 3339;
++        empty if never). The export runs as a
++        background job; when it finishes, the system bot sends the file to the
++        caller in a direct message. A caller who already has a coverage export
++        pending or running gets a 400. Starting an export is recorded in the
++        audit log.
++
++
++        Passkeys are available only when the `Passkeys` feature flag is on and the
++        server has an Enterprise or higher license; otherwise the endpoint
++        responds with 501.
++
++
++        Deprecated: this endpoint will be replaced by a passkey column and
++        filter in the System Console Users list and its CSV exp
+```
+
+**File**: `e2e-tests/playwright/specs/functional/auth/passkeys.spec.ts` (added, +189/-0)
+```diff
+@@ -0,0 +1,189 @@
++// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
++// See LICENSE.txt for license information.
++
++import type {CDPSession, Page} from '@playwright/test';
++
++import {LicenseSkus, expect, test, testConfig} from '@mattermost/playwright-lib';
++import type {PlaywrightExtended} from '@mattermost/playwright-lib';
++
++// A platform authenticator that answers every WebAuthn prompt as if the user touched it, so the browser never
++// shows a dialog.
++async function addVirtualAuthenticator(page: Page) {
++    const cdp = await page.context().newCDPSession(page);
++    await cdp.send('WebAuthn.enable');
++    const {authenticatorId} = await cdp.send('WebAuthn.addVirtualAuthenticator', {
++        options: {
++            protocol: 'ctap2',
++            transport: 'internal',
++            hasResidentKey: true,
++            hasUserVerification: true,
++            isUserVerified: true,
++            automaticPresenceSimulation: true,
++        },
++    });
++    return {cdp, authenticatorId};
++}
++
++async function storedPasskeys(cdp: CDPSession, authenticatorId: string) {
++    const {credentials} = await cdp.send('WebAuthn.getCredentials', {authenticatorId});
++    return credentials.length;
++}
++
++// Passkeys need the flag, a license, and a Site URL the browser can reach: testcontainers mode boots with an
++// internal http Site URL, which passkeys refuse (http is allowed only for localhost). ensureSiteUrl() skips against
++// an external server, whose own Site URL is the one the browser uses. Container-runner mode has no usable URL: the
++// browser reaches the server at http://server:8065, which is neither https nor localhost.
++async function setupPasskeys(pw: PlaywrightExtended) {
++    test.skip(
++        testConfig.containerRunner,
++        'Passkeys need https or localhost; container-runner mode serves http://server:8065',
++    );
++    await pw.ensureFeatureFlag('Passkeys', true);
++    if (testConfig.useTestContainers) {
++        await pw.ensureSiteUrl();
++    }
++    await pw.ensureLicense();
++    await pw.skipIfNoLicense();
++
++    const setup = await pw.initSetup();
++    const license = await setup.adminClient.getClientLicenseOld();
++    const enterpriseOrHigher: string[] = [LicenseSkus.Enterprise, LicenseSkus.EnterpriseAdvanced, LicenseSkus.Entry];
++    test.skip(
++        !enterpriseOrHigher.includes(license.SkuShortName),
++        'Skipping test - passkeys need an Enterprise or higher license',
++    );
++
++    const {ServiceSettings: found} = await setup.adminClient.getConfig();
++    await setup.adminClient.patchConfig({
++        ServiceSettings: {
++            EnablePasskeyEnrollment: true,
++            PasskeyEnrollmentPrompt: 'after_login',
++            EnablePasskeyLogin: false,
++        },
++    });
++    const restore = () =>
++        setup.adminClient.patchConfig({
++            ServiceSettings: {
++                EnablePasskeyEnrollment: found.EnablePasskeyEnrollment,
++                PasskeyEnrollmentPrompt: found.PasskeyEnrollmentPrompt,
++                EnablePasskeyLogin: found.EnablePasskeyLogin,
++            },
++        });
++
++    return {...setup, restore};
++}
++
++const enrollmentUrl = /\/login\/passkey\/enroll/;
++
++/**
++ * @objective Verify a user adds a passkey on the page shown after password login, lands where they were going, and
++ * can then log in with that passkey.
++ *
++ * @precondition
++ * Chromium, for its virtual authenticator. A licensed server whose Site URL is reachable from the browser.
++ */
++test(
++    'adds a passkey after password login and logs in with it',
++    {tag: '@authentication'},
++    async ({pw, page, browserName}) => {
++        test.skip(browserName !== 'chromium', 'Virtual authenticators are only available in Chromium');
++
++        const {adminClient, user, team, restore} = await setupPasskeys(pw);
++        try {
++            const {cdp, authenticatorId} = await addVirtualAuthenticator(page);
++            const destination = `/${team.name}/channels/off-topic`;
++
++            // # Open a channel while logged out, then log in with a password
++            await pw.hasSeenLandingPage();
++            await page.goto(destination);
++            await pw.loginPage.toBeVisible();
++            await pw.loginPage.login(user);
++
++            // * Verify the enrollment page is shown
++            await expect(page).toHaveURL(enrollmentUrl);
++            await expect(page.getByRole('heading', {name: 'Add a passkey'})).toBeVisible();
++
++            // # Add a passkey
++            await page.getByRole('button', {name: 'Add passkey'}).click();
++
++            // * Verify the user lands on the channel they opened, and the authenticator holds the new passkey
++            await expect(page).toHaveURL(new RegExp(`${destination}$`));
++            await pw.channelsPage.toBeVisible();
++            expect(await storedPasskeys(cdp, authenticatorId)).toBe(1);
++
++            // # Log out, turn on passkey login, and log in with the passkey
++            await pw.channelsPage.logout();
+```
+
+**File**: `server/channels/api4/passkey.go` (modified, +102/-9)
+```diff
+@@ -24,7 +24,10 @@ func (api *API) InitPasskey() {
+ 	api.BaseRoutes.Users.Handle("/login/passkey/begin", api.RateLimitedHandler(api.APIHandler(beginPasskeyLogin), loginRateLimit())).Methods(http.MethodPost)
+ 	api.BaseRoutes.Users.Handle("/login/passkey/finish", api.RateLimitedHandler(api.APIHandler(finishPasskeyLogin), loginRateLimit())).Methods(http.MethodPost)
+ 	api.BaseRoutes.Users.Handle("/sessions/revoke/passkey", api.APISessionRequired(revokePasskeySessions)).Methods(http.MethodPost)
++	api.BaseRoutes.Users.Handle("/passkeys/coverage", api.APISessionRequired(getPasskeyCoverage)).Methods(http.MethodGet)
++	api.BaseRoutes.Users.Handle("/passkeys/coverage/export", api.APISessionRequired(startPasskeyCoverageExport)).Methods(http.MethodPost)
+ 	api.BaseRoutes.User.Handle("/passkeys/{passkey_id:[A-Za-z0-9]+}", api.APISessionRequired(deletePasskey)).Methods(http.MethodDelete)
++	api.BaseRoutes.User.Handle("/passkeys/{passkey_id:[A-Za-z0-9]+}", api.APISessionRequired(renamePasskey)).Methods(http.MethodPatch)
+ }
+ 
+ // requirePasskeys sets c.Err and returns false unless the caller is the user in the URL and
+@@ -140,7 +143,7 @@ func finishPasskeyLogin(c *Context, w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
+ 
+-	user, err := c.App.FinishPasskeyLogin(c.AppContext, finish.CeremonyId, finish.Credential)
++	user, passkey, err := c.App.FinishPasskeyLogin(c.AppContext, finish.CeremonyId, finish.Credential)
+ 	if err != nil {
+ 		c.Err = model.AsAppError(err)
+ 		return
+@@ -156,13 +159,21 @@ func finishPasskeyLogin(c *Context, w http.ResponseWriter, r *http.Request) {
+ 		IsOAuthUser: user.IsOAuthUser(),
+ 		IsSaml:      user.IsSAMLUser(),
+ 		IsPasskey:   true,
++		PasskeyId:   passkey.Id,
+ 	})
+ 	if appErr != nil {
+ 		c.Err = appErr
+ 		return
+ 	}
+ 	c.AppContext = c.AppContext.WithSession(session)
+ 
++	// DoLogin has already put the token on the response; take it back if the passkey is gone.
++	if err = c.App.ConfirmPasskeySession(c.AppContext, session, passkey); err != nil {
++		w.Header().Del(model.HeaderToken)
++		c.Err = model.AsAppError(err)
++		return
++	}
++
+ 	if r.Header.Get(model.HeaderRequestedWith) == model.HeaderRequestedWithXML {
+ 		c.App.AttachSessionCookies(c.AppContext, w, r)
+ 	}
+@@ -313,24 +324,58 @@ func deletePasskey(c *Context, w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
+ 
+-	if err := c.App.DeletePasskey(c.Params.UserId, passkeyID); err != nil {
++	if err := c.App.DeletePasskey(c.AppContext, c.Params.UserId, passkeyID); err != nil {
+ 		c.Err = model.AsAppError(err)
+ 		return
+ 	}
+ 
+ 	web.ReturnStatusOK(w)
+ }
+ 
+-// revokePasskeySessions checks the permission before the flag and license so a non-admin learns
+-// nothing about them. It ignores the login and enrollment settings, so an admin can end passkey
+-// sessions whether or not passkey login is on.
+-func revokePasskeySessions(c *Context, w http.ResponseWriter, r *http.Request) {
+-	if !c.App.SessionHasPermissionTo(*c.AppContext.Session(), model.PermissionManageSystem) {
+-		c.SetPermissionError(model.PermissionManageSystem)
++// renamePasskey is allowed from a passkey session, like delete: a name adds no way to log in.
++func renamePasskey(c *Context, w http.ResponseWriter, r *http.Request) {
++	if !requirePasskeys(c) {
+ 		return
+ 	}
+ 
+-	if !requirePasskeyFlagAndLicense(c) {
++	passkeyID := mux.Vars(r)["passkey_id"]
++	if !model.IsValidId(passkeyID) {
++		c.SetInvalidURLParam("passkey_id")
++		return
++	}
++
++	var patch model.PasskeyPatch
++	if err := json.NewDecoder(r.Body).Decode(&patch); err != nil {
++		c.SetInvalidParamWithErr("passkey", err)
++		return
++	}
++
++	auditRec := c.MakeAuditRecord(model.AuditEventRenamePasskey, model.AuditStatusFail)
++	defer c.LogAuditRec(auditRec)
++	model.AddEventParameterToAuditRec(auditRec, "user_id", c.Params.UserId)
++	model.AddEventParameterToAuditRec(auditRec, "passkey_id", passkeyID)
++
++	old, renamed, err := c.App.RenamePasskey(c.Params.UserId, passkeyID, patch.Name)
++	if err != nil {
++		c.Err = model.AsAppError(err)
++		return
++	}
++
++	auditRec.AddEventPriorState(old)
++	auditRec.AddEventResultState(renamed)
++	auditRec.Success()
++
++	if err := json.NewEncoder(w).Encode(renamed); err != nil {
++		c.Logger.Warn("Error while writing response", mlog.Err(err))
++	}
++}
++
++// revokePasskeySessions ignores the flag, license and the login and enrollment settings, so an admin
++// can end passkey sessions whether or not passkey login is on, including after the flag or license
++// goes off, when sessions started while it was on still exist.
++func revokePasskeySessions(c *Context, w http.ResponseWriter, r *http.Request) {
++	if !c.App.SessionHasPermissionTo(*c.AppContext.Session(), model.PermissionManageSystem) {
++		c.SetPermissionError(model.PermissionManageSystem)
+ 		return
+ 	}
+ 
+@@ -347,3 +392,51 @@ func revokePasskeySessions(c *Context, w http.ResponseWriter, r *http.Request) {
+ 
+ 	ReturnStatusOK(w)
+ }
++
++// requirePasskeyCoverage lets system admins see enrollment coverage whenever passkeys are licensed
++// and flagged on, whatever the 
+```
+
+**File**: `server/channels/api4/passkey_test.go` (modified, +397/-11)
+```diff
+@@ -9,14 +9,17 @@ import (
+ 	"encoding/json"
+ 	"fmt"
+ 	"net/http"
++	"os"
+ 	"regexp"
++	"strings"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/mattermost/mattermost/server/public/model"
++	"github.com/mattermost/mattermost/server/v8/channels/store"
+ 	"github.com/mattermost/mattermost/server/v8/channels/testlib"
+ )
+ 
+@@ -254,6 +257,153 @@ func TestDeletePasskey(t *testing.T) {
+ 	})
+ }
+ 
++func TestRenamePasskey(t *testing.T) {
++	t.Run("renames own passkey through me and the explicit id, trimming the name", func(t *testing.T) {
++		th := setupPasskeys(t, true)
++		pk := savePasskey(t, th, th.BasicUser.Id, "Chrome on macOS")
++
++		renamed, resp, err := th.Client.RenamePasskey(context.Background(), model.Me, pk.Id, "  Work laptop ")
++		require.NoError(t, err)
++		CheckOKStatus(t, resp)
++		assert.Equal(t, pk.Id, renamed.Id)
++		assert.Equal(t, "Work laptop", renamed.Name)
++
++		renamed, _, err = th.Client.RenamePasskey(context.Background(), th.BasicUser.Id, pk.Id, "Laptop")
++		require.NoError(t, err)
++		assert.Equal(t, "Laptop", renamed.Name)
++
++		passkeys, _, err := th.Client.GetPasskeysForUser(context.Background(), model.Me)
++		require.NoError(t, err)
++		require.Len(t, passkeys, 1)
++		assert.Equal(t, "Laptop", passkeys[0].Name)
++	})
++
++	t.Run("an empty or too long name is refused and the name kept", func(t *testing.T) {
++		th := setupPasskeys(t, true)
++		pk := savePasskey(t, th, th.BasicUser.Id, "kept")
++
++		for _, name := range []string{"", "  ", strings.Repeat("a", model.PasskeyNameMaxRunes+1)} {
++			_, resp, err := th.Client.RenamePasskey(context.Background(), model.Me, pk.Id, name)
++			require.Error(t, err)
++			CheckBadRequestStatus(t, resp)
++			CheckErrorID(t, err, "model.passkey.is_valid.name.app_error")
++		}
++
++		passkeys, err := th.App.GetPasskeysForUser(th.BasicUser.Id)
++		require.NoError(t, err)
++		assert.Equal(t, "kept", passkeys[0].Name)
++	})
++
++	t.Run("a passkey session may rename", func(t *testing.T) {
++		th := setupPasskeyLogin(t)
++		auth, pk := registerAndAuthenticator(t, th)
++		client := th.CreateClient()
++		_, _, err := signInWithPasskey(t, client, auth)
++		require.NoError(t, err)
++
++		renamed, resp, err := client.RenamePasskey(context.Background(), model.Me, pk.Id, "Phone")
++		require.NoError(t, err)
++		CheckOKStatus(t, resp)
++		assert.Equal(t, "Phone", renamed.Name)
++	})
++
++	t.Run("another user's passkey under own path is not found and keeps its name", func(t *testing.T) {
++		th := setupPasskeys(t, true)
++		theirs := savePasskey(t, th, th.BasicUser2.Id, "theirs")
++
++		_, resp, err := th.Client.RenamePasskey(context.Background(), model.Me, theirs.Id, "mine")
++		require.Error(t, err)
++		CheckNotFoundStatus(t, resp)
++
++		passkeys, err := th.App.GetPasskeysForUser(th.BasicUser2.Id)
++		require.NoError(t, err)
++		assert.Equal(t, "theirs", passkeys[0].Name)
++	})
++
++	t.Run("another user's path is forbidden even for a system admin", func(t *testing.T) {
++		th := setupPasskeys(t, true)
++		theirs := savePasskey(t, th, th.BasicUser.Id, "theirs")
++
++		_, resp, err := th.SystemAdminClient.RenamePasskey(context.Background(), th.BasicUser.Id, theirs.Id, "admin's")
++		require.Error(t, err)
++		CheckForbiddenStatus(t, resp)
++	})
++
++	t.Run("malformed passkey id", func(t *testing.T) {
++		th := setupPasskeys(t, true)
++
++		_, resp, err := th.Client.RenamePasskey(context.Background(), model.Me, "short", "name")
++		require.Error(t, err)
++		CheckBadRequestStatus(t, resp)
++	})
++
++	t.Run("unknown passkey id", func(t *testing.T) {
++		th := setupPasskeys(t, true)
++
++		_, resp, err := th.Client.RenamePasskey(context.Background(), model.Me, model.NewId(), "name")
++		require.Error(t, err)
++		CheckNotFoundStatus(t, resp)
++	})
++
++	t.Run("flag off", func(t *testing.T) {
++		th := setupPasskeys(t, false)
++		_, resp, err := th.Client.RenamePasskey(context.Background(), model.Me, model.NewId(), "name")
++		require.Error(t, err)
++		CheckNotImplementedStatus(t, resp)
++	})
++
++	t.Run("license below Enterprise", func(t *testing.T) {
++		th := setupPasskeys(t, true)
++		th.App.Srv().SetLicense(model.NewTestLicenseSKU(model.LicenseShortSkuE20))
++		_, resp, err := th.Client.RenamePasskey(context.Background(), model.Me, model.NewId(), "name")
++		require.Error(t, err)
++		CheckNotImplementedStatus(t, resp)
++	})
++
++	t.Run("works with enrollment, login and Site URL all unset", func(t *testing.T) {
++		th := SetupConfig(t, func(cfg *model.Config) {
++			cfg.FeatureFlags.Passkeys = true
++			cfg.ServiceSettings.EnablePasskeyEnrollment = model.NewPointer(false)
++			cfg.ServiceSettings.EnablePasskeyLogin = model.NewPointer(false)
++			cfg.ServiceSettings.SiteURL = model.NewPointer("")
++		})
++		th.App.Srv().SetLicense(model.NewTestLicenseSKU(model.LicenseShortSkuEnterprise))
++		th.LoginBasic(t)
++		pk := savePasskey(t, th, th.BasicUser.Id, "laptop")
++
++		_, resp, err := th.Client.RenamePasskey(context.Background(), model.Me, pk.Id, "desk")
++		require.NoError(t, err)
++		CheckOKStatus(t, resp)
++
+```
+
+**File**: `server/channels/api4/user_test.go` (modified, +92/-0)
+```diff
+@@ -4522,6 +4522,34 @@ func TestGenerateMfaSecret(t *testing.T) {
+ 	CheckUnauthorizedStatus(t, resp)
+ }
+ 
++func TestUserMfaPasskeySession(t *testing.T) {
++	mainHelper.Parallel(t)
++	th := Setup(t)
++
++	th.App.Srv().SetLicense(model.NewTestLicense("mfa"))
++	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableMultifactorAuthentication = true })
++
++	user := th.CreateUser(t)
++	oldSecret, appErr := th.App.GenerateMfaSecret(th.Context, user.Id)
++	require.Nil(t, appErr)
++	require.NoError(t, th.Server.Store().User().UpdateMfaActive(user.Id, true))
++
++	client := passkeySessionClient(t, th, user)
++
++	newSecret, _, err := client.GenerateMfaSecret(context.Background(), user.Id)
++	require.NoError(t, err)
++	require.NotEqual(t, oldSecret.Secret, newSecret.Secret)
++
++	_, err = client.UpdateUserMfa(context.Background(), user.Id, "", false)
++	require.NoError(t, err)
++
++	th.App.InvalidateCacheForUser(user.Id)
++	stored, appErr := th.App.GetUser(th.Context, user.Id)
++	require.Nil(t, appErr)
++	require.False(t, stored.MfaActive)
++	require.Empty(t, stored.MfaSecret)
++}
++
+ func TestUpdateUserPassword(t *testing.T) {
+ 	mainHelper.Parallel(t)
+ 	th := Setup(t).InitBasic(t)
+@@ -6728,6 +6756,22 @@ func assertInvalidToken(t *testing.T, th *TestHelper, token *model.UserAccessTok
+ 	CheckUnauthorizedStatus(t, resp)
+ }
+ 
++// passkeySessionClient returns a client whose session records a passkey sign-in for user.
++// It turns passkey login on, since the server refuses passkey sessions while it is off.
++func passkeySessionClient(t *testing.T, th *TestHelper, user *model.User) *model.Client4 {
++	t.Helper()
++	th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnablePasskeyLogin = true })
++	session, appErr := th.App.CreateSession(th.Context, &model.Session{
++		UserId: user.Id,
++		Roles:  user.GetRawRoles(),
++		Props:  model.StringMap{model.SessionPropLoginMethod: model.SessionLoginMethodPasskey},
++	})
++	require.Nil(t, appErr)
++	client := th.CreateClient()
++	client.SetToken(session.Token)
++	return client
++}
++
+ func TestCreateUserAccessToken(t *testing.T) {
+ 	mainHelper.Parallel(t)
+ 
+@@ -6917,6 +6961,19 @@ func TestCreateUserAccessToken(t *testing.T) {
+ 		CheckForbiddenStatus(t, resp)
+ 	})
+ 
++	t.Run("create access token as passkey session", func(t *testing.T) {
++		mainHelper.Parallel(t)
++		th := Setup(t).InitBasic(t)
++
++		th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableUserAccessTokens = true })
++		user, appErr := th.App.UpdateUserRoles(th.Context, th.BasicUser.Id, model.SystemUserRoleId+" "+model.SystemUserAccessTokenRoleId, false)
++		require.Nil(t, appErr)
++
++		rtoken, _, err := passkeySessionClient(t, th, user).CreateUserAccessToken(context.Background(), user.Id, "test token", 0)
++		require.NoError(t, err)
++		assertToken(t, th, rtoken, user.Id)
++	})
++
+ 	t.Run("create access token for bot created by user", func(t *testing.T) {
  		mainHelper.Parallel(t)
  		th := Setup(t).InitBasic(t)
+@@ -7960,6 +8017,24 @@ func TestEnableUserAccessToken(t *testing.T) {
+ 		assertToken(t, th, token, th.BasicUser.Id)
+ 	})
  
-+		// The 1000 goroutines below would otherwise each grab their own connection (up to the
-+		// pool cap of 100) and exhaust Postgres' max_connections, which is shared with every
-+		// other test running in parallel.
-+		masterDB := th.SQLStore.GetInternalMasterDB()
-+		originalMaxOpenConns := masterDB.Stats().MaxOpenConnections
-+		masterDB.SetMaxOpenConns(10)
-+		t.Cleanup(func() { masterDB.SetMaxOpenConns(originalMaxOpenConns) })
++	t.Run("enable own token as passkey session", func(t *testing.T) {
++		mainHelper.Parallel(t)
++		th := Setup(t).InitBasic(t)
 +
- 		channelForPreview := th.CreateChannel(t, th.BasicTeam)
++		th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableUserAccessTokens = true })
++		user, appErr := th.App.UpdateUserRoles(th.Context, th.BasicUser.Id, model.SystemUserRoleId+" "+model.SystemUserAccessTokenRoleId, false)
++		require.Nil(t, appErr)
++
++		token, _, err := th.Client.CreateUserAccessToken(context.Background(), user.Id, "test token", 0)
++		require.NoError(t, err)
++		_, err = th.Client.DisableUserAccessToken(context.Background(), token.Id)
++		require.NoError(t, err)
++
++		_, err = passkeySessionClient(t, th, user).EnableUserAccessToken(context.Background(), token.Id)
++		require.NoError(t, err)
++		assertToken(t, th, token, user.Id)
++	})
++
+ 	t.Run("enable token belonging to another user", func(t *testing.T) {
+ 		mainHelper.Parallel(t)
+ 		th := Setup(t).InitBasic(t)
+@@ -8184,6 +8259,23 @@ func TestRotateUserAccessToken(t *testing.T) {
+ 		assertInvalidToken(t, th, oldToken)
+ 	})
  
- 		for range 20 {
++	t.Run("rotate own token as passkey session", func(t *testing.T) {
++		mainHelper.Parallel(t)
++		th := Setup(t).InitBasic(t)
++
++		th.App.UpdateConfig(func(cfg *model.Config) { *cfg.ServiceSettings.EnableUserAccessTokens = true })
++		user, appErr := th.App.UpdateUserRoles(th.Context, th.BasicUser.Id, model.SystemUserRoleId+" "+model.SystemUserAccessTokenRoleId, false)
++		require.Nil(t, appErr)
++
++		token, _, err := th.Client.CreateUserAccessToken(context.Background(), user.Id, "test token", 0)
++		require.NoError(t, err)
++
++		newToken, _, err := passkeySessionClient(t, th, user).RotateUserAccessToken(context.Background(), token.Id, 0)
++		require.NoError(t, err)
++		assertToken(t, th, newToken, user.Id)
++		assertInvalidToken(t, th, token)
++	})
++
+ 	t.Run("rotate token without permission", func(t *testing.T) {
+ 		mainHelper.Parallel(t)
+ 		th := Setup(t).InitBasic(t)
+```
+
+**File**: `server/channels/app/authentication_test.go` (modified, +34/-34)
+```diff
+@@ -828,6 +828,40 @@ func TestMigratePassword(t *testing.T) {
+ 	})
+ }
+ 
++func TestMFARequiredPasskeySession(t *testing.T) {
++	mainHelper.Parallel(t)
++	th := Setup(t).InitBasic(t)
++	th.App.Srv().SetLicense(model.NewTestLicense("mfa"))
++	th.UpdateConfig(t, func(cfg *model.Config) {
++		*cfg.ServiceSettings.EnableMultifactorAuthentication = true
++		*cfg.ServiceSettings.EnforceMultifactorAuthentication = true
++	})
++
++	sessionWith := func(loginMethod string) *model.Session {
++		s := &model.Session{Id: model.NewId(), UserId: th.BasicUser.Id}
++		if loginMethod != "" {
++			s.AddProp(model.SessionPropLoginMethod, loginMethod)
++		}
++		return s
++	}
++
++	t.Run("passkey session passes without MFA set up", func(t *testing.T) {
++		require.Nil(t, th.App.MFARequired(th.Context.WithSession(sessionWith(model.SessionLoginMethodPasskey)), http.MethodPost))
++	})
++
++	t.Run("standard session of the same user is still required to set up MFA", func(t *testing.T) {
++		err := th.App.MFARequired(th.Context.WithSession(sessionWith(model.SessionLoginMethodStandard)), http.MethodPost)
++		require.NotNil(t, err)
++		assert.Equal(t, "api.context.mfa_required.app_error", err.Id)
++	})
++
++	t.Run("session without a login method is still required to set up MFA", func(t *testing.T) {
++		err := th.App.MFARequired(th.Context.WithSession(sessionWith("")), http.MethodPost)
++		require.NotNil(t, err)
++		assert.Equal(t, "api.context.mfa_required.app_error", err.Id)
++	})
++}
++
+ func TestPasswordCheckLimiter(t *testing.T) {
+ 	mainHelper.Parallel(t)
+ 
+@@ -912,37 +946,3 @@ func TestPasswordCheckSlots(t *testing.T) {
+ 
+ 	require.Equal(t, max(2, runtime.NumCPU()/2), cap(passwordCheckSlots))
+ }
+-
+-func TestMFARequiredPasskeySession(t *testing.T) {
+-	mainHelper.Parallel(t)
+-	th := Setup(t).InitBasic(t)
+-	th.App.Srv().SetLicense(model.NewTestLicense("mfa"))
+-	th.UpdateConfig(t, func(cfg *model.Config) {
+-		*cfg.ServiceSettings.EnableMultifactorAuthentication = true
+-		*cfg.ServiceSettings.EnforceMultifactorAuthentication = true
+-	})
+-
+-	sessionWith := func(loginMethod string) *model.Session {
+-		s := &model.Session{Id: model.NewId(), UserId: th.BasicUser.Id}
+-		if loginMethod != "" {
+-			s.AddProp(model.SessionPropLoginMethod, loginMethod)
+-		}
+-		return s
+-	}
+-
+-	t.Run("passkey session passes without MFA set up", func(t *testing.T) {
+-		require.Nil(t, th.App.MFARequired(th.Context.WithSession(sessionWith(model.SessionLoginMethodPasskey)), http.MethodPost))
+-	})
+-
+-	t.Run("standard session of the same user is still required to set up MFA", func(t *testing.T) {
+-		err := th.App.MFARequired(th.Context.WithSession(sessionWith(model.SessionLoginMethodStandard)), http.MethodPost)
+-		require.NotNil(t, err)
+-		assert.Equal(t, "api.context.mfa_required.app_error", err.Id)
+-	})
+-
+-	t.Run("session without a login method is still required to set up MFA", func(t *testing.T) {
+-		err := th.App.MFARequired(th.Context.WithSession(sessionWith("")), http.MethodPost)
+-		require.NotNil(t, err)
+-		assert.Equal(t, "api.context.mfa_required.app_error", err.Id)
+-	})
+-}
+```
+
+**File**: `server/channels/app/email/email.go` (modified, +21/-0)
+```diff
+@@ -359,6 +359,27 @@ func (es *Service) SendPasskeyAddedEmail(email, locale, siteURL, passkeyName str
+ 	return es.sendMail(email, subject, body, "PasskeyAddedEmail")
+ }
+ 
++func (es *Service) SendPasskeyRemovedEmail(email, locale, siteURL, passkeyName string) error {
++	T := i18n.GetUserTranslations(locale)
++
++	subject := T("api.templates.passkey_removed_subject",
++		map[string]any{"SiteName": es.config().TeamSettings.SiteName})
++
++	data := es.NewEmailTemplateData(locale)
++	data.Props["SiteURL"] = siteURL
++	data.Props["Title"] = T("api.templates.passkey_removed_body.title")
++	data.Props["Info"] = T("api.templates.passkey_removed_body.info",
++		map[string]any{"PasskeyName": passkeyName, "SiteName": es.config().TeamSettings.SiteName, "SiteURL": siteURL})
++	data.Props["Warning"] = T("api.templates.email_warning")
++
++	body, err := es.templatesContainer.RenderToString("password_change_body", data)
++	if err != nil {
++		return err
++	}
++
++	return es.sendMail(email, subject, body, "PasskeyRemovedEmail")
++}
++
+ func (es *Service) SendUserAccessTokenRotatedEmail(email, locale, siteURL string) error {
+ 	T := i18n.GetUserTranslations(locale)
+ 
 ```
 
 ---
 
-### Incident Patch 2: `f2ae636a` (2026-12-15)
-**Commit Message**: MM-73031 Hide U+FFFC when rendering post messages (#41041)
+### Incident Patch 2: `648c885a` (2026-12-18)
+**Commit Message**: MM-72635: Update morph to pick up lock fixes (#41234)
 
-* MM-73031 Hide U+FFFC when rendering post messages
+* MM-72635: Update morph to pick up lock fixes
 
-Object replacement characters left behind by pasted rich content were
-rendered as visible boxes. Strip them in formatText, matching mobile.
+Bump github.com/mattermost/morph from v1.1.0 to 540f303 (to become v1.2.0).
+
+- Log the underlying error on every lock acquisition retry (MM-56321).
+- Fail lock acquisition immediately on permanent database errors such
+  as missing INSERT privilege on db_lock, instead of retrying forever
+  with no output (MM-70848).
+- Error out instead of silently skipping the lock when a driver cannot
+  lock (MM-72647).
+
+No server code changes are needed: the server only uses
+postgres.WithInstance() and morph.New(), which stay compatible.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01FpCfx44cxYmeJy49bhAARG
+
+* MM-72635: Pin morph to the v1.2.0 tag
+
+v1.2.0 is the tag for 540f303, so the code is unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01FpCfx44cxYmeJy49bhAARG
+
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `server/go.mod` (modified, +1/-1)
+```diff
+@@ -53,7 +53,7 @@ require (
+ 	github.com/mattermost/logr/v2 v2.0.26
+ 	github.com/mattermost/mattermost-plugin-ai v1.14.2
+ 	github.com/mattermost/mattermost/server/public v0.6.1
+-	github.com/mattermost/morph v1.1.0
++	github.com/mattermost/morph v1.2.0
+ 	github.com/mattermost/pdf v0.0.0-20261106150958-aad8dd5c3f19
+ 	github.com/mattermost/rsc v0.0.0-20160330161541-bbaefb05eaa0
+ 	github.com/mattermost/squirrel v0.5.0
+```
+
+**File**: `server/go.sum` (modified, +2/-2)
+```diff
+@@ -345,8 +345,8 @@ github.com/mattermost/mattermost-plugin-ai v1.14.2 h1:b29qPAKqC9khroVG7dTyUc8wgd
+ github.com/mattermost/mattermost-plugin-ai v1.14.2/go.mod h1:L/I/IpdWNGbxRfUduCstCYbhyX59OEftxcpDHtCT4EI=
+ github.com/mattermost/mattermost/server/public v0.6.1 h1:xRF1GyWtzdHtd3pkCzu6+eB26JiNlsGYvDaIugRaKPw=
+ github.com/mattermost/mattermost/server/public v0.6.1/go.mod h1:I3Dlp7Tr80eImqMDvAmVSI4yH0iW/rlw6XRIsJSp+A4=
+-github.com/mattermost/morph v1.1.0 h1:Q9vrJbeM3s2jfweGheq12EFIzdNp9a/6IovcbvOQ6Cw=
+-github.com/mattermost/morph v1.1.0/go.mod h1:gD+EaqX2UMyyuzmF4PFh4r33XneQ8Nzi+0E8nXjMa3A=
++github.com/mattermost/morph v1.2.0 h1:GCS8EOXVh4OFcyOx07yWOHwbVoC4Kg/zofpTjc98eqA=
++github.com/mattermost/morph v1.2.0/go.mod h1:t1jPt9Cw5RCrwzOFWxnurB8bplNuU+VrlwFAy4chbLA=
+ github.com/mattermost/msgpack/v5 v5.0.0-20260813205620-e158e8d3647e h1:tsfWJPgXPNhPT+kOkBmJJJDSjXSNAsweZrujWt8yfHk=
+ github.com/mattermost/msgpack/v5 v5.0.0-20260813205620-e158e8d3647e/go.mod h1:GaZTsDaehaPpQVyxrf5mtQlH+pc21PIudVV/E3rRQok=
+ github.com/mattermost/pdf v0.0.0-20261106150958-aad8dd5c3f19 h1:JkHC2imH6B5/fHBVVRiwmIrRZ8Oe6blgMD9V1qj7++g=
+```
+
+---
+
+### Incident Patch 3: `d998ffa3` (2026-12-19)
+**Commit Message**: [MM-73239] Fix duplicated Slack attachment text in Threads list item preview (#41273)
+
+* [MM-73239] Show Slack attachment preview text once in Threads list item
+
+The thread item attachment card always rendered "author_name: title" and
+then text || pretext || fallback. Webhook attachments often have only a
+fallback that repeats the author and title, so the preview showed the same
+line twice. Use the fallback only when there is no heading or summary, and
+skip empty lines and separators.
 
 Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 
-* Strip U+FFFC after applying entity sentinels
-
-Entity offsets are computed on the raw message, so stripping U+FFFC first
-shifted them and dropped entities that follow the character.
+* [MM-73239] Use generic sample text in thread item attachment tests
 
 Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 
@@ -1936,52 +2772,136 @@ Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
 Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 
-**File**: `webapp/channels/src/utils/text_formatting.test.ts` (modified, +14/-0)
+**File**: `webapp/channels/src/components/threading/global_threads/thread_item/attachments/attachment_card/index.tsx` (modified, +15/-6)
 ```diff
-@@ -104,6 +104,20 @@ describe('formatText', () => {
-         const output = formatText('some text\nand some more ![](https://example.com/image.png)', {}, emptyEmojiMap);
-         expect(output).toContain('<br/>');
-     });
+@@ -22,14 +22,23 @@ function AttachmentCard({
+     author_name: authorName,
+     pretext,
+ }: Props) {
++    const heading = [authorName, title].filter(Boolean).join(': ');
 +
-+    test.each([
-+        ['inline text', 'before\uFFFCafter', {}, '<p>beforeafter</p>'],
-+        ['its own paragraph', 'first\n\n\uFFFC\n\nlast', {}, '<p>first</p>\n<p>last</p>'],
-+        ['inline code', '**bold**\uFFFC `co\uFFFCde`', {}, '<p><strong>bold</strong> <span class="codespan__pre-wrap"><code>code</code></span></p>'],
-+        ['plain text without markdown', 'before\uFFFCafter', {markdown: false}, 'beforeafter'],
-+    ])('should hide object replacement characters in %s', (_, text, options, expected) => {
-+        expect(formatText(text, options, emptyEmojiMap)).toBe(expected);
-+    });
++    // fallback summarizes the whole attachment, so it usually repeats the heading
++    const summary = text || pretext || (heading ? '' : fallback);
 +
-+    test('should keep entities after an object replacement character', () => {
-+        const entities = [{id: '1:7', start: 1, end: 7, type_ids: ['ticket'], matcher_id: 'ticket', value: 'ticket'}];
-+        expect(formatText('\uFFFCticket', {entities}, emptyEmojiMap)).toBe('<p><span data-entity="1:7" data-entity-type="ticket" data-entity-value="ticket">ticket</span></p>');
-+    });
- });
- 
- describe('autolinkAtMentions', () => {
+     return (
+         <div>
+-            <div className='attachment__truncated'>
+-                {`${authorName}: ${title}`}
+-            </div>
+-            <div className='attachment__truncated'>
+-                {stripMarkdown(text || pretext || fallback || '')}
+-            </div>
++            {heading && (
++                <div className='attachment__truncated'>
++                    {heading}
++                </div>
++            )}
++            {summary && (
++                <div className='attachment__truncated'>
++                    {stripMarkdown(summary)}
++                </div>
++            )}
+         </div>
+     );
+ }
 ```
 
-**File**: `webapp/channels/src/utils/text_formatting.tsx` (modified, +3/-0)
+**File**: `webapp/channels/src/components/threading/global_threads/thread_item/thread_item.test.tsx` (modified, +67/-6)
 ```diff
-@@ -327,6 +327,9 @@ export function formatText(
-     if (options.entities && options.entities.length > 0 && !output.includes('\uE000') && !output.includes('\uE001')) {
-         output = applyEntitySentinels(output, options.entities);
-     }
-+
-+    // U+FFFC is left behind when rich content is pasted from other apps and renders as a visible box
-+    output = output.replace(/\uFFFC/g, '');
-     const hasPhrases = (/"([^"]*)"/).test(options.searchTerm || '');
+@@ -64,12 +64,6 @@ jest.mock('components/widgets/users/avatars', () => {
+     };
+ });
  
-     if (options.searchMatches && !hasPhrases) {
+-jest.mock('./attachments', () => {
+-    return function MockAttachment() {
+-        return <div className='attachment'>{'attachment'}</div>;
+-    };
+-});
+-
+ let capturedThreadMenuProps: any = {};
+ jest.mock('../thread_menu', () => {
+     return function MockThreadMenu(props: any) {
+@@ -278,4 +272,71 @@ describe('components/threading/global_threads/thread_item', () => {
+         );
+         expect(container.querySelector('div.ThreadItem')?.getAttribute('tabindex')).toBe('0');
+     });
++
++    describe('slack attachment preview', () => {
++        function renderAttachmentPost(attachment: Record<string, string>) {
++            const post = {
++                ...mockPost,
++                message: '',
++                props: {
++                    attachments: [{text: '', pretext: '', author_name: '', title: '', fallback: '', ...attachment}],
++                },
++            } as Post;
++
++            const {container} = renderWithContext(
++                <ThreadItem
++                    {...props}
++                    post={post}
++                />,
++            );
++
++            return Array.from(container.querySelectorAll('.preview .attachment__truncated'), (line) => line.textContent);
++        }
++
++        test('should not repeat the heading when the fallback summarizes it', () => {
++            const lines = renderAttachmentPost({
++                author_name: 'S2 — Serious',
++                title: 'Login page crashes on submit',
++                fallback: 'S2 — Serious: Login page crashes on submit',
++            });
++
++            expect(lines).toEqual(['S2 — Serious: Login page crashes on submit']);
++        });
++
++        test('should show the title and pretext without a dangling author separator', () => {
++            const lines = renderAttachmentPost({
++                pretext: 'S2 — Serious',
++                title: 'Login page crashes on submit',
++                fallback: 'S2 — Serious: Login page crashes on submit',
++            });
++
++            expect(lines).toEqual(['Login page crashes on submit', 'S2 — Serious']);
++        });
++
++        test('should show the author alone when the attachment has no title', () => {
++            const lines = renderAttachmentPost({
++                author_name: 'Build bot',
++                fallback: 'Build bot: done',
++            });
++
++            expect(lines).toEqual(['Build bot']);
++        });
++
++        test('should show the attachment text below the heading as plain text', () => {
++            const lines = renderAttachmentPost({
++                author_name: 'Build bot',
++                title: 'Nightly build',
++                text: '**Failed** on step `test`',
++                fallback: 'Build bot: Nightly build failed',
++            });
++
++            expect(lines).toEqual(['Build bot: Nightly build', 'Failed on step test']);
++        });
++
++        test('should fall back to the fallback text when the attachment has nothing else', () => {
++            const lines = renderAttachmentPost({fallback: 'Deployment finished'});
++
++            expect(lines).toEqual(['Deployment finished']);
++        });
++    });
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41096** (2026-12-16): Automated cherry pick of #40824 (@mattermost-code)
-- **PR #41091** (2026-12-16): Update latest patch version to 12.2.2 (@unified-ci-app[bot])
-- **PR #41089** (2026-12-16): Automated cherry pick of #40991 (@mattermost-build)
-- **PR #41088** (2026-12-16): Automated cherry pick of #41041 (@mattermost-build)
-- **PR #41087** (2026-12-16): Automated cherry pick of #40989 (@mattermost-build)
-- **PR #41078** (2026-12-15): MM-72542: Keep only product terms in the translation glossary (@lieut-data)
+- **PR #41273** (2026-12-19): [MM-73239] Fix duplicated Slack attachment text in Threads list item preview (@cursor[bot])
+- **PR #41247** (2026-12-19): Docs: v12 plugin management updates (@hanzei)
+- **PR #41243** (2026-12-18): MM-73077: Don't bold checkbox labels in the Manage Roles modal (@hanzei)
+- **PR #41238** (2026-12-18): Automated cherry pick of #41235 (@mattermost-build)
+- **PR #41235** (2026-12-18): fix(e2e): repair passkeys.spec.ts on master (@cursor[bot])
+- **PR #41234** (2026-12-18): MM-72635: Update morph to pick up lock fixes (@hanzei)
 
 ---
 
@@ -2001,35 +2921,39 @@ Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flaky TestCreatePost/MM-40016
+## X. Passkey login (5/5): per-passkey sessions and review fixes
 
 **RULE**:
-When implementing operations in `server/channels/app/post_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/v4/source/definitions.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce27e4da`: flaky TestCreatePost/MM-40016. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c832381`: Passkey login (5/5): per-passkey sessions and review fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/channels/app/post_test.go`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/v4/source/definitions.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-		// The 1000 goroutines below would otherwise each grab their own connection (up to the
-		// pool cap of 100) and exhaust Postgres' max_connections, which is shared with every
-		// other test running in parallel.
-		masterDB := th.SQLStore.GetInternalMasterDB()
-		originalMaxOpenConns := masterDB.Stats().MaxOpenConnections
-		masterDB.SetMaxOpenConns(10)
-		t.Cleanup(func() { masterDB.SetMaxOpenConns(originalMaxOpenConns) })
-
+          description: The time the passkey was last used to log in or to confirm it as an existing passkey, in milliseconds since the Unix epoch. 0 if it has never been used.
+    PasskeyCoverage:
+      type: object
+      properties:
+        users:
+          type: integer
+          format: int64
+          description: Users who could add a passkey (active, not bots, not remote users; guests included)
+        users_without_passkey:
+          type: integer
+          format: int64
+          description: How many of those users have no passkey
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          description: The time the passkey was last used to sign in, in milliseconds since the Unix epoch. 0 if it has never been used.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce27e4da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c832381` are properly handled with clean fallback behavior.

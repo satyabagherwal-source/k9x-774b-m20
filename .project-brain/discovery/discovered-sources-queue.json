@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T23:13:17.388Z",
+  "updated_at": "2026-12-19T23:42:14.526Z",
   "stats": {
-    "total_discovered": 20560,
-    "approved_pending_harvest": 19565,
+    "total_discovered": 20562,
+    "approved_pending_harvest": 19566,
     "harvested_count": 0,
-    "rejected_count": 995,
+    "rejected_count": 996,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19527,
+      "COMMUNITY_AND_EXPERT": 19529,
       "OFFICIAL_DOCUMENTATION": 597,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -445385,6 +445385,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
         "fileName": "react-hook-form-react-hook-form-learnings.md"
+      }
+    },
+    "SRC-0578E5A6AE37": {
+      "id": "SRC-0578E5A6AE37",
+      "url": "http://server:8065/",
+      "title": "http://server:8065/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-19T23:42:14.313Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
+        "fileName": "mattermost-mattermost-learnings.md"
+      }
+    },
+    "SRC-84ECA63238B2": {
+      "id": "SRC-84ECA63238B2",
+      "url": "https://claude.ai/code/session_01FpCfx44cxYmeJy49bhAARG",
+      "title": "https://claude.ai/code/session_01FpCfx44cxYmeJy49bhAARG",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-19T23:42:14.526Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
+        "fileName": "mattermost-mattermost-learnings.md"
       }
     }
   }

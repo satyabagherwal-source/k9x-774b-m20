@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T23:27:51.966Z",
+  "last_updated": "2026-12-19T23:42:17.801Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38553,
+  "total_items": 38560,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212868,8 +212868,8 @@
       "slug": "mattermost-mattermost",
       "platform": "github",
       "source_url": "https://github.com/mattermost/mattermost",
-      "source_version": "a97e664e",
-      "content_hash": "6d1b4058d6136838b01a486a01e0f7f21671b524d1e0043e1b21bbeee7c18464",
+      "source_version": "681411d0",
+      "content_hash": "4fe2ff36f53c9c4f1ede513085ea38e1838621d765b17cf270712d280c485388",
       "dossier_path": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "promoted_rules": [
@@ -212962,6 +212962,11 @@
           "number": 14428,
           "title": "flaky TestCreatePost/MM-40016",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15060,
+          "title": "Passkey login (5/5): per-passkey sessions and review fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212969,7 +212974,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T14:21:07.185Z",
+      "verified_at": "2026-12-19T23:42:06.231Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213524,9 +213529,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mattermost-mattermost-learnings",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "8584b028bd671523b506abfb5a21f35b59deb21c0d426d99de734a6956848929",
+      "content_hash": "2c13e95ba5c8f536925258590a4f16e58b996587a6c15d8ae4e1dafdef9a716b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T14:21:17.698Z"
+      "persisted_at": "2026-12-19T23:42:16.024Z"
     },
     "learn-github-embassy-rs-embassy": {
       "learning_id": "learn-github-embassy-rs-embassy",
@@ -248377,7 +248382,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "b0a0b3760484fc6a1c525d5b1694e9f9dc99bcf7e22193f921fcf3d68c15c958",
+      "content_hash": "8bdb58b19992d2e62f16772f398d799ec22f26f1cc1c8533d2da927a1a7c6722",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -248386,7 +248391,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T07:09:19.300Z",
+      "verified_at": "2026-12-19T23:41:56.523Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248403,9 +248408,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "2ce27c32a43d113a40f12c1fdf1c18463600b5863db2e55903fc75d271326f49",
+      "content_hash": "964e8fdfc7ab20ede528850c43fb720431b87437fe8b690f5de31e7bb49d8fce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T07:09:20.059Z"
+      "persisted_at": "2026-12-19T23:41:57.511Z"
     },
     "learn-github-tw93-pake": {
       "learning_id": "learn-github-tw93-pake",
@@ -248878,9 +248883,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f071486309ebc3398a4f76e718880a898d097acf011024375d83f40547803c6b",
+      "content_hash": "ef3108a179555cabf64de3370184f2db449efc7b498be3f1a969a962da844fd7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T07:09:31.567Z"
+      "persisted_at": "2026-12-19T23:42:13.083Z"
     },
     "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name": {
       "item_id": "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name",
@@ -333718,8 +333723,8 @@
       "slug": "dosco-deeporg",
       "platform": "github",
       "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "cc5a0218",
-      "content_hash": "3d9d0c1eeb71d72ce374bb8afc0c531248ea050b414040619600fedb820e3d08",
+      "source_version": "24424f17",
+      "content_hash": "f937492a5d2dc043680b9262b53da889d428cefeeb6714ba2525d386ee555f03",
       "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
@@ -333872,6 +333877,11 @@
           "number": 14623,
           "title": "bump version to v3.28.50 [skip-release] [skip ci]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15061,
+          "title": "preserve incident edges in indexed card lookups",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -333879,7 +333889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T20:17:37.294Z",
+      "verified_at": "2026-12-19T23:42:07.361Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -333907,10 +333917,10 @@
       "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "cc5a0218",
-      "content_hash": "84ea0bee41cf160cf3ef770c5570f4d165036d16dc2c57c1720a797accbde121",
+      "source_version": "24424f17",
+      "content_hash": "5cd794cdce7ed4a41369fc0406039b8fb68015ca18d5320630479d30dfd299db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T20:17:38.681Z"
+      "persisted_at": "2026-12-19T23:42:09.379Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -333984,9 +333994,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "99767d80aa05d72f45875601c99c983eeac1d9bcb20adfe8da1b641616bce592",
+      "content_hash": "c5a8383cb3b6b91fe8095815c9b9d8e5c42f11b2f52aed98ebf79f651c602f4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T20:17:51.970Z"
+      "persisted_at": "2026-12-19T23:42:17.801Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -341893,10 +341903,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "cc5a0218",
-      "content_hash": "d841aa6d5f177da9b6b729a16d4a3168467074f2b15cda55de5fde1e49098785",
+      "source_version": "24424f17",
+      "content_hash": "ab203358e8aadc63a35666724100a146934d7054a13216b565a970e2478bcf4d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T20:17:38.401Z"
+      "persisted_at": "2026-12-19T23:42:09.029Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -342665,9 +342675,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cf68b538af29f8ee82eb15e16edf5732c029339f12fdbbe194a584f41f27bd3",
+      "content_hash": "a00c4f8efa3ce759b4d7901807cab53a44accacf5fa7c0254b630e91ada8eb08",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T20:17:51.720Z"
+      "persisted_at": "2026-12-19T23:42:17.451Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -541233,6 +541243,94 @@
       "content_hash": "6a0be0f0fb2a9350ad321142a9d5fd5b3e51f5199727c7cfd02dea57466253da",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T23:13:18.050Z"
+    },
+    "rule-15060": {
+      "learning_id": "rule-15060",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15060,
+      "title": "Passkey login (5/5): per-passkey sessions and review fixes",
+      "source_url": "https://github.com/mattermost/mattermost",
+      "source_version": "681411d0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T23:42:06.231Z"
+    },
+    "rule-15061": {
+      "learning_id": "rule-15061",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15061,
+      "title": "preserve incident edges in indexed card lookups",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "24424f17",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T23:42:07.361Z"
+    },
+    "domain_intelligence-human-need-intelligence-mattermost-mattermost-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-mattermost-mattermost-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-mattermost-mattermost-human-need-intelligence-mattermost-mattermost-core-invaria.md",
+      "title": "Human & Need Intelligence: mattermost/mattermost Core Invariants",
+      "repository": "mattermost/mattermost",
+      "source_version": "681411d0",
+      "content_hash": "2279686db1460ee1070c59a7611b25d580c97078dfcb4b5d729c68cb0f2640fa",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-19T23:42:07.775Z"
+    },
+    "candidate_directive-preserve-incident-edges-in-indexed-card-lookups": {
+      "item_id": "candidate_directive-preserve-incident-edges-in-indexed-card-lookups",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AINF-preserve-incident-edges-in-indexed-card-lookups.md",
+      "title": "preserve incident edges in indexed card lookups",
+      "repository": "dosco/deeporg",
+      "source_version": "24424f17",
+      "content_hash": "14820f6d0e2079ce484c3805d083991717cfb3b6458bdf7092d069fbbc3d6f6f",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-19T23:42:08.621Z"
+    },
+    "candidate_directive-passkey-login-5-5-per-passkey-sessions-and-review-fixes": {
+      "item_id": "candidate_directive-passkey-login-5-5-per-passkey-sessions-and-review-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ANQD-passkey-login-5-5-per-passkey-sessions-and-review-fixes.md",
+      "title": "Passkey login (5/5): per-passkey sessions and review fixes",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4353249e8baea377dc133660418ea6699b22e806655d0927c31e43bb64fe5f09",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-19T23:42:15.206Z"
+    },
+    "domain_intelligence-human-need-intelligence-mattermost-mattermost-learnings-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-mattermost-mattermost-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-mattermost-mattermost-learnings-human-need-intelligence-mattermost-mattermost-le.md",
+      "title": "Human & Need Intelligence: mattermost-mattermost-learnings Core Invariants",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "83c77a5627a0e1ea02b02c23c6b751a9cf740d552e5ec327d549406ac0489ee2",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-19T23:42:15.683Z"
+    },
+    "candidate_directive-catalog-preserve-incident-edges-in-indexed-card-lookups": {
+      "item_id": "candidate_directive-catalog-preserve-incident-edges-in-indexed-card-lookups",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AP4T-catalog-preserve-incident-edges-in-indexed-card-lookups.md",
+      "title": "catalog): preserve incident edges in indexed card lookups",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "abc9be41e26ef061f4acdcb788107c3eb7971c74a9343a50864e93466abe5d28",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-19T23:42:17.022Z"
     }
   },
   "ai-builder-brain": {

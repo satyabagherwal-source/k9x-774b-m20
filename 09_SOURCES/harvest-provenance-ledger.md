@@ -20507,3 +20507,6 @@ Every entry in this ledger must capture:
 | `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `7f7d4b24` | Multi-dimensional audit evidence | 2026-12-19T23:12:28.429Z |
 | `learn-dom-h-3832627c` | `project://react-hook-form-react-hook-form` | `7f7d4b24` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-19T23:13:16.631Z |
 | `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-19T23:27:35.432Z |
+| `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-19T23:41:57.055Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `681411d0` | Multi-dimensional audit evidence | 2026-12-19T23:42:06.742Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `24424f17` | Multi-dimensional audit evidence | 2026-12-19T23:42:08.100Z |

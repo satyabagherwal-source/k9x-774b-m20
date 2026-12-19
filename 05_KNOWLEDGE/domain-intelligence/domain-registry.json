@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T23:27:51.566Z",
-  "total_records": 4492,
+  "last_updated": "2026-12-19T23:42:17.451Z",
+  "total_records": 4494,
   "domains": {
     "A": {
-      "total": 51,
+      "total": 53,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -57,7 +57,9 @@
         "domain_intelligence-human-need-intelligence-thebaselab-codeapp-core-invariants",
         "domain_intelligence-human-need-intelligence-thebaselab-codeapp-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-mariadb-server-core-invariants",
-        "domain_intelligence-human-need-intelligence-mariadb-server-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-mariadb-server-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-mattermost-mattermost-core-invariants",
+        "domain_intelligence-human-need-intelligence-mattermost-mattermost-learnings-core-invariants"
       ]
     },
     "B": {
@@ -19836,8 +19838,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-research-knowledge-intelligence.md",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "content_hash": "2ce27c32a43d113a40f12c1fdf1c18463600b5863db2e55903fc75d271326f49",
-      "created_at": "2026-12-14T07:09:20.059Z"
+      "content_hash": "964e8fdfc7ab20ede528850c43fb720431b87437fe8b690f5de31e7bb49d8fce",
+      "created_at": "2026-12-19T23:41:57.511Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants",
@@ -19872,8 +19874,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-learnings-research-knowledge-in.md",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
-      "content_hash": "f071486309ebc3398a4f76e718880a898d097acf011024375d83f40547803c6b",
-      "created_at": "2026-12-14T07:09:31.567Z"
+      "content_hash": "ef3108a179555cabf64de3370184f2db449efc7b498be3f1a969a962da844fd7",
+      "created_at": "2026-12-19T23:42:13.083Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants",
@@ -41196,8 +41198,8 @@
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "d841aa6d5f177da9b6b729a16d4a3168467074f2b15cda55de5fde1e49098785",
-      "created_at": "2026-12-18T20:17:38.401Z"
+      "content_hash": "ab203358e8aadc63a35666724100a146934d7054a13216b565a970e2478bcf4d",
+      "created_at": "2026-12-19T23:42:09.029Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -41422,8 +41424,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "6cf68b538af29f8ee82eb15e16edf5732c029339f12fdbbe194a584f41f27bd3",
-      "created_at": "2026-12-18T20:17:51.720Z"
+      "content_hash": "a00c4f8efa3ce759b4d7901807cab53a44accacf5fa7c0254b630e91ada8eb08",
+      "created_at": "2026-12-19T23:42:17.451Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -80679,6 +80681,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-19T23:13:16.544Z"
+    },
+    "domain_intelligence-human-need-intelligence-mattermost-mattermost-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-mattermost-mattermost-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: mattermost/mattermost Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-mattermost-mattermost-human-need-intelligence-mattermost-mattermost-core-invaria.md",
+      "repository": "mattermost/mattermost",
+      "content_hash": "2279686db1460ee1070c59a7611b25d580c97078dfcb4b5d729c68cb0f2640fa",
+      "created_at": "2026-12-19T23:42:07.775Z"
+    },
+    "domain_intelligence-human-need-intelligence-mattermost-mattermost-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-mattermost-mattermost-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: mattermost-mattermost-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-mattermost-mattermost-learnings-human-need-intelligence-mattermost-mattermost-le.md",
+      "repository": "mattermost-mattermost-learnings",
+      "content_hash": "83c77a5627a0e1ea02b02c23c6b751a9cf740d552e5ec327d549406ac0489ee2",
+      "created_at": "2026-12-19T23:42:15.683Z"
     }
   }
 }
