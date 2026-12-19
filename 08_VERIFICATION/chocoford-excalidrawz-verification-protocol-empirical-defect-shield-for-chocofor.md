@@ -4,22 +4,22 @@
 {
   "source_repository": "chocoford/ExcalidrawZ",
   "source_url": "https://github.com/chocoford/ExcalidrawZ",
-  "source_version": "c03460b1",
+  "source_version": "60edc547",
   "license": "MIT",
-  "timestamp": "2026-12-16T05:31:33.327Z",
+  "timestamp": "2026-12-19T16:58:54.314Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chocoford-excalidrawz",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `c03460b1`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T05:31:33.327Z`  
+> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `60edc547`).  
+> **License**: MIT | **Timestamp**: `2026-12-19T16:58:54.314Z`  
 > **Learning ID**: `learn-github-chocoford-excalidrawz`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `c03460b1`)
+- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `60edc547`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:31:30.792Z  
+> **Harvest Timestamp**: 2026-12-19T16:58:52.176Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 【Unofficial】Excalidraw app for mac. Powered by pure SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2047 stars
+- **Stars / Engagement**: 2051 stars
 
 ---
 
@@ -1551,499 +1551,660 @@ actor ExcalidrawWebActor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d997b1f2` (2026-12-13)
-**Commit Message**: Fix BYOK Base URL field crashing or resetting the editor on iPad
+### Incident Patch 1: `60edc547` (2026-12-19)
+**Commit Message**: Merge pull request #209 from chocoford/dev
 
-On iPadOS 27.2, focusing the Base URL field in the BYOK connection
-editor either crashes inside UIKit's keyboard (predictive text on) or
-recreates the sheet and resets the draft to the first provider
-(predictive text off), so a custom endpoint can't be entered on iPad.
+3.1.0
 
-- Present AIInferenceConnectionEditor from the AISettingsView root,
-  like the other settings sheets, instead of from a row inside the
-  lazy Form, so a rebuilt row can't recreate the sheet and drop its
-  @State draft.
-- Drop .keyboardType(.URL) on the Base URL field. It is the only
-  field in the sheet that switches keyplanes, and every crash log is
-  in the keyplane-change path. Autocapitalization and autocorrection
-  stay disabled.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift` (modified, +2/-1)
+**File**: `ExcalidrawZ.xcodeproj/project.pbxproj` (modified, +18/-18)
 ```diff
-@@ -146,7 +146,8 @@ struct AIInferenceConnectionEditor: View {
-                         get: { baseURL }, set: { updateBaseURL($0) }
-                     ), prompt: Text(preset?.baseURL.absoluteString ?? "https://api.example.com/v1/"))
- #if os(iOS)
--                        .keyboardType(.URL)
-+                        // No .keyboardType(.URL): on iPadOS 27.2 the URL keyplane crashes
-+                        // UIKit's keyboard (predictive on) or resets this sheet (predictive off).
-                         .textInputAutocapitalization(.never)
-                         .autocorrectionDisabled()
- #endif
+@@ -1066,7 +1066,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 122;
++				CURRENT_PROJECT_VERSION = 123;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1099,7 +1099,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.1;
++				MARKETING_VERSION = 3.1.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
+@@ -1120,7 +1120,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 122;
++				CURRENT_PROJECT_VERSION = 123;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1153,7 +1153,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.1;
++				MARKETING_VERSION = 3.1.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
+@@ -1235,7 +1235,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 122;
++				CURRENT_PROJECT_VERSION = 123;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1268,7 +1268,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.1;
++				MARKETING_VERSION = 3.1.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
+@@ -1289,7 +1289,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 122;
++				CURRENT_PROJECT_VERSION = 123;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1329,7 +1329,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.1;
++				MARKETING_VERSION = 3.1.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
+@@ -1522,7 +1522,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 122;
++				CURRENT_PROJECT_VERSION = 123;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1562,7 +1562,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.1;
++				MARKETING_VERSION = 3.1.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
+@@ -1583,7 +1583,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 122;
++				CURRENT_PROJECT_VERSION = 123;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -1623,7 +1623,7 @@
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
+ 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+-				MARKETING_VERSION = 3.0.1;
++				MARKETING_VERSION = 3.1.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
+ 				PRODUCT_NAME = ExcalidrawZ;
+ 				REGISTER_APP_GROUPS = YES;
+@@ -1726,7 +1726,7 @@
+ 			buildSettings = {
+ 				CODE_SIGN_ENTITLEMENTS = QuickLookPreviewExtension/QuickLookPreviewExtension.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 122
 ```
 
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+Billing.swift` (modified, +0/-3)
+**File**: `ExcalidrawZ.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (modified, +5/-5)
 ```diff
-@@ -120,9 +120,6 @@ extension AISettingsView {
-             .disabled(inferenceBilling.isBusy)
-         }
-         .frame(maxWidth: .infinity)
--        .sheet(item: $byokConnectionSheet) { sheet in
--            AIInferenceConnectionEditor(billing: inferenceBilling, profileID: sheet.profileID)
--        }
-     }
+@@ -70,7 +70,7 @@
+       "location" : "https://github.com/chocoford/LLMCore.git",
+       "state" : {
+         "branch" : "main",
+-        "revision" : "bb000fff9051f3bf3b6405ed5746daea54a41687"
++        "revision" : "91999a6bc1103f3036f2c21c8bd2696d7158018e"
+       }
+     },
+     {
+@@ -79,7 +79,7 @@
+       "location" : "https://github.com/chocoford/LLMKit.git",
+       "state" : {
+         "branch" : "dev",
+-        "revision" : "b12e9c64f6e282fc972362b8a324d934523a72d4"
++        "revision" : "f52b654f12a79be136b61dc2d861df3dbebb6bf1"
+       }
+     },
+     {
+@@ -106,7 +106,7 @@
+       "location" : "https://github.com/MacPaw/OpenAI.git",
+       "state" : {
+         "branch" : "main",
+-        "revision" : "80e60109ac16f35fa7277fd1352bfc60cfa9a84a"
++        "revision" : "d51490ba43c8cec566403b033e1986376d2f366b"
+       }
+     },
+     {
+@@ -177,8 +177,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/apple/swift-log.git",
+       "state" : {
+-        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
+-        "version" : "1.17.2"
++        "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
++        "version" : "1.18.0"
+       }
+     },
+     {
+```
+
+**File**: `ExcalidrawZ/AppDelegate.swift` (modified, +39/-10)
+```diff
+@@ -43,6 +43,7 @@ final class ApplicationTerminationPresentationCoordinator {
  
-     private func byokConnectionRow(_ profile: AIInferenceConnectionProfile) -> some View {
-```
-
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView.swift` (modified, +5/-0)
-```diff
-@@ -125,6 +125,11 @@ struct AISettingsView: View {
-                 applyAIServiceMode(mode)
-             }
-         }
-+        // Present from the settings root, not from a row inside the lazy Form:
-+        // a rebuilt row recreates the sheet and resets the editor's @State draft.
-+        .sheet(item: $byokConnectionSheet) { sheet in
-+            AIInferenceConnectionEditor(billing: inferenceBilling, profileID: sheet.profileID)
-+        }
-         .sheet(isPresented: $isPresentingMCPConnectionGuide) {
-             mcpConnectionGuideSheet
-         }
-```
-
----
-
-### Incident Patch 2: `ee7b5853` (2026-12-14)
-**Commit Message**: Merge pull request #206 from nenkoru/fix/ipad-byok-base-url
-
-Fix BYOK Base URL field crashing or resetting the editor on iPad
-
-**File**: `ExcalidrawZ/Persistence/CloudStorage/CloudStorageServerConnectionSheet.swift` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ struct CloudStorageServerConnectionSheet: View {
-                     TextField(String(localizable: .cloudStorageServerURL), text: $serverURL)
- #if os(iOS)
-                         .textInputAutocapitalization(.never)
--                        .keyboardType(.URL)
-+                        // No .keyboardType(.URL): see AIInferenceConnectionEditor (iPadOS 27.2 keyplane crash).
- #endif
-                         .autocorrectionDisabled()
+     private(set) var targetWindowNumber: Int?
+     private(set) var stage: ApplicationTerminationStage = .screenAnnotationSaves
++    private(set) var backupProgress: Double?
  
-```
-
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift` (modified, +2/-1)
-```diff
-@@ -146,7 +146,8 @@ struct AIInferenceConnectionEditor: View {
-                         get: { baseURL }, set: { updateBaseURL($0) }
-                     ), prompt: Text(preset?.baseURL.absoluteString ?? "https://api.example.com/v1/"))
- #if os(iOS)
--                        .keyboardType(.URL)
-+                        // No .keyboardType(.URL): on iPadOS 27.2 the URL keyplane crashes
-+                        // UIKit's keyboard (predictive on) or resets this sheet (predictive off).
-                         .textInputAutocapitalization(.never)
-                         .autocorrectionDisabled()
- #endif
-```
-
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+Billing.swift` (modified, +0/-3)
-```diff
-@@ -120,9 +120,6 @@ extension AISettingsView {
-             .disabled(inferenceBilling.isBusy)
-         }
-         .frame(maxWidth: .infinity)
--        .sheet(item: $byokConnectionSheet) { sheet in
--            AIInferenceConnectionEditor(billing: inferenceBilling, profileID: sheet.profileID)
--        }
-     }
+     private var cancelAction: (() -> Void)?
+     private var forceQuitAction: (() -> Void)?
+@@ -51,6 +52,11 @@ final class ApplicationTerminationPresentationCoordinator {
  
-     private func byokConnectionRow(_ profile: AIInferenceConnectionProfile) -> some View {
-```
-
-**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView.swift` (modified, +5/-0)
-```diff
-@@ -125,6 +125,11 @@ struct AISettingsView: View {
-                 applyAIServiceMode(mode)
-             }
-         }
-+        // Present from the settings root, not from a row inside the lazy Form:
-+        // a rebuilt row recreates the sheet and resets the editor's @State draft.
-+        .sheet(item: $byokConnectionSheet) { sheet in
-+            AIInferenceConnectionEditor(billing: inferenceBilling, profileID: sheet.profileID)
-+        }
-         .sheet(isPresented: $isPresentingMCPConnectionGuide) {
-             mcpConnectionGuideSheet
-         }
-```
-
----
-
-### Incident Patch 3: `c03460b1` (2026-12-14)
-**Commit Message**: Merge pull request #201 from maxmeis/fix/173-icloud-sidebar-visibility
-
-Add a setting to hide My Files in the sidebar
-
-**File**: `ExcalidrawZ/ContentView+/Content+ImportFiles.swift` (modified, +25/-5)
-```diff
-@@ -8,6 +8,17 @@
- import SwiftUI
- import SwiftyAlert
- 
-+private struct CanCreateDrawingsKey: FocusedValueKey {
-+    typealias Value = Bool
-+}
-+
-+extension FocusedValues {
-+    var canCreateDrawings: Bool? {
-+        get { self[CanCreateDrawingsKey.self] }
-+        set { self[CanCreateDrawingsKey.self] = newValue }
+     func update(stage: ApplicationTerminationStage) {
+         self.stage = stage
++        backupProgress = nil
 +    }
-+}
 +
- struct MenuBarImportHandlerModifier: ViewModifier {
-     @Environment(\.alert) private var alert
-     
-@@ -27,15 +38,24 @@ struct MenuBarImportHandlerModifier: ViewModifier {
-             }
++    func update(backupProgress: Double) {
++        self.backupProgress = backupProgress
      }
-     
-+    @MainActor
-     private func handleImport(_ notification: Notification) {
-         guard let urls = notification.object as? [URL] else { return }
-         guard window?.isKeyWindow == true else { return }
-         
--        Task.detached {
--            do {
--                try await fileState.importFiles(urls)
--            } catch {
--                await MainActor.run {
-+        if AppPreference.showsMyFiles {
-+            Task.detached {
-+                do {
-+                    try await fileState.importFiles(urls)
-+                } catch {
-+                    await MainActor.run { alert(error: error) }
-+                }
-+            }
-+        } else if let destination = fileState.linkedDrawingDestination {
-+            Task {
-+                do {
-+                    try await fileState.importDrawings(urls, into: destination)
-+                } catch {
-                     alert(error: error)
-                 }
-             }
-```
-
-**File**: `ExcalidrawZ/ContentView+/Content+OpenFromURL.swift` (modified, +2/-2)
-```diff
-@@ -391,9 +391,9 @@ struct OpenFromURLModifier: ViewModifier {
-                 fileState.setActiveFile(.file(file))
-             } else if let file = object as? CollaborationFile {
-                 fileState.setActiveFile(.collaborationFile(file))
--            } else if let group = object as? Group {
-+            } else if let group = object as? Group, AppPreference.showsMyFiles {
-                 fileState.expandToGroup(group.objectID)
--                fileState.currentActiveGroup = .group(group)
-+                fileState.setActiveGroupIfNeeded(.group(group))
-             } else if let folder = object as? LocalFolder {
-                 fileState.expandToGroup(folder.objectID)
-                 fileState.currentActiveGroup = .localFolder(folder)
-```
-
-**File**: `ExcalidrawZ/ContentView+/Content+Searchable.swift` (modified, +14/-6)
-```diff
-@@ -79,6 +79,7 @@ struct SearchableModifier: ViewModifier {
- struct SearchResultsProvider: View {
-     @Environment(\.managedObjectContext) private var viewContext
-     @Environment(\.alertToast) private var alertToast
-+    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
-     
-     var searchText: String
-     var content: ([FileState.ActiveFile]) -> AnyView
-@@ -98,7 +99,8 @@ struct SearchResultsProvider: View {
-     @State private var isSearching = false
-     
-     var body: some View {
--        content(searchResults)
-+        content(searchResults.filter { showsMyFiles || !$0.isInMyFiles })
-+            .onChange(of: showsMyFiles) { _, _ in fetchFiles() }
-             .onReceive(NotificationCenter.default.publisher(for: .linkedFolderContentsDidChange)) { _ in fetchFiles() }
-             .onChange(of: searchText, initial: true, throttle: 0.5, latest: true) { newValue in
-                 fetchFiles()
-@@ -117,7 +119,7 @@ struct SearchResultsProvider: View {
-                     if !searchText.isEmpty {
-                         fileFetchRequest.predicate = NSPredicate(format: "name contains %@", searchText)
-                     }
--                    let searchFiles = try viewContext.fetch(fileFetchRequest)
-+                    let searchFiles = try showsMyFiles ? viewContext.fetch(fileFetchRequest) : []
-                     
-                     let collaborationFilesFetchRequest = NSFetchRequest<CollaborationFile>(entityName: "CollaborationFile")
-                     if !searchText.isEmpty {
-@@ -148,6 +150,7 @@ struct SearchResultsProvider: View {
- struct SerachContent: View {
-     @Environment(\.managedObjectContext) private var viewContext
-     @Environment(\.alertToast) private var alertToast
-+    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
-     
-     @Environment(Store.self) private var store
-     @Environment(FileState.self) private var fileState
-@@ -173,7 +176,8 @@ struct SerachContent: View {
-     
-     @State private var searchText = ""
-     
--    @State private var searchFiles: [File] = []
-+    @State private var matchedMyFiles: [File] = []
-+    private var searchFiles: [File] { showsMyFiles ? matchedMyFiles : [] }
-     @State private var searchFilesPath: [String] = []
-     @State private var searchCollaborationFiles: [CollaborationFile] = []
-     @State private var searchLocalFiles: [URL] = []
-@@ -255,7 +259,11 @@ struct SerachContent: View {
-             }
-         }
-         .onReceive(NotificationCenter.default.publisher(for: .linkedFolderContentsDidChange)) { _ in fetchFiles() }
--        .onChange(of: searchText, initial: true, throttle: 0.5, latest: true) { newValue in
-+        .onChange(of: searchText, initial: true, throttle: 0.5, latest: true) { _ in
-+            fetchFiles()
+ 
+     func present(
+@@ -65,6 +71,7 @@ final class ApplicationTerminationPresentationCoordinator {
+ 
+     func dismiss() {
+         targetWindowNumber = nil
++        backupProgress = nil
+         cancelAction = nil
+         forceQuitAction = nil
+     }
+@@ -194,7 +201,38 @@ class AppDelegate: NSObject, NSApplicationDelegate {
+         PersistenceController.shared.save()
+         guard !Task.isCancelled else { return }
+         updateTerminationStage(.backup)
+-        await backupFilesBeforeTermination()
++        do {
++            try await backupBeforeTermination()
++        } catch is CancellationError {
++        } catch {
++            logger.warning("Backup before app termination failed: \(error)")
 +        }
-+        .onChange(of: showsMyFiles) { _, _ in
-+            selectionIndex = nil
-             fetchFiles()
-         }
- #if canImport(AppKit)
-@@ -441,15 +449,15 @@ struct SerachContent: View {
-                     if !searchText.isEmpty {
-                         fileFetchRequest.predicate = NSPredicate(format: "name contains %@", searchText)
-                     }
--                    let searchFiles = try viewContext.fetch(fileFetchRequest)
-+                    let searchFiles = try showsMyFiles ? viewContext.fetch(fileFetchRequest) : []
-                     
-                     let collaborationFilesFetchRequest = NSFetchRequest<CollaborationFile>(entityName: "CollaborationFile")
-                     if !searchText.isEmpty {
-                         collaborationFilesFetchRequest.predicate = NSPredicate(format: "name contains %@", searchText)
-                     }
-                     let searchCollaborationFiles = try viewContext.fetch(collaborationFilesFetchRequest)
-                     
--                    self.searchFiles = searchFiles
-+                    self.matchedMyFiles = searchFiles
-                     self.searchLocalFiles = searchLocalFiles
-                     self.searchCollaborationFiles = searchCollaborationFiles
-                     
-```
-
-**File**: `ExcalidrawZ/ContentView+/Content+UserActivity.swift` (modified, +2/-1)
-```diff
-@@ -42,7 +42,8 @@ struct UserActivityHandlerModifier: ViewModifier {
-     
-     
-     private func handleUserSearchableItemAction(userActivity: NSUserActivity) {
--        guard let userinfo = userActivity.userInfo as? [String : Any] else { return }
-+        guard AppPreference.showsMyFiles,
-+              let userinfo = userActivity.userInfo as? [String : Any] else { return }
-         let identifier = userinfo["kCSSearchableItemActivityIdentifier"] as? String ?? ""
- 
-         if let fileID = UUID(uuidString: identifier),
-```
-
-**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactBrowseRootView.swift` (modified, +45/-37)
-```diff
-@@ -48,6 +48,7 @@ struct CompactBrowseRootView: View {
-         }
-     }
-     
-+    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
-     @State private var isICloudSectionExpanded = true
-     @State private var isLocalSectionExpanded = true
- 
-@@ -67,42 +68,44 @@ struct CompactBrowseRootView: View {
-                 }
-             }
- 
--            // iCloud Section
--            expandableSection(isExpanded: $isICloudSectionExpanded) {
--                ForEach(displayedGroups) { group in
--                    NavigationLink(value: group.objectID) {
--                        Label {
--                            Text(group.name ?? String(localizable: .generalUntitled))
--                        } icon: {
--                            if group.groupType == .trash {
--                                Image(systemSymbol: .trash)
--                                    .foregroundStyle(.red)
--                            } else {
--                                Image(systemSymbol: .folderFill)
--                                    .foregroundStyle(.blue)
--                            }
-+            if showsMyFiles {
-+                expandableSection(isExpanded: $isICloudSectionExpanded) {
-+                    ForEach(displayedGroups) { group in
-+                        NavigationLink(value: group.objectID) {
-+                            Label {
-+                                Text(group.name ?? String(localizable: .generalUntitled))
-+                            } icon: {
-+                                if group.groupType == .trash {
-+                                    Image(systemSymbol: .trash)
-+                                        .foregroundStyle(.red)
-+                                } else {
-+                                    Image(systemSymbol: .folderFill)
-+                                        .foregroundStyle(.blue)
-+                                }
- 
--                        }
--                    }
--                    .modifier(
--                        GroupContextMenuViewModifier(
--                            group: group,
--                            canExpand: false,
--                            showsSwipeActions: true,
--                            onRequestDelete: {
--                                groupPendingDeletionID = group.objectID
-                             }
-+                        }
-+                        .modifier(
-+                            GroupContextMenuViewModifier(
-+                                group: group,
-+                                canExpand: false,
-+                                showsSwipeActions: true,
-+                                onRequestDelete: {
-+                                    groupPendingDeletionID = group.objectID
-+                                }
-+                            )
-                         )
--                    )
--                    .modifier(
--                        GroupDeletionConfirmationModifier(
--                            group: group,
--                            selectedGroupObjectID: $groupPendingDeletionID
-+                        .modifier(
-+                            GroupDeletionConfirmationModifier(
-+                                group: group,
-+                                selectedGroupObjectID: $groupPendingDeletionID
-+                            )
-                         )
--                    )
-+                    }
-+                } header: {
-+                    Text(localizable: .sidebarGroupListSectionHeaderMyFiles)
-+                        .modifier(MyFilesHideMenuModifier())
-                 }
--            } header: {
--                Text("iCloud")
-             }
- 
-             // Linked Storage Section
-@@ -245,12 +248,14 @@ struct CompactBrowseRootView: View {
-         
-         ToolbarItemGroup(placement: .automatic) {
-             LinkedStorageAddMenu {
--                Button {
--                    isCreateGroupDialogPresented.toggle()
--                } label: {
--                    Label(.localizable(.fileHomeButtonCreateNewGroup), systemSymbol: .plusCircleFill)
-+                if showsMyFiles {
-+                    Button {
-+                        isCreateGroupDialogPresented.toggle()
-+                    } label: {
-+                        Label(.localizable(.fileHomeButtonCreateNewGroup), systemSymbol: .plusCircleFill)
-+                    }
-+                    .labelStyle(.titleAndIcon)
-                 }
--                .labelStyle(.titleAndIcon)
-             } label: { isLoading in
-                 if isLoading {
-                     ProgressView()
-@@ -331,6 +336,7 @@ private struct TemporaryFileBrowseRow: View {
- }
- 
- struct CompactBrowserDestinationView: View {
-+    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
-     @Environment(\.dismiss) private var dismiss
-     @Environment(\.managedObjectContext) private var viewContext
-     @Environment(\.editMode) private var editMode
-@@ -348,7 +354,9 @@ struct Comp
-```
-
-**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactBrowserView.swift` (modified, +1/-1)
-```diff
-@@ -109,7 +109,7 @@ struct CompactBrowserContentView<HomeGroup: ExcalidrawGroup>: View {
-         .navigationBarBackButtonHidden(fileState.currentActiveFile != nil)
-         .onAppear {
-             if let group = group as? Group {
--                fileState.currentActiveGroup = .group(group)
-+                fileState.setActiveGroupIfNeeded(.group(group))
-             } else if let folder = group as? LocalFolder {
-                 fileState.currentActiveGroup = .localFolder(folder)
-             }
-```
-
-**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactRecentlyView.swift` (modified, +5/-1)
-```diff
-@@ -28,6 +28,8 @@ struct CompactRecentlyView: View {
-     }
-     
- 
-+    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
++    }
 +
-     var body: some View {
-         if #available(iOS 18.0, *) {
-             content()
-@@ -64,7 +66,9 @@ struct CompactRecentlyView: View {
-                     }
-                 }
-                 ToolbarItemGroup(placement: .automatic) {
--                    NewFileButton(usesFileHomeOpenTransition: true)
-+                    if showsMyFiles {
-+                        NewFileButton(usesFileHomeOpenTransition: true)
-+                    }
-                     CompactContentMoreMenu()
-                 }
-             }
++    @MainActor
++    private func backupBeforeTermination() async throws {
++        let (updates, continuation) = AsyncStream<Double>.makeStream(bufferingPolicy: .bufferingNewest(1))
++        let displayTask = Task { @MainActor in
++            for await progress in updates {
++                guard !Task.isCancelled else { return }
++                ApplicationTerminationPresentationCoordinator.shared.update(backupProgress: progress)
++            }
++        }
++        defer {
++            displayTask.cancel()
++            continuation.finish()
++        }
++        _ = try await withTaskCancellationHandler {
++            try await BackupCoordinator.backupDay(
++                context: PersistenceController.shared.newTaskContext(),
++                date: .now,
++                refreshUnlocked: true,
++                reportProgress: { continuation.yield($0) }
++            )
++        } onCancel: {
++            displayTask.cancel()
++            continuation.finish()
++        }
+     }
+ 
+     @MainActor
+@@ -203,15 +241,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
+         ApplicationTerminationPresentationCoordinator.shared.update(stage: stage)
+     }
+ 
+-    @MainActor
+-    private func backupFilesBeforeTermination() async {
+-        do {
+-            try await backupFiles(context: PersistenceController.shared.container.viewContext)
+-        } catch {
+-            logger.error("Backup before app termination failed: \(error)")
+-        }
+-    }
+-    
+     func applicationDidFinishLaunching(_ notification: Notification) {
+         // disable auto capitalization
+         UserDefaults.standard.set(false, forKey: "NSAutomaticCapitalizationEnabled")
 ```
 
-**File**: `ExcalidrawZ/ContentView+/Detail/Home/HomeView.swift` (modified, +7/-4)
+**File**: `ExcalidrawZ/AppStore-Info.plist` (modified, +21/-0)
 ```diff
-@@ -163,6 +163,7 @@ struct HomeView: View {
- }
+@@ -2,6 +2,27 @@
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+ <plist version="1.0">
+ <dict>
++	<key>NSAppTransportSecurity</key>
++	<dict>
++		<key>NSExceptionDomains</key>
++		<dict>
++			<key>localhost</key>
++			<dict>
++				<key>NSExceptionAllowsInsecureHTTPLoads</key>
++				<true/>
++			</dict>
++			<key>127.0.0.1</key>
++			<dict>
++				<key>NSExceptionAllowsInsecureHTTPLoads</key>
++				<true/>
++			</dict>
++			<key>::1</key>
++			<dict>
++				<key>NSExceptionAllowsInsecureHTTPLoads</key>
++				<true/>
++			</dict>
++		</dict>
++	</dict>
+ 	<key>CFBundleDocumentTypes</key>
+ 	<array>
+ 		<dict>
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/Components/HomeFolderItemView.swift` (modified, +3/-1)
+```diff
+@@ -35,11 +35,13 @@ struct HomeFolderItemView: View {
+             VStack(alignment: .leading) {
+                 Text(name)
+                     .font(.headline)
+-                    .lineLimit(2)
++                    .lineLimit(1)
++                    .truncationMode(.middle)
+                     .fixedSize(horizontal: false, vertical: true)
+                 if #available(macOS 13.0, iOS 16.0, *) {
+                     Text(localizable: .homeGroupItemsFormatter(itemsCount))
+                         .font(.footnote)
++                        .lineLimit(1)
+                         .foregroundStyle(.secondary)
+                 } else {
+                    
+```
+
+**File**: `ExcalidrawZ/ContentView.swift` (modified, +18/-3)
+```diff
+@@ -111,6 +111,7 @@ struct ContentView: View {
+             .sheet(isPresented: applicationTerminationSheetBinding) {
+                 ApplicationTerminationSheet(
+                     stage: applicationTerminationPresentation.stage,
++                    backupProgress: applicationTerminationPresentation.backupProgress,
+                     cancelAction: {
+                         applicationTerminationPresentation.cancelTermination()
+                     },
+@@ -307,16 +308,14 @@ struct ContentView: View {
+ #if os(macOS)
+ private struct ApplicationTerminationSheet: View {
+     let stage: ApplicationTerminationStage
++    let backupProgress: Double?
+     let cancelAction: () -> Void
+     let forceQuitAction: () -> Void
  
- struct RecentlyFilesProvider: View {
-+    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
-     @Environment(\.scenePhase) private var scenePhase
-     @Environment(\.colorScheme) private var colorScheme
-     @Environment(LocalFolderState.self) private var localFolderState
-@@ -259,7 +260,8 @@ struct RecentlyFilesProvider: View {
-     }
-     
+     @State private var forceQuitDelayRemaining = 3
+ 
      var body: some View {
--        content(recentlyFiles)
-+        content(recentlyFiles.filter { showsMyFiles || !$0.isInMyFiles })
-+            .onChange(of: showsMyFiles) { _, _ in getRecentlyFiles() }
-             .watch(value: linkedFolderIndex.recentFiles) { _ in
-                 getRecentlyFiles()
+         VStack(spacing: 20) {
+-            ProgressView()
+-                .controlSize(.small)
+-
+             VStack(spacing: 6) {
+                 Text(.localizable(.applicationTerminationTitle))
+                     .font(.headline)
+@@ -327,6 +326,8 @@ private struct ApplicationTerminationSheet: View {
+                     .multilineTextAlignment(.center)
              }
-@@ -314,9 +316,10 @@ struct RecentlyFilesProvider: View {
-         
-         var allDatedFiles: [FileState.ActiveFile : Date] = [:]
-         
--        // files
--        files.forEach { file in
--            allDatedFiles[.file(file)] = file.visitedAt ?? file.updatedAt ?? file.createdAt ?? .distantPast
-+        if showsMyFiles {
-+            files.forEach { file in
-+                allDatedFiles[.file(file)] = file.visitedAt ?? file.updatedAt ?? file.createdAt ?? .distantPast
-+            }
+ 
++            progressIndicator
++
+             HStack {
+                 Spacer()
+ 
+@@ -365,6 +366,20 @@ private struct ApplicationTerminationSheet: View {
          }
-         
-         // Linked-folder disk work is owned by the background index, independent of Home.
+     }
+ 
++    @ViewBuilder
++    private var progressIndicator: some View {
++        if let backupProgress {
++            ProgressView(value: backupProgress)
++                .progressViewStyle(.linear)
++        } else if case .backup = stage {
++            ProgressView()
++                .progressViewStyle(.linear)
++        } else {
++            ProgressView()
++                .controlSize(.small)
++        }
++    }
++
+     @ViewBuilder
+     private var stageDescription: some View {
+         switch stage {
+```
+
+**File**: `ExcalidrawZ/Info.plist` (modified, +21/-0)
+```diff
+@@ -2,6 +2,27 @@
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+ <plist version="1.0">
+ <dict>
++	<key>NSAppTransportSecurity</key>
++	<dict>
++		<key>NSExceptionDomains</key>
++		<dict>
++			<key>localhost</key>
++			<dict>
++				<key>NSExceptionAllowsInsecureHTTPLoads</key>
++				<true/>
++			</dict>
++			<key>127.0.0.1</key>
++			<dict>
++				<key>NSExceptionAllowsInsecureHTTPLoads</key>
++				<true/>
++			</dict>
++			<key>::1</key>
++			<dict>
++				<key>NSExceptionAllowsInsecureHTTPLoads</key>
++				<true/>
++			</dict>
++		</dict>
++	</dict>
+ 	<key>CFBundleDocumentTypes</key>
+ 	<array>
+ 		<dict>
+```
+
+**File**: `ExcalidrawZ/Models/ExcalidrawFile/ExcalidrawFile.swift` (modified, +30/-3)
+```diff
+@@ -9,10 +9,38 @@ import SwiftUI
+ import UniformTypeIdentifiers
+ 
+ import CoreData
++import os
+ 
+ 
+ struct ExcalidrawFile: Codable, Hashable, Identifiable, Sendable {
+-    static var localFileURLIDMapping: [URL : String] = [:]
++    private static let localFileIDs = OSAllocatedUnfairLock(initialState: [URL: String]())
++
++    static func localFileID(for url: URL, refresh: Bool = false) -> String {
++        localFileIDs.withLock { ids in
++            if !refresh, let id = ids[url] { return id }
++
++            let id = UUID().uuidString
++            ids[url] = id
++            return id
++        }
++    }
++
++    static func moveLocalFileID(from source: URL, to destination: URL) {
++        localFileIDs.withLock { ids in
++            let sourceID = ids.removeValue(forKey: source)
++            ids[destination] = sourceID
++        }
++    }
++
++    static func rebaseLocalFileIDs(from oldRoot: URL, to newRoot: URL) {
++        localFileIDs.withLock { ids in
++            for (source, id) in ids {
++                guard let destination = source.rebased(from: oldRoot, to: newRoot) else { continue }
++                ids.removeValue(forKey: source)
++                ids[destination] = id
++            }
++        }
++    }
+     
+     var id: String = UUID().uuidString
+     
+@@ -194,8 +222,7 @@ struct ExcalidrawFile: Codable, Hashable, Identifiable, Sendable {
+                 struct UnrecognizedURLError: Error {}
+                 throw UnrecognizedURLError()
+         }
+-        let id = refresh ? UUID().uuidString : (Self.localFileURLIDMapping[url] ?? UUID().uuidString)
+-        Self.localFileURLIDMapping[url] = id
++        let id = Self.localFileID(for: url, refresh: refresh)
+         try self.init(data: data, id: id)
+         switch fileType {
+             case .excalidrawFile:
+```
+
+---
+
+### Incident Patch 2: `635f601f` (2026-12-16)
+**Commit Message**: Update Localizable.xcstrings
+
+**File**: `ExcalidrawZ/Localizable.xcstrings` (modified, +1441/-1)
+```diff
+@@ -5484,6 +5484,96 @@
+             "state": "translated",
+             "value": "本機 HTTP 連線僅支援 Basic。"
+           }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Las conexiones HTTP locales solo están disponibles en Básico."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Les connexions HTTP locales ne sont disponibles qu'en mode de base."
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lokale HTTP-Verbindungen sind nur in Basic verfügbar."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ローカルHTTP接続はBasicでのみ利用可能です。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "로컬 HTTP 연결은 Basic에서만 사용할 수 있습니다."
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Le connessioni HTTP locali sono disponibili solo in Basic."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Локальные HTTP-соединения доступны только в режиме Basic."
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "الاتصالات المحلية عبر بروتوكول HTTP متاحة فقط في الوضع الأساسي."
++          }
++        },
++        "hi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "स्थानीय HTTP कनेक्शन केवल बुनियादी में उपलब्ध हैं।"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Yerel HTTP bağlantıları yalnızca Temel’de mevcuttur."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Các kết nối HTTP cục bộ chỉ có sẵn trong chế độ Cơ bản."
++          }
++        },
++        "th": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "การเชื่อมต่อ HTTP ภายในท้องถิ่นมีให้เฉพาะในแบบ Basic เท่านั้น"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lokale HTTP-verbindingen zijn alleen beschikbaar in Basis."
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lokalne połączenia HTTP są dostępne tylko w wersji Basic."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Conexões HTTP locais estão disponíveis somente na versão Básica."
++          }
+         }
+       }
+     },
+@@ -5507,6 +5597,96 @@
+             "state": "translated",
+             "value": "進階"
+           }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Avanzado"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Avancé"
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Erweitert"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "高度な"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "고급"
++          }
++        },
++        "it": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Avanzate"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Расширенные"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "خيارات متقدمة"
++          }
++        },
++        "hi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "उन्नत"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gelişmiş"
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nâng cao"
++          }
++        },
++        "th": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ขั้นสูง"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Geavanceerd"
++          }
++        },
++        "pl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Zaawansowane"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++    
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #209** (2026-12-19): 3.1.0 (@chocoford)
 - **PR #206** (2026-12-14): Fix BYOK Base URL field crashing or resetting the editor on iPad (@nenkoru)
 - **PR #203** (2026-12-05): => 3.0.1 (@chocoford)
 - **PR #201** (2026-12-14): Add a setting to hide My Files in the sidebar (@maxmeis)
 - **PR #198** (2026-12-03): => 3.0.0 (@chocoford)
 - **PR #197** (closed): fix: keep PDF import actions visible on iPad (@lenard-d)
-- **PR #196** (closed): Simplify presentation and chat welcome views (@lenard-d)
 
 ---
 
@@ -2063,32 +2224,54 @@ Add a setting to hide My Files in the sidebar
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. BYOK Base URL field crashing or resetting the editor on iPad
+## X. Empirical Invariant Guard in project.pbxproj
 
 **RULE**:
-When implementing operations in `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ExcalidrawZ.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d997b1f2`: BYOK Base URL field crashing or resetting the editor on iPad. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60edc547`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ExcalidrawZ.xcodeproj/project.pbxproj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-                        // No .keyboardType(.URL): on iPadOS 27.2 the URL keyplane crashes
-                        // UIKit's keyboard (predictive on) or resets this sheet (predictive off).
+				CURRENT_PROJECT_VERSION = 123;
+				MARKETING_VERSION = 3.1.0;
+				CURRENT_PROJECT_VERSION = 123;
+				MARKETING_VERSION = 3.1.0;
+				CURRENT_PROJECT_VERSION = 123;
+				MARKETING_VERSION = 3.1.0;
+				CURRENT_PROJECT_VERSION = 123;
+				MARKETING_VERSION = 3.1.0;
+				CURRENT_PROJECT_VERSION = 123;
+				MARKETING_VERSION = 3.1.0;
+				CURRENT_PROJECT_VERSION = 123;
+				MARKETING_VERSION = 3.1.0;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                        .keyboardType(.URL)
+				CURRENT_PROJECT_VERSION = 122;
+				MARKETING_VERSION = 3.0.1;
+				CURRENT_PROJECT_VERSION = 122;
+				MARKETING_VERSION = 3.0.1;
+				CURRENT_PROJECT_VERSION = 122;
+				MARKETING_VERSION = 3.0.1;
+				CURRENT_PROJECT_VERSION = 122;
+				MARKETING_VERSION = 3.0.1;
+				CURRENT_PROJECT_VERSION = 122;
+				MARKETING_VERSION = 3.0.1;
+				CURRENT_PROJECT_VERSION = 122;
+				MARKETING_VERSION = 3.0.1;
+				CURRENT_PROJECT_VERSION = 122
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d997b1f2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60edc547` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

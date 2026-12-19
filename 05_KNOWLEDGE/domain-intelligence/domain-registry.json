@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T16:43:18.053Z",
+  "last_updated": "2026-12-19T16:59:06.511Z",
   "total_records": 4473,
   "domains": {
     "A": {
@@ -10867,8 +10867,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "28ad5839c5167f70d88ab5b08f1c5e8583a9d28df9191617388f230507ad0714",
-      "created_at": "2026-12-18T11:50:23.567Z"
+      "content_hash": "6f215170b5a635e13495f302031872ea67ad2a33b2cd4e303c289069d58d109d",
+      "created_at": "2026-12-19T16:58:57.904Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -16926,8 +16926,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-research-knowledge-intelligence-sente.md",
       "repository": "sentence-transformers/all-mpnet-base-v2",
-      "content_hash": "a9c809c5a59d5a6a92ec621669cd74ebc9175be3f891d75ef6c5ecf5a4290a9c",
-      "created_at": "2026-12-14T01:10:46.295Z"
+      "content_hash": "8adaae1e0e3b97d0902e6d9c5d0323dadc868f1e53196137b7d7c25948857088",
+      "created_at": "2026-12-19T16:58:46.585Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants",
@@ -16986,8 +16986,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-mpnet-base-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-learnings-research-knowledge-intellig.md",
       "repository": "hf-sentence-transformers-all-mpnet-base-v2-learnings",
-      "content_hash": "de89d806205d9ce11101f8ed9ad500d59a2104223530ce472e4028d5ca863650",
-      "created_at": "2026-12-14T01:11:00.418Z"
+      "content_hash": "f906160365ec9aa5aa278fd4dfb6947c615199db1b39163b69a6afb2bd2e8a3a",
+      "created_at": "2026-12-19T16:59:04.305Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants",
@@ -33338,8 +33338,8 @@
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "repository": "Automattic/harper",
-      "content_hash": "fd04453d6cfbc6c2bdbdf97590061f4637bcfde7767fc8455fe0dab07009d935",
-      "created_at": "2026-12-09T05:40:31.354Z"
+      "content_hash": "f80dd3687dcb5a97c0edac100cdfe255602ba5e5331bea4e93ca305d965ada06",
+      "created_at": "2026-12-19T16:58:48.635Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -33356,8 +33356,8 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-learnings-research-knowledge-intelligence-automattic-harper-le.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "f122589304ad2f75434df62739a829acbe0828a58c49d700a77ebe332ca9c55e",
-      "created_at": "2026-12-11T01:45:53.394Z"
+      "content_hash": "c7d1224b3d70e3afc65362c1f34325e7dce47cb21f14f644d758bfd3e36879fc",
+      "created_at": "2026-12-19T16:59:02.960Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -56928,8 +56928,8 @@
       "title": "Architecture Intelligence: chocoford/ExcalidrawZ Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chocoford-excalidrawz-architecture-intelligence-chocoford-excalidrawz-core-invar.md",
       "repository": "chocoford/ExcalidrawZ",
-      "content_hash": "966b5373b264aae37cb57bcc63c70160f67222643349aa47d37542079acd524a",
-      "created_at": "2026-12-16T05:31:33.736Z"
+      "content_hash": "1f2d8bfcb84b049468318a5dfaf99cf7a7a8cbc4308e024630f56582692c12d0",
+      "created_at": "2026-12-19T16:58:54.785Z"
     },
     "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-learnings-core-invariants",
@@ -56937,8 +56937,8 @@
       "title": "Architecture Intelligence: chocoford-excalidrawz-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chocoford-excalidrawz-learnings-architecture-intelligence-chocoford-excalidrawz-.md",
       "repository": "chocoford-excalidrawz-learnings",
-      "content_hash": "fb5f7d1d6da39e9b256f10e1400dde17bb0a2dbc066520a47809447655ae77f0",
-      "created_at": "2026-12-16T05:31:43.167Z"
+      "content_hash": "67cb5e2f45fe1d0bd0764deb04eb623b2e1e91d7fd124ae96502225385086b5d",
+      "created_at": "2026-12-19T16:59:06.511Z"
     },
     "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants",

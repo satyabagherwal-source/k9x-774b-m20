@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-D4TD",
-    "timestamp": "2026-12-17T20:24:52.897Z",
-    "repository": "TenStrip/10Eros-Max",
-    "learningId": "learn-huggingface-tenstrip-10eros-max",
-    "contentHash": "053b51e173420b047848f4625d535e28dac2fecb2c2be913e09b3d5ddf5cee6b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-DDR4",
-    "timestamp": "2026-12-17T20:25:04.480Z",
-    "repository": "goharbor/harbor",
-    "learningId": "learn-github-goharbor-harbor",
-    "contentHash": "8f9641c49cfaff888729a39351de344dd11b9d695a017c29de06416ba571eae0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-XNBC",
-    "timestamp": "2026-12-17T20:40:49.992Z",
-    "repository": "inclusionAI/Ling-3.2-air",
-    "learningId": "learn-huggingface-inclusionai-ling-3-2-air",
-    "contentHash": "eadf961d5f5652bfdf0ebbf05ff46ec7a44359a7e45d8c81a7fbfeb46eab038f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-XQ6Y",
-    "timestamp": "2026-12-17T20:40:53.722Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "73aded7d53784ba7c707db7a1f2a7d9f144edaaae3ac0295e4b53aba1fa32e21",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-XUG6",
     "timestamp": "2026-12-17T20:40:59.238Z",
     "repository": "meshtastic/Meshtastic-Android",
@@ -7490,6 +7430,66 @@
     "repository": "langchain4j/langchain4j",
     "learningId": "learn-github-langchain4j-langchain4j",
     "contentHash": "dcc71a1f9fbf58caebbfe2eac0535efb373a5ea2ece42b7d2f8b845045851857",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-VRRU",
+    "timestamp": "2026-12-19T16:58:45.978Z",
+    "repository": "sentence-transformers/all-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "1019beda8278bc7a24e17beb2810c0627accd8eedf1aad06520da374c9601a2f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-VT1U",
+    "timestamp": "2026-12-19T16:58:47.634Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "22b5ad2d12d55ce43ef691b5c38ac6ba50865ea395d22c80cc2ce04314b5f30a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-VXSN",
+    "timestamp": "2026-12-19T16:58:53.784Z",
+    "repository": "chocoford/ExcalidrawZ",
+    "learningId": "learn-github-chocoford-excalidrawz",
+    "contentHash": "99459d82620120529a0787e9eacb9fa50b6f14427c8dd4f52129c6ab4ff0608d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-W07O",
+    "timestamp": "2026-12-19T16:58:56.916Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "5d64450806904f9c1542d6fa703954834c67852fe85a65c92a6174ae77f55c9e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

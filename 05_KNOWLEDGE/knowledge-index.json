@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T16:43:18.476Z",
+  "last_updated": "2026-12-19T16:59:06.908Z",
   "total_verified_learnings": 9366,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38419,
+  "total_items": 38426,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "f1c99826",
-      "content_hash": "28ad5839c5167f70d88ab5b08f1c5e8583a9d28df9191617388f230507ad0714",
+      "source_version": "fa8e0798",
+      "content_hash": "6f215170b5a635e13495f302031872ea67ad2a33b2cd4e303c289069d58d109d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T11:50:23.567Z"
+      "persisted_at": "2026-12-19T16:58:57.904Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "f1c99826",
-      "content_hash": "9de34161ab0b50bf6b443111d20faffe80061df9a1beeb8fea8fc36d81e51c93",
+      "source_version": "fa8e0798",
+      "content_hash": "4ea16dbf68be8469e243395b8eaa4376179326354b2932d55652ec9c4d5631bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T11:50:24.030Z"
+      "persisted_at": "2026-12-19T16:58:58.416Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -235857,7 +235857,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
       "source_version": "hf-sentence-transformers-all-mpnet-base-v2",
-      "content_hash": "76eaefb8dd131b11620c1645d6b19c4fa3ecc60d013a611b3bc0f16696d44c42",
+      "content_hash": "1019beda8278bc7a24e17beb2810c0627accd8eedf1aad06520da374c9601a2f",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md",
       "promoted_rules": [],
@@ -235866,7 +235866,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T01:10:45.624Z",
+      "verified_at": "2026-12-19T16:58:45.480Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236069,9 +236069,9 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-mpnet-base-v2-learnings Core Invariants",
       "repository": "hf-sentence-transformers-all-mpnet-base-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "de89d806205d9ce11101f8ed9ad500d59a2104223530ce472e4028d5ca863650",
+      "content_hash": "f906160365ec9aa5aa278fd4dfb6947c615199db1b39163b69a6afb2bd2e8a3a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T01:11:00.418Z"
+      "persisted_at": "2026-12-19T16:59:04.305Z"
     },
     "candidate_directive-build-release-0-2-157": {
       "item_id": "candidate_directive-build-release-0-2-157",
@@ -251079,8 +251079,8 @@
       "slug": "automattic-harper",
       "platform": "github",
       "source_url": "https://github.com/Automattic/harper",
-      "source_version": "5d024a8b",
-      "content_hash": "63c4b44e0a6893741df0d3a6c281431399080ce2867c6ff981f79e361f4532d3",
+      "source_version": "2d242eb1",
+      "content_hash": "22b5ad2d12d55ce43ef691b5c38ac6ba50865ea395d22c80cc2ce04314b5f30a",
       "dossier_path": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "promoted_rules": [
@@ -251193,6 +251193,11 @@
           "number": 14695,
           "title": "don't flag text a Weir rule's replacement leaves unchanged",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15010,
+          "title": "stop flagging \"to medium\" as \"too\"",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251200,7 +251205,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T23:44:17.218Z",
+      "verified_at": "2026-12-19T16:58:47.146Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251254,10 +251259,10 @@
       "relative_path": "08_VERIFICATION/automattic-harper-verification-protocol-empirical-defect-shield-for-automattic-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for Automattic/harper",
       "repository": "Automattic/harper",
-      "source_version": "5d024a8b",
-      "content_hash": "fcbd98989e1692c13db7a7abc5c1a5cc58adbf682142a79c22b66cf9d8ddace9",
+      "source_version": "2d242eb1",
+      "content_hash": "bdb9c68ff11c8a2cb967d4638ecc40c6e9150baff30bb61744b70e9a314cfd8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T23:44:18.630Z"
+      "persisted_at": "2026-12-19T16:58:49.110Z"
     },
     "learn-github-kotest-kotest": {
       "learning_id": "learn-github-kotest-kotest",
@@ -251658,9 +251663,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for automattic-harper-learnings",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "afd62ac3ca86ee100d4b52a4813a4f9de8d76789d7949a67b46975f13612d22e",
+      "content_hash": "99c222193763cc75a6f07867102cc30f3e043f2c8bba9545f0bad953d2c73da9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T23:44:28.792Z"
+      "persisted_at": "2026-12-19T16:59:03.352Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co",
@@ -252102,8 +252107,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "f1c99826",
-      "content_hash": "2d96b2196e6acec071082d8d0bf3e7a5f5b9803e782600a55554e3d8039e4811",
+      "source_version": "fa8e0798",
+      "content_hash": "5d64450806904f9c1542d6fa703954834c67852fe85a65c92a6174ae77f55c9e",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -252266,6 +252271,11 @@
           "number": 14792,
           "title": "update default security response headers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15011,
+          "title": "build(deps-ui-dev): bump @babel/core",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252273,7 +252283,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T11:50:22.111Z",
+      "verified_at": "2026-12-19T16:58:56.434Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265410,11 +265420,16 @@
       "slug": "chocoford-excalidrawz",
       "platform": "github",
       "source_url": "https://github.com/chocoford/ExcalidrawZ",
-      "source_version": "c03460b1",
-      "content_hash": "564af25aa84bed85a91cfdd5c435c575aac49842359a506a2cdc92fc0f791e9c",
+      "source_version": "60edc547",
+      "content_hash": "99459d82620120529a0787e9eacb9fa50b6f14427c8dd4f52129c6ab4ff0608d",
       "dossier_path": "07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
       "promoted_rules": [
+        {
+          "number": 7852,
+          "title": "Empirical Invariant Guard in project.pbxproj",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8629,
           "title": "Improve file icons and compact search UX",
@@ -265436,7 +265451,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:31:32.399Z",
+      "verified_at": "2026-12-19T16:58:53.287Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265490,10 +265505,10 @@
       "relative_path": "08_VERIFICATION/chocoford-excalidrawz-verification-protocol-empirical-defect-shield-for-chocofor.md",
       "title": "Verification Protocol: Empirical Defect Shield for chocoford/ExcalidrawZ",
       "repository": "chocoford/ExcalidrawZ",
-      "source_version": "c03460b1",
-      "content_hash": "25f109072c115d0bd8a1910c12ebd3501cf9cd8e87925c120dfbf598121f7de8",
+      "source_version": "60edc547",
+      "content_hash": "cd010ee4e98810274390a03530477201d5e90e791a560512a7473f2ab72efdfe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:31:34.197Z"
+      "persisted_at": "2026-12-19T16:58:55.229Z"
     },
     "learn-github-jacklandrin-onlyswitch": {
       "learning_id": "learn-github-jacklandrin-onlyswitch",
@@ -265666,9 +265681,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chocoford-excalidrawz-learnings",
       "repository": "chocoford-excalidrawz-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b4b296f67d16336455d6fff4ce1776cd1fe00108089e264e0fa362ba1d6b154",
+      "content_hash": "05652437fa1066fbfad0f7ebc6db540605481dbc76c5afec3b1ae153401f6ce3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:31:43.542Z"
+      "persisted_at": "2026-12-19T16:59:06.908Z"
     },
     "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-learnings-core-invari",
@@ -310778,10 +310793,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "repository": "Automattic/harper",
-      "source_version": "0ce9f170",
-      "content_hash": "fd04453d6cfbc6c2bdbdf97590061f4637bcfde7767fc8455fe0dab07009d935",
+      "source_version": "2d242eb1",
+      "content_hash": "f80dd3687dcb5a97c0edac100cdfe255602ba5e5331bea4e93ca305d965ada06",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:40:31.354Z"
+      "persisted_at": "2026-12-19T16:58:48.635Z"
     },
     "rule-9203": {
       "learning_id": "rule-9203",
@@ -310841,9 +310856,9 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "f122589304ad2f75434df62739a829acbe0828a58c49d700a77ebe332ca9c55e",
+      "content_hash": "c7d1224b3d70e3afc65362c1f34325e7dce47cb21f14f644d758bfd3e36879fc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T01:45:53.394Z"
+      "persisted_at": "2026-12-19T16:59:02.960Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -426221,10 +426236,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chocoford-excalidrawz-architecture-intelligence-chocoford-excalidrawz-core-invar.md",
       "title": "Architecture Intelligence: chocoford/ExcalidrawZ Core Invariants",
       "repository": "chocoford/ExcalidrawZ",
-      "source_version": "c03460b1",
-      "content_hash": "966b5373b264aae37cb57bcc63c70160f67222643349aa47d37542079acd524a",
+      "source_version": "60edc547",
+      "content_hash": "1f2d8bfcb84b049468318a5dfaf99cf7a7a8cbc4308e024630f56582692c12d0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T05:31:33.736Z"
+      "persisted_at": "2026-12-19T16:58:54.785Z"
     },
     "rule-12033": {
       "learning_id": "rule-12033",
@@ -426272,9 +426287,9 @@
       "title": "Architecture Intelligence: chocoford-excalidrawz-learnings Core Invariants",
       "repository": "chocoford-excalidrawz-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb5f7d1d6da39e9b256f10e1400dde17bb0a2dbc066520a47809447655ae77f0",
+      "content_hash": "67cb5e2f45fe1d0bd0764deb04eb623b2e1e91d7fd124ae96502225385086b5d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T05:31:43.167Z"
+      "persisted_at": "2026-12-19T16:59:06.511Z"
     },
     "rule-12034": {
       "learning_id": "rule-12034",
@@ -539253,6 +539268,96 @@
       "content_hash": "44b695daf04c54c48dc282703f8961c80d0094795abbfd034401e2ced2292956",
       "domain_letter": "H",
       "persisted_at": "2026-12-19T16:43:17.633Z"
+    },
+    "rule-15010": {
+      "learning_id": "rule-15010",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15010,
+      "title": "stop flagging \"to medium\" as \"too\"",
+      "source_url": "https://github.com/Automattic/harper",
+      "source_version": "2d242eb1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T16:58:47.146Z"
+    },
+    "candidate_directive-stop-flagging-to-medium-as-too": {
+      "item_id": "candidate_directive-stop-flagging-to-medium-as-too",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VTH9-stop-flagging-to-medium-as-too.md",
+      "title": "stop flagging \"to medium\" as \"too\"",
+      "repository": "Automattic/harper",
+      "source_version": "2d242eb1",
+      "content_hash": "c866f97330c4e3e875db3150eb24d63a03557dcf5365b243f0d6c4e35508ff63",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T16:58:48.190Z"
+    },
+    "rule-7852": {
+      "learning_id": "rule-7852",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 7852,
+      "title": "Empirical Invariant Guard in project.pbxproj",
+      "source_url": "https://github.com/chocoford/ExcalidrawZ",
+      "source_version": "60edc547",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T16:58:53.287Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-project-pbxproj": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-project-pbxproj",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W79N-empirical-invariant-guard-in-project-pbxproj.md",
+      "title": "Empirical Invariant Guard in project.pbxproj",
+      "repository": "chocoford-excalidrawz-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6908f8edaf68bdd1a37d01d64a62cc7426adf3043c5e3bec22385cde93ac6093",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T16:59:06.060Z"
+    },
+    "rule-15011": {
+      "learning_id": "rule-15011",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15011,
+      "title": "build(deps-ui-dev): bump @babel/core",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "fa8e0798",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T16:58:56.434Z"
+    },
+    "candidate_directive-build-deps-ui-dev-bump-babel-core": {
+      "item_id": "candidate_directive-build-deps-ui-dev-bump-babel-core",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W0MV-build-deps-ui-dev-bump-babel-core.md",
+      "title": "build(deps-ui-dev): bump @babel/core",
+      "repository": "gocd/gocd",
+      "source_version": "fa8e0798",
+      "content_hash": "b2cffe04225f130bab12a7f5b4f9e287d47dbb72e6b11ef64dfac291b8a0edbe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-19T16:58:57.464Z"
+    },
+    "candidate_directive-core-stop-flagging-to-medium-as-too": {
+      "item_id": "candidate_directive-core-stop-flagging-to-medium-as-too",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W4JN-core-stop-flagging-to-medium-as-too.md",
+      "title": "core): stop flagging \"to medium\" as \"too\"",
+      "repository": "automattic-harper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d718bf1c7dabf3ffc60e6806d534c12f27f8ba77074f4c77c8e59315f5cf7e64",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-19T16:59:02.533Z"
     }
   },
   "ai-builder-brain": {

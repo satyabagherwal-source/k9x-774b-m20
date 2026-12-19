@@ -20412,3 +20412,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-19T16:42:52.923Z |
 | `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `1eee1280` | Multi-dimensional audit evidence | 2026-12-19T16:42:59.918Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `98887945` | Multi-dimensional audit evidence | 2026-12-19T16:43:07.162Z |
+| `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-19T16:58:45.985Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `2d242eb1` | Multi-dimensional audit evidence | 2026-12-19T16:58:47.640Z |
+| `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `60edc547` | Multi-dimensional audit evidence | 2026-12-19T16:58:53.790Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `fa8e0798` | Multi-dimensional audit evidence | 2026-12-19T16:58:56.923Z |

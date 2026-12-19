@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T01:45:52.863Z",
+  "timestamp": "2026-12-19T16:59:02.316Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-automattic-harper-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [automattic-harper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T01:45:52.863Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T16:59:02.316Z`  
 > **Learning ID**: `LEARN-EVO-automattic-harper-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from automattic-harper-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `a08c1db8`  
+> **Source Version**: `2d242eb1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T01:45:34.115Z  
+> **Timestamp**: 2026-12-19T16:58:45.357Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T01:45:34.108Z  
+> **Harvest Timestamp**: 2026-12-19T16:58:45.348Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18308 stars
+- **Stars / Engagement**: 18518 stars
 
 ---
 
@@ -1436,13 +1436,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5168** (2026-12-06): **TheirToThere false positive**
-  *Symptoms*: ## What got flagged? This would violate <ins>their</ins> right as rational creatures to ...  ## Why is this incorrect? It's a possessive pronoun that means "belonging to them," and here it shows that the right belongs to the people the phrase is talking about.  The tool recognizes it as a "TheirToThere" rule, but "violate there right" and "violate there's right" wouldn't make any sense.  Posting it here because the builtin extension report failed to submit  ## Example of correct usage  their essays: the essays belong to the students there's a problem: there is a problem there wasn't: shows that something exists (or doesn't)
-
-- **Issue #5151** (2026-12-06): **Possible wrong irregulat form suggestion**
-  *Symptoms*: ## What got flagged? Peridot takes notes through slitted eyes, Ruby’s fists bop the counter in repetition as Diamond tracks her pen across a tablet with the precision of a woman calculating whether murder charges are worth the satisfaction, and Sapphire’s head droops.  <img width="2605" height="308" alt="image" src="https://github.com/user-attachments/assets/d734760e-cdff-40b5-9871-d3c34dbe84ff" />  ## Why is this incorrect? Says slitted should be slit. I'm unsure, let me know.  ## Example of correct usage Unsure.
+- **Issue #5261** (2026-12-19): **False positive with `ToTwoToo` lint**
+  *Symptoms*: ## What got flagged?  Once dutch oven is hot enough, add short ribs and increase heat to medium.  ## Why is this incorrect?  Harper suggests: "Use `too` here to mean ‘also’ or an excessive degree."  However, "increase heat too medium" is incorrect and the original sentence should have been accepted. 
   **Post-Mortem & Fix Analysis**:
-  > Confirmed. Another good find. Thank you!
+  > Confirmed. Thank you.  <img width="677" height="255" alt="image" src="https://github.com/user-attachments/assets/a786141f-e103-4ae1-b375-294889e7ea89" />
+
+- **Issue #5251** (2026-12-17): **The `WrongNegative` rule is getting triggered by "deprecations", which should be silently accepted.**
+  *Symptoms*: <img width="565" height="291" alt="image" src="https://github.com/user-attachments/assets/69b58643-cd7d-4f87-82d3-304d764f51c8" />  I suspect it may simply be "deprecation" marked as `/m` (mass noun only) rather than as `/w` (mass _and_ count noun) in the dictionary?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1459,148 +1459,61 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a08c1db8` (2026-12-10)
-**Commit Message**: feat: take on a life on its/their own → of its/their own (#5214)
+### Incident Patch 1: `2d242eb1` (2026-12-19)
+**Commit Message**: fix(core): stop flagging "to medium" as "too" (#5272)
 
-**File**: `harper-core/default_config.json` (modified, +7/-0)
+**File**: `harper-core/src/linting/to_two_too/mod.rs` (modified, +8/-0)
 ```diff
-@@ -6172,6 +6172,13 @@
- 								"label": "Take It Personally"
- 							}
- 						},
-+						{
-+							"Bool": {
-+								"name": "TakeOnALifeOfItsOwn",
-+								"state": true,
-+								"label": "Take on a Life of Its Own"
-+							}
-+						},
- 						{
- 							"Bool": {
- 								"name": "TakePrideIn",
-```
-
-**File**: `harper-core/src/linting/weir_rules/TakeOnALifeOfItsOwn.weir` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+expr main <([take, taken, takes, taking, took] on a life on [its, their] own), (on a life on)>
-+
-+let message "The second preposition in this idiom is `of`, not `on`."
-+let description "Corrects `take on a life on its own` to `take on a life of its own`."
-+let kind "Usage"
-+let becomes "on a life of"
-+
-+test "Unfortunately, the ANN took on a life on its own and defected to Google." "Unfortunately, the ANN took on a life of its own and defected to Google."
-+test "Very often characters take on a life on their own as you write" "Very often characters take on a life of their own as you write"
-+test "Abstractions that take on a life on their own in that way aren't helpful at all." "Abstractions that take on a life of their own in that way aren't helpful at all."
-```
-
----
-
-### Incident Patch 2: `037988c7` (2026-12-09)
-**Commit Message**: perf(core): share the curated MutableDictionary with FstDictionary (#5170)
-
-FstDictionary::curated() cloned the curated MutableDictionary and converted
-the clone with .into(), which rebuilt a second MutableDictionary from its
-words. Both stayed resident. Build the FST over the shared Arc instead.
-
-Fixes #4071
-
-**File**: `harper-core/src/spell/fst_dictionary.rs` (modified, +43/-12)
-```diff
-@@ -26,7 +26,7 @@ const EXPECTED_DISTANCE: u8 = 3;
- const TRANSPOSITION_COST_ONE: bool = true;
- 
- static DICT: LazyLock<Arc<FstDictionary>> =
--    LazyLock::new(|| Arc::new((*MutableDictionary::curated()).clone().into()));
-+    LazyLock::new(|| Arc::new(FstDictionary::from_shared(MutableDictionary::curated())));
- 
- thread_local! {
-     // Builders are computationally expensive and do not depend on the word, so we store a
-@@ -58,25 +58,48 @@ impl FstDictionary {
-         words.sort_unstable_by(|(a, _), (b, _)| a.cmp(b));
-         words.dedup_by(|(a, _), (b, _)| a == b);
- 
--        let mut builder = fst::MapBuilder::memory();
--        for (word_chars, _) in words.iter() {
--            let word = word_chars.iter().collect::<String>();
--            builder
--                .insert(word, CanonicalWordId::from_word_chars(word_chars).into())
--                .expect("Insertion not in lexicographical order!");
--        }
-+        let word_map = build_word_map(words.iter().map(|(word_chars, _)| word_chars.as_slice()));
- 
-         let mut mutable_dict = MutableDictionary::new();
--        mutable_dict.extend_words(words.iter().cloned());
--
--        let fst_bytes = builder.into_inner().unwrap();
--        let word_map = FstMap::new(fst_bytes).expect("Unable to build FST map.");
-+        mutable_dict.extend_words(words);
- 
-         FstDictionary {
-             mutable_dict: Arc::new(mutable_dict),
-             word_map,
-         }
-     }
-+
-+    /// Build the fuzzy-finding index on top of an existing [`MutableDictionary`], sharing it
-+    /// instead of copying it.
-+    ///
-+    /// Converting a [`MutableDictionary`] with `.into()` rebuilds it from its words, so a caller
-+    /// that keeps the original (like [`Self::curated`]) ends up with two resident copies.
-+    pub fn from_shared(mutable_dict: Arc<MutableDictionary>) -> Self {
-+        let mut words: Vec<&[char]> = mutable_dict.words_iter().collect();
-+        words.sort_unstable();
-+        words.dedup();
-+
-+        let word_map = build_word_map(words.into_iter());
-+
-+        FstDictionary {
-+            mutable_dict,
-+            word_map,
-+        }
-+    }
-+}
-+
-+/// Build the FST from words that are already sorted and deduplicated.
-+fn build_word_map<'a>(words: impl Iterator<Item = &'a [char]>) -> FstMap<Vec<u8>> {
-+    let mut builder = fst::MapBuilder::memory();
-+    for word_chars in words {
-+        let word = word_chars.iter().collect::<String>();
-+        builder
-+            .insert(word, CanonicalWordId::from_word_chars(word_chars).into())
-+            .expect("Insertion not in lexicographical order!");
-+    }
-+
-+    let fst_bytes = builder.into_inner().unwrap();
-+    FstMap::new(fst_bytes).expect("Unable to build FST map.")
- }
- 
- fn build_dfa(max_distance: u8, query: &str) -> DFA {
-@@ -292,6 +315,14 @@ mod tests {
-         matches
+@@ -71,6 +71,14 @@ mod tests {
+         assert_no_lints("I am too hungry.", test_linter());
      }
  
 +    #[test]
-+    fn curated_shares_the_curated_mutable_dictionary() {
-+        assert!(std::sync::Arc::ptr_eq(
-+            &FstDictionary::curated().mutable_dict,
-+            &MutableDictionary::curated()
-+        ));
++    fn no_lint_on_to_medium() {
++        assert_no_lints(
++            "Once dutch oven is hot enough, add short ribs and increase heat to medium.",
++            test_linter(),
++        );
 +    }
 +
      #[test]
-     fn damerau_transposition_costs_one() {
-         let lev_automata =
+     fn flags_to_with_irregular_whitespace() {
+         assert_lint_count("She was to\t   tired.", test_linter(), 1);
+```
+
+**File**: `harper-core/src/linting/to_two_too/to_too_adjective_end.rs` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ impl Default for ToTooAdjectiveEnd {
+             .then_kind_is_but_is_not_except(
+                 TokenKind::is_adjective,
+                 TokenKind::is_verb,
+-                &["standard", "only"],
++                &["standard", "only", "medium"],
+             )
+             .then_optional_whitespace()
+             .then_optional(SequenceExpr::any_word())
+```
+
+**File**: `harper-core/src/linting/to_two_too/to_too_adjective_punct.rs` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ impl Default for ToTooAdjectivePunct {
+             .then_kind_is_but_is_not_except(
+                 TokenKind::is_adjective,
+                 TokenKind::is_verb,
+-                &["standard", "only"],
++                &["standard", "only", "medium"],
+             )
+             .then_optional_whitespace()
+             .then_sentence_terminator();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5214** (2026-12-10): feat: take on a life on its/their own → of its/their own (@hippietrail)
-- **PR #5201** (2026-12-09): chore(deps): bump rand from 0.10.3 to 0.10.4 (@dependabot[bot])
-- **PR #5200** (2026-12-09): chore(deps): bump tree-sitter-cmake from 0.7.5 to 0.7.6 (@dependabot[bot])
-- **PR #5191** (2026-12-07): ci(docs): send the harper.js API reference as Markdown (@JasonTheAdams)
-- **PR #5190** (2026-12-09): chore: remove the website package (@JasonTheAdams)
-- **PR #5189** (2026-12-07): feat(web): attach a build of Weir Studio to each release (@JasonTheAdams)
+- **PR #5275** (2026-12-18): feat: two fold→twofold (@hippietrail)
+- **PR #5272** (2026-12-19): fix(core): stop flagging "to medium" as "too" (@azharpratama)
+- **PR #5270** (2026-12-17): fix(core): don't flag text a Weir rule's replacement leaves unchanged (@JasonTheAdams)
+- **PR #5265** (2026-12-17): feat: death kneel/nail/nell/null→death knell (@hippietrail)
+- **PR #5264** (2026-12-17): fix: `just grep-config-settings` broke on `OneOfMany` entries (@hippietrail)
+- **PR #5263** (2026-12-17): chore: add "time-frame" and "timeframe" to dictionary (@hippietrail)
 
 ---
 
@@ -1620,27 +1533,28 @@ Fixes #4071
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. take on a life on its/their own → of its/their own
+## X. core): stop flagging "to medium" as "too"
 
 **RULE**:
-When implementing operations in `harper-core/default_config.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `harper-core/src/linting/to_two_too/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a08c1db8`: take on a life on its/their own → of its/their own. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2d242eb1`: core): stop flagging "to medium" as "too". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/default_config.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/src/linting/to_two_too/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-						{
-							"Bool": {
-								"name": "TakeOnALifeOfItsOwn",
-								"state": true,
-								"label": "Take on a Life of Its Own"
-							}
-						},
+    #[test]
+    fn no_lint_on_to_medium() {
+        assert_no_lints(
+            "Once dutch oven is hot enough, add short ribs and increase heat to medium.",
+            test_linter(),
+        );
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1650,7 +1564,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a08c1db8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2d242eb1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

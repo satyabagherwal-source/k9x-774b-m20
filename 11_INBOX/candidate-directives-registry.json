@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T16:43:17.633Z",
+  "last_updated": "2026-12-19T16:59:06.060Z",
   "directives": [
     {
       "id": "CD-001",
@@ -2006,15 +2006,15 @@
       "learning_id": "learn-github-paololeonardi-waterfallgrid"
     },
     {
-      "id": "CD-DZIW",
+      "id": "CD-W79N",
       "directive_title": "Empirical Invariant Guard in project.pbxproj",
-      "source_type": "automated_harvester_candidate",
-      "source_repo": "ming1016/SwiftPamphletApp",
-      "source_commit": "0d07d106",
-      "date_staged": "2026-10-19",
-      "status": "STAGED_FOR_VERIFICATION",
-      "reason": "Generic header title rejected",
-      "learning_id": "learn-github-ming1016-swiftpamphletapp"
+      "source_repo": "chocoford-excalidrawz-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W79N-empirical-invariant-guard-in-project-pbxproj.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "D"
     },
     {
       "id": "CD-UQHR",
@@ -168490,6 +168490,48 @@
       "source_repo": "langchain4j-langchain4j",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6C375C-update-dependency-org-apache-httpcompone.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-VTH9",
+      "directive_title": "stop flagging \"to medium\" as \"too\"",
+      "source_repo": "Automattic/harper",
+      "source_commit": "2d242eb1",
+      "staged_file": "11_INBOX/candidate-directives/CD-VTH9-stop-flagging-to-medium-as-too.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-W0MV",
+      "directive_title": "build(deps-ui-dev): bump @babel/core",
+      "source_repo": "gocd/gocd",
+      "source_commit": "fa8e0798",
+      "staged_file": "11_INBOX/candidate-directives/CD-W0MV-build-deps-ui-dev-bump-babel-core.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-19",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-W4JN",
+      "directive_title": "core): stop flagging \"to medium\" as \"too\"",
+      "source_repo": "automattic-harper-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W4JN-core-stop-flagging-to-medium-as-too.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-D35CC9",
+      "directive_title": "Empirical Invariant Guard in project.pbxproj",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "chocoford-excalidrawz",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D35CC9-empirical-invariant-guard-in-project-pbx.md",
       "staged_date": "2026-12-19"
     }
   ]
