@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-19T05:40:43.169Z",
+  "updated_at": "2026-12-19T07:51:20.024Z",
   "statistics": {
-    "total_nodes": 1089,
+    "total_nodes": 1090,
     "total_edges": 387,
     "domain_distribution": {
-      "D": 531,
+      "D": 532,
       "M": 1,
       "H": 288,
       "J": 34,
@@ -24273,6 +24273,28 @@
       ],
       "created_at": "2026-12-19T05:40:43.168Z",
       "updated_at": "2026-12-19T05:40:43.168Z"
+    },
+    "DOM-D-DF4D11A9": {
+      "id": "DOM-D-DF4D11A9",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): oracle-devrel/oracle-ai-developer-hub",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  \n> **Source**: github ([https:/ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  \n> **Source**: github ([https:/",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://oracle-devrel-oracle-ai-developer-hub/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T07:50:51.752Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (oracle-devrel-oracle-ai-developer-hub)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-19T07:51:20.024Z",
+      "updated_at": "2026-12-19T07:51:20.024Z"
     }
   },
   "edges": [

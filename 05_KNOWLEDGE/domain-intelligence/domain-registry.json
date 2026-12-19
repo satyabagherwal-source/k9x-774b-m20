@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-19T07:40:20.420Z",
-  "total_records": 4424,
+  "last_updated": "2026-12-19T07:51:23.409Z",
+  "total_records": 4425,
   "domains": {
     "A": {
       "total": 51,
@@ -128,7 +128,7 @@
       ]
     },
     "D": {
-      "total": 1439,
+      "total": 1440,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1568,7 +1568,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-direct3d-v3-learnings-core-invarian",
         "domain_intelligence-research-knowledge-intelligence-naklecha-caramel-2-core-invariants",
         "DOM-D-75738E4D",
-        "domain_intelligence-research-knowledge-intelligence-hf-naklecha-caramel-2-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-naklecha-caramel-2-learnings-core-invariants",
+        "DOM-D-DF4D11A9"
       ]
     },
     "E": {
@@ -13824,8 +13825,8 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-research-knowledge-intelligence-hexgrad-kokoro-82m-core-in.md",
       "repository": "hexgrad/Kokoro-82M",
-      "content_hash": "600b78dac02bb8d58c9de0d951a9213c10a75e826c072c0ce97fa5cd6314a05f",
-      "created_at": "2026-12-13T19:53:49.370Z"
+      "content_hash": "83c144032c736da1449fddae2b9e217762c77f70659b872412cda2c30cb87928",
+      "created_at": "2026-12-19T07:50:29.562Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants",
@@ -13911,8 +13912,8 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-learnings-research-knowledge-intelligence-hf-hexgrad-kokor.md",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
-      "content_hash": "fd28974c01d08af725e87358ffe41f9133824406bc06edeb92d9944b3461250d",
-      "created_at": "2026-12-13T19:54:00.838Z"
+      "content_hash": "3b782f421d89c5a9b1283ff7799aa3046aad936134e0d9a9d26d8ea082c48925",
+      "created_at": "2026-12-19T07:50:51.465Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -17503,8 +17504,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "96f840c393c1faea4a12602fe89be5ce9977b90b1dd2e9e7e51cfc251f27de81",
-      "created_at": "2026-12-19T06:58:24.674Z"
+      "content_hash": "1c8790415e94356b3eff8d1be07b2699a7f0bf283faad2b6723f9c3b9cf3a5e3",
+      "created_at": "2026-12-19T07:50:47.757Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17953,8 +17954,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "296df974287690b21e5b4f19917e923ff9e00518876e39759e23b80c7dc2cb07",
-      "created_at": "2026-12-19T02:30:34.910Z"
+      "content_hash": "8adc8ce72a5105d293ffab68c26d950c148ddd0f44d324b8d3b87673bfeb61d7",
+      "created_at": "2026-12-19T07:51:23.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -79222,6 +79223,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-19T05:40:43.107Z"
+    },
+    "DOM-D-DF4D11A9": {
+      "record_id": "DOM-D-DF4D11A9",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): oracle-devrel/oracle-ai-developer-hub",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  \n> **Source**: github ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  \n> **Source Version**: `cd26b61e`  \n> **License**",
+      "content_hash": "00db90efc1f0e6da6cd6749cef585646fa1451aaea0c69615205a0db3a540b68",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  \n> **Source**: github ([https:/ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  \n> **Source**: github ([https:/",
+      "provenance": {
+        "source_uri": "project://oracle-devrel-oracle-ai-developer-hub/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-19T07:50:51.752Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (oracle-devrel-oracle-ai-developer-hub)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of oracle-devrel-oracle-ai-developer-hub"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-19T07:51:19.958Z"
     }
   }
 }

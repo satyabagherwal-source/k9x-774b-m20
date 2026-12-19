@@ -835,8 +835,8 @@
     "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
     "sourceVersion": "hf-hexgrad-kokoro-82m",
     "license": "Open-Source",
-    "contentHash": "ae574e3087383ae8480d8b6634d03ea0d5076cb98babf4579f9662d2abb42386",
-    "lastHarvestedAt": "2026-12-13T19:53:49.034Z",
+    "contentHash": "11881eb7d7f505c7d35da5871b046d4c8ae2c34799f36a07a7c528dbb63ca91c",
+    "lastHarvestedAt": "2026-12-19T07:50:29.221Z",
     "learningId": "learn-huggingface-hexgrad-kokoro-82m"
   },
   "hf-openai-whisper-large-v3": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "1f49a3a2",
+    "sourceVersion": "1d833990",
     "license": "Apache-2.0",
-    "contentHash": "dc12d9e158eb68ab47e91f4828ca12ea0657593bba6f9ea8a902b684cfe4e875",
-    "lastHarvestedAt": "2026-12-19T06:58:23.732Z",
+    "contentHash": "777925e49971977add7f952693668af3bce561823f54bea220b8e5158aa56cc3",
+    "lastHarvestedAt": "2026-12-19T07:50:47.138Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -13613,10 +13613,10 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "platform": "github",
     "sourceUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "sourceVersion": "5ea8ccdc",
+    "sourceVersion": "cd26b61e",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "670a165dbffa6c92d413f90b1b82f8ecac4e286b4c7d9650826d47d41c651f91",
-    "lastHarvestedAt": "2026-12-09T08:15:52.766Z",
+    "contentHash": "e700347f536eaabbd764aacd4207573f8dd2582a5e8db5a8ffbd85366b748abf",
+    "lastHarvestedAt": "2026-12-19T07:50:44.050Z",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub"
   },
   "hf-inclusionai-ming-image-0.2-design": {

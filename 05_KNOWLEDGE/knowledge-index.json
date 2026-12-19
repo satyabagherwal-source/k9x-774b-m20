@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T07:40:21.154Z",
+  "last_updated": "2026-12-19T07:51:23.701Z",
   "total_verified_learnings": 9361,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38173,
+  "total_items": 38175,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222710,7 +222710,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
       "source_version": "hf-hexgrad-kokoro-82m",
-      "content_hash": "ae574e3087383ae8480d8b6634d03ea0d5076cb98babf4579f9662d2abb42386",
+      "content_hash": "11881eb7d7f505c7d35da5871b046d4c8ae2c34799f36a07a7c528dbb63ca91c",
       "dossier_path": "07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md",
       "promoted_rules": [],
@@ -222719,7 +222719,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T19:53:48.678Z",
+      "verified_at": "2026-12-19T07:50:28.874Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222736,9 +222736,9 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "repository": "hexgrad/Kokoro-82M",
       "source_version": "hf-hexgrad-kokoro-82m",
-      "content_hash": "600b78dac02bb8d58c9de0d951a9213c10a75e826c072c0ce97fa5cd6314a05f",
+      "content_hash": "83c144032c736da1449fddae2b9e217762c77f70659b872412cda2c30cb87928",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:53:49.370Z"
+      "persisted_at": "2026-12-19T07:50:29.562Z"
     },
     "learn-github-u-root-u-root": {
       "learning_id": "learn-github-u-root-u-root",
@@ -223228,9 +223228,9 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd28974c01d08af725e87358ffe41f9133824406bc06edeb92d9944b3461250d",
+      "content_hash": "3b782f421d89c5a9b1283ff7799aa3046aad936134e0d9a9d26d8ea082c48925",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T19:54:00.838Z"
+      "persisted_at": "2026-12-19T07:50:51.465Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -237957,8 +237957,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "1f49a3a2",
-      "content_hash": "dc12d9e158eb68ab47e91f4828ca12ea0657593bba6f9ea8a902b684cfe4e875",
+      "source_version": "1d833990",
+      "content_hash": "777925e49971977add7f952693668af3bce561823f54bea220b8e5158aa56cc3",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238651,6 +238651,11 @@
           "number": 14921,
           "title": "Draft NUC 236 Reactive Hyperbolic Functions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14927,
+          "title": "Draft NUC 237 Nil as Null",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238658,7 +238663,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:58:23.196Z",
+      "verified_at": "2026-12-19T07:50:46.802Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238700,10 +238705,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1f49a3a2",
-      "content_hash": "96f840c393c1faea4a12602fe89be5ce9977b90b1dd2e9e7e51cfc251f27de81",
+      "source_version": "1d833990",
+      "content_hash": "1c8790415e94356b3eff8d1be07b2699a7f0bf283faad2b6723f9c3b9cf3a5e3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:58:24.674Z"
+      "persisted_at": "2026-12-19T07:50:47.757Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238712,10 +238717,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "1f49a3a2",
-      "content_hash": "8a4e28ac22b5c6c357a2b0112fa3198106dfc6c933d988c8f1d11b035396c5b8",
+      "source_version": "1d833990",
+      "content_hash": "2610ea43bb376c7826f57e52a3ed4794a11ba2e6bfc00f3ec6bb254424e0b646",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:58:25.159Z"
+      "persisted_at": "2026-12-19T07:50:48.074Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240278,9 +240283,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "296df974287690b21e5b4f19917e923ff9e00518876e39759e23b80c7dc2cb07",
+      "content_hash": "8adc8ce72a5105d293ffab68c26d950c148ddd0f44d324b8d3b87673bfeb61d7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T02:30:34.910Z"
+      "persisted_at": "2026-12-19T07:51:23.409Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -240290,9 +240295,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4844162312ecaa901aa819332cd9b72fcad4b08e6600041f5995e9c8075c9dd8",
+      "content_hash": "18cb8f1bd8e5df2cc854f458d1030fd18d3ead850f93a7dd482629b8c15acdaa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:30:35.195Z"
+      "persisted_at": "2026-12-19T07:51:23.701Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -381404,8 +381409,8 @@
       "slug": "oracle-devrel-oracle-ai-developer-hub",
       "platform": "github",
       "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "5ea8ccdc",
-      "content_hash": "670a165dbffa6c92d413f90b1b82f8ecac4e286b4c7d9650826d47d41c651f91",
+      "source_version": "cd26b61e",
+      "content_hash": "e700347f536eaabbd764aacd4207573f8dd2582a5e8db5a8ffbd85366b748abf",
       "dossier_path": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "promoted_rules": [
@@ -381445,7 +381450,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T08:15:52.448Z",
+      "verified_at": "2026-12-19T07:50:43.678Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -398486,13 +398491,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IS9S-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BSQB-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-.md",
       "title": "Feedback & Evolution Intelligence: oracle-devrel-oracle-ai-developer-hub-learnings Core Invariants",
       "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
       "source_version": "HEAD",
-      "content_hash": "84606fb06ece0ec7c6977fc3c5cc01f9761ba644bae823075c661b91cf051f15",
+      "content_hash": "a40ae77ba23a4b163ce2e75149c36a04f02e12b980ecea1687f1ea91b62ecfac",
       "domain_letter": "M",
-      "persisted_at": "2026-11-30T00:39:08.979Z"
+      "persisted_at": "2026-12-19T07:51:21.395Z"
     },
     "agent_contract-agent-contract-oracle-devrel-oracle-ai-developer-hub-learnings-autonomous-specia": {
       "item_id": "agent_contract-agent-contract-oracle-devrel-oracle-ai-developer-hub-learnings-autonomous-specia",
@@ -437307,13 +437312,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RJVX-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B05T-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
       "title": "Feedback & Evolution Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "440232a3",
-      "content_hash": "a3cb4c05446414559ae2698abd8864d343c8cb856fc8d241f89b89c35f66445c",
+      "source_version": "cd26b61e",
+      "content_hash": "3888ac446acc4bd7c6452acc550f50318fa7885d2146c248f82fd8c98f5178f7",
       "domain_letter": "M",
-      "persisted_at": "2026-12-05T01:08:18.670Z"
+      "persisted_at": "2026-12-19T07:50:44.370Z"
     },
     "candidate_directive-policy-compute-retry-gc-in-superseded-policy-leak-test": {
       "item_id": "candidate_directive-policy-compute-retry-gc-in-superseded-policy-leak-test",
@@ -535615,6 +535620,32 @@
       "content_hash": "17c937327e31c5dd1f4cc5908fbb00e26a3d48b0f398a0eb430f10c794eca7d6",
       "domain_letter": "G",
       "persisted_at": "2026-12-19T07:40:20.034Z"
+    },
+    "rule-14927": {
+      "learning_id": "rule-14927",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14927,
+      "title": "Draft NUC 237 Nil as Null",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "1d833990",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-19T07:50:46.803Z"
+    },
+    "candidate_directive-draft-nuc-237-nil-as-null": {
+      "item_id": "candidate_directive-draft-nuc-237-nil-as-null",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BTZB-draft-nuc-237-nil-as-null.md",
+      "title": "Draft NUC 237 Nil as Null",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f8779f5abb9d551ad8098e2ae72d2a0c800f25568e1b901c6f9138a1e72d1a2e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-19T07:51:23.015Z"
     }
   },
   "ai-builder-brain": {

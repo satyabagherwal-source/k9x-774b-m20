@@ -20278,3 +20278,7 @@
 | `CYCLE-20261219-X8Y8` | `2026-12-19T07:40:02.576Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`24934661...`) |
 | `CYCLE-20261219-XB69` | `2026-12-19T07:40:05.457Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14925` | Yes (`2f7b8e40...`) |
 | `CYCLE-20261219-XG1H` | `2026-12-19T07:40:11.765Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14926` | Yes (`4471e06f...`) |
+| `CYCLE-20261219-AOGW` | `2026-12-19T07:50:29.216Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`11881eb7...`) |
+| `CYCLE-20261219-AZWT` | `2026-12-19T07:50:44.045Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md` | Yes (`e700347f...`) |
+| `CYCLE-20261219-B2AM` | `2026-12-19T07:50:47.134Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14927` | Yes (`777925e4...`) |
+| `CYCLE-2026-12-19-PROJ-EVOLVE` | `2026-12-19T07:51:20.028Z` | `oracle-devrel-oracle-ai-developer-hub` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-DF4D11A9` [Domain D] | Yes (`00db90ef...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T02:30:34.426Z",
+  "timestamp": "2026-12-19T07:51:22.866Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T02:30:34.426Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-19T07:51:22.866Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `071be521`  
+> **Source Version**: `1d833990`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T02:30:25.550Z  
+> **Timestamp**: 2026-12-19T07:50:45.720Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T02:30:25.545Z  
+> **Harvest Timestamp**: 2026-12-19T07:50:45.716Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1757,122 +1757,116 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `071be521` (2026-12-19)
-**Commit Message**: Draft NUC 235 Count Descriptions
+### Incident Patch 1: `1d833990` (2026-12-19)
+**Commit Message**: Draft NUC 237 Nil as Null
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 19-Dec-2026. No stale Draft
-was found first; every allocated NUC on main has its outcome.
-- No NUC proposes it. NUC 176's counting quantifiers compare the
-  number of matching members with a bound but never give it, NUC 228's
-  plural description gives the list, and NUC 73's count query takes a
-  callback that cannot read enclosing binders, parameters or this.
-- No accepted test, case or record pins count NAME in COLLECTION: as
-  an error; every colon form fails to parse at the accepted revision
-  with SyntaxError("Unexpected keyword 'in'"). NUC 75 keeps count of xs
-  a syntax error and tests/noun_queries.rs keeps count out of the noun
-  queries; both stay.
-- Set aside, as earlier cycles did: an infix implies, since
-  r = a implies b parses as juxtaposed statements.
+Category: Language compatibility (continuous mode, drawn uniformly from
+the five automatically selectable categories).
 
-Requested change: count NAME in COLLECTION: CONDITION gives the number
-of members of the collection whose condition holds, the members that
-(those NAME in COLLECTION: CONDITION) lists.
-- The collection and t
+Requested change: read `nil`, the null of Ruby, Go, Swift, Lua and
+Objective-C, as `null`, as NUC 234 reads `True` and `False`. A read of
+the name `nil` gives `null` only where the accepted runtime raises
+`ReferenceError("nil is not defined")`, and the scalar literal positions
+that accept `null` (parameter defaults, class parameters and enum member
+values) accept `nil` as that literal. Variables, functions, classes,
+parameters and properties named `nil` keep their readings, word
+positions keep their text (`x is nil` assigns the text `nil`), and
+`Nil`, `NIL` and `NULL` keep their errors. No keyword, token kind or
+global name is added. The token comparison is skipped, as NUC 1's
+matrix requires for Language compatibility.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -239,6 +239,7 @@ Created: 31-Jul-2026
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
- | [228](nuc-0228.md) | Plural Descriptions | Accepted |
- | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
-+| [235](nuc-0235.md) | Count Descriptions | Draft |
+@@ -280,6 +280,7 @@ Created: 31-Jul-2026
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
+ | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
+ | [234](nuc-0234.md) | Python-Style True and False | Accepted |
++| [237](nuc-0237.md) | Nil as Null | Draft |
  
- ### Language compatibility
+ ### Documentation
  
-@@ -523,6 +524,7 @@ Created: 31-Jul-2026
- | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Accepted |
- | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Accepted |
+@@ -527,6 +528,7 @@ Created: 31-Jul-2026
  | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
-+| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Draft |
+ | [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Draft |
++| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0235.md` (added, +96/-0)
+**File**: `docs/nuc-0237.md` (added, +93/-0)
 ```diff
-@@ -0,0 +1,96 @@
-+# NUC 235 -- Count Descriptions
+@@ -0,0 +1,93 @@
++# NUC 237 -- Nil as Null
 +
 +```
-+NUC: 235
-+Title: Count Descriptions
++NUC: 237
++Title: Nil as Null
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
++Category: Language compatibility
 +Created: 19-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the count description `count NAME in COLLECTION: CONDITION`, the
-+  number of members of the collection whose condition holds, beside
-+  [NUC 198](nuc-0198.md)'s definite description `the`,
-+  [NUC 228](nuc-0228.md)'s plural description `those` and
-+  [NUC 232](nuc-0232.md)'s `first` and `last`.
-+  - With `xs = [1, 5, 2, 7]`, `count v in xs: v > 4` is `2`, and it is `0`
-+    when no member meets the condition.
-+  - It counts the members that `(those NAME in COLLECTION: CONDITION)`
-+    lists, without building the list.
-+- The collection and the condition read as the other descriptions read
-+  them: lists and class populations, with the condition evaluated in place.
-+  So the condition reads function parameters, enclosing binders and
-+  `this`, which the callback of [NUC 73](nuc-0073.md)'s `count` query
-+  cannot read.
-+- Declarations and class-level rules that hold a count description are
-+  live, and `why` explains them: `busy = count w in Worker: w.hours > 40`
-+  rises when a worker with more than 40 hours is created, and
-+  `$Team.size = count w in Worker: w.team == $Team` keeps every team's size.
-+- No keyword or token kind is added. `count` stays an ordinary name and
-+  NUC 73's `count` query is unchanged; `count of xs` stays the syntax error
-+  that [NUC 75](nuc-0075.md) keeps, and `n = count v in xs`, without a
-+  colon, keeps its accepted parse. Only programs that fail to parse at the
-+  accepted revision change.
++- Read `nil`, the null of Ruby, Go, Swift, Lua and Objective-C, as
++  `null`. It joins the null spellings that Nucleoid already accepts: the
++  lexer reads `None` and `undefined` as `null`, and
++  [NUC 234](nuc-0234.md) reads Python's `True` and `False` as the
++  booleans.
++  - `x = nil`, `return nil`, `[nil, 1]`, `{a: nil}`, `f(nil)`,
++    `x ?? nil`, `typeof nil` and `if x == nil:` work as those languages
++    write them, and `nil == null`.
++  - Values display and serialize as `null`.
++- `nil` is a name, not a keyword: a built-in constant that every binding
++  of the same name shadows, as NUC 234's `True` and `False` are.
++  - A read of `nil` gives `null` only where the accepted runtime raises
++    `ReferenceError("nil is not defined")`.
++  - Variables, functions, classes, parameters, binders and properties
++    named `nil` keep their accepted readings: `nil = Math.clamp(null, -1, 1)`,
++    a case of `nucleoid.spec.md`, still binds a variable, and `def nil()`
++    still defines a function.
++  - Word positions keep their accepted text: `x is nil` still assigns the
++    text `nil`.
++- The scalar literal positions that accept `null` also accept `nil` as
++  that literal: parameter defaults ([NUC 54](nuc-0054.md)), class
++  parameters included, and enum member values ([NUC 90](nuc-0090.md)). At
++  the accepted revision they raise
++  `SyntaxError("Expected a scalar literal parameter default")` and
++  `SyntaxError("Expected a scalar literal enum member value")`.
++- `Nil`, `NIL` and `NULL` keep their errors, as NUC 234's tests require.
++  No keyword, token kind or global name is added, and only programs that
++  raised a `ReferenceError` or a `SyntaxError` at the accepted revision
++  change.
++- This continuous Language compatibility proposal skips the token
++  comparison, as NUC 1's matrix requires for its category.
 +
 +## Motivation
 +
-+- A world model asks how many things stand in a relation: how many workers
-+  a team has, how many open orders a courier carries, how many readings
-+  exceed a threshold. Counting the solutions of a query is the basic
-+  aggregate of logic programming and of the query languages beside it.
-+- Accepted Nucleoid counts with NUC 73's `count` query and a callback,
-+  `Worker.count(w -> w.hours > 40)`, which spends a call, an arrow and a
-+  closing parenthesis around the condition. Every call starts from a fresh
-+  scope, so the callback cannot read:
-+  - an enclosing binder: `all t in Team: Worker.count(w -> w.team == t) > 0`
-+    raises `ReferenceError("t is not defined")`;
-+  - a function's parameter: after `def above(n) => xs.count(x -> x > n)`,
-+    `above(4)` raises `ReferenceError("n is not defined")`;
-+  - a method's receiver: `items.count(x -> x > self.limit)` in a method
-+    raises `ReferenceError("this is not defined")`.
-+- NUC 228's plural description reads all three in place, but counts only
-+  through a list and its length: `(those w in Worker: w.team == t).length`
-+  builds the list of members to read one number from it, and spends
-+  parentheses, a dot and `length` around the description. NUC 176's
-+  counting quantifiers compare the number with a bound but never give it.
-+- A count description gives the number directly, in the form that the
-+  other descriptions read: `count w in Worker: w.team == t`.
-+- **Prior art.** The following is cited from memory and was not fetched
-+  for this allocation.
-+  - Prolog's `aggregate_all(count, Goal, Count)` counts the solutions of a
-+    goal, and Datalog engines add count aggregates over rule bodies.
-+  - Alloy writes the cardinality of a set comprehension as
-+    `#{x: S | p}`, and TLA+ as `Cardinality({x \in S : p})`.
-+  - SQL counts with `SELECT COUNT(*) FROM t WHERE p`, C#'s LINQ with
-+    `Count(predicate)` and Kotlin with `count { predicate }`.
++- Ruby, Go, Swift, Lua, Objective-C, Smalltalk, Pascal, Elixir and Clojure
++  write the absent value as `nil`, so programmers and language models
++  trained on them write `x = nil`, `return nil` and `if err != nil` out of
++  habit.
++- Nucleoid already reads the null spellings of its other source
++  languages: `null` (JavaScript, Java, C#, Kotlin, Dart), `undefined` and
++  Python's `None`, and NUC 234 added Python's `True` and `False`. `nil` is
++  the most widespread null spelling that it still rejects: at the accepted
++  revision `x = nil` raises `ReferenceError("nil is not defined")` at
++  column 1 of its statement, and `def f(a = nil)` raises
++  `SyntaxError("Expected a scalar literal parameter default")`.
++- Following NUC 234's design for `True` and `False` keeps `nil` an
++  ordinary name wherever a program binds it: two cases of
++  `nucleoid.spec.md` bind a variable named `nil`, and both keep their
++  readings.
++- No test pins `ReferenceError("nil is not defined")`, and no NUC proposes
++  `nil`. NUC 234 keeps the near misses `Nil` and `NULL` as errors, and
++  they stay errors.
 +
 +## Rationale
 +
@@ -1902,427 +1896,6 @@ of members of the collection whose condition holds, the members that
 +[LICENSE](../LICENSE) for the full text.
 ```
 
----
-
-### Incident Patch 2: `c63276f5` (2026-12-19)
-**Commit Message**: NUC 234 Python-Style True and False
-
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Language compatibility,
-drawn uniformly; its token comparison is skipped entirely, which is not
-a failed policy check.
-
-The change: Python's True and False read as the booleans where nothing
-binds the names.
-- A value read of True gives true, and of False false, exactly where
-  the accepted runtime raised ReferenceError("True is not defined") or
-  ReferenceError("False is not defined"): after every binding of the
-  name and after the accepted deferred reads of a deleted or pending
-  name. The read records no dependency, so after x = True a later
-  True = 0 leaves x true.
-- Word positions keep the text, so x is True still stores "True" and
-  flag is True compares with the text; calls such as True() keep their
-  error.
-- Literal positions, parameter defaults, class and initializing
-  parameters and enum member values, take True and False as the
-  lowercase literals; signed forms keep their error.
-- No keywo
-
-**File**: `FEATURES.md` (modified, +27/-0)
-```diff
-@@ -2111,6 +2111,33 @@ assert([a.color, b.color], [null, "red"])
-   before. See the
-   [root contract](nucleoid.spec.md#any-and-all-class-references).
- 
-+## Python-style True and False
-+
-+**True and False keep a feature switch's theme and features live**
-+
-+```nuc
-+dark = False
-+beta = True
-+theme = "dark" if dark else "light"
-+features = ["search", "chat"].filter(name => beta)
-+assert([theme, features], ["light", ["search", "chat"]])
-+dark = True
-+beta = False
-+[theme, features]
-+# return: ["dark",[]]
-+```
-+
-+- [NUC 234](docs/nuc-0234.md) reads Python's `True` and `False` as the
-+  booleans `true` and `false`, as `None` already reads as `null`. They stay
-+  names, so a variable, parameter, class, enum or function named `True`
-+  keeps its reading, and only reads that raised
-+  `ReferenceError("True is not defined")` change.
-+- `theme` and `features` are declarations, so the flipped switches derive
-+  them again. Parameter defaults and enum member values take the two names
-+  as literals, as in `def toggle(flag = False)`, while `x is True` keeps
-+  the word `"True"`. See the
-+  [root contract](nucleoid.spec.md#python-style-true-and-false).
-+
- ## List and population sorting by key
- 
- **Sorting by key keeps a live agenda while the list keeps its order**
-```
-
-**File**: `dataset/nucleoid.synth.234.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-234-0001","description":"Python's True and False read as the booleans true and false","code":"x = True\ny = False\n[x, y, typeof x]","return":"[true,false,\"boolean\"]"}
-+{"id":"synth-234-0002","description":"A Python-style function returns True or False from a conditional expression","code":"def is_even(n):\n    return True if n % 2 == 0 else False\n[is_even(4), is_even(7)]","return":"[true,false]"}
-+{"id":"synth-234-0003","description":"A while loop runs until its flag becomes False","code":"count = 0\nrunning = True\nwhile running:\n    count = count + 1\n    if count == 3:\n        running = False\ncount","return":"3"}
-+{"id":"synth-234-0004","description":"A parameter default of False is used when the argument is omitted","code":"def greet(name, loud = False):\n    return name.upper() if loud else name\n[greet(\"ada\"), greet(\"ada\", True)]","return":"[\"ada\",\"ADA\"]"}
-+{"id":"synth-234-0005","description":"Enum members take True and False as their values","code":"enum Switch: ON = True, OFF = False\n[Switch.ON, Switch.OFF]","return":"[true,false]"}
-+{"id":"synth-234-0006","description":"An initializing class parameter defaults to True","code":"class Lamp(this.on = True)\n[Lamp().on, Lamp(False).on]","return":"[true,false]"}
-+{"id":"synth-234-0007","description":"A class level rule gives each task an open flag from True and False","code":"class Task(this.done)\n$Task.open = False if $Task.done else True\ntask = Task(False)\nassert(task.open, true)\ntask.done = True\ntask.open","return":"false"}
-+{"id":"synth-234-0008","description":"A declaration with a True condition keeps following its list","code":"xs = [1, 2, 3]\ndoubled = [x * 2 for x in xs if True]\nxs.push(4)\ndoubled","return":"[2,4,6,8]"}
-+{"id":"synth-234-0009","description":"True and False equal the lowercase booleans with == and ===","code":"[True == true, False === false, True != False, True === 1]","return":"[true,true,true,false]"}
-+{"id":"synth-234-0010","description":"A variable named True shadows the boolean, and deleting it nulls its dependents while True reads true again","code":"True = 42\nshadowed = True + 1\ndelete True\n[shadowed, True]","return":"[null,true]"}
-+{"id":"synth-234-0011","description":"An is assignment keeps the word True as its text","code":"answer is True\ncheck = (true is True)\n[answer, check, true is true]","return":"[\"True\",false,true]"}
-+{"id":"synth-234-0012","description":"F-strings and templates render True and False as true and false","code":"on = True\n[f\"on={on}\", `off=${False}`]","return":"[\"on=true\",\"off=false\"]"}
-```
-
-**File**: `docs/README.md` (modified, +46/-1)
-```diff
-@@ -787,7 +787,10 @@ Full detail: [NUC 2](nuc-0002.md).
- - A quoted string also reads `{{expression}}` as an f-string reads
-   `{expression}`; see
-   [Mustache string interpolation](#mustache-string-interpolation-nuc-187).
--- `true`, `false`, `null`.
-+- `true`, `false`, `null`. Python's `True` and `False` read as `true` and
-+  `false` where nothing binds the name
-+  ([Python-style True and False](#python-style-true-and-false)), and `None`
-+  is `null`.
- - Lists in brackets, whose rows a semicolon may separate, as in `[a, b; c, d]`
-   ([Semicolon-separated list rows](#semicolon-separated-list-rows)); objects in
-   braces, with quoted or bare keys.
-@@ -2023,6 +2026,45 @@ counter.doubled()
-   [Python-style self parameters](../nucleoid.spec.md#python-style-self-parameters)
-   section.
- 
-+### Python-style True and False
-+
-+```
-+ready = True
-+done = False
-+status = "go" if ready and not done else "wait"
-+def toggle(flag = False) => not flag
-+assert([status, toggle(), toggle(True)], ["go", true, false])
-+done = True
-+assert(status, "wait")
-+True = "yes"
-+assert([ready, True], [true, "yes"])
-+delete True
-+[True, typeof False]
-+```
-+
-+- [NUC 234](nuc-0234.md) reads Python's `True` and `False` as the booleans
-+  `true` and `false`, as `None` already reads as `null`. They stay names:
-+  a read gives the boolean exactly where it would otherwise raise
-+  `ReferenceError("True is not defined")`, in every value position, so
-+  `typeof True` is `"boolean"` and `True == true` is `true`.
-+- Every binding wins, as for any name: parameters, loop names, variables,
-+  classes, enums and functions named `True` or `False`. After
-+  `True = "yes"`, `True` reads `"yes"` until `delete True`, while `ready`,
-+  declared from the boolean, keeps `true`: the read records no dependency.
-+  Properties such as `o.True` and `{True: 1}` keys are not names.
-+- Parameter defaults and enum member values take them as literals, even
-+  when a binding named `True` exists: `def toggle(flag = False)`,
-+  `class Flag(this.on = True)` and `enum Mode: ON = True, OFF = False`.
-+- Word positions keep their text: `state is True` stores `"True"`, and
-+  `flag is True` compares with that text, so it is `false` for every
-+  boolean. Write `flag is true` or `flag == True` there.
-+- This is the executable entry
-+  `Nucleoid reads Python's True and False as booleans until a binding takes the name`
-+  in `tests/reference.md`; it returns `[true, "boolean"]`. The
-+  [root contract](../nucleoid.spec.md#python-style-true-and-false) and its
-+  five entries define deferred reads, other paths such as `True()` and
-+  `$True`, which keep their errors, and the near misses.
-+
- ### Instance keywords
- 
- - `this` and `self` are interchangeable keywords for the current instance in constructors, methods, and class-level rules.
-@@ -8531,6 +8573,9 @@ consequent if condition else alternate same expression, Python spelling
- [a, b if condition, c]                 b is an item only while condition holds (NUC 222)
- {a: x, b: y if condition}              b is an entry only while condition holds (NUC 222)
- left ?? right                          left unless it is null, else right (NUC 60)
-+True  False                            true and false where nothing binds the name (NUC 234)
-+def f(on = True)  enum E: A = False    literal defaults and enum values take them too
-+if flag is True:                       a word: compares with the text "True"; write true or ==
- if value is "EXACT":                   value == "EXACT" in a condition or other enclosed position (NUC 86)
- if value is EXACT:                     a bare word reads its variable, else its own text "EXACT" (NUC 86)
- flag = (value is not EXACT)            != with the same word rule; bare at statement level is a name (NUC 86)
-```
-
-**File**: `docs/examples.md` (modified, +28/-0)
-```diff
-@@ -3742,6 +3742,34 @@ all Shelf is tracked
-   `$Shelf.tracked = true` for every shelf. See [NUC 104](nuc-0104.md) and the
-   [root contract](../nucleoid.spec.md#any-and-all-class-references).
- 
-+## Python-style True and False
-+
-+**Python's booleans keep every room's heating decision live**
-+
-+```nuc
-+class Room(name, temp, away = False):
-+    this.name = name
-+    this.temp = temp
-+    this.away = away
-+$Room.heat = True if $Room.temp < 18 and not $Room.away else False
-+kitchen = Room("kitchen", 16)
-+office = Room("office", 15, True)
-+assert([kitchen.heat, office.heat], [true, false])
-+kitchen.temp = 21
-+office.away = False
-+[kitchen.heat, office.heat]
-+# return: [false,true]
-+```
-+
-+- Each room is written with Python's `True` and `False`: the class
-+  parameter `away = False` is a literal default, and the class-level
-+  rule `$Room.heat` gives `True` or `False` from the room's own
-+  temperature and presence.
-+- A warmer kitchen stops its heating and an occupied office starts it, as
-+  the same rule written with `true` and `false` would. See
-+  [NUC 234](nuc-0234.md) and the
-+  [root contract](../nucleoid.spec.md#python-style-true-and-false).
-+
- ## List and population sorting by key
- 
- **Sorting by key keeps every courier's route in order of distance**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -277,7 +277,7 @@ Created: 31-Jul-2026
- | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
- | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
- | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
--| [234](nuc-0234.md) | Python-Style True and False | Draft |
-+| [234](nuc-0234.md) | Python-Style True and False | Accepted |
- 
- ### Documentation
- 
-@@ -522,7 +522,7 @@ Created: 31-Jul-2026
- | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
- | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Accepted |
- | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Accepted |
--| [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Draft |
-+| [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0234.md` (modified, +923/-10)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 234
- Title: Python-Style True and False
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Language compatibility
- Created: 18-Dec-2026
-@@ -30,8 +30,10 @@ Created: 18-Dec-2026
-     properties named `True` or `False` keep their accepted readings. So
-     `enum True: A, B` stays an enum named `True`, as
-     `tests/enum_declarations.rs` requires, and `True = 1` binds a variable.
--  - The `null` reads of a deleted name, which the dependents of a deleted
--    `True` take, are unchanged.
-+  - The reads that the accepted runtime defers are unchanged: the `null`
-+    reads of a deleted name, which the dependents of a deleted `True` take,
-+    and the reads of a name that a word reading, below, made a statement
-+    depend on, when a later propagation re-evaluates that statement.
-   - Like the built-in globals such as `Math`, the read records no
-     dependency: a declaration that read the boolean keeps it when a later
-     statement binds the name.
-@@ -45,8 +47,10 @@ Created: 18-Dec-2026
-   - `def greet(name, loud = False)` and `class Flag(on = True)` read as
-     their lowercase spellings.
-   - At the accepted revision they raise
--    `SyntaxError("Expected a scalar literal parameter default")`, and enum
--    members raise `SyntaxError("Expected a scalar literal enum member value")`.
-+    `SyntaxError("Expected a scalar literal parameter default")`, or
-+    `SyntaxError("Expected a parameter but found keyword 'this'")` after a
-+    method's `self` receiver, and enum members raise
-+    `SyntaxError("Expected a scalar literal enum member value")`.
- - No keyword, token kind or global name is added. The lexer still reads
-   `True` as an identifier, so `True / 2` divides as names do. Only programs
-   that raised a `ReferenceError` or a `SyntaxError` at the accepted revision
-@@ -85,23 +89,932 @@ Created: 18-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** A uniform draw over the five automatically
-+  selectable categories of [NUC 1](nuc-0001.md)'s registry chose Language
-+  compatibility, with probability 1/5 and no redraw, in a continuous cycle.
-+  NUC 1's matrix skips the token comparison entirely for this category, so
-+  this proposal claims no token result; the skip is not a passing gate.
-+- **Prior art.** The following, like the prior art in Motivation, is cited
-+  from the proposer's knowledge of the languages' documentation; no page
-+  was fetched for this preparation.
-+  - Python 2.2.1 added `True` and `False` as built-in names, and Python 2.3
-+    made them the two values of the new `bool` type (PEP 285). They were
-+    ordinary names in the built-in scope, so an assignment such as
-+    `True = 0` rebound them, and a local binding shadowed them. Python 3
-+    made `True`, `False` and `None` keywords, so they can no longer be
-+    assigned.
-+  - Haskell's `Bool` is `data Bool = False | True`, and Elm's `Bool` has the
-+    same two constructors: capitalized names, which pattern matches and
-+    expressions spell as Python does.
-+  - Visual Basic spells its boolean literals `True` and `False`; the
-+    language is case-insensitive, so `true` and `TRUE` are the same words
-+    there.
-+  - JavaScript's `undefined` is a property of the global object rather than
-+    a keyword: a parameter or local variable named `undefined` shadows it,
-+    and since ECMAScript 5 the global property itself is not writable.
-+- **Names, not keywords.** Nucleoid follows Python 2 and JavaScript's
-+  `undefined`: the two spellings are names that the runtime reads as the
-+  booleans when nothing else binds them.
-+  - A keyword would break accepted programs. `tests/enum_declarations.rs`
-+    keeps `enum True: A, B` an enum named `True`, and every program that
-+    binds the names, as a variable, parameter, binder, function, class,
-+    enum or property, runs at the accepted revision.
-+  - The token stream stays as it is: no keyword, token kind, grammar token
-+    or lexer rule is added, so `--check`, layout, the multi-run parser and
-+    every contextual reading see the same tokens.
-+  - A `/` after a name divides, while a `/` after the keywords `true` and
-+    `false` begins a regular expression: `x = true / 2 / 1` reads
-+    `/ 2 /`. As names, `True / 2` divides, as Python's `True / 2` does.
-+- **The fallback comes last.** The boolean is the value of the final
-+  `ReferenceError` of an identifier read, after everything that the
-+  accepted runtime finds first. Every scope entry, variable, class,
-+  function and built-in global keeps its reading, and so does every read
-+  that the accepted runtime defers.
-+  - The deferred reads must stay. The program `q = 1`,
-+    `x = q > 1 ? True : (q is True)`, `q = 2`, `x` returns `null` at the
-+    accepted revision: the word reading made `x` depend on the unbound
-+    name, and the propagation of `q = 2` deferred the read of the `True`
-+    branch. A fallback before t
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +11/-1)
-```diff
-@@ -51,6 +51,13 @@
-  *   REGEX, ')', ']', '}' or THIS token. After any other token, TRUE, FALSE
-  *   and NULL included, or at the start of the input, a '/' is in operand
-  *   position: 'x = true / 2 / 1' reads the regular expression '/ 2 /'.
-+ * - 'True' and 'False' are NAME tokens, never spellings of TRUE and FALSE,
-+ *   while 'None' is a spelling of NULL (NUC 234). A '/' after them follows
-+ *   a name, so 'True / 2' divides. A read of either name gives the boolean
-+ *   true or false where nothing binds the name and the runtime would
-+ *   otherwise raise "<name> is not defined"; every binding, word position
-+ *   and deferred read keeps its reading. A scalarLiteral takes them as
-+ *   TRUE and FALSE.
-  * - C-style comments win over regular expressions and division. Line
-  *   comments start with '//'; block comments end at the first star-slash, do
-  *   not nest, and fail when unterminated. So '//' is a comment, never an
-@@ -478,13 +485,16 @@ enumMember
- /* A STRING here is its decoded text, braces included (NUC 187). A
-    STRING_TEMPLATE here is the text its quoted string decodes to, with '$'
-    and '${' as text, as before NUC 177. An FSTRING is not a scalar
--   literal. */
-+   literal. The NAMEs 'True' and 'False' are the booleans of TRUE and FALSE
-+   here, whatever binds those names, and take no sign (NUC 234). */
- scalarLiteral
-     ::= (MINUS | PLUS)? NUMBER
-       | STRING
-       | STRING_TEMPLATE
-       | TRUE
-       | FALSE
-+      | 'True'                            /* ParameterDefault::Bool(true) */
-+      | 'False'                           /* ParameterDefault::Bool(false) */
-       | NULL
- 
- ifStmt
-```
-
-**File**: `nucleoid.spec.md` (modified, +199/-2)
-```diff
-@@ -6813,6 +6813,103 @@ statement positions; caught values and transaction recovery are unchanged.
-   `Nucleoid rolls back failed self parameter method calls and constructions`
-   specify the executable behavior.
- 
-+## Python-style True and False
-+
-+- [NUC 234](docs/nuc-0234.md) reads Python's `True` and `False` as the
-+  booleans `true` and `false`, as the lexer already reads Python's `None` as
-+  `null`. They stay names: the lexer reads each as a NAME token, and no
-+  token, keyword, global name, error type or message is added.
-+- **Meaning.** A read of the name `True` or `False` gives `true` or `false`
-+  exactly where the accepted runtime raises
-+  `ReferenceError("True is not defined")` or
-+  `ReferenceError("False is not defined")` for that read: where nothing
-+  binds the name and no deferred read applies. Every value position reads
-+  them so: declarations, returns, list items, object values, arguments,
-+  conditions of `if` and `while`, `?:` and Python-style conditionals,
-+  comprehensions, lambda and function bodies, `not`, `and` and `or`, the
-+  interpolations of f-strings, templates and quoted strings, `typeof`,
-+  which gives `"boolean"`, and `.value`. `True == true` and
-+  `False === false` are `true`, and the values are ordinary booleans, which
-+  print and serialize as `true` and `false`. A rendering of source keeps
-+  the name as written: the rule that `why` names for
-+  `$Human.mortal = True` is `"$Human.mortal = True"`.
-+- **Bindings win.** A binding of the name keeps its reading, as for any
-+  other name: parameters, loop names, comprehension binders, destructured
-+  names, variables, classes, enums, functions and the built-in globals.
-+  After `True = 0`, `True` reads `0` until `delete True`; `enum True: A, B`
-+  declares an enum named `True`; and in `def pick(True): return True` the
-+  parameter wins. Properties are not names: `o.True`, the key of
-+  `{True: 1}` and the implicit receiver `.True` keep their readings.
-+- **No dependency.** The read records no dependency, as a read of a
-+  built-in global records none: after `x = True`, a later `True = 0`
-+  leaves `x` `true`, while reads written after the binding give `0`.
-+  Because of that, `True += 1` reads `true` and binds `True` to `2`.
-+- **Deferred reads are unchanged.** Where the accepted runtime defers a read
-+  of the unbound name and gives undefined, the read is still deferred:
-+  - while the propagation of `delete True` runs, reads of the name give
-+    undefined, so after `True = 0`, `x = True` and `delete True`, `x` is
-+    `null`, and reads after the deletion give `true` again;
-+  - a statement whose word reading of the name, as below, made it depend on
-+    the name reads the name undefined when a propagation re-evaluates it,
-+    as at the accepted revision: after `q = 1` and
-+    `x = q > 1 ? True : (q is True)`, writing `q = 2` makes `x` `null`, and
-+    after `x = [q, q is True, True]` it makes `x` `[2, false, undefined]`.
-+    The same holds for a class-level rule with such a word reading when a
-+    change re-applies it. A statement whose evaluation reads the name only
-+    in value positions is never deferred so.
-+- **Word positions keep their text.** A bare name in a word position reads
-+  its binding, and otherwise its own text, as before: the right operand of
-+  NUC 86's `is` and `is not` comparisons, NUC 93's word values, NUC 94's
-+  conditional words and NUC 95's item words. So `state is True` stores the
-+  string `"True"`, `flag is True` compares with that text and is `false`
-+  for every boolean, and `flag is not False` is `true` for every boolean.
-+  To compare with a boolean there, write `true`, `false` or `==`:
-+  `flag is true` and `flag == True`. A statement-level `x is not True` is
-+  NUC 93's is assignment of `not True`, so it stores `false`.
-+- **Literal positions.** Parameter defaults and enum member values, which
-+  take only scalar literals, take `True` and `False` as `true` and `false`:
-+  `def greet(name, loud = False)`, `(text, loud = True) => ...`,
-+  `function f(on = True) {...}`, `class Flag(this.on = False)`,
-+  `def __init__(self, on = True)`, `enum Mode: ON = True, OFF = False` and
-+  its indented form. A scalar literal reads no names, so these are the
-+  booleans even when a binding named `True` exists. A sign keeps its
-+  accepted error, as it does before `true`: `def f(a = -True)` raises
-+  `SyntaxError("Expected a scalar literal parameter default")`. Bare and
-+  comma-free signatures and Python-style lambdas still take no defaults.
-+- **Other reads.** Only the identifier read changes:
-+  - a call `True()` keeps `ReferenceError("True is not defined")`;
-+  - `$True` and `every True` read a class, `why True` and `affects True`
-+    explain a node and `True |> isolated` selects one, and each keeps
-+    `ReferenceError("True is not defined")`;
-+  - `delete True` still returns `false`, and `True@first` still reads
-+    undefined;
-+  - member reads and writes act on the boolean: `True.value`
-```
-
 #### Recent Merged Pull Requests:
 - **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
 - **PR #70** (2025-01-09): Variable Value in Python (@canmingir)
@@ -2349,13 +1922,13 @@ binds the names.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 235 Count Descriptions
+## X. Draft NUC 237 Nil as Null
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `071be521`: Draft NUC 235 Count Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d833990`: Draft NUC 237 Nil as Null. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2363,8 +1936,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [235](nuc-0235.md) | Count Descriptions | Draft |
-| [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Draft |
+| [237](nuc-0237.md) | Nil as Null | Draft |
+| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2374,7 +1947,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `071be521` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d833990` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

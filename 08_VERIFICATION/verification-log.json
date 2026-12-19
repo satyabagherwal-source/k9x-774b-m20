@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-ARFD",
-    "timestamp": "2026-12-17T14:47:06.841Z",
-    "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-    "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-    "contentHash": "814e642bdf89fc919b5fd2ee43f164947e2b1f1958d9a90f7ce2396416b72af0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-AUUH",
-    "timestamp": "2026-12-17T14:47:11.273Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "fa7b06c9eb3baf9c772836a9af3ccc9a187cf54647d8bd35bb6a5387e3661e7e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-B06F",
-    "timestamp": "2026-12-17T14:47:18.183Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-1EQI",
     "timestamp": "2026-12-17T15:07:50.106Z",
     "repository": "zed-industries/zed",
@@ -7490,6 +7445,51 @@
     "repository": "TypeWhisper/typewhisper-mac",
     "learningId": "learn-github-typewhisper-typewhisper-mac",
     "contentHash": "4471e06f3164a005052cd32c93b5df5542bcf16473032eda223bd44b90467aae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-AOGW",
+    "timestamp": "2026-12-19T07:50:29.216Z",
+    "repository": "hexgrad/Kokoro-82M",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "11881eb7d7f505c7d35da5871b046d4c8ae2c34799f36a07a7c528dbb63ca91c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-AZWT",
+    "timestamp": "2026-12-19T07:50:44.045Z",
+    "repository": "oracle-devrel/oracle-ai-developer-hub",
+    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+    "contentHash": "e700347f536eaabbd764aacd4207573f8dd2582a5e8db5a8ffbd85366b748abf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261219-B2AM",
+    "timestamp": "2026-12-19T07:50:47.134Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "777925e49971977add7f952693668af3bce561823f54bea220b8e5158aa56cc3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

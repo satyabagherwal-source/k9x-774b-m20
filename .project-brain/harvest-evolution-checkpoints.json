@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T07:40:21.467Z",
+  "last_updated": "2026-12-19T07:51:23.963Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-19T05:15:22.619Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-19T02:30:33.531Z",
+      "processed_at": "2026-12-19T07:51:21.782Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2248,7 +2248,7 @@
       "staged_for_review": 0
     },
     "hf-hexgrad-kokoro-82m-learnings.md": {
-      "processed_at": "2026-12-13T19:54:00.444Z",
+      "processed_at": "2026-12-19T07:50:51.075Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4028,9 +4028,9 @@
       "staged_for_review": 1
     },
     "oracle-devrel-oracle-ai-developer-hub-learnings.md": {
-      "processed_at": "2026-12-08T06:31:04.799Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-19T07:51:20.028Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-inclusionai-ming-image-0.2-design-learnings.md": {
       "processed_at": "2026-12-18T00:50:35.004Z",
@@ -5073,7 +5073,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12084,
-  "total_canonical_promoted": 1076,
-  "total_staged_for_review": 8920
+  "total_dossiers_evaluated": 12087,
+  "total_canonical_promoted": 1077,
+  "total_staged_for_review": 8921
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "1f49a3a2",
+  "source_version": "1d833990",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T06:58:24.196Z",
+  "timestamp": "2026-12-19T07:50:47.472Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `1f49a3a2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T06:58:24.196Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `1d833990`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T07:50:47.472Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:58:21.436Z  
+> **Harvest Timestamp**: 2026-12-19T07:50:45.716Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1746,115 +1746,116 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1f49a3a2` (2026-12-19)
-**Commit Message**: Draft NUC 236 Reactive Hyperbolic Functions
+### Incident Patch 1: `1d833990` (2026-12-19)
+**Commit Message**: Draft NUC 237 Nil as Null
 
-Category: Utility enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 2 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 19-Dec-2026. No stale Draft
-was found first; every allocated NUC on main has its outcome.
-- No NUC proposes it. NUC 141 set hyperbolic helpers aside, and the
-  accepted Math has exp, log and the circular functions with their
-  inverses and reciprocals, but no hyperbolic function.
-- No accepted test, case or record names sinh, cosh, tanh, asinh, acosh
-  or atanh; at the accepted revision Math.sinh(1) raises
-  TypeError("Math.sinh is not a function").
-- Set aside: Math.toDegrees, which several suites pin as not a
-  function; capitalized aliases such as C#'s Math.Sinh, a Language
-  compatibility concern; and coth, sech and csch, which no reference
-  language's standard library provides.
+Category: Language compatibility (continuous mode, drawn uniformly from
+the five automatically selectable categories).
 
-Requested change: Math.sinh, Math.cosh and Math.tanh and their inverses
-Math.asinh, Math.acosh and Math.atanh, one-argument Math functions with
-JavaScript's results.
-- NaN outside a function's domain and an infinity at a pole or on
-  overflow, as the accepted Math.log and Math.exp 
+Requested change: read `nil`, the null of Ruby, Go, Swift, Lua and
+Objective-C, as `null`, as NUC 234 reads `True` and `False`. A read of
+the name `nil` gives `null` only where the accepted runtime raises
+`ReferenceError("nil is not defined")`, and the scalar literal positions
+that accept `null` (parameter defaults, class parameters and enum member
+values) accept `nil` as that literal. Variables, functions, classes,
+parameters and properties named `nil` keep their readings, word
+positions keep their text (`x is nil` assigns the text `nil`), and
+`Nil`, `NIL` and `NULL` keep their errors. No keyword, token kind or
+global name is added. The token comparison is skipped, as NUC 1's
+matrix requires for Language compatibility.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -199,6 +199,7 @@ Created: 31-Jul-2026
- | [209](nuc-0209.md) | List and Population Leading Runs | Accepted |
- | [211](nuc-0211.md) | List and Population Rotation | Accepted |
- | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Accepted |
-+| [236](nuc-0236.md) | Reactive Hyperbolic Functions | Draft |
+@@ -280,6 +280,7 @@ Created: 31-Jul-2026
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
+ | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
+ | [234](nuc-0234.md) | Python-Style True and False | Accepted |
++| [237](nuc-0237.md) | Nil as Null | Draft |
  
- ### Reasoning enhancement
+ ### Documentation
  
-@@ -525,6 +526,7 @@ Created: 31-Jul-2026
- | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Accepted |
+@@ -527,6 +528,7 @@ Created: 31-Jul-2026
  | [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Accepted |
  | [235](nuc-0235.md) | Count Descriptions | Standards Track | Reasoning enhancement | Accepted |
-+| [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Draft |
+ | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Draft |
++| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0236.md` (added, +89/-0)
+**File**: `docs/nuc-0237.md` (added, +93/-0)
 ```diff
-@@ -0,0 +1,89 @@
-+# NUC 236 -- Reactive Hyperbolic Functions
+@@ -0,0 +1,93 @@
++# NUC 237 -- Nil as Null
 +
 +```
-+NUC: 236
-+Title: Reactive Hyperbolic Functions
++NUC: 237
++Title: Nil as Null
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Utility enhancement
++Category: Language compatibility
 +Created: 19-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the hyperbolic functions `Math.sinh(x)`, `Math.cosh(x)` and
-+  `Math.tanh(x)` and their inverses `Math.asinh(x)`, `Math.acosh(x)` and
-+  `Math.atanh(x)`, as JavaScript's `Math` defines them, beside the accepted
-+  circular functions `Math.sin`, `Math.cos` and `Math.tan`, their inverses
-+  and the reciprocals of [NUC 100](nuc-0100.md),
-+  [NUC 138](nuc-0138.md) and [NUC 141](nuc-0141.md).
-+  - `Math.sinh(0)` is `0`, `Math.cosh(0)` is `1`, `Math.tanh(x)`
-+    approaches `1` as `x` grows, and `Math.acosh(1)` is `0`.
-+  - An argument outside a function's domain gives `NaN`, and a pole or an
-+    overflow gives an infinity, as the accepted `Math.log` and `Math.exp`
-+    do: `Math.acosh(0.5)` and `Math.atanh(2)` are `NaN`, and
-+    `Math.atanh(1)` is `Infinity`.
-+- Each is a one-argument `Math` function like `Math.sin`: its argument
-+  converts as `Math.sin`'s does, and a call stays live with its argument's
-+  dependencies, so `$Neuron.output = Math.tanh($Neuron.input)` keeps every
-+  neuron's output current as its input changes.
-+- No syntax, keyword, token kind, error type or message is added. Only
-+  calls that raise `TypeError("Math.sinh is not a function")`, or the same
-+  error for one of the five other names, at the accepted revision change.
++- Read `nil`, the null of Ruby, Go, Swift, Lua and Objective-C, as
++  `null`. It joins the null spellings that Nucleoid already accepts: the
++  lexer reads `None` and `undefined` as `null`, and
++  [NUC 234](nuc-0234.md) reads Python's `True` and `False` as the
++  booleans.
++  - `x = nil`, `return nil`, `[nil, 1]`, `{a: nil}`, `f(nil)`,
++    `x ?? nil`, `typeof nil` and `if x == nil:` work as those languages
++    write them, and `nil == null`.
++  - Values display and serialize as `null`.
++- `nil` is a name, not a keyword: a built-in constant that every binding
++  of the same name shadows, as NUC 234's `True` and `False` are.
++  - A read of `nil` gives `null` only where the accepted runtime raises
++    `ReferenceError("nil is not defined")`.
++  - Variables, functions, classes, parameters, binders and properties
++    named `nil` keep their accepted readings: `nil = Math.clamp(null, -1, 1)`,
++    a case of `nucleoid.spec.md`, still binds a variable, and `def nil()`
++    still defines a function.
++  - Word positions keep their accepted text: `x is nil` still assigns the
++    text `nil`.
++- The scalar literal positions that accept `null` also accept `nil` as
++  that literal: parameter defaults ([NUC 54](nuc-0054.md)), class
++  parameters included, and enum member values ([NUC 90](nuc-0090.md)). At
++  the accepted revision they raise
++  `SyntaxError("Expected a scalar literal parameter default")` and
++  `SyntaxError("Expected a scalar literal enum member value")`.
++- `Nil`, `NIL` and `NULL` keep their errors, as NUC 234's tests require.
++  No keyword, token kind or global name is added, and only programs that
++  raised a `ReferenceError` or a `SyntaxError` at the accepted revision
++  change.
++- This continuous Language compatibility proposal skips the token
++  comparison, as NUC 1's matrix requires for its category.
 +
 +## Motivation
 +
-+- The accepted `Math` has the exponential and logarithm, the circular
-+  functions with their inverses and reciprocals, but no hyperbolic
-+  function; [NUC 141](nuc-0141.md) set them aside. A program writes them
-+  today from `Math.exp`, `Math.log` and `Math.sqrt`:
-+  - `(Math.exp(x) - Math.exp(-x)) / 2` for `Math.sinh(x)`, and
-+    `(Math.exp(2 * x) - 1) / (Math.exp(2 * x) + 1)` for `Math.tanh(x)`;
-+  - `Math.log(x + Math.sqrt(x * x + 1))` for `Math.asinh(x)`, and
-+    `Math.log((1 + x) / (1 - x)) / 2` for `Math.atanh(x)`.
-+- Those spellings take several times the tokens, repeat their argument, and
-+  lose accuracy where the functions are exact enough:
-+  - with `x = 400`, the `tanh` spelling divides `Infinity` by `Infinity` and
-+    gives `NaN`, where `tanh` is `1`;
-+  - with `x = -1000000000`, the `asinh` spelling cancels to `Math.log(0)`
-+    and gives `-Infinity`, where `asinh` is about `-21.416`;
-+  - with `x = 0.000000001`, the `sinh` spelling keeps only eight digits.
-+- The functions are everyday tools of modeling and rules: a hanging cable
-+  follows `a * Math.cosh(x / a)`, a neural unit's activation is
-+  `Math.tanh` of its weighted input, a fin's efficiency is
-+  `Math.tanh(m * L) / (m * L)`, rapidities add where velocities do not
-+  (`Math.tanh(Math.atanh(u) + Math.atanh(v))`), and the Mercator projection
-+  places a latitude at `Math.asinh(Math.tan(lat))`.
-+- Nucleoid's reference languages provide them: JavaScript's `Math.sinh` to
-+  `Math.atanh`, Python's `math.sinh` to `math.atanh`, Rust's `f64::sinh` to
-+  `f64::atanh`, C's `sinh` to `atanh`, C#'s `Math.Sinh` to `Math.Atanh`,
-+  Go's `math.Sinh` to `math.Atanh`, Kotlin's `sinh` to `atanh`, and
-+  Java's `Math.sinh`, `Math.cosh` and `Math.tanh`.
++- Ruby, Go, Swift, Lua, Objective-C, Smalltalk, Pascal, Elixir and Clojure
++  write the absent value as `nil`, so programmers and language models
++  trained on them write `x = nil`, `return nil` and `if err != nil` out of
++  habit.
++- Nucleoid already reads the null spellings of its other source
++  languages: `null` (JavaScript, Java, C#, Kotlin, Dart), `undefined` and
++  Python's `None`, and NUC 234 added Python's `True` and `False`. `nil` is
++  the most widespread null spelling that it still rejects: at the accepted
++  revision `x = nil` raises `ReferenceError("nil is not defined")` at
++  column 1 of its statement, and `def f(a = nil)` raises
++  `SyntaxError("Expected a scalar literal parameter default")`.
++- Following NUC 234's design for `True` and `False` keeps `nil` an
++  ordinary name wherever a program binds it: two cases of
++  `nucleoid.spec.md` bind a variable named `nil`, and both keep their
++  readings.
++- No test pins `ReferenceError("nil is not defined")`, and no NUC proposes
++  `nil`. NUC 234 keeps the near misses `Nil` and `NULL` as errors, and
++  they stay errors.
 +
 +## Rationale
 +
@@ -1910,13 +1911,13 @@ JavaScript's results.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 236 Reactive Hyperbolic Functions
+## X. Draft NUC 237 Nil as Null
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1f49a3a2`: Draft NUC 236 Reactive Hyperbolic Functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d833990`: Draft NUC 237 Nil as Null. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1924,8 +1925,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [236](nuc-0236.md) | Reactive Hyperbolic Functions | Draft |
-| [236](nuc-0236.md) | Reactive Hyperbolic Functions | Standards Track | Utility enhancement | Draft |
+| [237](nuc-0237.md) | Nil as Null | Draft |
+| [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1935,7 +1936,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1f49a3a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d833990` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

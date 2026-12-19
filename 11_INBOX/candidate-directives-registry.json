@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T07:40:20.034Z",
+  "last_updated": "2026-12-19T07:51:23.015Z",
   "directives": [
     {
       "id": "CD-001",
@@ -82026,14 +82026,14 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-IS9S",
+      "id": "CD-BSQB",
       "directive_title": "Feedback & Evolution Intelligence: oracle-devrel-oracle-ai-developer-hub-learnings Core Invariants",
       "source_repo": "oracle-devrel-oracle-ai-developer-hub-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IS9S-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BSQB-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
-      "date_staged": "2026-11-30",
+      "date_staged": "2026-12-19",
       "domain_letter": "M"
     },
     {
@@ -107892,14 +107892,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-RJVX",
+      "id": "CD-B05T",
       "directive_title": "Feedback & Evolution Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "source_repo": "oracle-devrel/oracle-ai-developer-hub",
-      "source_commit": "440232a3",
-      "staged_file": "11_INBOX/candidate-directives/CD-RJVX-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
+      "source_commit": "cd26b61e",
+      "staged_file": "11_INBOX/candidate-directives/CD-B05T-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
-      "date_staged": "2026-12-05",
+      "date_staged": "2026-12-19",
       "domain_letter": "M"
     },
     {
@@ -167185,6 +167185,26 @@
       "source_repo": "typewhisper-typewhisper-mac",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5BBBCA--bug-let-a-recorder-stop-wait-for-a-star.md",
+      "staged_date": "2026-12-19"
+    },
+    {
+      "id": "CD-BTZB",
+      "directive_title": "Draft NUC 237 Nil as Null",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BTZB-draft-nuc-237-nil-as-null.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-19",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-94AE3C",
+      "directive_title": "Draft NUC 237 Nil as Null",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-94AE3C-draft-nuc-237-nil-as-null.md",
       "staged_date": "2026-12-19"
     }
   ]
